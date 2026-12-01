@@ -2621,7 +2621,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 267,
+   "linhas": 314,
    "dominio": "hooks/auth",
    "tabelas": [],
    "rpcs": [],
@@ -2668,7 +2668,7 @@
     "src/components/security/IPWhitelistPanel.tsx",
     "src/components/security/MfaAdminNudge.tsx"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/auth/useAuthForm.ts",
@@ -8958,7 +8958,7 @@
    "hooks_exportados": [
     "useKnowledgeBase"
    ],
-   "linhas": 239,
+   "linhas": 263,
    "dominio": "hooks/integrations",
    "tabelas": [
     "knowledge_base_articles",
@@ -12208,7 +12208,7 @@
    "hooks_exportados": [
     "useUserRole"
    ],
-   "linhas": 140,
+   "linhas": 144,
    "dominio": "hooks/system",
    "tabelas": [],
    "rpcs": [

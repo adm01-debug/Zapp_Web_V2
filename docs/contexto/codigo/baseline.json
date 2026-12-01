@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b708b67c7a136f3ab5ae1ee6b75cce1d0e462cff",
+  "commit": "a31a563c3e92d8909c8b6ebcac605d2c69adb413",
   "branch": "main",
-  "data_commit": "2026-12-01T03:59:26-03:00",
+  "data_commit": "2026-12-01T04:29:27-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a31a563c",
+    "data": "2026-12-01",
+    "assunto": "Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e"
+   },
    {
     "sha": "b708b67c",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "fd40a66d",
     "data": "2026-11-30",
     "assunto": "fix(talkx): default de source da conversão não é mais rejeitado pela RPC (#3471)"
-   },
-   {
-    "sha": "1f84dd03",
-    "data": "2026-11-30",
-    "assunto": "chore(catalogo): usa tokens de fonte em vez de px literais (#3473)"
    }
   ],
-  "arquivos_mudados_7d": 2007,
+  "arquivos_mudados_7d": 2021,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 248
+    "mudancas": 255
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 158
+    "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 36
+   },
+   {
+    "arquivo": "ESTADO.md",
+    "mudancas": 26
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 26
-   },
-   {
-    "arquivo": "ESTADO.md",
-    "mudancas": 25
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -274,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/security/SecurityView.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/talkx/TalkXAnalytics.tsx",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15001,
-  "arquivos_codigo": 5297,
-  "linhas_codigo": 981668,
+  "arquivos_total": 15003,
+  "arquivos_codigo": 5299,
+  "linhas_codigo": 982385,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2902,
+  "testes": 2904,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1096,
-   "linhas": 178460
+   "arquivos": 1097,
+   "linhas": 178764
   },
   "src/i18n": {
    "arquivos": 2,
@@ -815,8 +815,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 448,
-   "linhas": 135707
+   "arquivos": 449,
+   "linhas": 136120
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -889,12 +889,12 @@
    "linhas": 1233
   },
   {
-   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 1160
+   "arquivo": "supabase/functions/_shared/ai-generate.ts",
+   "linhas": 1178
   },
   {
-   "arquivo": "supabase/functions/_shared/ai-generate.ts",
-   "linhas": 1159
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 1160
   },
   {
    "arquivo": "supabase/functions/connection-health-check/index.ts",
@@ -933,12 +933,12 @@
    "linhas": 1024
   },
   {
-   "arquivo": "scripts/automation.mjs",
-   "linhas": 992
+   "arquivo": "supabase/functions/ai-proxy/index.ts",
+   "linhas": 1003
   },
   {
-   "arquivo": "supabase/functions/ai-proxy/index.ts",
-   "linhas": 986
+   "arquivo": "scripts/automation.mjs",
+   "linhas": 992
   }
  ],
  "qualidade": {

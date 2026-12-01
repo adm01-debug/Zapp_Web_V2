@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4650)",
+   "TypeScript (4652)",
    "Markdown (4004)",
    "SQL (3092)",
    "JSON (1939)",
@@ -1905,6 +1905,10 @@
     "arquivos": 12
    },
    {
+    "host": "api.openai.com",
+    "arquivos": 11
+   },
+   {
     "host": "api.resend.com",
     "arquivos": 11
    },
@@ -1929,15 +1933,15 @@
     "arquivos": 9
    },
    {
+    "host": "projeto-teste.supabase.co",
+    "arquivos": 9
+   },
+   {
     "host": "evil.example",
     "arquivos": 8
    },
    {
     "host": "evolution-test.example",
-    "arquivos": 8
-   },
-   {
-    "host": "projeto-teste.supabase.co",
     "arquivos": 8
    },
    {
@@ -2149,6 +2153,10 @@
     "arquivos": 2
    },
    {
+    "host": "ai.gateway.lovable.dev",
+    "arquivos": 2
+   },
+   {
     "host": "api.deepseek.test",
     "arquivos": 2
    },
@@ -2157,7 +2165,7 @@
     "arquivos": 2
    },
    {
-    "host": "api.openai.com",
+    "host": "api.openai.com.evil.com",
     "arquivos": 2
    },
    {
@@ -2233,10 +2241,6 @@
     "arquivos": 2
    },
    {
-    "host": "provedor-ia.test",
-    "arquivos": 2
-   },
-   {
     "host": "storage.invalid",
     "arquivos": 2
    },
@@ -2298,10 +2302,6 @@
    },
    {
     "host": "a.cdn.parceiro.com",
-    "arquivos": 1
-   },
-   {
-    "host": "ai.gateway.lovable.dev",
     "arquivos": 1
    },
    {
@@ -2517,6 +2517,10 @@
     "arquivos": 1
    },
    {
+    "host": "ia.internal",
+    "arquivos": 1
+   },
+   {
     "host": "images.invalid",
     "arquivos": 1
    },
@@ -2605,6 +2609,10 @@
     "arquivos": 1
    },
    {
+    "host": "outro-host.test",
+    "arquivos": 1
+   },
+   {
     "host": "outro.com",
     "arquivos": 1
    },
@@ -2670,22 +2678,6 @@
    },
    {
     "host": "projeto-teste.local",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-falso.test",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-teste.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-visao.test",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-visao.teste",
     "arquivos": 1
    },
    {
@@ -2813,6 +2805,10 @@
     "arquivos": 1
    },
    {
+    "host": "webhook.cliente.example",
+    "arquivos": 1
+   },
+   {
     "host": "webhook.test",
     "arquivos": 1
    },
@@ -2853,11 +2849,19 @@
     "arquivos": 1
    },
    {
+    "host": "x.api.openai.com",
+    "arquivos": 1
+   },
+   {
     "host": "x.co",
     "arquivos": 1
    },
    {
     "host": "x.functions.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "x.internal",
     "arquivos": 1
    },
    {
@@ -2981,7 +2985,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 71
+    "ocorrencias": 72
    },
    {
     "papel": "agent",
@@ -2993,7 +2997,7 @@
    },
    {
     "papel": "user",
-    "ocorrencias": 38
+    "ocorrencias": 39
    },
    {
     "papel": "dialog",

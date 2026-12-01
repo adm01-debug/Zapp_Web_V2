@@ -9667,6 +9667,7 @@
   "src/hooks/integrations/useKnowledgeBase.ts": [
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/queryClient.ts",
    "src/lib/storage_object_reference.ts"
   ],
   "src/hooks/integrations/useKnowledgeBaseSearch.ts": [
@@ -11449,6 +11450,7 @@
    "supabase/functions/_shared/ssrf.ts"
   ],
   "supabase/functions/_shared/ai-providers.ts": [
+   "supabase/functions/_shared/ai-provider-egress.ts",
    "supabase/functions/_shared/ai-routing.ts",
    "supabase/functions/_shared/secure-random.ts"
   ],

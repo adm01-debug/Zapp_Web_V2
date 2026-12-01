@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b708b67c7a` · branch `main` · 2026-12-01 07:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a31a563c3e` · branch `main` · 2026-12-01 07:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1378,6 +1378,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `achievements` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
 | `type` | `action` | compara | `src/components/chatbot/ChatbotFlowEditor.tsx`<br>`src/components/chatbot/ChatbotNodeDialogs.tsx`<br>`src/components/chatbot/chatbotNodeConfig.ts`<br>`src/components/inbox/search/GlobalSearchResults.tsx` |
 | `type` | `activateGroup` | compara, escreve | `src/components/talkx/segments/segmentBuilderReducer.ts` |
+| `type` | `active` | escreve | `src/hooks/auth/useAuth.tsx` |
 | `type` | `activity` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
 | `type` | `addGroup` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `addRule` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
@@ -1476,6 +1477,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `image` | compara, escreve | `src/components/inbox/AIConversationAssistant.tsx`<br>`src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/LinkPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>… +13 |
 | `type` | `image_url` | compara, escreve | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/_shared/ai-generate.ts`<br>`supabase/functions/_shared/ai-image-input.ts`<br>`supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/classify-emoji/index.ts`<br>… +1 |
 | `type` | `implicit` | escreve | `src/hooks/copilot/usePurchaseSignals.ts` |
+| `type` | `inactive` | escreve | `src/hooks/auth/useAuth.tsx` |
 | `type` | `incoming_call` | compara, escreve | `src/hooks/communication/useIncomingCallListener.ts`<br>`supabase/functions/_shared/notification-events.ts` |
 | `type` | `info` | escreve | `src/hooks/system/useNotifications.ts` |
 | `type` | `input_audio` | escreve | `supabase/functions/_shared/ai-audio-input.ts`<br>`supabase/functions/ai-transcribe-audio/openrouter-stt.ts`<br>`supabase/functions/classify-audio-meme/index.ts` |
@@ -1564,7 +1566,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `stickers` | compara | `src/components/settings/media-library/useMediaLibrary.ts`<br>`src/components/settings/media-library/useMediaUpload.ts` |
 | `type` | `string` | compara, escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js`<br>`supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts`<br>… +4 |
 | `type` | `style` | compara | `src/hooks/performance/useDataOptimization.ts` |
-| `type` | `success` | compara, escreve | `src/components/ui/micro-interactions/feedback.tsx`<br>`src/hooks/ui/useLoadingState.ts` |
+| `type` | `success` | compara, escreve | `src/components/ui/micro-interactions/feedback.tsx`<br>`src/hooks/auth/useAuth.tsx`<br>`src/hooks/ui/useLoadingState.ts` |
 | `type` | `successful_close` | escreve | `src/hooks/copilot/useLearningMoment.ts` |
 | `type` | `suggestRules` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `suggestion` | escreve | `src/components/inbox/copilot/InsightCard.tsx` |
@@ -1592,6 +1594,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `unsupported` | compara | `src/components/inbox/chat/MessageBubble.tsx`<br>`src/components/inbox/chat/MessageBubbleUnsupported.tsx`<br>`src/types/chat.ts` |
 | `type` | `update` | escreve | `src/hooks/team-chat/useTeamMessages.ts` |
 | `type` | `updateRule` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
+| `type` | `updated` | compara | `src/hooks/auth/useAuth.tsx` |
 | `type` | `upsell` | compara, escreve | `src/components/copilot/UpsellCard.tsx`<br>`src/hooks/chat/useNextBestAction.ts`<br>`src/hooks/copilot/useUpsellSuggestion.ts` |
 | `type` | `urgent_conversation` | escreve | `supabase/functions/ai-auto-tag/index.ts` |
 | `type` | `url` | compara, escreve | `src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/InteractiveMessageBuilder.tsx`<br>`src/components/inbox/interactive-builder/ButtonTypeHelpers.tsx`<br>`src/components/inbox/interactive-builder/useInteractiveMessage.ts`<br>`supabase/functions/message-delivery/index.ts` |
@@ -1623,10 +1626,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `ativa` | compara | `src/components/monitoring/MonitoringInstancePauses.tsx` |
 | `state` | `available` | compara | `supabase/functions/_shared/evolution-webhook-handlers.ts` |
 | `state` | `close` | compara | `supabase/functions/connection-health-check/index.ts`<br>`supabase/functions/evolution-api/index.ts` |
-| `state` | `closed` | compara, escreve | `src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`src/hooks/chat/useTypingPresence.ts`<br>`supabase/functions/_shared/ai-circuit.ts` |
-| `state` | `confirmed` | compara, escreve | `supabase/functions/_shared/effect-reconcile.ts` |
-| `state` | `connected` | compara | `src/components/omnichannel/OmnichannelInbox.tsx`<br>`supabase/functions/webhook-diagnostic/index.ts` |
-| … +270 linhas — lista completa em `context.json` | | | |
+| … +273 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2990,6 +2990,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (failureCount >= 1) return false; const status = error instanceof GmailFunctionError ? error.status : undefined; if (status !== undefined && status >= 400 && status < 500 && status !== 429) return false; return true;
   ```
+- **invalidarBuscaDaBase()** — `src/hooks/integrations/useKnowledgeBase.ts`
+  ```
+  void queryClient.invalidateQueries({ queryKey: ['knowledge-base-search'] });
+  ```
 - **applyMultiplixAudience(input: MultiplixAudienceApplyInput,)** — `src/hooks/integrations/useMultiplixDispatches.ts`
   ```
   const data = await invokeMultiplixDispatch('audience.apply', buildMultiplixAudienceApplyPayload(input)); return readMultiplixAudienceSelection(data);
@@ -3301,6 +3305,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **validateAiProviderSecretName(raw: string | null | undefined,)** — `supabase/functions/_shared/ai-provider-egress.ts`
   ```
   if (typeof raw !== "string" || raw.trim() === "") { return { ok: false, reason: "nome de secret ausente" }; } const value = raw.trim(); if (!AI_PROVIDER_SECRET_ALLOWLIST.includes(value)) { return { ok: false, reason: "nome de secret fora da allowlist de credenciais de provedor", }; } return { ok: true, value };
+  ```
+- **validateAiProviderSecretBinding(secretName: string | null | undefined, endpoint: string,)** — `supabase/functions/_shared/ai-provider-egress.ts`
+  ```
+  const name = validateAiProviderSecretName(secretName); if (!name.ok) return name; const hosts = Object.prototype.hasOwnProperty.call(AI_PROVIDER_SECRET_HOSTS, name.value) ? AI_PROVIDER_SECRET_HOSTS[name.value] : undefined; if (!hosts || hosts.length === 0) { return { ok: false, reason: "secret sem destino permitido cadastrado" }; } let url: URL; try { url = new URL(typeof endpoint === "string" ? endpoint.trim() : ""); } catch { return { ok: false, reason: "endpoint não é uma URL válida" }; } if …
   ```
 - **validateAiProviderEndpointResolved(raw: string, resolver: AiHostResolver = denoAiHostResolver,)** — `supabase/functions/_shared/ai-provider-egress.ts`
   ```
@@ -4729,7 +4737,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
-| … +1914 linhas — lista completa em `context.json` | |
+| … +1916 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4804,7 +4812,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23665 testes em 2507 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23686 testes em 2509 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5108,7 +5116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
-| … +2207 linhas — lista completa em `context.json` | | |
+| … +2209 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

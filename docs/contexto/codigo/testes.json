@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2902,
+ "total": 2904,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2602
+  "unit": 2604
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2167
+   "arquivos": 2169
   },
   {
    "padrao": "outro",
@@ -17326,6 +17326,16 @@
    "casos": 1
   },
   {
+   "arquivo": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+   "tipo": "unit",
+   "linhas": 167,
+   "testa": [
+    "src/hooks/auth/useAuth.tsx",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/hooks/auth/__tests__/useAuthForm.email.test.tsx",
    "tipo": "unit",
    "linhas": 120,
@@ -19434,7 +19444,7 @@
   {
    "arquivo": "src/hooks/integrations/__tests__/useKnowledgeBase.deleteArticle.test.tsx",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 72,
    "testa": [
     "src/hooks/integrations/useKnowledgeBase.ts"
    ],
@@ -19452,11 +19462,11 @@
   {
    "arquivo": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
    "tipo": "unit",
-   "linhas": 225,
+   "linhas": 282,
    "testa": [
     "src/hooks/integrations/useKnowledgeBase.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useKnowledgeBase.uploadIngest.test.tsx",
@@ -23302,6 +23312,15 @@
    "casos": 16
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+   "tipo": "unit",
+   "linhas": 158,
+   "testa": [
+    "supabase/functions/_shared/ai-generate.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
    "tipo": "unit",
    "linhas": 164,
@@ -23323,11 +23342,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
    "tipo": "unit",
-   "linhas": 378,
+   "linhas": 419,
    "testa": [
     "supabase/functions/_shared/ai-provider-egress.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
@@ -24135,11 +24154,11 @@
   {
    "arquivo": "supabase/functions/_shared/ai-providers.test.ts",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 252,
    "testa": [
     "supabase/functions/_shared/ai-providers.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/ai-usage-outbox-eventos.test.ts",
@@ -24473,11 +24492,11 @@
   {
    "arquivo": "supabase/functions/ai-proxy/index.test.ts",
    "tipo": "unit",
-   "linhas": 407,
+   "linhas": 434,
    "testa": [
     "supabase/functions/ai-proxy/index.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/ai-suggest-reply/index.test.ts",
@@ -24585,7 +24604,7 @@
   {
    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
    "tipo": "unit",
-   "linhas": 765,
+   "linhas": 777,
    "testa": [
     "supabase/functions/chatbot-l1/index.ts"
    ],
@@ -27467,7 +27486,7 @@
   "src/hooks/analytics/useRecentAnalyses.ts": 1,
   "src/hooks/analytics/useRecentSentimentAlerts.ts": 1,
   "src/hooks/analytics/useSentimentTrend.ts": 1,
-  "src/hooks/auth/useAuth.tsx": 8,
+  "src/hooks/auth/useAuth.tsx": 9,
   "src/hooks/auth/useAuthForm.ts": 4,
   "src/hooks/auth/useMFA.ts": 2,
   "src/hooks/auth/useReauthentication.ts": 4,
@@ -27845,7 +27864,7 @@
   "src/hooks/voice/types.ts": 2,
   "src/hooks/voice/voiceActionPlan.ts": 1,
   "src/i18n/index.ts": 1,
-  "src/integrations/supabase/client.ts": 42,
+  "src/integrations/supabase/client.ts": 43,
   "src/integrations/supabase/externalClient.ts": 1,
   "src/integrations/supabase/types.ts": 2,
   "src/lib/__fixtures__/mapbox/forward-avenida-paulista-1000.json": 2,
@@ -28063,7 +28082,7 @@
   "supabase/functions/_shared/ai-circuit.ts": 1,
   "supabase/functions/_shared/ai-conversation-pipeline.ts": 4,
   "supabase/functions/_shared/ai-feature-flags.ts": 2,
-  "supabase/functions/_shared/ai-generate.ts": 17,
+  "supabase/functions/_shared/ai-generate.ts": 18,
   "supabase/functions/_shared/ai-guards.ts": 2,
   "supabase/functions/_shared/ai-image-input.ts": 2,
   "supabase/functions/_shared/ai-jobs.ts": 1,

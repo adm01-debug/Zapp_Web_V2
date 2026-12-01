@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2167)",
+   "co-localizado (__tests__) (2169)",
    "outro (261)",
    "co-localizado (*.test) (206)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e arquivo excluído revoga o artigo (IA-016/017/020/090) (#3502)",
    "Team Chat: fixar, arquivar, renomear, sair e transferir propriedade passam a funcionar no cabeçalho (F66) (#3496)",
    "chore(build): tirar canvg e html2canvas do bundle e remover placeholder.svg morto (-92,8 KB gzip) (#3505)",
    "Análise de conversa busca no servidor o histórico do período (IA-062) (#3493)",
-   "Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)",
-   "Inbox mostra o texto que o cliente tocou em resposta a botão/lista (L-02) (#3489)"
+   "Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

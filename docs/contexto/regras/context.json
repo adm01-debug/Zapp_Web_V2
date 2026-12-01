@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b708b67c7a136f3ab5ae1ee6b75cce1d0e462cff",
+  "sha": "a31a563c3e92d8909c8b6ebcac605d2c69adb413",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 07:00 UTC",
-  "files_total": 14849,
-  "code_files": 8362,
-  "code_lines": 1263249
+  "generated_at": "2026-12-01 07:32 UTC",
+  "files_total": 14851,
+  "code_files": 8364,
+  "code_lines": 1263966
  },
  "version": "1.3.2",
- "facts_hash": "635c2a416dc930de",
+ "facts_hash": "beb3caddacd0d88f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2549,
-   ".ts": 2096,
+   ".tsx": 2550,
+   ".ts": 2097,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -71844,6 +71844,7 @@
     "doc": "",
     "errors": [
      "Endpoint da API nao configurado para este provedor.",
+     "Endpoint inválido para este provedor: ${result.reason}.",
      "Endpoint nao configurado para este agente/webhook.",
      "Nome de secret inválido para este provedor: ${secretValidation.reason}.",
      "Segredo ${secretValidation.value} nao encontrado nos secrets (Deno.env).",
@@ -78559,8 +78560,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1096,
-   "lines": 178460,
+   "files": 1097,
+   "lines": 178764,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79637,8 +79638,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 448,
-   "lines": 135707,
+   "files": 449,
+   "lines": 136120,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -79750,8 +79751,8 @@
     "ai-jobs.ts: AI_JOB_STATUSES, AiJobStatus, AI_JOB_TERMINAL_STATUSES, AI_JOB_TRANSITIONS, isTerminalAiJobStatus, canTransitionAiJob",
     "ai-json.ts: extractJsonObject, parseJsonObject",
     "ai-kb-ingest.ts: KB_INGEST_BUCKET, KB_FILE_PROCESSING_STATUSES, KbFileProcessingStatus, KB_TEXT_EXTENSIONS, KB_MAX_TEXT_CHARS, kbExtension",
-    "ai-provider-egress.ts: AI_PROVIDER_SECRET_ALLOWLIST, assertAiProviderEndpoint, AiEndpointValidation, AiResolvedEndpointValidation, AiSecretNameValidation, validateAiProviderEndpoint",
-    "ai-providers.ts: callLovableAI, callOpenAICompatible, callCustomWebhook, AiFailureClass, MAX_TOTAL_ATTEMPTS, classifyFailure",
+    "ai-provider-egress.ts: AI_PROVIDER_SECRET_ALLOWLIST, AI_PROVIDER_SECRET_HOSTS, assertAiProviderEndpoint, AiEndpointValidation, AiResolvedEndpointValidation, AiSecretNameValidation",
+    "ai-providers.ts: LOVABLE_AI_ENDPOINT, callLovableAI, callOpenAICompatible, callCustomWebhook, AiFailureClass, MAX_TOTAL_ATTEMPTS",
     "ai-response-contracts.ts: DEPARTMENT_VALUES, CONVERSATION_STATUS_VALUES, CHURN_RISK_VALUES, AgentPerformanceSchema, ConversationAnalysisOutput, ConversationSummaryOutput",
     "ai-routing.ts: AiPurpose, AI_PURPOSES, AiProviderRow, RoutedProvider, AiRoutingErrorCode, AiRoutingError",
     "ai-usage.ts: extractTokenUsage, normalizeCorrelationId, normalizeAttempt, normalizeModality, AI_REQUEST_ID_HEADER, extractAiRequestId",
@@ -83271,6 +83272,7 @@
     "is_published"
    ],
    "knowledge_base_files": [
+    "article_id",
     "file_url",
     "id",
     "processing_status"
@@ -86368,7 +86370,6 @@
     "scripts/e2e-isolated/tls-edge-probe.ts"
    ],
    "https://ai.gateway.lovable.dev": [
-    "supabase/functions/_shared/ai-providers.ts",
     "tests/contracts/ai-central-routing-ratchet.contract.test.ts"
    ],
    "https://api.elevenlabs.io": [
@@ -97647,6 +97648,10 @@
    },
    {
     "file": "supabase/functions/_shared/ai-generate.ts",
+    "msg": "Endpoint inválido para o provedor ${label}: ${result.reason}."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-generate.ts",
     "msg": "Endpoint nao configurado para o provedor ${label}."
    },
    {
@@ -98204,6 +98209,10 @@
    {
     "file": "supabase/functions/ai-proxy/index.ts",
     "msg": "Endpoint da API nao configurado para este provedor."
+   },
+   {
+    "file": "supabase/functions/ai-proxy/index.ts",
+    "msg": "Endpoint inválido para este provedor: ${result.reason}."
    },
    {
     "file": "supabase/functions/ai-proxy/index.ts",
@@ -102483,7 +102492,7 @@
    },
    {
     "file": "src/hooks/auth/useAuth.tsx",
-    "text": "Supabase pode falhar e não emitir SIGNED_OUT — a limpeza não pode depender dele)."
+    "text": "(rascunhos, fila offline) não pode depender dele."
    },
    {
     "file": "src/hooks/auth/useAuthForm.ts",
@@ -130832,6 +130841,42 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/auth/useAuth.tsx",
+    "field": "type",
+    "value": "inactive",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/auth/useAuth.tsx",
+    "field": "type",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/auth/useAuth.tsx",
+    "field": "type",
+    "value": "inactive",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/auth/useAuth.tsx",
+    "field": "type",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/auth/useAuth.tsx",
+    "field": "type",
+    "value": "updated",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/auth/useAuth.tsx",
+    "field": "type",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/auth/useAuthForm.ts",
     "field": "type",
     "value": "magiclink",
@@ -139456,6 +139501,12 @@
     "body": "if (failureCount >= 1) return false; const status = error instanceof GmailFunctionError ? error.status : undefined; if (status !== undefined && status >= 400 && status < 500 && status !== 429) return false; return true;"
    },
    {
+    "file": "src/hooks/integrations/useKnowledgeBase.ts",
+    "name": "invalidarBuscaDaBase",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: ['knowledge-base-search'] });"
+   },
+   {
     "file": "src/hooks/integrations/useMultiplixDispatches.ts",
     "name": "applyMultiplixAudience",
     "params": "input: MultiplixAudienceApplyInput,",
@@ -139922,6 +139973,12 @@
     "name": "validateAiProviderSecretName",
     "params": "raw: string | null | undefined,",
     "body": "if (typeof raw !== \"string\" || raw.trim() === \"\") { return { ok: false, reason: \"nome de secret ausente\" }; } const value = raw.trim(); if (!AI_PROVIDER_SECRET_ALLOWLIST.includes(value)) { return { ok: false, reason: \"nome de secret fora da allowlist de credenciais de provedor\", }; } return { ok: true, value };"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-provider-egress.ts",
+    "name": "validateAiProviderSecretBinding",
+    "params": "secretName: string | null | undefined, endpoint: string,",
+    "body": "const name = validateAiProviderSecretName(secretName); if (!name.ok) return name; const hosts = Object.prototype.hasOwnProperty.call(AI_PROVIDER_SECRET_HOSTS, name.value) ? AI_PROVIDER_SECRET_HOSTS[name.value] : undefined; if (!hosts || hosts.length === 0) { return { ok: false, reason: \"secret sem destino permitido cadastrado\" }; } let url: URL; try { url = new URL(typeof endpoint === \"string\" ? endpoint.trim() : \"\"); } catch { return { ok: false, reason: \"endpoint não é uma URL válida\" }; } if …"
    },
    {
     "file": "supabase/functions/_shared/ai-provider-egress.ts",
@@ -196982,6 +197039,34 @@
     "name": "esvazia os rascunhos do Chat de Equipe quando o Supabase emite SIGNED_OUT"
    },
    {
+    "file": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+    "name": "AuthProvider — troca de usuário e de papel limpam o cache (IA-020)"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+    "name": "SIGNED_IN de outro usuário sem SIGNED_OUT descarta o cache e os rascunhos do anterior"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+    "name": "consulta ativa é refeita com o acesso novo na troca de usuário"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+    "name": "TOKEN_REFRESHED / SIGNED_IN do MESMO usuário não limpa nada"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+    "name": "papel muda: resultados lidos com o acesso anterior saem; papéis e boot ficam"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+    "name": "mesmo conjunto em outra ordem não é troca de papel"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+    "name": "papel relido do servidor e diferente revalida o boot; vindo do boot (setQueryData) não"
+   },
+   {
     "file": "src/hooks/auth/__tests__/useAuthForm.email.test.tsx",
     "name": "useAuthForm — de onde vem o e-mail submetido"
    },
@@ -205272,6 +205357,22 @@
    {
     "file": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
     "name": "falha ao apagar o objeto avisa que a base removeu mas a mídia ficou"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
+    "name": "useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-090)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
+    "name": "arquivo com artigo: exclui o ARTIGO (o cascade leva a linha do arquivo), remove o objeto e invalida a busca"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
+    "name": "artigo recusado (RLS, zero linhas): não remove o objeto, não invalida e devolve false"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
+    "name": "arquivo sem artigo: mantém o DELETE só da linha do arquivo"
    },
    {
     "file": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
@@ -222366,6 +222467,14 @@
     "name": "IA-TIMEOUT-001 corpo que termina no orçamento: bytes idênticos e clearTimeout chamado no fim da leitura"
    },
    {
+    "file": "supabase/functions/_shared/ai-providers.test.ts",
+    "name": "IA-016: adaptadores recusam destino fora da política ANTES de qualquer fetch"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-providers.test.ts",
+    "name": "IA-016: adaptadores mandam redirect manual e não seguem 3xx"
+   },
+   {
     "file": "supabase/functions/_shared/ai-usage-outbox-eventos.test.ts",
     "name": "SL-195c2 evento de IA não confirmado é gravado em outbox_events com assinatura HMAC válida"
    },
@@ -223194,6 +223303,22 @@
     "name": "SL-010: bot é PAUSA — só false explícito pausa; ausência não pausa nada"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+    "name": "IA-016: endpoint http/IP/interno é falha de configuração sem fetch"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+    "name": "IA-017: OPENAI_API_KEY para outro host é recusada sem fetch (openai_compatible e custom_webhook)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+    "name": "IA-017: par certo (OPENAI_API_KEY → api.openai.com) segue para o provedor"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+    "name": "IA-017: custom_webhook SEM secret continua aceito em host próprio"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
     "name": "IA-054 guarda: mesmo request_id em chamadas distintas conta N ações (header do cliente não agrupa)"
    },
@@ -223280,6 +223405,18 @@
    {
     "file": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
     "name": "IA-EGRESS-001: assertAiProviderEndpoint aceita os endpoints públicos em produção"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
+    "name": "IA-017: todo secret da allowlist tem host vinculado (e só eles)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
+    "name": "IA-017: chave só passa no host do próprio provedor (endpoints de produção)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
+    "name": "IA-017: chave para outro host, subdomínio, sufixo ou http é recusada"
    },
    {
     "file": "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
@@ -226580,6 +226717,10 @@
    {
     "file": "supabase/functions/ai-proxy/index.test.ts",
     "name": "SL-014 caso 7: model do cliente nao atravessa o fluxo normal (modelo e do cadastro)"
+   },
+   {
+    "file": "supabase/functions/ai-proxy/index.test.ts",
+    "name": "IA-016/IA-017: endpoint inválido ou host alheio à chave → MISSING_KEY sem chamar o destino"
    },
    {
     "file": "supabase/functions/ai-suggest-reply/index.test.ts",
@@ -263152,6 +263293,7 @@
      ],
      "success": [
       "compara:src/components/ui/micro-interactions/feedback.tsx",
+      "compara:src/hooks/auth/useAuth.tsx",
       "compara:src/hooks/ui/useLoadingState.ts",
       "escreve:src/components/ui/micro-interactions/feedback.tsx",
       "escreve:src/hooks/ui/useLoadingState.ts"
@@ -263230,6 +263372,15 @@
      "paint": [
       "escreve:src/hooks/analytics/usePerformanceOptimizations.ts",
       "escreve:src/lib/web-vitals.ts"
+     ],
+     "inactive": [
+      "escreve:src/hooks/auth/useAuth.tsx"
+     ],
+     "active": [
+      "escreve:src/hooks/auth/useAuth.tsx"
+     ],
+     "updated": [
+      "compara:src/hooks/auth/useAuth.tsx"
      ],
      "magiclink": [
       "escreve:src/hooks/auth/useAuthForm.ts",
@@ -269054,6 +269205,7 @@
    "supabase/functions/_shared/__tests__/ai-audio-authz.test.ts",
    "supabase/functions/_shared/__tests__/ai-auth-service-path.test.ts",
    "supabase/functions/_shared/__tests__/ai-auth.test.ts",
+   "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
    "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
    "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
    "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
@@ -366226,18 +366378,50 @@
   },
   "src/hooks/auth/useAuth.tsx": {
    "path": "src/hooks/auth/useAuth.tsx",
-   "lines": 267,
+   "lines": 314,
    "exports": [
     "function useAuth"
    ],
    "errors": [
     "useAuth must be used within an AuthProvider"
    ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "inactive",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "inactive",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "updated",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "success",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
     "* Falha ao esvaziar a fila não pode quebrar o logout: só registra. */",
     "* R2-AUTH-005 (item 239): a resposta de uma busca de perfil nao pode repor",
     "Identidade diferente: o perfil anterior nao pode continuar na tela e so a",
-    "Supabase pode falhar e não emitir SIGNED_OUT — a limpeza não pode depender dele)."
+    "(rascunhos, fila offline) não pode depender dele."
    ],
    "hooks": [
     "useAuth"
@@ -366504,6 +366688,20 @@
    "tests": [
     "AuthProvider — rascunho do Chat de Equipe no logout (HZ2-016)",
     "esvazia os rascunhos do Chat de Equipe quando o Supabase emite SIGNED_OUT"
+   ]
+  },
+  "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx": {
+   "path": "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+   "lines": 167,
+   "is_test": true,
+   "tests": [
+    "AuthProvider — troca de usuário e de papel limpam o cache (IA-020)",
+    "SIGNED_IN de outro usuário sem SIGNED_OUT descarta o cache e os rascunhos do anterior",
+    "consulta ativa é refeita com o acesso novo na troca de usuário",
+    "TOKEN_REFRESHED / SIGNED_IN do MESMO usuário não limpa nada",
+    "papel muda: resultados lidos com o acesso anterior saem; papéis e boot ficam",
+    "mesmo conjunto em outra ordem não é troca de papel",
+    "papel relido do servidor e diferente revalida o boot; vindo do boot (setQueryData) não"
    ]
   },
   "src/hooks/auth/__tests__/useAuthForm.email.test.tsx": {
@@ -379838,7 +380036,7 @@
   },
   "src/hooks/integrations/useKnowledgeBase.ts": {
    "path": "src/hooks/integrations/useKnowledgeBase.ts",
-   "lines": 239,
+   "lines": 263,
    "exports": [
     "interface Article",
     "interface KBFile",
@@ -379877,6 +380075,10 @@
      "op": "select"
     },
     {
+     "table": "knowledge_base_articles",
+     "op": "delete,select"
+    },
+    {
      "table": "knowledge_base_files",
      "op": "delete,select"
     }
@@ -379886,6 +380088,7 @@
      "id"
     ],
     "knowledge_base_files": [
+     "article_id",
      "file_url",
      "id"
     ]
@@ -379931,6 +380134,13 @@
    ],
    "hooks": [
     "useKnowledgeBase"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidarBuscaDaBase",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: ['knowledge-base-search'] });"
+    }
    ],
    "side_effects": [
     "invoke("
@@ -382771,8 +382981,11 @@
   },
   "src/hooks/integrations/__tests__/useKnowledgeBase.deleteArticle.test.tsx": {
    "path": "src/hooks/integrations/__tests__/useKnowledgeBase.deleteArticle.test.tsx",
-   "lines": 67,
+   "lines": 72,
    "is_test": true,
+   "rule_comments": [
+    "IA-090: o artigo excluído não pode continuar no cache da busca da base."
+   ],
    "tests": [
     "useKnowledgeBase.deleteArticle — confirma só depois da persistência",
     "falha do DELETE mostra erro e NÃO anuncia ",
@@ -382797,7 +383010,7 @@
   },
   "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx": {
    "path": "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
-   "lines": 225,
+   "lines": 282,
    "is_test": true,
    "tests": [
     "useKnowledgeBase.deleteFile — linha + objeto, só o permitido",
@@ -382806,6 +383019,10 @@
     "DELETE barrado pela RLS sem erro (zero linhas) NÃO é sucesso nem apaga o objeto",
     "referência de outro projeto não vira remoção de objeto (lista de permitidos)",
     "falha ao apagar o objeto avisa que a base removeu mas a mídia ficou",
+    "useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-090)",
+    "arquivo com artigo: exclui o ARTIGO (o cascade leva a linha do arquivo), remove o objeto e invalida a busca",
+    "artigo recusado (RLS, zero linhas): não remove o objeto, não invalida e devolve false",
+    "arquivo sem artigo: mantém o DELETE só da linha do arquivo",
     "useKnowledgeBase.reprocessFile — reinvoca o pipeline sem duplicar",
     "reinvoca o ai-kb-ingest com o id do arquivo e anuncia o processamento",
     "documento já concluído é idempotente: não é anunciado como novo processamento",
@@ -388127,7 +388344,7 @@
   },
   "src/hooks/system/useUserRole.ts": {
    "path": "src/hooks/system/useUserRole.ts",
-   "lines": 140,
+   "lines": 144,
    "exports": [
     "function useUserRole"
    ],
@@ -406263,7 +406480,7 @@
   },
   "supabase/functions/_shared/ai-generate.ts": {
    "path": "supabase/functions/_shared/ai-generate.ts",
-   "lines": 1159,
+   "lines": 1178,
    "exports": [
     "function resolveDefaultTimeoutMs",
     "const AI_TIMEOUT_ERROR_CODE",
@@ -406296,6 +406513,7 @@
     "AMBIGUOUS_PROVIDER",
     "BAD_PURPOSE",
     "Endpoint da API nao configurado para o provedor ${label}.",
+    "Endpoint inválido para o provedor ${label}: ${result.reason}.",
     "Endpoint nao configurado para o provedor ${label}.",
     "NO_PROVIDER",
     "Nome de secret inválido para o provedor ${label}: ${secretValidation.reason}.",
@@ -406703,15 +406921,17 @@
   },
   "supabase/functions/_shared/ai-provider-egress.ts": {
    "path": "supabase/functions/_shared/ai-provider-egress.ts",
-   "lines": 420,
+   "lines": 474,
    "exports": [
     "const AI_PROVIDER_SECRET_ALLOWLIST",
+    "const AI_PROVIDER_SECRET_HOSTS",
     "function assertAiProviderEndpoint",
     "type AiEndpointValidation",
     "type AiResolvedEndpointValidation",
     "type AiSecretNameValidation",
     "function validateAiProviderEndpoint",
     "function validateAiProviderSecretName",
+    "function validateAiProviderSecretBinding",
     "type AiHostResolver",
     "const denoAiHostResolver",
     "function validateAiProviderEndpointResolved",
@@ -406751,6 +406971,11 @@
      "body": "if (typeof raw !== \"string\" || raw.trim() === \"\") { return { ok: false, reason: \"nome de secret ausente\" }; } const value = raw.trim(); if (!AI_PROVIDER_SECRET_ALLOWLIST.includes(value)) { return { ok: false, reason: \"nome de secret fora da allowlist de credenciais de provedor\", }; } return { ok: true, value };"
     },
     {
+     "name": "validateAiProviderSecretBinding",
+     "params": "secretName: string | null | undefined, endpoint: string,",
+     "body": "const name = validateAiProviderSecretName(secretName); if (!name.ok) return name; const hosts = Object.prototype.hasOwnProperty.call(AI_PROVIDER_SECRET_HOSTS, name.value) ? AI_PROVIDER_SECRET_HOSTS[name.value] : undefined; if (!hosts || hosts.length === 0) { return { ok: false, reason: \"secret sem destino permitido cadastrado\" }; } let url: URL; try { url = new URL(typeof endpoint === \"string\" ? endpoint.trim() : \"\"); } catch { return { ok: false, reason: \"endpoint não é uma URL válida\" }; } if …"
+    },
+    {
      "name": "validateAiProviderEndpointResolved",
      "params": "raw: string, resolver: AiHostResolver = denoAiHostResolver,",
      "body": "const text = validateAiProviderEndpoint(raw); if (!text.ok) { return { ok: false, reason: text.reason }; } const hostname = text.url.hostname.toLowerCase(); let addresses: readonly string[]; try { addresses = await resolver(hostname); } catch { return { ok: false, reason: \"não foi possível resolver o DNS do endpoint\" }; } if (!Array.isArray(addresses) || addresses.length === 0) { return { ok: false, reason: \"endpoint não resolve para nenhum endereço\" }; } for (const address of addresses) { if ( …"
@@ -406765,7 +406990,7 @@
   },
   "supabase/functions/_shared/ai-providers.test.ts": {
    "path": "supabase/functions/_shared/ai-providers.test.ts",
-   "lines": 182,
+   "lines": 252,
    "is_test": true,
    "rule_comments": [
     "IA-TIMEOUT-001 — o prazo do provedor tem de cobrir a leitura do corpo."
@@ -406779,13 +407004,16 @@
     "IA-TIMEOUT-001 callOpenAICompatible: corpo que não termina é abortado dentro do orçamento",
     "IA-TIMEOUT-001 callCustomWebhook: corpo que não termina é abortado dentro do orçamento",
     "IA-TIMEOUT-001 sem timeoutMs: nenhum signal vai ao fetch e os bytes passam intactos",
-    "IA-TIMEOUT-001 corpo que termina no orçamento: bytes idênticos e clearTimeout chamado no fim da leitura"
+    "IA-TIMEOUT-001 corpo que termina no orçamento: bytes idênticos e clearTimeout chamado no fim da leitura",
+    "IA-016: adaptadores recusam destino fora da política ANTES de qualquer fetch",
+    "IA-016: adaptadores mandam redirect manual e não seguem 3xx"
    ]
   },
   "supabase/functions/_shared/ai-providers.ts": {
    "path": "supabase/functions/_shared/ai-providers.ts",
-   "lines": 359,
+   "lines": 374,
    "exports": [
+    "const LOVABLE_AI_ENDPOINT",
     "function callLovableAI",
     "function callOpenAICompatible",
     "function callCustomWebhook",
@@ -406794,9 +407022,6 @@
     "function classifyFailure",
     "interface WithRetryOptions",
     "function withRetry"
-   ],
-   "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
    ],
    "enums": [
     {
@@ -411672,6 +411897,26 @@
     "SL-010: bot é PAUSA — só false explícito pausa; ausência não pausa nada"
    ]
   },
+  "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+   "lines": 158,
+   "is_test": true,
+   "doc": "IA-016 / IA-017 — política de destino e vínculo credencial ↔ host no dispatch central (`generateWithRouting`). O que se fixa: - endpoint fora da política (http, IP literal, host interno) vira falha de CONFIGURAÇÃO (500, ok:false) ANTES de qualquer fetch ao provedor; - a chave da allowlist só sai par …",
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "",
+     "body": "return generateWithRouting({ purpose: \"tagging\", functionName: \"ai-egress-teste\", userId: null, messages: [{ role: \"user\", content: \"oi\" }], budgetTokens: 0, });"
+    }
+   ],
+   "tests": [
+    "IA-016: endpoint http/IP/interno é falha de configuração sem fetch",
+    "IA-017: OPENAI_API_KEY para outro host é recusada sem fetch (openai_compatible e custom_webhook)",
+    "IA-017: par certo (OPENAI_API_KEY → api.openai.com) segue para o provedor",
+    "IA-017: custom_webhook SEM secret continua aceito em host próprio"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
    "lines": 164,
@@ -411734,7 +411979,7 @@
   },
   "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
-   "lines": 378,
+   "lines": 419,
    "is_test": true,
    "errors": [
     "NXDOMAIN"
@@ -411752,7 +411997,10 @@
     "IA-EGRESS-001: validatedAiFetch segue redirect mesma origem e bloqueia privado/outra origem",
     "IA-EGRESS-001: validatedAiFetch reescreve POST→GET e descarta body em 303/302",
     "IA-EGRESS-001: assertAiProviderEndpoint recusa metadata/loopback/http",
-    "IA-EGRESS-001: assertAiProviderEndpoint aceita os endpoints públicos em produção"
+    "IA-EGRESS-001: assertAiProviderEndpoint aceita os endpoints públicos em produção",
+    "IA-017: todo secret da allowlist tem host vinculado (e só eles)",
+    "IA-017: chave só passa no host do próprio provedor (endpoints de produção)",
+    "IA-017: chave para outro host, subdomínio, sufixo ou http é recusada"
    ],
    "uses_service_role": true
   },
@@ -415148,7 +415396,7 @@
   },
   "supabase/functions/ai-proxy/index.test.ts": {
    "path": "supabase/functions/ai-proxy/index.test.ts",
-   "lines": 407,
+   "lines": 434,
    "is_test": true,
    "params": [
     {
@@ -415169,7 +415417,8 @@
     }
    ],
    "rule_comments": [
-    "e rate limit), `runProviderTest` fazia a chamada REAL ao provedor (paga) com"
+    "e rate limit), `runProviderTest` fazia a chamada REAL ao provedor (paga) com",
+    "evil.example.com/v1/chat/completions\", \"secret não pode ser enviado a este host\"],"
    ],
    "doc": "R2-API-032 (P2) — o modo de teste do ai-proxy (`test: true`). O defeito: o booleano `test` vindo do CLIENTE pulava `enforceAiGuards` (cota e rate limit), `runProviderTest` fazia a chamada REAL ao provedor (paga) com conteúdo/modelo/orçamento do cliente e o handler saía sem gravar nada em `ai_usage_l …",
    "tests": [
@@ -415179,13 +415428,14 @@
     "R2-API-032 caso 4: conteúdo/modelo do cliente NÃO atravessam o diagnóstico",
     "R2-API-032 caso 5 (controlo): test:false do MESMO usuário comum segue o fluxo normal, sem exigir admin",
     "SL-014 caso 6: provider_id do cliente fora do diagnostico → 400 sem chamar o provedor",
-    "SL-014 caso 7: model do cliente nao atravessa o fluxo normal (modelo e do cadastro)"
+    "SL-014 caso 7: model do cliente nao atravessa o fluxo normal (modelo e do cadastro)",
+    "IA-016/IA-017: endpoint inválido ou host alheio à chave → MISSING_KEY sem chamar o destino"
    ],
    "uses_service_role": true
   },
   "supabase/functions/ai-proxy/index.ts": {
    "path": "supabase/functions/ai-proxy/index.ts",
-   "lines": 986,
+   "lines": 1003,
    "exports": [
     "function handleAiProxy"
    ],
@@ -415209,6 +415459,7 @@
    ],
    "errors": [
     "Endpoint da API nao configurado para este provedor.",
+    "Endpoint inválido para este provedor: ${result.reason}.",
     "Endpoint nao configurado para este agente/webhook.",
     "Nome de secret inválido para este provedor: ${secretValidation.reason}.",
     "Segredo ${secretValidation.value} nao encontrado nos secrets (Deno.env).",
@@ -416513,7 +416764,7 @@
   },
   "supabase/functions/chatbot-l1/index.test.ts": {
    "path": "supabase/functions/chatbot-l1/index.test.ts",
-   "lines": 765,
+   "lines": 777,
    "is_test": true,
    "errors": [
     "${mensagem} — recebi ${JSON.stringify(recebido)}, esperava ${JSON.stringify(esperado)}"
@@ -417586,7 +417837,7 @@
     },
     {
      "name": "PROVEDOR",
-     "value": "\"https://provedor-ia.test/v1/chat/completions\""
+     "value": "\"https://api.openai.com/v1/chat/completions\""
     },
     {
      "name": "SEGREDO_PROVEDOR",
@@ -426868,7 +427119,7 @@
     },
     {
      "name": "PROVEDOR",
-     "value": "\"https://provedor-ia.test/v1/chat/completions\""
+     "value": "\"https://api.openai.com/v1/chat/completions\""
     },
     {
      "name": "SEGREDO_PROVEDOR",
@@ -437779,10 +438030,46 @@
   }
  },
  "git": {
-  "sha": "b708b67c7a136f3ab5ae1ee6b75cce1d0e462cff",
+  "sha": "a31a563c3e92d8909c8b6ebcac605d2c69adb413",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a31a563",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e arquivo excluído revoga o artigo (IA-016/017/020/090) (#3502)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/allowlist-de-segredos-por-provedor-ia017.md",
+     "docs/pendencias/invalidar-caches-acesso-ia020.md",
+     "docs/pendencias/restringir-destinos-de-rede-ia016.md",
+     "docs/pendencias/revogar-fontes-em-todas-as-camadas-ia090.md",
+     "src/components/knowledge/KnowledgeBaseView.tsx",
+     "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
+     "src/hooks/auth/useAuth.tsx",
+     "src/hooks/integrations/__tests__/useKnowledgeBase.deleteArticle.test.tsx",
+     "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
+     "src/hooks/integrations/useKnowledgeBase.ts",
+     "src/hooks/system/useUserRole.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+     "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
+     "supabase/functions/_shared/ai-circuit.test.ts",
+     "supabase/functions/_shared/ai-generate.ts",
+     "supabase/functions/_shared/ai-provider-egress.ts",
+     "supabase/functions/_shared/ai-providers.test.ts",
+     "supabase/functions/_shared/ai-providers.ts",
+     "supabase/functions/ai-proxy/index.test.ts",
+     "supabase/functions/ai-proxy/index.ts",
+     "supabase/functions/chatbot-l1/index.test.ts",
+     "supabase/functions/classify-audio-meme/index.test.ts",
+     "supabase/functions/classify-emoji/index.test.ts",
+     "supabase/functions/classify-sticker/index.test.ts",
+     "supabase/functions/copilot-live/index.test.ts",
+     "supabase/functions/voice-agent/index.test.ts"
+    ]
+   },
    {
     "sha": "b708b67",
     "date": "2026-12-01",
@@ -438193,25 +438480,20 @@
      "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md",
      "docs/audits/funcionalidades-pendentes-2026-11-28/README.md"
     ]
-   },
-   {
-    "sha": "ff1befa",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees (regra de onde fica o código) (#3467)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    8
+    9
    ],
    [
     "ESTADO.md",
-    3
+    4
+   ],
+   [
+    "supabase/functions/chatbot-l1/index.test.ts",
+    2
    ],
    [
     "src/hooks/team-chat/README.md",
@@ -438230,59 +438512,55 @@
     2
    ],
    [
-    "docs/pendencias/cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md",
+    "docs/pendencias/allowlist-de-segredos-por-provedor-ia017.md",
     1
    ],
    [
-    "src/components/team-chat/GroupManagementDialog.tsx",
+    "docs/pendencias/invalidar-caches-acesso-ia020.md",
     1
    ],
    [
-    "src/components/team-chat/TeamChatHeader.tsx",
+    "docs/pendencias/restringir-destinos-de-rede-ia016.md",
     1
    ],
    [
-    "src/components/team-chat/TeamChatPanel.tsx",
+    "docs/pendencias/revogar-fontes-em-todas-as-camadas-ia090.md",
     1
    ],
    [
-    "src/components/team-chat/TeamConversationList.tsx",
+    "src/components/knowledge/KnowledgeBaseView.tsx",
     1
    ],
    [
-    "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
     1
    ],
    [
-    "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    "src/hooks/auth/useAuth.tsx",
     1
    ],
    [
-    "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
+    "src/hooks/integrations/__tests__/useKnowledgeBase.deleteArticle.test.tsx",
     1
    ],
    [
-    "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
+    "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
     1
    ],
    [
-    "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
+    "src/hooks/integrations/useKnowledgeBase.ts",
     1
    ],
    [
-    "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
+    "src/hooks/system/useUserRole.ts",
     1
    ],
    [
-    "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
+    "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
     1
    ],
    [
-    "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
+    "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
     1
    ]
   ]

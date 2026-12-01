@@ -33,6 +33,7 @@
   "supabase/functions/_shared/__tests__/ai-context-atomic-persist.test.ts",
   "supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts",
   "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
+  "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
   "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
   "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
   "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
@@ -699,7 +700,7 @@
    "nome": "ai-proxy",
    "entrada": "supabase/functions/ai-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 986,
+   "linhas": 1003,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
