@@ -48,7 +48,7 @@ const RUN_ID = "9f4c1e2a-1b3d-4c5e-8a7b-0d1e2f3a4b5c";
 const USER_ID = "11111111-2222-4333-8444-555555555555";
 const PROVIDER_ID = "926d3eec-3324-47a8-872f-fd369bd187ac";
 const SECRET_NAME = "OPENAI_API_KEY";
-const PROVIDER_ENDPOINT = "https://provedor-falso.test/v1/chat/completions";
+const PROVIDER_ENDPOINT = "https://api.openai.com/v1/chat/completions";
 
 /** Linha de `ai_providers` que resolve 'tagging' (texto) pelo caminho de finalidade. */
 const PROVIDER_ROW = {
@@ -72,6 +72,9 @@ const RESPOSTA_PROVEDOR = {
 };
 
 type Captura = { metodo: string; url: string; corpo: unknown };
+
+/** IA-025: o que o provedor responde em `content` (cada teste pode trocar). */
+let conteudoDoProvedor: string = "risada";
 
 /** Fixa as credenciais do ambiente (sem rede real) e devolve o restaurador. */
 function stubEnv(): () => void {
@@ -164,7 +167,7 @@ function stubFetch(): { capturas: Captura[]; restaurar: () => void } {
       return Promise.resolve(json(null, 201));
     }
     if (url === PROVIDER_ENDPOINT) {
-      return Promise.resolve(json(RESPOSTA_PROVEDOR));
+      return Promise.resolve(json({ ...RESPOSTA_PROVEDOR, choices: [{ message: { content: conteudoDoProvedor } }] }));
     }
     return Promise.resolve(json({ error: `rota nao mapeada no teste: ${metodo} ${url}` }, 500));
   }) as typeof fetch;
@@ -254,6 +257,47 @@ Deno.test("t_883f4fbd: header que não é uuid grava NULL — PII/valor livre n�
       null,
       "um e-mail virou request_id: o campo é uuid opaco, nunca dado pessoal",
     );
+  } finally {
+    restaurar();
+    restaurarEnv();
+  }
+});
+
+// IA-025 — saída do classificador validada: resposta vazia ou categoria fora da
+// lista NÃO vira `outros` como conclusão. Sai `basis: 'none'` (o front já trata
+// como falha), `state: 'low_confidence'` e o motivo em `error_code`.
+for (const [caso, conteudo, esperado] of [
+  ["resposta vazia", "", "EMPTY_RESPONSE"],
+  ["categoria inventada", "xyz", "INVALID_CATEGORY"],
+] as const) {
+  Deno.test(`IA-025: ${caso} → basis none, state low_confidence, ${esperado}`, async () => {
+    const restaurarEnv = stubEnv();
+    const { restaurar } = stubFetch();
+    conteudoDoProvedor = conteudo;
+    try {
+      const res = await handleClassifyAudioMeme(makeRequest(ENTRADA_VALIDA));
+      assertEquals(res.status, 200);
+      assertEquals(await res.json(), {
+        category: "outros",
+        basis: "none",
+        degraded: true,
+        state: "low_confidence",
+        error_code: esperado,
+      });
+    } finally {
+      conteudoDoProvedor = "risada";
+      restaurar();
+      restaurarEnv();
+    }
+  });
+}
+
+Deno.test("IA-025: categoria válida → state ok, basis metadata", async () => {
+  const restaurarEnv = stubEnv();
+  const { restaurar } = stubFetch();
+  try {
+    const res = await handleClassifyAudioMeme(makeRequest(ENTRADA_VALIDA));
+    assertEquals(await res.json(), { category: "risada", basis: "metadata", state: "ok", degraded: false });
   } finally {
     restaurar();
     restaurarEnv();
