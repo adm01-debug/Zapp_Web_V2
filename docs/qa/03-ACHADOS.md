@@ -4,17 +4,28 @@
 
 > ## ⚠️ Validade deste relatório
 >
-> Os 114 achados descrevem o commit **`d19cc8d0`** (22/11/2026). A publicação só foi possível em
-> **01/12/2026**, quando a `main` já estava em **`6f10751a`** — **154 commits depois**.
+> Os 114 achados descrevem o commit **`d19cc8d0`** (22/11/2026). Em **01/12/2026**, com a `main` em
+> **`8f712299`** — **156 commits depois** —, **todos os 114 foram reconferidos contra o código e o banco de
+> hoje**, por 11 agentes independentes, e os 8 marcados como corrigidos passaram por uma segunda leitura
+> adversarial (um cético tentando derrubar cada alegação de "corrigido"). O cético derrubou uma das oito
+> (A-085, que virou PARCIAL). Resultado:
 >
-> Ao publicar, reconferi dois achados e **os dois já estavam corrigidos na `main`**: **A-047** (o ESLint
-> passou a rodar no CI, no job `lint-ratchet`, e agora reprova dívida nova) e **A-114** (o `pre-push` deixou
-> de bloquear push alheio). Estão marcados como corrigidos, com a medição de 01/12 ao lado.
+> | veredito | achados |
+> |---|---|
+> | **VALE** — o defeito continua como descrito | 94 |
+> | **ALTERADO** — mudou de forma, tamanho ou local, mas ainda é defeito | 11 |
+> | **CORRIGIDO** — era defeito e acabou (A-047, A-082, A-112, A-114) | 4 |
+> | **SEGUE REFUTADO** — já não era defeito; o cético reconfirmou (A-048, A-053, A-059) | 3 |
+> | **PARCIAL** — metade corrigida, metade não (A-085) | 1 |
+> | **NÃO VERIFICÁVEL** — faltou acesso (A-055) | 1 |
 >
-> **Os outros 112 achados NÃO foram reconferidos contra a `main` atual.** Antes de executar qualquer etapa do
-> plano, releia a evidência no código de hoje — é a regra 2 das instruções do executor, e ela existe
-> exatamente para este caso. Dois de dois achados reconferidos estavam obsoletos, o que é um aviso sobre o
-> ritmo deste repositório, não uma estimativa para os demais.
+> Cada achado com veredito diferente de VALE traz, logo abaixo do título, uma linha
+> **"Revalidado em 01/12/2026"** com a evidência de hoje. Os 94 VALE não trazem linha — a ausência dela
+> significa "reconferido e continua valendo".
+>
+> **Isso não dispensa reler a evidência antes de executar** (regra 2 das instruções do executor): a
+> revalidação é de 01/12 e o repositório recebe commits todos os dias. Deslocamento de linha é comum; três
+> arquivos citados em A-095 já não existem.
 
 ## Como ler
 
@@ -57,6 +68,12 @@ Três achados ficaram formalmente **REFUTADOS** e estão mantidos no relatório,
 
 Confiança: **111 `confirmado`**, 3 `hipótese` (A-055, A-081 e a parte não verificada de A-077 — cada um diz o
 que faltou para fechar). Modo: **82 `EXECUTADO`**, 31 `RASTREADO`.
+
+**Severidade depois da revalidação de 01/12.** A tabela acima é de `d19cc8d0`. Cinco achados **caíram de
+severidade** na releitura de hoje, todos por correção parcial: A-009 Crítica→Alta, A-025 Alta→Média,
+A-108 Alta→Média, A-049 Alta→Baixa, A-109 Média→Baixa. Nenhum subiu. Na contagem de hoje isso dá
+**7 Crítica, 30 Alta, 34 Média, 36 Baixa** entre os 107 achados que continuam valendo (94 VALE + 11 ALTERADO
++ A-085 parcial + A-055 não verificável), mais os 7 corrigidos/refutados mantidos para registro.
 
 ---
 
@@ -182,6 +199,12 @@ só responde "N contato(s) removido(s)"; a perda aparece depois.
 
 ### A-009 · Supervisor pode apagar a única conexão de WhatsApp e derrubar o atendimento
 **Crítica · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — o caminho de **exclusão** foi fechado em dois níveis (policy
+> `DELETE` = `is_admin` + gate estrito na Edge). O defeito mudou de forma: supervisor não apaga mais a
+> conexão, mas **ainda desconecta a instância** (ação `disconnect`, admin/supervisor) e ainda tem `UPDATE`
+> total na tabela — "supervisor derruba o atendimento" continua verdadeiro, só deixou de ser irreversível.
+> Severidade cai de Crítica para **Alta**.
+
 A policy de `whatsapp_connections` concede `ALL` a `is_admin_or_supervisor(auth.uid())`
 (`supabase/migrations/20260319134839_…sql:13,20`); a tela expõe as ações em
 `src/components/connections/ConnectionCard.tsx:178,212,232,265`. Em produção existe **uma única** conexão
@@ -191,6 +214,10 @@ QR Code, que pela decisão do dono só o admin pode fazer.
 
 ### A-010 · Supervisor também escreve em fila e lista de IPs liberados
 **Alta · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — as policies `ALL` de `queues` e `ip_whitelist` seguem idênticas
+> (o defeito principal vale). Mudou o local secundário: `approve-password-reset/index.ts:165` **já exige
+> `is_admin`** — não gaste etapa nessa edge.
+
 Mesmo padrão `ALL` + `is_admin_or_supervisor` em `queues` e `ip_whitelist`
 (`supabase/migrations/20260410103359_…sql:21`); `approve-password-reset/index.ts:165` segue a mesma regra.
 **Impacto:** um supervisor pode apagar uma fila ou esvaziar a lista de IPs liberados — isso tranca todo mundo
@@ -333,6 +360,11 @@ por hora em que não deveria estar atendendo.
 
 ### A-025 · SLA não gera push, e-mail nem alerta de fila: o aviso morre no aviso da aba aberta
 **Alta · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — passou a existir trilha auditável populada (`sla_alert_events`,
+> 85 linhas) e escalonamento automático por cron em `sla_violations`. **Permanece:** zero push server-side,
+> zero e-mail, zero alerta de fila — o alerta e o próprio registro ainda dependem de aba aberta. Severidade
+> cai de Alta para **Média**.
+
 `src/hooks/sla/useSLANotifications.ts:298` só mostra aviso na tela. No banco, `record_sla_alert` (que
 inseriria em `sla_alert_events`) e `resolve_sla_alert` **nunca são chamadas**, e **`sla_alert_events` tem 0
 linhas**. Nenhum dos 30 cron jobs ativos é de SLA.
@@ -566,6 +598,11 @@ comentários nos próprios workflows afirmam o contrário do que a proteção de
 
 ### A-044 · Só três checks bloqueiam merge na `main`, e o E2E não é um deles
 **Alta · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — o perímetro deixou de ser 3 checks e passou a 4 (entrou `Replay
+> local das migrations`), e o `ci-gate` ganhou `lint-ratchet` no `needs`. O título "só três checks" está
+> desatualizado; a conclusão continua valendo: Playwright (e2e) e mutação do mapa seguem informativos e a
+> suíte logada só roda pós-merge.
+
 `github_get_branch_protection` em `main`:
 `required_status_checks.contexts = ["🏗️ Build", "🔎 TypeCheck", "✅ CI Gate (required check)"]`,
 `strict: true`, `enforce_admins: true`, histórico linear, sem force-push, **sem revisão obrigatória**.
@@ -597,6 +634,12 @@ título de teste, arquivo ou mensagem de erro.
 
 ### A-047 · ~~ESLint não roda no CI~~ — **JÁ CORRIGIDO NA `MAIN`** (reconferido em 2026-12-01)
 **Alta · confirmado · EXECUTADO** · *(o achado era verdadeiro em `d19cc8d0`; foi resolvido depois)*
+> **Revalidado em 01/12/2026 · CORRIGIDO** — o portão passou a existir. Job `🧵 Lint ratchet` em
+> `.github/workflows/ci.yml:211`, roda `lint-ratchet.mjs --base` em `:248`, está no `needs` do `ci-gate`
+> (`:458`) e o gate reprova em `:473` — sem exceção para rascunho. Commit `57f6063f` (#3377). Sobra só a
+> redução do baseline (~531 ocorrências), que é a etapa 267 e não este achado. **Não medido:** o perímetro
+> ao vivo (`branches/main/protection` responde 403 ao token desta sessão).
+
 **Como estava em `d19cc8d0` (22/11):** em `ci.yml` as únicas menções a lint eram `workflow-lint`
 (actionlint/shellcheck/zizmor, que olha YAML) e o teste de unidade de uma regra própria
 (`scripts/eslint/no-secret-compare.unit.mjs`). O `lint` do projeto é `node scripts/ci/lint-ratchet.mjs`
@@ -612,6 +655,11 @@ valendo. O portão, que era o problema, **existe**.
 
 ### A-048 · ~~Dependency Review e CodeQL vermelhos sem impedir merge~~ — REFUTADO
 **Baixa · confirmado · EXECUTADO** · *(refutado na verificação adversarial; mantido no relatório para registro)*
+> **Revalidado em 01/12/2026 · SEGUE REFUTADO** — continua sem defeito próprio.
+> `dependency-review.yml:4-5` não promete travar merge, só deixar o check vermelho; os dois workflows estão
+> **verdes** hoje, e o baseline versionado cobre os 4 contextos. **Não medido:** drift de perímetro ao vivo
+> (403 em `branches/main/protection`; `rules/branches/main` volta `[]`).
+
 O fato de infraestrutura é verdadeiro e já está em A-044 (os contextos obrigatórios são Build, TypeCheck e CI
 Gate, sem revisão obrigatória). O que **não** se sustenta é tratar isso como defeito destes dois workflows:
 `.github/workflows/dependency-review.yml:3-5` diz textualmente "falha: check fica vermelho se o PR adicionar
@@ -625,6 +673,12 @@ reavaliar se quiser.
 
 ### A-049 · CodeQL está cego para produção: 9 dos 10 alertas altos vêm de um despejo de 65 MB de código de outras branches
 **Alta · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — o commit `51918129` tirou 1.029 arquivos de `analise-prs`; o que
+> restou é quase todo `.json`/`.md` (1305 + 1256), que o CodeQL JS/TS praticamente não analisa. **O sintoma
+> descrito deixou de ser verdade** — hoje o único alerta CodeQL aberto é o de produção. Permanece a causa de
+> configuração (sem exclusão de `analise-prs`) e os 45 MB versionados inflando clone e cache: virou incômodo
+> de custo, não de cegueira. Severidade cai de Alta para **Baixa**.
+
 `.github/codeql/codeql-config.yml:9` não exclui `analise-prs/`, que tem **3.663 arquivos e 65 MB**
 versionados (`du -sh`, `find | wc -l`) — código de outras branches commitado no repositório.
 **Impacto:** quem abre a aba de segurança vê uma pilha de alertas de arquivo que não roda e desiste; o
@@ -653,6 +707,13 @@ ninguém recebe aviso. Era exatamente o cenário descrito em `PRONTO_PRODUCAO.md
 
 ### A-053 · ~~`types-sync` liga auto-merge e destrava os próprios checks~~ — REFUTADO
 **Baixa · confirmado · EXECUTADO** · *(refutado na verificação adversarial; mantido para registro)*
+> **Revalidado em 01/12/2026 · SEGUE REFUTADO** — a refutação ficou mais forte por um caminho
+> que a auditoria não olhou: o approve de `types-sync.yml:754` só libera run em `status: action_required`
+> (`:739`) e está recortado por `head_branch: automation/types-sync` (`:737`) — liberar execução não pula
+> check; o `gh pr merge --auto --squash` de `:780` continua sujeito aos contextos obrigatórios.
+> **Dependência a registrar:** a segurança do `--auto` repousa nesses contextos, que não foi possível medir
+> (403).
+
 Os trechos existem (`.github/workflows/types-sync.yml:779` `gh pr merge --auto --squash`, `:754-757`
 `github.rest.actions.approveWorkflowRun`), mas a leitura estava errada em dois pontos. **(1)**
 `approveWorkflowRun` não pula check: ele **libera** execuções que nasceram em `status: 'action_required'`
@@ -672,11 +733,24 @@ ou seja, ficou ~23 min com a versão no ar sem verificação, e a correção vei
 
 ### A-055 · O caminho para retirar segredos de servidor da Vercel recebe um token somente leitura
 **Alta · hipótese · RASTREADO**
+> **Revalidado em 01/12/2026 · NÃO VERIFICÁVEL** — o código confere e não mudou (`vercel-env-cleanup.yml:54`
+> usa `VERCEL_READONLY_TOKEN`; o script emite `DELETE` em `scripts/ci/vercel-env-cleanup.mjs:175` e já prevê
+> o 403 em `:100-101`). Novo: o workflow **não roda desde 19/10/2026** (2 runs, ambos success), então
+> nenhuma limpeza foi aplicada depois da auditoria. **O bloqueio ficou medido com precisão, e corrige o que
+> esta auditoria supôs:** o conector Vercel desta sessão **está na equipe certa** — `list_teams` devolve uma
+> única equipe, `juca` / slug `juca1` / `team_QyN41X0q8hrqhW80AwokbFLv`, a mesma que o comentário do Vercel na
+> PR [#3526](https://github.com/adm01-debug/Zapp_Web_V2/pull/3526) aponta como dona do projeto — mas **não vê
+> o projeto**: `GET /v9/projects/zapp_web_v2` → **404 not_found**, `GET /v10/projects/prj_J4wb…/env` →
+> **404 not_found**, `list_projects` nessa equipe → **0 projetos**. Não é conta errada: é **escopo de projeto
+> não concedido ao conector**. Para fechar, o dono precisa dar ao conector acesso ao projeto `zapp_web_v2` ou
+> fornecer um token com esse acesso.
+
 `.github/workflows/vercel-env-cleanup.yml:54` entrega ao `scripts/ci/vercel-env-cleanup.mjs` um token que,
 pela leitura do workflow, não tem permissão de escrita.
 **NÃO VERIFICADO:** não consegui confirmar quais variáveis existem hoje no painel da Vercel nem o escopo
-real do token — a conta Vercel conectada a esta sessão (`list_teams` → só a equipe `juca`) tem **0
-projetos** e não é a que hospeda `zapp_web_v2`. Faltou: acesso ao projeto Vercel correto.
+real do token — a conta conectada a esta sessão tem **0 projetos** visíveis (`list_teams` → só a equipe
+`juca`). Faltou: acesso ao projeto Vercel. *(Em 01/12 ficou claro que a equipe é a correta e o que falta é
+escopo de projeto — ver a linha de revalidação acima.)*
 **Impacto (se confirmado):** chave de servidor continuaria guardada na Vercel, legível por qualquer build de
 preview, e a ferramenta criada para removê-la não conseguiria removê-la.
 
@@ -721,6 +795,12 @@ enquanto a sonda já viu degradação, e ninguém é avisado porque o motivo est
 
 ### A-059 · ~~Duas fontes de verdade para papel, com divergência em produção~~ — REFUTADO
 **Baixa · confirmado · EXECUTADO** · *(refutado na verificação adversarial; a premissa central era falsa)*
+> **Revalidado em 01/12/2026 · SEGUE REFUTADO** — a premissa continua falsa, medida do zero: gatilho
+> `sync_profile_role` em `user_roles` projeta o papel mais alto (`bool_or(role='admin') → 'admin'`, etc.)
+> com `set_config('app.internal_role_sync')`; 11 linhas em `user_roles`, 10 perfis, **0 divergentes**.
+> **Armadilha para quem repetir:** a chave é `profiles.user_id = user_roles.user_id`, **não** `profiles.id`
+> — juntar por `id` devolve `proj_role = NULL` nos 10 perfis e dá um zero falso.
+
 A varredura (e esta auditoria, na primeira passada) afirmou que `profiles.role` é coluna-sombra independente de
 `user_roles` e que havia 1 divergência em produção. **As duas afirmações caem:**
 1. Existe gatilho de sincronia — `sync_profile_role` em `public.user_roles`, executando
@@ -776,6 +856,12 @@ O atendente aprende a ignorá-lo, e aí ele deixa de apontar o que falta respond
 
 ### A-064 · Tópico de tempo real compartilhado: o primeiro a desmontar derruba o canal de quem continua na tela
 **Média · confirmado · RASTREADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — dos seis pontos citados, **um foi corrigido** — o canal de
+> conexões, com 3 consumidores, que era o de maior alcance. O cenário de impacto do achado (fechar a aba de
+> IA derruba o RADAR do compositor) continua inteiro em `useLiveSuggestions.ts:121`, e os três canais de
+> team-chat continuam com nome fixo. Reduza o escopo das etapas; não apague o item. Severidade segue
+> **Média**.
+
 Nome de canal fixo com vários consumidores: `src/hooks/copilot/useLiveSuggestions.ts:121`;
 `'whatsapp-connections-changes'` em `src/hooks/inbox/useConnectionsManager.ts:120` com **3** consumidores
 (`ConnectionsView.tsx:44`, `ScheduleSettings.tsx:54`, `MessagesSettings.tsx:27`);
@@ -877,6 +963,11 @@ O texto da policy é o alegado (`talkx_test_sends_owner_admin_read`:
 
 ### A-073 · Resíduos de migration em `public`
 **Baixa · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — a premissa "todas com 0 linhas" caiu: `_zapp_fn_before` acumulou
+> **354 linhas** (e é a tabela sem PK e com RLS ligada sem policy), mais 13 linhas nas três outras. O
+> resíduo continua sendo defeito de higiene, mas a limpeza deixou de ser um `DROP` trivial: inspecione o
+> conteúdo e descubra quem escreve em `_zapp_fn_before` antes de apagar.
+
 `_zapp_fn_before` (sem chave primária, RLS ligada sem policy), `_zapp_mig133_log`,
 `_rb_message_reactions_contato_20261007001008`, `_rb_message_reactions_one_per_agent_20261107121000`,
 `team_chat_media_acl_r2_db_020_rb` — **todas com 0 linhas**.
@@ -964,6 +1055,12 @@ componente é usado, e a revisão humana não existe (`required_approving_review
 
 ### A-082 · Aba "Jornada v2" inteira construída, testada e nunca montada
 **Baixa · confirmado · RASTREADO**
+> **Revalidado em 01/12/2026 · CORRIGIDO** — a Jornada v2 foi ligada e a versão pobre não existe mais.
+> `ConversationTabs.tsx:28` oferece a aba `Journey`; `ConversationTabContent.tsx:35-36` e `:198-200` montam
+> o `JourneyTab`, hoje com 245 linhas (eram 209), que consome os 4 componentes de
+> `src/components/inbox/tabs/journey/` (1.836 linhas) e o `useJourneyTimeline` (819 linhas) — as 2.655
+> linhas que estavam mortas agora rodam.
+
 `src/components/inbox/tabs/JourneyTab.tsx:18` — 1.758 linhas em 4 componentes. A aba que roda é uma versão
 mais pobre.
 **Impacto:** o atendente usa a versão antiga enquanto a nova, já paga e testada, está no repositório.
@@ -981,6 +1078,15 @@ use.
 
 ### A-085 · Talk X: a trilha de interface do envio de arquivo foi entregue antes da trilha de banco
 **Baixa · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · PARCIAL** — metade fechou, metade não. **Fechou:** bucket `talkx-media`
+> criado em 2026-11-30 (limite 16 MB, 10 tipos) com 4 policies em `storage.objects`; colunas `interactive`
+> (jsonb) e `media_url` existem; o wizard trocou o campo de URL digitada pelo dropzone com upload real
+> (`useTalkXMediaUpload`). **Sobra:** (1) `TalkXTemplateEditor.tsx:682` ainda é URL digitada, sem upload —
+> mídia de template continua hospedada por fora; (2) `talkx_templates.interactive` existe no banco e
+> **nenhum código escreve nela** (`useTalkXTemplates.ts` → 0 ocorrências; o `TemplateInput` de
+> `TalkXTemplateEditor.tsx:208-212` não tem o campo) — coluna morta; (3) cabeçalhos obsoletos em
+> `TalkXMediaDropzone`.
+
 `src/components/talkx/TalkXCampaignWizard.tsx:639` ainda é `<Input value={ed.mediaUrl} …>` (URL digitada); o
 bucket `talkx-media` **não está** entre os 9 buckets de produção; `TalkXMediaDropzone` e
 `TalkXInteractiveEditor` não são importados fora de `__tests__`.
@@ -1062,12 +1168,23 @@ comercial e ajuda de atalhos.
 
 ### A-095 · Módulo de pagamentos ainda no repositório, com stub que lança erro
 **Baixa · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — a remoção do módulo foi feita pela metade. Saíram 3 dos 4
+> arquivos (`ContactPurchasesPanel.tsx`, `ContactPurchaseHistory.tsx`, `useContactPurchases.ts`) e as
+> tabelas já não existem em produção (`payment_links`, `contact_purchases` → 0). **Sobram 2:**
+> `PaymentLinksView.tsx` e o stub `usePaymentLinks.ts:48-52`, que lança `Error('usePaymentLinks: não
+> implementado')` — agora sem rota nem view que os monte.
+
 `src/hooks/payments/usePaymentLinks.ts:48`, `src/components/inbox/ContactPurchasesPanel.tsx`,
 `src/components/contacts/ContactPurchaseHistory.tsx`, `src/hooks/crm/useContactPurchases.ts`. O dono decidiu
 em 2026-11-03 **remover** o módulo; as tabelas `payment_links`/`contact_purchases` não existem em produção.
 
 ### A-096 · 264 linhas de células de tarefa que nenhuma tela usa
 **Baixa · confirmado · RASTREADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — `taskRowCells.tsx` encolheu de 264 para 248 linhas e continua
+> **inteiro morto**: zero importadores, zero testes para as 4 células. O que mudou é a sub-afirmação: o
+> `TasksListMode` já existe e está em produção (`TasksModule.tsx:21,403`), mas renderiza `WorkItemCard`, não
+> as células. Houve 1 commit no arquivo depois da auditoria (`e4c2b861`), mexendo em código morto.
+
 `src/components/tasks/list/taskRowCells.tsx:17`, com TODO apontando para um arquivo que nunca foi criado.
 
 ### A-097 · Arquivos de mesmo nome diferindo só em maiúsculas, e cinco duplicatas mortas de UI
@@ -1157,6 +1274,13 @@ isso.
 
 ### A-108 · `ESTADO.md` marca como órfãs 5 edges que têm chamador — inclusive o back-end inteiro do Gmail
 **Alta · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — de 5 falsos positivos para **3**. `gmail-send` e `gmail-sync`
+> saíram das órfãs pelo commit `06d10c80` (#3365) — era o pior impacto (derrubar a caixa de e-mail). Valem
+> hoje: `copilot-live`, `talkx-scheduler` e `talkx-storage-purge`, os três com chamador real via
+> `pg_cron`/`ai_jobs` e ainda listados como "sem chamador no repositório" (`ESTADO.md:67/119/121` e
+> `:141/153/154`). As linhas citadas na auditoria (140,143,144,154,155) não correspondem mais ao arquivo.
+> Severidade cai de Alta para **Média**.
+
 `ESTADO.md:140,143,144,154,155` e a guarda que o gera,
 `scripts/ci/docs-estado-registry-convention.unit.mjs:62`. Entre os falsos positivos estão `gmail-send` e
 `gmail-sync`.
@@ -1166,6 +1290,12 @@ produção).
 
 ### A-109 · `docs/PRONTO_PRODUCAO.md` declara quebrado o que voltou a funcionar, e não cita o que está quebrado agora
 **Média · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · ALTERADO** — o núcleo foi corrigido pelo commit `a77d228e` (#3454):
+> `docs/PRONTO_PRODUCAO.md:15-17` marca os fluxos 2, 3 e 4 como **OK (reverificado 30/11)** com prova
+> colada. **Resta** erro menor de documentação: a "Nota — E2E logado" (`:26-29`) segue culpando o limite de
+> 15 min/`CANCELLED` quando os runs falham com `conclusion=failure`, e A-030 continua não citado. Severidade
+> cai de Média para **Baixa**.
+
 O documento (2026-11-01) marca os fluxos 2, 3 e 4 como **QUEBRADO**. Medição de 2026-11-22 23:42 UTC:
 conexão `connected` com `retry_count = 0`; 54.071 mensagens de contato (última 2026-11-21 16:06); 8.062 de
 atendente (última 2026-11-22 15:19); 8.636 nos últimos 7 dias. Em compensação, os dois sinais que existem
@@ -1192,6 +1322,10 @@ CI" — esse job não existe.
 
 ### A-112 · Issues de CI já resolvidas continuam abertas
 **Baixa · confirmado · EXECUTADO**
+> **Revalidado em 01/12/2026 · CORRIGIDO** — as duas issues que o achado aponta como "resolvidas mas
+> abertas" estão fechadas: #2985 em 2026-11-24T15:38:33Z e #2967 em 2026-11-24T15:41:48Z, ambas
+> `state_reason=completed`.
+
 Issue #2985 (de 2026-11-12) aponta `TS2345` em `TalkXRecipientRowActions.tsx:144` porque
 `talkx_block_recipient` não estaria nos tipos. Hoje a função **existe** no banco, **está** em
 `src/integrations/supabase/types.ts` e `npx tsc --noEmit -p tsconfig.app.json` passa com exit 0. A issue
@@ -1217,6 +1351,13 @@ inúteis. Defeito de documentação e de higiene de configuração.
 
 ### A-114 · ~~O hook de pré-push bloqueia todo push por uma violação da `main`~~ — **JÁ CORRIGIDO** (reconferido em 2026-12-01)
 **Alta · confirmado · EXECUTADO** · *(encontrado durante a primeira tentativa de publicação, em 23/11; resolvido desde então)*
+> **Revalidado em 01/12/2026 · CORRIGIDO** — o `pre-push` passa hoje — os três passos do hook rodados
+> inteiros: `lint-ratchet` (`baseline=538, atual=531, novas=0`), `typecheck-ratchet` e
+> `check-migration-drift`, exit 0. **Correção da causa que este achado atribuía:** o hook **nunca** passou
+> `--base` — `.husky/pre-push:5` roda `node scripts/ci/lint-ratchet.mjs` puro, e o `--base` existe só no CI
+> (`ci.yml:248`). O que destravou foi o rebaseline de `scripts/ci/eslint-baseline.json`. O mecanismo segue
+> frágil (o hook linta o repositório inteiro), mas a entrada de dívida nova é que foi fechada, por A-047.
+
 **Reconferência de 01/12:** o push desta auditoria passou. O ratchet agora reporta
 `baseline=538, atual=531, novas=0` e o `pre-push` termina com "OK: nenhuma nova divida de lint foi
 introduzida". O que resolveu foi o `--base` acrescentado ao ratchet (`ci.yml:248` e o mesmo caminho no hook):
