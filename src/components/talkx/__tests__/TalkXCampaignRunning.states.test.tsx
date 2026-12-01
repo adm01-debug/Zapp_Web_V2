@@ -64,8 +64,10 @@ const { state, refetchCampaigns, mockCampaign } = vi.hoisted(() => {
       campaignList: [campaign] as unknown[],
       campaignsLoading: false,
       campaignsIsError: false,
-      // Resposta por `limit(n)`: 200 = destinatários, 100 = mensagens, 50 = logs, 2000 = histórico.
+      // Resposta por `limit(n)`: 200 = destinatários, 50 = logs, 2000 = histórico.
       rows: {} as Record<number, { data: unknown; error: { message: string } | null }>,
+      // Aba Mensagens (X141, paginada por cursor).
+      messages: null as { data: unknown; error: { message: string } | null } | null,
       // X144: o histórico vem do painel do servidor; o teste liga/desliga a falha daqui.
       panelError: null as { message: string } | null,
     },
@@ -131,14 +133,19 @@ vi.mock('@/components/dashboard/overview/DashboardKpiCard', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 
 // Cadeia thenable genérica: o componente só lê listas via .select().eq().order().limit(n).
-const chain = (limitKey: number): Record<string, unknown> => ({
-  select: () => chain(limitKey),
-  eq: () => chain(limitKey),
-  order: () => chain(limitKey),
-  not: () => chain(limitKey),
-  limit: (n: number) => chain(n),
+// X141: a aba Mensagens pagina por keyset (`updated_at|id`) — é a única leitura que
+// desempata por `id`, então responde de `state.messages`, não de `state.rows[n]`.
+const chain = (limitKey: number, byId = false): Record<string, unknown> => ({
+  select: () => chain(limitKey, byId),
+  eq: () => chain(limitKey, byId),
+  order: (column: string) => chain(limitKey, byId || column === 'id'),
+  not: () => chain(limitKey, byId),
+  or: () => chain(limitKey, byId),
+  limit: (n: number) => chain(n, byId),
   single: () => Promise.resolve({ data: null, error: null }),
-  then: (resolve: (value: unknown) => void) => resolve(state.rows[limitKey] ?? { data: [], error: null }),
+  then: (resolve: (value: unknown) => void) => resolve(
+    (byId ? state.messages : state.rows[limitKey]) ?? { data: [], error: null },
+  ),
 });
 
 vi.mock('@/lib/supabaseHelpers', () => {
@@ -227,9 +234,9 @@ describe('matriz de estados — TalkXCampaignRunning / Em andamento (X047)', () 
     state.rows = {
       2000: { data: [], error: null },
       200: { data: [], error: null },
-      100: { data: [], error: null },
       50: { data: [], error: null },
     };
+    state.messages = { data: [], error: null };
     refetchCampaigns.mockClear();
   });
 
@@ -289,7 +296,7 @@ describe('matriz de estados — TalkXCampaignRunning / Em andamento (X047)', () 
   });
 
   it('erro nas mensagens: erro, e "Tentar novamente" refaz a consulta sem perder campanha e aba', async () => {
-    state.rows[100] = { data: null, error: { message: 'falha X047 — mensagens' } };
+    state.messages = { data: null, error: { message: 'falha X047 — mensagens' } };
 
     renderView();
     fireEvent.click(screen.getByRole('button', { name: 'Mensagens' }));
@@ -297,7 +304,7 @@ describe('matriz de estados — TalkXCampaignRunning / Em andamento (X047)', () 
     expect(await screen.findByText(/Não foi possível carregar as mensagens/)).toBeTruthy();
     expect(screen.queryByText('Nenhum destinatário nesta campanha.')).toBeNull();
 
-    state.rows[100] = { data: [MESSAGE_ROW], error: null };
+    state.messages = { data: [MESSAGE_ROW], error: null };
     fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
 
     expect(await screen.findByText('Mensagem recuperada no retry X047')).toBeTruthy();

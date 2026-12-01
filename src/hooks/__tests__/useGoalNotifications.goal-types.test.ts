@@ -30,8 +30,11 @@ interface NotificationRow {
 const h = vi.hoisted(() => ({
   state: {
     goals: [] as GoalRow[],
+    // `answeredTodayCount` da RPC dashboard_kpi (conversas respondidas, DASH-054).
     contactsCount: 0,
-    contactsResolved: 0,
+    // Linhas de `conversation_closures` do perfil no período (DASH-053).
+    closuresCount: 0,
+    rpcArgs: [] as Array<{ fn: string; args: Record<string, unknown> }>,
     inserts: [] as NotificationRow[][],
     progressQueries: 0,
   },
@@ -63,10 +66,10 @@ vi.mock('@/integrations/supabase/client', () => {
           return { data: s.goals, error: null };
         case 'agent_stats':
           return { data: null, error: null };
-        case 'contacts': {
+        case 'conversation_closures': {
           s.progressQueries += 1;
-          const onlyResolved = this.filters.some(([c, v]) => c === 'conversation_status' && v === 'resolved');
-          return { count: onlyResolved ? s.contactsResolved : s.contactsCount, error: null };
+          const doPerfil = this.filters.some(([c, v]) => c === 'closed_by' && v === 'p1');
+          return { count: doPerfil ? s.closuresCount : 0, error: null };
         }
         case 'notifications':
           return { data: null, error: null };
@@ -83,6 +86,11 @@ vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       from: (table: string) => new Builder(table),
+      rpc: (fn: string, args: Record<string, unknown>) => {
+        h.state.progressQueries += 1;
+        h.state.rpcArgs.push({ fn, args });
+        return Promise.resolve({ data: { answeredTodayCount: h.state.contactsCount }, error: null });
+      },
       auth: {
         onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
         getSession: vi.fn().mockResolvedValue({ data: { session: null } }),
@@ -136,7 +144,8 @@ describe('useGoalNotifications — metas configuráveis da UI (contacts_handled 
   beforeEach(() => {
     h.state.goals = [];
     h.state.contactsCount = 0;
-    h.state.contactsResolved = 0;
+    h.state.closuresCount = 0;
+    h.state.rpcArgs = [];
     h.state.inserts = [];
     h.state.progressQueries = 0;
     vi.clearAllMocks();
@@ -157,12 +166,16 @@ describe('useGoalNotifications — metas configuráveis da UI (contacts_handled 
     expect(payload.metadata.period).toBe('daily');
     expect(payload.metadata.current).toBe(12);
     expect(payload.metadata.target).toBe(10);
+    // DASH-054: o atendimento vem da mesma RPC do painel, com o perfil e o recorte do dia.
+    expect(h.state.rpcArgs[0]).toMatchObject({ fn: 'dashboard_kpi', args: { p_agent: 'p1' } });
+    expect(typeof h.state.rpcArgs[0].args.p_from).toBe('string');
+    expect(typeof h.state.rpcArgs[0].args.p_until).toBe('string');
   });
 
   it('cria notificação quando a meta de taxa de resolução é atingida, sem análise de IA (R2-MOD-063)', async () => {
     h.state.goals = [goal({ id: 'g-resolution', goal_type: 'resolution_rate', daily_target: 80 })];
     h.state.contactsCount = 10; // 10 atendimentos no período
-    h.state.contactsResolved = 8; // 8 encerrados -> 80%
+    h.state.closuresCount = 8; // 8 encerramentos do perfil -> 80%
 
     const { unmount } = renderHook(() => useGoalNotifications());
 
@@ -178,13 +191,25 @@ describe('useGoalNotifications — metas configuráveis da UI (contacts_handled 
   it('sem atendimento no período a taxa não é anunciada (0/0 não é 0% cumprido)', async () => {
     h.state.goals = [goal({ id: 'g-resolution', goal_type: 'resolution_rate', daily_target: 80 })];
     h.state.contactsCount = 0; // 0/0: sem denominador
-    h.state.contactsResolved = 0;
+    h.state.closuresCount = 0;
 
     const { unmount } = renderHook(() => useGoalNotifications());
 
     await waitFor(() => expect(h.state.progressQueries).toBeGreaterThanOrEqual(1));
     expect(h.state.inserts.length).toBe(0);
     unmount();
+  });
+
+  it('DASH-053: taxa com mais encerramentos que atendimentos fica em 100%, igual ao painel', async () => {
+    h.state.goals = [goal({ id: 'g-resolution', goal_type: 'resolution_rate', daily_target: 100 })];
+    h.state.contactsCount = 2;
+    h.state.closuresCount = 3;
+
+    const { unmount } = renderHook(() => useGoalNotifications());
+
+    await waitFor(() => expect(h.state.inserts.length).toBe(1));
+    unmount();
+    expect(h.state.inserts[0][0].metadata.current).toBe(100);
   });
 
   it('não cria notificação quando a meta de contatos não é atingida', async () => {
@@ -217,14 +242,14 @@ describe('useGoalNotifications — metas configuráveis da UI (contacts_handled 
       goal({ id: 'g-contacts-global', goal_type: 'contacts_handled', daily_target: 200, profile_id: null }),
     ];
     h.state.contactsCount = 10;
-    h.state.contactsResolved = 5;
+    h.state.closuresCount = 5;
 
     const { unmount } = renderHook(() => useGoalNotifications());
 
     await waitFor(() => expect(h.state.progressQueries).toBeGreaterThanOrEqual(2));
     await new Promise((r) => setTimeout(r, 20));
     unmount();
-    // 1 contagem do total (compartilhada por 3 metas) + 1 dos resolvidos.
+    // 1 chamada da RPC do total (compartilhada por 3 metas) + 1 contagem de encerramentos.
     expect(h.state.progressQueries).toBe(2);
   });
 

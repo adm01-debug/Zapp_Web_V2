@@ -1,0 +1,139 @@
+// DASH-085 — "Enviar agora" distingue enviado, parcial, já enviado no ciclo e
+// dono sem permissão, em vez de anunciar "Relatório enviado" para tudo.
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { renderHook, act, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
+
+const { invokeMock, toastMock } = vi.hoisted(() => ({
+  invokeMock: vi.fn(),
+  toastMock: { success: vi.fn(), info: vi.fn(), warning: vi.fn(), error: vi.fn() },
+}));
+
+vi.mock('sonner', () => ({ toast: toastMock }));
+
+vi.mock('@/integrations/supabase/client', () => {
+  const builder = {
+    select: () => builder,
+    order: () => Promise.resolve({ data: [], error: null }),
+  };
+  return {
+    supabase: {
+      from: () => builder,
+      functions: { invoke: invokeMock },
+    },
+  };
+});
+
+import { useScheduledReportConfigs } from '../useScheduledReportConfigs';
+
+/** Erro de HTTP como o supabase-js entrega (FunctionsHttpError com `context`). */
+function httpError(status: number, body: unknown) {
+  const err = new Error('Edge Function returned a non-2xx status code') as Error & { context: unknown };
+  err.context = { status, clone: () => ({ json: () => Promise.resolve(body) }) };
+  return err;
+}
+
+function setup() {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+  const invalidate = vi.spyOn(qc, 'invalidateQueries');
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+  );
+  const hook = renderHook(() => useScheduledReportConfigs(), { wrapper });
+  return { ...hook, invalidate };
+}
+
+async function send(result: ReturnType<typeof setup>['result']) {
+  await act(async () => {
+    await result.current.sendNow.mutateAsync('cfg-1').catch(() => undefined);
+  });
+}
+
+describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('sent → toast de sucesso e chama a edge com o configId', async () => {
+    invokeMock.mockResolvedValue({ data: { success: true, status: 'sent', delivered: 2, total: 2 }, error: null });
+    const { result, invalidate } = setup();
+    await send(result);
+    expect(invokeMock).toHaveBeenCalledWith('send-scheduled-report', { body: { configId: 'cfg-1' } });
+    await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Relatório enviado'));
+    expect(toastMock.error).not.toHaveBeenCalled();
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+  });
+
+  it('partial (207, success:false) → aviso com entregues/total, sem erro', async () => {
+    invokeMock.mockResolvedValue({
+      data: { success: false, status: 'partial', delivered: 1, total: 3, error: 'Falha no envio para um ou mais destinatários' },
+      error: null,
+    });
+    const { result } = setup();
+    await send(result);
+    await waitFor(() => expect(toastMock.warning).toHaveBeenCalledWith('Enviado para 1 de 3 destinatários'));
+    expect(toastMock.error).not.toHaveBeenCalled();
+    expect(toastMock.success).not.toHaveBeenCalled();
+  });
+
+  it('duplicate (200) → informa que já foi enviado no ciclo, sem anunciar envio', async () => {
+    invokeMock.mockResolvedValue({
+      data: { success: true, status: 'duplicate', deduplicated: true, reason: 'already_sent', delivered: 0, total: 0 },
+      error: null,
+    });
+    const { result } = setup();
+    await send(result);
+    await waitFor(() => expect(toastMock.info).toHaveBeenCalledWith('Este relatório já foi enviado neste ciclo'));
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(toastMock.error).not.toHaveBeenCalled();
+  });
+
+  it('forbidden (403) → erro claro lido do corpo do erro HTTP', async () => {
+    invokeMock.mockResolvedValue({
+      data: null,
+      error: httpError(403, {
+        success: false,
+        status: 'forbidden',
+        error: 'O criador deste relatório não tem mais permissão de envio',
+      }),
+    });
+    const { result, invalidate } = setup();
+    await send(result);
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith('O criador deste relatório não tem mais permissão de envio'),
+    );
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+  });
+
+  it('inativa (409 duplicate) → erro dizendo que nada foi enviado', async () => {
+    invokeMock.mockResolvedValue({
+      data: null,
+      error: httpError(409, { success: false, status: 'duplicate', reason: 'inactive' }),
+    });
+    const { result } = setup();
+    await send(result);
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith('Relatório inativo ou inexistente; nada foi enviado'),
+    );
+  });
+
+  it('falha total (502) → mostra a mensagem da edge', async () => {
+    invokeMock.mockResolvedValue({
+      data: null,
+      error: httpError(502, { success: false, status: 'failed', error: 'Falha no envio para todos os destinatários' }),
+    });
+    const { result } = setup();
+    await send(result);
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Falha no envio para todos os destinatários'));
+  });
+
+  it('erro de rede (sem corpo) → propaga a mensagem original', async () => {
+    invokeMock.mockResolvedValue({ data: null, error: new Error('Failed to fetch') });
+    const { result } = setup();
+    await send(result);
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Failed to fetch'));
+    expect(toastMock.success).not.toHaveBeenCalled();
+  });
+});
