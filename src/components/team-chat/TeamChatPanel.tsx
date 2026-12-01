@@ -8,6 +8,8 @@ import { format } from 'date-fns';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AddMembersDialog } from './AddMembersDialog';
+import { GroupManagementDialog } from './GroupManagementDialog';
+import { TransferConversationDialog } from './TransferConversationDialog';
 import { TeamChatHeader } from './TeamChatHeader';
 import { TeamChatInputArea } from './TeamChatInputArea';
 import { TeamMessageItem } from './TeamMessageItem';
@@ -101,6 +103,12 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
       <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
         showSearch={s.showSearch} showPerformance={s.showStats} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
         canTransferDepartment={s.canTransferDepartment}
+        isGroupCreator={s.isGroupCreator} canTransfer={s.canTransferOwnership}
+        onRenameGroup={() => s.setShowGroupManagement(true)} onLeaveGroup={() => s.setShowGroupManagement(true)}
+        onTransfer={() => s.setShowTransferDialog(true)}
+        pinned={s.conversationPinned} archived={s.conversationArchived}
+        onTogglePin={() => s.flagsMutation.mutate({ conversationId: conversation.id, is_pinned: !s.conversationPinned })}
+        onToggleArchive={() => s.flagsMutation.mutate({ conversationId: conversation.id, is_archived: !s.conversationArchived })}
         onToggleSearch={() => { s.setShowSearch(!s.showSearch); if (s.showSearch) s.setSearchQuery(''); }}
         onTogglePerformance={() => s.setShowStats(!s.showStats)}
         onAddMembers={() => s.setShowAddMembers(true)} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
@@ -199,6 +207,22 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
         onSendCustomEmoji={s.handleSendCustomEmoji} onFileSent={s.handleFileSent} />
 
       <AddMembersDialog open={s.showAddMembers} onOpenChange={s.setShowAddMembers} conversation={conversation} />
+
+      {s.showGroupManagement && (
+        <GroupManagementDialog key={conversation.id} open onOpenChange={s.setShowGroupManagement}
+          conversation={conversation} isGroupCreator={s.isGroupCreator} currentUserId={s.profile?.id ?? ''}
+          isRenamePending={s.renameConvMutation.isPending} isLeavePending={s.leaveMutation.isPending}
+          onRename={name => s.renameConvMutation.mutate({ conversationId: conversation.id, name })}
+          onRemoveMember={profileId => s.removeMemberMutation.mutate({ conversationId: conversation.id, profileId })}
+          onLeave={() => s.leaveMutation.mutate({ conversationId: conversation.id }, {
+            onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
+          })} />
+      )}
+
+      {s.showTransferDialog && s.profile && (
+        <TransferConversationDialog key={conversation.id} open onOpenChange={s.setShowTransferDialog}
+          conversation={conversation} currentUserId={s.profile.id} />
+      )}
     </div>
   );
 }

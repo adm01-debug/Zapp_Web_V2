@@ -4,6 +4,8 @@ import {
   ConversationAnalysisOutput,
   ConversationSummaryOutput,
   SuggestedRepliesOutput,
+  TranscriptionProviderOutput,
+  VoiceAgentRawOutput,
   buildAiEnvelope,
   parseModelOutput,
 } from '../../supabase/functions/_shared/ai-response-contracts.ts';
@@ -174,5 +176,22 @@ describe('IA-025 · envelope comum de execução', () => {
     expect(envelope.status).toBe('error');
     expect(String(envelope.error)).toContain('nada foi gravado');
     expect('data' in envelope).toBe(false);
+  });
+});
+
+describe('IA-025 · contratos de voz (transcrição e comando de voz)', () => {
+  it('transcrição: text string (inclusive vazio) passa; ausente ou de outro tipo falha', () => {
+    expect(parseModelOutput(TranscriptionProviderOutput, { text: 'oi', words: [] }).ok).toBe(true);
+    expect(parseModelOutput(TranscriptionProviderOutput, { text: '' }).ok).toBe(true);
+    expect(parseModelOutput(TranscriptionProviderOutput, {}).ok).toBe(false);
+    expect(parseModelOutput(TranscriptionProviderOutput, { text: 42 }).ok).toBe(false);
+  });
+
+  it('comando de voz: ação fora da lista, resposta vazia ou ausente é rejeitada', () => {
+    expect(parseModelOutput(VoiceAgentRawOutput, { action: 'navigate', response: 'Abrindo.', data: { route: 'inbox' } }).ok).toBe(true);
+    expect(parseModelOutput(VoiceAgentRawOutput, { action: 'answer', response: 'a'.repeat(700) }).ok).toBe(true);
+    expect(parseModelOutput(VoiceAgentRawOutput, { action: 'delete_all', response: 'Feito.' }).ok).toBe(false);
+    expect(parseModelOutput(VoiceAgentRawOutput, { action: 'answer', response: '   ' }).ok).toBe(false);
+    expect(parseModelOutput(VoiceAgentRawOutput, { action: 'answer' }).ok).toBe(false);
   });
 });

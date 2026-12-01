@@ -66,7 +66,8 @@ const BLOCKED_HOSTNAME_SUFFIXES = [
  * `TYPES_SYNC_PR_TOKEN`, `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY`...) — uma lista
  * negativa sempre deixaria um buraco para o próximo secret criado.
  *
- * Provedor novo ⇒ acrescente aqui o nome da chave (e no CHECK da migration
+ * Provedor novo ⇒ acrescente aqui o nome da chave, o host dele em
+ * `AI_PROVIDER_SECRET_HOSTS` (e no CHECK da migration
  * `*_ai_providers_endpoint_secret_binding.sql`).
  */
 export const AI_PROVIDER_SECRET_ALLOWLIST: readonly string[] = [
@@ -77,6 +78,24 @@ export const AI_PROVIDER_SECRET_ALLOWLIST: readonly string[] = [
   "OPENAI_API_KEY",
   "OPENROUTER_API_KEY",
 ];
+
+/**
+ * Vínculo credencial ↔ destino (IA-017).
+ *
+ * Estar na allowlist não basta: a chave de um provedor só pode sair para o host
+ * DESSE provedor. Sem o vínculo, `OPENAI_API_KEY` iria para qualquer
+ * `api_endpoint` público cadastrado no painel (inclusive um `custom_webhook`).
+ * Comparação por hostname EXATO — sem subdomínio nem sufixo, para que
+ * `api.openai.com.exemplo.com` não passe. Nome sem entrada aqui = recusa.
+ */
+export const AI_PROVIDER_SECRET_HOSTS: Readonly<Record<string, readonly string[]>> = {
+  DEEPSEEK_API_KEY: ["api.deepseek.com"],
+  GLM_API_KEY: ["api.z.ai", "open.bigmodel.cn"],
+  GROQ_API_KEY: ["api.groq.com"],
+  LOVABLE_API_KEY: ["ai.gateway.lovable.dev"],
+  OPENAI_API_KEY: ["api.openai.com"],
+  OPENROUTER_API_KEY: ["openrouter.ai"],
+};
 
 /**
  * Guarda de egress usada ANTES do `fetch` pelos chamadores de provedor.
@@ -196,6 +215,41 @@ export function validateAiProviderSecretName(
     };
   }
   return { ok: true, value };
+}
+
+/**
+ * Valida o nome do secret E o vínculo dele com o destino (IA-017): o nome tem de
+ * estar na allowlist e o hostname do endpoint (https) tem de ser um dos hosts
+ * desse secret em `AI_PROVIDER_SECRET_HOSTS`. Fail-closed: endpoint inválido,
+ * nome sem hosts mapeados ou host diferente é recusa. O motivo nunca traz o
+ * valor da chave nem a URL.
+ */
+export function validateAiProviderSecretBinding(
+  secretName: string | null | undefined,
+  endpoint: string,
+): AiSecretNameValidation {
+  const name = validateAiProviderSecretName(secretName);
+  if (!name.ok) return name;
+  const hosts = Object.prototype.hasOwnProperty.call(AI_PROVIDER_SECRET_HOSTS, name.value)
+    ? AI_PROVIDER_SECRET_HOSTS[name.value]
+    : undefined;
+  if (!hosts || hosts.length === 0) {
+    return { ok: false, reason: "secret sem destino permitido cadastrado" };
+  }
+  let url: URL;
+  try {
+    url = new URL(typeof endpoint === "string" ? endpoint.trim() : "");
+  } catch {
+    return { ok: false, reason: "endpoint não é uma URL válida" };
+  }
+  if (url.protocol !== "https:") {
+    return { ok: false, reason: "endpoint precisa ser https" };
+  }
+  const hostname = url.hostname.toLowerCase().replace(/\.+$/, "");
+  if (!hosts.includes(hostname)) {
+    return { ok: false, reason: "secret não pode ser enviado a este host" };
+  }
+  return name;
 }
 
 /** Resolve um hostname nos endereços (IPv4 e IPv6) a que ele aponta. */

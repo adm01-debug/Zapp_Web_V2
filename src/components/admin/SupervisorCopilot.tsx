@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Brain, Send, Loader2, MessageSquare, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { toast } from 'sonner';
 import { WARROOM_MAX_ROWS, type WarRoomAgentRpcRow, type WarRoomQueueRpcRow } from '@/hooks/business/useWarRoomData';
 import { resolveManagerialPeriod, type ManagerialPeriodRange } from '@/lib/managerialPeriods';
 
@@ -13,7 +14,12 @@ interface InsightResult {
   question: string;
   answer: string;
   timestamp: Date;
+  /** IA-079 — falha (leitura ou IA) aparece como erro, nunca como insight neutro. */
+  isError?: boolean;
 }
+
+/** IA-079 — erro com texto apresentável ao supervisor. */
+class CopilotError extends Error {}
 
 const QUICK_QUESTIONS = [
   'Quais filas estão em risco de SLA?',
@@ -149,6 +155,12 @@ export function SupervisorCopilot() {
         readWarRoomRows<WarRoomAgentRpcRow>(supabase.rpc('warroom_agent_today')),
       ]);
 
+      // IA-079 — falha de leitura não vira "0 mensagens"/"nenhuma fila" no
+      // contexto: a IA não é chamada com números que não foram medidos.
+      if (queueData.error || agentData.error || messageData.error) {
+        throw new CopilotError('Não foi possível ler as métricas do período; nada foi enviado à IA. Tente novamente.');
+      }
+
       const context = buildManagerialContext({
         queueNames: (queueData.data || []).map(q => q.name),
         activeAgents: (agentData.data || []).map(a => ({ name: a.name, role: a.role ?? 'sem papel' })),
@@ -172,14 +184,22 @@ export function SupervisorCopilot() {
         },
       });
 
-      const answer = response.data?.content || response.data?.choices?.[0]?.message?.content || 'Não foi possível processar sua pergunta.';
+      // `functions.invoke` devolve o erro em vez de lançar (IA-079).
+      if (response.error) throw new CopilotError('A IA não respondeu. Tente novamente.');
+      const answer = response.data?.content || response.data?.choices?.[0]?.message?.content;
+      if (typeof answer !== 'string' || answer.trim() === '') {
+        throw new CopilotError('A IA não devolveu resposta. Tente novamente.');
+      }
 
       setInsights(prev => [{ question: query, answer, timestamp: new Date() }, ...prev]);
-    } catch {
+    } catch (err) {
+      const message = err instanceof CopilotError ? err.message : 'Erro ao processar. Tente novamente.';
+      toast.error(message);
       setInsights(prev => [{
         question: query,
-        answer: 'Erro ao processar. Tente novamente.',
+        answer: message,
         timestamp: new Date(),
+        isError: true,
       }, ...prev]);
     }
     setLoading(false);
@@ -239,7 +259,12 @@ export function SupervisorCopilot() {
                 <p className="text-xs font-medium">{insight.question}</p>
               </div>
               <div className="pl-6">
-                <p className="text-xs text-muted-foreground whitespace-pre-wrap">{insight.answer}</p>
+                <p
+                  role={insight.isError ? 'alert' : undefined}
+                  className={`text-xs whitespace-pre-wrap ${insight.isError ? 'text-destructive' : 'text-muted-foreground'}`}
+                >
+                  {insight.answer}
+                </p>
               </div>
             </motion.div>
           ))}
