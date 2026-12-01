@@ -7507,7 +7507,7 @@
    "hooks_exportados": [
     "useScheduledReportConfigs"
    ],
-   "linhas": 100,
+   "linhas": 135,
    "dominio": "hooks/dashboard",
    "tabelas": [
     "scheduled_report_configs"
@@ -7526,7 +7526,7 @@
    "usado_por_arquivos": [
     "src/components/dashboard/ScheduledReportsManager.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/dashboard/useSentimentTrend.ts",

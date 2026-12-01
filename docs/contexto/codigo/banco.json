@@ -20606,6 +20606,7 @@
     "multiplix-dispatch",
     "multiplix-send",
     "multiplix-voices",
+    "send-scheduled-report",
     "sentiment-alert",
     "talkx-report",
     "talkx-send",
@@ -30435,6 +30436,7 @@
     "invite-user",
     "multiplix-voices",
     "send-rate-limit-alert",
+    "send-scheduled-report",
     "voice-copilot-action"
    ],
    "triggers": [

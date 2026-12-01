@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "72a27b52f4eeeab697d9039b380f5ac4fa770b9a",
+  "commit": "684bf4ed33219746b2c08989835f862a18d5a247",
   "branch": "main",
-  "data_commit": "2026-11-30T22:09:25-03:00",
+  "data_commit": "2026-11-30T23:18:54-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "684bf4ed",
+    "data": "2026-11-30",
+    "assunto": "Relatório agendado só é enviado se o criador ainda for admin/supervisor; \"Enviar agora\" mostra o estado real (DASH-085) "
+   },
+   {
+    "sha": "2d503f4c",
+    "data": "2026-11-30",
+    "assunto": "docs(pendencias): IA-066, IA-073 e SLAESC marcados como publicados (#3483)"
+   },
    {
     "sha": "72a27b52",
     "data": "2026-11-30",
@@ -121,19 +131,9 @@
     "sha": "7f0ca355",
     "data": "2026-11-28",
     "assunto": "chore(contexto): main recebe o snapshot gerado (automatico) (#3434)"
-   },
-   {
-    "sha": "e363c30b",
-    "data": "2026-11-28",
-    "assunto": "chore(docs): F17, E09 e E83 verificados como prontos (#3444)"
-   },
-   {
-    "sha": "f5373f7c",
-    "data": "2026-11-28",
-    "assunto": "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)"
    }
   ],
-  "arquivos_mudados_7d": 1886,
+  "arquivos_mudados_7d": 1885,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 704
+    "mudancas": 698
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -278,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": ".github/workflows/types-sync.yml",
     "mudancas": 5
    },
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": "scripts/e2e-isolated/images.lock.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/inbox/chat/ChatPanelHeader.tsx",
     "mudancas": 5
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14985,
-  "arquivos_codigo": 5280,
-  "linhas_codigo": 977772,
+  "arquivos_total": 14986,
+  "arquivos_codigo": 5281,
+  "linhas_codigo": 978151,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2891,
+  "testes": 2892,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1088,
-   "linhas": 177175
+   "arquivos": 1089,
+   "linhas": 177350
   },
   "src/i18n": {
    "arquivos": 2,
@@ -816,7 +816,7 @@
   },
   "supabase/functions": {
    "arquivos": 445,
-   "linhas": 134549
+   "linhas": 134753
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -942,7 +942,7 @@
   }
  ],
  "qualidade": {
-  "any": 397,
+  "any": 398,
   "console_log": 505,
   "ts_ignore": 0,
   "eslint_disable": 1,

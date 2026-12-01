@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "72a27b52f4eeeab697d9039b380f5ac4fa770b9a",
+  "sha": "684bf4ed33219746b2c08989835f862a18d5a247",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 01:10 UTC",
-  "files_total": 14832,
-  "code_files": 8345,
-  "code_lines": 1259353
+  "generated_at": "2026-12-01 02:26 UTC",
+  "files_total": 14833,
+  "code_files": 8346,
+  "code_lines": 1259732
  },
  "version": "1.3.2",
- "facts_hash": "623ac6662af88da6",
+ "facts_hash": "420057dd1d562e6e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2543,
+   ".tsx": 2544,
    ".ts": 2085,
    ".mjs": 498,
    ".py": 125,
@@ -73505,7 +73505,8 @@
      "conversation_analyses",
      "conversation_sla",
      "messages",
-     "profiles"
+     "profiles",
+     "user_roles"
     ],
     "env": [
      "CRON_SECRET",
@@ -78538,8 +78539,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1088,
-   "lines": 177175,
+   "files": 1089,
+   "lines": 177350,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79617,7 +79618,7 @@
   {
    "module": "supabase/functions",
    "files": 445,
-   "lines": 134549,
+   "lines": 134753,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -81836,6 +81837,7 @@
      "supabase/functions/multiplix-dispatch/index.ts",
      "supabase/functions/multiplix-send/index.ts",
      "supabase/functions/multiplix-voices/index.ts",
+     "supabase/functions/send-scheduled-report/index.ts",
      "supabase/functions/sentiment-alert/index.ts",
      "supabase/functions/talkx-report/index.ts",
      "supabase/functions/talkx-send/index.ts",
@@ -82477,6 +82479,7 @@
      "supabase/functions/multiplix-voices/index.ts",
      "supabase/functions/send-rate-limit-alert/index.test.ts",
      "supabase/functions/send-rate-limit-alert/index.ts",
+     "supabase/functions/send-scheduled-report/index.ts",
      "supabase/functions/voice-copilot-action/index.ts"
     ],
     "upsert": [
@@ -86569,7 +86572,7 @@
    },
    {
     "file": "supabase/functions/send-scheduled-report/index.ts",
-    "count": 2
+    "count": 3
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -96248,6 +96251,14 @@
     "msg": "CRM returned an invalid email company context"
    },
    {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "msg": "Enviado para ${result.delivered ?? 0} de ${result.total ?? 0} destinatários"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "msg": "Relatório inativo ou inexistente; nada foi enviado"
+   },
+   {
     "file": "src/hooks/gmail/gmailApi.ts",
     "msg": "Not authenticated"
    },
@@ -103148,6 +103159,14 @@
     "text": "Memo do próximo envio: espelha a regra da edge (send-scheduled-report) para"
    },
    {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "text": "avançado), já enviado no ciclo (200 duplicate) e dono sem permissão (403"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "text": "forbidden). Fora de 2xx o corpo só é lido por `error.context`."
+   },
+   {
     "file": "src/hooks/dashboard/useSentimentTrend.ts",
     "text": "* HZ2-003: o `select` anterior não tinha limite e, com ordem ASCENDENTE, o"
    },
@@ -108070,6 +108089,14 @@
    {
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "text": "* Limite de destinatários por relatório: acima disso nada é enviado. */"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "text": "o cron seguiria enviando dados do sistema em nome de quem não pode mais."
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "text": "para a config negada não ficar vencida e ocupar o LIMIT do tick."
    },
    {
     "file": "supabase/functions/send-scheduled-report/index.ts",
@@ -131398,6 +131425,42 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "field": "status",
+    "value": "forbidden",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "field": "status",
+    "value": "partial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "field": "status",
+    "value": "partial",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
     "field": "status",
     "value": "pending",
@@ -137928,6 +137991,18 @@
    {
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "field": "status",
+    "value": "forbidden",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "field": "status",
+    "value": "forbidden",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "field": "status",
     "value": "failed",
     "kind": "escreve"
    },
@@ -137960,6 +138035,12 @@
     "field": "status",
     "value": "sent",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/sentiment-alert/index.ts",
@@ -201648,6 +201729,38 @@
     "name": "tipo desconhecido: retorna o próprio event_type como fallback honesto"
    },
    {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "useScheduledReportConfigs.sendNow (DASH-085)"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "sent → toast de sucesso e chama a edge com o configId"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "partial (207, success:false) → aviso com entregues/total, sem erro"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "duplicate (200) → informa que já foi enviado no ciclo, sem anunciar envio"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "forbidden (403) → erro claro lido do corpo do erro HTTP"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "inativa (409 duplicate) → erro dizendo que nada foi enviado"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "falha total (502) → mostra a mensagem da edge"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "erro de rede (sem corpo) → propaga a mensagem original"
+   },
+   {
     "file": "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx",
     "name": "useSentimentTrend do Dashboard"
    },
@@ -230402,6 +230515,38 @@
    {
     "file": "supabase/functions/send-scheduled-report/index.test.ts",
     "name": "dash084: chave de ocorrência por frequência"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: cron com dono ainda admin → revalida o dono e envia"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: dono rebaixado (sem papel) → 403 e o cron pula o ciclo sem marcar envio"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: created_by nulo → 403 sem consultar perfil"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: perfil do dono inexistente → 403"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: erro ao ler o perfil ou o papel → 403 (falha fechada)"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: "
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: cron com config custom negada → 403 sem gravar next_send_at"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash085: tabela legada scheduled_reports não revalida dono (sem regressão)"
    },
    {
     "file": "supabase/functions/sentiment-alert/index.test.ts",
@@ -260669,6 +260814,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/talkx-ai/index.ts",
     "limit": "1"
    },
@@ -263008,7 +263157,8 @@
       "filtra:src/components/talkx/useCampaignEditor.ts",
       "filtra:supabase/functions/ai-auto-tag/index.ts",
       "filtra:supabase/functions/create-user/index.ts",
-      "filtra:supabase/functions/send-rate-limit-alert/index.ts"
+      "filtra:supabase/functions/send-rate-limit-alert/index.ts",
+      "filtra:supabase/functions/send-scheduled-report/index.ts"
      ],
      "supervisor": [
       "compara:src/components/agents/AgentsView.tsx",
@@ -263491,6 +263641,7 @@
       "compara:src/components/catalog/CatalogBulkSendDialog.tsx",
       "compara:src/components/catalog/CatalogRail.tsx",
       "compara:src/components/catalog/useSendProduct.ts",
+      "compara:src/hooks/dashboard/useScheduledReportConfigs.ts",
       "compara:supabase/functions/ai-jobs-worker/index.ts",
       "escreve:supabase/functions/_shared/effect-reconcile.ts",
       "escreve:supabase/functions/ai-jobs-worker/index.ts",
@@ -264009,6 +264160,15 @@
      "excelente": [
       "escreve:src/hooks/dashboard/useQueueHealth.ts"
      ],
+     "forbidden": [
+      "compara:src/hooks/dashboard/useScheduledReportConfigs.ts",
+      "escreve:supabase/functions/send-scheduled-report/index.ts"
+     ],
+     "duplicate": [
+      "compara:src/hooks/dashboard/useScheduledReportConfigs.ts",
+      "compara:supabase/functions/talkx-link/index.ts",
+      "escreve:supabase/functions/send-scheduled-report/index.ts"
+     ],
      "erro": [
       "escreve:src/hooks/gmail/useContactUnreadEmails.ts",
       "escreve:src/hooks/gmail/useUnreadEmailCount.ts"
@@ -264113,10 +264273,6 @@
      "negado": [
       "compara:supabase/functions/recover-message-media/index.ts",
       "escreve:supabase/functions/recover-message-media/index.ts"
-     ],
-     "duplicate": [
-      "compara:supabase/functions/talkx-link/index.ts",
-      "escreve:supabase/functions/send-scheduled-report/index.ts"
      ]
     },
     "tipo": {
@@ -288065,7 +288221,7 @@
    },
    {
     "kind": "dinâmico",
-    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "msg": "3 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/send-scheduled-report/index.ts"
     ]
@@ -374588,7 +374744,7 @@
   },
   "src/hooks/dashboard/useScheduledReportConfigs.ts": {
    "path": "src/hooks/dashboard/useScheduledReportConfigs.ts",
-   "lines": 100,
+   "lines": 135,
    "exports": [
     "interface ScheduledReportForm",
     "function useScheduledReportConfigs"
@@ -374619,9 +374775,47 @@
    "invokes": [
     "send-scheduled-report"
    ],
+   "errors": [
+    "Enviado para ${result.delivered ?? 0} de ${result.total ?? 0} destinatários",
+    "Relatório inativo ou inexistente; nada foi enviado"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "forbidden",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "partial",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "partial",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
     "(regra do lint `no-restricted-imports`).",
-    "Memo do próximo envio: espelha a regra da edge (send-scheduled-report) para"
+    "Memo do próximo envio: espelha a regra da edge (send-scheduled-report) para",
+    "avançado), já enviado no ciclo (200 duplicate) e dono sem permissão (403",
+    "forbidden). Fora de 2xx o corpo só é lido por `error.context`."
    ],
    "hooks": [
     "useScheduledReportConfigs"
@@ -374791,6 +374985,25 @@
     "overload_reassign: ",
     "absence_reassign: ",
     "tipo desconhecido: retorna o próprio event_type como fallback honesto"
+   ]
+  },
+  "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx": {
+   "path": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+   "lines": 140,
+   "is_test": true,
+   "rule_comments": [
+    "dono sem permissão, em vez de anunciar \"Relatório enviado\" para tudo."
+   ],
+   "doc": "DASH-085 — \"Enviar agora\" distingue enviado, parcial, já enviado no ciclo e dono sem permissão, em vez de anunciar \"Relatório enviado\" para tudo.",
+   "tests": [
+    "useScheduledReportConfigs.sendNow (DASH-085)",
+    "sent → toast de sucesso e chama a edge com o configId",
+    "partial (207, success:false) → aviso com entregues/total, sem erro",
+    "duplicate (200) → informa que já foi enviado no ciclo, sem anunciar envio",
+    "forbidden (403) → erro claro lido do corpo do erro HTTP",
+    "inativa (409 duplicate) → erro dizendo que nada foi enviado",
+    "falha total (502) → mostra a mensagem da edge",
+    "erro de rede (sem corpo) → propaga a mensagem original"
    ]
   },
   "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx": {
@@ -423405,7 +423618,7 @@
   },
   "supabase/functions/send-scheduled-report/index.test.ts": {
    "path": "supabase/functions/send-scheduled-report/index.test.ts",
-   "lines": 960,
+   "lines": 1096,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -423426,11 +423639,14 @@
     }
    ],
    "rule_comments": [
+    "DASH-085: `user_roles ... .limit(1)` é o terminal da checagem do dono.",
     "R2-API-023 (P2) — falha de envio NÃO pode marcar o relatório como enviado.",
     "R2-SLA-001 / #458 — o relatório agendado de SLA usa a MESMA regra de",
     "dereço), nada sai para o recusado e, se houver recusa, o ciclo segue a regra",
     "o mínimo é às 23:59 UTC (14 + 8/24 − 23,983/24) e o máximo logo após",
-    "00:00 UTC (14 + 8/24 − 0/24). O limite antigo (>= 13.4) falhava"
+    "00:00 UTC (14 + 8/24 − 0/24). O limite antigo (>= 13.4) falhava",
+    "`forbidden` sem claim, sem consulta de dados e sem Resend; no cron o ciclo é",
+    "pulado (só `next_send_at`) para não travar o LIMIT do tick."
    ],
    "doc": "R2-API-022 (P1) — gate de autorização do send-scheduled-report. Aceite: 401 sem identidade; 403 para usuário comum; cron inválido/ausente rejeitado; admin/supervisor e cron válido admitidos; zero lookup de relatório / Resend / efeito service-role após rejeição; usuário comum não recebe reportData.",
    "temporal": [
@@ -423479,12 +423695,23 @@
     "dash084: config inativa → 409 sem envio (ciclo encerrado, não erro do provedor)",
     "dash084: erro no claim → 500 fail closed, zero envio",
     "dash084: tabela legada scheduled_reports não usa claim (sem regressão)",
-    "dash084: chave de ocorrência por frequência"
+    "dash084: chave de ocorrência por frequência",
+    "dash085: cron com dono ainda admin → revalida o dono e envia",
+    "dash085: dono rebaixado (sem papel) → 403 e o cron pula o ciclo sem marcar envio",
+    "dash085: created_by nulo → 403 sem consultar perfil",
+    "dash085: perfil do dono inexistente → 403",
+    "dash085: erro ao ler o perfil ou o papel → 403 (falha fechada)",
+    "dash085: ",
+    "dash085: cron com config custom negada → 403 sem gravar next_send_at",
+    "dash085: tabela legada scheduled_reports não revalida dono (sem regressão)"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "supabase/functions/send-scheduled-report/index.ts": {
    "path": "supabase/functions/send-scheduled-report/index.ts",
-   "lines": 651,
+   "lines": 719,
    "exports": [
     "const CLAIM_LEASE_SECONDS",
     "interface ScheduledReportDeps",
@@ -423492,7 +423719,8 @@
     "function resolveTrustedDomains",
     "function isTrustedRecipient",
     "function handleScheduledReport",
-    "function occurrenceKeyFor"
+    "function occurrenceKeyFor",
+    "function ownerStillPrivileged"
    ],
    "tables": [
     {
@@ -423514,6 +423742,14 @@
     {
      "table": "conversation_sla",
      "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -423532,9 +423768,17 @@
     ],
     "conversation_sla": [
      "created_at"
+    ],
+    "profiles": [
+     "id",
+     "user_id"
+    ],
+    "user_roles": [
+     "role",
+     "user_id"
     ]
    },
-   "dyn_from": 2,
+   "dyn_from": 3,
    "rpc": [
     "claim_scheduled_report",
     "get_scheduled_report_cron_secret",
@@ -423567,6 +423811,16 @@
    "status_values": [
     {
      "field": "status",
+     "value": "forbidden",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "forbidden",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "failed",
      "kind": "escreve"
     },
@@ -423594,12 +423848,19 @@
      "field": "status",
      "value": "sent",
      "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
     }
    ],
    "rule_comments": [
     "* Regra agora (fixada na decomposição do achado):",
     "* Mesma regra e MESMO default do allowlist de signup (GUC",
     "* Limite de destinatários por relatório: acima disso nada é enviado. */",
+    "o cron seguiria enviando dados do sistema em nome de quem não pode mais.",
+    "para a config negada não ficar vencida e ocupar o LIMIT do tick.",
     "Mesma regra de elegibilidade do SLA de 1ª resposta do painel",
     "(violada ou respondida no prazo); PENDENTE = sem desfecho, fora do",
     "Limite por relatório: acima dele NADA é enviado (falha fechada).",
@@ -423615,6 +423876,9 @@
    ],
    "temporal": [
     "const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);"
+   ],
+   "pagination": [
+    "1"
    ],
    "uses_service_role": true
   },
@@ -436291,10 +436555,35 @@
   }
  },
  "git": {
-  "sha": "72a27b52f4eeeab697d9039b380f5ac4fa770b9a",
+  "sha": "684bf4ed33219746b2c08989835f862a18d5a247",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "684bf4e",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "Relatório agendado só é enviado se o criador ainda for admin/supervisor; \"Enviar agora\" mostra o estado real (DASH-085) (#3490)",
+    "files": [
+     "docs/pendencias/controle-de-entrega-acesso-dash085.md",
+     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+     "src/hooks/dashboard/useScheduledReportConfigs.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/send-scheduled-report/index.test.ts",
+     "supabase/functions/send-scheduled-report/index.ts"
+    ]
+   },
+   {
+    "sha": "2d503f4",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): IA-066, IA-073 e SLAESC marcados como publicados (#3483)",
+    "files": [
+     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
+     "docs/pendencias/ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md",
+     "docs/pendencias/proteger-na-meros-condia-a-es-ia073.md"
+    ]
+   },
    {
     "sha": "72a27b5",
     "date": "2026-11-30",
@@ -436873,60 +437162,43 @@
      "src/components/talkx/__tests__/talkxRoute.test.ts",
      "src/components/talkx/talkxRoute.ts"
     ]
-   },
-   {
-    "sha": "30bb871",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/hista-rico-journey-ligaa-a-es-e-e-mails-c07.md",
-     "docs/pendencias/journeystatshero-s084.md",
-     "src/components/inbox/chat/ConversationTabContent.tsx",
-     "src/components/inbox/chat/chatMessageNavigation.ts",
-     "src/components/inbox/tabs/JourneyTab.tsx",
-     "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx"
-    ]
-   },
-   {
-    "sha": "5618ef5",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "test: recupera guardas TalkX X051 e inventario de repo (#3432)",
-    "files": [
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/ci.yml",
-     "TESTING_CONVENTION.md",
-     "scripts/automation.config.json",
-     "scripts/db-audit/talkx-kit-usage.test.mjs",
-     "scripts/inventario/gerar-repo.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    9
+    8
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    5
    ],
    [
     "docs/talkx/ESTADOS.md",
     5
    ],
    [
-    "supabase/deployment-manifest.json",
-    4
+    "supabase/functions/send-scheduled-report/index.test.ts",
+    3
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.ts",
+    3
    ],
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
     3
    ],
    [
-    "supabase/functions/send-scheduled-report/index.test.ts",
+    "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
     2
    ],
    [
-    "supabase/functions/send-scheduled-report/index.ts",
+    "docs/pendencias/ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md",
+    2
+   ],
+   [
+    "docs/pendencias/proteger-na-meros-condia-a-es-ia073.md",
     2
    ],
    [
@@ -436971,18 +437243,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/TalkXLiveMonitor.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/integrations/useTalkXMonitorPanel.ts",
     2
    ]
   ]

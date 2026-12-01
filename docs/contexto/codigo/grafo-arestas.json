@@ -9281,7 +9281,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/dashboard/useScheduledReportConfigs.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/invokeEdge.ts"
   ],
   "src/hooks/dashboard/useSentimentTrend.ts": [
    "src/integrations/supabase/client.ts"

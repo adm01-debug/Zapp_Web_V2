@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72a27b52f4eeeab697d9039b380f5ac4fa770b9a` (2026-11-30T22:09:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `684bf4ed33219746b2c08989835f862a18d5a247` (2026-11-30T23:18:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4633), Markdown (4004), SQL (3092), JSON (1939), JavaScript (526), Shell (256), Python (125), YAML (43)
+- linguagens: TypeScript (4634), Markdown (4004), SQL (3092), JSON (1939), JavaScript (526), Shell (256), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 14985 |
-| arquivos_codigo | 5280 |
-| linhas_codigo | 977772 |
+| arquivos_total | 14986 |
+| arquivos_codigo | 5281 |
+| linhas_codigo | 978151 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 226 |
 | migrations | 1185 |
 | cron_jobs | 31 |
-| testes | 2891 |
+| testes | 2892 |
 | workflows | 26 |
 | scripts | 458 |
 | docs_md | 4004 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (919), src/pages (31), src/features (2)
 - hooks: src/hooks (459), src/components (73), src/contexts (2)
 - servicos_logica: src/lib (157), src/services (21), src/utils (8)
-- testes: co-localizado (__tests__) (2156), outro (261), co-localizado (*.test) (206)
+- testes: co-localizado (__tests__) (2157), outro (261), co-localizado (*.test) (206)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (309), scripts/ci (43), scripts/e2e-isolated (41)
@@ -325,7 +325,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `searchbox-budget-alert` (verify_jwt=false) — tabelas: searchbox_usage_daily; chamada por 0 arquivo(s) do front, por SQL/cron
 - `send-email` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `send-rate-limit-alert` — tabelas: blocked_ips, notifications, security_alerts, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `send-scheduled-report` (verify_jwt=false) — tabelas: agent_stats, contacts, conversation_analyses, conversation_sla, messages; chamada por 2 arquivo(s) do front, por SQL/cron
+- `send-scheduled-report` (verify_jwt=false) — tabelas: agent_stats, contacts, conversation_analyses, conversation_sla, messages, profiles, user_roles; chamada por 2 arquivo(s) do front, por SQL/cron
 - `sentiment-alert` — tabelas: contacts, conversation_analyses, profiles, user_settings; chamada por 1 arquivo(s) do front
 - `status` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `sync-call-records` (verify_jwt=false) — tabelas: calls; chamada por 0 arquivo(s) do front
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97764 nós · 164188 arestas · 8887 comunidades · grafo do commit `72a27b52`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), vitest (941), button.tsx (875), @tanstack/react-query (772), lucide-react (769), cn (598), DashboardView.tsx (562), useTeamChatPanel.ts (546), uniqueRealtimeTopic (473), ai-generate.ts (453), react (450), chat.ts (448)
+- 97773 nós · 164212 arestas · 8930 comunidades · grafo do commit `684bf4ed`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5503), react (1526), cn (1363), vitest (1324), lucide-react (1050), card.tsx (904), ref_node_fs (695), ExternalProductManagement.tsx (543), useTalkXSegments.ts (442), ContactDetailPanel.tsx (426), e2e-isolated-runtime.unit.mjs (416), validation.ts (375)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -549,6 +549,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `684bf4ed` Relatório agendado só é enviado se o criador ainda for admin/supervisor; "Enviar agora" mostra o estado real (DASH-085) 
+- 2026-11-30 `2d503f4c` docs(pendencias): IA-066, IA-073 e SLAESC marcados como publicados (#3483)
 - 2026-11-30 `72a27b52` feat(catalogo): rail mostra envios de hoje e dos últimos 7 dias (CT-49) (#3475)
 - 2026-11-30 `a1068397` fix(edge): logger das edges mascara CPF, CNPJ e cartão (IA-059) (#3474)
 - 2026-11-30 `fd40a66d` fix(talkx): default de source da conversão não é mais rejeitado pela RPC (#3471)
@@ -562,8 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `a77d228e` chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)
 - 2026-11-29 `9a1ee76e` fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)
 - 2026-11-29 `2f85ea93` docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)
-- 2026-11-29 `df47c915` fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)
-- 2026-11-29 `317f98f2` feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

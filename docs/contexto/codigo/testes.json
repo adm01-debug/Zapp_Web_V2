@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2891,
+ "total": 2892,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2591
+  "unit": 2592
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2156
+   "arquivos": 2157
   },
   {
    "padrao": "outro",
@@ -18621,6 +18621,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+   "tipo": "unit",
+   "linhas": 140,
+   "testa": [
+    "src/hooks/dashboard/useScheduledReportConfigs.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx",
    "tipo": "unit",
    "linhas": 64,
@@ -25146,11 +25155,11 @@
   {
    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
    "tipo": "unit",
-   "linhas": 960,
+   "linhas": 1096,
    "testa": [
     "supabase/functions/send-scheduled-report/index.ts"
    ],
-   "casos": 43
+   "casos": 51
   },
   {
    "arquivo": "supabase/functions/sentiment-alert/index.test.ts",
@@ -27492,6 +27501,7 @@
   "src/hooks/dashboard/useDashboardStats.ts": 2,
   "src/hooks/dashboard/useDashboardUrlFilters.ts": 1,
   "src/hooks/dashboard/useRecentConversationEvents.ts": 1,
+  "src/hooks/dashboard/useScheduledReportConfigs.ts": 1,
   "src/hooks/dashboard/useSentimentTrend.ts": 2,
   "src/hooks/dashboard/useTodayHourlyVolume.ts": 2,
   "src/hooks/delivery/useUnconfirmedMessages.ts": 2,
@@ -28218,7 +28228,6 @@
    "src/hooks/crm/useSalvarConversationMemory.ts",
    "src/hooks/crm/useTeamProfiles.ts",
    "src/hooks/dashboard/useQueueHealth.ts",
-   "src/hooks/dashboard/useScheduledReportConfigs.ts",
    "src/hooks/evolution/useEvolutionInstance.ts",
    "src/hooks/inbox/useConnectionAuditLogs.ts",
    "src/hooks/inbox/useContactDeliveryStats.ts",

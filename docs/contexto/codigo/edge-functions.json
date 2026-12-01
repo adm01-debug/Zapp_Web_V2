@@ -2828,7 +2828,7 @@
    "nome": "send-scheduled-report",
    "entrada": "supabase/functions/send-scheduled-report/index.ts",
    "arquivos": 1,
-   "linhas": 651,
+   "linhas": 719,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -2836,7 +2836,9 @@
     "contacts",
     "conversation_analyses",
     "conversation_sla",
-    "messages"
+    "messages",
+    "profiles",
+    "user_roles"
    ],
    "rpcs": [
     "claim_scheduled_report",

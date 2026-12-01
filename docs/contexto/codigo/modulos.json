@@ -10844,8 +10844,8 @@
   {
    "modulo": "hooks/dashboard",
    "arquivos": 10,
-   "testes": 10,
-   "linhas": 981,
+   "testes": 11,
+   "linhas": 1016,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
