@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2493,
- "arestas": 8607,
+ "nos": 2495,
+ "arestas": 8613,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
-   "importado_por": 62
+   "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -113,6 +113,10 @@
    "importado_por": 50
   },
   {
+   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+   "importado_por": 50
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 48
   },
@@ -125,10 +129,6 @@
    "importado_por": 47
   },
   {
-   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
-   "importado_por": 47
-  },
-  {
    "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
    "importado_por": 46
   },
@@ -138,7 +138,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -149,12 +149,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "supabase/functions/_shared/ai-usage.ts",
+   "arquivo": "src/lib/supabaseHelpers.ts",
    "importado_por": 40
   },
   {
-   "arquivo": "src/lib/supabaseHelpers.ts",
-   "importado_por": 39
+   "arquivo": "supabase/functions/_shared/ai-usage.ts",
+   "importado_por": 40
   },
   {
    "arquivo": "scripts/e2e-isolated/runtime-contract.mjs",

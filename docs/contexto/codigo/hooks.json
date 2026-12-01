@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 547,
+ "total": 548,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -9339,6 +9339,28 @@
    "coberto_por_testes": 3
   },
   {
+   "arquivo": "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+   "hooks_exportados": [
+    "useTalkXCampaignHeatmap"
+   ],
+   "linhas": 69,
+   "dominio": "hooks/integrations",
+   "tabelas": [],
+   "rpcs": [
+    "talkx_campaign_heatmap"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/talkx/report/TalkXCampaignReport.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/integrations/useTalkXCampaignList.ts",
    "hooks_exportados": [
     "useTalkXCampaign",
@@ -9871,10 +9893,12 @@
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "hooks_exportados": [
     "useAudienceEstimate",
+    "useAudiencePage",
     "useSegmentLibraryStats",
+    "useSegmentOverlap",
     "useTalkXSegments"
    ],
-   "linhas": 890,
+   "linhas": 1056,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -9882,11 +9906,12 @@
    "hooks_internos": [
     "useAuth",
     "useMutation",
+    "useQueries",
     "useQuery",
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXAudienceFilters.tsx",
     "src/components/talkx/TalkXCampaignWizard.tsx",
@@ -9895,6 +9920,7 @@
     "src/components/talkx/TalkXView.tsx",
     "src/components/talkx/segments/RuleRow.tsx",
     "src/components/talkx/segments/RuleValueInput.tsx",
+    "src/components/talkx/segments/SegmentAudienceTabs.tsx",
     "src/components/talkx/segments/SegmentSideList.tsx",
     "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
     "src/components/talkx/segments/segmentBuilderReducer.ts",
@@ -9903,7 +9929,7 @@
     "src/hooks/integrations/useTalkXCampaignSummary.ts",
     "src/hooks/talkx/talkxAiSuggestions.ts"
    ],
-   "coberto_por_testes": 33
+   "coberto_por_testes": 35
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegmentTags.ts",

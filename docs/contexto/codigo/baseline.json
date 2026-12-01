@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0d297a0730deb0eacd8ee4fd0921cc0b97399e4c",
+  "commit": "dc8d2473f1b8c3453ae9175c951171d14f6f470e",
   "branch": "main",
-  "data_commit": "2026-12-01T09:48:41Z",
+  "data_commit": "2026-12-01T09:58:47Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "dc8d2473",
+    "data": "2026-12-01",
+    "assunto": "Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074,"
+   },
    {
     "sha": "0d297a07",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "fb098c7e",
     "data": "2026-12-01",
     "assunto": "Metas do agente: \"Contatos Atendidos\" conta conversas respondidas e \"Taxa de Resolução\" conta encerramentos (#3484)"
-   },
-   {
-    "sha": "8df95fa8",
-    "data": "2026-12-01",
-    "assunto": "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)"
    }
   ],
-  "arquivos_mudados_7d": 2129,
+  "arquivos_mudados_7d": 2145,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 411
+    "mudancas": 415
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 161
+    "mudancas": 165
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -214,16 +214,16 @@
     "mudancas": 24
    },
    {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 15
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 14
    },
    {
     "arquivo": "supabase/schema-catalog.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15032,
-  "arquivos_codigo": 5328,
-  "linhas_codigo": 987292,
+  "arquivos_total": 15037,
+  "arquivos_codigo": 5333,
+  "linhas_codigo": 988189,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 960,
-  "hooks": 547,
+  "componentes": 961,
+  "hooks": 548,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2927,
+  "testes": 2930,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -484,7 +484,7 @@
   },
   "e2e/fixtures": {
    "arquivos": 19,
-   "linhas": 3277
+   "linhas": 3308
   },
   "e2e/ia-percurso.spec.ts": {
    "arquivos": 1,
@@ -580,7 +580,7 @@
   },
   "e2e/talkx-visual.spec.ts": {
    "arquivos": 1,
-   "linhas": 414
+   "linhas": 417
   },
   "e2e/talkx.spec.ts": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2386,
-   "linhas": 406442
+   "arquivos": 2388,
+   "linhas": 406822
   },
   "src/config": {
    "arquivos": 3,
@@ -767,8 +767,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1100,
-   "linhas": 179442
+   "arquivos": 1103,
+   "linhas": 179925
   },
   "src/i18n": {
    "arquivos": 2,
@@ -925,6 +925,10 @@
    "linhas": 1066
   },
   {
+   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+   "linhas": 1056
+  },
+  {
    "arquivo": "src/lib/journey/mappers.ts",
    "linhas": 1046
   },
@@ -943,10 +947,6 @@
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
    "linhas": 1006
-  },
-  {
-   "arquivo": "supabase/functions/ai-proxy/index.ts",
-   "linhas": 1003
   }
  ],
  "qualidade": {

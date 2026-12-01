@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d297a0730` · branch `main` · 2026-12-01 09:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dc8d2473f1` · branch `main` · 2026-12-01 10:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1860,6 +1860,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | QuarantineDecision | allowed \| deleted \| whitelisted | `src/hooks/integrations/useQuarantineMedia.ts` |
 | TalkXRecurrenceFrequency | daily \| weekly | `src/hooks/integrations/useTalkX.ts` |
 | TalkXAbMetric | reply_rate \| click_rate \| delivery_rate | `src/hooks/integrations/useTalkXAbStats.ts` |
+| TalkXHeatmapRpcMetric | sent \| delivered \| replied | `src/hooks/integrations/useTalkXCampaignHeatmap.ts` |
 | TalkXCampaignSortField | name \| status \| sent_count \| scheduled_at \| created_at | `src/hooks/integrations/useTalkXCampaignList.ts` |
 | TALKX_CAMPAIGN_PAGE_SIZES | 10, 20, 50 | `src/hooks/integrations/useTalkXCampaignList.ts` |
 | TALKX_CAMPAIGN_SEARCH_COLUMNS | 'name', 'description', 'message_template' | `src/hooks/integrations/useTalkXCampaignList.ts` |
@@ -1931,8 +1932,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Theme | light \| dark \| system | `src/hooks/ui/useTheme.ts` |
 | ResolvedTheme | light \| dark | `src/hooks/ui/useTheme.ts` |
 | VoiceAgentPhase | idle \| booting \| listening \| processing \| speaking \| error | `src/hooks/voice/types.ts` |
-| VoiceActionLevel | success \| info \| warning | `src/hooks/voice/voiceActionPlan.ts` |
-| … +175 linhas — lista completa em `context.json` | | |
+| … +176 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3947,6 +3947,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CODIGO_SEM_PERMISSAO` | `'42501'` | `src/components/talkx/kit/states.tsx` |
 | `DEFAULT_TIMEZONE` | `'America/Sao_Paulo'` | `src/components/talkx/report/TalkXCampaignReport.tsx` |
 | `REPORT_SAMPLE_LIMIT` | `20` | `src/components/talkx/report/talkxReportData.ts` |
+| `PREVIEW_PAGE_SIZE` | `25` | `src/components/talkx/segments/SegmentAudienceTabs.tsx` |
 | `HISTORY_LIMIT` | `50` | `src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `COALESCE_MS` | `800` | `src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `SEGMENT_DESCRIPTION_MAX` | `160` | `src/components/talkx/segments/segmentValidation.ts` |
@@ -3996,8 +3997,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `TARGET_UPDATE_INTERVAL_MS` | `120` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `PAGE_SIZE` | `50` | `src/features/talk-me/useTalkMeQueue.ts` |
 | `MAX_RECONCILE_PAGES` | `3` | `src/features/talk-me/useTalkMeQueue.ts` |
-| `REALTIME_DEBOUNCE_MS` | `350` | `src/features/talk-me/useTalkMeQueue.ts` |
-| … +759 linhas — lista completa em `context.json` | | |
+| … +763 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4823,7 +4823,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23884 testes em 2532 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23918 testes em 2535 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4934,6 +4934,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/catalog/__tests__/ContactSelectionStep.test.tsx` | 29 | ContactSelectionStep · botão de enviar fica desabilitado sem contato selecionado · com contato selecionado, o botão habilita e mostra o nome · sem busca e sem resultados, mostra o estado vazio de  … |
 | `src/components/email/__tests__/EmailContactPanel.test.tsx` | 29 | EmailContactPanel · renders only the safe company fields returned by the Email context · does not mistake a disabled CRM integration for a missing company · informs an authorized user when the explicit company link fails … |
 | `src/components/inbox/tabs/journey/__tests__/JourneyStatsHero.test.tsx` | 29 | JourneyStatsHero — estrutura e dados · renderiza os dois blocos com os valores do contato e do período · mantém a grade de 2 colunas no celular e 4 no desktop nos dois blocos de cartões · com dados vazios mostra traços e estados vazios, sem quebrar … |
+| `src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx` | 29 | talkxReportData · talkxReportSeriesFromRows · retorna array vazio para entrada vazia · agrupa 2 envios do mesmo dia em um único balde … |
 | `src/components/tasks/__tests__/WorkItemSheet.test.tsx` | 29 | WorkItemSheet — FASE C (etapas 23–25) · 23: abre com os 8 campos e fecha no Esc · 25: Salvar só habilita com mudança, salva o patch e fecha · 24: após preencher o motivo, salvar leva o motivo pelo move … |
 | `src/components/team-chat/__tests__/team-chat-comprehensive.test.ts` | 29 | Team Chat — autenticação · useSendTeamMessage recusa o envio sem perfil e não chega ao banco · useSendTeamMessage grava a mensagem quando há perfil · Team Chat — regras usadas pela produção … |
 | `src/hooks/__tests__/useChatSearch.test.ts` | 29 | useChatSearch · returns empty results initially · searches text content after debounce · excludes deleted messages … |
@@ -4971,7 +4972,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `e2e/navegacao-modulos.spec.ts` | 24 | Navegação por todos os módulos (desktop) · abre as 42 entradas mapeadas, o modo Quadro de Tarefas e a busca global sem erro de console nem requisição falha · Navegação por todos os módulos (celular 390x844) · abre as 42 entradas mapeadas pelo menu móvel, o modo Quadro de Tarefas e a busca do cabeçalho sem erro de console nem requisição falha … |
 | `src/components/inbox/__tests__/ConversationTabs.test.tsx` | 24 | etapa 75 — ConversationTabs (8 abas da fusão) · renderiza as 8 abas e nenhuma aba removida · badge de Tarefas mostra tasksOpen · não renderiza badge quando o contador é zero … |
 | `src/components/inbox/chat/__tests__/ChatSearchBar.test.tsx` | 24 | ChatSearchBar · renders nothing when closed · renders input and filters when open · finds messages by text content … |
-| `src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx` | 24 | talkxReportData · talkxReportSeriesFromRows · retorna array vazio para entrada vazia · agrupa 2 envios do mesmo dia em um único balde … |
 | `src/hooks/__tests__/useBitrixApi.test.ts` | 24 | useBitrixApi · initializes with loading false · initializes with error null · exposes listLeads function … |
 | `src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts` | 24 | mapeamento ação -> payload da edge function · $name envia $action com o corpo do roteador · envia a mensagem pelo caminho da edge function, nunca direto para a Evolution · expõe exatamente as funções do contrato (nada a mais, nada a menos) … |
 | `src/hooks/system/__tests__/useSecurityPushNotifications.test.ts` | 24 | useSecurityPushNotifications — envio do alerta · com push disponível envia notificação com IP, urgência e vibração longa · severidade baixa não exige interação e usa vibração curta · descrição ausente cai no texto padrão … |
@@ -5127,7 +5127,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
-| … +2232 linhas — lista completa em `context.json` | | |
+| … +2235 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5648,4 +5648,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | prazo (`na`) é NEUTRO: o kit não tem tom neutro e está fora do escopo deste | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | * Linha de apoio: duração consumida contra o prazo; sem desfecho, o prazo; sem nada, o instante. */ | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | * Catálogo e coleções do WhatsApp Business do CONTATO (`get-catalog` e | `src/components/inbox/contact-details/WhatsAppCatalogSection.tsx` |
-| … +1943 linhas — lista completa em `context.json` | |
+| … +1947 linhas — lista completa em `context.json` | |

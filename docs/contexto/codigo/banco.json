@@ -33785,6 +33785,11 @@
    "usada_em": 1
   },
   {
+   "nome": "talkx_campaign_heatmap",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "talkx_campaign_launch_checks",
    "definida": true,
    "usada_em": 1

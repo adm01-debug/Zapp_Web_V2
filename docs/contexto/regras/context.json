@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0d297a0730deb0eacd8ee4fd0921cc0b97399e4c",
+  "sha": "dc8d2473f1b8c3453ae9175c951171d14f6f470e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 09:49 UTC",
-  "files_total": 14880,
-  "code_files": 8393,
-  "code_lines": 1268873
+  "generated_at": "2026-12-01 10:00 UTC",
+  "files_total": 14885,
+  "code_files": 8398,
+  "code_lines": 1269770
  },
  "version": "1.3.2",
- "facts_hash": "7e0f78a5ec241453",
+ "facts_hash": "b94227a109d01c36",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2565,
-   ".ts": 2111,
+   ".tsx": 2569,
+   ".ts": 2112,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74701,7 +74701,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2388,
+  "components_count": 2390,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76356,6 +76356,10 @@
     "file": "src/hooks/integrations/useTalkXAnalytics.ts"
    },
    {
+    "name": "useTalkXCampaignHeatmap",
+    "file": "src/hooks/integrations/useTalkXCampaignHeatmap.ts"
+   },
+   {
     "name": "useTalkXCampaignList",
     "file": "src/hooks/integrations/useTalkXCampaignList.ts"
    },
@@ -76461,6 +76465,14 @@
    },
    {
     "name": "useAudienceEstimate",
+    "file": "src/hooks/integrations/useTalkXSegments.ts"
+   },
+   {
+    "name": "useAudiencePage",
+    "file": "src/hooks/integrations/useTalkXSegments.ts"
+   },
+   {
+    "name": "useSegmentOverlap",
     "file": "src/hooks/integrations/useTalkXSegments.ts"
    },
    {
@@ -77721,7 +77733,7 @@
   {
    "module": "e2e",
    "files": 81,
-   "lines": 19166,
+   "lines": 19200,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -77741,7 +77753,7 @@
     "onboarding-isolated.ts: withFreshOnboardingUser, test, gotoOnboardingContacts",
     "onboarding.ts: OVERLAY_ONBOARDING, TITULO_ONBOARDING, dispensarOnboarding",
     "supabase-env.ts: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_STORAGE_KEY",
-    "talkx-demo.ts: ESCRITA_NAO_PREVISTA, TalkXDemoData, FixtureVaziaError, loadDemoData, fixturesComDados, fixturesVazias",
+    "talkx-demo.ts: ESCRITA_NAO_PREVISTA, TalkXDemoData, RPCS_LEITURA_FIXTURE, FixtureVaziaError, loadDemoData, fixturesComDados",
     "dados.ts: E2E_ARQUIVOS, caminhoObjeto, locatorObjeto",
     "tema.ts: TemaE2E, CONTRASTE_MINIMO, aplicarTema, contrasteNumerico, duracaoMaximaDeTransicao",
     "a11y-impactos.ts: ViolacaoA11y, filtrarViolacoesBloqueantes"
@@ -78214,8 +78226,8 @@
   },
   {
    "module": "src/components",
-   "files": 2386,
-   "lines": 406442,
+   "files": 2388,
+   "lines": 406822,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78562,8 +78574,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1100,
-   "lines": 179442,
+   "files": 1103,
+   "lines": 179925,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -85927,6 +85939,9 @@
    "talkx_block_recipient": [
     "src/components/talkx/tracking/TalkXRecipientRowActions.tsx"
    ],
+   "talkx_campaign_heatmap": [
+    "src/hooks/integrations/useTalkXCampaignHeatmap.ts"
+   ],
    "talkx_campaign_launch_checks": [
     "src/hooks/integrations/useTalkXLaunchChecks.ts"
    ],
@@ -89323,6 +89338,11 @@
     "file": "src/hooks/integrations/useTalkXAbStats.ts",
     "name": "TalkXAbMetric",
     "values": "reply_rate | click_rate | delivery_rate"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+    "name": "TalkXHeatmapRpcMetric",
+    "values": "sent | delivered | replied"
    },
    {
     "file": "src/hooks/integrations/useTalkXCampaignList.ts",
@@ -101850,6 +101870,10 @@
     "text": "não pode afunilar ao contrário."
    },
    {
+    "file": "src/components/talkx/report/TalkXCampaignReport.tsx",
+    "text": "X074 — grade de Envios agregada no servidor; erro/permissão → amostra do cliente."
+   },
+   {
     "file": "src/components/talkx/report/talkxReportCharts.ts",
     "text": "cartões usam ficam separadas do `.tsx` (regra `react-refresh/only-export-components`"
    },
@@ -101868,6 +101892,10 @@
    {
     "file": "src/components/talkx/segments/RuleValueInput.tsx",
     "text": "* Rótulo legível de cada valor canônico, para EXIBIÇÃO. O que é gravado na regra"
+   },
+   {
+    "file": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+    "text": "componente não fala com o banco (regra do lint: só hook importa o client)."
    },
    {
     "file": "src/components/talkx/segments/SegmentTagsBlock.tsx",
@@ -103714,6 +103742,10 @@
     "text": "* Sem `variantId` a decisão é automática (o banco aplica a regra dos 2"
    },
    {
+    "file": "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+    "text": "42501 (sem permissão) não melhora com retry; o relatório cai na amostra."
+   },
+   {
     "file": "src/hooks/integrations/useTalkXCampaignPace.ts",
     "text": "* `true` quando o erro é falta de permissão (42501), não falha de leitura. */"
    },
@@ -103879,11 +103911,15 @@
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
-    "text": "* O estado é PRESERVADO e apenas marcado com `seglib`: passar `null` (ou um"
+    "text": "* O público não pode ser listado aqui: só condições \"em breve\" (público"
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
-    "text": "* O lote é dividido em chamadas de no máximo `BULK_ACTION_MAX_IDS` (a RPC recusa"
+    "text": "(campo \"em breve\" entra na conta, ponteOnly e regra incompleta dão erro) e o"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "text": "* O estado é PRESERVADO e apenas marcado com `seglib`: passar `null` (ou um"
    },
    {
     "file": "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
@@ -118631,6 +118667,11 @@
     "value": "20"
    },
    {
+    "file": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+    "name": "PREVIEW_PAGE_SIZE",
+    "value": "25"
+   },
+   {
     "file": "src/components/talkx/segments/segmentBuilderReducer.ts",
     "name": "HISTORY_LIMIT",
     "value": "50"
@@ -119769,6 +119810,21 @@
     "file": "src/hooks/integrations/useTalkXSegments.ts",
     "name": "AUDIENCE_RPC_PAGE_LIMIT",
     "value": "1000"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "name": "PONTE_ONLY_REASON",
+    "value": "'usa setor/UF do CRM, que a contagem direta não resolve'"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "name": "COMING_SOON_ONLY_REASON",
+    "value": "'só tem condições \""
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "name": "SEGMENT_OVERLAP_MAX",
+    "value": "10"
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
@@ -129278,6 +129334,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+    "field": "status",
+    "value": "ok",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+    "field": "status",
+    "value": "skipped",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/talkx/segments/SegmentSideList.tsx",
     "field": "status",
     "value": "all",
@@ -132635,6 +132715,54 @@
     "file": "src/hooks/integrations/useTalkXSegments.ts",
     "field": "status",
     "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "skipped",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "loading",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "skipped",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "loading",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "field": "status",
+    "value": "ok",
     "kind": "escreve"
    },
    {
@@ -178922,6 +179050,38 @@
     "name": "texto não numérico não entra e a regra segue incompleta"
    },
    {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "SegmentAudienceTabs"
+   },
+   {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "Prévia lista os contatos (telefone mascarado do servidor) e não conta nada antes de abrir Sobreposição"
+   },
+   {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "Prévia vazia mostra o estado vazio"
+   },
+   {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "erro da Prévia mostra "
+   },
+   {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "Prévia de segmento com setor/UF do CRM diz "
+   },
+   {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "público múltiplo exato da página: "
+   },
+   {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "Sobreposição só conta ao abrir a aba e mostra intersecção e %"
+   },
+   {
+    "file": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+    "name": "Sobreposição sem outros segmentos mostra o estado vazio"
+   },
+   {
     "file": "src/components/talkx/__tests__/SegmentTagsBlock.test.tsx",
     "name": "SegmentTagsBlock"
    },
@@ -185292,6 +185452,26 @@
    {
     "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
     "name": "monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "X074 — mapa de Envios vem da RPC talkx_campaign_heatmap"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "com a métrica Envios, a grade é a da RPC (campanha inteira), não a da amostra"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "Respostas continua pela hora da resposta, na amostra (a RPC conta pela hora do envio)"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "fuso da campanha diferente do fuso da RPC → volta para a amostra"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "RPC com erro de permissão (42501) → volta para a amostra sem quebrar a tela"
    },
    {
     "file": "src/components/talkx/report/__tests__/TalkXReportFunnel.test.tsx",
@@ -206758,6 +206938,46 @@
     "name": "erro que não é de coluna ausente continua lançando (sem retentativa cega)"
    },
    {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "talkxHeatmapCellsToGrid"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "dow 0 (domingo no Postgres) vai para a linha 6 e dow 1 (segunda) para a linha 0"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "lê a métrica pedida (delivered/replied) da mesma célula"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "cells vazio dá grade 7x24 de zeros"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "payload sem cells (ou nulo) dá null para cair na amostra do cliente"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "ignora dow/hour fora da faixa"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "useTalkXCampaignHeatmap"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "chama talkx_campaign_heatmap com o id da campanha"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "erro 42501 (sem permissão) vira isError, sem retry"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+    "name": "sem campanha não consulta"
+   },
+   {
     "file": "src/hooks/integrations/__tests__/useTalkXCampaignList.test.ts",
     "name": "useTalkXCampaignList — paginação no servidor (X078)"
    },
@@ -207716,6 +207936,50 @@
    {
     "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
     "name": "contagem válida continua passando (sem "
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "useSegmentOverlap"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "A=10, B=8, A∪B=14 → intersecção 4 e 40% de A, sem p_segment_ids"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "segmento com setor/UF do CRM (ponteOnly) é pulado sem chamar a RPC para ele"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "segmento só com condições "
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "disabled (aba fechada) não faz nenhuma contagem"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "compara no máximo ${SEGMENT_OVERLAP_MAX} segmentos e avisa o corte"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "erro da RPC vira estado de erro na linha"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "useAudiencePage"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "Próxima manda p_after=next_after, para em has_more=false e Anterior volta ao cursor anterior"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "segmento só com condições "
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+    "name": "segmento com setor/UF do CRM (ponteOnly) não consulta, não vira erro e marca notComputable com o motivo"
    },
    {
     "file": "src/hooks/integrations/__tests__/useTalkXSegments.dia-calendario.test.ts",
@@ -265338,6 +265602,7 @@
       "compara:src/components/multiplix/MultiplixMonitor.tsx",
       "compara:src/components/security/SecurityOverview.tsx",
       "compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
+      "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
       "compara:src/features/talk-me/TalkMeView.tsx",
       "compara:src/hooks/delivery/useUnconfirmedMessages.ts",
       "compara:src/pages/SSOCallback.tsx",
@@ -265352,6 +265617,7 @@
       "escreve:src/features/talk-me/TalkMeView.tsx",
       "escreve:src/hooks/inbox/useConnectionsManager.ts",
       "escreve:src/hooks/inbox/useRealtimeInbox.ts",
+      "escreve:src/hooks/integrations/useTalkXSegments.ts",
       "escreve:supabase/functions/_shared/ai-conversation-pipeline.ts",
       "escreve:supabase/functions/_shared/ai-generate.ts",
       "escreve:supabase/functions/_shared/ai-response-contracts.ts",
@@ -265385,6 +265651,7 @@
       "compara:src/components/inbox/location-picker/SuggestionList.tsx",
       "compara:src/components/multiplix/MultiplixMonitor.tsx",
       "compara:src/components/security/SecurityOverview.tsx",
+      "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
       "compara:src/features/talk-me/TalkMeView.tsx",
       "compara:src/hooks/crm/useConversationMemory.ts",
       "compara:src/hooks/inbox/useConnectionsManager.ts",
@@ -265396,7 +265663,8 @@
       "escreve:src/hooks/gmail/useContactUnreadEmails.ts",
       "escreve:src/hooks/gmail/useUnreadEmailCount.ts",
       "escreve:src/hooks/inbox/useConnectionsManager.ts",
-      "escreve:src/hooks/inbox/useRealtimeInbox.ts"
+      "escreve:src/hooks/inbox/useRealtimeInbox.ts",
+      "escreve:src/hooks/integrations/useTalkXSegments.ts"
      ],
      "ready": [
       "compara:src/components/admin/MediaMigrationTool.tsx",
@@ -265708,12 +265976,14 @@
       "compara:src/components/inbox/contact-details/sidebar/SinguProfileSection.tsx",
       "compara:src/components/inbox/location-picker/SuggestionList.tsx",
       "compara:src/components/monitoring/MonitoringDiagnosticPanel.tsx",
+      "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
       "compara:src/components/talkx/tracking/TalkXResumeChecklist.tsx",
       "escreve:src/components/dashboard/systemHealth.ts",
       "escreve:src/components/inbox/contact-details/sidebar/ProfessionalSection.tsx",
       "escreve:src/components/monitoring/MonitoringDiagnosticPanel.tsx",
       "escreve:src/hooks/gmail/useUnreadEmailCount.ts",
       "escreve:src/hooks/integrations/useTalkXResumeChecklist.ts",
+      "escreve:src/hooks/integrations/useTalkXSegments.ts",
       "escreve:src/hooks/sla/useSLACalculation.ts",
       "escreve:supabase/functions/_shared/ai-conversation-pipeline.ts",
       "escreve:supabase/functions/_shared/ai-response-contracts.ts",
@@ -266063,7 +266333,9 @@
       "compara:src/components/talkx/TalkXTemplates.tsx"
      ],
      "skipped": [
-      "compara:src/components/talkx/tracking/TalkXRecipientRowActions.tsx"
+      "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
+      "compara:src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
+      "escreve:src/hooks/integrations/useTalkXSegments.ts"
      ],
      "attention": [
       "compara:src/components/talkx/tracking/TalkXResumeChecklist.tsx",
@@ -302227,7 +302499,7 @@
   },
   "e2e/talkx-visual.spec.ts": {
    "path": "e2e/talkx-visual.spec.ts",
-   "lines": 414,
+   "lines": 417,
    "is_test": true,
    "rule_comments": [
     "* Override do deadline do watchdog de boot (index.html). */",
@@ -302242,7 +302514,9 @@
     "await expect(page.getByRole('button', { name: 'Ajuda' })).toBeVisible({ timeout: 30_000 });",
     "{ n: '08', nome: 'Nova campanha', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=1'); await expect(p.getByRole('heading', { name …",
     "{ n: '09', nome: 'Revisão final e confirmação', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=4'); await expect(p.getByRole('he …",
-    "{ n: '11', nome: 'Monitor ao vivo', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-501&screen=monitor'); await expect(p.getByRole( …"
+    "{ n: '11', nome: 'Monitor ao vivo', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-501&screen=monitor'); await expect(p.getByRole( …",
+    "{ n: '13', nome: 'Campanha pausada e retomada', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-701&screen=paused'); await expect(p …",
+    "{ n: '14', nome: 'Relatório da campanha concluída', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-702&screen=report'); await expe …"
    ],
    "tests": [
     "tela ${tela.n} — ${tela.nome}",
@@ -302903,10 +303177,11 @@
   },
   "e2e/fixtures/talkx-demo.ts": {
    "path": "e2e/fixtures/talkx-demo.ts",
-   "lines": 420,
+   "lines": 451,
    "exports": [
     "const ESCRITA_NAO_PREVISTA",
     "type TalkXDemoData",
+    "const RPCS_LEITURA_FIXTURE",
     "class FixtureVaziaError",
     "function loadDemoData",
     "function fixturesComDados",
@@ -302918,6 +303193,12 @@
     "function installFakeSession",
     "function mockTalkXAuth",
     "function mockTalkXVisual"
+   ],
+   "enums": [
+    {
+     "name": "RPCS_LEITURA_FIXTURE",
+     "values": "'talkx_campaign_report', 'talkx_campaign_heatmap', 'talkx_campaign_queue_by_segment', 'talkx_campaign_segment_progress', 'talkx_benchmarks',"
+    }
    ],
    "params": [
     {
@@ -350233,7 +350514,7 @@
   },
   "src/components/talkx/TalkXSegments.tsx": {
    "path": "src/components/talkx/TalkXSegments.tsx",
-   "lines": 844,
+   "lines": 847,
    "exports": [
     "function TalkXSegments"
    ],
@@ -351507,6 +351788,21 @@
     "RuleValueInput · número (TL-131)",
     "descarta texto e mantém um decimal só, sem máscara",
     "texto não numérico não entra e a regra segue incompleta"
+   ]
+  },
+  "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx": {
+   "path": "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+   "lines": 128,
+   "is_test": true,
+   "tests": [
+    "SegmentAudienceTabs",
+    "Prévia lista os contatos (telefone mascarado do servidor) e não conta nada antes de abrir Sobreposição",
+    "Prévia vazia mostra o estado vazio",
+    "erro da Prévia mostra ",
+    "Prévia de segmento com setor/UF do CRM diz ",
+    "público múltiplo exato da página: ",
+    "Sobreposição só conta ao abrir a aba e mostra intersecção e %",
+    "Sobreposição sem outros segmentos mostra o estado vazio"
    ]
   },
   "src/components/talkx/__tests__/SegmentTagsBlock.test.tsx": {
@@ -352995,7 +353291,7 @@
   },
   "src/components/talkx/__tests__/TalkXSegments.gradeEPainel.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSegments.gradeEPainel.test.tsx",
-   "lines": 247,
+   "lines": 249,
    "is_test": true,
    "tests": [
     "TalkXSegments · cartão da grade",
@@ -355554,7 +355850,7 @@
   },
   "src/components/talkx/report/TalkXCampaignReport.tsx": {
    "path": "src/components/talkx/report/TalkXCampaignReport.tsx",
-   "lines": 388,
+   "lines": 402,
    "exports": [
     "interface TalkXCampaignReportProps",
     "function TalkXCampaignReport"
@@ -355573,7 +355869,8 @@
     }
    ],
    "rule_comments": [
-    "não pode afunilar ao contrário."
+    "não pode afunilar ao contrário.",
+    "X074 — grade de Envios agregada no servidor; erro/permissão → amostra do cliente."
    ]
   },
   "src/components/talkx/report/TalkXReportFunnel.tsx": {
@@ -355686,7 +355983,7 @@
   },
   "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx": {
    "path": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-   "lines": 316,
+   "lines": 388,
    "is_test": true,
    "tests": [
     "talkxReportData",
@@ -355712,7 +356009,12 @@
     "renderiza os três cartões gráficos quando KPIs estão disponíveis",
     "hasConversionSource é false — série Conversões não é renderizada",
     "falha ao gerar o PDF avisa o usuário e libera o botão",
-    "monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)"
+    "monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)",
+    "X074 — mapa de Envios vem da RPC talkx_campaign_heatmap",
+    "com a métrica Envios, a grade é a da RPC (campanha inteira), não a da amostra",
+    "Respostas continua pela hora da resposta, na amostra (a RPC conta pela hora do envio)",
+    "fuso da campanha diferente do fuso da RPC → volta para a amostra",
+    "RPC com erro de permissão (42501) → volta para a amostra sem quebrar a tela"
    ]
   },
   "src/components/talkx/report/__tests__/TalkXReportFunnel.test.tsx": {
@@ -355783,6 +356085,45 @@
     "`1.2.3` -> `1.23`). Texto puro fica vazio e a regra segue incompleta",
     "* Rótulo legível de cada valor canônico, para EXIBIÇÃO. O que é gravado na regra"
    ]
+  },
+  "src/components/talkx/segments/SegmentAudienceTabs.tsx": {
+   "path": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+   "lines": 161,
+   "exports": [
+    "function SegmentAudienceTabs"
+   ],
+   "params": [
+    {
+     "name": "PREVIEW_PAGE_SIZE",
+     "value": "25"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "componente não fala com o banco (regra do lint: só hook importa o client)."
+   ],
+   "doc": "X109 — sub-abas \"Prévia e Contatos\" e \"Sobreposição\" do painel de detalhes do segmento. Os dados vêm dos hooks (useAudiencePage / useSegmentOverlap); o componente não fala com o banco (regra do lint: só hook importa o client). O conteúdo de cada aba só monta com a aba ativa (Radix desmonta a inativa …"
   },
   "src/components/talkx/segments/SegmentSideList.tsx": {
    "path": "src/components/talkx/segments/SegmentSideList.tsx",
@@ -382188,6 +382529,34 @@
     "useTalkXAnalytics"
    ]
   },
+  "src/hooks/integrations/useTalkXCampaignHeatmap.ts": {
+   "path": "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+   "lines": 69,
+   "exports": [
+    "type TalkXHeatmapRpcMetric",
+    "interface TalkXHeatmapRpcCell",
+    "interface TalkXHeatmapRpcPayload",
+    "interface TalkXHeatmapGrid",
+    "function talkxHeatmapCellsToGrid",
+    "function useTalkXCampaignHeatmap"
+   ],
+   "rpc": [
+    "talkx_campaign_heatmap"
+   ],
+   "enums": [
+    {
+     "name": "TalkXHeatmapRpcMetric",
+     "values": "sent | delivered | replied"
+    }
+   ],
+   "rule_comments": [
+    "42501 (sem permissão) não melhora com retry; o relatório cai na amostra."
+   ],
+   "doc": "X074 — mapa de calor agregado no servidor (RPC `talkx_campaign_heatmap`). O relatório (tela 14) montava a grade de Envios sobre uma amostra de até REPORT_SAMPLE_LIMIT destinatários; a RPC conta a campanha inteira. Atenção ao significado: a RPC agrupa por hora de ENVIO (`sent_at`) e conta `replied`/` …",
+   "hooks": [
+    "useTalkXCampaignHeatmap"
+   ]
+  },
   "src/hooks/integrations/useTalkXCampaignList.ts": {
    "path": "src/hooks/integrations/useTalkXCampaignList.ts",
    "lines": 488,
@@ -383300,7 +383669,7 @@
   },
   "src/hooks/integrations/useTalkXSegments.ts": {
    "path": "src/hooks/integrations/useTalkXSegments.ts",
-   "lines": 890,
+   "lines": 1056,
    "exports": [
     "type RuleField",
     "type RuleOp",
@@ -383321,6 +383690,12 @@
     "interface AudienceContact",
     "function resolveAudience",
     "function useAudienceEstimate",
+    "interface AudiencePage",
+    "function fetchAudiencePage",
+    "function useAudiencePage",
+    "const SEGMENT_OVERLAP_MAX",
+    "type SegmentOverlapRow",
+    "function useSegmentOverlap",
     "interface TalkXSegmentLibraryMonth",
     "interface TalkXSegmentLibraryConversion",
     "interface TalkXSegmentLibraryStats",
@@ -383404,6 +383779,18 @@
      "value": "1000"
     },
     {
+     "name": "PONTE_ONLY_REASON",
+     "value": "'usa setor/UF do CRM, que a contagem direta não resolve'"
+    },
+    {
+     "name": "COMING_SOON_ONLY_REASON",
+     "value": "'só tem condições \""
+    },
+    {
+     "name": "SEGMENT_OVERLAP_MAX",
+     "value": "10"
+    },
+    {
      "name": "SEGMENT_LIBRARY_OWNER_NONE",
      "value": "'sem-proprietario'"
     },
@@ -383420,6 +383807,46 @@
     {
      "field": "status",
      "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
      "kind": "escreve"
     },
     {
@@ -383451,11 +383878,14 @@
     "Coluna uuid nao compara com string vazia (`eq.`): \"vazio\" aqui e apenas nulo.",
     "vazio ainda representa a base inteira, mas uma regra inválida nunca pode ser",
     "mascarado pelo servidor e a paginação percorre até `limit` (ou o fim da lista).",
-    "* O estado é PRESERVADO e apenas marcado com `seglib`: passar `null` (ou um",
-    "* O lote é dividido em chamadas de no máximo `BULK_ACTION_MAX_IDS` (a RPC recusa"
+    "* O público não pode ser listado aqui: só condições \"em breve\" (público",
+    "(campo \"em breve\" entra na conta, ponteOnly e regra incompleta dão erro) e o",
+    "* O estado é PRESERVADO e apenas marcado com `seglib`: passar `null` (ou um"
    ],
    "hooks": [
     "useAudienceEstimate",
+    "useAudiencePage",
+    "useSegmentOverlap",
     "useSegmentLibraryStats",
     "useTalkXSegments"
    ],
@@ -384848,6 +385278,23 @@
     "erro que não é de coluna ausente continua lançando (sem retentativa cega)"
    ]
   },
+  "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx": {
+   "path": "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "talkxHeatmapCellsToGrid",
+    "dow 0 (domingo no Postgres) vai para a linha 6 e dow 1 (segunda) para a linha 0",
+    "lê a métrica pedida (delivered/replied) da mesma célula",
+    "cells vazio dá grade 7x24 de zeros",
+    "payload sem cells (ou nulo) dá null para cair na amostra do cliente",
+    "ignora dow/hour fora da faixa",
+    "useTalkXCampaignHeatmap",
+    "chama talkx_campaign_heatmap com o id da campanha",
+    "erro 42501 (sem permissão) vira isError, sem retry",
+    "sem campanha não consulta"
+   ]
+  },
   "src/hooks/integrations/__tests__/useTalkXCampaignList.test.ts": {
    "path": "src/hooks/integrations/__tests__/useTalkXCampaignList.test.ts",
    "lines": 579,
@@ -385312,6 +385759,32 @@
     "modo diferente de count é recusado (a resposta não é a contagem pedida)",
     "público realmente vazio continua devolvendo 0",
     "contagem válida continua passando (sem "
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx": {
+   "path": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+   "lines": 161,
+   "is_test": true,
+   "doc": "X109 — hooks das sub-abas \"Prévia e Contatos\" (useAudiencePage) e \"Sobreposição\" (useSegmentOverlap) do detalhe do segmento. Sobreposição: |A ∩ B| = |A| + |B| − |A ∪ B|, com as três contagens na RPC talkx_resolve_audience montadas no cliente (splitRules), nunca por p_segment_ids — o servidor leria a …",
+   "calc_fns": [
+    {
+     "name": "valoresDe",
+     "params": "args: Record<string, unknown>",
+     "body": ""
+    }
+   ],
+   "tests": [
+    "useSegmentOverlap",
+    "A=10, B=8, A∪B=14 → intersecção 4 e 40% de A, sem p_segment_ids",
+    "segmento com setor/UF do CRM (ponteOnly) é pulado sem chamar a RPC para ele",
+    "segmento só com condições ",
+    "disabled (aba fechada) não faz nenhuma contagem",
+    "compara no máximo ${SEGMENT_OVERLAP_MAX} segmentos e avisa o corte",
+    "erro da RPC vira estado de erro na linha",
+    "useAudiencePage",
+    "Próxima manda p_after=next_after, para em has_more=false e Anterior volta ao cursor anterior",
+    "segmento só com condições ",
+    "segmento com setor/UF do CRM (ponteOnly) não consulta, não vira erro e marca notComputable com o motivo"
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXSegments.dia-calendario.test.ts": {
@@ -439907,10 +440380,37 @@
   }
  },
  "git": {
-  "sha": "0d297a0730deb0eacd8ee4fd0921cc0b97399e4c",
+  "sha": "dc8d2473f1b8c3453ae9175c951171d14f6f470e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "dc8d247",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074, X004, X109) (#3512)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/mapa-de-calor-top-segmentos-ranking-x074.md",
+     "docs/pendencias/ra-gua-visual-print-ao-lado-do-mock-x004.md",
+     "docs/pendencias/sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md",
+     "docs/talkx/ESTADOS.md",
+     "docs/talkx/v4/etapas/F00-regua-e-governanca.md",
+     "e2e/fixtures/talkx-demo.ts",
+     "e2e/fixtures/talkx-demo/14-relatorio-campanha-concluida.json",
+     "e2e/talkx-visual.spec.ts",
+     "src/components/talkx/TalkXSegments.tsx",
+     "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
+     "src/components/talkx/__tests__/TalkXSegments.gradeEPainel.test.tsx",
+     "src/components/talkx/report/TalkXCampaignReport.tsx",
+     "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+     "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+     "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
+     "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
+     "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+     "src/hooks/integrations/useTalkXSegments.ts"
+    ]
+   },
    {
     "sha": "0d297a0",
     "date": "2026-12-01",
@@ -440474,17 +440974,6 @@
      "supabase/functions/send-scheduled-report/index.test.ts",
      "supabase/functions/send-scheduled-report/index.ts"
     ]
-   },
-   {
-    "sha": "2d503f4",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): IA-066, IA-073 e SLAESC marcados como publicados (#3483)",
-    "files": [
-     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
-     "docs/pendencias/ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md",
-     "docs/pendencias/proteger-na-meros-condia-a-es-ia073.md"
-    ]
    }
   ],
   "hot_files": [
@@ -440498,7 +440987,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    4
+    5
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -440515,6 +441004,10 @@
    [
     "src/components/inbox/AIConversationAssistant.tsx",
     3
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    2
    ],
    [
     "src/hooks/inbox/useObjectionDetector.ts",
@@ -440562,10 +441055,6 @@
    ],
    [
     "supabase/functions/ai-conversation-analysis/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/classify-audio-meme/index.test.ts",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 960,
+ "total": 961,
  "orfaos": 38,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -11801,10 +11801,11 @@
     "TalkXCampaignReportProps"
    ],
    "export_default": null,
-   "linhas": 388,
+   "linhas": 402,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useDownloadPermission",
+    "useTalkXCampaignHeatmap",
     "useTalkXSegmentProgress"
    ],
    "tabelas": [],
@@ -11880,6 +11881,23 @@
    "linhas": 149,
    "dominio": "components/talkx",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+   "exports": [
+    "SegmentAudienceTabs"
+   ],
+   "export_default": null,
+   "linhas": 161,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useAudiencePage",
+    "useSegmentOverlap"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12233,7 +12251,7 @@
     "TalkXSegments"
    ],
    "export_default": null,
-   "linhas": 844,
+   "linhas": 847,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",
@@ -14992,7 +15010,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "orfao": false
   },
   {
