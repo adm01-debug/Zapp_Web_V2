@@ -3,6 +3,7 @@ import { subDays, subHours } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { aggregateScores } from '@/lib/ai-values';
 import { classifySentiment, type SentimentClass } from '@/lib/sentiment-classes';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 
 /**
  * DASH-CONTROLS-001 (ponto 1): "Análises Recentes" era um estado vazio fixo e
@@ -67,12 +68,22 @@ export function useAIInsights(period: InsightPeriod) {
   return useQuery({
     queryKey: ['ai-insights', period],
     queryFn: async (): Promise<AIInsights> => {
-      const { data, error } = await supabase
-        .from('conversation_analyses')
-        .select('sentiment, sentiment_score, department')
-        .gte('created_at', INSIGHT_SINCE[period]().toISOString());
-      if (error) throw error;
-      const rows = data ?? [];
+      // DASH-033: sem range a leitura parava no teto do PostgREST (1000) e o total travava
+      // nele. Lê todas as páginas (desempate por `id`); leitura incompleta vira erro.
+      const desde = INSIGHT_SINCE[period]().toISOString();
+      const resultado = await fetchAllRows<{ sentiment: string | null; sentiment_score: number | null; department: string | null }>(
+        (from, to) => supabase
+          .from('conversation_analyses')
+          .select('sentiment, sentiment_score, department')
+          .gte('created_at', desde)
+          .order('created_at', { ascending: true })
+          .order('id', { ascending: true })
+          .range(from, to),
+      );
+      if (resultado.incomplete) {
+        throw resultado.error ?? new Error('Leitura de análises incompleta: limite de páginas atingido');
+      }
+      const rows = resultado.rows;
 
       let negative = 0;
       const negativeByDept = new Map<string, { neg: number; total: number }>();

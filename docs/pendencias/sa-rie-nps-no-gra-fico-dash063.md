@@ -1,6 +1,9 @@
 # DASH-063 — Série NPS no gráfico
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499
+  - `SatisfactionMetrics` desenha a série NPS diária (−100 a 100, eixo à direita) no modo "CSAT e NPS", com a mesma janela de dias locais da timeline de CSAT; "Somente CSAT" esconde série e eixo, e só NPS nesse modo mantém o estado vazio.
+  - A série usa as respostas já lidas por `useNPSSurveys` (teto de 500): se truncou, o dia da resposta mais antiga lida e os anteriores ficam sem ponto e aparece aviso.
+  - Fora: série diária exata acima de 500 respostas pede RPC agregada (DDL). Hoje a V2 não envia pesquisa NPS, então em produção a série tende a ficar vazia.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

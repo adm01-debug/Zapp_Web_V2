@@ -24,7 +24,11 @@
 #      função final é a que a cadeia aplicada define (também ensaia replay).
 #   4. Fixtures determinísticas: 3 agentes, filas com/sobrepostas/estanques,
 #      massa de 1.200 contatos (acima do cap de 1.000 linhas do PostgREST),
-#      eventos em horários fixos do dia civil de America/Sao_Paulo.
+#      eventos em horários fixos do dia civil de America/Sao_Paulo. Fixtures de
+#      escala (DASH-093): 650 respostas NPS (600 de A, acima do antigo teto de
+#      500 da leitura do painel) contra nps_metrics e 1.200 análises de IA (1.100
+#      visíveis a A, acima do cap de 1.000) contra sentiment_trend, ambas sob
+#      papel real (authenticated, sem BYPASSRLS) com a policy extraída verbatim.
 #   5. Asserções: EXECUTE negado a anon; leitura direta limitada por RLS;
 #      spoof de p_agent por JWT não privilegiado; conciliação com verdade de
 #      base; edge cases da E44 (0 linhas, outlier p50/p90, virada de dia SP).
@@ -101,7 +105,11 @@ for f in \
   20261006064630_dashboard_contact_counts_restaura_trava_e33.sql \
   20261129171000_dash024_estoque_x_fluxo.sql \
   20261007013217_conversation_closures_reopen_same_day.sql \
-  20261026210000_dashboard_kpi_periodo_aditivo.sql; do
+  20261026210000_dashboard_kpi_periodo_aditivo.sql \
+  20261129140000_dash034_nps_agregado_no_banco.sql \
+  20261015221500_sentiment_trend_rpc.sql \
+  20260402214625_1ce1bc4b-7202-40bd-9981-d0cae64240d3.sql \
+  20260930140000_align_ai_read_policies_with_contact_visibility.sql; do
   [[ -f "$migrations_dir/$f" ]] || fail "migration nao encontrada: $f"
 done
 
@@ -176,6 +184,21 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 assert_last_definer 'RPC dashboard_contact_counts' \
   '20261129171000_dash024_estoque_x_fluxo.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
+
+# DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de
+# SELECT que decidem o que cada papel soma (extraidas verbatim mais abaixo).
+assert_last_definer 'RPC nps_metrics' \
+  '20261129140000_dash034_nps_agregado_no_banco.sql' \
+  '(CREATE( OR REPLACE)? FUNCTION public\.nps_metrics|ALTER FUNCTION[^;]*public\.nps_metrics|DROP FUNCTION[^;]*public\.nps_metrics)'
+assert_last_definer 'RPC sentiment_trend' \
+  '20261015221500_sentiment_trend_rpc.sql' \
+  '(CREATE( OR REPLACE)? FUNCTION public\.sentiment_trend|ALTER FUNCTION[^;]*public\.sentiment_trend|DROP FUNCTION[^;]*public\.sentiment_trend)'
+assert_last_definer 'policy "Admins and own agents can view NPS surveys"' \
+  '20260402214625_1ce1bc4b-7202-40bd-9981-d0cae64240d3.sql' \
+  '(CREATE POLICY "Admins and own agents can view NPS surveys"|ALTER POLICY "Admins and own agents can view NPS surveys"|DROP POLICY[^;]*"Admins and own agents can view NPS surveys")'
+assert_last_definer 'policy "Authenticated users can view analyses"' \
+  '20260930140000_align_ai_read_policies_with_contact_visibility.sql' \
+  '(CREATE POLICY "Authenticated users can view analyses"|ALTER POLICY "Authenticated users can view analyses"|DROP POLICY[^;]*"Authenticated users can view analyses")'
 
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
 
@@ -266,6 +289,23 @@ CREATE TABLE public.conversation_sla (
   first_response_at timestamptz,
   first_response_breached boolean
 );
+-- DASH-093: stubs de escala. As migrations que criam estas tabelas NAO sao aplicadas
+-- (20260402110555 e 20251222170958 criam SELECT USING (true), que somaria por OR e
+-- daria falso verde); so a policy de SELECT vigente e extraida mais abaixo.
+CREATE TABLE public.nps_surveys (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  contact_id uuid NOT NULL REFERENCES public.contacts(id),
+  agent_id uuid REFERENCES public.profiles(id),
+  score integer NOT NULL CHECK (score BETWEEN 0 AND 10),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE public.conversation_analyses (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  contact_id uuid NOT NULL REFERENCES public.contacts(id),
+  sentiment text,
+  sentiment_score integer,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
 
 -- RLS ligada nas 4 tabelas-alvo. Helpers SECURITY DEFINER e policies NAO ficam
 -- aqui: sao extraidos verbatim das migrations logo abaixo (mesmo padrao awk da
@@ -274,6 +314,8 @@ ALTER TABLE public.contacts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.conversation_sla ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.conversation_closures ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.nps_surveys ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.conversation_analyses ENABLE ROW LEVEL SECURITY;
 
 -- Grants de tabela largos, como no PostgREST: a RLS faz o trabalho.
 -- anon também tem SELECT em contacts/messages — e mesmo assim não lê nada
@@ -282,6 +324,7 @@ GRANT SELECT ON public.profiles, public.user_roles, public.queues, public.queue_
   public.agent_visibility_grants TO authenticated, anon, service_role;
 GRANT SELECT ON public.contacts, public.messages, public.conversation_sla,
   public.conversation_closures TO authenticated, anon, service_role;
+GRANT SELECT ON public.nps_surveys, public.conversation_analyses TO authenticated, anon, service_role;
 SQL
 
 psql_file "$tmp_dir/pre.sql"
@@ -304,7 +347,9 @@ mig_msgs="$migrations_dir/20260902023200_consolidate_rls_select_messages_contact
 mig_sla="$migrations_dir/20260830110000_extend_special_agent_visibility_to_related_tables.sql"
 mig_clos="$migrations_dir/20260409222809_7b8a951e-3892-4b0f-84b1-68820d2d2f27.sql"
 mig_grants="$migrations_dir/20261103201500_remove_pagamentos_e_special_agent.sql"
-for f in "$mig_admin" "$mig_inbox" "$mig_canedit" "$mig_msgs" "$mig_sla" "$mig_clos" "$mig_grants"; do
+mig_nps_pol="$migrations_dir/20260402214625_1ce1bc4b-7202-40bd-9981-d0cae64240d3.sql"
+mig_ana_pol="$migrations_dir/20260930140000_align_ai_read_policies_with_contact_visibility.sql"
+for f in "$mig_admin" "$mig_inbox" "$mig_canedit" "$mig_msgs" "$mig_sla" "$mig_clos" "$mig_grants" "$mig_nps_pol" "$mig_ana_pol"; do
   [[ -f "$f" ]] || fail "migration de autorizacao nao encontrada: $(basename "$f")"
 done
 
@@ -366,7 +411,17 @@ psql_file "$tmp_dir/helpers.sql" || fail 'falha ao aplicar helpers extraidos das
   extract_between 'CREATE POLICY "Agents or admins can view closures"' ';' "$mig_clos" "$tmp_dir/p_body.sql"
   cat "$tmp_dir/p_body.sql"; } > "$tmp_dir/pol_closures.sql"
 
-for p in contacts messages sla closures; do
+# DASH-093: so o CREATE POLICY de cada uma. Aplicar 20260930140000 inteiro falharia
+# (DROP POLICY sem IF EXISTS e ai_conversation_tags fora do stub).
+{ echo 'DROP POLICY IF EXISTS "Admins and own agents can view NPS surveys" ON public.nps_surveys;'
+  extract_between 'CREATE POLICY "Admins and own agents can view NPS surveys"' ';' "$mig_nps_pol" "$tmp_dir/p_body.sql"
+  cat "$tmp_dir/p_body.sql"; } > "$tmp_dir/pol_nps.sql"
+
+{ echo 'DROP POLICY IF EXISTS "Authenticated users can view analyses" ON public.conversation_analyses;'
+  extract_between 'CREATE POLICY "Authenticated users can view analyses"' ';' "$mig_ana_pol" "$tmp_dir/p_body.sql"
+  cat "$tmp_dir/p_body.sql"; } > "$tmp_dir/pol_analyses.sql"
+
+for p in contacts messages sla closures nps analyses; do
   grep -q 'CREATE POLICY' "$tmp_dir/pol_$p.sql" \
     || fail "extracao da policy ($p) veio sem CREATE POLICY"
   tail -n1 "$tmp_dir/pol_$p.sql" | grep -q ';' \
@@ -377,6 +432,8 @@ psql_file "$tmp_dir/pol_contacts.sql"  || fail 'falha ao aplicar contacts_select
 psql_file "$tmp_dir/pol_messages.sql"  || fail 'falha ao aplicar messages_select_policy'
 psql_file "$tmp_dir/pol_sla.sql"       || fail 'falha ao aplicar conversation_sla_select_policy'
 psql_file "$tmp_dir/pol_closures.sql"  || fail 'falha ao aplicar policy de conversation_closures'
+psql_file "$tmp_dir/pol_nps.sql"       || fail 'falha ao aplicar policy de nps_surveys'
+psql_file "$tmp_dir/pol_analyses.sql"  || fail 'falha ao aplicar policy de conversation_analyses'
 
 echo '── pg_policies: a policy extraida foi aplicada (checagem de aplicacao, nao de fidelidade) ──'
 # pg_policies.qual mostra a expressao DECOMPILADA pelo Postgres (IN vira
@@ -401,6 +458,8 @@ check_policy 'contacts_select_policy'             contacts              "$tmp_di
 check_policy 'messages_select_policy'             messages              "$tmp_dir/pol_messages.sql"
 check_policy 'conversation_sla_select_policy'     conversation_sla      "$tmp_dir/pol_sla.sql"
 check_policy 'Agents or admins can view closures' conversation_closures "$tmp_dir/pol_closures.sql"
+check_policy 'Admins and own agents can view NPS surveys' nps_surveys     "$tmp_dir/pol_nps.sql"
+check_policy 'Authenticated users can view analyses' conversation_analyses "$tmp_dir/pol_analyses.sql"
 
 echo
 echo '── pg_proc: corpos aplicados contem os marcadores do codigo extraido (checagem de aplicacao) ──'
@@ -458,6 +517,9 @@ psql_file "$tmp_dir/kpi_final.sql"
 psql_file "$migrations_dir/20260926100134_dashboard_revoke_anon_execute_rpcs.sql"
 psql_file "$migrations_dir/20260926100302_dashboard_revoke_public_execute_rpcs.sql"
 psql_file "$migrations_dir/20261026210000_dashboard_kpi_periodo_aditivo.sql" || fail "falha ao aplicar 20261026210000"
+# DASH-093: as duas RPCs de escala sao autocontidas e SECURITY INVOKER — aplicadas verbatim.
+psql_file "$migrations_dir/20261129140000_dash034_nps_agregado_no_banco.sql" || fail "falha ao aplicar 20261129140000"
+psql_file "$migrations_dir/20261015221500_sentiment_trend_rpc.sql" || fail "falha ao aplicar 20261015221500"
 
 # ── Fixtures determinísticas ──────────────────────────────────────────────────
 # ADMIN user 1111/profile a01 · AGENT_A user 2222/profile b01 (membro Q1)
@@ -565,9 +627,51 @@ SQL
 
 psql_file "$tmp_dir/seed.sql"
 
+# ── Fixtures de escala (DASH-093) ─────────────────────────────────────────────
+# Ficam SO em nps_surveys e conversation_analyses (nenhum contato novo): as
+# asserções de contatos/closures/SLA/mensagens acima não mudam.
+cat > "$tmp_dir/seed_escala.sql" <<'SQL'
+-- NPS de A: 600 respostas (acima do antigo teto de 500 da leitura do painel), em
+-- faixas fixas — 300 notas 10, 150 notas 8, 150 notas 3 → NPS 25, média 7,75.
+-- Distratoras: 50 notas 0 de C (A não pode somá-las).
+INSERT INTO public.nps_surveys (contact_id, agent_id, score, created_at)
+SELECT 'd0000000-0000-0000-0000-000000000001', 'b0000000-0000-0000-0000-000000000001',
+       CASE WHEN g <= 300 THEN 10 WHEN g <= 450 THEN 8 ELSE 3 END,
+       now() - ((g % 10) || ' days')::interval - interval '1 hour'
+FROM generate_series(1, 600) g;
+INSERT INTO public.nps_surveys (contact_id, agent_id, score, created_at)
+SELECT 'd0000000-0000-0000-0000-000000000006', 'c0000000-0000-0000-0000-000000000002', 0,
+       now() - ((g % 10) || ' days')::interval - interval '1 hour'
+FROM generate_series(1, 50) g;
+
+-- Análises de A: 1.100 nos contatos d1/d7/d8, espalhadas pelos 30 dias civis de SP
+-- terminando hoje (meio-dia SP: nunca na borda do dia). Por g % 11: 0-4 positivo
+-- (500), 5-7 e 10 neutro (400), 8 negativo (100), 9 critico (100, conta como negativo).
+-- Distratoras: 50 em d3 (B em Q2) e 50 em d6 (C) — fora do alcance de A. Nada em
+-- d2/d4, que A enxerga pela fila Q1.
+INSERT INTO public.conversation_analyses (contact_id, sentiment, sentiment_score, created_at)
+SELECT (ARRAY['d0000000-0000-0000-0000-000000000001', 'd0000000-0000-0000-0000-000000000007',
+              'd0000000-0000-0000-0000-000000000008']::uuid[])[1 + g % 3],
+       CASE WHEN g % 11 <= 4 THEN 'positivo' WHEN g % 11 = 8 THEN 'negativo'
+            WHEN g % 11 = 9 THEN 'critico' ELSE 'neutro' END,
+       50,
+       (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo')
+         - ((g % 30) || ' days')::interval + interval '12 hours'
+FROM generate_series(1, 1100) g;
+INSERT INTO public.conversation_analyses (contact_id, sentiment, sentiment_score, created_at)
+SELECT c, 'positivo', 80,
+       (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo')
+         - ((g % 30) || ' days')::interval + interval '12 hours'
+FROM (VALUES ('d0000000-0000-0000-0000-000000000003'::uuid), ('d0000000-0000-0000-0000-000000000006'::uuid)) v(c),
+     generate_series(1, 50) g;
+SQL
+
+psql_file "$tmp_dir/seed_escala.sql"
+
 ADMIN="{\"sub\":\"11111111-1111-1111-1111-111111111111\",\"role\":\"authenticated\"}"
 AGENT="{\"sub\":\"22222222-2222-2222-2222-222222222222\",\"role\":\"authenticated\"}"
 AGENT_B="{\"sub\":\"33333333-3333-3333-3333-333333333333\",\"role\":\"authenticated\"}"
+AGENT_C="{\"sub\":\"44444444-4444-4444-4444-444444444444\",\"role\":\"authenticated\"}"
 PERFIL_A='b0000000-0000-0000-0000-000000000001'
 PERFIL_B='c0000000-0000-0000-0000-000000000001'
 PERFIL_C='c0000000-0000-0000-0000-000000000002'
@@ -578,6 +682,7 @@ CONTATO_C_FORA='d0000000-0000-0000-0000-000000000006'
 admin() { printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims', '%s', false); %s" "$ADMIN" "$1"; }
 agent() { printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims', '%s', false); %s" "$AGENT" "$1"; }
 agent_b() { printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims', '%s', false); %s" "$AGENT_B" "$1"; }
+agent_c() { printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims', '%s', false); %s" "$AGENT_C" "$1"; }
 anon() { printf "SET ROLE anon; SELECT set_config('request.jwt.claims', '%s', false); %s" "$AGENT" "$1"; }
 
 echo '── BLOCO A: EXECUTE fechado para chamadas sem privilégio (DASH-092) ─────────'
@@ -670,5 +775,38 @@ expect_value 'D7 buckets resolvedHourly8 do dia SP: [0,0,0,2,1,0,0,0]' '[0, 0, 0
   "$(admin "SELECT (public.dashboard_kpi(now() - interval '30 days', NULL::uuid, '$PERFIL_A'::uuid) ->> 'resolvedHourly8')::jsonb::text;")"
 expect_value 'D8 slaBreachedToday conta o breach marcado' '1' \
   "$(admin "SELECT (public.dashboard_kpi(now() - interval '30 days', NULL::timestamptz, NULL::uuid, '$PERFIL_A') ->> 'slaBreachedToday');")"
+
+echo
+echo '── BLOCO E: escala de NPS e de análises sob papel real (DASH-093) ────────────'
+
+NPS_JANELA="now() - interval '30 days', NULL::timestamptz"
+expect_error 'E1 anon não executa nps_metrics' \
+  'permission denied for function nps_metrics' \
+  "$(anon "SELECT * FROM public.nps_metrics($NPS_JANELA);")"
+expect_value 'E2 agent lê direto só as próprias respostas NPS: 600 (acima do antigo teto de 500)' '600' \
+  "$(agent "SELECT count(*) FROM public.nps_surveys;")"
+expect_value 'E3 nps_metrics do agent: 600 respostas, 300/150/150, NPS 25, média 7.8' '600|300|150|150|25|7.8' \
+  "$(agent "SELECT total_responses, promoters, passives, detractors, nps_score, avg_score FROM public.nps_metrics($NPS_JANELA);")"
+expect_value 'E4 nps_metrics do admin soma tudo: 650 respostas, NPS 15' '650|15' \
+  "$(admin "SELECT total_responses, nps_score FROM public.nps_metrics($NPS_JANELA);")"
+expect_value 'E5 nps_metrics de C vê só as dele: 50 respostas, NPS -100' '50|-100' \
+  "$(agent_c "SELECT total_responses, nps_score FROM public.nps_metrics($NPS_JANELA);")"
+
+expect_error 'E6 anon não executa sentiment_trend' \
+  'permission denied for function sentiment_trend' \
+  "$(anon "SELECT count(*) FROM public.sentiment_trend(30);")"
+expect_error 'E7 service_role não executa sentiment_trend (REVOKE explícito da migration)' \
+  'permission denied for function sentiment_trend' \
+  "SET ROLE service_role; SELECT count(*) FROM public.sentiment_trend(30);"
+expect_value 'E8 agent lê direto só as análises dos contatos visíveis: 1100 (acima do cap de 1.000)' '1100' \
+  "$(agent "SELECT count(*) FROM public.conversation_analyses;")"
+expect_value 'E9 sentiment_trend(30) do agent: 30 dias, total 1100 = 500 pos / 400 neu / 200 neg (critico no negativo)' '30|1100|500|400|200' \
+  "$(agent "SELECT count(*), sum(total), sum(positivos), sum(neutros), sum(negativos) FROM public.sentiment_trend(30);")"
+expect_value 'E10 sentiment_trend(30) do admin soma tudo: 1200 análises, 600 positivas' '1200|600' \
+  "$(admin "SELECT sum(total), sum(positivos) FROM public.sentiment_trend(30);")"
+expect_value 'E11 sentiment_trend(30) de C vê só o próprio contato: 50' '50' \
+  "$(agent_c "SELECT sum(total) FROM public.sentiment_trend(30);")"
+expect_value 'E12 sentiment_trend(30) de B vê só os contatos dele (d2 sem análise, d3 com 50): 50' '50' \
+  "$(agent_b "SELECT sum(total) FROM public.sentiment_trend(30);")"
 
 printf '\n[OK] fronteira de autorizacao das RPCs do dashboard verificada com JWT nao privilegiado\n'

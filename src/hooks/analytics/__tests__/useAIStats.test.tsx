@@ -43,6 +43,7 @@ vi.mock('@/integrations/supabase/client', () => {
     not: (col: string, op: string, val: unknown) => Construtor;
     order: (...a: unknown[]) => Construtor;
     limit: (n: number) => Construtor;
+    range: (from: number, to: number) => Construtor;
     then: (resolve: (v: unknown) => unknown) => unknown;
   };
 
@@ -91,6 +92,8 @@ vi.mock('@/integrations/supabase/client', () => {
       },
       order: () => b,
       limit: (n: number) => { filters.push({ op: 'limit', col: '', val: n }); return b; },
+      // DASH-033: as análises são lidas paginadas; aqui cabem numa página (paginação em useAIStats.paginacao.test.tsx).
+      range: () => b,
       then: (resolve: (v: unknown) => unknown) => Promise.resolve(result()).then(resolve),
     };
     return b;
@@ -241,14 +244,15 @@ describe('useAIStats — janela de leitura', () => {
     expect(hook.result.current.data).toBeUndefined();
   });
 
-  it.fails('erro na leitura da janela ANTERIOR não pode virar "alta de 100%"', async () => {
-    // O hook ignora o erro da janela anterior: a falha vira "crescimento".
+  it('erro na leitura da janela ANTERIOR não pode virar "alta de 100%"', async () => {
+    // DASH-033: a janela anterior falhando vira erro da consulta, não tendência inventada.
     tabelas(
       { conversation_analyses: [{ id: 'a1', sentiment: 'positivo', sentiment_score: 80, created_at: instante(0) }] },
       { conversation_analyses: [null, { message: 'timeout' }] },
     );
 
     const { result } = await esperarStats(7);
+    expect(result.current.isError).toBe(true);
     expect(result.current.data?.trends.analyses.direction).not.toBe('up');
   });
 });
