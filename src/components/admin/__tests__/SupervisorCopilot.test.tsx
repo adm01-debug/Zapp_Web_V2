@@ -1,20 +1,33 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { SupervisorCopilot } from '../SupervisorCopilot';
 import { supabase } from '@/integrations/supabase/client';
+import { appDayStart } from '@/lib/localDay';
+
+/** Filtros `.gte` recebidos pela tabela `messages` e o resultado devolvido para cada `since`. */
+const mensagens = vi.hoisted(() => ({
+  gte: [] as Array<{ column: string; value: string }>,
+  resultado: (_since: string): unknown => ({ count: 42, error: null }),
+}));
 
 /**
  * IA-117 — a resposta gerencial tem de ser reproduzível: o contexto enviado ao
  * modelo identifica a consulta, o período, a amostra e o que NÃO foi medido.
  */
 vi.mock('@/integrations/supabase/client', () => {
-  const makeBuilder = (result: unknown) => {
+  const makeBuilder = (result: unknown, onGte?: (column: string, value: string) => void) => {
     const self: Record<string, unknown> = {};
+    let since: string | null = null;
     self.select = () => self;
     self.eq = () => self;
-    self.gte = () => self;
+    self.gte = (column: string, value: string) => {
+      since = value;
+      onGte?.(column, value);
+      return self;
+    };
     self.limit = () => self;
-    self.then = (resolve: (value: unknown) => unknown) => Promise.resolve(result).then(resolve);
+    self.then = (resolve: (value: unknown) => unknown) =>
+      Promise.resolve(onGte && since !== null ? mensagens.resultado(since) : result).then(resolve);
     return self;
   };
 
@@ -23,7 +36,7 @@ vi.mock('@/integrations/supabase/client', () => {
       from: vi.fn((table: string) => {
         if (table === 'queues') return makeBuilder({ data: [{ id: 'q1', name: 'Vendas' }], error: null });
         if (table === 'profiles') return makeBuilder({ data: [{ id: 'p1', name: 'Ana', role: 'agent', is_active: true }], error: null });
-        return makeBuilder({ count: 42, error: null });
+        return makeBuilder({ count: 42, error: null }, (column, value) => mensagens.gte.push({ column, value }));
       }),
       rpc: vi.fn(),
       functions: { invoke: vi.fn().mockResolvedValue({ data: { content: 'ok' }, error: null }) },
@@ -52,6 +65,8 @@ async function contextoEnviado(pergunta = 'Quais filas estão em risco de SLA?')
 describe('SupervisorCopilot (IA-117)', () => {
   beforeEach(() => {
     vi.mocked(supabase.functions.invoke).mockClear();
+    mensagens.gte = [];
+    mensagens.resultado = () => ({ count: 42, error: null });
     mockRpc({
       warroom_queue_stats: { data: [FILA], error: null },
       warroom_agent_today: { data: [AGENTE], error: null },
@@ -78,14 +93,50 @@ describe('SupervisorCopilot (IA-117)', () => {
     expect(sistema).toContain('não estime nem invente');
   });
 
-  it('IA-118: declara "hoje" (dia em São Paulo) separado das últimas 24h', async () => {
-    const sistema = await contextoEnviado();
+  describe('IA-118: recorte "hoje" (dia em São Paulo) separado das últimas 24h', () => {
+    // 01/12/2026 12:30 em São Paulo: "hoje" começa às 03:00Z e as 24h às 15:30Z do dia anterior.
+    const AGORA = new Date('2026-12-01T15:30:00.000Z');
+    const INICIO_HOJE = appDayStart(0, AGORA).toISOString();
+    const INICIO_24H = new Date(AGORA.getTime() - 86_400_000).toISOString();
 
-    expect(sistema).toContain('Período: últimas 24h');
-    expect(sistema).toContain('Período "hoje": Hoje (desde 00:00 de São Paulo');
-    expect(sistema).toContain('fuso America/Sao_Paulo');
-    expect(sistema).toContain('Mensagens hoje: 42');
-    expect(sistema).toContain('Se a pergunta disser "hoje", use o recorte "hoje"');
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(AGORA);
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('conta "hoje" desde 00:00 de São Paulo e as 24h pela janela móvel, cada uma com o próprio número', async () => {
+      expect(INICIO_HOJE).toBe('2026-12-01T03:00:00.000Z');
+      mensagens.resultado = (since) =>
+        since === INICIO_HOJE ? { count: 7, error: null }
+          : since === INICIO_24H ? { count: 42, error: null }
+            : { count: null, error: { message: `recorte inesperado: ${since}` } };
+
+      const sistema = await contextoEnviado();
+
+      expect(mensagens.gte).toEqual([
+        { column: 'created_at', value: INICIO_24H },
+        { column: 'created_at', value: INICIO_HOJE },
+      ]);
+      expect(sistema).toContain('Período: últimas 24h');
+      expect(sistema).toContain('Mensagens no período: 42');
+      expect(sistema).toContain('Período "hoje": Hoje (desde 00:00 de São Paulo');
+      expect(sistema).toContain('fuso America/Sao_Paulo');
+      expect(sistema).toContain('Mensagens hoje: 7');
+      expect(sistema).toContain('Se a pergunta disser "hoje", use o recorte "hoje"');
+    });
+
+    it('erro na contagem de "hoje" vira "não medido", nunca zero nem o número das 24h', async () => {
+      mensagens.resultado = (since) =>
+        since === INICIO_HOJE ? { count: null, error: { message: 'timeout' } } : { count: 42, error: null };
+
+      const sistema = await contextoEnviado();
+
+      expect(sistema).toContain('Mensagens no período: 42');
+      expect(sistema).toContain('Mensagens hoje: não medido');
+      expect(sistema).not.toContain('Mensagens hoje: 42');
+      expect(sistema).not.toContain('Mensagens hoje: 0');
+    });
   });
 
   it('A5/IA-117: leva SLA, backlog e espera por fila e o desempenho por agente ao contexto', async () => {

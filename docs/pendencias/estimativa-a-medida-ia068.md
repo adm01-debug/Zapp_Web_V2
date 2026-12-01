@@ -4,9 +4,6 @@
   - Abas Resumo e Sentimento do painel de IA passam a usar o mesmo rótulo "Satisfação estimada (IA)", com a explicação "não é resposta de pesquisa CSAT" (`ESTIMATED_SATISFACTION_LABEL` em `src/components/inbox/ai-tools/analysisConfigs.ts`).
   - Relatório agendado `conversation_analytics` (`supabase/functions/send-scheduled-report`) rotula "Satisfação Estimada (IA) — média" e deixa de contar nota ausente como 3 (sem nota → "N/A"); o valor enviado por e-mail pode mudar.
   - Telas de CSAT respondido (JourneyStatsHero, ContactStatsStrip, SatisfactionMetrics) já estavam certas e não foram tocadas.
-  - Abas Resumo e Sentimento do painel de IA passam a usar o mesmo rótulo "Satisfação estimada (IA)", com a explicação "não é resposta de pesquisa CSAT" (`ESTIMATED_SATISFACTION_LABEL` em `src/components/inbox/ai-tools/analysisConfigs.ts`).
-  - Relatório agendado `conversation_analytics` (`supabase/functions/send-scheduled-report`) rotula "Satisfação Estimada (IA) — média" e deixa de contar nota ausente como 3 (sem nota → "N/A"); o valor enviado por e-mail pode mudar.
-  - Telas de CSAT respondido (JourneyStatsHero, ContactStatsStrip, SatisfactionMetrics) já estavam certas e não foram tocadas.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
