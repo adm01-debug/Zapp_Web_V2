@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7152451613d35897d453635180d4e9805406bf9f",
+  "sha": "8f7122998ea4083f75b2e88da3f6d36e46d0ed22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 11:20 UTC",
+  "generated_at": "2026-12-01 12:26 UTC",
   "files_total": 14893,
   "code_files": 8400,
   "code_lines": 1270387
@@ -440531,10 +440531,19 @@
   }
  },
  "git": {
-  "sha": "7152451613d35897d453635180d4e9805406bf9f",
+  "sha": "8f7122998ea4083f75b2e88da3f6d36e46d0ed22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8f71229",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#3524)",
+    "files": [
+     "bun.lock"
+    ]
+   },
    {
     "sha": "7152451",
     "date": "2026-12-01",
@@ -441129,17 +441138,6 @@
      "src/components/contacts/types.ts",
      "src/hooks/crm/__tests__/useContactsSearch.test.tsx",
      "src/hooks/crm/useContactsSearch.ts"
-    ]
-   },
-   {
-    "sha": "ef84708",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)",
-    "files": [
-     "docs/pendencias/mensagem-de-ausa-ncia-hora-rio-de-atendimento-l07.md",
-     "src/components/settings/MessagesSettings.tsx",
-     "src/components/settings/__tests__/MessagesSettings.test.tsx"
     ]
    }
   ],

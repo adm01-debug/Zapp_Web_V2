@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7152451613d35897d453635180d4e9805406bf9f",
+  "commit": "8f7122998ea4083f75b2e88da3f6d36e46d0ed22",
   "branch": "main",
-  "data_commit": "2026-12-01T10:53:36Z",
+  "data_commit": "2026-12-01T08:50:43-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f712299",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#3524)"
+   },
    {
     "sha": "71524516",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "7152a3f3",
     "data": "2026-12-01",
     "assunto": "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)"
-   },
-   {
-    "sha": "ac7bf687",
-    "data": "2026-12-01",
-    "assunto": "Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)"
    }
   ],
-  "arquivos_mudados_7d": 2160,
+  "arquivos_mudados_7d": 2161,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 429
+    "mudancas": 427
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/fix",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 166
+    "mudancas": 165
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 165
+    "mudancas": 164
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
