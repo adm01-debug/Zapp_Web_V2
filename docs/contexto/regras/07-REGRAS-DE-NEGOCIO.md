@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ba72de5066` · branch `main` · 2026-12-01 04:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `352de8d522` · branch `main` · 2026-12-01 04:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3824,6 +3824,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DAY_MS` | `24` | `src/components/monitoring/hooks/useMonitoringData.ts` |
 | `LEGACY_UNQUEUED_PAUSE_REASON` | `'legacy_queue_unmaterialized'` | `src/components/multiplix/MultiplixMonitor.tsx` |
 | `RAMO_NAO_INFORMADO` | `'Não informado'` | `src/components/multiplix/MultiplixView.tsx` |
+| `MULTIPLIX_MESSAGE_MAX_CHARS` | `65` | `src/components/multiplix/MultiplixView.tsx` |
 | `PAGE_SIZE` | `50` | `src/components/multiplix/MultiplixView.tsx` |
 | `SERVER_PAGE_MAX` | `200` | `src/components/multiplix/MultiplixView.tsx` |
 | `POLICY_MAX_IDS` | `10` | `src/components/multiplix/MultiplixView.tsx` |
@@ -3976,8 +3977,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `RESOLVED_CONFLICT_MESSAGE` | `'Este atendimento já foi resolvido'` | `src/features/talk-me/useTalkMeQueue.ts` |
 | `DEFAULT_SEARCH_INSIGHTS_PERIOD` | `30` | `src/hooks/admin/useSearchInsights.ts` |
 | `SUPERVISOR_PAGE_SIZE` | `200` | `src/hooks/admin/useSupervisorQueue.ts` |
-| `DEFAULT_REFRESH_MS` | `60` | `src/hooks/admin/useSupervisorQueue.ts` |
-| … +744 linhas — lista completa em `context.json` | | |
+| … +745 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4805,7 +4805,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23588 testes em 2500 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23594 testes em 2501 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5109,7 +5109,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
 | `src/lib/audio/__tests__/gravacaoFormato.test.ts` | 17 | escolherMimeGravacao · escolhe webm/opus quando o navegador suporta (Chrome/Edge/Firefox) · escolhe audio/mp4 no Safari, que recusa webm · devolve null quando nenhum formato da lista é suportado (navegador decide o padrão) … |
-| … +2200 linhas — lista completa em `context.json` | | |
+| … +2201 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5630,4 +5630,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * `sla-timeline` (Linha do tempo de SLA) entrou em 2026-11-25 pela mesma regra de | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | CV-040: cartão sem fontes nunca deve existir — avisa no desenvolvimento */} | `src/components/inbox/copilot/InsightCard.tsx` |
 | Mostra no máximo 2 sugestões para não poluir o painel | `src/components/inbox/copilot/MissingQuestions.tsx` |
-| … +1923 linhas — lista completa em `context.json` | |
+| … +1924 linhas — lista completa em `context.json` | |

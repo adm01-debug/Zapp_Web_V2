@@ -5067,8 +5067,8 @@
   {
    "modulo": "components/multiplix",
    "arquivos": 2,
-   "testes": 17,
-   "linhas": 1569,
+   "testes": 18,
+   "linhas": 1591,
    "itens_menu": [
     "Multiplix"
    ],
@@ -7514,7 +7514,7 @@
    "modulo": "components/talkx",
    "arquivos": 115,
    "testes": 182,
-   "linhas": 27809,
+   "linhas": 27812,
    "itens_menu": [
     "Campanhas"
    ],

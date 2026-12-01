@@ -6562,6 +6562,7 @@
     "useCreateMultiplixDispatch",
     "useDebouncedCallback",
     "useEffect",
+    "useImperativeHandle",
     "useLayoutEffect",
     "useMemo",
     "useMessageUpdateBatcher",
@@ -6684,7 +6685,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 115
   },
   {
    "id": "nps",

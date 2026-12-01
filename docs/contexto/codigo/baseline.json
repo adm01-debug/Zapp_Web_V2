@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ba72de5066d75f1c7c862dfceb2149c7e178b809",
+  "commit": "352de8d52201469837d1bd88de0969146bab0999",
   "branch": "main",
-  "data_commit": "2026-12-01T01:45:59-03:00",
+  "data_commit": "2026-12-01T01:55:19-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "352de8d5",
+    "data": "2026-12-01",
+    "assunto": "Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)"
+   },
    {
     "sha": "ba72de50",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "9a1ee76e",
     "data": "2026-11-29",
     "assunto": "fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)"
-   },
-   {
-    "sha": "2f85ea93",
-    "data": "2026-11-29",
-    "assunto": "docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)"
    }
   ],
-  "arquivos_mudados_7d": 1945,
+  "arquivos_mudados_7d": 1948,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 418
+    "mudancas": 419
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14994,
-  "arquivos_codigo": 5289,
-  "linhas_codigo": 979533,
+  "arquivos_total": 14995,
+  "arquivos_codigo": 5290,
+  "linhas_codigo": 979712,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2895,
+  "testes": 2896,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2369,
-   "linhas": 403567
+   "arquivos": 2370,
+   "linhas": 403746
   },
   "src/config": {
    "arquivos": 3,

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2895,
+ "total": 2896,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2595
+  "unit": 2596
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2160
+   "arquivos": 2161
   },
   {
    "padrao": "outro",
@@ -11036,6 +11036,15 @@
    "testa": [
     "src/components/multiplix/MultiplixMonitor.tsx",
     "src/hooks/integrations/useMultiplixDispatches.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "src/components/multiplix/MultiplixView.tsx"
    ],
    "casos": 5
   },
@@ -27043,7 +27052,7 @@
   "src/components/monitoring/hooks/useMonitoringData.ts": 3,
   "src/components/monitoring/hooks/useMonitoringNotifications.ts": 2,
   "src/components/multiplix/MultiplixMonitor.tsx": 9,
-  "src/components/multiplix/MultiplixView.tsx": 8,
+  "src/components/multiplix/MultiplixView.tsx": 9,
   "src/components/notifications/NotificationItem.tsx": 1,
   "src/components/notifications/NotificationSettingsPanel.tsx": 3,
   "src/components/notifications/NotificationTypeCards.tsx": 3,

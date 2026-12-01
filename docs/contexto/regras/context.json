@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ba72de5066d75f1c7c862dfceb2149c7e178b809",
+  "sha": "352de8d52201469837d1bd88de0969146bab0999",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 04:47 UTC",
-  "files_total": 14841,
-  "code_files": 8354,
-  "code_lines": 1261114
+  "generated_at": "2026-12-01 04:56 UTC",
+  "files_total": 14842,
+  "code_files": 8355,
+  "code_lines": 1261293
  },
  "version": "1.3.2",
- "facts_hash": "3c6f5b701374b043",
+ "facts_hash": "9fe5ff0cfebb183b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2545,
+   ".tsx": 2546,
    ".ts": 2092,
    ".mjs": 498,
    ".py": 125,
@@ -74697,7 +74697,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2371,
+  "components_count": 2372,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78205,8 +78205,8 @@
   },
   {
    "module": "src/components",
-   "files": 2369,
-   "lines": 403567,
+   "files": 2370,
+   "lines": 403746,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -101100,6 +101100,10 @@
     "text": "primario -- pagina curta (empresa removida apos snapshot do count) deve"
    },
    {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "text": "nunca travar com o contador dentro do limite (nem o contrário)."
+   },
+   {
     "file": "src/components/notifications/GoalNotificationProvider.tsx",
     "text": "Avisos de limite das metas de FILA (contatos aguardando, espera, pendentes e taxa de"
    },
@@ -117924,6 +117928,11 @@
     "file": "src/components/multiplix/MultiplixView.tsx",
     "name": "RAMO_NAO_INFORMADO",
     "value": "'Não informado'"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "name": "MULTIPLIX_MESSAGE_MAX_CHARS",
+    "value": "65"
    },
    {
     "file": "src/components/multiplix/MultiplixView.tsx",
@@ -173243,6 +173252,30 @@
    {
     "file": "src/components/multiplix/__tests__/MultiplixMonitor.replies.test.tsx",
     "name": "mostra carregando enquanto a primeira leitura nao volta"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+    "name": "MultiplixView — contador e validação da mensagem (F76)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+    "name": "avisa variável desconhecida ao digitar"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+    "name": "não acusa as variáveis que o envio resolve (empresa, saudação, data)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+    "name": "mostra o contador e bloqueia salvar acima de 65536 caracteres (não 4096)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+    "name": "botão e contador usam a mesma base (sem trim): espaço final conta nos dois"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+    "name": "os chips continuam acrescentando os tokens separados por espaço"
    },
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
@@ -341410,7 +341443,7 @@
   },
   "src/components/multiplix/MultiplixView.tsx": {
    "path": "src/components/multiplix/MultiplixView.tsx",
-   "lines": 957,
+   "lines": 979,
    "exports": [
     "function MultiplixView"
    ],
@@ -341421,6 +341454,10 @@
     {
      "name": "RAMO_NAO_INFORMADO",
      "value": "'Não informado'"
+    },
+    {
+     "name": "MULTIPLIX_MESSAGE_MAX_CHARS",
+     "value": "65"
     },
     {
      "name": "PAGE_SIZE",
@@ -341456,7 +341493,8 @@
    "rule_comments": [
     "acima disso a edge responde `multiplix_over_policy_limit{count,limit}` —",
     "pagina aceito — limite duro do laco de \"Selecionar todos\".",
-    "primario -- pagina curta (empresa removida apos snapshot do count) deve"
+    "primario -- pagina curta (empresa removida apos snapshot do count) deve",
+    "nunca travar com o contador dentro do limite (nem o contrário)."
    ]
   },
   "src/components/multiplix/__tests__/MultiplixMonitor.a11y.test.tsx": {
@@ -341601,6 +341639,20 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx": {
+   "path": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+   "lines": 154,
+   "is_test": true,
+   "doc": "F76 — a mensagem do Multiplix usa o editor com contador × teto do backend do Multiplix (65.536: edge `multiplix-dispatch`, RPC `multiplix_create_draft` e adaptador Evolution GO) e aviso de variável desconhecida AO DIGITAR. Vermelho antes: era um `<Textarea>` cru e o placeholder errado só aparecia no …",
+   "tests": [
+    "MultiplixView — contador e validação da mensagem (F76)",
+    "avisa variável desconhecida ao digitar",
+    "não acusa as variáveis que o envio resolve (empresa, saudação, data)",
+    "mostra o contador e bloqueia salvar acima de 65536 caracteres (não 4096)",
+    "botão e contador usam a mesma base (sem trim): espaço final conta nos dois",
+    "os chips continuam acrescentando os tokens separados por espaço"
    ]
   },
   "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx": {
@@ -347989,7 +348041,7 @@
   },
   "src/components/talkx/TalkXMessageEditor.tsx": {
    "path": "src/components/talkx/TalkXMessageEditor.tsx",
-   "lines": 226,
+   "lines": 229,
    "exports": [
     "interface TalkXMessageEditorHandle",
     "interface TalkXMessageEditorProps",
@@ -437041,10 +437093,23 @@
   }
  },
  "git": {
-  "sha": "ba72de5066d75f1c7c862dfceb2149c7e178b809",
+  "sha": "352de8d52201469837d1bd88de0969146bab0999",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "352de8d",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/bloco-de-texto-com-contador-validaa-a-o-f76.md",
+     "src/components/multiplix/MultiplixView.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+     "src/components/talkx/TalkXMessageEditor.tsx"
+    ]
+   },
    {
     "sha": "ba72de5",
     "date": "2026-12-01",
@@ -437505,57 +437570,6 @@
     "author": "adm01-debug",
     "subject": "fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)",
     "files": []
-   },
-   {
-    "sha": "2bda496",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(ui): previsao sem falso 95% e tabela/selos de comparacao de filas (DASH-075, DASH-CONTROLS-001, Y17-03, Y17-04) (#3448)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/bota-es-de-a-cone-do-crm-360a-a11ycrm04.md",
-     "docs/pendencias/bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md",
-     "docs/pendencias/contraste-de-selos-60-na-s-y1704.md",
-     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
-     "docs/pendencias/previsa-o-heura-stica-95-35-dashcontrols001.md",
-     "docs/pendencias/previsa-o-sem-95-de-confiana-a-dash075.md",
-     "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
-     "docs/pendencias/rolagem-horizontal-no-celular-em-queues-comparis-y1703.md",
-     "docs/pendencias/selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md",
-     "src/__tests__/a11y/select-names.test.ts",
-     "src/components/admin/PlaybooksManager.tsx",
-     "src/components/automations/AutomationEditorDialog.tsx",
-     "src/components/automations/AutomationsManager.tsx",
-     "src/components/contacts/AdvancedCRMSearch.tsx",
-     "src/components/contacts/CRMFiltersPanel.tsx",
-     "src/components/contacts/ContactAdvancedFilters.tsx",
-     "src/components/contacts/ContactForm.tsx",
-     "src/components/dashboard/DemandPrediction.tsx",
-     "src/components/inbox/AgentReassignmentPanel.tsx",
-     "src/components/inbox/TemplatesWithVariables.tsx",
-     "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx",
-     "src/components/inbox/templates/TemplateEditorDialog.tsx",
-     "src/components/queues/QueuesComparisonDashboard.tsx",
-     "src/components/reports/ScheduledReportsManager.tsx",
-     "src/components/security/AuditLogDashboard.tsx",
-     "src/components/security/GeoBlockingPanel.tsx",
-     "src/components/settings/SkillBasedRoutingSettings.tsx",
-     "src/components/sla/SLAEscalationPanel.tsx",
-     "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
-     "src/components/talkx/TalkXContactSelector.tsx",
-     "src/components/talkx/TalkXSuppression.tsx",
-     "src/components/talkx/TalkXTemplateTestDialog.tsx",
-     "src/components/talkx/TalkXWizardDelivery.tsx",
-     "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
-     "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
-     "src/hooks/crm/useQueueRebalanceAuto.ts",
-     "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
-     "src/hooks/sla/useSlaViolations.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/SLAHistory.tsx",
-     "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
-     "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -437576,6 +437590,10 @@
     3
    ],
    [
+    "docs/pendencias/bloco-de-texto-com-contador-validaa-a-o-f76.md",
+    2
+   ],
+   [
     "docs/talkx/ESTADOS.md",
     2
    ],
@@ -437585,10 +437603,6 @@
    ],
    [
     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-    2
-   ],
-   [
-    "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
     2
    ],
    [
@@ -437612,32 +437626,32 @@
     2
    ],
    [
-    "docs/pendencias/bota-es-de-a-cone-do-crm-360a-a11ycrm04.md",
-    2
+    "src/components/multiplix/MultiplixView.tsx",
+    1
    ],
    [
-    "docs/pendencias/bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md",
-    2
+    "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+    1
    ],
    [
-    "docs/pendencias/previsa-o-heura-stica-95-35-dashcontrols001.md",
-    2
+    "src/components/talkx/TalkXMessageEditor.tsx",
+    1
    ],
    [
-    "docs/pendencias/previsa-o-sem-95-de-confiana-a-dash075.md",
-    2
+    "docs/pendencias/registro-de-compromissos-ia093.md",
+    1
    ],
    [
-    "src/components/contacts/ContactAdvancedFilters.tsx",
-    2
+    "src/components/inbox/tabs/NotesTab.tsx",
+    1
    ],
    [
-    "src/components/dashboard/DemandPrediction.tsx",
-    2
+    "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    1
    ],
    [
-    "src/components/talkx/TalkXWizardDelivery.tsx",
-    2
+    "docs/pendencias/remover-aa-a-es-que-a-go-na-o-tem-e43.md",
+    1
    ]
   ]
  }

@@ -9425,7 +9425,7 @@
     "MultiplixView"
    ],
    "export_default": "MultiplixView",
-   "linhas": 957,
+   "linhas": 979,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useCreateMultiplixDispatch",
@@ -12149,12 +12149,12 @@
     "TalkXMessageEditorProps"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 229,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -14992,7 +14992,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 49,
+   "usado_por": 48,
    "orfao": false
   },
   {
