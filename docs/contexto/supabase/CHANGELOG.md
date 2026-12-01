@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 04:21 UTC
+
+- **functions** alterado (2): `public.dashboard_kpi(p_from timestamp with time zone, p_until timestamp with time zone, p_queue uuid, p_agent uuid)`, `public.dashboard_kpi(p_since timestamp with time zone, p_queue uuid, p_agent uuid)`
+
 ## 2026-12-01 00:48 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_04`

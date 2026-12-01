@@ -54709,6 +54709,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/analytics/goalCounts.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/dashboard/useDashboardKpi.ts",
               "hits": 1
             },
@@ -54737,7 +54741,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54768,6 +54772,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/analytics/goalCounts.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/dashboard/useDashboardKpi.ts",
               "hits": 1
             },
@@ -54796,7 +54804,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
