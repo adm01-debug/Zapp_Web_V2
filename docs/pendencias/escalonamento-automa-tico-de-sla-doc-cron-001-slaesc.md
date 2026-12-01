@@ -1,6 +1,6 @@
 # SLA-ESC — Escalonamento automático de SLA (DOC-CRON-001)
 
-- **Estado**: ✅ IMPLEMENTADO (29/11/2026) — aguarda aplicação da migration em produção
+- **Estado**: ✅ IMPLEMENTADO e aplicado (conferido em 01/12/2026: ledger `20261129120000`; job `sla-escalation-5min` rodando, 288/288 execuções com sucesso nas 24h)
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -47,7 +47,7 @@ Nenhuma registrada.
 - **`resolve_applicable_resolution_minutes(uuid)`**: precedência de escopo contato > fila > padrão, com fallback pelo mesmo modelo de `resolve_applicable_first_response_minutes` (`supabase/migrations/20261005151753_sla_first_response_granular.sql:19-96`). `conversation_sla` não guarda `resolution_minutes`, daí a função.
 - **`check_sla_violations()`** devolve `integer` (quantas faixas novas abriu). Percorre as conversas com SLA em aberto, calcula `elapsed / target` e grava a faixa atingida; quando o relógio pula de 150 para 300 sem passar por 200, **fecha a faixa anterior e abre a nova**. Também **fecha** as violações ativas de conversa já resolvida. Idempotente: rodar duas vezes seguidas não duplica nada.
 - **RLS**: habilitada; `SELECT` para `authenticated` restrito a `is_contact_visible_to_user(contact_id)`; escrita só por service role (a função é a única autora).
-- **Cron**: `cron.schedule('check_sla_violations', '*/5 * * * *', ...)`, em bloco com `EXCEPTION` que só emite `NOTICE` quando `pg_cron` não existe (ambientes de teste/CI não quebram a migration).
+- **Cron**: `cron.schedule('sla-escalation-5min', '*/5 * * * *', 'SELECT public.check_sla_violations()')`, em bloco com `EXCEPTION` que só emite `NOTICE` quando `pg_cron` não existe (ambientes de teste/CI não quebram a migration).
 
 ### Frontend
 
@@ -64,5 +64,5 @@ Nenhuma registrada.
 
 ### O que falta para considerar 100%
 
-- Aplicar a migration em produção (`supabase db push`) e confirmar o job no `cron.job`.
+- ~~Aplicar a migration em produção e confirmar o job~~ — feito (job `sla-escalation-5min`, jobid 42, ativo).
 - Webhook n8n do critério de aceite **não** foi criado: a lista de notificações externas hoje é feita pela tabela `sla_alert_events` + preferências já existentes. Decidir se o escalonamento reusa esse mesmo canal (recomendado) antes de criar integração nova.
