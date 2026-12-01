@@ -168,6 +168,10 @@ export const ChatbotL1Output = z.object({
   transfer_reason: z.string().nullable().optional(),
   confidence: z.number().min(0).max(1).optional(),
   matched_article: z.string().nullable().optional(),
+  // IA-087: id do artigo citado. Tolerante de propósito — tipo errado aqui NÃO
+  // pode virar `invalid_output` (calaria o bot); a validação contra os artigos
+  // injetados acontece depois, em `validateCitation`.
+  matched_article_id: z.unknown().optional(),
   detected_intent: z.string().nullable().optional(),
   detected_sentiment: sentimentSchema.optional(),
 });

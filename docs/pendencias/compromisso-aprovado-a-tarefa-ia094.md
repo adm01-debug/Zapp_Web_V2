@@ -1,6 +1,9 @@
 # IA-094 — Compromisso aprovado → tarefa
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504
+  - Cada promessa salva em "Memória da conversa" ganhou o botão "Criar tarefa": abre um rascunho (título = texto da promessa, editável; prazo opcional) e cria a tarefa em Meu trabalho (`PromessaTarefaRascunho.tsx`).
+  - Chave idempotente determinística por contato + texto da promessa (`src/lib/tasks/promiseTaskKey.ts`, UUID v5): a mesma promessa não vira duas tarefas do mesmo atendente, nem em outra sessão; o 2º envio avisa "já foi criada".
+  - Fora: o cartão "Próxima melhor ação" do CRM 360 segue com a chave por sessão; tarefa cancelada não pode ser recriada da mesma promessa pelo mesmo atendente (o índice não filtra status); dono/vencimento estruturados (IA-093) não entram.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

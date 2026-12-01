@@ -1,6 +1,9 @@
 # IA-091 — Memória humana preservada com origem
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504
+  - Corrigido o salvamento: `updated_by` passa a ser o `profiles.id` (RPC `current_profile_id`), não o id de auth — antes violava a FK e todo salvamento com usuário logado falhava.
+  - Cada item da memória agora grava origem (`humano`/`ia`), natureza (`declarado`/`hipotese`/`confirmado`), autor e data; item legado (texto puro) é lido como declarado por pessoa; salvar não reescreve a autoria dos itens não mexidos. A tela mostra selo "hipótese"/"IA"/"confirmado" e deixa marcar item novo como hipótese; o briefing de handoff rotula hipótese.
+  - Fora: botão "confirmar hipótese da IA" (nenhum código gera item de IA hoje) e nome do autor na tela. NÃO VERIFICADO: se a V3 lê `conversation_memory` como lista de texto.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
