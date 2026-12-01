@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c3a6f1d4591c4d7f9814b8a5b71c52154e7af11e",
+  "sha": "d5f3a7288af69920931bac8011d63803985f87ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 09:20 UTC",
-  "files_total": 14871,
-  "code_files": 8384,
-  "code_lines": 1267770
+  "generated_at": "2026-12-01 09:32 UTC",
+  "files_total": 14875,
+  "code_files": 8388,
+  "code_lines": 1268170
  },
  "version": "1.3.2",
- "facts_hash": "88fd6f17ef64ce85",
+ "facts_hash": "ddafe3d7efbb992e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2561,
-   ".ts": 2106,
+   ".tsx": 2563,
+   ".ts": 2108,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74700,7 +74700,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2385,
+  "components_count": 2387,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78213,8 +78213,8 @@
   },
   {
    "module": "src/components",
-   "files": 2383,
-   "lines": 406003,
+   "files": 2385,
+   "lines": 406267,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78890,8 +78890,8 @@
   },
   {
    "module": "src/lib",
-   "files": 306,
-   "lines": 40895,
+   "files": 308,
+   "lines": 40968,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -79046,6 +79046,7 @@
     "src/lib/localDay.ts",
     "src/lib/logger.ts",
     "src/lib/loginAttempts.ts",
+    "src/lib/managerialPeriods.ts",
     "src/lib/mapboxCostGuard.ts",
     "src/lib/mapboxGeocode.ts",
     "src/lib/mapboxLoader.ts",
@@ -79066,8 +79067,7 @@
     "src/lib/postLoginRedirect.ts",
     "src/lib/postgrestFilters.ts",
     "src/lib/productName.ts",
-    "src/lib/quarantineStore.ts",
-    "src/lib/queryClient.ts"
+    "src/lib/quarantineStore.ts"
    ]
   },
   {
@@ -79640,7 +79640,7 @@
   {
    "module": "supabase/functions",
    "files": 450,
-   "lines": 136598,
+   "lines": 136661,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -89771,6 +89771,11 @@
     "values": "today | week | month"
    },
    {
+    "file": "src/lib/managerialPeriods.ts",
+    "name": "ManagerialPeriod",
+    "values": "today | last24h"
+   },
+   {
     "file": "src/lib/mapboxGeocode.ts",
     "name": "GeoFailureKind",
     "values": "aborted | timeout | rate_limited | http | network | not_found"
@@ -99853,7 +99858,7 @@
    },
    {
     "file": "src/components/admin/SupervisorCopilot.tsx",
-    "text": "ler o relógio durante o render (regra react-hooks/purity)."
+    "text": "(regra react-hooks/purity)."
    },
    {
     "file": "src/components/admin/VoipRamalField.tsx",
@@ -99882,6 +99887,10 @@
    {
     "file": "src/components/agents/inviteErrors.ts",
     "text": "(regra `react-refresh/only-export-components` do lint do projeto)."
+   },
+   {
+    "file": "src/components/ai/churnRisk.ts",
+    "text": "soma de pontos por regra (0–100), não uma probabilidade calibrada, e nenhum modelo de"
    },
    {
     "file": "src/components/auth/HeroBenefits.tsx",
@@ -108270,6 +108279,10 @@
    {
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "text": "para a config negada não ficar vencida e ocupar o LIMIT do tick."
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "text": "e inventava valor (regra IA-023: ausência não vira número)."
    },
    {
     "file": "supabase/functions/send-scheduled-report/index.ts",
@@ -117793,6 +117806,11 @@
     "value": "4"
    },
    {
+    "file": "src/components/inbox/ai-tools/analysisConfigs.ts",
+    "name": "ESTIMATED_SATISFACTION_LABEL",
+    "value": "'Satisfação estimada (IA)'"
+   },
+   {
     "file": "src/components/inbox/ai-tools/analysisFreshness.ts",
     "name": "CLOCK_SKEW_MS",
     "value": "2000"
@@ -120496,6 +120514,11 @@
     "file": "src/lib/localDay.ts",
     "name": "APP_TIMEZONE",
     "value": "'America/Sao_Paulo'"
+   },
+   {
+    "file": "src/lib/managerialPeriods.ts",
+    "name": "DAY_MS",
+    "value": "86"
    },
    {
     "file": "src/lib/mapboxCostGuard.ts",
@@ -139039,7 +139062,7 @@
     "file": "src/components/ai/ChurnPredictionDashboard.tsx",
     "name": "applyAiResults",
     "params": "results: AiChurnResult[]",
-    "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const merged = risks.map(risk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : risk.reasons, }; }); if (appliedCount === 0) return 0; merged.s …"
+    "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const merged = risks.map(risk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : risk.reasons, source: 'servidor' as const, }; }); if (appliedCo …"
    },
    {
     "file": "src/components/automations/automationConstants.ts",
@@ -140544,14 +140567,6 @@
    {
     "file": "src/components/admin/AdminCRMDashboard.tsx",
     "line": "staleTime: 5 * 60 * 1000,"
-   },
-   {
-    "file": "src/components/admin/SupervisorCopilot.tsx",
-    "line": "const periodStart = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "src/components/admin/SupervisorCopilot.tsx",
-    "line": "return { since: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), now };"
    },
    {
     "file": "src/components/admin/telemetry/TelemetryCharts.tsx",
@@ -147587,6 +147602,18 @@
    },
    {
     "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    "name": "IA-118: recorte "
+   },
+   {
+    "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    "name": "conta "
+   },
+   {
+    "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    "name": "erro na contagem de "
+   },
+   {
+    "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
     "name": "A5/IA-117: leva SLA, backlog e espera por fila e o desempenho por agente ao contexto"
    },
    {
@@ -148260,6 +148287,22 @@
    {
     "file": "src/components/ai/__tests__/AutoTicketClassifier.test.tsx",
     "name": "não anuncia sucesso ao classificar sem tickets carregados"
+   },
+   {
+    "file": "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+    "name": "ChurnPredictionDashboard — natureza do indicador (IA-006/IA-113)"
+   },
+   {
+    "file": "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+    "name": "chama o número de índice de risco, sem "
+   },
+   {
+    "file": "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+    "name": "linha calculada no navegador diz "
+   },
+   {
+    "file": "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+    "name": "depois do recálculo no servidor a linha diz "
    },
    {
     "file": "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
@@ -164888,6 +164931,22 @@
    {
     "file": "src/components/inbox/ai-tools/__tests__/ImageAnalysisPanel.test.tsx",
     "name": "mostra o erro devolvido pela edge sem inventar texto generico"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
+    "name": "IA-068 — satisfação estimada rotulada como estimativa"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
+    "name": "aba Resumo marca a nota como "
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
+    "name": "aba Resumo sem nota estimada não mostra o bloco"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
+    "name": "aba Sentimento usa o mesmo rótulo (não "
    },
    {
     "file": "src/components/inbox/ai-tools/__tests__/a11y-ferramentas-ia.test.tsx",
@@ -214946,6 +215005,14 @@
     "name": "formats minutes"
    },
    {
+    "file": "src/lib/__tests__/managerialPeriods.test.ts",
+    "name": "resolveManagerialPeriod (IA-118)"
+   },
+   {
+    "file": "src/lib/__tests__/managerialPeriods.test.ts",
+    "name": "no meio do dia, "
+   },
+   {
     "file": "src/lib/__tests__/mapboxCostGuard.aviso-antecipado.test.ts",
     "name": "E49 — aviso antecipado a 80% do teto"
    },
@@ -232200,6 +232267,18 @@
    {
     "file": "supabase/functions/send-scheduled-report/index.test.ts",
     "name": "dash085: tabela legada scheduled_reports não revalida dono (sem regressão)"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "ia068: nenhuma nota estimada → "
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "ia068: e-mail rotula a satisfação como estimada pela IA"
    },
    {
     "file": "supabase/functions/sentiment-alert/index.test.ts",
@@ -314450,7 +314529,7 @@
   },
   "src/components/admin/SupervisorCopilot.tsx": {
    "path": "src/components/admin/SupervisorCopilot.tsx",
-   "lines": 262,
+   "lines": 276,
    "exports": [
     "function SupervisorCopilot"
    ],
@@ -314461,6 +314540,10 @@
     },
     {
      "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "messages",
      "op": "select"
     },
     {
@@ -314521,11 +314604,7 @@
    ],
    "rule_comments": [
     "* `null` = não medido (erro, sem permissão — a RPC devolve `[]` — ou resposta fora do formato). */",
-    "ler o relógio durante o render (regra react-hooks/purity)."
-   ],
-   "temporal": [
-    "const periodStart = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();",
-    "return { since: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), now };"
+    "(regra react-hooks/purity)."
    ],
    "side_effects": [
     "invoke("
@@ -315469,11 +315548,14 @@
   },
   "src/components/admin/__tests__/SupervisorCopilot.test.tsx": {
    "path": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-   "lines": 121,
+   "lines": 182,
    "is_test": true,
    "tests": [
     "SupervisorCopilot (IA-117)",
     "envia um contexto gerencial reproduzível (consulta, período, amostra e lacunas)",
+    "IA-118: recorte ",
+    "conta ",
+    "erro na contagem de ",
     "A5/IA-117: leva SLA, backlog e espera por fila e o desempenho por agente ao contexto",
     "A5/IA-117: erro da RPC vira ",
     "A5/IA-117: lista vazia (guard sem permissão devolve []) não vira zero"
@@ -315957,7 +316039,7 @@
   },
   "src/components/ai/ChurnPredictionDashboard.tsx": {
    "path": "src/components/ai/ChurnPredictionDashboard.tsx",
-   "lines": 282,
+   "lines": 310,
    "exports": [
     "function ChurnPredictionDashboard"
    ],
@@ -315996,7 +316078,7 @@
     {
      "name": "applyAiResults",
      "params": "results: AiChurnResult[]",
-     "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const merged = risks.map(risk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : risk.reasons, }; }); if (appliedCount === 0) return 0; merged.s …"
+     "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const merged = risks.map(risk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : risk.reasons, source: 'servidor' as const, }; }); if (appliedCo …"
     }
    ],
    "side_effects": [
@@ -316008,12 +316090,16 @@
   },
   "src/components/ai/churnRisk.ts": {
    "path": "src/components/ai/churnRisk.ts",
-   "lines": 87,
+   "lines": 99,
    "exports": [
     "interface ChurnContact",
     "interface ChurnRisk",
+    "const CHURN_INDEX_METHOD",
     "function getRiskLevel",
     "function computeChurnRisk"
+   ],
+   "rule_comments": [
+    "soma de pontos por regra (0–100), não uma probabilidade calibrada, e nenhum modelo de"
    ]
   },
   "src/components/ai/ticketClassification.ts": {
@@ -316089,6 +316175,20 @@
     "Estado sem etiquetas (sem fonte de classificação)",
     "não consulta nenhuma tabela (em especial a das etiquetas automáticas)",
     "não anuncia sucesso ao classificar sem tickets carregados"
+   ]
+  },
+  "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx": {
+   "path": "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+   "lines": 87,
+   "is_test": true,
+   "rule_comments": [
+    "* IA-006 / IA-113 — a tela de churn diz o que o número é: índice por regra (0–100), não"
+   ],
+   "tests": [
+    "ChurnPredictionDashboard — natureza do indicador (IA-006/IA-113)",
+    "chama o número de índice de risco, sem ",
+    "linha calculada no navegador diz ",
+    "depois do recálculo no servidor a linha diz "
    ]
   },
   "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx": {
@@ -333010,7 +333110,7 @@
   },
   "src/components/inbox/ai-tools/analysisConfigs.ts": {
    "path": "src/components/inbox/ai-tools/analysisConfigs.ts",
-   "lines": 129,
+   "lines": 137,
    "exports": [
     "interface AgentPerformance",
     "interface AnalysisData",
@@ -333018,12 +333118,20 @@
     "interface AiEnvelope",
     "function aiEnvelopeErrorMessage",
     "function readAiErrorEnvelope",
+    "const ESTIMATED_SATISFACTION_LABEL",
+    "const ESTIMATED_SATISFACTION_HINT",
     "const statusConfig",
     "const sentimentConfig",
     "const urgencyConfig",
     "const departmentConfig",
     "const churnConfig",
     "const performanceLabels"
+   ],
+   "params": [
+    {
+     "name": "ESTIMATED_SATISFACTION_LABEL",
+     "value": "'Satisfação estimada (IA)'"
+    }
    ]
   },
   "src/components/inbox/ai-tools/analysisFreshness.ts": {
@@ -333122,6 +333230,20 @@
     "ImageAnalysisPanel — resultado",
     "mostra os campos do contrato da edge",
     "mostra o erro devolvido pela edge sem inventar texto generico"
+   ]
+  },
+  "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx": {
+   "path": "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "rule_comments": [
+    "* IA-068 — a satisfação que a IA infere da conversa é estimativa e não pode aparecer como"
+   ],
+   "tests": [
+    "IA-068 — satisfação estimada rotulada como estimativa",
+    "aba Resumo marca a nota como ",
+    "aba Resumo sem nota estimada não mostra o bloco",
+    "aba Sentimento usa o mesmo rótulo (não "
    ]
   },
   "src/components/inbox/ai-tools/__tests__/a11y-ferramentas-ia.test.tsx": {
@@ -336064,7 +336186,7 @@
   },
   "src/components/inbox/contact-details/ContactIntelligencePanel.tsx": {
    "path": "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
-   "lines": 266,
+   "lines": 267,
    "exports": [
     "const ContactIntelligencePanel"
    ],
@@ -336533,7 +336655,7 @@
   },
   "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx": {
    "path": "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx",
-   "lines": 238,
+   "lines": 239,
    "is_test": true,
    "tests": [
     "ContactIntelligencePanel — churn e melhores horários",
@@ -395286,6 +395408,27 @@
     "clear_login_attempts"
    ]
   },
+  "src/lib/managerialPeriods.ts": {
+   "path": "src/lib/managerialPeriods.ts",
+   "lines": 39,
+   "exports": [
+    "type ManagerialPeriod",
+    "interface ManagerialPeriodRange",
+    "function resolveManagerialPeriod"
+   ],
+   "enums": [
+    {
+     "name": "ManagerialPeriod",
+     "values": "today | last24h"
+    }
+   ],
+   "params": [
+    {
+     "name": "DAY_MS",
+     "value": "86"
+    }
+   ]
+  },
   "src/lib/mapboxCostGuard.ts": {
    "path": "src/lib/mapboxCostGuard.ts",
    "lines": 153,
@@ -397774,6 +397917,15 @@
     "formatLockTime",
     "formats seconds",
     "formats minutes"
+   ]
+  },
+  "src/lib/__tests__/managerialPeriods.test.ts": {
+   "path": "src/lib/__tests__/managerialPeriods.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "resolveManagerialPeriod (IA-118)",
+    "no meio do dia, "
    ]
   },
   "src/lib/__tests__/mapboxCostGuard.aviso-antecipado.test.ts": {
@@ -426481,7 +426633,7 @@
   },
   "supabase/functions/send-scheduled-report/index.test.ts": {
    "path": "supabase/functions/send-scheduled-report/index.test.ts",
-   "lines": 1096,
+   "lines": 1151,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -426566,7 +426718,10 @@
     "dash085: erro ao ler o perfil ou o papel → 403 (falha fechada)",
     "dash085: ",
     "dash085: cron com config custom negada → 403 sem gravar next_send_at",
-    "dash085: tabela legada scheduled_reports não revalida dono (sem regressão)"
+    "dash085: tabela legada scheduled_reports não revalida dono (sem regressão)",
+    "ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)",
+    "ia068: nenhuma nota estimada → ",
+    "ia068: e-mail rotula a satisfação como estimada pela IA"
    ],
    "pagination": [
     "1"
@@ -426574,7 +426729,7 @@
   },
   "supabase/functions/send-scheduled-report/index.ts": {
    "path": "supabase/functions/send-scheduled-report/index.ts",
-   "lines": 719,
+   "lines": 727,
    "exports": [
     "const CLAIM_LEASE_SECONDS",
     "interface ScheduledReportDeps",
@@ -426724,6 +426879,7 @@
     "* Limite de destinatários por relatório: acima disso nada é enviado. */",
     "o cron seguiria enviando dados do sistema em nome de quem não pode mais.",
     "para a config negada não ficar vencida e ocupar o LIMIT do tick.",
+    "e inventava valor (regra IA-023: ausência não vira número).",
     "Mesma regra de elegibilidade do SLA de 1ª resposta do painel",
     "(violada ou respondida no prazo); PENDENTE = sem desfecho, fora do",
     "Limite por relatório: acima dele NADA é enviado (falha fechada).",
@@ -439479,10 +439635,42 @@
   }
  },
  "git": {
-  "sha": "c3a6f1d4591c4d7f9814b8a5b71c52154e7af11e",
+  "sha": "d5f3a7288af69920931bac8011d63803985f87ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d5f3a72",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de \"24h\" no copiloto (IA-068/006/113/118) (#3507)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/estimativa-a-medida-ia068.md",
+     "docs/pendencias/natureza-do-indicador-visa-vel-na-tela-ia006.md",
+     "docs/pendencias/pera-odos-gerenciais-uniformes-ia118.md",
+     "docs/pendencias/score-a-probabilidade-ia113.md",
+     "src/components/admin/SupervisorCopilot.tsx",
+     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+     "src/components/ai/ChurnPredictionDashboard.tsx",
+     "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+     "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
+     "src/components/ai/churnRisk.ts",
+     "src/components/inbox/ai-tools/SentimentTab.tsx",
+     "src/components/inbox/ai-tools/SummaryTab.tsx",
+     "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
+     "src/components/inbox/ai-tools/analysisConfigs.ts",
+     "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
+     "src/components/inbox/contact-details/__tests__/ContactDetails.inteligencia.test.tsx",
+     "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx",
+     "src/lib/__tests__/managerialPeriods.test.ts",
+     "src/lib/managerialPeriods.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/send-scheduled-report/index.test.ts",
+     "supabase/functions/send-scheduled-report/index.ts"
+    ]
+   },
    {
     "sha": "c3a6f1d",
     "date": "2026-12-01",
@@ -440012,18 +440200,6 @@
      "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
      "src/hooks/integrations/useCatalogSendCounts.ts"
     ]
-   },
-   {
-    "sha": "a106839",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "fix(edge): logger das edges mascara CPF, CNPJ e cartão (IA-059) (#3474)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/redact-pii.test.ts",
-     "supabase/functions/_shared/redact-pii.ts",
-     "supabase/functions/_shared/validation.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -440033,7 +440209,15 @@
    ],
    [
     "ESTADO.md",
-    6
+    7
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    3
+   ],
+   [
+    "src/components/admin/SupervisorCopilot.tsx",
+    3
    ],
    [
     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
@@ -440042,6 +440226,18 @@
    [
     "src/components/inbox/AIConversationAssistant.tsx",
     3
+   ],
+   [
+    "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.ts",
+    2
    ],
    [
     "src/components/dashboard/AIQuickAccess.tsx",
@@ -440068,10 +440264,6 @@
     2
    ],
    [
-    "src/components/admin/SupervisorCopilot.tsx",
-    2
-   ],
-   [
     "supabase/functions/_shared/ai-conversation-pipeline.ts",
     2
    ],
@@ -440090,22 +440282,6 @@
    [
     "supabase/functions/voice-agent/index.test.ts",
     2
-   ],
-   [
-    "supabase/functions/chatbot-l1/index.test.ts",
-    2
-   ],
-   [
-    "src/hooks/team-chat/README.md",
-    2
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    2
-   ],
-   [
-    "docs/pendencias/ana-lises-sentimento-agregados-dash033.md",
-    1
    ]
   ]
  }

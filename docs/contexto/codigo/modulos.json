@@ -292,7 +292,7 @@
    "modulo": "components/admin",
    "arquivos": 29,
    "testes": 43,
-   "linhas": 6242,
+   "linhas": 6256,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -609,8 +609,8 @@
   {
    "modulo": "components/ai",
    "arquivos": 4,
-   "testes": 2,
-   "linhas": 741,
+   "testes": 3,
+   "linhas": 781,
    "itens_menu": [
     "Classificador IA",
     "Previsão Churn"
@@ -2829,8 +2829,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 273,
-   "testes": 351,
-   "linhas": 47553,
+   "testes": 352,
+   "linhas": 47562,
    "itens_menu": [
     "Chat"
    ],
@@ -14750,9 +14750,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 119,
+   "arquivos": 120,
    "testes": 0,
-   "linhas": 11146,
+   "linhas": 11185,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14994,7 +14994,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 117,
+   "testes": 118,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

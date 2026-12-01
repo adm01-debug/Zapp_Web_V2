@@ -2832,7 +2832,7 @@
    "nome": "send-scheduled-report",
    "entrada": "supabase/functions/send-scheduled-report/index.ts",
    "arquivos": 1,
-   "linhas": 719,
+   "linhas": 727,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [

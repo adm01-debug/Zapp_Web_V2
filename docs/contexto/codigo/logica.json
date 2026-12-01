@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 219,
+ "total": 220,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 3,
-  "lib": 159,
+  "lib": 160,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -939,7 +939,7 @@
     "pages/admin",
     "services"
    ],
-   "coberto_por_testes": 44,
+   "coberto_por_testes": 45,
    "orfao": false
   },
   {
@@ -3792,7 +3792,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "usado_por_modulos": [
     "components/contacts",
     "components/dashboard",
@@ -3809,7 +3809,7 @@
     "lib/journey",
     "pages/admin-telemetria"
    ],
-   "coberto_por_testes": 16,
+   "coberto_por_testes": 17,
    "orfao": false
   },
   {
@@ -3927,6 +3927,31 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "hooks/auth"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/managerialPeriods.ts",
+   "camada": "lib",
+   "exports": [
+    "ManagerialPeriod",
+    "ManagerialPeriodRange",
+    "resolveManagerialPeriod"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admin"
    ],
    "coberto_por_testes": 1,
    "orfao": false

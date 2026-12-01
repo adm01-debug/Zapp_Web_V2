@@ -570,7 +570,7 @@
     "SupervisorCopilot"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 276,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -742,7 +742,7 @@
     "ChurnPredictionDashboard"
    ],
    "export_default": null,
-   "linhas": 282,
+   "linhas": 310,
    "dominio": "components/ai",
    "hooks_locais": [
     "useReducedMotion"
@@ -6170,7 +6170,7 @@
     "ContactIntelligencePanel"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 267,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useCRMIntegrationEnabled",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3a6f1d4591c4d7f9814b8a5b71c52154e7af11e",
+  "commit": "d5f3a7288af69920931bac8011d63803985f87ed",
   "branch": "main",
-  "data_commit": "2026-12-01T09:18:38Z",
+  "data_commit": "2026-12-01T09:30:46Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5f3a728",
+    "data": "2026-12-01",
+    "assunto": "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de"
+   },
    {
     "sha": "c3a6f1d4",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "342a899e",
     "data": "2026-12-01",
     "assunto": "Contatos: esconde \"Excluir\" e bloqueia \"Alterar tipo\" quando o banco não devolve permissão (SEC-RLS-03) (#3479)"
-   },
-   {
-    "sha": "ef84708f",
-    "data": "2026-12-01",
-    "assunto": "Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)"
    }
   ],
-  "arquivos_mudados_7d": 2102,
+  "arquivos_mudados_7d": 2117,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 723
+    "mudancas": 730
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -251,6 +251,10 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
     "mudancas": 7
    },
    {
@@ -282,7 +286,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 6
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "playwright.config.ts",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15023,
-  "arquivos_codigo": 5319,
-  "linhas_codigo": 986189,
+  "arquivos_total": 15027,
+  "arquivos_codigo": 5323,
+  "linhas_codigo": 986589,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2920,
+  "testes": 2923,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -747,8 +747,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2383,
-   "linhas": 406003
+   "arquivos": 2385,
+   "linhas": 406267
   },
   "src/config": {
    "arquivos": 3,
@@ -779,8 +779,8 @@
    "linhas": 16234
   },
   "src/lib": {
-   "arquivos": 306,
-   "linhas": 40895
+   "arquivos": 308,
+   "linhas": 40968
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -824,7 +824,7 @@
   },
   "supabase/functions": {
    "arquivos": 450,
-   "linhas": 136598
+   "linhas": 136661
   },
   "tailwind.config.ts": {
    "arquivos": 1,

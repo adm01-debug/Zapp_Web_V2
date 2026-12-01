@@ -590,7 +590,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/business/useWarRoomData.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/managerialPeriods.ts"
   ],
   "src/components/admin/TrainingMode.tsx": [
    "src/components/ui/badge.tsx",
@@ -10771,6 +10772,9 @@
   "src/lib/loginAttempts.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/lib/managerialPeriods.ts": [
+   "src/lib/localDay.ts"
   ],
   "src/lib/mapboxCostGuard.ts": [
    "src/integrations/supabase/client.ts",

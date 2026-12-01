@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2920,
+ "total": 2923,
  "por_tipo": {
   "contrato": 120,
   "e2e": 78,
   "pytest": 3,
   "qa": 10,
-  "unit": 2617
+  "unit": 2620
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2181
+   "arquivos": 2184
   },
   {
    "padrao": "outro",
@@ -3605,12 +3605,13 @@
   {
    "arquivo": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 182,
    "testa": [
     "src/components/admin/SupervisorCopilot.tsx",
-    "src/integrations/supabase/client.ts"
+    "src/integrations/supabase/client.ts",
+    "src/lib/localDay.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx",
@@ -3778,6 +3779,16 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 40
+  },
+  {
+   "arquivo": "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/ai/ChurnPredictionDashboard.tsx",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
@@ -8619,6 +8630,18 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/components/inbox/ai-tools/SentimentTab.tsx",
+    "src/components/inbox/ai-tools/SummaryTab.tsx",
+    "src/components/inbox/ai-tools/analysisConfigs.ts",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/inbox/chat/__tests__/AIEnhanceButton.rascunho-atrasado.test.tsx",
    "tipo": "unit",
    "linhas": 124,
@@ -9461,7 +9484,7 @@
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx",
    "tipo": "unit",
-   "linhas": 238,
+   "linhas": 239,
    "testa": [
     "src/components/inbox/contact-details/ContactIntelligencePanel.tsx"
    ],
@@ -21612,6 +21635,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/managerialPeriods.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "src/lib/managerialPeriods.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/mapboxCostGuard.aviso-antecipado.test.ts",
    "tipo": "unit",
    "linhas": 113,
@@ -25418,11 +25450,11 @@
   {
    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
    "tipo": "unit",
-   "linhas": 1096,
+   "linhas": 1151,
    "testa": [
     "supabase/functions/send-scheduled-report/index.ts"
    ],
-   "casos": 51
+   "casos": 54
   },
   {
    "arquivo": "supabase/functions/sentiment-alert/index.test.ts",
@@ -26816,7 +26848,7 @@
   "src/components/agents/InviteAgentDialog.tsx": 1,
   "src/components/agents/inviteErrors.ts": 1,
   "src/components/ai/AutoTicketClassifier.tsx": 1,
-  "src/components/ai/ChurnPredictionDashboard.tsx": 1,
+  "src/components/ai/ChurnPredictionDashboard.tsx": 2,
   "src/components/ai/churnRisk.ts": 1,
   "src/components/ai/ticketClassification.ts": 1,
   "src/components/alerts/EvolutionDisconnectBanner.tsx": 5,
@@ -27092,10 +27124,11 @@
   "src/components/inbox/ai-tools/HistoryTab.tsx": 3,
   "src/components/inbox/ai-tools/ImageAnalysisPanel.tsx": 1,
   "src/components/inbox/ai-tools/PeriodFilterSelector.tsx": 2,
-  "src/components/inbox/ai-tools/SentimentTab.tsx": 1,
+  "src/components/inbox/ai-tools/SentimentTab.tsx": 2,
+  "src/components/inbox/ai-tools/SummaryTab.tsx": 1,
   "src/components/inbox/ai-tools/ToolPanel.tsx": 2,
   "src/components/inbox/ai-tools/VisionIcon.tsx": 1,
-  "src/components/inbox/ai-tools/analysisConfigs.ts": 1,
+  "src/components/inbox/ai-tools/analysisConfigs.ts": 2,
   "src/components/inbox/ai-tools/analysisFreshness.ts": 1,
   "src/components/inbox/chat/AIEnhanceButton.tsx": 1,
   "src/components/inbox/chat/AIRewriteButton.tsx": 1,
@@ -27601,7 +27634,7 @@
   "src/components/ui/tabs.tsx": 2,
   "src/components/ui/toast.tsx": 1,
   "src/components/ui/toggle-group.tsx": 1,
-  "src/components/ui/tooltip.tsx": 102,
+  "src/components/ui/tooltip.tsx": 103,
   "src/components/ui/visually-hidden.tsx": 1,
   "src/components/voice/ElevenLabsDialogue.tsx": 1,
   "src/components/voice/ElevenLabsVoiceDesign.tsx": 1,
@@ -28014,7 +28047,7 @@
   "src/hooks/voice/types.ts": 2,
   "src/hooks/voice/voiceActionPlan.ts": 1,
   "src/i18n/index.ts": 1,
-  "src/integrations/supabase/client.ts": 44,
+  "src/integrations/supabase/client.ts": 45,
   "src/integrations/supabase/externalClient.ts": 1,
   "src/integrations/supabase/types.ts": 2,
   "src/lib/__fixtures__/mapbox/forward-avenida-paulista-1000.json": 2,
@@ -28106,9 +28139,10 @@
   "src/lib/journey/stats.ts": 2,
   "src/lib/lazyToast.ts": 4,
   "src/lib/lazyWithRetry.ts": 1,
-  "src/lib/localDay.ts": 16,
+  "src/lib/localDay.ts": 17,
   "src/lib/logger.ts": 15,
   "src/lib/loginAttempts.ts": 1,
+  "src/lib/managerialPeriods.ts": 1,
   "src/lib/mapboxCostGuard.ts": 4,
   "src/lib/mapboxGeocode.ts": 13,
   "src/lib/mapboxLoader.ts": 1,
