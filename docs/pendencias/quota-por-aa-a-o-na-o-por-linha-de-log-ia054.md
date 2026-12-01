@@ -1,6 +1,9 @@
 # IA-054 — Quota por ação (não por linha de log)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3491
+  - A cota diária de `enforceAiGuards` (`_shared/ai-guards.ts`) agora lê as linhas da janela de 24h e conta AÇÕES distintas (`contarAcoesParaQuota`, `_shared/ai-usage.ts`): retry/fallback do mesmo `request_id`/`job_id` = 1; `denied`/`skipped`/`rate_limited`/`budget_denied`/`circuit_open` não consomem (filtrados no servidor); ação calculada e stream sem medição continuam contando; linha sem identidade = 1.
+  - Leitura limitada a cota×5 linhas; janela truncada é tratada como cota estourada (nunca mais restritivo que a contagem antiga por linha).
+  - Fora: fail-open em erro de infra foi MANTIDO — decisão de produto (fail-open x fail-closed) segue pendente. Sem índice composto (user_id, function_name, created_at); a consulta usa os índices simples existentes.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

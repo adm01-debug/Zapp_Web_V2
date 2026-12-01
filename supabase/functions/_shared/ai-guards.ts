@@ -15,6 +15,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { checkRateLimit, errorResponse, requireEnv } from "./validation.ts";
 import { enforceAiCapability } from "./ai-feature-flags.ts";
+import { contarAcoesParaQuota, STATUS_FORA_DA_QUOTA } from "./ai-usage.ts";
 
 /** Escopos do plano de IA-043. Cada escopo tem seu próprio contador compartilhado. */
 export type AiRateLimitScope = "user" | "org" | "service" | "provider";
@@ -42,6 +43,10 @@ export interface AiGuardOptions {
 const DEFAULT_PER_USER_PER_MIN = 30;
 const DEFAULT_DAILY_QUOTA = 500;
 const DEFAULT_SHARED_WINDOW_SECONDS = 60;
+/** IA-054: linhas lidas por ação da cota (retry/fallback cabem; acima disso é anômalo). */
+const QUOTA_ROWS_PER_ACTION = 5;
+
+type QuotaRow = { id: string | number; status: string | null; request_id: string | null; job_id: string | null };
 
 /** Cliente de service_role memoizado por isolate (mesmo padrão de _shared/validation.ts). */
 function createServiceClient() {
@@ -224,27 +229,44 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
     return errorResponse(`Limite de IA por usuário excedido (${decision.limit}/min). Tente novamente em instantes.`, 429, req);
   }
 
-  // 3) Daily quota via ai_usage_logs (service role)
+  // 3) Daily quota via ai_usage_logs (service role). IA-054: conta AÇÕES, não
+  //    linhas — tentativa/retry/fallback do mesmo request_id/job_id valem 1, e
+  //    linhas sem chamada ao provedor (negada, rate limit, orçamento, circuito)
+  //    não consomem cota. A regra é a de `contarAcoesParaQuota` (ai-usage.ts).
   const quota = opts.dailyQuota ?? DEFAULT_DAILY_QUOTA;
   try {
     const supabase = await getServiceClient();
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const { count, error } = await supabase
+    const limite = Math.max(1, quota * QUOTA_ROWS_PER_ACTION);
+    const { data, error } = await supabase
       .from("ai_usage_logs")
-      .select("id", { count: "exact", head: true })
+      .select("id,status,request_id,job_id")
       .eq("user_id", userId)
       .eq("function_name", functionName)
-      .gte("created_at", since);
+      .gte("created_at", since)
+      .not("status", "in", `(${STATUS_FORA_DA_QUOTA.join(",")})`)
+      .limit(limite);
     if (error) {
-      // Fail open on infra error (do not block users)
+      // Fail open on infra error (do not block users). IA-054: decisão de
+      // produto (fail-open x fail-closed) segue pendente; comportamento mantido.
       return null;
     }
-    if ((count ?? 0) >= quota) {
+    const linhas = Array.isArray(data) ? data as QuotaRow[] : [];
+    const acoes = contarAcoesParaQuota(linhas.map((l) => ({
+      id: String(l.id),
+      status: l.status,
+      requestId: l.request_id,
+      jobId: l.job_id,
+    })));
+    // Janela truncada no limite = média de QUOTA_ROWS_PER_ACTION+ tentativas
+    // por ação (anômalo): sem como contar o resto, trata como estourada. Nunca
+    // é mais restritivo que a contagem antiga por linha (limite >= quota).
+    if (acoes >= quota || linhas.length >= limite) {
       // This is a rolling 24-hour quota, so no fixed Retry-After is accurate.
       return errorResponse(`Cota diária de IA excedida (${quota}/dia). Tente novamente mais tarde.`, 429, req);
     }
   } catch (_e) {
-    // Fail open
+    // Fail open (IA-054: decisão pendente, ver acima)
     return null;
   }
   return null;

@@ -1101,6 +1101,46 @@ export function identidadeDaAcao(linha: LinhaDeConsumo): string | null {
   return null;
 }
 
+/**
+ * IA-054 — status que NÃO consomem a quota diária (nenhuma chamada ao provedor).
+ * Exportado para a guarda filtrar no servidor com a MESMA lista desta regra.
+ */
+export const STATUS_FORA_DA_QUOTA: readonly string[] = [...STATUS_SEM_CHAMADA];
+
+/**
+ * IA-054 — a linha consome quota? A quota conta AÇÃO, não cobrança: qualquer
+ * linha que chegou (ou poderia ter chegado) ao provedor conta, com ou sem
+ * tokens medidos. Por isso NÃO usa `contaParaQuota().cobra` — uma ação
+ * calculada (`registrarAcaoCalculada`, usage_unknown) ou um stream sem medição
+ * deixariam de consumir quota e virariam bypass.
+ */
+export function linhaContaComoAcao(linha: Pick<LinhaDeConsumo, "status">): boolean {
+  return !STATUS_SEM_CHAMADA.has((linha.status ?? "").toLowerCase());
+}
+
+/**
+ * IA-054 — quantas AÇÕES distintas as linhas representam, para a quota diária.
+ *
+ * - tentativa, retry e fallback com o mesmo `request_id`/`job_id` = 1 ação;
+ * - linha sem chamada ao provedor (negada, rate limit, orçamento, circuito) = 0;
+ * - linha sem identidade de ação = 1 por linha (sem como agrupar: conservador);
+ * - a mesma linha (`id`) repetida conta uma vez.
+ */
+export function contarAcoesParaQuota(linhas: LinhaDeConsumo[]): number {
+  const vistas = new Set<string>();
+  const acoes = new Set<string>();
+  let semIdentidade = 0;
+  for (const linha of linhas) {
+    if (vistas.has(linha.id)) continue;
+    vistas.add(linha.id);
+    if (!linhaContaComoAcao(linha)) continue;
+    const acao = identidadeDaAcao(linha);
+    if (acao === null) semIdentidade += 1;
+    else acoes.add(acao);
+  }
+  return acoes.size + semIdentidade;
+}
+
 /** Totais reconciliados de um conjunto de linhas de consumo. */
 export interface ReconciliacaoDeConsumo {
   /** Intenções distintas do usuário — NUNCA o número de linhas. */
