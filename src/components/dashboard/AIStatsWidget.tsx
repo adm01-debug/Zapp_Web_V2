@@ -82,15 +82,21 @@ export function AIStatsWidget() {
     );
   }
 
-  // DASH-033: leitura incompleta de `conversation_analyses` lança erro no hook. Sem dado
-  // nenhum, o card avisa a falha em vez de mostrar zeros como se fossem o total real.
-  if (isError && !stats) {
+  // DASH-073/DASH-088: erro da query (ex.: RPC dashboard_sentiment_alerts) sem
+  // dado em cache não pode virar "0 análises / 0 alertas". Refetch que falha
+  // mantém o dado anterior, então só cai aqui quando não há nada para mostrar.
+  if (isError && stats === undefined) {
     return (
-      <Card className="border-secondary/20 bg-card" data-testid="ai-stats-erro">
-        <CardContent className="flex flex-col items-center gap-3 py-10 text-muted-foreground">
-          <AlertTriangle className="w-8 h-8 opacity-40" />
-          <p className="text-sm font-medium text-center">Erro ao carregar as estatísticas de IA</p>
-          <Button variant="ghost" size="sm" className="h-7 text-xs text-primary" onClick={() => refetch()}>Tentar novamente</Button>
+      <Card className="border-secondary/20 bg-card">
+        <CardHeader className="pb-3">
+          <CardTitle className="font-display text-lg text-foreground">Inteligência Artificial</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div data-testid="ai-stats-erro" role="alert" className="py-6 flex flex-col items-center gap-2 text-muted-foreground">
+            <AlertTriangle className="w-5 h-5 text-destructive" aria-hidden="true" />
+            <p className="text-sm">Não foi possível carregar as estatísticas de IA.</p>
+            <Button variant="outline" size="sm" className="h-7 text-xs" onClick={() => { void refetch(); }}>Tentar de novo</Button>
+          </div>
         </CardContent>
       </Card>
     );

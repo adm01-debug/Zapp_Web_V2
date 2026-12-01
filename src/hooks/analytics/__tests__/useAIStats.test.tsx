@@ -32,6 +32,10 @@ const h = vi.hoisted(() => ({
   // Uma tabela pode ser lida com mais de um SELECT (a lista truncada do widget e
   // o count:head do card). Guardar so a ultima coluna apagava a lista completa.
   selectColsTodas: [] as Array<{ table: string; cols: unknown }>,
+  // DASH-073: os alertas vêm da RPC dashboard_sentiment_alerts.
+  rpcRows: [] as Row[],
+  rpcError: null as { message: string } | null,
+  rpcCalls: [] as Array<{ fn: string; args: Record<string, unknown> }>,
 }));
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -99,7 +103,12 @@ vi.mock('@/integrations/supabase/client', () => {
     return b;
   };
 
-  return { supabase: { from: (table: string) => builder(table) } };
+  const rpc = (fn: string, args: Record<string, unknown>) => {
+    h.rpcCalls.push({ fn, args });
+    return Promise.resolve(h.rpcError ? { data: null, error: h.rpcError } : { data: h.rpcRows, error: null });
+  };
+
+  return { supabase: { from: (table: string) => builder(table), rpc } };
 });
 
 import { useAIStats, calculateTrend, type PeriodOption } from '@/hooks/analytics/useAIStats';
@@ -122,6 +131,9 @@ function tabelas(rows: Partial<Record<string, Row[]>> = {}, errors: Partial<Reco
   };
   h.calls = {};
   h.queries = [];
+  h.rpcRows = [];
+  h.rpcError = null;
+  h.rpcCalls = [];
 }
 
 function renderStats(period: PeriodOption = 7) {
@@ -437,87 +449,99 @@ describe('useAIStats — transcrições e alertas', () => {
     expect(result.current.data?.trends.transcriptions).toEqual({ direction: 'up', change: 1, percentage: 100 });
   });
 
-  it('os alertas vêm dos audit_logs das últimas 24h, no máximo 5', async () => {
-    tabelas({
-      audit_logs: [
-        {
-          id: 'log-1',
-          action: 'sentiment_alert',
-          entity_id: 'contato-1',
-          created_at: instante(0, 9),
-          details: { contact_name: 'Maria', sentiment_score: 10, consecutive_low: 3 },
-        },
-      ],
-    });
+  it('DASH-073: os alertas vêm da RPC dashboard_sentiment_alerts das últimas 24h, sem ler audit_logs', async () => {
+    tabelas();
+    h.rpcRows = [
+      {
+        id: 'log-1',
+        entity_id: 'contato-1',
+        created_at: instante(0, 9),
+        details: { contact_name: 'Maria', sentiment_score: 10, consecutive_low: 3 },
+      },
+    ];
 
     const { result } = await esperarStats(7);
     expect(result.current.data?.activeAlerts).toHaveLength(1);
-    expect(result.current.data?.activeAlerts[0]).toMatchObject({
+    expect(result.current.data?.activeAlerts[0]).toEqual({
       id: 'log-1',
       contactId: 'contato-1',
+      createdAt: instante(0, 9),
       contact_name: 'Maria',
       sentiment_score: 10,
       consecutive_low: 3,
     });
+    expect(result.current.data?.activeAlertsCount).toBe(1);
 
-    const leitura = h.queries.find((q) => q.table === 'audit_logs');
-    expect(leitura?.filters).toEqual(
-      expect.arrayContaining([
-        { op: 'eq', col: 'action', val: 'sentiment_alert' },
-        { op: 'limit', col: '', val: 5 },
-      ]),
-    );
-    const desde = leitura?.filters.find((f) => f.op === 'gte');
-    expect(typeof desde?.val).toBe('string');
-    const janelaMs = Date.now() - new Date(String(desde?.val)).getTime();
+    expect(h.rpcCalls).toHaveLength(1);
+    expect(h.rpcCalls[0].fn).toBe('dashboard_sentiment_alerts');
+    const janelaMs = Date.now() - new Date(String(h.rpcCalls[0].args.p_since)).getTime();
     expect(Math.abs(janelaMs - 24 * 60 * 60 * 1000)).toBeLessThan(5000);
+    expect(h.queries.some((q) => q.table === 'audit_logs')).toBe(false);
+  });
+
+  it('DASH-073: 7 alertas → lista com os 5 primeiros na ordem da RPC e total 7', async () => {
+    tabelas();
+    h.rpcRows = Array.from({ length: 7 }, (_, i) => ({
+      id: `log-${i + 1}`,
+      entity_id: `contato-${i + 1}`,
+      created_at: instante(0, 9, 59 - i),
+      details: {},
+    }));
+
+    const { result } = await esperarStats(7);
+    expect(result.current.data?.activeAlerts.map((a) => a.id)).toEqual(['log-1', 'log-2', 'log-3', 'log-4', 'log-5']);
+    expect(result.current.data?.activeAlertsCount).toBe(7);
+  });
+
+  it('DASH-073: erro da RPC deixa a query em erro em vez de mostrar 0 alertas', async () => {
+    tabelas();
+    h.rpcError = { message: 'permission denied' };
+
+    const { result } = renderStats(7);
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.data).toBeUndefined();
   });
 
   it('alerta sem detalhes não quebra o widget e mantém o contato', async () => {
-    tabelas({
-      audit_logs: [
-        { id: 'log-1', action: 'sentiment_alert', entity_id: null, created_at: instante(0, 9), details: null },
-      ],
-    });
+    tabelas();
+    h.rpcRows = [{ id: 'log-1', entity_id: null, created_at: instante(0, 9), details: null }];
 
     const { result } = await esperarStats(7);
     expect(result.current.data?.activeAlerts[0]).toMatchObject({ id: 'log-1', contactId: null });
+    expect(result.current.data?.activeAlerts[0].contact_name).toBeUndefined();
+    expect(result.current.data?.activeAlerts[0].sentiment_score).toBeUndefined();
   });
 
-  it('ações diferentes de sentiment_alert não viram alerta ativo', async () => {
-    tabelas({
-      audit_logs: [
-        { id: 'log-1', action: 'login', entity_id: 'contato-1', created_at: instante(0, 9), details: {} },
-      ],
-    });
+  it('DASH-020: só contact_name, sentiment_score e consecutive_low saem do details', async () => {
+    tabelas();
+    h.rpcRows = [
+      {
+        id: 'log-1',
+        entity_id: 'contato-1',
+        created_at: instante(0, 9),
+        details: {
+          contact_name: 'Maria',
+          contact_phone: '5511999990000',
+          sentiment_score: '12',
+          previous_score: 40,
+          consecutive_low: 2,
+          analysis_id: 'an-1',
+          agent_id: 'ag-1',
+          agent_name: 'João',
+          message: 'texto do cliente',
+        },
+      },
+    ];
 
     const { result } = await esperarStats(7);
-    expect(result.current.data?.activeAlerts).toHaveLength(0);
-  });
-
-  it('audit_logs usa lista explícita de colunas em vez de *', async () => {
-    tabelas({
-      audit_logs: [
-        { id: 'log-1', action: 'sentiment_alert', entity_id: 'contato-1', created_at: instante(0, 9), details: { score: 10 } },
-      ],
-    });
-
-    await esperarStats(7);
-    // Toda leitura de audit_logs — a lista do widget e o count:head do card —
-    // precisa de colunas nomeadas; nenhuma pode cair no `*`.
-    const leituras = h.selectColsTodas.filter((s) => s.table === 'audit_logs').map((s) => s.cols);
-    expect(leituras.length).toBeGreaterThanOrEqual(2);
-    for (const cols of leituras) {
-      expect(cols).not.toBe('*');
-      expect(typeof cols).toBe('string');
-      expect(cols).toContain('id');
+    const alerta = result.current.data?.activeAlerts[0];
+    expect(Object.keys(alerta ?? {}).sort()).toEqual(
+      ['consecutive_low', 'contactId', 'contact_name', 'createdAt', 'id', 'sentiment_score'],
+    );
+    // Score gravado como string em registro antigo continua exibível.
+    expect(alerta?.sentiment_score).toBe(12);
+    for (const chave of ['contact_phone', 'agent_name', 'agent_id', 'message', 'analysis_id', 'previous_score']) {
+      expect(alerta).not.toHaveProperty(chave);
     }
-    const cols = h.selectCols['audit_logs'];
-    expect(cols).not.toBe('*');
-    expect(typeof cols).toBe('string');
-    expect(cols).toContain('id');
-    expect(cols).toContain('entity_id');
-    expect(cols).toContain('created_at');
-    expect(cols).toContain('details');
   });
 });

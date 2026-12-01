@@ -404,3 +404,30 @@ Deno.test("SL-014 caso 7: model do cliente nao atravessa o fluxo normal (modelo 
     }
   });
 });
+
+// IA-016/IA-017: o diagnóstico recusa endpoint fora da política e chave em host
+// alheio como falha de configuração (MISSING_KEY), sem nenhum fetch ao destino.
+Deno.test("IA-016/IA-017: endpoint inválido ou host alheio à chave → MISSING_KEY sem chamar o destino", async () => {
+  for (const [endpoint, motivo] of [
+    ["http://api.openai.com/v1/chat/completions", "Endpoint inválido"],
+    ["https://evil.example.com/v1/chat/completions", "secret não pode ser enviado a este host"],
+  ] as const) {
+    for (const tipo of ["openai_compatible", "custom_webhook"]) {
+      await withEnv(ENV_OK, async () => {
+        const linha = { ...PROVIDER_ROW, provider_type: tipo, api_endpoint: endpoint };
+        const stub = withFetch([...ROTAS_BASE.filter((r) => r !== ROTA_PROVIDERS), { match: "/rest/v1/ai_providers", body: [linha] }, ROTA_PAPEL_OK]);
+        try {
+          const res = await handleAiProxy(makeRequest(corpoTeste()));
+          const corpo = await res.json() as { ok: boolean; code: string; detail: string };
+          assert(corpo.ok === false && corpo.code === "MISSING_KEY", `${tipo} ${endpoint}: ${JSON.stringify(corpo)}`);
+          assert(corpo.detail.includes(motivo), `${tipo} ${endpoint}: motivo inesperado ${corpo.detail}`);
+          const destino = new URL(endpoint).hostname;
+          const saidas = stub.chamadas.filter((c) => semPrefixoStub(c).hostname === destino);
+          assert(saidas.length === 0, `${tipo} ${endpoint}: nenhum fetch pode sair ao destino (${saidas.length})`);
+        } finally {
+          stub.restore();
+        }
+      });
+    }
+  }
+});

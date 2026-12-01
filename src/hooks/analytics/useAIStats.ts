@@ -44,7 +44,8 @@ export interface AIStats {
    *
    * `activeAlerts` é a lista TRUNCADA (5, para o widget); usar o tamanho dela
    * como número no card fazia o painel mostrar no máximo "5" mesmo com 40
-   * alertas. `count: 'exact', head: true` traz o total sem baixar as linhas.
+   * alertas. O total é o número de linhas que a RPC `dashboard_sentiment_alerts`
+   * devolve para a janela de 24 h.
    */
   activeAlertsCount: number;
   sentimentTrend: { date: string; score: number | null; positive: number; negative: number; neutral: number }[];
@@ -55,6 +56,16 @@ export interface AIStats {
     transcriptions: TrendData;
   };
 }
+
+/** Número finito (aceita string numérica de registro antigo); senão `undefined`. */
+const numeroFinito = (v: unknown): number | undefined => {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : undefined;
+  if (typeof v === 'string' && v.trim() !== '') {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : undefined;
+  }
+  return undefined;
+};
 
 export const calculateTrend = (current: number | null, previous: number | null): TrendData => {
   // Sem amostra válida de um dos lados não há variação a afirmar (IA-023):
@@ -160,27 +171,38 @@ export function useAIStats(selectedPeriod: PeriodOption) {
         .gte('created_at', previousPeriodStart.toISOString()).lt('created_at', periodStart.toISOString());
 
       const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-      const { data: alertData } = await supabase
-        .from('audit_logs').select('id, entity_id, created_at, details').eq('action', 'sentiment_alert')
-        .gte('created_at', last24h).order('created_at', { ascending: false }).limit(5);
+      // DASH-073: RPC dedicada (SECURITY DEFINER, guard is_admin_or_supervisor)
+      // em vez de ler audit_logs direto — a policy de SELECT da tabela é
+      // só-admin, então o supervisor recebia 0 alertas em silêncio. Erro da RPC
+      // derruba a query (não vira "0 alertas"). A RPC já ordena created_at DESC;
+      // o total (DASH-068) é o tamanho do que ela devolve e a lista do widget
+      // para nos 5 primeiros.
+      const { data: alertRows, error: alertError } = await supabase
+        .rpc('dashboard_sentiment_alerts', { p_since: last24h });
+      if (alertError) throw alertError;
+      const alertas = alertRows ?? [];
 
-      // DASH-068: o total é contado no servidor. A lista acima para em 5 porque
-      // é o que o widget mostra; o card de alertas precisa do número inteiro.
-      const { count: alertsCount } = await supabase
-        .from('audit_logs').select('id', { count: 'exact', head: true }).eq('action', 'sentiment_alert')
-        .gte('created_at', last24h);
-
-      const activeAlerts: SentimentAlert[] = (alertData || []).map(log => ({
-        id: log.id, contactId: log.entity_id, createdAt: log.created_at,
-        ...((log.details || {}) as Record<string, unknown>),
-      }));
+      // DASH-020: só as 3 chaves que a UI usa saem do `details` — sem spread,
+      // para telefone, agente e mensagem do alerta não ficarem no estado do app.
+      const activeAlerts: SentimentAlert[] = alertas.slice(0, 5).map(log => {
+        const details = (log.details && typeof log.details === 'object' && !Array.isArray(log.details)
+          ? log.details : {}) as Record<string, unknown>;
+        return {
+          id: log.id,
+          contactId: log.entity_id ?? null,
+          createdAt: log.created_at,
+          contact_name: typeof details.contact_name === 'string' ? details.contact_name : undefined,
+          sentiment_score: numeroFinito(details.sentiment_score),
+          consecutive_low: numeroFinito(details.consecutive_low),
+        };
+      });
 
       return {
         totalAnalyses,
         avgSentimentScore: avgSentimentScore === null ? null : Math.round(avgSentimentScore * 100) / 100,
         positiveSentiment, negativeSentiment, neutralSentiment,
         transcriptionsCount: currentTranscriptions || 0,
-        activeAlerts, activeAlertsCount: alertsCount ?? 0, sentimentTrend,
+        activeAlerts, activeAlertsCount: alertas.length, sentimentTrend,
         trends: {
           analyses: calculateTrend(totalAnalyses, prevTotal),
           sentiment: calculateTrend(avgSentimentScore, prevAvgSentiment),

@@ -22,6 +22,7 @@ import {
 } from "../_shared/schemas.ts";
 import { parseApprovedStorageUrl } from "../_shared/ssrf.ts";
 import { logAiUsageDetached } from "../_shared/ai-usage.ts";
+import { parseModelOutput, TranscriptionProviderOutput } from "../_shared/ai-response-contracts.ts";
 import {
   transcreverViaOpenRouter,
   OPENROUTER_STT_MODEL_PADRAO,
@@ -875,8 +876,20 @@ export async function handleTranscribeAudio(
       return errorResponse("Failed to transcribe audio", 500, req);
     }
 
-    const data = await response.json();
-    const transcription = typeof data.text === "string" ? data.text : "";
+    // IA-025: `text` ausente ou que não é string é saída inválida do provedor
+    // — vira `failed`, nunca `completed` vazio. String vazia (áudio sem fala)
+    // continua válida, como no caminho OpenRouter.
+    const validated = parseModelOutput(TranscriptionProviderOutput, await response.json());
+    if (!validated.ok) {
+      log.error("Resposta do provedor de transcrição fora do contrato", {
+        errors: validated.errors.map((e) => `${e.path || "(raiz)"}: ${e.message}`),
+        messageId,
+      });
+      await persistState({ status: "failed" });
+      return jsonResponse({ error: "Resposta do provedor de transcrição inválida" }, 502, req);
+    }
+    const data = validated.data as { text: string; words?: unknown[]; audio_events?: unknown[]; speakers?: unknown[] };
+    const transcription = data.text;
     // O SERVIDOR grava o texto: a re-execução reusa isto (não paga de novo).
     await persistState({ transcription, status: "completed" });
     log.done(200, { transcriptionLength: transcription.length });

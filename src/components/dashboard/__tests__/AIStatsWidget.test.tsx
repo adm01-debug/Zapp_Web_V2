@@ -87,22 +87,22 @@ describe('AIStatsWidget — total de alertas (DASH-068)', () => {
   });
 });
 
-// DASH-033: leitura incompleta lança erro no hook; sem dado o widget avisa a falha
-// em vez de mostrar "0 análises" como se fosse o total real.
-describe('AIStatsWidget — falha na leitura (DASH-033)', () => {
+// DASH-073/DASH-088/DASH-033: erro de useAIStats (RPC dashboard_sentiment_alerts ou
+// leitura incompleta de conversation_analyses) sem dado em cache vira erro, não zeros.
+describe('AIStatsWidget — erro ≠ vazio (DASH-088)', () => {
   beforeEach(() => h.stats.mockReset());
 
-  it('erro sem dado: mostra aviso e tentar novamente, sem zeros', () => {
+  it('falha sem dado mostra erro e "Tentar de novo" chama refetch', () => {
     const refetch = vi.fn();
     h.stats.mockReturnValue({ data: undefined, isLoading: false, isError: true, refetch });
     render(<AIStatsWidget />);
-    expect(screen.getByTestId('ai-stats-erro')).toBeInTheDocument();
+    expect(screen.getByTestId('ai-stats-erro')).toHaveAttribute('role', 'alert');
     expect(screen.queryByText('Análises de IA')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /tentar novamente/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
     expect(refetch).toHaveBeenCalledTimes(1);
   });
 
-  it('erro de refetch com dado anterior mantém os números já carregados', () => {
+  it('refetch que falha com dado em cache mantém os números', () => {
     h.stats.mockReturnValue({ data: baseStats, isLoading: false, isError: true, refetch: vi.fn() });
     render(<AIStatsWidget />);
     expect(screen.queryByTestId('ai-stats-erro')).toBeNull();
