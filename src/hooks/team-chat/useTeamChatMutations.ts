@@ -166,27 +166,47 @@ export function useRenameConversation() {
   });
 }
 
+/**
+ * Exceções da RPC `remove_team_member` (versão viva = 20261006170426) → toast PT-BR.
+ * Chave ausente cai na mensagem genérica.
+ */
+export const REMOVE_MEMBER_ERROR_MESSAGES: Record<string, string> = {
+  not_authenticated: 'Sua sessão expirou. Entre de novo para remover membros.',
+  cannot_remove_self: 'Você não pode remover a si mesmo. Use "Sair do grupo".',
+  conversation_not_found: 'Este grupo não existe mais.',
+  not_a_group_conversation: 'Só é possível remover membros de grupos.',
+  actor_not_a_member: 'Você não faz mais parte deste grupo.',
+  not_authorized: 'Só o dono ou o criador do grupo pode remover membros.',
+  target_not_a_member: 'Esta pessoa já não faz parte do grupo.',
+  cannot_remove_owner: 'Só um dono do grupo pode remover outro dono.',
+};
+
+export function removeMemberErrorMessage(error: unknown): string {
+  const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+  return (code && REMOVE_MEMBER_ERROR_MESSAGES[code]) || 'Erro ao remover membro';
+}
+
 export function useRemoveConversationMember() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ conversationId, profileId }: { conversationId: string; profileId: string }) => {
-      // A policy tcm_delete_own_or_admin filtra a linha do ultimo owner sem erro:
-      // sem o .select() o DELETE volta 0 linhas e a tela mostrava sucesso (QA5-10).
-      const { data, error } = await supabase
-        .from('team_conversation_members')
-        .delete()
-        .eq('conversation_id', conversationId)
-        .eq('profile_id', profileId)
-        .select('id');
+      // DELETE direto esbarra na policy tcm_delete_own_or_admin (só a própria linha ou
+      // admin/supervisor): o criador comum nunca removia ninguém. A RPC SECURITY DEFINER
+      // aplica a regra de dono/criador e levanta exceção nomeada em cada recusa.
+      const { error } = await supabase.rpc('remove_team_member', {
+        p_conversation_id: conversationId,
+        p_profile_id: profileId,
+      });
       if (error) throw error;
-      if (!data || data.length === 0) throw new Error('membership_delete_blocked');
       return { conversationId };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
       toast({ title: 'Membro removido' });
     },
-    onError: () => { toast({ title: 'Erro ao remover membro', variant: 'destructive' }); },
+    onError: (error: unknown) => {
+      toast({ title: removeMemberErrorMessage(error), variant: 'destructive' });
+    },
   });
 }
 
@@ -196,8 +216,8 @@ export function useLeaveConversation() {
   return useMutation({
     mutationFn: async ({ conversationId }: { conversationId: string }) => {
       if (!profile) throw new Error('Not authenticated');
-      // Mesmo motivo do useRemoveConversationMember: o ultimo owner so sai depois
-      // de transferir a propriedade; a RLS barra o DELETE em silencio (QA5-10).
+      // O ultimo owner so sai depois de transferir a propriedade; a policy
+      // tcm_delete_own_or_admin barra o DELETE em silencio (0 linhas) (QA5-10).
       const { data, error } = await supabase
         .from('team_conversation_members')
         .delete()
@@ -211,6 +231,38 @@ export function useLeaveConversation() {
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
     },
     onError: () => { toast({ title: 'Erro ao sair do grupo', variant: 'destructive' }); },
+  });
+}
+
+/**
+ * Fixar/arquivar são preferências da PRÓPRIA membership (policy
+ * tcm_update_own_prefs + GRANT UPDATE (is_pinned, is_archived)). Só vai no
+ * UPDATE o campo enviado; 0 linhas (RLS) vira erro, como no leave.
+ */
+export function useSetTeamMemberFlags() {
+  const { profile } = useAuth();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId, is_pinned, is_archived }: {
+      conversationId: string;
+      is_pinned?: boolean;
+      is_archived?: boolean;
+    }) => {
+      if (!profile) throw new Error('Not authenticated');
+      const patch: { is_pinned?: boolean; is_archived?: boolean } = {};
+      if (is_pinned !== undefined) patch.is_pinned = is_pinned;
+      if (is_archived !== undefined) patch.is_archived = is_archived;
+      const { data, error } = await supabase
+        .from('team_conversation_members')
+        .update(patch)
+        .eq('conversation_id', conversationId)
+        .eq('profile_id', profile.id)
+        .select('id');
+      if (error) throw error;
+      if (!data || data.length === 0) throw new Error('membership_update_blocked');
+    },
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: queryKeys.inbox() }); },
+    onError: () => { toast({ title: 'Erro ao atualizar a conversa', variant: 'destructive' }); },
   });
 }
 

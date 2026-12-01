@@ -50,6 +50,13 @@ export default defineConfig(({ mode }) => {
       // Skip gzip size reporting to speed up production builds by ~15-25%.
       reportCompressedSize: false,
       rolldownOptions: {
+        // canvg e html2canvas sao dependencias opcionais do jspdf, carregadas por
+        // import() dinamico SO em doc.addSvgAsImage() e doc.html() — o app nao
+        // chama nenhum dos dois (o unico uso do jspdf, src/lib/talkxReportPdf.ts,
+        // e texto + autotable). Fora do bundle: ~90 KB gzip de peso morto em dist.
+        // Se um dia alguem chamar essas APIs, o jspdf rejeita com "Could not load
+        // canvg/html2canvas" — remova daqui e o bundler volta a empacota-los.
+        external: ["canvg", "html2canvas"],
         output: {
           // Vite 8 uses Rolldown/Oxc. The former `esbuild` block was only a
           // compatibility shim and was ignored when Oxc options were present.
