@@ -1,6 +1,6 @@
 # IA-073 — Proteger números/condições
 
-- **Estado**: ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
+- **Estado**: ✅ IMPLEMENTADO e publicado (conferido em 01/12/2026: `ai-enhance-message` v673 em produção importa `_shared/preservar-numeros.ts`)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
