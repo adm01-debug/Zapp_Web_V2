@@ -369,10 +369,6 @@
       "sha256": "e33ba08502bafbdbcce17556905e91176f70a37763cecc7e5aa71b47248e438d"
     },
     {
-      "path": "src/components/inbox/MessageContextActions.tsx",
-      "sha256": "482753eb081fb7219f622b1555c2ca867dfc3708aff17213eb9e059937d283f5"
-    },
-    {
       "path": "src/components/inbox/MessagePreview.tsx",
       "sha256": "c859c781a2a1f897dbbd42837907cece642073171f2310423130647dfd50c012"
     },
@@ -3489,34 +3485,6 @@
       "spanHash": "7b80288cd485867d4ea058ccf7eebb5abf567a605ba6a61ece6ec3e5264dd29b",
       "lineHash": "ff363a26e87498d8d0ea21bc15e65f07cbc681142a2a55db8e9af79333c89e76",
       "contextHash": "c2d4396aa55b0da43635a788dd0d322bfc6fafe9984a93dd89bb529154606aee"
-    },
-    {
-      "file": "src/components/inbox/MessageContextActions.tsx",
-      "line": 155,
-      "column": 31,
-      "endLine": 155,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/inbox/MessageContextActions.tsx:155:31 153 | {isSent && message.type === 'text' && onEditStart && (() => { 154 | const ts = message.timestamp instanceof Date ? message.timestamp : new Date(message.created_at || String(message.timestamp)); > 155 | const minutesAgo = (Date.now() - ts.getTime()) / 60000; | ^^^^^^^^^^ Cannot call impure function 156 | return minutesAgo <= 15; 157 | })() && ( 158 | <DropdownMenuItem onClick={() => onEditStart(message)}>",
-      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
-      "lineHash": "ec0fae5fac5e632bc730af7a2a8f80619514fddb8179d2228ed042438f020007",
-      "contextHash": "0d39b2759032eba23a51549fbd9527b5b45c713e030e50600af6bb31823b9622"
-    },
-    {
-      "file": "src/components/inbox/MessageContextActions.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 59,
-      "severity": 1,
-      "ruleId": "no-restricted-imports",
-      "messageId": "patternWithCustomMessage",
-      "message": "'@/integrations/supabase/client' import is restricted from being used by a pattern. Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook em src/hooks ou um service em src/services.",
-      "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "62d3df20e601750acc17300d8e1e34171ad2330dd782170deb3a2a57717bc3bf"
     },
     {
       "file": "src/components/inbox/MessagePreview.tsx",

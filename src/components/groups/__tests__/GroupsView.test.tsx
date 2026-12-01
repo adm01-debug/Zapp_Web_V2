@@ -59,6 +59,7 @@ vi.mock('@/hooks/ui/useActionFeedback', () => ({
 }));
 
 import { GroupsView } from '@/components/groups/GroupsView';
+import { __resetUnsupportedForTests, markUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 import { toast } from 'sonner';
 
 import { getLogger } from '@/lib/logger';
@@ -263,5 +264,33 @@ describe('GroupsView', () => {
     // axe zerado
     const resultado = await axe(document.body);
     expect(resultado).toHaveNoViolations();
+  });
+});
+
+describe('GroupsView — "Mensagens temporárias" na Evolution GO (E43)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    sessionStorage.clear();
+    __resetUnsupportedForTests();
+    mockOrder.mockResolvedValue({ data: [], error: null });
+  });
+
+  async function abrirMenuDoGrupoAdmin() {
+    mockOrder.mockResolvedValueOnce({ data: [grupo({ id: 'g1', group_id: '1@g.us', name: 'Meu Grupo', is_admin: true })], error: null }).mockResolvedValueOnce({ data: [], error: null });
+    render(<GroupsView />);
+    openViaPointer(await screen.findByRole('button', { name: 'Ações do grupo Meu Grupo' }));
+    await screen.findByRole('menuitem', { name: /enviar mensagem/i });
+  }
+
+  it('grupo admin mostra o item enquanto a Edge não respondeu notSupported', async () => {
+    await abrirMenuDoGrupoAdmin();
+    expect(screen.getByRole('menuitem', { name: /mensagens temporárias/i })).toBeInTheDocument();
+  });
+
+  it('depois do notSupported o item some da lista', async () => {
+    markUnsupported('toggle-ephemeral');
+    await abrirMenuDoGrupoAdmin();
+    expect(screen.queryByRole('menuitem', { name: /mensagens temporárias/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /copiar id/i })).toBeInTheDocument();
   });
 });
