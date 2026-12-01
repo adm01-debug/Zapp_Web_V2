@@ -47,14 +47,24 @@ function PreviewPanel({ segment }: { segment: TalkXSegment }) {
   if (page.isLoading) return <Loading label="Carregando contatos do público" />;
   if (page.isError) return <ErrorRetry message="Não foi possível carregar os contatos do público." onRetry={page.refetch} />;
   if (page.data?.notComputable) {
-    return <p className="text-2xs text-muted-foreground">Este segmento só tem condições “em breve”: o público ainda não pode ser listado.</p>;
+    return (
+      <p className="text-2xs text-muted-foreground">
+        Prévia indisponível: este segmento {page.data.notComputableReason ?? 'não pode ser calculado'}.
+      </p>
+    );
   }
   const rows = page.data?.rows ?? [];
   if (rows.length === 0 && !page.canPrev) {
     return <p className="text-2xs text-muted-foreground">Nenhum contato elegível para este segmento.</p>;
   }
+  // A RPC marca has_more quando a página veio cheia; com público múltiplo exato do
+  // tamanho da página, a "Próxima" leva a uma página vazia — dizemos que é o fim.
+  const endOfList = rows.length === 0 && page.canPrev;
   return (
     <div className="flex flex-col gap-1">
+      {endOfList && (
+        <p className="text-2xs text-muted-foreground py-1.5">Fim da lista: não há mais contatos depois da página anterior.</p>
+      )}
       <ul className="divide-y divide-border/40" aria-label="Contatos elegíveis">
         {rows.map((c) => (
           <li key={c.id} className="py-1.5 min-w-0">

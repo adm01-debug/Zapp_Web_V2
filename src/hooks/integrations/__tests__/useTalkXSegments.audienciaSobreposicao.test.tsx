@@ -144,6 +144,17 @@ describe('useAudiencePage', () => {
     const emBreve: SegmentRules = { groups: [{ id: 'ge', match: 'and', rules: [{ id: 're', field: 'lead_score', op: 'gte', value: '60' }] }] };
     const { result } = renderHook(() => useAudiencePage(emBreve, 25, true), { wrapper });
     await waitFor(() => expect(result.current.data?.notComputable).toBe(true));
+    expect(result.current.data?.notComputableReason).toMatch(/em breve/);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it('segmento com setor/UF do CRM (ponteOnly) não consulta, não vira erro e marca notComputable com o motivo', async () => {
+    const ponte: SegmentRules = { groups: [{ id: 'gp', match: 'and', rules: [{ id: 'rp', field: 'real_sector', op: 'eq', value: 'Varejo' }] }] };
+    const { result } = renderHook(() => useAudiencePage(ponte, 25, true), { wrapper });
+    await waitFor(() => expect(result.current.data?.notComputable).toBe(true));
+    expect(result.current.isError).toBe(false);
+    expect(result.current.data?.notComputableReason).toMatch(/setor\/UF do CRM/);
+    expect(result.current.canNext).toBe(false);
     expect(f.rpc).not.toHaveBeenCalled();
   });
 });

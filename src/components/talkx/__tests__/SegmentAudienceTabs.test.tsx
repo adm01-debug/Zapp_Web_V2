@@ -27,11 +27,11 @@ const seg = (id: string, value: string): TalkXSegment => ({
   created_at: '2026-10-01T00:00:00Z', updated_at: '2026-10-01T00:00:00Z',
 });
 
-function renderTabs(others: TalkXSegment[] = [seg('b', 'Office')]) {
+function renderTabs(others: TalkXSegment[] = [seg('b', 'Office')], segment: TalkXSegment = seg('a', 'VIP')) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <SegmentAudienceTabs segment={seg('a', 'VIP')} others={others} />
+      <SegmentAudienceTabs segment={segment} others={others} />
     </QueryClientProvider>,
   );
 }
@@ -67,6 +67,38 @@ describe('SegmentAudienceTabs', () => {
     renderTabs();
     expect(await screen.findByText('Não foi possível carregar os contatos do público.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Tentar de novo/ })).toBeInTheDocument();
+  });
+
+  it('Prévia de segmento com setor/UF do CRM diz "indisponível", sem "Tentar de novo" e sem chamar a RPC', async () => {
+    const ponte: TalkXSegment = {
+      ...seg('p', 'x'),
+      rules: { groups: [{ id: 'gp', match: 'and', rules: [{ id: 'rp', field: 'real_uf', op: 'eq', value: 'SP' }] }] },
+    };
+    renderTabs([], ponte);
+    expect(await screen.findByText(/Prévia indisponível: este segmento usa setor\/UF do CRM/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Tentar de novo/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('Não foi possível carregar os contatos do público.')).not.toBeInTheDocument();
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it('público múltiplo exato da página: "Próxima" na última página cheia mostra "Fim da lista", não uma lista em branco', async () => {
+    const contato = (id: string) => ({ id, name: `Contato ${id}`, nickname: null, phone: null, company: null, avatar_url: null, tags: null });
+    f.rpc.mockImplementation((_n: string, args: { p_after: string | null }) => Promise.resolve({
+      data: args.p_after === 'cur-1'
+        ? { mode: 'page', rows: [], has_more: false, next_after: null }
+        : { mode: 'page', rows: [contato('c1')], has_more: true, next_after: 'cur-1' },
+      error: null,
+    }));
+    renderTabs();
+    expect(await screen.findByText('Contato c1')).toBeInTheDocument();
+    expect(screen.queryByText(/Fim da lista/)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Próxima/ }));
+    expect(await screen.findByText(/Fim da lista/)).toBeInTheDocument();
+    expect(screen.getByText('Página 2')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Próxima/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Anterior/ })).toBeEnabled();
+    expect(screen.queryByText('Nenhum contato elegível para este segmento.')).not.toBeInTheDocument();
   });
 
   it('Sobreposição só conta ao abrir a aba e mostra intersecção e %', async () => {

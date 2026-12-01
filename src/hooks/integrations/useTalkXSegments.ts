@@ -417,9 +417,22 @@ export interface AudiencePage {
   rows: AudienceContact[];
   hasMore: boolean;
   nextAfter: string | null;
-  /** Segmento só com condições "em breve": o público não é conhecido (não é "toda a base"). */
+  /**
+   * O público não pode ser listado aqui: só condições "em breve" (público
+   * desconhecido, não "toda a base") ou setor/UF do CRM (ponteOnly, que a RPC
+   * direta não resolve). `notComputableReason` diz qual dos dois.
+   */
   notComputable: boolean;
+  notComputableReason: string | null;
 }
+
+/** Algum campo ponteOnly (setor/UF do CRM) nas regras — a RPC direta não o resolve. */
+function usesPonteOnlyFields(rules: SegmentRules | null | undefined): boolean {
+  return (rules?.groups ?? []).some((g) => g.rules.some((r) => RULE_FIELDS.find((f) => f.value === r.field)?.ponteOnly));
+}
+
+const PONTE_ONLY_REASON = 'usa setor/UF do CRM, que a contagem direta não resolve';
+const COMING_SOON_ONLY_REASON = 'só tem condições "em breve" — público desconhecido';
 
 /**
  * Uma página (keyset) do público elegível, com as MESMAS regras que o "Público
@@ -427,9 +440,12 @@ export interface AudiencePage {
  * mascarado pelo servidor.
  */
 export async function fetchAudiencePage(rules: SegmentRules | null | undefined, limit: number, after: string | null): Promise<AudiencePage> {
+  if (usesPonteOnlyFields(rules)) {
+    return { rows: [], hasMore: false, nextAfter: null, notComputable: true, notComputableReason: PONTE_ONLY_REASON };
+  }
   const { complete, comingSoonCount } = splitRules(rules);
   if (complete.groups.length === 0 && comingSoonCount > 0) {
-    return { rows: [], hasMore: false, nextAfter: null, notComputable: true };
+    return { rows: [], hasMore: false, nextAfter: null, notComputable: true, notComputableReason: COMING_SOON_ONLY_REASON };
   }
   assertNoPonteOnlyFields(complete);
   const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
@@ -444,7 +460,7 @@ export async function fetchAudiencePage(rules: SegmentRules | null | undefined, 
   const page = (data ?? {}) as { rows?: AudienceContact[]; has_more?: boolean; next_after?: string | null };
   const rows = Array.isArray(page.rows) ? page.rows : [];
   const nextAfter = page.next_after ?? null;
-  return { rows, hasMore: !!page.has_more && rows.length > 0 && !!nextAfter, nextAfter, notComputable: false };
+  return { rows, hasMore: !!page.has_more && rows.length > 0 && !!nextAfter, nextAfter, notComputable: false, notComputableReason: null };
 }
 
 /** Paginação Anterior/Próxima sobre fetchAudiencePage; a pilha de cursores zera quando as regras mudam. */
@@ -497,10 +513,9 @@ export type SegmentOverlapRow =
  * número deixaria de bater com o "Público estimado".
  */
 function overlapRulesOf(seg: TalkXSegment): { rules: SegmentRules } | { skip: string } {
-  const usesPonte = (seg.rules?.groups ?? []).some((g) => g.rules.some((r) => RULE_FIELDS.find((f) => f.value === r.field)?.ponteOnly));
-  if (usesPonte) return { skip: 'usa setor/UF do CRM, que a contagem direta não resolve' };
+  if (usesPonteOnlyFields(seg.rules)) return { skip: PONTE_ONLY_REASON };
   const { complete, comingSoonCount } = splitRules(seg.rules);
-  if (complete.groups.length === 0 && comingSoonCount > 0) return { skip: 'só tem condições "em breve" — público desconhecido' };
+  if (complete.groups.length === 0 && comingSoonCount > 0) return { skip: COMING_SOON_ONLY_REASON };
   return { rules: complete };
 }
 

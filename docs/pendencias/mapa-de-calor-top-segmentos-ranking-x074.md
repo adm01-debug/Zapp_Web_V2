@@ -1,8 +1,8 @@
 # X074 — Mapa de calor, top segmentos, ranking
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3512
+- **Estado**: PARCIAL (01/12/2026) — PR #3512
   - O mapa de calor de **Envios** do relatório (tela 14) passa a vir da RPC `talkx_campaign_heatmap` (campanha inteira, sem a amostra de 20 mil): hook `src/hooks/integrations/useTalkXCampaignHeatmap.ts`, usado em `TalkXCampaignReport.tsx`. Sem permissão (42501), com erro ou com fuso da campanha diferente do fuso da RPC (fixo America/Sao_Paulo), volta para a amostra do cliente.
-  - Fora: o mapa de **Respostas** continua na amostra, porque a RPC conta respostas pela hora do ENVIO e a tela mostra pela hora da RESPOSTA; trocar exige outra RPC (DDL) ou decisão do dono. Cliques também seguem na amostra. Ranking e top segmentos já estavam ligados no Analytics.
+  - Falta (por isso PARCIAL): o mapa de **Respostas** continua na amostra, porque a RPC conta respostas pela hora do ENVIO e a tela mostra pela hora da RESPOSTA; trocar exige outra RPC (DDL) ou decisão do dono. Cliques também seguem na amostra. Ranking e top segmentos já estavam ligados no Analytics.
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
