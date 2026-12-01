@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9e44804f1c277fbd79ad2b7e0ed6dea93e49deb0` (2026-12-01T01:33:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ba72de5066d75f1c7c862dfceb2149c7e178b809` (2026-12-01T01:45:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14994 |
 | arquivos_codigo | 5289 |
-| linhas_codigo | 979476 |
+| linhas_codigo | 979533 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,13 +406,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97831 nós · 164401 arestas · 9008 comunidades · grafo do commit `9e44804f`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1381), TalkXSuppression.tsx (1355), lucide-react (1210), cn (1121), vitest (882), ref_node_fs (687), chat.ts (636), useResolvedStorageUrl (513), react-router-dom (408), e2e-isolated-runtime.unit.mjs (392), validation.ts (381)
+- 97832 nós · 164406 arestas · 9008 comunidades · grafo do commit `ba72de50`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1354), lucide-react (1228), react (1224), vitest (736), utils.ts (734), DashboardView.tsx (607), cn (571), useMyWorkItems.ts (527), chat.ts (462), schemas.ts (433), ref_node_fs (419)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (34)
+- supabase/deployment-manifest.json (33)
 - docs/DB-INVENTORY.md (27)
 - docs/talkx/ESTADOS.md (25)
 - ESTADO.md (22)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `ba72de50` Card de promessas mostra quem prometeu e selo "Vencida" (#3481)
 - 2026-12-01 `9e44804f` Esconder na Evolution GO as ações que sempre respondem "não suportado" (E43) (#3495)
 - 2026-12-01 `7152a3f3` Aba admin "Desligar IA": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)
 - 2026-12-01 `ac7bf687` Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `72a27b52` feat(catalogo): rail mostra envios de hoje e dos últimos 7 dias (CT-49) (#3475)
 - 2026-11-30 `a1068397` fix(edge): logger das edges mascara CPF, CNPJ e cartão (IA-059) (#3474)
 - 2026-11-30 `fd40a66d` fix(talkx): default de source da conversão não é mais rejeitado pela RPC (#3471)
-- 2026-11-30 `1f84dd03` chore(catalogo): usa tokens de fonte em vez de px literais (#3473)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

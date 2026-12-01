@@ -10174,12 +10174,12 @@
   {
    "arquivo": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 171,
    "testa": [
     "src/components/inbox/tabs/NotesTab.tsx",
     "src/hooks/crm/useContactNotes.ts"
    ],
-   "casos": 10
+   "casos": 16
   },
   {
    "arquivo": "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",

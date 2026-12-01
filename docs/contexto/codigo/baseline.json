@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9e44804f1c277fbd79ad2b7e0ed6dea93e49deb0",
+  "commit": "ba72de5066d75f1c7c862dfceb2149c7e178b809",
   "branch": "main",
-  "data_commit": "2026-12-01T01:33:05-03:00",
+  "data_commit": "2026-12-01T01:45:59-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ba72de50",
+    "data": "2026-12-01",
+    "assunto": "Card de promessas mostra quem prometeu e selo \"Vencida\" (#3481)"
+   },
    {
     "sha": "9e44804f",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "2f85ea93",
     "data": "2026-11-29",
     "assunto": "docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)"
-   },
-   {
-    "sha": "df47c915",
-    "data": "2026-11-29",
-    "assunto": "fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)"
    }
   ],
-  "arquivos_mudados_7d": 1942,
+  "arquivos_mudados_7d": 1945,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 699
+    "mudancas": 701
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 240
+    "mudancas": 238
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14994,
   "arquivos_codigo": 5289,
-  "linhas_codigo": 979476,
+  "linhas_codigo": 979533,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2369,
-   "linhas": 403510
+   "linhas": 403567
   },
   "src/config": {
    "arquivos": 3,

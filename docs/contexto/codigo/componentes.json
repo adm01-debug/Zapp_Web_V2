@@ -8128,7 +8128,7 @@
     "NotesTab"
    ],
    "export_default": null,
-   "linhas": 329,
+   "linhas": 344,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactNotes",

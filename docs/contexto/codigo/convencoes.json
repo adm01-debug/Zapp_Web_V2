@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Card de promessas mostra quem prometeu e selo \"Vencida\" (#3481)",
    "Esconder na Evolution GO as ações que sempre respondem \"não suportado\" (E43) (#3495)",
    "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)",
    "Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)",
-   "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)",
-   "Metas do agente: \"Contatos Atendidos\" conta conversas respondidas e \"Taxa de Resolução\" conta encerramentos (#3484)"
+   "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

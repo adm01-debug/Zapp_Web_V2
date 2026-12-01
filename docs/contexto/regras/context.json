@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9e44804f1c277fbd79ad2b7e0ed6dea93e49deb0",
+  "sha": "ba72de5066d75f1c7c862dfceb2149c7e178b809",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 04:34 UTC",
+  "generated_at": "2026-12-01 04:47 UTC",
   "files_total": 14841,
   "code_files": 8354,
-  "code_lines": 1261057
+  "code_lines": 1261114
  },
  "version": "1.3.2",
- "facts_hash": "2581f824fa5b08a9",
+ "facts_hash": "3c6f5b701374b043",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78206,7 +78206,7 @@
   {
    "module": "src/components",
    "files": 2369,
-   "lines": 403510,
+   "lines": 403567,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -100962,6 +100962,10 @@
    {
     "file": "src/components/inbox/tabs/FilesToolbar.tsx",
     "text": "ja resolvidos pelo `FilesTab` (quem monta/rotula cada remetente e a regra D01, la), entao"
+   },
+   {
+    "file": "src/components/inbox/tabs/NotesTab.tsx",
+    "text": "* Promessa vencida = aberta e com prazo num dia ANTERIOR a hoje. O prazo de hoje ainda não"
    },
    {
     "file": "src/components/inbox/tabs/TasksTab.tsx",
@@ -170503,6 +170507,34 @@
    {
     "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
     "name": "data com hora continua no fuso local (22:30 nao vira o dia seguinte)"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "promessa: quem prometeu e situação (IA-093)"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "mostra quem prometeu"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "author ausente mostra "
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "promessa aberta com prazo passado mostra "
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "promessa concluída com prazo passado não mostra "
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "prazo hoje (data sem hora) ainda não está vencido"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "promessa sem prazo não mostra "
    },
    {
     "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
@@ -337290,13 +337322,16 @@
   },
   "src/components/inbox/tabs/NotesTab.tsx": {
    "path": "src/components/inbox/tabs/NotesTab.tsx",
-   "lines": 329,
+   "lines": 344,
    "exports": [
     "function NotesTab"
    ],
    "errors": [
     "\n          data-testid=",
     "Erro ao salvar o resumo comercial"
+   ],
+   "rule_comments": [
+    "* Promessa vencida = aberta e com prazo num dia ANTERIOR a hoje. O prazo de hoje ainda não"
    ]
   },
   "src/components/inbox/tabs/OpenDealsList.tsx": {
@@ -338131,7 +338166,7 @@
   },
   "src/components/inbox/tabs/__tests__/NotesTab.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
-   "lines": 129,
+   "lines": 171,
    "is_test": true,
    "rule_comments": [
     "\"useAuth must be used within an AuthProvider\" nos 6 testes."
@@ -338144,6 +338179,13 @@
     "marcar uma promessa como feita chama toggleNoteDone",
     "mostra a data da pendencia no dia escolhido (data sem hora nao volta um dia)",
     "data com hora continua no fuso local (22:30 nao vira o dia seguinte)",
+    "promessa: quem prometeu e situação (IA-093)",
+    "mostra quem prometeu",
+    "author ausente mostra ",
+    "promessa aberta com prazo passado mostra ",
+    "promessa concluída com prazo passado não mostra ",
+    "prazo hoje (data sem hora) ainda não está vencido",
+    "promessa sem prazo não mostra ",
     "sem tarefas abertas mostra o resumo honesto (sem lista duplicada)",
     "o resumo conta as tarefas abertas com este contato",
     "criar uma pendência pelo QuickAdd usa o contato fixo"
@@ -436999,10 +437041,21 @@
   }
  },
  "git": {
-  "sha": "9e44804f1c277fbd79ad2b7e0ed6dea93e49deb0",
+  "sha": "ba72de5066d75f1c7c862dfceb2149c7e178b809",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ba72de5",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Card de promessas mostra quem prometeu e selo \"Vencida\" (#3481)",
+    "files": [
+     "docs/pendencias/registro-de-compromissos-ia093.md",
+     "src/components/inbox/tabs/NotesTab.tsx",
+     "src/components/inbox/tabs/__tests__/NotesTab.test.tsx"
+    ]
+   },
    {
     "sha": "9e44804",
     "date": "2026-12-01",
@@ -437502,15 +437555,6 @@
      "src/pages/SLAHistory.tsx",
      "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
      "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql"
-    ]
-   },
-   {
-    "sha": "63f4140",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)",
-    "files": [
-     "src/components/talkx/TalkXCampaignScheduled.tsx"
     ]
    }
   ],
