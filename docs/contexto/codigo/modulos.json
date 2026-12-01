@@ -1969,7 +1969,7 @@
    "modulo": "components/dashboard",
    "arquivos": 74,
    "testes": 51,
-   "linhas": 9944,
+   "linhas": 9949,
    "itens_menu": [
     "Dashboard",
     "Sentimento",

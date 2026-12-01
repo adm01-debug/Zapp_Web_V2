@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "684bf4ed33219746b2c08989835f862a18d5a247",
+  "commit": "82baa7d49b1f41c57541166974728426eb8a3c7d",
   "branch": "main",
-  "data_commit": "2026-11-30T23:18:54-03:00",
+  "data_commit": "2026-11-30T23:57:04-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "82baa7d4",
+    "data": "2026-11-30",
+    "assunto": "Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)"
+   },
    {
     "sha": "684bf4ed",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "992227ce",
     "data": "2026-11-29",
     "assunto": "docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)"
-   },
-   {
-    "sha": "7f0ca355",
-    "data": "2026-11-28",
-    "assunto": "chore(contexto): main recebe o snapshot gerado (automatico) (#3434)"
    }
   ],
-  "arquivos_mudados_7d": 1885,
+  "arquivos_mudados_7d": 1884,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 420
+    "mudancas": 418
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 160
+    "mudancas": 162
    },
    {
     "pasta": "src/hooks/integrations",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14986,
   "arquivos_codigo": 5281,
-  "linhas_codigo": 978151,
+  "linhas_codigo": 978191,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2367,
-   "linhas": 402839
+   "linhas": 402879
   },
   "src/config": {
    "arquivos": 3,

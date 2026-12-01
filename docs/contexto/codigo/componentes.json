@@ -3222,7 +3222,7 @@
     "AIStatsWidget"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 221,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAIStats"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "684bf4ed33219746b2c08989835f862a18d5a247",
+  "sha": "82baa7d49b1f41c57541166974728426eb8a3c7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 02:26 UTC",
+  "generated_at": "2026-12-01 02:59 UTC",
   "files_total": 14833,
   "code_files": 8346,
-  "code_lines": 1259732
+  "code_lines": 1259772
  },
  "version": "1.3.2",
- "facts_hash": "420057dd1d562e6e",
+ "facts_hash": "e8cd04dbba42f614",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78192,7 +78192,7 @@
   {
    "module": "src/components",
    "files": 2367,
-   "lines": 402839,
+   "lines": 402879,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -155375,6 +155375,22 @@
    {
     "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
     "name": "média fracionária vira percentual"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "name": "AIStatsWidget — total de alertas (DASH-068)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "name": "usa activeAlertsCount quando a lista vem truncada"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "name": "contagem 0 (falhou) com lista não vazia cai no tamanho da lista"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "name": "sem alertas, a caixa de alertas não aparece"
    },
    {
     "file": "src/components/dashboard/__tests__/AIToolsCard.test.tsx",
@@ -322052,7 +322068,7 @@
   },
   "src/components/dashboard/AIStatsWidget.tsx": {
    "path": "src/components/dashboard/AIStatsWidget.tsx",
-   "lines": 216,
+   "lines": 221,
    "exports": [
     "function AIStatsWidget"
    ],
@@ -322682,13 +322698,17 @@
   },
   "src/components/dashboard/__tests__/AIStatsWidget.test.tsx": {
    "path": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-   "lines": 54,
+   "lines": 89,
    "is_test": true,
    "tests": [
     "AIStatsWidget — zero e ausência (IA-023)",
     "média ausente renderiza ",
     "média 0 continua sendo exibida como 0%",
-    "média fracionária vira percentual"
+    "média fracionária vira percentual",
+    "AIStatsWidget — total de alertas (DASH-068)",
+    "usa activeAlertsCount quando a lista vem truncada",
+    "contagem 0 (falhou) com lista não vazia cai no tamanho da lista",
+    "sem alertas, a caixa de alertas não aparece"
    ]
   },
   "src/components/dashboard/__tests__/AIToolsCard.test.tsx": {
@@ -436555,10 +436575,21 @@
   }
  },
  "git": {
-  "sha": "684bf4ed33219746b2c08989835f862a18d5a247",
+  "sha": "82baa7d49b1f41c57541166974728426eb8a3c7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "82baa7d",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)",
+    "files": [
+     "docs/pendencias/total-de-alertas-a-lista-recente-dash068.md",
+     "src/components/dashboard/AIStatsWidget.tsx",
+     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx"
+    ]
+   },
    {
     "sha": "684bf4e",
     "date": "2026-11-30",
@@ -437144,30 +437175,12 @@
      "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
      "src/hooks/integrations/useTalkXMonitorPanel.ts"
     ]
-   },
-   {
-    "sha": "9b8092c",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/aba-e-campanha-na-url-x052.md",
-     "docs/pendencias/aba-monitor-no-ma-dulo-x145.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXView.tsx",
-     "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
-     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-     "src/components/talkx/__tests__/TalkXView.section-error-boundary.test.tsx",
-     "src/components/talkx/__tests__/talkxRoute.test.ts",
-     "src/components/talkx/talkxRoute.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    8
+    7
    ],
    [
     "supabase/deployment-manifest.json",
@@ -437175,7 +437188,7 @@
    ],
    [
     "docs/talkx/ESTADOS.md",
-    5
+    4
    ],
    [
     "supabase/functions/send-scheduled-report/index.test.ts",
@@ -437188,6 +437201,14 @@
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
     3
+   ],
+   [
+    "docs/pendencias/total-de-alertas-a-lista-recente-dash068.md",
+    2
+   ],
+   [
+    "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    2
    ],
    [
     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
@@ -437235,14 +437256,6 @@
    ],
    [
     "src/components/dashboard/DemandPrediction.tsx",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     2
    ]
   ]

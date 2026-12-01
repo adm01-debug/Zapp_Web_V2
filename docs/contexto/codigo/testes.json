@@ -5885,11 +5885,11 @@
   {
    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 89,
    "testa": [
     "src/components/dashboard/AIStatsWidget.tsx"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/components/dashboard/__tests__/AIToolsCard.test.tsx",

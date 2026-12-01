@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)",
    "Relatório agendado só é enviado se o criador ainda for admin/supervisor; \"Enviar agora\" mostra o estado real (DASH-085) (#3490)",
    "docs(pendencias): IA-066, IA-073 e SLAESC marcados como publicados (#3483)",
    "feat(catalogo): rail mostra envios de hoje e dos últimos 7 dias (CT-49) (#3475)",
-   "fix(edge): logger das edges mascara CPF, CNPJ e cartão (IA-059) (#3474)",
-   "fix(talkx): default de source da conversão não é mais rejeitado pela RPC (#3471)"
+   "fix(edge): logger das edges mascara CPF, CNPJ e cartão (IA-059) (#3474)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
