@@ -1,6 +1,8 @@
 # DASH-094 — E2E das 9 abas
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3500 (parcial: UI e gating por papel; RLS real fica de fora)
+  `e2e/dashboard-smoke.spec.ts` (projeto deslogado `chromium`, roda na PR sem credencial): admin vê e abre as 9 abas sem seção cair no fallback do `SectionErrorBoundary`; agente vê só Visão Geral, Metas e Satisfação e as 6 abas de gestão não existem na barra; caso vazio (Relatórios) e de erro cobertos junto com o E46.
+  Fora: o backend é mockado (sessão falsa) — RLS real por papel e o papel supervisor (coberto só no teste unitário `DashboardView.test.tsx`) continuam dependendo de "Credencial E2E" e de usuários agente/supervisor semeados na suíte logada.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
