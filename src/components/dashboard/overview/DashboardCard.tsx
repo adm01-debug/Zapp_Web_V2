@@ -90,7 +90,7 @@ export function SectionHeader({ icon: Icon, title, subtitle, tileSize, right, si
       <div className="min-w-0 flex-1">
         {badge ? (
           <div className="flex items-center gap-1.5 min-w-0">
-            <p className={cn('font-bold text-foreground truncate', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
+            <p className={cn('font-bold text-foreground truncate min-w-0', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
             {badge}
           </div>
         ) : (

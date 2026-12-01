@@ -27,6 +27,8 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
   const capacidade = currentCapacity ?? onlineCapacity;
   const { data, insights, backtest, methodology, isLoading, isError } = useDemandPrediction(externalData, capacidade);
   const [hoveredPoint, setHoveredPoint] = useState<PredictionPoint | null>(null);
+  // Carregando ou erro: a série está vazia; não mostrar tendência/capacidade/gráfico inventados a partir de zeros.
+  const semDados = isLoading || isError;
 
   interface TooltipPayload { payload: PredictionPoint; }
 
@@ -77,6 +79,7 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
       </CardHeader>
       
       <CardContent>
+        {!semDados && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           <InsightCard label="Tendência" value={insights.trend === 'up' ? 'Subindo' : 'Descendo'}
             icon={insights.trend === 'up' ? TrendingUp : TrendingDown}
@@ -90,6 +93,7 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
             color={insights.capacityRisk ? 'text-destructive' : 'text-success'}
             alert={insights.capacityRisk} />
         </div>
+        )}
 
         <p className="text-xs text-muted-foreground mb-3" data-testid="demand-backtest">
           {isLoading
@@ -101,6 +105,14 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
                 : 'Sem horas completas de hoje para medir o erro da estimativa.'}
         </p>
 
+        {semDados ? (
+          <div
+            className={cn('h-64 rounded-lg bg-muted/30', isLoading && 'animate-pulse')}
+            data-testid="demand-sem-dados"
+            aria-hidden="true"
+          />
+        ) : (
+        <>
         <div
           className="h-64"
           role="img"
@@ -145,6 +157,8 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
           <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Faixa (mín–máx 7 dias)</span></div>
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-destructive border-dashed border-t-2 border-destructive" /><span>Capacidade Máxima</span></div>
         </div>
+        </>
+        )}
       </CardContent>
     </Card>
   );

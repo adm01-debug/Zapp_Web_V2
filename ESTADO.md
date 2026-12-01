@@ -109,7 +109,7 @@ partir do código e falha quando:
 | `searchbox-budget-alert` | C | `supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:70` · `supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql:82` · `supabase/config.toml:68` |
 | `send-email` | E | — sem chamador no repositório — |
 | `send-rate-limit-alert` | E | — sem chamador no repositório — |
-| `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:151` |
+| `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
 | `status` | E | — sem chamador no repositório — |
 | `sync-call-records` | D | `supabase/config.toml:80` |

@@ -61,11 +61,17 @@ describe('DemandPrediction — observado × estimado', () => {
     h.estado = { ...base, isLoading: true };
     const { unmount } = renderizar();
     expect(screen.getByTestId('demand-backtest')).toHaveTextContent('Carregando histórico');
+    expect(screen.getByTestId('demand-sem-dados')).toBeInTheDocument();
+    expect(screen.queryByText('Capacidade')).not.toBeInTheDocument();
     unmount();
 
     h.estado = { ...base, isError: true };
     const r2 = renderizar();
     expect(screen.getByTestId('demand-backtest')).toHaveTextContent('Não foi possível carregar');
+    // No erro não afirma tendência nem "Capacidade: OK" sem dado.
+    expect(screen.getByTestId('demand-sem-dados')).toBeInTheDocument();
+    expect(screen.queryByText('Capacidade')).not.toBeInTheDocument();
+    expect(screen.queryByText('Tendência')).not.toBeInTheDocument();
     r2.unmount();
 
     h.estado = { ...base, backtest: { n: 0, mae: 0, mape: null } };

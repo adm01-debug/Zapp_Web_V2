@@ -3,7 +3,7 @@
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3498 (parte 028; 027 e 029 têm arquivos próprios)
   - `useDashboardKpi` devolve `periodEndHonored` (true na assinatura nova com `p_until`, false no fallback) e o aviso "o fim do período não limita" só aparece quando é verdade.
   - Selo `OwnPeriodBadge` no cabeçalho dos cartões que não seguem o filtro do topo (Volume, Atividade Recente, Equipe em Destaque — "SLA: hoje", Metas do Dia, CSAT, Tendência de Sentimento), nota na zona "Números" e título da zona "Últimos 7 dias" dizendo que não segue o filtro.
-  - Fora: os cartões continuam com o período próprio (fazê-los seguir o filtro é outra decisão); layout dos selos não foi conferido em snapshot visual.
+  - Fora: os cartões continuam com o período próprio (fazê-los seguir o filtro é outra decisão); layout dos selos não foi conferido em snapshot visual (o título com selo tem `min-w-0` para o `truncate` agir ao lado do selo).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
