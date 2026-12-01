@@ -486,6 +486,7 @@
     "useSentimentAlerts",
     "useSentimentData",
     "useSentimentTrend",
+    "useSetTeamMemberFlags",
     "useSidebarCollapse",
     "useSidebarFavorites",
     "useSilenceDetector",
@@ -1040,6 +1041,7 @@
     "useSentimentAlerts",
     "useSentimentData",
     "useSentimentTrend",
+    "useSetTeamMemberFlags",
     "useSidebarCollapse",
     "useSidebarFavorites",
     "useSilenceDetector",
@@ -1356,6 +1358,7 @@
     "reassign_overloaded_agents",
     "record_sla_alert",
     "remind_me_about_message",
+    "remove_team_member",
     "reopen_conversation",
     "report_message",
     "resume_instance",
@@ -1540,7 +1543,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1652
+   "arquivos_puxados": 1654
   },
   {
    "protegida": false,
@@ -8792,6 +8795,7 @@
     "useResolvedStorageUrl",
     "useSaveDepartmentWhatsApp",
     "useSendTeamMessage",
+    "useSetTeamMemberFlags",
     "useSpeechToText",
     "useState",
     "useStickerPicker",
@@ -8860,6 +8864,7 @@
     "useResolvedStorageUrl",
     "useSaveDepartmentWhatsApp",
     "useSendTeamMessage",
+    "useSetTeamMemberFlags",
     "useSpeechToText",
     "useStickerPicker",
     "useTeamAlertsPreference",
@@ -8915,6 +8920,7 @@
     "get_team_profiles",
     "increment_custom_emoji_use",
     "mark_team_conversation_read",
+    "remove_team_member",
     "search_team_messages",
     "set_department_whatsapp_config",
     "set_team_member_pref",
@@ -8962,7 +8968,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 160
+   "arquivos_puxados": 162
   },
   {
    "id": "telemetry",

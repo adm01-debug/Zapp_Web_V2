@@ -33568,6 +33568,11 @@
    "usada_em": 1
   },
   {
+   "nome": "remove_team_member",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "remove_wa_label_from_all_contacts",
    "definida": true,
    "usada_em": 1

@@ -7720,10 +7720,12 @@
   ],
   "src/components/team-chat/TeamChatPanel.tsx": [
    "src/components/team-chat/AddMembersDialog.tsx",
+   "src/components/team-chat/GroupManagementDialog.tsx",
    "src/components/team-chat/TeamChatHeader.tsx",
    "src/components/team-chat/TeamChatInputArea.tsx",
    "src/components/team-chat/TeamMessageItem.tsx",
    "src/components/team-chat/TeamPerformancePanel.tsx",
+   "src/components/team-chat/TransferConversationDialog.tsx",
    "src/components/team-chat/useTeamChatPanel.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",

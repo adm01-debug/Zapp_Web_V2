@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `676f3154bf` · branch `main` · 2026-12-01 06:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b708b67c7a` · branch `main` · 2026-12-01 07:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1467,7 +1467,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `gauge` | escreve | `supabase/functions/metrics/index.ts` |
 | `type` | `ghosted` | escreve | `src/hooks/copilot/useStallDetector.ts` |
 | `type` | `goal` | escreve | `src/hooks/analytics/useGoalNotifications.ts` |
-| `type` | `group` | compara | `src/components/team-chat/TeamChatHeader.tsx`<br>`src/components/team-chat/TeamConversationList.tsx`<br>`src/components/team-chat/TeamMemberDetails.tsx`<br>`src/hooks/chat/useForwardMessage.ts`<br>`src/hooks/team-chat/useTeamMemberDetails.ts`<br>… +1 |
+| `type` | `group` | compara | `src/components/team-chat/TeamChatHeader.tsx`<br>`src/components/team-chat/TeamConversationList.tsx`<br>`src/components/team-chat/TeamMemberDetails.tsx`<br>`src/components/team-chat/useTeamChatPanel.ts`<br>`src/hooks/chat/useForwardMessage.ts`<br>… +2 |
 | `type` | `health_fail` | compara | `src/components/monitoring/MonitoringEventTimeline.tsx` |
 | `type` | `health_ok` | compara | `src/components/monitoring/MonitoringEventTimeline.tsx` |
 | `type` | `hour` | compara | `src/lib/localDay.ts` |
@@ -4729,7 +4729,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
-| … +1913 linhas — lista completa em `context.json` | |
+| … +1914 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4804,7 +4804,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23640 testes em 2504 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23665 testes em 2507 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5108,7 +5108,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
-| … +2204 linhas — lista completa em `context.json` | | |
+| … +2207 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5629,4 +5629,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais, | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | interações, canais e redes) entrou em 2026-11-17, pela mesma regra de | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | * `sla-timeline` (Linha do tempo de SLA) entrou em 2026-11-25 pela mesma regra de | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| … +1932 linhas — lista completa em `context.json` | |
+| … +1933 linhas — lista completa em `context.json` | |

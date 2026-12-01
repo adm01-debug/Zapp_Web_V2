@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "676f3154bfddab6210e9883c340875b015f75a64",
+  "commit": "b708b67c7a136f3ab5ae1ee6b75cce1d0e462cff",
   "branch": "main",
-  "data_commit": "2026-12-01T03:17:13-03:00",
+  "data_commit": "2026-12-01T03:59:26-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b708b67c",
+    "data": "2026-12-01",
+    "assunto": "Team Chat: fixar, arquivar, renomear, sair e transferir propriedade passam a funcionar no cabeçalho (F66) (#3496)"
+   },
+   {
+    "sha": "36b659f8",
+    "data": "2026-12-01",
+    "assunto": "chore(build): tirar canvg e html2canvas do bundle e remover placeholder.svg morto (-92,8 KB gzip) (#3505)"
+   },
    {
     "sha": "676f3154",
     "data": "2026-12-01",
@@ -121,19 +131,9 @@
     "sha": "1f84dd03",
     "data": "2026-11-30",
     "assunto": "chore(catalogo): usa tokens de fonte em vez de px literais (#3473)"
-   },
-   {
-    "sha": "0015c4db",
-    "data": "2026-11-30",
-    "assunto": "chore(performance): remove Prefetcher.tsx (código morto) (#3472)"
-   },
-   {
-    "sha": "23a171f8",
-    "data": "2026-11-30",
-    "assunto": "fix(media): classificação IA falha não é mais gravada como categoria real (IA-025/IA-132) (#3470)"
    }
   ],
-  "arquivos_mudados_7d": 1982,
+  "arquivos_mudados_7d": 2007,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 705
+    "mudancas": 700
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/inbox/copilot/RadarLive.tsx",
+    "arquivo": "src/components/security/SecurityView.tsx",
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/security/SecurityView.tsx",
+    "arquivo": "src/components/talkx/TalkXAnalytics.tsx",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14999,
-  "arquivos_codigo": 5294,
-  "linhas_codigo": 981127,
+  "arquivos_total": 15001,
+  "arquivos_codigo": 5297,
+  "linhas_codigo": 981668,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2899,
+  "testes": 2902,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2371,
-   "linhas": 403941
+   "arquivos": 2373,
+   "linhas": 404285
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1095,
-   "linhas": 178270
+   "arquivos": 1096,
+   "linhas": 178460
   },
   "src/i18n": {
    "arquivos": 2,
@@ -828,7 +828,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 159
+   "linhas": 166
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -1246,7 +1246,7 @@
   },
   {
    "arquivo": "vite.config.ts",
-   "linha": 96,
+   "linha": 103,
    "tipo": "TODO",
    "texto": "modulo dele vira peso de first"
   },
@@ -1395,10 +1395,8 @@
    "src/components/tasks/list/taskRowCells.tsx",
    "src/components/tasks/shared/TaskCheckbox.tsx",
    "src/components/team-chat/EnterDepartmentByCode.tsx",
-   "src/components/team-chat/GroupManagementDialog.tsx",
    "src/components/team-chat/ParticipantStatsGraph.tsx",
    "src/components/team-chat/TeamChatA11y.tsx",
-   "src/components/team-chat/TransferConversationDialog.tsx",
    "src/components/ui/empty-states.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/SkeletonList.tsx"

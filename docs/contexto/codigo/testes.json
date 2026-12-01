@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2899,
+ "total": 2902,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2599
+  "unit": 2602
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2164
+   "arquivos": 2167
   },
   {
    "padrao": "outro",
@@ -14895,7 +14895,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
    "tipo": "unit",
-   "linhas": 741,
+   "linhas": 742,
    "testa": [],
    "casos": 125
   },
@@ -14924,6 +14924,19 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+   "tipo": "unit",
+   "linhas": 156,
+   "testa": [
+    "src/components/team-chat/GroupManagementDialog.tsx",
+    "src/components/team-chat/TeamChatHeader.tsx",
+    "src/components/team-chat/TeamConversationList.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/hooks/team-chat/teamChatTypes.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/team-chat/__tests__/TeamChatHeader.performance.test.tsx",
    "tipo": "unit",
    "linhas": 86,
@@ -14934,6 +14947,16 @@
     "src/hooks/team-chat/teamChatTypes.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+   "tipo": "unit",
+   "linhas": 121,
+   "testa": [
+    "src/components/team-chat/TeamChatPanel.tsx",
+    "src/hooks/chat/useTeamChat.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
@@ -15040,7 +15063,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
    "tipo": "unit",
-   "linhas": 208,
+   "linhas": 209,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -15050,7 +15073,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
    "tipo": "unit",
-   "linhas": 97,
+   "linhas": 98,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -15060,7 +15083,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 108,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -15070,7 +15093,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
    "tipo": "unit",
-   "linhas": 273,
+   "linhas": 274,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -15080,7 +15103,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 246,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -15090,7 +15113,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 109,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -15100,7 +15123,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 93,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -15110,7 +15133,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 102,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
@@ -20538,7 +20561,7 @@
   {
    "arquivo": "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
    "tipo": "unit",
-   "linhas": 258,
+   "linhas": 259,
    "testa": [
     "src/components/team-chat/TeamFileUploader.tsx",
     "src/components/team-chat/useTeamChatPanel.ts",
@@ -20604,6 +20627,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamChatMembers.ja-membros.test.tsx",
    "tipo": "unit",
    "linhas": 92,
@@ -20615,11 +20647,12 @@
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 157,
    "testa": [
-    "src/hooks/team-chat/useTeamChatMutations.ts"
+    "src/hooks/team-chat/useTeamChatMutations.ts",
+    "src/integrations/supabase/client.ts"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamChatMutations.mute.test.ts",
@@ -27328,14 +27361,15 @@
   "src/components/tasks/shared/sheet/planejamento.ts": 1,
   "src/components/tasks/shared/tasksUi.ts": 12,
   "src/components/team-chat/EnterDepartmentByCode.tsx": 1,
+  "src/components/team-chat/GroupManagementDialog.tsx": 1,
   "src/components/team-chat/MoveDepartmentDialog.tsx": 1,
   "src/components/team-chat/NewConversationDialog.tsx": 1,
-  "src/components/team-chat/TeamChatHeader.tsx": 3,
+  "src/components/team-chat/TeamChatHeader.tsx": 4,
   "src/components/team-chat/TeamChatInputArea.tsx": 1,
   "src/components/team-chat/TeamChatNotificationsListener.tsx": 1,
-  "src/components/team-chat/TeamChatPanel.tsx": 4,
+  "src/components/team-chat/TeamChatPanel.tsx": 5,
   "src/components/team-chat/TeamChatView.tsx": 4,
-  "src/components/team-chat/TeamConversationList.tsx": 4,
+  "src/components/team-chat/TeamConversationList.tsx": 5,
   "src/components/team-chat/TeamFileUploader.tsx": 2,
   "src/components/team-chat/TeamMemberDetails.tsx": 1,
   "src/components/team-chat/TeamMessageItem.tsx": 2,
@@ -27399,7 +27433,7 @@
   "src/components/ui/tabs.tsx": 2,
   "src/components/ui/toast.tsx": 1,
   "src/components/ui/toggle-group.tsx": 1,
-  "src/components/ui/tooltip.tsx": 101,
+  "src/components/ui/tooltip.tsx": 102,
   "src/components/ui/visually-hidden.tsx": 1,
   "src/components/voice/ElevenLabsDialogue.tsx": 1,
   "src/components/voice/ElevenLabsVoiceDesign.tsx": 1,
@@ -27504,7 +27538,7 @@
   "src/hooks/chat/useSavedFilters.ts": 1,
   "src/hooks/chat/useScheduledMessages.ts": 1,
   "src/hooks/chat/useScheduledReports.ts": 2,
-  "src/hooks/chat/useTeamChat.ts": 13,
+  "src/hooks/chat/useTeamChat.ts": 14,
   "src/hooks/chat/useTeamChatDraft.ts": 3,
   "src/hooks/chat/useTeamChatNotifications.ts": 6,
   "src/hooks/chat/useTypingPresence.ts": 5,
@@ -27761,13 +27795,13 @@
   "src/hooks/tasks/workItemMachine.ts": 3,
   "src/hooks/tasks/workItemPresets.ts": 5,
   "src/hooks/team-chat/queryKeys.ts": 8,
-  "src/hooks/team-chat/teamChatTypes.ts": 11,
+  "src/hooks/team-chat/teamChatTypes.ts": 12,
   "src/hooks/team-chat/uploadTeamMedia.ts": 1,
   "src/hooks/team-chat/useActiveDepartments.ts": 1,
   "src/hooks/team-chat/useDepartmentManagement.ts": 5,
   "src/hooks/team-chat/useRedeemDepartmentInvite.ts": 1,
   "src/hooks/team-chat/useTeamChatMembers.ts": 1,
-  "src/hooks/team-chat/useTeamChatMutations.ts": 4,
+  "src/hooks/team-chat/useTeamChatMutations.ts": 5,
   "src/hooks/team-chat/useTeamConversations.ts": 3,
   "src/hooks/team-chat/useTeamFiles.ts": 1,
   "src/hooks/team-chat/useTeamMemberDetails.ts": 2,
@@ -27811,7 +27845,7 @@
   "src/hooks/voice/types.ts": 2,
   "src/hooks/voice/voiceActionPlan.ts": 1,
   "src/i18n/index.ts": 1,
-  "src/integrations/supabase/client.ts": 41,
+  "src/integrations/supabase/client.ts": 42,
   "src/integrations/supabase/externalClient.ts": 1,
   "src/integrations/supabase/types.ts": 2,
   "src/lib/__fixtures__/mapbox/forward-avenida-paulista-1000.json": 2,

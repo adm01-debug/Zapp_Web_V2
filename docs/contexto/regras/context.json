@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "676f3154bfddab6210e9883c340875b015f75a64",
+  "sha": "b708b67c7a136f3ab5ae1ee6b75cce1d0e462cff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 06:18 UTC",
-  "files_total": 14846,
-  "code_files": 8359,
-  "code_lines": 1262708
+  "generated_at": "2026-12-01 07:00 UTC",
+  "files_total": 14849,
+  "code_files": 8362,
+  "code_lines": 1263249
  },
  "version": "1.3.2",
- "facts_hash": "119e1e22442131f8",
+ "facts_hash": "635c2a416dc930de",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2546,
+   ".tsx": 2549,
    ".ts": 2096,
    ".mjs": 498,
    ".py": 125,
@@ -74699,7 +74699,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2373,
+  "components_count": 2375,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77050,6 +77050,10 @@
     "file": "src/hooks/team-chat/useTeamChatMutations.ts"
    },
    {
+    "name": "useSetTeamMemberFlags",
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts"
+   },
+   {
     "name": "useTransferConversation",
     "file": "src/hooks/team-chat/useTeamChatMutations.ts"
    },
@@ -77386,7 +77390,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1284,
+   "lines": 1291,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -78207,8 +78211,8 @@
   },
   {
    "module": "src/components",
-   "files": 2371,
-   "lines": 403941,
+   "files": 2373,
+   "lines": 404285,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78555,8 +78559,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1095,
-   "lines": 178270,
+   "files": 1096,
+   "lines": 178460,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -82399,6 +82403,9 @@
     ],
     "delete": [
      "src/hooks/team-chat/useTeamChatMutations.ts"
+    ],
+    "update": [
+     "src/hooks/team-chat/useTeamChatMutations.ts"
     ]
    },
    "team_conversations": {
@@ -85763,6 +85770,9 @@
    "remind_me_about_message": [
     "src/hooks/chat/useRemindMessage.ts"
    ],
+   "remove_team_member": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
+   ],
    "remove_wa_label_from_all_contacts": [
     "supabase/functions/_shared/evolution-webhook-handlers.ts"
    ],
@@ -86528,6 +86538,10 @@
    },
    {
     "file": "src/hooks/team-chat/uploadTeamMedia.ts",
+    "count": 1
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
     "count": 1
    },
    {
@@ -97233,6 +97247,10 @@
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+    "msg": "Erro ao atualizar a conversa"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
     "msg": "Erro ao criar conversa"
    },
    {
@@ -97253,10 +97271,6 @@
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
-    "msg": "Erro ao remover membro"
-   },
-   {
-    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
     "msg": "Erro ao renomear grupo"
    },
    {
@@ -97274,6 +97288,10 @@
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
     "msg": "membership_delete_blocked"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+    "msg": "membership_update_blocked"
    },
    {
     "file": "src/hooks/team-chat/useTeamMessageReactions.ts",
@@ -104598,6 +104616,10 @@
    {
     "file": "src/hooks/team-chat/useDepartmentManagement.ts",
     "text": "a permissao por `public.is_admin_or_supervisor(auth.uid())` e registra a auditoria"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+    "text": "aplica a regra de dono/criador e levanta exceção nomeada em cada recusa."
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
@@ -129859,6 +129881,12 @@
     "file": "src/components/team-chat/useTeamChatPanel.ts",
     "field": "type",
     "value": "department",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/team-chat/useTeamChatPanel.ts",
+    "field": "type",
+    "value": "group",
     "kind": "compara"
    },
    {
@@ -186994,6 +187022,54 @@
     "name": "funciona por teclado: ArrowRight move o foco, Space/Enter ativam"
    },
    {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "TeamChatHeader — fixar/arquivar"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "sem callback não há item (nem placeholder desabilitado)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "itens habilitados disparam o callback e o rótulo segue o estado"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "TeamChatHeader — renomear, sair, transferir"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "criador vê Renomear e Transferir propriedade; não vê Sair"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "membro comum vê Sair do grupo e não vê Renomear"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "em chat direto não oferece transferir (a RPC só aceita grupo)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "TeamConversationList — fixadas e arquivadas"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "fixada vem primeiro, arquivada fica fora de "
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "o filtro "
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "GroupManagementDialog — membros vêm da linha de membership"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "mostra o nome do profile, marca "
+   },
+   {
     "file": "src/components/team-chat/__tests__/TeamChatHeader.performance.test.tsx",
     "name": "TeamChatHeader — botão Performance"
    },
@@ -187020,6 +187096,26 @@
    {
     "file": "src/components/team-chat/__tests__/TeamChatHeader.performance.test.tsx",
     "name": "mostra carregando enquanto busca"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    "name": "TeamChatPanel — ações do cabeçalho (F66)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    "name": "passa permissões e estado de fixada/arquivada ao cabeçalho"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    "name": "fixar/arquivar gravam o valor invertido na membership"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    "name": "renomear, sair e transferir abrem os diálogos"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    "name": "com os estados abertos monta os diálogos; sair com sucesso fecha e volta"
    },
    {
     "file": "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
@@ -210670,6 +210766,26 @@
     "name": "erro de transporte do Supabase é propagado"
    },
    {
+    "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+    "name": "useSetTeamMemberFlags"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+    "name": "fixar envia só is_pinned na membership do próprio usuário"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+    "name": "arquivar envia só is_archived"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+    "name": "0 linhas atualizadas vira erro e o toast destrutivo"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+    "name": "sucesso invalida a lista de conversas"
+   },
+   {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMembers.ja-membros.test.tsx",
     "name": "useAddConversationMembers — todos já são membros (HZ2-017)"
    },
@@ -210703,15 +210819,27 @@
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "useRemoveConversationMember — DELETE filtrado pela RLS (0 linhas)"
+    "name": "useRemoveConversationMember — RPC remove_team_member"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "rejeita com membership_delete_blocked quando a remoção não afetou linhas (último dono)"
+    "name": "chama a RPC com p_conversation_id/p_profile_id e não faz DELETE direto (policy barra o criador)"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "resolve e devolve a conversa quando a linha foi removida"
+    "name": "sucesso mostra "
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+    "name": "mapeia toda exceção da versão viva da RPC"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+    "name": "exceção %s vira o toast próprio"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+    "name": "erro desconhecido cai na mensagem genérica"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.mute.test.ts",
@@ -262996,6 +263124,7 @@
       "compara:src/components/team-chat/TeamChatHeader.tsx",
       "compara:src/components/team-chat/TeamConversationList.tsx",
       "compara:src/components/team-chat/TeamMemberDetails.tsx",
+      "compara:src/components/team-chat/useTeamChatPanel.ts",
       "compara:src/hooks/chat/useForwardMessage.ts",
       "compara:src/hooks/team-chat/useTeamMemberDetails.ts",
       "compara:src/lib/teamChatRules.ts"
@@ -288724,6 +288853,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/lib/supabaseHelpers.ts"
@@ -289022,7 +289158,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 159,
+   "lines": 166,
    "exports": [
     "default defineConfig"
    ],
@@ -357217,7 +357353,7 @@
   },
   "src/components/team-chat/GroupManagementDialog.tsx": {
    "path": "src/components/team-chat/GroupManagementDialog.tsx",
-   "lines": 264,
+   "lines": 270,
    "exports": [
     "function GroupManagementDialog"
    ]
@@ -357270,7 +357406,7 @@
   },
   "src/components/team-chat/TeamChatHeader.tsx": {
    "path": "src/components/team-chat/TeamChatHeader.tsx",
-   "lines": 312,
+   "lines": 325,
    "exports": [
     "function TeamChatHeader"
    ],
@@ -357311,7 +357447,7 @@
   },
   "src/components/team-chat/TeamChatPanel.tsx": {
    "path": "src/components/team-chat/TeamChatPanel.tsx",
-   "lines": 205,
+   "lines": 229,
    "exports": [
     "function TeamChatPanel"
    ],
@@ -357338,7 +357474,7 @@
   },
   "src/components/team-chat/TeamConversationList.tsx": {
    "path": "src/components/team-chat/TeamConversationList.tsx",
-   "lines": 259,
+   "lines": 263,
    "exports": [
     "function TeamConversationList"
    ],
@@ -357535,7 +357671,7 @@
   },
   "src/components/team-chat/useTeamChatPanel.ts": {
    "path": "src/components/team-chat/useTeamChatPanel.ts",
-   "lines": 592,
+   "lines": 603,
    "exports": [
     "function resolveAudioUploadFormat",
     "function useTeamChatPanel"
@@ -357590,6 +357726,11 @@
     {
      "field": "type",
      "value": "department",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "group",
      "kind": "compara"
     }
    ],
@@ -357657,6 +357798,26 @@
     "funciona por teclado: ArrowRight move o foco, Space/Enter ativam"
    ]
   },
+  "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx": {
+   "path": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+   "lines": 156,
+   "is_test": true,
+   "doc": "F66 — ações do cabeçalho do Team Chat: fixar, arquivar, renomear, sair e transferir propriedade. Antes Fixar/Arquivar eram itens `disabled` e o Panel não passava os callbacks de renomear/sair/transferir (os diálogos existiam, mas não eram montados). Aqui: o cabeçalho mostra e dispara cada ação, a li …",
+   "tests": [
+    "TeamChatHeader — fixar/arquivar",
+    "sem callback não há item (nem placeholder desabilitado)",
+    "itens habilitados disparam o callback e o rótulo segue o estado",
+    "TeamChatHeader — renomear, sair, transferir",
+    "criador vê Renomear e Transferir propriedade; não vê Sair",
+    "membro comum vê Sair do grupo e não vê Renomear",
+    "em chat direto não oferece transferir (a RPC só aceita grupo)",
+    "TeamConversationList — fixadas e arquivadas",
+    "fixada vem primeiro, arquivada fica fora de ",
+    "o filtro ",
+    "GroupManagementDialog — membros vêm da linha de membership",
+    "mostra o nome do profile, marca "
+   ]
+  },
   "src/components/team-chat/__tests__/TeamChatHeader.performance.test.tsx": {
    "path": "src/components/team-chat/__tests__/TeamChatHeader.performance.test.tsx",
    "lines": 86,
@@ -357673,6 +357834,19 @@
     "TeamPerformancePanel — estados",
     "mostra aviso de erro quando a consulta falha",
     "mostra carregando enquanto busca"
+   ]
+  },
+  "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx": {
+   "path": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+   "lines": 121,
+   "is_test": true,
+   "doc": "F66 — o Panel liga as ações do cabeçalho: fixar/arquivar chamam a mutation da membership com o valor invertido, renomear/sair abrem o GroupManagementDialog e transferir abre o TransferConversationDialog. Sair com sucesso fecha o diálogo e volta para a lista (a conversa deixa de existir para o usuári …",
+   "tests": [
+    "TeamChatPanel — ações do cabeçalho (F66)",
+    "passa permissões e estado de fixada/arquivada ao cabeçalho",
+    "fixar/arquivar gravam o valor invertido na membership",
+    "renomear, sair e transferir abrem os diálogos",
+    "com os estados abertos monta os diálogos; sair com sucesso fecha e volta"
    ]
   },
   "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx": {
@@ -357825,7 +357999,7 @@
   },
   "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts": {
    "path": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-   "lines": 741,
+   "lines": 742,
    "is_test": true,
    "errors": [
     "Erro ao enviar arquivo",
@@ -357980,7 +358154,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
-   "lines": 208,
+   "lines": 209,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — handleAudioSend sinaliza o resultado do envio (#350-B)",
@@ -357995,7 +358169,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
-   "lines": 97,
+   "lines": 98,
    "is_test": true,
    "tests": [
     "TC-007 — mute do Team Chat lê a membership (fonte única)",
@@ -358005,7 +358179,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
-   "lines": 107,
+   "lines": 108,
    "is_test": true,
    "rule_comments": [
     "O posto de PostgREST é \"thenable\": o hook faz `await supabase...limit(60)`.",
@@ -358021,7 +358195,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
-   "lines": 273,
+   "lines": 274,
    "is_test": true,
    "tables": [
     {
@@ -358050,7 +358224,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
-   "lines": 245,
+   "lines": 246,
    "is_test": true,
    "rule_comments": [
     "conversa nova está EM VOO, o aviso de falha da conversa anterior não pode"
@@ -358068,7 +358242,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
-   "lines": 108,
+   "lines": 109,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — rascunho sobrevive ao erro de envio (TC-010)",
@@ -358079,7 +358253,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
-   "lines": 92,
+   "lines": 93,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — estado por conversa (R2-AUTH-010)",
@@ -358089,7 +358263,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
-   "lines": 101,
+   "lines": 102,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — canTransferDepartment",
@@ -389766,7 +389940,7 @@
   },
   "src/hooks/team-chat/teamChatTypes.ts": {
    "path": "src/hooks/team-chat/teamChatTypes.ts",
-   "lines": 117,
+   "lines": 122,
    "exports": [
     "type TeamConversationRow",
     "type TeamConversationMemberRow",
@@ -390049,7 +390223,7 @@
   },
   "src/hooks/team-chat/useTeamChatMutations.ts": {
    "path": "src/hooks/team-chat/useTeamChatMutations.ts",
-   "lines": 305,
+   "lines": 357,
    "exports": [
     "function useSendTeamMessage",
     "function useDeleteTeamMessage",
@@ -390057,8 +390231,11 @@
     "function useCreateTeamConversation",
     "function useToggleMuteConversation",
     "function useRenameConversation",
+    "const REMOVE_MEMBER_ERROR_MESSAGES",
+    "function removeMemberErrorMessage",
     "function useRemoveConversationMember",
     "function useLeaveConversation",
+    "function useSetTeamMemberFlags",
     "function useTransferConversation",
     "function useTransferConversationDepartment",
     "function useDeleteConversation"
@@ -390098,7 +390275,7 @@
     },
     {
      "table": "team_conversation_members",
-     "op": "delete,select"
+     "op": "select,update"
     },
     {
      "table": "team_conversations",
@@ -390121,23 +390298,25 @@
    "rpc": [
     "create_team_group_conversation",
     "find_or_create_direct_conversation",
+    "remove_team_member",
     "set_team_member_pref",
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership"
    ],
    "errors": [
     "Erro ao alterar silenciar",
+    "Erro ao atualizar a conversa",
     "Erro ao criar conversa",
     "Erro ao editar mensagem",
     "Erro ao enviar mensagem",
     "Erro ao excluir grupo",
     "Erro ao excluir mensagem",
-    "Erro ao remover membro",
     "Erro ao renomear grupo",
     "Erro ao sair do grupo",
     "Erro ao transferir grupo",
     "Not authenticated",
-    "membership_delete_blocked"
+    "membership_delete_blocked",
+    "membership_update_blocked"
    ],
    "params": [
     {
@@ -390163,6 +390342,7 @@
     }
    ],
    "rule_comments": [
+    "aplica a regra de dono/criador e levanta exceção nomeada em cada recusa.",
     "Cada um tem a SUA mensagem: erro de permissão e erro de tipo de conversa são"
    ],
    "hooks": [
@@ -390174,6 +390354,7 @@
     "useRenameConversation",
     "useRemoveConversationMember",
     "useLeaveConversation",
+    "useSetTeamMemberFlags",
     "useTransferConversation",
     "useTransferConversationDepartment",
     "useDeleteConversation"
@@ -390181,7 +390362,7 @@
   },
   "src/hooks/team-chat/useTeamConversations.ts": {
    "path": "src/hooks/team-chat/useTeamConversations.ts",
-   "lines": 135,
+   "lines": 139,
    "exports": [
     "function useTeamConversations"
    ],
@@ -390723,7 +390904,7 @@
   },
   "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
-   "lines": 258,
+   "lines": 259,
    "is_test": true,
    "params": [
     {
@@ -390842,6 +391023,23 @@
     "erro de transporte do Supabase é propagado"
    ]
   },
+  "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx": {
+   "path": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "dyn_from": 1,
+   "rule_comments": [
+    "apenas o campo enviado e 0 linhas (RLS tcm_update_own_prefs) vira erro — a",
+    "tela não pode mostrar como fixada uma conversa que o banco não mudou."
+   ],
+   "tests": [
+    "useSetTeamMemberFlags",
+    "fixar envia só is_pinned na membership do próprio usuário",
+    "arquivar envia só is_archived",
+    "0 linhas atualizadas vira erro e o toast destrutivo",
+    "sucesso invalida a lista de conversas"
+   ]
+  },
   "src/hooks/team-chat/__tests__/useTeamChatMembers.ja-membros.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamChatMembers.ja-membros.test.tsx",
    "lines": 92,
@@ -390854,7 +391052,7 @@
   },
   "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-   "lines": 115,
+   "lines": 157,
    "is_test": true,
    "tests": [
     "useLeaveConversation — DELETE filtrado pela RLS (0 linhas)",
@@ -390862,9 +391060,12 @@
     "o erro da mutationFn dispara o toast destrutivo (a tela mostra erro, não sucesso)",
     "resolve quando a linha foi removida de verdade",
     "propaga erro do PostgREST",
-    "useRemoveConversationMember — DELETE filtrado pela RLS (0 linhas)",
-    "rejeita com membership_delete_blocked quando a remoção não afetou linhas (último dono)",
-    "resolve e devolve a conversa quando a linha foi removida"
+    "useRemoveConversationMember — RPC remove_team_member",
+    "chama a RPC com p_conversation_id/p_profile_id e não faz DELETE direto (policy barra o criador)",
+    "sucesso mostra ",
+    "mapeia toda exceção da versão viva da RPC",
+    "exceção %s vira o toast próprio",
+    "erro desconhecido cai na mensagem genérica"
    ]
   },
   "src/hooks/team-chat/__tests__/useTeamChatMutations.mute.test.ts": {
@@ -437578,10 +437779,52 @@
   }
  },
  "git": {
-  "sha": "676f3154bfddab6210e9883c340875b015f75a64",
+  "sha": "b708b67c7a136f3ab5ae1ee6b75cce1d0e462cff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b708b67",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Team Chat: fixar, arquivar, renomear, sair e transferir propriedade passam a funcionar no cabeçalho (F66) (#3496)",
+    "files": [
+     "docs/pendencias/cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md",
+     "src/components/team-chat/GroupManagementDialog.tsx",
+     "src/components/team-chat/TeamChatHeader.tsx",
+     "src/components/team-chat/TeamChatPanel.tsx",
+     "src/components/team-chat/TeamConversationList.tsx",
+     "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+     "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+     "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
+     "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
+     "src/components/team-chat/useTeamChatPanel.ts",
+     "src/hooks/team-chat/README.md",
+     "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
+     "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
+     "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+     "src/hooks/team-chat/teamChatTypes.ts",
+     "src/hooks/team-chat/useTeamChatMutations.ts",
+     "src/hooks/team-chat/useTeamConversations.ts"
+    ]
+   },
+   {
+    "sha": "36b659f",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore(build): tirar canvg e html2canvas do bundle e remover placeholder.svg morto (-92,8 KB gzip) (#3505)",
+    "files": [
+     "public/placeholder.svg",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "676f315",
     "date": "2026-12-01",
@@ -437959,25 +438202,6 @@
     "files": [
      "AGENTS.md"
     ]
-   },
-   {
-    "sha": "ee0e4ef",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)",
-    "files": [
-     "src/components/inbox/MediaPreview.tsx",
-     "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx"
-    ]
-   },
-   {
-    "sha": "a77d228",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)",
-    "files": [
-     "docs/PRONTO_PRODUCAO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -437988,6 +438212,10 @@
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/hooks/team-chat/README.md",
+    2
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -438002,63 +438230,59 @@
     2
    ],
    [
-    "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
+    "docs/pendencias/cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md",
     1
    ],
    [
-    "src/components/inbox/AIConversationAssistant.tsx",
+    "src/components/team-chat/GroupManagementDialog.tsx",
     1
    ],
    [
-    "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+    "src/components/team-chat/TeamChatHeader.tsx",
     1
    ],
    [
-    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
+    "src/components/team-chat/TeamChatPanel.tsx",
     1
    ],
    [
-    "src/components/inbox/ai-tools/periodCutoff.ts",
+    "src/components/team-chat/TeamConversationList.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
+    "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
     1
    ],
    [
-    "supabase/functions/ai-conversation-analysis/index.ts",
+    "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
     1
    ],
    [
-    "docs/pendencias/quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md",
+    "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/ai-guards.ts",
+    "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/ai-usage.test.ts",
+    "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/ai-usage.ts",
-    1
-   ],
-   [
-    "docs/pendencias/mensagens-interativas-bota-es-listas-l02.md",
+    "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
     1
    ]
   ]

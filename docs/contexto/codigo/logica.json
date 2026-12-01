@@ -939,7 +939,7 @@
     "pages/admin",
     "services"
    ],
-   "coberto_por_testes": 41,
+   "coberto_por_testes": 42,
    "orfao": false
   },
   {

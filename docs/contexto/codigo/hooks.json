@@ -1609,7 +1609,7 @@
    "hooks_exportados": [
     "useTeamChatPanel"
    ],
-   "linhas": 592,
+   "linhas": 603,
    "dominio": "components/team-chat",
    "tabelas": [
     "team_messages",
@@ -1633,6 +1633,7 @@
     "useRemoveConversationMember",
     "useRenameConversation",
     "useSendTeamMessage",
+    "useSetTeamMemberFlags",
     "useState",
     "useTeamMessageReactions",
     "useTeamMessages",
@@ -4589,7 +4590,7 @@
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/index.ts"
    ],
-   "coberto_por_testes": 13
+   "coberto_por_testes": 14
   },
   {
    "arquivo": "src/hooks/chat/useTeamChatDraft.ts",
@@ -12589,11 +12590,12 @@
     "useRemoveConversationMember",
     "useRenameConversation",
     "useSendTeamMessage",
+    "useSetTeamMemberFlags",
     "useToggleMuteConversation",
     "useTransferConversation",
     "useTransferConversationDepartment"
    ],
-   "linhas": 305,
+   "linhas": 357,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "team_conversation_members",
@@ -12603,6 +12605,7 @@
    "rpcs": [
     "create_team_group_conversation",
     "find_or_create_direct_conversation",
+    "remove_team_member",
     "set_team_member_pref",
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership"
@@ -12622,14 +12625,14 @@
     "src/hooks/chat/useTeamChat.ts",
     "src/hooks/team-chat/index.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamConversations.ts",
    "hooks_exportados": [
     "useTeamConversations"
    ],
-   "linhas": 135,
+   "linhas": 139,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "team_conversation_members",

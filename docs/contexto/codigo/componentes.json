@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 959,
- "orfaos": 40,
+ "orfaos": 38,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -13440,13 +13440,13 @@
     "GroupManagementDialog"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 270,
    "dominio": "components/team-chat",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/team-chat/MoveDepartmentDialog.tsx",
@@ -13525,7 +13525,7 @@
     "TeamChatHeader"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 325,
    "dominio": "components/team-chat",
    "hooks_locais": [],
    "tabelas": [],
@@ -13557,7 +13557,7 @@
     "TeamChatPanel"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 229,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useTeamChatPanel"
@@ -13609,7 +13609,7 @@
     "TeamConversationList"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 263,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useActiveDepartments"
@@ -13712,8 +13712,8 @@
     "profiles"
    ],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/theme/ChatTextSize.tsx",
