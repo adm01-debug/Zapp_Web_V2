@@ -190,9 +190,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · IMPLEMENTADO · depende: X063
 185. [X068](<previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md>) — Previsões no servidor (ETA, risco, sobreposição) · **P2** · NAO_INICIADO
 186. [X070](<tabela-de-motivos-de-supressa-o-x070.md>) — Tabela de motivos de supressão · **P2** · NAO_INICIADO
-187. [X074](<mapa-de-calor-top-segmentos-ranking-x074.md>) — Mapa de calor, top segmentos, ranking · **P2** · NAO_INICIADO · depende: X057
+187. [X074](<mapa-de-calor-top-segmentos-ranking-x074.md>) — Mapa de calor, top segmentos, ranking · **P2** · PARCIAL · depende: X057
 188. [X086](<ma-tricas-de-template-x086.md>) — Métricas de template · **P2** · NAO_INICIADO · depende: X041
-189. [X109](<sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md>) — Sub-abas "Prévia e Contatos" e "Sobreposição" · **P2** · NAO_INICIADO · depende: X068
+189. [X109](<sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md>) — Sub-abas "Prévia e Contatos" e "Sobreposição" · **P2** · PARCIAL · depende: X068
 190. [X110](<salvar-a-publicar-autosave-versa-es-x110.md>) — Salvar × Publicar, autosave, versões · **P2** · NAO_INICIADO · depende: X101
 191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
 192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · NAO_INICIADO · depende: X058
@@ -287,7 +287,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 281. [ADV-1](<advisors-de-segurana-a-performance-do-backend-de-adv1.md>) — Advisors de segurança/performance do backend de e-mail · **P2** · NAO_VERIFICAVEL
 282. [SL-188](<registry-de-provedores-provider-fake-cloud-api-s-sl188.md>) — Registry de provedores, provider fake, Cloud API, switchover · **P2** · NAO_VERIFICAVEL
 283. [X003](<base-de-demonstraa-a-o-das-17-telas-x003.md>) — Base de demonstração das 17 telas · **P2** · PARCIAL
-284. [X004](<ra-gua-visual-print-ao-lado-do-mock-x004.md>) — Régua visual (print ao lado do mock) · **P2** · PARCIAL · depende: X003
+284. [X004](<ra-gua-visual-print-ao-lado-do-mock-x004.md>) — Régua visual (print ao lado do mock) · **P2** · IMPLEMENTADO · depende: X003
 285. [X040](<rfm-calculado-localmente-x040.md>) — RFM calculado localmente · **P2** · PARCIAL · depende: X037, X039
 286. [X048](<estados-whatsapp-desconectado-crm-indispona-vel--x048.md>) — Estados WhatsApp desconectado / CRM indisponível / sem permissão · **P2** · PARCIAL
 287. [X051](<fluxo-a-nico-pausar-retomar-cancelar-nas-5-telas-x051.md>) — Fluxo único pausar/retomar/cancelar nas 5 telas · **P2** · PARCIAL
