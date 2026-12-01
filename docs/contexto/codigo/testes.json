@@ -3581,12 +3581,12 @@
   {
    "arquivo": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 121,
    "testa": [
     "src/components/admin/SupervisorCopilot.tsx",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 1
+   "casos": 4
   },
   {
    "arquivo": "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx",

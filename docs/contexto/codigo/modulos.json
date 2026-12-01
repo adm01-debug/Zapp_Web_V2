@@ -292,7 +292,7 @@
    "modulo": "components/admin",
    "arquivos": 29,
    "testes": 42,
-   "linhas": 6155,
+   "linhas": 6217,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -316,6 +316,8 @@
     "useAIBudgetSummary",
     "useAIUsageDashboard",
     "useAdminData",
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
     "useAiKillSwitch",
     "useAppBootstrap",
     "useAuth",
@@ -332,6 +334,7 @@
     "useMessageUpdateBatcher",
     "useMultiplixDeadLetterCount",
     "useMultiplixDeadLetters",
+    "useMyPresenceStatus",
     "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
@@ -349,7 +352,9 @@
     "useTarefasAgendadas",
     "useTeamAlertsPreference",
     "useToast",
-    "useUserRole"
+    "useUserRole",
+    "useWarRoomData",
+    "useWarRoomMetrics"
    ],
    "hooks_definidos": [
     "useAdminData",
@@ -394,10 +399,13 @@
     "list_multiplix_dead_letters",
     "log_audit_event",
     "search_insights",
-    "user_has_permission"
+    "user_has_permission",
+    "warroom_agent_today",
+    "warroom_queue_stats"
    ],
    "buckets": [],
    "canais_realtime": [
+    "agent-presence-changes",
     "chat-reactions:${messageId}"
    ],
    "env": [
@@ -446,7 +454,9 @@
     ],
     "rpcs": [
      "admin_set_role",
-     "get_own_gmail_accounts"
+     "get_own_gmail_accounts",
+     "warroom_agent_today",
+     "warroom_queue_stats"
     ]
    },
    "importado_por_outros_modulos": [

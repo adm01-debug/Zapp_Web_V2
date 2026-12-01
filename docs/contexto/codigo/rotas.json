@@ -8082,6 +8082,8 @@
    "arquivo": "src/components/admin/SupervisaoView.tsx",
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
     "useAppBootstrap",
     "useAuth",
     "useCallback",
@@ -8094,6 +8096,7 @@
     "useLocation",
     "useMemo",
     "useMessageUpdateBatcher",
+    "useMyPresenceStatus",
     "useNavigate",
     "useNotificationLeader",
     "useNotificationSettings",
@@ -8115,15 +8118,20 @@
     "useSyncExternalStore",
     "useTeamAlertsPreference",
     "useToast",
-    "useUserRole"
+    "useUserRole",
+    "useWarRoomData",
+    "useWarRoomMetrics"
    ],
    "hooks_locais": [
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
     "useAppBootstrap",
     "useAuth",
     "useConnectionsHealth",
     "useCrisisRoomMetrics",
     "useLayoutContext",
     "useMessageUpdateBatcher",
+    "useMyPresenceStatus",
     "useNotificationSettings",
     "useOfflineCache",
     "usePublishIncomingAlertIdentity",
@@ -8138,7 +8146,9 @@
     "useSupabaseRealtime",
     "useTeamAlertsPreference",
     "useToast",
-    "useUserRole"
+    "useUserRole",
+    "useWarRoomData",
+    "useWarRoomMetrics"
    ],
    "tabelas": [
     "contacts",
@@ -8159,7 +8169,9 @@
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
     "log_audit_event",
-    "user_has_permission"
+    "user_has_permission",
+    "warroom_agent_today",
+    "warroom_queue_stats"
    ],
    "edges": [
     "ai-proxy",
@@ -8167,6 +8179,7 @@
     "detect-new-device"
    ],
    "canais_realtime": [
+    "agent-presence-changes",
     "chat-reactions:${messageId}"
    ],
    "flags": [],
@@ -8183,7 +8196,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 95
   },
   {
    "id": "talkx",

@@ -570,7 +570,7 @@
     "SupervisorCopilot"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 237,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [

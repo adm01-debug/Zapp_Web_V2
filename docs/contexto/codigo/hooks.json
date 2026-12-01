@@ -3208,8 +3208,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/admin/SupervisorCopilot.tsx",
     "src/components/dashboard/WarRoomDashboard.tsx",
     "src/components/dashboard/war-room/WarRoomAgentCard.tsx",
     "src/components/dashboard/war-room/WarRoomAlertRow.tsx",

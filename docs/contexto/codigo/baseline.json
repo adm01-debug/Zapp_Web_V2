@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "352de8d52201469837d1bd88de0969146bab0999",
+  "commit": "c9a1e13992ca5ef956f20e37bd417974a985540f",
   "branch": "main",
-  "data_commit": "2026-12-01T01:55:19-03:00",
+  "data_commit": "2026-12-01T02:06:13-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c9a1e139",
+    "data": "2026-12-01",
+    "assunto": "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)"
+   },
    {
     "sha": "352de8d5",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "a77d228e",
     "data": "2026-11-29",
     "assunto": "chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)"
-   },
-   {
-    "sha": "9a1ee76e",
-    "data": "2026-11-29",
-    "assunto": "fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)"
    }
   ],
-  "arquivos_mudados_7d": 1948,
+  "arquivos_mudados_7d": 1953,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 419
+    "mudancas": 415
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,15 +173,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 238
+    "mudancas": 236
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
     "mudancas": 232
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 160
    },
    {
     "pasta": "src/hooks/integrations",
@@ -192,18 +188,22 @@
     "mudancas": 156
    },
    {
-    "pasta": "src/components/contacts",
+    "pasta": "src/components/dashboard",
     "mudancas": 151
+   },
+   {
+    "pasta": "src/components/contacts",
+    "mudancas": 150
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -211,19 +211,19 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 17
+    "mudancas": 23
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 16
    },
    {
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 16
+   },
+   {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -234,11 +234,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 10
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 9
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14995,
   "arquivos_codigo": 5290,
-  "linhas_codigo": 979712,
+  "linhas_codigo": 979836,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2370,
-   "linhas": 403746
+   "linhas": 403870
   },
   "src/config": {
    "arquivos": 3,

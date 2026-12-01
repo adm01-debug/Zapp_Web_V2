@@ -33936,12 +33936,12 @@
   {
    "nome": "warroom_agent_today",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "warroom_queue_stats",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "zapp_catalog_stats",

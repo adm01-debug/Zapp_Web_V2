@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "352de8d52201469837d1bd88de0969146bab0999",
+  "sha": "c9a1e13992ca5ef956f20e37bd417974a985540f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 04:56 UTC",
+  "generated_at": "2026-12-01 05:07 UTC",
   "files_total": 14842,
   "code_files": 8355,
-  "code_lines": 1261293
+  "code_lines": 1261417
  },
  "version": "1.3.2",
- "facts_hash": "9fe5ff0cfebb183b",
+ "facts_hash": "e82d6cd16b084674",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78206,7 +78206,7 @@
   {
    "module": "src/components",
    "files": 2370,
-   "lines": 403746,
+   "lines": 403870,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -86025,10 +86025,12 @@
     "supabase/functions/multiplix-send/index.ts"
    ],
    "warroom_agent_today": [
+    "src/components/admin/SupervisorCopilot.tsx",
     "src/hooks/business/useWarRoomData.ts",
     "tests/contracts/warroom-rpcs-params.contract.test.ts"
    ],
    "warroom_queue_stats": [
+    "src/components/admin/SupervisorCopilot.tsx",
     "src/hooks/business/useWarRoomData.ts"
    ],
    "x": [
@@ -99754,6 +99756,10 @@
    {
     "file": "src/components/admin/SearchInsightsView.tsx",
     "text": "e cliques por tipo de resultado. Leitura apenas — esta tela NÃO exporta, não"
+   },
+   {
+    "file": "src/components/admin/SupervisorCopilot.tsx",
+    "text": "* `null` = não medido (erro, sem permissão — a RPC devolve `[]` — ou resposta fora do formato). */"
    },
    {
     "file": "src/components/admin/SupervisorCopilot.tsx",
@@ -117248,6 +117254,16 @@
     "file": "src/components/admin/PlaybooksManager.tsx",
     "name": "ERRO_CARGA",
     "value": "'Não foi possível carregar os playbooks. Tente novamente.'"
+   },
+   {
+    "file": "src/components/admin/SupervisorCopilot.tsx",
+    "name": "CONTEXT_MAX_QUEUES",
+    "value": "20"
+   },
+   {
+    "file": "src/components/admin/SupervisorCopilot.tsx",
+    "name": "CONTEXT_MAX_AGENTS",
+    "value": "50"
    },
    {
     "file": "src/components/admin/TrainingMode.tsx",
@@ -147116,6 +147132,18 @@
    {
     "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
     "name": "envia um contexto gerencial reproduzível (consulta, período, amostra e lacunas)"
+   },
+   {
+    "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    "name": "A5/IA-117: leva SLA, backlog e espera por fila e o desempenho por agente ao contexto"
+   },
+   {
+    "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    "name": "A5/IA-117: erro da RPC vira "
+   },
+   {
+    "file": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    "name": "A5/IA-117: lista vazia (guard sem permissão devolve []) não vira zero"
    },
    {
     "file": "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx",
@@ -312956,7 +312984,7 @@
   },
   "src/components/admin/SupervisorCopilot.tsx": {
    "path": "src/components/admin/SupervisorCopilot.tsx",
-   "lines": 175,
+   "lines": 237,
    "exports": [
     "function SupervisorCopilot"
    ],
@@ -312990,8 +313018,22 @@
      "id"
     ]
    },
+   "rpc": [
+    "warroom_agent_today",
+    "warroom_queue_stats"
+   ],
    "invokes": [
     "ai-proxy"
+   ],
+   "params": [
+    {
+     "name": "CONTEXT_MAX_QUEUES",
+     "value": "20"
+    },
+    {
+     "name": "CONTEXT_MAX_AGENTS",
+     "value": "50"
+    }
    ],
    "status_values": [
     {
@@ -313006,6 +313048,7 @@
     }
    ],
    "rule_comments": [
+    "* `null` = não medido (erro, sem permissão — a RPC devolve `[]` — ou resposta fora do formato). */",
     "ler o relógio durante o render (regra react-hooks/purity)."
    ],
    "temporal": [
@@ -313932,11 +313975,14 @@
   },
   "src/components/admin/__tests__/SupervisorCopilot.test.tsx": {
    "path": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-   "lines": 59,
+   "lines": 121,
    "is_test": true,
    "tests": [
     "SupervisorCopilot (IA-117)",
-    "envia um contexto gerencial reproduzível (consulta, período, amostra e lacunas)"
+    "envia um contexto gerencial reproduzível (consulta, período, amostra e lacunas)",
+    "A5/IA-117: leva SLA, backlog e espera por fila e o desempenho por agente ao contexto",
+    "A5/IA-117: erro da RPC vira ",
+    "A5/IA-117: lista vazia (guard sem permissão devolve []) não vira zero"
    ]
   },
   "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx": {
@@ -366849,6 +366895,8 @@
     "interface WarRoomQueue",
     "interface WarRoomAlert",
     "interface WarRoomDataOptions",
+    "interface WarRoomAgentRpcRow",
+    "interface WarRoomQueueRpcRow",
     "const WARROOM_MAX_ROWS",
     "function useWarRoomData",
     "interface WarRoomMetrics",
@@ -437093,10 +437141,24 @@
   }
  },
  "git": {
-  "sha": "352de8d52201469837d1bd88de0969146bab0999",
+  "sha": "c9a1e13992ca5ef956f20e37bd417974a985540f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c9a1e13",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/fontes-gerenciais-do-supervisor-a5.md",
+     "docs/pendencias/supervisor-com-ma-tricas-reais-ia117.md",
+     "src/components/admin/SupervisorCopilot.tsx",
+     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+     "src/hooks/business/useWarRoomData.ts"
+    ]
+   },
    {
     "sha": "352de8d",
     "date": "2026-12-01",
@@ -437563,13 +437625,6 @@
     "files": [
      "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
     ]
-   },
-   {
-    "sha": "3a12cbb",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -437588,6 +437643,10 @@
    [
     "supabase/functions/send-scheduled-report/index.ts",
     3
+   ],
+   [
+    "ESTADO.md",
+    2
    ],
    [
     "docs/pendencias/bloco-de-texto-com-contador-validaa-a-o-f76.md",
@@ -437626,31 +437685,27 @@
     2
    ],
    [
+    "docs/pendencias/fontes-gerenciais-do-supervisor-a5.md",
+    1
+   ],
+   [
+    "docs/pendencias/supervisor-com-ma-tricas-reais-ia117.md",
+    1
+   ],
+   [
+    "src/components/admin/SupervisorCopilot.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/business/useWarRoomData.ts",
+    1
+   ],
+   [
     "src/components/multiplix/MultiplixView.tsx",
-    1
-   ],
-   [
-    "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXMessageEditor.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/registro-de-compromissos-ia093.md",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/NotesTab.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/remover-aa-a-es-que-a-go-na-o-tem-e43.md",
     1
    ]
   ]
