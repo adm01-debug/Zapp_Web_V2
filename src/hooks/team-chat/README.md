@@ -82,8 +82,9 @@ com o módulo fechado usa a query própria `queryKeys.unreadTotal(profileId)`
 (soma de `get_team_inbox`) e escuta, via `useSupabaseRealtime`, `INSERT`/`DELETE`
 em `team_messages` (canal `team-unread-total-messages`) e `*` em
 `team_conversation_members` (canal `team-unread-total-members`, pega o
-`last_read_at` do mark-read), com debounce de 500 ms. O mark-read de
-`useTeamMessages` também invalida essa chave.
+`last_read_at` do mark-read), com debounce de 500 ms. Ao fechar o Team Chat a
+chave própria recebe a soma do inbox e é invalidada (reconta pela RPC, sem
+depender do `staleTime`). O mark-read de `useTeamMessages` também invalida essa chave.
 
 ## Fábricas de chave (`queryKeys.ts`)
 

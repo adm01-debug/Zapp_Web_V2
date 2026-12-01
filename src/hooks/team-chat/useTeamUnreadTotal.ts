@@ -77,6 +77,18 @@ export function useTeamUnreadTotal(enabled = true): number {
     },
   });
 
+  // Fechou o Team Chat: a chave própria volta a ser ligada, mas com o staleTime
+  // de 5 min (src/lib/queryClient.ts) não buscaria e o badge congelaria no total
+  // de antes de abrir. Herda a soma do inbox na hora e reconta pela RPC.
+  const inboxAtivoAntesRef = useRef(inboxAtivo);
+  useEffect(() => {
+    const fechou = inboxAtivoAntesRef.current && !inboxAtivo;
+    inboxAtivoAntesRef.current = inboxAtivo;
+    if (!fechou || !profileId) return;
+    if (somaDoInbox !== null) queryClient.setQueryData(queryKeys.unreadTotal(profileId), somaDoInbox);
+    void queryClient.invalidateQueries({ queryKey: queryKeys.unreadTotal(profileId) });
+  }, [inboxAtivo, somaDoInbox, queryClient, profileId]);
+
   const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const recontarAgora = useCallback(() => {
     if (!profileId) return;

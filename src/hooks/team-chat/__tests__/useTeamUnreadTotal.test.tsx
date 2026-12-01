@@ -127,9 +127,17 @@ describe('useTeamUnreadTotal (badge Teams)', () => {
     expect(f.rpc).not.toHaveBeenCalled();
   });
 
-  it('fechar o módulo passa para a RPC própria', async () => {
-    mockInbox([{ unread_count: 2 }]);
-    const { queryClient, wrapper } = createWrapper();
+  it('fechar o módulo reconta na chave própria mesmo com cache fresco (staleTime 5 min)', async () => {
+    // Mesmos defaults de src/lib/queryClient.ts: sem invalidar, a chave própria
+    // voltaria ligada mas sem buscar e o badge ficaria congelado.
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: 5 * 60 * 1000, refetchOnMount: false } },
+    });
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    );
+    // total de antes de abrir o módulo, ainda "fresco"
+    queryClient.setQueryData(queryKeys.unreadTotal('profile-1'), 2);
     queryClient.setQueryData(queryKeys.inbox('profile-1'), [{ id: 'c1', unread_count: 7 }]);
 
     // o TeamChatView é outro componente: montar/desmontar o observer do inbox
@@ -139,10 +147,22 @@ describe('useTeamUnreadTotal (badge Teams)', () => {
     await waitFor(() => expect(result.current).toBe(7));
     expect(f.rpc).not.toHaveBeenCalled();
 
+    // com o módulo aberto chegam mensagens em conversas não abertas
+    act(() => {
+      queryClient.setQueryData(queryKeys.inbox('profile-1'), [
+        { id: 'c1', unread_count: 7 },
+        { id: 'c2', unread_count: 3 },
+      ]);
+    });
+    await waitFor(() => expect(result.current).toBe(10));
+
+    mockInbox([{ unread_count: 7 }, { unread_count: 4 }]);
     teamChat.unmount();
 
-    await waitFor(() => expect(result.current).toBe(2));
+    // não fica no 2 velho: herda a soma do inbox e reconta pela RPC
+    await waitFor(() => expect(result.current).toBe(11));
     expect(f.rpc.mock.calls).toEqual([['get_team_inbox']]);
+    expect(queryClient.getQueryData(queryKeys.unreadTotal('profile-1'))).toBe(11);
   });
 
   it('sem profile ou desligado: 0, sem RPC e sem canal', async () => {
