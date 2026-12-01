@@ -944,12 +944,15 @@ export const WHATSAPP_NUMBER_OR_JID_PATTERN = /^\+?[0-9]{1,32}(-[0-9]{1,32})?(@(
  * Ações globais — as ÚNICAS que não operam sobre uma instância (E17).
  * `list-instances` lista todas as instâncias da GO; `bootstrap-instance-token`
  * migra o token legado para o Vault; `reconcile-instances` compara o provedor
- * com whatsapp_connections (só leitura, só nomes). Todas as demais exigem o alvo.
+ * com whatsapp_connections (só leitura, só nomes); `maintenance-status` (SL-017)
+ * lê a janela de manutenção, que vale para todas as instâncias. Todas as demais
+ * exigem o alvo.
  */
 export const EVOLUTION_API_INSTANCE_FREE_ACTIONS: readonly string[] = [
   'list-instances',
   'bootstrap-instance-token',
   'reconcile-instances',
+  'maintenance-status',
 ];
 
 /** `instance` (instanceName) é obrigatória para a ação? */
