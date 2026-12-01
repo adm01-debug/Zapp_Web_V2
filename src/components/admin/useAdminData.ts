@@ -179,7 +179,7 @@ export interface AuditLogFilter {
   pageSize?: number;
 }
 
-export function useAdminData(activeTab: 'users' | 'audit' | 'crm' | 'cron', auditFilter?: AuditLogFilter) {
+export function useAdminData(activeTab: 'users' | 'audit' | 'crm' | 'cron' | 'ia', auditFilter?: AuditLogFilter) {
   const [users, setUsers] = useState<UserWithRole[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
   const [auditTotal, setAuditTotal] = useState(0);

@@ -49,7 +49,7 @@ const DEFAULT_GOALS: GoalConfig[] = [
 
 const GOAL_LABELS: Record<string, { label: string; icon: React.ElementType; description: string }> = {
   messages_sent: { label: 'Mensagens Enviadas', icon: MessageSquare, description: 'Meta de mensagens enviadas' },
-  contacts_handled: { label: 'Contatos Atendidos', icon: Users, description: 'Meta de novos contatos atendidos' },
+  contacts_handled: { label: 'Contatos Atendidos', icon: Users, description: 'Meta de conversas com cliente respondidas no período' },
   resolution_rate: { label: 'Taxa de Resolução', icon: CheckCircle2, description: 'Meta percentual de resolução' },
 };
 

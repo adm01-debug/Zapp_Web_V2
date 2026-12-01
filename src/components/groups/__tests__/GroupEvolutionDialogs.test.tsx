@@ -17,10 +17,12 @@ vi.mock('sonner', () => ({ toast: toastMock }));
 
 import { GroupEphemeralDialog, JoinGroupByInviteDialog } from '../GroupEvolutionDialogs';
 import { extrairCodigoConvite } from '../groupEvolutionOptions';
+import { __resetUnsupportedForTests, markUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 const conexao = { id: 'c1', name: 'Principal', phone_number: '5511', instance_id: 'PRINCIPAL' };
 
-beforeEach(() => { vi.clearAllMocks(); });
+// A marca de "não suportado" é global: cada teste começa sem ela.
+beforeEach(() => { vi.clearAllMocks(); sessionStorage.clear(); __resetUnsupportedForTests(); });
 
 describe('extrairCodigoConvite', () => {
   it('aceita link completo, link /invite e código puro', () => {
@@ -82,17 +84,47 @@ describe('JoinGroupByInviteDialog', () => {
     expect(screen.getByRole('button', { name: /entrar no grupo/i })).toBeDisabled();
   });
 
-  it('trocar o link depois do aviso volta a exigir a consulta', async () => {
+  it('depois do notSupported o "Ver convite" some e trocar o link não volta a exigir a consulta', async () => {
     api.getInviteInfo.mockRejectedValue(Object.assign(new Error('x'), { notSupported: true }));
     render(<JoinGroupByInviteDialog open onOpenChange={vi.fn()} connections={[conexao]} />);
 
     fireEvent.change(screen.getByLabelText(/link ou código/i), { target: { value: 'AbC123' } });
     fireEvent.click(screen.getByRole('button', { name: /ver convite/i }));
     await screen.findByTestId('convite-sem-previa');
+    expect(screen.queryByRole('button', { name: /ver convite/i })).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText(/link ou código/i), { target: { value: 'Outro99' } });
-    expect(screen.queryByTestId('convite-sem-previa')).not.toBeInTheDocument();
+    expect(screen.getByTestId('convite-sem-previa')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /entrar no grupo/i })).toBeEnabled();
+
+    fireEvent.change(screen.getByLabelText(/link ou código/i), { target: { value: '' } });
     expect(screen.getByRole('button', { name: /entrar no grupo/i })).toBeDisabled();
+    expect(api.getInviteInfo).toHaveBeenCalledTimes(1);
+  });
+
+  it('já marcado como não suportado: abre sem "Ver convite" e entra direto com o código', async () => {
+    markUnsupported('invite-info');
+    api.acceptInvite.mockResolvedValue({});
+    render(<JoinGroupByInviteDialog open onOpenChange={vi.fn()} connections={[conexao]} />);
+
+    expect(screen.queryByRole('button', { name: /ver convite/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId('convite-sem-previa')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /entrar no grupo/i })).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText(/link ou código/i), { target: { value: 'https://chat.whatsapp.com/Zz9' } });
+    fireEvent.click(screen.getByRole('button', { name: /entrar no grupo/i }));
+    await waitFor(() => expect(api.acceptInvite).toHaveBeenCalledWith('PRINCIPAL', 'Zz9'));
+    expect(api.getInviteInfo).not.toHaveBeenCalled();
+  });
+
+  it('erro comum na prévia não esconde o "Ver convite"', async () => {
+    api.getInviteInfo.mockRejectedValue(new Error('Convite expirado'));
+    render(<JoinGroupByInviteDialog open onOpenChange={vi.fn()} connections={[conexao]} />);
+
+    fireEvent.change(screen.getByLabelText(/link ou código/i), { target: { value: 'AbC123' } });
+    fireEvent.click(screen.getByRole('button', { name: /ver convite/i }));
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalled());
+    expect(screen.getByRole('button', { name: /ver convite/i })).toBeInTheDocument();
   });
 });
 
@@ -137,7 +169,8 @@ describe('GroupEphemeralDialog', () => {
 
   it('notSupported (Evolution GO) vira aviso em português, não erro com nome de rota', async () => {
     api.toggleEphemeral.mockRejectedValue(Object.assign(new Error('toggle-ephemeral não é suportado na Evolution GO.'), { notSupported: true }));
-    render(<GroupEphemeralDialog open onOpenChange={vi.fn()} instanceName="PRINCIPAL" groupJid="123@g.us" groupName="Fornecedores" />);
+    const onOpenChange = vi.fn();
+    render(<GroupEphemeralDialog open onOpenChange={onOpenChange} instanceName="PRINCIPAL" groupJid="123@g.us" groupName="Fornecedores" />);
 
     escolherDuracao('24 horas');
     fireEvent.click(screen.getByRole('button', { name: /^aplicar$/i }));
@@ -145,6 +178,20 @@ describe('GroupEphemeralDialog', () => {
     await waitFor(() => expect(toastMock.warning).toHaveBeenCalledWith('Mensagens temporárias não está disponível nesta conexão do WhatsApp (Evolution GO).'));
     expect(toastMock.error).not.toHaveBeenCalled();
     expect(toastMock.success).not.toHaveBeenCalled();
+    // Marca a ação (o item some da lista de grupos) e fecha o diálogo.
+    expect(JSON.parse(sessionStorage.getItem('zapp:evolution-acoes-nao-suportadas') ?? '[]')).toEqual(['toggle-ephemeral']);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it('erro comum não marca a ação como não suportada', async () => {
+    api.toggleEphemeral.mockRejectedValue(new Error('Não é admin'));
+    render(<GroupEphemeralDialog open onOpenChange={vi.fn()} instanceName="PRINCIPAL" groupJid="123@g.us" groupName="Fornecedores" />);
+
+    escolherDuracao('24 horas');
+    fireEvent.click(screen.getByRole('button', { name: /^aplicar$/i }));
+
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Não é admin'));
+    expect(sessionStorage.getItem('zapp:evolution-acoes-nao-suportadas')).toBeNull();
   });
 
   it('grupo sem conexão vinculada não chama a Edge', async () => {

@@ -8,8 +8,9 @@ vi.mock('@/hooks/integrations/useEvolutionApi', () => ({ useEvolutionApi: () => 
 vi.mock('sonner', () => ({ toast: toastMock }));
 
 import { PresenceTabContent } from '../InstancePresenceTab';
+import { __resetUnsupportedForTests } from '@/hooks/evolution/useUnsupportedActions';
 
-beforeEach(() => { vi.clearAllMocks(); });
+beforeEach(() => { vi.clearAllMocks(); sessionStorage.clear(); __resetUnsupportedForTests(); });
 
 describe('PresenceTabContent', () => {
   it('aplica a presença escolhida (padrão: disponível) na instância', async () => {
@@ -27,6 +28,9 @@ describe('PresenceTabContent', () => {
     await waitFor(() => expect(toastMock.warning).toHaveBeenCalledWith('A troca de presença não está disponível nesta conexão do WhatsApp (Evolution GO).'));
     expect(toastMock.error).not.toHaveBeenCalled();
     expect(toastMock.success).not.toHaveBeenCalled();
+    // O formulário dá lugar a uma nota: a aba aberta não fica em branco.
+    expect(await screen.findByTestId('presenca-indisponivel')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /aplicar presença/i })).not.toBeInTheDocument();
   });
 
   it('erro de verdade continua erro', async () => {
@@ -34,5 +38,7 @@ describe('PresenceTabContent', () => {
     render(<PresenceTabContent instanceName="PRINCIPAL" />);
     fireEvent.click(screen.getByRole('button', { name: /aplicar presença/i }));
     await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Instância desconectada'));
+    expect(screen.getByRole('button', { name: /aplicar presença/i })).toBeInTheDocument();
+    expect(screen.queryByTestId('presenca-indisponivel')).not.toBeInTheDocument();
   });
 });
