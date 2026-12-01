@@ -78,6 +78,16 @@ describe('SupervisorCopilot (IA-117)', () => {
     expect(sistema).toContain('não estime nem invente');
   });
 
+  it('IA-118: declara "hoje" (dia em São Paulo) separado das últimas 24h', async () => {
+    const sistema = await contextoEnviado();
+
+    expect(sistema).toContain('Período: últimas 24h');
+    expect(sistema).toContain('Período "hoje": Hoje (desde 00:00 de São Paulo');
+    expect(sistema).toContain('fuso America/Sao_Paulo');
+    expect(sistema).toContain('Mensagens hoje: 42');
+    expect(sistema).toContain('Se a pergunta disser "hoje", use o recorte "hoje"');
+  });
+
   it('A5/IA-117: leva SLA, backlog e espera por fila e o desempenho por agente ao contexto', async () => {
     const sistema = await contextoEnviado();
 

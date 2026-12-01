@@ -1,6 +1,12 @@
 # IA-006 — Natureza do indicador visível na tela
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3507
+  - Churn (`src/components/ai/ChurnPredictionDashboard.tsx`): selo "Cálculo por regra" no card, subtítulo sem "preditiva" e, em cada linha, a origem do número: "Estimativa local" (navegador) ou "Servidor (mensagens)" (edge `ai-churn-analysis`, que não chama modelo). Nenhuma linha é rotulada "IA".
+  - DemandPrediction já tinha selo "Heurística" e não foi mexido. Os tipos "manual" e "importado" não ganharam componente porque não há consumidor hoje.
+  - Fica de fora: o botão "Análise IA" e os toasts "Análise de IA aplicada" mantêm o texto (só o botão ganhou `title` dizendo que não usa modelo); renomear é decisão de produto.
+  - Churn (`src/components/ai/ChurnPredictionDashboard.tsx`): selo "Cálculo por regra" no card, subtítulo sem "preditiva" e, em cada linha, a origem do número: "Estimativa local" (navegador) ou "Servidor (mensagens)" (edge `ai-churn-analysis`, que não chama modelo). Nenhuma linha é rotulada "IA".
+  - DemandPrediction já tinha selo "Heurística" e não foi mexido. Os tipos "manual" e "importado" não ganharam componente porque não há consumidor hoje.
+  - Fica de fora: o botão "Análise IA" e os toasts "Análise de IA aplicada" mantêm o texto (só o botão ganhou `title` dizendo que não usa modelo); renomear é decisão de produto.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

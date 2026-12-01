@@ -1,6 +1,12 @@
 # IA-113 — Score × probabilidade
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3507
+  - Churn mostra "índice de risco (0–100, heurístico, não é probabilidade calibrada)", o número sai como `N/100` (sem "%") e "Como é calculado" lista as regras do cálculo local e do servidor (`CHURN_INDEX_METHOD` em `src/components/ai/churnRisk.ts`).
+  - Painel de inteligência do contato mostra o churn do CRM como "índice N/100"; o campo `churn_probability` do CRM externo não foi renomeado e o método dele não é documentado (é do CRM).
+  - O cálculo do índice não mudou.
+  - Churn mostra "índice de risco (0–100, heurístico, não é probabilidade calibrada)", o número sai como `N/100` (sem "%") e "Como é calculado" lista as regras do cálculo local e do servidor (`CHURN_INDEX_METHOD` em `src/components/ai/churnRisk.ts`).
+  - Painel de inteligência do contato mostra o churn do CRM como "índice N/100"; o campo `churn_probability` do CRM externo não foi renomeado e o método dele não é documentado (é do CRM).
+  - O cálculo do índice não mudou.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
