@@ -24522,11 +24522,11 @@
   {
    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
    "tipo": "unit",
-   "linhas": 582,
+   "linhas": 765,
    "testa": [
     "supabase/functions/chatbot-l1/index.ts"
    ],
-   "casos": 12
+   "casos": 20
   },
   {
    "arquivo": "supabase/functions/classify-audio-meme/index.test.ts",

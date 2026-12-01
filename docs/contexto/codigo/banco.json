@@ -15206,8 +15206,7 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
-    "ai-kb-ingest",
-    "chatbot-l1"
+    "ai-kb-ingest"
    ],
    "triggers": [
     "update_kb_articles_updated_at"

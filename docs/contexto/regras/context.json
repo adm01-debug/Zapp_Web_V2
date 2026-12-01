@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c9a1e13992ca5ef956f20e37bd417974a985540f",
+  "sha": "b5060e067ce0458a095b03e0a49499acfff13a0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 05:07 UTC",
+  "generated_at": "2026-12-01 05:22 UTC",
   "files_total": 14842,
   "code_files": 8355,
-  "code_lines": 1261417
+  "code_lines": 1261668
  },
  "version": "1.3.2",
- "facts_hash": "e82d6cd16b084674",
+ "facts_hash": "42fd7cdd0979893b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72106,7 +72106,6 @@
      "chatbot_flows",
      "contacts",
      "feature_flags",
-     "knowledge_base_articles",
      "messages",
      "profiles"
     ],
@@ -79632,7 +79631,7 @@
   {
    "module": "supabase/functions",
    "files": 445,
-   "lines": 134753,
+   "lines": 135004,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -81320,8 +81319,7 @@
     "select": [
      "src/components/settings/ChatbotL1Config.tsx",
      "src/hooks/integrations/useKnowledgeBase.ts",
-     "supabase/functions/ai-kb-ingest/index.ts",
-     "supabase/functions/chatbot-l1/index.ts"
+     "supabase/functions/ai-kb-ingest/index.ts"
     ],
     "update": [
      "src/hooks/integrations/useKnowledgeBase.ts"
@@ -83258,11 +83256,8 @@
     "id"
    ],
    "knowledge_base_articles": [
-    "category",
-    "content",
     "id",
-    "is_published",
-    "title"
+    "is_published"
    ],
    "knowledge_base_files": [
     "file_url",
@@ -107223,6 +107218,10 @@
    },
    {
     "file": "supabase/functions/chatbot-l1/index.ts",
+    "text": "que liga as palavras com AND — \"Oi, qual o prazo de entrega para São Paulo?\""
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.ts",
     "text": "limite força a transferência."
    },
    {
@@ -121734,6 +121733,16 @@
     "file": "supabase/functions/automation-suggest-reply/index.ts",
     "name": "ARTIGO_TRECHO_CHARS",
     "value": "300"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.ts",
+    "name": "KB_MIN_TERM_LENGTH",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.ts",
+    "name": "KB_MAX_TERMS",
+    "value": "12"
    },
    {
     "file": "supabase/functions/classify-audio-meme/index.ts",
@@ -227022,6 +227031,38 @@
     "name": "IA-108: posse vencida ou do próprio bot → o bot responde normalmente"
    },
    {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: falha na busca da base → kb_unavailable, sem chamar a IA"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: base sem artigo relevante + pergunta factual → abstém (no_grounding)"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: base sem artigo relevante + saudação → o bot responde"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: base sem artigo + modelo cita artigo que não recebeu → abstém"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: com artigo recuperado e matched_article omitido → o bot responde"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: consulta da base usa termos significativos unidos por OR (não AND da frase inteira)"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: frase realista chega à RPC como OR dos termos e o artigo achado fundamenta a resposta"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-089: mensagem só de saudação não chama a RPC (evita ILIKE "
+   },
+   {
     "file": "supabase/functions/classify-audio-meme/index.test.ts",
     "name": "t_883f4fbd: header x-ai-request-id válido chega a ai_usage_logs.request_id"
    },
@@ -261125,10 +261166,6 @@
    {
     "file": "supabase/functions/chatbot-l1/index.ts",
     "limit": "15"
-   },
-   {
-    "file": "supabase/functions/chatbot-l1/index.ts",
-    "limit": "5"
    },
    {
     "file": "supabase/functions/connection-health-check/index.ts",
@@ -415884,7 +415921,7 @@
   },
   "supabase/functions/chatbot-l1/index.test.ts": {
    "path": "supabase/functions/chatbot-l1/index.test.ts",
-   "lines": 582,
+   "lines": 765,
    "is_test": true,
    "errors": [
     "${mensagem} — recebi ${JSON.stringify(recebido)}, esperava ${JSON.stringify(esperado)}"
@@ -415940,7 +415977,15 @@
     "IA-106: mensagem de entrada AINDA NÃO persistida é anexada uma única vez",
     "IA-106: fala do ATENDENTE com o mesmo texto não é comida pelo dedupe",
     "IA-108: atendente com a posse da conversa → o bot NÃO responde",
-    "IA-108: posse vencida ou do próprio bot → o bot responde normalmente"
+    "IA-108: posse vencida ou do próprio bot → o bot responde normalmente",
+    "IA-089: falha na busca da base → kb_unavailable, sem chamar a IA",
+    "IA-089: base sem artigo relevante + pergunta factual → abstém (no_grounding)",
+    "IA-089: base sem artigo relevante + saudação → o bot responde",
+    "IA-089: base sem artigo + modelo cita artigo que não recebeu → abstém",
+    "IA-089: com artigo recuperado e matched_article omitido → o bot responde",
+    "IA-089: consulta da base usa termos significativos unidos por OR (não AND da frase inteira)",
+    "IA-089: frase realista chega à RPC como OR dos termos e o artigo achado fundamenta a resposta",
+    "IA-089: mensagem só de saudação não chama a RPC (evita ILIKE "
    ],
    "pagination": [
     "1"
@@ -415949,8 +415994,9 @@
   },
   "supabase/functions/chatbot-l1/index.ts": {
    "path": "supabase/functions/chatbot-l1/index.ts",
-   "lines": 320,
+   "lines": 388,
    "exports": [
+    "function buildKbSearchQuery",
     "function handleChatbotL1Request"
    ],
    "tables": [
@@ -415960,10 +416006,6 @@
     },
     {
      "table": "chatbot_flows",
-     "op": "select"
-    },
-    {
-     "table": "knowledge_base_articles",
      "op": "select"
     },
     {
@@ -415993,12 +416035,6 @@
      "trigger_type",
      "whatsapp_connection_id"
     ],
-    "knowledge_base_articles": [
-     "category",
-     "content",
-     "is_published",
-     "title"
-    ],
     "messages": [
      "contact_id",
      "content",
@@ -416017,6 +416053,16 @@
    "errors": [
     "AI error: ${response.status}"
    ],
+   "params": [
+    {
+     "name": "KB_MIN_TERM_LENGTH",
+     "value": "3"
+    },
+    {
+     "name": "KB_MAX_TERMS",
+     "value": "12"
+    }
+   ],
    "status_values": [
     {
      "field": "role",
@@ -416025,12 +416071,12 @@
     }
    ],
    "rule_comments": [
+    "que liga as palavras com AND — \"Oi, qual o prazo de entrega para São Paulo?\"",
     "limite força a transferência."
    ],
    "pagination": [
     "1",
-    "15",
-    "5"
+    "15"
    ],
    "uses_service_role": true
   },
@@ -437141,10 +437187,22 @@
   }
  },
  "git": {
-  "sha": "c9a1e13992ca5ef956f20e37bd417974a985540f",
+  "sha": "b5060e067ce0458a095b03e0a49499acfff13a0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b5060e0",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Chatbot L1 deixa de responder sem artigo relevante e separa falha da base de base vazia (IA-089) (#3486)",
+    "files": [
+     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/chatbot-l1/index.test.ts",
+     "supabase/functions/chatbot-l1/index.ts"
+    ]
+   },
    {
     "sha": "c9a1e13",
     "date": "2026-12-01",
@@ -437616,21 +437674,12 @@
      "tests/contracts/ia073-numeros-preservados.contract.test.ts",
      "tests/contracts/ia184-injecao-de-prompt.contract.test.ts"
     ]
-   },
-   {
-    "sha": "7b34b5a",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)",
-    "files": [
-     "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
+    6
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -437643,6 +437692,14 @@
    [
     "supabase/functions/send-scheduled-report/index.ts",
     3
+   ],
+   [
+    "supabase/functions/chatbot-l1/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/chatbot-l1/index.ts",
+    2
    ],
    [
     "ESTADO.md",
@@ -437685,6 +437742,10 @@
     2
    ],
    [
+    "docs/pendencias/abster-se-sem-fundamento-ia089.md",
+    1
+   ],
+   [
     "docs/pendencias/fontes-gerenciais-do-supervisor-a5.md",
     1
    ],
@@ -437694,18 +437755,6 @@
    ],
    [
     "src/components/admin/SupervisorCopilot.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/business/useWarRoomData.ts",
-    1
-   ],
-   [
-    "src/components/multiplix/MultiplixView.tsx",
     1
    ]
   ]

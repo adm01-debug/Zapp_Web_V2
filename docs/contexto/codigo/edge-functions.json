@@ -1084,13 +1084,12 @@
    "nome": "chatbot-l1",
    "entrada": "supabase/functions/chatbot-l1/index.ts",
    "arquivos": 1,
-   "linhas": 320,
+   "linhas": 388,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
     "chatbot_flows",
     "contacts",
-    "knowledge_base_articles",
     "messages"
    ],
    "rpcs": [

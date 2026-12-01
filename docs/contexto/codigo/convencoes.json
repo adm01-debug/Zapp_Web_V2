@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Chatbot L1 deixa de responder sem artigo relevante e separa falha da base de base vazia (IA-089) (#3486)",
    "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)",
    "Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)",
    "Card de promessas mostra quem prometeu e selo \"Vencida\" (#3481)",
-   "Esconder na Evolution GO as ações que sempre respondem \"não suportado\" (E43) (#3495)",
-   "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)"
+   "Esconder na Evolution GO as ações que sempre respondem \"não suportado\" (E43) (#3495)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
