@@ -71,6 +71,45 @@ export function measureConversationContext(
   };
 }
 
+/** IA-070 — impressão digital do recorte analisado, gravada em `coverage`. */
+export type ConversationContextFingerprint = {
+  lastMessageAt: string | null;
+  lastMessageId: string | null;
+  fingerprint: string;
+};
+
+/**
+ * Impressão digital determinística do recorte (IA-070): o instante da mensagem
+ * mais nova e um hash curto (FNV-1a 32 bits, hex) de `id|created_at` em ordem.
+ * Com isso o frontend sabe se chegaram mensagens DEPOIS da análise e rotula a
+ * análise como desatualizada. Não altera `measureConversationContext` (o
+ * envelope `context` continua com o mesmo contrato).
+ */
+export function fingerprintConversationContext(
+  messages: Array<{ id?: string; created_at?: string }>,
+): ConversationContextFingerprint {
+  let lastMessageAt: string | null = null;
+  let lastMessageId: string | null = null;
+  let lastMs = -Infinity;
+  let hash = 0x811c9dc5;
+  for (const m of messages) {
+    const id = typeof m.id === 'string' ? m.id : '';
+    const createdAt = typeof m.created_at === 'string' ? m.created_at : '';
+    const key = `${id}|${createdAt};`;
+    for (let i = 0; i < key.length; i++) {
+      hash ^= key.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    const ms = Date.parse(createdAt);
+    if (Number.isFinite(ms) && ms > lastMs) {
+      lastMs = ms;
+      lastMessageAt = new Date(ms).toISOString();
+      lastMessageId = id || null;
+    }
+  }
+  return { lastMessageAt, lastMessageId, fingerprint: (hash >>> 0).toString(16).padStart(8, '0') };
+}
+
 /** Refinamento compartilhado: recusa o contexto que estoura os tetos agregados. */
 function withConversationBudget<T extends z.ZodTypeAny>(schema: T): T {
   return schema.superRefine((payload: unknown, ctx: z.RefinementCtx) => {
@@ -119,12 +158,18 @@ export const AiEnhanceMessageSchema = z.object({
 });
 
 export const AiConversationAnalysisSchema = withConversationBudget(z.object({
-  messages: z.array(MessageSchema).min(5, "Conversation must have at least 5 messages").max(200),
+  /** IA-062: opcional quando vierem `contactId` + `periodDays` — aí o servidor
+   *  busca o histórico do período no banco (RLS) em vez de usar só o que estava
+   *  carregado na tela. Sem os dois, continua obrigatório (mínimo de 5). */
+  messages: z.array(MessageSchema).max(200).optional(),
   contactName: z.string().max(200).optional(),
   contactId: z.string().uuid().optional().nullable(),
   /** Recorte pedido pelo usuário na UI (PeriodFilterSelector) — antes era
    *  descartado e o modelo analisava sem saber a janela de tempo. */
   periodDays: z.number().int().min(1).max(365).optional(),
+  /** IA-062: início do recorte calculado pelo cliente (meia-noite local), para o
+   *  servidor cortar no mesmo instante que a tela. Ausente → agora - periodDays. */
+  periodStart: z.string().datetime({ offset: true }).optional(),
   /** IA-048: identidade da requisição, ecoada no envelope para o cliente
    *  descartar resposta superada. Opcional (compatibilidade com cliente antigo). */
   requestId: z.string().uuid("requestId must be a valid UUID").optional(),
@@ -135,6 +180,15 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
    *  rename dos dois lados. Token opaco é permitido (não é data). */
   contextVersion: z.string().max(200).optional(),
   periodKey: z.string().max(200).optional(),
+}).superRefine((p, ctx) => {
+  const serverPeriod = Boolean(p.contactId) && typeof p.periodDays === 'number';
+  if (!serverPeriod && (p.messages?.length ?? 0) < 5) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['messages'],
+      message: "Conversation must have at least 5 messages",
+    });
+  }
 }));
 
 export const AiAutoTagSchema = z.object({

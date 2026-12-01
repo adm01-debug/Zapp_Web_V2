@@ -63,7 +63,13 @@ export function GroupManagementDialog({
 }: Props) {
   const [name, setName] = useState(conversation.name ?? '');
 
-  const members = (conversation.members ?? []) as unknown as MemberItem[];
+  // `members` são linhas de team_conversation_members: o id do membro para "você" e
+  // para a remoção é o profile_id (o id da linha não casa com nada na RLS).
+  const members: MemberItem[] = (conversation.members ?? []).map(m => ({
+    id: m.profile_id,
+    name: m.profile?.name ?? null,
+    avatar_url: m.profile?.avatar_url ?? null,
+  }));
 
   const handleRename = () => {
     const trimmed = name.trim();

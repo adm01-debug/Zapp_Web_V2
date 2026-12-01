@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   tableFrom: vi.fn(),
   deleteEq: vi.fn(),
   toast: vi.fn(),
+  invalidateQueries: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -21,6 +22,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: mocks.toast }));
+vi.mock('@/lib/queryClient', () => ({ queryClient: { invalidateQueries: mocks.invalidateQueries } }));
 
 import { useKnowledgeBase } from '../useKnowledgeBase';
 
@@ -45,6 +47,7 @@ describe('useKnowledgeBase.deleteArticle — confirma só depois da persistênci
 
     expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'artigo-1');
     expect(aceito).toBe(false);
+    expect(mocks.invalidateQueries).not.toHaveBeenCalled();
     expect(mocks.toast).toHaveBeenCalledTimes(1);
     expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ variant: 'destructive' }));
   });
@@ -62,5 +65,7 @@ describe('useKnowledgeBase.deleteArticle — confirma só depois da persistênci
       expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Artigo removido' }))
     );
     expect(mocks.toast).not.toHaveBeenCalledWith(expect.objectContaining({ variant: 'destructive' }));
+    // IA-090: o artigo excluído não pode continuar no cache da busca da base.
+    expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['knowledge-base-search'] });
   });
 });

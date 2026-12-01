@@ -257,6 +257,27 @@ export const MultimodalAnalysisEnvelope = z.object({
   confidence: z.number().min(0).max(1),
 });
 
+// ─── Capacidade: transcrição de áudio (IA-025) ───────────────
+/**
+ * Resposta do provedor de transcrição: `text` tem de existir e ser string.
+ * String VAZIA é válida (áudio sem fala); ausente ou de outro tipo é falha.
+ */
+export const TranscriptionProviderOutput = z.object({ text: z.string() }).passthrough();
+
+// ─── Capacidade: comando de voz (IA-025) ─────────────────────
+export const VOICE_AGENT_ACTIONS = ["search", "filter", "navigate", "sort", "clear", "answer"] as const;
+
+/**
+ * Argumentos da ferramenta `execute_voice_command`. Sem teto em `response`: o
+ * corte em 500 caracteres continua na sanitização do handler. `data` é
+ * conferido campo a campo pela sanitização (rotas, ordenação, filtros).
+ */
+export const VoiceAgentRawOutput = z.object({
+  action: z.enum(VOICE_AGENT_ACTIONS),
+  response: z.string().trim().min(1),
+  data: z.record(z.unknown()).nullable().optional(),
+});
+
 // ─── Tipos inferidos (o "por capacidade" do consumidor) ──────
 export type ConversationAnalysisOutput = z.infer<typeof ConversationAnalysisOutput>;
 export type ConversationSummaryOutput = z.infer<typeof ConversationSummaryOutput>;
@@ -271,6 +292,7 @@ export type DeadlineCalculatorEnvelope = z.infer<typeof DeadlineCalculatorEnvelo
 export type LeadTemperatureEnvelope = z.infer<typeof LeadTemperatureEnvelope>;
 export type ProductRecommendationEnvelope = z.infer<typeof ProductRecommendationEnvelope>;
 export type MultimodalAnalysisEnvelope = z.infer<typeof MultimodalAnalysisEnvelope>;
+export type VoiceAgentRawOutput = z.infer<typeof VoiceAgentRawOutput>;
 
 // ─── Parser com erros achatados ──────────────────────────────
 /** Erro de contrato com o caminho achatado (ex.: `keyPoints.5`). */

@@ -12,6 +12,8 @@ import { renderHook, act } from '@testing-library/react';
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
   deleteEq: vi.fn(),
+  deleteTabela: vi.fn(),
+  invalidateQueries: vi.fn(),
   deleteResult: vi.fn(),
   invoke: vi.fn(),
   remove: vi.fn(),
@@ -35,6 +37,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: mocks.toast }));
+vi.mock('@/lib/queryClient', () => ({ queryClient: { invalidateQueries: mocks.invalidateQueries } }));
 
 import { useKnowledgeBase } from '../useKnowledgeBase';
 
@@ -42,24 +45,26 @@ const OBJETO = 'https://projeto.supabase.co/storage/v1/object/public/whatsapp-me
 
 /** Monta as tabelas que o hook usa: artigos vazios + `knowledge_base_files`. */
 function montarTabelas(opts: {
-  row?: { id: string; file_url: string } | null;
+  row?: { id: string; file_url: string; article_id?: string | null } | null;
   readError?: { message: string } | null;
 } = {}) {
   mocks.from.mockImplementation((table: string) => {
+    const remover = () => ({
+      eq: (coluna: string, valor: string) => {
+        mocks.deleteTabela(table);
+        mocks.deleteEq(coluna, valor);
+        return { select: () => mocks.deleteResult() };
+      },
+    });
     if (table !== 'knowledge_base_files') {
-      return { select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }) };
+      return { select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }), delete: remover };
     }
     return {
       select: () => ({
         order: () => Promise.resolve({ data: [], error: null }),
         eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.row ?? null, error: opts.readError ?? null }) }),
       }),
-      delete: () => ({
-        eq: (coluna: string, valor: string) => {
-          mocks.deleteEq(coluna, valor);
-          return { select: () => mocks.deleteResult() };
-        },
-      }),
+      delete: remover,
     };
   });
 }
@@ -147,6 +152,58 @@ describe('useKnowledgeBase.deleteFile — linha + objeto, só o permitido', () =
     expect(mocks.toast).toHaveBeenCalledWith(
       expect.objectContaining({ variant: 'destructive', title: expect.stringContaining('objeto não pôde ser excluído') })
     );
+  });
+});
+
+describe('useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-090)', () => {
+  it('arquivo com artigo: exclui o ARTIGO (o cascade leva a linha do arquivo), remove o objeto e invalida a busca', async () => {
+    montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: 'artigo-9' } });
+    mocks.deleteResult.mockResolvedValue({ data: [{ id: 'artigo-9' }], error: null });
+    const { result } = renderHook(() => useKnowledgeBase());
+
+    let aceito: boolean | undefined;
+    await act(async () => {
+      aceito = await result.current.deleteFile('arquivo-1');
+    });
+
+    expect(aceito).toBe(true);
+    expect(mocks.deleteTabela).toHaveBeenCalledTimes(1);
+    expect(mocks.deleteTabela).toHaveBeenCalledWith('knowledge_base_articles');
+    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'artigo-9');
+    expect(mocks.remove).toHaveBeenCalledWith(['kb/1_manual.md']);
+    expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['knowledge-base-search'] });
+  });
+
+  it('artigo recusado (RLS, zero linhas): não remove o objeto, não invalida e devolve false', async () => {
+    montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: 'artigo-9' } });
+    mocks.deleteResult.mockResolvedValue({ data: [], error: null });
+    const { result } = renderHook(() => useKnowledgeBase());
+
+    let aceito: boolean | undefined;
+    await act(async () => {
+      aceito = await result.current.deleteFile('arquivo-1');
+    });
+
+    expect(aceito).toBe(false);
+    expect(mocks.remove).not.toHaveBeenCalled();
+    expect(mocks.invalidateQueries).not.toHaveBeenCalled();
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Erro ao excluir arquivo', variant: 'destructive' })
+    );
+  });
+
+  it('arquivo sem artigo: mantém o DELETE só da linha do arquivo', async () => {
+    montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: null } });
+    const { result } = renderHook(() => useKnowledgeBase());
+
+    await act(async () => {
+      await result.current.deleteFile('arquivo-1');
+    });
+
+    expect(mocks.deleteTabela).toHaveBeenCalledTimes(1);
+    expect(mocks.deleteTabela).toHaveBeenCalledWith('knowledge_base_files');
+    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'arquivo-1');
+    expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['knowledge-base-search'] });
   });
 });
 
