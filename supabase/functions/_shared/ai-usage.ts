@@ -1101,6 +1101,43 @@ export function identidadeDaAcao(linha: LinhaDeConsumo): string | null {
   return null;
 }
 
+/**
+ * IA-054 — status que NÃO consomem a quota diária (nenhuma chamada ao provedor).
+ * Exportado para a guarda filtrar no servidor com a MESMA lista desta regra.
+ */
+export const STATUS_FORA_DA_QUOTA: readonly string[] = [...STATUS_SEM_CHAMADA];
+
+/**
+ * IA-054 — maior `attempt` que ainda conta como AÇÃO na quota. `attempt` só é
+ * gravado pelo servidor (`ai_jobs.attempt_count`, que o `claim_ai_jobs`
+ * incrementa: 1ª execução = 1); `attempt > 1` é retry da fila da MESMA ação.
+ * Linha sem `attempt` (chamada direta por HTTP) conta.
+ */
+export const QUOTA_ATTEMPT_MAXIMO = 1;
+
+/**
+ * IA-054 — a linha consome quota? A quota conta AÇÃO, não cobrança, e usa SÓ
+ * campos gerados pelo servidor — nunca `request_id` (vem do header do cliente:
+ * repetir o mesmo uuid faria o dia inteiro valer 1 ação).
+ *
+ * - status sem chamada ao provedor (negada, rate limit, orçamento, circuito) = 0;
+ * - retry da fila (`attempt > 1`) = 0 — a 1ª tentativa já contou a ação;
+ * - todo o resto = 1 por linha, com ou sem tokens medidos. NÃO usa
+ *   `contaParaQuota().cobra`: ação calculada (`registrarAcaoCalculada`,
+ *   usage_unknown) ou stream sem medição virariam bypass.
+ *
+ * Fallback: o `ai-proxy` grava UMA linha por pedido (status `fallback` = quem
+ * atendeu); não existe linha separada do salto, então ela conta como a ação.
+ *
+ * É a mesma regra que `enforceAiGuards` aplica como filtro no servidor
+ * (contagem exata, sem baixar linhas); esta função existe para testá-la.
+ */
+export function linhaConsomeQuota(linha: Pick<LinhaDeConsumo, "status" | "attempt">): boolean {
+  if (STATUS_SEM_CHAMADA.has((linha.status ?? "").toLowerCase())) return false;
+  const tentativa = linha.attempt ?? null;
+  return tentativa === null || tentativa <= QUOTA_ATTEMPT_MAXIMO;
+}
+
 /** Totais reconciliados de um conjunto de linhas de consumo. */
 export interface ReconciliacaoDeConsumo {
   /** Intenções distintas do usuário — NUNCA o número de linhas. */

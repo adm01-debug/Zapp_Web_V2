@@ -8,6 +8,59 @@ import { ChatbotL1Output, parseModelOutput } from "../_shared/ai-response-contra
 import { normalizeSentiment, normalizeOperationalPriority } from "../_shared/ai-vocabulary.ts";
 import { parseJsonObject } from "../_shared/ai-json.ts";
 
+// IA-089: intenções que dispensam fundamento na base. Comparação sem caixa e
+// sem acento; sinônimos comuns cobrem o modelo que foge do vocabulário pedido.
+const SMALL_TALK_INTENTS = new Set([
+  'saudacao', 'despedida', 'cumprimento', 'agradecimento', 'confirmacao',
+  'greeting', 'farewell', 'thanks', 'acknowledgement',
+]);
+
+function isSmallTalkIntent(intent: string | null | undefined): boolean {
+  if (!intent) return false;
+  const normalized = intent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  return SMALL_TALK_INTENTS.has(normalized);
+}
+
+// IA-089: a RPC `search_knowledge_base` passa o texto a `websearch_to_tsquery`,
+// que liga as palavras com AND — "Oi, qual o prazo de entrega para São Paulo?"
+// exigia "oi" no artigo e não achava nada. Aqui a consulta vira só as palavras
+// significativas unidas por " or " (que o websearch_to_tsquery entende). Acentos
+// são mantidos: o stemmer 'portuguese' do índice não os remove.
+const KB_STOPWORDS = new Set([
+  // saudação/cortesia — casariam artigo sem relação com a pergunta
+  'ola', 'olá', 'bom', 'boa', 'bons', 'boas', 'dia', 'tarde', 'noite', 'tudo', 'bem', 'beleza',
+  'obrigado', 'obrigada', 'favor', 'gentileza', 'tchau', 'att',
+  // palavras de função e de pergunta (≥3 letras; as menores já caem pelo tamanho)
+  'que', 'qual', 'quais', 'quem', 'como', 'quando', 'onde', 'quanto', 'quanta', 'quantos', 'quantas',
+  'porque', 'por', 'para', 'pra', 'pro', 'com', 'sem', 'sobre', 'entre', 'até', 'ate', 'desde',
+  'uma', 'uns', 'umas', 'dos', 'das', 'nos', 'nas', 'num', 'numa', 'pelo', 'pela', 'pelos', 'pelas',
+  'este', 'esta', 'estes', 'estas', 'esse', 'essa', 'esses', 'essas', 'isso', 'isto', 'aquele', 'aquela', 'aqui', 'ali',
+  'meu', 'minha', 'meus', 'minhas', 'seu', 'sua', 'seus', 'suas', 'nosso', 'nossa', 'voce', 'você', 'vocês', 'voces', 'vcs',
+  'ele', 'ela', 'eles', 'elas', 'mim', 'comigo', 'lhe',
+  'ser', 'sou', 'são', 'sao', 'foi', 'era', 'estar', 'estou', 'está', 'estão', 'tem', 'ter', 'tenho', 'têm',
+  'tinha', 'haver', 'fazer', 'faz', 'pode', 'posso', 'podem', 'poderia', 'quero', 'queria', 'gostaria', 'preciso', 'saber',
+  'mais', 'menos', 'muito', 'muita', 'pouco', 'também', 'tambem', 'já', 'ainda', 'então', 'entao', 'mas', 'não', 'nao',
+  'sim', 'só', 'aí', 'lá', 'agora', 'hoje', 'algum', 'alguma', 'todo', 'toda', 'todos', 'todas',
+  // o próprio operador do websearch_to_tsquery
+  'or', 'and',
+]);
+const KB_MIN_TERM_LENGTH = 3;
+const KB_MAX_TERMS = 12;
+
+/** Monta a consulta da base: termos significativos da mensagem unidos por " or ". "" = nada a buscar. */
+export function buildKbSearchQuery(message: string): string {
+  const terms: string[] = [];
+  const seen = new Set<string>();
+  // Só letras e dígitos: tira pontuação, aspas (frase) e "-" (negação) do websearch_to_tsquery.
+  for (const raw of message.normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
+    if (raw.length < KB_MIN_TERM_LENGTH || KB_STOPWORDS.has(raw) || seen.has(raw)) continue;
+    seen.add(raw);
+    terms.push(raw);
+    if (terms.length >= KB_MAX_TERMS) break;
+  }
+  return terms.join(' or ');
+}
+
 export async function handleChatbotL1Request(req: Request): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
@@ -112,28 +165,30 @@ export async function handleChatbotL1Request(req: Request): Promise<Response> {
     }
 
     // RAG: Search Knowledge Base
-    const { data: relevantArticles } = await supabase
-      .rpc('search_knowledge_base', { search_query: message, max_results: 5 });
+    // IA-089: falha ao consultar a base ≠ base sem artigo relevante. Antes o
+    // `error` era descartado e os dois casos caíam no mesmo caminho, que ainda
+    // injetava 5 artigos publicados QUAISQUER (sem relevância) como "mais
+    // relevantes" — fundamento falso para o modelo responder fato.
+    // Sem termo significativo (ex.: "Oi, bom dia") não há o que buscar: chamar a
+    // RPC com "" faria o ILIKE '%%' casar TODOS os artigos publicados.
+    const kbQuery = buildKbSearchQuery(message);
+    const { data: relevantArticles, error: kbError } = kbQuery
+      ? await supabase.rpc('search_knowledge_base', { search_query: kbQuery, max_results: 5 })
+      : { data: [], error: null };
+    if (kbError) {
+      // Fail-closed: sem saber o que a base diz, o bot não responde fato.
+      log.error("KB search failed", { error: kbError.message });
+      return jsonResponse({ handled: false, reason: 'kb_unavailable' }, 200, req);
+    }
 
+    const noKbMatch = !Array.isArray(relevantArticles) || relevantArticles.length === 0;
     let kbContext = '';
-    if (relevantArticles && relevantArticles.length > 0) {
+    if (!noKbMatch) {
       kbContext = relevantArticles
         .map((a: { category?: string; title: string; content: string; rank: number }) =>
           `[${a.category || 'Geral'}] ${a.title} (relevância: ${(a.rank * 100).toFixed(0)}%):\n${a.content.substring(0, 800)}`
         )
         .join('\n---\n');
-    } else {
-      const { data: fallbackArticles } = await supabase
-        .from('knowledge_base_articles')
-        .select('title, content, category')
-        .eq('is_published', true)
-        .limit(5);
-
-      if (fallbackArticles && fallbackArticles.length > 0) {
-        kbContext = fallbackArticles
-          .map(a => `[${a.category || 'Geral'}] ${a.title}: ${a.content.substring(0, 400)}`)
-          .join('\n---\n');
-      }
     }
 
     // Fetch conversation history
@@ -192,8 +247,9 @@ export async function handleChatbotL1Request(req: Request): Promise<Response> {
     const systemPrompt = `Você é um assistente de atendimento automatizado (Nível 1) via WhatsApp.
 Seu objetivo é resolver dúvidas usando a Base de Conhecimento da empresa com respostas precisas e contextualizadas.
 
-BASE DE CONHECIMENTO (artigos mais relevantes para a pergunta):
-${kbContext || 'Nenhum artigo disponível.'}
+${noKbMatch
+  ? 'BASE DE CONHECIMENTO: nenhum artigo relevante encontrado para esta pergunta.'
+  : `BASE DE CONHECIMENTO (artigos mais relevantes para a pergunta):\n${kbContext}`}
 ${contactContext}
 
 REGRAS:
@@ -201,7 +257,7 @@ REGRAS:
 2. Cite dados concretos dos artigos (valores, procedimentos, prazos) quando disponíveis.
 3. Se a pergunta é complexa, requer ação humana, ou o cliente está irritado, transfira para humano.
 4. NUNCA invente informações que não estão na Base de Conhecimento.
-5. Se não encontrou artigos relevantes mas é uma saudação/despedida, responda normalmente.
+5. Se não há artigo relevante, você NÃO tem fundamento: responda só se for saudação/despedida; em qualquer outro caso devolva transfer_to_human=true e não afirme nenhum fato.
 6. Se não tiver certeza, transfira para humano.
 7. Adapte o tom ao sentimento do cliente (mais cuidadoso com clientes insatisfeitos).
 
@@ -213,7 +269,7 @@ Responda em JSON:
   "transfer_reason": null,
   "confidence": 0.95,
   "matched_article": "título do artigo usado ou null",
-  "detected_intent": "categoria da intenção (suporte, vendas, reclamação, etc)",
+  "detected_intent": "categoria da intenção: use exatamente 'saudacao', 'despedida', 'agradecimento' ou 'confirmacao' para cumprimentos, despedidas, agradecimentos e confirmações curtas (ex.: 'ok, obrigado'); senão suporte, vendas, reclamacao, etc",
   "detected_sentiment": "positivo|neutro|negativo|critico"
 }`;
 
@@ -277,6 +333,17 @@ Responda em JSON:
       result.transfer_reason = 'low_confidence';
     }
 
+    // IA-089: abstenção explícita. Sem artigo relevante não há fundamento para
+    // resposta factual — só saudação/despedida passa. Também abstém quando o
+    // modelo cita um artigo que NÃO recebeu. Com artigos recuperados, o
+    // `matched_article` ausente NÃO transfere (o campo é opcional no contrato).
+    const abstainNoGrounding = noKbMatch &&
+      (!isSmallTalkIntent(result.detected_intent) || !!result.matched_article);
+    if (abstainNoGrounding) {
+      result.transfer_to_human = true;
+      result.transfer_reason = 'no_grounding';
+    }
+
     // Update contact AI metadata — só com valor CANÔNICO reconhecido; campo
     // desconhecido NÃO é escrito (antes ia o inglês cru vindo do modelo).
     const detectedSentiment = normalizeSentiment(result.detected_sentiment);
@@ -303,6 +370,7 @@ Responda em JSON:
       matched_article: result.matched_article ?? null,
       detected_intent: result.detected_intent ?? null,
       detected_sentiment: detectedSentiment.value,
+      ...(abstainNoGrounding ? { reason: 'no_kb_match' } : {}),
     }, 200, req);
   } catch (error: unknown) {
     log.error("Error in chatbot-l1", { error: error instanceof Error ? error.message : String(error) });
