@@ -34,7 +34,8 @@ import type { AiPurpose } from "./ai-routing.ts";
 import { parseJsonObject } from "./ai-json.ts";
 import { buildAiEnvelope, type ContractIssue } from "./ai-response-contracts.ts";
 import type { NormalizedNumber } from "./ai-values.ts";
-import { CONTEXT_CONTRACT_VERSION, type ConversationContextBudget } from "./schemas.ts";
+import { CONTEXT_CONTRACT_VERSION, CONTEXT_LIMITS, type ConversationContextBudget } from "./schemas.ts";
+import { redactDocumentos } from "./redact-pii.ts";
 
 /** Uma mensagem da conversa, como o corpo da requisição entrega. */
 export interface ConversationTurn {
@@ -68,6 +69,77 @@ export async function resolveVisibleContactId(
     .eq('id', candidate)
     .maybeSingle();
   return visibleContact ? candidate : null;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const PERIOD_PAGE_SIZE = 100;
+/** Corte mais antigo aceito do cliente — mesmo teto do `periodDays` (365). */
+const MAX_PERIOD_LOOKBACK_DAYS = 366;
+
+/**
+ * IA-062 — início do recorte no servidor. Usa o `periodStart` do cliente (o
+ * mesmo corte em meia-noite local que a tela aplica) quando ele é uma data
+ * válida e não vai além de um ano; senão, `agora - periodDays`.
+ */
+export function resolvePeriodSince(periodDays: number, periodStart?: string | null, now: Date = new Date()): string {
+  const fallback = new Date(now.getTime() - periodDays * DAY_MS);
+  if (!periodStart) return fallback.toISOString();
+  const start = Date.parse(periodStart);
+  if (Number.isNaN(start) || start < now.getTime() - MAX_PERIOD_LOOKBACK_DAYS * DAY_MS) {
+    return fallback.toISOString();
+  }
+  return new Date(start).toISOString();
+}
+
+/**
+ * IA-062 — histórico do período buscado no SERVIDOR, não só o que a tela tinha
+ * carregado. O `client` deve ser o autenticado do usuário (`createAuthedClient`):
+ * quem decide o que ele pode ler é a RLS de `messages`.
+ *
+ * Lê do mais novo para o mais antigo, em páginas, até `cap` mensagens; devolve
+ * em ordem cronológica. Aplica os mesmos tetos que o schema aplica ao corpo
+ * (por mensagem e agregado — descartando as mais ANTIGAS) e mascara
+ * CPF/CNPJ/cartão antes de qualquer coisa ir ao provedor de IA. Erro de leitura
+ * é lançado: lista vazia silenciosa esconderia a falha.
+ */
+export async function loadPeriodMessages(
+  client: SupabaseClient,
+  contactId: string,
+  sinceIso: string,
+  cap: number = CONTEXT_LIMITS.maxMessages,
+): Promise<ConversationTurn[]> {
+  const newestFirst: Array<{ sender?: string | null; content?: string | null; created_at?: string | null }> = [];
+  for (let offset = 0; offset < cap; offset += PERIOD_PAGE_SIZE) {
+    const end = Math.min(offset + PERIOD_PAGE_SIZE, cap) - 1;
+    const { data, error } = await client
+      .from('messages')
+      .select('id, sender, content, message_type, created_at')
+      .eq('contact_id', contactId)
+      .gte('created_at', sinceIso)
+      .or('is_deleted.is.null,is_deleted.eq.false')
+      .in('sender', ['agent', 'contact'])
+      .order('created_at', { ascending: false })
+      .range(offset, end);
+    if (error) throw new Error(`Falha ao ler o histórico do período: ${error.message}`);
+    const page = Array.isArray(data) ? data : [];
+    newestFirst.push(...page);
+    if (page.length < end - offset + 1) break;
+  }
+
+  // Teto agregado: mantém as mais NOVAS que cabem; o resto (mais antigo) sai.
+  const kept: ConversationTurn[] = [];
+  let totalChars = 0;
+  for (const row of newestFirst) {
+    const content = (typeof row.content === 'string' ? row.content : '').slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) break;
+    totalChars += content.length;
+    kept.push({
+      sender: row.sender ?? undefined,
+      content: redactDocumentos(content),
+      created_at: row.created_at ?? undefined,
+    });
+  }
+  return kept.reverse();
 }
 
 /** Métricas de tempo da conversa, medidas por timestamps (IA-066). */
