@@ -73195,11 +73195,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/admin/SupervisorCopilot.tsx",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/business/useWarRoomData.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -73230,11 +73234,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/admin/SupervisorCopilot.tsx",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/business/useWarRoomData.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
