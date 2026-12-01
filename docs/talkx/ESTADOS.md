@@ -37,7 +37,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplates.tsx` | `432`, `436`, `443` | `384`, `430`, `472`, `506` | `426` | — | — | — |
 | `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
-| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `68` | — |
+| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `102` | — |
 
 ## Resumo
 
