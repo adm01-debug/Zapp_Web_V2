@@ -1,6 +1,9 @@
 # IA-117 — Supervisor com métricas reais
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3485
+  - O Copiloto do Supervisor (`src/components/admin/SupervisorCopilot.tsx`) passa a receber, por fila, aguardando, em atendimento, SLA estourado, em risco de SLA e espera média (RPC `warroom_queue_stats`, estado atual). Por agente, recebe conversas abertas/capacidade, resolvidas hoje, mediana da 1ª resposta e CSAT (RPC `warroom_agent_today`, dia em SP). Fecha também o A5.
+  - Falha, `[]` (sem permissão) ou campo `null` viram "não medido", nunca zero. A pergunta não cai se uma RPC falhar.
+  - Fora: "conversas sem resposta há mais de 1h", "tempo de atendimento" e "motivos de encerramento" seguem sem fonte. O contexto declara isso, e o modelo responde "não disponível" a essas perguntas.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
