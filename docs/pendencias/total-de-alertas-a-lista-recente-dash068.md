@@ -1,6 +1,6 @@
 # DASH-068 — Total de alertas ≠ lista recente
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -49,3 +49,13 @@ Nenhuma registrada.
 - `AIQuickAccess.tsx` exibe `activeAlertsCount` no card "Alertas de Sentimento",
   caindo para `activeAlerts.length` se o campo faltar (compatibilidade de tipos/mocks).
 - Validado: `tsc --noEmit` limpo; `vitest run src/components/dashboard` → **254/254**.
+
+## Implementado (01/12/2026)
+
+- `AIStatsWidget.tsx` (widget "Inteligência Artificial") também usava `activeAlerts.length`
+  e travava em "5 Alertas Ativos / +2 mais". Agora o total é
+  `Math.max(activeAlertsCount, activeAlerts.length)` e o "+N mais" é total − itens exibidos.
+  O `Math.max` cobre contagem que falhou (vira 0) ou defasada em relação à lista.
+- Teste: `src/components/dashboard/__tests__/AIStatsWidget.test.tsx` (describe DASH-068).
+- Fora: `AIQuickAccess.tsx` ainda usa `activeAlertsCount ?? activeAlerts.length`, que mostra 0
+  quando a contagem falha com lista não vazia (mesmo padrão; não tratado aqui).
