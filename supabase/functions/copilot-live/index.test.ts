@@ -82,7 +82,7 @@ const USER_ID = "11111111-2222-4333-8444-555555555555";
 const PERFIL_ID = "22222222-3333-4444-8555-666666666666";
 const SESSAO_ID = "33333333-4444-4555-8666-777777777777";
 const CONTATO_ID = "44444444-5555-4666-8777-888888888888";
-const PROVEDOR = "https://provedor-ia.test/v1/chat/completions";
+const PROVEDOR = "https://api.openai.com/v1/chat/completions";
 const SEGREDO_PROVEDOR = "OPENAI_API_KEY";
 
 const PROVEDOR_PADRAO = {
