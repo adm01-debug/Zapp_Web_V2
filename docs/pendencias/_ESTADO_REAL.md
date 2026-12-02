@@ -66,6 +66,19 @@ rápido" era o **X095**, e ele foi entregue no mesmo dia (`envio-de-arquivo-no-l
 Exemplo do padrão, conferido à mão: **A11Y-CRM-01** ("faltam 2 aria-labels") estava `PARCIAL`,
 mas os dois existem — `ContactDetailPanel.tsx:552` e `ContactNotes.tsx:249`.
 
+#### Segundo lote reverificado (02/12/2026, tarde)
+
+Outros **40 itens** marcados `PARCIAL`/`NÃO IMPLEMENTADO` foram reverificados com a mesma
+refutação adversarial: **14 já estavam entregues** (35%) e 26 realmente faltam. Somando com o
+primeiro lote, a taxa de documento defasado se mantém entre **31% e 35%** — ou seja, cerca de
+**um terço** de tudo que o backlog declara pendente já existe no código.
+
+Os 14 fechados neste lote: OBS-1, FILA-AL, E22, SL-025, X065, X080, A11Y-06, X003, F69, TC-62,
+X059, X149, X159, DASH-069. Cada um com a prova no próprio arquivo.
+
+Dois itens do lote são **o mesmo item** sob códigos diferentes (F69 e TC-62, "busca no servidor";
+E22 e SL-025, "auto-merge do sync"), o que reforça a correção nº 1 acima.
+
 ### Estimativa do que realmente falta
 
 Dos ~877 itens não entregues, aplicando as duas correções **medidas** (17% de duplicatas e 31%
@@ -88,8 +101,45 @@ enquanto ninguém trabalha dentro do app.**
 ## Uma decisão sua destrava 8 itens
 
 Se o ZAPP pode **gravar** no CRM 360 de terceiros (`pgxfvjmuubtbowutlide`, que o `AGENTS.md`
-declara somente leitura): `crm_sync_outbox` tem **474 itens pendentes** esperando isso, e dele
+declara somente leitura): `crm_sync_outbox` tem **481 itens pendentes** esperando isso (o mais recente é de 07/10, ou seja a fila não anda há quase dois meses), e dele
 dependem **X036, X037, X038, X041, X056, X125, X126 e CRM-R2**.
+
+## O que NÃO é defeito (para ninguém "consertar" de novo)
+
+**"0 atendentes online" é ausência de uso, não bug.** O caminho de escrita da presença funciona:
+`public.agent_presence` tem 6 linhas de 6 usuários distintos, e a mais recente é de **01/12/2026
+14:44**, todas com `offline` gravado corretamente pelo próprio `useAgentPresence` ao sair. Quem
+olhar só o número "0 online" vai achar que o heartbeat está quebrado; ele não está.
+
+**DASH-034 ("NPS sem teto de 500") já estava entregue.** A agregação vive na RPC
+`public.nps_metrics(p_from timestamptz DEFAULT NULL, p_to timestamptz DEFAULT NULL)` — os dois
+argumentos têm `DEFAULT`, então a chamada do front com só `p_from` resolve. `useNPSMetrics` em
+`src/hooks/business/useNPSSurveys.ts:43` a usa; o teto de 500 ficou só na LISTA, e o painel diz
+"Baseado nas últimas 500 respostas" (`NPSDashboard.tsx:146`). A RPC devolve `total_responses = 0`
+hoje porque não há resposta de NPS no período, e o KPI corretamente mostra "sem respostas".
+
+## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog)
+
+Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando o estado real:
+
+1. **Transcrição de áudio morta há 18 dias.** `ai-transcribe-audio` acumulou **5.331 chamadas com
+   HTTP 401** desde 14/11 (~600/dia, **zero** transcrições): os dois provedores recusam a
+   credencial (`elevenlabs_http_401` e, no fallback, `openrouter_http_401`). Quem chama é o webhook
+   do WhatsApp, então **todo áudio de cliente desde 14/11 chegou sem transcrição**. O volume era um
+   defeito à parte: a Edge gravava `failed`, que a trava do IA-124 reivindica, então cada evento da
+   mesma mensagem pagava a chamada recusada de novo (788 áudios em 7 dias → ~4.200 chamadas).
+   Corrigido (estado terminal `unavailable`, o webhook não sobrescreve mais o terminal, e a UI
+   deixou de mostrar selo nenhum). **Falta trocar as duas chaves no painel do Supabase — só o dono
+   faz isso.**
+2. **`run_queue_rebalance` falha em 100% das execuções.** **288 falhas em 24 h, 0 sucessos**, de 5
+   em 5 minutos: `resolve_contact_guard_actor()` levanta `authentication_required` porque na
+   Supabase Cloud o papel `postgres` (dono dos jobs do pg_cron) **não é superusuário**
+   (`pg_roles.rolsuper = false`, conferido), então o ramo "job interno" da guarda nunca vale lá — e
+   o replay da CI roda como superusuário, por isso não pegou. Já existe correção pronta de outra
+   sessão na **PR #3476** (o comando do job entra pelo ramo service_role, sem afrouxar a guarda).
+   Conferido: `postgres` É membro de `service_role`, e a guarda lê o GUC `role`
+   (`current_setting('role')`), que `SET LOCAL ROLE` altera. **É migration em produção: espera a
+   decisão do dono.**
 
 ## Como manter este arquivo honesto
 
