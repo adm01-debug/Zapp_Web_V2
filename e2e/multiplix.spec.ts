@@ -355,11 +355,20 @@ async function entraEmMultiplix(page: Page): Promise<void> {
   await expect(page.getByRole('heading', { name: 'Multiplix' })).toBeVisible({ timeout: 60_000 });
 }
 
+/**
+ * Célula da empresa na tabela do público. Desde a F75 (PR #3514) essa célula
+ * também carrega o botão "Excluir", então o nome acessível virou
+ * "<empresa> Excluir <empresa> do disparo" — por isso a âncora é no início do
+ * texto, não `exact`.
+ */
+const celulaEmpresa = (page: Page, empresa: string) =>
+  page.getByRole('cell', { name: new RegExp(`^${empresa}\\b`) });
+
 async function buscar(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Buscar' }).click();
   // O `hasSearched` liga a tabela; a primeira linha é a prova de que a página 0
   // chegou (o `count` é uma RPC independente e pode responder antes/depois).
-  await expect(page.getByRole('cell', { name: EMPRESA_P1, exact: true })).toBeVisible();
+  await expect(celulaEmpresa(page, EMPRESA_P1)).toBeVisible();
 }
 
 /** Rodapé fixo da seleção (dentro da região 01). */
@@ -487,7 +496,7 @@ test.describe('Multiplix — E2E do módulo (F90, tela de 3 regiões)', () => {
     // (origem: af9a275cd, src/components/multiplix/MultiplixView.tsx L188-190;
     // em código, runSearch só chama setRows([])/setRows(data), sem setSelected).
     await page.getByRole('button', { name: 'Buscar' }).click();
-    await expect(page.getByRole('cell', { name: EMPRESA_P1, exact: true })).toBeVisible();
+    await expect(celulaEmpresa(page, EMPRESA_P1)).toBeVisible();
     await expect(rodapeSelecao(page, 2)).toBeVisible();
     await expect(page.getByRole('checkbox', { name: `Selecionar ${EMPRESA_P1}` })).toBeChecked();
 
