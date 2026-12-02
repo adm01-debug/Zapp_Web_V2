@@ -1,6 +1,8 @@
 # X071 — Trilha da supressão e fim do DELETE físico
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3513
+  - Banco já estava pronto (20261011003007: `removal_reason`, gatilho de trilha e bloqueio de DELETE). A remoção da lista de supressão agora exige "Motivo da remoção" no modal e grava `removal_reason` (texto aparado); "Desfazer" e "Reativar" limpam o campo.
+  - Fora: a remoção em massa grava o mesmo motivo em todas as linhas; o motivo não aparece na tabela da tela (fica no banco e na trilha).
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 

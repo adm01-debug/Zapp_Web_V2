@@ -1,6 +1,9 @@
 # X070 — Tabela de motivos de supressão
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3513
+  - Banco já estava pronto (migrations 20261108100000 e 20261112172000, aplicadas em produção). A tela passou a ler `talkx_suppression_reasons` (hook `useTalkXSuppressionReasons`): o seletor do Adicionar lista os motivos ativos + "Outro" e grava `reason_code` (origem LGPD continua gravando `lgpd`).
+  - "Gerenciar motivos" (`suppression/SuppressionReasonsDialog.tsx`) lista o catálogo com uso por `reason_code`, marca "Sistema" e deixa admin/supervisor criar, renomear e desativar/reativar os motivos que não são do sistema; demais perfis só leem; erro no catálogo cai nos 6 motivos do sistema, sem escrita.
+  - Fora: o modal "Editar motivo e expiração" continua com os 6 motivos do sistema (mostra o motivo customizado atual da linha, mas não lista os demais do catálogo).
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 

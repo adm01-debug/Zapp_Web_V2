@@ -9,6 +9,8 @@ import type { TeamConversation } from '@/hooks/chat/useTeamChat';
 import type { MemberProfile } from '@/hooks/team-chat/useTeamMemberDetails';
 import type { MemberBirthday } from '@/lib/birthday';
 import { getBirthdayInfo } from '@/lib/birthday';
+import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
+import { PRESENCE_UI, presenceOf } from './teamPresence';
 
 export type { MemberProfile };
 
@@ -49,6 +51,8 @@ interface DirectProfileHeaderProps {
 }
 
 export function DirectProfileHeader({ memberProfile, isLoading }: DirectProfileHeaderProps) {
+  // Antes do early return: a ordem dos hooks não pode depender do loading.
+  const presence = useAgentPresenceMap();
   if (isLoading) {
     return (
       <div className="flex flex-col items-center py-6 px-4">
@@ -62,6 +66,7 @@ export function DirectProfileHeader({ memberProfile, isLoading }: DirectProfileH
 
   const birthdayInfo = getBirthdayInfo(memberProfile.birthday);
   const roleBadge = getRoleBadge(memberProfile.role);
+  const presenceUi = PRESENCE_UI[presenceOf(presence, memberProfile.user_id)];
 
   return (
     <div className="flex flex-col items-center py-6 px-4">
@@ -70,15 +75,15 @@ export function DirectProfileHeader({ memberProfile, isLoading }: DirectProfileH
           <AvatarImage src={memberProfile.avatar_url || undefined} alt={memberProfile.name || 'Membro'} />
           <AvatarFallback className="text-xl bg-primary/10 text-primary">{memberProfile.name?.charAt(0) || '?'}</AvatarFallback>
         </Avatar>
-        {memberProfile.is_active && <div className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-success border-2 border-card" />}
+        {presenceUi.dot && <div data-testid="presence-dot" className={cn('absolute bottom-1 right-1 w-4 h-4 rounded-full border-2 border-card', presenceUi.dot)} />}
         {birthdayInfo?.isToday && <div className="absolute -top-1 -right-1 text-lg" title="Aniversário hoje!">🎂</div>}
       </div>
       <h3 className="text-base font-bold text-foreground">{memberProfile.name}</h3>
       {memberProfile.job_title && <p className="text-xs text-muted-foreground mt-0.5">{memberProfile.job_title}</p>}
       <div className="flex items-center gap-2 mt-2">
         <Badge variant="outline" className={cn('text-3xs px-2', roleBadge.className)}><Shield className="w-2.5 h-2.5 mr-1" />{roleBadge.label}</Badge>
-        <Badge variant="outline" className={cn('text-3xs px-2', memberProfile.is_active ? 'bg-success/10 text-success border-success/20' : '')}>
-          {memberProfile.is_active ? 'Online' : 'Offline'}
+        <Badge variant="outline" className={cn('text-3xs px-2', presenceUi.badge)}>
+          {presenceUi.label}
         </Badge>
       </div>
       {birthdayInfo && (

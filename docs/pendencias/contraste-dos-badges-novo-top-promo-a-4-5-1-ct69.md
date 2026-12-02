@@ -1,6 +1,9 @@
 # CT-69 — Contraste dos badges Novo/Top/Promo ≥ 4,5:1
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516
+  - O card já usava os tokens; faltava o diálogo de detalhe. `ProductDetailDialog.tsx` trocou `bg-emerald-500`/`bg-orange-500` × `text-primary-foreground` por `bg-success`×`text-success-foreground` (Novo) e `bg-warning`×`text-warning-foreground` (Top), com `hover:bg-*` próprio para o hover do Badge não voltar ao primary.
+  - Teste novo `src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx` renderiza o diálogo real e mede ≥4,5:1 nos 4 temas; falha no código antigo.
+  - Fora: o diálogo não tem badge Promo (o card tem). Medida por token, não por pixel; sem conferência visual em navegador.
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.3 Catálogo — Finalização (CT-01..CT-100)
 

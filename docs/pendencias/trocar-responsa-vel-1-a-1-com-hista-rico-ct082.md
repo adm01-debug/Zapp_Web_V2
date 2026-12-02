@@ -1,6 +1,9 @@
 # CT-082 — Trocar responsável 1 a 1 com histórico
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516
+  - A ficha do contato (`ContactDetailPanel.tsx`) ganhou "Trocar responsável" (`TrocarResponsavelDialog.tsx`): lista os atendentes ativos (`useAgents`), grava `assigned_to` só daquele contato pelo mesmo caminho do lote (`applyContactFieldUpdate`), avisa recusa de permissão (RLS ou gatilho 42501) sem anunciar sucesso, recarrega a lista e a aba Histórico. A ação some quando `can_delete=false`.
+  - O histórico vem do gatilho `trg_log_assignment_change` já existente; nenhuma migration.
+  - Fora: `performed_by` do gatilho grava o novo dono, não quem trocou (exige DDL, decisão do dono); a timeline não mostra de/para; o "Atribuir" em massa segue sem lista de atendentes (`ContactsView` não passa `availableAgents`). Não verificado em navegador com dado real.
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 

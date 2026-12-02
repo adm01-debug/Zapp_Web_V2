@@ -101,3 +101,17 @@ describe('sidebarSections — memoria e atendimento (2026-11-12)', () => {
     expect(DEFAULT_OPEN_SECTIONS).not.toContain('atendimento');
   });
 });
+
+// Campos personalizados (2026-12-01): valor conhecido que começa recolhido.
+describe('sidebarSections — campos (2026-12-01)', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('campos é conhecida e persiste ao reabrir', () => {
+    saveSidebarState(['professional', 'campos']);
+    expect(getStoredSidebarState()).toEqual(['professional', 'campos']);
+  });
+
+  it('começa recolhida: fica fora do default aberto', () => {
+    expect(DEFAULT_OPEN_SECTIONS).not.toContain('campos');
+  });
+});

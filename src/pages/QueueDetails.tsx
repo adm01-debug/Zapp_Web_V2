@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Users, AlertCircle, Settings } from 'lucide-react';
 import { QueueCharts } from '@/components/queues/QueueCharts';
-import { EditQueueDialog, type QueueUpdates } from '@/components/queues/EditQueueDialog';
+import { EditQueueDialog, type OverflowQueueOption, type QueueUpdates } from '@/components/queues/EditQueueDialog';
 import { QueueService } from '@/services/queue.service';
 import { toast } from 'sonner';
 import { QueueMetricsCards } from './queue-details/QueueMetricsCards';
@@ -27,8 +27,22 @@ export default function QueueDetails() {
     user ? id : undefined,
   );
   const [editDialogOpen, setEditDialogOpen] = useState(false);
+  // PAR-077: candidatas a fila de transbordo. undefined = carregando; null = falha.
+  const [overflowQueues, setOverflowQueues] = useState<OverflowQueueOption[] | null | undefined>(undefined);
 
   useEffect(() => { if (!authLoading && !user) navigate('/auth'); }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    if (!editDialogOpen) return;
+    let active = true;
+    QueueService.fetchQueues()
+      .then(({ data, error: listError }) => {
+        if (!active) return;
+        setOverflowQueues(listError || !data ? null : data.map((q) => ({ id: q.id, name: q.name })));
+      })
+      .catch(() => { if (active) setOverflowQueues(null); });
+    return () => { active = false; };
+  }, [editDialogOpen]);
 
   // R2-QUE-006: o botão "Configurar" anunciava a edição da fila sem executá-la.
   // A gravação usa o mesmo caminho de escrita (QueueService.updateQueue) do hook
@@ -36,7 +50,12 @@ export default function QueueDetails() {
   const handleUpdateQueue = async (queueId: string, updates: QueueUpdates) => {
     const { error: updateError } = await QueueService.updateQueue(queueId, updates);
     if (updateError) {
-      toast.error('Não foi possível atualizar a fila.');
+      // PAR-077: o trigger queues_prevent_overflow_cycle recusa ciclo de transbordo com 23514.
+      toast.error(
+        updateError.code === '23514'
+          ? 'Transbordo em ciclo: a fila escolhida leva de volta a esta. Escolha outra fila de transbordo.'
+          : 'Não foi possível atualizar a fila.'
+      );
       throw updateError;
     }
     toast.success('Fila atualizada com sucesso.');
@@ -82,12 +101,13 @@ export default function QueueDetails() {
       <AuroraBorealis /><FloatingParticles />
       <PageHeader title={queue.name} subtitle={queue.description || undefined} showBack onBack={() => navigate('/')}
         breadcrumbs={[{ label: 'Filas', onClick: () => navigate('/'), href: '/' }, { label: queue.name }]}
-        actions={<Button variant="outline" size="sm" className="gap-2" onClick={() => setEditDialogOpen(true)}><Settings className="w-4 h-4" />Configurar</Button>}
+        actions={<Button variant="outline" size="sm" className="gap-2" onClick={() => { setOverflowQueues(undefined); setEditDialogOpen(true); }}><Settings className="w-4 h-4" />Configurar</Button>}
       />
       <EditQueueDialog
         open={editDialogOpen}
         onOpenChange={setEditDialogOpen}
         queue={queue}
+        availableQueues={overflowQueues}
         onSubmit={handleUpdateQueue}
       />
       <div className="p-6 space-y-6">

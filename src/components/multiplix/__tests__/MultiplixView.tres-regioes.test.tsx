@@ -6,6 +6,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
+// F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
+// teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+
 vi.mock('@tanstack/react-virtual', () => ({
   useVirtualizer: (options: { count: number; estimateSize: (i: number) => number }) => {
     const size = options.estimateSize(0);
@@ -143,6 +148,8 @@ describe('MultiplixView — 3 regiões simultâneas + rodapé (TL-006)', () => {
         companyIds: ['c1'],
         startNow: true,
         confirmOverLimit: false,
+        // F60: sem escolha no compositor, a conexao e a automatica.
+        whatsappConnectionId: null,
       }),
     );
     expect(await screen.findByTestId('monitor')).toHaveTextContent('monitor:d9');
