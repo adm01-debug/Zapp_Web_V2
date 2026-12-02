@@ -356,19 +356,27 @@ async function entraEmMultiplix(page: Page): Promise<void> {
 }
 
 /**
- * Célula da empresa na tabela do público. Desde a F75 (PR #3514) essa célula
- * também carrega o botão "Excluir", então o nome acessível virou
- * "<empresa> Excluir <empresa> do disparo" — por isso a âncora é no início do
- * texto, não `exact`.
+ * Âncora de "a linha da primeira empresa renderizou".
+ *
+ * Era `getByRole('cell', { name: EMPRESA_P1, exact: true })`. A F75 (PR #3514)
+ * colocou o botão "Excluir" DENTRO da célula do nome, então o nome acessível dela
+ * virou "<empresa> Excluir <empresa> do disparo" e o `exact: true` parou de casar —
+ * os 3 testes logados do módulo caíam aqui com a tabela renderizando certo.
+ *
+ * A âncora passa a ser o CHECKBOX da linha: nome acessível estável, que não depende
+ * do que mais entre na célula do nome, e que o próprio spec já usa (o
+ * `toBeChecked()` do teste de seleção). Abordagem vinda da branch
+ * `claude/fix-multiplix-locator-02120925` (commit e917089de), que atacou o mesmo
+ * defeito nas mesmas duas linhas.
  */
-const celulaEmpresa = (page: Page, empresa: string) =>
-  page.getByRole('cell', { name: new RegExp(`^${empresa}\\b`) });
+const linhaDaEmpresa = (page: Page, empresa: string) =>
+  page.getByRole('checkbox', { name: `Selecionar ${empresa}` });
 
 async function buscar(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Buscar' }).click();
   // O `hasSearched` liga a tabela; a primeira linha é a prova de que a página 0
   // chegou (o `count` é uma RPC independente e pode responder antes/depois).
-  await expect(celulaEmpresa(page, EMPRESA_P1)).toBeVisible();
+  await expect(linhaDaEmpresa(page, EMPRESA_P1)).toBeVisible();
 }
 
 /** Rodapé fixo da seleção (dentro da região 01). */
@@ -496,7 +504,7 @@ test.describe('Multiplix — E2E do módulo (F90, tela de 3 regiões)', () => {
     // (origem: af9a275cd, src/components/multiplix/MultiplixView.tsx L188-190;
     // em código, runSearch só chama setRows([])/setRows(data), sem setSelected).
     await page.getByRole('button', { name: 'Buscar' }).click();
-    await expect(celulaEmpresa(page, EMPRESA_P1)).toBeVisible();
+    await expect(linhaDaEmpresa(page, EMPRESA_P1)).toBeVisible();
     await expect(rodapeSelecao(page, 2)).toBeVisible();
     await expect(page.getByRole('checkbox', { name: `Selecionar ${EMPRESA_P1}` })).toBeChecked();
 
