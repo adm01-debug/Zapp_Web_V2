@@ -63,6 +63,14 @@ vi.mock('@/hooks/integrations/useTalkXConnectionStatus', () => ({
 import { TalkXCampaignScheduled } from '../TalkXCampaignScheduled';
 import { toast } from 'sonner';
 
+// `TalkXCampaignScheduled.tsx` recusa salvar agendamento que já passou
+// (`new Date(scheduledAt).getTime() <= Date.now()`), então data fixa aqui vira
+// bomba de tempo: o teste passa até a data vencer e reprova para sempre depois.
+// Amanhã às 15:00Z = 12:00 em America/Sao_Paulo (sem horário de verão desde
+// 2019), logo a hora de relógio nos campos da tela é sempre a mesma — o teste
+// segue determinístico e nunca colide com o `23:45` digitado no caso do bug 1.
+const AGENDAMENTO_FUTURO = `${new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)}T15:00:00.000Z`;
+
 const BASE_CAMPAIGN = {
   id: 'camp-agendada-1',
   name: 'Promoção de Outubro',
@@ -85,7 +93,7 @@ const BASE_CAMPAIGN = {
   updated_at: '2026-10-01T10:00:00.000Z',
   media_url: null,
   media_type: null,
-  scheduled_at: '2026-12-01T15:00:00.000Z',
+  scheduled_at: AGENDAMENTO_FUTURO,
   schedule_timezone: 'America/Sao_Paulo',
   send_window_start: null,
   send_window_end: null,

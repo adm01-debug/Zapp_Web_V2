@@ -149,10 +149,12 @@ export const sections: FeatureSection[] = [
   },
   {
     id: 13, title: "Catálogo de Produtos e E-commerce", icon: ShoppingCart, color: "text-success",
+    // C-17: "Carrinho de compras" e "Hook do carrinho" saíram da lista — não há
+    // carrinho nem hook de carrinho no app (nenhum useCart/carrinho em src/).
     items: [
       "Catálogo de produtos", "Card de produto", "Gerenciamento de produtos (CRUD)",
       "Mensagem de produto no chat", "Mensagem de pagamento (PIX, status)",
-      "Carrinho de compras", "Hook do carrinho", "Gerenciador de templates WhatsApp"
+      "Gerenciador de templates WhatsApp"
     ]
   },
   {
@@ -198,7 +200,7 @@ export const sections: FeatureSection[] = [
     id: 19, title: "Automações", icon: Zap, color: "text-warning",
     items: [
       "Gerenciador de automações", "Atribuição automática de chats",
-      "Métodos de distribuição (round-robin, aleatório, menor carga)",
+      "Métodos de distribuição por fila (rodízio, menos ocupado, por habilidade)",
       "Timeout de inatividade", "Auto-fechamento de conversas inativas",
       "Configuração de horas de inatividade", "Mensagem de encerramento customizável",
       "Transcrição automática de áudios"
