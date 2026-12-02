@@ -93,6 +93,29 @@ Medido no banco oficial em 02/12/2026 (ver `docs/PRONTO_PRODUCAO.md`): **3** men
 tela do app em 7 dias contra **637** espelhadas do WhatsApp; **0** sessões criadas em 7 dias; **0**
 atendente online. O negócio roda no WhatsApp, não no Zapp.
 
+**E isso não é um negócio parado — é o contrário.** Remedido às 16:28 de 02/12, agora pelo marcador
+`client_message_id` (o UUID que o front gera; mensagem espelhada não tem):
+
+| medida (7 dias) | valor |
+|---|---|
+| mensagens no total | **10.465** (~1.500 por dia) |
+| de contato | 9.817 |
+| de atendente | 648 |
+| de atendente **com `client_message_id`** (saiu pela tela) | **3** — a última em 26/11 |
+| de atendente **sem** marcador (espelhada do WhatsApp) | **645 — 99,5%** |
+| mensagens com status de falha | **0** |
+
+Os dois marcadores independentes (`delivery_post_started_at` no `PRONTO_PRODUCAO.md` e
+`client_message_id` aqui) chegam ao mesmo número: **3**. A diferença entre 637 e 645 é só a janela,
+medida 1,5 h depois.
+
+Isso muda a leitura de tudo o que está acima. A equipe atende **1.500 mensagens por dia** — o
+sistema importa, e o caminho de envio do app **não tem uma única falha registrada em 7 dias**. O
+problema não é software quebrado nem backlog: é que **99,5% do atendimento acontece fora do app**.
+Enquanto isso não mudar, nenhum item desta pasta move o faturamento, e qualquer métrica que dependa
+de ação na tela (sessão, presença, fechamento, fila, outbox do CRM) vai continuar em zero sem que
+exista defeito algum.
+
 Isso explica de uma vez os "vazios" que aparecem como defeito: sem conversa fechada na tela não há
 `conversation_closures`, sem closure não há fila de sincronismo do CRM, sem vínculo de CRM a
 projeção comercial do Talk X fica no default. **Terminar itens de backlog não move o negócio
@@ -101,8 +124,9 @@ enquanto ninguém trabalha dentro do app.**
 ## Uma decisão sua destrava 8 itens
 
 Se o ZAPP pode **gravar** no CRM 360 de terceiros (`pgxfvjmuubtbowutlide`, que o `AGENTS.md`
-declara somente leitura): `crm_sync_outbox` tem **481 itens pendentes** esperando isso (o mais recente é de 07/10, ou seja a fila não anda há quase dois meses), e dele
-dependem **X036, X037, X038, X041, X056, X125, X126 e CRM-R2**.
+declara somente leitura): `crm_sync_outbox` tem **481 itens pendentes** esperando isso (o mais
+recente é de 07/10, ou seja a fila não anda há quase dois meses), e dele dependem **X036, X037,
+X038, X041, X056, X125, X126 e CRM-R2**.
 
 ## O que NÃO é defeito (para ninguém "consertar" de novo)
 
