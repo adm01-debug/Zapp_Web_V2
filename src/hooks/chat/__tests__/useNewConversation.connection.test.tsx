@@ -5,7 +5,7 @@ import { renderHook, act } from '@testing-library/react';
 // corrida seleção(250/300ms) x conexões — o teste libera quando quiser.
 const mocks = vi.hoisted(() => ({
   invalidateQueries: vi.fn(),
-  connections: [] as { id: string; name: string }[],
+  connections: [] as { id: string; name: string; is_default?: boolean }[],
   holdConnections: false,
   heldConnectionCbs: [] as ((v: unknown) => void)[],
   searchResults: [] as Record<string, unknown>[],
@@ -254,5 +254,64 @@ describe('useNewConversation — conexão do contato existente (PK-22 refazer)',
     expect(mocks.sendOutboundMessage).toHaveBeenCalledWith(
       expect.objectContaining({ contactId: 'novo-id', whatsappConnectionId: 'conn-a' }),
     );
+  });
+
+  it('E41: a conexão padrão (is_default) vence a primeira da lista no seletor e no envio', async () => {
+    mocks.connections = [
+      { id: 'conn-a', name: 'A', is_default: false },
+      { id: 'conn-b', name: 'B', is_default: true },
+    ];
+    const { result } = renderHook(() => useNewConversation(true, vi.fn(), vi.fn()));
+    await act(async () => {});
+
+    // O select pede a coluna is_default; o contrato do modal continua { id, name }.
+    expect(mocks.selectFields.some((f) => f.startsWith('whatsapp_connections:') && f.includes('is_default'))).toBe(true);
+    expect(result.current.connections).toEqual([{ id: 'conn-a', name: 'A' }, { id: 'conn-b', name: 'B' }]);
+    expect(result.current.selectedConnection).toBe('conn-b');
+    expect(result.current.effectiveConnectionId).toBe('conn-b');
+
+    act(() => {
+      result.current.setMode('new');
+      result.current.setNewPhone('11977776666');
+      result.current.setMessageText('Oi');
+    });
+    await act(async () => { await result.current.handleSend(); });
+
+    expect(mocks.insertPayloads[0]).toEqual(expect.objectContaining({ whatsapp_connection_id: 'conn-b' }));
+    expect(mocks.sendOutboundMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ contactId: 'novo-id', whatsappConnectionId: 'conn-b' }),
+    );
+  });
+
+  it('E41: sem conexão conectada, não cria contato nem envia — avisa', async () => {
+    mocks.connections = [];
+    const { result } = renderHook(() => useNewConversation(true, vi.fn(), vi.fn()));
+    await act(async () => {});
+    expect(result.current.effectiveConnectionId).toBeNull();
+
+    act(() => {
+      result.current.setMode('new');
+      result.current.setNewPhone('11966665555');
+      result.current.setMessageText('Oi');
+    });
+    await act(async () => { await result.current.handleSend(); });
+
+    expect(mocks.insertPayloads).toHaveLength(0);
+    expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
+    expect(mocks.toastError).toHaveBeenCalledWith('Nenhuma conexão WhatsApp conectada para iniciar a conversa');
+    expect(result.current.isSending).toBe(false);
+  });
+
+  it('E41: contato existente sem conexão e lista ainda não carregada não envia com conexão nula', async () => {
+    mocks.holdConnections = true;
+    const { result } = renderHook(() => useNewConversation(true, vi.fn(), vi.fn()));
+    await act(async () => {});
+
+    act(() => { result.current.setSelectedContact(contato('c9', null)); });
+    act(() => { result.current.setMessageText('Oi'); });
+    await act(async () => { await result.current.handleSend(); });
+
+    expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
+    expect(mocks.toastError).toHaveBeenCalledWith('Nenhuma conexão WhatsApp conectada para iniciar a conversa');
   });
 });
