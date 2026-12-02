@@ -23,6 +23,7 @@ import { AIInsightsWidget } from '../contact-details/AIInsightsWidget';
 import { useCopilotSession } from '@/hooks/copilot/useCopilotSession';
 import { useLiveSuggestions } from '@/hooks/copilot/useLiveSuggestions';
 import { EmptyState } from '@/components/ui/empty-state';
+import { markAiDraftOrigin } from '@/lib/aiDraftOrigin';
 import type { Conversation, Message } from '@/types/chat';
 
 const SENTIMENT_CONFIG: Record<Sentiment, { label: string; icon: typeof Smile; className: string }> = {
@@ -43,6 +44,12 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
   const contactId = conversation.contact.id;
   const contactName = conversation.contact.name;
   const [showAllActions, setShowAllActions] = useState(false);
+  // IA-080: só o que a IA gerou entra na trilha gerar → usar → enviar; base de
+  // conhecimento e catálogo continuam usando `onUseSuggestion` sem marca.
+  const usarSugestaoIA = (text: string) => {
+    markAiDraftOrigin(contactId, text, 'aba_ia');
+    onUseSuggestion(text);
+  };
 
   const { data: latestAnalysis, isError: analysisError, refetch: refetchAnalysis } = useLatestAnalysis(contactId);
   const { actions: nextActions, loading: nextActionsLoading } = useNextBestAction(contactId, contactName);
@@ -118,8 +125,8 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
         <LiveSuggestions
           suggestions={live.suggestions}
           loading={live.loading}
-          onUse={onUseSuggestion}
-          onUseSplit={(parts) => onUseSuggestion(parts.join('\n'))}
+          onUse={usarSugestaoIA}
+          onUseSplit={(parts) => usarSugestaoIA(parts.join('\n'))}
           onRefresh={() => {
             refreshSession();
             live.refresh();
@@ -147,7 +154,7 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
 
         <SectionCard icon={MessageSquare} title="Sugestão de resposta" tone="blue">
           <p className="text-xs text-muted-foreground -mt-1">Gere uma sugestão de resposta com base nas últimas mensagens.</p>
-          <AISuggestions messages={messages} contactName={contactName} contactId={contactId} onSelectSuggestion={onUseSuggestion} />
+          <AISuggestions messages={messages} contactName={contactName} contactId={contactId} onSelectSuggestion={usarSugestaoIA} />
         </SectionCard>
 
         <SectionCard icon={FileText} title="Resumo da conversa" tone="blue">
@@ -160,7 +167,7 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
             contactName={contactName}
             lastMessages={lastContactMessages}
             allMessages={allMessagesForObjections}
-            onSelectSuggestion={onUseSuggestion}
+            onSelectSuggestion={usarSugestaoIA}
           />
         </SectionCard>
 

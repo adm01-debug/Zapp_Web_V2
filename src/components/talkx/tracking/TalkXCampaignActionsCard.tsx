@@ -31,7 +31,7 @@ export function TalkXCampaignActionsCard({
 }: TalkXCampaignActionsCardProps) {
   const maxPerMinute = typeof campaign.max_per_minute === 'number' ? campaign.max_per_minute : null;
   const windowLabel = formatSendWindow(campaign.send_window_start, campaign.send_window_end);
-  const daysLabel = formatSendDays(campaign.send_days);
+  const daysLabel = formatSendDays(campaign.send_weekdays);
   const dnd = typeof campaign.respect_dnd === 'boolean' ? campaign.respect_dnd : null;
   const hasSettings = maxPerMinute !== null || windowLabel !== null || daysLabel !== null || dnd !== null;
 

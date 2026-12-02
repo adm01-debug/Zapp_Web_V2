@@ -1,6 +1,9 @@
 # DASH-093 — Fixtures de escala
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499
+  - `scripts/db-audit/dashboard-rls-authorization.test.sh` (já roda no CI, db-guard) ganhou o BLOCO E: 650 respostas NPS (600 de A, acima do antigo teto de 500) contra `nps_metrics` e 1.200 análises (1.100 visíveis a A, acima do cap de 1.000) contra `sentiment_trend`, sob papel `authenticated` real, com as policies de SELECT extraídas verbatim e guarda de vigência.
+  - Prova de vermelho local: policy de análises `USING (true)` → E8 falha (1200 ≠ 1100); policy NPS sem o ramo do agente → E2 falha (0 ≠ 600).
+  - Fora: `supabase/tests/sentiment_trend.sql` e `ai_sentiment_summary.sql` continuam fora do CI (exigiria mexer em workflow).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

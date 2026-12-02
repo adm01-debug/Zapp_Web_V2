@@ -24,6 +24,8 @@ import { formatScheduleRelative, type WizardStep } from './useCampaignEditor';
 import { validateTalkxInteractive } from './talkxInteractive';
 import { useContactCustomFields } from '@/hooks/crm/useContactCustomFields';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
+import { useTalkXSettings, type SettingRow } from '@/hooks/integrations/useTalkXSettings';
+import { ALL_WEEKDAYS, TALKX_WEEKDAYS, formatSendDays } from './tracking/talkxCampaignRules';
 
 function formatLocalSchedule(localDateTime: string, timezone: string): string {
   const [date = '', time = ''] = localDateTime.split('T');
@@ -56,10 +58,42 @@ function OptionPill({ active, label, onClick }: { active: boolean; label: string
 /* Passo 3 — Entrega / Agendamento                                    */
 /* ------------------------------------------------------------------ */
 
+/** X133: `talkx_settings.value` é JSONB (string JSON só por compatibilidade). */
+function settingValue(rows: SettingRow[] | undefined, name: string): unknown {
+  const raw = new Map((rows ?? []).map((row) => [row.key, row.value])).get(name);
+  if (typeof raw !== 'string') return raw;
+  try { return JSON.parse(raw); } catch { return raw; }
+}
+
+/** Horário "não perturbe" global (`dnd_hours`: `{ start, end }` em HH:MM); fora do contrato → null. */
+function readDndHours(rows: SettingRow[] | undefined): string | null {
+  const value = settingValue(rows, 'dnd_hours') as { start?: unknown; end?: unknown } | null | undefined;
+  if (!value || typeof value !== 'object') return null;
+  const ok = (v: unknown): v is string => typeof v === 'string' && /^\d{2}:\d{2}$/.test(v.trim());
+  return ok(value.start) && ok(value.end) ? `${value.start.trim()}–${value.end.trim()}` : null;
+}
+
+/** Teto diário de envios por conexão (`daily_limit_per_connection`), o mesmo que o motor lê. */
+function readDailyLimit(rows: SettingRow[] | undefined): number | null {
+  const n = Number(settingValue(rows, 'daily_limit_per_connection'));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
 export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
   const scheduleLabel = ed.isScheduled && ed.scheduledAt
     ? formatLocalSchedule(ed.scheduledAt, ed.scheduleTimezone)
     : 'Envio imediato ao lançar';
+  // X133: horário de não perturbe e limite diário vêm das Configurações do Talk X
+  // (globais); a campanha só escolhe se respeita o DND.
+  const settings = useTalkXSettings();
+  const dndHours = readDndHours(settings.data);
+  const dailyLimit = readDailyLimit(settings.data);
+  const allDays = ed.sendWeekdays.length === ALL_WEEKDAYS.length;
+  const toggleWeekday = (day: number) => {
+    ed.setSendWeekdays(ed.sendWeekdays.includes(day)
+      ? ed.sendWeekdays.filter((d) => d !== day)
+      : [...ed.sendWeekdays, day].sort((a, b) => a - b));
+  };
   return (
     <>
       {/* E65 — sem conexão WhatsApp 'connected' o envio é impossível: o passo 3
@@ -107,6 +141,34 @@ export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
           </div>
           <div className="flex items-center gap-2"><span className={cn('text-xs font-semibold', ed.businessHoursOnly ? 'text-dash-green' : 'text-muted-foreground')}>{ed.businessHoursOnly ? 'Ativado' : 'Desativado'}</span><Switch checked={ed.businessHoursOnly} onCheckedChange={ed.setBusinessHoursOnly} /></div>
         </div>
+        {/* X133 — dias da semana (send_weekdays) e "não perturbe" (respect_dnd) por campanha. */}
+        <div className="mt-3 rounded-xl border border-border/60 bg-input/20 p-3">
+          <p id="delivery-weekdays-label" className="text-[13px] font-semibold text-foreground">Dias de envio</p>
+          <p className="text-2xs text-foreground-secondary mb-2">Nos dias desmarcados a campanha não envia.</p>
+          <div role="group" aria-labelledby="delivery-weekdays-label" className="flex flex-wrap gap-1.5">
+            <button type="button" aria-pressed={allDays} onClick={() => ed.setSendWeekdays([...ALL_WEEKDAYS])} className={cn('h-8 px-3 rounded-lg border text-xs font-medium', allDays ? 'border-primary bg-primary/10 text-foreground' : 'border-border/70 bg-input/30 text-foreground-secondary hover:border-primary/40')}>Todos os dias</button>
+            {TALKX_WEEKDAYS.map((day) => {
+              const active = ed.sendWeekdays.includes(day.value);
+              return <button key={day.value} type="button" aria-pressed={active} onClick={() => toggleWeekday(day.value)} className={cn('h-8 min-w-[44px] px-2 rounded-lg border text-xs font-medium', active ? 'border-primary bg-primary/10 text-foreground' : 'border-border/70 bg-input/30 text-foreground-secondary hover:border-primary/40')}>{day.label}</button>;
+            })}
+          </div>
+          {ed.sendWeekdays.length === 0 && <p role="alert" className="mt-1.5 text-2xs text-dash-red">Escolha ao menos um dia de envio.</p>}
+        </div>
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-input/20 p-3">
+          <div className="min-w-0">
+            <p id="delivery-dnd-label" className="text-[13px] font-semibold text-foreground">Respeitar não perturbe</p>
+            <p className="text-2xs text-foreground-secondary">
+              {settings.isLoading
+                ? 'Carregando o horário definido nas Configurações do Talk X…'
+                : settings.isError
+                  ? 'Não foi possível ler o horário de não perturbe das Configurações do Talk X.'
+                  : dndHours
+                    ? `Pausa os envios das ${dndHours} (horário global das Configurações do Talk X).`
+                    : 'Nenhum horário de não perturbe definido nas Configurações do Talk X.'}
+            </p>
+          </div>
+          <Switch aria-labelledby="delivery-dnd-label" checked={ed.respectDnd} onCheckedChange={ed.setRespectDnd} />
+        </div>
       </Section>
 
       <Section icon={Gauge} color="green" title="Throttle / Simulação humana" subtitle="Controla a velocidade de envio para um comportamento mais natural.">
@@ -130,7 +192,7 @@ export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
             </div>
             <div className="rounded-lg border border-primary/30 bg-primary/10 p-3 flex items-start gap-2.5">
               <Sliders className="w-4 h-4 text-[hsl(var(--primary-text))] shrink-0 mt-0.5" />
-              <div><p className="text-xs font-semibold text-foreground">Simulação humana ativa</p><p className="text-2xs text-foreground-secondary">~{ed.messagesPerMinute} mensagens/min · {ed.estimatedTime ? `duração estimada ${ed.estimatedTime}` : 'selecione o público para estimar a duração'}.</p></div>
+              <div><p className="text-xs font-semibold text-foreground">Simulação humana ativa</p><p className="text-2xs text-foreground-secondary">~{ed.messagesPerMinute} mensagens/min · {ed.estimatedTime ? `duração estimada ${ed.estimatedTime}` : 'selecione o público para estimar a duração'}.</p>{dailyLimit !== null && <p className="text-2xs text-foreground-secondary">Limite diário por conexão: {fmtInt(dailyLimit)} mensagens (Configurações do Talk X).</p>}</div>
             </div>
           </div>
         </div>
@@ -333,6 +395,11 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
     : ed.businessHoursOnly
       ? `Somente horário comercial (${ed.scheduleTimezone})`
       : 'Sem janela de envio';
+  // X133: dias de envio e "não perturbe" entram no resumo do agendamento.
+  const scheduleDays = ed.sendWeekdays && ed.sendWeekdays.length < ALL_WEEKDAYS.length
+    ? formatSendDays(ed.sendWeekdays)
+    : null;
+  const scheduleDnd = ed.respectDnd === false ? 'Sem não perturbe' : null;
   // X134/T09-020: a linha lista o resultado das duas checagens reais do
   // operador (supressão e consentimento), em vez de um texto fixo.
   const suppressionOk = ed.respectSuppression;
@@ -400,7 +467,7 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
         <Row icon={MessageSquare} label="Template de mensagem" value={ed.selectedTemplate?.name ?? 'Mensagem personalizada'} sub={ed.selectedTemplate ? (ed.selectedTemplate.status === 'approved' ? 'Template aprovado' : 'Template em revisão') : `${ed.messageTemplate.length} caracteres`} ok={ed.selectedTemplate ? ed.selectedTemplate.status === 'approved' : undefined} step={2} onEditStep={onEditStep} />
         <Row icon={Sliders} label="Variáveis de personalização" value={variables.length > 0 ? variables.join(', ') : 'Nenhuma'} sub={`${variables.length} variáveis configuradas`} step={2} onEditStep={onEditStep} />
         <Row icon={Gauge} label="Velocidade de entrega" value={SPEED_PROFILES.find((p) => p.value === ed.speedProfile)?.label ?? ed.speedProfile} sub={`~${ed.messagesPerMinute} mensagens/min`} step={3} onEditStep={onEditStep} />
-        <Row icon={CalendarDays} label="Agendamento" value={schedule ? `${schedule.when} (${ed.scheduleTimezone})` : 'Imediato ao lançar'} sub={[schedule?.relative, scheduleWindow].filter(Boolean).join(' · ')} step={3} onEditStep={onEditStep} />
+        <Row icon={CalendarDays} label="Agendamento" value={schedule ? `${schedule.when} (${ed.scheduleTimezone})` : 'Imediato ao lançar'} sub={[schedule?.relative, scheduleWindow, scheduleDays, scheduleDnd].filter(Boolean).join(' · ')} step={3} onEditStep={onEditStep} />
         <Row icon={Smartphone} label="Conexão WhatsApp" value={connection ? `${connection.name} (${connection.phone_number || 'sem número'})` : 'Nenhuma conexão'} sub={connection ? 'Conectada e pronta' : 'Selecione uma conexão ativa'} ok={waOk} step={1} onEditStep={onEditStep} />
         <Row icon={ShieldCheck} label="Conformidade" value="LGPD e políticas do WhatsApp" sub={complianceSub} ok={complianceOk} step={3} onEditStep={onEditStep} />
       </Section>

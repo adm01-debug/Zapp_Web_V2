@@ -13,6 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { AnimatePresence, motion } from 'framer-motion';
 import { RichTextToolbar } from './RichTextToolbar';
 import { AIRewriteButton } from './AIRewriteButton';
+import { markAiDraftOrigin } from '@/lib/aiDraftOrigin';
 import { MentionAutocomplete, useMentions } from './MentionAutocomplete';
 import { MarkdownPreview } from './MarkdownPreview';
 import { SlashCommands, SlashCommand } from '../SlashCommands';
@@ -235,7 +236,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           draftText={inputValue}
           daysSinceLastContact={daysSinceLastContact}
           clientName={contactName}
-          onInsertText={(text) => setNativeValue(inputRef, text)}
+          onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
         />
       )}
 
@@ -246,7 +247,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
               className="px-4 pt-2"
               contactId={contactId}
               lastContactMessageId={lastContactMessageId}
-              onDraftText={(text) => setNativeValue(inputRef, text)}
+              onDraftText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
             />
           </Suspense>
         </RadarBoundary>

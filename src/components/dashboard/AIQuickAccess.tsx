@@ -103,6 +103,8 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
   const recentErro = falhouSemDado(recentQ);
   const insightsErro = falhouSemDado(insightsQ);
 
+  // DASH-033: leitura incompleta de conversation_analyses vira erro no hook (useAIStats),
+  // então cai em `aiStatsErro` e os cards mostram "—", nunca 0 como se fosse o total real.
   const totalAnalyses = aiStats?.totalAnalyses ?? 0;
   const analysesTrend = aiStats?.trends.analyses;
   // DASH-068: `activeAlerts` é a lista truncada em 5 — o card mostra o total
