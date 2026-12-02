@@ -214,10 +214,12 @@ describe('TalkXSuppression · autoria (V04)', () => {
       key: 'ArrowDown',
     });
     fireEvent.click(screen.getByRole('menuitem', { name: 'Remover da lista' }));
-    fireEvent.click(await screen.findByRole('button', { name: /^Remover$/i }));
+    const dialog = await screen.findByRole('alertdialog');
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Motivo da remoção' }), { target: { value: 'Pedido do cliente' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: /^Remover$/i }));
 
     await waitFor(() => expect(updated).toHaveLength(1));
-    expect(updated[0]).toMatchObject({ removed_by: 'profile-1' });
+    expect(updated[0]).toMatchObject({ removed_by: 'profile-1', removal_reason: 'Pedido do cliente' });
     expect(updated[0].removed_by).not.toBe('auth-user-1');
     expect(getUser).not.toHaveBeenCalled();
   });
@@ -244,6 +246,7 @@ describe('TalkXSuppression · autoria (V04)', () => {
     expect(within(modal).getByText('Contato')).toBeTruthy();
     expect(within(modal).getByText('Ana Souza')).toBeTruthy();
 
+    fireEvent.change(within(modal).getByRole('textbox', { name: 'Motivo da remoção' }), { target: { value: 'Pedido do cliente' } });
     fireEvent.click(within(modal).getByRole('button', { name: /^Remover$/i }));
 
     // O UPDATE saiu, mas ainda não voltou: nada de fechar nem de anunciar sucesso.

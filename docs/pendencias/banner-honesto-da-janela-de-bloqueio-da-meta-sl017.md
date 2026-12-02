@@ -1,6 +1,9 @@
 # SL-017 — Banner honesto da janela de bloqueio da Meta
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3518
+  - Edge `evolution-api` ganhou a leitura `maintenance-status` (READ_ACTIONS, sem instância, sem provedor; só `{ until, active }` de `global_settings.whatsapp_maintenance_until`). Gate de reconexão usa a mesma função pura `maintenanceWindowState`, mensagem idêntica.
+  - `EvolutionDisconnectBanner` consulta via `useWhatsAppMaintenanceWindow` (só com a faixa visível, a cada 60 s) e, com janela ativa, mostra "WhatsApp em pausa de proteção contra bloqueio da Meta até DD/MM HH:mm — não tente reconectar" e desabilita o Reconectar. Falha da leitura = comportamento anterior.
+  - Fora: a tela de Conexões continua com os botões ativos (depende da recusa da edge); após o fim da janela o botão pode ficar desabilitado até 1 min (refetch).
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.12 Segunda leva (cartões SL do recorte Inbox/Design System/Acessibilidade)
 

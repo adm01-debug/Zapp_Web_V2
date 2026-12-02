@@ -18,9 +18,14 @@ interface TextToAudioButtonProps {
    *  Só o envio confirmado descarta a prévia. */
   onAudioReady: (blob: Blob) => void | boolean | Promise<void | boolean>;
   disabled?: boolean;
+  /** IA-126 — texto do toast quando `onAudioReady` aceita o envio. No inbox o
+   *  `true` significa só que o envio foi ACEITO (a entrega aparece no status da
+   *  bolha), então o inbox passa um texto próprio. Sem a prop fica 'Áudio enviado!',
+   *  verdadeiro no Team Chat, onde o `true` já é a mensagem gravada. */
+  successToast?: { title: string; description?: string };
 }
 
-export function TextToAudioButton({ inputValue, onAudioReady, disabled }: TextToAudioButtonProps) {
+export function TextToAudioButton({ inputValue, onAudioReady, disabled, successToast }: TextToAudioButtonProps) {
   const [open, setOpen] = useState(false);
   const [selectedVoice, setSelectedVoice] = useState<ElevenLabsVoice | null>(null);
   const [isConverting, setIsConverting] = useState(false);
@@ -146,7 +151,11 @@ export function TextToAudioButton({ inputValue, onAudioReady, disabled }: TextTo
       if (enviado === false) return;
       setOpen(false);
       cleanup();
-      toast.success('Áudio enviado!');
+      if (successToast?.description) {
+        toast.success(successToast.title, { description: successToast.description });
+      } else {
+        toast.success(successToast?.title ?? 'Áudio enviado!');
+      }
     } catch (error) {
       const msg = error instanceof Error ? error.message : 'Erro desconhecido';
       toast.error(`Erro ao enviar áudio: ${msg}`);

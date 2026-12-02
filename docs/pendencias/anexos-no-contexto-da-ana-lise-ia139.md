@@ -1,6 +1,13 @@
 # IA-139 — Anexos no contexto da análise
 
-- **Estado**: PARCIAL
+- **Estado**: PARCIAL (01/12/2026) — PR #3501. O código de enriquecimento existe, mas hoje quase não muda o que a IA recebe.
+  - Feito: quando a TELA manda as mensagens (filtro "qualquer data" ou sem contato), a análise de conversa (Visão) recebe a transcrição do áudio ("Áudio transcrito: …", até 1000 caracteres), o nome/legenda do documento e a legenda de imagem/vídeo, mascarados por `mascararParaIA` (`src/components/inbox/ai-tools/conteudoParaIA.ts`, ligado em `AIConversationAssistant.tsx` e `ChatToolPanels.tsx`). Orçamento agregado de 110000 caracteres: acima disso as mensagens enriquecidas voltam ao texto original, das mais antigas para as mais novas, para nenhuma conversa que hoje analisa receber 422.
+  - Por que não muda nada hoje (consulta somente leitura em `messages`, 01/12/2026): áudio com `transcription` = 0/4400 (4078 `failed`, 322 `pending`); documento com `media_filename` = 0/867; `caption` = 3 imagens no banco todo. Nenhuma edge de entrada (webhook Evolution) grava `media_filename` nem `caption` — só `message-delivery` os lê, no envio.
+  - Falta, em ordem:
+    1. Recorte por período no servidor (IA-062, padrão "7 dias" com contato): `loadPeriodMessages` em `supabase/functions/_shared/ai-conversation-pipeline.ts` lê só `content`; precisa ler `transcription`/`caption`/`media_filename` e aplicar o mesmo enriquecimento + máscara.
+    2. Webhook gravar `media_filename` e `caption` das mensagens recebidas (`supabase/functions/_shared/evolution-webhook-messages.ts`).
+    3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) — item próprio de transcrição.
+    4. Texto extraído de PDF/documento: não existe coluna em `messages` (exige coluna e pipeline novos — decisão do dono).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

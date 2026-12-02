@@ -1,6 +1,8 @@
 # DASH-020 — Minimizar dados sensíveis
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497 (parcial no transporte)
+  - Feito: `useAIStats` monta o alerta só com `contact_name`, `sentiment_score` e `consecutive_low` (sem spread do `details`); telefone, agente, mensagem e ids do alerta não entram mais no estado do app. Teste em `useAIStats.test.tsx`.
+  - Fora: como o hook passou a usar a RPC `dashboard_sentiment_alerts` (DASH-073), a projeção no servidor exige migration nessa RPC (ela ainda devolve o `details` inteiro, também para `useSentimentData`) — decisão do dono.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

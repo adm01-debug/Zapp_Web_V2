@@ -56,6 +56,7 @@ export interface EvolutionFilterBuilder
   like(column: string, pattern: string): EvolutionFilterBuilder;
   match(query: Record<string, unknown>): EvolutionFilterBuilder;
   filter(column: string, operator: string, value: unknown): EvolutionFilterBuilder;
+  or(filters: string, options?: Record<string, unknown>): EvolutionFilterBuilder;
   order(column: string, options?: Record<string, unknown>): EvolutionFilterBuilder;
   limit(count: number): EvolutionFilterBuilder;
   single(): PromiseLike<EvolutionQueryResult<EvolutionRow>>;

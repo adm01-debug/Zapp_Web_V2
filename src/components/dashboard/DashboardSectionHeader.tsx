@@ -17,7 +17,6 @@ export interface WidgetSection {
 interface SectionHeaderProps {
   section: WidgetSection;
   isOpen: boolean;
-  onToggle: () => void;
 }
 
 const variantStyles = {
@@ -43,7 +42,12 @@ const variantStyles = {
   },
 };
 
-export function SectionHeader({ section, isOpen, onToggle }: SectionHeaderProps) {
+/**
+ * Conteúdo visual do cabeçalho de seção. Não é interativo: quem alterna é o
+ * `<button>` do `CollapsibleTrigger` que o envolve (DASH-089 / A11Y-09) — um
+ * onClick aqui somava ao do trigger e o clique alternava duas vezes.
+ */
+export function SectionHeader({ section, isOpen }: SectionHeaderProps) {
   const Icon = section.icon;
   const styles = variantStyles[section.variant || 'default'];
 
@@ -56,7 +60,6 @@ export function SectionHeader({ section, isOpen, onToggle }: SectionHeaderProps)
       )}
       whileHover={{ scale: 1.002 }}
       whileTap={{ scale: 0.998 }}
-      onClick={onToggle}
     >
       <div className="flex items-center gap-3">
         <motion.div

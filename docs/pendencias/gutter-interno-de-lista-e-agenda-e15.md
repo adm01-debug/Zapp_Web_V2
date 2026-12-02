@@ -1,6 +1,9 @@
 # E15 — Gutter interno de Lista e Agenda
 
-- **Estado**: DIVERGENTE
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3517
+  - `src/components/tasks/TasksModule.tsx`: a raiz `tasks-module` aplica o gutter (px-4/pt-2 no celular, `--layout-gutter` a partir de md) e o contêiner rolável dos modos ganhou `pb-4`/`md:pb-[var(--layout-gutter)]`. Cobre cabeçalho, KPIs, toolbar, Lista, Agenda e Quadro (o ViewContainer não envolve views `layout:'full'`).
+  - Prova: `src/components/tasks/__tests__/TasksModule.gutter.test.tsx` (falha sem o fix). A linha citada na auditoria (:235) estava defasada; o certo era :321.
+  - Fora: conferência visual em navegador (largura do Quadro em 1280/1440 e carrossel em 375px) — NÃO VERIFICADO.
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.2 Fusão Quadro→Tarefas (50)
 

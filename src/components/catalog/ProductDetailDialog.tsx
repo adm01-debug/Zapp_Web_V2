@@ -405,9 +405,12 @@ export function ProductDetailDialog({ product, open, onOpenChange, onSend, produ
                 </button>
               </div>
               {/* meta: badges */}
+              {/* CT-69 — Novo/Top usam o mesmo par de token do card (4,5:1 nos 4
+                  temas). O `hover:bg-*` anula o `hover:bg-primary/80` do Badge
+                  default, que deixaria o texto sobre o primary no hover. */}
               <div className="flex flex-wrap gap-1 pt-1">
-                {dp.is_new && <Badge className="bg-emerald-500 text-primary-foreground text-3xs"><Sparkles className="w-2.5 h-2.5 mr-0.5" />Novo</Badge>}
-                {dp.is_bestseller && <Badge className="bg-orange-500 text-primary-foreground text-3xs"><TrendingUp className="w-2.5 h-2.5 mr-0.5" />Top</Badge>}
+                {dp.is_new && <Badge className="bg-success text-success-foreground hover:bg-success text-3xs"><Sparkles className="w-2.5 h-2.5 mr-0.5" />Novo</Badge>}
+                {dp.is_bestseller && <Badge className="bg-warning text-warning-foreground hover:bg-warning text-3xs"><TrendingUp className="w-2.5 h-2.5 mr-0.5" />Top</Badge>}
                 {dp.is_featured && <Badge variant="secondary" className="text-3xs"><Star className="w-2.5 h-2.5 mr-0.5" />Destaque</Badge>}
                 {dp.brand && <Badge variant="outline" className="text-3xs">{dp.brand}</Badge>}
                 {dp.is_kit && <Badge className="bg-violeta text-violeta-foreground text-3xs">Kit</Badge>}

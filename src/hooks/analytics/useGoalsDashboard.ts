@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { goalPeriodRange } from '@/lib/localDay';
+import { contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao } from './goalCounts';
 import { MessageSquare, Users, CheckCircle2 } from 'lucide-react';
 
 export interface Goal {
@@ -107,29 +108,22 @@ export function useGoalsDashboard() {
     enabled: !!profile?.id,
   });
 
+  // DASH-054: atendimento no período (conversa respondida), não contato criado no período.
   const { data: contactsCount, isLoading: loadingContacts } = useQuery({
-    queryKey: ['goals-contacts', period, profile?.id],
+    queryKey: ['goals-handled', period, profile?.id],
     queryFn: async () => {
       if (!profile?.id) return 0;
-      const { count, error } = await supabase.from('contacts').select('id', { count: 'exact', head: true })
-        .eq('assigned_to', profile.id).gte('created_at', dateRange.from.toISOString()).lte('created_at', dateRange.to.toISOString());
-      if (error) throw error;
-      return count ?? 0;
+      return contarAtendidosNoPeriodo(profile.id, dateRange.from, dateRange.to);
     },
     enabled: !!profile?.id,
   });
 
-  const { data: resolvedContactsCount, isLoading: loadingAnalyses } = useQuery({
-    queryKey: ['goals-resolved-contacts', period, profile?.id],
+  // DASH-053: encerramentos feitos pelo perfil no período (fato operacional).
+  const { data: closuresCount, isLoading: loadingClosures } = useQuery({
+    queryKey: ['goals-closures', period, profile?.id],
     queryFn: async () => {
       if (!profile?.id) return 0;
-      const { count, error } = await supabase.from('contacts').select('id', { count: 'exact', head: true })
-        .eq('assigned_to', profile.id)
-        .eq('conversation_status', 'resolved')
-        .gte('created_at', dateRange.from.toISOString())
-        .lte('created_at', dateRange.to.toISOString());
-      if (error) throw error;
-      return count ?? 0;
+      return contarEncerramentosNoPeriodo(profile.id, dateRange.from, dateRange.to);
     },
     enabled: !!profile?.id,
   });
@@ -148,9 +142,10 @@ export function useGoalsDashboard() {
   const goals = useMemo((): Goal[] => {
     const messagesSent = messagesCount ?? 0;
     const contactsHandled = contactsCount ?? 0;
-    const resolvedContacts = resolvedContactsCount ?? 0;
-    const hasResolutionData = contactsHandled > 0;
-    const resolutionRate = hasResolutionData ? Math.round((resolvedContacts / contactsHandled) * 100) : 0;
+    // Encerramentos sem leitura (erro) não viram 0%: a taxa fica sem dado e sai da média.
+    const taxa = closuresCount === undefined ? null : taxaDeResolucao(closuresCount, contactsHandled);
+    const hasResolutionData = taxa !== null;
+    const resolutionRate = taxa ?? 0;
 
     // E42: bug de precedência — `!x === false` avalia (!x) === false, então
     // "sem config" (x undefined) virava SEMPRE inativo em vez de "usar
@@ -167,17 +162,17 @@ export function useGoalsDashboard() {
         icon: MessageSquare, color: 'hsl(var(--primary))', priority: 'high' });
     }
     if (isContactGoalActive) {
-      allGoals.push({ id: 'contacts-handled', label: 'Contatos Atendidos', description: 'Novos contatos atribuídos a você',
+      allGoals.push({ id: 'contacts-handled', label: 'Contatos Atendidos', description: 'Conversas com cliente que você respondeu no período',
         target: getGoalTarget('contacts_handled', period, customGoals), current: contactsHandled, unit: 'contatos',
         icon: Users, color: 'hsl(var(--chart-2))', priority: 'high' });
     }
     if (isResolutionGoalActive) {
-      allGoals.push({ id: 'resolution-rate', label: 'Taxa de Resolução', description: 'Percentual de conversas resolvidas',
+      allGoals.push({ id: 'resolution-rate', label: 'Taxa de Resolução', description: 'Encerramentos feitos por você sobre as conversas atendidas no período',
         target: getGoalTarget('resolution_rate', period, customGoals), current: resolutionRate, unit: '%',
         icon: CheckCircle2, color: 'hsl(var(--chart-3))', priority: 'medium', hasData: hasResolutionData });
     }
     return allGoals;
-  }, [messagesCount, contactsCount, resolvedContactsCount, period, customGoals]);
+  }, [messagesCount, contactsCount, closuresCount, period, customGoals]);
 
   const overallProgress = useMemo(() => {
     const active = goals.filter(g => g.hasData !== false);
@@ -187,7 +182,7 @@ export function useGoalsDashboard() {
 
   const completedGoals = useMemo(() => goals.filter(g => g.current >= g.target).length, [goals]);
   // Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.
-  const isLoading = loadingProfile || loadingMessages || loadingContacts || loadingAnalyses;
+  const isLoading = loadingProfile || loadingMessages || loadingContacts || loadingClosures;
 
   useEffect(() => {
     if (isLoading || goals.length === 0) return;

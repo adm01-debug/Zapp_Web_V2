@@ -53,6 +53,10 @@ export const KB_TEXT_EXTENSIONS = [
 /** Teto do texto extraído que vira artigo (o resto é descartado com honestidade). */
 export const KB_MAX_TEXT_CHARS = 200_000;
 
+/** IA-133 — teto do ARQUIVO baixado para extração (o bucket aceita até 25 MiB;
+ *  texto acima disso já seria truncado em KB_MAX_TEXT_CHARS). */
+export const MAX_KB_FILE_BYTES = 10 * 1024 * 1024;
+
 const MIME_TO_EXT: Record<string, string> = {
   "text/plain": "txt",
   "text/markdown": "md",

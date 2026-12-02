@@ -144,11 +144,13 @@ describe('useUserSettings', () => {
     expect(result.current.settings.tts_speed).toBe(1.0);
   });
 
-  it('default assignment method is roundrobin', async () => {
-    mockUseAuth.mockReturnValue({ user: null });
+  // DIST-CFG: o método de distribuição é por fila (queues.distribution, aplicado por
+  // queue_pick_agent). A preferência por usuário não tinha efeito e saiu do hook,
+  // mesmo quando a linha do banco ainda traz a coluna.
+  it('não expõe auto_assignment_method (distribuição é configurada por fila)', async () => {
     const { result } = renderHook(() => useUserSettings());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-    expect(result.current.settings.auto_assignment_method).toBe('roundrobin');
+    expect(result.current.settings).not.toHaveProperty('auto_assignment_method');
   });
 
   it('saveSettings não grava as preferências de som (posse do useNotificationSettings)', async () => {

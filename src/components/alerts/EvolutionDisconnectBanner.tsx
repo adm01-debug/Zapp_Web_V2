@@ -6,6 +6,8 @@ import { WifiOff, RefreshCw, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useConnectionAlertPreferences } from '@/hooks/system/useConnectionAlertPreferences';
+import { useWhatsAppMaintenanceWindow } from '@/hooks/integrations/useWhatsAppMaintenanceWindow';
+import { APP_TIMEZONE } from '@/lib/localDay';
 
 interface DisconnectedInstance {
   id: string;
@@ -24,6 +26,11 @@ export function EvolutionDisconnectBanner() {
   // por onde o aviso sai). Enquanto a leitura esta em voo o padrao e LIGADO, igual a
   // coluna no banco — assim um aviso real nao e escondido por uma resposta pendente.
   const { preferences } = useConnectionAlertPreferences();
+  // SL-017: a janela de manutenção (proteção contra bloqueio da Meta) aparece
+  // ANTES do clique. Só consulta a edge quando a faixa está visível.
+  const janela = useWhatsAppMaintenanceWindow(
+    disconnected.length > 0 && !dismissed && preferences.alert_on_disconnected,
+  );
 
   const fetchStatus = async () => {
     const { data, error } = await supabase
@@ -140,15 +147,26 @@ export function EvolutionDisconnectBanner() {
                 ? `⚠️ Conexão "${disconnected[0].instance_id}" está desconectada!`
                 : `⚠️ ${disconnected.length} conexões estão desconectadas!`}
             </span>{' '}
-            <span className="text-xs">Mensagens não serão enviadas/recebidas.</span>
+            {janela.active && janela.until ? (
+              <span className="text-xs" id="evolution-banner-janela" data-testid="evolution-banner-janela">
+                WhatsApp em pausa de proteção contra bloqueio da Meta até{' '}
+                {new Date(janela.until).toLocaleString('pt-BR', {
+                  timeZone: APP_TIMEZONE, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+                })}{' '}
+                — não tente reconectar.
+              </span>
+            ) : (
+              <span className="text-xs">Mensagens não serão enviadas/recebidas.</span>
+            )}
           </div>
           {disconnected.length === 1 && (
             <button
               onClick={() => handleReconnect(disconnected[0])}
-              disabled={reconnecting === disconnected[0].instance_id}
+              disabled={reconnecting === disconnected[0].instance_id || janela.active}
+              aria-describedby={janela.active ? 'evolution-banner-janela' : undefined}
               className="shrink-0 px-3 py-1 bg-white text-red-800 hover:bg-red-100 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50"
             >
-              <RefreshCw className={cn('w-3 h-3', reconnecting && 'animate-spin')} />
+              <RefreshCw className={cn('w-3 h-3', reconnecting === disconnected[0].instance_id && 'animate-spin')} />
               Reconectar
             </button>
           )}

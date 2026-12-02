@@ -18,11 +18,32 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
 
+/**
+ * IA-091 — item de memória com origem. `origem` diz quem registrou (pessoa ou
+ * IA); `natureza` separa o que o cliente declarou, o que é hipótese e o que foi
+ * confirmado. Item legado (string pura no jsonb) é lido como declarado por
+ * pessoa, sem autor conhecido.
+ */
+export type MemoryItemOrigem = 'humano' | 'ia';
+export type MemoryItemNatureza = 'declarado' | 'hipotese' | 'confirmado';
+
+export interface MemoryItem {
+  texto: string;
+  origem: MemoryItemOrigem;
+  natureza: MemoryItemNatureza;
+  /** `profiles.id` de quem registrou; `null` em item legado ou autor não resolvido. */
+  autorProfileId: string | null;
+  /** Quando foi registrado (ISO); `null` em item legado. */
+  em: string | null;
+  /** Só na tela: item acrescentado nesta edição, ainda sem autor carimbado. Não vai ao banco. */
+  novo?: boolean;
+}
+
 export interface ConversationMemoryData {
-  facts: string[];
-  objectionsHandled: string[];
-  promisesMade: string[];
-  pendingItems: string[];
+  facts: MemoryItem[];
+  objectionsHandled: MemoryItem[];
+  promisesMade: MemoryItem[];
+  pendingItems: MemoryItem[];
   commercialSummary: string | null;
   cumulativeSummary: string | null;
   updatedAt: string | null;
@@ -30,24 +51,57 @@ export interface ConversationMemoryData {
 
 export type ConversationMemoryStatus = 'loading' | 'ok' | 'empty' | 'error';
 
+function legado(texto: string): MemoryItem {
+  return { texto, origem: 'humano', natureza: 'declarado', autorProfileId: null, em: null };
+}
+
+/** Item no formato IA-091 (`{ texto, origem, natureza, autor_profile_id, em }`). */
+function toMemoryItem(obj: Record<string, unknown>): MemoryItem | null {
+  if (typeof obj.texto !== 'string') return null;
+  const texto = obj.texto.trim();
+  if (!texto) return null;
+  return {
+    texto,
+    // Valor desconhecido cai no padrão seguro: nunca promove a "confirmado".
+    origem: obj.origem === 'ia' ? 'ia' : 'humano',
+    natureza: obj.natureza === 'hipotese' || obj.natureza === 'confirmado' ? obj.natureza : obj.origem === 'ia' ? 'hipotese' : 'declarado',
+    autorProfileId: typeof obj.autor_profile_id === 'string' ? obj.autor_profile_id : null,
+    em: typeof obj.em === 'string' ? obj.em : null,
+  };
+}
+
 /**
- * jsonb pode guardar qualquer coisa: string vira string (trim), primitivo vira
- * texto e objeto/array vira JSON — nunca `String(obj)` = "[object Object]", que
+ * jsonb pode guardar qualquer coisa: string vira item legado (trim), objeto no
+ * formato IA-091 vira item com origem, primitivo vira texto e qualquer outro
+ * objeto/array vira JSON — nunca `String(obj)` = "[object Object]", que
  * apagaria o dado registrado. Vazio/nulo é descartado.
  */
-function toTextList(value: unknown): string[] {
+export function toMemoryItemList(value: unknown): MemoryItem[] {
   if (!Array.isArray(value)) return [];
-  const out: string[] = [];
+  const out: MemoryItem[] = [];
   for (const item of value) {
     if (item === null || item === undefined) continue;
+    if (typeof item === 'object' && !Array.isArray(item)) {
+      const parsed = toMemoryItem(item as Record<string, unknown>);
+      if (parsed) { out.push(parsed); continue; }
+    }
     const text = typeof item === 'string'
       ? item.trim()
       : typeof item === 'number' || typeof item === 'boolean'
         ? String(item)
         : JSON.stringify(item);
-    if (text) out.push(text);
+    if (text) out.push(legado(text));
   }
   return out;
+}
+
+/** Texto de um item cru do jsonb (string legada ou objeto IA-091). */
+export function memoryItemText(item: unknown): string {
+  if (typeof item === 'string') return item;
+  if (item && typeof item === 'object' && typeof (item as { texto?: unknown }).texto === 'string') {
+    return (item as { texto: string }).texto;
+  }
+  return item === null || item === undefined ? '' : typeof item === 'object' ? JSON.stringify(item) : String(item);
 }
 
 function toText(value: unknown): string | null {
@@ -60,10 +114,10 @@ export function parseConversationMemory(row: unknown): ConversationMemoryData | 
   if (!row || typeof row !== 'object') return null;
   const r = row as Record<string, unknown>;
   return {
-    facts: toTextList(r.facts),
-    objectionsHandled: toTextList(r.objections_handled),
-    promisesMade: toTextList(r.promises_made),
-    pendingItems: toTextList(r.pending_items),
+    facts: toMemoryItemList(r.facts),
+    objectionsHandled: toMemoryItemList(r.objections_handled),
+    promisesMade: toMemoryItemList(r.promises_made),
+    pendingItems: toMemoryItemList(r.pending_items),
     commercialSummary: toText(r.commercial_summary),
     cumulativeSummary: toText(r.cumulative_summary),
     updatedAt: typeof r.updated_at === 'string' ? r.updated_at : null,

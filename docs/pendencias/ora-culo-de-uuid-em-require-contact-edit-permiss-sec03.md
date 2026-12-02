@@ -1,6 +1,9 @@
 # SEC-03 — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+  - Banco: já estava feito e aplicado ao vivo (`supabase/migrations/20261009055051_sec_rls_02_03_oraculo_uuid_contato.sql` — predicado de alcance no WHERE de `can_delete_contacts`, sem linha para contato fora do alcance).
+  - Front (este PR): `src/hooks/crm/useContactsSearch.ts` passa a tratar id ausente numa resposta bem-sucedida como `can_delete=false`, então "Excluir" e "Alterar tipo" em massa deixam de aparecer/habilitar para contato visível sem permissão de edição. Erro da RPC continua deixando `undefined` (item visível, banco recusa no clique).
+  - `require_contact_edit_permission` (erro único) foi corrigido na mesma migration (linha 155); nenhuma mudança de SQL neste PR.
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.11 Auditorias Y14 (a11y), Y24 (RLS) e W4 (performance) — sem correção versionada
 

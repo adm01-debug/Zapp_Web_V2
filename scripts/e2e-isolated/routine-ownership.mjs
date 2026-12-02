@@ -2,21 +2,37 @@ import {
   OWNER_LABEL, PURPOSE_LABEL, PURPOSE, assertRunId, assertSourceSha, assertContainerIsolation, isAuthenticatedGroup,
 } from './runtime-contract.mjs';
 
-// Exact definitions exported in contexto@51d4d9fb7d6109ead9357025da3ae83389c24d4e, except
-// claim_outbound_message: redefined by migration 20261111160000_outbound_post_started.sql (9727aaedd).
-// enqueue_outbound_message: redefined by migration 20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql (#3064).
-// mark_outbound_post_started: created by that same migration; SECURITY DEFINER that updates
-// messages, so it must run as postgres (guard_message_delivery_internal_fields rejects supabase_admin).
-// These are full SHA256 hashes of pg_get_functiondef, not the snapshot's JSON hash.
+// SHA256 completo de pg_get_functiondef (nao o hash JSON do snapshot), conferido no banco
+// oficial tnnnlkbymytvtqngbbqh em 02/12/2026 (PG 17.6, somente leitura). A base era
+// contexto@51d4d9fb7d6109ead9357025da3ae83389c24d4e. O gate compara o hash com a definicao do
+// REPLAY (todas as migrations de supabase/migrations aplicadas num Postgres novo), nao com a do
+// banco de producao. A ultima suite verde na main foi 29/11 10:33 UTC (run do 3a12cbb); a
+// 20261127200000_pd79_outbound_post_started.sql entrou na main em 29/11 21:54 BRT (#3433) e
+// redefiniu claim_outbound_message e mark_outbound_post_started sem atualizar os hashes aqui.
+// Dai em diante TODO o grupo `authenticated` morria em `restore-versioned-routine-owners`: o
+// DO $owners$ levanta isolated_owner_precondition_rejected e, com ON_ERROR_STOP=1, o psql sai
+// != 0 e o resultado vira `sql-process-failed`, sem dizer qual rotina.
+//   claim_outbound_message: 20261111160000_outbound_post_started.sql (9727aaedd) e depois
+//     20261127200000_pd79_outbound_post_started.sql (#3433) — hash atualizado em 02/12.
+//   mark_outbound_post_started: criada em 20261111160000 e redefinida em 20261127200000 — idem.
+//   enqueue_outbound_message: 20261113130000 (#3064) e 20261113171600; hash de 14/11 (#3069)
+//     MANTIDO — nenhuma migration a tocou depois, e o replay continua produzindo este valor.
+//     ATENCAO: o banco de producao devolve outro SHA para esta rotina (90f46c98... em 02/12),
+//     ou seja producao divergiu da cadeia de migrations do repositorio. Isso e um achado para o
+//     dono, nao motivo para mexer no hash: trocar por aqui quebraria o replay.
+// mark_outbound_post_started e SECURITY DEFINER e escreve em messages, entao tem de rodar como
+// postgres (guard_message_delivery_internal_fields recusa supabase_admin).
+// Ao redefinir qualquer uma destas 8 rotinas numa migration, atualize o hash no MESMO PR:
+//   select encode(sha256(convert_to(pg_get_functiondef(to_regprocedure('<assinatura>')::oid),'UTF8')),'hex');
 export const OWNERSHIP_ROUTINES = Object.freeze([
   ['public.enqueue_outbound_message(uuid,uuid,text,text,text,uuid,uuid,text)', '701f6b3f3085cc86c4aa73ece2ae0e3e03ff54c9abe1eadd6524eda9e7f221b1'],
-  ['public.claim_outbound_message(uuid,uuid,text,integer)', 'df82a503c1c4700d4feef6f7f4c8b4a0c5814339cf9669db05bc1b1142d2bf1b'],
+  ['public.claim_outbound_message(uuid,uuid,text,integer)', 'b2a8258ac6372974a7d005b43131e821221f31164e848d3252070a551c2576bc'],
   ['public.complete_outbound_message(uuid,uuid,text,text)', '31225dd6be1b4c2ec2b5e081626a45f369b9318554250a5f05738ac760675b68'],
   ['public.fail_outbound_message(uuid,uuid,boolean)', '227ba0479f57f65cc7128ffab8b78fdb059f8867ae381d1ab100da7760d98a1b'],
   ['public.get_instance_token(text)', '5082afe06f6d581652c74d67a09bdbdb3317e4600ab223ea2a082997b3ff7777'],
   ['public.enqueue_ai_job(text,text,text,uuid,jsonb,integer,timestamp with time zone,timestamp with time zone,integer)', '866a5819d62fcbaa539029b50d83fed2dc985fd621052829d0bacac8b4fbeeba'],
   ['public.close_conversation_atomic(uuid,uuid,text,text,text,text)', 'ab317cb9f04ddb2fb6b15c8d8c85c4833e1b2452f38dfb16c00db9710d444e41'],
-  ['public.mark_outbound_post_started(uuid,uuid)', '7e41c8053d4c2f03704481fd0f8db46c703751113d571422ff85365d5f32dfbb'],
+  ['public.mark_outbound_post_started(uuid,uuid)', 'e2583fd9beb92d05be17fac46be065ddb0de982b1d3e47d0a60a8784d98bb1ce'],
 ].map(([signature, definition_sha256]) => Object.freeze({ signature, definition_sha256 })));
 
 export const OWNERSHIP_EXECUTOR_OPTIONS = Object.freeze({ timeout: 5_000, killSignal: 'SIGKILL', maxBuffer: 8_192 });
@@ -182,13 +198,13 @@ CREATE TEMP TABLE e2e_owner_before ON COMMIT DROP AS
 WITH expected(ordinal, signature, expected_sha256) AS (
   VALUES
     (1, 'public.enqueue_outbound_message(uuid,uuid,text,text,text,uuid,uuid,text)', '701f6b3f3085cc86c4aa73ece2ae0e3e03ff54c9abe1eadd6524eda9e7f221b1'),
-    (2, 'public.claim_outbound_message(uuid,uuid,text,integer)', 'df82a503c1c4700d4feef6f7f4c8b4a0c5814339cf9669db05bc1b1142d2bf1b'),
+    (2, 'public.claim_outbound_message(uuid,uuid,text,integer)', 'b2a8258ac6372974a7d005b43131e821221f31164e848d3252070a551c2576bc'),
     (3, 'public.complete_outbound_message(uuid,uuid,text,text)', '31225dd6be1b4c2ec2b5e081626a45f369b9318554250a5f05738ac760675b68'),
     (4, 'public.fail_outbound_message(uuid,uuid,boolean)', '227ba0479f57f65cc7128ffab8b78fdb059f8867ae381d1ab100da7760d98a1b'),
     (5, 'public.get_instance_token(text)', '5082afe06f6d581652c74d67a09bdbdb3317e4600ab223ea2a082997b3ff7777'),
     (6, 'public.enqueue_ai_job(text,text,text,uuid,jsonb,integer,timestamp with time zone,timestamp with time zone,integer)', '866a5819d62fcbaa539029b50d83fed2dc985fd621052829d0bacac8b4fbeeba'),
     (7, 'public.close_conversation_atomic(uuid,uuid,text,text,text,text)', 'ab317cb9f04ddb2fb6b15c8d8c85c4833e1b2452f38dfb16c00db9710d444e41'),
-    (8, 'public.mark_outbound_post_started(uuid,uuid)', '7e41c8053d4c2f03704481fd0f8db46c703751113d571422ff85365d5f32dfbb')
+    (8, 'public.mark_outbound_post_started(uuid,uuid)', 'e2583fd9beb92d05be17fac46be065ddb0de982b1d3e47d0a60a8784d98bb1ce')
 )
 SELECT e.ordinal, e.signature, e.expected_sha256, p.oid AS proc_oid,
        p.proowner AS old_owner, pg_catalog.to_regrole('postgres')::oid AS new_owner,
