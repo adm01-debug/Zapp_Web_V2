@@ -11,6 +11,8 @@ type CapturedQuery = {
 const f = vi.hoisted(() => ({
   create: vi.fn(), update: vi.fn(), saveDraft: vi.fn(), replace: vi.fn(), snapshot: vi.fn(), start: vi.fn(), log: vi.fn(),
   gravarAb: vi.fn(async (input: { expectedRevision: number }) => ({ revision: input.expectedRevision + 1 })),
+  // X133 — RPC de limites (dias de envio / não perturbe). Devolve TABLE (array).
+  updateLimits: vi.fn(async (input: { expectedRevision: number }) => [{ campaign_id: 'draft-1', revision: input.expectedRevision + 1 }]),
   resolveAudience: vi.fn(async (_rules: unknown, _limit?: number) => [] as unknown[]),
   countAudience: vi.fn(async (_rules: unknown) => 0),
   supabaseFrom: vi.fn(),
@@ -41,6 +43,7 @@ vi.mock('@/hooks/integrations/useTalkX', () => ({
     campaigns: [],
     createCampaign: { mutateAsync: f.create },
     updateCampaign: { mutateAsync: f.update },
+    updateCampaignLimits: { mutateAsync: f.updateLimits },
     saveDraftCampaign: {
       mutateAsync: async (input: { campaignId: string | null; expectedRevision: number | null; creationKey: string | null; payload: Record<string, unknown> }) => {
         const { campaignId, expectedRevision, payload } = input;
@@ -324,6 +327,90 @@ describe('useCampaignEditor — draft integrity', () => {
     await act(async () => { await result.current.handleSave('draft'); });
 
     expect(ordem).toEqual(['ab', 'snapshot']);
+  });
+
+  // X133 — dias de envio e "não perturbe". `save_talkx_campaign_draft` não
+  // conhece as colunas; elas vão pela RPC de limites, só quando mudam.
+  it('sem mudança de dias/DND a RPC de limites não é chamada (não queima revisão)', async () => {
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => { result.current.setName('Campanha'); result.current.toggleContact('contact-1'); });
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.updateLimits).not.toHaveBeenCalled();
+    const payload = f.create.mock.calls[0]?.[0] ?? {};
+    expect(payload).not.toHaveProperty('send_weekdays');
+    expect(payload).not.toHaveProperty('respect_dnd');
+  });
+
+  it('mudar dias e DND grava pela RPC de limites com o ritmo do rascunho e adota a revisão devolvida', async () => {
+    const ordem: string[] = [];
+    f.updateLimits.mockImplementationOnce(async (input: { expectedRevision: number }) => {
+      ordem.push('limites'); return [{ campaign_id: 'draft-1', revision: input.expectedRevision + 1 }];
+    });
+    f.snapshot.mockImplementationOnce(async (input: { expectedRevision: number }) => {
+      ordem.push(`snapshot@${input.expectedRevision}`); return { eligible: 1, suppressed: 0 };
+    });
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha dias úteis');
+      result.current.toggleContact('contact-1');
+      result.current.setSendWeekdays([5, 1, 2, 3, 4]);
+      result.current.setRespectDnd(false);
+      result.current.setSendInterval([10, 25]);
+      result.current.setTypingDelay([2, 5]);
+    });
+
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.updateLimits).toHaveBeenCalledTimes(1);
+    const draft = f.create.mock.calls[0]?.[0] as Record<string, unknown>;
+    expect(f.updateLimits).toHaveBeenCalledWith({
+      id: 'draft-1',
+      expectedRevision: 1,
+      limits: {
+        send_weekdays: [1, 2, 3, 4, 5],
+        respect_dnd: false,
+        // Sem o ritmo a RPC voltaria os intervalos para a faixa do perfil.
+        speed_profile: draft.speed_profile,
+        send_interval_min: 10000,
+        send_interval_max: 25000,
+        typing_delay_min: 2000,
+        typing_delay_max: 5000,
+      },
+    });
+    // O snapshot usa a revisão que a RPC de limites devolveu (1 → 2).
+    expect(ordem).toEqual(['limites', 'snapshot@2']);
+    expect(result.current.draftRevision).toBe(2);
+
+    // Segundo save sem mudança nas regras: não chama de novo.
+    act(() => { result.current.setName('Campanha dias úteis 2'); });
+    await act(async () => { await result.current.handleSave('draft'); });
+    expect(f.updateLimits).toHaveBeenCalledTimes(1);
+  });
+
+  it('voltar para todos os dias envia send_weekdays [] (JSON null a RPC recusa)', async () => {
+    const campaign = { id: 'c-dias', name: 'Existente', revision: 4, status: 'draft', send_weekdays: [1, 2, 3, 4, 5], respect_dnd: true, audience_source: 'contacts', audience_filters: { contact_ids: ['contact-1'] } } as unknown as Parameters<typeof useCampaignEditor>[0];
+    f.persistedRecipientIds = [{ contact_id: 'contact-1' }];
+    const { result } = renderHook(() => useCampaignEditor(campaign, vi.fn()));
+    expect(result.current.sendWeekdays).toEqual([1, 2, 3, 4, 5]);
+    act(() => { result.current.setSendWeekdays([0, 1, 2, 3, 4, 5, 6]); });
+
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.updateLimits).toHaveBeenCalledWith(expect.objectContaining({
+      id: 'c-dias',
+      expectedRevision: 5,
+      limits: expect.objectContaining({ send_weekdays: [], respect_dnd: true }),
+    }));
+  });
+
+  it('nenhum dia marcado bloqueia o passo 3 e não grava "todos os dias" por engano', async () => {
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => { result.current.setName('Campanha'); result.current.toggleContact('contact-1'); result.current.setSendWeekdays([]); });
+    expect(result.current.canProceed[3]).toBe(false);
+
+    await act(async () => { await result.current.handleSave('draft'); });
+    expect(f.updateLimits).not.toHaveBeenCalled();
   });
 
   // X065/BUG: `set_talkx_campaign_ab` entrou DEPOIS da criacao e ANTES do ponto

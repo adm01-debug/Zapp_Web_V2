@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { z } from "npm:zod@3.23.8";
-import { getCorsHeaders, jsonResponse, Logger, requireEnv } from "../_shared/validation.ts";
+import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { verifyGmailOidcRequest } from "../_shared/hmac-validation.ts";
 import { extractAttachments, ensureValidToken, isGmailReauthError, recordGmailAccountFailure, resetGmailHistoryCursor } from "../_shared/gmail-helpers.ts";
 
@@ -70,6 +70,11 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: getCorsHeaders(req) });
   }
+
+  // M-E30: limite por IP ANTES do OIDC (que busca o JWKS do Google). Folgado
+  // porque o Pub/Sub entrega de poucos IPs; com 429 ele reenvia com backoff.
+  const rl = await enforceRateLimit(`gmail-webhook:${getClientIP(req)}`, 300, 60_000, { req });
+  if (!rl.allowed) return errorResponse("Too many requests", 429, req, 60);
 
   const log = new Logger("gmail-webhook");
 
