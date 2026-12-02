@@ -1,11 +1,16 @@
-import { hasMemoryContent, type ConversationMemoryData } from '@/hooks/crm/useConversationMemory';
+import { hasMemoryContent, type ConversationMemoryData, type MemoryItem } from '@/hooks/crm/useConversationMemory';
 
 /** Teto de itens por lista: a nota de handoff não cresce sem controle. */
 export const HANDOFF_BRIEFING_MAX_ITEMS = 5;
 
-function section(title: string, items: string[]): string | null {
+/** IA-091: hipótese não chega ao colega como fato — o rótulo vai junto. */
+function linha(item: MemoryItem): string {
+  return item.natureza === 'hipotese' ? `- ${item.texto} (hipótese)` : `- ${item.texto}`;
+}
+
+function section(title: string, items: MemoryItem[]): string | null {
   if (items.length === 0) return null;
-  const shown = items.slice(0, HANDOFF_BRIEFING_MAX_ITEMS).map((item) => `- ${item}`);
+  const shown = items.slice(0, HANDOFF_BRIEFING_MAX_ITEMS).map(linha);
   const rest = items.length - HANDOFF_BRIEFING_MAX_ITEMS;
   if (rest > 0) shown.push(`- (+${rest} na memória do contato)`);
   return `${title}:\n${shown.join('\n')}`;

@@ -269,3 +269,43 @@ describe('AIConversationAssistant — cancelamento e disparo repetido (IA-185)',
     expect(checkAlertMock).toHaveBeenCalledTimes(1);
   });
 });
+
+
+describe('AIConversationAssistant — anexos no contexto da análise (IA-139)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    refetchMock.mockResolvedValue(undefined);
+  });
+
+  it('envia a transcrição do áudio mascarada no content, no lugar de "[Áudio]"', async () => {
+    invokeMock.mockResolvedValue({ data: envelope, error: null });
+    const comAudio = [
+      ...messages,
+      {
+        id: 'audio-1',
+        sender: 'contact' as const,
+        content: '[Áudio]',
+        type: 'audio',
+        transcription: 'meu cpf é 123.456.789-09, pode mandar a proposta',
+        created_at: new Date().toISOString(),
+      },
+    ];
+    render(
+      <AIConversationAssistant messages={comAudio} contactId="c1" contactName="c1" isOpen onClose={vi.fn()} />,
+    );
+    // IA-062: com período em dias quem lê o histórico é o servidor; o
+    // enriquecimento do front vale quando a tela manda as mensagens.
+    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro de data' }));
+    fireEvent.click(screen.getByRole('button', { name: /Analisar \(7 msgs\)/ }));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    const body = invokeMock.mock.calls[0][1].body as { messages: Array<{ id: string; content: string; type: string }> };
+    const audio = body.messages.find((m) => m.id === 'audio-1');
+    expect(audio?.type).toBe('audio');
+    expect(audio?.content.startsWith('Áudio transcrito: ')).toBe(true);
+    expect(audio?.content).toContain('pode mandar a proposta');
+    expect(audio?.content).not.toContain('123.456.789');
+    // texto puro continua igual
+    expect(body.messages.find((m) => m.id === 'm0')?.content).toBe('Mensagem 0');
+  });
+});

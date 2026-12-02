@@ -11,12 +11,12 @@ import { createTestQueryClient } from '@/test/mocks/queryClient';
  *  - cabeçalho de pausa com o NOME da campanha (antes `paused` abria a tela
  *    "Campanha em Andamento", que nunca dizia de qual campanha se tratava);
  *  - banner âmbar de pausa com a data em que a campanha foi pausada;
- *  - "Retomar campanha" passa pelo servidor (`startCampaign`) e o modal de
- *    confirmação NÃO fecha antes de a resposta voltar — numa recusa
- *    (janela de envio, por exemplo) o operador continua no modal para tentar
- *    de novo;
- *  - "Encerrar campanha" chama `cancelCampaign` e só volta para a lista depois
- *    que o servidor aceitou;
+ *  - "Retomar campanha" é UM clique, sem modal (decisão do dono, 2026-11-13),
+ *    pelo controlador único `useTalkXLifecycle` (X051): o botão espera o
+ *    servidor (`startCampaign`) e não duplica o toast dele;
+ *  - "Encerrar campanha" abre o diálogo único do ciclo de vida, chama
+ *    `cancelCampaign` e só volta para a lista depois que o servidor aceitou;
+ *    na falha o erro aparece dentro do diálogo, que continua aberto;
  *  - consulta com erro mostra o erro (e não o conteúdo nem o vazio);
  *  - campanha que saiu de "pausada" por fora avisa o contêiner pai.
  */
@@ -39,7 +39,9 @@ const h = vi.hoisted(() => ({
   } as QueryState,
   refetchCampaigns: vi.fn(),
   startCampaign: vi.fn(),
+  pauseCampaign: vi.fn(),
   cancelCampaign: vi.fn(),
+  updateCampaign: { mutateAsync: vi.fn() },
   onBack: vi.fn(),
   onStatusChange: vi.fn(),
 }));
@@ -53,7 +55,9 @@ vi.mock('@/hooks/integrations/useTalkX', () => ({
     isFetching: h.state.isFetching,
     refetchCampaigns: h.refetchCampaigns,
     startCampaign: h.startCampaign,
+    pauseCampaign: h.pauseCampaign,
     cancelCampaign: h.cancelCampaign,
+    updateCampaign: h.updateCampaign,
   }),
 }));
 
@@ -203,7 +207,10 @@ describe('TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)', () =>
     render(view());
 
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar campanha' }));
-    expect(screen.getByText('Encerrar campanha?')).toBeTruthy();
+    // diálogo único do ciclo de vida (X051), com o vocabulário da tela e o nome da campanha
+    const dialog = screen.getByRole('alertdialog');
+    expect(within(dialog).getByText('Encerrar campanha?')).toBeTruthy();
+    expect(within(dialog).getByText('Reativação de Leads')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
     expect(h.cancelCampaign).toHaveBeenCalledWith('camp-pausada-1');
@@ -212,9 +219,11 @@ describe('TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)', () =>
 
     await act(async () => { resolveCancel(); });
     await waitFor(() => expect(h.onBack).toHaveBeenCalledTimes(1));
+    expect(toast.warning).toHaveBeenCalledWith('Campanha encerrada.');
+    expect(h.startCampaign).not.toHaveBeenCalled();
   });
 
-  it('encerrar com a chamada estourando: avisa o operador, não navega e mantém o modal', async () => {
+  it('encerrar com a chamada estourando: erro em português dentro do diálogo, sem navegar', async () => {
     setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
     h.cancelCampaign.mockRejectedValue(new Error('falha de rede T13'));
 
@@ -222,7 +231,11 @@ describe('TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)', () =>
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar campanha' }));
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
 
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao encerrar a campanha.'));
+    const alerta = await screen.findByRole('alert');
+    expect(alerta.textContent).toContain('Erro ao encerrar a campanha.');
+    expect(alerta.textContent).not.toContain('falha de rede T13');
+    expect(toast.error).not.toHaveBeenCalled();
+    expect(toast.warning).not.toHaveBeenCalled();
     expect(h.onBack).not.toHaveBeenCalled();
     expect(screen.getByText('Encerrar campanha?')).toBeTruthy();
   });

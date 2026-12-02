@@ -18,8 +18,8 @@ import { PrimaryButton, GhostButton, Pill } from '@/components/dashboard/overvie
 import { cn } from '@/lib/utils';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { useAudienceEstimate } from '@/hooks/integrations/useTalkXSegments';
-import { useTalkXCampaignSummary } from '@/hooks/integrations/useTalkXCampaignSummary';
-import { useCampaignEditor, completedRules, explainDraftSaveError, VARIABLES, MORE_VARIABLES, MESSAGE_LIMIT, MESSAGE_TEMPLATES, MEDIA_TYPES, CAMPAIGN_NAME_MIN_LENGTH, CAMPAIGN_NAME_MAX_LENGTH, type WizardStep } from './useCampaignEditor';
+import { useWizardAudienceSummary, wizardDurationLabel, type WizardAudienceSummary } from './useWizardAudienceSummary';
+import { useCampaignEditor, explainDraftSaveError, VARIABLES, MORE_VARIABLES, MESSAGE_LIMIT, MESSAGE_TEMPLATES, MEDIA_TYPES, CAMPAIGN_NAME_MIN_LENGTH, CAMPAIGN_NAME_MAX_LENGTH, type WizardStep } from './useCampaignEditor';
 import { TalkXContactSelector } from './TalkXContactSelector';
 import { TalkXAudienceFilters } from './TalkXAudienceFilters';
 import { TalkXWizardDelivery, TalkXWizardReview } from './TalkXWizardDelivery';
@@ -68,6 +68,8 @@ export type WizardState = ReturnType<typeof useCampaignEditor>;
 export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, routeStep, routeReturnTo, onRouteStepChange, onDraftIdentity }: Props) {
   const ed = useCampaignEditor(campaign, onClose, initial);
   const { hasUnsavedChanges } = ed;
+  // X131 — resumo do público pelo servidor, um só para rail, Entrega e Revisão.
+  const audience = useWizardAudienceSummary(ed);
 
   // E61/E73: avisa na saída da ABA apenas quando existe alteração realmente
   // pendente. Antes bastava ter nome ou contato selecionado — um rascunho já
@@ -231,8 +233,8 @@ export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, ro
         <div className="min-w-0 space-y-4">
           {step === 1 && <StepAudience ed={ed} />}
           {step === 2 && <StepMessage ed={ed} />}
-          {step === 3 && <TalkXWizardDelivery ed={ed} />}
-          {step === 4 && <TalkXWizardReview ed={ed} campaign={campaign} onLaunched={(id, status) => onLaunched?.(id, status)} onEditStep={openStepFromReview} />}
+          {step === 3 && <TalkXWizardDelivery ed={ed} audience={audience} />}
+          {step === 4 && <TalkXWizardReview ed={ed} audience={audience} campaign={campaign} onLaunched={(id, status) => onLaunched?.(id, status)} onEditStep={openStepFromReview} />}
 
           {/* TL-138: rodapé fixo — Voltar / Salvar rascunho / Continuar sempre à vista */}
           <div className="sticky bottom-0 z-20 flex items-center justify-between gap-3 flex-wrap rounded-xl border border-border/70 bg-background/95 px-3 py-2.5 backdrop-blur">
@@ -269,7 +271,7 @@ export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, ro
           </div>
         </div>
 
-        {step < 4 && <WizardRail ed={ed} />}
+        {step < 4 && <WizardRail ed={ed} audience={audience} />}
       </div>
 
       {/* TL-138 — saída com pendência: o modal do kit só aparece quando existe
@@ -824,7 +826,7 @@ function SegmentPreviewCard({ segment, estimatedCount }: { segment: { id: string
   );
 }
 
-function WizardRail({ ed }: { ed: WizardState }) {
+function WizardRail({ ed, audience }: { ed: WizardState; audience: WizardAudienceSummary }) {
   const sample = ed.contacts?.[0];
   // Review da PR #909: sem os campos customizados reais do contato de
   // exemplo, o preview sempre mostrava "[variavel]" mesmo quando o envio
@@ -848,40 +850,24 @@ function WizardRail({ ed }: { ed: WizardState }) {
   // X131 — o público do resumo vem do SERVIDOR (a mesma RPC que decide o disparo), nunca de
   // contagem local. Sem recorte consultável (origem sem filtro, segmento não escolhido, regras
   // incompletas) o resumo é "indisponível" e mostra "—", nunca um "0" que pareça contagem real.
-  const completeRules = useMemo(() => completedRules(ed.audienceRules ?? { groups: [] }), [ed.audienceRules]);
-  const hasRules = completeRules.groups.some((group) => group.rules.length > 0);
-  const summarySegmentIds = ed.audienceSource === 'segment' ? ed.segmentIds : [];
-  const hasSegments = summarySegmentIds.length > 0;
-  const summaryEnabled = (ed.audienceSource === 'contacts' && hasRules) || hasSegments;
-  const summary = useTalkXCampaignSummary({
-    rules: ed.audienceSource === 'contacts' ? completeRules : null,
-    segmentIds: hasSegments ? summarySegmentIds : null,
-    enabled: summaryEnabled,
-  });
-  const manualCount = ed.audienceSource === 'contacts' ? ed.selectedContacts.length : 0;
-  // Seleção manual + regras: o disparo manda `contact_ids` e o servidor conta só as regras, então o
-  // número dele não é o público desta campanha. Sem regras, o público é a própria seleção.
-  const manualNarrows = manualCount > 0 && hasRules;
+  // Seleção manual + regras (`manualNarrows`): o disparo manda `contact_ids` e o servidor conta
+  // só as regras — fica tudo "—". Sem regras, o público é a própria seleção.
   const NO_VALUE = '—';
   let totalValue = NO_VALUE;
   let eligibleValue = NO_VALUE;
   let blockedValue = NO_VALUE;
   let eligibleSub: string | undefined;
   let blockedSub: string | undefined;
-  if (manualNarrows) {
-    // fica tudo "—": nenhum número do servidor vale aqui
-  } else if (summaryEnabled) {
-    if (summary.isLoading) {
-      totalValue = '…'; eligibleValue = '…'; blockedValue = '…';
-    } else if (!summary.isError) {
-      totalValue = fmtInt(summary.total);
-      eligibleValue = fmtInt(summary.eligible);
-      blockedValue = fmtInt(summary.suppressed);
-      eligibleSub = summary.total > 0 ? fmtPct(summary.eligible, summary.total) : undefined;
-      blockedSub = summary.total > 0 ? fmtPct(summary.suppressed, summary.total) : undefined;
-    }
-  } else if (manualCount > 0) {
-    totalValue = fmtInt(manualCount);
+  if (audience.status === 'loading') {
+    totalValue = '…'; eligibleValue = '…'; blockedValue = '…';
+  } else if (audience.status === 'server') {
+    totalValue = fmtInt(audience.total);
+    eligibleValue = fmtInt(audience.eligible);
+    blockedValue = fmtInt(audience.suppressed);
+    eligibleSub = audience.total > 0 ? fmtPct(audience.eligible, audience.total) : undefined;
+    blockedSub = audience.total > 0 ? fmtPct(audience.suppressed, audience.total) : undefined;
+  } else if (audience.status === 'manual') {
+    totalValue = fmtInt(audience.manualCount);
   }
   return (
     <div className="space-y-4 min-w-0">
@@ -891,7 +877,7 @@ function WizardRail({ ed }: { ed: WizardState }) {
           <StatTile icon={Check} color="green" label="Elegíveis para envio" value={eligibleValue} sub={eligibleSub} subTone="text-dash-green" />
           <StatTile icon={Ban} color="red" label="Bloqueados por supressão" value={blockedValue} sub={blockedSub} subTone="text-dash-red" />
           <StatTile icon={CalendarDays} color="violet" label="Início" value={start === 'Imediato' ? 'Imediato' : start.split(',')[0]} sub={start === 'Imediato' ? 'ao lançar' : start.split(',')[1]?.trim()} />
-          <StatTile icon={Clock} color="amber" label="Duração estimada" value={ed.estimatedTime ?? '—'} sub={`~${ed.messagesPerMinute} msg/min`} />
+          <StatTile icon={Clock} color="amber" label="Duração estimada" value={wizardDurationLabel(audience, ed.estimatedTime) ?? '—'} sub={`~${ed.messagesPerMinute} msg/min`} />
           <StatTile icon={MessageSquare} color="green" label="Canal" value="WhatsApp" sub={ed.hasMedia ? `Texto + ${ed.mediaType}` : 'Mensagem única'} />
         </div>
       </RailCard>

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
@@ -60,7 +60,16 @@ const wrapper = ({ children }: { children: React.ReactNode }) =>
     children,
   );
 
-const criadoAgora = (min = 1) => new Date(Date.now() - min * 60_000).toISOString();
+/**
+ * Relógio fixo: `useAIStats` agrupa a série diária por dia em America/Sao_Paulo e o
+ * último balde é "hoje". Com `Date.now()` real, um run que começa antes e termina depois
+ * da meia-noite de SP (o caso real de 02/12/2026, run 46798234739) datava as análises no
+ * dia anterior e o balde de hoje vinha zerado — CI vermelha sem nenhuma mudança de código.
+ * 15:00Z = 12:00 em São Paulo, longe de qualquer virada de dia nos dois fusos.
+ */
+const AGORA = new Date('2026-11-20T15:00:00.000Z');
+
+const criadoAgora = (min = 1) => new Date(AGORA.getTime() - min * 60_000).toISOString();
 const analise = (sentiment: unknown) => ({ sentiment, sentiment_score: null, created_at: criadoAgora() });
 
 /** pt-BR (positivo), legado EN (negative/neutral), crítico, desconhecido e ausente. */
@@ -75,9 +84,15 @@ const CONJUNTO = [
 
 describe('useAIStats — agregado do Dashboard no vocabulário canônico (IA-SENTIMENT-001)', () => {
   beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ['Date'] });
+    vi.setSystemTime(AGORA);
     filaAnalises.length = 0;
     filaMensagens.length = 0;
     alertasAudit = [];
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('conta pt-BR, traduz o legado EN, soma o crítico ao negativo e não inventa neutro', async () => {
@@ -118,8 +133,14 @@ describe('useAIStats — agregado do Dashboard no vocabulário canônico (IA-SEN
 
 describe('useRecentSentimentAlerts — alertas no vocabulário canônico (IA-SENTIMENT-001)', () => {
   beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ['Date'] });
+    vi.setSystemTime(AGORA);
     filaAnalises.length = 0;
     alertasAudit = [];
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   const linha = (over: Record<string, unknown>) => ({

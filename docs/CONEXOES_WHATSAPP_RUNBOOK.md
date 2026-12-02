@@ -168,7 +168,8 @@ Qualquer outro caso recebe **401** (`unauthorizedResponse`).
 e a tabela `connection_health_logs` (`:3-15`) guarda o histórico.
 
 O card de conexão mostra o resultado: rótulos "Saudável / Degradado / Timeout /
-Erro / Desconectado" e o tempo de resposta em ms
+Erro / Sem credencial / Desconectado" (E13: `no_credentials` = instância sem
+credencial própria ou 401/403 do provedor) e o tempo de resposta em ms
 (`src/components/connections/ConnectionCard.tsx:110-123`).
 O painel de diagnóstico **não** dispara o health-check sozinho — só relê o que
 está salvo (`src/components/diagnostics/ConnectionHealthPanel.tsx:72-78`).
@@ -179,9 +180,13 @@ está salvo (`src/components/diagnostics/ConnectionHealthPanel.tsx:72-78`).
   no futuro, as ações que fazem a instância se reconectar ficam bloqueadas:
   `connect`, `restart-instance`, `disconnect`, `create-instance` e
   `create-connection` (`supabase/functions/evolution-api/index.ts:195`).
-- Quem lê a chave é a **Edge**, não o front (`:190-197`); o `SELECT` dessa tabela
-  é admin/supervisor. O banner, por isso, mostra a mensagem que a Edge devolve
-  (`src/components/alerts/EvolutionDisconnectBanner.tsx:58-69`).
+- Quem lê a chave é a **Edge**, não o front; o `SELECT` dessa tabela é
+  admin/supervisor. A Edge expõe a leitura `maintenance-status` (qualquer
+  autenticado, sem instância, só `{ until, active }`), e o banner
+  (`src/hooks/integrations/useWhatsAppMaintenanceWindow.ts`) avisa a janela antes
+  do clique e desabilita o Reconectar da faixa (SL-017). Depois do clique, segue
+  mostrando a mensagem que a Edge devolve. A tela de Conexões não desabilita
+  botões: depende da recusa da Edge.
 - **Por que isso existe:** insistir no login durante um bloqueio da Meta
   *estende* o bloqueio. Ver `docs/runbooks/bloqueio-meta.md`. O teste de
   regressão é
@@ -221,8 +226,9 @@ Regra prática: 401 **na porta de entrada** (cron → Edge) = segredo; 401
   nova gera alerta + e-mail; a base de dedupe (`dedupe_key`) existe em
   `supabase/migrations/20261006155408_warroom_alerts_dedupe_key_sla_monitor.sql`,
   mas é do monitor de SLA.
-- **L4 — banner:** o front não lê a janela de manutenção; depende da mensagem
-  devolvida pela Edge.
+- **L4 — banner:** resolvida na faixa global (SL-017, leitura
+  `evolution-api/maintenance-status`). A tela de Conexões ainda depende da
+  mensagem devolvida pela Edge.
 
 ## 9. Verificação rápida (testes que existem hoje)
 

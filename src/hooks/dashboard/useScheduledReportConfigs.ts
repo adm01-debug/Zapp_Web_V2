@@ -2,6 +2,9 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { readEdgeErrorBody } from '@/lib/invokeEdge';
+import { nextScheduledSend } from '@/lib/scheduledReportSchedule';
+
+const AGENDAVEIS = new Set(['daily', 'weekly', 'biweekly', 'monthly']);
 
 export interface ScheduledReportForm {
   name: string;
@@ -37,20 +40,11 @@ export function useScheduledReportConfigs() {
     },
   });
 
-  // Memo do próximo envio: espelha a regra da edge (send-scheduled-report) para
-  // que o cron do pg_cron eleja a config no momento correto.
-  const calculateNextSendAt = (frequency: string): string | null => {
-    const next = new Date();
-    switch (frequency) {
-      case 'daily': next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break;
-      case 'weekly': next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break;
-      case 'biweekly': next.setDate(next.getDate() + 14); next.setHours(8, 0, 0, 0); break;
-      case 'monthly': next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break;
-      // custom é sob demanda (botão "Enviar agora") — nunca agenda.
-      default: return null;
-    }
-    return next.toISOString();
-  };
+  // Memo do próximo envio: a MESMA regra da edge (send-scheduled-report), 08:00 de Brasília
+  // (DASH-082), para que o cron do pg_cron eleja a config no momento correto.
+  const calculateNextSendAt = (frequency: string): string | null =>
+    // custom é sob demanda (botão "Enviar agora") e frequência desconhecida não agenda.
+    AGENDAVEIS.has(frequency) ? nextScheduledSend(frequency) : null;
 
   const createConfig = useMutation({
     mutationFn: async (form: ScheduledReportForm) => {
