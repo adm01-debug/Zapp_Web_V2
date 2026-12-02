@@ -99533,11 +99533,11 @@
         },
         {
           "all_tables": false,
-          "delete": true,
+          "delete": false,
           "insert": true,
           "publication": "supabase_realtime_messages_publication",
-          "truncate": true,
-          "update": true
+          "truncate": false,
+          "update": false
         }
       ],
       "tables": [
@@ -99724,37 +99724,7 @@
         {
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
-          "table": "messages_2026_11_28"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_29"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_30"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_01"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_02"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_03"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_04"
+          "table": "messages"
         }
       ]
     },
