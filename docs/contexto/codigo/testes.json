@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2942,
+ "total": 2946,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2638
+  "unit": 2642
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2200
+   "arquivos": 2204
   },
   {
    "padrao": "outro",
@@ -4994,6 +4994,16 @@
     "src/components/connections/ConnectionAuditDialog.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/components/connections/ConnectionCapabilitiesDialog.tsx",
+    "src/hooks/connections/useConnectionCapabilities.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/connections/__tests__/ConnectionCard.a11y.test.tsx",
@@ -11124,12 +11134,21 @@
   {
    "arquivo": "src/components/multiplix/__tests__/fundacaoVisual.test.tsx",
    "tipo": "unit",
-   "linhas": 377,
+   "linhas": 382,
    "testa": [
     "src/components/multiplix/MultiplixMonitor.tsx",
     "src/components/multiplix/MultiplixView.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/multiplix/MultiplixConnectionPicker.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixMonitor.a11y.test.tsx",
@@ -11210,9 +11229,18 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "src/components/multiplix/MultiplixSavedAudiences.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 159,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
@@ -11221,7 +11249,7 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 154,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
@@ -11230,7 +11258,7 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 85,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
@@ -11239,7 +11267,7 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 203,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
@@ -11248,7 +11276,7 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.lista-virtualizada.test.tsx",
    "tipo": "unit",
-   "linhas": 253,
+   "linhas": 258,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
@@ -11257,7 +11285,7 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.painel01.test.tsx",
    "tipo": "unit",
-   "linhas": 304,
+   "linhas": 309,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
@@ -11266,16 +11294,16 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
    "tipo": "unit",
-   "linhas": 181,
+   "linhas": 244,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
-   "casos": 2
+   "casos": 6
   },
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.tres-regioes.test.tsx",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 161,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
@@ -19759,12 +19787,12 @@
   {
    "arquivo": "src/hooks/integrations/__tests__/useMultiplixDispatches.criacao.test.tsx",
    "tipo": "unit",
-   "linhas": 280,
+   "linhas": 298,
    "testa": [
     "src/hooks/integrations/useMultiplixAudience.ts",
     "src/hooks/integrations/useMultiplixDispatches.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useMultiplixDispatches.edge.test.tsx",
@@ -19795,6 +19823,15 @@
     "src/hooks/integrations/useMultiplixReplies.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/integrations/useMultiplixSendConnections.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/usePersonalStickers.identidade.test.tsx",
@@ -27106,6 +27143,7 @@
   "src/components/connections/BusinessHoursDialog.tsx": 1,
   "src/components/connections/BusinessHoursIndicator.tsx": 1,
   "src/components/connections/ConnectionAuditDialog.tsx": 1,
+  "src/components/connections/ConnectionCapabilitiesDialog.tsx": 1,
   "src/components/connections/ConnectionCard.tsx": 6,
   "src/components/connections/ConnectionDisconnectDialog.tsx": 1,
   "src/components/connections/ConnectionQueuesDialog.tsx": 1,
@@ -27502,7 +27540,9 @@
   "src/components/monitoring/hooks/useInboxSilence.ts": 1,
   "src/components/monitoring/hooks/useMonitoringData.ts": 3,
   "src/components/monitoring/hooks/useMonitoringNotifications.ts": 2,
+  "src/components/multiplix/MultiplixConnectionPicker.tsx": 1,
   "src/components/multiplix/MultiplixMonitor.tsx": 9,
+  "src/components/multiplix/MultiplixSavedAudiences.tsx": 1,
   "src/components/multiplix/MultiplixView.tsx": 9,
   "src/components/notifications/NotificationItem.tsx": 1,
   "src/components/notifications/NotificationSettingsPanel.tsx": 3,
@@ -27950,6 +27990,7 @@
   "src/hooks/communication/useTextToSpeech.ts": 5,
   "src/hooks/communication/useTranscriptionNotifications.ts": 4,
   "src/hooks/communication/useVoiceAgent.ts": 4,
+  "src/hooks/connections/useConnectionCapabilities.ts": 1,
   "src/hooks/connections/useConnectionsHealth.ts": 1,
   "src/hooks/contacts/useContactSearchV2.ts": 2,
   "src/hooks/contacts/useContactsV2Flags.ts": 1,
@@ -28063,6 +28104,7 @@
   "src/hooks/integrations/useMultiplixAudience.ts": 3,
   "src/hooks/integrations/useMultiplixDispatches.ts": 9,
   "src/hooks/integrations/useMultiplixReplies.ts": 1,
+  "src/hooks/integrations/useMultiplixSendConnections.ts": 1,
   "src/hooks/integrations/usePersonalStickers.ts": 3,
   "src/hooks/integrations/useQuarantineMedia.ts": 4,
   "src/hooks/integrations/useTalkX.ts": 27,
@@ -28742,6 +28784,7 @@
    "src/hooks/integrations/useCatalogQuickSearch.ts",
    "src/hooks/integrations/useExternalEvolution.ts",
    "src/hooks/integrations/useMetaCAPIData.ts",
+   "src/hooks/integrations/useMultiplixSavedAudiences.ts",
    "src/hooks/integrations/useQuarantineForMessage.ts",
    "src/hooks/integrations/useSyncToCRM.ts",
    "src/hooks/integrations/useTalkXConnectionStatus.ts",

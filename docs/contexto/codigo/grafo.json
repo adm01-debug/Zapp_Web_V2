@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2499,
- "arestas": 8645,
+ "nos": 2505,
+ "arestas": 8671,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,15 +10,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 457
+   "importado_por": 460
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 427
+   "importado_por": 429
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 232
+   "importado_por": 233
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 179
+   "importado_por": 181
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -54,11 +54,11 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 105
+   "importado_por": 107
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/hooks/ui/use-toast.ts",
-   "importado_por": 73
+   "importado_por": 74
   },
   {
    "arquivo": "src/hooks/tasks/workItem.types.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
-   "importado_por": 63
+   "importado_por": 65
   },
   {
    "arquivo": "src/components/ui/switch.tsx",

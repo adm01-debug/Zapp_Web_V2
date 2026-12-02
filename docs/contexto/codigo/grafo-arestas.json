@@ -1339,9 +1339,18 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/inbox/useConnectionAuditLogs.ts"
   ],
+  "src/components/connections/ConnectionCapabilitiesDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/toggle-group.tsx",
+   "src/hooks/connections/useConnectionCapabilities.ts",
+   "src/hooks/ui/use-toast.ts"
+  ],
   "src/components/connections/ConnectionCard.tsx": [
    "src/components/connections/BusinessHoursIndicator.tsx",
    "src/components/connections/ConnectionAuditDialog.tsx",
+   "src/components/connections/ConnectionCapabilitiesDialog.tsx",
    "src/components/connections/ConnectionDeleteDialog.tsx",
    "src/components/connections/ConnectionDisconnectDialog.tsx",
    "src/components/ui/badge.tsx",
@@ -5430,6 +5439,11 @@
    "src/components/monitoring/hooks/types.ts",
    "src/hooks/system/useNotificationSettings.ts"
   ],
+  "src/components/multiplix/MultiplixConnectionPicker.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/ui/select.tsx",
+   "src/hooks/integrations/useMultiplixSendConnections.ts"
+  ],
   "src/components/multiplix/MultiplixMonitor.tsx": [
    "src/components/catalog/useSendProduct.ts",
    "src/components/talkx/talkxShared.ts",
@@ -5442,8 +5456,21 @@
    "src/hooks/integrations/useMultiplixReplies.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/multiplix/MultiplixSavedAudiences.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/toggle-group.tsx",
+   "src/hooks/integrations/useMultiplixAudience.ts",
+   "src/hooks/integrations/useMultiplixDispatches.ts",
+   "src/hooks/integrations/useMultiplixSavedAudiences.ts"
+  ],
   "src/components/multiplix/MultiplixView.tsx": [
+   "src/components/multiplix/MultiplixConnectionPicker.tsx",
    "src/components/multiplix/MultiplixMonitor.tsx",
+   "src/components/multiplix/MultiplixSavedAudiences.tsx",
    "src/components/talkx/TalkXMessageEditor.tsx",
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/alert-dialog.tsx",
@@ -9086,6 +9113,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/connections/useConnectionCapabilities.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/connections/useConnectionOptions.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -9758,6 +9789,13 @@
    "src/hooks/integrations/useMultiplixDispatches.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/calls/phone.ts"
+  ],
+  "src/hooks/integrations/useMultiplixSavedAudiences.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useMultiplixSendConnections.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/whatsapp/sendConnection.ts"
   ],
   "src/hooks/integrations/usePersonalStickers.ts": [
    "src/components/inbox/stickers/StickerTypes.ts",

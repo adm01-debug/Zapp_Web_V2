@@ -17219,7 +17219,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "actions"
    ],
@@ -20585,7 +20585,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 62,
+   "usada_no_front": 64,
    "usada_em_edges": [
     "_shared",
     "actions",
@@ -21083,7 +21083,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "ai-auto-tag"
    ],
@@ -31864,7 +31864,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "ai-auto-tag"
    ],
@@ -32142,7 +32142,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 25,
+   "usada_no_front": 27,
    "usada_em_edges": [
     "_shared",
     "batch-fetch-avatars",
@@ -33282,7 +33282,7 @@
   {
    "nome": "is_admin_or_supervisor",
    "definida": true,
-   "usada_em": 26
+   "usada_em": 28
   },
   {
    "nome": "is_contact_visible_to_user",

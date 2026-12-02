@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 963,
+ "total": 966,
  "orfaos": 37,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -1913,12 +1913,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/connections/ConnectionCapabilitiesDialog.tsx",
+   "exports": [
+    "ConnectionCapabilitiesDialog"
+   ],
+   "export_default": null,
+   "linhas": 148,
+   "dominio": "components/connections",
+   "hooks_locais": [
+    "useConnectionCapabilities"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/connections/ConnectionCard.tsx",
    "exports": [
     "ConnectionCard"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 289,
    "dominio": "components/connections",
    "hooks_locais": [
     "useUserRole"
@@ -9446,6 +9462,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/multiplix/MultiplixConnectionPicker.tsx",
+   "exports": [
+    "MultiplixConnectionPicker"
+   ],
+   "export_default": null,
+   "linhas": 73,
+   "dominio": "components/multiplix",
+   "hooks_locais": [
+    "useMultiplixSendConnections"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/multiplix/MultiplixMonitor.tsx",
    "exports": [
     "MultiplixMonitor"
@@ -9467,12 +9499,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/multiplix/MultiplixSavedAudiences.tsx",
+   "exports": [
+    "MultiplixSavedAudiences"
+   ],
+   "export_default": null,
+   "linhas": 186,
+   "dominio": "components/multiplix",
+   "hooks_locais": [
+    "useMultiplixAudienceApply",
+    "useMultiplixAudienceSave",
+    "useMultiplixSavedAudiences"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/multiplix/MultiplixView.tsx",
    "exports": [
     "MultiplixView"
    ],
    "export_default": "MultiplixView",
-   "linhas": 979,
+   "linhas": 1065,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useCreateMultiplixDispatch",
@@ -14002,7 +14052,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 230,
+   "usado_por": 231,
    "orfao": false
   },
   {
@@ -14039,7 +14089,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 423,
+   "usado_por": 425,
    "orfao": false
   },
   {
@@ -14214,7 +14264,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 102,
    "orfao": false
   },
   {
@@ -14490,7 +14540,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 179,
+   "usado_por": 181,
    "orfao": false
   },
   {
@@ -14833,7 +14883,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "orfao": false
   },
   {
@@ -15115,7 +15165,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 10,
    "orfao": false
   },
   {

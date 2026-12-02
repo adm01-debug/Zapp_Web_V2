@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eafca0d33a` · branch `main` · 2026-12-02 06:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83c20c53a2` · branch `main` · 2026-12-02 06:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1801,6 +1801,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SpeechErrorCode | permission \| no-speech \| network \| device \| unknown | `src/hooks/communication/useSpeechToText.ts` |
 | SinalConclusao | transicao_de_status \| carimbo_recente \| ausente | `src/hooks/communication/useTranscriptionNotifications.ts` |
 | MotivoAviso | responsavel_proprio \| sem_responsavel \| responsavel_desconhecido \| consulta_sem_resposta \| outro_responsavel | `src/hooks/communication/useTranscriptionNotifications.ts` |
+| CapabilityState | unset \| yes \| no | `src/hooks/connections/useConnectionCapabilities.ts` |
+| SaveCapabilitiesResult | saved \| denied \| error | `src/hooks/connections/useConnectionCapabilities.ts` |
+| CAPABILITY_KEYS | { cap: 'ptt', label: 'Áudio / nota de voz' }, { cap: 'image', label: 'Imagem' }, { cap: 'video', label: 'Vídeo' }, { cap: 'document', label: 'Documento' }, | `src/hooks/connections/useConnectionCapabilities.ts` |
 | INSTANCE_PAUSES_CONEXOES_KEY | ...INSTANCE_PAUSES_QUERY_KEY, 'conexoes' | `src/hooks/connections/useInstancePauseControls.ts` |
 | CONTACTS_V2_AREAS | 'toolbar', 'cards', 'detalhe', 'empresa', 'edicao', 'protecao' | `src/hooks/contacts/useContactsV2Flags.ts` |
 | AttachmentType | catalog \| product_photo \| price_table \| mockup | `src/hooks/copilot/useAttachmentSuggestion.ts` |
@@ -1857,6 +1860,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | GmailLabelMessageListVisibility | show \| hide | `src/hooks/integrations/useGmailLabels.ts` |
 | MultiplixReplyAttribution | linked \| inferred | `src/hooks/integrations/useMultiplixReplies.ts` |
 | MultiplixRepliesStatus | idle \| loading \| error \| empty \| ready | `src/hooks/integrations/useMultiplixReplies.ts` |
+| MULTIPLIX_SAVED_AUDIENCES_KEY | 'multiplix-saved-audiences' | `src/hooks/integrations/useMultiplixSavedAudiences.ts` |
 | QuarantineFilter | all \| pending \| allowed \| deleted \| whitelisted | `src/hooks/integrations/useQuarantineMedia.ts` |
 | QuarantineDecision | allowed \| deleted \| whitelisted | `src/hooks/integrations/useQuarantineMedia.ts` |
 | TalkXRecurrenceFrequency | daily \| weekly | `src/hooks/integrations/useTalkX.ts` |
@@ -1928,11 +1932,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DEPARTMENT_AUDIT_ACTIONS | 'accept_invite', 'create_invite', 'join_department', 'leave_department', 'remove_member', 'update_settings', 'delete_department', 'create_department', 'update_role', 'kick_member', 'create_group', 'delete_group', 'whatsapp_updated', 'access_requested', 'invite_created', 'invite_revoked', 'invite_acc … | `src/hooks/team-chat/teamChatTypes.ts` |
 | TeamMessageStatusType | sending \| sent \| delivered \| read \| failed \| deleted | `src/hooks/team-chat/teamMessageStatus.ts` |
 | TeamFileKind | image \| document \| audio \| other | `src/hooks/team-chat/useTeamFiles.ts` |
-| TEAM_FILE_REACTION_MEDIA_TYPES | 'sticker', 'emoji', 'audio_meme' | `src/hooks/team-chat/useTeamFiles.ts` |
-| DensityMode | comfortable \| compact \| dense | `src/hooks/ui/useDensity.ts` |
-| Theme | light \| dark \| system | `src/hooks/ui/useTheme.ts` |
-| ResolvedTheme | light \| dark | `src/hooks/ui/useTheme.ts` |
-| … +177 linhas — lista completa em `context.json` | | |
+| … +181 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2754,6 +2754,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **computeSparklines(logs: HealthLog[], msgs: { sender: string; created_at: string }[], now: Date, period: TimePeriod)** — `src/components/monitoring/hooks/useMonitoringData.ts`
   ```
   const r: SparklineData = { messages: [], latency: [], uptime: [] }; const ms = periodMs[period]; const bucketSize = ms / 8; for (let i = 7; i >= 0; i--) { const s = new Date(now.getTime() - (i + 1) * bucketSize); const e = new Date(now.getTime() - i * bucketSize); const hl = logs.filter(l => { const t = new Date(l.checked_at); return t >= s && t < e; }); const hh = hl.filter(l => HEALTHY_STATUSES.includes(l.status)); r.uptime.push(hl.length > 0 ? Math.round((hh.length / hl.length) * 100) : 100); …
+  ```
+- **applyAudience(audienceId: string, audienceName: string)** — `src/components/multiplix/MultiplixSavedAudiences.tsx`
+  ```
+  setApplyingId(audienceId); try { const result = await apply.mutateAsync({ audienceId, exclude: { companyIds: excludedIds }, }); const ids = [...new Set(result.recipients.map((r) => r.company_id).filter(Boolean))]; if (ids.length === 0) { toast.info(`O público "${audienceName}" não trouxe nenhuma empresa elegível agora.`); return; } onApply(ids); } catch (e) { toast.error(audienceErrorText(e, 'Não foi possível aplicar o público. Tente de novo.')); } finally { setApplyingId(null); }
+  ```
+- **applySavedAudience(companyIds: string[])** — `src/components/multiplix/MultiplixView.tsx`
+  ```
+  const next = new Set(selected); let added = 0; let cut = 0; for (const id of companyIds) { if (excluded.has(id) || next.has(id)) continue; if (next.size >= POLICY_MAX_IDS) { cut += 1; continue; } next.add(id); added += 1; } setSelected(next); if (cut > 0) { toast.error(`Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo: ${fmtInt(cut)} empresa(s) do público ficaram de fora.`); } else { toast.success(`${fmtInt(added)} empresa(s) do público adicionada(s) à seleção.`); }
   ```
 - **ScoreGauge({ score }: { score: number })** — `src/components/nps/NPSDashboard.tsx`
   ```
@@ -3849,6 +3857,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `RPC_TIMEOUT_MS` | `15` | `src/components/monitoring/hooks/useInboxSilence.ts` |
 | `HOUR_MS` | `60` | `src/components/monitoring/hooks/useMonitoringData.ts` |
 | `DAY_MS` | `24` | `src/components/monitoring/hooks/useMonitoringData.ts` |
+| `AUTOMATICA` | `'auto'` | `src/components/multiplix/MultiplixConnectionPicker.tsx` |
 | `LEGACY_UNQUEUED_PAUSE_REASON` | `'legacy_queue_unmaterialized'` | `src/components/multiplix/MultiplixMonitor.tsx` |
 | `RAMO_NAO_INFORMADO` | `'Não informado'` | `src/components/multiplix/MultiplixView.tsx` |
 | `MULTIPLIX_MESSAGE_MAX_CHARS` | `65` | `src/components/multiplix/MultiplixView.tsx` |
@@ -3997,8 +4006,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MAX_HEIGHT` | `32` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `BAR_WIDTH` | `3` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `BAR_GAP` | `2` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| `TARGET_UPDATE_INTERVAL_MS` | `120` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| … +767 linhas — lista completa em `context.json` | | |
+| … +768 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4749,7 +4757,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1924 linhas — lista completa em `context.json` | |
+| … +1929 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4826,7 +4834,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24022 testes em 2547 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24050 testes em 2551 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5130,7 +5138,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContactSearchV2.test.tsx` | 17 | useContactSearchV2 — busca na primeira letra, no debounce curto · consulta a RPC local no debounce (≤ 300 ms) e devolve o resultado · espaço em volta não vira busca e o campo vazio não consulta · useContactSearchV2 — corrida entre buscas … |
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
-| … +2247 linhas — lista completa em `context.json` | | |
+| … +2251 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5651,4 +5659,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | máximo 40 ms por item; com `prefers-reduced-motion` os traços nascem prontos | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | * Escalonamento da entrada dos marcos — teto de 40 ms por item (regra de movimento). */ | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | prazo (`na`) é NEUTRO: o kit não tem tom neutro e está fora do escopo deste | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
-| … +1957 linhas — lista completa em `context.json` | |
+| … +1962 linhas — lista completa em `context.json` | |

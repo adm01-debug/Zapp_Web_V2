@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eafca0d33a0b1ea429e5b3eb7145a0cdcf398ed0",
+  "commit": "83c20c53a2b490c9cf650cf1a51e7014bf5fe7dd",
   "branch": "main",
-  "data_commit": "2026-12-02T06:01:22Z",
+  "data_commit": "2026-12-02T06:13:28Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "83c20c53",
+    "data": "2026-12-02",
+    "assunto": "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F7"
+   },
    {
     "sha": "eafca0d3",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "36b659f8",
     "data": "2026-12-01",
     "assunto": "chore(build): tirar canvg e html2canvas do bundle e remover placeholder.svg morto (-92,8 KB gzip) (#3505)"
-   },
-   {
-    "sha": "676f3154",
-    "data": "2026-12-01",
-    "assunto": "Análise de conversa busca no servidor o histórico do período (IA-062) (#3493)"
    }
   ],
-  "arquivos_mudados_7d": 2198,
+  "arquivos_mudados_7d": 2221,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -180,12 +180,12 @@
     "mudancas": 232
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 165
+    "pasta": "src/hooks/integrations",
+    "mudancas": 169
    },
    {
-    "pasta": "src/hooks/integrations",
-    "mudancas": 164
+    "pasta": "src/components/dashboard",
+    "mudancas": 165
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15062,
-  "arquivos_codigo": 5349,
-  "linhas_codigo": 991111,
+  "arquivos_total": 15072,
+  "arquivos_codigo": 5359,
+  "linhas_codigo": 992360,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 963,
-  "hooks": 549,
+  "componentes": 966,
+  "hooks": 552,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2942,
+  "testes": 2946,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2400,
-   "linhas": 409080
+   "arquivos": 2406,
+   "linhas": 409973
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1105,
-   "linhas": 180105
+   "arquivos": 1109,
+   "linhas": 180461
   },
   "src/i18n": {
    "arquivos": 2,
@@ -929,6 +929,10 @@
    "linhas": 1066
   },
   {
+   "arquivo": "src/components/multiplix/MultiplixView.tsx",
+   "linhas": 1065
+  },
+  {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "linhas": 1056
   },
@@ -947,10 +951,6 @@
   {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/providers/build_report.py",
    "linhas": 1024
-  },
-  {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1006
   }
  ],
  "qualidade": {

@@ -117,6 +117,7 @@
     "useConfirmMultiplixDispatch",
     "useConnectionAlertPreferences",
     "useConnectionAuditLogs",
+    "useConnectionCapabilities",
     "useConnectionHealthBanner",
     "useConnectionIncidents",
     "useConnectionOptions",
@@ -366,7 +367,9 @@
     "useMultiplixRecipients",
     "useMultiplixReplies",
     "useMultiplixResolve",
+    "useMultiplixSavedAudiences",
     "useMultiplixSearch",
+    "useMultiplixSendConnections",
     "useMultiplixUfs",
     "useMutation",
     "useMyCalls",
@@ -717,6 +720,7 @@
     "useConfirmMultiplixDispatch",
     "useConnectionAlertPreferences",
     "useConnectionAuditLogs",
+    "useConnectionCapabilities",
     "useConnectionHealthBanner",
     "useConnectionIncidents",
     "useConnectionOptions",
@@ -940,7 +944,9 @@
     "useMultiplixRecipients",
     "useMultiplixReplies",
     "useMultiplixResolve",
+    "useMultiplixSavedAudiences",
     "useMultiplixSearch",
+    "useMultiplixSendConnections",
     "useMultiplixUfs",
     "useMyCalls",
     "useMyNetworkStatus",
@@ -1253,6 +1259,7 @@
     "message_templates",
     "messages",
     "meta_capi_events",
+    "multiplix_audiences",
     "notifications",
     "nps_surveys",
     "number_reputation",
@@ -1557,7 +1564,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1668
+   "arquivos_puxados": 1674
   },
   {
    "protegida": false,
@@ -4410,6 +4417,7 @@
     "useBusinessHours",
     "useCallback",
     "useConnectionAuditLogs",
+    "useConnectionCapabilities",
     "useConnectionQueues",
     "useConnectionsManager",
     "useConnectionsRealtime",
@@ -4457,6 +4465,7 @@
     "useAuth",
     "useBusinessHours",
     "useConnectionAuditLogs",
+    "useConnectionCapabilities",
     "useConnectionQueues",
     "useConnectionsManager",
     "useConnectionsRealtime",
@@ -4532,7 +4541,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 121
   },
   {
    "id": "contacts",
@@ -6631,7 +6640,9 @@
     "useMultiplixRecipients",
     "useMultiplixReplies",
     "useMultiplixResolve",
+    "useMultiplixSavedAudiences",
     "useMultiplixSearch",
+    "useMultiplixSendConnections",
     "useMultiplixUfs",
     "useMutation",
     "useNavigationHistory",
@@ -6683,7 +6694,9 @@
     "useMultiplixRecipients",
     "useMultiplixReplies",
     "useMultiplixResolve",
+    "useMultiplixSavedAudiences",
     "useMultiplixSearch",
+    "useMultiplixSendConnections",
     "useMultiplixUfs",
     "useNavigationHistory",
     "useNotificationSettings",
@@ -6708,14 +6721,18 @@
     "catalog_send_events",
     "contacts",
     "messages",
+    "multiplix_audiences",
     "profiles",
+    "queue_members",
     "user_settings",
+    "whatsapp_connection_queues",
     "whatsapp_connections"
    ],
    "rpcs": [
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
+    "get_inbox_contact_summaries",
+    "is_admin_or_supervisor"
    ],
    "edges": [
     "auth-login",
@@ -6742,7 +6759,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 121
   },
   {
    "id": "nps",

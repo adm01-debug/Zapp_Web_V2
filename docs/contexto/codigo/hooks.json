@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 549,
+ "total": 552,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -5116,6 +5116,29 @@
    "coberto_por_testes": 4
   },
   {
+   "arquivo": "src/hooks/connections/useConnectionCapabilities.ts",
+   "hooks_exportados": [
+    "useConnectionCapabilities"
+   ],
+   "linhas": 93,
+   "dominio": "hooks/connections",
+   "tabelas": [
+    "whatsapp_connections"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/connections/ConnectionCapabilitiesDialog.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/connections/useConnectionOptions.ts",
    "hooks_exportados": [
     "useConnectionOptions"
@@ -9084,8 +9107,9 @@
     "useMutation"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/multiplix/MultiplixSavedAudiences.tsx",
     "src/components/multiplix/MultiplixView.tsx",
     "src/hooks/integrations/useMultiplixDispatches.ts"
    ],
@@ -9105,7 +9129,7 @@
     "useMultiplixEstimate",
     "useMultiplixRecipients"
    ],
-   "linhas": 945,
+   "linhas": 956,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -9118,9 +9142,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/multiplix/MultiplixMonitor.tsx",
+    "src/components/multiplix/MultiplixSavedAudiences.tsx",
     "src/components/multiplix/MultiplixView.tsx",
     "src/hooks/integrations/useMultiplixReplies.ts"
    ],
@@ -9145,6 +9170,58 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/multiplix/MultiplixMonitor.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+   "hooks_exportados": [
+    "useMultiplixSavedAudiences"
+   ],
+   "linhas": 66,
+   "dominio": "hooks/integrations",
+   "tabelas": [
+    "multiplix_audiences",
+    "profiles"
+   ],
+   "rpcs": [
+    "is_admin_or_supervisor"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/multiplix/MultiplixSavedAudiences.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/integrations/useMultiplixSendConnections.ts",
+   "hooks_exportados": [
+    "useMultiplixSendConnections"
+   ],
+   "linhas": 96,
+   "dominio": "hooks/integrations",
+   "tabelas": [
+    "profiles",
+    "queue_members",
+    "whatsapp_connection_queues",
+    "whatsapp_connections"
+   ],
+   "rpcs": [
+    "is_admin_or_supervisor"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/multiplix/MultiplixConnectionPicker.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -12993,8 +13070,9 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "usado_por_arquivos": [
+    "src/components/connections/ConnectionCapabilitiesDialog.tsx",
     "src/components/connections/ConnectionCard.tsx",
     "src/components/effects/EasterEggs.tsx",
     "src/components/gamification/TrainingMiniGames.tsx",
@@ -13023,8 +13101,7 @@
     "src/components/settings/ai-providers/useAIProviders.ts",
     "src/components/ui/toaster.tsx",
     "src/components/ui/use-toast.ts",
-    "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx",
-    "src/hooks/auth/useAuthForm.ts"
+    "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx"
    ],
    "coberto_por_testes": 13
   },

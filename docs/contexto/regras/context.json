@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eafca0d33a0b1ea429e5b3eb7145a0cdcf398ed0",
+  "sha": "83c20c53a2b490c9cf650cf1a51e7014bf5fe7dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 06:02 UTC",
-  "files_total": 14910,
-  "code_files": 8415,
-  "code_lines": 1272868
+  "generated_at": "2026-12-02 06:14 UTC",
+  "files_total": 14920,
+  "code_files": 8425,
+  "code_lines": 1274117
  },
  "version": "1.3.2",
- "facts_hash": "4b67be3d70ae6199",
+ "facts_hash": "0146d278f9299ff3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2580,
-   ".ts": 2117,
+   ".tsx": 2586,
+   ".ts": 2121,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74708,7 +74708,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2402,
+  "components_count": 2408,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75579,6 +75579,10 @@
     "file": "src/hooks/communication/useVoiceAgent.ts"
    },
    {
+    "name": "useConnectionCapabilities",
+    "file": "src/hooks/connections/useConnectionCapabilities.ts"
+   },
+   {
     "name": "useConnectionOptions",
     "file": "src/hooks/connections/useConnectionOptions.ts"
    },
@@ -76329,6 +76333,14 @@
    {
     "name": "useMultiplixReplies",
     "file": "src/hooks/integrations/useMultiplixReplies.ts"
+   },
+   {
+    "name": "useMultiplixSavedAudiences",
+    "file": "src/hooks/integrations/useMultiplixSavedAudiences.ts"
+   },
+   {
+    "name": "useMultiplixSendConnections",
+    "file": "src/hooks/integrations/useMultiplixSendConnections.ts"
    },
    {
     "name": "usePersonalStickers",
@@ -78238,8 +78250,8 @@
   },
   {
    "module": "src/components",
-   "files": 2400,
-   "lines": 409080,
+   "files": 2406,
+   "lines": 409973,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78586,8 +78598,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1105,
-   "lines": 180105,
+   "files": 1109,
+   "lines": 180461,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -78647,6 +78659,7 @@
     "message_templates",
     "messages",
     "meta_capi_events",
+    "multiplix_audiences",
     "notifications",
     "nps_surveys",
     "passkey_credentials",
@@ -81562,6 +81575,7 @@
    },
    "multiplix_audiences": {
     "select": [
+     "src/hooks/integrations/useMultiplixSavedAudiences.ts",
      "supabase/functions/multiplix-dispatch/actions/audience.ts"
     ],
     "insert": [
@@ -81848,6 +81862,8 @@
      "src/hooks/gamification/useAgentGamification.ts",
      "src/hooks/inbox/useConnectionAuditLogs.ts",
      "src/hooks/inbox/useMentionableProfiles.ts",
+     "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+     "src/hooks/integrations/useMultiplixSendConnections.ts",
      "src/hooks/integrations/usePersonalStickers.ts",
      "src/hooks/queues/useQueueDetails.ts",
      "src/hooks/reactions/useBatchReactions.ts",
@@ -81937,6 +81953,7 @@
     "select": [
      "src/hooks/business/useQueuesComparison.ts",
      "src/hooks/crm/useAgents.ts",
+     "src/hooks/integrations/useMultiplixSendConnections.ts",
      "src/hooks/queues/useQueueDetails.ts",
      "src/services/queue.service.ts",
      "supabase/functions/ai-auto-tag/index.ts"
@@ -82632,6 +82649,7 @@
    "whatsapp_connection_queues": {
     "select": [
      "src/hooks/inbox/useConnectionQueues.ts",
+     "src/hooks/integrations/useMultiplixSendConnections.ts",
      "supabase/functions/ai-auto-tag/index.ts"
     ],
     "insert": [
@@ -82660,11 +82678,13 @@
      "src/hooks/calls/useCallChannels.ts",
      "src/hooks/chat/useGroupsManager.ts",
      "src/hooks/chat/useNewConversation.ts",
+     "src/hooks/connections/useConnectionCapabilities.ts",
      "src/hooks/connections/useConnectionOptions.ts",
      "src/hooks/connections/useConnectionsHealth.ts",
      "src/hooks/inbox/useConnectionHealthBanner.ts",
      "src/hooks/inbox/useConnectionsManager.ts",
      "src/hooks/integrations/useCatalogSendReadiness.ts",
+     "src/hooks/integrations/useMultiplixSendConnections.ts",
      "src/hooks/integrations/useTalkXConnectionStatus.ts",
      "src/hooks/integrations/useTalkXServiceStatus.ts",
      "src/hooks/integrations/useWhatsAppStatus.ts",
@@ -82691,6 +82711,7 @@
      "supabase/functions/webhook-diagnostic/index.ts"
     ],
     "update": [
+     "src/hooks/connections/useConnectionCapabilities.ts",
      "src/hooks/inbox/useConnectionsManager.ts",
      "src/services/evolution.service.ts",
      "supabase/functions/_shared/evolution-webhook-handlers.ts",
@@ -83364,7 +83385,8 @@
     "id",
     "kind",
     "name",
-    "owner_id"
+    "owner_id",
+    "updated_at"
    ],
    "multiplix_blocks": [
     "asset_id",
@@ -85567,6 +85589,8 @@
    "is_admin_or_supervisor": [
     "src/__tests__/security-and-performance.test.ts",
     "src/hooks/crm/useCRMAdminAccess.ts",
+    "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+    "src/hooks/integrations/useMultiplixSendConnections.ts",
     "supabase/functions/_shared/observability.ts",
     "supabase/functions/ai-auto-tag/index.ts",
     "supabase/functions/ai-kb-ingest/index.ts",
@@ -89062,6 +89086,21 @@
     "values": "responsavel_proprio | sem_responsavel | responsavel_desconhecido | consulta_sem_resposta | outro_responsavel"
    },
    {
+    "file": "src/hooks/connections/useConnectionCapabilities.ts",
+    "name": "CapabilityState",
+    "values": "unset | yes | no"
+   },
+   {
+    "file": "src/hooks/connections/useConnectionCapabilities.ts",
+    "name": "SaveCapabilitiesResult",
+    "values": "saved | denied | error"
+   },
+   {
+    "file": "src/hooks/connections/useConnectionCapabilities.ts",
+    "name": "CAPABILITY_KEYS",
+    "values": "{ cap: 'ptt', label: 'Áudio / nota de voz' }, { cap: 'image', label: 'Imagem' }, { cap: 'video', label: 'Vídeo' }, { cap: 'document', label: 'Documento' },"
+   },
+   {
     "file": "src/hooks/connections/useInstancePauseControls.ts",
     "name": "INSTANCE_PAUSES_CONEXOES_KEY",
     "values": "...INSTANCE_PAUSES_QUERY_KEY, 'conexoes'"
@@ -89340,6 +89379,11 @@
     "file": "src/hooks/integrations/useMultiplixReplies.ts",
     "name": "MultiplixRepliesStatus",
     "values": "idle | loading | error | empty | ready"
+   },
+   {
+    "file": "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+    "name": "MULTIPLIX_SAVED_AUDIENCES_KEY",
+    "values": "'multiplix-saved-audiences'"
    },
    {
     "file": "src/hooks/integrations/useQuarantineMedia.ts",
@@ -93864,6 +93908,14 @@
     "msg": " className="
    },
    {
+    "file": "src/components/connections/ConnectionCapabilitiesDialog.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/connections/ConnectionCapabilitiesDialog.tsx",
+    "msg": "Capacidades não salvas"
+   },
+   {
     "file": "src/components/connections/ConnectionDisconnectDialog.tsx",
     "msg": " className="
    },
@@ -95072,12 +95124,24 @@
     "msg": "Erro: "
    },
    {
+    "file": "src/components/multiplix/MultiplixConnectionPicker.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/multiplix/MultiplixMonitor.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/multiplix/MultiplixSavedAudiences.tsx",
     "msg": " className="
    },
    {
     "file": "src/components/multiplix/MultiplixView.tsx",
     "msg": "Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Desmarque alguma antes de adicionar outra."
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "msg": "Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo: ${fmtInt(cut)} empresa(s) do público ficaram de fora."
    },
    {
     "file": "src/components/notifications/NotificationTypeCards.tsx",
@@ -101288,12 +101352,20 @@
     "text": "(`prefers-reduced-motion` desliga) — regra de efeito sutil do projeto."
    },
    {
+    "file": "src/components/multiplix/MultiplixSavedAudiences.tsx",
+    "text": "* Filtros da última busca (viram a `definition` de um público tipo regra). */"
+   },
+   {
     "file": "src/components/multiplix/MultiplixView.tsx",
     "text": "acima disso a edge responde `multiplix_over_policy_limit{count,limit}` —"
    },
    {
     "file": "src/components/multiplix/MultiplixView.tsx",
     "text": "pagina aceito — limite duro do laco de \"Selecionar todos\"."
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "text": "F75: empresas EXCLUÍDAS do disparo. Exclusão vence inclusão (mesma regra do"
    },
    {
     "file": "src/components/multiplix/MultiplixView.tsx",
@@ -103236,6 +103308,14 @@
     "text": "#347 — aba oculta/em segundo plano: o microfone não pode ficar aberto captando o"
    },
    {
+    "file": "src/hooks/connections/useConnectionCapabilities.ts",
+    "text": "* Regra da coluna (COMMENT da migration 20261002671230 e `connectionCapabilityDenial`"
+   },
+   {
+    "file": "src/hooks/connections/useConnectionCapabilities.ts",
+    "text": "sem permissão (`denied`), nunca \"salvo\"."
+   },
+   {
     "file": "src/hooks/contacts/useContactSearchV2.ts",
     "text": "contado antes do LIMIT) — não é o tamanho da amostra devolvida."
    },
@@ -103766,6 +103846,10 @@
    {
     "file": "src/hooks/integrations/useMultiplixReplies.ts",
     "text": "* Contatos dos telefones dos retornos, resolvidos em lotes de 50 com no maximo"
+   },
+   {
+    "file": "src/hooks/integrations/useMultiplixSendConnections.ts",
+    "text": "- Admin/supervisor vê todas. Para os demais vale a MESMA regra de departamento"
    },
    {
     "file": "src/hooks/integrations/usePersonalStickers.ts",
@@ -118246,6 +118330,11 @@
     "value": "24"
    },
    {
+    "file": "src/components/multiplix/MultiplixConnectionPicker.tsx",
+    "name": "AUTOMATICA",
+    "value": "'auto'"
+   },
+   {
     "file": "src/components/multiplix/MultiplixMonitor.tsx",
     "name": "LEGACY_UNQUEUED_PAUSE_REASON",
     "value": "'legacy_queue_unmaterialized'"
@@ -132524,6 +132613,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/integrations/useMultiplixSendConnections.ts",
+    "field": "status",
+    "value": "connected",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/integrations/useTalkX.ts",
     "field": "status",
     "value": "sending",
@@ -139628,6 +139723,18 @@
     "name": "computeSparklines",
     "params": "logs: HealthLog[], msgs: { sender: string; created_at: string }[], now: Date, period: TimePeriod",
     "body": "const r: SparklineData = { messages: [], latency: [], uptime: [] }; const ms = periodMs[period]; const bucketSize = ms / 8; for (let i = 7; i >= 0; i--) { const s = new Date(now.getTime() - (i + 1) * bucketSize); const e = new Date(now.getTime() - i * bucketSize); const hl = logs.filter(l => { const t = new Date(l.checked_at); return t >= s && t < e; }); const hh = hl.filter(l => HEALTHY_STATUSES.includes(l.status)); r.uptime.push(hl.length > 0 ? Math.round((hh.length / hl.length) * 100) : 100); …"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixSavedAudiences.tsx",
+    "name": "applyAudience",
+    "params": "audienceId: string, audienceName: string",
+    "body": "setApplyingId(audienceId); try { const result = await apply.mutateAsync({ audienceId, exclude: { companyIds: excludedIds }, }); const ids = [...new Set(result.recipients.map((r) => r.company_id).filter(Boolean))]; if (ids.length === 0) { toast.info(`O público \"${audienceName}\" não trouxe nenhuma empresa elegível agora.`); return; } onApply(ids); } catch (e) { toast.error(audienceErrorText(e, 'Não foi possível aplicar o público. Tente de novo.')); } finally { setApplyingId(null); }"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "name": "applySavedAudience",
+    "params": "companyIds: string[]",
+    "body": "const next = new Set(selected); let added = 0; let cut = 0; for (const id of companyIds) { if (excluded.has(id) || next.has(id)) continue; if (next.size >= POLICY_MAX_IDS) { cut += 1; continue; } next.add(id); added += 1; } setSelected(next); if (cut > 0) { toast.error(`Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo: ${fmtInt(cut)} empresa(s) do público ficaram de fora.`); } else { toast.success(`${fmtInt(added)} empresa(s) do público adicionada(s) à seleção.`); }"
    },
    {
     "file": "src/components/nps/NPSDashboard.tsx",
@@ -153314,6 +153421,34 @@
    {
     "file": "src/components/connections/__tests__/ConnectionAuditDialog.test.tsx",
     "name": "13/11: timeout do banco (57014 → 500 do PostgREST) vira mensagem própria, sem derrubar o diálogo"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+    "name": "mergeCapabilities"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+    "name": "não declarado remove a chave; preserva chave desconhecida"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+    "name": "ConnectionCapabilitiesDialog"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+    "name": "carrega o jsonb atual e grava só o que foi declarado, sem perder chave desconhecida"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+    "name": "padrão é "
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+    "name": "max_chars inválido bloqueia o salvar"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+    "name": "0 linhas afetadas (RLS) vira erro e o diálogo não fecha"
    },
    {
     "file": "src/components/connections/__tests__/ConnectionCard.a11y.test.tsx",
@@ -174232,6 +174367,30 @@
     "name": "setSoundEnabled grava na preferência do usuário, não em localStorage"
    },
    {
+    "file": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+    "name": "MultiplixConnectionPicker"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+    "name": "avisa quando o texto passa do max_chars declarado da conexão escolhida"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+    "name": "sem max_chars declarado (ou automática) não avisa"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+    "name": "erro de leitura avisa e mantém a automática"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+    "name": "lista vazia mostra o estado vazio"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+    "name": "conexão escolhida que sumiu da lista volta para automática"
+   },
+   {
     "file": "src/components/multiplix/__tests__/MultiplixMonitor.a11y.test.tsx",
     "name": "MultiplixMonitor — acessibilidade (TL-045/F86)"
    },
@@ -174464,6 +174623,34 @@
     "name": "mostra carregando enquanto a primeira leitura nao volta"
    },
    {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "MultiplixSavedAudiences"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "aplicar manda as exclusões e devolve os company_ids únicos"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "salvar como lista manda as empresas marcadas; como regra, os filtros"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "regra sem filtro não deixa salvar"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "erro de leitura não vira lista vazia"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "sem papel de staff não mostra "
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "falha ao aplicar vira aviso e não mexe na seleção"
+   },
+   {
     "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
     "name": "MultiplixView — contador e validação da mensagem (F76)"
    },
@@ -174606,6 +174793,22 @@
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
     "name": "desmarcar tira a empresa do disparo (exclusao da UI vence a inclusao)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
+    "name": "F60: sem escolha a conexao e automatica (a chave nem vai no draft.create)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
+    "name": "F60: conexao escolhida no compositor vai como whatsapp_connection_id"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
+    "name": "F75: excluida nao volta pelo "
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
+    "name": "F75: "
    },
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.tres-regioes.test.tsx",
@@ -206941,6 +207144,10 @@
    },
    {
     "file": "src/hooks/integrations/__tests__/useMultiplixDispatches.criacao.test.tsx",
+    "name": "F60: conexao escolhida vai no draft.create e trocar SO a conexao gera chave nova"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDispatches.criacao.test.tsx",
     "name": "libera a chave depois do SUCESSO: um novo disparo recebe chave nova"
    },
    {
@@ -207190,6 +207397,18 @@
    {
     "file": "src/hooks/integrations/__tests__/useMultiplixReplies.test.tsx",
     "name": "lote com pagina cheia nao vincula contato a nenhum telefone dele"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts",
+    "name": "fetchMultiplixSendConnections"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts",
+    "name": "não-staff: conexão sem fila + fila em que é membro ativo; nunca a fixture E2E"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts",
+    "name": "staff vê todas as conectadas (menos a fixture) e capabilities nula vira {}"
    },
    {
     "file": "src/hooks/integrations/__tests__/usePersonalStickers.identidade.test.tsx",
@@ -266451,6 +266670,7 @@
       "filtra:src/hooks/chat/useNewConversation.ts",
       "filtra:src/hooks/connections/useConnectionOptions.ts",
       "filtra:src/hooks/integrations/useCatalogSendReadiness.ts",
+      "filtra:src/hooks/integrations/useMultiplixSendConnections.ts",
       "filtra:src/hooks/integrations/useTalkXServiceStatus.ts",
       "filtra:src/hooks/integrations/useWhatsAppStatus.ts",
       "filtra:src/hooks/system/useDiagnosticsData.ts",
@@ -321599,9 +321819,20 @@
     " className="
    ]
   },
+  "src/components/connections/ConnectionCapabilitiesDialog.tsx": {
+   "path": "src/components/connections/ConnectionCapabilitiesDialog.tsx",
+   "lines": 148,
+   "exports": [
+    "function ConnectionCapabilitiesDialog"
+   ],
+   "errors": [
+    " className=",
+    "Capacidades não salvas"
+   ]
+  },
   "src/components/connections/ConnectionCard.tsx": {
    "path": "src/components/connections/ConnectionCard.tsx",
-   "lines": 276,
+   "lines": 289,
    "exports": [
     "function ConnectionCard"
    ],
@@ -322063,6 +322294,21 @@
     "fechado, o diálogo não consulta nada",
     "falha de leitura mostra erro e não deixa a tela vazia mentir",
     "13/11: timeout do banco (57014 → 500 do PostgREST) vira mensagem própria, sem derrubar o diálogo"
+   ]
+  },
+  "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx": {
+   "path": "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "doc": "F60 — editor admin das capacidades da conexão. Prova: (1) só grava as chaves declaradas e preserva chave desconhecida do jsonb; (2) \"Não declarado\" REMOVE a chave (nunca grava false por padrão); (3) 0 linhas no update (RLS) vira erro, não \"salvo\".",
+   "tests": [
+    "mergeCapabilities",
+    "não declarado remove a chave; preserva chave desconhecida",
+    "ConnectionCapabilitiesDialog",
+    "carrega o jsonb atual e grava só o que foi declarado, sem perder chave desconhecida",
+    "padrão é ",
+    "max_chars inválido bloqueia o salvar",
+    "0 linhas afetadas (RLS) vira erro e o diálogo não fecha"
    ]
   },
   "src/components/connections/__tests__/ConnectionCard.a11y.test.tsx": {
@@ -344317,6 +344563,22 @@
     "useMonitoringNotifications"
    ]
   },
+  "src/components/multiplix/MultiplixConnectionPicker.tsx": {
+   "path": "src/components/multiplix/MultiplixConnectionPicker.tsx",
+   "lines": 73,
+   "exports": [
+    "function MultiplixConnectionPicker"
+   ],
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "AUTOMATICA",
+     "value": "'auto'"
+    }
+   ]
+  },
   "src/components/multiplix/MultiplixMonitor.tsx": {
    "path": "src/components/multiplix/MultiplixMonitor.tsx",
    "lines": 612,
@@ -344417,14 +344679,35 @@
     "// pulados nunca chega a 100% e \"Restantes\" fica preso contando quem ja foi"
    ]
   },
+  "src/components/multiplix/MultiplixSavedAudiences.tsx": {
+   "path": "src/components/multiplix/MultiplixSavedAudiences.tsx",
+   "lines": 186,
+   "exports": [
+    "function MultiplixSavedAudiences"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "* Filtros da última busca (viram a `definition` de um público tipo regra). */"
+   ],
+   "calc_fns": [
+    {
+     "name": "applyAudience",
+     "params": "audienceId: string, audienceName: string",
+     "body": "setApplyingId(audienceId); try { const result = await apply.mutateAsync({ audienceId, exclude: { companyIds: excludedIds }, }); const ids = [...new Set(result.recipients.map((r) => r.company_id).filter(Boolean))]; if (ids.length === 0) { toast.info(`O público \"${audienceName}\" não trouxe nenhuma empresa elegível agora.`); return; } onApply(ids); } catch (e) { toast.error(audienceErrorText(e, 'Não foi possível aplicar o público. Tente de novo.')); } finally { setApplyingId(null); }"
+    }
+   ]
+  },
   "src/components/multiplix/MultiplixView.tsx": {
    "path": "src/components/multiplix/MultiplixView.tsx",
-   "lines": 979,
+   "lines": 1065,
    "exports": [
     "function MultiplixView"
    ],
    "errors": [
-    "Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Desmarque alguma antes de adicionar outra."
+    "Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Desmarque alguma antes de adicionar outra.",
+    "Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo: ${fmtInt(cut)} empresa(s) do público ficaram de fora."
    ],
    "params": [
     {
@@ -344469,8 +344752,33 @@
    "rule_comments": [
     "acima disso a edge responde `multiplix_over_policy_limit{count,limit}` —",
     "pagina aceito — limite duro do laco de \"Selecionar todos\".",
+    "F75: empresas EXCLUÍDAS do disparo. Exclusão vence inclusão (mesma regra do",
     "primario -- pagina curta (empresa removida apos snapshot do count) deve",
     "nunca travar com o contador dentro do limite (nem o contrário)."
+   ],
+   "calc_fns": [
+    {
+     "name": "applySavedAudience",
+     "params": "companyIds: string[]",
+     "body": "const next = new Set(selected); let added = 0; let cut = 0; for (const id of companyIds) { if (excluded.has(id) || next.has(id)) continue; if (next.size >= POLICY_MAX_IDS) { cut += 1; continue; } next.add(id); added += 1; } setSelected(next); if (cut > 0) { toast.error(`Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo: ${fmtInt(cut)} empresa(s) do público ficaram de fora.`); } else { toast.success(`${fmtInt(added)} empresa(s) do público adicionada(s) à seleção.`); }"
+    }
+   ]
+  },
+  "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx": {
+   "path": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "doc": "F60 — seletor \"Conexão de envio\". Prova: aviso de `max_chars` da conexão escolhida; erro e vazio não bloqueiam (fica a automática); conexão que sumiu da lista volta para automática.",
+   "tests": [
+    "MultiplixConnectionPicker",
+    "avisa quando o texto passa do max_chars declarado da conexão escolhida",
+    "sem max_chars declarado (ou automática) não avisa",
+    "erro de leitura avisa e mantém a automática",
+    "lista vazia mostra o estado vazio",
+    "conexão escolhida que sumiu da lista volta para automática"
    ]
   },
   "src/components/multiplix/__tests__/MultiplixMonitor.a11y.test.tsx": {
@@ -344617,9 +344925,30 @@
     "invoke("
    ]
   },
+  "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx": {
+   "path": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+   "lines": 120,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "para `static_list` e `rule`; (2) aplicar manda as exclusões e devolve os"
+   ],
+   "doc": "F75 — públicos salvos do Multiplix. Prova: (1) salvar manda o payload certo para `static_list` e `rule`; (2) aplicar manda as exclusões e devolve os company_ids únicos; (3) erro de leitura não vira lista vazia; (4) sem papel de staff o botão \"Salvar público\" não aparece.",
+   "tests": [
+    "MultiplixSavedAudiences",
+    "aplicar manda as exclusões e devolve os company_ids únicos",
+    "salvar como lista manda as empresas marcadas; como regra, os filtros",
+    "regra sem filtro não deixa salvar",
+    "erro de leitura não vira lista vazia",
+    "sem papel de staff não mostra ",
+    "falha ao aplicar vira aviso e não mexe na seleção"
+   ]
+  },
   "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
-   "lines": 154,
+   "lines": 159,
    "is_test": true,
    "doc": "F76 — a mensagem do Multiplix usa o editor com contador × teto do backend do Multiplix (65.536: edge `multiplix-dispatch`, RPC `multiplix_create_draft` e adaptador Evolution GO) e aviso de variável desconhecida AO DIGITAR. Vermelho antes: era um `<Textarea>` cru e o placeholder errado só aparecia no …",
    "tests": [
@@ -344633,7 +344962,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
-   "lines": 149,
+   "lines": 154,
    "is_test": true,
    "params": [
     {
@@ -344652,7 +344981,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx",
-   "lines": 80,
+   "lines": 85,
    "is_test": true,
    "rule_comments": [
     "renderizava apenas os 8 primeiros (`slice(0, 8)`): os demais vinham do"
@@ -344666,7 +344995,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
-   "lines": 198,
+   "lines": 203,
    "is_test": true,
    "params": [
     {
@@ -344691,7 +345020,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.lista-virtualizada.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.lista-virtualizada.test.tsx",
-   "lines": 253,
+   "lines": 258,
    "is_test": true,
    "params": [
     {
@@ -344715,7 +345044,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.painel01.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.painel01.test.tsx",
-   "lines": 304,
+   "lines": 309,
    "is_test": true,
    "temporal": [
     "await waitFor(() => expect(estado.searchMutate).toHaveBeenCalledTimes(2), { timeout: 2000 });",
@@ -344735,18 +345064,22 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
-   "lines": 181,
+   "lines": 244,
    "is_test": true,
    "doc": "TL-027 (inventario F46) — a selecao da busca vira o publico da composicao: o front manda a INTENCAO (os company_ids marcados) e a edge (`multiplix-dispatch`, `draft.create`) re-resolve sob o escopo do JWT. Este teste renderiza `MultiplixView` real e mocka so a rede e o virtualizador.",
    "tests": [
     "MultiplixView — selecao e composicao inline (TL-027/F46)",
     "manda para a criacao SO a empresa marcada; a nao marcada fica fora do disparo",
-    "desmarcar tira a empresa do disparo (exclusao da UI vence a inclusao)"
+    "desmarcar tira a empresa do disparo (exclusao da UI vence a inclusao)",
+    "F60: sem escolha a conexao e automatica (a chave nem vai no draft.create)",
+    "F60: conexao escolhida no compositor vai como whatsapp_connection_id",
+    "F75: excluida nao volta pelo ",
+    "F75: "
    ]
   },
   "src/components/multiplix/__tests__/MultiplixView.tres-regioes.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.tres-regioes.test.tsx",
-   "lines": 154,
+   "lines": 161,
    "is_test": true,
    "doc": "TL-006 / F72 — a tela mostra as TRÊS regiões ao mesmo tempo (01 PÚBLICO / 02 COMPOSIÇÃO / 03 PRÉVIA & REVISÃO) e a composição vive na própria tela, não num diálogo. Vermelho antes: as regiões 02/03 e o rodapé não existiam.",
    "tests": [
@@ -344759,7 +345092,7 @@
   },
   "src/components/multiplix/__tests__/fundacaoVisual.test.tsx": {
    "path": "src/components/multiplix/__tests__/fundacaoVisual.test.tsx",
-   "lines": 377,
+   "lines": 382,
    "is_test": true,
    "calc_fns": [
     {
@@ -375075,6 +375408,57 @@
     "resposta sem falha nenhuma não liga aviso"
    ]
   },
+  "src/hooks/connections/useConnectionCapabilities.ts": {
+   "path": "src/hooks/connections/useConnectionCapabilities.ts",
+   "lines": 93,
+   "exports": [
+    "const CAPABILITY_KEYS",
+    "type CapabilityName",
+    "type CapabilityState",
+    "type CapabilityStates",
+    "function readCapabilityState",
+    "function mergeCapabilities",
+    "type SaveCapabilitiesResult",
+    "function useConnectionCapabilities"
+   ],
+   "tables": [
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "whatsapp_connections": [
+     "capabilities",
+     "id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CapabilityState",
+     "values": "unset | yes | no"
+    },
+    {
+     "name": "SaveCapabilitiesResult",
+     "values": "saved | denied | error"
+    },
+    {
+     "name": "CAPABILITY_KEYS",
+     "values": "{ cap: 'ptt', label: 'Áudio / nota de voz' }, { cap: 'image', label: 'Imagem' }, { cap: 'video', label: 'Vídeo' }, { cap: 'document', label: 'Documento' },"
+    }
+   ],
+   "rule_comments": [
+    "* Regra da coluna (COMMENT da migration 20261002671230 e `connectionCapabilityDenial`",
+    "sem permissão (`denied`), nunca \"salvo\"."
+   ],
+   "hooks": [
+    "useConnectionCapabilities"
+   ]
+  },
   "src/hooks/connections/useConnectionOptions.ts": {
    "path": "src/hooks/connections/useConnectionOptions.ts",
    "lines": 27,
@@ -382870,7 +383254,7 @@
   },
   "src/hooks/integrations/useMultiplixDispatches.ts": {
    "path": "src/hooks/integrations/useMultiplixDispatches.ts",
-   "lines": 945,
+   "lines": 956,
    "exports": [
     "interface MultiplixDispatch",
     "interface MultiplixRecipientRow",
@@ -383059,6 +383443,117 @@
    ],
    "hooks": [
     "useMultiplixReplies"
+   ]
+  },
+  "src/hooks/integrations/useMultiplixSavedAudiences.ts": {
+   "path": "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+   "lines": 66,
+   "exports": [
+    "interface MultiplixSavedAudience",
+    "interface MultiplixSavedAudiencesData",
+    "const MULTIPLIX_SAVED_AUDIENCES_KEY",
+    "function fetchMultiplixSavedAudiences",
+    "function useMultiplixSavedAudiences"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "multiplix_audiences",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "id",
+     "user_id"
+    ],
+    "multiplix_audiences": [
+     "id",
+     "kind",
+     "name",
+     "owner_id",
+     "updated_at"
+    ]
+   },
+   "rpc": [
+    "is_admin_or_supervisor"
+   ],
+   "enums": [
+    {
+     "name": "MULTIPLIX_SAVED_AUDIENCES_KEY",
+     "values": "'multiplix-saved-audiences'"
+    }
+   ],
+   "hooks": [
+    "useMultiplixSavedAudiences"
+   ]
+  },
+  "src/hooks/integrations/useMultiplixSendConnections.ts": {
+   "path": "src/hooks/integrations/useMultiplixSendConnections.ts",
+   "lines": 96,
+   "exports": [
+    "interface MultiplixSendConnection",
+    "function fetchMultiplixSendConnections",
+    "function useMultiplixSendConnections"
+   ],
+   "tables": [
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connection_queues",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "queue_members",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "whatsapp_connections": [
+     "capabilities",
+     "id",
+     "instance_id",
+     "name",
+     "status"
+    ],
+    "whatsapp_connection_queues": [
+     "queue_id",
+     "whatsapp_connection_id"
+    ],
+    "profiles": [
+     "id",
+     "user_id"
+    ],
+    "queue_members": [
+     "is_active",
+     "profile_id",
+     "queue_id"
+    ]
+   },
+   "rpc": [
+    "is_admin_or_supervisor"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "connected",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "- Admin/supervisor vê todas. Para os demais vale a MESMA regra de departamento"
+   ],
+   "hooks": [
+    "useMultiplixSendConnections"
    ]
   },
   "src/hooks/integrations/usePersonalStickers.ts": {
@@ -385791,12 +386286,23 @@
   },
   "src/hooks/integrations/__tests__/useMultiplixDispatches.criacao.test.tsx": {
    "path": "src/hooks/integrations/__tests__/useMultiplixDispatches.criacao.test.tsx",
-   "lines": 280,
+   "lines": 298,
    "is_test": true,
+   "params": [
+    {
+     "name": "CONN_A",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    },
+    {
+     "name": "CONN_B",
+     "value": "'33333333-3333-4333-8333-333333333333'"
+    }
+   ],
    "tests": [
     "useCreateMultiplixDispatch — criacao pela edge de dominio (F44)",
     "cria por ",
     "reenvia o MESMO client_request_id quando a resposta da criacao falha",
+    "F60: conexao escolhida vai no draft.create e trocar SO a conexao gera chave nova",
     "libera a chave depois do SUCESSO: um novo disparo recebe chave nova",
     "troca a chave quando o PEDIDO muda depois de uma falha (nao reenvia o disparo antigo)",
     "mantem a chave quando muda so o que fazer DEPOIS de criar (startNow), e o inicio confirma o disparo criado",
@@ -385937,6 +386443,20 @@
     "falha de recarga mantem a lista na tela e expoe o erro (nunca loading preso)",
     "resolve centenas de telefones em poucas consultas, com no maximo 3 lotes em voo",
     "lote com pagina cheia nao vincula contato a nenhum telefone dele"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts": {
+   "path": "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "rule_comments": [
+    "fila da qual são membros ativos (mesma regra do envio 1:1)."
+   ],
+   "doc": "F60 — conexões que o compositor do Multiplix oferece. Prova: fixture do E2E nunca aparece; staff vê todas; os demais veem conexão sem fila ou ligada a uma fila da qual são membros ativos (mesma regra do envio 1:1).",
+   "tests": [
+    "fetchMultiplixSendConnections",
+    "não-staff: conexão sem fila + fila em que é membro ativo; nunca a fixture E2E",
+    "staff vê todas as conectadas (menos a fixture) e capabilities nula vira {}"
    ]
   },
   "src/hooks/integrations/__tests__/usePersonalStickers.identidade.test.tsx": {
@@ -441258,10 +441778,44 @@
   }
  },
  "git": {
-  "sha": "eafca0d33a0b1ea429e5b3eb7145a0cdcf398ed0",
+  "sha": "83c20c53a2b490c9cf650cf1a51e7014bf5fe7dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "83c20c5",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F75) (#3514)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/capacidades-da-conexa-o-f60.md",
+     "docs/pendencias/exclusa-es-e-pa-blicos-salvos-f75.md",
+     "src/components/connections/ConnectionCapabilitiesDialog.tsx",
+     "src/components/connections/ConnectionCard.tsx",
+     "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
+     "src/components/multiplix/MultiplixConnectionPicker.tsx",
+     "src/components/multiplix/MultiplixSavedAudiences.tsx",
+     "src/components/multiplix/MultiplixView.tsx",
+     "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.lista-virtualizada.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.painel01.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.tres-regioes.test.tsx",
+     "src/components/multiplix/__tests__/fundacaoVisual.test.tsx",
+     "src/hooks/connections/useConnectionCapabilities.ts",
+     "src/hooks/integrations/__tests__/useMultiplixDispatches.criacao.test.tsx",
+     "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts",
+     "src/hooks/integrations/useMultiplixDispatches.ts",
+     "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+     "src/hooks/integrations/useMultiplixSendConnections.ts"
+    ]
+   },
    {
     "sha": "eafca0d",
     "date": "2026-12-02",
@@ -441878,20 +442432,6 @@
      "supabase/functions/chatbot-l1/index.test.ts",
      "supabase/functions/chatbot-l1/index.ts"
     ]
-   },
-   {
-    "sha": "c9a1e13",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/fontes-gerenciais-do-supervisor-a5.md",
-     "docs/pendencias/supervisor-com-ma-tricas-reais-ia117.md",
-     "src/components/admin/SupervisorCopilot.tsx",
-     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-     "src/hooks/business/useWarRoomData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -441917,10 +442457,6 @@
    ],
    [
     "supabase/functions/_shared/schemas.ts",
-    3
-   ],
-   [
-    "src/components/admin/SupervisorCopilot.tsx",
     3
    ],
    [
@@ -441973,6 +442509,10 @@
    ],
    [
     "docs/qa/01-INVENTARIO.md",
+    2
+   ],
+   [
+    "docs/qa/03-ACHADOS.md",
     2
    ]
   ]

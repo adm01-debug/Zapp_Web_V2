@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4702)",
+   "TypeScript (4712)",
    "Markdown (4011)",
    "SQL (3093)",
    "JSON (1939)",
@@ -2990,11 +2990,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 138
+    "ocorrencias": 141
    },
    {
     "papel": "status",
-    "ocorrencias": 125
+    "ocorrencias": 126
    },
    {
     "papel": "admin",
@@ -3129,6 +3129,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "fornecedor",
+    "ocorrencias": 3
+   },
+   {
     "papel": "grid",
     "ocorrencias": 3
    },
@@ -3174,10 +3178,6 @@
    },
    {
     "papel": "form",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "fornecedor",
     "ocorrencias": 2
    },
    {
