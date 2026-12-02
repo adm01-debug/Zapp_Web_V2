@@ -38,7 +38,7 @@ const h = vi.hoisted(() => {
     renameConvMutation: { mutate: vi.fn(), isPending: false },
     removeMemberMutation: { mutate: vi.fn() },
     leaveMutation: { mutate: vi.fn(), isPending: false },
-    isGroupCreator: false, canTransferOwnership: true,
+    isGroupCreator: false, canManageMembers: true, canTransferOwnership: true,
     conversationPinned: true, conversationArchived: false,
     showGroupManagement: false, setShowGroupManagement: vi.fn(),
     showTransferDialog: false, setShowTransferDialog: vi.fn(),
@@ -104,6 +104,8 @@ describe('TeamChatPanel — ações do cabeçalho (F66)', () => {
     render(<TeamChatPanel conversation={conversation} onBack={onBack} />);
     expect(screen.getByTestId('transfer-dialog')).toHaveTextContent('user-1');
     expect(screen.getByTestId('group-dialog')).toBeInTheDocument();
+    // F46: dono promovido (não criador) remove membros; renomear segue só do criador.
+    expect(h.groupDialog.props).toMatchObject({ isGroupCreator: false, canManageMembers: true });
 
     (h.groupDialog.props!.onRename as (n: string) => void)('Novo nome');
     expect(h.panel.renameConvMutation.mutate).toHaveBeenCalledWith({ conversationId: 'conv-a', name: 'Novo nome' });

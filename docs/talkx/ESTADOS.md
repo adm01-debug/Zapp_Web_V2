@@ -23,7 +23,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXLiveMonitor.tsx` | `224`, `340` | `222`, `290`, `338`, `371` | `218`, `286`, `334`, `367` | — | — | — |
+| `src/components/talkx/TalkXLiveMonitor.tsx` | `219` | `217`, `285`, `358` | `213`, `281`, `354` | — | — | — |
 | `src/components/talkx/TalkXMediaDropzone.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessageEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessagePreview.tsx` | — | — | — | — | — | — |
@@ -31,7 +31,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXSegments.tsx` | `516`, `518` | `441`, `514`, `624` | `451`, `510` | — | — | — |
 | `src/components/talkx/TalkXSettings.tsx` | — | `33` | `29` | — | — | — |
-| `src/components/talkx/TalkXSuppression.tsx` | `616`, `618` | `614`, `694`, `850` | `610` | — | — | — |
+| `src/components/talkx/TalkXSuppression.tsx` | `646`, `648` | `644`, `724`, `888` | `640` | — | — | — |
 | `src/components/talkx/TalkXTemplateEditor.tsx` | — | `500` | `496` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |

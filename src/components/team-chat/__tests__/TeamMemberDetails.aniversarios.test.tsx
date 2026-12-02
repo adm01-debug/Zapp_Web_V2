@@ -34,11 +34,14 @@ vi.mock('@/hooks/team-chat/useTeamMemberDetails', () => ({
   }),
 }));
 
+vi.mock('@/hooks/crm/useAgentPresence', () => ({ useAgentPresenceMap: () => ({}) }));
+
 import { TeamMemberDetails } from '../TeamMemberDetails';
 
 function perfil(id: string, name: string, birthday: MemberProfile['birthday']): MemberProfile {
   return {
     id,
+    user_id: null,
     name,
     email: null,
     phone: null,

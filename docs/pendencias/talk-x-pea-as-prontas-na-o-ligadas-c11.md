@@ -1,6 +1,9 @@
 # C-11 — Talk X: peças prontas não ligadas
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3520
+  - Conferido no código: Paused, InteractiveEditor, MediaDropzone, KeyMetrics/SentSummary, edge `talkx-ai`, links, investimento/conversões, ritmo, tags do segmento, alertas e `talkx_campaign_segments` já estão ligados (ver linha C-11 do anexo 08).
+  - Apagado o código morto `talkxCampaignDraft.ts` + teste: duplicar já usa a RPC `duplicate_talkx_campaign` (`useTalkX.ts:422`).
+  - Fora: `useTalkXCampaignList` na Visão geral fica no X078 (o hook não tem os filtros objective/channel); filtros A9 dependem de coluna nova no motor (DDL, dono).
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 

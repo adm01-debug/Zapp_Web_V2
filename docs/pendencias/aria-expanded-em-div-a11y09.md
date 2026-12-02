@@ -1,6 +1,8 @@
 # A11Y-09 — aria-expanded em div
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497 (DASH-089)
+  - Já estava na `main`: o `CollapsibleTrigger` envolve um `<button type="button">` (`ProgressiveDisclosureDashboard.tsx`) e o `SectionHeader` não tem mais onClick (sem toggle duplo). Prova em `src/components/dashboard/__tests__/ProgressiveDisclosure.a11y.test.tsx`.
+  - Só esta linha de estado mudou; a conferência foi feita no PR #3517.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.8 Resíduos/débitos do Dashboard e auditoria A11Y
 

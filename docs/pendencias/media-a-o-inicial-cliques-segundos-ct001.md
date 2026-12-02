@@ -1,6 +1,9 @@
 # CT-001 — Medição inicial cliques/segundos
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516
+  - Spec `e2e/contatos-linha-de-base-jornada1.spec.ts` (projeto `chromium-contatos-linha-de-base`, deslogado e com backend mockado) mede Contatos → conversa aberta em 360 e 1280 px. Linha de base medida em 01/12/2026: rota card = 1 clique + 1 busca digitada; rota ficha = 2 cliques + 1 busca; da busca à conversa (`msJornada`) 2,4–3,1 s; com o recarregar da página no Vite de desenvolvimento (`ms`) 16,5–18,3 s.
+  - Ressalva: tempo de interface com backend mockado e servidor de desenvolvimento; não inclui rede real nem o bundle de produção. É piso, não o tempo do vendedor em produção.
+  - Fora: a spec não roda no CI de PR (entrar no `ci.yml` é mudança de workflow, do dono) e não afirma a meta 3 cliques / 5 s.
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 

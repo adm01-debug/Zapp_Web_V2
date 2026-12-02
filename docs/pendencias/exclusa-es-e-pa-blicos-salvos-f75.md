@@ -1,6 +1,8 @@
 # F75 — Exclusões e públicos salvos
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3514
+  Região 01 do Multiplix: lista os públicos salvos do próprio dono (loading/erro/vazio), "Aplicar" (via `audience.apply`, mandando as exclusões) une as empresas à seleção respeitando o teto de 10.000, e "Salvar público" (só admin/supervisor) grava lista (empresas marcadas) ou regra (filtros da última busca). Cada linha tem "Excluir"/"Incluir de novo"; excluída não volta por "selecionar todos", público aplicado nem vai no disparo.
+  Fora: renomear/apagar público salvo, públicos compartilhados por papel (a edge só aplica os do dono) e persistir exclusões entre sessões. Deploy da edge com `audience.save/apply`: NÃO VERIFICADO nesta PR.
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 
