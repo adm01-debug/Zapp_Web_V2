@@ -353,6 +353,8 @@ export function ContactsView() {
              integração está realmente ligada. */
           singuOrigem={crmIntegrationEnabled}
           onBuscarCRM={crmIntegrationEnabled ? () => setIsCRMSearchOpen(true) : undefined}
+          /* CT-082 — troca de responsável 1 a 1 na ficha. */
+          onResponsavelAlterado={() => { refetch(); invalidateContactAggregates(); }}
         />
       )}
 

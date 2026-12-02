@@ -35,8 +35,9 @@ export type DashboardKpiRpcResult = {
 };
 
 /** Filtros do topo (E31) propagados como p_queue/p_agent, mais o período
- * escolhido (E34). `from` vira p_since no banco; `until` entra só na queryKey
- * (dashboard_kpi não aceita p_until ainda — P2 pendente).
+ * escolhido (E34). Na assinatura nova `from`/`until` viram p_from/p_until; no
+ * fallback (assinatura antiga, só p_since) o fim do período NÃO limita a conta, e
+ * o resultado sai com `periodEndHonored: false` para a tela avisar (etapa 028).
  *
  * - `from`/`until`: janela [from, until). `until` nulo = janela aberta.
  *   Sem `from`, a RPC usa o dia atual em America/Sao_Paulo ("hoje").
@@ -124,7 +125,7 @@ export function useDashboardKpi(filters: DashboardKpiFilters = {}) {
         p_queue: queueId,
         p_agent: agentId,
       });
-      if (!novo.error) return aggregateDashboardKpi(novo.data as DashboardKpiRpcResult);
+      if (!novo.error) return { ...aggregateDashboardKpi(novo.data as DashboardKpiRpcResult), periodEndHonored: true };
       if (!assinaturaNovaAusente(novo.error)) throw novo.error;
 
       const antigo = await chamarDashboardKpi({
@@ -133,7 +134,7 @@ export function useDashboardKpi(filters: DashboardKpiFilters = {}) {
         p_agent: agentId ?? undefined,
       });
       if (antigo.error) throw antigo.error;
-      return aggregateDashboardKpi(antigo.data as DashboardKpiRpcResult);
+      return { ...aggregateDashboardKpi(antigo.data as DashboardKpiRpcResult), periodEndHonored: false };
     },
     staleTime: 60_000,
   });

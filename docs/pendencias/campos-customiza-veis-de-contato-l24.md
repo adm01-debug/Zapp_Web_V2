@@ -1,6 +1,9 @@
 # L-24 — Campos customizáveis de contato
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3519
+  - Nova seção "Campos personalizados" no painel do contato (`ContactCustomFieldsSection.tsx`, recolhida por padrão; só lê o banco ao abrir): lista, adiciona, edita (nome travado, porque grava por upsert em contact_id+field_name) e remove com confirmação; estados carregando/vazio/erro de leitura com "Tentar de novo"; toast de erro, inclusive o delete bloqueado pela RLS (0 linhas).
+  - Formulário bloqueia nome vazio ou com `{`, `}`, `|` e avisa quando o nome é variável built-in do Talk X (o envio ignora). Hook `useContactCustomFields` ganhou `isError` (aditivo). Sem DDL: tabela, índice e RLS já existiam.
+  - Fora: só tipo `text` (o `field_type` não tem outros usos hoje); sem campos na tela de cadastro/edição do contato. Comportamento em produção NÃO VERIFICADO (depende do deploy).
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.6 Contatos, CRM e Catálogo
 

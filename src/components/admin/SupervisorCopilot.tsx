@@ -6,12 +6,20 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Brain, Send, Loader2, MessageSquare, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { toast } from 'sonner';
+import { WARROOM_MAX_ROWS, type WarRoomAgentRpcRow, type WarRoomQueueRpcRow } from '@/hooks/business/useWarRoomData';
+import { resolveManagerialPeriod, type ManagerialPeriodRange } from '@/lib/managerialPeriods';
 
 interface InsightResult {
   question: string;
   answer: string;
   timestamp: Date;
+  /** IA-079 — falha (leitura ou IA) aparece como erro, nunca como insight neutro. */
+  isError?: boolean;
 }
+
+/** IA-079 — erro com texto apresentável ao supervisor. */
+class CopilotError extends Error {}
 
 const QUICK_QUESTIONS = [
   'Quais filas estão em risco de SLA?',
@@ -25,16 +33,54 @@ interface ManagerialMetrics {
   queueNames: string[];
   activeAgents: Array<{ name: string; role: string }>;
   messagesLast24h: number;
+  /** IA-118 — mensagens desde 00:00 de hoje em São Paulo; `null` = não medido. */
+  messagesToday: number | null;
+  last24h: ManagerialPeriodRange;
+  today: ManagerialPeriodRange;
+  /** `null` = não medido (erro, sem permissão — a RPC devolve `[]` — ou resposta fora do formato). */
+  queues: WarRoomQueueRpcRow[] | null;
+  /** `null` = não medido, pelos mesmos motivos de `queues`. */
+  agents: WarRoomAgentRpcRow[] | null;
   now: Date;
 }
 
+/** Limites de linhas no prompt (controle de tamanho do contexto enviado ao modelo). */
+const CONTEXT_MAX_QUEUES = 20;
+const CONTEXT_MAX_AGENTS = 50;
+
 /**
- * IA-117 — janela da consulta gerencial. Fica fora do corpo do componente para não
- * ler o relógio durante o render (regra react-hooks/purity).
+ * A5 / IA-117 — lê as linhas de uma RPC do War Room sem nunca transformar falha em zero.
+ * Erro, exceção, resposta que não é lista, lista vazia (o guard `is_admin_or_supervisor`
+ * devolve `[]` em vez de erro) ou lista acima do teto viram `null` = "não medido".
  */
-function managerialWindow(): { since: string; now: Date } {
+async function readWarRoomRows<T>(call: PromiseLike<{ data: unknown; error: unknown }>): Promise<T[] | null> {
+  try {
+    const { data, error } = await call;
+    if (error || !Array.isArray(data) || data.length === 0 || data.length > WARROOM_MAX_ROWS) return null;
+    return data as T[];
+  } catch {
+    return null;
+  }
+}
+
+const orNotMeasured = (value: number | null | undefined, suffix = '') =>
+  value === null || value === undefined ? 'não medido' : `${value}${suffix}`;
+
+function limitedLines<T>(rows: T[], max: number, line: (row: T) => string): string[] {
+  const lines = rows.slice(0, max).map(row => `  - ${line(row)}`);
+  if (rows.length > max) lines.push(`  - (mostrando ${max} de ${rows.length})`);
+  return lines;
+}
+
+/**
+ * IA-117/IA-118 — janelas da consulta gerencial, pelo contrato único de
+ * `managerialPeriods` ("hoje" = dia em São Paulo; "últimas 24h" = janela móvel).
+ * Fica fora do corpo do componente para não ler o relógio durante o render
+ * (regra react-hooks/purity).
+ */
+function managerialWindow(): { now: Date; last24h: ManagerialPeriodRange; today: ManagerialPeriodRange } {
   const now = new Date();
-  return { since: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), now };
+  return { now, last24h: resolveManagerialPeriod('last24h', now), today: resolveManagerialPeriod('today', now) };
 }
 
 /**
@@ -43,17 +89,42 @@ function managerialWindow(): { since: string; now: Date } {
  * mandava "responder com base nos dados reais" sem dizer quais existiam, e o
  * copiloto respondia sobre SLA, backlog e motivos de encerramento sem base alguma.
  */
-function buildManagerialContext({ queueNames, activeAgents, messagesLast24h, now }: ManagerialMetrics): string {
-  const periodStart = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
-  return [
+function buildManagerialContext({ queueNames, activeAgents, messagesLast24h, messagesToday, last24h, today, queues, agents, now }: ManagerialMetrics): string {
+  const lines = [
     'Consulta gerencial (base reproduzível):',
-    `- Período: últimas 24h (${periodStart} a ${now.toISOString()})`,
+    `- Período: ${last24h.label} [${last24h.since.toISOString()} a ${now.toISOString()}]`,
     `- Amostra: ${queueNames.length} fila(s), ${activeAgents.length} agente(s) ativo(s)`,
     `- Mensagens no período: ${messagesLast24h}`,
+    // IA-118 — "hoje" é o dia de calendário em São Paulo, não as últimas 24h.
+    `- Período "hoje": ${today.label} [${today.since.toISOString()} a ${now.toISOString()}] (fuso America/Sao_Paulo)`,
+    `- Mensagens hoje: ${orNotMeasured(messagesToday)}`,
     `- Filas: ${queueNames.join(', ') || 'nenhuma'}`,
     `- Agentes ativos: ${activeAgents.map(a => `${a.name} (${a.role})`).join(', ') || 'nenhum'}`,
-    'Não medido nesta consulta: SLA, backlog por fila, tempo de espera, tempo de atendimento e motivos de encerramento.',
-  ].join('\n');
+  ];
+
+  // A5 / IA-117 — cada bloco declara a própria janela (filas = agora; agentes = dia em SP).
+  if (queues) {
+    lines.push(`- Filas (estado atual em ${now.toISOString()}, filas ativas; fonte warroom_queue_stats):`);
+    lines.push(...limitedLines(queues, CONTEXT_MAX_QUEUES, q =>
+      `${q.name}: aguardando ${q.waiting}, em atendimento ${q.inProgress}, SLA de 1ª resposta estourado ${q.slaBreaches}, ` +
+      `em risco de SLA (≥80% do prazo) ${orNotMeasured(q.slaWarnings)}, espera média ${orNotMeasured(q.avgWaitTime, ' min')}`));
+  }
+  if (agents) {
+    lines.push('- Agentes (dia corrente, fuso America/Sao_Paulo; fonte warroom_agent_today):');
+    lines.push(...limitedLines(agents, CONTEXT_MAX_AGENTS, a =>
+      `${a.name}: conversas abertas ${a.activeChats}/${a.maxChats}, resolvidas hoje ${a.resolvedToday}, ` +
+      `mediana da 1ª resposta ${orNotMeasured(a.avgResponseTime, ' s')}, CSAT ${orNotMeasured(a.satisfaction, '%')}`));
+  }
+
+  const notMeasured = [
+    ...(queues ? [] : ['SLA, backlog e tempo de espera por fila']),
+    ...(agents ? [] : ['backlog e desempenho por agente']),
+    'contagem de conversas sem resposta há mais de 1h',
+    'tempo de atendimento',
+    'motivos de encerramento',
+  ];
+  lines.push(`Não medido nesta consulta: ${notMeasured.join(', ')}.`);
+  return lines.join('\n');
 }
 
 export function SupervisorCopilot() {
@@ -66,22 +137,39 @@ export function SupervisorCopilot() {
     if (!query.trim()) return;
     setLoading(true);
     setQuestion('');
-    const { since, now } = managerialWindow();
+    const { now, last24h, today } = managerialWindow();
 
     try {
       // Build context from real data — a consulta, o período e a amostra ficam
       // explícitos no contexto para que a resposta seja reproduzível (IA-117).
-      const [queueData, agentData, messageData] = await Promise.all([
+      const [queueData, agentData, messageData, messageTodayData, queueStats, agentToday] = await Promise.all([
         supabase.from('queues').select('id, name').limit(20),
         supabase.from('profiles').select('id, name, role, is_active').eq('is_active', true).limit(50),
         supabase.from('messages').select('id', { count: 'exact', head: true })
-          .gte('created_at', since),
+          .gte('created_at', last24h.since.toISOString()),
+        supabase.from('messages').select('id', { count: 'exact', head: true })
+          .gte('created_at', today.since.toISOString()),
+        // A5 / IA-117 — SLA, backlog e espera por fila; carga e desempenho por agente.
+        // Agregados no banco (só admin/supervisor); falha vira "não medido", nunca zero.
+        readWarRoomRows<WarRoomQueueRpcRow>(supabase.rpc('warroom_queue_stats')),
+        readWarRoomRows<WarRoomAgentRpcRow>(supabase.rpc('warroom_agent_today')),
       ]);
+
+      // IA-079 — falha de leitura não vira "0 mensagens"/"nenhuma fila" no
+      // contexto: a IA não é chamada com números que não foram medidos.
+      if (queueData.error || agentData.error || messageData.error) {
+        throw new CopilotError('Não foi possível ler as métricas do período; nada foi enviado à IA. Tente novamente.');
+      }
 
       const context = buildManagerialContext({
         queueNames: (queueData.data || []).map(q => q.name),
         activeAgents: (agentData.data || []).map(a => ({ name: a.name, role: a.role ?? 'sem papel' })),
         messagesLast24h: messageData.count || 0,
+        messagesToday: messageTodayData.error ? null : (messageTodayData.count ?? null),
+        last24h,
+        today,
+        queues: queueStats,
+        agents: agentToday,
         now,
       });
 
@@ -89,21 +177,29 @@ export function SupervisorCopilot() {
       const response = await supabase.functions.invoke('ai-proxy', {
         body: {
           messages: [
-            { role: 'system', content: `Você é um copiloto de supervisor de atendimento. Responda SOMENTE com as métricas listadas em "Consulta gerencial". Se a pergunta exigir uma métrica marcada como não medida (ou fora da amostra do período), diga explicitamente que o dado não está disponível nesta consulta — não estime nem invente números. Seja conciso e direto. Use bullet points.\n\n${context}` },
+            { role: 'system', content: `Você é um copiloto de supervisor de atendimento. Responda SOMENTE com as métricas listadas em "Consulta gerencial". Se a pergunta exigir uma métrica marcada como não medida (ou fora da amostra do período), diga explicitamente que o dado não está disponível nesta consulta — não estime nem invente números. Se a pergunta disser "hoje", use o recorte "hoje" (dia em São Paulo); se disser "24h", use o recorte das últimas 24h. Seja conciso e direto. Use bullet points.\n\n${context}` },
             { role: 'user', content: query },
           ],
           model: 'google/gemini-3-flash-preview',
         },
       });
 
-      const answer = response.data?.content || response.data?.choices?.[0]?.message?.content || 'Não foi possível processar sua pergunta.';
+      // `functions.invoke` devolve o erro em vez de lançar (IA-079).
+      if (response.error) throw new CopilotError('A IA não respondeu. Tente novamente.');
+      const answer = response.data?.content || response.data?.choices?.[0]?.message?.content;
+      if (typeof answer !== 'string' || answer.trim() === '') {
+        throw new CopilotError('A IA não devolveu resposta. Tente novamente.');
+      }
 
       setInsights(prev => [{ question: query, answer, timestamp: new Date() }, ...prev]);
-    } catch {
+    } catch (err) {
+      const message = err instanceof CopilotError ? err.message : 'Erro ao processar. Tente novamente.';
+      toast.error(message);
       setInsights(prev => [{
         question: query,
-        answer: 'Erro ao processar. Tente novamente.',
+        answer: message,
         timestamp: new Date(),
+        isError: true,
       }, ...prev]);
     }
     setLoading(false);
@@ -163,7 +259,12 @@ export function SupervisorCopilot() {
                 <p className="text-xs font-medium">{insight.question}</p>
               </div>
               <div className="pl-6">
-                <p className="text-xs text-muted-foreground whitespace-pre-wrap">{insight.answer}</p>
+                <p
+                  role={insight.isError ? 'alert' : undefined}
+                  className={`text-xs whitespace-pre-wrap ${insight.isError ? 'text-destructive' : 'text-muted-foreground'}`}
+                >
+                  {insight.answer}
+                </p>
               </div>
             </motion.div>
           ))}

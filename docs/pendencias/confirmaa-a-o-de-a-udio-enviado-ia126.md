@@ -1,6 +1,9 @@
 # IA-126 — Confirmação de áudio enviado
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501
+  - No inbox o TTS deixa de dizer "Áudio enviado!" no aceite: mostra "Áudio na fila de envio" e aponta para o status da bolha (Enviado/Entregue/Lido) — `TextToAudioButton.tsx` (prop `successToast`) + `ChatInputToolbars.tsx`.
+  - Team Chat segue "Áudio enviado!" (lá o `true` já é a mensagem gravada).
+  - Fora: o mesmo texto falso em `VoiceChangerPicker.tsx` ("Áudio enviado! 🎤") não foi tocado.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

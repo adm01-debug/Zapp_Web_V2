@@ -1,6 +1,9 @@
 # IA-090 — Revogar fontes em todas as camadas
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3502
+  - `useKnowledgeBase.deleteFile`: arquivo com `article_id` exclui o ARTIGO gerado (o ON DELETE CASCADE existente leva a linha do arquivo); recusa (erro/0 linhas) não remove o objeto do Storage. Sem artigo, mantém o DELETE só do arquivo. O diálogo de exclusão avisa que o artigo sai da base e da IA.
+  - Excluir/editar/despublicar artigo ou excluir arquivo invalida o cache `['knowledge-base-search']`.
+  - Fora: corrida já existente — arquivo excluído enquanto o `ai-kb-ingest` processa (ainda sem `article_id`) pode deixar artigo órfão.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

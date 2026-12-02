@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, KeyboardEvent } from 'react';
-import { Search, X, Plus, MessageSquare, Users, Hash, Settings2 } from 'lucide-react';
+import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -20,13 +20,14 @@ const SKELETON_WIDTHS = [
   { name: 88, msg: 73 },
 ];
 
-type FilterType = 'all' | 'direct' | 'group' | 'department';
+type FilterType = 'all' | 'direct' | 'group' | 'department' | 'archived';
 
 const FILTERS: { key: FilterType; label: string }[] = [
   { key: 'all', label: 'Todos' },
   { key: 'direct', label: 'Diretas' },
   { key: 'group', label: 'Grupos' },
   { key: 'department', label: 'Deptos' },
+  { key: 'archived', label: 'Arquivadas' },
 ];
 
 interface Props {
@@ -66,7 +67,9 @@ export function TeamConversationList({
     if (activeFilter === 'direct') result = result.filter(c => c.type === 'direct');
     else if (activeFilter === 'group') result = result.filter(c => c.type === 'group');
     else if (activeFilter === 'department') result = result.filter(c => !!c.department_id);
-    return result;
+    // Arquivadas só aparecem no filtro próprio; fixadas sobem mantendo a ordem atual.
+    result = result.filter(c => !!c.archived_by_me === (activeFilter === 'archived'));
+    return [...result].sort((a, b) => Number(!!b.pinned_by_me) - Number(!!a.pinned_by_me));
   })();
 
   const handleKeyDown = useCallback((e: KeyboardEvent<HTMLElement>, index: number) => {
@@ -209,6 +212,7 @@ export function TeamConversationList({
                       {conv.name ?? (conv.type === 'direct' ? 'Conversa direta' : 'Grupo')}
                     </span>
                     <div className="flex items-center gap-1 shrink-0">
+                      {conv.pinned_by_me && <Pin className="w-3 h-3 text-muted-foreground" aria-label="Fixada" />}
                       {conv.last_message && (
                         <span className="text-xs text-muted-foreground tabular-nums">
                           {formatDistanceToNow(new Date(conv.last_message.created_at), { addSuffix: false, locale: ptBR })}

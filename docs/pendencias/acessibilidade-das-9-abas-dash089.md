@@ -1,6 +1,8 @@
 # DASH-089 — Acessibilidade das 9 abas
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497
+  - Feito (A11Y-09): o cabeçalho de seção do `EnhancedProgressiveDisclosure` virou `<button>` real dentro do `CollapsibleTrigger` (foco, Enter/Espaço, `aria-expanded` no botão) e o `onClick` do `SectionHeader` saiu — acabou a alternância dupla que impedia abrir "Gamificação & IA" pelo cabeçalho. Teste: `src/components/dashboard/__tests__/ProgressiveDisclosure.a11y.test.tsx` (os 4 casos falham com o código antigo).
+  - Fora: o E2E das 9 abas com `color-contrast` (claro/escuro, desktop/390px) não foi escrito — sem navegador Playwright na sessão para rodá-lo; os achados A11Y-01/03/05/07/08/10–13 continuam sem reverificação.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

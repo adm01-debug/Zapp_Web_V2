@@ -6,6 +6,32 @@ Tudo o que não está aqui fica para depois.
 Regra para marcar OK: prova em produção (query, request ou log real, com data e hora) **e** E2E do fluxo
 passando na `main`. Quem marcar OK cola a prova na linha.
 
+## Estado em 2026-12-02 (levantamento de 02/12, ~03:20 UTC, banco oficial `tnnnlkbymytvtqngbbqh`, somente leitura)
+
+| # | Fluxo | Estado | Prova |
+|---|---|---|---|
+| 1 | Login, sessão e papéis (agente/supervisor/admin) | PARCIAL | `auth.sessions`: 698 sessões válidas, a mais nova criada em 21/11 e **nenhuma criada nos últimos 7 dias**; 1 refresh nas últimas 24 h (01/12 14:08 UTC). 10 perfis ativos, 11 papéis. Login funciona (sessões existem e se renovam), mas o uso é de 1 sessão viva — e a suíte E2E logada nunca terminava na `main` (ver nota) |
+| 2 | Conectar número WhatsApp (QR / instância Evolution) | **OK** | 1 conexão em `status=connected`; `connection_health_logs` com 288 checagens nas últimas 24 h (= 1 a cada 5 min, o esperado) e **0 reconexões** em 7 dias |
+| 3 | Receber mensagem (webhook → banco → inbox) | **OK** | **10.089 mensagens de contato nos últimos 7 dias**; a última em 02/12 03:14 UTC (≈6 min antes do levantamento) |
+| 4 | Enviar mensagem (texto e mídia) | **OK** | 669 mensagens de agente em 7 dias (605 com `agent_id`, 3 agentes distintos), **0 em `failed`**. 1 mensagem presa em `sending` desde 14/11 — **por desenho**: tem `delivery_post_started_at` e está na fila de resolução manual do `sweep_stuck_outbound_messages` (`awaiting_manual`), não é bug |
+| 5 | Inbox: lista, atribuição, transferência, fechamento | **QUEBRADO** | Com 10.089 mensagens entrando em 7 dias: **0 linhas em `conversation_events`**, **0 em `conversation_closures`**, 0 em `conversation_ownership` e **3.098 conversas em `conversation_sla` sem `resolved_at`**. Nenhum cron de `auto-close-conversations` existe no banco (0 jobs). Conversa entra e nunca fecha → corrigido pela PR #3458 (PK-01), que aguarda aprovação de DDL |
+| 6 | Contatos (criar, editar, buscar, mesclar, excluir) | **OK** | 4.346 contatos não excluídos, **224 criados nos últimos 7 dias** |
+| 7 | Admin de usuários (criar, editar, desativar, papéis) | NÃO VERIFICADO | 10 perfis ativos e 11 papéis no banco; sem E2E funcional (só acessibilidade) |
+| 8 | Filas e roteamento (Talk-me, SLA) | **QUEBRADO** | Só 1 fila cadastrada e **0 linhas em `queue_positions`** em 7 dias. O cron `run_queue_rebalance` (jobid 43, a cada 5 min) **falhou 576 vezes em 48 h** com `ERROR: authentication_required` em `resolve_contact_guard_actor()` (última 02/12 03:00 UTC) → corrigido pela PR #3476 (PAR-078), que aguarda aprovação de DDL |
+| 9 | Saúde da conexão (monitor e alerta de queda) | PARCIAL | 288 checagens/24 h e 64 alertas em `warroom_alerts` em 7 dias; o monitor detecta, mas continua **sem reconectar** (0 linhas em `reconnection_logs` em 7 dias) |
+
+**Nota — E2E logado (resolvido em 02/12):** o grupo `authenticated` de `.github/workflows/e2e-logado.yml`
+não rodava **nenhum** teste: morria em `restore-versioned-routine-owners` com
+`[ownership] reason: sql-process-failed`, porque 3 dos 8 hashes cravados em
+`scripts/e2e-isolated/routine-ownership.mjs` ficaram velhos quando
+`20261113171600_agendadas_conexao_do_contato_caida.sql` e
+`20261127200000_pd79_outbound_post_started.sql` redefiniram as rotinas de envio. Corrigido na
+PR #3535, que também passa a imprimir qual rotina reprovou. Até o primeiro run verde na `main`,
+os fluxos 1, 5, 6, 7 e 8 seguem sem prova de E2E.
+
+<details>
+<summary>Levantamentos anteriores (01/11 e 30/11)</summary>
+
 ## Estado em 2026-11-01 (levantamento de 01/11, ~23:30 UTC)
 
 | # | Fluxo | Estado | Prova |
@@ -35,6 +61,8 @@ sem mensagem recebida (`evaluateOpenConnectionHealth`, `supabase/functions/conne
 alerta de queda (push/e-mail a admin/supervisor) dispara também em fins de semana sem expediente, como se
 fosse queda real. Decisão pendente do dono: cadastrar o horário comercial da conexão ou aceitar o alerta de
 fim de semana como está.
+
+</details>
 
 ## Onde está o código de cada fluxo
 

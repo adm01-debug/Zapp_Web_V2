@@ -1,6 +1,9 @@
 # X150 — Tabela unificada de destinatários
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3513
+  - `tracking/TalkXRecipientsTable.tsx` virou a tabela única: usa `useTalkXRecipientsPage` (fim do fetch próprio), com filtros controláveis, fonte externa (`source`), ações por linha e linha extra de contato; a tela Em andamento segue no modo autônomo com polling de 15 s.
+  - O Monitor (`TalkXLiveMonitor.tsx`) passou a usar a mesma tabela: ganhou busca por nome/telefone e "Carregar mais"; a ação de linha agora invalida `['talkx-recipients-page', campaignId]` (antes invalidava uma chave que nenhuma consulta usava).
+  - Fora: sem DDL (a RPC já existia). A busca não tem debounce (igual à tabela anterior).
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 

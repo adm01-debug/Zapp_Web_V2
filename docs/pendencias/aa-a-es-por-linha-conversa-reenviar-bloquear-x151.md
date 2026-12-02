@@ -1,6 +1,9 @@
 # X151 — Ações por linha: conversa, reenviar, bloquear
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+  - Reenviar (`retry_talkx_recipients`) e Bloquear (`talkx_block_recipient`) já existiam por linha em `src/components/talkx/tracking/TalkXRecipientRowActions.tsx`, ligados em `TalkXLiveMonitor.tsx`.
+  - Corrigido "Abrir conversa": só disparava o evento `open-contact-chat` e, dentro do Talk X, a tela não mudava. Agora usa `openContactChat` (`src/lib/openContactChat.ts`), que leva ao inbox e reentrega o contato até a view montar.
+  - Fora: ao voltar do inbox, o monitor do Talk X remonta e perde o filtro local (comportamento igual ao de Suppression/Multiplix). Não verificado em navegador com dado real.
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 

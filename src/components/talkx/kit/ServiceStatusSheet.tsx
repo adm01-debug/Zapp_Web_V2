@@ -6,10 +6,10 @@
  * mas até aqui não havia painel nenhum para abrir — e, sem destino, nenhuma tela
  * passava `onViewStatus`, então o botão nunca aparecia.
  *
- * O que cada linha mostra é o que o sistema REALMENTE sabe. O
- * `useTalkXServiceStatus` só expõe `whatsapp` e diz, no próprio cabeçalho, que
- * CRM e tempo real ficaram fora por não existir sinal no código. Então esses dois
- * aparecem como "Não monitorado" em vez de "Verificando…": um "verificando" que
+ * O que cada linha mostra é o que o sistema REALMENTE sabe. O CRM 360° só tem
+ * sinal quando a tela pediu a checagem (`useTalkXServiceStatus({ crm: true })`,
+ * que preenche `status.crm`); sem ela, e no tempo real (sem sinal no código),
+ * a linha mostra "Não monitorado" em vez de "Verificando…": um "verificando" que
  * nunca termina afirmaria que há uma checagem em curso, e não há. O painel não
  * inventa sinal.
  */
@@ -83,6 +83,8 @@ export function ServiceStatusSheet({
   status?: TalkXServiceStatus;
 }) {
   const whatsapp = status ? status.whatsapp.connected : false;
+  // Encadeamento opcional de propósito: telas e mocks antigos passam só `{ whatsapp }`.
+  const crm: ServiceState = status?.crm ? status.crm.available : 'off';
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -108,8 +110,8 @@ export function ServiceStatusSheet({
           <StatusRow
             icon={Database}
             label="CRM 360°"
-            sublabel="Sem sinal de disponibilidade no sistema"
-            ok="off"
+            sublabel={crm === 'off' ? 'Sem sinal de disponibilidade no sistema' : 'Conexão com o CRM 360'}
+            ok={crm}
           />
           <StatusRow
             icon={Radio}

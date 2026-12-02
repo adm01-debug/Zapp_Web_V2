@@ -283,7 +283,16 @@ export function DashboardKpiCard({
             <Icon className="w-[18px] h-[18px] text-white/90" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-foreground-secondary truncate">{label}</p>
+            {labelAdornment ? (
+              // DASH-029: o compacto também mostra o adorno (antes só o hero o renderizava e o
+              // tooltip da mediana/p90 da Visão Geral nunca aparecia).
+              <div className="flex items-center gap-1 text-xs font-medium text-foreground-secondary">
+                <span className="truncate">{label}</span>
+                {labelAdornment}
+              </div>
+            ) : (
+              <p className="text-xs font-medium text-foreground-secondary truncate">{label}</p>
+            )}
             <p data-testid="kpi-value" className={cn('text-2xl font-bold tabular-nums text-foreground leading-tight', valueClassName)}>
               <CountUp value={value} />
             </p>

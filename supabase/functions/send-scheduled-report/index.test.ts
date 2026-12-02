@@ -4,7 +4,7 @@
 // rejeitado; admin/supervisor e cron válido admitidos; zero lookup de
 // relatório / Resend / efeito service-role após rejeição; usuário comum não
 // recebe reportData.
-import { handleScheduledReport, isTrustedRecipient, occurrenceKeyFor, resolveTrustedDomains } from "./index.ts";
+import { handleScheduledReport, isTrustedRecipient, nextScheduledSend, occurrenceKeyFor, resolveTrustedDomains } from "./index.ts";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -61,6 +61,15 @@ function serviceMock(opts: {
   /** DASH-084: resposta de `claim_scheduled_report`. Default = reivindicado. */
   claim?: unknown;
   claimError?: unknown;
+  /**
+   * DASH-085: dono da config. `profiles.user_id` do perfil em `created_by` e os
+   * papéis privilegiados dele em `user_roles`. Default = dono admin (os casos
+   * antigos com configId seguem enviando).
+   */
+  ownerUserId?: string | null;
+  ownerProfileError?: unknown;
+  ownerRoles?: string[];
+  ownerRolesError?: unknown;
 } = {}) {
   const fromCalls: string[] = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
@@ -74,6 +83,25 @@ function serviceMock(opts: {
     gte: () => (opts.slaRows === undefined ? qb : Promise.resolve({ data: opts.slaRows, error: null })),
     eq: () => qb,
     order: () => qb,
+    in: () => qb,
+    // DASH-085: `user_roles ... .limit(1)` é o terminal da checagem do dono.
+    limit: () => {
+      if (currentTable === "user_roles") {
+        if (opts.ownerRolesError) return Promise.resolve({ data: null, error: opts.ownerRolesError });
+        const roles = opts.ownerRoles ?? ["admin"];
+        return Promise.resolve({ data: roles.map((role) => ({ role })), error: null });
+      }
+      return Promise.resolve({ data: [], error: null });
+    },
+    // DASH-085: perfil do dono (`profiles.id` → `user_id`).
+    maybeSingle: () => {
+      if (currentTable === "profiles") {
+        if (opts.ownerProfileError) return Promise.resolve({ data: null, error: opts.ownerProfileError });
+        const userId = opts.ownerUserId === undefined ? "user-dono" : opts.ownerUserId;
+        return Promise.resolve({ data: userId === null ? null : { user_id: userId }, error: null });
+      }
+      return Promise.resolve({ data: null, error: null });
+    },
     // Queries "livres" (messages/contacts/agent_stats/…) são awaited pelo
     // handler; o supabase-js real devolve uma promessa encadeável. Mock
     // thenable → lista vazia sem bloquear o encadeamento.
@@ -229,7 +257,7 @@ Deno.test("admin autorizado processa o relatório e recebe reportData", async ()
     `reportData inesperado: ${JSON.stringify(body.reportData)}`);
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // R2-API-023 (P2) — falha de envio NÃO pode marcar o relatório como enviado.
 //
 // Antes da correção o handler registrava `last_sent_at`/`next_send_at` e
@@ -237,7 +265,7 @@ Deno.test("admin autorizado processa o relatório e recebe reportData", async ()
 // HTTP de um destinatário ou com o UPDATE do agendamento falhando. Aceite:
 // nenhuma dessas falhas avança o agendamento nem responde sucesso, e a resposta
 // distingue enviado de parcial e de falha.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 const CRON_HEADERS = { "x-cron-secret": "segredo" };
 
@@ -246,6 +274,7 @@ function withResendStub(statuses: number[]) {
   const original = globalThis.fetch;
   const calls: string[] = [];
   const recipients: string[] = [];
+  const htmls: string[] = [];
   let index = 0;
   globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
@@ -255,6 +284,7 @@ function withResendStub(statuses: number[]) {
     }
     const payload = typeof init?.body === "string" ? JSON.parse(init.body) : {};
     if (typeof payload.to === "string") recipients.push(payload.to);
+    if (typeof payload.html === "string") htmls.push(payload.html);
     const status = statuses[index] ?? statuses[statuses.length - 1] ?? 200;
     index += 1;
     return Promise.resolve(
@@ -267,6 +297,7 @@ function withResendStub(statuses: number[]) {
   return {
     calls,
     recipients,
+    htmls,
     restore: () => { globalThis.fetch = original; },
   };
 }
@@ -297,7 +328,6 @@ function cronPost() {
   return makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } });
 }
 
-// DASH-083: o cron do dashboard dispara por `configId` (scheduled_report_configs).
 function cronConfigPost() {
   return makePost({ headers: CRON_HEADERS, body: { configId: crypto.randomUUID() } });
 }
@@ -409,12 +439,12 @@ Deno.test("envio: UPDATE sem nenhuma linha afetada → não anuncia sucesso", as
   }
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // R2-SLA-001 / #458 — o relatório agendado de SLA usa a MESMA regra de
 // elegibilidade do painel/histórico (src/hooks/sla/slaFirstResponse.ts):
 // pendentes ficam fora do numerador E do denominador; sem avaliadas não há taxa
 // (nunca 100%). A taxa de resolução sai do relatório.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 function slaReport() {
   return { id: crypto.randomUUID(), report_type: "sla_compliance", recipients: [], frequency: "daily" };
@@ -497,7 +527,7 @@ Deno.test("envio: todos aceitos → avança last_sent_at/next_send_at e responde
   }
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // PD-23 / DD5 (docs 04–16) — o relatório agendado só envia para o domínio da
 // empresa. Antes, qualquer string em `recipients` era aceita e o sistema
 // mandava dado para fora. Aceite: e-mail inválido OU domínio fora da lista
@@ -506,7 +536,7 @@ Deno.test("envio: todos aceitos → avança last_sent_at/next_send_at e responde
 // (nada permitido = não avança; parcial permitido = avança só o permitido).
 // O default da lista é `promobrindes.com.br`, a mesma GUC de signup
 // (`app.settings.trusted_domains`), espelhada no env `TRUSTED_EMAIL_DOMAINS`.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 /** Define/limpa TRUSTED_EMAIL_DOMAINS durante o teste e restaura o valor anterior. */
 async function withTrustedDomainsEnv<T>(value: string | null, fn: () => Promise<T>): Promise<T> {
@@ -651,7 +681,7 @@ Deno.test("pd23: aceita caixa alta, recusa subdomínio, dois @ e sem parte local
   assert(isTrustedRecipient(42, dominios) === false, "valor não-string deve recusar");
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // DASH-083 (P0) — o dashboard grava em `scheduled_report_configs`, mas a Edge
 // só lia a tabela legada `scheduled_reports`, e nenhum cron agendava o envio.
 // Aceite: `configId` resolve na tabela nova e mapeia o tipo do widget para o
@@ -660,7 +690,7 @@ Deno.test("pd23: aceita caixa alta, recusa subdomínio, dois @ e sem parte local
 // `custom` não avança `next_send_at` (fica null p/ o cron re-elegê-lo);
 // `biweekly` avança +14 dias; sem id / com ambos 422 via schema; legado
 // `reportId` segue idêntico ao comportamento anterior (sem regressão).
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 function configWith(overrides: Partial<Record<string, unknown>> = {}) {
   return {
@@ -671,6 +701,7 @@ function configWith(overrides: Partial<Record<string, unknown>> = {}) {
     recipients: ["a@promobrindes.com.br"],
     is_active: true,
     next_send_at: null,
+    created_by: "perfil-dono",
     ...overrides,
   };
 }
@@ -758,7 +789,8 @@ Deno.test("dash083: config biweekly avança +14 dias (08:00)", async () => {
       // 00:00 UTC (14 + 8/24 − 0/24). O limite antigo (>= 13.4) falhava
       // deterministicamente para runs entre ~22h24 e 00h00 UTC.
       assert(diffDays >= 13.3 && diffDays <= 14.6, `biweekly deve avançar ~14 dias, veio ${diffDays}`);
-      assert(new Date(next).getHours() === 8, `biweekly deve cair às 08:00, veio ${new Date(next).getHours()}`);
+      // DASH-082: 08:00 de Brasília = 11:00Z (antes era 08:00 no fuso do runtime = 05:00 de Brasília).
+      assert(new Date(next).getUTCHours() === 11, `biweekly deve cair às 08:00 de Brasília (11Z), veio ${new Date(next).toISOString()}`);
     });
   } finally {
     resend.restore();
@@ -813,7 +845,17 @@ Deno.test("dash083: vault consultado só com header de cron presente e sem CRON_
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+Deno.test("dash083: CRON_SECRET do env não bate, mas segredo dedicado do Vault bate → autoriza (sem 401 permanente)", async () => {
+  const mock = serviceMock({ configError: { message: "not found" } });
+  await withCronSecretEnv("valor-de-outra-edge", async () => {
+    const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
+    assert(res.status === 404, `esperado 404 (auth ok via vault), recebido ${res.status}`);
+    assert(mock.rpcCalls.includes("get_scheduled_report_cron_secret"),
+      "CRON_SECRET do env não bateu com o header, então o vault precisa ser consultado");
+  });
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
 // DASH-084 — execução idempotente por ocorrência.
 //
 // Antes da correção o handler só avançava `last_sent_at`/`next_send_at` DEPOIS
@@ -822,7 +864,7 @@ Deno.test("dash083: vault consultado só com header de cron presente e sem CRON_
 // configuração do dashboard é reivindicada ANTES do envio; quando o claim diz
 // que o ciclo já foi enviado/está em curso, nada é enviado e a resposta marca
 // `deduplicated`. A tabela legada `scheduled_reports` não muda de comportamento.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 const fullConfig = (frequency: string) => ({
   id: "cfg-1",
@@ -833,6 +875,7 @@ const fullConfig = (frequency: string) => ({
   is_active: true,
   last_sent_at: null,
   next_send_at: null,
+  created_by: "perfil-dono",
 });
 
 Deno.test("dash084: config reivindicada → claim antes do envio e last_occurrence_key gravada", async () => {
@@ -947,4 +990,197 @@ Deno.test("dash084: chave de ocorrência por frequência", () => {
   const customA = occurrenceKeyFor("custom", new Date("2026-11-29T12:00:00Z"));
   const customB = occurrenceKeyFor("custom", new Date("2026-11-29T13:00:00Z"));
   assert(customA !== customB, "custom não pode colidir entre horas");
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// DASH-085 (P1) — o cron enviava a config sem revalidar o DONO. Quem criou pode
+// ter sido rebaixado; o envio seguia em nome dele. Aceite: dono ainda admin/
+// supervisor envia; sem dono, perfil ausente, erro ou sem papel → 403
+// `forbidden` sem claim, sem consulta de dados e sem Resend; no cron o ciclo é
+// pulado (só `next_send_at`) para não travar o LIMIT do tick.
+// ──────────────────────────────────────────────────────────────────────────────────
+
+const DATA_TABLES = ["messages", "contacts", "agent_stats", "conversation_analyses", "conversation_sla"];
+
+async function runOwnerDenied(
+  mock: ReturnType<typeof serviceMock>,
+  req: Request = cronConfigPost(),
+  deps: Record<string, unknown> = { cronSecret: "segredo" },
+) {
+  const resend = withResendStub([200]);
+  try {
+    return await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(req, { supabase: mock.supabase, ...deps });
+      const body = await res.json();
+      assert(res.status === 403, `esperado 403, recebido ${res.status}: ${JSON.stringify(body)}`);
+      assert(body.status === "forbidden" && body.success === false, `esperado forbidden: ${JSON.stringify(body)}`);
+      assert(body.last_sent_advanced === false, "nada foi enviado");
+      assert(!("reportData" in body), "negado não recebe reportData");
+      assert(resend.calls.length === 0, `nenhum envio esperado, recebido ${resend.calls.length}`);
+      assert(!mock.rpcCalls.includes("claim_scheduled_report"), "sem permissão não reivindica o ciclo");
+      const touched = mock.fromCalls.filter((t) => DATA_TABLES.includes(t));
+      assert(touched.length === 0, `nenhum dado do sistema pode ser lido: ${JSON.stringify(touched)}`);
+      return body;
+    });
+  } finally {
+    resend.restore();
+  }
+}
+
+Deno.test("dash085: cron com dono ainda admin → revalida o dono e envia", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: ["supervisor"] });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      const body = await res.json();
+      assert(res.status === 200 && body.status === "sent", `esperado sent: ${res.status} ${JSON.stringify(body)}`);
+      assert(resend.calls.length === 1, `1 envio esperado, recebido ${resend.calls.length}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(mock.fromCalls.includes("profiles") && mock.fromCalls.includes("user_roles"),
+    `o dono deve ser conferido: ${JSON.stringify(mock.fromCalls)}`);
+  assert(mock.rpcCalls.includes("claim_scheduled_report"), "dono válido segue para o claim");
+});
+
+Deno.test("dash085: dono rebaixado (sem papel) → 403 e o cron pula o ciclo sem marcar envio", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
+  await runOwnerDenied(mock);
+  assert(mock.updates.length === 1, `um único UPDATE (pular ciclo) esperado: ${JSON.stringify(mock.updates)}`);
+  const payload = mock.updates[0].payload;
+  assert(typeof payload.next_send_at === "string", `next_send_at deve avançar: ${JSON.stringify(payload)}`);
+  assert(!("last_sent_at" in payload), "last_sent_at não pode ser gravado sem envio");
+  assert(!("last_occurrence_key" in payload), "a ocorrência não pode ser marcada sem envio");
+});
+
+Deno.test("dash085: created_by nulo → 403 sem consultar perfil", async () => {
+  const mock = serviceMock({ config: { ...fullConfig("weekly"), created_by: null } });
+  await runOwnerDenied(mock);
+  assert(!mock.fromCalls.includes("profiles"), "sem dono não há perfil a consultar");
+});
+
+Deno.test("dash085: perfil do dono inexistente → 403", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerUserId: null });
+  await runOwnerDenied(mock);
+  assert(!mock.fromCalls.includes("user_roles"), "sem perfil não consulta papel");
+});
+
+Deno.test("dash085: erro ao ler o perfil ou o papel → 403 (falha fechada)", async () => {
+  await runOwnerDenied(serviceMock({ config: fullConfig("daily"), ownerProfileError: { message: "boom" } }));
+  await runOwnerDenied(serviceMock({ config: fullConfig("daily"), ownerRolesError: { message: "boom" } }));
+});
+
+Deno.test("dash085: 'Enviar agora' de admin com dono rebaixado → 403 e NÃO mexe no agendamento", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
+  const req = makePost({ headers: { Authorization: "Bearer jwt-admin" }, body: { configId: crypto.randomUUID() } });
+  await runOwnerDenied(mock, req, { authClient: authClientMock({ user: { id: "user-admin" }, privileged: true }) });
+  assert(mock.updates.length === 0, `manual não pula ciclo: ${JSON.stringify(mock.updates)}`);
+});
+
+Deno.test("dash085: cron com config custom negada → 403 sem gravar next_send_at", async () => {
+  const mock = serviceMock({ config: fullConfig("custom"), ownerRoles: [] });
+  await runOwnerDenied(mock);
+  assert(mock.updates.length === 0, `custom é sob demanda, nada a pular: ${JSON.stringify(mock.updates)}`);
+});
+
+Deno.test("dash085: tabela legada scheduled_reports não revalida dono (sem regressão)", async () => {
+  const mock = serviceMock({
+    report: { id: crypto.randomUUID(), report_type: "dashboard_summary", recipients: [], frequency: "daily" },
+    ownerRoles: [],
+  });
+  const res = await handleScheduledReport(
+    makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } }),
+    { supabase: mock.supabase, cronSecret: "segredo" },
+  );
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(!mock.fromCalls.includes("profiles"), "o legado não consulta o dono");
+});
+
+// DASH-082 — calendário real: 08:00 de Brasília (11:00Z), dias contados no calendário de SP.
+// Os mesmos casos estão em src/lib/__tests__/scheduledReportSchedule.test.ts (cópia do front).
+Deno.test("dash082: daily às 23:30 de SP (02:30Z do dia seguinte) vai para o dia seguinte de SP às 11:00Z", () => {
+  const next = nextScheduledSend("daily", new Date("2026-03-11T02:30:00Z")); // 10/03 23:30 SP
+  assert(next === "2026-03-11T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: weekly num domingo 22h de SP (segunda em UTC) cai na segunda seguinte de SP, não 7 dias depois", () => {
+  const next = nextScheduledSend("weekly", new Date("2026-03-16T01:00:00Z")); // dom 15/03 22:00 SP
+  assert(next === "2026-03-16T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: weekly agendado numa segunda vai para a segunda seguinte", () => {
+  const next = nextScheduledSend("weekly", new Date("2026-03-16T12:00:00Z")); // seg 16/03 09:00 SP
+  assert(next === "2026-03-23T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: biweekly +14 dias de SP às 11:00Z", () => {
+  const next = nextScheduledSend("biweekly", new Date("2026-03-11T02:30:00Z")); // 10/03 SP
+  assert(next === "2026-03-24T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: monthly às 22h de SP do último dia → dia 1 do mês seguinte de SP às 11:00Z", () => {
+  const next = nextScheduledSend("monthly", new Date("2026-04-01T01:00:00Z")); // 31/03 22:00 SP
+  assert(next === "2026-04-01T11:00:00.000Z", String(next));
+  const dez = nextScheduledSend("monthly", new Date("2026-12-15T15:00:00Z"));
+  assert(dez === "2027-01-01T11:00:00.000Z", String(dez));
+});
+
+Deno.test("dash082: custom → null; frequência desconhecida → o instante atual", () => {
+  const agora = new Date("2026-03-10T15:00:00Z");
+  assert(nextScheduledSend("custom", agora) === null, "custom é sob demanda");
+  assert(nextScheduledSend("a_cada_minuto", agora) === agora.toISOString(), "desconhecida fica no instante atual");
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// IA-068 — a satisfação do relatório de conversas é a ESTIMADA pela IA
+// (conversation_analyses.customer_satisfaction), não CSAT respondido: o rótulo diz
+// isso e a média só usa notas que existem (ausência não vira 3).
+// ──────────────────────────────────────────────────────────────────────────────────
+
+function analyticsReport(recipients: string[] = []) {
+  return { id: crypto.randomUUID(), report_type: "conversation_analytics", recipients, frequency: "daily" };
+}
+
+Deno.test("ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(),
+    slaRows: [{ customer_satisfaction: 5 }, { customer_satisfaction: null }, { customer_satisfaction: 4 }],
+  });
+  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  const body = await res.json();
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(body.reportData.avgSatisfaction === "4.5", `média deve ser 4.5 (não 4.0): ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.totalAnalyses === 3, `análises deve ser 3: ${JSON.stringify(body.reportData)}`);
+});
+
+Deno.test("ia068: nenhuma nota estimada → 'N/A' (nunca 3.0)", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(),
+    slaRows: [{ customer_satisfaction: null }, {}],
+  });
+  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  const body = await res.json();
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(body.reportData.avgSatisfaction === "N/A", `sem nota deve ser N/A: ${JSON.stringify(body.reportData)}`);
+});
+
+Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(["a@promobrindes.com.br"]),
+    slaRows: [{ customer_satisfaction: 4 }],
+  });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("chave-de-teste", async () => {
+      const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+    });
+    assert(resend.htmls.length === 1, `um e-mail esperado: ${resend.htmls.length}`);
+    assert(resend.htmls[0].includes("Satisfação Estimada (IA)"), "rótulo de estimativa ausente no e-mail");
+    assert(!resend.htmls[0].includes("Satisfação Média<"), "rótulo antigo sem marca de estimativa no e-mail");
+  } finally {
+    resend.restore();
+  }
 });

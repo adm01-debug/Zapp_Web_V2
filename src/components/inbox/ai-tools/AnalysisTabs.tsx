@@ -30,7 +30,11 @@ interface AnalysisTabsProps {
     created_at: string;
     department?: string;
     relationship_type?: string;
+    coverage?: unknown;
+    analyzed_at?: string | null;
   }>;
+  /** Mensagens do recorte visível: alimentam o rótulo "Desatualizada" (IA-070). */
+  messages?: ReadonlyArray<{ created_at: string }>;
   historyLoading: boolean;
   isTtsPlaying: boolean;
   isTtsLoading: boolean;
@@ -48,7 +52,7 @@ const TAB_ITEMS = [
 
 export function AnalysisTabs({
   analysis, activeTab, setActiveTab, sentimentScore, currentSentiment,
-  analyses, historyLoading, isTtsPlaying, isTtsLoading,
+  analyses, messages, historyLoading, isTtsPlaying, isTtsLoading,
   onPlaySummary, onPlayText, onLoadHistory,
 }: AnalysisTabsProps) {
   const ttsButtonClass = `h-6 w-6 ${isTtsLoading ? 'text-warning animate-spin' : isTtsPlaying ? 'text-primary animate-pulse' : 'text-muted-foreground hover:text-foreground'}`;
@@ -84,7 +88,7 @@ export function AnalysisTabs({
         </TabsContent>
 
         <TabsContent value="historico" className="mt-4">
-          <HistoryTab analyses={analyses} historyLoading={historyLoading} onLoadHistory={onLoadHistory} />
+          <HistoryTab analyses={analyses} historyLoading={historyLoading} onLoadHistory={onLoadHistory} messages={messages} />
         </TabsContent>
       </Tabs>
     </motion.div>

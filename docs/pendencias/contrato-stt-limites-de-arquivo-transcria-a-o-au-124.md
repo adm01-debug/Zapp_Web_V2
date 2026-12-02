@@ -1,6 +1,8 @@
 # 124 — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501 — só a parte "transcrição automática sem duplicar"
+  - `handleAudioTranscription` (`_shared/evolution-webhook-messages.ts`) reivindica a mensagem com UPDATE condicional (`transcription IS NULL` e status NULL/`pending`/`failed`) antes de chamar a Edge: evento `updated` ou reentrega concorrente não paga o provedor duas vezes; erro na trava não chama a Edge.
+  - Fora: orçamento por serviço da transcrição (decisão de custo do dono); áudio preso em `processing` não é reprocessado pelo webhook (só pela transcrição manual); diálogos/STS/efeitos.
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.3 Voz / ElevenLabs (fronteira com a área IA — dono principal: IA)
 

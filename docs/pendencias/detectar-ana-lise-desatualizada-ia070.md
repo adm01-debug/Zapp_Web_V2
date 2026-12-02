@@ -1,6 +1,9 @@
 # IA-070 — Detectar análise desatualizada
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+  - A edge grava em `coverage` a impressão digital do recorte (`lastMessageAt`, `lastMessageId`, `fingerprint` FNV-1a) via `fingerprintConversationContext` (schemas.ts); o envelope `context` não mudou.
+  - No front, `analysisFreshness.ts` compara a análise exibida com as mensagens do recorte visível: aviso "Desatualizada — N mensagens novas" acima das abas e rótulo por item no Histórico (análises antigas caem para `analyzed_at`/`created_at`).
+  - Fora: não há reanálise automática (o botão "Reanalisar conversa" segue manual); análises antigas sem `lastMessageAt` podem dar falso negativo se uma mensagem chegou durante o processamento.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

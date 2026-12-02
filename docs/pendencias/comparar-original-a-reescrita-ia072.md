@@ -1,6 +1,8 @@
 # IA-072 — Comparar original × reescrita
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3503
+  - "Reescrever com IA" (AIRewriteButton, usado no compositor do inbox desktop/mobile e no chat interno) agora guarda a versão anterior: botão "Desfazer reescrita" (descartado com aviso se o campo foi editado depois) e "Comparar com o original" com diff por palavras (removido riscado, incluído destacado), em `src/lib/textDiff.ts` + `AITextDiffPreview.tsx`, sem dependência nova.
+  - Fora: o AIEnhanceButton (que já tinha desfazer) não ganhou o "Comparar" — ele só é montado em testes (ChatMessageInput não é importado em produção). No desktop o botão vive no popover "⋯ Mais"; fechar o popover descarta o desfazer. Campo esvaziado (mensagem enviada ou apagada) também descarta, para os controles não voltarem na mensagem seguinte.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

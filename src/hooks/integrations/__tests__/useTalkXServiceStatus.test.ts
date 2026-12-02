@@ -6,11 +6,16 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const mockFrom = vi.hoisted(() => vi.fn());
+const mockCallCRM = vi.hoisted(() => vi.fn());
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: mockFrom,
   },
+}));
+
+vi.mock('@/lib/crmIntegration', () => ({
+  callCRMIntegration: mockCallCRM,
 }));
 
 import { useTalkXServiceStatus } from '../useTalkXServiceStatus';
@@ -79,5 +84,47 @@ describe('useTalkXServiceStatus', () => {
     // Agora o erro JA' foi processado: segue null, nao false.
     expect(chain.limit).toHaveBeenCalled();
     expect(result.current.whatsapp.connected).toBeNull();
+  });
+});
+
+describe('useTalkXServiceStatus — CRM 360 (opt-in)', () => {
+  beforeEach(() => {
+    mockFrom.mockReturnValue(makeChain({ data: [{ id: 'conn-1' }], error: null }));
+  });
+
+  it('sem o opt-in não chama o CRM e não devolve `crm`', async () => {
+    const { result } = renderHook(() => useTalkXServiceStatus());
+    await waitFor(() => expect(result.current.whatsapp.connected).toBe(true));
+    expect(mockCallCRM).not.toHaveBeenCalled();
+    expect(result.current.crm).toBeUndefined();
+  });
+
+  it('crm.available = true quando a edge diz que o CRM respondeu', async () => {
+    mockCallCRM.mockResolvedValue({ data: { external_reachable: true } });
+    const { result } = renderHook(() => useTalkXServiceStatus({ crm: true }));
+    expect(result.current.crm?.available).toBeNull();
+    await waitFor(() => expect(result.current.crm?.available).toBe(true));
+    expect(mockCallCRM).toHaveBeenCalledWith('availability');
+  });
+
+  it('crm.available = false quando a edge diz que o CRM não respondeu', async () => {
+    mockCallCRM.mockResolvedValue({ data: { external_reachable: false } });
+    const { result } = renderHook(() => useTalkXServiceStatus({ crm: true }));
+    await waitFor(() => expect(result.current.crm?.available).toBe(false));
+  });
+
+  it('crm.available = null quando a própria chamada falha (não acusa "indisponível")', async () => {
+    let falhar: (e: Error) => void = () => {};
+    const chamada = new Promise<never>((_, reject) => { falhar = reject; });
+    mockCallCRM.mockReturnValue(chamada);
+    const { result } = renderHook(() => useTalkXServiceStatus({ crm: true }));
+
+    await act(async () => {
+      falhar(new Error('Rate limit exceeded'));
+      await chamada.catch(() => undefined);
+    });
+
+    expect(mockCallCRM).toHaveBeenCalledTimes(1);
+    expect(result.current.crm?.available).toBeNull();
   });
 });
