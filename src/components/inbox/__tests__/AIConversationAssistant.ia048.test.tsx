@@ -223,3 +223,49 @@ describe('AIConversationAssistant — histórico do período no servidor (IA-062
     expect(body.periodDays).toBeNull();
   });
 });
+
+describe('AIConversationAssistant — cancelamento e disparo repetido (IA-185)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    refetchMock.mockResolvedValue(undefined);
+  });
+
+  // Cancelamento durante a geração: fechar o painel ANTES de a IA
+  // responder descarta a resposta (guarda isMountedRef). O desmonte durante o
+  // `await refetch()` não é fixado aqui: é regra de negócio em aberto.
+  it('desmontar com a análise em voo não aplica, não revalida, nem dispara toast/alerta', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    const { unmount } = renderAssistant('contact-A');
+    fireEvent.click(screen.getByText(/Analisar \(/));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    unmount();
+
+    await act(async () => { pending.resolve({ data: envelope, error: null }); });
+
+    expect(refetchMock).not.toHaveBeenCalled();
+    expect(checkAlertMock).not.toHaveBeenCalled();
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(toastMock.error).not.toHaveBeenCalled();
+  });
+
+  it('duplo clique com a análise em voo faz UMA só chamada à IA', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    renderAssistant('contact-A');
+    const botao = screen.getByRole('button', { name: /Analisar \(/ });
+    fireEvent.click(botao);
+    await waitFor(() => expect(botao).toBeDisabled());
+    expect(botao).toHaveTextContent('Analisando...');
+    fireEvent.click(botao);
+
+    await act(async () => { pending.resolve({ data: envelope, error: null }); });
+
+    expect(await screen.findByText('Reanalisar conversa')).toBeInTheDocument();
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+    expect(checkAlertMock).toHaveBeenCalledTimes(1);
+  });
+});

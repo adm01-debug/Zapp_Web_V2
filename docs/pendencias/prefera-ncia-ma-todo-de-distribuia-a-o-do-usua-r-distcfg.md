@@ -1,6 +1,9 @@
 # DIST-CFG — Preferência "método de distribuição" do usuário
 
-- **Estado**: DIVERGENTE
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3522
+  - O método de distribuição passou a ser escolhido por fila (Criar fila e Editar fila/Configurar): Menos ocupado, Rodízio ou Por habilidade, gravado em `queues.distribution`, que o banco já aplicava em `queue_pick_agent`.
+  - A preferência por usuário `auto_assignment_method` (sem efeito) saiu de `useUserSettings`; a coluna continua no banco, sem DDL. "Aleatório" não existe no CHECK e não foi oferecido.
+  - Fora: o item L-10 (mesma preferência) não foi marcado aqui; a coluna órfã em `user_settings` fica para quando houver migration de limpeza.
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 

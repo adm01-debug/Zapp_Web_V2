@@ -46,7 +46,7 @@ describe('ChurnPredictionDashboard', () => {
 
     it('renders subtitle', async () => {
       render(<ChurnPredictionDashboard />);
-      expect(screen.getByText(/Análise preditiva/)).toBeInTheDocument();
+      expect(screen.getByText(/Índice de risco de abandono por regras/)).toBeInTheDocument();
     });
 
     it('renders update button', () => {
@@ -204,11 +204,11 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
+      await screen.findByText('80/100');
       fireEvent.click(screen.getByText('Análise IA'));
 
       for (const { riskScore, classe } of niveis) {
-        const badge = await screen.findByText(`${riskScore}%`);
+        const badge = await screen.findByText(`${riskScore}/100`);
         const linha = badge.closest('div.flex');
         expect(linha).not.toBeNull();
         const barra = linha!.querySelector('[role="progressbar"]') as HTMLElement;
@@ -311,15 +311,15 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      // Espera a leitura local terminar (o c1 fica com 80% no cálculo do cliente).
-      await screen.findByText('80%');
+      // Espera a leitura local terminar (o c1 fica com 80/100 no cálculo do cliente).
+      await screen.findByText('80/100');
       // O c2 tem score local 0, então não aparece antes da análise de IA.
       expect(screen.queryByText('João Santos')).not.toBeInTheDocument();
 
       fireEvent.click(screen.getByText('Análise IA'));
 
-      // Após o clique o número exibido é o do backend (88%), não o local (0).
-      await screen.findByText('88%');
+      // Após o clique o número exibido é o do backend (88/100), não o local (0).
+      await screen.findByText('88/100');
       expect(screen.getByText('João Santos')).toBeInTheDocument();
       expect(screen.getByText('45d sem contato')).toBeInTheDocument();
       expect(screen.getByText('Calculado pelo backend')).toBeInTheDocument();
@@ -333,13 +333,13 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
+      await screen.findByText('80/100');
 
       fireEvent.click(screen.getByText('Análise IA'));
 
       await waitFor(() => expect(supabase.functions.invoke).toHaveBeenCalledTimes(1));
-      expect(screen.getByText('80%')).toBeInTheDocument();
-      expect(screen.queryByText('88%')).not.toBeInTheDocument();
+      expect(screen.getByText('80/100')).toBeInTheDocument();
+      expect(screen.queryByText('88/100')).not.toBeInTheDocument();
       expect(toast.error).toHaveBeenCalledWith('A análise de IA não pôde ser aplicada; os números locais foram mantidos.');
       expect(toast.success).not.toHaveBeenCalled();
     });
@@ -351,12 +351,12 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
+      await screen.findByText('80/100');
 
       fireEvent.click(screen.getByText('Análise IA'));
 
       await waitFor(() => expect(supabase.functions.invoke).toHaveBeenCalledTimes(1));
-      expect(screen.getByText('80%')).toBeInTheDocument();
+      expect(screen.getByText('80/100')).toBeInTheDocument();
       expect(toast.error).toHaveBeenCalledWith('A IA não devolveu resultados de churn; os números locais foram mantidos.');
       expect(toast.success).not.toHaveBeenCalled();
     });
@@ -379,13 +379,13 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
+      await screen.findByText('80/100');
 
       fireEvent.click(screen.getByText('Análise IA'));
 
       await waitFor(() => expect(toast.error).toHaveBeenCalledWith('A IA não devolveu resultados para os contatos carregados; os números locais foram mantidos.'));
-      expect(screen.getByText('80%')).toBeInTheDocument();
-      expect(screen.queryByText('99%')).not.toBeInTheDocument();
+      expect(screen.getByText('80/100')).toBeInTheDocument();
+      expect(screen.queryByText('99/100')).not.toBeInTheDocument();
       expect(toast.success).not.toHaveBeenCalled();
     });
   });

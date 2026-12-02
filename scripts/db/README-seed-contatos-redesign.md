@@ -36,6 +36,11 @@ caracteres, `[E2E]` e emoji, com e sem e-mail, retratos (SVG minusculo embutido 
 `data:image/svg+xml;...`, 6 variacoes), 3 com `avatar_url` quebrado e 2 legados (LID,
 telefone de 16 digitos).
 
+Mais 130 contatos gerados (ids 41-170, CT-003) para a lista passar de 150 (~170 no
+total, ~168 visiveis): nomes ficticios combinados, os 6 tipos + sem tipo em rodizio,
+e-mail em 2 de cada 3, retrato SVG em 1 de cada 4 (o resto mostra iniciais) e empresa
+(`company`) em 1 de cada 5. O wrapper exige >= 150 contatos e >= 148 visiveis.
+
 E idempotente: rodar 2x nao duplica (`ON CONFLICT DO NOTHING` sobre id fixo).
 
 ## Rollback

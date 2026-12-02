@@ -128,8 +128,9 @@ function ChurnAlert({ churn }: { churn: ChurnData }) {
           <TrendingDown className="w-3.5 h-3.5" />
           <span className="text-xs font-medium">Risco de churn</span>
         </div>
-        <span className="text-xs font-bold">
-          {CHURN_LEVEL_LABEL[churn.risk_level] || churn.risk_level} · {Math.round(churn.churn_probability)}%
+        {/* IA-113 — o CRM não declara calibração: o número é índice (0–100), não probabilidade. */}
+        <span className="text-xs font-bold" title="Índice de risco vindo do CRM; não é probabilidade calibrada">
+          {CHURN_LEVEL_LABEL[churn.risk_level] || churn.risk_level} · índice {Math.round(churn.churn_probability)}/100
         </span>
       </div>
       {reasons.length > 0 ? (

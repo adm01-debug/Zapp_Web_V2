@@ -10,6 +10,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { gravarTalkXCampaignAb, type TalkXAbMetric } from '@/hooks/integrations/useTalkXAbStats';
 import { SPEED_PROFILES, estimateSeconds, fmtDurationShort } from './talkxShared';
 import { hydrateTalkxInteractive, validateTalkxInteractive, type TalkxInteractive } from './talkxInteractive';
+import { ALL_WEEKDAYS, normalizeSendWeekdays } from './tracking/talkxCampaignRules';
 
 /**
  * X128 — chips de variável do passo 2 na ORDEM DO MOCK 08 (`{{nome}}`,
@@ -432,7 +433,7 @@ function useDebouncedValue<T>(value: T, delayMs: number): T {
 }
 
 export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () => void, initial?: { segmentIds?: string[]; templateId?: string; step?: WizardStep }) {
-  const { saveDraftCampaign, updateCampaign, snapshotDraftAudience, startCampaign, sendTest } = useTalkX();
+  const { saveDraftCampaign, updateCampaign, updateCampaignLimits, snapshotDraftAudience, startCampaign, sendTest } = useTalkX();
   const {
     segments,
     isLoading: segmentsLoading,
@@ -534,6 +535,18 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   const [sendWindowEnd, setSendWindowEnd] = useState(campaign?.send_window_end?.slice(0, 5) || '18:00');
   const [businessHoursOnly, setBusinessHoursOnly] = useState(!!campaign?.business_hours_only);
   const [respectSuppression, setRespectSuppression] = useState(campaign?.respect_suppression ?? true);
+  // X133 — dias da semana (0=dom … 6=sáb; os 7 marcados = sem restrição) e
+  // "não perturbe" por campanha. `save_talkx_campaign_draft` não conhece
+  // `send_weekdays`/`respect_dnd` (lista explícita de campos); eles seguem pela
+  // RPC de limites, só quando mudam (mesmo motivo do A/B logo abaixo).
+  const [sendWeekdays, setSendWeekdays] = useState<number[]>(
+    () => normalizeSendWeekdays(campaign?.send_weekdays) ?? [...ALL_WEEKDAYS],
+  );
+  const [respectDnd, setRespectDnd] = useState(campaign?.respect_dnd !== false);
+  const regrasPersistidasRef = useRef({
+    weekdays: normalizeSendWeekdays(campaign?.send_weekdays),
+    dnd: campaign?.respect_dnd !== false,
+  });
   // X065 — teste A/B. As colunas existem desde 20261118190000 e o painel de
   // resultado ja le `ab_*`, mas nenhum fluxo da UI ligava a flag: a campanha
   // nascia com `ab_enabled` falso e o teste era inalcancavel pelo app.
@@ -974,9 +987,10 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     2: messageTemplate.length <= MESSAGE_LIMIT
       && (messageTemplate.trim().length > 0 || (hasMedia && mediaUrl.trim().length > 0))
       && validateTalkxInteractive(interactive).ok,
-    3: scheduleConfigIsValid,
+    // X133: nenhum dia marcado viraria "todos os dias" no servidor.
+    3: scheduleConfigIsValid && sendWeekdays.length > 0,
     4: confirmConsent && confirmContent && confirmSuppression,
-  }), [name, connectionIsReady, audienceQueryReady, audienceSource, segmentIds, selectedSegments.length, selectedContacts.length, segmentUnionTotal, messageTemplate, hasMedia, mediaUrl, interactive, scheduleConfigIsValid, confirmConsent, confirmContent, confirmSuppression]);
+  }), [name, connectionIsReady, audienceQueryReady, audienceSource, segmentIds, selectedSegments.length, selectedContacts.length, segmentUnionTotal, messageTemplate, hasMedia, mediaUrl, interactive, scheduleConfigIsValid, sendWeekdays.length, confirmConsent, confirmContent, confirmSuppression]);
 
   const buildPayload = useCallback((): Partial<TalkXCampaign> => ({
     name, description: description || null, objective, message_template: messageTemplate,
@@ -1023,6 +1037,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     audienceSource, segmentIds, templateId, connectionId, owner, speedProfile,
     typingDelay, sendInterval, sendWindowEnabled, sendWindowStart, sendWindowEnd, businessHoursOnly,
     isScheduled, scheduledAt, scheduleTimezone, respectSuppression, selectedContacts,
+    sendWeekdays, respectDnd, // X133: dias de envio e "não perturbe" contam como alteracao pendente.
     abEnabled, abMetric, abMinSample, // X065: ligar o A/B conta como alteracao pendente.
     audienceRules, contactSearch,
     templateVersionId, // V26: versão do template aplicado (current_version_id; pode ser nula).
@@ -1121,6 +1136,37 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
         draftRevisionRef.current = abSalvo.revision;
         setDraftRevision(abSalvo.revision);
       }
+      // X133: dias de envio e "não perturbe" pela RPC de limites, ANTES do
+      // snapshot (que exige a revisao atual). Nenhum dia marcado nao e gravado:
+      // iria como "todos os dias"; agendar/lancar ja fica bloqueado no passo 3.
+      const diasDesejados = normalizeSendWeekdays(sendWeekdays);
+      const regrasMudaram = sendWeekdays.length > 0 && (
+        respectDnd !== regrasPersistidasRef.current.dnd
+        || JSON.stringify(diasDesejados) !== JSON.stringify(regrasPersistidasRef.current.weekdays)
+      );
+      if (regrasMudaram) {
+        const limitesSalvos = await updateCampaignLimits.mutateAsync({
+          id,
+          expectedRevision: draftRevisionRef.current,
+          limits: {
+            // `[]` = todos os dias (JSON null a RPC recusa com 22023).
+            send_weekdays: diasDesejados ?? [],
+            respect_dnd: respectDnd,
+            // O ritmo vai junto, igual ao do rascunho: sem ele a RPC deriva os
+            // intervalos da faixa do perfil e apagaria os sliders do operador.
+            speed_profile: payload.speed_profile,
+            send_interval_min: payload.send_interval_min,
+            send_interval_max: payload.send_interval_max,
+            typing_delay_min: payload.typing_delay_min,
+            typing_delay_max: payload.typing_delay_max,
+          },
+        });
+        const linha = (Array.isArray(limitesSalvos) ? limitesSalvos[0] : limitesSalvos) as { revision?: number } | null;
+        const revisao = Number(linha?.revision ?? draftRevisionRef.current + 1);
+        regrasPersistidasRef.current = { weekdays: diasDesejados, dnd: respectDnd };
+        draftRevisionRef.current = revisao;
+        setDraftRevision(revisao);
+      }
       // E73: o rascunho deste snapshot já está no servidor — ele passa a ser o
       // baseline do autosave. Só continua pendente o que mudou durante o save.
       autosaveInitialRef.current = autosaveFields;
@@ -1162,7 +1208,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     } finally {
       setSaving(false);
     }
-  }, [abEnabled, abMetric, abMinSample, recipientSnapshotReady, canProceed, buildPayload, autosaveFields, campaign?.id, campaign?.status, draftCreationKey, saveDraftCampaign, updateCampaign, audienceSource, selectedSegments, snapshotDraftAudience, startCampaign, confirmLaunch]);
+  }, [abEnabled, abMetric, abMinSample, sendWeekdays, respectDnd, updateCampaignLimits, recipientSnapshotReady, canProceed, buildPayload, autosaveFields, campaign?.id, campaign?.status, draftCreationKey, saveDraftCampaign, updateCampaign, audienceSource, selectedSegments, snapshotDraftAudience, startCampaign, confirmLaunch]);
 
   // Serializa autosave, salvar manual e lançamento. Uma falha não bloqueia a
   // próxima operação, mas nenhuma mutação posterior começa antes do término da
@@ -1319,6 +1365,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     hasMedia, isScheduled, scheduledAt, setScheduledAt,
     sendWindowEnabled, setSendWindowEnabled, sendWindowStart, setSendWindowStart, sendWindowEnd, setSendWindowEnd,
     businessHoursOnly, setBusinessHoursOnly, respectSuppression, setRespectSuppression,
+    sendWeekdays, setSendWeekdays, respectDnd, setRespectDnd, // X133
     abEnabled, setAbEnabled, abMetric, setAbMetric, abMinSample, setAbMinSample,
     confirmConsent, setConfirmConsent, confirmContent, setConfirmContent, confirmSuppression, setConfirmSuppression,
     connections, contacts, companies, filteredContacts,
