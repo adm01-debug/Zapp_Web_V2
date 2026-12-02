@@ -1,6 +1,9 @@
 # IA-020 — Invalidar caches/acesso
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3502
+  - `useAuth.tsx`: SIGNED_IN de outro usuário sem SIGNED_OUT remove consultas inativas, reseta as ativas e limpa rascunhos/fila offline do anterior; um assinante único do QueryCache detecta mudança no conjunto de papéis (`['user-roles', id]`) e descarta os resultados lidos com o acesso anterior (papéis e boot ficam; boot revalidado quando a mudança não veio dele).
+  - `useUserRole.ts`: papéis voltam a ser relidos no foco (respeitando o staleTime de 5 min).
+  - Fora: aviso em tempo real de troca de papel (realtime em `user_roles` exigiria publication/DDL) — a troca aparece no próximo foco depois do staleTime. Incluir o usuário nas chaves de `useRecentAnalyses.ts` ficou de fora (a troca de usuário já limpa o cache; o arquivo está na PR aberta #3499).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

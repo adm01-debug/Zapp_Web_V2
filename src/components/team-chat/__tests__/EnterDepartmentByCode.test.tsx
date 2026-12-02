@@ -3,11 +3,11 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { EnterDepartmentByCode } from '../EnterDepartmentByCode';
 
 /**
- * E83 — "Entrar via Código" (card desacoplado).
+ * E83 — "Entrar via Código".
  *
- * O card vive em módulo próprio e NÃO é montado no `TeamChatPanel` nesta PR
- * (o painel pertence à PR1987 — ver corpo da PR). O teste trava o contrato do
- * card em isolamento: input + botão "Entrar", resgate pela RPC (via
+ * O card vive em módulo próprio e é montado no bloqueio do `TeamChatPanel`
+ * (a montagem é travada em TeamChatPanel.nao-membro.test.tsx). O teste trava o
+ * contrato do card em isolamento: input + botão "Entrar", resgate pela RPC (via
  * `useRedeemDepartmentInvite`) com o código em maiúsculas, `refreshProfile()`
  * sem reload, código curto que não dispara a RPC e a mensagem de erro tipada.
  */

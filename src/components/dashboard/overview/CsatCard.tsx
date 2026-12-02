@@ -1,6 +1,7 @@
 import { Smile, Star } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { DashboardCard, SectionHeader, CardSelect } from './DashboardCard';
+import { OwnPeriodBadge } from './OwnPeriodBadge';
 import { useCSAT } from '@/hooks/business/useCSAT';
 import { cn } from '@/lib/utils';
 
@@ -31,6 +32,7 @@ export function CsatCard({ period, onPeriodChange }: CsatCardProps) {
       <SectionHeader
         icon={Smile}
         title="Satisfação do Cliente (CSAT)"
+        badge={<OwnPeriodBadge label="Período próprio" detail="Não segue o período nem a fila/agente do topo: usa o seletor deste cartão." />}
         tileSize={34}
         right={(
           <CardSelect

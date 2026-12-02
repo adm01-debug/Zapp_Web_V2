@@ -175,25 +175,32 @@ export function extractInteractiveResponseId(
   message: Record<string, unknown> | undefined,
 ): string | null {
   if (!isRecord(message)) return null;
-  const read = (node: unknown, key: string): string | null => {
+  // O GO serializa os ids com o casing do pb.go (`selectedButtonID`, `paramsJSON`).
+  const read = (node: unknown, ...keys: string[]): string | null => {
     if (!isRecord(node)) return null;
-    const value = node[key];
-    return typeof value === "string" && value.length > 0 ? value : null;
+    for (const key of keys) {
+      const value = node[key];
+      if (typeof value === "string" && value.length > 0) return value;
+    }
+    return null;
   };
-  const button = read(message.buttonsResponseMessage, "selectedButtonId") ??
-    read(message.buttonsResponseMessage, "selectedId");
+  const button = read(message.buttonsResponseMessage, "selectedButtonId", "selectedButtonID", "selectedId");
   if (button) return button;
-  const template = read(message.templateButtonReplyMessage, "selectedId");
+  const template = read(message.templateButtonReplyMessage, "selectedId", "selectedID");
   if (template) return template;
   const list = message.listResponseMessage;
-  const listId = read(list, "selectedRowId") ??
-    read(isRecord(list) ? list.singleSelectReply : null, "selectedRowId");
+  const listId = read(list, "selectedRowId", "selectedRowID") ??
+    read(isRecord(list) ? list.singleSelectReply : null, "selectedRowId", "selectedRowID");
   if (listId) return listId;
   const interactive = message.interactiveResponseMessage;
   if (isRecord(interactive)) {
-    const native = interactive.nativeFlowResponseMessage;
+    // GO (encoding/json): o oneof não tem tag json, então vem aninhado em
+    // `InteractiveResponseMessage.NativeFlowResponseMessage` (WAWebProtobufsE2E.pb.go).
+    const goOneof = interactive.InteractiveResponseMessage;
+    const native = interactive.nativeFlowResponseMessage ??
+      (isRecord(goOneof) ? goOneof.NativeFlowResponseMessage ?? goOneof.nativeFlowResponseMessage : undefined);
     if (isRecord(native)) {
-      const params = native.paramsJson;
+      const params = native.paramsJson ?? native.paramsJSON;
       if (typeof params === "string" && params) {
         try {
           const parsed = JSON.parse(params) as { id?: unknown; buttonId?: unknown };
@@ -1008,6 +1015,9 @@ export async function handleOutgoingWhatsAppMessage(
   const message = data.message as Record<string, unknown> | undefined;
   const parsed = parseMessageContent(message, data);
   if (parsed.messageType === 'reaction') return;
+  // L-02: resposta a botão/lista vinda do nosso aparelho não é mensagem do
+  // agente; gravá-la poderia herdar o external_id de um texto 'sending'.
+  if (parsed.interactiveReply) return;
   if (!parsed.content && parsed.messageType === 'text') return;
 
   let { mediaUrl } = parsed;
@@ -1264,7 +1274,9 @@ export async function handleIncomingMessage(
     : interactiveResponseId === TALKX_OPTOUT_BUTTON_ID
     ? TALKX_OPTOUT_BUTTON_ID
     : messageType === 'text' && content
-    ? await resolveOptOutKeyword(supabase, content)
+    // L-02: em resposta de botão/lista a palavra é casada com o id, não com o
+    // rótulo que o cliente tocou (um botão "Sair" de outro fluxo não é opt-out).
+    ? await resolveOptOutKeyword(supabase, interactiveResponseId ?? content)
     : null;
 
   // E57: opt-out automatico por palavra-chave (gateado por campanha recente 30 dias)
@@ -1517,7 +1529,22 @@ export async function handleAudioTranscription(supabase: EvolutionDbClient, _con
     .select('value').eq('key', 'auto_transcription_enabled').maybeSingle();
   if (globalSetting?.value === 'false') return;
 
-  await supabase.from('messages').update({ transcription_status: 'processing' }).eq('id', messageId);
+  // IA-124 — trava atômica antes de pagar o provedor. Só reivindica a mensagem
+  // que ainda não tem texto e não está em andamento: 'pending' (DEFAULT da coluna),
+  // NULL ou 'failed'. Um evento 'updated' ou uma reentrega concorrente enquanto a
+  // 1ª transcrição está em 'processing' (ou já 'completed') devolve 0 linhas e
+  // NÃO chama a Edge de novo. Erro na trava também não chama: sem trava, sem gasto.
+  const { data: claimed, error: claimErr } = await supabase.from('messages')
+    .update({ transcription_status: 'processing' })
+    .eq('id', messageId)
+    .is('transcription', null)
+    .or('transcription_status.is.null,transcription_status.in.(pending,failed)')
+    .select('id');
+  if (claimErr) {
+    console.warn('[evolution-webhook] trava da transcrição falhou; Edge não chamada', { messageId, error: claimErr.message });
+    return;
+  }
+  if (!Array.isArray(claimed) || claimed.length === 0) return;
 
   try {
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-transcribe-audio`, {

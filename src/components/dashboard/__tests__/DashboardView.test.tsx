@@ -172,3 +172,31 @@ describe('DashboardView — filtros do topo só na aba em que valem (L6)', () =>
     expect(screen.queryByTestId('stub-filters')).not.toBeInTheDocument();
   });
 });
+
+describe('DashboardView — aviso do fim do período só quando a RPC não o respeita (etapa 028)', () => {
+  beforeEach(() => {
+    vi.mocked(useDashboardKpi).mockImplementation(() => ({ data: undefined }) as never);
+  });
+
+  it('ontem + fallback (periodEndHonored=false): mostra o aviso', () => {
+    vi.mocked(useDashboardKpi).mockImplementation(() => ({ data: { periodEndHonored: false } }) as never);
+    renderWithProviders('/?period=yesterday');
+    expect(screen.getByTestId('dash-kpis-period-notice')).toBeInTheDocument();
+  });
+
+  it('ontem + assinatura nova (periodEndHonored=true): o aviso não aparece', () => {
+    vi.mocked(useDashboardKpi).mockImplementation(() => ({ data: { periodEndHonored: true } }) as never);
+    renderWithProviders('/?period=yesterday');
+    expect(screen.queryByTestId('dash-kpis-period-notice')).not.toBeInTheDocument();
+  });
+
+  it('ontem sem dado de KPI (carregando/erro): o aviso não aparece', () => {
+    renderWithProviders('/?period=yesterday');
+    expect(screen.queryByTestId('dash-kpis-period-notice')).not.toBeInTheDocument();
+  });
+
+  it('a zona de números diz que o filtro vale para ela e que cartões com selo têm período próprio', () => {
+    renderWithProviders('/');
+    expect(screen.getByTestId('dash-kpis-scope-note')).toHaveTextContent('cartões com selo usam período próprio');
+  });
+});

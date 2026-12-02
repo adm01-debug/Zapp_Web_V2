@@ -58,6 +58,31 @@ describe('ServiceStatusSheet — X048', () => {
     expect(screen.queryByText('Verificando…')).toBeNull();
   });
 
+  it('CRM com sinal (status.crm): mostra o estado real e só o tempo real fica Não monitorado', () => {
+    render(
+      <ServiceStatusSheet
+        open
+        onOpenChange={() => {}}
+        status={{ whatsapp: { connected: true }, crm: { available: false } }}
+      />,
+    );
+    expect(screen.getAllByText('Não monitorado')).toHaveLength(1);
+    expect(screen.getByText('Indisponível')).toBeTruthy();
+    expect(screen.getByText('Conexão com o CRM 360')).toBeTruthy();
+  });
+
+  it('CRM checando (available null) aparece como Verificando, nunca como Indisponível', () => {
+    render(
+      <ServiceStatusSheet
+        open
+        onOpenChange={() => {}}
+        status={{ whatsapp: { connected: true }, crm: { available: null } }}
+      />,
+    );
+    expect(screen.getByText('Verificando…')).toBeTruthy();
+    expect(screen.queryByText('Indisponível')).toBeNull();
+  });
+
   it('o botão de fechar tem nome acessível', () => {
     render(<ServiceStatusSheet open onOpenChange={() => {}} status={status(true)} />);
     expect(screen.getByRole('button', { name: 'Fechar' })).toBeTruthy();

@@ -74,6 +74,8 @@ export interface UseTalkXRecipientsPageResult {
   total: number;
   hasMore: boolean;
   isLoading: boolean;
+  /** Alguma página em busca (inclui a atualização de fundo) — vira `aria-busy`. */
+  isFetching: boolean;
   isFetchingMore: boolean;
   isError: boolean;
   error: Error | null;
@@ -169,6 +171,7 @@ export function useTalkXRecipientsPage({
     total: first?.data?.total ?? 0,
     hasMore: !!nextCursor,
     isLoading: first?.isLoading ?? false,
+    isFetching: queries.some((q) => q.isFetching),
     isFetchingMore: queries.length > 1 && !!last?.isFetching,
     isError: queries.some((q) => q.isError),
     error: firstError instanceof Error ? firstError : null,

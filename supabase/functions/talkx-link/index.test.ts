@@ -349,6 +349,23 @@ Deno.test("POST assinatura no formato antigo depois da data-limite devolve 401",
   );
 });
 
+Deno.test("POST sem source usa um default aceito pela RPC (regressão: 'webhook' não é origem válida)", async () => {
+  const ALLOWED_SOURCES = ["whatsapp", "manual", "import", "api", "checkout", "deal"];
+  const supabase = makeFakeSupabase({
+    recipientRow: { campaign_id: "camp-1" },
+    conversionResult: { status: "recorded", id: "conv-1" },
+  });
+  const req = await makePost({ action: "convert", recipient_id: "rec-1", external_ref: "pedido-1", value: 10 });
+  const res = await handleTalkxLink(req, { supabase, env: makeEnv() });
+  assert(res.status === 200, `status ${res.status} != 200`);
+  const conversionCall = supabase.rpcCalls.find((c) => c.fn === "record_talkx_conversion");
+  assert(conversionCall !== undefined, "record_talkx_conversion não chamada");
+  assert(
+    ALLOWED_SOURCES.includes(conversionCall!.args.p_source as string),
+    `default de p_source (${conversionCall!.args.p_source}) não está na allowlist da RPC (talkx_conversion_invalid_source)`,
+  );
+});
+
 Deno.test("POST legado sem external_ref é aceito antes da data-limite", async () => {
   const supabase = makeFakeSupabase({
     recipientRow: { campaign_id: "camp-1" },
@@ -745,7 +762,7 @@ Deno.test("GET com token de outra campanha devolve 401 e não registra clique", 
   });
   const req = new Request(`https://example.com/talkx-link?s=promo&r=${token}`, { method: "GET" });
   const res = await handleTalkxLink(req, { supabase, env: makeEnv({ TALKX_CONVERT_SECRET: TRACKING_SECRET }) });
-  assert(res.status === 401, `token de outra campanha: esperado 401, status ${res.status}`);
+  assert(res.status === 401, `token forjado nao e prova: esperado 401, status ${res.status}`);
   const click = seen.find((c) => c.fn === "record_talkx_link_click");
   assert(click === undefined, `campanha errada nao pode registrar clique, recebido: ${JSON.stringify(click?.args)}`);
 });

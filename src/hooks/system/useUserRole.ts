@@ -51,6 +51,10 @@ export function useUserRole() {
     },
     enabled: !!user && !bootstrapPending,
     staleTime: 1000 * 60 * 5,
+    // IA-020: papel perdido/ganho precisa chegar à tela. O app desliga o refetch
+    // no foco por padrão; aqui ele volta (respeitando o staleTime) e o
+    // AuthProvider limpa o cache das demais consultas quando o conjunto muda.
+    refetchOnWindowFocus: true,
   });
 
   // Permissoes NOMEADAS exigidas pela navegacao (ex.: multiplix.dispatch.create)

@@ -1,6 +1,9 @@
 # DASH-082 — Frequência apresentada
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3498
+  - A edge `send-scheduled-report` agenda o próximo envio às 08:00 de Brasília (`nextScheduledSend`, dias contados no calendário de SP); antes, do 2º envio em diante, saía às 05:00 de Brasília (08:00 UTC).
+  - A mesma regra está em `src/lib/scheduledReportSchedule.ts`, usada por `useScheduledReportConfigs` e pelo legado `useScheduledReports`, com os mesmos casos de teste (Deno e vitest).
+  - Fora: configs já gravadas com `next_send_at` às 08:00Z saem mais uma vez às 05:00 e se corrigem no envio seguinte (sem backfill); falta conferir em produção, após o deploy, um `next_send_at` terminando em T11:00:00Z.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

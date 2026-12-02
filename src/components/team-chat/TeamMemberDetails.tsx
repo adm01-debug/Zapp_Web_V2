@@ -15,6 +15,8 @@ import {
   getRoleBadge, InfoRow,
   DirectProfileHeader, GroupProfileHeader,
 } from './TeamMemberProfileHeader';
+import { PRESENCE_UI, presenceOf } from './teamPresence';
+import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
 import { getBirthdayInfo } from '@/lib/birthday';
 
 /**
@@ -43,6 +45,7 @@ export function TeamMemberDetails({ conversation, onClose }: TeamMemberDetailsPr
   const toggleAll = () => { const allClosed = !sections.info && !sections.team && !sections.activity; setSections({ info: allClosed, team: allClosed, activity: allClosed }); };
 
   const { memberProfile, isLoading, groupMembers } = useTeamMemberDetails(conversation, profile?.id ?? null);
+  const presence = useAgentPresenceMap();
 
   return (
     <div className="w-[300px] border-l border-border flex flex-col bg-card h-full" role="complementary" aria-label="Detalhes da conversa">
@@ -80,11 +83,13 @@ export function TeamMemberDetails({ conversation, onClose }: TeamMemberDetailsPr
                 {groupMembers.map(member => {
                   const mBirthday = getBirthdayInfo(member.birthday);
                   const mRole = getRoleBadge(member.role);
+                  const mStatus = presenceOf(presence, member.user_id);
+                  const mDot = PRESENCE_UI[mStatus].dot;
                   return (
                     <div key={member.id} className="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-muted/50 transition-colors">
                       <div className="relative">
                         <Avatar className="h-9 w-9"><AvatarImage src={member.avatar_url || undefined} alt={member.name || 'Membro'} /><AvatarFallback className="text-xs bg-muted">{member.name?.charAt(0) || '?'}</AvatarFallback></Avatar>
-                        {member.is_active && <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-success border-2 border-card" />}
+                        {mDot && <div data-testid="presence-dot" title={PRESENCE_UI[mStatus].label} className={cn('absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-card', mDot)} />}
                         {mBirthday?.isToday && <div className="absolute -top-1 -right-1 text-xs">🎂</div>}
                       </div>
                       <div className="flex-1 min-w-0">
