@@ -256,8 +256,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 75845,
-      "sha256": "9f607452b0f2a7ffd6bbb61737be47c3b6a84034582ced9a56ea2849b9444c5e"
+      "bytes": 76774,
+      "sha256": "ee0beb5cd0f46e1c4b1bbc158229db2fc341c8949e77d5ad82dd84207ad39ffa"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -556,8 +556,8 @@
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/index.ts",
-      "bytes": 35903,
-      "sha256": "6c0a0f5ea97518042fead051b6f1a9e8795176c74b34f105a90b100d74409368"
+      "bytes": 37360,
+      "sha256": "631a0c1e8b4891e8693d2a6d11b0895285c8c90d2727ba3305b47068990d5f3c"
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
@@ -1503,7 +1503,7 @@
       "name": "ai-transcribe-audio",
       "entrypoint": "supabase/functions/ai-transcribe-audio/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ee05630023a8b1d81b2ec7c5f83bd35ed3a794163f1cb779a787baf2f1902385",
+      "source_sha256": "42e0b38c805034d418c2e2a39472dfea10203605e6d7051153f99a6993d7bbd2",
       "source_files": [
         "supabase/functions/_shared/ai-audio-authz.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -2181,7 +2181,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "4f0d7db835be14949329e739b2e9d8d792d0fbfc1e738ea366d69b18d0a5ff4e",
+      "source_sha256": "df76c2e3c8ffc9f65b7e766d09095d7044204207b4877ee90f0811f9248cc38f",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -3083,5 +3083,5 @@
       ]
     }
   ],
-  "manifest_sha256": "3071859501f05be31c12877d806f84360a3a8c4b7341d58f3ec66245eba31bff"
+  "manifest_sha256": "acc25947c24f7a02ca4e696e88263e3415fb4ace3020807ec0d42b298a88fd58"
 }
