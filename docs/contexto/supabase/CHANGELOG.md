@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 06:31 UTC
+
+- **functions** alterado (2): `public.is_admin_or_supervisor(_user_id uuid)`, `public.leave_team_group(p_conversation_id uuid)`
+
 ## 2026-12-02 03:36 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`
