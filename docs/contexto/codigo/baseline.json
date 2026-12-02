@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3fd97b0c87d4e5a3758dabd16ddf4ecba35e1be0",
+  "commit": "a3de236308823ab083d664a75d04aa6b25f85e7c",
   "branch": "main",
-  "data_commit": "2026-12-02T06:54:30Z",
+  "data_commit": "2026-12-02T07:18:11Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a3de2363",
+    "data": "2026-12-02",
+    "assunto": "E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)"
+   },
+   {
+    "sha": "315ae2c2",
+    "data": "2026-12-02",
+    "assunto": "Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)"
+   },
    {
     "sha": "3fd97b0c",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "9ca99b5d",
     "data": "2026-12-01",
     "assunto": "Reescrita com desfazer e comparação, registro de uso da sugestão de IA após o envio e estados dos painéis de IA (IA-072,"
-   },
-   {
-    "sha": "61d572d3",
-    "data": "2026-12-01",
-    "assunto": "E2E do Dashboard: smoke com dados, 9 abas por papel e estado de erro (E46, DASH-094) (#3500)"
-   },
-   {
-    "sha": "4d9661cf",
-    "data": "2026-12-01",
-    "assunto": "Dashboard: erro distinto de vazio, alertas de IA para supervisor, previsão sem corte/NaN e cabeçalho de seção acessível "
    }
   ],
-  "arquivos_mudados_7d": 2241,
+  "arquivos_mudados_7d": 2246,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15078,
   "arquivos_codigo": 5365,
-  "linhas_codigo": 993482,
+  "linhas_codigo": 993510,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -664,7 +664,7 @@
   },
   "scripts/e2e-isolated": {
    "arquivos": 40,
-   "linhas": 6489
+   "linhas": 6517
   },
   "scripts/edge-deploy": {
    "arquivos": 32,
@@ -958,7 +958,7 @@
   "console_log": 506,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 54,
+  "todos": 55,
   "arquivos_acima_500_linhas": 117
  },
  "todos": [
@@ -1009,6 +1009,12 @@
    "linha": 4,
    "tipo": "TODO",
    "texto": "run `action_required` devolvido por `listWorkflowRunsForRepo` filtrando"
+  },
+  {
+   "arquivo": "scripts/e2e-isolated/routine-ownership.mjs",
+   "linha": 12,
+   "tipo": "TODO",
+   "texto": "o grupo `authenticated` morria em `restore-versioned-routine-owners`: o"
   },
   {
    "arquivo": "scripts/edge-deploy/manifest.unit.mjs",

@@ -69237,10 +69237,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
-              "hits": 1
-            },
-            {
               "file": "src/hooks/integrations/useTalkXRecipientsPage.ts",
               "hits": 1
             },
@@ -69253,7 +69249,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],

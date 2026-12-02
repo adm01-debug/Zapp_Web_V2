@@ -4314,8 +4314,8 @@
   },
   {
    "arquivo": "scripts/e2e-isolated/routine-ownership.mjs",
-   "descricao": "Exact definitions exported in contexto@51d4d9fb7d6109ead9357025da3ae83389c24d4e, except claim_outbound_message: redefined by migration 20261111160000_outbound_post_started.sql (9727aaedd).",
-   "linhas": 312,
+   "descricao": "SHA256 completo de pg_get_functiondef (nao o hash JSON do snapshot), conferido no banco oficial tnnnlkbymytvtqngbbqh em 02/12/2026 (PG 17.6, somente leitura). A base era",
+   "linhas": 328,
    "env": [
     "PATH"
    ],
@@ -4326,7 +4326,7 @@
   {
    "arquivo": "scripts/e2e-isolated/run.mjs",
    "descricao": null,
-   "linhas": 826,
+   "linhas": 838,
    "env": [
     "GITHUB_OUTPUT",
     "PATH"

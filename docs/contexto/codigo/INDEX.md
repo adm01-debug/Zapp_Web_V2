@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fd97b0c87d4e5a3758dabd16ddf4ecba35e1be0` (2026-12-02T06:54:30Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a3de236308823ab083d664a75d04aa6b25f85e7c` (2026-12-02T07:18:11Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15078 |
 | arquivos_codigo | 5365 |
-| linhas_codigo | 993482 |
+| linhas_codigo | 993510 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 98868 nós · 166594 arestas · 8922 comunidades · grafo do commit `3fd97b0c`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), lucide-react (1077), vitest (979), TalkXSuppression.tsx (978), cn (971), react (893), client.ts (712), validation.ts (695), ExternalProductManagement.tsx (569), @tanstack/react-query (558), ref_node_fs (537), ref_https (508)
+- 98869 nós · 166601 arestas · 8971 comunidades · grafo do commit `a3de2363`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), TalkXSuppression.tsx (1356), lucide-react (1260), @testing-library/react (985), react (868), ref_node_fs (713), @tanstack/react-query (656), cn (641), chat.ts (591), DashboardView.tsx (572), e2e-isolated-runtime.unit.mjs (431), validation.ts (380)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -549,6 +549,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `a3de2363` E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)
+- 2026-12-02 `315ae2c2` Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)
 - 2026-12-02 `3fd97b0c` Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)
 - 2026-12-02 `a188d90c` Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)
 - 2026-12-02 `050fd9dc` Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)
@@ -562,8 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `f3904f1e` Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.int
 - 2026-12-01 `61ad1a48` docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)
 - 2026-12-01 `62e47abc` fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)
-- 2026-12-01 `299f629d` fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)
-- 2026-12-01 `8f712299` fix(deps): cross-spawn 7.1.2 também no bun.lock (#3524)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

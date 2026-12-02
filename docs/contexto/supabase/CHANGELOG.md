@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 07:23 UTC
+
+- **functions** alterado (1): `public.talkx_campaign_recipients_page(p_campaign_id uuid, p_page_size integer, p_cursor text, p_status text, p_search text, p_segment_id uuid)`
+
 ## 2026-12-02 06:31 UTC
 
 - **functions** alterado (2): `public.is_admin_or_supervisor(_user_id uuid)`, `public.leave_team_group(p_conversation_id uuid)`
