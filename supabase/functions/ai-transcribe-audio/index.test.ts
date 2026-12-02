@@ -956,3 +956,100 @@ Deno.test(
     assert(texto.includes("transcri"), "a mensagem é em pt-BR e explica a transcrição");
   },
 );
+
+// ─── Credencial recusada nos DOIS provedores: estado TERMINAL ────────────────
+// Producao 14/11 -> 02/12: 5.331 chamadas de `ai-transcribe-audio`, 100% HTTP
+// 401 (elevenlabs_http_401 e openrouter_http_401), zero transcricoes, ~600 por
+// dia. A causa do VOLUME nao era o 401: era o estado gravado. A falha virava
+// `failed`, e a trava do webhook (IA-124) reivindica `null`/`pending`/`failed`,
+// entao cada evento seguinte da mesma mensagem pagava a chamada recusada de
+// novo. `unavailable` encerra: terminal, fora do conjunto reivindicavel.
+const OPENROUTER_401 = () => new Response("unauthorized", { status: 401 });
+
+Deno.test(
+  "credencial recusada nos dois provedores grava `unavailable` (terminal), nao `failed`",
+  async () => {
+    const capturado: Roteado = { elevenlabs: 0, openrouter: 0, corpos: [] };
+    const capture: StoreCapture = { writes: [], loads: [] };
+    const deps = baseDeps({
+      ...stubStore(capture),
+      env: envComOpenrouter(),
+      downloadAudio: () =>
+        Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
+      fetch: fetchRoteado(
+        capturado,
+        () => new Response("unauthorized", { status: 401 }),
+        OPENROUTER_401,
+      ),
+    });
+
+    const res = await handleTranscribeAudio(makeRequest(), deps);
+
+    assertEquals(res.status, 502, "nenhum provedor aceitou: 502 para o chamador");
+    assertEquals(capturado.elevenlabs, 1, "o principal e tentado uma vez");
+    assertEquals(capturado.openrouter, 1, "o fallback e tentado uma vez");
+    const ultimo = capture.writes.at(-1);
+    assertEquals(
+      ultimo?.write.status,
+      "unavailable",
+      "antes gravava `failed`, que o webhook reivindicava de novo a cada evento",
+    );
+    assertEquals(
+      capture.writes.some((w) => w.write.status === "failed"),
+      false,
+      "nenhuma gravacao reivindicavel no caminho de credencial recusada",
+    );
+  },
+);
+
+Deno.test(
+  "falha do fallback que NAO e de credencial continua `failed` (vale repetir)",
+  async () => {
+    const capturado: Roteado = { elevenlabs: 0, openrouter: 0, corpos: [] };
+    const capture: StoreCapture = { writes: [], loads: [] };
+    const deps = baseDeps({
+      ...stubStore(capture),
+      env: envComOpenrouter(),
+      downloadAudio: () =>
+        Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
+      fetch: fetchRoteado(
+        capturado,
+        () => new Response("unauthorized", { status: 401 }),
+        // 503 do provedor: indisponibilidade passageira, nao credencial.
+        () => new Response("service unavailable", { status: 503 }),
+      ),
+    });
+
+    const res = await handleTranscribeAudio(makeRequest(), deps);
+
+    assertEquals(res.status, 502, "o chamador recebe 502 do mesmo jeito");
+    assertEquals(
+      capture.writes.at(-1)?.write.status,
+      "failed",
+      "503 e passageiro: a mensagem precisa continuar reivindicavel",
+    );
+  },
+);
+
+Deno.test(
+  "sem nenhuma credencial configurada o estado tambem e terminal",
+  async () => {
+    const capture: StoreCapture = { writes: [], loads: [] };
+    const deps = baseDeps({
+      ...stubStore(capture),
+      env: () => undefined,
+      downloadAudio: () =>
+        Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
+      fetch: (() => Promise.reject(new Error("nenhum provedor deveria ser chamado"))) as typeof fetch,
+    });
+
+    const res = await handleTranscribeAudio(makeRequest(), deps);
+
+    assertEquals(res.status, 500, "sem credencial o contrato de resposta nao muda");
+    assertEquals(
+      capture.writes.at(-1)?.write.status,
+      "unavailable",
+      "antes nao gravava NADA: a linha ficava em `processing` e o webhook punha `failed`",
+    );
+  },
+);
