@@ -13492,7 +13492,7 @@
     "GroupManagementDialog"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 286,
    "dominio": "components/team-chat",
    "hooks_locais": [],
    "tabelas": [],
@@ -13577,7 +13577,7 @@
     "TeamChatHeader"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 326,
    "dominio": "components/team-chat",
    "hooks_locais": [],
    "tabelas": [],
@@ -13609,7 +13609,7 @@
     "TeamChatPanel"
    ],
    "export_default": null,
-   "linhas": 231,
+   "linhas": 232,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useTeamChatPanel"
@@ -13677,9 +13677,10 @@
     "TeamMemberDetails"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 140,
    "dominio": "components/team-chat",
    "hooks_locais": [
+    "useAgentPresenceMap",
     "useAuth",
     "useTeamMemberDetails"
    ],
@@ -13696,9 +13697,11 @@
     "InfoRow"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 120,
    "dominio": "components/team-chat",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAgentPresenceMap"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

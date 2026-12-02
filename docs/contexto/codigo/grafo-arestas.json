@@ -7801,6 +7801,7 @@
   ],
   "src/components/team-chat/TeamMemberDetails.tsx": [
    "src/components/team-chat/TeamMemberProfileHeader.tsx",
+   "src/components/team-chat/teamPresence.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7808,15 +7809,18 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/chat/useTeamChat.ts",
+   "src/hooks/crm/useAgentPresence.ts",
    "src/hooks/team-chat/useTeamMemberDetails.ts",
    "src/lib/birthday.ts",
    "src/lib/utils.ts"
   ],
   "src/components/team-chat/TeamMemberProfileHeader.tsx": [
+   "src/components/team-chat/teamPresence.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/chat/useTeamChat.ts",
+   "src/hooks/crm/useAgentPresence.ts",
    "src/hooks/team-chat/useTeamMemberDetails.ts",
    "src/lib/birthday.ts",
    "src/lib/utils.ts"
@@ -7885,6 +7889,9 @@
    "src/hooks/storage/useResolvedStorageUrl.ts",
    "src/hooks/team-chat/teamChatTypes.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/team-chat/teamPresence.ts": [
+   "src/hooks/crm/useAgentPresence.ts"
   ],
   "src/components/team-chat/useTeamChatPanel.ts": [
    "src/hooks/auth/useAuth.tsx",

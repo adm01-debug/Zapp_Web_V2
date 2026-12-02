@@ -1610,7 +1610,7 @@
    "hooks_exportados": [
     "useTeamChatPanel"
    ],
-   "linhas": 603,
+   "linhas": 612,
    "dominio": "components/team-chat",
    "tabelas": [
     "team_messages",
@@ -4592,7 +4592,7 @@
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/index.ts"
    ],
-   "coberto_por_testes": 14
+   "coberto_por_testes": 15
   },
   {
    "arquivo": "src/hooks/chat/useTeamChatDraft.ts",
@@ -6751,10 +6751,13 @@
    "canais_realtime": [
     "agent-presence-changes"
    ],
-   "usado_por": 8,
+   "usado_por": 11,
    "usado_por_arquivos": [
     "src/components/layout/AppShell.tsx",
     "src/components/layout/SidebarUserPill.tsx",
+    "src/components/team-chat/TeamMemberDetails.tsx",
+    "src/components/team-chat/TeamMemberProfileHeader.tsx",
+    "src/components/team-chat/teamPresence.ts",
     "src/hooks/analytics/useDashboardData.ts",
     "src/hooks/business/useOnlineCapacity.ts",
     "src/hooks/business/useWarRoomData.ts",
@@ -6762,7 +6765,7 @@
     "src/hooks/dashboard/useDashboardStats.ts",
     "src/hooks/gamification/useLeaderboard.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/crm/useAgentReassignment.ts",
@@ -12630,7 +12633,7 @@
     "useTransferConversation",
     "useTransferConversationDepartment"
    ],
-   "linhas": 357,
+   "linhas": 385,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "team_conversation_members",
@@ -12640,6 +12643,7 @@
    "rpcs": [
     "create_team_group_conversation",
     "find_or_create_direct_conversation",
+    "leave_team_group",
     "remove_team_member",
     "set_team_member_pref",
     "transfer_team_conversation_department",
@@ -12719,7 +12723,7 @@
    "hooks_exportados": [
     "useTeamMemberDetails"
    ],
-   "linhas": 123,
+   "linhas": 126,
    "dominio": "hooks/team-chat",
    "tabelas": [],
    "rpcs": [
@@ -12737,7 +12741,7 @@
     "src/components/team-chat/TeamMemberDetails.tsx",
     "src/components/team-chat/TeamMemberProfileHeader.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamMessageReactions.ts",

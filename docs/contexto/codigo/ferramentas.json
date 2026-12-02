@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4694)",
+   "TypeScript (4696)",
    "Markdown (4011)",
    "SQL (3093)",
    "JSON (1939)",
@@ -3002,7 +3002,7 @@
    },
    {
     "papel": "agent",
-    "ocorrencias": 65
+    "ocorrencias": 66
    },
    {
     "papel": "user",
@@ -3262,6 +3262,10 @@
    },
    {
     "papel": "member",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "owner",
     "ocorrencias": 1
    },
    {

@@ -1350,6 +1350,7 @@
     "inbox_unread_total",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
+    "leave_team_group",
     "list_multiplix_dead_letters",
     "log_audit_event",
     "log_search_event",
@@ -1554,7 +1555,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1665
+   "arquivos_puxados": 1666
   },
   {
    "protegida": false,
@@ -8815,6 +8816,8 @@
     "useActiveTeamProfiles",
     "useAddConversationMembers",
     "useAddDepartmentMember",
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
     "useAudioMemes",
     "useAudioRecorder",
     "useAuth",
@@ -8844,6 +8847,7 @@
     "useMessageUpdateBatcher",
     "useMotionValue",
     "useMutation",
+    "useMyPresenceStatus",
     "useNavigationHistory",
     "useNotificationLeader",
     "useNotificationSettings",
@@ -8896,6 +8900,8 @@
     "useActiveTeamProfiles",
     "useAddConversationMembers",
     "useAddDepartmentMember",
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
     "useAudioMemes",
     "useAudioRecorder",
     "useAuth",
@@ -8918,6 +8924,7 @@
     "useMediaVolume",
     "useMentions",
     "useMessageUpdateBatcher",
+    "useMyPresenceStatus",
     "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
@@ -8990,6 +8997,7 @@
     "get_team_messages_page",
     "get_team_profiles",
     "increment_custom_emoji_use",
+    "leave_team_group",
     "mark_team_conversation_read",
     "remove_team_member",
     "search_team_messages",
@@ -9011,6 +9019,7 @@
     "voice-changer"
    ],
    "canais_realtime": [
+    "agent-presence-changes",
     "chat-reactions:${messageId}",
     "team-chat-updates",
     "team-messages-${conversationId}",
@@ -9039,7 +9048,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 166
+   "arquivos_puxados": 168
   },
   {
    "id": "telemetry",

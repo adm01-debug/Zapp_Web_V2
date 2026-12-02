@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d8956015c52b76832853743e9ecab3d9e0a5921b",
+  "sha": "d8ff4f153e9fe4784a2f8cb79af3d0d87697e94e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 05:44 UTC",
-  "files_total": 14902,
-  "code_files": 8407,
-  "code_lines": 1271934
+  "generated_at": "2026-12-02 05:53 UTC",
+  "files_total": 14904,
+  "code_files": 8409,
+  "code_lines": 1272233
  },
  "version": "1.3.2",
- "facts_hash": "c0d5bd20a1a17e0e",
+ "facts_hash": "8091278cb10bda70",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2575,
-   ".ts": 2114,
+   ".tsx": 2576,
+   ".ts": 2115,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74708,7 +74708,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2396,
+  "components_count": 2398,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78234,8 +78234,8 @@
   },
   {
    "module": "src/components",
-   "files": 2394,
-   "lines": 408316,
+   "files": 2396,
+   "lines": 408545,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78583,7 +78583,7 @@
   {
    "module": "src/hooks",
    "files": 1103,
-   "lines": 179935,
+   "lines": 180005,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -82423,9 +82423,6 @@
     "ref": [
      "src/hooks/team-chat/useTeamChatMembers.ts"
     ],
-    "delete": [
-     "src/hooks/team-chat/useTeamChatMutations.ts"
-    ],
     "update": [
      "src/hooks/team-chat/useTeamChatMutations.ts"
     ]
@@ -85605,6 +85602,9 @@
    "kick_talkx_campaign": [
     "scripts/ci/check-remocoes-destrutivas.unit.mjs",
     "supabase/functions/talkx-send/index.ts"
+   ],
+   "leave_team_group": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
    ],
    "link_email_crm_contact_guarded": [
     "supabase/functions/crm-integration/index.ts"
@@ -97405,19 +97405,11 @@
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
-    "msg": "Erro ao sair do grupo"
-   },
-   {
-    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
     "msg": "Erro ao transferir grupo"
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
     "msg": "Not authenticated"
-   },
-   {
-    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
-    "msg": "membership_delete_blocked"
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
@@ -99608,6 +99600,14 @@
    {
     "file": "src/components/talkx/analytics/TalkXCampaignLogsCard.tsx",
     "value": "false"
+   },
+   {
+    "file": "src/components/team-chat/GroupManagementDialog.tsx",
+    "value": "owner"
+   },
+   {
+    "file": "src/components/team-chat/useTeamChatPanel.ts",
+    "value": "owner"
    },
    {
     "file": "src/hooks/copilot/useCopilotSession.ts",
@@ -102454,6 +102454,10 @@
    {
     "file": "src/components/team-chat/TeamChatNotificationsListener.tsx",
     "text": "em foco — que deve ser silenciada enquanto está na tela — chega pelo store compartilhado,"
+   },
+   {
+    "file": "src/components/team-chat/TeamMemberProfileHeader.tsx",
+    "text": "Antes do early return: a ordem dos hooks não pode depender do loading."
    },
    {
     "file": "src/components/team-chat/useTeamChatPanel.ts",
@@ -188212,7 +188216,7 @@
    },
    {
     "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
-    "name": "criador vê Renomear e Transferir propriedade; não vê Sair"
+    "name": "criador vê Renomear, Transferir propriedade e Sair (F46: a RPC promove outro dono)"
    },
    {
     "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
@@ -188241,6 +188245,26 @@
    {
     "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
     "name": "mostra o nome do profile, marca "
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "GroupManagementDialog — sair com promoção de dono (F46)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "o criador e único dono vê Sair e o aviso de promoção do membro mais antigo"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "único membro é avisado de que o grupo e as mensagens serão excluídos"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "membro comum vê o aviso padrão e não vê remover"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    "name": "dono promovido (não criador) remove membros, mas não renomeia (RLS exige created_by)"
    },
    {
     "file": "src/components/team-chat/__tests__/TeamChatHeader.performance.test.tsx",
@@ -188453,6 +188477,38 @@
    {
     "file": "src/components/team-chat/__tests__/TeamMemberDetails.aniversarios.test.tsx",
     "name": "conversa direta mostra o dia e o mês do colega, nunca o ano"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "DirectProfileHeader — presença real"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "conta ativa sem linha de presença aparece Offline e sem bolinha"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "presença online pelo auth user id mostra Online com bolinha verde"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "presença away mostra Ausente"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "a chave é o auth user id, não o profile id"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "alternar entre loading e carregado não quebra a ordem dos hooks"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "TeamMemberDetails — bolinha dos membros do grupo"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+    "name": "só quem está online/away ganha bolinha"
    },
    {
     "file": "src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx",
@@ -189165,6 +189221,22 @@
    {
     "file": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
     "name": "na mesma conversa, texto e resposta permanecem"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+    "name": "useTeamChatPanel — canManageMembers (F46)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+    "name": "criador gerencia membros"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+    "name": "dono promovido pelo leave_team_group (não criador) também gerencia membros"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+    "name": "membro comum não gerencia"
    },
    {
     "file": "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
@@ -212236,23 +212308,35 @@
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "useLeaveConversation — DELETE filtrado pela RLS (0 linhas)"
+    "name": "useLeaveConversation — RPC leave_team_group (promove dono)"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "rejeita com membership_delete_blocked quando o DELETE não removeu nada (último dono)"
+    "name": "chama a RPC e não faz DELETE direto (a policy barra o último dono)"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "o erro da mutationFn dispara o toast destrutivo (a tela mostra erro, não sucesso)"
+    "name": "último dono sai: devolve o novo dono e o toast avisa a passagem da propriedade"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "resolve quando a linha foi removida de verdade"
+    "name": "único membro sai: o grupo é excluído e o toast diz isso"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    "name": "propaga erro do PostgREST"
+    "name": "membro comum sai: toast simples"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+    "name": "mapeia toda exceção da versão viva da RPC"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+    "name": "exceção %s vira o toast próprio"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+    "name": "erro desconhecido cai na mensagem genérica"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
@@ -359804,9 +359888,12 @@
   },
   "src/components/team-chat/GroupManagementDialog.tsx": {
    "path": "src/components/team-chat/GroupManagementDialog.tsx",
-   "lines": 270,
+   "lines": 286,
    "exports": [
     "function GroupManagementDialog"
+   ],
+   "role_checks": [
+    "owner"
    ]
   },
   "src/components/team-chat/MoveDepartmentDialog.tsx": {
@@ -359857,7 +359944,7 @@
   },
   "src/components/team-chat/TeamChatHeader.tsx": {
    "path": "src/components/team-chat/TeamChatHeader.tsx",
-   "lines": 325,
+   "lines": 326,
    "exports": [
     "function TeamChatHeader"
    ],
@@ -359898,7 +359985,7 @@
   },
   "src/components/team-chat/TeamChatPanel.tsx": {
    "path": "src/components/team-chat/TeamChatPanel.tsx",
-   "lines": 231,
+   "lines": 232,
    "exports": [
     "function TeamChatPanel"
    ],
@@ -359974,7 +360061,7 @@
   },
   "src/components/team-chat/TeamMemberDetails.tsx": {
    "path": "src/components/team-chat/TeamMemberDetails.tsx",
-   "lines": 135,
+   "lines": 140,
    "exports": [
     "function TeamMemberDetails"
    ],
@@ -360008,12 +360095,15 @@
   },
   "src/components/team-chat/TeamMemberProfileHeader.tsx": {
    "path": "src/components/team-chat/TeamMemberProfileHeader.tsx",
-   "lines": 115,
+   "lines": 120,
    "exports": [
     "function getRoleBadge",
     "function InfoRow",
     "function DirectProfileHeader",
     "function GroupProfileHeader"
+   ],
+   "rule_comments": [
+    "Antes do early return: a ordem dos hooks não pode depender do loading."
    ]
   },
   "src/components/team-chat/TeamMessageItem.tsx": {
@@ -360120,9 +360210,17 @@
    ],
    "doc": "eslint-disable react-refresh/only-export-components"
   },
+  "src/components/team-chat/teamPresence.ts": {
+   "path": "src/components/team-chat/teamPresence.ts",
+   "lines": 17,
+   "exports": [
+    "function presenceOf",
+    "const PRESENCE_UI"
+   ]
+  },
   "src/components/team-chat/useTeamChatPanel.ts": {
    "path": "src/components/team-chat/useTeamChatPanel.ts",
-   "lines": 603,
+   "lines": 612,
    "exports": [
     "function resolveAudioUploadFormat",
     "function useTeamChatPanel"
@@ -360184,6 +360282,9 @@
      "value": "group",
      "kind": "compara"
     }
+   ],
+   "role_checks": [
+    "owner"
    ],
    "rule_comments": [
     "* Mínimo de caracteres para a busca ir ao servidor, e teto de linhas que a RPC devolve. */",
@@ -360251,7 +360352,7 @@
   },
   "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx": {
    "path": "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
-   "lines": 156,
+   "lines": 209,
    "is_test": true,
    "doc": "F66 — ações do cabeçalho do Team Chat: fixar, arquivar, renomear, sair e transferir propriedade. Antes Fixar/Arquivar eram itens `disabled` e o Panel não passava os callbacks de renomear/sair/transferir (os diálogos existiam, mas não eram montados). Aqui: o cabeçalho mostra e dispara cada ação, a li …",
    "tests": [
@@ -360259,14 +360360,19 @@
     "sem callback não há item (nem placeholder desabilitado)",
     "itens habilitados disparam o callback e o rótulo segue o estado",
     "TeamChatHeader — renomear, sair, transferir",
-    "criador vê Renomear e Transferir propriedade; não vê Sair",
+    "criador vê Renomear, Transferir propriedade e Sair (F46: a RPC promove outro dono)",
     "membro comum vê Sair do grupo e não vê Renomear",
     "em chat direto não oferece transferir (a RPC só aceita grupo)",
     "TeamConversationList — fixadas e arquivadas",
     "fixada vem primeiro, arquivada fica fora de ",
     "o filtro ",
     "GroupManagementDialog — membros vêm da linha de membership",
-    "mostra o nome do profile, marca "
+    "mostra o nome do profile, marca ",
+    "GroupManagementDialog — sair com promoção de dono (F46)",
+    "o criador e único dono vê Sair e o aviso de promoção do membro mais antigo",
+    "único membro é avisado de que o grupo e as mensagens serão excluídos",
+    "membro comum vê o aviso padrão e não vê remover",
+    "dono promovido (não criador) remove membros, mas não renomeia (RLS exige created_by)"
    ]
   },
   "src/components/team-chat/__tests__/TeamChatHeader.performance.test.tsx": {
@@ -360289,7 +360395,7 @@
   },
   "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx": {
    "path": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
-   "lines": 121,
+   "lines": 123,
    "is_test": true,
    "doc": "F66 — o Panel liga as ações do cabeçalho: fixar/arquivar chamam a mutation da membership com o valor invertido, renomear/sair abrem o GroupManagementDialog e transferir abre o TransferConversationDialog. Sair com sucesso fecha o diálogo e volta para a lista (a conversa deixa de existir para o usuári …",
    "tests": [
@@ -360384,13 +360490,28 @@
   },
   "src/components/team-chat/__tests__/TeamMemberDetails.aniversarios.test.tsx": {
    "path": "src/components/team-chat/__tests__/TeamMemberDetails.aniversarios.test.tsx",
-   "lines": 137,
+   "lines": 140,
    "is_test": true,
    "tests": [
     "Team Chat — aniversários dos colegas (HZ-28)",
     "mostra os dois colegas com aniversário, o mais próximo primeiro, sem ano nem idade",
     "grupo sem aniversário cadastrado mostra o estado vazio",
     "conversa direta mostra o dia e o mês do colega, nunca o ano"
+   ]
+  },
+  "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx": {
+   "path": "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "tests": [
+    "DirectProfileHeader — presença real",
+    "conta ativa sem linha de presença aparece Offline e sem bolinha",
+    "presença online pelo auth user id mostra Online com bolinha verde",
+    "presença away mostra Ausente",
+    "a chave é o auth user id, não o profile id",
+    "alternar entre loading e carregado não quebra a ordem dos hooks",
+    "TeamMemberDetails — bolinha dos membros do grupo",
+    "só quem está online/away ganha bolinha"
    ]
   },
   "src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx": {
@@ -360706,12 +360827,16 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
-   "lines": 93,
+   "lines": 117,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — estado por conversa (R2-AUTH-010)",
     "texto digitado e resposta não atravessam para a próxima conversa",
-    "na mesma conversa, texto e resposta permanecem"
+    "na mesma conversa, texto e resposta permanecem",
+    "useTeamChatPanel — canManageMembers (F46)",
+    "criador gerencia membros",
+    "dono promovido pelo leave_team_group (não criador) também gerencia membros",
+    "membro comum não gerencia"
    ]
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx": {
@@ -392902,7 +393027,7 @@
   },
   "src/hooks/team-chat/useTeamChatMutations.ts": {
    "path": "src/hooks/team-chat/useTeamChatMutations.ts",
-   "lines": 357,
+   "lines": 385,
    "exports": [
     "function useSendTeamMessage",
     "function useDeleteTeamMessage",
@@ -392913,6 +393038,9 @@
     "const REMOVE_MEMBER_ERROR_MESSAGES",
     "function removeMemberErrorMessage",
     "function useRemoveConversationMember",
+    "const LEAVE_GROUP_ERROR_MESSAGES",
+    "function leaveGroupErrorMessage",
+    "interface LeaveGroupResult",
     "function useLeaveConversation",
     "function useSetTeamMemberFlags",
     "function useTransferConversation",
@@ -392950,10 +393078,6 @@
     },
     {
      "table": "team_conversation_members",
-     "op": "delete,select"
-    },
-    {
-     "table": "team_conversation_members",
      "op": "select,update"
     },
     {
@@ -392977,6 +393101,7 @@
    "rpc": [
     "create_team_group_conversation",
     "find_or_create_direct_conversation",
+    "leave_team_group",
     "remove_team_member",
     "set_team_member_pref",
     "transfer_team_conversation_department",
@@ -392991,10 +393116,8 @@
     "Erro ao excluir grupo",
     "Erro ao excluir mensagem",
     "Erro ao renomear grupo",
-    "Erro ao sair do grupo",
     "Erro ao transferir grupo",
     "Not authenticated",
-    "membership_delete_blocked",
     "membership_update_blocked"
    ],
    "params": [
@@ -393158,7 +393281,7 @@
   },
   "src/hooks/team-chat/useTeamMemberDetails.ts": {
    "path": "src/hooks/team-chat/useTeamMemberDetails.ts",
-   "lines": 123,
+   "lines": 126,
    "exports": [
     "interface MemberProfile",
     "function useTeamMemberDetails"
@@ -393731,14 +393854,20 @@
   },
   "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-   "lines": 157,
+   "lines": 193,
    "is_test": true,
+   "rule_comments": [
+    "e remove_team_member (regra de dono/criador), cada uma com exceção nomeada."
+   ],
    "tests": [
-    "useLeaveConversation — DELETE filtrado pela RLS (0 linhas)",
-    "rejeita com membership_delete_blocked quando o DELETE não removeu nada (último dono)",
-    "o erro da mutationFn dispara o toast destrutivo (a tela mostra erro, não sucesso)",
-    "resolve quando a linha foi removida de verdade",
-    "propaga erro do PostgREST",
+    "useLeaveConversation — RPC leave_team_group (promove dono)",
+    "chama a RPC e não faz DELETE direto (a policy barra o último dono)",
+    "último dono sai: devolve o novo dono e o toast avisa a passagem da propriedade",
+    "único membro sai: o grupo é excluído e o toast diz isso",
+    "membro comum sai: toast simples",
+    "mapeia toda exceção da versão viva da RPC",
+    "exceção %s vira o toast próprio",
+    "erro desconhecido cai na mensagem genérica",
     "useRemoveConversationMember — RPC remove_team_member",
     "chama a RPC com p_conversation_id/p_profile_id e não faz DELETE direto (policy barra o criador)",
     "sucesso mostra ",
@@ -393827,7 +393956,7 @@
   },
   "src/hooks/team-chat/__tests__/useTeamMemberDetails.profiles-rpc.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamMemberDetails.profiles-rpc.test.tsx",
-   "lines": 272,
+   "lines": 275,
    "is_test": true,
    "tables": [
     {
@@ -440937,10 +441066,40 @@
   }
  },
  "git": {
-  "sha": "d8956015c52b76832853743e9ecab3d9e0a5921b",
+  "sha": "d8ff4f153e9fe4784a2f8cb79af3d0d87697e94e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d8ff4f1",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Team Chat: presença real dos colegas e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) (#3515)",
+    "files": [
+     "docs/pendencias/presena-a-real-f73.md",
+     "docs/pendencias/presena-a-real-tc66.md",
+     "docs/pendencias/sair-remover-membro-com-promoa-a-o-de-dono-f46.md",
+     "docs/pendencias/sair-remover-membro-com-promoa-a-o-de-dono-tc004.md",
+     "docs/pendencias/sair-remover-membro-com-promoa-a-o-de-dono-tc38.md",
+     "src/components/team-chat/GroupManagementDialog.tsx",
+     "src/components/team-chat/TeamChatHeader.tsx",
+     "src/components/team-chat/TeamChatPanel.tsx",
+     "src/components/team-chat/TeamMemberDetails.tsx",
+     "src/components/team-chat/TeamMemberProfileHeader.tsx",
+     "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+     "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+     "src/components/team-chat/__tests__/TeamMemberDetails.aniversarios.test.tsx",
+     "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+     "src/components/team-chat/teamPresence.ts",
+     "src/components/team-chat/useTeamChatPanel.ts",
+     "src/hooks/team-chat/README.md",
+     "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+     "src/hooks/team-chat/__tests__/useTeamMemberDetails.profiles-rpc.test.tsx",
+     "src/hooks/team-chat/useTeamChatMutations.ts",
+     "src/hooks/team-chat/useTeamMemberDetails.ts"
+    ]
+   },
    {
     "sha": "d895601",
     "date": "2026-12-02",
@@ -441534,17 +441693,6 @@
      "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
      "src/components/talkx/TalkXMessageEditor.tsx"
     ]
-   },
-   {
-    "sha": "ba72de5",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Card de promessas mostra quem prometeu e selo \"Vencida\" (#3481)",
-    "files": [
-     "docs/pendencias/registro-de-compromissos-ia093.md",
-     "src/components/inbox/tabs/NotesTab.tsx",
-     "src/components/inbox/tabs/__tests__/NotesTab.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -441561,6 +441709,14 @@
     4
    ],
    [
+    "src/components/team-chat/TeamChatPanel.tsx",
+    3
+   ],
+   [
+    "src/hooks/team-chat/README.md",
+    3
+   ],
+   [
     "supabase/functions/_shared/schemas.ts",
     3
    ],
@@ -441573,11 +441729,39 @@
     3
    ],
    [
-    "src/components/docs/featuresSectionsData.ts",
+    "src/components/team-chat/GroupManagementDialog.tsx",
     2
    ],
    [
-    "src/components/team-chat/TeamChatPanel.tsx",
+    "src/components/team-chat/TeamChatHeader.tsx",
+    2
+   ],
+   [
+    "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
+    2
+   ],
+   [
+    "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    2
+   ],
+   [
+    "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+    2
+   ],
+   [
+    "src/components/team-chat/useTeamChatPanel.ts",
+    2
+   ],
+   [
+    "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/team-chat/useTeamChatMutations.ts",
+    2
+   ],
+   [
+    "src/components/docs/featuresSectionsData.ts",
     2
    ],
    [
@@ -441590,42 +441774,6 @@
    ],
    [
     "docs/qa/01-INVENTARIO.md",
-    2
-   ],
-   [
-    "docs/qa/03-ACHADOS.md",
-    2
-   ],
-   [
-    "docs/qa/04-PLANO.md",
-    2
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    2
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
-    "src/hooks/inbox/useObjectionDetector.ts",
-    2
-   ],
-   [
-    "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/AIQuickAccess.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/analytics/__tests__/useAIStats.test.tsx",
     2
    ]
   ]
