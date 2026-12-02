@@ -22,12 +22,21 @@ vi.mock('@/integrations/supabase/client', () => {
   const builder = (table: string) => {
     const primeiraLeitura = table === 'conversation_analyses' && h.chamadas++ === 0;
     const b: Record<string, unknown> = {};
-    for (const m of ['select', 'eq', 'gte', 'lt', 'not', 'order', 'limit']) b[m] = () => b;
+    // DASH-033 (main): `fetchAllRows` pagina com `.range`; sem ele a query lanca e o teste
+    // nunca chega a conferir os baldes.
+    for (const m of ['select', 'eq', 'gte', 'lt', 'not', 'order', 'limit', 'range']) b[m] = () => b;
     b.then = (resolve: (v: unknown) => unknown) =>
       Promise.resolve({ data: primeiraLeitura ? h.analyses : [], count: 0, error: null }).then(resolve);
     return b;
   };
-  return { supabase: { from: (table: string) => builder(table) } };
+  // DASH-073 (main): useAIStats tambem le os alertas por RPC; sem o duble a query
+  // inteira falha e `isSuccess` nunca fica true.
+  return {
+    supabase: {
+      from: (table: string) => builder(table),
+      rpc: () => Promise.resolve({ data: [], error: null }),
+    },
+  };
 });
 
 import { useAIStats } from '@/hooks/analytics/useAIStats';
