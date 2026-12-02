@@ -48,10 +48,29 @@ export function audioParaBase64(bytes: Uint8Array): string {
   return btoa(binario);
 }
 
+/** IA-121 — nome em PT-BR dos idiomas anunciados (ISO-639-3, os de
+ *  `ALLOWED_LANGUAGES` em _shared/schemas.ts). O schema troca o idioma ausente
+ *  por 'por'; sem este mapa o prompt do fallback dizia "em o idioma por". */
+const NOME_IDIOMA: Record<string, string> = {
+  por: "português do Brasil",
+  eng: "inglês",
+  spa: "espanhol",
+  fra: "francês",
+  deu: "alemão",
+  ita: "italiano",
+  jpn: "japonês",
+  kor: "coreano",
+  zho: "chinês",
+  ara: "árabe",
+  hin: "hindi",
+  rus: "russo",
+};
+
 export function montarPromptTranscricao(idioma: string | null | undefined): string {
-  const lingua = (idioma ?? "pt").toLowerCase().startsWith("pt")
+  const codigo = (idioma ?? "pt").toLowerCase();
+  const lingua = /^pt(-|$)/.test(codigo)
     ? "português do Brasil"
-    : `o idioma ${idioma}`;
+    : NOME_IDIOMA[codigo] ?? `o idioma ${idioma}`;
   return (
     `Transcreva literalmente, em ${lingua}, o áudio a seguir. ` +
     "Devolva SOMENTE o texto falado, sem aspas, sem rótulo, sem comentário e sem pontuação inventada. " +

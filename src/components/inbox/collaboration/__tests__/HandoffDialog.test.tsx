@@ -59,11 +59,14 @@ vi.mock('@/hooks/crm/useConversationMemory', async (importOriginal) => ({
   },
 }));
 
+// IA-091: itens da memória carregam origem (formato de `useConversationMemory`).
+const item = (texto: string) => ({ texto, origem: 'humano', natureza: 'declarado', autorProfileId: null, em: null });
+
 const MEMORY_OK = {
-  facts: ['Empresa de eventos'],
+  facts: [item('Empresa de eventos')],
   objectionsHandled: [],
-  promisesMade: ['Enviar orçamento até sexta'],
-  pendingItems: ['Confirmar cor'],
+  promisesMade: [item('Enviar orçamento até sexta')],
+  pendingItems: [item('Confirmar cor')],
   commercialSummary: null,
   cumulativeSummary: 'Cliente quer 500 canecas',
   updatedAt: null,

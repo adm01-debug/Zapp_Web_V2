@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { format, subDays } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { subDays } from 'date-fns';
+import { appDayKey, appDayKeyLabel, appShiftDayKey } from '@/lib/localDay';
 import { aggregateScores } from '@/lib/ai-values';
 import { classifySentiment } from '@/lib/sentiment-classes';
 import { fetchAllRows } from '@/lib/fetchAllRows';
@@ -137,15 +137,17 @@ export function useAIStats(selectedPeriod: PeriodOption) {
       const prevNegative = contagem(previousAnalyses).negative;
 
       const trendMap = new Map<string, { scores: Array<number | null>; positive: number; negative: number; neutral: number }>();
+      // Dias no fuso do app (America/Sao_Paulo), não no do navegador (DASH-008).
+      const hojeKey = appDayKey(now);
       for (let i = selectedPeriod - 1; i >= 0; i--) {
-        const date = format(subDays(new Date(), i), 'yyyy-MM-dd');
+        const date = appShiftDayKey(hojeKey, -i);
         trendMap.set(date, { scores: [], positive: 0, negative: 0, neutral: 0 });
       }
       currentAnalyses?.forEach(a => {
         const classe = classifySentiment(a.sentiment);
         // Classe desconhecida não é contada como 'neutro' (IA-SENTIMENT-001).
         if (classe === null) return;
-        const date = format(new Date(a.created_at), 'yyyy-MM-dd');
+        const date = appDayKey(a.created_at);
         const existing = trendMap.get(date) || { scores: [], positive: 0, negative: 0, neutral: 0 };
         existing.scores.push(a.sentiment_score);
         if (classe === 'positivo') existing.positive++;
@@ -155,7 +157,7 @@ export function useAIStats(selectedPeriod: PeriodOption) {
       });
 
       const sentimentTrend = Array.from(trendMap.entries()).map(([date, data]) => ({
-        date: format(new Date(date), 'dd/MM', { locale: ptBR }),
+        date: appDayKeyLabel(date),
         // Dia sem amostra válida é `null` — não 50 (IA-023).
         score: aggregateScores(data.scores).average,
         positive: data.positive, negative: data.negative, neutral: data.neutral,

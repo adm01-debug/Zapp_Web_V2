@@ -365,11 +365,15 @@ export const ElevenLabsVoiceDesignCreateSchema = z.object({
 });
 
 // ─── Transcription schemas ───────────────────────────────────
-const ALLOWED_LANGUAGES = ['por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'] as const;
+/** IA-121 — idiomas anunciados da transcrição (ISO-639-3). Exportado para o
+ *  teste de contrato percorrer cada um até o provedor. */
+export const ALLOWED_LANGUAGES = ['por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'] as const;
 export const TranscribeAudioSchema = z.object({
-  audioUrl: z.string().url("Invalid audio URL").max(2048),
+  audioUrl: z.string().url("URL do áudio inválida").max(2048),
   messageId: z.string().max(100).optional(),
-  languageCode: z.enum(ALLOWED_LANGUAGES).optional().default('por'),
+  languageCode: z.enum(ALLOWED_LANGUAGES, {
+    errorMap: () => ({ message: `Idioma não suportado: use um de ${ALLOWED_LANGUAGES.join(', ')}` }),
+  }).optional().default('por'),
   enableDiarization: z.boolean().optional().default(false),
   tagAudioEvents: z.boolean().optional().default(true),
 });
@@ -946,12 +950,15 @@ export const WHATSAPP_NUMBER_OR_JID_PATTERN = /^\+?[0-9]{1,32}(-[0-9]{1,32})?(@(
  * Ações globais — as ÚNICAS que não operam sobre uma instância (E17).
  * `list-instances` lista todas as instâncias da GO; `bootstrap-instance-token`
  * migra o token legado para o Vault; `reconcile-instances` compara o provedor
- * com whatsapp_connections (só leitura, só nomes). Todas as demais exigem o alvo.
+ * com whatsapp_connections (só leitura, só nomes); `maintenance-status` (SL-017)
+ * lê a janela de manutenção, que vale para todas as instâncias. Todas as demais
+ * exigem o alvo.
  */
 export const EVOLUTION_API_INSTANCE_FREE_ACTIONS: readonly string[] = [
   'list-instances',
   'bootstrap-instance-token',
   'reconcile-instances',
+  'maintenance-status',
 ];
 
 /** `instance` (instanceName) é obrigatória para a ação? */

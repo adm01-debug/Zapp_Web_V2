@@ -220,12 +220,15 @@ export function DashboardView() {
           </div>
           <DashboardZone id="numeros" title={filters.period === 'today' ? 'Números de hoje' : 'Números do período'}>
           <div data-testid="dash-kpis">
-            {/* E34: Resolvidas / Tempo de Resposta / SLA seguem o período do filtro (início do
-                período, via p_since). A RPC `dashboard_kpi` ainda NÃO recebe o fim (p_until):
-                num período que já terminou (ontem, intervalo passado) a contagem vai do início
-                até agora — o aviso diz isso em vez de deixar o rótulo sugerir o contrário. */}
+            {/* E34: Resolvidas / Tempo de Resposta / SLA seguem o período do filtro. A assinatura
+                nova da RPC `dashboard_kpi` recebe o fim (p_until); só no fallback para a assinatura
+                antiga (só p_since) um período que já terminou conta do início até agora — o aviso
+                aparece apenas nesse caso (`periodEndHonored === false`, etapa 028). */}
+            <p className="text-2xs text-muted-foreground mb-1.5" data-testid="dash-kpis-scope-note">
+              O filtro do topo vale para estes números; cartões com selo usam período próprio.
+            </p>
             <SectionErrorBoundary sectionName="Indicadores">
-            {(filters.period === 'yesterday' || filters.period === 'custom') && (
+            {(filters.period === 'yesterday' || filters.period === 'custom') && kpi?.periodEndHonored === false && (
               <p className="text-2xs text-muted-foreground mb-1.5" data-testid="dash-kpis-period-notice">
                 Resolvidas, tempo de resposta e SLA contam do início do período selecionado até agora — o fim do período ainda não limita esses indicadores.
               </p>
@@ -235,7 +238,7 @@ export function DashboardView() {
           </div>
           </DashboardZone>
           {isStaff && (
-            <DashboardZone id="evolucao" title="Últimos 7 dias">
+            <DashboardZone id="evolucao" title="Últimos 7 dias · não segue o filtro do topo">
               <SectionErrorBoundary sectionName="KPIs dos últimos 7 dias">
                 <DailyMetricsKpis />
               </SectionErrorBoundary>

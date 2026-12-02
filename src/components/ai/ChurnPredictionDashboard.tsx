@@ -10,31 +10,21 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { format, subDays } from 'date-fns';
 import { CHURN_INDEX_METHOD, computeChurnRisk } from './churnRisk';
+import type { ChurnRisk } from './churnRisk';
+import { InfoOriginBadge } from '@/components/ui/info-origin-badge';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 
-interface ChurnRisk {
-  contactId: string;
-  contactName: string;
-  phone: string;
-  riskScore: number; // 0-100
-  riskLevel: 'low' | 'medium' | 'high' | 'critical';
-  daysSinceLastMessage: number;
-  totalMessages: number;
-  sentiment: string | null;
-  reasons: string[];
-  /**
-   * IA-006 — origem do número desta linha: `local` = estimativa no navegador (cadastro e
-   * sentimento); `servidor` = recalculado por regras sobre as mensagens em
-   * `ai-churn-analysis`. Nenhuma das duas chama modelo de IA.
-   */
-  source: 'local' | 'servidor';
-}
+/**
+ * IA-142 — `ai-churn-analysis` também é heurística (nenhum modelo é chamado:
+ * supabase/functions/ai-churn-analysis/index.ts e churn-risk.ts). O selo do
+ * resultado do servidor continua "Calculado por regra", nunca "Gerado por IA".
+ */
+const ORIGEM_SERVIDOR = 'Calculado no servidor a partir das mensagens (heurística, não é probabilidade)';
 
-const SOURCE_LABEL: Record<ChurnRisk['source'], string> = {
-  local: 'Estimativa local',
-  servidor: 'Servidor (mensagens)',
-};
+/** IA-006: a linha diz de onde saiu o número sem depender do selo de origem (IA-142). */
+const rotuloOrigem = (risk: ChurnRisk) =>
+  risk.originDetail === ORIGEM_SERVIDOR ? 'Servidor (mensagens)' : 'Estimativa local';
 
 /**
  * Formato devolvido por `ai-churn-analysis` (IA-112). É o resultado CANÔNICO que
@@ -78,7 +68,7 @@ export function ChurnPredictionDashboard() {
       if (error) throw error;
 
       const now = new Date();
-      const churnRisks: ChurnRisk[] = (contacts || []).map((contact) => ({ ...computeChurnRisk(contact, now), source: 'local' as const }));
+      const churnRisks: ChurnRisk[] = (contacts || []).map((contact) => (computeChurnRisk(contact, now)));
 
       // Sort by risk score descending
       churnRisks.sort((a, b) => b.riskScore - a.riskScore);
@@ -106,7 +96,8 @@ export function ChurnPredictionDashboard() {
   const applyAiResults = (results: AiChurnResult[]): number => {
     const byContact = new Map(results.map(r => [r.contactId, r]));
     let appliedCount = 0;
-    const merged = risks.map(risk => {
+    const respondidoEm = new Date().toISOString();
+    const merged = risks.map((risk): ChurnRisk => {
       const ai = byContact.get(risk.contactId);
       if (!ai) return risk;
       appliedCount += 1;
@@ -117,7 +108,9 @@ export function ChurnPredictionDashboard() {
         daysSinceLastMessage: ai.daysSinceLastMessage,
         totalMessages: ai.totalMessageCount ?? risk.totalMessages,
         reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : risk.reasons,
-        source: 'servidor' as const,
+        origin: 'calculado',
+        originDetail: ORIGEM_SERVIDOR,
+        originAt: respondidoEm,
       };
     });
     if (appliedCount === 0) return 0;
@@ -191,7 +184,7 @@ export function ChurnPredictionDashboard() {
           </div>
           <div>
             <h2 className="text-xl font-bold">Previsão de Churn</h2>
-            <p className="text-sm text-muted-foreground">Índice de risco de abandono por regras</p>
+            <p className="text-sm text-muted-foreground">Índice de risco calculado por regra — não é previsão validada</p>
           </div>
         </div>
         <div className="flex gap-2">
@@ -271,11 +264,12 @@ export function ChurnPredictionDashboard() {
                     >
                       {`${risk.riskScore}/100`}
                     </Badge>
+                    <InfoOriginBadge origin={risk.origin} at={risk.originAt} detail={risk.originDetail} />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate">{risk.contactName}</p>
                       <p className="text-xs text-muted-foreground">{risk.phone}</p>
                       <Badge variant="outline" className="text-3xs px-1 py-0 mt-0.5 font-normal">
-                        {SOURCE_LABEL[risk.source]}
+                        {rotuloOrigem(risk)}
                       </Badge>
                     </div>
                     <div className="w-24 hidden md:block">
