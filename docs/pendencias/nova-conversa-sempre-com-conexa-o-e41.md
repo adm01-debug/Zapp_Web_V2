@@ -1,6 +1,9 @@
 # E41 — Nova conversa sempre com conexão
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3518
+  - `useNewConversation` seleciona a conexão padrão (`is_default`) entre as conectadas, caindo na primeira só sem padrão; `handleSend` não cria contato nem envia com conexão nula (toast "Nenhuma conexão WhatsApp conectada para iniciar a conversa").
+  - `NewConversationModal` desabilita Enviar sem conexão efetiva.
+  - Fora: conexão padrão por departamento (`whatsapp_connection_queues`) — não há resolução no front e exige regra de negócio.
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 

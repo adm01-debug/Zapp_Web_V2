@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { ChurnPredictionDashboard } from '../ChurnPredictionDashboard';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -46,7 +46,9 @@ describe('ChurnPredictionDashboard', () => {
 
     it('renders subtitle', async () => {
       render(<ChurnPredictionDashboard />);
-      expect(screen.getByText(/Índice de risco de abandono por regras/)).toBeInTheDocument();
+      // IA-142: a regra local não é apresentada como "análise preditiva".
+      expect(screen.getByText(/calculado por regra — não é previsão validada/i)).toBeInTheDocument();
+      expect(screen.queryByText(/Análise preditiva/)).not.toBeInTheDocument();
     });
 
     it('renders update button', () => {
@@ -387,6 +389,41 @@ describe('ChurnPredictionDashboard', () => {
       expect(screen.getByText('80/100')).toBeInTheDocument();
       expect(screen.queryByText('99/100')).not.toBeInTheDocument();
       expect(toast.success).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Origem do score (IA-142)', () => {
+    beforeEach(() => {
+      vi.mocked(supabase.functions.invoke).mockReset();
+      vi.mocked(supabase.functions.invoke).mockResolvedValue({ data: null, error: { message: 'not found' } });
+    });
+
+    it('sem análise do servidor, toda linha diz "Calculado por regra" (regra local) e nenhuma "Gerado por IA"', async () => {
+      render(<ChurnPredictionDashboard />);
+      await screen.findByText('80/100');
+
+      const selos = screen.getAllByText('Calculado por regra');
+      expect(selos.length).toBeGreaterThan(0);
+      for (const selo of selos) {
+        expect(selo.closest('[aria-label]')?.getAttribute('aria-label')).toMatch(/Regra local/);
+      }
+      expect(screen.queryByText('Gerado por IA')).not.toBeInTheDocument();
+    });
+
+    it('depois de "Análise IA" a linha do servidor segue "Calculado por regra", com o detalhe do servidor', async () => {
+      vi.mocked(supabase.functions.invoke).mockResolvedValueOnce({
+        data: { results: [{ contactId: 'c2', riskScore: 88, riskLevel: 'critical', daysSinceLastMessage: 45, reasons: ['x'] }] },
+        error: null,
+      });
+      render(<ChurnPredictionDashboard />);
+      await screen.findByText('80/100');
+      fireEvent.click(screen.getByText('Análise IA'));
+
+      const score = await screen.findByText('88/100');
+      const linha = score.closest('div.flex') as HTMLElement;
+      const selo = within(linha).getByText('Calculado por regra');
+      expect(selo.closest('[aria-label]')?.getAttribute('aria-label')).toMatch(/servidor.*heurística/);
+      expect(screen.queryByText('Gerado por IA')).not.toBeInTheDocument();
     });
   });
 });

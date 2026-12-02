@@ -19,7 +19,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { rpc: (...args: unknown[]) => h.rpc(...args) },
 }));
 
-import { useDemandPrediction, mediaPorHora } from '@/hooks/business/useDemandPrediction';
+import { useDemandPrediction, buildDemandSeries } from '@/hooks/business/useDemandPrediction';
+import type { HourlyBucket } from '@/hooks/dashboard/useTodayHourlyVolume';
 
 // 15:30 em São Paulo (18:30 UTC).
 const AGORA = new Date('2026-11-20T18:30:00.000Z');
@@ -76,10 +77,10 @@ describe('useDemandPrediction (DASH-079)', () => {
     semNumeroInvalido(result.current.insights as unknown as Record<string, unknown>);
   });
 
-  it('lê a RPC dashboard_hourly_volume com 8 dias (hoje + 7 anteriores)', async () => {
+  it('lê a RPC dashboard_hourly_volume com 9 dias (observado de hoje + base de 7, cobrindo a virada)', async () => {
     renderPrediction();
     await waitFor(() => expect(h.rpc).toHaveBeenCalled());
-    expect(h.rpc).toHaveBeenCalledWith('dashboard_hourly_volume', { p_days: 8 });
+    expect(h.rpc).toHaveBeenCalledWith('dashboard_hourly_volume', { p_days: 9, p_queue: null, p_agent: null });
   });
 
   it('mais de 1000 mensagens: 7 dias × 300 na mesma hora dão média 300 e hoje não entra', async () => {
@@ -111,22 +112,30 @@ describe('useDemandPrediction (DASH-079)', () => {
   });
 });
 
-describe('mediaPorHora (DASH-079)', () => {
+describe('buildDemandSeries (DASH-079 + DASH-076)', () => {
   it('ignora bucket com hora ou contagem nula/não finita e soma bigint vindo como string', () => {
     const hoje = appDayKey(AGORA);
-    const ontem = appShiftDayKey(hoje, -1);
-    const anteontem = appShiftDayKey(hoje, -2);
-    const media = mediaPorHora(
-      [
-        { day: ontem, hour: 9, message_count: '7' },
-        { day: anteontem, hour: 9, message_count: 7 },
-        { day: ontem, hour: 10, message_count: null },
-        { day: ontem, hour: null, message_count: 50 },
-        { day: ontem, hour: 11, message_count: 'abc' },
-        { day: hoje, hour: 9, message_count: 700 },
-      ],
-      AGORA,
-    );
-    expect(media).toEqual([{ hour: 9, count: 2 }]);
+    const horaAlvo = appHour(new Date(AGORA.getTime() + 60 * 60 * 1000)); // 1ª hora prevista
+    // 7 dias anteriores na mesma hora: 6 com valor inválido (descartados) e 1 com '7' em texto.
+    const buckets = [
+      { day: appShiftDayKey(hoje, -1), hour: horaAlvo, message_count: '7' },
+      { day: appShiftDayKey(hoje, -2), hour: horaAlvo, message_count: null },
+      { day: appShiftDayKey(hoje, -3), hour: null, message_count: 50 },
+      { day: appShiftDayKey(hoje, -4), hour: horaAlvo, message_count: 'abc' },
+      { day: appShiftDayKey(hoje, -5), hour: 99, message_count: 50 },
+      { day: hoje, hour: horaAlvo, message_count: 700 },
+    ] as unknown as HourlyBucket[];
+
+    const { data } = buildDemandSeries(buckets, AGORA);
+    const prevista = data.find((p) => p.isPrediction && p.time.startsWith(String(horaAlvo).padStart(2, '0')));
+    // 7 em texto entra como número; o resto é descartado; hoje (700) não entra na base.
+    expect(prevista?.predicted).toBe(1); // round(7 / 7)
+    expect(prevista?.upper).toBe(7);
+    expect(prevista?.lower).toBe(0);
+    for (const ponto of data) {
+      expect(Number.isFinite(ponto.predicted)).toBe(true);
+      expect(Number.isFinite(ponto.lower)).toBe(true);
+      expect(Number.isFinite(ponto.upper)).toBe(true);
+    }
   });
 });

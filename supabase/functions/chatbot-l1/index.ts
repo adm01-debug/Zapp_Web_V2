@@ -7,6 +7,7 @@ import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { ChatbotL1Output, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { normalizeSentiment, normalizeOperationalPriority } from "../_shared/ai-vocabulary.ts";
 import { parseJsonObject } from "../_shared/ai-json.ts";
+import { citationKey, citationTag, isCitationAbsent, validateCitation, type InjectedArticle } from "../_shared/ai-citations.ts";
 
 // IA-089: intenções que dispensam fundamento na base. Comparação sem caixa e
 // sem acento; sinônimos comuns cobrem o modelo que foge do vocabulário pedido.
@@ -183,11 +184,38 @@ export async function handleChatbotL1Request(req: Request): Promise<Response> {
 
     const noKbMatch = !Array.isArray(relevantArticles) || relevantArticles.length === 0;
     let kbContext = '';
+    // IA-087: artigos injetados no prompt (id → título/versão). Só eles podem
+    // ser citados; a citação do modelo é conferida contra este Map.
+    const injected = new Map<string, InjectedArticle>();
     if (!noKbMatch) {
-      kbContext = relevantArticles
-        .map((a: { category?: string; title: string; content: string; rank: number }) =>
-          `[${a.category || 'Geral'}] ${a.title} (relevância: ${(a.rank * 100).toFixed(0)}%):\n${a.content.substring(0, 800)}`
-        )
+      type KbHit = { id: string; category?: string; title: string; content: string; rank: number };
+      const hits = relevantArticles as KbHit[];
+      // A RPC não devolve `updated_at`: uma leitura extra traz a "versão". Falha
+      // aqui NÃO derruba o atendimento — a citação segue sem versão.
+      const versoes = new Map<string, string>();
+      const ids = hits.map((a) => a.id).filter((id) => typeof id === 'string');
+      if (ids.length > 0) {
+        const { data: linhas, error: versaoErro } = await supabase
+          .from('knowledge_base_articles')
+          .select('id, updated_at')
+          .in('id', ids);
+        if (versaoErro) {
+          log.warn("KB version lookup failed", { error: versaoErro.message });
+        } else {
+          for (const l of (linhas ?? []) as Array<{ id: string; updated_at: string | null }>) {
+            if (typeof l.updated_at === 'string') versoes.set(citationKey(l.id), l.updated_at);
+          }
+        }
+      }
+      kbContext = hits
+        .map((a) => {
+          const artigo: InjectedArticle | null = typeof a.id === 'string'
+            ? { id: a.id, title: a.title, version: versoes.get(citationKey(a.id)) ?? null }
+            : null;
+          if (artigo) injected.set(citationKey(artigo.id), artigo);
+          const tag = artigo ? `${citationTag(artigo)} ` : '';
+          return `${tag}[${a.category || 'Geral'}] ${a.title} (relevância: ${(a.rank * 100).toFixed(0)}%):\n${a.content.substring(0, 800)}`;
+        })
         .join('\n---\n');
     }
 
@@ -260,6 +288,7 @@ REGRAS:
 5. Se não há artigo relevante, você NÃO tem fundamento: responda só se for saudação/despedida; em qualquer outro caso devolva transfer_to_human=true e não afirme nenhum fato.
 6. Se não tiver certeza, transfira para humano.
 7. Adapte o tom ao sentimento do cliente (mais cuidadoso com clientes insatisfeitos).
+8. Nunca cite artigo que não esteja na lista acima. Para citar, use o id exato que aparece após "KB:" no cabeçalho do artigo.
 
 Responda em JSON:
 {
@@ -269,6 +298,7 @@ Responda em JSON:
   "transfer_reason": null,
   "confidence": 0.95,
   "matched_article": "título do artigo usado ou null",
+  "matched_article_id": "id exato do artigo usado (o valor após KB:) ou null",
   "detected_intent": "categoria da intenção: use exatamente 'saudacao', 'despedida', 'agradecimento' ou 'confirmacao' para cumprimentos, despedidas, agradecimentos e confirmações curtas (ex.: 'ok, obrigado'); senão suporte, vendas, reclamacao, etc",
   "detected_sentiment": "positivo|neutro|negativo|critico"
 }`;
@@ -326,6 +356,16 @@ Responda em JSON:
 
     const result = validated.data;
 
+    // IA-087: a citação só vale se o artigo foi injetado nesta chamada. Id
+    // inventado/título livre vira null e é registrado; o atendimento segue
+    // (mudar handled/transferência por citação inválida é decisão de produto).
+    const citedRaw = rawRecord.matched_article_id ?? null;
+    const citation = validateCitation(citedRaw, injected);
+    const citationInvalid = !isCitationAbsent(citedRaw) && citation === null;
+    if (citationInvalid) {
+      log.warn("citation_invalid", { cited: String(citedRaw).slice(0, 64) });
+    }
+
     // Confiança AUSENTE não transfere por default: só o valor medido abaixo do
     // limite força a transferência.
     if (result.confidence !== undefined && result.confidence < 0.6) {
@@ -367,7 +407,11 @@ Responda em JSON:
       transfer_to_human: result.transfer_to_human,
       transfer_reason: result.transfer_reason ?? null,
       confidence: result.confidence ?? null,
-      matched_article: result.matched_article ?? null,
+      // IA-087: título do BANCO do artigo validado — não o texto livre do modelo.
+      matched_article: citation?.title ?? null,
+      matched_article_id: citation?.id ?? null,
+      matched_article_version: citation?.version ?? null,
+      citation_invalid: citationInvalid,
       detected_intent: result.detected_intent ?? null,
       detected_sentiment: detectedSentiment.value,
       ...(abstainNoGrounding ? { reason: 'no_kb_match' } : {}),

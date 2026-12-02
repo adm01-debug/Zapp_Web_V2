@@ -25,18 +25,38 @@ interface UpdateCall {
   values: Record<string, unknown>;
 }
 
-/** Client falso: registra cada UPDATE e responde as leituras de configuração. */
-function fakeDb(updates: UpdateCall[], autoTranscription = "true"): EvolutionDbClient {
+/**
+ * Client falso: registra cada UPDATE e responde as leituras de configuração.
+ * IA-124 — a trava (`update(processing)…or(…).select('id')`) devolve a linha
+ * reivindicada conforme `claim`: 'ok' (1 linha), 'vazio' (0 linhas: já transcrita
+ * ou em andamento) ou 'erro'. `claim` pode ser uma função para simular corrida.
+ */
+type ClaimResult = "ok" | "vazio" | "erro";
+function fakeDb(
+  updates: UpdateCall[],
+  autoTranscription = "true",
+  claim: ClaimResult | (() => ClaimResult) = "ok",
+  orFilters: string[] = [],
+): EvolutionDbClient {
   const builder = (table: string) => {
     const chain: Record<string, unknown> = {};
     const same = () => chain;
     for (const metodo of ["select", "eq", "is", "in", "not", "gte", "order", "limit", "insert", "upsert", "delete"]) {
       chain[metodo] = same;
     }
+    chain.or = (filtro: string) => {
+      orFilters.push(filtro);
+      return chain;
+    };
     // `.update(valores)` guarda os valores e resolve no primeiro `await` da cadeia.
     chain.update = (values: Record<string, unknown>) => {
       chain.then = (resolve: (v: unknown) => unknown) => {
         updates.push({ table, values });
+        if (table === "messages" && values.transcription_status === "processing") {
+          const r = typeof claim === "function" ? claim() : claim;
+          if (r === "erro") return resolve({ data: null, error: { message: "trava falhou" } });
+          return resolve({ data: r === "ok" ? [{ id: "msg-1" }] : [], error: null });
+        }
         return resolve({ data: null, error: null });
       };
       return chain;
@@ -55,8 +75,10 @@ function fakeDb(updates: UpdateCall[], autoTranscription = "true"): EvolutionDbC
 async function runTranscription(opts: {
   response: () => Response;
   autoTranscription?: string;
-}): Promise<{ updates: UpdateCall[]; messages: UpdateCall[]; calls: string[] }> {
+  claim?: ClaimResult;
+}): Promise<{ updates: UpdateCall[]; messages: UpdateCall[]; calls: string[]; orFilters: string[] }> {
   const updates: UpdateCall[] = [];
+  const orFilters: string[] = [];
   const calls: string[] = [];
   const originalFetch = globalThis.fetch;
   globalThis.fetch = ((input: RequestInfo | URL) => {
@@ -65,7 +87,7 @@ async function runTranscription(opts: {
   }) as typeof fetch;
   try {
     await handleAudioTranscription(
-      fakeDb(updates, opts.autoTranscription),
+      fakeDb(updates, opts.autoTranscription, opts.claim ?? "ok", orFilters),
       "contact-1",
       "msg-1",
       "https://local.test/storage/v1/object/public/whatsapp-media/audio.ogg",
@@ -75,7 +97,7 @@ async function runTranscription(opts: {
   } finally {
     globalThis.fetch = originalFetch;
   }
-  return { updates, messages: updates.filter((u) => u.table === "messages"), calls };
+  return { updates, messages: updates.filter((u) => u.table === "messages"), calls, orFilters };
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -148,4 +170,72 @@ Deno.test("G1: auto_transcription_enabled='false' não dispara transcrição", a
 
   assertEquals(calls.length, 0, "nada é enviado à Edge quando a transcrição automática está desligada");
   assertEquals(messages.length, 0, "nenhum UPDATE em messages");
+});
+
+// IA-124 — transcrição automática sem duplicar: trava atômica antes da Edge.
+
+Deno.test("IA-124: a trava inclui 'pending' (DEFAULT da coluna), NULL e 'failed'", async () => {
+  const { orFilters, calls } = await runTranscription({
+    response: () => jsonResponse({ transcription: "oi" }),
+  });
+
+  assertEquals(calls.length, 1, "áudio novo (pending) continua sendo transcrito");
+  assertEquals(orFilters, ["transcription_status.is.null,transcription_status.in.(pending,failed)"]);
+});
+
+Deno.test("IA-124: mensagem já transcrita ou em processing (trava devolve 0 linhas) não chama a Edge", async () => {
+  const { calls, messages } = await runTranscription({
+    response: () => jsonResponse({ transcription: "oi" }),
+    claim: "vazio",
+  });
+
+  assertEquals(calls.length, 0, "nada é pago de novo");
+  assertEquals(messages.length, 1, "só a tentativa de trava toca em messages");
+  assertEquals(messages[0].values.transcription_status, "processing");
+});
+
+Deno.test("IA-124: erro na trava não chama a Edge (sem trava, sem gasto)", async () => {
+  const { calls, messages } = await runTranscription({
+    response: () => jsonResponse({ transcription: "oi" }),
+    claim: "erro",
+  });
+
+  assertEquals(calls.length, 0);
+  assertEquals(messages.length, 1, "não grava failed/completed sem ter reivindicado");
+});
+
+Deno.test("IA-124: dois eventos concorrentes do mesmo áudio pagam o provedor UMA vez", async () => {
+  const updates: UpdateCall[] = [];
+  const calls: string[] = [];
+  let reivindicada = false;
+  const claim = (): ClaimResult => {
+    if (reivindicada) return "vazio";
+    reivindicada = true;
+    return "ok";
+  };
+  const db = fakeDb(updates, "true", claim);
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = ((input: RequestInfo | URL) => {
+    calls.push(String(input));
+    return Promise.resolve(jsonResponse({ transcription: "oi" }));
+  }) as typeof fetch;
+  try {
+    const args = [
+      "contact-1",
+      "msg-1",
+      "https://local.test/storage/v1/object/public/whatsapp-media/audio.ogg",
+      "https://projeto.supabase.co",
+      "service-key-de-teste",
+    ] as const;
+    await Promise.all([
+      handleAudioTranscription(db, ...args),
+      handleAudioTranscription(db, ...args),
+    ]);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+
+  assertEquals(calls.length, 1, "só quem ganhou a trava chama a Edge");
+  const concluidas = updates.filter((u) => u.values.transcription_status === "completed");
+  assertEquals(concluidas.length, 1);
 });

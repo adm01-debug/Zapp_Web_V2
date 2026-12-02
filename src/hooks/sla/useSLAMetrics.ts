@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { startOfDay, startOfWeek, startOfMonth } from 'date-fns';
+import { appDayKey, appDayStart, appDayStartOfKey, appMonthStart, appShiftDayKey } from '@/lib/localDay';
 import { fetchAllRows } from '@/lib/fetchAllRows';
 import {
   firstResponseRatePctOrZero,
@@ -52,15 +52,21 @@ interface SLAMetricsRow extends FirstResponseFields {
 const SLA_PAGE_SIZE = 1000;
 
 /**
- * Início do recorte de cada período do seletor ("Hoje", "Esta Semana", "Este Mês", "Todos").
+ * Início do recorte de cada período do seletor ("Hoje", "Esta Semana", "Este Mês", "Todos"),
+ * no fuso do app (America/Sao_Paulo) — o mesmo das RPCs —, não no fuso do navegador.
  * `null` = sem limite inferior — é o que o rótulo "Todos" promete (R2-SLA-002); antes o recorte
  * parava em 365 dias e os registros mais antigos sumiam do total anunciado.
  */
 export function getPeriodStart(period: PeriodFilter, now: Date = new Date()): Date | null {
   switch (period) {
-    case 'today': return startOfDay(now);
-    case 'week': return startOfWeek(now, { weekStartsOn: 1 });
-    case 'month': return startOfMonth(now);
+    case 'today': return appDayStart(0, now);
+    case 'week': {
+      // Semana de SEGUNDA a domingo (a do SLA); `appWeekStart` começa no domingo e não serve aqui.
+      const key = appDayKey(now);
+      const diaDaSemana = new Date(`${key}T00:00:00.000Z`).getUTCDay();
+      return appDayStartOfKey(appShiftDayKey(key, -((diaDaSemana + 6) % 7)));
+    }
+    case 'month': return appMonthStart(now);
     case 'all': return null;
   }
 }

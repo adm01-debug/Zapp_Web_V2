@@ -1,6 +1,9 @@
 # E13 — Sinalizar conexão sem credencial
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3518
+  - `ConnectionCard` mostra "Sem credencial" (ponto âmbar + ícone KeyRound) quando `health_status = 'no_credentials'`, em vez de "Desconectado". Estado desconhecido segue caindo em "Desconectado".
+  - Dica só em texto: admin com a conexão fora do ar vê "Clique em Conectar e use “Sincronizar credencial”"; quem não é admin vê "Peça a um administrador...".
+  - Fora: admin com sessão ainda `connected` e credencial recusada não recebe dica (o botão Conectar não aparece nesse estado e o `handleSyncCredential` só funciona dentro do diálogo de QR).
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 

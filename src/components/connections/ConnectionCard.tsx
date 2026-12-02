@@ -9,7 +9,7 @@ import {
 import {
   Smartphone, MoreVertical, Trash2, Copy, QrCode, Wifi, WifiOff,
   Star, Clock, Loader2, RefreshCw, History, Link2, Settings,
-  BatteryCharging, BatteryLow, BatteryMedium, BatteryFull, FileClock, HeartPulse, SlidersHorizontal,
+  BatteryCharging, BatteryLow, BatteryMedium, BatteryFull, FileClock, HeartPulse, KeyRound, SlidersHorizontal,
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -149,20 +149,38 @@ export function ConnectionCard({
                   )}
                 </div>
                 {connection.health_status && (
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex flex-wrap items-center gap-2 mt-1" data-testid="connection-health">
                     <span className="relative flex h-2 w-2">
                       {connection.health_status === 'healthy' && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />}
                       <span className={cn('relative inline-flex rounded-full h-2 w-2',
                         connection.health_status === 'healthy' && 'bg-success',
-                        connection.health_status === 'degraded' && 'bg-warning',
+                        (connection.health_status === 'degraded' || connection.health_status === 'no_credentials') && 'bg-warning',
                         (connection.health_status === 'error' || connection.health_status === 'timeout' || connection.health_status === 'disconnected') && 'bg-destructive',
                       )} />
                     </span>
-                    <span className="text-3xs text-muted-foreground">
+                    {/* E13: a checagem grava 'no_credentials' quando a instância não tem
+                        credencial própria ou o provedor recusa a que temos (401/403).
+                        Não é queda de sessão: mostrar "Desconectado" mandava o admin
+                        para o lugar errado. Estado desconhecido segue "Desconectado". */}
+                    {connection.health_status === 'no_credentials' && (
+                      <KeyRound className="w-3 h-3 text-warning" aria-hidden="true" data-testid="health-no-credentials" />
+                    )}
+                    <span className="text-3xs text-muted-foreground" data-testid="connection-health-label">
                       {connection.health_status === 'healthy' ? 'Saudável' : connection.health_status === 'degraded' ? 'Degradado' :
-                       connection.health_status === 'timeout' ? 'Timeout' : connection.health_status === 'error' ? 'Erro' : 'Desconectado'}
+                       connection.health_status === 'timeout' ? 'Timeout' : connection.health_status === 'error' ? 'Erro' :
+                       connection.health_status === 'no_credentials' ? 'Sem credencial' : 'Desconectado'}
                       {connection.health_response_ms != null && <> · {connection.health_response_ms}ms</>}
                     </span>
+                    {connection.health_status === 'no_credentials' && !isAdmin && (
+                      <span className="text-3xs text-muted-foreground" data-testid="health-no-credentials-hint">
+                        Peça a um administrador para sincronizar a credencial.
+                      </span>
+                    )}
+                    {connection.health_status === 'no_credentials' && isAdmin && connection.status !== 'connected' && (
+                      <span className="text-3xs text-muted-foreground" data-testid="health-no-credentials-hint">
+                        Clique em Conectar e use “Sincronizar credencial”.
+                      </span>
+                    )}
                   </div>
                 )}
                 {connection.last_health_check && !Number.isNaN(new Date(connection.last_health_check).getTime()) && (

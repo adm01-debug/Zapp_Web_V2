@@ -33,6 +33,7 @@
  */
 
 import { parseApprovedStorageUrl } from "./ssrf.ts";
+import { sniffAudioFormat } from "./ai-attachment-guard.ts";
 
 /** Teto do áudio embutido: 5 MiB — o mesmo limite que o app aplica ao subir o meme. */
 export const MAX_INLINE_AUDIO_BYTES = 5 * 1024 * 1024;
@@ -520,6 +521,16 @@ export async function toInlineAudio(
         "AUDIO_DOWNLOAD_FAILED",
         `Objeto vazio no Storage (${bucket}/${path}).`,
         { bytes: 0, bucket, path },
+      );
+    }
+
+    // IA-133 — depois do teto e do vazio: os BYTES precisam ser do formato
+    // declarado. Um HTML/PDF servido como audio/mpeg não vai ao provedor.
+    if (sniffAudioFormat(bytes) !== format) {
+      throw new AiAudioInputError(
+        "AUDIO_FORMAT_UNSUPPORTED",
+        `Conteudo do arquivo nao e ${format} (declarado ${mime}) (${bucket}/${path}).`,
+        { contentType: mime, bucket, path },
       );
     }
 

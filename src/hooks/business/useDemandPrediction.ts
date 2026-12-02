@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { APP_TIMEZONE, appDayKey, appHour } from '@/lib/localDay';
+import { appDayKey, appHour, appShiftDayKey } from '@/lib/localDay';
+import type { HourlyBucket } from '@/hooks/dashboard/useTodayHourlyVolume';
 
 export interface PredictionPoint {
   time: string;
@@ -21,98 +22,128 @@ export interface DemandInsights {
   capacityRisk: boolean;
 }
 
-/** Rótulo HH:mm no fuso do app — o VolumeChart lê a hora deste texto e a casa
- * com `todayByHour`, que está em America/Sao_Paulo. */
-const rotuloHora = (time: Date) =>
-  time.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: APP_TIMEZONE });
+/**
+ * Erro da estimativa contra o observado nas últimas horas COMPLETAS de hoje (a hora corrente é
+ * parcial e inflaria o erro). `mape` ignora horas com observado 0 e é `null` sem nenhuma hora útil.
+ */
+export interface DemandBacktest {
+  n: number;
+  mae: number;
+  mape: number | null;
+}
 
+export const DEMAND_METHODOLOGY =
+  'Observado: mensagens de hoje por hora (fuso de Brasília). Estimado: média da mesma hora nos 7 dias ' +
+  'anteriores. Faixa: menor e maior valor dessa hora nesses 7 dias. Erro: diferença média entre ' +
+  'estimado e observado nas últimas horas completas de hoje.';
+
+/** DASH-079: `message_count` e bigint e o PostgREST pode entregar string; hora/contagem
+ * invalida e descartada em vez de contaminar a soma com NaN ou concatenacao de texto. */
 const paraNumero = (v: unknown) => (v === null || v === undefined || v === '' ? Number.NaN : Number(v));
 
+const HORAS_PASSADAS = 4;
+const HORAS_FUTURAS = 4;
+const DIAS_BASE = 7;
+const HORA_MS = 3_600_000;
+
 /**
- * Média por hora dos 7 dias ANTERIORES a hoje, a partir dos buckets
- * (dia, hora, contagem) de `dashboard_hourly_volume`. Hoje fica de fora (dia
- * incompleto puxaria a média para baixo) e bucket sem hora/contagem finita é
- * ignorado — `message_count` é bigint e pode chegar como string.
+ * DASH-076 — série observada × estimada a partir dos buckets de `dashboard_hourly_volume`
+ * (dia/hora já em America/Sao_Paulo). Antes o "real" do gráfico era a própria média de 7 dias
+ * e a faixa era ±20% fixa; agora o observado é o de hoje e a faixa sai dos dados.
  */
-export function mediaPorHora(
-  buckets: Array<{ day: unknown; hour: unknown; message_count: unknown }>,
-  now = new Date(),
-): { hour: number; count: number }[] {
-  const hoje = appDayKey(now);
-  const somaPorHora = new Map<number, number>();
+export function buildDemandSeries(
+  buckets: HourlyBucket[],
+  now: Date = new Date(),
+): { data: PredictionPoint[]; backtest: DemandBacktest } {
+  const contagem = new Map<string, number>();
   for (const b of buckets) {
-    if (b.day === hoje) continue;
-    const hour = paraNumero(b.hour);
-    const count = paraNumero(b.message_count);
-    if (!Number.isInteger(hour) || hour < 0 || hour > 23 || !Number.isFinite(count)) continue;
-    somaPorHora.set(hour, (somaPorHora.get(hour) ?? 0) + count);
+    const hora = paraNumero(b.hour);
+    const total = paraNumero(b.message_count);
+    if (!Number.isInteger(hora) || hora < 0 || hora > 23 || !Number.isFinite(total)) continue;
+    const chave = `${b.day}|${hora}`;
+    contagem.set(chave, (contagem.get(chave) ?? 0) + total);
   }
-  return Array.from(somaPorHora.entries()).map(([hour, total]) => ({ hour, count: Math.round(total / 7) }));
-}
 
-function generatePredictionFromHistory(messageHistory: { hour: number; count: number }[]): PredictionPoint[] {
-  const now = new Date();
   const data: PredictionPoint[] = [];
+  const erros: { abs: number; pct: number | null }[] = [];
 
-  const hourlyAvg = new Map<number, number>();
-  messageHistory.forEach(({ hour, count }) => hourlyAvg.set(hour, count));
-
-  for (let i = -4; i <= 0; i++) {
-    const time = new Date(now.getTime() + i * 60 * 60 * 1000);
-    const hourCount = hourlyAvg.get(appHour(time)) || 0;
-    data.push({
-      time: rotuloHora(time),
-      actual: hourCount, predicted: hourCount, lower: hourCount, upper: hourCount, isPrediction: false,
-    });
+  for (let i = -HORAS_PASSADAS; i <= HORAS_FUTURAS; i++) {
+    const t = new Date(now.getTime() + i * HORA_MS);
+    const dia = appDayKey(t);
+    const hora = appHour(t);
+    const base = Array.from({ length: DIAS_BASE }, (_, k) => contagem.get(`${appShiftDayKey(dia, -(k + 1))}|${hora}`) ?? 0);
+    const predicted = Math.round(base.reduce((a, b) => a + b, 0) / DIAS_BASE);
+    const ponto: PredictionPoint = {
+      time: `${String(hora).padStart(2, '0')}:00`,
+      predicted,
+      lower: Math.min(...base),
+      upper: Math.max(...base),
+      isPrediction: i > 0,
+    };
+    if (i <= 0) {
+      const observado = contagem.get(`${dia}|${hora}`) ?? 0;
+      ponto.actual = observado;
+      if (i < 0) {
+        erros.push({ abs: Math.abs(predicted - observado), pct: observado > 0 ? Math.abs(predicted - observado) / observado : null });
+      }
+    }
+    data.push(ponto);
   }
 
-  for (let i = 1; i <= 4; i++) {
-    const time = new Date(now.getTime() + i * 60 * 60 * 1000);
-    const predicted = hourlyAvg.get(appHour(time)) || 0;
-    const variance = Math.max(2, Math.round(predicted * 0.2)) + i;
-    data.push({
-      time: rotuloHora(time),
-      predicted, lower: Math.max(0, predicted - variance), upper: predicted + variance, isPrediction: true,
-    });
-  }
-
-  return data;
+  const pcts = erros.map((e) => e.pct).filter((p): p is number => p !== null);
+  const backtest: DemandBacktest = {
+    n: erros.length,
+    mae: erros.length ? Math.round((erros.reduce((a, e) => a + e.abs, 0) / erros.length) * 10) / 10 : 0,
+    mape: pcts.length ? Math.round((pcts.reduce((a, b) => a + b, 0) / pcts.length) * 100) : null,
+  };
+  return { data, backtest };
 }
+
+// Mesmo cast de `useTodayHourlyVolume`: a RPC está em produção, mas o types.ts gerado ainda não a tem.
+type DashboardHourlyVolumeRpc = (
+  fn: 'dashboard_hourly_volume',
+  args: { p_days: number; p_queue: string | null; p_agent: string | null },
+) => Promise<{ data: unknown; error: { message: string } | null }>;
 
 export function useDemandPrediction(externalData?: PredictionPoint[], currentCapacity = 35) {
-  const { data: messageHistory = [] } = useQuery({
-    queryKey: ['demand-prediction-history', 'rpc'],
+  const { data: buckets, isPending, isError } = useQuery({
+    // Chave PRÓPRIA: o VolumeChart usa ['today-hourly-volume', ...] com outro formato de retorno.
+    queryKey: ['demand-prediction-hourly'],
     queryFn: async () => {
-      // DASH-079: contagem agregada no servidor por (dia, hora) em
-      // America/Sao_Paulo. O select cru de messages era cortado em 1000 linhas
-      // pelo PostgREST e subestimava a média. p_days 8 = hoje + 7 dias
-      // anteriores; hoje é descartado em `mediaPorHora`.
-      const { data, error } = await supabase.rpc('dashboard_hourly_volume', { p_days: 8 });
+      const rpc = supabase.rpc.bind(supabase) as unknown as DashboardHourlyVolumeRpc;
+      // 9 dias: entre 00:00 e 03:59 a janela de -4h inclui horas de ontem, cuja base vai até D-8.
+      const { data, error } = await rpc('dashboard_hourly_volume', { p_days: 9, p_queue: null, p_agent: null });
       if (error) throw error;
-      return mediaPorHora(data ?? []);
+      return (data ?? []) as HourlyBucket[];
     },
     staleTime: 5 * 60 * 1000,
+    enabled: !externalData,
   });
 
-  const data = externalData || generatePredictionFromHistory(messageHistory);
+  const serie = useMemo(() => buildDemandSeries(buckets ?? []), [buckets]);
+  const data = externalData || serie.data;
+  const backtest = externalData ? null : serie.backtest;
 
   const insights = useMemo<DemandInsights>(() => {
-    // DASH-079: sem ponto previsto finito (ex.: externalData=[]) devolve um
-    // resumo neutro — Math.max() vazio dava -Infinity, 0/0 dava NaN e
-    // `predictions[-1].predicted` lançava TypeError.
+    // DASH-079: ponto sem previsao finita (ex.: externalData com NaN) fica fora do resumo.
     const predictions = data.filter(d => d.isPrediction && Number.isFinite(d.predicted));
-    const atual = data.find(d => !d.isPrediction && d.actual !== undefined)?.actual;
-    const currentActual = typeof atual === 'number' && Number.isFinite(atual) ? atual : 0;
-    if (predictions.length === 0) {
-      return { maxPredicted: 0, avgPredicted: 0, currentActual, trend: 'down', peakTime: '', capacityRisk: false };
-    }
-    const maxPredicted = Math.max(...predictions.map(p => p.predicted));
-    const avgPredicted = predictions.reduce((a, b) => a + b.predicted, 0) / predictions.length;
-    const trend = predictions[predictions.length - 1].predicted > currentActual ? 'up' : 'down';
+    const maxPredicted = predictions.length ? Math.max(...predictions.map(p => p.predicted)) : 0;
+    const avgPredicted = predictions.length ? predictions.reduce((a, b) => a + b.predicted, 0) / predictions.length : 0;
+    // Última hora COMPLETA observada (a corrente é parcial e daria "Subindo" falso).
+    const observados = data.filter(d => !d.isPrediction && typeof d.actual === 'number' && Number.isFinite(d.actual));
+    const currentActual = (observados.length > 1 ? observados[observados.length - 2] : observados[0])?.actual ?? 0;
+    const trend = (predictions[predictions.length - 1]?.predicted ?? 0) > currentActual ? 'up' : 'down';
     const peakTime = predictions.find(p => p.predicted === maxPredicted)?.time || '';
     const capacityRisk = maxPredicted > currentCapacity;
     return { maxPredicted, avgPredicted, currentActual, trend, peakTime, capacityRisk };
   }, [data, currentCapacity]);
 
-  return { data, insights };
+  return {
+    data,
+    insights,
+    backtest,
+    methodology: DEMAND_METHODOLOGY,
+    isLoading: !externalData && isPending,
+    isError: !externalData && isError,
+  };
 }
