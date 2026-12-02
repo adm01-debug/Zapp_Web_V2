@@ -75,6 +75,78 @@ Escrever a ponta solta sem a regra de negócio seria inventar comportamento. Fal
 Nada foi apagado: tabela, RPCs, ação da edge e jobs continuam no lugar, prontos para serem
 ligados assim que a regra existir.
 
+## Por que a projeção está vazia: a corrente arrebenta ANTES (02/12/2026)
+
+Rastreei a corrente inteira no banco oficial. A projeção não está vazia por falta de código —
+está vazia porque o primeiro elo depende de uma **decisão do dono**, e tudo abaixo dele parou.
+
+```
+conversa encerrada  ->  trg_enqueue_crm_sync_from_closure  ->  crm_sync_outbox
+   17 closures,                (trigger existe e funciona)        481 linhas:
+   0 nos ultimos 30 dias                                          474 pending
+                                                                     6 failed
+                                                                     1 dead_letter
+                                                                     0 processadas
+                                        |
+                                        v
+                       cron 22 `crm-sync-outbox`, a cada 2 min
+                       720 execucoes em 24h, ZERO falhas... e zero drenagem
+                                        |
+                                        v
+                       trigger_crm_sync_outbox() retorna 0 na 1a linha:
+                         crm_sync_outbox_cron_enabled() = FALSE
+                         vault: crm_sync_outbox_url         -> NAO EXISTE
+                         vault: crm_sync_outbox_cron_secret -> NAO EXISTE
+                         (feature_flags 'crm.integration' ESTA ligada desde 13/10)
+                                        |
+                                        v
+                       crm_contact_links: 0 linhas
+                                        |
+                                        v
+                       attributesBatch le crm_contact_links -> nada a sincronizar
+                                        |
+                                        v
+                       talkx_contact_attributes: 4.353 linhas, tudo no default
+```
+
+### O portão: `processOutbox` ESCREVE no CRM de terceiros
+
+`supabase/functions/crm-integration/index.ts:626` chama
+`externalClient.rpc('sync_interaction_from_zapp', ...)`: drenar o outbox **cria interações** no
+banco do CRM 360 (`pgxfvjmuubtbowutlide`). O `AGENTS.md` declara esse banco **somente leitura**
+para qualquer agente deste projeto.
+
+Criar os 2 segredos do Vault hoje gravaria **474 interações** num sistema de terceiros, de uma
+vez, sem volta. É decisão de negócio e de autorização, não de engenharia — e é exatamente por
+isso que os 2 segredos nunca foram criados: quem construiu a corrente parou neste portão.
+
+### Consequência para X037, X038 e os filtros comerciais
+
+- **X038** (`attributesBatch`, `crm-integration/index.ts:842-882`) está **pronto e correto**. Não
+  produz nada porque `crm_contact_links` está vazia. Agendar um job para ele agora criaria uma
+  rotina que provadamente não faz nada — pior que deixar documentado.
+- **X037** (a projeção) existe com RLS e as 2 RPCs. Fica no default até o elo de cima andar.
+- **X126** (os 7 filtros de audiência): funil e RFM seguem desabilitados em
+  `src/components/talkx/TalkXAudienceFilters.tsx:52-55`. Ligá-los exige o motor aceitar campo
+  fora de `public.contacts` — é o **X100** nos docs, e o mecanismo que existiria para isso
+  (`ponteOnly` + `p_contact_ids`) **não tem nenhum chamador** no repositório: `real_sector` e
+  `real_uf` também falham fechados hoje.
+- **RFM** depende de compras, que dependem do **X039**, que os próprios docs marcam **BLOQUEADO**
+  com "Informações do dono" (`docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md:389`,
+  TL-096/097/098).
+
+### A ordem para destravar
+
+1. O dono decide se o ZAPP pode **gravar** no CRM 360. Se sim: criar os 2 segredos do Vault pelo
+   padrão de segredo dedicado (o mesmo da #3546 e do `ai_usage_outbox_drain_cron`), sem tocar no
+   `CRON_SECRET` compartilhado, e drenar o outbox **em lote controlado**, não os 474 de uma vez.
+2. Com vínculo existindo, agendar o job do X038 (a linha `sync_contact_attributes` já está em
+   `talkx_data_jobs`, `enabled=true`, `interval_minutes=360`).
+3. Com a projeção cheia, ligar o filtro de funil — o que exige a obra do X100.
+4. RFM só depois da resposta do dono sobre X039/N36.
+
+Nada foi apagado nem desligado. Tabela, RPCs, ação da edge, trigger, cron e flag seguem no lugar.
+
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
