@@ -9896,7 +9896,7 @@
     "CreateQueueDialog"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 137,
    "dominio": "components/queues",
    "hooks_locais": [],
    "tabelas": [],
@@ -9909,10 +9909,12 @@
    "exports": [
     "EditQueueDialog",
     "EditableQueue",
+    "OverflowQueueOption",
+    "QueueRoutingUpdates",
     "QueueUpdates"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 340,
    "dominio": "components/queues",
    "hooks_locais": [],
    "tabelas": [],
@@ -14811,7 +14813,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 118,
    "orfao": false
   },
   {
@@ -14989,7 +14991,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -15814,7 +15816,7 @@
     "QueueDetails"
    ],
    "export_default": "QueueDetails",
-   "linhas": 135,
+   "linhas": 155,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

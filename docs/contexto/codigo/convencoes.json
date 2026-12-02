@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2194)",
+   "co-localizado (__tests__) (2195)",
    "outro (261)",
    "co-localizado (*.test) (209)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522)",
    "Contatos: trocar responsável na ficha, seed local com 150+ contatos, linha de base de cliques/segundos e contraste das badges do detalhe (CT-082, CT-003, CT-001, CT-69) (#3530)",
    "Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.integration (#3521)",
    "docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)",
-   "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)",
-   "fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)"
+   "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

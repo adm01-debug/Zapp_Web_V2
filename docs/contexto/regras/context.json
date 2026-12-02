@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ba0ce549e7a9f0343ca15bc7f9680cd1373abf8",
+  "sha": "9afc5801e0b9ff2b668e103e53882f31f20a24a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 04:22 UTC",
-  "files_total": 14901,
-  "code_files": 8406,
-  "code_lines": 1271573
+  "generated_at": "2026-12-02 05:19 UTC",
+  "files_total": 14903,
+  "code_files": 8408,
+  "code_lines": 1271973
  },
  "version": "1.3.2",
- "facts_hash": "f332402a2dc57e3e",
+ "facts_hash": "6ea66893ff84e437",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2574,
-   ".ts": 2114,
+   ".tsx": 2575,
+   ".ts": 2115,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -71332,7 +71332,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 64
+    "deps_count": 67
    },
    {
     "path": "/queues/comparison",
@@ -74708,7 +74708,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2395,
+  "components_count": 2397,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78234,8 +78234,8 @@
   },
   {
    "module": "src/components",
-   "files": 2393,
-   "lines": 407985,
+   "files": 2395,
+   "lines": 408354,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78583,7 +78583,7 @@
   {
    "module": "src/hooks",
    "files": 1103,
-   "lines": 179925,
+   "lines": 179936,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79094,7 +79094,7 @@
   {
    "module": "src/pages",
    "files": 84,
-   "lines": 12210,
+   "lines": 12230,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -88151,6 +88151,11 @@
     "rules": "max, type=number, min=1, max"
    },
    {
+    "file": "src/components/queues/EditQueueDialog.tsx",
+    "field": "edit-queue-max-per-agent",
+    "rules": "max, type=number, min=1, step=1, max"
+   },
+   {
     "file": "src/components/security/BlockedIPDialogs.tsx",
     "field": "duration",
     "rules": "type=number"
@@ -88566,6 +88571,11 @@
     "file": "src/components/queues/PeriodSelector.tsx",
     "name": "PeriodOption",
     "values": "7d | 14d | 30d | custom"
+   },
+   {
+    "file": "src/components/queues/queueDistribution.ts",
+    "name": "QueueDistribution",
+    "values": "least_busy | round_robin | skill"
    },
    {
     "file": "src/components/settings/ai-providers/types.ts",
@@ -95118,6 +95128,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/queues/EditQueueDialog.tsx",
+    "msg": " : undefined}>\n            {availableQueues === undefined\n              ? "
+   },
+   {
     "file": "src/components/reports/ReportsIntegrityNotice.tsx",
     "msg": "\n        data-testid="
    },
@@ -95976,10 +95990,6 @@
    {
     "file": "src/hooks/business/useQueues.ts",
     "msg": "Erro ao atribuir contato"
-   },
-   {
-    "file": "src/hooks/business/useQueues.ts",
-    "msg": "Erro ao atualizar fila"
    },
    {
     "file": "src/hooks/business/useQueues.ts",
@@ -97580,10 +97590,6 @@
    {
     "file": "src/pages/QueueDetails.tsx",
     "msg": ">\n            <CardContent className="
-   },
-   {
-    "file": "src/pages/QueueDetails.tsx",
-    "msg": "Não foi possível atualizar a fila."
    },
    {
     "file": "src/pages/ResetPassword.tsx",
@@ -118320,6 +118326,11 @@
     "file": "src/components/performance/hotRoutePrefetch.ts",
     "name": "PAUSA_ENTRE_CHUNKS_MS",
     "value": "150"
+   },
+   {
+    "file": "src/components/queues/EditQueueDialog.tsx",
+    "name": "NO_OVERFLOW",
+    "value": "'none'"
    },
    {
     "file": "src/components/queues/SLAMetricCards.tsx",
@@ -175822,6 +175833,50 @@
     "name": "lista os atendentes que ainda nao estao na fila e adiciona pelo botao"
    },
    {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "EditQueueDialog — roteamento da fila"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "envia os 5 campos de roteamento alterados"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "fila sem os campos novos usa os padrões e não regrava roteamento que não mudou"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "limite vazio vira null e "
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "limite 0 não submete e mostra o erro"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "a própria fila não aparece como opção de transbordo"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "pausa alterna de volta: desligar a pausa de uma fila pausada envia paused=false"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "falha ao carregar as filas bloqueia o transbordo e avisa, mantendo o valor atual"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "enquanto as filas carregam, mostra "
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "CreateQueueDialog — método de distribuição"
+   },
+   {
+    "file": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+    "name": "envia a distribuição escolhida (padrão menos ocupado)"
+   },
+   {
     "file": "src/components/queues/__tests__/PeriodSelector.test.tsx",
     "name": "PeriodSelector — período personalizado"
    },
@@ -196999,7 +197054,7 @@
    },
    {
     "file": "src/hooks/__tests__/useUserSettings.test.tsx",
-    "name": "default assignment method is roundrobin"
+    "name": "não expõe auto_assignment_method (distribuição é configurada por fila)"
    },
    {
     "file": "src/hooks/__tests__/useUserSettings.test.tsx",
@@ -345951,23 +346006,38 @@
   },
   "src/components/queues/CreateQueueDialog.tsx": {
    "path": "src/components/queues/CreateQueueDialog.tsx",
-   "lines": 113,
+   "lines": 137,
    "exports": [
     "function CreateQueueDialog"
    ]
   },
   "src/components/queues/EditQueueDialog.tsx": {
    "path": "src/components/queues/EditQueueDialog.tsx",
-   "lines": 175,
+   "lines": 340,
    "exports": [
     "interface EditableQueue",
+    "interface QueueRoutingUpdates",
     "interface QueueUpdates",
+    "interface OverflowQueueOption",
     "function EditQueueDialog"
+   ],
+   "errors": [
+    " : undefined}>\n            {availableQueues === undefined\n              ? "
    ],
    "html_constraints": [
     {
      "field": "edit-queue-max-wait",
      "rules": "max, type=number, min=1, max"
+    },
+    {
+     "field": "edit-queue-max-per-agent",
+     "rules": "max, type=number, min=1, step=1, max"
+    }
+   ],
+   "params": [
+    {
+     "name": "NO_OVERFLOW",
+     "value": "'none'"
     }
    ]
   },
@@ -346130,6 +346200,20 @@
    ],
    "doc": "Paleta do seletor de cor de fila — tokens do `tokens.css`, nunca hex solto. O valor é guardado como CSS em `queues.color` e usado direto em `style` (`hsl(var(--token))` resolve por tema, então troca junto com o tema claro/escuro). Vive num módulo próprio para `CreateQueueDialog` e `EditQueueDialog` …"
   },
+  "src/components/queues/queueDistribution.ts": {
+   "path": "src/components/queues/queueDistribution.ts",
+   "lines": 20,
+   "exports": [
+    "type QueueDistribution",
+    "const QUEUE_DISTRIBUTIONS"
+   ],
+   "enums": [
+    {
+     "name": "QueueDistribution",
+     "values": "least_busy | round_robin | skill"
+    }
+   ]
+  },
   "src/components/queues/__tests__/AddMemberDialog.test.tsx": {
    "path": "src/components/queues/__tests__/AddMemberDialog.test.tsx",
    "lines": 124,
@@ -346140,6 +346224,31 @@
     "mostra erro de carregamento (e nao ",
     "sem erro e sem atendentes sobrando, mantem a mensagem de que todos ja estao na fila",
     "lista os atendentes que ainda nao estao na fila e adiciona pelo botao"
+   ]
+  },
+  "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx": {
+   "path": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+   "lines": 160,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "sticky, limite por atendente, transbordo e pausa) só era configurável por SQL."
+   ],
+   "doc": "DIST-CFG / PAR-077 — o roteador por fila (queue_pick_agent: distribuição, sticky, limite por atendente, transbordo e pausa) só era configurável por SQL. Aqui o EditQueueDialog e o CreateQueueDialog REAIS gravam esses campos.",
+   "tests": [
+    "EditQueueDialog — roteamento da fila",
+    "envia os 5 campos de roteamento alterados",
+    "fila sem os campos novos usa os padrões e não regrava roteamento que não mudou",
+    "limite vazio vira null e ",
+    "limite 0 não submete e mostra o erro",
+    "a própria fila não aparece como opção de transbordo",
+    "pausa alterna de volta: desligar a pausa de uma fila pausada envia paused=false",
+    "falha ao carregar as filas bloqueia o transbordo e avisa, mantendo o valor atual",
+    "enquanto as filas carregam, mostra ",
+    "CreateQueueDialog — método de distribuição",
+    "envia a distribuição escolhida (padrão menos ocupado)"
    ]
   },
   "src/components/queues/__tests__/PeriodSelector.test.tsx": {
@@ -366609,7 +366718,7 @@
   },
   "src/hooks/__tests__/useUserSettings.test.tsx": {
    "path": "src/hooks/__tests__/useUserSettings.test.tsx",
-   "lines": 242,
+   "lines": 244,
    "is_test": true,
    "temporal": [
     "inactivity_timeout: 30,"
@@ -366623,7 +366732,7 @@
     "default work_days is Monday-Friday",
     "default quiet_hours are 22:00-07:00",
     "default TTS speed is 1.0",
-    "default assignment method is roundrobin",
+    "não expõe auto_assignment_method (distribuição é configurada por fila)",
     "saveSettings não grava as preferências de som (posse do useNotificationSettings)",
     "não grava os campos operacionais das abas Horário/Mensagens/Automação e mantém os campos do hook"
    ]
@@ -369569,7 +369678,7 @@
   },
   "src/hooks/business/useQueues.ts": {
    "path": "src/hooks/business/useQueues.ts",
-   "lines": 264,
+   "lines": 270,
    "exports": [
     "interface QueueMember",
     "interface QueueWithMembers",
@@ -369592,7 +369701,6 @@
    "errors": [
     "Erro ao adicionar membro",
     "Erro ao atribuir contato",
-    "Erro ao atualizar fila",
     "Erro ao criar fila",
     "Erro ao excluir fila",
     "Erro ao remover membro"
@@ -386584,7 +386692,7 @@
   },
   "src/hooks/queues/useQueueDetails.ts": {
    "path": "src/hooks/queues/useQueueDetails.ts",
-   "lines": 235,
+   "lines": 241,
    "exports": [
     "interface QueueDetailsData",
     "interface QueueMember",
@@ -390726,7 +390834,7 @@
   },
   "src/hooks/system/useUserSettings.ts": {
    "path": "src/hooks/system/useUserSettings.ts",
-   "lines": 334,
+   "lines": 331,
    "exports": [
     "interface UserSettings",
     "function useUserSettings"
@@ -403570,7 +403678,7 @@
   },
   "src/pages/QueueDetails.tsx": {
    "path": "src/pages/QueueDetails.tsx",
-   "lines": 135,
+   "lines": 155,
    "exports": [
     "function QueueDetails"
    ],
@@ -403579,8 +403687,7 @@
     "/auth"
    ],
    "errors": [
-    ">\n            <CardContent className=",
-    "Não foi possível atualizar a fila."
+    ">\n            <CardContent className="
    ]
   },
   "src/pages/QueuesComparison.tsx": {
@@ -440831,10 +440938,32 @@
   }
  },
  "git": {
-  "sha": "1ba0ce549e7a9f0343ca15bc7f9680cd1373abf8",
+  "sha": "9afc5801e0b9ff2b668e103e53882f31f20a24a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9afc580",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522)",
+    "files": [
+     "docs/COMPLETE_SYSTEM_FEATURES.md",
+     "docs/pendencias/prefera-ncia-ma-todo-de-distribuia-a-o-do-usua-r-distcfg.md",
+     "docs/pendencias/roteador-sticky-round-robin-skills-par077.md",
+     "src/components/docs/featuresSectionsData.ts",
+     "src/components/queues/CreateQueueDialog.tsx",
+     "src/components/queues/EditQueueDialog.tsx",
+     "src/components/queues/QueuesView.tsx",
+     "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+     "src/components/queues/queueDistribution.ts",
+     "src/hooks/__tests__/useUserSettings.test.tsx",
+     "src/hooks/business/useQueues.ts",
+     "src/hooks/queues/useQueueDetails.ts",
+     "src/hooks/system/useUserSettings.ts",
+     "src/pages/QueueDetails.tsx"
+    ]
+   },
    {
     "sha": "1ba0ce5",
     "date": "2026-12-02",
@@ -441424,21 +441553,6 @@
      "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx",
      "src/hooks/evolution/useUnsupportedActions.ts",
      "src/hooks/inbox/useContactQuickActions.ts"
-    ]
-   },
-   {
-    "sha": "7152a3f",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)",
-    "files": [
-     "docs/pendencias/kill-switch-desligar-ia-no-servidor-ia009.md",
-     "src/components/admin/AdminView.tsx",
-     "src/components/admin/AiKillSwitchTab.tsx",
-     "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-     "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
-     "src/components/admin/useAdminData.ts",
-     "src/hooks/admin/useAiKillSwitch.ts"
     ]
    }
   ],

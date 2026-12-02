@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2496,
- "arestas": 8622,
+ "nos": 2497,
+ "arestas": 8627,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 117
+   "importado_por": 119
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 60
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",

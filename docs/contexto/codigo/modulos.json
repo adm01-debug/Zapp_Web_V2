@@ -6775,9 +6775,9 @@
   },
   {
    "modulo": "components/queues",
-   "arquivos": 16,
-   "testes": 15,
-   "linhas": 2249,
+   "arquivos": 17,
+   "testes": 16,
+   "linhas": 2458,
    "itens_menu": [
     "Filas",
     "SLA"
@@ -9542,7 +9542,7 @@
    "modulo": "hooks/business",
    "arquivos": 16,
    "testes": 8,
-   "linhas": 3059,
+   "linhas": 3065,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12251,7 +12251,7 @@
    "modulo": "hooks/queues",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 235,
+   "linhas": 241,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12877,7 +12877,7 @@
    "modulo": "hooks/system",
    "arquivos": 44,
    "testes": 20,
-   "linhas": 6275,
+   "linhas": 6272,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15481,7 +15481,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3194,
+   "linhas": 3214,
    "itens_menu": [
     "Telemetria BD"
    ],

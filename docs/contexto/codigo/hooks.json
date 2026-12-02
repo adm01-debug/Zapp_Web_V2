@@ -3102,7 +3102,7 @@
    "hooks_exportados": [
     "useQueues"
    ],
-   "linhas": 264,
+   "linhas": 270,
    "dominio": "hooks/business",
    "tabelas": [
     "contacts",
@@ -10317,7 +10317,7 @@
    "hooks_exportados": [
     "useQueueDetails"
    ],
-   "linhas": 235,
+   "linhas": 241,
    "dominio": "hooks/queues",
    "tabelas": [
     "contacts",
@@ -12298,7 +12298,7 @@
    "hooks_exportados": [
     "useUserSettings"
    ],
-   "linhas": 334,
+   "linhas": 331,
    "dominio": "hooks/system",
    "tabelas": [
     "user_settings"

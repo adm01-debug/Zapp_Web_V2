@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2936,
+ "total": 2937,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2632
+  "unit": 2633
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2194
+   "arquivos": 2195
   },
   {
    "padrao": "outro",
@@ -11578,6 +11578,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 160,
+   "testa": [
+    "src/components/queues/CreateQueueDialog.tsx",
+    "src/components/queues/EditQueueDialog.tsx"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/components/queues/__tests__/PeriodSelector.test.tsx",
    "tipo": "unit",
    "linhas": 101,
@@ -17185,7 +17195,7 @@
   {
    "arquivo": "src/hooks/__tests__/useUserSettings.test.tsx",
    "tipo": "unit",
-   "linhas": 242,
+   "linhas": 244,
    "testa": [
     "src/hooks/system/useUserSettings.ts"
    ],
@@ -27467,6 +27477,8 @@
   "src/components/performance/metricThresholds.ts": 1,
   "src/components/permissions/PermissionMatrix.tsx": 1,
   "src/components/queues/AddMemberDialog.tsx": 1,
+  "src/components/queues/CreateQueueDialog.tsx": 1,
+  "src/components/queues/EditQueueDialog.tsx": 1,
   "src/components/queues/PeriodSelector.tsx": 1,
   "src/components/queues/QueueAlertsDisplay.tsx": 2,
   "src/components/queues/QueueCard.tsx": 1,

@@ -1551,7 +1551,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1662
+   "arquivos_puxados": 1663
   },
   {
    "protegida": false,
@@ -3029,7 +3029,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -7582,7 +7582,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 48
   },
   {
    "id": "reports",
@@ -8252,7 +8252,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 98
   },
   {
    "id": "talkx",

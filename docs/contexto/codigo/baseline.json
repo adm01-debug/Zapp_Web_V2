@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ba0ce549e7a9f0343ca15bc7f9680cd1373abf8",
+  "commit": "9afc5801e0b9ff2b668e103e53882f31f20a24a7",
   "branch": "main",
-  "data_commit": "2026-12-02T03:41:05Z",
+  "data_commit": "2026-12-02T04:44:59Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9afc5801",
+    "data": "2026-12-02",
+    "assunto": "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522"
+   },
    {
     "sha": "1ba0ce54",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "2fa4d676",
     "data": "2026-12-01",
     "assunto": "Badge \"Teams\" da barra lateral conta não lidas com o Team Chat fechado (F83/SL-043/TC-76) (#3488)"
-   },
-   {
-    "sha": "b5060e06",
-    "data": "2026-12-01",
-    "assunto": "Chatbot L1 deixa de responder sem artigo relevante e separa falha da base de base vazia (IA-089) (#3486)"
    }
   ],
-  "arquivos_mudados_7d": 2149,
+  "arquivos_mudados_7d": 2163,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/contacts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15053,
-  "arquivos_codigo": 5340,
-  "linhas_codigo": 989816,
+  "arquivos_total": 15055,
+  "arquivos_codigo": 5342,
+  "linhas_codigo": 990216,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2936,
+  "testes": 2937,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2393,
-   "linhas": 407985
+   "arquivos": 2395,
+   "linhas": 408354
   },
   "src/config": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1103,
-   "linhas": 179925
+   "linhas": 179936
   },
   "src/i18n": {
    "arquivos": 2,
@@ -792,7 +792,7 @@
   },
   "src/pages": {
    "arquivos": 84,
-   "linhas": 12210
+   "linhas": 12230
   },
   "src/providers": {
    "arquivos": 10,
