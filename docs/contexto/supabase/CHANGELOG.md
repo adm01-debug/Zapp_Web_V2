@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 14:24 UTC
+
+- **functions** alterado (2): `public.current_profile_id()`, `public.dashboard_hourly_volume(p_days integer, p_queue uuid, p_agent uuid)`
+
 ## 2026-12-02 07:23 UTC
 
 - **functions** alterado (1): `public.talkx_campaign_recipients_page(p_campaign_id uuid, p_page_size integer, p_cursor text, p_status text, p_search text, p_segment_id uuid)`

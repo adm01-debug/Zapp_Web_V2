@@ -54425,6 +54425,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/crm/useSalvarConversationMemory.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260928140000_tasks_unify_reminders_kanban.sql",
               "hits": 6
             },
@@ -54539,13 +54543,9 @@
             {
               "file": "supabase/migrations/20261001301230_tab_counts_drop_n.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261003162707_fix_conversation_tab_counts_files_total.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 60,
+          "code_total_files": 61,
           "cron": [],
           "db": [
             "public.accept_department_invite",
@@ -54674,15 +54674,11 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/business/useDemandPrediction.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260925172511_dashboard_fase4_filters_e31_e32_e33.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
