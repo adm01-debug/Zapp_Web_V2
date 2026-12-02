@@ -30,6 +30,11 @@ const { dispatches } = vi.hoisted(() => ({
   })),
 }));
 
+// F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
+// teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+
 vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
   // Contrato atual: a lista entrega `{ rows, total }` (o total do servidor é o
   // que rotula o caso parcial). Aqui o total acompanha as linhas, então a lista

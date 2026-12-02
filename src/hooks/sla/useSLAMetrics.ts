@@ -138,7 +138,7 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
     // DASH-022: a autoria vem do instante do fato (conversation_events), nunca do
     // `assigned_to` atual. Sem esta chamada, transferir a conversa reescrevia a
     // produtividade passada do atendente anterior.
-    supabase.rpc('sla_first_response_by_actor', { p_since: startIso }),
+    supabase.rpc('sla_first_response_by_actor', { p_since: startIso ?? undefined }),
   ]);
 
   if (slaRead.incomplete) {

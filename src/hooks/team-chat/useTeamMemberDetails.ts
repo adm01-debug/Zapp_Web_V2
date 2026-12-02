@@ -9,6 +9,8 @@ import { queryKeys } from './queryKeys';
 
 export interface MemberProfile {
   id: string;
+  /** auth user id — chave do mapa de presença (`agent_presence`). */
+  user_id: string | null;
   name: string;
   email: string | null;
   phone: string | null;
@@ -39,6 +41,7 @@ function toMemberProfile(
 ): MemberProfile {
   return {
     id: row.id,
+    user_id: row.user_id ?? null,
     name: row.name,
     email: row.email ?? null,
     phone: row.phone ?? null,

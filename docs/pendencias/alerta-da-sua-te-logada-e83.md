@@ -1,8 +1,18 @@
 # E83 — Alerta da suíte logada
 
-- **Estado**: ✅ JÁ PRONTO (28/11/2026)
+- **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
+
+- **Regressão encontrada em 02/12/2026**: a suíte logada voltou a morrer. Último run verde na
+  `main`: 29/11 10:33 UTC (`3a12cbb`). A partir de 30/11 **todos** os runs do grupo
+  `authenticated` falham em `restore-versioned-routine-owners` com
+  `[ownership] reason: sql-process-failed` — nenhum teste chega a rodar. Causa: a
+  `20261127200000_pd79_outbound_post_started.sql` entrou na `main` em 29/11 21:54 BRT (#3433) e
+  redefiniu `claim_outbound_message` e `mark_outbound_post_started` sem atualizar os SHA256
+  cravados em `scripts/e2e-isolated/routine-ownership.mjs`. Corrigido na PR #3535. Este item só
+  volta a ser "pronto" com um run verde do `e2e-logado.yml` na `main` depois daquele merge.
+
 
 - **Evidência (28/11/2026)**: a causa era `if: failure()`, que não cobre job encerrado por `timeout-minutes` (a conclusão vira `cancelled`) — era exatamente o caso sem alerta. Corrigido para `(failure() || cancelled()) && steps.checkout.outcome == 'success' && github.ref == 'refs/heads/main'` (PR #3442), com o contrato `scripts/ci/marcador-specs.unit.mjs` atualizado e 9/9 passando.
 

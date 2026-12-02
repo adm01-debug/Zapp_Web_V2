@@ -1,86 +1,128 @@
-# Relatório /merge-prs — Zapp Web V2 (sessão de 11–12/11/2026)
+# Resgate de PRs e branches — Zapp Web V2 (02/12/2026)
 
-## Resultado
-- **Início:** 30 PRs abertas em `main` = `bd62fc9d9` (11/11 23:52 UTC).
-- **Esta sessão mergeou 1 PR própria:** [#2974](https://github.com/adm01-debug/Zapp_Web_V2/pull/2974) → `a082adc17` (corrige o vermelho herdado da `main`). CI no SHA do merge: todos os checks `success`.
-- **Execução interrompida:** outro agente processa o mesmo backlog em paralelo (mergeou 6 PRs, fechou 2 e abriu supersedes #2976/#2977). Continuar geraria supersedes duplicados e corrida de merges com `strict=true` (cada merge invalida o CI da outra fila). Esta sessão parou e entrega a análise.
+`main` no início: `f3904f1` (PR #3521). 22 PRs abertas, 20 branches de agente + 4 de bot.
+Nenhuma branch foi apagada. Nenhuma PR de outro agente foi editada, fechada ou force-pushed:
+toda correção saiu em branch nova criada nesta sessão, com commit de merge preservando a origem.
 
-### Contagem — estado das 30 PRs iniciais (lido ao vivo em 12/11 ~08:15 UTC)
-| Estado | Qtd | PRs |
+## 1. Como cada PR foi tratada
+
+### Entraram na fila serial de merge (auto-merge squash) sem precisar de código novo
+Estavam só `behind` e com todos os checks verdes.
+
+| PR | Entrega | Evidência |
 |---|---|---|
-| Mergeada por outro agente | 6 | #2847, #2865, #2835, #2881, #2946, #2919 |
-| Fechada sem merge por outro agente (supersedida) | 2 | #2811 (→ #2976), #2879 (→ #2977) |
-| Aberta | 22 | demais |
-| **Total** | **30** | |
+| #3522 | Filas: distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) | checks verdes em `1cb5cfa`; 1 job vermelho depois do update por teste de horário da `main` (ver §4) |
+| #3520 | Chat de equipe por código, catálogo sem carrinho, Talk X sem rascunho morto (C-03/C-17/C-11) | checks verdes em `d936ba5` |
+| #3517 | Telefonia em Sheet <1280px, lista compacta no celular, gutter em Tarefas (T77, E15, A11Y-09) | checks verdes em `661cde7` |
+| #3515 | Team Chat: presença real e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) | checks verdes em `f4a0081` |
+| #3514 | Multiplix: conexão de envio, capacidades da conexão, públicos salvos com exclusões (F60, F75) | checks verdes em `66006bc` |
+| #3525 | Dependabot: 18 pacotes, **nenhum major** (conferido pacote a pacote no corpo da PR) | checks verdes em `ed20c18` |
 
-### Veredito da Fase A (dossiê + verificador adversarial independente)
-| Veredito | PRs |
-|---|---|
-| MERGEAR (falta só update de branch + CI verde) | #2553, #2813, #2818, #2856, #2869, #2944, #2946✓, #2968 |
-| CORRIGIR+MERGEAR | #2555 (E2E `talkx-launch.spec.ts` com rótulos antigos), #2881✓ (commits de diário em PENDENCIAS/RELATORIO_CI), #2929 (asserção vazia no teste PB-15 + indentação), #2970 (só update de branch) |
-| AGUARDANDO HUMANO | #2556 (congelamento Talk X do dono), #2811✗ (edge Gmail), #2838 (workflows), #2846 (guard de CI que pede decisão do dono), #2859 (migration), #2879✗ (edge ponte CRM), #2880 (edges WhatsApp/Gmail/Talk X), #2894 (Dependabot + workflows; bundle estourado), #2919✓ (workflow novo), #2932 (ci.yml + eslint-baseline), #2943 (ci.yml), #2969 (migration), #2971 (types-sync desfaria tipos da #2817) |
-| JÁ IMPLEMENTADA / mergeada | #2835✓ (contida na #2838) |
-| DESCARTAR | #2883 (corrige falha inexistente: chromium-mapa verde na main sem a mudança) |
-| REGRESSÃO | #2972 (adiciona `eslint-disable`/`any`; também migration + edge WhatsApp) |
+### Corrigidas em branch nova (supersede), porque a branch de origem é somente leitura
 
-✓ = mergeada por outro agente · ✗ = fechada por outro agente.
+| PR nova | Substitui | Causa corrigida |
+|---|---|---|
+| **#3529** | #3498, #3501, #3504, #3511, #3518 | Conflito das cinco no mesmo arquivo gerado `supabase/deployment-manifest.json` + 2 colisões reais de desenho (ver §2) + `docs/talkx/ESTADOS.md` desatualizado |
+| **#3530** | #3516 | Conflito em `playwright.config.ts` (as duas pontas somavam specs ao mesmo `testIgnore`) — ficaram as duas |
+| **#3531** | #3513 | `Contrato DB offline` / `Node CI Scripts` reprovavam porque `docs/talkx/ESTADOS.md` não havia sido regerado |
+| **(inventário)** | destrava #3453 | `docs/DB-INVENTORY.md` não cobria `sla_violations` nem `conversation_ownership`, que existem no banco |
 
-**Mergeadas por outro agente que pela regra 4 eram AGUARDANDO HUMANO:** #2865 (edge `external-db-proxy`, ponte CRM), #2835 (`.github/workflows`), #2919 (workflow novo). Não houve OK do dono registrado nesta sessão.
+### AGUARDANDO O DONO — verdes/prontas, mas tocam ponto que a regra reserva para você
 
-## Vermelho herdado da `main` (Fase 0)
-- `E2E logado` (`e2e-logado.yml`, pós-merge) falhava nos 3 grupos `authenticated` desde `9727aaedd`: `routine-ownership-failed` (`scripts/e2e-isolated/run.mjs:639`).
-- Causa: `supabase/migrations/20261111160000_outbound_post_started.sql:225` redefine `claim_outbound_message`; o gate `scripts/e2e-isolated/routine-ownership.mjs` fixava o hash antigo. Hash novo lido do `routine-ownership.json` do artefato 13899618188.
-- Correção: #2974 (só o hash; teste que confere JS × SQL passou; 3828 testes `e2e-isolated*.unit.mjs` ok).
-- **Depois do merge:** a fase `restore-versioned-routine-owners` passa; os 3 grupos agora param em `seed-suite-and-verify-providers` (`code: verify-providers`, run 43180553304). Segunda causa, antes mascarada — **não corrigida aqui** (o outro agente já mexe nesse fluxo, #2975).
-
-## Tabela PR × veredito × estado
-| PR | Título | Veredito verificado | Estado final |
+| PR | O que é | Por que precisa de você | Prova no banco oficial |
 |---|---|---|---|
-| [#2553](https://github.com/adm01-debug/Zapp_Web_V2/pull/2553) | feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X0 | MERGEAR | ABERTA |
-| [#2555](https://github.com/adm01-debug/Zapp_Web_V2/pull/2555) | feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 te | CORRIGIR+MERGEAR | ABERTA |
-| [#2556](https://github.com/adm01-debug/Zapp_Web_V2/pull/2556) | feat: E2E reload test para preservação de rota URL (X052) | AGUARDANDO HUMANO | ABERTA |
-| [#2811](https://github.com/adm01-debug/Zapp_Web_V2/pull/2811) | fix(gmail-oauth): remove exposição de access_token no refresh | AGUARDANDO HUMANO | FECHADA sem merge por outro agente |
-| [#2813](https://github.com/adm01-debug/Zapp_Web_V2/pull/2813) | fix(inbox): toast neutro em RLS e undo dois passos no bulk archive | MERGEAR | ABERTA |
-| [#2818](https://github.com/adm01-debug/Zapp_Web_V2/pull/2818) | fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na not | MERGEAR | ABERTA |
-| [#2835](https://github.com/adm01-debug/Zapp_Web_V2/pull/2835) | chore(scripts): READMEs, renomear .test→.unit, testes ausentes | JÁ IMPLEMENTADA | MERGEADA por outro agente (daba6eb8c) |
-| [#2838](https://github.com/adm01-debug/Zapp_Web_V2/pull/2838) | chore(inventario): atualiza edges.json e rotas.json via auditoria de s | AGUARDANDO HUMANO | ABERTA |
-| [#2846](https://github.com/adm01-debug/Zapp_Web_V2/pull/2846) | chore(ci): guard GA02 passa a checar referência órfã e skills idêntico | AGUARDANDO HUMANO | ABERTA |
-| [#2847](https://github.com/adm01-debug/Zapp_Web_V2/pull/2847) | feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos | — (mergeada antes da Fase A) | MERGEADA por outro agente (7e128bc40) |
-| [#2856](https://github.com/adm01-debug/Zapp_Web_V2/pull/2856) | feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X | MERGEAR | ABERTA |
-| [#2859](https://github.com/adm01-debug/Zapp_Web_V2/pull/2859) | fix(security): revoga 99 grants SELECT de anon em todas as tabelas púb | AGUARDANDO HUMANO | ABERTA |
-| [#2865](https://github.com/adm01-debug/Zapp_Web_V2/pull/2865) | fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes | — (mergeada antes da Fase A) | MERGEADA por outro agente (71123cc07) |
-| [#2869](https://github.com/adm01-debug/Zapp_Web_V2/pull/2869) | fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning | MERGEAR | ABERTA |
-| [#2879](https://github.com/adm01-debug/Zapp_Web_V2/pull/2879) | fix(edge): valida coluna e operador em external-db-bridge para fechar  | AGUARDANDO HUMANO | FECHADA sem merge por outro agente |
-| [#2880](https://github.com/adm01-debug/Zapp_Web_V2/pull/2880) | fix(security): sanitiza error.message vazado em gmail-webhook, multipl | AGUARDANDO HUMANO | ABERTA |
-| [#2881](https://github.com/adm01-debug/Zapp_Web_V2/pull/2881) | fix(e2e): aguarda requestAnimationFrame antes de medir contraste no we | CORRIGIR+MERGEAR | MERGEADA por outro agente (13a00e06a) |
-| [#2883](https://github.com/adm01-debug/Zapp_Web_V2/pull/2883) | fix: habilitar geolocation no projeto chromium-mapa do Playwright | DESCARTAR | ABERTA |
-| [#2894](https://github.com/adm01-debug/Zapp_Web_V2/pull/2894) | ⬆️ deps: Bump the deps-semanal group across 1 directory with 16 update | AGUARDANDO HUMANO | ABERTA |
-| [#2919](https://github.com/adm01-debug/Zapp_Web_V2/pull/2919) | ci(talkx): ativa validação do corpo das PRs Talk X | AGUARDANDO HUMANO | MERGEADA por outro agente (0d65d5737) |
-| [#2929](https://github.com/adm01-debug/Zapp_Web_V2/pull/2929) | fix: evita 409 ao gravar notificação de meta duplicada (pré-check de d | CORRIGIR+MERGEAR | ABERTA |
-| [#2932](https://github.com/adm01-debug/Zapp_Web_V2/pull/2932) | fix(eslint): no-secret-compare ignora modificadores de teclado (key/ct | AGUARDANDO HUMANO | ABERTA |
-| [#2943](https://github.com/adm01-debug/Zapp_Web_V2/pull/2943) | fix(inventario): edge chamada só por cron+Vault não é mais sem_chamado | AGUARDANDO HUMANO | ABERTA |
-| [#2944](https://github.com/adm01-debug/Zapp_Web_V2/pull/2944) | fix(regras_negocio): bloco de código sem fechar em manual/ engolia o d | MERGEAR | ABERTA |
-| [#2946](https://github.com/adm01-debug/Zapp_Web_V2/pull/2946) | fix(edge-deploy): contagem de valor literal redigido mentia no log do  | MERGEAR | MERGEADA por outro agente (2942f2128) |
-| [#2968](https://github.com/adm01-debug/Zapp_Web_V2/pull/2968) | fix(auth): esqueci minha senha volta a entregar o pedido ao gestor | MERGEAR | ABERTA |
-| [#2969](https://github.com/adm01-debug/Zapp_Web_V2/pull/2969) | fix(talkx): bloquear destinatário passa a funcionar e fica restrito ao | AGUARDANDO HUMANO | ABERTA |
-| [#2970](https://github.com/adm01-debug/Zapp_Web_V2/pull/2970) | feat(ci): ci local roda na máquina os mesmos passos dos workflows do g | CORRIGIR+MERGEAR | ABERTA |
-| [#2971](https://github.com/adm01-debug/Zapp_Web_V2/pull/2971) | chore(db): sincronizar artefatos derivados do banco | AGUARDANDO HUMANO | ABERTA |
-| [#2972](https://github.com/adm01-debug/Zapp_Web_V2/pull/2972) | fix(message-delivery): pd-79 compatível antes da migration e resolve s | REGRESSÃO | ABERTA |
-## NÃO VERIFICADO
-- Quem cancelou os runs de DB Guard em fila em 12/11 01:00–02:00 UTC (≈10 cancelamentos sem run mais novo no mesmo grupo de concorrência).
-- Se a edge `message-delivery` em produção está falhando por ler colunas/RPC da migration `20261111160000` ainda não aplicada (`index.ts:660,711`); a #2972 trata, mas tem regressão de lint.
-- Typecheck/lint locais não substituem o CI; o CI completo das PRs MERGEAR roda só após o update de branch.
+| **#3476** | cron de rebalanceamento de filas passa a rodar como `service_role` (PAR-078) | DDL em produção (fluxo `db-migrate.yml`) | **cron `run_queue_rebalance` (jobid 43) falhou 576 vezes em 48h** com `ERROR: authentication_required` em `resolve_contact_guard_actor()`; última falha 02/12 03:00 UTC. O rebalanceamento de filas está morto. |
+| #3459 | `delete_contact`/`delete_contacts` passam a apagar os dados do Copiloto RADAR (CV-115, LGPD) | DDL em produção | `pg_get_functiondef` das duas funções **não** cita `copilot_sessions` hoje: excluir contato não apaga RADAR |
+| #3458 | `auto-close-conversations` fecha conversa de verdade e roda por cron (PK-01) | DDL em produção + `scripts/db-audit/known-violations.json` | **nenhum cron** de `auto-close-conversations` existe no banco (0 jobs) |
+| #3440 | expurgo e anonimização por prazo (LGPD-1) | DDL em produção | 7 funções de purge/anonimização já existem; a da LGPD-1 (`20261128190000`) **não** está no ledger |
+| #3463 #3464 #3465 | Dependabot de actions (`codeql-action`, `actions-misc`, `ossf/scorecard-action`) | mexem em `.github/workflows` | vermelho atual é o teste `TalkXCampaignScheduled.start-guard` **já corrigido na `main`** pela #3528; basta atualizar a branch |
 
-## Desvios desta sessão
-- `update_pr_branch` na #2883 (alheia) antes da regra de supersede chegar — só merge de `main`, sem mudança de conteúdo; a Fase A depois classificou a #2883 como DESCARTAR.
-- Nenhuma PR alheia editada, fechada, comentada ou force-pushed. Nenhum teste, workflow, baseline ou allowlist alterado: o único código mergeado é o hash em `scripts/e2e-isolated/routine-ownership.mjs` (#2974).
+### Já resolvido na `main` por outro caminho — nada a recuperar
 
-## Bugs fora de escopo encontrados
-- `e2e/navegacao-modulos.spec.ts:1329/1407` (grupo authenticated-2): 409 em `notifications` (a #2929 trata) e requests a `fonts.googleapis.com`/`va.vercel-scripts.com` bloqueados na rede fechada do E2E.
-- `scripts/db-audit/talkx-e27-replay-divergence.test.sh`: Postgres descartável instável no DB Guard (falhou 2×, passou no rerun).
+| Branch / PR | Conclusão | Evidência |
+|---|---|---|
+| `claude/fix-talkx-conversao-source-261128-2333` (sem PR) | o 422 do `POST convert` já não acontece | `supabase/functions/talkx-link/index.ts:281` usa `source ?? "api"` e o CHECK `talkx_conversions_source_check` aceita `api`; erro de source inválido vira 422 tratado (`index.ts:289-301`) |
+| `claude/chore-desliga-bitrix-261128-2333` (sem PR) | decisão de negócio invertida: Bitrix continua ligado | `main` mantém o card e a `BitrixIntegrationView` (`IntegrationsHub.tsx:36,67`) e a #3519 ainda **amplia** a integração (L-25) |
+| #3427 (fechada sem merge) | GRANT da trilha de teste do Talk X **está** aplicado | migration `20261127160000_talkx_test_sends_grant_read.sql` na `main` e no ledger; `has_table_privilege('authenticated','talkx_test_sends','SELECT') = true` |
+| #3431 (fechada sem merge) | PD-79 reentrou pela #3433 | `supabase/migrations/20261127200000_pd79_outbound_post_started.sql` na `main` |
+| #3428 (fechada sem merge) | reauditoria de Actions entrou pela #3403 | commit `f9097fe74` na `main` |
+| #3466 (fechada sem merge) | grupo de deps mais antigo | substituída pela #3525 |
+| #3453 (`automation/types-sync`) | artefatos do bot já estavam velhos (snapshot de 30/11 diz 434/243 execuções; o banco hoje tem 451/257) | o bot regenera; o que travava era o inventário, corrigido agora. `anon_execute = 0` nos dois — nenhuma permissão foi ampliada |
 
-## Arquivos
-- `analise-prs/prs.json` — estado inicial, vereditos e estado final por PR
-- `analise-prs/dossies/pr-<n>.md` — 29 dossiês (Fase A, versão compacta)
-- `analise-prs/baseline/main.json` · `analise-prs/progresso.json`
-- `.claude/commands/merge-prs.md` — o comando executado
+## 2. Colisões reais de desenho resolvidas (as duas pontas preservadas)
+
+1. **`src/hooks/business/useDemandPrediction.ts`** — DASH-076 (#3498: observado × estimado, faixa
+   tirada dos dados, backtest de erro) × DASH-079 (`main`: RPC agregada, `message_count` bigint que
+   chega como texto, resumo imune a NaN/±Infinity). Ficou o desenho novo **com** o endurecimento
+   da `main` (`paraNumero()` dentro de `buildDemandSeries`, filtro `Number.isFinite` no resumo) e o
+   teste da `main` reescrito para o contrato novo, sem perder asserção.
+2. **`src/components/ai/ChurnPredictionDashboard.tsx` + `churnRisk.ts`** — `main` tinha
+   `CHURN_INDEX_METHOD` e o rótulo `source` ('Estimativa local'/'Servidor (mensagens)'); a #3504
+   trocou `source` por `origin/originDetail/originAt` + `InfoOriginBadge`. Ficaram os dois: o selo
+   de origem da #3504 **e** o texto do método e o rótulo da `main`, agora derivado de
+   `originDetail` (`rotuloOrigem`), para os testes IA-006/IA-113 continuarem valendo.
+3. **`src/components/talkx/TalkXWizardDelivery.tsx`** — X133 (`main`: `talkx_settings`, janela
+   "não perturbe", teto diário por conexão) + X131 (#3511: duração vinda do resumo do servidor).
+   As duas informações aparecem juntas no passo 3.
+4. Blocos de teste aditivos em `send-scheduled-report/index.test.ts` e
+   `AIConversationAssistant.ia048.test.tsx`: ficaram os dois lados.
+
+## 3. Nada foi afrouxado
+
+Nenhum diff mergeado por esta sessão adiciona `@ts-ignore`, `eslint-disable`, `.only`, `skip` de
+teste, nem toca `.github/workflows`, `known-violations.json`, `replay-known-failures.json` ou
+`github-settings-baseline.json`. Nenhum `--no-verify`: todo push passou por
+`typecheck-ratchet` + `lint-ratchet` + `check-migration-drift`.
+
+## 4. Achados fora do escopo das PRs (não corrigidos aqui)
+
+1. **E2E logado morto na `main`** — CORRIGIDO na PR #3535 nesta sessão. O grupo `authenticated`
+   falhava antes de rodar qualquer teste, em `restore-versioned-routine-owners`, com
+   `[ownership] reason: sql-process-failed`: o SQL de `scripts/e2e-isolated/routine-ownership.mjs`
+   levanta `isolated_owner_precondition_rejected` (`ON_ERROR_STOP=1` ⇒ psql sai != 0) quando o
+   SHA256 de `pg_get_functiondef` de alguma das 8 rotinas cravadas difere. Último run verde na
+   `main`: 29/11 10:33 UTC (`3a12cbb`); a `20261127200000_pd79_outbound_post_started.sql` entrou
+   em 29/11 21:54 BRT (#3433) e redefiniu `claim_outbound_message` e `mark_outbound_post_started`
+   sem atualizar os hashes. Para essas duas, o corpo da migration bate md5 exato com o de produção
+   (`852df0ff…` e `3bf8b4ed…`), então os hashes novos são os do replay. O hash de
+   `enqueue_outbound_message` foi **mantido**: nenhuma migration a tocou depois de 13/11 e o
+   replay segue produzindo o valor de 14/11 (#3069). Produção devolve outro SHA para ela só porque
+   guardou a função sem os comentários `--` (6.105 caracteres contra 8.433 no arquivo); normalizado,
+   o md5 é o mesmo (`4aecf18dae10e4756e39fd2cfc0d2d2a`) — mesma lógica, mesma checagem de
+   `send_messages`, sem efeito em produção. Até o primeiro run verde do `e2e-logado.yml` na `main`,
+   os fluxos 1, 5, 6, 7 e 8 de `docs/PRONTO_PRODUCAO.md` seguem sem prova de E2E.
+2. **Erro sem CORS no `talkx-link`** — as respostas 422 e 500 do `POST convert`
+   (`supabase/functions/talkx-link/index.ts:299,302`) não mandam `getCorsHeaders(req)`, só o sucesso
+   manda. Chamada de browser vê erro de CORS em vez da mensagem.
+3. **Teste dependente de horário** — `src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx`
+   datava as análises com `Date.now()` em constante de módulo; run que cruza a meia-noite de
+   São Paulo zerava o balde "hoje" e derrubava a CI sem mudança de código (aconteceu no run
+   46798234739). Corrigido na #3529 com relógio fixo.
+
+## 5. NÃO VERIFICADO
+
+- Deploy no Vercel: `api.vercel.com` responde `403 invalidToken` para esta sessão; a confirmação de
+  deploy foi feita pelo run do workflow `front-release-targets.yml`, não pela API do Vercel.
+- Artefato `routine-ownership.json` dos runs de E2E: download bloqueado pelo proxy de saída
+  (`productionresultssa5.blob.core.windows.net` recusado), então os hashes reais observados pela CI
+  não foram lidos — a conclusão do §4.1 vem do banco oficial e do código, não do artefato.
+
+## 6. Prova byte a byte de que nada foi perdido na integração (#3529)
+
+Método: para cada uma das 5 branches, todas as linhas **adicionadas** pela branch (diff contra o
+merge-base com a `main`, ignorando `.md` e arquivos gerados) foram procuradas, uma a uma, no
+conteúdo da branch integrada.
+
+| Branch de origem | Arquivos da PR | Ausentes | Linhas adicionadas não encontradas |
+|---|---|---|---|
+| `claude/fix-dashboard-periodos-rotulos-261201-0458` (#3498) | 41 | 0 | 3 — as 3 substituídas de propósito em `useDemandPrediction.ts` |
+| `claude/fix-ia-anexos-transcricao-261201-0531` (#3501) | 35 | 0 | 0 |
+| `claude/feat-memoria-citacoes-origem-261201-0608` (#3504) | 30 | 0 | 3 — `findByText('80%'/'88%')`, virou `80/100`/`88/100` (formato da `main`, IA-006) |
+| `claude/feat-talkx-crm-resumo-261201-0724` (#3511) | 21 | 0 | 1 — a mesma linha, agora somando o teto diário do X133 |
+| `claude/fix-conexao-banner-chips-261201-0901` (#3518) | 23 | 0 | 0 |
+
+As 7 divergências são, uma por uma, as reconciliações descritas no §2 — nenhuma perda acidental.
+As 3 de `useDemandPrediction.ts`:
+`const chave = ...` e `contagem.set(... + b.message_count)` viraram a versão com `paraNumero()`
+(bigint como texto, DASH-079), e `d.actual !== undefined` virou
+`typeof d.actual === 'number' && Number.isFinite(d.actual)`.

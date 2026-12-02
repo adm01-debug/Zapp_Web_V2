@@ -18,10 +18,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
  * canal. Quem já é membro não paga o custo do hook nem passa a exigir
  * AuthProvider/react-query além do que o painel já exigia.
  *
- * DESACOPLADO: este arquivo é NOVO e NÃO altera o `TeamChatPanel`. A montagem
- * no bloqueio (um `<EnterDepartmentByCode />` no early-return `!isChannelMember`)
- * pertence ao dono do painel (PR1987) — ver corpo da PR. Sem essa linha o card
- * fica disponível mas inerte; nenhum comportamento existente muda.
+ * Montado no early-return `!isChannelMember` do `TeamChatPanel` (C-03).
  */
 export function EnterDepartmentByCode() {
   const redeemMutation = useRedeemDepartmentInvite();

@@ -1,6 +1,9 @@
 # C-03 — Convite de departamento (aceite)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3520
+  - O bloqueio "Conteúdo Protegido" do `TeamChatPanel` agora monta `EnterDepartmentByCode`: o agente digita o código, a RPC `accept_department_invite` grava o departamento e `refreshProfile()` abre o canal sem recarregar.
+  - Teste: `TeamChatPanel.nao-membro.test.tsx` (campo só para não-membro; resgate chama a RPC e recarrega o perfil).
+  - Fora: ensaio real em produção (aceitar grava `profiles.department_id`). Aceitar SOBRESCREVE o departamento atual do agente (um perfil tem um departamento só). NÃO VERIFICADO: se a RLS das mensagens do canal libera a leitura só pelo departamento.
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
