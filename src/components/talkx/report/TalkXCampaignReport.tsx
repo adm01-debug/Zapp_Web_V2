@@ -14,6 +14,7 @@ import { TalkXReportFunnel } from './TalkXReportFunnel';
 import { TalkXSegmentProgressTable } from '@/components/talkx/tracking/TalkXSegmentProgressTable';
 import { TalkXOperationalTimeline } from '@/components/talkx/tracking/TalkXOperationalTimeline';
 import { useTalkXSegmentProgress } from '@/hooks/integrations/useTalkXSegmentProgress';
+import { talkxHeatmapCellsToGrid, useTalkXCampaignHeatmap } from '@/hooks/integrations/useTalkXCampaignHeatmap';
 import { TalkXReportHeatmap } from './TalkXReportHeatmap';
 import { TalkXReportPerformance } from './TalkXReportPerformance';
 import {
@@ -43,7 +44,9 @@ import type {
  *                    cliques reais; "Converteram" fica nulo (não há fonte de conversão);
  * - Desempenho     → amostra real dos destinatários (até REPORT_SAMPLE_LIMIT), no
  *                    fuso da campanha; "Conversões" não é desenhada (sem fonte);
- * - Mapa de Calor  → mesmos timestamps (envios/respostas) ou cliques, no fuso da campanha.
+ * - Mapa de Calor  → Envios: RPC `talkx_campaign_heatmap` (campanha inteira, X074) quando
+ *                    o fuso dela bate com o da campanha; senão, a amostra. Respostas
+ *                    (pela hora da resposta) e cliques continuam na amostra do cliente.
  *
  * Fuso: `talkx_campaigns.schedule_timezone`; sem ele, cai em America/Sao_Paulo (o
  * fuso de agendamento padrão do produto) — NUNCA no fuso de quem abre a tela.
@@ -185,6 +188,14 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
     staleTime: 60_000,
   });
 
+  // X074 — grade de Envios agregada no servidor; erro/permissão → amostra do cliente.
+  const heatmapQuery = useTalkXCampaignHeatmap(campaign.id);
+  const serverSentGrid = useMemo(() => {
+    if (!heatmapQuery.isSuccess) return null;
+    const parsed = talkxHeatmapCellsToGrid(heatmapQuery.data, 'sent');
+    return parsed && parsed.tz === timeZone ? parsed.grid : null;
+  }, [heatmapQuery.isSuccess, heatmapQuery.data, timeZone]);
+
   const kpis = reportQuery.data?.kpis ?? null;
   const recipients = useMemo(() => recipientsQuery.data ?? [], [recipientsQuery.data]);
   const clicks = useMemo(() => clicksQuery.data ?? [], [clicksQuery.data]);
@@ -197,9 +208,10 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
 
   const heatmap = useMemo(() => {
     if (heatmapMetric === 'clicked') return talkxReportHeatmapFromTimestamps(clicks, timeZone);
+    if (heatmapMetric === 'sent' && serverSentGrid) return serverSentGrid;
     const key = heatmapMetric === 'sent' ? 'sent_at' : 'replied_at';
     return talkxReportHeatmapFromTimestamps(recipients.map((row) => row[key]), timeZone);
-  }, [heatmapMetric, recipients, clicks, timeZone]);
+  }, [heatmapMetric, recipients, clicks, timeZone, serverSentGrid]);
 
   const funnelSteps = useMemo<TalkXReportFunnelStep[]>(() => {
     if (selectedSegment) {
@@ -341,7 +353,9 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
 
           {sampleTruncated && (
             <p className="text-2xs text-muted-foreground">
-              {`Desempenho e mapa de calor usam uma amostra de ${fmtInt(REPORT_SAMPLE_LIMIT)} envios mais antigos desta campanha.`}
+              {serverSentGrid
+                ? `Desempenho e mapas de Respostas/Cliques usam uma amostra de ${fmtInt(REPORT_SAMPLE_LIMIT)} envios mais antigos desta campanha; o mapa de Envios conta a campanha inteira.`
+                : `Desempenho e mapa de calor usam uma amostra de ${fmtInt(REPORT_SAMPLE_LIMIT)} envios mais antigos desta campanha.`}
             </p>
           )}
 

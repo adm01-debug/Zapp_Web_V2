@@ -13,6 +13,7 @@ import { RailCard, MetaRow, TalkXEmptyState, TalkXSkeletonRows, FilterBarV2, Tal
 import { TalkXQueryBoundary } from './kit/states';
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
 import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
+import { SegmentAudienceTabs } from './segments/SegmentAudienceTabs';
 import { SegmentSideList } from './segments/SegmentSideList';
 import type { SegmentBuilderContent } from './segments/segmentBuilderReducer';
 import { validateSegmentRules } from './segments/segmentValidation';
@@ -599,7 +600,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
       {/* Detail rail */}
       <div className="space-y-4 min-w-0">
         {selected ? (
-          <SegmentDetailRail s={selectedSegment!} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} />
+          <SegmentDetailRail s={selectedSegment!} others={segments.filter((x) => x.id !== selectedSegment!.id)} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} />
         ) : (
           <RailCard icon={Bookmark} title="Selecione um segmento" subtitle="Clique em um segmento para ver os detalhes e ações disponíveis.">
             <p className="text-xs text-foreground-secondary">Os segmentos permitem direcionar suas campanhas para grupos específicos de contatos com base em regras de comportamento e dados do CRM.</p>
@@ -768,8 +769,8 @@ function describeRule(rule: SegmentRule): string {
   return `${fieldLabel} ${opLabel} ${rule.value}`;
 }
 
-function SegmentDetailRail({ s, onEdit, onCampaign, onClose, onFavorite }: {
-  s: TalkXSegment; onEdit: () => void; onCampaign: () => void; onClose: () => void;
+function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite }: {
+  s: TalkXSegment; others: TalkXSegment[]; onEdit: () => void; onCampaign: () => void; onClose: () => void;
   onFavorite: () => void;
 }) {
   const { data: est, refetch: refetchEst, isFetching: estFetching } = useAudienceEstimate(s.rules, true);
@@ -824,6 +825,8 @@ function SegmentDetailRail({ s, onEdit, onCampaign, onClose, onFavorite }: {
             ))}
           </div>
         )}
+        {/* X109 — público paginado e sobreposição com os outros segmentos. */}
+        <SegmentAudienceTabs segment={s} others={others} />
         {/* X157 — tags mais usadas por quem já recebeu campanha deste segmento.
             A RPC `talkx_segment_tags` existia sem nenhuma tela lendo (C-11). */}
         <SegmentTagsBlock segmentId={s.id} />
