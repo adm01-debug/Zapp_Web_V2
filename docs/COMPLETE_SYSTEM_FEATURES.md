@@ -433,7 +433,7 @@
 |---|---------------|--------|-------------------|
 | 19.1 | Gerenciador de automações | ✅ | `src/components/automations/AutomationsManager.tsx` |
 | 19.2 | Atribuição automática de chats | ✅ | `user_settings.auto_assignment_enabled` |
-| 19.3 | Métodos de distribuição (round-robin, aleatório, menor carga) | ✅ | `user_settings.auto_assignment_method` |
+| 19.3 | Métodos de distribuição por fila (rodízio, menos ocupado, por habilidade) | ✅ | `queues.distribution` (Editar fila) |
 | 19.4 | Timeout de inatividade | ✅ | `user_settings.inactivity_timeout` |
 | 19.5 | Auto-fechamento de conversas inativas | ✅ | `src/components/settings/AutoCloseSettings.tsx` |
 | 19.6 | Configuração de horas de inatividade | ✅ | Tabela `auto_close_config` |

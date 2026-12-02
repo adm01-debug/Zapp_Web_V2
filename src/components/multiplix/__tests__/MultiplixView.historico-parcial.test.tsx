@@ -22,6 +22,11 @@ import React from 'react';
 
 const { invoke, getSession } = vi.hoisted(() => ({ invoke: vi.fn(), getSession: vi.fn() }));
 
+// F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
+// teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     auth: { getSession: (...args: unknown[]) => getSession(...args) },

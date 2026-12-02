@@ -1,6 +1,9 @@
 # TC-004 — Sair/remover membro com promoção de dono
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3515
+  - `useLeaveConversation` troca o DELETE direto pela RPC `leave_team_group` (promove o membro mais antigo quando sai o último dono; exclui o grupo quando sai o único membro), com toast de cada desfecho e erros nomeados em PT-BR. A remoção já usava `remove_team_member`.
+  - UI: "Sair do grupo" aparece também para o criador (header e `GroupManagementDialog`), com aviso de promoção/exclusão na confirmação; dono promovido (member_role owner, não criador) pode remover membros. Renomear segue só do criador (RLS de UPDATE exige `created_by`).
+  - Fora: rename pelo dono promovido (exige mudar a policy `team_conversations_update_own` — DDL); `created_by` continua apontando para o criador que saiu. Não verificado em produção com clique real.
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 

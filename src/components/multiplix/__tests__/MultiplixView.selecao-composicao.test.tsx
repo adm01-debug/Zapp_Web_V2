@@ -39,6 +39,21 @@ vi.mock('@tanstack/react-virtual', () => ({
   },
 }));
 
+// F60/F75: os blocos com dados proprios tem teste proprio; aqui viram stubs que
+// so devolvem a escolha para a View (conexao 'conn-1' / publico com c2 e c3).
+const savedAudienceProps = vi.hoisted(() => ({ excludedIds: [] as string[] }));
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({
+  MultiplixConnectionPicker: ({ onChange }: { onChange: (id: string | null) => void }) => (
+    <button type="button" onClick={() => onChange('conn-1')}>stub escolher conexao</button>
+  ),
+}));
+vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({
+  MultiplixSavedAudiences: ({ excludedIds, onApply }: { excludedIds: string[]; onApply: (ids: string[]) => void }) => {
+    savedAudienceProps.excludedIds = excludedIds;
+    return <button type="button" onClick={() => onApply(['c2', 'c3'])}>stub aplicar publico</button>;
+  },
+}));
+
 vi.mock('@/components/multiplix/MultiplixMonitor', () => ({
   MultiplixMonitor: ({ dispatchId }: { dispatchId: string }) => (
     <div data-testid="monitor">monitor:{dispatchId}</div>
@@ -177,5 +192,52 @@ describe('MultiplixView — selecao e composicao inline (TL-027/F46)', () => {
 
     await waitFor(() => expect(createDraftCalls().length).toBe(1));
     expect(createDraftCalls()[0].company_ids).toEqual(['c1']);
+  });
+
+  it('F60: sem escolha a conexao e automatica (a chave nem vai no draft.create)', async () => {
+    await searchAudience();
+    fireEvent.click(screen.getByLabelText('Selecionar Empresa A'));
+    await composeDraftInline();
+    await waitFor(() => expect(createDraftCalls().length).toBe(1));
+    expect(createDraftCalls()[0]).not.toHaveProperty('whatsapp_connection_id');
+  });
+
+  it('F60: conexao escolhida no compositor vai como whatsapp_connection_id', async () => {
+    await searchAudience();
+    fireEvent.click(screen.getByLabelText('Selecionar Empresa A'));
+    fireEvent.click(screen.getByRole('button', { name: 'stub escolher conexao' }));
+    await composeDraftInline();
+    await waitFor(() => expect(createDraftCalls().length).toBe(1));
+    expect(createDraftCalls()[0].whatsapp_connection_id).toBe('conn-1');
+  });
+
+  it('F75: excluida nao volta pelo "selecionar todas", nem pelo publico aplicado, nem vai no disparo', async () => {
+    await searchAudience();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir Empresa B do disparo' }));
+    expect(await screen.findByTestId('multiplix-excluidas')).toHaveTextContent('1 empresa(s) excluída(s)');
+    expect(savedAudienceProps.excludedIds).toEqual(['c2']);
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Selecionar todas as empresas visíveis' }));
+    await waitFor(() =>
+      expect(screen.getByLabelText('Selecionar Empresa A')).toHaveAttribute('aria-checked', 'true'),
+    );
+    expect(screen.getByLabelText('Selecionar Empresa B')).toHaveAttribute('aria-checked', 'false');
+
+    // Publico salvo traz c2 (excluida) e c3 (fora da tabela): so c3 entra.
+    fireEvent.click(screen.getByRole('button', { name: 'stub aplicar publico' }));
+
+    await composeDraftInline();
+    await waitFor(() => expect(createDraftCalls().length).toBe(1));
+    expect(createDraftCalls()[0].company_ids).toEqual(['c1', 'c3']);
+  });
+
+  it('F75: "Incluir de novo" devolve a empresa para a selecao possivel', async () => {
+    await searchAudience();
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir Empresa A do disparo' }));
+    expect(screen.getByLabelText('Selecionar Empresa A')).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Incluir Empresa A de novo' }));
+    expect(screen.getByLabelText('Selecionar Empresa A')).not.toBeDisabled();
+    expect(screen.queryByTestId('multiplix-excluidas')).not.toBeInTheDocument();
   });
 });
