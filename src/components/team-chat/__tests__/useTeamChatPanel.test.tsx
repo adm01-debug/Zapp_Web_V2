@@ -90,3 +90,27 @@ describe('useTeamChatPanel — estado por conversa (R2-AUTH-010)', () => {
     expect(result.current.replyTo?.id).toBe('msg-2');
   });
 });
+
+describe('useTeamChatPanel — canManageMembers (F46)', () => {
+  const grupo = (created_by: string | null, role: 'owner' | 'member') => ({
+    id: 'conv-g', type: 'group', created_by,
+    members: [{ id: 'm-1', conversation_id: 'conv-g', profile_id: 'user-1', member_role: role }],
+  }) as unknown as TeamConversation;
+
+  it('criador gerencia membros', () => {
+    const { result } = renderHook(() => useTeamChatPanel(grupo('user-1', 'member')));
+    expect(result.current.isGroupCreator).toBe(true);
+    expect(result.current.canManageMembers).toBe(true);
+  });
+
+  it('dono promovido pelo leave_team_group (não criador) também gerencia membros', () => {
+    const { result } = renderHook(() => useTeamChatPanel(grupo('user-saiu', 'owner')));
+    expect(result.current.isGroupCreator).toBe(false);
+    expect(result.current.canManageMembers).toBe(true);
+  });
+
+  it('membro comum não gerencia', () => {
+    const { result } = renderHook(() => useTeamChatPanel(grupo('user-saiu', 'member')));
+    expect(result.current.canManageMembers).toBe(false);
+  });
+});

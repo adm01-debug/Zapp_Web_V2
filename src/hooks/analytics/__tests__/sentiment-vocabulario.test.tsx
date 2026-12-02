@@ -44,6 +44,8 @@ vi.mock('@/integrations/supabase/client', () => {
         }
         return construtor(() => ({ data: alertasAudit, error: null }));
       },
+      // DASH-073: useAIStats lê os alertas pela RPC dashboard_sentiment_alerts.
+      rpc: () => Promise.resolve({ data: alertasAudit, error: null }),
     },
   };
 });

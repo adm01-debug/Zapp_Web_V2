@@ -4,6 +4,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/hooks/crm/useContactCustomFields', () => ({
   useContactCustomFields: () => ({ fields: [] }),
 }));
+// X133 — o passo de entrega lê o horário de não perturbe e o limite diário das
+// Configurações do Talk X; aqui sem configurações gravadas.
+vi.mock('@/hooks/integrations/useTalkXSettings', () => ({
+  useTalkXSettings: () => ({ data: [], isLoading: false, isError: false }),
+}));
 
 import { TalkXWizardDelivery } from '@/components/talkx/TalkXWizardDelivery';
 import type { WizardState } from '@/components/talkx/TalkXCampaignWizard';
@@ -43,6 +48,10 @@ function deliveryEd(overrides: Record<string, unknown> = {}) {
     setSendWindowEnd: vi.fn(),
     businessHoursOnly: false,
     setBusinessHoursOnly: vi.fn(),
+    sendWeekdays: [0, 1, 2, 3, 4, 5, 6],
+    setSendWeekdays: vi.fn(),
+    respectDnd: true,
+    setRespectDnd: vi.fn(),
     speedProfile: 'normal',
     setSpeedProfile: vi.fn(),
     typingDelay: [1, 3],

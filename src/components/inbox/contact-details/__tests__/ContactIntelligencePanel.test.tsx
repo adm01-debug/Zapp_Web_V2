@@ -76,8 +76,9 @@ describe('ContactIntelligencePanel — churn e melhores horários', () => {
 
     const churn = screen.getByTestId('intelligence-churn');
     expect(churn).toBeInTheDocument();
-    // nível legível + probabilidade
-    expect(churn).toHaveTextContent('Alto · 82%');
+    // nível legível + índice (IA-113: sem calibração declarada não é probabilidade nem "%")
+    expect(churn).toHaveTextContent('Alto · índice 82/100');
+    expect(churn).not.toHaveTextContent('%');
     // motivo: os fatores reais do CRM, com a chave legível
     expect(churn).toHaveTextContent('dias sem contato:');
     expect(churn).toHaveTextContent('45');

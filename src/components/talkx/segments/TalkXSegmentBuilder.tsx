@@ -59,6 +59,13 @@ export function TalkXSegmentBuilder({
   const incompleteCount = est?.incompleteCount ?? splitRules(rules).incompleteCount;
   const [dragOverGroupId, setDragOverGroupId] = React.useState<string | null>(null);
   const [draggingField, setDraggingField] = React.useState<string | null>(null);
+  // X107: busca no catálogo de filtros (sem acento, sem caixa), por rótulo ou chave.
+  const [catalogQuery, setCatalogQuery] = React.useState('');
+  const catalogFields = React.useMemo(() => {
+    const norm = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const q = norm(catalogQuery);
+    return q ? RULE_FIELDS.filter((f) => norm(f.label).includes(q) || norm(f.value).includes(q)) : RULE_FIELDS;
+  }, [catalogQuery]);
   const [showErrors, setShowErrors] = React.useState(false);
   const [confirmExit, setConfirmExit] = React.useState(false);
   /**
@@ -124,6 +131,8 @@ export function TalkXSegmentBuilder({
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z') return;
+      // X107: na busca do catálogo, Ctrl+Z desfaz o texto digitado, não uma condição.
+      if ((e.target as HTMLElement | null)?.closest?.('[data-catalog-search]')) return;
       e.preventDefault();
       dispatch({ type: e.shiftKey ? 'redo' : 'undo' });
     };
@@ -337,14 +346,30 @@ export function TalkXSegmentBuilder({
 
         {/* Catálogo de filtros — abaixo dos grupos, como no mock. A coluna 1 do
             construtor passou a ser a lista "Meus segmentos" (TL-134). */}
-        <aside className="hidden xl:block rounded-2xl bg-card border border-border/70 p-3.5 space-y-3 max-h-[600px] overflow-y-auto">
+        {/* X107: visível em qualquer largura (antes `hidden xl:block` sumia abaixo de xl). */}
+        <aside className="block rounded-2xl bg-card border border-border/70 p-3.5 space-y-3 max-h-[600px] overflow-y-auto">
         <p className="text-[13px] font-bold text-foreground">Filtros</p>
         <p className="text-2xs text-foreground-secondary leading-snug">Clique para adicionar ao grupo ativo</p>
-        {(['basico', 'comportamento', 'comercial', 'lgpd'] as const).map((cat) => (
+        <Input
+          type="search"
+          aria-label="Buscar filtro"
+          placeholder="Buscar filtro…"
+          value={catalogQuery}
+          onChange={(e) => setCatalogQuery(e.target.value)}
+          data-catalog-search
+          className="h-8 text-xs"
+        />
+        {catalogFields.length === 0 && (
+          <p role="status" className="text-2xs text-muted-foreground">Nenhum filtro encontrado</p>
+        )}
+        {(['basico', 'comportamento', 'comercial', 'lgpd'] as const).map((cat) => {
+          const fields = catalogFields.filter((f) => f.category === cat);
+          if (fields.length === 0) return null;
+          return (
           <div key={cat}>
             <p className="text-3xs uppercase tracking-widest text-muted-foreground mb-1.5">{cat === 'basico' ? 'Básicos' : cat === 'comportamento' ? 'Comportamento' : cat === 'comercial' ? 'Comercial' : 'LGPD'}</p>
             <div className="flex flex-col gap-1">
-              {RULE_FIELDS.filter((f) => f.category === cat).map((f) => (
+              {fields.map((f) => (
                 <button
                   key={f.value}
                   type="button"
@@ -361,7 +386,8 @@ export function TalkXSegmentBuilder({
               ))}
             </div>
           </div>
-        ))}
+          );
+        })}
       </aside>
       </div>
 

@@ -94,7 +94,15 @@ export function EnhancedProgressiveDisclosure({ sections, renderWidget, onRefres
           return (
             <Collapsible key={section.id} open={isOpen} onOpenChange={() => toggleSection(section.id)}>
               <CollapsibleTrigger asChild>
-                <div><SectionHeader section={section} isOpen={isOpen} onToggle={() => toggleSection(section.id)} /></div>
+                {/* DASH-089: botão real (foco, Enter/Espaço, aria-expanded do Radix).
+                    O toggle fica só no onOpenChange — o div antigo não recebia
+                    foco e o onClick do cabeçalho alternava em dobro. */}
+                <button
+                  type="button"
+                  className="w-full text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <SectionHeader section={section} isOpen={isOpen} />
+                </button>
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <AnimatePresence>{isOpen && <WidgetGrid widgets={section.widgets} renderWidget={renderWidget} />}</AnimatePresence>

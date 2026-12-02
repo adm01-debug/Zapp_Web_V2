@@ -167,6 +167,9 @@ describe('useSLAMetrics', () => {
     });
 
     expect(result.current.data).toBeNull();
+    // DASH-088: o erro é explícito — o consumidor não precisa deduzir de `!data`.
+    expect(result.current.isError).toBe(true);
+    expect(typeof result.current.refetch).toBe('function');
   });
 
   // ------------------------------------------------------------------
