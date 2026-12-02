@@ -1,6 +1,9 @@
 # L-25 — Integração Bitrix24 (configuração pela tela)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3519
+  - Saída escolhida: "retirar os campos". A tela não pede mais URL/domínio (eram ignorados); o card virou "Configuração no servidor" e explica que a URL é guardada no servidor (segredo `BITRIX_WEBHOOK_URL` da edge) e cadastrada pelo administrador.
+  - "Testar Conexão" fica sempre habilitado, chama `bitrix-api` e mostra na tela (e no toast) a mensagem real da edge, lida do corpo do erro via `parseEdgeError` (ex.: segredo não configurado); 403/401 viram texto em PT-BR. "Sync bidirecional" virou "Importar contatos do Bitrix24", o único fluxo com entrada na UI.
+  - Fora: persistir a config pela tela (exigiria tabela/cofre e segredo do dono). Se `BITRIX_WEBHOOK_URL` está cadastrado em produção: NÃO VERIFICADO.
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.6 Contatos, CRM e Catálogo
 

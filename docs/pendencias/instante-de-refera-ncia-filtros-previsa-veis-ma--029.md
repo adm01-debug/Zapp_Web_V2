@@ -1,6 +1,9 @@
 # 029 — Instante de referência, filtros previsíveis, média×mediana
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3498 (só apresentação)
+  - Rótulo "Tempo Mediano de Resposta" no KPI da Visão Geral, no widget legado e no desafio "Tempo mediano < 3min"; o tooltip diz "Mediana do período", o p90 (quando existe) e "Barras: média por faixa de 3h", sem o "hoje" falso.
+  - O card compacto (`DashboardKpiCard`) passou a renderizar o `labelAdornment`, que antes só aparecia no modo hero — por isso o tooltip do p90 nunca aparecia.
+  - Fora: renomear as chaves `avg*` da RPC `dashboard_kpi` ou trocar a série `response_hourly` para mediana é DDL e segue pendente.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

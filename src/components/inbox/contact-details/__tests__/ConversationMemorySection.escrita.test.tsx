@@ -30,13 +30,18 @@ const h = vi.hoisted(() => {
   const insert = vi.fn(async (_payload: Record<string, unknown>) => ({ error: state.erroAoGravar }));
 
   const from = vi.fn((_table: string) => ({ select, update, insert }));
-  const getUser = vi.fn(async () => ({ data: { user: { id: 'perfil-1' } } }));
-  return { state, from, select, eqLeitura, maybeSingle, update, eqUpdate1, eqUpdate2, insert, getUser };
+  // IA-091: o autor é o PERFIL (`profiles.id`, alvo da FK de `updated_by`),
+  // resolvido por `current_profile_id()` — não o id de auth, que é diferente.
+  const rpc = vi.fn(async (_fn: string) => ({ data: 'perfil-1' as string | null, error: null as { message: string } | null }));
+  const getUser = vi.fn(async () => ({ data: { user: { id: 'auth-uid-1' } } }));
+  return { state, from, select, eqLeitura, maybeSingle, update, eqUpdate1, eqUpdate2, insert, rpc, getUser };
 });
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: h.from, auth: { getUser: h.getUser } },
+  supabase: { from: h.from, rpc: h.rpc, auth: { getUser: h.getUser } },
 }));
+
+const declarado = (texto: string) => ({ texto, origem: 'humano', natureza: 'declarado', autor_profile_id: null, em: null });
 
 vi.mock('@/lib/logger', () => ({
   log: { error: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn() },
@@ -91,11 +96,14 @@ describe('memória da conversa — escrita', () => {
     expect(h.eqUpdate1).toHaveBeenCalledWith('id', 'mem-1');
     expect(h.eqUpdate2).toHaveBeenCalledWith('contact_id', 'c1');
     // O conteúdo digitado chega ao banco, junto do que já existia.
-    expect(h.update.mock.calls[0][0]).toMatchObject({
-      contact_id: 'c1',
-      facts: ['Compra para revenda', 'Pediu nota fiscal'],
-      updated_by: 'perfil-1',
-    });
+    const payload = h.update.mock.calls[0][0];
+    expect(h.rpc).toHaveBeenCalledWith('current_profile_id');
+    expect(payload).toMatchObject({ contact_id: 'c1', updated_by: 'perfil-1' });
+    // Item legado não mexido segue sem autor; o novo leva o perfil e a hora.
+    expect(payload.facts).toEqual([
+      declarado('Compra para revenda'),
+      { texto: 'Pediu nota fiscal', origem: 'humano', natureza: 'declarado', autor_profile_id: 'perfil-1', em: payload.updated_at },
+    ]);
   });
 
   it('memória cujo contact_id não é o atual não é atualizada: grava INSERT, não UPDATE', async () => {
@@ -125,7 +133,7 @@ describe('memória da conversa — escrita', () => {
     await waitFor(() => expect(h.insert).toHaveBeenCalled());
     expect(h.insert.mock.calls[0][0]).toMatchObject({
       contact_id: 'c1',
-      pending_items: ['Confirmar CNPJ'],
+      pending_items: [{ texto: 'Confirmar CNPJ', origem: 'humano', natureza: 'declarado', autor_profile_id: 'perfil-1' }],
     });
   });
 
@@ -138,7 +146,7 @@ describe('memória da conversa — escrita', () => {
     fireEvent.click(screen.getByRole('button', { name: /^salvar$/i }));
 
     await waitFor(() => expect(h.update).toHaveBeenCalled());
-    expect(h.update.mock.calls[0][0]).toMatchObject({ facts: ['Fica'] });
+    expect(h.update.mock.calls[0][0]).toMatchObject({ facts: [declarado('Fica')] });
   });
 
   it('falha ao salvar mantém o que foi escrito na tela e avisa', async () => {
@@ -167,5 +175,60 @@ describe('memória da conversa — escrita', () => {
     const chamadasAntes = h.maybeSingle.mock.calls.length;
     fireEvent.click(screen.getByRole('button', { name: /tentar novamente/i }));
     await waitFor(() => expect(h.maybeSingle.mock.calls.length).toBeGreaterThan(chamadasAntes));
+  });
+
+  it('IA-091: sem perfil resolvido, salva com updated_by null (não usa o id de auth)', async () => {
+    h.state.row = ROW_DO_CONTATO;
+    h.rpc.mockResolvedValueOnce({ data: null, error: { message: 'rpc indisponível' } });
+    renderSection();
+
+    await abrirEdicao(/editar memória/i);
+    fireEvent.click(screen.getByRole('button', { name: /^salvar$/i }));
+
+    await waitFor(() => expect(h.update).toHaveBeenCalled());
+    expect(h.update.mock.calls[0][0]).toMatchObject({ updated_by: null });
+    expect(h.getUser).not.toHaveBeenCalled();
+  });
+
+  it('IA-091: item novo marcado como hipótese vai ao banco como hipótese e aparece com selo', async () => {
+    h.state.row = ROW_DO_CONTATO;
+    renderSection();
+
+    await abrirEdicao(/editar memória/i);
+    fireEvent.change(screen.getByLabelText(/novo fato/i), { target: { value: 'Talvez revenda' } });
+    fireEvent.click(screen.getByRole('button', { name: /marcar como hipótese: fato/i }));
+    fireEvent.click(screen.getByRole('button', { name: /adicionar fato/i }));
+    expect(screen.getByText('hipótese', { selector: '[data-testid="memoria-selo-origem"] span' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^salvar$/i }));
+
+    await waitFor(() => expect(h.update).toHaveBeenCalled());
+    expect((h.update.mock.calls[0][0].facts as unknown[])[1]).toMatchObject({ texto: 'Talvez revenda', natureza: 'hipotese', origem: 'humano' });
+  });
+
+  it('IA-091: item salvo preserva origem e autor originais ao salvar de novo', async () => {
+    const daIa = { texto: 'Prefere boleto', origem: 'ia', natureza: 'hipotese', autor_profile_id: null, em: '2024-03-01T10:00:00.000Z' };
+    const deOutro = { texto: 'Tem CNPJ', origem: 'humano', natureza: 'confirmado', autor_profile_id: 'perfil-9', em: '2024-03-02T10:00:00.000Z' };
+    h.state.row = { ...ROW_DO_CONTATO, facts: [daIa, deOutro] };
+    renderSection();
+
+    await abrirEdicao(/editar memória/i);
+    fireEvent.click(screen.getByRole('button', { name: /^salvar$/i }));
+
+    await waitFor(() => expect(h.update).toHaveBeenCalled());
+    expect(h.update.mock.calls[0][0].facts).toEqual([daIa, deOutro]);
+  });
+
+  it('IA-094: "Criar tarefa" só aparece nas promessas salvas, e não no modo edição', async () => {
+    h.state.row = { ...ROW_DO_CONTATO, promises_made: ['Enviar amostra'], pending_items: ['Confirmar CNPJ'] };
+    renderSection();
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Criar tarefa: Enviar amostra' })).toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: /criar tarefa: compra para revenda/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /criar tarefa: confirmar cnpj/i })).toBeNull();
+    // Abrir a seção não consulta tarefas: só a memória é lida.
+    expect(h.from.mock.calls.every(([tabela]) => tabela === 'conversation_memory')).toBe(true);
+
+    fireEvent.click(screen.getByRole('button', { name: /editar memória/i }));
+    expect(screen.queryByRole('button', { name: /criar tarefa/i })).toBeNull();
   });
 });

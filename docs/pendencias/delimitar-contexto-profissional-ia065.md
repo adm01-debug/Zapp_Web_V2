@@ -1,6 +1,9 @@
 # IA-065 — Delimitar contexto profissional
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+  - A análise de conversa (ai-conversation-analysis) passa a receber o contexto operacional REAL do contato: fila, canal/conexão e cargo/departamento do atendente responsável (`loadOperationalContext` em `_shared/ai-conversation-pipeline.ts`, consultas separadas, falha vira `null` e não derruba a análise).
+  - O prompt manda usar a fila/departamento real como departamento da conversa e citar nos pontos-chave os assuntos de outra área; o contexto usado fica gravado em `coverage.operational` (jsonb, sem DDL).
+  - Fora: ai-conversation-summary (contexto próprio) não recebeu o mesmo bloco; nome/e-mail do atendente e `profiles.role` ficam fora do prompt de propósito. Efeito só vale após o deploy das edges (deploy-functions.yml).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

@@ -40,16 +40,19 @@ export function useNewConversation(
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    supabase.from('whatsapp_connections').select('id, name, instance_id').eq('status', 'connected')
+    supabase.from('whatsapp_connections').select('id, name, instance_id, is_default').eq('status', 'connected')
       .then(({ data, error }) => {
         if (cancelled) return;
         // Sem resposta boa não dá para afirmar que a conexão do contato caiu.
         if (error) return;
         // P0-1: a conexão de teste do E2E nunca aparece no seletor de envio.
-        const reais = withoutTestFixtureConnections(data).map(({ id, name }) => ({ id, name }));
-        setConnections(reais);
-        if (reais.length > 0) {
-          setSelectedConnection(reais[0].id);
+        const conectadas = withoutTestFixtureConnections(data);
+        setConnections(conectadas.map(({ id, name }) => ({ id, name })));
+        // E41: a conexão marcada como padrão vence a primeira da lista; sem
+        // padrão conectada, vale a primeira (comportamento anterior).
+        const inicial = conectadas.find((c) => c.is_default === true) ?? conectadas[0];
+        if (inicial) {
+          setSelectedConnection(inicial.id);
         }
         connectionsLoadedRef.current = true;
       });
@@ -124,6 +127,14 @@ export function useNewConversation(
         && !connections.some((c) => c.id === contactConnectionId)
       ) {
         toast.error('A conexão deste contato está desconectada. Reconecte o número para enviar por ele.');
+        setIsSending(false);
+        return;
+      }
+      // E41: nunca cria contato nem envia sem conexão definida — antes o null
+      // seguia para o insert e para o envio, e o servidor escolhia uma conexão
+      // qualquer (ou o contato ficava sem número de origem).
+      if (!connectionId) {
+        toast.error('Nenhuma conexão WhatsApp conectada para iniciar a conversa');
         setIsSending(false);
         return;
       }

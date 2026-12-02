@@ -689,12 +689,13 @@ describe('Team Chat — Exhaustive Audit', () => {
       expect(panelSrc).not.toMatch(/pinnedMessages|isPinned/i);
     });
 
-    it('FIXED: Mute toggle is functional, Pin/Archive marked as disabled', () => {
+    it('FIXED: Mute, Pin and Archive toggles are functional (F66)', () => {
       expect(headerSrc).toContain('onToggleMute');
       expect(headerSrc).toContain('Ativar notificações');
       expect(headerSrc).toContain('Silenciar');
-      // Pin and Archive are disabled until backend support is added
-      expect(headerSrc).toMatch(/disabled.*Fixar conversa/s);
+      expect(headerSrc).toContain('onTogglePin');
+      expect(headerSrc).toContain('onToggleArchive');
+      expect(headerSrc).not.toMatch(/disabled.*Fixar conversa/s);
     });
 
     it('FIXED: TTS is now integrated (was a gap)', () => {

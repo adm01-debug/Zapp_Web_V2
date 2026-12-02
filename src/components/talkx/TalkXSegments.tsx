@@ -10,9 +10,12 @@ import { DashboardKpiCard, type KpiDelta } from '@/components/dashboard/overview
 import { cn } from '@/lib/utils';
 import { useTalkXSegments, emptyRules, RULE_FIELDS, RULE_OPS, useAudienceEstimate, countAudience, DEFAULT_SEGMENT_LIBRARY_FILTERS, SEGMENT_LIBRARY_PAGE_SIZE_DEFAULT, SEGMENT_LIBRARY_OWNER_NONE, parseSegmentLibraryFilters, readSegmentLibraryPageSize, readSegmentLibraryPageSizeFromUrl, saveSegmentLibraryPageSize, syncSegmentLibraryUrl, clearSegmentLibraryUrl, type SegmentRule, type SegmentLibraryFilters, type TalkXSegment, type TalkXSegmentLibraryStats, type TalkXSegmentLibraryMonth, type TalkXSegmentBulkAction, type TalkXSegmentBulkResult } from '@/hooks/integrations/useTalkXSegments';
 import { RailCard, MetaRow, TalkXEmptyState, TalkXSkeletonRows, FilterBarV2, TalkXPagination, Th, Td, KpiCardSkeleton, TalkXConfirmDialog, TalkXBulkBar, fmtInt, fmtDateTime, fmtAgo } from './talkxShared';
-import { TalkXQueryBoundary } from './kit/states';
+import { TalkXCrmUnavailableState, TalkXQueryBoundary } from './kit/states';
+import { ServiceStatusSheet } from './kit/ServiceStatusSheet';
+import { useTalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatus';
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
 import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
+import { SegmentAudienceTabs } from './segments/SegmentAudienceTabs';
 import { SegmentSideList } from './segments/SegmentSideList';
 import type { SegmentBuilderContent } from './segments/segmentBuilderReducer';
 import { validateSegmentRules } from './segments/segmentValidation';
@@ -36,6 +39,11 @@ export function TalkXSegments({ onUseCampaign }: Props) {
     selectedIds = [], toggleSelect = () => {}, selectAll = () => {}, clearSelection = () => {}, runBulkAction = async () => [], isBulkRunning = false,
     refreshEstimates = { mutate: (_: TalkXSegment[]) => {} },
   } = useTalkXSegments();
+  // X048 — sinal do CRM 360 para os segmentos de origem CRM 360°. Só `false`
+  // (o CRM não respondeu) mostra o aviso; checando ou sem sinal (`null`) não acusa.
+  const serviceStatus = useTalkXServiceStatus({ crm: true });
+  const crmUnavailable = serviceStatus.crm?.available === false;
+  const [serviceStatusOpen, setServiceStatusOpen] = useState(false);
   const [bulkResult, setBulkResult] = useState<TalkXSegmentBulkResult[] | null>(null);
   const [bulkTag, setBulkTag] = useState('');
   // X115 — o recorte da biblioteca (busca, origem, status, proprietário e página) vive
@@ -458,6 +466,18 @@ export function TalkXSegments({ onUseCampaign }: Props) {
           {libraryStats ? <LibraryKpis stats={libraryStats} /> : <LibraryKpiSkeleton />}
         </TalkXQueryBoundary>
 
+        {/* X048 — aviso, não bloqueio: a lista vem das tabelas locais e continua
+            utilizável; só os segmentos CRM 360° podem estar desatualizados. */}
+        {crmUnavailable && (
+          <div data-testid="talkx-segments-crm-unavailable">
+            <TalkXCrmUnavailableState
+              description="Segmentos de origem CRM 360° podem estar desatualizados até o CRM voltar."
+              onViewStatus={() => setServiceStatusOpen(true)}
+            />
+            <ServiceStatusSheet open={serviceStatusOpen} onOpenChange={setServiceStatusOpen} status={serviceStatus} />
+          </div>
+        )}
+
         <FilterBarV2
           search={search} onSearch={setSearch} placeholder="Buscar segmentos…"
           filters={[
@@ -599,7 +619,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
       {/* Detail rail */}
       <div className="space-y-4 min-w-0">
         {selected ? (
-          <SegmentDetailRail s={selectedSegment!} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} />
+          <SegmentDetailRail s={selectedSegment!} others={segments.filter((x) => x.id !== selectedSegment!.id)} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} />
         ) : (
           <RailCard icon={Bookmark} title="Selecione um segmento" subtitle="Clique em um segmento para ver os detalhes e ações disponíveis.">
             <p className="text-xs text-foreground-secondary">Os segmentos permitem direcionar suas campanhas para grupos específicos de contatos com base em regras de comportamento e dados do CRM.</p>
@@ -768,8 +788,8 @@ function describeRule(rule: SegmentRule): string {
   return `${fieldLabel} ${opLabel} ${rule.value}`;
 }
 
-function SegmentDetailRail({ s, onEdit, onCampaign, onClose, onFavorite }: {
-  s: TalkXSegment; onEdit: () => void; onCampaign: () => void; onClose: () => void;
+function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite }: {
+  s: TalkXSegment; others: TalkXSegment[]; onEdit: () => void; onCampaign: () => void; onClose: () => void;
   onFavorite: () => void;
 }) {
   const { data: est, refetch: refetchEst, isFetching: estFetching } = useAudienceEstimate(s.rules, true);
@@ -824,6 +844,8 @@ function SegmentDetailRail({ s, onEdit, onCampaign, onClose, onFavorite }: {
             ))}
           </div>
         )}
+        {/* X109 — público paginado e sobreposição com os outros segmentos. */}
+        <SegmentAudienceTabs segment={s} others={others} />
         {/* X157 — tags mais usadas por quem já recebeu campanha deste segmento.
             A RPC `talkx_segment_tags` existia sem nenhuma tela lendo (C-11). */}
         <SegmentTagsBlock segmentId={s.id} />

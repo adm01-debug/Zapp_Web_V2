@@ -31,7 +31,7 @@ const SUPABASE_URL = "https://projeto-teste.supabase.co";
 // convergir para a mesma chave UUID canônica em minúsculas.
 const PROVIDER_ID = "A1111111-B222-4333-8444-55555555555F";
 const PROVIDER_KEY = PROVIDER_ID.toLowerCase();
-const PROVIDER_ENDPOINT = "https://provedor-teste.invalid/v1/chat/completions";
+const PROVIDER_ENDPOINT = "https://api.openai.com/v1/chat/completions";
 const PROVEDOR = {
   id: PROVIDER_ID,
   name: "Provedor Teste",

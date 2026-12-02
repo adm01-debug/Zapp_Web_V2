@@ -23,7 +23,7 @@ export function NewConversationModal({ open, onOpenChange, onConversationStarted
     searchQuery, setSearchQuery, contacts, selectedContact, setSelectedContact,
     newPhone, setNewPhone, newName, setNewName, messageText, setMessageText,
     isLoading, isSending, mode, setMode, connections, selectedConnection,
-    setSelectedConnection, handleSend, resetForm,
+    setSelectedConnection, effectiveConnectionId, handleSend, resetForm,
   } = useNewConversation(open, onConversationStarted, () => onOpenChange(false));
 
   return (
@@ -118,7 +118,7 @@ export function NewConversationModal({ open, onOpenChange, onConversationStarted
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
             <Button onClick={handleSend}
-              disabled={isSending || connections.length === 0 || (!selectedContact && mode === 'search') || (!newPhone.trim() && mode === 'new') || !messageText.trim()}
+              disabled={isSending || connections.length === 0 || !effectiveConnectionId || (!selectedContact && mode === 'search') || (!newPhone.trim() && mode === 'new') || !messageText.trim()}
               className="bg-primary hover:bg-primary/90">
               {isSending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Send className="w-4 h-4 mr-2" />}
               Enviar

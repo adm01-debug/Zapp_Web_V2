@@ -11,6 +11,12 @@ export interface QueueDetailsData {
   color: string;
   max_wait_time_minutes: number | null;
   created_at: string;
+  /** Roteamento (PAR-077): vêm do select('*'); opcionais para leituras antigas. */
+  distribution?: string;
+  sticky_enabled?: boolean;
+  max_per_agent?: number | null;
+  overflow_queue_id?: string | null;
+  paused?: boolean;
 }
 
 export interface QueueMember {

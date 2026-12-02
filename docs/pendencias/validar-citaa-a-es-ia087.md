@@ -1,6 +1,9 @@
 # IA-087 — Validar citações
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504
+  - `chatbot-l1` injeta cada artigo com `[KB:<id> v:<updated_at>]` e pede `matched_article_id`; `_shared/ai-citations.ts` só aceita id de artigo injetado nesta chamada. A resposta devolve `matched_article` (título do banco), `matched_article_id`, `matched_article_version` e `citation_invalid`; citação inválida vira null + log, sem calar o bot; ausência escrita como `""`, `"null"` ou `"none"` conta como "não citou", não como inválida (`isCitationAbsent`).
+  - "Versão" = `updated_at` do artigo — substituto até a versão com aprovação (IA-082, com DDL).
+  - Fora: transferir/bloquear resposta por citação inválida (decisão de produto) e mostrar a citação na UI (não há consumidor hoje).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

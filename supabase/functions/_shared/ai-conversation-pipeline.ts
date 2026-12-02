@@ -34,10 +34,13 @@ import type { AiPurpose } from "./ai-routing.ts";
 import { parseJsonObject } from "./ai-json.ts";
 import { buildAiEnvelope, type ContractIssue } from "./ai-response-contracts.ts";
 import type { NormalizedNumber } from "./ai-values.ts";
-import { CONTEXT_CONTRACT_VERSION, type ConversationContextBudget } from "./schemas.ts";
+import { CONTEXT_CONTRACT_VERSION, CONTEXT_LIMITS, type ConversationContextBudget } from "./schemas.ts";
+import { redactDocumentos } from "./redact-pii.ts";
 
 /** Uma mensagem da conversa, como o corpo da requisição entrega. */
 export interface ConversationTurn {
+  /** Id da mensagem, quando conhecido. Alimenta a impressão digital (IA-070). */
+  id?: string;
   sender?: string;
   content?: string;
   /** ISO 8601. Alimenta as métricas de tempo (IA-066). */
@@ -68,6 +71,78 @@ export async function resolveVisibleContactId(
     .eq('id', candidate)
     .maybeSingle();
   return visibleContact ? candidate : null;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const PERIOD_PAGE_SIZE = 100;
+/** Corte mais antigo aceito do cliente — mesmo teto do `periodDays` (365). */
+const MAX_PERIOD_LOOKBACK_DAYS = 366;
+
+/**
+ * IA-062 — início do recorte no servidor. Usa o `periodStart` do cliente (o
+ * mesmo corte em meia-noite local que a tela aplica) quando ele é uma data
+ * válida e não vai além de um ano; senão, `agora - periodDays`.
+ */
+export function resolvePeriodSince(periodDays: number, periodStart?: string | null, now: Date = new Date()): string {
+  const fallback = new Date(now.getTime() - periodDays * DAY_MS);
+  if (!periodStart) return fallback.toISOString();
+  const start = Date.parse(periodStart);
+  if (Number.isNaN(start) || start < now.getTime() - MAX_PERIOD_LOOKBACK_DAYS * DAY_MS) {
+    return fallback.toISOString();
+  }
+  return new Date(start).toISOString();
+}
+
+/**
+ * IA-062 — histórico do período buscado no SERVIDOR, não só o que a tela tinha
+ * carregado. O `client` deve ser o autenticado do usuário (`createAuthedClient`):
+ * quem decide o que ele pode ler é a RLS de `messages`.
+ *
+ * Lê do mais novo para o mais antigo, em páginas, até `cap` mensagens; devolve
+ * em ordem cronológica. Aplica os mesmos tetos que o schema aplica ao corpo
+ * (por mensagem e agregado — descartando as mais ANTIGAS) e mascara
+ * CPF/CNPJ/cartão antes de qualquer coisa ir ao provedor de IA. Erro de leitura
+ * é lançado: lista vazia silenciosa esconderia a falha.
+ */
+export async function loadPeriodMessages(
+  client: SupabaseClient,
+  contactId: string,
+  sinceIso: string,
+  cap: number = CONTEXT_LIMITS.maxMessages,
+): Promise<ConversationTurn[]> {
+  const newestFirst: Array<{ id?: string | null; sender?: string | null; content?: string | null; created_at?: string | null }> = [];
+  for (let offset = 0; offset < cap; offset += PERIOD_PAGE_SIZE) {
+    const end = Math.min(offset + PERIOD_PAGE_SIZE, cap) - 1;
+    const { data, error } = await client
+      .from('messages')
+      .select('id, sender, content, message_type, created_at')
+      .eq('contact_id', contactId)
+      .gte('created_at', sinceIso)
+      .or('is_deleted.is.null,is_deleted.eq.false')
+      .in('sender', ['agent', 'contact'])
+      .order('created_at', { ascending: false })
+      .range(offset, end);
+    if (error) throw new Error(`Falha ao ler o histórico do período: ${error.message}`);
+    const page = Array.isArray(data) ? data : [];
+    newestFirst.push(...page);
+    if (page.length < end - offset + 1) break;
+  }
+
+  // Teto agregado: mantém as mais NOVAS que cabem; o resto (mais antigo) sai.
+  const kept: ConversationTurn[] = [];
+  let totalChars = 0;
+  for (const row of newestFirst) {
+    const content = (typeof row.content === 'string' ? row.content : '').slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) break;
+    totalChars += content.length;
+    kept.push({
+      id: row.id ?? undefined,
+      sender: row.sender ?? undefined,
+      content: redactDocumentos(content),
+      created_at: row.created_at ?? undefined,
+    });
+  }
+  return kept.reverse();
 }
 
 /** Métricas de tempo da conversa, medidas por timestamps (IA-066). */
@@ -299,6 +374,99 @@ export async function loadContactPromptContext(input: {
     contact: (contact ?? null) as ContactPromptFields | null,
     recentAnalyses: (recentAnalyses ?? []) as RecentAnalysisPromptFields[],
   };
+}
+
+/**
+ * IA-065 — contexto OPERACIONAL real do contato: fila, canal/conexão e o
+ * departamento/cargo do atendente responsável. Sem isto o modelo só INFERIA a
+ * área da conversa e misturava assuntos de compras e vendas do mesmo contato.
+ * Nome e e-mail do atendente não entram (dado pessoal desnecessário ao prompt);
+ * `profiles.role` também não (o papel de permissão vive em `user_roles`).
+ */
+export interface OperationalPromptContext {
+  queueName: string | null;
+  channelType: string | null;
+  connectionName: string | null;
+  agentDepartment: string | null;
+  agentJobTitle: string | null;
+}
+
+function textOrNull(value: unknown): string | null {
+  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null;
+}
+
+/**
+ * Lê o contexto operacional com o client service_role de quem chama (o contato
+ * já foi validado por `resolveVisibleContactId`). Consultas SEPARADAS, sem
+ * embed PostgREST (ambíguo com as views `profiles_public` e
+ * `whatsapp_connections_agent`). Qualquer falha devolve `null`: este contexto
+ * é complementar e nunca pode derrubar a análise.
+ */
+export async function loadOperationalContext(
+  supabase: SupabaseClient,
+  contactId: string,
+): Promise<OperationalPromptContext | null> {
+  try {
+    const { data: contact, error } = await supabase
+      .from('contacts')
+      .select('queue_id, channel_type, whatsapp_connection_id, assigned_to')
+      .eq('id', contactId)
+      .maybeSingle();
+    if (error || !contact) return null;
+    const row = contact as {
+      queue_id?: string | null;
+      channel_type?: string | null;
+      whatsapp_connection_id?: string | null;
+      assigned_to?: string | null;
+    };
+
+    const byId = async (table: string, columns: string, id: string | null | undefined) => {
+      if (!id) return null;
+      const { data, error: lookupError } = await supabase.from(table).select(columns).eq('id', id).maybeSingle();
+      if (lookupError) return null;
+      return (data ?? null) as Record<string, unknown> | null;
+    };
+
+    const [queue, connection, agent] = await Promise.all([
+      byId('queues', 'name', row.queue_id),
+      byId('whatsapp_connections', 'name', row.whatsapp_connection_id),
+      byId('profiles', 'department, job_title', row.assigned_to),
+    ]);
+
+    return {
+      queueName: textOrNull(queue?.name),
+      channelType: textOrNull(row.channel_type),
+      connectionName: textOrNull(connection?.name),
+      agentDepartment: textOrNull(agent?.department),
+      agentJobTitle: textOrNull(agent?.job_title),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Linha do prompt com o contexto operacional; '' quando não há nenhum dado. */
+export function formatOperationalContext(ctx: OperationalPromptContext | null): string {
+  if (!ctx) return '';
+  const parts: string[] = [];
+  if (ctx.queueName) parts.push(`Fila: ${ctx.queueName}`);
+  if (ctx.channelType || ctx.connectionName) {
+    const channel = ctx.channelType ?? 'não informado';
+    parts.push(`Canal: ${channel}${ctx.connectionName ? ` (conexão ${ctx.connectionName})` : ''}`);
+  }
+  if (ctx.agentJobTitle || ctx.agentDepartment) {
+    const agentParts: string[] = [];
+    if (ctx.agentJobTitle) agentParts.push(`cargo ${ctx.agentJobTitle}`);
+    if (ctx.agentDepartment) agentParts.push(`departamento ${ctx.agentDepartment}`);
+    parts.push(`Atendente: ${agentParts.join(', ')}`);
+  }
+  if (parts.length === 0) return '';
+  return `\nContexto operacional (dado real do sistema, NÃO infira): ${parts.join('; ')}.`;
+}
+
+/** True quando o contexto operacional tem ao menos um campo preenchido. */
+export function hasOperationalContext(ctx: OperationalPromptContext | null): ctx is OperationalPromptContext {
+  return !!ctx && Object.values(ctx).some((v) => v !== null);
 }
 
 /**

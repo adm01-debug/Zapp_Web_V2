@@ -84,7 +84,7 @@ const H = vi.hoisted(() => ({
   }>,
   servers: [] as Array<(req: Request) => Promise<Response>>,
   fetchMode: 'ok' as 'ok' | 'http500' | 'throw',
-  audioMode: 'ok' as 'ok' | 'ok2' | 'http404' | 'badType' | 'ogg' | 'tooLarge',
+  audioMode: 'ok' as 'ok' | 'ok2' | 'http404' | 'badType' | 'ogg' | 'tooLarge' | 'htmlComoMp3',
   /** Respostas do provedor, consumidas em ordem (permite "mesmo nome, conteúdos diferentes"). */
   contents: ['risada'] as Array<string | null>,
 }));
@@ -153,6 +153,11 @@ function respostaDeAudio(): Response {
       });
     case 'tooLarge':
       return new Response(new Uint8Array(MAX_INLINE_AUDIO_BYTES + 1), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    case 'htmlComoMp3':
+      return new Response('<html>nao e audio</html>', {
         status: 200,
         headers: { 'content-type': 'audio/mpeg' },
       });
@@ -393,6 +398,14 @@ describe('(1) ai-audio-input: download AUTENTICADO e limites', () => {
     H.audioMode = 'tooLarge';
     await expect(toInlineAudio(MEME_PUBLIC_URL, { supabaseUrl: SUPABASE_BASE, storageIdentity: identity }))
       .rejects.toBeInstanceOf(AiAudioInputError);
+  });
+
+  it('IA-133: bytes que não são mp3 servidos como audio/mpeg não vão ao provedor', async () => {
+    const identity = { kind: 'user' as const, bearerToken: JWT_USUARIO_TESTE, anonKey: ANON_KEY_FICTICIA };
+
+    H.audioMode = 'htmlComoMp3';
+    await expect(toInlineAudio(MEME_PUBLIC_URL, { supabaseUrl: SUPABASE_BASE, storageIdentity: identity }))
+      .rejects.toMatchObject({ code: 'AUDIO_FORMAT_UNSUPPORTED' });
   });
 
   it('corpo chunked SEM content-length: para de puxar e cancela ao passar do teto', async () => {

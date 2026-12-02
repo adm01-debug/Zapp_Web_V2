@@ -1,6 +1,16 @@
 # IA-054 — Quota por ação (não por linha de log)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3491
+  - A cota diária de `enforceAiGuards` (`_shared/ai-guards.ts`) conta ações com contagem EXATA no servidor (HEAD + `count=exact`, sem baixar linhas — não depende de `max_rows`), só com campos gravados pelo servidor. Regra testável em `linhaConsomeQuota` (`_shared/ai-usage.ts`):
+    - não consomem: `denied`/`skipped`/`rate_limited`/`budget_denied`/`circuit_open` (sem chamada ao provedor) e retry da fila (`attempt > 1`; `claim_ai_jobs` incrementa, 1ª execução = 1);
+    - consomem: `success`, `error`, `request_error`, `fallback`, `cancelled`, ação calculada e stream sem medição; linha sem `attempt` (chamada HTTP) conta.
+  - Status reais gravados conferidos em produção (01/12/2026, só leitura): `success`, `error`, `circuit_open`, `request_error`, `fallback`; `status` é NOT NULL.
+  - NÃO agrupa por `request_id`: ele vem do header `x-ai-request-id` (cliente); repetir o mesmo uuid faria o dia inteiro valer 1 ação.
+  - Fora:
+    - fallback não tem marca separada de "salto": o `ai-proxy` grava UMA linha por pedido (status `fallback` = quem atendeu) e ela conta como a ação — não há linha duplicada a descontar;
+    - não agrupa por `job_id`: exigiria baixar linhas (ou DDL/RPC com `count(distinct)`); retry já é excluído por `attempt`;
+    - fail-open em erro de infra MANTIDO — decisão de produto (fail-open x fail-closed) segue pendente;
+    - sem índice composto (user_id, function_name, created_at); a consulta usa os índices simples existentes.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

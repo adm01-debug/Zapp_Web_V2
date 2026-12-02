@@ -1,6 +1,9 @@
 # IA-121 — Contrato único de transcrição
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501
+  - Idiomas (12, `ALLOWED_LANGUAGES` exportado), formatos (ogg/mp3/wav/m4a/webm por magic bytes) e erros (PT-BR, 422 VALIDATION_ERROR) cobertos por `supabase/functions/ai-transcribe-audio/contrato.test.ts`.
+  - Prompt do fallback OpenRouter nomeia o idioma em PT-BR (antes: "em o idioma por").
+  - Fora: mime desconhecido continua caindo no fallback mp3 (sem recusa nova); status 400 do >25 MB mantido.
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

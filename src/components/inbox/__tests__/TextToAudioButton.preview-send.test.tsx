@@ -78,10 +78,17 @@ function semearPreviaGerada() {
 }
 
 /** Chega na prévia pelo caminho do usuário e devolve o botão de enviar. */
-async function renderizarComPrevia(onAudioReady: (blob: Blob) => unknown) {
+async function renderizarComPrevia(
+  onAudioReady: (blob: Blob) => unknown,
+  successToast?: { title: string; description?: string },
+) {
   render(
     <TooltipProvider>
-      <TextToAudioButton inputValue={TEXTO} onAudioReady={onAudioReady as (blob: Blob) => void} />
+      <TextToAudioButton
+        inputValue={TEXTO}
+        onAudioReady={onAudioReady as (blob: Blob) => void}
+        successToast={successToast}
+      />
     </TooltipProvider>,
   );
 
@@ -204,6 +211,39 @@ describe('#350 — prévia do TTS sobrevive a falha de envio', () => {
     await waitFor(() => expect(screen.queryByText('Enviar como Áudio')).not.toBeInTheDocument());
     expect(screen.queryByRole('button', { name: /Enviar Áudio/ })).not.toBeInTheDocument();
     expect(revogarUrl).toHaveBeenCalledWith(URL_DA_PREVIA);
+  });
+
+  it('IA-126 — com successToast (inbox) o aceite diz "na fila", nunca "Áudio enviado!"', async () => {
+    const onAudioReady = vi.fn().mockResolvedValue(true);
+    const aceito = {
+      title: 'Áudio na fila de envio',
+      description: 'Acompanhe a entrega no status da mensagem na conversa (Enviado, Entregue, Lido).',
+    };
+    const { enviar } = await renderizarComPrevia(onAudioReady, aceito);
+
+    await act(async () => {
+      fireEvent.click(enviar);
+    });
+
+    await waitFor(() =>
+      expect(toastSucesso).toHaveBeenCalledWith(aceito.title, { description: aceito.description }),
+    );
+    expect(toastSucesso).not.toHaveBeenCalledWith('Áudio enviado!');
+    // o toast de "gerado" continua separado do de "aceito"
+    expect(toastSucesso).toHaveBeenCalledWith(`Áudio gerado com a voz ${ELEVENLABS_VOICES[0].name}!`);
+  });
+
+  it('IA-126 — com successToast, envio que devolve false não mostra aceite', async () => {
+    const onAudioReady = vi.fn().mockResolvedValue(false);
+    const { enviar } = await renderizarComPrevia(onAudioReady, { title: 'Áudio na fila de envio' });
+
+    await act(async () => {
+      fireEvent.click(enviar);
+    });
+
+    await waitFor(() => expect(onAudioReady).toHaveBeenCalled());
+    expect(toastSucesso).not.toHaveBeenCalledWith('Áudio na fila de envio');
+    expect(screen.getByRole('button', { name: /Enviar Áudio/ })).toBeInTheDocument();
   });
 });
 

@@ -24,6 +24,9 @@ const h = vi.hoisted(() => ({
     select?: { cols?: unknown; opts?: unknown };
   }>,
   held: {} as Record<string, { release: () => void } | undefined>,
+  // RPC `dashboard_kpi` (DASH-054): resposta configurável e chamadas registradas.
+  kpi: { data: null, error: null } as { data: unknown; error: { message: string; code?: string } | null },
+  rpcCalls: [] as Array<{ fn: string; args: Record<string, unknown> }>,
 }));
 
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ user: h.user }) }));
@@ -91,7 +94,10 @@ vi.mock('@/integrations/supabase/client', () => {
       from: (table: string) => builder(table),
       channel: () => ({ on: () => ({ subscribe: () => ({ unsubscribe: vi.fn() }) }) }),
       removeChannel: vi.fn(),
-      rpc: vi.fn().mockResolvedValue({ data: null, error: null }),
+      rpc: vi.fn((fn: string, args: Record<string, unknown>) => {
+        h.rpcCalls.push({ fn, args });
+        return Promise.resolve(h.kpi);
+      }),
     },
   };
 });
@@ -113,16 +119,20 @@ function renderGoals() {
   return renderHook(() => useGoalsDashboard(), { wrapper: Wrapper });
 }
 
-function tabelas(rows: Partial<Record<string, Row[]>> = {}) {
+/** `atendidos` = `answeredTodayCount` devolvido pela RPC dashboard_kpi (conversas respondidas). */
+function tabelas(rows: Partial<Record<string, Row[]>> = {}, atendidos = 0) {
   h.user = { id: 'user-1' };
   h.tables = {
     profiles: { rows: [{ id: PERFIL, user_id: 'user-1', name: 'Ana' }], error: null },
     messages: { rows: rows.messages ?? [], error: null },
     contacts: { rows: rows.contacts ?? [], error: null },
     conversation_analyses: { rows: rows.conversation_analyses ?? [], error: null },
+    conversation_closures: { rows: rows.conversation_closures ?? [], error: null },
     goals_configurations: { rows: rows.goals_configurations ?? [], error: null },
   };
+  h.kpi = { data: { answeredTodayCount: atendidos, resolvedToday: 0 }, error: null };
   h.queries = [];
+  h.rpcCalls = [];
   h.held = {};
 }
 
@@ -304,28 +314,90 @@ describe('useGoalsDashboard — recorte e leituras', () => {
     expect(metaPorId(result.current.goals, 'messages-sent')?.current).toBe(0);
   });
 
-  it('conta os contatos atribuídos e tira a taxa dos desfechos, não das análises de IA', async () => {
+  it('DASH-054: contatos atendidos vêm da RPC dashboard_kpi (conversas respondidas), com o recorte e o perfil', async () => {
     const d = agora();
     tabelas({
-      contacts: [
-        { id: 'c1', assigned_to: PERFIL, created_at: horaAPartirDe(d), conversation_status: 'resolved' },
-        { id: 'c2', assigned_to: PERFIL, created_at: horaAPartirDe(d), conversation_status: 'open' },
+      // Contato CRIADO hoje e atribuído não é mais o critério: sem resposta, não conta.
+      contacts: [{ id: 'c1', assigned_to: PERFIL, created_at: horaAPartirDe(d) }],
+    }, 7);
+
+    const { result } = await esperarMetas();
+    expect(metaPorId(result.current.goals, 'contacts-handled')?.current).toBe(7);
+    expect(h.rpcCalls).toContainEqual({
+      fn: 'dashboard_kpi',
+      args: {
+        p_from: startOfDay(d).toISOString(),
+        p_until: endOfDay(d).toISOString(),
+        p_agent: PERFIL,
+      },
+    });
+    expect(h.queries.some((q) => q.table === 'contacts')).toBe(false);
+  });
+
+  it('DASH-053: a taxa conta os encerramentos do perfil no período, inclusive de contato antigo', async () => {
+    const d = agora();
+    const ontem = new Date(d.getTime() - 24 * 60 * 60 * 1000);
+    tabelas({
+      conversation_closures: [
+        // contato antigo (criado ontem) encerrado hoje pelo perfil: conta
+        { id: 'f1', contact_id: 'c-antigo', closed_by: PERFIL, created_at: horaAPartirDe(d) },
+        // encerrado por outro atendente: não conta
+        { id: 'f2', contact_id: 'c2', closed_by: 'outro-perfil', created_at: horaAPartirDe(d) },
+        // encerrado ontem: fora do recorte
+        { id: 'f3', contact_id: 'c3', closed_by: PERFIL, created_at: horaAPartirDe(ontem) },
       ],
       // Análises de IA não entram na conta: nem todas as conversas são analisadas.
       conversation_analyses: [
         { id: 'a1', analyzed_by: PERFIL, status: 'resolvido', created_at: horaAPartirDe(d) },
       ],
-    });
+    }, 2);
 
     const { result } = await esperarMetas();
-    expect(metaPorId(result.current.goals, 'contacts-handled')?.current).toBe(2);
     const taxa = metaPorId(result.current.goals, 'resolution-rate');
     expect(taxa?.current).toBe(50);
     expect(taxa?.hasData).toBe(true);
+
+    const q = h.queries.find((x) => x.table === 'conversation_closures');
+    expect(q?.select?.opts).toEqual({ count: 'exact', head: true });
+    expect(q?.filters).toEqual(expect.arrayContaining([
+      { op: 'eq', col: 'closed_by', val: PERFIL },
+      { op: 'gte', col: 'created_at', val: startOfDay(d).toISOString() },
+      { op: 'lte', col: 'created_at', val: endOfDay(d).toISOString() },
+    ]));
+  });
+
+  it('a taxa tem teto de 100% quando há mais encerramentos que atendimentos no período', async () => {
+    const d = agora();
+    tabelas({
+      conversation_closures: [1, 2, 3].map((n) => ({ id: `f${n}`, contact_id: `c${n}`, closed_by: PERFIL, created_at: horaAPartirDe(d) })),
+    }, 2);
+
+    const { result } = await esperarMetas();
+    expect(metaPorId(result.current.goals, 'resolution-rate')?.current).toBe(100);
   });
 
   it('sem atendimento no período a taxa fica sem dado (0, não NaN)', async () => {
     const { result } = await esperarMetas();
+    const taxa = metaPorId(result.current.goals, 'resolution-rate');
+    expect(taxa?.current).toBe(0);
+    expect(taxa?.hasData).toBe(false);
+  });
+
+  it('erro da RPC dashboard_kpi não derruba o hook: atendidos zerado e taxa sem dado', async () => {
+    tabelas();
+    h.kpi = { data: null, error: { message: 'permission denied for function dashboard_kpi', code: '42501' } };
+
+    const { result } = await esperarMetas();
+    expect(metaPorId(result.current.goals, 'contacts-handled')?.current).toBe(0);
+    expect(metaPorId(result.current.goals, 'resolution-rate')?.hasData).toBe(false);
+  });
+
+  it('erro na leitura de encerramentos deixa a taxa sem dado (não vira 0%)', async () => {
+    tabelas({}, 4);
+    h.tables.conversation_closures.error = { message: 'permission denied for table conversation_closures', code: '42501' };
+
+    const { result } = await esperarMetas();
+    expect(metaPorId(result.current.goals, 'contacts-handled')?.current).toBe(4);
     const taxa = metaPorId(result.current.goals, 'resolution-rate');
     expect(taxa?.current).toBe(0);
     expect(taxa?.hasData).toBe(false);
@@ -338,6 +410,7 @@ describe('useGoalsDashboard — recorte e leituras', () => {
     const { result } = renderGoals();
     await act(async () => { await Promise.resolve(); });
     expect(h.queries).toHaveLength(0);
+    expect(h.rpcCalls).toHaveLength(0);
     expect(result.current.goals).toHaveLength(3);
     expect(result.current.goals.every((g) => g.current === 0)).toBe(true);
     expect(result.current.overallProgress).toBe(0);
@@ -482,9 +555,9 @@ describe('useGoalsDashboard — progresso e celebração', () => {
     const d = agora();
     tabelas({
       messages: [{ id: 'm1', agent_id: PERFIL, sender: 'agent', created_at: horaAPartirDe(d) }],
-      contacts: [{ id: 'c1', assigned_to: PERFIL, created_at: horaAPartirDe(d), conversation_status: 'resolved' }],
+      conversation_closures: [{ id: 'f1', contact_id: 'c1', closed_by: PERFIL, created_at: horaAPartirDe(d) }],
       goals_configurations: [meta('messages_sent', 1), meta('contacts_handled', 1), meta('resolution_rate', 80)],
-    });
+    }, 1);
 
     const { result } = await esperarMetas();
     await waitFor(() => expect(result.current.showCelebration).toBe(true));

@@ -42,7 +42,7 @@ const ANON_KEY = "anon-key-de-teste";
 const SERVICE_ROLE = "service-role-de-teste";
 const USER_ID = "30000000-0000-0000-0000-00000000000b";
 const RUN_ID = "9f4c1e2a-1b3d-4c5e-8a7b-0d1e2f3a4b5c";
-const ENDPOINT_VISAO = "https://provedor-visao.teste/v1/chat/completions";
+const ENDPOINT_VISAO = "https://api.openai.com/v1/chat/completions";
 
 const ENV_OK = {
   SUPABASE_URL: BASE,
@@ -116,10 +116,10 @@ function instalarEspiao(): Espiao {
         headers: { "content-type": "application/json" },
       }));
 
-    if (alvo.hostname !== "stub.supabase.co" && alvo.hostname !== "provedor-visao.teste") {
+    if (alvo.hostname !== "stub.supabase.co" && alvo.hostname !== "api.openai.com") {
       return json({ error: "host_sem_stub" }, 599);
     }
-    if (alvo.hostname === "provedor-visao.teste") {
+    if (alvo.hostname === "api.openai.com") {
       return json({
         model: "modelo-visao",
         choices: [{ message: { content: "riso" } }],

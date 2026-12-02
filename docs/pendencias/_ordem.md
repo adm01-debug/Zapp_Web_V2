@@ -31,7 +31,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · ✅ IMPLEMENTADO (29/11) · depende: X061
 26. [X140](<rpc-talkx-monitor-panel-x140.md>) — RPC talkx_monitor_panel · **P1** · JÁ PRONTO
 27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · NAO_INICIADO
-28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
+28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · PARCIAL (falta max_chars da conexão, F60)
 29. [F79](<painel-03-pra-via-aptida-o-revisa-o-f79.md>) — Painel 03: prévia, aptidão, revisão · **P1** · NAO_INICIADO · depende: F72
 30. [IA-062](<buscar-hista-rico-do-pera-odo-no-servidor-ia062.md>) — Buscar histórico do período no servidor · **P1** · NAO_INICIADO
 31. [IA-066](<ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md>) — Métricas de tempo calculadas por código · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
@@ -48,8 +48,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 42. [DASH-032](<metas-agregadas-no-servidor-dash032.md>) — Metas agregadas no servidor · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
 43. [DASH-034](<nps-sem-teto-de-500-dash034.md>) — NPS sem teto de 500 · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
 44. [DASH-035](<heatmaps-agregados-no-banco-dash035.md>) — Heatmaps agregados no banco · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
-45. [DASH-053](<resolua-a-o-por-fatos-operacionais-dash053.md>) — Resolução por fatos operacionais · **P1** · ✅ JÁ PRONTO (28/11/2026)
-46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · ✅ JÁ PRONTO (28/11/2026)
+45. [DASH-053](<resolua-a-o-por-fatos-operacionais-dash053.md>) — Resolução por fatos operacionais · **P1** · ✅ IMPLEMENTADO (01/12/2026) — PR #3484
+46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · ✅ IMPLEMENTADO (01/12/2026) — PR #3484
 47. [DASH-068](<total-de-alertas-a-lista-recente-dash068.md>) — Total de alertas ≠ lista recente · **P1** · ✅ IMPLEMENTADO
 48. [DASH-075](<previsa-o-sem-95-de-confiana-a-dash075.md>) — Previsão sem "95% de confiança" · **P1** · ✅ IMPLEMENTADO (29/11/2026)
 49. [DASH-084](<execua-a-o-idempotente-dash084.md>) — Execução idempotente · **P1** · ✅ IMPLEMENTADO (29/11) · depende: DASH-083
@@ -190,9 +190,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · IMPLEMENTADO · depende: X063
 185. [X068](<previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md>) — Previsões no servidor (ETA, risco, sobreposição) · **P2** · NAO_INICIADO
 186. [X070](<tabela-de-motivos-de-supressa-o-x070.md>) — Tabela de motivos de supressão · **P2** · NAO_INICIADO
-187. [X074](<mapa-de-calor-top-segmentos-ranking-x074.md>) — Mapa de calor, top segmentos, ranking · **P2** · NAO_INICIADO · depende: X057
+187. [X074](<mapa-de-calor-top-segmentos-ranking-x074.md>) — Mapa de calor, top segmentos, ranking · **P2** · PARCIAL · depende: X057
 188. [X086](<ma-tricas-de-template-x086.md>) — Métricas de template · **P2** · NAO_INICIADO · depende: X041
-189. [X109](<sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md>) — Sub-abas "Prévia e Contatos" e "Sobreposição" · **P2** · NAO_INICIADO · depende: X068
+189. [X109](<sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md>) — Sub-abas "Prévia e Contatos" e "Sobreposição" · **P2** · PARCIAL · depende: X068
 190. [X110](<salvar-a-publicar-autosave-versa-es-x110.md>) — Salvar × Publicar, autosave, versões · **P2** · NAO_INICIADO · depende: X101
 191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
 192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · NAO_INICIADO · depende: X058
@@ -210,7 +210,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 204. [IA-094](<compromisso-aprovado-a-tarefa-ia094.md>) — Compromisso aprovado → tarefa · **P2** · NAO_INICIADO · depende: IA-093
 205. [IA-096](<mema-ria-por-atendimento-assunto-ia096.md>) — Memória por atendimento/assunto · **P2** · NAO_INICIADO
 206. [IA-103](<escalonamento-e-retorno-ia103.md>) — Escalonamento e retorno · **P2** · NAO_INICIADO
-207. [IA-113](<score-a-probabilidade-ia113.md>) — Score × probabilidade · **P2** · NAO_INICIADO
+207. [IA-113](<score-a-probabilidade-ia113.md>) — Score × probabilidade · **P2** · IMPLEMENTADO (01/12/2026)
 208. [IA-151](<conversa-a-briefing-comercial-ia151.md>) — Conversa → briefing comercial · **P2** · NAO_INICIADO
 209. [IA-186](<e2e-do-percurso-de-ia-ia186.md>) — E2E do percurso de IA · **P2** · NAO_INICIADO · depende: IA-010
 210. [IA-190](<decisa-o-ta-cnica-de-liberaa-a-o-ia190.md>) — Decisão técnica de liberação · **P2** · NAO_INICIADO
@@ -287,7 +287,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 281. [ADV-1](<advisors-de-segurana-a-performance-do-backend-de-adv1.md>) — Advisors de segurança/performance do backend de e-mail · **P2** · NAO_VERIFICAVEL
 282. [SL-188](<registry-de-provedores-provider-fake-cloud-api-s-sl188.md>) — Registry de provedores, provider fake, Cloud API, switchover · **P2** · NAO_VERIFICAVEL
 283. [X003](<base-de-demonstraa-a-o-das-17-telas-x003.md>) — Base de demonstração das 17 telas · **P2** · PARCIAL
-284. [X004](<ra-gua-visual-print-ao-lado-do-mock-x004.md>) — Régua visual (print ao lado do mock) · **P2** · PARCIAL · depende: X003
+284. [X004](<ra-gua-visual-print-ao-lado-do-mock-x004.md>) — Régua visual (print ao lado do mock) · **P2** · IMPLEMENTADO · depende: X003
 285. [X040](<rfm-calculado-localmente-x040.md>) — RFM calculado localmente · **P2** · PARCIAL · depende: X037, X039
 286. [X048](<estados-whatsapp-desconectado-crm-indispona-vel--x048.md>) — Estados WhatsApp desconectado / CRM indisponível / sem permissão · **P2** · PARCIAL
 287. [X051](<fluxo-a-nico-pausar-retomar-cancelar-nas-5-telas-x051.md>) — Fluxo único pausar/retomar/cancelar nas 5 telas · **P2** · PARCIAL
@@ -338,7 +338,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 332. [F90](<e2e-no-e2e-logado-yml-f90.md>) — E2E no e2e-logado.yml · **P2** · PARCIAL
 333. [TL-001](<e2e-wizard-advances-to-step-2-vermelho-tl001.md>) — E2E "wizard advances to step 2" vermelho · **P2** · PARCIAL
 334. [TL-180](<e95-va-nculo-pendentes-sugesta-es-de-conversa-o-tl180.md>) — E95 vínculo/pendentes/sugestões de conversão · **P2** · PARCIAL · depende: X036
-335. [IA-006](<natureza-do-indicador-visa-vel-na-tela-ia006.md>) — Natureza do indicador visível na tela · **P2** · PARCIAL
+335. [IA-006](<natureza-do-indicador-visa-vel-na-tela-ia006.md>) — Natureza do indicador visível na tela · **P2** · PARCIAL (falta renomear botão/toasts "Análise IA")
 336. [IA-012](<identidades-de-servia-o-pra-prias-ia012.md>) — Identidades de serviço próprias · **P2** · PARCIAL
 337. [IA-016](<restringir-destinos-de-rede-ia016.md>) — Restringir destinos de rede · **P2** · PARCIAL
 338. [IA-017](<allowlist-de-segredos-por-provedor-ia017.md>) — Allowlist de segredos por provedor · **P2** · PARCIAL
@@ -351,10 +351,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 345. [IA-063](<conversas-200-mensagens-ia063.md>) — Conversas > 200 mensagens · **P2** · PARCIAL · depende: IA-062
 346. [IA-065](<delimitar-contexto-profissional-ia065.md>) — Delimitar contexto profissional · **P2** · PARCIAL
 347. [IA-067](<conclusa-es-ligadas-a-s-mensagens-ia067.md>) — Conclusões ligadas às mensagens · **P2** · PARCIAL
-348. [IA-068](<estimativa-a-medida-ia068.md>) — Estimativa × medida · **P2** · PARCIAL
+348. [IA-068](<estimativa-a-medida-ia068.md>) — Estimativa × medida · **P2** · IMPLEMENTADO (01/12/2026)
 349. [IA-070](<detectar-ana-lise-desatualizada-ia070.md>) — Detectar análise desatualizada · **P2** · PARCIAL
 350. [IA-072](<comparar-original-a-reescrita-ia072.md>) — Comparar original × reescrita · **P2** · PARCIAL
-351. [IA-077](<objea-a-es-no-dia-logo-completo-ia077.md>) — Objeções no diálogo completo · **P2** · PARCIAL · depende: IA-062
+351. [IA-077](<objea-a-es-no-dia-logo-completo-ia077.md>) — Objeções no diálogo completo · **P2** · IMPLEMENTADO (01/12/2026) · depende: IA-062
 352. [IA-079](<erros-silenciosos-das-ferramentas-ia079.md>) — Erros silenciosos das ferramentas · **P2** · PARCIAL
 353. [IA-080](<gerar-a-usar-a-aprovar-a-enviar-ia080.md>) — Gerar → usar → aprovar → enviar · **P2** · PARCIAL
 354. [IA-081](<recuperaa-a-o-de-conhecimento-compartilhada-ia081.md>) — Recuperação de conhecimento compartilhada · **P2** · PARCIAL
@@ -362,21 +362,21 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 356. [IA-091](<mema-ria-humana-preservada-com-origem-ia091.md>) — Memória humana preservada com origem · **P2** · PARCIAL
 357. [IA-098](<resolver-identidades-com-cautela-ia098.md>) — Resolver identidades com cautela · **P2** · PARCIAL
 358. [IA-101](<governar-etiquetas-ia101.md>) — Governar etiquetas · **P2** · PARCIAL
-359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · PARCIAL
+359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · IMPLEMENTADO (01/12/2026)
 360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · PARCIAL
 361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · PARCIAL
-362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · PARCIAL
+362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · PARCIAL (falta expediente e useSLAMetrics/useAIStats)
 363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · PARCIAL
 364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · PARCIAL
 365. [IA-126](<confirmaa-a-o-de-a-udio-enviado-ia126.md>) — Confirmação de áudio enviado · **P2** · PARCIAL
 366. [IA-133](<ingesta-o-segura-de-anexos-ia133.md>) — Ingestão segura de anexos · **P2** · PARCIAL
-367. [IA-139](<anexos-no-contexto-da-ana-lise-ia139.md>) — Anexos no contexto da análise · **P2** · PARCIAL
+367. [IA-139](<anexos-no-contexto-da-ana-lise-ia139.md>) — Anexos no contexto da análise · **P2** · PARCIAL (PR #3501: só quando a tela manda as mensagens; falta recorte no servidor, webhook gravar nome/legenda e transcrição funcionar)
 368. [IA-142](<origem-de-cada-informaa-a-o-ia142.md>) — Origem de cada informação · **P2** · PARCIAL
 369. [IA-144](<painel-a-modal-teclado-estados-visuais-legibilid-ia144.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
 370. [145](<painel-a-modal-teclado-estados-visuais-legibilid-145.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
 371. [146](<painel-a-modal-teclado-estados-visuais-legibilid-146.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
 372. [147](<painel-a-modal-teclado-estados-visuais-legibilid-147.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
-373. [IA-149](<separar-administraa-a-o-e-operaa-a-o-ia149.md>) — Separar administração e operação · **P2** · PARCIAL
+373. [IA-149](<separar-administraa-a-o-e-operaa-a-o-ia149.md>) — Separar administração e operação · **P2** · IMPLEMENTADO (01/12/2026)
 374. [IA-152](<recomendar-produtos-com-restria-a-es-reais-ia152.md>) — Recomendar produtos com restrições reais · **P2** · PARCIAL
 375. [IA-181](<testes-reais-contratos-de-provedor-isolamento-co-ia181.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
 376. [182](<testes-reais-contratos-de-provedor-isolamento-co-182.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL

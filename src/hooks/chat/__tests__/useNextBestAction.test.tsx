@@ -198,6 +198,21 @@ describe('useNextBestAction', () => {
     expect(actions.some(a => a.type === 'upsell')).toBe(false);
   });
 
+  it('IA-091: promessa/pendência no formato com origem mostra o texto, nunca "[object Object]"', async () => {
+    h.tables.conversation_memory = {
+      rows: [{
+        contact_id: CONTACT,
+        promises_made: [{ texto: 'Enviar amostra', origem: 'humano', natureza: 'declarado', autor_profile_id: 'p1', em: null }],
+        pending_items: [{ texto: 'Confirmar CNPJ', origem: 'humano', natureza: 'hipotese', autor_profile_id: null, em: null }],
+      }],
+      error: null,
+    };
+    const actions = await render();
+
+    expect(actions.find(a => a.type === 'fulfill_promise')?.description).toBe('Enviar amostra');
+    expect(actions.find(a => a.type === 'resolve_pending')?.description).toBe('Confirmar CNPJ');
+  });
+
   it('contato sem pendência e sem falha continua recebendo a sugestão de oportunidade', async () => {
     const actions = await render();
 

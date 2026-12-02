@@ -1,9 +1,37 @@
 {
-  "sessao": "claude/intelligent-wright-oto3y0",
-  "atualizado": "2026-11-12T08:20Z",
-  "fase0_inventario": "concluida (30 PRs abertas em bd62fc9)",
-  "faseA_dossies": "concluida (29 dossies + verificacao adversarial; #2847 ja mergeada antes)",
-  "faseB_execucao": "interrompida: outro agente executa o mesmo backlog (mergeou #2835 #2847 #2865 #2881 #2919 #2946; fechou #2811 #2879 e abriu #2976 #2977). Para evitar supersedes duplicados e corrida de merges, esta sessao parou apos a #2974.",
-  "mergeadas_por_esta_sessao": [{"pr": 2974, "sha": "a082adc17"}],
-  "proxima_acao": "retomar a fila MERGEAR/CORRIGIR so apos combinar com o dono qual sessao fica com o backlog"
+  "sessao": "https://claude.ai/code/session_01E2amcJ37UoZRm6ZAGNgbAP",
+  "data": "2026-12-02",
+  "main_no_inicio": "f3904f1e5b42c93557df16f7ed17d75467910f53",
+  "prs_abertas_no_inicio": 22,
+  "branches_de_agente_no_inicio": 20,
+  "branches_apagadas": 0,
+  "prs_alheias_editadas_ou_fechadas": 0,
+  "fila_serial_auto_merge": [3522, 3520, 3517, 3515, 3514, 3525, 3529, 3530, 3531, 3532, 3533, 3453],
+  "prs_novas_desta_sessao": {
+    "3529": "integra #3498 #3501 #3504 #3511 #3518 (conflito no mesmo arquivo gerado + 2 colisoes de desenho)",
+    "3530": "supersede #3516 (conflito em playwright.config.ts)",
+    "3531": "supersede #3513 (docs/talkx/ESTADOS.md regerado)",
+    "3532": "inventario do banco cobre sla_violations e conversation_ownership (destrava #3453)",
+    "3533": "supersede #3519 (ancora do bitrix-api em ESTADO.md)"
+  },
+  "aguardando_dono": {
+    "3476": "DDL: cron de rebalanceamento como service_role. URGENTE: jobid 43 falhou 576x em 48h com authentication_required",
+    "3459": "DDL: delete_contact/delete_contacts apagam dados do Copiloto RADAR (LGPD, CV-115)",
+    "3458": "DDL + known-violations.json: auto-close-conversations fecha conversa e roda por cron (nenhum cron existe hoje)",
+    "3440": "DDL: expurgo e anonimizacao por prazo (LGPD-1)",
+    "3463": ".github/workflows: Dependabot codeql-action",
+    "3464": ".github/workflows: Dependabot actions-misc",
+    "3465": ".github/workflows: Dependabot ossf/scorecard-action"
+  },
+  "branches_sem_pr_auditadas": {
+    "claude/chore-desliga-bitrix-261128-2333": "obsoleta: a main mantem o Bitrix ligado e a #3519 amplia a integracao",
+    "claude/fix-talkx-conversao-source-261128-2333": "resolvida na main por outro caminho: source ?? 'api', aceito pelo CHECK"
+  },
+  "prs_fechadas_sem_merge_auditadas": {
+    "3427": "ja na main: migration 20261127160000 no ledger e GRANT ativo no banco",
+    "3431": "ja na main pela #3433 (migration 20261127200000)",
+    "3428": "ja na main pela #3403 (commit f9097fe74)",
+    "3466": "substituida pela #3525"
+  },
+  "nada_afrouxado": "nenhum diff adiciona @ts-ignore, eslint-disable, .only, skip de teste, nem toca .github/workflows, known-violations.json, replay-known-failures.json ou github-settings-baseline.json; nenhum push usou --no-verify"
 }

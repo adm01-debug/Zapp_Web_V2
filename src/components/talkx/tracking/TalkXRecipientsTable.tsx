@@ -1,13 +1,19 @@
-// TalkXRecipientsTable.tsx — N-131: aba Destinatários da campanha em andamento.
+// TalkXRecipientsTable.tsx — N-131/X150: tabela única de destinatários da campanha.
 // Lista os destinatários por paginação de cursor (keyset) via RPC
-// `talkx_campaign_recipients_page`, com filtro por status, busca por nome/telefone
-// e KPIs calculados no servidor (nunca contados sobre a página carregada).
-// Sem ações destrutivas (pertencem a N-130) e sem selo de origem/canal.
-import React, { useCallback, useState } from 'react';
-import { useQueries } from '@tanstack/react-query';
+// `talkx_campaign_recipients_page` (hook `useTalkXRecipientsPage`), com filtro por
+// status, busca por nome/telefone, "Carregar mais" e KPIs calculados no servidor
+// (nunca contados sobre a página carregada). Usada na campanha em andamento (modo
+// autônomo, polling de 15 s) e no Monitor (X150: `source` + filtros controlados +
+// ações por linha). Sem selo de origem/canal.
+import React, { useCallback, useState, type ReactNode } from 'react';
 import { Users, Search } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { supabase } from '@/lib/supabaseHelpers';
+import { InitialsAvatar } from '@/components/dashboard/overview/DashboardCard';
+import {
+  useTalkXRecipientsPage,
+  type TalkXRecipientPageRow,
+  type UseTalkXRecipientsPageResult,
+} from '@/hooks/integrations/useTalkXRecipientsPage';
 import { RailCard, StatusPill, RECIPIENT_STATUS, fmtInt, TalkXQueryBoundary, TalkXSkeletonRows } from '../talkxShared';
 
 export type RecipientRow = {
@@ -39,8 +45,6 @@ export type RecipientsPage = {
   kpis: RecipientKpis;
 };
 
-const EMPTY_KPIS: RecipientKpis = { total: 0, sent: 0, delivered: 0, failed: 0, pending: 0, outcome_unknown: 0 };
-
 const KPI_CELLS: { key: keyof RecipientKpis; label: string; tone: string }[] = [
   { key: 'total', label: 'Total', tone: 'text-foreground' },
   { key: 'sent', label: 'Enviadas', tone: 'text-dash-green' },
@@ -50,37 +54,6 @@ const KPI_CELLS: { key: keyof RecipientKpis; label: string; tone: string }[] = [
   { key: 'outcome_unknown', label: 'A confirmar', tone: 'text-dash-amber' },
 ];
 
-const PAGE_SIZE = 50;
-
-// A RPC nova (N-131) ainda não está nos tipos gerados a partir da produção:
-// cliente mínimo tipado aqui, sem `any` solto e sem eslint-disable.
-type RecipientsRpcClient = {
-  rpc: (
-    fn: string,
-    args: Record<string, unknown>,
-  ) => Promise<{ data: RecipientsPage | null; error: { message: string } | null }>;
-};
-
-async function fetchRecipientsPage(params: {
-  campaignId: string;
-  cursor: string | null;
-  status: string | null;
-  search: string | null;
-  segmentId: string | null;
-}): Promise<RecipientsPage> {
-  const client = supabase as unknown as RecipientsRpcClient;
-  const { data, error } = await client.rpc('talkx_campaign_recipients_page', {
-    p_campaign_id: params.campaignId,
-    p_page_size: PAGE_SIZE,
-    p_cursor: params.cursor,
-    p_status: params.status,
-    p_search: params.search,
-    p_segment_id: params.segmentId,
-  });
-  if (error) throw new Error(error.message);
-  return data ?? { rows: [], next_cursor: null, total: 0, kpis: EMPTY_KPIS };
-}
-
 export type SegmentOption = { id: string; name: string };
 
 interface TalkXRecipientsTableProps {
@@ -89,49 +62,58 @@ interface TalkXRecipientsTableProps {
   segmentName?: (id: string | null) => string | null;
   /** Lista de segmentos disponíveis para o filtro de segmento. */
   segments?: SegmentOption[];
+  /**
+   * X150 — resultado de `useTalkXRecipientsPage` já aberto pelo chamador (o Monitor,
+   * que controla o ritmo pelo canal ao vivo e o "Atualizar"). Com ele a tabela não
+   * busca nada; os filtros devem vir controlados (`status`, `search`).
+   */
+  source?: UseTalkXRecipientsPageResult;
+  /** Filtro de status controlado (`all` = todos); sem ele a tabela guarda o próprio. */
+  status?: string;
+  onStatusChange?: (value: string) => void;
+  /** Busca controlada; sem ela a tabela guarda a própria. */
+  search?: string;
+  onSearchChange?: (value: string) => void;
+  /** Painel de KPIs da campanha (o Monitor já tem a faixa de KPIs própria). */
+  showKpis?: boolean;
+  /** Nome acessível do filtro de status. */
+  statusAriaLabel?: string;
+  /** Avatar do contato na coluna Contato. */
+  showAvatar?: boolean;
+  /** Linha extra sob o nome (mensagem personalizada, erro do envio). */
+  renderContactExtra?: (row: TalkXRecipientPageRow) => ReactNode;
+  /** Ações por linha (reenviar, bloquear, abrir conversa); liga a coluna "Ações". */
+  renderRowActions?: (row: TalkXRecipientPageRow) => ReactNode;
 }
 
-export function TalkXRecipientsTable({ campaignId, segmentName, segments }: TalkXRecipientsTableProps) {
-  const [statusFilter, setStatusFilter] = useState('all');
+const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '—');
+
+export function TalkXRecipientsTable({
+  campaignId, segmentName, segments, source, status: statusProp, onStatusChange, search: searchProp, onSearchChange,
+  showKpis = true, statusAriaLabel = 'Filtrar por status', showAvatar = false, renderContactExtra, renderRowActions,
+}: TalkXRecipientsTableProps) {
+  const [localStatus, setLocalStatus] = useState('all');
   const [segmentFilter, setSegmentFilter] = useState('all');
-  const [search, setSearch] = useState('');
-  // Cada posição é um cursor pedido; ao entrar um novo, a página anterior continua
-  // no cache e as linhas das duas páginas aparecem juntas (accumulate).
-  const [cursors, setCursors] = useState<(string | null)[]>([null]);
+  const [localSearch, setLocalSearch] = useState('');
+  const statusFilter = statusProp ?? localStatus;
+  const search = searchProp ?? localSearch;
 
-  const status = statusFilter === 'all' ? null : statusFilter;
-  const segmentId = segmentFilter === 'all' ? null : segmentFilter;
-  const term = search.trim() || null;
-
-  const pages = useQueries({
-    queries: cursors.map((cursor) => ({
-      queryKey: ['talkx-recipients-page', campaignId, status, segmentId, term, cursor],
-      queryFn: () => fetchRecipientsPage({ campaignId, cursor, status, search: term, segmentId }),
-      refetchInterval: 15_000,
-      staleTime: 10_000,
-    })),
+  // Modo autônomo: a própria tabela abre a paginação (polling de 15 s, como antes).
+  // Com `source`, o hook interno fica desligado (campaignId null) — sem RPC duplicada.
+  const own = useTalkXRecipientsPage({
+    campaignId: source ? null : campaignId,
+    status: statusFilter,
+    segmentId: segmentFilter,
+    search,
+    refetchInterval: 15_000,
   });
+  const page = source ?? own;
+  const { rows, total, kpis, hasMore, isLoading, isFetching, isFetchingMore, isError, error } = page;
 
-  const first = pages[0];
-  const last = pages[pages.length - 1];
-  const rows = pages.flatMap((p) => p.data?.rows ?? []);
-  const total = first?.data?.total ?? 0;
-  const kpis = first?.data?.kpis ?? EMPTY_KPIS;
-  const nextCursor = last?.data?.next_cursor ?? null;
-
-  // Só a primeira página mostra o esqueleto: carregar mais não pode apagar a lista.
-  const isLoading = first?.isLoading ?? true;
-  const isFetching = pages.some((p) => p.isFetching);
-  const isError = pages.some((p) => p.isError);
-  const error = (pages.find((p) => p.error)?.error as Error | null | undefined) ?? null;
-
-  const resetToFirstPage = useCallback(() => { setCursors([null]); }, []);
-  const handleStatusChange = useCallback((v: string) => { setStatusFilter(v); resetToFirstPage(); }, [resetToFirstPage]);
-  const handleSegmentChange = useCallback((v: string) => { setSegmentFilter(v); resetToFirstPage(); }, [resetToFirstPage]);
-  const handleSearchChange = useCallback((v: string) => { setSearch(v); resetToFirstPage(); }, [resetToFirstPage]);
-  const loadMore = useCallback(() => {
-    if (nextCursor && !cursors.includes(nextCursor)) setCursors((prev) => [...prev, nextCursor]);
-  }, [nextCursor, cursors]);
+  // Trocar filtro volta à primeira página: o hook zera os cursores quando o filtro muda.
+  const handleStatusChange = useCallback((v: string) => { (onStatusChange ?? setLocalStatus)(v); }, [onStatusChange]);
+  const handleSearchChange = useCallback((v: string) => { (onSearchChange ?? setLocalSearch)(v); }, [onSearchChange]);
+  const columns = ['Contato', 'Telefone', 'Segmento', 'Status', 'Enviada em', 'Entregue em', ...(renderRowActions ? ['Ações'] : [])];
 
   return (
     <RailCard title="Destinatários">
@@ -149,7 +131,7 @@ export function TalkXRecipientsTable({ campaignId, segmentName, segments }: Talk
           />
         </div>
         <Select value={statusFilter} onValueChange={handleStatusChange}>
-          <SelectTrigger aria-label="Filtrar por status" className="h-8 w-auto bg-input/40 border-border/70 text-xs min-w-[130px]">
+          <SelectTrigger aria-label={statusAriaLabel} className="h-8 w-auto bg-input/40 border-border/70 text-xs min-w-[130px]">
             <SelectValue placeholder="Todos" />
           </SelectTrigger>
           <SelectContent>
@@ -158,7 +140,7 @@ export function TalkXRecipientsTable({ campaignId, segmentName, segments }: Talk
           </SelectContent>
         </Select>
         {segments && segments.length > 0 && (
-          <Select value={segmentFilter} onValueChange={handleSegmentChange}>
+          <Select value={segmentFilter} onValueChange={setSegmentFilter}>
             <SelectTrigger aria-label="Filtrar por segmento" className="h-8 w-auto bg-input/40 border-border/70 text-xs min-w-[140px]">
               <SelectValue placeholder="Todos os segmentos" />
             </SelectTrigger>
@@ -174,7 +156,7 @@ export function TalkXRecipientsTable({ campaignId, segmentName, segments }: Talk
       <TalkXQueryBoundary
         query={{ isLoading, isFetching, isError, error }}
         entity="informações dos destinatários"
-        onRetry={() => { void first?.refetch(); }}
+        onRetry={() => page.refetch()}
         skeleton={<div className="p-4"><TalkXSkeletonRows rows={5} /></div>}
         isEmpty={rows.length === 0}
         empty={(
@@ -185,38 +167,51 @@ export function TalkXRecipientsTable({ campaignId, segmentName, segments }: Talk
         )}
       >
         {/* Painel KPI — vem pronto do servidor (toda a campanha), nunca das linhas carregadas */}
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 px-4 py-3 border-b border-border/40">
-          {KPI_CELLS.map((c) => (
-            <div key={c.key} className="text-center">
-              <p className={`text-lg font-bold ${c.tone}`}>{fmtInt(kpis[c.key])}</p>
-              <p className="text-2xs text-foreground-secondary">{c.label}</p>
-            </div>
-          ))}
-        </div>
+        {showKpis && (
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 px-4 py-3 border-b border-border/40">
+            {KPI_CELLS.map((c) => (
+              <div key={c.key} className="text-center">
+                <p className={`text-lg font-bold ${c.tone}`}>{fmtInt(kpis[c.key])}</p>
+                <p className="text-2xs text-foreground-secondary">{c.label}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[540px] border-collapse">
             <thead><tr>
-              {['Contato', 'Telefone', 'Segmento', 'Status', 'Enviada em', 'Entregue em'].map((h) => (
+              {columns.map((h) => (
                 <th key={h} className="text-left text-2xs font-semibold text-foreground-secondary px-4 py-2">{h}</th>
               ))}
             </tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id} className="border-t border-border/40 hover:bg-muted/10">
-                  <td className="px-4 py-2.5 text-xs font-medium text-foreground truncate max-w-[180px]">{r.contacts?.name ?? '—'}</td>
+                  <td className="px-4 py-2.5 text-xs max-w-[220px]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {showAvatar && <InitialsAvatar name={r.contacts?.name || '?'} src={r.contacts?.avatar_url} size={28} />}
+                      <div className="min-w-0">
+                        <p className="font-medium text-foreground truncate">{r.contacts?.name ?? '—'}</p>
+                        {renderContactExtra?.(r)}
+                      </div>
+                    </div>
+                  </td>
                   <td className="px-4 py-2.5 text-xs text-foreground-secondary font-mono">{r.contacts?.phone ?? '—'}</td>
                   <td className="px-4 py-2.5 text-xs text-foreground-secondary truncate max-w-[160px]">{segmentName?.(r.segment_id ?? null) ?? '—'}</td>
                   <td className="px-4 py-2.5 text-xs"><StatusPill status={r.status} map={RECIPIENT_STATUS} /></td>
-                  <td className="px-4 py-2.5 text-2xs text-muted-foreground">{r.sent_at ? new Date(r.sent_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '—'}</td>
-                  <td className="px-4 py-2.5 text-2xs text-muted-foreground">{r.delivered_at ? new Date(r.delivered_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '—'}</td>
+                  <td className="px-4 py-2.5 text-2xs text-muted-foreground">{fmtTime(r.sent_at)}</td>
+                  <td className="px-4 py-2.5 text-2xs text-muted-foreground">{fmtTime(r.delivered_at)}</td>
+                  {renderRowActions && <td className="px-4 py-2.5 text-right">{renderRowActions(r)}</td>}
                 </tr>
               ))}
             </tbody>
           </table>
-          {nextCursor && (
+          {hasMore && (
             <div className="p-3 text-center">
-              <button type="button" onClick={loadMore} className="text-xs font-semibold text-primary hover:underline">Carregar mais</button>
+              <button type="button" onClick={page.loadMore} disabled={isFetchingMore} className="text-xs font-semibold text-primary hover:underline disabled:opacity-60">
+                {isFetchingMore ? 'Carregando…' : 'Carregar mais'}
+              </button>
             </div>
           )}
         </div>

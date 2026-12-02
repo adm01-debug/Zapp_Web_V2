@@ -1,6 +1,9 @@
 # CT-003 — 150+ contatos de teste no banco local
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516
+  - `scripts/db/seed-contatos-redesign-local.sql` ganhou mais 130 contatos gerados (ids 41-170): ~170 no total, ~168 visíveis, com os 6 tipos + sem tipo, e-mail em 2 de cada 3, retrato em 1 de cada 4 e empresa em 1 de cada 5. Continua só DML, idempotente e com as 3 travas anti-produção.
+  - O wrapper agora exige >= 150 contatos e >= 148 visíveis (antes 38-45 e 36-43). Rodado contra Postgres 16 descartável: antes 0 · 1ª aplicação 170 · 2ª 170, 18 checagens OK; `--rollback` voltou a 0.
+  - Fora: `assigned_to` (vários vendedores) não é preenchido — depende de perfis existentes no banco local. Não rodado no banco local real da tarefa (`zapp-db-local`), só numa tabela `contacts` mínima com as mesmas colunas e restrições usadas.
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 

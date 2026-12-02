@@ -25,8 +25,10 @@ interface DemandPredictionProps {
 export function DemandPrediction({ data: externalData, currentCapacity, className }: DemandPredictionProps) {
   const onlineCapacity = useOnlineCapacity();
   const capacidade = currentCapacity ?? onlineCapacity;
-  const { data, insights } = useDemandPrediction(externalData, capacidade);
+  const { data, insights, backtest, methodology, isLoading, isError } = useDemandPrediction(externalData, capacidade);
   const [hoveredPoint, setHoveredPoint] = useState<PredictionPoint | null>(null);
+  // Carregando ou erro: a série está vazia; não mostrar tendência/capacidade/gráfico inventados a partir de zeros.
+  const semDados = isLoading || isError;
 
   interface TooltipPayload { payload: PredictionPoint; }
 
@@ -39,20 +41,16 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
         {point.actual !== undefined && (
           <div className="text-sm flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-primary" />
-            <span>Atual: {point.actual}</span>
+            <span>Observado: {point.actual}</span>
           </div>
         )}
-        {point.isPrediction && (
-          <>
-            <div className="text-sm flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-secondary" />
-              <span>Previsto: {point.predicted}</span>
-            </div>
-            <div className="text-xs text-muted-foreground mt-1">
-              Intervalo: {point.lower} - {point.upper}
-            </div>
-          </>
-        )}
+        <div className="text-sm flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-secondary" />
+          <span>Estimado: {point.predicted}</span>
+        </div>
+        <div className="text-xs text-muted-foreground mt-1">
+          Faixa 7 dias: {point.lower} - {point.upper}
+        </div>
       </div>
     );
   };
@@ -73,17 +71,15 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
             <TooltipTrigger>
               <Info className="w-4 h-4 text-muted-foreground" />
             </TooltipTrigger>
-            <TooltipContent className="max-w-xs">
-              Estimativa simples: repete a média de mensagens por hora dos últimos
-              7 dias. Não é modelo estatístico nem tem nível de confiança calculado.
-              A faixa sombreada é uma margem de ±20% (mínimo 2 mensagens), que cresce
-              1 mensagem por hora de distância — serve como referência, não como garantia.
+            <TooltipContent className="max-w-xs" data-testid="demand-methodology">
+              {methodology} Não é modelo estatístico: serve como referência, não como garantia.
             </TooltipContent>
           </Tooltip>
         </div>
       </CardHeader>
       
       <CardContent>
+        {!semDados && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           <InsightCard label="Tendência" value={insights.trend === 'up' ? 'Subindo' : 'Descendo'}
             icon={insights.trend === 'up' ? TrendingUp : TrendingDown}
@@ -97,11 +93,30 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
             color={insights.capacityRisk ? 'text-destructive' : 'text-success'}
             alert={insights.capacityRisk} />
         </div>
+        )}
 
+        <p className="text-xs text-muted-foreground mb-3" data-testid="demand-backtest">
+          {isLoading
+            ? 'Carregando histórico de mensagens…'
+            : isError
+              ? 'Não foi possível carregar o histórico de mensagens agora.'
+              : backtest && backtest.n > 0
+                ? `Erro médio nas últimas ${backtest.n} horas completas: ${backtest.mae} msgs${backtest.mape !== null ? ` (${backtest.mape}%)` : ' (sem mensagens observadas para calcular %)'}`
+                : 'Sem horas completas de hoje para medir o erro da estimativa.'}
+        </p>
+
+        {semDados ? (
+          <div
+            className={cn('h-64 rounded-lg bg-muted/30', isLoading && 'animate-pulse')}
+            data-testid="demand-sem-dados"
+            aria-hidden="true"
+          />
+        ) : (
+        <>
         <div
           className="h-64"
           role="img"
-          aria-label={`Previsão de demanda: ${data.length} pontos, com dados reais, média e faixa estimada de ±20%`}
+          aria-label={`Previsão de demanda: ${data.length} pontos, com o observado de hoje, a estimativa pela média de 7 dias e a faixa mín–máx`}
         >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
@@ -137,11 +152,13 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
         </div>
 
         <div className="flex items-center justify-center gap-6 mt-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-primary" /><span>Dados Reais</span></div>
-          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-secondary border-dashed border-t-2 border-secondary" /><span>Média 7 dias</span></div>
-          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Faixa estimada (±20%)</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-primary" /><span>Observado (hoje)</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-secondary border-dashed border-t-2 border-secondary" /><span>Estimado (média 7 dias, mesma hora)</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Faixa (mín–máx 7 dias)</span></div>
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-destructive border-dashed border-t-2 border-destructive" /><span>Capacidade Máxima</span></div>
         </div>
+        </>
+        )}
       </CardContent>
     </Card>
   );

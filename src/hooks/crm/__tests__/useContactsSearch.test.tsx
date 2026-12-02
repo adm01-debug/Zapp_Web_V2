@@ -245,10 +245,10 @@ describe('useContactsSearch — RPCs por página (último contato e exclusão)',
       ],
       error: null,
     };
+    // Contrato SEC-RLS-03: contato sem permissão (c2) não volta como linha.
     h.results[DELETABLE] = {
       data: [
         { contact_id: 'c1', can_delete: true },
-        { contact_id: 'c2', can_delete: false },
         { contact_id: 'c3', can_delete: true },
       ],
       error: null,
@@ -294,6 +294,16 @@ describe('useContactsSearch — RPCs por página (último contato e exclusão)',
     expect(result.current.contacts).toHaveLength(2);
     expect(result.current.contacts.every((c) => 'can_delete' in c)).toBe(true);
     expect(result.current.contacts.every((c) => c.can_delete === undefined)).toBe(true);
+  });
+
+  it('RPC de exclusão ok sem nenhuma linha: todos os contatos da página ficam can_delete=false', async () => {
+    h.results[SEARCH] = { data: [contato('c1'), contato('c2')], error: null };
+    h.results[DELETABLE] = { data: [], error: null };
+    const { result, queryClient } = setup();
+
+    await waitFor(() => expect(estado(queryClient, 'contacts-can-delete')?.state.status).toBe('success'));
+    await waitFor(() => expect(result.current.contacts.every((c) => c.can_delete === false)).toBe(true));
+    expect(result.current.contacts).toHaveLength(2);
   });
 
   it('lista vazia não dispara as RPCs por página', async () => {

@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Progress } from '@/components/ui/progress';
-import { type AnalysisData, sentimentConfig, churnConfig, performanceLabels } from './analysisConfigs';
+import { type AnalysisData, sentimentConfig, churnConfig, performanceLabels, ESTIMATED_SATISFACTION_LABEL, ESTIMATED_SATISFACTION_HINT } from './analysisConfigs';
 
 interface SentimentTabProps {
   analysis: AnalysisData;
@@ -47,7 +47,7 @@ export function SentimentTab({ analysis, sentimentScore, currentSentiment, analy
           {analysis.customerSatisfaction !== undefined && (
             <div className="border-t border-border pt-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-muted-foreground">CSAT Estimado</span>
+                <span className="text-xs text-muted-foreground" title={ESTIMATED_SATISFACTION_HINT}>{ESTIMATED_SATISFACTION_LABEL}</span>
                 <div className="flex items-center gap-0.5">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <Star key={star} className={`h-3.5 w-3.5 ${star <= (analysis.customerSatisfaction || 0) ? 'fill-warning text-warning' : 'text-muted'}`} />

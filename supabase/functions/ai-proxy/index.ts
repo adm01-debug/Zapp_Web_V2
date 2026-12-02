@@ -26,8 +26,8 @@ import { handleCors, errorResponse, jsonResponse, Logger, requireEnv, requireAut
 import { z, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { logAiUsageDetached, extractTokenUsage, extractUserIdFromRequest, medirStream, registrarConsumoDeDiagnostico } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { callLovableAI, callOpenAICompatible, callCustomWebhook, withRetry } from "../_shared/ai-providers.ts";
-import { validateAiProviderSecretName } from "../_shared/ai-provider-egress.ts";
+import { callLovableAI, callOpenAICompatible, callCustomWebhook, LOVABLE_AI_ENDPOINT, withRetry } from "../_shared/ai-providers.ts";
+import { validateAiProviderEndpoint, validateAiProviderSecretBinding } from "../_shared/ai-provider-egress.ts";
 import {
   AiRoutingError,
   resolveProvider,
@@ -109,15 +109,29 @@ class ProviderConfigError extends Error {
   }
 }
 
+/**
+ * Endpoint validado (IA-016) ou falha de configuração ANTES do fetch: só https
+ * público, sem credencial embutida, IP literal, porta não padrão ou host interno.
+ * A mensagem não repete a URL.
+ */
+function requireProviderEndpoint(raw: string): string {
+  const result = validateAiProviderEndpoint(raw);
+  if (!result.ok) {
+    throw new ProviderConfigError(`Endpoint inválido para este provedor: ${result.reason}.`);
+  }
+  return raw;
+}
+
 /** Segredo do provedor ou falha de configuração (nunca chamar o provedor sem chave). */
-function requireProviderSecret(secretName: string | null): string {
+function requireProviderSecret(secretName: string | null, endpoint: string): string {
   if (!secretName) {
     throw new ProviderConfigError("api_key_secret_name nao configurado para este provedor.");
   }
   // IA-EGRESS-001: nome vem do banco (configurável). Só passa nome que esteja na
   // ALLOWLIST explícita de credenciais de provedor — qualquer outro secret
   // (de infraestrutura ou não enumerado) não pode virar credencial de provedor.
-  const secretValidation = validateAiProviderSecretName(secretName);
+  // IA-017: e a chave só sai para o host do próprio provedor.
+  const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
   if (!secretValidation.ok) {
     throw new ProviderConfigError(`Nome de secret inválido para este provedor: ${secretValidation.reason}.`);
   }
@@ -330,19 +344,20 @@ function dispatchProvider(
 ): () => Promise<Response> {
   switch (provider.provider_type) {
     case 'lovable_ai': {
-      const apiKey = requireProviderSecret('LOVABLE_API_KEY');
+      const apiKey = requireProviderSecret('LOVABLE_API_KEY', LOVABLE_AI_ENDPOINT);
       return () => callLovableAI({ messages, apiKey, model: model ?? undefined, tools, toolChoice, stream, options: timeoutOptions(options) });
     }
     case 'openai_compatible':
     case 'google_gemini': {
       if (!provider.api_endpoint) throw new ProviderConfigError("Endpoint da API nao configurado para este provedor.");
-      const apiKey = requireProviderSecret(provider.api_key_secret_name);
+      const endpoint = requireProviderEndpoint(provider.api_endpoint);
+      const apiKey = requireProviderSecret(provider.api_key_secret_name, endpoint);
       const config = chatProviderConfig(provider.config, options.responseFormat);
       // R2-API-032: o orçamento do diagnóstico é decidido pelo servidor — entra
       // DEPOIS do filtro para que um max_tokens do painel não o derrube.
       if (typeof options.maxTokens === "number") config["max_tokens"] = options.maxTokens;
       return () => callOpenAICompatible({
-        endpoint: provider.api_endpoint!, apiKey, messages,
+        endpoint, apiKey, messages,
         model: model ?? undefined, tools, toolChoice, stream, config,
         options: timeoutOptions(options),
       });
@@ -350,13 +365,15 @@ function dispatchProvider(
     case 'custom_webhook':
     case 'custom_agent': {
       if (!provider.api_endpoint) throw new ProviderConfigError("Endpoint nao configurado para este agente/webhook.");
+      const endpoint = requireProviderEndpoint(provider.api_endpoint);
       const secretName = provider.api_key_secret_name;
       // IA-EGRESS-001: o webhook também manda a chave por cabeçalho; o nome do
       // secret vem do banco (configurável) e só passa se estiver na allowlist de
       // credenciais de provedor.
       let apiKey: string | undefined;
       if (secretName) {
-        const secretValidation = validateAiProviderSecretName(secretName);
+        // IA-017: a chave só vai ao webhook se o host dele for o do provedor da chave.
+        const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
         if (!secretValidation.ok) {
           throw new ProviderConfigError(`Nome de secret inválido para este provedor: ${secretValidation.reason}.`);
         }
@@ -364,7 +381,7 @@ function dispatchProvider(
       }
       // `callCustomWebhook` não recebe `options` (desenho congelado): sem teto próprio aqui.
       const config = webhookProviderConfig(provider.config);
-      return () => callCustomWebhook({ endpoint: provider.api_endpoint!, apiKey, messages, config });
+      return () => callCustomWebhook({ endpoint, apiKey, messages, config });
     }
     default:
       // Tipo desconhecido não tem caminho de chamada. Antes caía no OpenRouter fixo por

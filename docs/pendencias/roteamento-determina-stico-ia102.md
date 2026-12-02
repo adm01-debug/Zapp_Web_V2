@@ -1,6 +1,9 @@
 # IA-102 — Roteamento determinístico
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3508
+  - Feito: política única `supabase/functions/_shared/ai-queue-policy.ts` aplicada no `ai-auto-tag` antes de gravar `contacts.queue_id` (também para admin/supervisor): fila precisa estar entre as ativas e não pausadas oferecidas ao prompt, o chamador precisa poder rotear e, se a conexão do contato tem filas vinculadas, a fila precisa estar entre elas; erro de leitura não aplica. A decisão volta em `evidence.queueDecision`.
+  - Simulação: `dryRun: true` no corpo calcula etiquetas e decisão de fila sem gravar etiquetas, contato nem notificação (consome a cota de IA).
+  - Fora: "sugerir por padrão em vez de executar", modo de automação e tela de simulação (decisão de produto).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

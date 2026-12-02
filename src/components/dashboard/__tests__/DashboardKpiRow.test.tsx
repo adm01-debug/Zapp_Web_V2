@@ -24,7 +24,7 @@ describe('DashboardKpiRow', () => {
       <DashboardKpiRow
         stats={{ openConversations: 18, pendingConversations: 6, onlineAgents: 3, totalAgents: 3 }}
         realtime={baseRealtime()}
-        kpi={{ resolvedToday: 12, resolvedYesterday: 10, deltaResolvedPct: 20, resolvedHourly8: [1, 1, 1, 1, 2, 2, 2, 2], avgResponseToday: 161, avgResponseYesterday: 180, p90ResponseToday: 200, deltaResponsePct: -10, responseHourly8: [10, 10, 10, 10, 20, 20, 20, 20], slaBreachedToday: 1 }}
+        kpi={{ periodEndHonored: true, resolvedToday: 12, resolvedYesterday: 10, deltaResolvedPct: 20, resolvedHourly8: [1, 1, 1, 1, 2, 2, 2, 2], avgResponseToday: 161, avgResponseYesterday: 180, p90ResponseToday: 200, deltaResponsePct: -10, responseHourly8: [10, 10, 10, 10, 20, 20, 20, 20], slaBreachedToday: 1 }}
         isStaff
       />,
     );
@@ -59,7 +59,7 @@ describe('DashboardKpiRow', () => {
       <DashboardKpiRow
         stats={{ openConversations: 4, pendingConversations: 1, onlineAgents: 3, totalAgents: 3 }}
         realtime={baseRealtime({ unreadMessages: 2 })}
-        kpi={{ resolvedToday: 3, resolvedYesterday: 2, deltaResolvedPct: null, resolvedHourly8: [0, 0, 0, 1, 1, 1, 0, 0], avgResponseToday: 90, avgResponseYesterday: 100, p90ResponseToday: 150, deltaResponsePct: null, responseHourly8: [0, 0, 0, 10, 10, 10, 0, 0], slaBreachedToday: 0 }}
+        kpi={{ periodEndHonored: true, resolvedToday: 3, resolvedYesterday: 2, deltaResolvedPct: null, resolvedHourly8: [0, 0, 0, 1, 1, 1, 0, 0], avgResponseToday: 90, avgResponseYesterday: 100, p90ResponseToday: 150, deltaResponsePct: null, responseHourly8: [0, 0, 0, 10, 10, 10, 0, 0], slaBreachedToday: 0 }}
         isStaff={false}
         myActiveConversations={7}
       />,
@@ -69,7 +69,39 @@ describe('DashboardKpiRow', () => {
     await waitFor(() => expect(screen.getByText('7')).toBeInTheDocument());
     expect(screen.getByText('Fila: Conversas Abertas')).toBeInTheDocument();
     expect(screen.getByText('Fila: Não Lidas')).toBeInTheDocument();
-    expect(screen.getByText('Meu Tempo Médio de Resposta')).toBeInTheDocument();
+    expect(screen.getByText('Meu Tempo Mediano de Resposta')).toBeInTheDocument();
     expect(screen.getByText('Minhas Resolvidas Hoje')).toBeInTheDocument();
+  });
+
+  it('DASH-029: o tempo de resposta se chama mediana e o tooltip separa mediana, p90 e média das barras', () => {
+    const kpiBase = { periodEndHonored: true, resolvedToday: 1, resolvedYesterday: 1, deltaResolvedPct: null, resolvedHourly8: [0, 0, 0, 0, 0, 0, 0, 0], avgResponseToday: 90, avgResponseYesterday: 100, deltaResponsePct: null, responseHourly8: [0, 0, 0, 0, 0, 0, 0, 0], slaBreachedToday: 0 };
+    const { rerender } = render(
+      <DashboardKpiRow
+        stats={{ openConversations: 0, pendingConversations: 0, onlineAgents: 0, totalAgents: 0 }}
+        realtime={baseRealtime()}
+        kpi={{ ...kpiBase, p90ResponseToday: 200 }}
+        isStaff
+      />,
+    );
+    expect(screen.getByText('Tempo Mediano de Resposta')).toBeInTheDocument();
+    const titulo = screen.getByTestId('kpi-response-tooltip').getAttribute('title') ?? '';
+    expect(titulo).toContain('Mediana do período');
+    expect(titulo).toContain('p90: 3m 20s');
+    expect(titulo).toContain('Barras: média por faixa de 3h');
+    expect(titulo).not.toContain('hoje');
+
+    // Sem p90 a explicação mediana × média das barras continua lá.
+    rerender(
+      <DashboardKpiRow
+        stats={{ openConversations: 0, pendingConversations: 0, onlineAgents: 0, totalAgents: 0 }}
+        realtime={baseRealtime()}
+        kpi={{ ...kpiBase, p90ResponseToday: null }}
+        isStaff
+      />,
+    );
+    const semP90 = screen.getByTestId('kpi-response-tooltip').getAttribute('title') ?? '';
+    expect(semP90).toContain('Mediana do período');
+    expect(semP90).not.toContain('p90');
+    expect(semP90).toContain('Barras: média por faixa de 3h');
   });
 });

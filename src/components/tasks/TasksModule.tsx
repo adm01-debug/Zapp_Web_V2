@@ -318,7 +318,13 @@ export function TasksModule() {
 
   return (
     <TasksUiProvider>
-    <div data-testid="tasks-module" className="flex flex-col h-full gap-4">
+    {/* E15: tasks é layout:'full' (o ViewContainer não envolve com o gutter),
+        então o módulo aplica o próprio — px-4/pt-2 no celular, como o
+        compactGutter, e --layout-gutter a partir de md. */}
+    <div
+      data-testid="tasks-module"
+      className="flex flex-col h-full gap-4 px-4 pt-2 md:px-[var(--layout-gutter)] md:pt-[var(--layout-gutter)]"
+    >
       {/* Etapa 78: região viva única do módulo — narra criar, concluir, mover e
           desfazer sem roubar o foco de quem usa leitor de tela. */}
       <div
@@ -397,7 +403,8 @@ export function TasksModule() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.12 }}
-          className="flex-1 min-h-0 overflow-auto"
+          data-testid="tasks-mode-content"
+          className="flex-1 min-h-0 overflow-auto pb-4 md:pb-[var(--layout-gutter)]"
         >
           {mode === 'list' && (
             <TasksListMode
