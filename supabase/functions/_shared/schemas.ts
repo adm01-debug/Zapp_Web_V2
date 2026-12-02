@@ -71,6 +71,45 @@ export function measureConversationContext(
   };
 }
 
+/** IA-070 — impressão digital do recorte analisado, gravada em `coverage`. */
+export type ConversationContextFingerprint = {
+  lastMessageAt: string | null;
+  lastMessageId: string | null;
+  fingerprint: string;
+};
+
+/**
+ * Impressão digital determinística do recorte (IA-070): o instante da mensagem
+ * mais nova e um hash curto (FNV-1a 32 bits, hex) de `id|created_at` em ordem.
+ * Com isso o frontend sabe se chegaram mensagens DEPOIS da análise e rotula a
+ * análise como desatualizada. Não altera `measureConversationContext` (o
+ * envelope `context` continua com o mesmo contrato).
+ */
+export function fingerprintConversationContext(
+  messages: Array<{ id?: string; created_at?: string }>,
+): ConversationContextFingerprint {
+  let lastMessageAt: string | null = null;
+  let lastMessageId: string | null = null;
+  let lastMs = -Infinity;
+  let hash = 0x811c9dc5;
+  for (const m of messages) {
+    const id = typeof m.id === 'string' ? m.id : '';
+    const createdAt = typeof m.created_at === 'string' ? m.created_at : '';
+    const key = `${id}|${createdAt};`;
+    for (let i = 0; i < key.length; i++) {
+      hash ^= key.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    const ms = Date.parse(createdAt);
+    if (Number.isFinite(ms) && ms > lastMs) {
+      lastMs = ms;
+      lastMessageAt = new Date(ms).toISOString();
+      lastMessageId = id || null;
+    }
+  }
+  return { lastMessageAt, lastMessageId, fingerprint: (hash >>> 0).toString(16).padStart(8, '0') };
+}
+
 /** Refinamento compartilhado: recusa o contexto que estoura os tetos agregados. */
 function withConversationBudget<T extends z.ZodTypeAny>(schema: T): T {
   return schema.superRefine((payload: unknown, ctx: z.RefinementCtx) => {
@@ -155,6 +194,8 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
 export const AiAutoTagSchema = z.object({
   contactId: z.string().uuid().optional().nullable(),
   messages: z.array(MessageSchema).max(100).optional(),
+  /** IA-102 — simulação: decide etiquetas/fila sem gravar nada. */
+  dryRun: z.boolean().optional(),
 });
 
 export const AiChurnAnalysisSchema = z.object({

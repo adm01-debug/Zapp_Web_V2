@@ -332,6 +332,46 @@ Deno.test(
 );
 
 Deno.test(
+  "IA-025: provedor 200 sem `text` (ou com tipo errado) grava failed e devolve 502 — nunca completed vazio",
+  async () => {
+    for (const corpo of [{}, { text: 42 }, { words: [] }]) {
+      const capture: StoreCapture = { writes: [], loads: [] };
+      const deps = baseDeps({
+        ...stubStore(capture),
+        downloadAudio: () =>
+          Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
+        fetch: capturingFetch({ form: null }, corpo),
+      });
+
+      const res = await handleTranscribeAudio(makeRequest(), deps);
+      assertEquals(res.status, 502, `saída inválida vira 502 (${JSON.stringify(corpo)})`);
+      const statuses = capture.writes.map((w) => w.write.status);
+      assertEquals(statuses[statuses.length - 1], "failed", "o último estado gravado é failed");
+      assert(!statuses.includes("completed"), "não grava completed com saída inválida");
+    }
+  },
+);
+
+Deno.test(
+  "IA-025: provedor 200 com `text` vazio (áudio sem fala) continua completed",
+  async () => {
+    const capture: StoreCapture = { writes: [], loads: [] };
+    const deps = baseDeps({
+      ...stubStore(capture),
+      downloadAudio: () =>
+        Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
+      fetch: capturingFetch({ form: null }, { text: "" }),
+    });
+
+    const res = await handleTranscribeAudio(makeRequest(), deps);
+    assertEquals(res.status, 200, "áudio sem fala é resultado legítimo");
+    const statuses = capture.writes.map((w) => w.write.status);
+    assertEquals(statuses[statuses.length - 1], "completed", "grava completed");
+    assertEquals(capture.writes[capture.writes.length - 1].write.transcription, "", "com texto vazio");
+  },
+);
+
+Deno.test(
   "SL-195b: 400 do provedor (formato inválido) também grava failed",
   async () => {
     const capture: StoreCapture = { writes: [], loads: [] };

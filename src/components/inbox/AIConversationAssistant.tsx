@@ -30,6 +30,7 @@ import { normalizeScore } from '@/lib/ai-values';
 import { buildPeriodKey, useAiRequestGeneration } from '@/lib/aiRequest/context';
 import { mascararParaIA } from '@/hooks/copilot/useDataMasking';
 import { ImageAnalysisPanel } from './ai-tools/ImageAnalysisPanel';
+import { getAnalysisFreshness, staleLabel } from './ai-tools/analysisFreshness';
 
 interface AIConversationAssistantProps {
   messages: AnalysisMessage[];
@@ -171,7 +172,8 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
         return;
       }
 
-      setAnalysis(analysisData);
+      // O id da linha gravada acompanha a análise exibida (IA-070: frescura).
+      setAnalysis({ ...analysisData, analysisId: payload?.analysisId ?? analysisData.analysisId ?? null });
       setActiveTab('resumo');
       await refetch();
 
@@ -210,6 +212,11 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
   }, []);
 
   const sentimentTrend = getSentimentTrend();
+  // IA-070 — a análise exibida fica DESATUALIZADA quando chegaram mensagens
+  // depois do recorte analisado. Compara com o recorte visível (filteredMessages),
+  // não com todas: período personalizado do passado não acusa desatualização.
+  const displayedAnalysisRow = analysis?.analysisId ? analyses.find((a) => a.id === analysis.analysisId) : undefined;
+  const freshness = getAnalysisFreshness(displayedAnalysisRow, filteredMessages);
   const currentSentiment = analysis?.sentiment || 'neutro';
   const SentimentIcon = sentimentConfig[currentSentiment]?.icon || Minus;
   // Nota ausente/inválida fica `null` — a UI omite em vez de mostrar 50% (IA-023).
@@ -268,7 +275,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
           {isLoading ? 'Analisando...' : serverPeriod ? 'Analisar (histórico do período)' : `Analisar (${filteredMessages.length} msgs)`}
         </Button>
         {canAnalyze && !isLoading && !analysis && (
-          <p className="text-[9px] text-muted-foreground">Resumo · Sentimento · Pontos-chave · Histórico</p>
+          <p className="text-3xs text-muted-foreground">Resumo · Sentimento · Pontos-chave · Histórico</p>
         )}
       </div>
 
@@ -350,6 +357,16 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
         </motion.div>
       )}
 
+      {analysis && !isLoading && freshness.stale && (
+        <div
+          role="status"
+          className="flex items-center gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{staleLabel(freshness.newMessages)} desde esta análise. Use &quot;Reanalisar conversa&quot; para atualizar.</span>
+        </div>
+      )}
+
       {analysis && !isLoading && (
         <AnalysisTabs
           analysis={analysis}
@@ -358,6 +375,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
           sentimentScore={sentimentScore}
           currentSentiment={currentSentiment}
           analyses={analyses}
+          messages={filteredMessages}
           historyLoading={historyLoading}
           isTtsPlaying={isTtsPlaying}
           isTtsLoading={isTtsLoading}

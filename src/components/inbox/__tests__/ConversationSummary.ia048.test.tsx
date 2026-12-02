@@ -129,4 +129,63 @@ describe('ConversationSummary — descarte de resposta superada (IA-048)', () =>
 
     expect(await screen.findByTestId('summary-result')).toBeInTheDocument();
   });
+
+  // IA-185 — cancelamento durante a geração e disparo repetido.
+  it('desmontar com o resumo em voo não dispara toast de sucesso', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    const { unmount } = render(
+      <ConversationSummary messages={makeMessages(12)} contactName="Ana" contactId="contact-A" />,
+    );
+    fireEvent.click(screen.getByText(/Gerar resumo/));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    unmount();
+
+    await act(async () => {
+      pending.resolve({ data: { status: 'ok', data: summaryFor('Ana') }, error: null });
+    });
+
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(toastMock.error).not.toHaveBeenCalled();
+  });
+
+  it('desmontar com o resumo em voo que FALHA não dispara toast de erro', async () => {
+    let rejectInvoke!: (err: Error) => void;
+    invokeMock.mockReturnValue(new Promise((_res, rej) => { rejectInvoke = rej; }));
+
+    const { unmount } = render(
+      <ConversationSummary messages={makeMessages(12)} contactName="Ana" contactId="contact-A" />,
+    );
+    fireEvent.click(screen.getByText(/Gerar resumo/));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    unmount();
+
+    await act(async () => {
+      rejectInvoke(new Error('rede caiu'));
+    });
+
+    expect(toastMock.error).not.toHaveBeenCalled();
+    expect(toastMock.success).not.toHaveBeenCalled();
+  });
+
+  it('duplo clique com o resumo em voo faz UMA só chamada à IA', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    render(<ConversationSummary messages={makeMessages(12)} contactName="Ana" contactId="contact-A" />);
+    const botao = screen.getByRole('button', { name: /Gerar resumo/ });
+    fireEvent.click(botao);
+    await waitFor(() => expect(botao).toBeDisabled());
+    fireEvent.click(botao);
+
+    await act(async () => {
+      pending.resolve({ data: { status: 'ok', data: summaryFor('Ana') }, error: null });
+    });
+
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+    expect(toastMock.success).toHaveBeenCalledTimes(1);
+  });
 });

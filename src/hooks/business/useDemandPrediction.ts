@@ -37,6 +37,10 @@ export const DEMAND_METHODOLOGY =
   'anteriores. Faixa: menor e maior valor dessa hora nesses 7 dias. Erro: diferença média entre ' +
   'estimado e observado nas últimas horas completas de hoje.';
 
+/** DASH-079: `message_count` e bigint e o PostgREST pode entregar string; hora/contagem
+ * invalida e descartada em vez de contaminar a soma com NaN ou concatenacao de texto. */
+const paraNumero = (v: unknown) => (v === null || v === undefined || v === '' ? Number.NaN : Number(v));
+
 const HORAS_PASSADAS = 4;
 const HORAS_FUTURAS = 4;
 const DIAS_BASE = 7;
@@ -53,8 +57,11 @@ export function buildDemandSeries(
 ): { data: PredictionPoint[]; backtest: DemandBacktest } {
   const contagem = new Map<string, number>();
   for (const b of buckets) {
-    const chave = `${b.day}|${b.hour}`;
-    contagem.set(chave, (contagem.get(chave) ?? 0) + b.message_count);
+    const hora = paraNumero(b.hour);
+    const total = paraNumero(b.message_count);
+    if (!Number.isInteger(hora) || hora < 0 || hora > 23 || !Number.isFinite(total)) continue;
+    const chave = `${b.day}|${hora}`;
+    contagem.set(chave, (contagem.get(chave) ?? 0) + total);
   }
 
   const data: PredictionPoint[] = [];
@@ -118,11 +125,12 @@ export function useDemandPrediction(externalData?: PredictionPoint[], currentCap
   const backtest = externalData ? null : serie.backtest;
 
   const insights = useMemo<DemandInsights>(() => {
-    const predictions = data.filter(d => d.isPrediction);
+    // DASH-079: ponto sem previsao finita (ex.: externalData com NaN) fica fora do resumo.
+    const predictions = data.filter(d => d.isPrediction && Number.isFinite(d.predicted));
     const maxPredicted = predictions.length ? Math.max(...predictions.map(p => p.predicted)) : 0;
     const avgPredicted = predictions.length ? predictions.reduce((a, b) => a + b.predicted, 0) / predictions.length : 0;
     // Última hora COMPLETA observada (a corrente é parcial e daria "Subindo" falso).
-    const observados = data.filter(d => !d.isPrediction && d.actual !== undefined);
+    const observados = data.filter(d => !d.isPrediction && typeof d.actual === 'number' && Number.isFinite(d.actual));
     const currentActual = (observados.length > 1 ? observados[observados.length - 2] : observados[0])?.actual ?? 0;
     const trend = (predictions[predictions.length - 1]?.predicted ?? 0) > currentActual ? 'up' : 'down';
     const peakTime = predictions.find(p => p.predicted === maxPredicted)?.time || '';

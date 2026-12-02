@@ -359,7 +359,15 @@ export async function handleScheduledReport(
           period: `${weekAgo.toLocaleDateString("pt-BR")} - ${now.toLocaleDateString("pt-BR")}`,
           totalAnalyses: analyses?.length || 0,
           avgSentiment: analyses?.length ? Math.round(analyses.reduce((sum: number, a: Record<string, unknown>) => sum + ((a.sentiment_score as number) || 50), 0) / analyses.length) : 0,
-          avgSatisfaction: analyses?.length ? (analyses.reduce((sum: number, a: Record<string, unknown>) => sum + ((a.customer_satisfaction as number) || 3), 0) / analyses.length).toFixed(1) : "N/A",
+          // IA-068 — `customer_satisfaction` é a satisfação ESTIMADA pela IA (não CSAT
+          // respondido). Só entra na média a nota que existe: antes a ausência virava 3
+          // e inventava valor (regra IA-023: ausência não vira número).
+          avgSatisfaction: (() => {
+            const notas = (analyses || [])
+              .map((a: Record<string, unknown>) => a.customer_satisfaction)
+              .filter((n: unknown): n is number => typeof n === "number" && Number.isFinite(n));
+            return notas.length ? (notas.reduce((sum: number, n: number) => sum + n, 0) / notas.length).toFixed(1) : "N/A";
+          })(),
         };
         break;
       }
@@ -764,7 +772,7 @@ function formatKey(key: string): string {
   const map: Record<string, string> = {
     totalMessages: "Total de Mensagens", messagesReceived: "Mensagens Recebidas", messagesSent: "Mensagens Enviadas",
     newContacts: "Novos Contatos", totalAnalyses: "Análises Realizadas", avgSentiment: "Sentimento Médio",
-    avgSatisfaction: "Satisfação Média", evaluatedConversations: "Conversas Avaliadas",
+    avgSatisfaction: "Satisfação Estimada (IA) — média", evaluatedConversations: "Conversas Avaliadas",
     onTimeResponses: "Respostas no Prazo", pendingResponses: "Sem 1ª Resposta (pendentes)",
     responseComplianceRate: "Taxa de Resposta no Prazo",
     responseBreaches: "Violações de Resposta",

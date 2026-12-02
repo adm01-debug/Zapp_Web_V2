@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, internalErrorResponse, jsonResponse, requireEnv, isValidUUID, Logger } from "../_shared/validation.ts";
+import { handleCors, errorResponse, internalErrorResponse, jsonResponse, requireEnv, isValidUUID, Logger, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { ElevenLabsWebhookV1Schema, ElevenLabsWebhookV2Schema, validationErrorResponse } from "../_shared/schemas.ts";
 import { parseVersioned } from "../_shared/contracts.ts";
 import { verifyElevenLabsSignature, type SignatureVerdict, type VerifySignatureOptions } from "../_shared/webhook-signature.ts";
@@ -54,6 +54,11 @@ export async function handleElevenLabsWebhook(
 ): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
+
+  // M-E30: limite por IP ANTES de ler o corpo e verificar a assinatura — rajada
+  // anonima nao chega ao HMAC nem ao banco. Fora do try: 429 nunca vira 500.
+  const rl = await enforceRateLimit(`elevenlabs-webhook:${getClientIP(req)}`, 120, 60_000, { req });
+  if (!rl.allowed) return errorResponse('Too many requests', 429, req, 60);
 
   const log = new Logger("elevenlabs-webhook");
 

@@ -1,6 +1,9 @@
 # IA-079 — Erros silenciosos das ferramentas
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+  - Copiloto do Supervisor: falha ao ler filas/agentes/mensagens não chama a IA com zeros; erro do ai-proxy ou resposta vazia viram erro (texto destrutivo com role=alert + toast), não insight neutro.
+  - Sugestões de IA: resposta 200 sem lista de sugestões vira erro (toast destrutivo, tom restaurado), como proteção extra ao 502 que o servidor já devolve.
+  - Fora: o detector de objeções já tratava erro/vazio (useObjectionDetector) e não foi tocado; outras ferramentas de IA não listadas no item não foram revisadas aqui.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

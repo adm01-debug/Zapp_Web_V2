@@ -274,6 +274,7 @@ function withResendStub(statuses: number[]) {
   const original = globalThis.fetch;
   const calls: string[] = [];
   const recipients: string[] = [];
+  const htmls: string[] = [];
   let index = 0;
   globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
@@ -283,6 +284,7 @@ function withResendStub(statuses: number[]) {
     }
     const payload = typeof init?.body === "string" ? JSON.parse(init.body) : {};
     if (typeof payload.to === "string") recipients.push(payload.to);
+    if (typeof payload.html === "string") htmls.push(payload.html);
     const status = statuses[index] ?? statuses[statuses.length - 1] ?? 200;
     index += 1;
     return Promise.resolve(
@@ -295,6 +297,7 @@ function withResendStub(statuses: number[]) {
   return {
     calls,
     recipients,
+    htmls,
     restore: () => { globalThis.fetch = original; },
   };
 }
@@ -1128,4 +1131,56 @@ Deno.test("dash082: custom → null; frequência desconhecida → o instante atu
   const agora = new Date("2026-03-10T15:00:00Z");
   assert(nextScheduledSend("custom", agora) === null, "custom é sob demanda");
   assert(nextScheduledSend("a_cada_minuto", agora) === agora.toISOString(), "desconhecida fica no instante atual");
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// IA-068 — a satisfação do relatório de conversas é a ESTIMADA pela IA
+// (conversation_analyses.customer_satisfaction), não CSAT respondido: o rótulo diz
+// isso e a média só usa notas que existem (ausência não vira 3).
+// ──────────────────────────────────────────────────────────────────────────────────
+
+function analyticsReport(recipients: string[] = []) {
+  return { id: crypto.randomUUID(), report_type: "conversation_analytics", recipients, frequency: "daily" };
+}
+
+Deno.test("ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(),
+    slaRows: [{ customer_satisfaction: 5 }, { customer_satisfaction: null }, { customer_satisfaction: 4 }],
+  });
+  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  const body = await res.json();
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(body.reportData.avgSatisfaction === "4.5", `média deve ser 4.5 (não 4.0): ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.totalAnalyses === 3, `análises deve ser 3: ${JSON.stringify(body.reportData)}`);
+});
+
+Deno.test("ia068: nenhuma nota estimada → 'N/A' (nunca 3.0)", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(),
+    slaRows: [{ customer_satisfaction: null }, {}],
+  });
+  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  const body = await res.json();
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(body.reportData.avgSatisfaction === "N/A", `sem nota deve ser N/A: ${JSON.stringify(body.reportData)}`);
+});
+
+Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(["a@promobrindes.com.br"]),
+    slaRows: [{ customer_satisfaction: 4 }],
+  });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("chave-de-teste", async () => {
+      const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+    });
+    assert(resend.htmls.length === 1, `um e-mail esperado: ${resend.htmls.length}`);
+    assert(resend.htmls[0].includes("Satisfação Estimada (IA)"), "rótulo de estimativa ausente no e-mail");
+    assert(!resend.htmls[0].includes("Satisfação Média<"), "rótulo antigo sem marca de estimativa no e-mail");
+  } finally {
+    resend.restore();
+  }
 });

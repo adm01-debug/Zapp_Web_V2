@@ -11,6 +11,8 @@ interface TeamHighlightCardProps {
   timeRange: 'today' | 'week' | 'month';
   onTimeRangeChange: (range: 'today' | 'week' | 'month') => void;
   slaRateByAgent: Map<string, number>;
+  /** DASH-088: a consulta de SLA falhou — o "—" da coluna não é falta de amostra. */
+  slaError?: boolean;
 }
 
 const MEDAL_CLASS = ['text-dash-amber', 'text-muted-foreground', 'text-[hsl(18_38%_40%)]'];
@@ -22,7 +24,7 @@ function RankIndicator({ index }: { index: number }) {
   return <span className="w-5 h-5 flex items-center justify-center text-xs font-semibold text-muted-foreground shrink-0">{index + 1}</span>;
 }
 
-export function TeamHighlightCard({ agents, timeRange, onTimeRangeChange, slaRateByAgent }: TeamHighlightCardProps) {
+export function TeamHighlightCard({ agents, timeRange, onTimeRangeChange, slaRateByAgent, slaError = false }: TeamHighlightCardProps) {
   const reducedMotion = useReducedMotion();
   const visibleAgents = agents.slice(0, 4);
 
@@ -43,6 +45,9 @@ export function TeamHighlightCard({ agents, timeRange, onTimeRangeChange, slaRat
           />
         )}
       />
+      {slaError && visibleAgents.length > 0 && (
+        <p data-testid="team-sla-erro" role="status" className="text-2xs text-dash-amber mb-1">SLA indisponível — não foi possível carregar as métricas de SLA.</p>
+      )}
       {visibleAgents.length === 0 ? (
         <div className="flex-1 flex items-center justify-center text-xs text-muted-foreground min-h-[120px]">
           Sem dados de equipe
