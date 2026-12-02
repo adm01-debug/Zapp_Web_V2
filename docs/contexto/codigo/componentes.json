@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 967,
+ "total": 968,
  "orfaos": 37,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -6162,6 +6162,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
+   "exports": [
+    "ContactCustomFieldsSection"
+   ],
+   "export_default": null,
+   "linhas": 251,
+   "dominio": "components/inbox",
+   "hooks_locais": [
+    "useContactCustomFields"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/inbox/contact-details/ContactDeliveryPanel.tsx",
    "exports": [
     "ContactDeliveryPanel"
@@ -6370,7 +6386,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -6401,7 +6417,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -6523,7 +6539,7 @@
     "ContactDetails"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 176,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactEnrichedData",
@@ -8549,7 +8565,7 @@
     "BitrixIntegrationView"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 152,
    "dominio": "components/integrations",
    "hooks_locais": [
     "useBitrixApi"
@@ -14021,7 +14037,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -14108,7 +14124,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 425,
+   "usado_por": 426,
    "orfao": false
   },
   {
@@ -14959,7 +14975,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 87,
+   "usado_por": 88,
    "orfao": false
   },
   {

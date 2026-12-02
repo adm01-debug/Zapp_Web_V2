@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `050fd9dc35` · branch `main` · 2026-12-02 06:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fd97b0c87` · branch `main` · 2026-12-02 06:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1687,7 +1687,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | StoryMediaKind | image \| video \| text | `src/components/inbox/contact-details/storyUtils.ts` |
 | SidebarSectionTone | blue \| purple \| green | `src/components/inbox/contact-details/sidebar/SidebarSection.tsx` |
 | SinguDetailKind | metaprograms \| fears \| decision \| budget \| influencers \| rapport \| objections | `src/components/inbox/contact-details/sidebar/SinguProfileDetailSheet.tsx` |
-| SIDEBAR_SECTIONS | 'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline' | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
+| SIDEBAR_SECTIONS | 'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos' | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | ReopenAction | reopen \| unarchive | `src/components/inbox/conversation-list/ConversationReopenDialog.tsx` |
 | MainTab | open \| resolved \| search | `src/components/inbox/conversation-list/StatusChips.tsx` |
 | SubTab | attending \| waiting | `src/components/inbox/conversation-list/StatusChips.tsx` |
@@ -2444,6 +2444,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `poll-selectable` | type=number, min=1, max=maxSelectable | `src/components/inbox/AdvancedMessageMenu.tsx` |
 | `inbox-preset-name` | max | `src/components/inbox/InboxSavedFiltersMenu.tsx` |
 | `date` | type=date | `src/components/inbox/ScheduleMessageDialog.tsx` |
+| `campo-nome` | max | `src/components/inbox/contact-details/ContactCustomFieldsSection.tsx` |
+| `campo-valor` | max | `src/components/inbox/contact-details/ContactCustomFieldsSection.tsx` |
 | `purge-gmail-confirm-email` | disabled=purge.isPending | `src/components/integrations/GmailIntegrationCard.tsx` |
 | `code` | max | `src/components/mfa/MFAEnroll.tsx` |
 | `mfa-code` | max | `src/components/mfa/MFAVerify.tsx` |
@@ -3845,6 +3847,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `STAGGER_PER_ITEM_MS` | `60` | `src/components/inbox/tabs/journey/motion/presets.ts` |
 | `STAGGER_MAX_ITEMS` | `8` | `src/components/inbox/tabs/journey/motion/presets.ts` |
 | `COUNT_UP_DURATION_MS` | `600` | `src/components/inbox/tabs/journey/motion/useCountUp.ts` |
+| `FALHA_CONEXAO` | `'Falha na conexão com Bitrix24'` | `src/components/integrations/BitrixIntegrationView.tsx` |
 | `MAX_RECENTS` | `5` | `src/components/mobile/MobileDrawerMenu.tsx` |
 | `SWIPE_THRESHOLD` | `60` | `src/components/mobile/SwipeableMessage.tsx` |
 | `DAYS` | `7` | `src/components/monitoring/MonitoringAvailabilityHeatmap.tsx` |
@@ -4009,8 +4012,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MIN_HEIGHT` | `3` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `MAX_HEIGHT` | `32` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `BAR_WIDTH` | `3` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| `BAR_GAP` | `2` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| … +768 linhas — lista completa em `context.json` | | |
+| … +769 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4761,7 +4763,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1932 linhas — lista completa em `context.json` | |
+| … +1931 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4838,7 +4840,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24065 testes em 2552 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24086 testes em 2554 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5071,6 +5073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/GlobalSearchFilters.test.tsx` | 19 | GlobalSearchFilters — mostra e esconde · não renderiza nada quando show é false · mostra os três grupos de filtro quando show é true · GlobalSearchFilters — filtro por tipo … |
 | `src/components/inbox/ai-tools/__tests__/a11y-ferramentas-ia.test.tsx` | 19 | ToolPanel — diálogo modal com teclado · expõe role=dialog, aria-modal e nome pelo título · fecha com Esc a partir do painel · prende o foco: Tab no último controle volta ao primeiro e Shift+Tab no primeiro vai ao último … |
 | `src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx` | 19 | ContactIntelligencePanel — churn e melhores horários · mostra o risco de churn com nível e motivo devolvidos pelo CRM · mostra os melhores horários observados · não repete DISC, rapport nem gatilhos (já estão na seção Singu) … |
+| `src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts` | 19 | sidebarSections — migração do localStorage (etapa 44) · storage antigo só com seções que não existem mais → default (seções atuais abertas) · storage antigo com valor válido sobrevive e migra para a chave nova · chave nova tem precedência sobre a antiga … |
 | `src/components/inbox/media-gallery/__tests__/MediaPreviewDialog.test.tsx` | 19 | MediaPreviewDialog (etapa 30 — visualizador único e navegável) · título = displayName e nome técnico no DialogDescription · abrir o 2º de 3: Próximo vai ao 3º, Anterior volta ao 2º · setas ← → percorrem a coleção filtrada … |
 | `src/components/inbox/tabs/__tests__/FileDetailPanel.test.tsx` | 19 | FileDetailContent — SL-083 (G4/G5) · G5: mostra a URL assinada em lote sem pedir assinatura individual · G5: quando a URL em lote falha, renova UMA vez pelo locator durável · G4: não oferece  … |
 | `src/components/inbox/tabs/__tests__/FilesToolbar.test.tsx` | 19 | FilesToolbar (etapa 11) · expõe busca, ordenação, o funil, Selecionar e Layout na ordem do plano · quebra em segunda linha em vez de rolar (flex-wrap) e a busca tem mínimo de 220px · digitar na busca avisa o hook … |
@@ -5141,8 +5144,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/communication/__tests__/mediaVolume.players.test.tsx` | 17 | S41 — MediaPreviewDialog (janela do arquivo) obedece o volume das mídias · o vídeo do visualizador obedece ao volume global (S41) · o áudio do visualizador obedece ao volume global (S41) · S42 — AudioMessagePlayer (via useAudioPlayer) obedece … |
 | `src/hooks/contacts/__tests__/useContactSearchV2.test.tsx` | 17 | useContactSearchV2 — busca na primeira letra, no debounce curto · consulta a RPC local no debounce (≤ 300 ms) e devolve o resultado · espaço em volta não vira busca e o campo vazio não consulta · useContactSearchV2 — corrida entre buscas … |
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
-| `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
-| … +2252 linhas — lista completa em `context.json` | | |
+| … +2254 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5663,4 +5665,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | máximo 40 ms por item; com `prefers-reduced-motion` os traços nascem prontos | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | * Escalonamento da entrada dos marcos — teto de 40 ms por item (regra de movimento). */ | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | prazo (`na`) é NEUTRO: o kit não tem tom neutro e está fora do escopo deste | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
-| … +1962 linhas — lista completa em `context.json` | |
+| … +1963 linhas — lista completa em `context.json` | |

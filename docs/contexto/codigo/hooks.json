@@ -6916,7 +6916,7 @@
    "hooks_exportados": [
     "useContactCustomFields"
    ],
-   "linhas": 72,
+   "linhas": 79,
    "dominio": "hooks/crm",
    "tabelas": [],
    "rpcs": [],
@@ -6927,8 +6927,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx",
     "src/hooks/crm/index.ts"

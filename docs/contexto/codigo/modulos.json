@@ -2843,9 +2843,9 @@
   },
   {
    "modulo": "components/inbox",
-   "arquivos": 273,
-   "testes": 352,
-   "linhas": 47562,
+   "arquivos": 274,
+   "testes": 353,
+   "linhas": 47822,
    "itens_menu": [
     "Chat"
    ],
@@ -2853,7 +2853,7 @@
     "inbox"
    ],
    "rotas_http": [],
-   "componentes": 228,
+   "componentes": 229,
    "hooks_locais": [
     "useAddressAutocomplete",
     "useAdvanceDealStage",
@@ -2900,6 +2900,7 @@
     "useConnectionOptions",
     "useContactAgenda",
     "useContactCrm360",
+    "useContactCustomFields",
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
@@ -3378,6 +3379,7 @@
     "components/mobile",
     "components/security",
     "components/shared",
+    "components/talkx",
     "components/tasks",
     "components/ui",
     "config",
@@ -3433,8 +3435,8 @@
   {
    "modulo": "components/integrations",
    "arquivos": 6,
-   "testes": 9,
-   "linhas": 915,
+   "testes": 10,
+   "linhas": 918,
    "itens_menu": [
     "Calendário",
     "Integrações"
@@ -3522,7 +3524,8 @@
     "components/ui",
     "hooks/integrations",
     "hooks/system",
-    "integrations/supabase"
+    "integrations/supabase",
+    "lib"
    ],
    "pacotes_externos": [
     "date-fns",
@@ -6057,6 +6060,7 @@
     "useConnectionsRealtime",
     "useContactAgenda",
     "useContactCrm360",
+    "useContactCustomFields",
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
@@ -7837,6 +7841,7 @@
    },
    "importado_por_outros_modulos": [
     "components/catalog",
+    "components/inbox",
     "components/multiplix",
     "hooks/integrations",
     "lib",
@@ -10783,7 +10788,7 @@
    "modulo": "hooks/crm",
    "arquivos": 29,
    "testes": 22,
-   "linhas": 2528,
+   "linhas": 2535,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14983,6 +14988,7 @@
     "components/gmail",
     "components/groups",
     "components/inbox",
+    "components/integrations",
     "components/keyboard",
     "components/layout",
     "components/leaderboard",

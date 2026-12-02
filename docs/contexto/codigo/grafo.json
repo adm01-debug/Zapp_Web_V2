@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2507,
- "arestas": 8682,
+ "nos": 2508,
+ "arestas": 8691,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 429
+   "importado_por": 430
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 88
+   "importado_por": 89
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
@@ -559,7 +559,7 @@
   {
    "modulo": "lib",
    "depende_de": 12,
-   "importado_por": 106
+   "importado_por": 107
   },
   {
    "modulo": "components/ui",
@@ -578,7 +578,7 @@
   },
   {
    "modulo": "components/inbox",
-   "depende_de": 48,
+   "depende_de": 49,
    "importado_por": 14
   },
   {
@@ -652,9 +652,9 @@
    "importado_por": 12
   },
   {
-   "modulo": "components/contacts",
-   "depende_de": 17,
-   "importado_por": 4
+   "modulo": "components/talkx",
+   "depende_de": 16,
+   "importado_por": 6
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

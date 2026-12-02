@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4715)",
+   "TypeScript (4718)",
    "Markdown (4011)",
    "SQL (3093)",
    "JSON (1939)",
@@ -1356,7 +1356,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 299
+   "linhas": 301
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -2730,10 +2730,6 @@
     "arquivos": 1
    },
    {
-    "host": "seudominio.bitrix24.com.br",
-    "arquivos": 1
-   },
-   {
     "host": "signed.example",
     "arquivos": 1
    },
@@ -2990,7 +2986,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 142
+    "ocorrencias": 144
    },
    {
     "papel": "status",

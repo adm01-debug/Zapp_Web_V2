@@ -7,7 +7,7 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (927)",
+   "src/components (928)",
    "src/pages (31)",
    "src/features (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2205)",
+   "co-localizado (__tests__) (2207)",
    "outro (261)",
    "co-localizado (*.test) (209)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (967)"
+  ".tsx (968)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)",
+   "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)",
    "Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)",
    "⬆️ deps: Bump the deps-semanal group across 1 directory with 18 updates (#3525)",
-   "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F75) (#3514)",
-   "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)",
-   "Team Chat: presença real dos colegas e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) (#3515)"
+   "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F75) (#3514)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

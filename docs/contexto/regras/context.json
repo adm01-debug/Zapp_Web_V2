@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "050fd9dc359564333436372ab8b836e2f4b05e2e",
+  "sha": "3fd97b0c87d4e5a3758dabd16ddf4ecba35e1be0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 06:36 UTC",
-  "files_total": 14923,
-  "code_files": 8428,
-  "code_lines": 1274714
+  "generated_at": "2026-12-02 06:56 UTC",
+  "files_total": 14926,
+  "code_files": 8431,
+  "code_lines": 1275239
  },
  "version": "1.3.2",
- "facts_hash": "1d413857c9e746d3",
+ "facts_hash": "a2be0c514385da41",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2588,
+   ".tsx": 2591,
    ".ts": 2122,
    ".mjs": 498,
    ".py": 125,
@@ -74708,7 +74708,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2410,
+  "components_count": 2413,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78254,8 +78254,8 @@
   },
   {
    "module": "src/components",
-   "files": 2408,
-   "lines": 410419,
+   "files": 2411,
+   "lines": 410937,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78603,7 +78603,7 @@
   {
    "module": "src/hooks",
    "files": 1110,
-   "lines": 180612,
+   "lines": 180619,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -88152,6 +88152,16 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
+    "field": "campo-nome",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
+    "field": "campo-valor",
+    "rules": "max"
+   },
+   {
     "file": "src/components/integrations/GmailIntegrationCard.tsx",
     "field": "purge-gmail-confirm-email",
     "rules": "disabled=purge.isPending"
@@ -88521,7 +88531,7 @@
    {
     "file": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
     "name": "SIDEBAR_SECTIONS",
-    "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline'"
+    "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos'"
    },
    {
     "file": "src/components/inbox/conversation-list/ConversationReopenDialog.tsx",
@@ -94797,6 +94807,10 @@
     "msg": "Erro ao sincronizar com CRM"
    },
    {
+    "file": "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/inbox/contact-details/ContactDeliveryPanel.tsx",
     "msg": " data-testid="
    },
@@ -95018,19 +95032,11 @@
    },
    {
     "file": "src/components/integrations/BitrixIntegrationView.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/integrations/BitrixIntegrationView.tsx",
     "msg": "Erro ao sincronizar contatos"
-   },
-   {
-    "file": "src/components/integrations/BitrixIntegrationView.tsx",
-    "msg": "Erro ao testar conexão"
-   },
-   {
-    "file": "src/components/integrations/BitrixIntegrationView.tsx",
-    "msg": "Falha na conexão com Bitrix24"
-   },
-   {
-    "file": "src/components/integrations/BitrixIntegrationView.tsx",
-    "msg": "Informe a URL do Webhook"
    },
    {
     "file": "src/components/integrations/GmailIntegrationCard.tsx",
@@ -101099,6 +101105,10 @@
    {
     "file": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
     "text": "* `sla-timeline` (Linha do tempo de SLA) entrou em 2026-11-25 pela mesma regra de"
+   },
+   {
+    "file": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
+    "text": "* `campos` (Campos personalizados do contato) entrou em 2026-12-01 pela mesma regra:"
    },
    {
     "file": "src/components/inbox/copilot/InsightCard.tsx",
@@ -118273,6 +118283,11 @@
     "file": "src/components/inbox/tabs/journey/motion/useCountUp.ts",
     "name": "COUNT_UP_DURATION_MS",
     "value": "600"
+   },
+   {
+    "file": "src/components/integrations/BitrixIntegrationView.tsx",
+    "name": "FALHA_CONEXAO",
+    "value": "'Falha na conexão com Bitrix24'"
    },
    {
     "file": "src/components/mobile/MobileDrawerMenu.tsx",
@@ -168178,6 +168193,54 @@
     "name": "%s não mostra "
    },
    {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "ContactCustomFieldsSection"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "seção fechada não lê o banco"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "lista os campos do contato"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "sem campos mostra o vazio"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "falha de leitura mostra erro e "
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "adicionar grava com nome sem espaços e tipo text"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "nome vazio ou com { } | não salva"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "nome reservado do Talk X avisa sem bloquear"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "erro ao salvar mostra toast e mantém o formulário"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "editar mantém o nome travado e grava o novo valor"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "remover pede confirmação e apaga"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+    "name": "delete que afeta 0 linhas (RLS) avisa e o campo continua na lista"
+   },
+   {
     "file": "src/components/inbox/contact-details/__tests__/ContactDeliveryPanel.test.tsx",
     "name": "ContactDeliveryPanel — entrega por hora (16/10/2026)"
    },
@@ -169348,6 +169411,18 @@
    {
     "file": "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
     "name": "começam recolhidas: ficam fora do default aberto"
+   },
+   {
+    "file": "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
+    "name": "sidebarSections — campos (2026-12-01)"
+   },
+   {
+    "file": "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
+    "name": "campos é conhecida e persiste ao reabrir"
+   },
+   {
+    "file": "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
+    "name": "começa recolhida: fica fora do default aberto"
    },
    {
     "file": "src/components/inbox/copilot/__tests__/BrindeMeter.test.tsx",
@@ -172684,6 +172759,30 @@
    {
     "file": "src/components/inbox/tabs/journey/motion/__tests__/useCountUp.test.tsx",
     "name": "(6) alvo fracionário NÃO é arredondado (o arredondamento é condicional ao alvo inteiro)"
+   },
+   {
+    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+    "name": "BitrixIntegrationView — configuração no servidor"
+   },
+   {
+    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+    "name": "não tem campos de URL/domínio e não promete sync bidirecional"
+   },
+   {
+    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+    "name": "o botão começa habilitado e chama a edge bitrix-api"
+   },
+   {
+    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+    "name": "segredo ausente: a mensagem da edge aparece na tela e o badge é Erro"
+   },
+   {
+    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+    "name": "403 da edge vira texto de permissão"
+   },
+   {
+    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+    "name": "erro do Bitrix no corpo 2xx também aparece"
    },
    {
     "file": "src/components/integrations/__tests__/GmailIntegrationCard.apagar-dados.test.tsx",
@@ -329454,7 +329553,7 @@
   },
   "src/components/inbox/ContactDetails.tsx": {
    "path": "src/components/inbox/ContactDetails.tsx",
-   "lines": 172,
+   "lines": 176,
    "exports": [
     "function ContactDetails"
    ],
@@ -337562,6 +337661,27 @@
     "// 35% (mesmo tom/saturação) só neste hover, sem tocar o token"
    ]
   },
+  "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx": {
+   "path": "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
+   "lines": 251,
+   "exports": [
+    "function ContactCustomFieldsSection"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-nome",
+     "rules": "max"
+    },
+    {
+     "field": "campo-valor",
+     "rules": "max"
+    }
+   ],
+   "doc": "ContactCustomFieldsSection — \"Campos personalizados\" do painel do contato. A tabela `contact_custom_fields` (índice único em contact_id + field_name, RLS de dono do contato ou admin/supervisor) e o hook `useContactCustomFields` já existiam, mas só a pré-visualização do Talk X lia os campos: nenhuma …"
+  },
   "src/components/inbox/contact-details/ContactDeliveryPanel.tsx": {
    "path": "src/components/inbox/contact-details/ContactDeliveryPanel.tsx",
    "lines": 193,
@@ -337951,6 +338071,29 @@
     "ContactActionButtons — ",
     "%s mostra ",
     "%s não mostra "
+   ]
+  },
+  "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx": {
+   "path": "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+   "lines": 160,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "doc": "Prova de tela da seção \"Campos personalizados\" do painel do contato. O hook `useContactCustomFields` é o real; o único mock é o `ContactService` (a rede), então upsert/delete e a checagem de \"delete que afetou 0 linhas\" são os de produção.",
+   "tests": [
+    "ContactCustomFieldsSection",
+    "seção fechada não lê o banco",
+    "lista os campos do contato",
+    "sem campos mostra o vazio",
+    "falha de leitura mostra erro e ",
+    "adicionar grava com nome sem espaços e tipo text",
+    "nome vazio ou com { } | não salva",
+    "nome reservado do Talk X avisa sem bloquear",
+    "erro ao salvar mostra toast e mantém o formulário",
+    "editar mantém o nome travado e grava o novo valor",
+    "remover pede confirmação e apaga",
+    "delete que afeta 0 linhas (RLS) avisa e o campo continua na lista"
    ]
   },
   "src/components/inbox/contact-details/__tests__/ContactDeliveryPanel.test.tsx": {
@@ -338488,7 +338631,7 @@
   },
   "src/components/inbox/contact-details/sidebar/sidebarSections.ts": {
    "path": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
-   "lines": 95,
+   "lines": 100,
    "exports": [
     "const SIDEBAR_SECTIONS",
     "type SidebarSectionValue",
@@ -338500,14 +338643,15 @@
    "enums": [
     {
      "name": "SIDEBAR_SECTIONS",
-     "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline'"
+     "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos'"
     }
    ],
    "rule_comments": [
     "apenas mais um valor conhecido: a chave de storage NÃO muda, então a",
     "2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais,",
     "interações, canais e redes) entrou em 2026-11-17, pela mesma regra de",
-    "* `sla-timeline` (Linha do tempo de SLA) entrou em 2026-11-25 pela mesma regra de"
+    "* `sla-timeline` (Linha do tempo de SLA) entrou em 2026-11-25 pela mesma regra de",
+    "* `campos` (Campos personalizados do contato) entrou em 2026-12-01 pela mesma regra:"
    ],
    "calc_fns": [
     {
@@ -338657,7 +338801,7 @@
   },
   "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts": {
    "path": "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
-   "lines": 104,
+   "lines": 118,
    "is_test": true,
    "errors": [
     "blocked"
@@ -338681,7 +338825,10 @@
     "sem preferência gravada o delivery já vem aberto no default",
     "sidebarSections — memoria e atendimento (2026-11-12)",
     "memoria e atendimento são conhecidas e persistem ao reabrir",
-    "começam recolhidas: ficam fora do default aberto"
+    "começam recolhidas: ficam fora do default aberto",
+    "sidebarSections — campos (2026-12-01)",
+    "campos é conhecida e persiste ao reabrir",
+    "começa recolhida: fica fora do default aberto"
    ]
   },
   "src/components/inbox/conversation-list/ConversationGroupHeader.tsx": {
@@ -342149,7 +342296,7 @@
   },
   "src/components/integrations/BitrixIntegrationView.tsx": {
    "path": "src/components/integrations/BitrixIntegrationView.tsx",
-   "lines": 149,
+   "lines": 152,
    "exports": [
     "function BitrixIntegrationView"
    ],
@@ -342157,10 +342304,14 @@
     "bitrix-api"
    ],
    "errors": [
-    "Erro ao sincronizar contatos",
-    "Erro ao testar conexão",
-    "Falha na conexão com Bitrix24",
-    "Informe a URL do Webhook"
+    " className=",
+    "Erro ao sincronizar contatos"
+   ],
+   "params": [
+    {
+     "name": "FALHA_CONEXAO",
+     "value": "'Falha na conexão com Bitrix24'"
+    }
    ],
    "side_effects": [
     "invoke("
@@ -342256,6 +342407,24 @@
     ";\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from ",
     "Informe o DSN do Sentry",
     "Integração real com o Sentry ainda não está disponível"
+   ]
+  },
+  "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx": {
+   "path": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(",
+    ")).toHaveTextContent(msg);\n    expect(screen.getByText("
+   ],
+   "doc": "A tela do Bitrix24 pedia URL do webhook e domínio que ficavam só no estado local e eram ignorados: o teste de conexão validava o segredo `BITRIX_WEBHOOK_URL` do servidor. Este teste prova que a tela não tem mais esses campos, que o botão chama a edge real e que a mensagem da edge (lida do corpo do e …",
+   "tests": [
+    "BitrixIntegrationView — configuração no servidor",
+    "não tem campos de URL/domínio e não promete sync bidirecional",
+    "o botão começa habilitado e chama a edge bitrix-api",
+    "segredo ausente: a mensagem da edge aparece na tela e o badge é Erro",
+    "403 da edge vira texto de permissão",
+    "erro do Bitrix no corpo 2xx também aparece"
    ]
   },
   "src/components/integrations/__tests__/GmailIntegrationCard.apagar-dados.test.tsx": {
@@ -356682,6 +356851,7 @@
    "lines": 128,
    "exports": [
     "type PreviewContact",
+    "const RESERVED_PLACEHOLDER_KEYS",
     "function personalizePreview"
    ],
    "params": [
@@ -356920,7 +357090,7 @@
   },
   "src/components/talkx/kit/__tests__/barrel.test.ts": {
    "path": "src/components/talkx/kit/__tests__/barrel.test.ts",
-   "lines": 97,
+   "lines": 100,
    "is_test": true,
    "tests": [
     "talkxShared (barrel do kit X042)",
@@ -377956,7 +378126,7 @@
   },
   "src/hooks/crm/useContactCustomFields.ts": {
    "path": "src/hooks/crm/useContactCustomFields.ts",
-   "lines": 72,
+   "lines": 79,
    "exports": [
     "interface CustomField",
     "function useContactCustomFields"
@@ -441951,10 +442121,40 @@
   }
  },
  "git": {
-  "sha": "050fd9dc359564333436372ab8b836e2f4b05e2e",
+  "sha": "3fd97b0c87d4e5a3758dabd16ddf4ecba35e1be0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3fd97b0",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/campos-customiza-veis-de-contato-l24.md",
+     "docs/pendencias/integraa-a-o-bitrix24-configuraa-a-o-pela-tela-l25.md",
+     "src/components/inbox/ContactDetails.tsx",
+     "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
+     "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
+     "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
+     "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
+     "src/components/integrations/BitrixIntegrationView.tsx",
+     "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+     "src/components/talkx/kit/__tests__/barrel.test.ts",
+     "src/components/talkx/kit/personalize.ts",
+     "src/hooks/crm/useContactCustomFields.ts"
+    ]
+   },
+   {
+    "sha": "a188d90",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)",
+    "files": [
+     "docs/DB-INVENTORY.md"
+    ]
+   },
    {
     "sha": "050fd9d",
     "date": "2026-12-02",
@@ -442575,36 +442775,6 @@
      "supabase/functions/_shared/schemas.ts",
      "supabase/functions/ai-conversation-analysis/index.ts"
     ]
-   },
-   {
-    "sha": "7f73185",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)",
-    "files": [
-     "docs/pendencias/quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
-     "supabase/functions/_shared/ai-guards.ts",
-     "supabase/functions/_shared/ai-usage.test.ts",
-     "supabase/functions/_shared/ai-usage.ts"
-    ]
-   },
-   {
-    "sha": "728988a",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Inbox mostra o texto que o cliente tocou em resposta a botão/lista (L-02) (#3489)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/mensagens-interativas-bota-es-listas-l02.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
-     "supabase/functions/_shared/__tests__/send-message-pending-status.test.ts",
-     "supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts",
-     "supabase/functions/_shared/evolution-media.ts",
-     "supabase/functions/_shared/evolution-webhook-messages.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -442614,7 +442784,7 @@
    ],
    [
     "supabase/deployment-manifest.json",
-    8
+    6
    ],
    [
     "docs/talkx/ESTADOS.md",

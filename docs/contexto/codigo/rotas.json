@@ -1566,7 +1566,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1676
+   "arquivos_puxados": 1677
   },
   {
    "protegida": false,
@@ -5733,6 +5733,7 @@
     "useConnectionOptions",
     "useContactAgenda",
     "useContactCrm360",
+    "useContactCustomFields",
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
@@ -6025,6 +6026,7 @@
     "useConnectionOptions",
     "useContactAgenda",
     "useContactCrm360",
+    "useContactCustomFields",
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
@@ -6408,7 +6410,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 731
+   "arquivos_puxados": 733
   },
   {
    "id": "integrations",

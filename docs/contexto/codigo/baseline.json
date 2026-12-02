@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "050fd9dc359564333436372ab8b836e2f4b05e2e",
+  "commit": "3fd97b0c87d4e5a3758dabd16ddf4ecba35e1be0",
   "branch": "main",
-  "data_commit": "2026-12-02T06:35:28Z",
+  "data_commit": "2026-12-02T06:54:30Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3fd97b0c",
+    "data": "2026-12-02",
+    "assunto": "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)"
+   },
+   {
+    "sha": "a188d90c",
+    "data": "2026-12-02",
+    "assunto": "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)"
+   },
    {
     "sha": "050fd9dc",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "4d9661cf",
     "data": "2026-12-01",
     "assunto": "Dashboard: erro distinto de vazio, alertas de IA para supervisor, previsão sem corte/NaN e cabeçalho de seção acessível "
-   },
-   {
-    "sha": "4450cff6",
-    "data": "2026-12-01",
-    "assunto": "IA: análise recebe fila/canal/atendente reais, marca análise desatualizada, mostra erros das ferramentas e valida saída "
-   },
-   {
-    "sha": "a31a563c",
-    "data": "2026-12-01",
-    "assunto": "Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e"
    }
   ],
-  "arquivos_mudados_7d": 2231,
+  "arquivos_mudados_7d": 2241,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 730
+    "mudancas": 735
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 424
+    "mudancas": 422
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15075,
-  "arquivos_codigo": 5362,
-  "linhas_codigo": 992957,
+  "arquivos_total": 15078,
+  "arquivos_codigo": 5365,
+  "linhas_codigo": 993482,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 967,
+  "componentes": 968,
   "hooks": 553,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2947,
+  "testes": 2949,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2408,
-   "linhas": 410419
+   "arquivos": 2411,
+   "linhas": 410937
   },
   "src/config": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1110,
-   "linhas": 180612
+   "linhas": 180619
   },
   "src/i18n": {
    "arquivos": 2,

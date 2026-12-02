@@ -3418,10 +3418,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/admin",
     "components/inbox",
+    "components/integrations",
     "components/security",
     "hooks/copilot",
     "hooks/dashboard",

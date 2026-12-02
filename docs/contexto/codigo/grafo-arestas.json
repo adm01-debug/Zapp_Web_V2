@@ -3035,6 +3035,7 @@
   ],
   "src/components/inbox/ContactDetails.tsx": [
    "src/components/inbox/contact-details/AtendimentoSection.tsx",
+   "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
    "src/components/inbox/contact-details/ContactDeliveryPanel.tsx",
    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
    "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
@@ -4190,6 +4191,17 @@
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
+  "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx": [
+   "src/components/inbox/contact-details/sidebar/SidebarEmpty.tsx",
+   "src/components/inbox/contact-details/sidebar/SidebarSection.tsx",
+   "src/components/talkx/kit/personalize.ts",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/crm/useContactCustomFields.ts"
+  ],
   "src/components/inbox/contact-details/ContactDeliveryPanel.tsx": [
    "src/components/ui/skeleton.tsx",
    "src/hooks/inbox/useContactDeliveryStats.ts"
@@ -4962,10 +4974,9 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
    "src/hooks/integrations/useBitrixApi.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/invokeEdge.ts"
   ],
   "src/components/integrations/GmailIntegrationCard.tsx": [
    "src/components/ui/badge.tsx",
