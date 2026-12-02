@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d536c046d94aac26d6f4c93bf61a2edda778f8b3` (2026-12-02T07:28:11Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65707eeb6f48ebb2ab8d12e29e46a57a5ed5fe11` (2026-12-02T05:42:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -406,7 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 98870 nós · 166604 arestas · 8877 comunidades · grafo do commit `d536c046`
+- 98870 nós · 166604 arestas · 8877 comunidades · grafo do commit `65707eeb`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), TalkXSuppression.tsx (1236), cn (1229), react (1146), vitest (1042), @tanstack/react-query (758), ref_node_assert (646), validation.ts (596), ExternalProductManagement.tsx (579), DashboardView.tsx (546), ref_https (539), ref_node_fs (470)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `65707eeb` fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)
 - 2026-12-02 `d536c046` Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)
 - 2026-12-02 `a3de2363` E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)
 - 2026-12-02 `315ae2c2` Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `9afc5801` Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522
 - 2026-12-02 `1ba0ce54` Contatos: trocar responsável na ficha, seed local com 150+ contatos, linha de base de cliques/segundos e contraste das b
 - 2026-12-01 `f3904f1e` Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.int
-- 2026-12-01 `61ad1a48` docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

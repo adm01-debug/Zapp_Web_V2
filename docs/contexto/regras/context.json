@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d536c046d94aac26d6f4c93bf61a2edda778f8b3",
+  "sha": "65707eeb6f48ebb2ab8d12e29e46a57a5ed5fe11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 08:23 UTC",
+  "generated_at": "2026-12-02 08:44 UTC",
   "files_total": 14926,
   "code_files": 8431,
   "code_lines": 1275267
@@ -442121,10 +442121,19 @@
   }
  },
  "git": {
-  "sha": "d536c046d94aac26d6f4c93bf61a2edda778f8b3",
+  "sha": "65707eeb6f48ebb2ab8d12e29e46a57a5ed5fe11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "65707ee",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)",
+    "files": [
+     "src/hooks/sla/useSLAMetrics.ts"
+    ]
+   },
    {
     "sha": "d536c04",
     "date": "2026-12-02",
@@ -442711,52 +442720,16 @@
      "tests/contracts/ai-conversation-messages.contract.test.ts",
      "tests/contracts/ai-response-contracts.behavior.contract.test.ts"
     ]
-   },
-   {
-    "sha": "a31a563",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e arquivo excluído revoga o artigo (IA-016/017/020/090) (#3502)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/allowlist-de-segredos-por-provedor-ia017.md",
-     "docs/pendencias/invalidar-caches-acesso-ia020.md",
-     "docs/pendencias/restringir-destinos-de-rede-ia016.md",
-     "docs/pendencias/revogar-fontes-em-todas-as-camadas-ia090.md",
-     "src/components/knowledge/KnowledgeBaseView.tsx",
-     "src/hooks/auth/__tests__/useAuth.trocaUsuarioPapel.test.tsx",
-     "src/hooks/auth/useAuth.tsx",
-     "src/hooks/integrations/__tests__/useKnowledgeBase.deleteArticle.test.tsx",
-     "src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx",
-     "src/hooks/integrations/useKnowledgeBase.ts",
-     "src/hooks/system/useUserRole.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
-     "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
-     "supabase/functions/_shared/ai-circuit.test.ts",
-     "supabase/functions/_shared/ai-generate.ts",
-     "supabase/functions/_shared/ai-provider-egress.ts",
-     "supabase/functions/_shared/ai-providers.test.ts",
-     "supabase/functions/_shared/ai-providers.ts",
-     "supabase/functions/ai-proxy/index.test.ts",
-     "supabase/functions/ai-proxy/index.ts",
-     "supabase/functions/chatbot-l1/index.test.ts",
-     "supabase/functions/classify-audio-meme/index.test.ts",
-     "supabase/functions/classify-emoji/index.test.ts",
-     "supabase/functions/classify-sticker/index.test.ts",
-     "supabase/functions/copilot-live/index.test.ts",
-     "supabase/functions/voice-agent/index.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    7
+    6
    ],
    [
     "supabase/deployment-manifest.json",
-    5
+    4
    ],
    [
     "docs/talkx/ESTADOS.md",
@@ -442765,6 +442738,10 @@
    [
     "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    "src/hooks/sla/useSLAMetrics.ts",
+    2
    ],
    [
     "bun.lock",
@@ -442824,10 +442801,6 @@
    ],
    [
     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/analytics/useAIStats.ts",
     2
    ]
   ]

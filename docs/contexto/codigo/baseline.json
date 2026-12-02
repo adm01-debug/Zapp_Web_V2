@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d536c046d94aac26d6f4c93bf61a2edda778f8b3",
+  "commit": "65707eeb6f48ebb2ab8d12e29e46a57a5ed5fe11",
   "branch": "main",
-  "data_commit": "2026-12-02T07:28:11Z",
+  "data_commit": "2026-12-02T05:42:49-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "65707eeb",
+    "data": "2026-12-02",
+    "assunto": "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)"
+   },
    {
     "sha": "d536c046",
     "data": "2026-12-02",
@@ -126,11 +131,6 @@
     "sha": "c3a6f1d4",
     "data": "2026-12-01",
     "assunto": "Dashboard: análises de IA sem teto de 1.000, presença real no ranking, série NPS no gráfico e fixtures de escala (DASH-0"
-   },
-   {
-    "sha": "efa252dc",
-    "data": "2026-12-01",
-    "assunto": "IA: matriz de contrato dos provedores, cancelamento com resposta em voo e E2E do percurso de IA (IA-182/185/186) (#3509)"
    }
   ],
   "arquivos_mudados_7d": 2246,
