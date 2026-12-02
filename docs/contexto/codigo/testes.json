@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2938,
+ "total": 2942,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2634
+  "unit": 2638
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2196
+   "arquivos": 2200
   },
   {
    "padrao": "outro",
@@ -4106,6 +4106,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "src/components/calls/CallRowMobile.tsx",
+    "src/hooks/calls/useMyCalls.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/components/calls/__tests__/calls-access.test.ts",
    "tipo": "unit",
    "linhas": 317,
@@ -4311,6 +4321,15 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+   "tipo": "unit",
+   "linhas": 191,
+   "testa": [
+    "src/components/calls/TelefoniaView.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/calls/__tests__/TelefoniaView.selecao-pagina.test.tsx",
@@ -14901,6 +14920,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/components/tasks/TasksModule.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/tasks/__tests__/TasksModule.test.tsx",
    "tipo": "unit",
    "linhas": 899,
@@ -21153,6 +21182,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/hooks/ui/useMediaQuery.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/ui/__tests__/useNavShortcuts.test.tsx",
    "tipo": "unit",
    "linhas": 110,
@@ -27021,6 +27059,7 @@
   "src/components/calls/CallHistoryToolbar.tsx": 1,
   "src/components/calls/CallKpiCard.tsx": 3,
   "src/components/calls/CallResultCell.tsx": 2,
+  "src/components/calls/CallRowMobile.tsx": 1,
   "src/components/calls/CallsKpiGrid.tsx": 1,
   "src/components/calls/CallsPagination.tsx": 1,
   "src/components/calls/ContactPicker.tsx": 1,
@@ -27034,7 +27073,7 @@
   "src/components/calls/RecordingPlayer.tsx": 2,
   "src/components/calls/SelectedCallPanel.tsx": 1,
   "src/components/calls/TelefoniaTopActions.tsx": 1,
-  "src/components/calls/TelefoniaView.tsx": 4,
+  "src/components/calls/TelefoniaView.tsx": 5,
   "src/components/calls/paginas.ts": 1,
   "src/components/calls/periodos.ts": 1,
   "src/components/catalog/CatalogAdvancedFilters.tsx": 2,
@@ -27680,7 +27719,7 @@
   "src/components/talkx/useTalkXLifecycle.tsx": 2,
   "src/components/talkx/useTalkXMediaUpload.ts": 1,
   "src/components/tasks/TasksEmptyState.tsx": 1,
-  "src/components/tasks/TasksModule.tsx": 9,
+  "src/components/tasks/TasksModule.tsx": 10,
   "src/components/tasks/agenda/TasksAgendaMode.tsx": 2,
   "src/components/tasks/board/BoardColumn.tsx": 2,
   "src/components/tasks/board/MoveToMenu.tsx": 1,
@@ -27785,7 +27824,7 @@
   "src/components/ui/tabs.tsx": 2,
   "src/components/ui/toast.tsx": 1,
   "src/components/ui/toggle-group.tsx": 1,
-  "src/components/ui/tooltip.tsx": 103,
+  "src/components/ui/tooltip.tsx": 104,
   "src/components/ui/visually-hidden.tsx": 1,
   "src/components/voice/ElevenLabsDialogue.tsx": 1,
   "src/components/voice/ElevenLabsVoiceDesign.tsx": 1,
@@ -27842,7 +27881,7 @@
   "src/hooks/calls/useCallChannels.ts": 4,
   "src/hooks/calls/useCallRecording.ts": 2,
   "src/hooks/calls/useCallsKpi.ts": 2,
-  "src/hooks/calls/useMyCalls.ts": 4,
+  "src/hooks/calls/useMyCalls.ts": 5,
   "src/hooks/calls/useTelefoniaFilters.ts": 1,
   "src/hooks/calls/useTerminoRemoto.ts": 1,
   "src/hooks/chat/interactiveResponses.ts": 1,
@@ -28180,6 +28219,7 @@
   "src/hooks/ui/useKeyboardHeight.ts": 1,
   "src/hooks/ui/useKeyboardShortcuts.ts": 1,
   "src/hooks/ui/useLoadingState.ts": 1,
+  "src/hooks/ui/useMediaQuery.ts": 1,
   "src/hooks/ui/useNavShortcuts.ts": 1,
   "src/hooks/ui/useOnboarding.ts": 1,
   "src/hooks/ui/useOnboardingChecklist.ts": 1,

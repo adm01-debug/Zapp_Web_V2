@@ -819,8 +819,10 @@
    "src/components/calls/CallContactCell.tsx",
    "src/components/calls/CallDirectionCell.tsx",
    "src/components/calls/CallResultCell.tsx",
+   "src/components/calls/CallRowMobile.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/calls/useMyCalls.ts",
+   "src/hooks/ui/useMediaQuery.ts",
    "src/lib/calls/callStatus.ts",
    "src/lib/calls/duration.ts",
    "src/lib/calls/historyFormat.ts"
@@ -838,6 +840,17 @@
   ],
   "src/components/calls/CallResultCell.tsx": [
    "src/lib/calls/callStatus.ts"
+  ],
+  "src/components/calls/CallRowMobile.tsx": [
+   "src/components/calls/CallChannelBadge.tsx",
+   "src/components/calls/CallContactCell.tsx",
+   "src/components/calls/CallDirectionCell.tsx",
+   "src/components/calls/CallResultCell.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/calls/useMyCalls.ts",
+   "src/lib/calls/callStatus.ts",
+   "src/lib/calls/duration.ts",
+   "src/lib/calls/historyFormat.ts"
   ],
   "src/components/calls/CallStatusBadge.tsx": [
    "src/components/ui/badge.tsx",
@@ -966,12 +979,14 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/sheet.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/calls/useMyCalls.ts",
    "src/hooks/calls/useTelefoniaFilters.ts",
    "src/hooks/communication/useCalls.ts",
    "src/hooks/system/useUserRole.ts",
+   "src/hooks/ui/useMediaQuery.ts",
    "src/lib/calls/duration.ts",
    "src/lib/calls/events.ts",
    "src/lib/calls/tabLeaderStore.ts",

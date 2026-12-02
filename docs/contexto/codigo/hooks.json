@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 548,
+ "total": 549,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -3360,16 +3360,17 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/calls/CallContactCell.tsx",
     "src/components/calls/CallHistoryTable.tsx",
+    "src/components/calls/CallRowMobile.tsx",
     "src/components/calls/SelectedCallPanel.tsx",
     "src/components/calls/TelefoniaView.tsx",
     "src/lib/calls/historyLabels.ts",
     "src/lib/calls/nomeDoContato.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/calls/useTelefoniaFilters.ts",
@@ -13346,6 +13347,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/hooks/ui/index.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/ui/useMediaQuery.ts",
+   "hooks_exportados": [
+    "useMediaQuery"
+   ],
+   "linhas": 40,
+   "dominio": "hooks/ui",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useSyncExternalStore"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/calls/CallHistoryTable.tsx",
+    "src/components/calls/TelefoniaView.tsx"
    ],
    "coberto_por_testes": 1
   },

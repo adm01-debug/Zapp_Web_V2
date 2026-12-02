@@ -322,6 +322,7 @@
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
+    "useMediaQuery",
     "useMediaSenderProfiles",
     "useMediaUpload",
     "useMediaVolume",
@@ -900,6 +901,7 @@
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
+    "useMediaQuery",
     "useMediaSenderProfiles",
     "useMediaUpload",
     "useMediaVolume",
@@ -1555,7 +1557,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1666
+   "arquivos_puxados": 1668
   },
   {
    "protegida": false,
@@ -9197,6 +9199,7 @@
     "useLayoutEffect",
     "useLocation",
     "useMediaElementVolume",
+    "useMediaQuery",
     "useMediaVolume",
     "useMemo",
     "useMessageUpdateBatcher",
@@ -9245,6 +9248,7 @@
     "useEvolutionMessaging",
     "useLayoutContext",
     "useMediaElementVolume",
+    "useMediaQuery",
     "useMediaVolume",
     "useMessageUpdateBatcher",
     "useMicrophoneGuard",
@@ -9310,6 +9314,7 @@
     "group",
     "leader",
     "link",
+    "list",
     "listbox",
     "option",
     "presentation",
@@ -9318,7 +9323,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 136
+   "arquivos_puxados": 139
   },
   {
    "id": "wa-flows",

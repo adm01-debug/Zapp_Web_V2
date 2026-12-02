@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8ff4f153e` · branch `main` · 2026-12-02 05:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eafca0d33a` · branch `main` · 2026-12-02 06:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3717,6 +3717,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MAX_ROTULOS` | `200` | `src/components/admin/dedupeEntreAbas.ts` |
 | `AVATAR_BUCKET` | `'avatars'` | `src/components/admin/useAdminData.ts` |
 | `AUDIT_PAGE_SIZE` | `50` | `src/components/admin/useAdminData.ts` |
+| `SELETOR_LINHA` | `'[data-testid="` | `src/components/calls/CallRowMobile.tsx` |
 | `ESPERA_BUSCA_MS` | `300` | `src/components/calls/ContactPicker.tsx` |
 | `LIMITE` | `6` | `src/components/calls/ContactPicker.tsx` |
 | `RING_GAIN_CAP` | `0.2` | `src/components/calls/IncomingCallAlert.tsx` |
@@ -3997,8 +3998,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BAR_WIDTH` | `3` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `BAR_GAP` | `2` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `TARGET_UPDATE_INTERVAL_MS` | `120` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| `PAGE_SIZE` | `50` | `src/features/talk-me/useTalkMeQueue.ts` |
-| … +764 linhas — lista completa em `context.json` | | |
+| … +767 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4826,7 +4826,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24003 testes em 2543 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24022 testes em 2547 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5130,7 +5130,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContactSearchV2.test.tsx` | 17 | useContactSearchV2 — busca na primeira letra, no debounce curto · consulta a RPC local no debounce (≤ 300 ms) e devolve o resultado · espaço em volta não vira busca e o campo vazio não consulta · useContactSearchV2 — corrida entre buscas … |
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
-| … +2243 linhas — lista completa em `context.json` | | |
+| … +2247 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

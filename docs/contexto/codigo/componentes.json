@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 962,
+ "total": 963,
  "orfaos": 37,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -960,7 +960,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -975,7 +975,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1005,7 +1005,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1044,9 +1044,11 @@
     "CallHistoryTable"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 149,
    "dominio": "components/calls",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useMediaQuery"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1103,6 +1105,20 @@
    ],
    "export_default": null,
    "linhas": 36,
+   "dominio": "components/calls",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/calls/CallRowMobile.tsx",
+   "exports": [
+    "CallRowMobile"
+   ],
+   "export_default": null,
+   "linhas": 95,
    "dominio": "components/calls",
    "hooks_locais": [],
    "tabelas": [],
@@ -1361,12 +1377,13 @@
     "TelefoniaView"
    ],
    "export_default": null,
-   "linhas": 295,
+   "linhas": 316,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAuth",
     "useCallSession",
     "useCalls",
+    "useMediaQuery",
     "useMyCalls",
     "useTelefoniaFilters",
     "useUserRole"
@@ -13355,7 +13372,7 @@
     "TasksModule"
    ],
    "export_default": null,
-   "linhas": 493,
+   "linhas": 500,
    "dominio": "components/tasks",
    "hooks_locais": [
     "useMyWorkItems",
@@ -14022,7 +14039,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 422,
+   "usado_por": 423,
    "orfao": false
   },
   {
@@ -14853,7 +14870,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {

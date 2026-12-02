@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d8ff4f153e9fe4784a2f8cb79af3d0d87697e94e",
+  "sha": "eafca0d33a0b1ea429e5b3eb7145a0cdcf398ed0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 05:53 UTC",
-  "files_total": 14904,
-  "code_files": 8409,
-  "code_lines": 1272233
+  "generated_at": "2026-12-02 06:02 UTC",
+  "files_total": 14910,
+  "code_files": 8415,
+  "code_lines": 1272868
  },
  "version": "1.3.2",
- "facts_hash": "8091278cb10bda70",
+ "facts_hash": "4b67be3d70ae6199",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2576,
-   ".ts": 2115,
+   ".tsx": 2580,
+   ".ts": 2117,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74708,7 +74708,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2398,
+  "components_count": 2402,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77191,6 +77191,10 @@
     "file": "src/hooks/ui/useLoadingState.ts"
    },
    {
+    "name": "useMediaQuery",
+    "file": "src/hooks/ui/useMediaQuery.ts"
+   },
+   {
     "name": "useNavShortcuts",
     "file": "src/hooks/ui/useNavShortcuts.ts"
    },
@@ -78234,8 +78238,8 @@
   },
   {
    "module": "src/components",
-   "files": 2396,
-   "lines": 408545,
+   "files": 2400,
+   "lines": 409080,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78582,8 +78586,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1103,
-   "lines": 180005,
+   "files": 1105,
+   "lines": 180105,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -117582,6 +117586,11 @@
     "value": "50"
    },
    {
+    "file": "src/components/calls/CallRowMobile.tsx",
+    "name": "SELETOR_LINHA",
+    "value": "'[data-testid=\""
+   },
+   {
     "file": "src/components/calls/ContactPicker.tsx",
     "name": "ESPERA_BUSCA_MS",
     "value": "300"
@@ -120420,6 +120429,16 @@
     "file": "src/hooks/ui/use-toast.ts",
     "name": "TOAST_REMOVE_DELAY",
     "value": "1000000"
+   },
+   {
+    "file": "src/hooks/ui/useMediaQuery.ts",
+    "name": "ABAIXO_DE_XL",
+    "value": "'not all and (min-width: 1280px)'"
+   },
+   {
+    "file": "src/hooks/ui/useMediaQuery.ts",
+    "name": "ABAIXO_DE_SM",
+    "value": "'not all and (min-width: 640px)'"
    },
    {
     "file": "src/hooks/ui/useSidebarCollapse.ts",
@@ -123836,6 +123855,12 @@
    },
    {
     "file": "src/components/calls/CallHistoryTable.tsx",
+    "field": "recording_status",
+    "value": "available",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/calls/CallRowMobile.tsx",
     "field": "recording_status",
     "value": "available",
     "kind": "compara"
@@ -149631,6 +149656,34 @@
     "name": "no grid real, só "
    },
    {
+    "file": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+    "name": "CallRowMobile (T77)"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+    "name": "mostra contato, resultado e duração e seleciona pelo botão da linha"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+    "name": "linha selecionada: aria-current e Esc limpa a seleção (T68)"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+    "name": "Esc numa linha não selecionada não limpa nada"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+    "name": "setas andam entre as linhas sem wrap (T76)"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+    "name": "sem gravação disponível não há botão de ouvir; com gravação há"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+    "name": "não tem violações de acessibilidade"
+   },
+   {
     "file": "src/components/calls/__tests__/ContactPicker.test.tsx",
     "name": "ContactPicker (T57)"
    },
@@ -150249,6 +150302,26 @@
    {
     "file": "src/components/calls/__tests__/TelefoniaView.painel.test.tsx",
     "name": "T90: "
+   },
+   {
+    "file": "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+    "name": "TelefoniaView — responsivo (T77)"
+   },
+   {
+    "file": "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+    "name": "a partir de 1280px o detalhe continua na coluna lateral, sem Sheet"
+   },
+   {
+    "file": "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+    "name": "abaixo de 1280px o detalhe abre no Sheet e o slot lateral fica com o discador"
+   },
+   {
+    "file": "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+    "name": "Esc fecha o Sheet pelo onOpenChange e limpa o ?call da URL"
+   },
+   {
+    "file": "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+    "name": "abaixo de 640px o histórico vira lista de CallRowMobile e a seleção abre o Sheet"
    },
    {
     "file": "src/components/calls/__tests__/TelefoniaView.selecao-pagina.test.tsx",
@@ -186487,6 +186560,18 @@
     "name": "sem "
    },
    {
+    "file": "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
+    "name": "TasksModule — gutter interno em layout full (E15)"
+   },
+   {
+    "file": "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
+    "name": "a raiz aplica o gutter lateral e de topo (compacto no celular, --layout-gutter a partir de md)"
+   },
+   {
+    "file": "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
+    "name": "o contêiner rolável de Lista e de Agenda tem o gutter no fim, dentro do módulo"
+   },
+   {
     "file": "src/components/tasks/__tests__/TasksModule.test.tsx",
     "name": "TasksModule — etapa 57 (QuickAdd da Agenda)"
    },
@@ -212997,6 +213082,22 @@
    {
     "file": "src/hooks/ui/__tests__/useKeyboardHeight.test.tsx",
     "name": "remove os listeners de resize e scroll ao desmontar"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
+    "name": "useMediaQuery"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
+    "name": "lê o valor inicial de forma síncrona"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
+    "name": "reage ao change da media query e solta o ouvinte ao desmontar"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
+    "name": "a query de "
    },
    {
     "file": "src/hooks/ui/__tests__/useNavShortcuts.test.tsx",
@@ -267014,6 +267115,7 @@
     "recording_status": {
      "available": [
       "compara:src/components/calls/CallHistoryTable.tsx",
+      "compara:src/components/calls/CallRowMobile.tsx",
       "compara:src/hooks/chat/journey/useJourneyCalls.ts",
       "compara:supabase/functions/get-call-recording/index.ts"
      ]
@@ -317972,7 +318074,7 @@
   },
   "src/components/calls/CallHistoryTable.tsx": {
    "path": "src/components/calls/CallHistoryTable.tsx",
-   "lines": 127,
+   "lines": 149,
    "exports": [
     "function CallHistoryTable"
    ],
@@ -318014,6 +318116,26 @@
    "lines": 36,
    "exports": [
     "function CallResultCell"
+   ]
+  },
+  "src/components/calls/CallRowMobile.tsx": {
+   "path": "src/components/calls/CallRowMobile.tsx",
+   "lines": 95,
+   "exports": [
+    "function CallRowMobile"
+   ],
+   "params": [
+    {
+     "name": "SELETOR_LINHA",
+     "value": "'[data-testid=\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "recording_status",
+     "value": "available",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/calls/CallStatusBadge.tsx": {
@@ -318240,7 +318362,7 @@
   },
   "src/components/calls/TelefoniaView.tsx": {
    "path": "src/components/calls/TelefoniaView.tsx",
-   "lines": 295,
+   "lines": 316,
    "exports": [
     "function TelefoniaView"
    ],
@@ -318502,6 +318624,20 @@
     "o tile padrão não tem acento nem marca de alerta",
     "o tile com alerta mostra o acento e a marca de alerta",
     "no grid real, só "
+   ]
+  },
+  "src/components/calls/__tests__/CallRowMobile.test.tsx": {
+   "path": "src/components/calls/__tests__/CallRowMobile.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "CallRowMobile (T77)",
+    "mostra contato, resultado e duração e seleciona pelo botão da linha",
+    "linha selecionada: aria-current e Esc limpa a seleção (T68)",
+    "Esc numa linha não selecionada não limpa nada",
+    "setas andam entre as linhas sem wrap (T76)",
+    "sem gravação disponível não há botão de ouvir; com gravação há",
+    "não tem violações de acessibilidade"
    ]
   },
   "src/components/calls/__tests__/ContactPicker.test.tsx": {
@@ -318811,6 +318947,18 @@
     "T20: com sipReason=line_in_use_other_tab mostra o motivo e desabilita conectar",
     "T68: Esc no item do historico limpa a selecao e fecha o detalhe",
     "T90: "
+   ]
+  },
+  "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx": {
+   "path": "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+   "lines": 191,
+   "is_test": true,
+   "tests": [
+    "TelefoniaView — responsivo (T77)",
+    "a partir de 1280px o detalhe continua na coluna lateral, sem Sheet",
+    "abaixo de 1280px o detalhe abre no Sheet e o slot lateral fica com o discador",
+    "Esc fecha o Sheet pelo onOpenChange e limpa o ?call da URL",
+    "abaixo de 640px o histórico vira lista de CallRowMobile e a seleção abre o Sheet"
    ]
   },
   "src/components/calls/__tests__/TelefoniaView.selecao-pagina.test.tsx": {
@@ -357805,7 +357953,7 @@
   },
   "src/components/tasks/TasksModule.tsx": {
    "path": "src/components/tasks/TasksModule.tsx",
-   "lines": 493,
+   "lines": 500,
    "exports": [
     "function TasksModule"
    ],
@@ -358220,6 +358368,17 @@
    "tests": [
     "TasksModule — E19 (deep link ",
     "sem "
+   ]
+  },
+  "src/components/tasks/__tests__/TasksModule.gutter.test.tsx": {
+   "path": "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "doc": "E15: `tasks` é layout:'full' (navigation.service.ts) e o ViewContainer devolve os filhos sem o wrapper `p-[var(--layout-gutter)]`. Sem gutter próprio, o cabeçalho, os KPIs, a toolbar e os modos Lista/Agenda/Quadro encostavam na borda. O módulo agora aplica o gutter na raiz (laterais e topo) e no fim …",
+   "tests": [
+    "TasksModule — gutter interno em layout full (E15)",
+    "a raiz aplica o gutter lateral e de topo (compacto no celular, --layout-gutter a partir de md)",
+    "o contêiner rolável de Lista e de Agenda tem o gutter no fim, dentro do módulo"
    ]
   },
   "src/components/tasks/__tests__/TasksModule.test.tsx": {
@@ -394492,6 +394651,28 @@
     "useLoadingState"
    ]
   },
+  "src/hooks/ui/useMediaQuery.ts": {
+   "path": "src/hooks/ui/useMediaQuery.ts",
+   "lines": 40,
+   "exports": [
+    "const ABAIXO_DE_XL",
+    "const ABAIXO_DE_SM",
+    "function useMediaQuery"
+   ],
+   "params": [
+    {
+     "name": "ABAIXO_DE_XL",
+     "value": "'not all and (min-width: 1280px)'"
+    },
+    {
+     "name": "ABAIXO_DE_SM",
+     "value": "'not all and (min-width: 640px)'"
+    }
+   ],
+   "hooks": [
+    "useMediaQuery"
+   ]
+  },
   "src/hooks/ui/useNavShortcuts.ts": {
    "path": "src/hooks/ui/useNavShortcuts.ts",
    "lines": 50,
@@ -394954,6 +395135,17 @@
     "trata o limite de 50px: exatamente 50 fecha, 51 abre",
     "nunca devolve altura negativa (viewport maior que a janela)",
     "remove os listeners de resize e scroll ao desmontar"
+   ]
+  },
+  "src/hooks/ui/__tests__/useMediaQuery.test.ts": {
+   "path": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "useMediaQuery",
+    "lê o valor inicial de forma síncrona",
+    "reage ao change da media query e solta o ouvinte ao desmontar",
+    "a query de "
    ]
   },
   "src/hooks/ui/__tests__/useNavShortcuts.test.tsx": {
@@ -441066,10 +441258,30 @@
   }
  },
  "git": {
-  "sha": "d8ff4f153e9fe4784a2f8cb79af3d0d87697e94e",
+  "sha": "eafca0d33a0b1ea429e5b3eb7145a0cdcf398ed0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "eafca0d",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)",
+    "files": [
+     "docs/pendencias/aria-expanded-em-div-a11y09.md",
+     "docs/pendencias/gutter-interno-de-lista-e-agenda-e15.md",
+     "docs/pendencias/responsivo-1280-sheet-390-px-t77.md",
+     "src/components/calls/CallHistoryTable.tsx",
+     "src/components/calls/CallRowMobile.tsx",
+     "src/components/calls/TelefoniaView.tsx",
+     "src/components/calls/__tests__/CallRowMobile.test.tsx",
+     "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
+     "src/components/tasks/TasksModule.tsx",
+     "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
+     "src/hooks/ui/__tests__/useMediaQuery.test.ts",
+     "src/hooks/ui/useMediaQuery.ts"
+    ]
+   },
    {
     "sha": "d8ff4f1",
     "date": "2026-12-02",
@@ -441680,19 +441892,6 @@
      "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
      "src/hooks/business/useWarRoomData.ts"
     ]
-   },
-   {
-    "sha": "352de8d",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/bloco-de-texto-com-contador-validaa-a-o-f76.md",
-     "src/components/multiplix/MultiplixView.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
-     "src/components/talkx/TalkXMessageEditor.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -441705,15 +441904,15 @@
     8
    ],
    [
-    "docs/pendencias/_ordem.md",
-    4
-   ],
-   [
     "src/components/team-chat/TeamChatPanel.tsx",
     3
    ],
    [
     "src/hooks/team-chat/README.md",
+    3
+   ],
+   [
+    "docs/pendencias/_ordem.md",
     3
    ],
    [

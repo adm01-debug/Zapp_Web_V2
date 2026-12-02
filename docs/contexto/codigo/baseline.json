@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d8ff4f153e9fe4784a2f8cb79af3d0d87697e94e",
+  "commit": "eafca0d33a0b1ea429e5b3eb7145a0cdcf398ed0",
   "branch": "main",
-  "data_commit": "2026-12-02T05:52:32Z",
+  "data_commit": "2026-12-02T06:01:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "eafca0d3",
+    "data": "2026-12-02",
+    "assunto": "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)"
+   },
    {
     "sha": "d8ff4f15",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "676f3154",
     "data": "2026-12-01",
     "assunto": "Análise de conversa busca no servidor o histórico do período (IA-062) (#3493)"
-   },
-   {
-    "sha": "7f73185b",
-    "data": "2026-12-01",
-    "assunto": "Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)"
    }
   ],
-  "arquivos_mudados_7d": 2186,
+  "arquivos_mudados_7d": 2198,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15056,
-  "arquivos_codigo": 5343,
-  "linhas_codigo": 990476,
+  "arquivos_total": 15062,
+  "arquivos_codigo": 5349,
+  "linhas_codigo": 991111,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 962,
-  "hooks": 548,
+  "componentes": 963,
+  "hooks": 549,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2938,
+  "testes": 2942,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2396,
-   "linhas": 408545
+   "arquivos": 2400,
+   "linhas": 409080
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1103,
-   "linhas": 180005
+   "arquivos": 1105,
+   "linhas": 180105
   },
   "src/i18n": {
    "arquivos": 2,
