@@ -1,6 +1,9 @@
 # C-17 — Documentação dentro do app
 
-- **Estado**: DIVERGENTE
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3520
+  - "Carrinho de compras" e "Hook do carrinho" saíram do catálogo (`featuresSectionsData.ts`, seção 13): não existem no app.
+  - Mantidos por existirem: CSAT 1-5 (`useCSAT.ts`) e "Agendar mensagem" — cron `dispatch-scheduled-messages` ativo em produção (SELECT em `cron.job`, 01/12/2026).
+  - Fora: o envio automático da pesquisa CSAT ao cliente não tem emissor (nenhuma edge chama `claim_due_csat_surveys`); o catálogo não anuncia esse envio, então não foi mexido.
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
