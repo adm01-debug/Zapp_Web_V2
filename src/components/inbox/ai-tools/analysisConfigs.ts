@@ -47,6 +47,10 @@ export interface AnalysisMessage {
   type?: string;
   mediaUrl?: string;
   created_at: string;
+  /** IA-139 — anexos no contexto: transcrição do áudio, legenda e nome do arquivo. */
+  transcription?: string | null;
+  caption?: string | null;
+  mediaFilename?: string | null;
 }
 
 /**

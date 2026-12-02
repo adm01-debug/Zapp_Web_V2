@@ -34,12 +34,12 @@ partir do código e falha quando:
 |---|---|---|
 | `ai-auto-tag` | B | `supabase/functions/assistant-gateway/index.ts:48` |
 | `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:34` |
-| `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:138` |
+| `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:126` |
 | `ai-classify-tickets` | A | `src/components/ai/AutoTicketClassifier.tsx:146` |
-| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:114` · `supabase/functions/assistant-gateway/index.ts:49` |
+| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:119` · `supabase/functions/assistant-gateway/index.ts:49` |
 | `ai-conversation-summary` | A | `src/components/inbox/ConversationSummary.tsx:92` · `supabase/functions/assistant-gateway/index.ts:39` |
 | `ai-deadline-calculator` | A | `src/hooks/copilot/useDeadlineCalculator.ts:86` |
-| `ai-enhance-message` | A | `src/components/inbox/chat/AIEnhanceButton.tsx:63` · `src/components/inbox/chat/AIRewriteButton.tsx:56` · `supabase/functions/assistant-gateway/index.ts:47` |
+| `ai-enhance-message` | A | `src/components/inbox/chat/AIEnhanceButton.tsx:63` · `src/components/inbox/chat/AIRewriteButton.tsx:51` · `supabase/functions/assistant-gateway/index.ts:47` |
 | `ai-jobs-worker` | C | `supabase/migrations/20261002371230_ia045_ia046_ai_jobs_durabilidade_e_estados.sql:533` |
 | `ai-kb-ingest` | A | `src/hooks/integrations/useKnowledgeBase.ts:150` · `src/hooks/integrations/useKnowledgeBase.ts:232` |
 | `ai-lead-temperature` | A | `src/hooks/copilot/useLeadThermometer.ts:65` |
@@ -48,9 +48,9 @@ partir do código e falha quando:
 | `ai-objection-handler` | A | `src/hooks/copilot/useObjectionHandler.ts:126` |
 | `ai-price-anchor` | A | `src/hooks/copilot/usePriceAnchoring.ts:60` |
 | `ai-product-recommendation` | A | `src/hooks/copilot/useProductRecommendation.ts:57` |
-| `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:177` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:103` · `src/hooks/inbox/useObjectionDetector.ts:178` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:596` |
+| `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:151` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:91` · `src/hooks/inbox/useObjectionDetector.ts:165` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:596` |
 | `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:104` · `supabase/functions/assistant-gateway/index.ts:40` |
-| `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1535` |
+| `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1550` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:103` |
 | `approve-password-reset` | A | `src/components/security/PasswordResetRequestsPanel.tsx:32` · `src/components/security/PasswordResetRequestsPanel.tsx:51` · `src/hooks/security/usePasswordResetRequests.ts:51` · `src/hooks/security/usePasswordResetRequests.ts:72` |
 | `auth-login` | A | `src/lib/serverLogin.ts:129` · `supabase/config.toml:39` |
@@ -74,7 +74,7 @@ partir do código e falha quando:
 | `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:307` |
 | `elevenlabs-sfx` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:31` |
 | `elevenlabs-sts` | A | `src/components/inbox/VoiceChanger.tsx:81` |
-| `elevenlabs-tts` | A | `src/components/inbox/TextToAudioButton.tsx:80` · `src/components/inbox/VoiceSelector.tsx:113` |
+| `elevenlabs-tts` | A | `src/components/inbox/TextToAudioButton.tsx:85` · `src/components/inbox/VoiceSelector.tsx:113` |
 | `elevenlabs-tts-stream` | A | `src/hooks/voice/playTtsAudio.ts:165` |
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
 | `elevenlabs-webhook` | D | `supabase/config.toml:29` |
@@ -109,7 +109,7 @@ partir do código e falha quando:
 | `searchbox-budget-alert` | C | `supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:70` · `supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql:82` · `supabase/config.toml:68` |
 | `send-email` | E | — sem chamador no repositório — |
 | `send-rate-limit-alert` | E | — sem chamador no repositório — |
-| `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
+| `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:151` |
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
 | `status` | E | — sem chamador no repositório — |
 | `sync-call-records` | D | `supabase/config.toml:80` |

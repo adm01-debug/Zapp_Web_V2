@@ -27,7 +27,9 @@
  *     (`..`, `\`, NUL) ou URL que não é do Storage → `AiImageInputError`;
  *  4. LIMITE de `MAX_INLINE_IMAGE_BYTES` (4 MiB): conferido no `content-length` ANTES
  *     de ler o corpo e CONFIRMADO nos bytes reais (o cabeçalho não decide sozinho);
- *  5. `content-type` precisa ser `image/*`; qualquer outro é erro tipado;
+ *  5. `content-type` precisa ser `image/*` e não pode ser SVG/`+xml`; qualquer outro é
+ *     erro tipado. IA-133: depois do tamanho, os BYTES precisam ser PNG/JPEG/GIF/WEBP
+ *     (senão IMAGE_CONTENT_MISMATCH) e o mime devolvido é o dos bytes;
  *  6. sucesso devolve também `mime` e `bytes`, para quem chama registrar no consumo
  *     (`ai_usage_logs`).
  *
@@ -38,6 +40,7 @@
  */
 
 import { parseApprovedStorageUrl } from "./ssrf.ts";
+import { isActiveImageMime, sniffImageMime } from "./ai-attachment-guard.ts";
 
 /** Teto de imagem embutida (a decisão do Joaquim): 4 MiB. */
 export const MAX_INLINE_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -61,7 +64,9 @@ export type AiImageInputErrorCode =
   | "IMAGE_STORAGE_UNAVAILABLE"
   | "IMAGE_DOWNLOAD_FAILED"
   | "IMAGE_TOO_LARGE"
-  | "IMAGE_TYPE_INVALID";
+  | "IMAGE_TYPE_INVALID"
+  /** IA-133 — os bytes não são PNG/JPEG/GIF/WEBP (ex.: SVG ou HTML servido como image/png). */
+  | "IMAGE_CONTENT_MISMATCH";
 
 /** Status HTTP sugerido para cada código, para o endpoint mapear sem tabela própria. */
 const ERROR_STATUS: Record<AiImageInputErrorCode, number> = {
@@ -70,6 +75,7 @@ const ERROR_STATUS: Record<AiImageInputErrorCode, number> = {
   IMAGE_DOWNLOAD_FAILED: 502,
   IMAGE_TOO_LARGE: 413,
   IMAGE_TYPE_INVALID: 415,
+  IMAGE_CONTENT_MISMATCH: 415,
 };
 
 /** O que a mensagem de erro carrega (a URL completa NUNCA entra: pode ter token). */
@@ -191,11 +197,49 @@ function errorText(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
-/** `image/<sub>` normalizado (`image/webp; charset=...` → `image/webp`) ou null. */
+/**
+ * `image/<sub>` normalizado (`image/webp; charset=...` → `image/webp`) ou null.
+ * IA-133 — SVG e qualquer `+xml` (conteúdo ativo) também viram null: não é imagem
+ * que se embuta para o provedor de visão.
+ */
 function normalizeImageMime(rawValue: string | null): string | null {
   if (typeof rawValue !== "string") return null;
   const mime = rawValue.split(";")[0].trim().toLowerCase();
-  return /^image\/[a-z0-9][a-z0-9.+-]*$/.test(mime) ? mime : null;
+  if (!/^image\/[a-z0-9][a-z0-9.+-]*$/.test(mime)) return null;
+  return isActiveImageMime(mime) ? null : mime;
+}
+
+/**
+ * IA-133 — os BYTES decidem o tipo. Devolve o mime real (PNG/JPEG/GIF/WEBP) ou
+ * lança IMAGE_CONTENT_MISMATCH. Tolerante a mime declarado trocado entre formatos
+ * aceitos (figurinha WEBP gravada como image/jpeg): vale o mime dos bytes.
+ */
+function realImageMime(
+  head: Uint8Array,
+  declaredMime: string,
+  bucket: string | null,
+  path: string | null,
+): string {
+  const sniffed = sniffImageMime(head);
+  if (sniffed) return sniffed;
+  throw new AiImageInputError(
+    "IMAGE_CONTENT_MISMATCH",
+    `Conteudo do arquivo nao e PNG/JPEG/GIF/WEBP (declarado ${declaredMime}).`,
+    { contentType: declaredMime, bucket, path },
+  );
+}
+
+/** Primeiros bytes de um payload base64 (só o prefixo: não decodifica tudo). */
+function base64Head(payload: string): Uint8Array {
+  const prefixo = payload.replace(/\s+/g, "").slice(0, 16);
+  try {
+    const binario = atob(prefixo);
+    const out = new Uint8Array(binario.length);
+    for (let i = 0; i < binario.length; i++) out[i] = binario.charCodeAt(i);
+    return out;
+  } catch {
+    return new Uint8Array(0);
+  }
 }
 
 /** `content-length` em bytes; null quando ausente/ilegível (aí o corpo decide). */
@@ -256,6 +300,29 @@ function base64ByteLength(payload: string): number {
 }
 
 /**
+ * Payload de data URL sem base64 → bytes crus (RFC 2397): cada `%XX` é UM byte.
+ * `decodeURIComponent` + `TextEncoder` transformaria `%89` em 2 bytes UTF-8 e uma
+ * PNG/JPEG legítima viraria IMAGE_CONTENT_MISMATCH. Caractere literal fora do
+ * ASCII entra como UTF-8 (é como o navegador o enviaria).
+ */
+function percentDecodeBytes(payload: string): Uint8Array {
+  const out: number[] = [];
+  const encoder = new TextEncoder();
+  for (let i = 0; i < payload.length; i++) {
+    const ch = payload[i];
+    if (ch === "%" && /^[0-9a-fA-F]{2}$/.test(payload.slice(i + 1, i + 3))) {
+      out.push(parseInt(payload.slice(i + 1, i + 3), 16));
+      i += 2;
+      continue;
+    }
+    const code = ch.charCodeAt(0);
+    if (code < 0x80) out.push(code);
+    else out.push(...encoder.encode(ch));
+  }
+  return Uint8Array.from(out);
+}
+
+/**
  * `data:` já pronto: não re-codifica e NÃO faz rede, mas ainda passa pelas mesmas
  * guardas (mime de imagem e limite de tamanho) — um data URL gigante quebra o payload
  * do provedor do mesmo jeito que um objeto gigante.
@@ -278,14 +345,14 @@ function inlineFromDataUrl(url: string, maxBytes: number): InlineImage {
   }
 
   let bytes: number;
+  let head: Uint8Array;
   if (isBase64) {
     bytes = base64ByteLength(payload);
+    head = base64Head(payload);
   } else {
-    try {
-      bytes = new TextEncoder().encode(decodeURIComponent(payload)).length;
-    } catch {
-      throw new AiImageInputError("IMAGE_URL_INVALID", "data URL com payload ilegivel.");
-    }
+    const decoded = percentDecodeBytes(payload);
+    bytes = decoded.length;
+    head = decoded.subarray(0, 16);
   }
 
   if (bytes > maxBytes) throw tooLarge(bytes, maxBytes, null, null);
@@ -295,7 +362,12 @@ function inlineFromDataUrl(url: string, maxBytes: number): InlineImage {
     });
   }
 
-  return { dataUrl: url, mime, bytes, bucket: null, path: null };
+  // IA-133 — depois do tamanho: os bytes decidem o tipo.
+  const realMime = realImageMime(head, mime, null, null);
+  if (realMime === mime) return { dataUrl: url, mime, bytes, bucket: null, path: null };
+  // Mime declarado trocado: reescreve só o cabeçalho, sem re-codificar o payload.
+  const dataUrl = url.replace(/^data:[^;,]*/i, `data:${realMime}`);
+  return { dataUrl, mime: realMime, bytes, bucket: null, path: null };
 }
 
 /**
@@ -455,10 +527,14 @@ export async function toInlineImage(
     );
   }
 
+  // IA-133 — depois do tamanho/vazio: os bytes decidem o tipo (SVG/HTML servido
+  // como image/png não passa; WEBP gravado como image/jpeg vai como image/webp).
+  const realMime = realImageMime(bytes, mime, bucket, path);
+
   // (6) sucesso: data URL pronta + mime + bytes para o registro de consumo.
   return {
-    dataUrl: `data:${mime};base64,${bytesToBase64(bytes)}`,
-    mime,
+    dataUrl: `data:${realMime};base64,${bytesToBase64(bytes)}`,
+    mime: realMime,
     bytes: bytes.byteLength,
     bucket,
     path,
