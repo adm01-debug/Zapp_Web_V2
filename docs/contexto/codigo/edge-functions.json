@@ -26,10 +26,12 @@
   "supabase/functions/_shared/__fixtures__/evolution-call-offer.json",
   "supabase/functions/_shared/__fixtures__/evolution-call-reject.json",
   "supabase/functions/_shared/__fixtures__/evolution-call-terminate.json",
+  "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
   "supabase/functions/_shared/__tests__/ai-audio-authz-runtime.test.ts",
   "supabase/functions/_shared/__tests__/ai-audio-authz.test.ts",
   "supabase/functions/_shared/__tests__/ai-auth-service-path.test.ts",
   "supabase/functions/_shared/__tests__/ai-auth.test.ts",
+  "supabase/functions/_shared/__tests__/ai-citations.test.ts",
   "supabase/functions/_shared/__tests__/ai-context-atomic-persist.test.ts",
   "supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts",
   "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
@@ -118,6 +120,7 @@
   "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature.test.ts",
+  "supabase/functions/_shared/ai-attachment-guard.ts",
   "supabase/functions/_shared/ai-audio-authz.ts",
   "supabase/functions/_shared/ai-audio-input.ts",
   "supabase/functions/_shared/ai-auth.ts",
@@ -125,6 +128,7 @@
   "supabase/functions/_shared/ai-capabilities.ts",
   "supabase/functions/_shared/ai-circuit.test.ts",
   "supabase/functions/_shared/ai-circuit.ts",
+  "supabase/functions/_shared/ai-citations.ts",
   "supabase/functions/_shared/ai-conversation-pipeline.ts",
   "supabase/functions/_shared/ai-feature-flags.ts",
   "supabase/functions/_shared/ai-generate.test.ts",
@@ -503,7 +507,7 @@
    "nome": "ai-kb-ingest",
    "entrada": "supabase/functions/ai-kb-ingest/index.ts",
    "arquivos": 1,
-   "linhas": 282,
+   "linhas": 302,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -520,6 +524,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "ai-attachment-guard.ts",
     "ai-kb-ingest.ts",
     "edge-boot.ts",
     "validation.ts"
@@ -781,7 +786,7 @@
    "nome": "ai-transcribe-audio",
    "entrada": "supabase/functions/ai-transcribe-audio/index.ts",
    "arquivos": 2,
-   "linhas": 1139,
+   "linhas": 1158,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -815,7 +820,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "ai-usage-outbox-drain",
@@ -1094,12 +1099,13 @@
    "nome": "chatbot-l1",
    "entrada": "supabase/functions/chatbot-l1/index.ts",
    "arquivos": 1,
-   "linhas": 388,
+   "linhas": 432,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
     "chatbot_flows",
     "contacts",
+    "knowledge_base_articles",
     "messages"
    ],
    "rpcs": [
@@ -1113,6 +1119,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "ai-citations.ts",
     "ai-generate.ts",
     "ai-guards.ts",
     "ai-json.ts",
@@ -1379,7 +1386,7 @@
    "nome": "crm-integration",
    "entrada": "supabase/functions/crm-integration/index.ts",
    "arquivos": 1,
-   "linhas": 1040,
+   "linhas": 1062,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -1763,7 +1770,7 @@
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
-   "linhas": 1749,
+   "linhas": 1772,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1817,7 +1824,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "evolution-sync",
@@ -2837,7 +2844,7 @@
    "nome": "send-scheduled-report",
    "entrada": "supabase/functions/send-scheduled-report/index.ts",
    "arquivos": 1,
-   "linhas": 727,
+   "linhas": 782,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -2944,7 +2951,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 8
+   "testes": 9
   },
   {
    "nome": "sync-call-records",

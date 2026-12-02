@@ -15206,7 +15206,8 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
-    "ai-kb-ingest"
+    "ai-kb-ingest",
+    "chatbot-l1"
    ],
    "triggers": [
     "update_kb_articles_updated_at"
@@ -33020,12 +33021,12 @@
    "usada_em": 1
   },
   {
-   "nome": "dashboard_contact_counts",
+   "nome": "current_profile_id",
    "definida": true,
    "usada_em": 1
   },
   {
-   "nome": "dashboard_hourly_volume",
+   "nome": "dashboard_contact_counts",
    "definida": true,
    "usada_em": 1
   },

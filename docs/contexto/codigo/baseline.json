@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65707eeb6f48ebb2ab8d12e29e46a57a5ed5fe11",
+  "commit": "34b71483430307f6727d26ff0294a96afec7cfb2",
   "branch": "main",
-  "data_commit": "2026-12-02T05:42:49-03:00",
+  "data_commit": "2026-12-02T12:10:29Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "34b71483",
+    "data": "2026-12-02",
+    "assunto": "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão hone"
+   },
    {
     "sha": "65707eeb",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "d5f3a728",
     "data": "2026-12-01",
     "assunto": "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de"
-   },
-   {
-    "sha": "c3a6f1d4",
-    "data": "2026-12-01",
-    "assunto": "Dashboard: análises de IA sem teto de 1.000, presença real no ranking, série NPS no gráfico e fixtures de escala (DASH-0"
    }
   ],
-  "arquivos_mudados_7d": 2246,
+  "arquivos_mudados_7d": 1086,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,11 +149,15 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 735
+    "mudancas": 756
    },
    {
     "pasta": "docs/reconciliation/reaudit",
     "mudancas": 538
+   },
+   {
+    "pasta": "src/components/talkx",
+    "mudancas": 434
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -164,28 +168,24 @@
     "mudancas": 424
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 422
-   },
-   {
     "pasta": "analise-prs/resgate-261115/dossies",
     "mudancas": 329
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 258
+    "mudancas": 271
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
     "mudancas": 232
    },
    {
-    "pasta": "src/hooks/integrations",
-    "mudancas": 171
+    "pasta": "src/components/dashboard",
+    "mudancas": 182
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 165
+    "pasta": "src/hooks/integrations",
+    "mudancas": 174
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -250,7 +250,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/ci/README.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/inbox/AIConversationAssistant.tsx",
     "mudancas": 7
    },
    {
@@ -258,11 +270,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 7
    },
    {
@@ -278,24 +286,16 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/inbox/AIConversationAssistant.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "arquivo": "supabase/functions/_shared/schemas.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
+    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15078,
-  "arquivos_codigo": 5365,
-  "linhas_codigo": 993510,
+  "arquivos_total": 15109,
+  "arquivos_codigo": 5396,
+  "linhas_codigo": 997511,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
-  "modulos": 149,
-  "componentes": 968,
-  "hooks": 553,
+  "modulos": 150,
+  "componentes": 971,
+  "hooks": 555,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2949,
+  "testes": 2970,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2411,
-   "linhas": 410937
+   "arquivos": 2427,
+   "linhas": 412814
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1110,
-   "linhas": 180619
+   "arquivos": 1115,
+   "linhas": 181281
   },
   "src/i18n": {
    "arquivos": 2,
@@ -783,8 +783,8 @@
    "linhas": 16234
   },
   "src/lib": {
-   "arquivos": 308,
-   "linhas": 40968
+   "arquivos": 312,
+   "linhas": 41139
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -827,8 +827,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 454,
-   "linhas": 137323
+   "arquivos": 460,
+   "linhas": 138527
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -836,7 +836,7 @@
   },
   "tests/contracts": {
    "arquivos": 101,
-   "linhas": 21901
+   "linhas": 21988
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -866,11 +866,11 @@
   },
   {
    "arquivo": "supabase/functions/evolution-api/index.ts",
-   "linhas": 1749
+   "linhas": 1772
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "linhas": 1561
+   "linhas": 1576
   },
   {
    "arquivo": "scripts/ci/ci-local.mjs",
@@ -933,16 +933,16 @@
    "linhas": 1065
   },
   {
+   "arquivo": "supabase/functions/crm-integration/index.ts",
+   "linhas": 1062
+  },
+  {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "linhas": 1056
   },
   {
    "arquivo": "src/lib/journey/mappers.ts",
    "linhas": 1046
-  },
-  {
-   "arquivo": "supabase/functions/crm-integration/index.ts",
-   "linhas": 1040
   },
   {
    "arquivo": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
@@ -954,12 +954,12 @@
   }
  ],
  "qualidade": {
-  "any": 401,
+  "any": 405,
   "console_log": 506,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 55,
-  "arquivos_acima_500_linhas": 117
+  "arquivos_acima_500_linhas": 118
  },
  "todos": [
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65707eeb6f48ebb2ab8d12e29e46a57a5ed5fe11",
+  "sha": "34b71483430307f6727d26ff0294a96afec7cfb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 08:44 UTC",
-  "files_total": 14926,
-  "code_files": 8431,
-  "code_lines": 1275267
+  "generated_at": "2026-12-02 12:19 UTC",
+  "files_total": 14957,
+  "code_files": 8462,
+  "code_lines": 1279268
  },
  "version": "1.3.2",
- "facts_hash": "07609a026e52b2bd",
+ "facts_hash": "25144c52c7dfe232",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2591,
-   ".ts": 2122,
+   ".tsx": 2605,
+   ".ts": 2139,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -71152,6 +71152,7 @@
      "whatsapp_connections"
     ],
     "invokes_transitive": [
+     "crm-integration",
      "detect-new-device"
     ],
     "rpc_transitive": [
@@ -71159,7 +71160,7 @@
      "log_audit_event",
      "user_has_permission"
     ],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "*",
@@ -71286,7 +71287,7 @@
      "get_last_message_dates",
      "search_contacts"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "/forgot-password",
@@ -72118,6 +72119,7 @@
      "chatbot_flows",
      "contacts",
      "feature_flags",
+     "knowledge_base_articles",
      "messages",
      "profiles"
     ],
@@ -74708,7 +74710,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2413,
+  "components_count": 2429,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -74973,6 +74975,10 @@
    {
     "name": "useTalkXMediaUpload",
     "file": "src/components/talkx/useTalkXMediaUpload.ts"
+   },
+   {
+    "name": "useWizardAudienceSummary",
+    "file": "src/components/talkx/useWizardAudienceSummary.ts"
    },
    {
     "name": "usePointerCoarse",
@@ -76541,6 +76547,10 @@
    {
     "name": "useTalkXTemplates",
     "file": "src/hooks/integrations/useTalkXTemplates.ts"
+   },
+   {
+    "name": "useWhatsAppMaintenanceWindow",
+    "file": "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts"
    },
    {
     "name": "useWhatsAppStatus",
@@ -78254,8 +78264,8 @@
   },
   {
    "module": "src/components",
-   "files": 2411,
-   "lines": 410937,
+   "files": 2427,
+   "lines": 412814,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78602,8 +78612,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1110,
-   "lines": 180619,
+   "files": 1115,
+   "lines": 181281,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -78932,8 +78942,8 @@
   },
   {
    "module": "src/lib",
-   "files": 308,
-   "lines": 40968,
+   "files": 312,
+   "lines": 41139,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -79681,8 +79691,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 454,
-   "lines": 137323,
+   "files": 460,
+   "lines": 138527,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -79781,12 +79791,14 @@
     "whatsapp_connections"
    ],
    "exports": [
+    "ai-attachment-guard.ts: ALLOWED_INLINE_IMAGE_MIMES, sniffImageMime, sniffAudioFormat, isActiveImageMime, looksBinary",
     "ai-audio-authz.ts: AudioObjectAuthzResult, assertMessageVisibleToCaller, AuthorizedAudioUrlResult, resolveAuthorizedAudioUrl, DictationObjectAuthzResult, assertDictationObjectOwnership",
     "ai-audio-input.ts: MAX_INLINE_AUDIO_BYTES, ALLOWED_AUDIO_BUCKETS, AudioInputFormat, AiAudioInputErrorCode, AiAudioInputErrorDetails, AiAudioInputError",
     "ai-auth.ts: AiIdentity, AiIdentityOptions, isServiceRoleRequest, requireAiIdentity, requireAiIdentityOrService",
     "ai-budget.ts: BudgetFallbackReason, BudgetReservationReason, BudgetReserveParams, BudgetReservation, reserveBudget, settleBudget",
     "ai-capabilities.ts: AiModality, AiFeature, AiCapabilityErrorCode, AiCapabilityError, AiCapabilities, MODALITIES",
     "ai-circuit.ts: AI_CIRCUIT_FAILURE_THRESHOLD, AI_CIRCUIT_WINDOW_MS, AI_CIRCUIT_COOLDOWN_MS, AI_CIRCUIT_PROBE_KEY_PREFIX, AiCircuitState, AiCircuitConfig",
+    "ai-citations.ts: InjectedArticle, ValidCitation, citationKey, citationTag, isCitationAbsent, validateCitation",
     "ai-conversation-pipeline.ts: ConversationTurn, resolveVisibleContactId, resolvePeriodSince, loadPeriodMessages, ConversationTimingMetrics, computeConversationTiming",
     "ai-feature-flags.ts: AiCapability, AI_CAPABILITY_FLAG_PREFIX, AI_CAPABILITY_BY_FUNCTION, aiCapabilityFlagKey, capabilityFlagKeyForFunction, CapabilityFlagReader",
     "ai-generate.ts: resolveDefaultTimeoutMs, AI_TIMEOUT_ERROR_CODE, AI_BUDGET_ERROR_CODE, AI_CIRCUIT_OPEN_ERROR_CODE, AI_CIRCUIT_OPEN_STATUS, AI_REQUEST_ERROR_STATUS",
@@ -79794,7 +79806,7 @@
     "ai-image-input.ts: MAX_INLINE_IMAGE_BYTES, ALLOWED_IMAGE_BUCKETS, AiImageInputErrorCode, AiImageInputErrorDetails, AiImageInputError, InlineImage",
     "ai-jobs.ts: AI_JOB_STATUSES, AiJobStatus, AI_JOB_TERMINAL_STATUSES, AI_JOB_TRANSITIONS, isTerminalAiJobStatus, canTransitionAiJob",
     "ai-json.ts: extractJsonObject, parseJsonObject",
-    "ai-kb-ingest.ts: KB_INGEST_BUCKET, KB_FILE_PROCESSING_STATUSES, KbFileProcessingStatus, KB_TEXT_EXTENSIONS, KB_MAX_TEXT_CHARS, kbExtension",
+    "ai-kb-ingest.ts: KB_INGEST_BUCKET, KB_FILE_PROCESSING_STATUSES, KbFileProcessingStatus, KB_TEXT_EXTENSIONS, KB_MAX_TEXT_CHARS, MAX_KB_FILE_BYTES",
     "ai-provider-egress.ts: AI_PROVIDER_SECRET_ALLOWLIST, AI_PROVIDER_SECRET_HOSTS, assertAiProviderEndpoint, AiEndpointValidation, AiResolvedEndpointValidation, AiSecretNameValidation",
     "ai-providers.ts: LOVABLE_AI_ENDPOINT, callLovableAI, callOpenAICompatible, callCustomWebhook, AiFailureClass, MAX_TOTAL_ATTEMPTS",
     "ai-queue-policy.ts: QueueDecisionReason, QueueDecision, QueueSuggestionInput, isQueueUuid, evaluateQueueSuggestion",
@@ -79818,17 +79830,15 @@
     "email-font-stack.ts: EMAIL_FONT_STACK",
     "evolution-api-proxy.ts: normalizeGoSendResponse, normalizeGoResponse, proxyToEvolution, CONFIGURED_MEDIA_HOST_SUFFIXES, outboundMediaEgressPolicy, resolveAllowedMediaEgressUrl",
     "evolution-control-authz.ts: EvolutionActionKind, CONTROL_ACTIONS, SEND_ACTIONS, MESSAGE_AUTHOR_ACTIONS, READ_ACTIONS, classifyEvolutionAction",
-    "evolution-go-adapter.ts: splitGoJid, inferGoReceiptFromMe, isGoPayload, translateGoPayload",
-    "evolution-go-routes.ts: GoRoute, translateV2ToGo",
-    "evolution-go-token-sync.ts: SafeFetchResult, safeFetch, readJsonSafe, goErrorText, GoTokenLookupFailure, GoTokenLookup"
+    "evolution-go-adapter.ts: splitGoJid, inferGoReceiptFromMe, isGoPayload, translateGoPayload"
    ],
    "docs": [
+    "ai-attachment-guard.ts: IA-133 — guarda comum de anexos enviados à IA: os BYTES decidem o tipo. Antes, imagem, áudio e arquivo da base de conhecimento confiavam só no `content-type` ou na extensão declarados. Um SVG (conteúdo ativo) passava como imagem, e um binário com extensão `.txt` virava artigo. Puro TypeScript, sem D …",
     "ai-circuit.test.ts: IA-050 — circuit breaker por provedor de IA no despacho central. Defeito provado na auditoria (IA-CIRCUIT-001): `generateWithRouting` retentava e devolvia erro explícito, mas NUNCA suspendia um provedor que só falha — cada request novo voltava a bater no provedor caído (fetch real + espera + custo). …",
+    "ai-citations.ts: IA-087 — validação de citações da base de conhecimento. O modelo só pode citar artigo que RECEBEU no prompt. A citação chega como o id exato do artigo (o valor após `KB:` no bloco injetado) e só vale se estiver no conjunto injetado nesta chamada; título livre, id inventado ou tipo errado viram `null …",
     "ai-generate.test.ts: Testes da canonicalização de `_shared/ai-generate.ts` (achado Sonar typescript:S2871). `canonicalize` NÃO é exportada. A única porta exportada que a exercita é `deriveAiIdempotencyKey` — que monta o payload `{ messages, maxTokens }`, passa por `serializeCanonico` (→ `canonicalize`) e resume a forma …",
     "ai-json.ts: Extração de objeto JSON da saída crua de modelos de IA. Por que não regex: o padrão `/\\{[\\s\\S]*\\}/` é um quantificador aninhado que o Sonar marca como backtracking super-linear (typescript:S8786). `indexOf` + `lastIndexOf` produzem exatamente o mesmo recorte — do PRIMEIRO `{` ao ÚLTIMO `}` (o regex …",
-    "ai-providers.test.ts: IA-TIMEOUT-001 — o prazo do provedor tem de cobrir a leitura do corpo. Defeito original: o timer do AbortController era desarmado no `finally` logo que o `fetch` resolvia — ou seja, quando chegavam os HEADERS. Um corpo travado depois de headers rápidos pendurava a chamada para sempre (a sonda .tmp/s …",
-    "ai-queue-policy.test.ts: IA-102 — política única da fila sugerida pela IA (função pura).",
-    "ai-routing.ts: Roteamento determinístico de provedores de IA (módulo puro). Por que este módulo existe: - o proxy antigo fazia `limit(1)` sem `ORDER BY`, então com dois padrões conflitantes o provedor escolhido era arbitrário; - a ausência de padrão não virava indisponibilidade explícita (caía em fallback); - o mo …"
+    "ai-providers.test.ts: IA-TIMEOUT-001 — o prazo do provedor tem de cobrir a leitura do corpo. Defeito original: o timer do AbortController era desarmado no `finally` logo que o `fetch` resolvia — ou seja, quando chegavam os HEADERS. Um corpo travado depois de headers rápidos pendurava a chamada para sempre (a sonda .tmp/s …"
    ],
    "deps": [
     "https:",
@@ -79837,6 +79847,7 @@
    ],
    "imports_modules": [],
    "file_list": [
+    "supabase/functions/_shared/ai-attachment-guard.ts",
     "supabase/functions/_shared/ai-audio-authz.ts",
     "supabase/functions/_shared/ai-audio-input.ts",
     "supabase/functions/_shared/ai-auth.ts",
@@ -79844,6 +79855,7 @@
     "supabase/functions/_shared/ai-capabilities.ts",
     "supabase/functions/_shared/ai-circuit.test.ts",
     "supabase/functions/_shared/ai-circuit.ts",
+    "supabase/functions/_shared/ai-citations.ts",
     "supabase/functions/_shared/ai-conversation-pipeline.ts",
     "supabase/functions/_shared/ai-feature-flags.ts",
     "supabase/functions/_shared/ai-generate.test.ts",
@@ -79914,9 +79926,7 @@
     "supabase/functions/_shared/redact-pii.test.ts",
     "supabase/functions/_shared/redact-pii.ts",
     "supabase/functions/_shared/request-policy.ts",
-    "supabase/functions/_shared/schemas.ts",
-    "supabase/functions/_shared/secure-egress.ts",
-    "supabase/functions/_shared/secure-random.ts"
+    "supabase/functions/_shared/schemas.ts"
    ]
   },
   {
@@ -80111,7 +80121,7 @@
   {
    "module": "tests",
    "files": 101,
-   "lines": 21901,
+   "lines": 21988,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -81370,7 +81380,8 @@
     "select": [
      "src/components/settings/ChatbotL1Config.tsx",
      "src/hooks/integrations/useKnowledgeBase.ts",
-     "supabase/functions/ai-kb-ingest/index.ts"
+     "supabase/functions/ai-kb-ingest/index.ts",
+     "supabase/functions/chatbot-l1/index.ts"
     ],
     "update": [
      "src/hooks/integrations/useKnowledgeBase.ts"
@@ -83317,7 +83328,8 @@
    ],
    "knowledge_base_articles": [
     "id",
-    "is_published"
+    "is_published",
+    "updated_at"
    ],
    "knowledge_base_files": [
     "article_id",
@@ -85077,13 +85089,17 @@
     "src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx",
     "src/components/talkx/__tests__/TalkXCampaignScheduled.piso-e-espera.test.tsx",
     "src/components/tasks/__tests__/WorkItemSheet.fuso.test.tsx",
+    "src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx",
     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
     "src/hooks/analytics/__tests__/useGoalNotifications.dia-local.test.tsx",
+    "src/hooks/business/__tests__/useDemandPrediction.test.ts",
     "src/hooks/dashboard/__tests__/useTodayHourlyVolume.apptz.test.ts",
     "src/hooks/dashboard/__tests__/useTodayHourlyVolume.test.ts",
+    "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
     "src/hooks/tasks/__tests__/workItemFormat.test.ts",
     "src/hooks/tasks/__tests__/workItemPresets.test.ts",
     "src/lib/__tests__/periodEquivalence.test.ts",
+    "src/lib/__tests__/scheduledReportSchedule.test.ts",
     "src/lib/journey/__tests__/periodRange.test.ts",
     "src/services/__tests__/evolution.service.test.ts",
     "src/test/global-setup-tz.ts",
@@ -85376,11 +85392,11 @@
    "create_team_group_conversation": [
     "src/hooks/team-chat/useTeamChatMutations.ts"
    ],
+   "current_profile_id": [
+    "src/hooks/crm/useSalvarConversationMemory.ts"
+   ],
    "dashboard_contact_counts": [
     "src/hooks/dashboard/useDashboardStats.ts"
-   ],
-   "dashboard_hourly_volume": [
-    "src/hooks/business/useDemandPrediction.ts"
    ],
    "dashboard_kpi": [
     "src/hooks/analytics/goalCounts.ts",
@@ -87234,7 +87250,7 @@
     "file": "supabase/functions/_shared/ai-response-contracts.ts",
     "name": "ChatbotL1Output",
     "kind": "object",
-    "body": "{ handled: z.boolean(), response: z.string().min(1), transfer_to_human: z.boolean(), transfer_reason: z.string().nullable().optional(), confidence: z.number().min(0).max(1).optional(), matched_article: z.string().nullable().optional(), detected_intent: z.string().nullable().optional(), detected_sentiment: sentimentSchema.optional(), }",
+    "body": "{ handled: z.boolean(), response: z.string().min(1), transfer_to_human: z.boolean(), transfer_reason: z.string().nullable().optional(), confidence: z.number().min(0).max(1).optional(), matched_article: z.string().nullable().optional(), // IA-087: id do artigo citado. Tolerante de propósito — tipo errado aqui NÃO // pode virar `invalid_output` (calaria o bot); a validação contra os artigos // injetados acontece depois, em `validateCitation`. matched_article_id: z.unknown().optional(), detected_intent: z.string().nullable().optional(), detected_sentiment: sentimentSchema.optional(), }",
     "refines": [],
     "chain": []
    },
@@ -87500,7 +87516,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "TranscribeAudioSchema",
     "kind": "object",
-    "body": "{ audioUrl: z.string().url(\"Invalid audio URL\").max(2048), messageId: z.string().max(100).optional(), languageCode: z.enum(ALLOWED_LANGUAGES).optional().default('por'), enableDiarization: z.boolean().optional().default(false), tagAudioEvents: z.boolean().optional().default(true), }",
+    "body": "{ audioUrl: z.string().url(\"URL do áudio inválida\").max(2048), messageId: z.string().max(100).optional(), languageCode: z.enum(ALLOWED_LANGUAGES, { errorMap: () => ({ message: `Idioma não suportado: use um de ${ALLOWED_LANGUAGES.join(', ')}` }), }).optional().default('por'), enableDiarization: z.boolean().optional().default(false), tagAudioEvents: z.boolean().optional().default(true), }",
     "refines": [],
     "chain": []
    },
@@ -88714,6 +88730,11 @@
     "values": "'image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'audio/ogg', 'audio/mpeg', 'audio/mp4',"
    },
    {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "name": "WizardAudienceStatus",
+    "values": "server | loading | error | manual | manualNarrows | none"
+   },
+   {
     "file": "src/components/talkx/analytics/AnalyticsPerformanceChart.tsx",
     "name": "PerformancePeriod",
     "values": "7d | 30d | 90d"
@@ -88857,6 +88878,11 @@
     "file": "src/components/ui/command-palette-data.tsx",
     "name": "CommandCategory",
     "values": "navigation | action | search | recent | talkx"
+   },
+   {
+    "file": "src/components/ui/info-origin-badge.tsx",
+    "name": "InfoOrigin",
+    "values": "gerado | calculado | manual | importado"
    },
    {
     "file": "src/data/copilot/brinde-questions.ts",
@@ -89277,6 +89303,16 @@
     "file": "src/hooks/crm/useContactNotes.ts",
     "name": "ContactNoteCategory",
     "values": "note | fact | objection | promise"
+   },
+   {
+    "file": "src/hooks/crm/useConversationMemory.ts",
+    "name": "MemoryItemOrigem",
+    "values": "humano | ia"
+   },
+   {
+    "file": "src/hooks/crm/useConversationMemory.ts",
+    "name": "MemoryItemNatureza",
+    "values": "declarado | hipotese | confirmado"
    },
    {
     "file": "src/hooks/crm/useConversationMemory.ts",
@@ -89846,7 +89882,7 @@
    {
     "file": "src/lib/crmIntegration.ts",
     "name": "CRMIntegrationAction",
-    "values": "rpc | select | mutate | contactLookup | contactLookupBatch | emailContactContext | linkEmailContactCompany | enqueueSync | health | companyNames | roleNames"
+    "values": "rpc | select | mutate | contactLookup | contactLookupBatch | emailContactContext | linkEmailContactCompany | enqueueSync | health | availability | companyNames | roleNames"
    },
    {
     "file": "src/lib/deployment-update.ts",
@@ -90492,6 +90528,11 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "ELEVENLABS_STS_MODEL_IDS",
     "values": "'eleven_multilingual_sts_v2'"
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "name": "ALLOWED_LANGUAGES",
+    "values": "'por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'"
    },
    {
     "file": "supabase/functions/_shared/sts-upload.ts",
@@ -95499,14 +95540,6 @@
     "msg": "Campanha encerrada."
    },
    {
-    "file": "src/components/talkx/TalkXCampaignPaused.tsx",
-    "msg": "Erro ao encerrar a campanha."
-   },
-   {
-    "file": "src/components/talkx/TalkXCampaignPaused.tsx",
-    "msg": "Erro ao retomar a campanha."
-   },
-   {
     "file": "src/components/talkx/TalkXCampaignRunning.tsx",
     "msg": "Campanha cancelada."
    },
@@ -96237,6 +96270,10 @@
    {
     "file": "src/hooks/chat/useNewConversation.ts",
     "msg": "Já existe um contato com este número: ${existing.name}"
+   },
+   {
+    "file": "src/hooks/chat/useNewConversation.ts",
+    "msg": "Nenhuma conexão WhatsApp conectada para iniciar a conversa"
    },
    {
     "file": "src/hooks/chat/useNewConversation.ts",
@@ -97905,6 +97942,10 @@
    {
     "file": "supabase/functions/_shared/ai-guards.ts",
     "msg": "ai_rate_limit_hit returned a non-numeric hit count for ${windowedKey}"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-image-input.ts",
+    "msg": "IMAGE_CONTENT_MISMATCH"
    },
    {
     "file": "supabase/functions/_shared/ai-image-input.ts",
@@ -100051,8 +100092,16 @@
     "text": "(regra `react-refresh/only-export-components` do lint do projeto)."
    },
    {
+    "file": "src/components/ai/ChurnPredictionDashboard.tsx",
+    "text": "resultado do servidor continua \"Calculado por regra\", nunca \"Gerado por IA\"."
+   },
+   {
     "file": "src/components/ai/churnRisk.ts",
     "text": "soma de pontos por regra (0–100), não uma probabilidade calibrada, e nenhum modelo de"
+   },
+   {
+    "file": "src/components/ai/churnRisk.ts",
+    "text": "* IA-142: o score local é regra, não previsão de IA. */"
    },
    {
     "file": "src/components/auth/HeroBenefits.tsx",
@@ -101059,6 +101108,10 @@
     "text": "- o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a"
    },
    {
+    "file": "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
+    "text": "O rascunho abre com o texto da promessa como título (editável) e prazo"
+   },
+   {
     "file": "src/components/inbox/contact-details/SlaTimelineSection.tsx",
     "text": "Marco sem prazo fica neutro."
    },
@@ -101773,6 +101826,10 @@
    {
     "file": "src/components/talkx/TalkXWizardDelivery.tsx",
     "text": "X133: horário de não perturbe e limite diário vêm das Configurações do Talk X"
+   },
+   {
+    "file": "src/components/talkx/TalkXWizardDelivery.tsx",
+    "text": "(o lançamento não pode depender de uma RPC carregando ou com erro)."
    },
    {
     "file": "src/components/talkx/talkxInteractive.ts",
@@ -102639,6 +102696,18 @@
     "text": "* Required for accessibility - describes the button action */"
    },
    {
+    "file": "src/components/ui/info-origin-badge.tsx",
+    "text": "calculado por regra, informado manualmente ou importado — com a data. Um"
+   },
+   {
+    "file": "src/components/ui/info-origin-badge.tsx",
+    "text": "selo de IA só pode aparecer quando um modelo de fato gerou o dado: regra"
+   },
+   {
+    "file": "src/components/ui/info-origin-badge.tsx",
+    "text": "* Explicação curta: de que regra/fonte veio. */"
+   },
+   {
     "file": "src/components/ui/progress.tsx",
     "text": "Radix aceita somente 0..100. Consumidores podem fornecer razões acima de"
    },
@@ -103171,6 +103240,10 @@
     "text": "Percorre TODAS as páginas: um mês com mais de 1000 pendentes não pode"
    },
    {
+    "file": "src/hooks/chat/useScheduledReports.ts",
+    "text": "* 08:00 de Brasília, a mesma regra da edge (DASH-082); outra frequência fica no instante atual. */"
+   },
+   {
     "file": "src/hooks/chat/useTeamChatDraft.ts",
     "text": "HZ5-08: o mesmo limite/tipo do upload por arquivo. Antes, uma imagem"
    },
@@ -103512,7 +103585,7 @@
    },
    {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
-    "text": "Memo do próximo envio: espelha a regra da edge (send-scheduled-report) para"
+    "text": "Memo do próximo envio: a MESMA regra da edge (send-scheduled-report), 08:00 de Brasília"
    },
    {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
@@ -104121,6 +104194,10 @@
    {
     "file": "src/hooks/integrations/useTalkXTemplatesConversion.ts",
     "text": "* Regra de sugestão (X092/T04-046, a mesma de `talkx_template_suggestions()`): só vale"
+   },
+   {
+    "file": "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
+    "text": "libera o botão no máximo 1 min depois do fim da janela."
    },
    {
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts",
@@ -105399,6 +105476,10 @@
     "text": "`permission denied`)."
    },
    {
+    "file": "src/lib/scheduledReportSchedule.ts",
+    "text": "independente do fuso do navegador. CÓPIA da regra da edge `send-scheduled-report`"
+   },
+   {
     "file": "src/lib/sendThrottle.ts",
     "text": "martela o botão enviar. A regra é a do V3 (`features/inbox/hooks/useSendThrottle.ts`):"
    },
@@ -106183,6 +106264,10 @@
     "text": "— a observabilidade quebrada não pode derrubar a IA (degradação honesta é"
    },
    {
+    "file": "supabase/functions/_shared/ai-citations.ts",
+    "text": "* IA-087 — validação de citações da base de conhecimento."
+   },
+   {
     "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
     "text": "código novo (limite 3%) exatamente nesses trechos; este módulo é a cópia"
    },
@@ -106320,6 +106405,10 @@
    },
    {
     "file": "supabase/functions/_shared/ai-image-input.ts",
+    "text": "5. `content-type` precisa ser `image/*` e não pode ser SVG/`+xml`; qualquer outro é"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-image-input.ts",
     "text": "* Limite vigente (bytes) — preenchido em TOO_LARGE. */"
    },
    {
@@ -106441,6 +106530,10 @@
    {
     "file": "supabase/functions/_shared/ai-response-contracts.ts",
     "text": "* Regra de ouro deste contrato:"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-response-contracts.ts",
+    "text": "pode virar `invalid_output` (calaria o bot); a validação contra os artigos"
    },
    {
     "file": "supabase/functions/_shared/ai-response-contracts.ts",
@@ -107765,6 +107858,10 @@
    {
     "file": "supabase/functions/crm-integration/index.ts",
     "text": "passed both the named permission and all thread/contact visibility checks."
+   },
+   {
+    "file": "supabase/functions/crm-integration/index.ts",
+    "text": "X048: qualquer operador autenticado (requireAuth + rate limit acima)."
    },
    {
     "file": "supabase/functions/csp-report/index.ts",
@@ -118075,6 +118172,21 @@
     "value": "2000"
    },
    {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "name": "MAX_CONTEUDO_MENSAGEM",
+    "value": "5000"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "name": "MAX_TRANSCRICAO",
+    "value": "1000"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "name": "ORCAMENTO_CONTEXTO",
+    "value": "110000"
+   },
+   {
     "file": "src/components/inbox/ai-tools/periodCutoff.ts",
     "name": "DAY_MS",
     "value": "24"
@@ -119243,6 +119355,26 @@
     "file": "src/hooks/business/useCrisisRoomMetrics.ts",
     "name": "CRISIS_ROOM_RPC",
     "value": "'crisis_room_snapshot'"
+   },
+   {
+    "file": "src/hooks/business/useDemandPrediction.ts",
+    "name": "HORAS_PASSADAS",
+    "value": "4"
+   },
+   {
+    "file": "src/hooks/business/useDemandPrediction.ts",
+    "name": "HORAS_FUTURAS",
+    "value": "4"
+   },
+   {
+    "file": "src/hooks/business/useDemandPrediction.ts",
+    "name": "DIAS_BASE",
+    "value": "7"
+   },
+   {
+    "file": "src/hooks/business/useDemandPrediction.ts",
+    "name": "HORA_MS",
+    "value": "3"
    },
    {
     "file": "src/hooks/business/useNPSSurveys.ts",
@@ -120935,6 +121067,11 @@
     "value": "'[TELEFONE_REDACTED]'"
    },
    {
+    "file": "src/lib/scheduledReportSchedule.ts",
+    "name": "SCHEDULED_REPORT_HOUR",
+    "value": "8"
+   },
+   {
     "file": "src/lib/secureRandom.ts",
     "name": "BASE36_MAIUSCULO",
     "value": "'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'"
@@ -121510,6 +121647,11 @@
     "value": "1152"
    },
    {
+    "file": "supabase/functions/_shared/ai-attachment-guard.ts",
+    "name": "BINARY_PROBE_BYTES",
+    "value": "8"
+   },
+   {
     "file": "supabase/functions/_shared/ai-audio-input.ts",
     "name": "MAX_INLINE_AUDIO_BYTES",
     "value": "5"
@@ -121688,6 +121830,11 @@
     "file": "supabase/functions/_shared/ai-kb-ingest.ts",
     "name": "KB_MAX_TEXT_CHARS",
     "value": "200"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-kb-ingest.ts",
+    "name": "MAX_KB_FILE_BYTES",
+    "value": "10"
    },
    {
     "file": "supabase/functions/_shared/ai-providers.ts",
@@ -122703,6 +122850,16 @@
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "name": "MAX_RECIPIENTS_PER_REPORT",
     "value": "20"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "name": "REPORT_TIMEZONE",
+    "value": "\"America/Sao_Paulo\""
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.ts",
+    "name": "REPORT_HOUR",
+    "value": "8"
    },
    {
     "file": "supabase/functions/sync-call-records/index.ts",
@@ -124663,6 +124820,12 @@
    {
     "file": "src/components/connections/ConnectionCard.tsx",
     "field": "health_status",
+    "value": "no_credentials",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/connections/ConnectionCard.tsx",
+    "field": "health_status",
     "value": "error",
     "kind": "compara"
    },
@@ -124676,6 +124839,12 @@
     "file": "src/components/connections/ConnectionCard.tsx",
     "field": "health_status",
     "value": "disconnected",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/connections/ConnectionCard.tsx",
+    "field": "health_status",
+    "value": "no_credentials",
     "kind": "compara"
    },
    {
@@ -124700,6 +124869,30 @@
     "file": "src/components/connections/ConnectionCard.tsx",
     "field": "health_status",
     "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/connections/ConnectionCard.tsx",
+    "field": "health_status",
+    "value": "no_credentials",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/connections/ConnectionCard.tsx",
+    "field": "health_status",
+    "value": "no_credentials",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/connections/ConnectionCard.tsx",
+    "field": "health_status",
+    "value": "no_credentials",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/connections/ConnectionCard.tsx",
+    "field": "status",
+    "value": "connected",
     "kind": "compara"
    },
    {
@@ -126323,6 +126516,48 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "field": "tipo",
+    "value": "audio",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "field": "tipo",
+    "value": "ptt",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "field": "tipo",
+    "value": "document",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "field": "tipo",
+    "value": "file",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "field": "tipo",
+    "value": "image",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "field": "tipo",
+    "value": "video",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+    "field": "tipo",
+    "value": "image",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/inbox/chat/AITextDiffPreview.tsx",
     "field": "type",
     "value": "del",
@@ -126921,18 +127156,6 @@
     "field": "status",
     "value": "not_found",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/inbox/conversation-list/StatusChips.tsx",
-    "field": "conversation_status",
-    "value": "archived",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/inbox/conversation-list/StatusChips.tsx",
-    "field": "conversation_status",
-    "value": "archived",
-    "kind": "compara"
    },
    {
     "file": "src/components/inbox/conversation-list/reopenChip.ts",
@@ -128987,6 +129210,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/talkx/TalkXCampaignWizard.tsx",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXCampaignWizard.tsx",
+    "field": "status",
+    "value": "server",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXCampaignWizard.tsx",
+    "field": "status",
+    "value": "manual",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/talkx/TalkXInteractiveEditor.tsx",
     "field": "type",
     "value": "reply",
@@ -129519,6 +129760,60 @@
     "field": "status",
     "value": "scheduled",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "server",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "server",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "server",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "server",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useWizardAudienceSummary.ts",
+    "field": "status",
+    "value": "manualNarrows",
+    "kind": "compara"
    },
    {
     "file": "src/components/talkx/__dev__/TalkXKit.tsx",
@@ -137268,6 +137563,12 @@
    },
    {
     "file": "supabase/functions/ai-kb-ingest/index.ts",
+    "field": "status",
+    "value": "unsupported",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ai-kb-ingest/index.ts",
     "field": "embedding_status",
     "value": "pending",
     "kind": "escreve"
@@ -139444,7 +139745,7 @@
     "file": "src/components/ai/ChurnPredictionDashboard.tsx",
     "name": "applyAiResults",
     "params": "results: AiChurnResult[]",
-    "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const merged = risks.map(risk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : risk.reasons, source: 'servidor' as const, }; }); if (appliedCo …"
+    "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const respondidoEm = new Date().toISOString(); const merged = risks.map((risk): ChurnRisk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : ris …"
    },
    {
     "file": "src/components/automations/automationConstants.ts",
@@ -140023,12 +140324,6 @@
     "body": "if (value == null || !Number.isFinite(value)) return 'unknown'; const { attention, critical, lowerIsWorse } = CRISIS_THRESHOLDS[key]; if (lowerIsWorse) { if (value < critical) return 'critical'; if (value < attention) return 'warning'; return 'ok'; } if (value > critical) return 'critical'; if (value > attention) return 'warning'; return 'ok';"
    },
    {
-    "file": "src/hooks/business/useDemandPrediction.ts",
-    "name": "generatePredictionFromHistory",
-    "params": "messageHistory: { hour: number; count: number }[]",
-    "body": "const now = new Date(); const data: PredictionPoint[] = []; const hourlyAvg = new Map<number, number>(); messageHistory.forEach(({ hour, count }) => hourlyAvg.set(hour, count)); for (let i = -4; i <= 0; i++) { const time = new Date(now.getTime() + i * 60 * 60 * 1000); const hourCount = hourlyAvg.get(appHour(time)) || 0; data.push({ time: rotuloHora(time), actual: hourCount, predicted: hourCount, lower: hourCount, upper: hourCount, isPrediction: false, }); } for (let i = 1; i <= 4; i++) { const t …"
-   },
-   {
     "file": "src/hooks/business/useQueueAnalytics.ts",
     "name": "generateEmptyDailyData",
     "params": "range: DateRange",
@@ -140044,7 +140339,7 @@
     "file": "src/hooks/chat/useScheduledReports.ts",
     "name": "calculateNextSendAt",
     "params": "frequency: string",
-    "body": "const now = new Date(); const next = new Date(now); switch (frequency) { case 'daily': next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break; case 'weekly': next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break; case 'monthly': next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break; } return next.toISOString();"
+    "body": "const now = new Date(); if (frequency === 'daily' || frequency === 'weekly' || frequency === 'monthly') { return nextScheduledSend(frequency, now) ?? now.toISOString(); } return now.toISOString();"
    },
    {
     "file": "src/hooks/communication/useMediaElementVolume.ts",
@@ -140098,7 +140393,7 @@
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
     "name": "calculateNextSendAt",
     "params": "frequency: string",
-    "body": "const next = new Date(); switch (frequency) { case 'daily': next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break; case 'weekly': next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break; case 'biweekly': next.setDate(next.getDate() + 14); next.setHours(8, 0, 0, 0); break; case 'monthly': next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break; // custom é sob demanda (botão \"Enviar agora\") — nunca agenda. default: return nu …"
+    "body": ""
    },
    {
     "file": "src/hooks/dashboard/useSentimentTrend.ts",
@@ -140587,6 +140882,12 @@
     "body": "const head = await readFileHead(file, 16); const signature = detectFileSignature(head); if (!signature) return { valid: true }; const declared = getFileCategory(file.type) ?? categoryFromFileName(file.name); if (!declared || signature.categories.includes(declared)) { return { valid: true, category: declared ?? undefined }; } const declaredLabel = file.type || ('.' + getFileExtensionWithDefault(file.name, '')); return { valid: false, category: declared, error: `Arquivo recusado: o conteúdo não co …"
    },
    {
+    "file": "supabase/functions/_shared/ai-citations.ts",
+    "name": "validateCitation",
+    "params": "raw: unknown, injected: Map<string, InjectedArticle>",
+    "body": "if (typeof raw !== \"string\") return null; const key = citationKey(raw); if (!key) return null; const article = injected.get(key); if (!article) return null; return { id: article.id, title: article.title, version: article.version };"
+   },
+   {
     "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
     "name": "arredondar",
     "params": "minutos: number",
@@ -140885,12 +141186,6 @@
     "name": "aplicarContagemCanonicaDeNovidades",
     "params": "extClient: SupabaseClient, stats: unknown, nowIso: string,",
     "body": "const { count, error } = await extClient .from(\"products\") .select(\"id\", { count: \"exact\", head: true }) .eq(\"is_active\", true) .eq(\"is_new\", true) .gt(\"novelty_expires_at\", nowIso); if (error || typeof count !== \"number\") return stats; return { ...(stats as Record<string, unknown>), new_30d: count };"
-   },
-   {
-    "file": "supabase/functions/send-scheduled-report/index.ts",
-    "name": "calculateNextSend",
-    "params": "frequency: string",
-    "body": "const next = new Date(); switch (frequency) { case \"daily\": next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break; case \"weekly\": next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break; case \"biweekly\": next.setDate(next.getDate() + 14); next.setHours(8, 0, 0, 0); break; case \"monthly\": next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break; } return next.toISOString();"
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -141331,10 +141626,6 @@
    {
     "file": "src/hooks/business/useAbandonmentRate.ts",
     "line": "export const SESSION_SILENCE_MS = 4 * 60 * 60 * 1000;"
-   },
-   {
-    "file": "src/hooks/business/useDemandPrediction.ts",
-    "line": "const time = new Date(now.getTime() + i * 60 * 60 * 1000);"
    },
    {
     "file": "src/hooks/business/useDemandPrediction.ts",
@@ -142639,10 +142930,6 @@
     "line": "transition={{ duration: 1, delay: 0.2 + i * 0.1 }}"
    },
    {
-    "file": "src/components/dashboard/DemandPrediction.tsx",
-    "line": "A faixa sombreada é uma margem de ±20% (mínimo 2 mensagens), que cresce"
-   },
-   {
     "file": "src/components/dashboard/GoalsConfigDialog.tsx",
     "line": "/** Teto das metas percentuais (taxa de resolução): 0% a 100%. */"
    },
@@ -143072,7 +143359,7 @@
    },
    {
     "file": "src/hooks/business/useDemandPrediction.ts",
-    "line": "const variance = Math.max(2, Math.round(predicted * 0.2)) + i;"
+    "line": "* e a faixa era ±20% fixa; agora o observado é o de hoje e a faixa sai dos dados."
    },
    {
     "file": "src/hooks/business/useQueueGoals.ts",
@@ -148901,6 +149188,18 @@
     "name": "não anuncia aplicação quando nenhum resultado pertence aos contatos carregados"
    },
    {
+    "file": "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
+    "name": "Origem do score (IA-142)"
+   },
+   {
+    "file": "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
+    "name": "sem análise do servidor, toda linha diz "
+   },
+   {
+    "file": "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
+    "name": "depois de "
+   },
+   {
     "file": "src/components/alerts/__tests__/EvolutionDisconnectBanner.a11y.test.tsx",
     "name": "a11y: faixa de conexões desconectadas (landmark)"
    },
@@ -148943,6 +149242,22 @@
    {
     "file": "src/components/alerts/__tests__/EvolutionDisconnectBanner.behavior.test.tsx",
     "name": "não engole o ponteiro: o wrapper é pointer-events-none e só o cartão é pointer-events-auto"
+   },
+   {
+    "file": "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
+    "name": "SL-017 — faixa avisa a janela de bloqueio da Meta antes do clique"
+   },
+   {
+    "file": "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
+    "name": "janela ativa: mostra o motivo com o horário e desabilita Reconectar"
+   },
+   {
+    "file": "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
+    "name": "janela vencida: texto e Reconectar seguem como antes"
+   },
+   {
+    "file": "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
+    "name": "falha da leitura (%s): comportamento anterior"
    },
    {
     "file": "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-manutencao.test.tsx",
@@ -153601,6 +153916,38 @@
     "name": "o diálogo só fecha depois que o desconectar assíncrono resolve"
    },
    {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "ConnectionCard — selo "
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "no_credentials mostra "
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "admin com a conexão fora do ar recebe a dica de "
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "admin com a sessão ainda conectada não recebe dica que aponta para um botão ausente"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "quem não é admin é orientado a pedir a um administrador"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "disconnected continua "
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "healthy continua "
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+    "name": "estado desconhecido (unknown) mantém o fallback "
+   },
+   {
     "file": "src/components/connections/__tests__/ConnectionCard.saude.test.tsx",
     "name": "ConnectionCard — "
    },
@@ -156973,6 +157320,10 @@
     "name": "agente (isStaff=false): esconde "
    },
    {
+    "file": "src/components/dashboard/__tests__/DashboardKpiRow.test.tsx",
+    "name": "DASH-029: o tempo de resposta se chama mediana e o tooltip separa mediana, p90 e média das barras"
+   },
+   {
     "file": "src/components/dashboard/__tests__/DashboardView.section-error.test.tsx",
     "name": "DashboardView — isolamento de falha por bloco (SectionErrorBoundary)"
    },
@@ -157033,6 +157384,26 @@
     "name": "a barra de filtros aparece na Visão Geral e sai de cena ao trocar de aba"
    },
    {
+    "file": "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    "name": "DashboardView — aviso do fim do período só quando a RPC não o respeita (etapa 028)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    "name": "ontem + fallback (periodEndHonored=false): mostra o aviso"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    "name": "ontem + assinatura nova (periodEndHonored=true): o aviso não aparece"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    "name": "ontem sem dado de KPI (carregando/erro): o aviso não aparece"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    "name": "a zona de números diz que o filtro vale para ela e que cartões com selo têm período próprio"
+   },
+   {
     "file": "src/components/dashboard/__tests__/DashboardWidgetRenderer.challenges.test.tsx",
     "name": "ChallengesWidget (Desafios do Dia)"
    },
@@ -157055,6 +157426,26 @@
    {
     "file": "src/components/dashboard/__tests__/DashboardWidgetRenderer.challenges.test.tsx",
     "name": "só o desafio sem fonte de dado mostra "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
+    "name": "DemandPrediction — observado × estimado"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
+    "name": "legendas nomeiam observado, estimado e faixa empírica (nada de "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
+    "name": "mostra o erro medido nas horas completas"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
+    "name": "sem MAPE (nenhuma mensagem observada) diz isso em vez de inventar porcentagem"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
+    "name": "estados de carregando, erro e vazio"
    },
    {
     "file": "src/components/dashboard/__tests__/GamificationEffects.sparkline.test.tsx",
@@ -157843,6 +158234,22 @@
    {
     "file": "src/components/dashboard/overview/__tests__/DailyMetricsKpis.test.tsx",
     "name": "dia sem amostra de tempo não entra como zero na mini-série"
+   },
+   {
+    "file": "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
+    "name": "OwnPeriodBadge"
+   },
+   {
+    "file": "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
+    "name": "mostra o texto curto e explica o que fica fora do filtro (tooltip e leitor de tela)"
+   },
+   {
+    "file": "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
+    "name": "SectionHeader põe o selo ao lado do título e não o renderiza quando não há selo"
+   },
+   {
+    "file": "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
+    "name": "Atividade Recente avisa que não segue o filtro do topo"
    },
    {
     "file": "src/components/dashboard/sla/__tests__/SLAConfigTable.test.tsx",
@@ -159867,6 +160274,14 @@
    {
     "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
     "name": "duplo clique com a análise em voo faz UMA só chamada à IA"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+    "name": "AIConversationAssistant — anexos no contexto da análise (IA-139)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+    "name": "envia a transcrição do áudio mascarada no content, no lugar de "
    },
    {
     "file": "src/components/inbox/__tests__/AISuggestions.aria.test.tsx",
@@ -162481,6 +162896,10 @@
     "name": "com conexão conectada, o mesmo formulário libera o botão Enviar"
    },
    {
+    "file": "src/components/inbox/__tests__/NewConversationModal.accessible-name.test.tsx",
+    "name": "E41: com conexões listadas mas sem conexão efetiva definida, o botão Enviar fica desabilitado"
+   },
+   {
     "file": "src/components/inbox/__tests__/NextBestActionEngine.acoes.test.tsx",
     "name": "NextBestActionEngine — cartão só é clicável quando faz algo"
    },
@@ -163282,11 +163701,15 @@
    },
    {
     "file": "src/components/inbox/__tests__/StatusChips.test.tsx",
-    "name": "maps "
+    "name": "Aguardando = conversation_status \\"
    },
    {
     "file": "src/components/inbox/__tests__/StatusChips.test.tsx",
-    "name": "maps "
+    "name": "Resolvidas = contacts.conversation_status \\"
+   },
+   {
+    "file": "src/components/inbox/__tests__/StatusChips.test.tsx",
+    "name": "SL-071: Resolvidas não deriva de messages.length — vale o status persistido"
    },
    {
     "file": "src/components/inbox/__tests__/StatusChips.test.tsx",
@@ -163455,6 +163878,14 @@
    {
     "file": "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx",
     "name": "envio CONFIRMADO fecha o popover e descarta a prévia (regressão do caminho bom)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx",
+    "name": "IA-126 — com successToast (inbox) o aceite diz "
+   },
+   {
+    "file": "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx",
+    "name": "IA-126 — com successToast, envio que devolve false não mostra aceite"
    },
    {
     "file": "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx",
@@ -165625,6 +166056,78 @@
     "name": "some quando não há mensagem nova ou quando a lista não é informada"
    },
    {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "conteudoParaIA"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "texto puro passa inalterado"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "áudio transcrito vira "
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "ptt também usa a transcrição"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "áudio sem transcrição continua com o content original"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "transcrição longa é truncada no teto por áudio"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "documento com nome igual ao content não duplica o nome"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "documento com legenda inclui nome e legenda"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "documento com placeholder usa só o nome do arquivo"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "documento sem nome de arquivo fica inalterado"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "imagem com a legenda já no content fica inalterada (não duplica)"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "imagem com placeholder e legenda usa a legenda"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "resultado nunca passa do teto por mensagem do contrato"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "conteudosParaIA"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "CPF dentro da transcrição sai mascarado"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "texto puro sai igual ao mascararParaIA de hoje"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "acima do orçamento agregado volta as enriquecidas ao content original, das mais antigas primeiro"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+    "name": "dentro do orçamento mantém todas as enriquecidas"
+   },
+   {
     "file": "src/components/inbox/chat/__tests__/AIEnhanceButton.rascunho-atrasado.test.tsx",
     "name": "AIEnhanceButton — resposta atrasada e desfazer não sobrescrevem edição mais nova"
    },
@@ -165751,6 +166254,14 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
     "name": "sem mensagens do cliente o painel não exibe cards de objeção"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputToolbars.audio-aceito.test.tsx",
+    "name": "IA-126 — SecondaryToolbar do inbox"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputToolbars.audio-aceito.test.tsx",
+    "name": "passa ao TextToAudioButton o toast de "
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
@@ -167969,6 +168480,10 @@
     "name": "corta cada lista no teto e informa quantos ficaram de fora"
    },
    {
+    "file": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+    "name": "IA-091: hipótese chega ao colega rotulada, não como fato"
+   },
+   {
     "file": "src/components/inbox/contact-details/__tests__/AIInsightsWidget.test.tsx",
     "name": "AIInsightsWidget"
    },
@@ -168637,6 +169152,22 @@
     "name": "falha de LEITURA não abre edição: oferece tentar novamente"
    },
    {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "IA-091: sem perfil resolvido, salva com updated_by null (não usa o id de auth)"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "IA-091: item novo marcado como hipótese vai ao banco como hipótese e aparece com selo"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "IA-091: item salvo preserva origem e autor originais ao salvar de novo"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "IA-094: "
+   },
+   {
     "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.test.tsx",
     "name": "ConversationMemorySection — memória da conversa (somente leitura)"
    },
@@ -168879,6 +169410,26 @@
    {
     "file": "src/components/inbox/contact-details/__tests__/LeadRiskScorePanel.test.tsx",
     "name": "UPDATE com a linha devolvida confirma o salvamento"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
+    "name": "PromessaTarefaRascunho (IA-094)"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
+    "name": "cria a tarefa com o texto da promessa e a chave determinística"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
+    "name": "título editado não muda a chave: ela é da promessa"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
+    "name": "segundo envio da mesma promessa (23505) avisa que já existe, sem erro"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
+    "name": "erro de verdade mantém o rascunho aberto (o hook já avisou)"
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/SlaTimelineSection.test.tsx",
@@ -180382,7 +180933,7 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
-    "name": "encerrar com a chamada estourando: avisa o operador, não navega e mantém o modal"
+    "name": "encerrar com a chamada estourando: erro em português dentro do diálogo, sem navegar"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
@@ -182217,6 +182768,26 @@
     "name": "erro do banco vira toast"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
+    "name": "TalkXSegments — CRM 360 indisponível (X048)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
+    "name": "pede o sinal do CRM ao hook de status"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
+    "name": "CRM respondeu (true): sem aviso"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
+    "name": "sem sinal confiável (null): sem aviso — não inventa problema"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
+    "name": "CRM não respondeu (false): aviso acima da biblioteca, que continua na tela"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXSegments.detailFresh.test.tsx",
     "name": "TalkXSegments · detalhe do segmento depois de salvar (#408)"
    },
@@ -184045,6 +184616,38 @@
     "name": "omite as recomendações sem inventar quando o motor não tem dados"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "TalkXWizardReview — resumo do servidor (X131)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "com o resumo do servidor: elegíveis, suprimidos, % e duração vêm dele"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "servidor consultando: "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "servidor com erro: "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "seleção manual sem regras: o público é a própria seleção (local)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "TalkXWizardDelivery — duração e supressão do servidor (X131)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "a simulação humana mostra a duração do servidor e os suprimidos dele"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+    "name": "sem resumo (render isolado): mantém a estimativa local do editor"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx",
     "name": "Revisão do wizard — disparo pelo controlador único (X051)"
    },
@@ -185529,6 +186132,46 @@
     "name": "sem "
    },
    {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "useWizardAudienceSummary (X131)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "segmentos escolhidos: números e duração do servidor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "regras completas sem seleção manual: consulta as regras"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "carregando e erro viram status próprios"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "seleção manual + regras: nenhum número do servidor vale (manualNarrows)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "só seleção manual: o público é a seleção, sem consultar o servidor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "sem recorte consultável: none"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "sem elegíveis no servidor: duração nula (nunca "
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "wizardDurationLabel (X131)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+    "name": "servidor manda; carregando "
+   },
+   {
     "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.ctrlKGlobal.test.tsx",
     "name": "Ctrl+K na Ajuda do Talk X x paleta global"
    },
@@ -185759,6 +186402,14 @@
    {
     "file": "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
     "name": "CRM e tempo real aparecem como Não monitorado — o painel não inventa sinal"
+   },
+   {
+    "file": "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
+    "name": "CRM com sinal (status.crm): mostra o estado real e só o tempo real fica Não monitorado"
+   },
+   {
+    "file": "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
+    "name": "CRM checando (available null) aparece como Verificando, nunca como Indisponível"
    },
    {
     "file": "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
@@ -190667,6 +191318,34 @@
    {
     "file": "src/components/ui/__tests__/emptyStates.movimento.test.tsx",
     "name": "4. o selo usa motion-safe:animate-pulse (não anima com reduzir ligado)"
+   },
+   {
+    "file": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+    "name": "InfoOriginBadge"
+   },
+   {
+    "file": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+    "name": "origem %s mostra "
+   },
+   {
+    "file": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+    "name": "aria-label traz rótulo, data e detalhe"
+   },
+   {
+    "file": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+    "name": "gatilho é botão nomeado (aria-label lido) e sem div aninhada"
+   },
+   {
+    "file": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+    "name": "data inválida é omitida, sem quebrar"
+   },
+   {
+    "file": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+    "name": "o detalhe abre pelo teclado (foco no selo)"
+   },
+   {
+    "file": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+    "name": "sem violações de acessibilidade (axe)"
    },
    {
     "file": "src/components/ui/__tests__/liquid-metal-button.test.tsx",
@@ -198101,6 +198780,14 @@
     "name": "traduz as situações do ledger"
    },
    {
+    "file": "src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx",
+    "name": "useAIStats — baldes diários no fuso de SP"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx",
+    "name": "análise às 22:00 de SP de ontem cai no balde de ontem, com rótulo do dia de SP"
+   },
+   {
     "file": "src/hooks/analytics/__tests__/useAIStats.paginacao.test.tsx",
     "name": "useAIStats — leitura paginada das análises (DASH-033)"
    },
@@ -198195,6 +198882,10 @@
    {
     "file": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
     "name": "a série cobre exatamente os dias do período, do mais antigo ao mais recente"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+    "name": "o rótulo do dia é o dia local da análise (não o dia anterior)"
    },
    {
     "file": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
@@ -199113,6 +199804,34 @@
     "name": "a RPC chamada é crisis_room_snapshot"
    },
    {
+    "file": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+    "name": "buildDemandSeries"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+    "name": "observado é o volume de hoje (não a média) e o estimado é a média dos 7 dias na mesma hora"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+    "name": "a faixa é o mínimo e o máximo empíricos dos 7 dias, não ±20%"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+    "name": "backtest usa só as horas completas: MAE conhecido, hora com observado 0 fora do MAPE"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+    "name": "sem nenhuma mensagem observada o MAPE é null (não 0% nem divisão por zero)"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+    "name": "janela cruzando a meia-noite usa as horas de ontem e a base até D-8"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+    "name": "sem buckets: série com zeros e 4 pontos estimados (insights nunca dão -Infinity)"
+   },
+   {
     "file": "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
     "name": "useDemandPrediction (DASH-079)"
    },
@@ -199126,7 +199845,7 @@
    },
    {
     "file": "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
-    "name": "lê a RPC dashboard_hourly_volume com 8 dias (hoje + 7 anteriores)"
+    "name": "lê a RPC dashboard_hourly_volume com 9 dias (observado de hoje + base de 7, cobrindo a virada)"
    },
    {
     "file": "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
@@ -199138,7 +199857,7 @@
    },
    {
     "file": "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
-    "name": "mediaPorHora (DASH-079)"
+    "name": "buildDemandSeries (DASH-079 + DASH-076)"
    },
    {
     "file": "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
@@ -201241,6 +201960,18 @@
     "name": "P3b: modo novo contato envia pela conexão da sessão"
    },
    {
+    "file": "src/hooks/chat/__tests__/useNewConversation.connection.test.tsx",
+    "name": "E41: a conexão padrão (is_default) vence a primeira da lista no seletor e no envio"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useNewConversation.connection.test.tsx",
+    "name": "E41: sem conexão conectada, não cria contato nem envia — avisa"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useNewConversation.connection.test.tsx",
+    "name": "E41: contato existente sem conexão e lista ainda não carregada não envia com conexão nula"
+   },
+   {
     "file": "src/hooks/chat/__tests__/useNewConversation.test.tsx",
     "name": "useNewConversation — criação de contato e invalidação de contadores"
    },
@@ -201271,6 +202002,10 @@
    {
     "file": "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
     "name": "erro em uma fonte não apaga as ações das fontes que responderam, mas mantém o aviso"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
+    "name": "IA-091: promessa/pendência no formato com origem mostra o texto, nunca "
    },
    {
     "file": "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
@@ -203367,6 +204102,38 @@
    {
     "file": "src/hooks/crm/__tests__/contactsAggregatesRefetchOnMount.test.tsx",
     "name": "lista (contacts-search) busca de novo ao remontar, junto com os contadores"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "toMemoryItemList"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "string legada vira item declarado por pessoa, sem autor"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "objeto com origem é lido com autor e data"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "valor desconhecido cai no padrão seguro; item da IA sem natureza é hipótese, nunca confirmado"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "objeto sem texto não some: vira JSON, como antes"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "parseConversationMemory aceita listas mistas (legado + objeto)"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "memoryItemText"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "lê string legada e objeto com texto"
    },
    {
     "file": "src/hooks/crm/__tests__/useAdvancedContactSearch.filters.test.ts",
@@ -209117,6 +209884,26 @@
     "name": "whatsapp.connected = null quando a consulta falha (não acusa "
    },
    {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "useTalkXServiceStatus — CRM 360 (opt-in)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "sem o opt-in não chama o CRM e não devolve "
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "crm.available = true quando a edge diz que o CRM respondeu"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "crm.available = false quando a edge diz que o CRM não respondeu"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "crm.available = null quando a própria chamada falha (não acusa "
+   },
+   {
     "file": "src/hooks/integrations/__tests__/useTalkXSuppression.hook-morto.test.ts",
     "name": "Talk X · supressão — o hook morto saiu do módulo (TL-002)"
    },
@@ -210027,6 +210814,22 @@
    {
     "file": "src/hooks/sip/__tests__/useSipConnection.test.ts",
     "name": "R2-CALL-004: erro no teardown nao prende os refs (reconexao continua possivel)"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
+    "name": "getPeriodStart — fuso de São Paulo"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
+    "name": "histórico de SLA — janela e dias em SP"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
+    "name": "a janela de 7 dias começa 6 dias antes do dia de SP, às 03:00Z"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
+    "name": "os dias da janela são os 7 dias civis de SP, terminando no "
    },
    {
     "file": "src/hooks/sla/__tests__/slaAlertPreferences.test.ts",
@@ -217913,6 +218716,34 @@
     "name": "cn aceita qualquer combinação sem lançar (200 casos)"
    },
    {
+    "file": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+    "name": "nextScheduledSend — 08:00 de Brasília"
+   },
+   {
+    "file": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+    "name": "daily às 23:30 de SP (02:30Z do dia seguinte) vai para o dia seguinte de SP às 11:00Z"
+   },
+   {
+    "file": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+    "name": "weekly num domingo 22h de SP (segunda em UTC) cai na segunda seguinte de SP"
+   },
+   {
+    "file": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+    "name": "weekly agendado numa segunda vai para a segunda seguinte"
+   },
+   {
+    "file": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+    "name": "biweekly +14 dias de SP às 11:00Z"
+   },
+   {
+    "file": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+    "name": "monthly às 22h de SP do último dia → dia 1 do mês seguinte; dezembro vira janeiro"
+   },
+   {
+    "file": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+    "name": "custom → null; frequência desconhecida → o instante atual"
+   },
+   {
     "file": "src/lib/__tests__/sec-fe-01-supabase-url-import-meta.test.ts",
     "name": "SEC-FE-01 — a URL do Supabase não sai da variável de ambiente"
    },
@@ -221613,6 +222444,30 @@
     "name": "não afirma que a fila escolhida recebe as mensagens"
    },
    {
+    "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+    "name": "promiseTaskKey"
+   },
+   {
+    "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+    "name": "mesma entrada gera a mesma chave, no formato UUID v5"
+   },
+   {
+    "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+    "name": "contato diferente gera chave diferente"
+   },
+   {
+    "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+    "name": "texto diferente gera chave diferente"
+   },
+   {
+    "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+    "name": "normaliza espaços e caixa"
+   },
+   {
+    "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+    "name": "sem crypto.subtle devolve null (quem cria cai no uuid aleatório)"
+   },
+   {
     "file": "src/lib/whatsapp/__tests__/sendConnection.test.ts",
     "name": "conexão de teste do E2E nunca é candidata a envio (P0-1)"
    },
@@ -225077,6 +225932,26 @@
     "name": "Logger sem contexto fixo: o contexto por chamada segue inteiro"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+    "name": "IA-133: sniffImageMime reconhece PNG/JPEG/GIF/WEBP pelos bytes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+    "name": "IA-133: sniffImageMime recusa SVG, HTML, WAV e RIFF sem WEBP"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+    "name": "IA-133: sniffAudioFormat reconhece mp3 (ID3 e frame sync) e wav; recusa AAC/OGG/HTML"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+    "name": "IA-133: SVG e +xml são conteúdo ativo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+    "name": "IA-133: looksBinary pega PDF, ZIP, imagem e NUL; texto e UTF-16 com BOM passam"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/ai-audio-authz-runtime.test.ts",
     "name": "IA-014: mensagem invisível (RLS devolve zero linhas) não transcreve"
    },
@@ -225171,6 +226046,30 @@
    {
     "file": "supabase/functions/_shared/__tests__/ai-auth.test.ts",
     "name": "requireAiIdentity: identidade de serviço é recusada (403), não tratada como usuário"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+    "name": "IA-087: id injetado passa, com título do banco e versão"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+    "name": "IA-087: uuid que não foi injetado vira null"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+    "name": "IA-087: título livre no lugar do id vira null"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+    "name": "IA-087: tipo errado (número, objeto, null, vazio) vira null"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+    "name": "IA-087: updated_at ausente dá versão null, e a tag não escreve "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+    "name": "IA-087: ausência de citação (null, vazio, "
    },
    {
     "file": "supabase/functions/_shared/__tests__/ai-context-atomic-persist.test.ts",
@@ -226791,6 +227690,22 @@
    {
     "file": "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
     "name": "G1: auto_transcription_enabled="
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
+    "name": "IA-124: a trava inclui "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
+    "name": "IA-124: mensagem já transcrita ou em processing (trava devolve 0 linhas) não chama a Edge"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
+    "name": "IA-124: erro na trava não chama a Edge (sem trava, sem gasto)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
+    "name": "IA-124: dois eventos concorrentes do mesmo áudio pagam o provedor UMA vez"
    },
    {
     "file": "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts",
@@ -228593,6 +229508,18 @@
     "name": "R2-API-054: resolução de objeto do storage usa lista de PERMITIDOS"
    },
    {
+    "file": "supabase/functions/ai-kb-ingest/index.test.ts",
+    "name": "IA-133: arquivo acima do teto fica "
+   },
+   {
+    "file": "supabase/functions/ai-kb-ingest/index.test.ts",
+    "name": "IA-133: binário (PDF) renomeado como .md fica "
+   },
+   {
+    "file": "supabase/functions/ai-kb-ingest/index.test.ts",
+    "name": "IA-133: arquivo com NUL nos primeiros bytes é binário; texto puro segue virando artigo"
+   },
+   {
     "file": "supabase/functions/ai-lead-temperature/index.test.ts",
     "name": "ai-lead-temperature: preflight OPTIONS responde CORS sem autenticar nem chamar o provedor"
    },
@@ -228895,6 +229822,38 @@
    {
     "file": "supabase/functions/ai-suggest-reply/index.test.ts",
     "name": "sem resultado de busca, nenhum artigo entra no prompt"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: idioma anunciado "
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: prompt do fallback nomeia "
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: sem languageCode o provedor principal recebe "
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: sem languageCode o prompt do fallback pede português do Brasil (não "
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: idioma fora da lista → 422 VALIDATION_ERROR com mensagem PT-BR, sem chamar provedor"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: URL inválida → 422 com mensagem PT-BR"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: formato ${f.nome} é reconhecido pelos magic bytes e vai como ${f.mime}"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+    "name": "IA-121: áudio acima de 25 MB depois do download → 400 com mensagem PT-BR, sem provedor"
    },
    {
     "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
@@ -229689,6 +230648,26 @@
     "name": "IA-089: mensagem só de saudação não chama a RPC (evita ILIKE "
    },
    {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-087: citação de artigo injetado devolve id, versão e o título do banco"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-087: id que não foi injetado vira null e citation_invalid, sem calar o bot"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-087: citação de tipo errado não vira invalid_output"
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-087: string vazia ou "
+   },
+   {
+    "file": "supabase/functions/chatbot-l1/index.test.ts",
+    "name": "IA-087: artigo sem updated_at entra como "
+   },
+   {
     "file": "supabase/functions/classify-audio-meme/index.test.ts",
     "name": "t_883f4fbd: header x-ai-request-id válido chega a ai_usage_logs.request_id"
    },
@@ -230315,6 +231294,22 @@
    {
     "file": "supabase/functions/crm-integration/index.test.ts",
     "name": "X038 attributesBatch: contato sem vínculo com o CRM não gera gravação"
+   },
+   {
+    "file": "supabase/functions/crm-integration/index.test.ts",
+    "name": "availability returns only the reachable flag when the external CRM answers"
+   },
+   {
+    "file": "supabase/functions/crm-integration/index.test.ts",
+    "name": "availability reports false (never throws) when the external RPC returns an error"
+   },
+   {
+    "file": "supabase/functions/crm-integration/index.test.ts",
+    "name": "availability reports false (never throws) when the external call rejects"
+   },
+   {
+    "file": "supabase/functions/crm-integration/index.test.ts",
+    "name": "cron credential cannot drive the availability action"
    },
    {
     "file": "supabase/functions/csp-report/index.test.ts",
@@ -231091,6 +232086,26 @@
    {
     "file": "supabase/functions/evolution-api/index.test.ts",
     "name": "E36 CA1: admin exclui conexão existente — trilha com ator, IP e user-agent"
+   },
+   {
+    "file": "supabase/functions/evolution-api/maintenance-status.test.ts",
+    "name": "maintenanceWindowState: vazio, inválido, passado, futuro e limite exato"
+   },
+   {
+    "file": "supabase/functions/evolution-api/maintenance-status.test.ts",
+    "name": "SL-017: atendente lê a janela ativa sem instância e sem tocar no provedor"
+   },
+   {
+    "file": "supabase/functions/evolution-api/maintenance-status.test.ts",
+    "name": "SL-017: sem janela gravada responde inativa"
+   },
+   {
+    "file": "supabase/functions/evolution-api/maintenance-status.test.ts",
+    "name": "SL-017: falha ao ler global_settings responde inativa (o gate segue bloqueando)"
+   },
+   {
+    "file": "supabase/functions/evolution-api/maintenance-status.test.ts",
+    "name": "SL-017: o gate de reconexão continua com a mesma mensagem durante a janela"
    },
    {
     "file": "supabase/functions/evolution-api/session-flavor-routes.test.ts",
@@ -233590,6 +234605,30 @@
    },
    {
     "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash082: daily às 23:30 de SP (02:30Z do dia seguinte) vai para o dia seguinte de SP às 11:00Z"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash082: weekly num domingo 22h de SP (segunda em UTC) cai na segunda seguinte de SP, não 7 dias depois"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash082: weekly agendado numa segunda vai para a segunda seguinte"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash082: biweekly +14 dias de SP às 11:00Z"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash082: monthly às 22h de SP do último dia → dia 1 do mês seguinte de SP às 11:00Z"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash082: custom → null; frequência desconhecida → o instante atual"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
     "name": "ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)"
    },
    {
@@ -235986,6 +237025,10 @@
    },
    {
     "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "data URL percent-encoded: cada %XX é um byte (PNG com %89 não vira MISMATCH)"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
     "name": "data URL que não é imagem é recusada sem rede"
    },
    {
@@ -236019,6 +237062,34 @@
    {
     "file": "tests/contracts/ai-image-input.contract.test.ts",
     "name": "kind:"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "toInlineImage — IA-133: os bytes decidem o tipo"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "SVG/HTML servido como image/png vira IMAGE_CONTENT_MISMATCH (415)"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "content-type image/svg+xml é recusado antes de ler o corpo (IMAGE_TYPE_INVALID)"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "JPEG real gravado como image/png vai com o mime dos bytes (não perde a imagem)"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "data:image/svg+xml é IMAGE_TYPE_INVALID sem rede"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "data URL image/png com bytes que não são imagem é IMAGE_CONTENT_MISMATCH"
+   },
+   {
+    "file": "tests/contracts/ai-image-input.contract.test.ts",
+    "name": "data URL com mime trocado (WEBP declarado como png) sai com o mime real"
    },
    {
     "file": "tests/contracts/ai-jobs-estados-e-durabilidade.contract.test.ts",
@@ -238518,6 +239589,10 @@
    },
    {
     "file": "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
+    "name": "IA-133: bytes que não são mp3 servidos como audio/mpeg não vão ao provedor"
+   },
+   {
+    "file": "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
     "name": "corpo chunked SEM content-length: para de puxar e cancela ao passar do teto"
    },
    {
@@ -239978,6 +241053,10 @@
    },
    {
     "file": "src/hooks/integrations/useTalkX.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
     "call": "invoke("
    },
    {
@@ -266389,7 +267468,6 @@
      ],
      "archived": [
       "compara:src/components/inbox/VirtualizedRealtimeList.tsx",
-      "compara:src/components/inbox/conversation-list/StatusChips.tsx",
       "compara:src/hooks/inbox/chipCounts.ts",
       "compara:src/hooks/inbox/conversationArchive.ts",
       "escreve:src/components/inbox/ContactDetails.tsx"
@@ -266532,6 +267610,7 @@
       "compara:src/components/security/SecurityOverview.tsx",
       "compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
       "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
+      "compara:src/components/talkx/useWizardAudienceSummary.ts",
       "compara:src/features/talk-me/TalkMeView.tsx",
       "compara:src/hooks/delivery/useUnconfirmedMessages.ts",
       "compara:src/pages/SSOCallback.tsx",
@@ -266580,7 +267659,9 @@
       "compara:src/components/inbox/location-picker/SuggestionList.tsx",
       "compara:src/components/multiplix/MultiplixMonitor.tsx",
       "compara:src/components/security/SecurityOverview.tsx",
+      "compara:src/components/talkx/TalkXCampaignWizard.tsx",
       "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
+      "compara:src/components/talkx/useWizardAudienceSummary.ts",
       "compara:src/features/talk-me/TalkMeView.tsx",
       "compara:src/hooks/crm/useConversationMemory.ts",
       "compara:src/hooks/inbox/useConnectionsManager.ts",
@@ -267245,6 +268326,13 @@
       "compara:src/components/talkx/TalkXCampaignRunning.tsx",
       "escreve:src/hooks/integrations/useTalkXAbStats.ts"
      ],
+     "server": [
+      "compara:src/components/talkx/TalkXCampaignWizard.tsx",
+      "compara:src/components/talkx/useWizardAudienceSummary.ts"
+     ],
+     "manual": [
+      "compara:src/components/talkx/TalkXCampaignWizard.tsx"
+     ],
      "all": [
       "compara:src/components/talkx/TalkXOverview.tsx",
       "compara:src/components/talkx/segments/SegmentSideList.tsx",
@@ -267260,6 +268348,9 @@
      ],
      "review": [
       "compara:src/components/talkx/TalkXTemplates.tsx"
+     ],
+     "manualNarrows": [
+      "compara:src/components/talkx/useWizardAudienceSummary.ts"
      ],
      "skipped": [
       "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
@@ -267451,6 +268542,24 @@
       "compara:src/components/admin/VoipRamalField.tsx",
       "escreve:src/components/admin/VoipRamalField.tsx"
      ],
+     "audio": [
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+     ],
+     "ptt": [
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+     ],
+     "document": [
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+     ],
+     "file": [
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+     ],
+     "image": [
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+     ],
+     "video": [
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+     ],
      "assumir": [
       "compara:src/components/inbox/chat/ChatPanelHeader.tsx",
       "escreve:src/components/inbox/chat/ChatPanelHeader.tsx"
@@ -267606,6 +268715,9 @@
      "degraded": [
       "compara:src/components/connections/ConnectionCard.tsx",
       "compara:src/hooks/inbox/useConnectionHealthBanner.ts"
+     ],
+     "no_credentials": [
+      "compara:src/components/connections/ConnectionCard.tsx"
      ],
      "error": [
       "compara:src/components/connections/ConnectionCard.tsx"
@@ -290332,6 +291444,13 @@
     "msg": "valor `exception` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/_shared/ai-budget.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `no_credentials` para `health_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/connections/ConnectionCard.tsx"
     ]
    },
    {
@@ -317411,7 +318530,7 @@
   },
   "src/components/ai/ChurnPredictionDashboard.tsx": {
    "path": "src/components/ai/ChurnPredictionDashboard.tsx",
-   "lines": 310,
+   "lines": 304,
    "exports": [
     "function ChurnPredictionDashboard"
    ],
@@ -317441,6 +318560,9 @@
     "Erro ao analisar risco de churn",
     "Nenhum contato carregado para analisar."
    ],
+   "rule_comments": [
+    "resultado do servidor continua \"Calculado por regra\", nunca \"Gerado por IA\"."
+   ],
    "calc_fns": [
     {
      "name": "computeStats",
@@ -317450,7 +318572,7 @@
     {
      "name": "applyAiResults",
      "params": "results: AiChurnResult[]",
-     "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const merged = risks.map(risk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : risk.reasons, source: 'servidor' as const, }; }); if (appliedCo …"
+     "body": "const byContact = new Map(results.map(r => [r.contactId, r])); let appliedCount = 0; const respondidoEm = new Date().toISOString(); const merged = risks.map((risk): ChurnRisk => { const ai = byContact.get(risk.contactId); if (!ai) return risk; appliedCount += 1; return { ...risk, riskScore: ai.riskScore, riskLevel: ai.riskLevel, daysSinceLastMessage: ai.daysSinceLastMessage, totalMessages: ai.totalMessageCount ?? risk.totalMessages, reasons: ai.reasons && ai.reasons.length > 0 ? ai.reasons : ris …"
     }
    ],
    "side_effects": [
@@ -317462,16 +318584,18 @@
   },
   "src/components/ai/churnRisk.ts": {
    "path": "src/components/ai/churnRisk.ts",
-   "lines": 99,
+   "lines": 110,
    "exports": [
     "interface ChurnContact",
     "interface ChurnRisk",
     "const CHURN_INDEX_METHOD",
+    "const ORIGEM_REGRA_LOCAL",
     "function getRiskLevel",
     "function computeChurnRisk"
    ],
    "rule_comments": [
-    "soma de pontos por regra (0–100), não uma probabilidade calibrada, e nenhum modelo de"
+    "soma de pontos por regra (0–100), não uma probabilidade calibrada, e nenhum modelo de",
+    "* IA-142: o score local é regra, não previsão de IA. */"
    ]
   },
   "src/components/ai/ticketClassification.ts": {
@@ -317565,8 +318689,11 @@
   },
   "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx": {
    "path": "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
-   "lines": 393,
+   "lines": 430,
    "is_test": true,
+   "rule_comments": [
+    "IA-142: a regra local não é apresentada como \"análise preditiva\"."
+   ],
    "tests": [
     "ChurnPredictionDashboard",
     "Rendering",
@@ -317613,12 +318740,15 @@
     "mostra o score, o nível e os motivos devolvidos pelo backend",
     "mantém os números locais quando o backend falha (sem dizer que deu certo)",
     "mantém os números locais quando o backend devolve results vazio (sem dizer que deu certo)",
-    "não anuncia aplicação quando nenhum resultado pertence aos contatos carregados"
+    "não anuncia aplicação quando nenhum resultado pertence aos contatos carregados",
+    "Origem do score (IA-142)",
+    "sem análise do servidor, toda linha diz ",
+    "depois de "
    ]
   },
   "src/components/alerts/EvolutionDisconnectBanner.tsx": {
    "path": "src/components/alerts/EvolutionDisconnectBanner.tsx",
-   "lines": 167,
+   "lines": 185,
    "exports": [
     "function EvolutionDisconnectBanner"
    ],
@@ -317682,6 +318812,23 @@
     "EvolutionDisconnectBanner — não cobre nem intercepta a barra de abas (SL-076)",
     "o aviso não é um overlay no topo: ancora no rodapé, fora da faixa da barra de abas",
     "não engole o ponteiro: o wrapper é pointer-events-none e só o cartão é pointer-events-auto"
+   ]
+  },
+  "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx": {
+   "path": "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
+   "lines": 111,
+   "is_test": true,
+   "errors": [
+    "rede caiu"
+   ],
+   "temporal": [
+    "const fim = new Date(Date.now() + 2 * 60 * 60_000);"
+   ],
+   "tests": [
+    "SL-017 — faixa avisa a janela de bloqueio da Meta antes do clique",
+    "janela ativa: mostra o motivo com o horário e desabilita Reconectar",
+    "janela vencida: texto e Reconectar seguem como antes",
+    "falha da leitura (%s): comportamento anterior"
    ]
   },
   "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-manutencao.test.tsx": {
@@ -322026,7 +323173,7 @@
   },
   "src/components/connections/ConnectionCard.tsx": {
    "path": "src/components/connections/ConnectionCard.tsx",
-   "lines": 289,
+   "lines": 307,
    "exports": [
     "function ConnectionCard"
    ],
@@ -322078,6 +323225,11 @@
     },
     {
      "field": "health_status",
+     "value": "no_credentials",
+     "kind": "compara"
+    },
+    {
+     "field": "health_status",
      "value": "error",
      "kind": "compara"
     },
@@ -322089,6 +323241,11 @@
     {
      "field": "health_status",
      "value": "disconnected",
+     "kind": "compara"
+    },
+    {
+     "field": "health_status",
+     "value": "no_credentials",
      "kind": "compara"
     },
     {
@@ -322109,6 +323266,26 @@
     {
      "field": "health_status",
      "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "health_status",
+     "value": "no_credentials",
+     "kind": "compara"
+    },
+    {
+     "field": "health_status",
+     "value": "no_credentials",
+     "kind": "compara"
+    },
+    {
+     "field": "health_status",
+     "value": "no_credentials",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "connected",
      "kind": "compara"
     },
     {
@@ -322567,6 +323744,21 @@
     "não mostra o instance_id cru no corpo do cartão",
     "rótulo de retentativas em pt-BR: ",
     "o diálogo só fecha depois que o desconectar assíncrono resolve"
+   ]
+  },
+  "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx": {
+   "path": "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "ConnectionCard — selo ",
+    "no_credentials mostra ",
+    "admin com a conexão fora do ar recebe a dica de ",
+    "admin com a sessão ainda conectada não recebe dica que aponta para um botão ausente",
+    "quem não é admin é orientado a pedir a um administrador",
+    "disconnected continua ",
+    "healthy continua ",
+    "estado desconhecido (unknown) mantém o fallback "
    ]
   },
   "src/components/connections/__tests__/ConnectionCard.saude.test.tsx": {
@@ -325684,7 +326876,7 @@
   },
   "src/components/dashboard/DashboardView.tsx": {
    "path": "src/components/dashboard/DashboardView.tsx",
-   "lines": 375,
+   "lines": 378,
    "exports": [
     "function DashboardView"
    ],
@@ -325697,7 +326889,7 @@
   },
   "src/components/dashboard/DashboardWidgetRenderer.tsx": {
    "path": "src/components/dashboard/DashboardWidgetRenderer.tsx",
-   "lines": 421,
+   "lines": 422,
    "exports": [
     "interface DashboardStats",
     "function buildStatsCards",
@@ -325777,12 +326969,9 @@
   },
   "src/components/dashboard/DemandPrediction.tsx": {
    "path": "src/components/dashboard/DemandPrediction.tsx",
-   "lines": 168,
+   "lines": 185,
    "exports": [
     "function DemandPrediction"
-   ],
-   "percents": [
-    "A faixa sombreada é uma margem de ±20% (mínimo 2 mensagens), que cresce"
    ]
   },
   "src/components/dashboard/DraggableWidgetContainer.tsx": {
@@ -326470,13 +327659,14 @@
   },
   "src/components/dashboard/__tests__/DashboardKpiRow.test.tsx": {
    "path": "src/components/dashboard/__tests__/DashboardKpiRow.test.tsx",
-   "lines": 76,
+   "lines": 108,
    "is_test": true,
    "tests": [
     "DashboardKpiRow",
     "staff: renderiza os 5 cards com data-testid=",
     "sem dado do useDashboardKpi (kpi undefined), mostra ",
-    "agente (isStaff=false): esconde "
+    "agente (isStaff=false): esconde ",
+    "DASH-029: o tempo de resposta se chama mediana e o tooltip separa mediana, p90 e média das barras"
    ]
   },
   "src/components/dashboard/__tests__/DashboardView.section-error.test.tsx": {
@@ -326494,7 +327684,7 @@
   },
   "src/components/dashboard/__tests__/DashboardView.test.tsx": {
    "path": "src/components/dashboard/__tests__/DashboardView.test.tsx",
-   "lines": 175,
+   "lines": 203,
    "is_test": true,
    "tests": [
     "DashboardView — guard de navegacao de abas (RBAC)",
@@ -326508,7 +327698,12 @@
     "período ",
     "período diferente de hoje rotula a zona como ",
     "DashboardView — filtros do topo só na aba em que valem (L6)",
-    "a barra de filtros aparece na Visão Geral e sai de cena ao trocar de aba"
+    "a barra de filtros aparece na Visão Geral e sai de cena ao trocar de aba",
+    "DashboardView — aviso do fim do período só quando a RPC não o respeita (etapa 028)",
+    "ontem + fallback (periodEndHonored=false): mostra o aviso",
+    "ontem + assinatura nova (periodEndHonored=true): o aviso não aparece",
+    "ontem sem dado de KPI (carregando/erro): o aviso não aparece",
+    "a zona de números diz que o filtro vale para ela e que cartões com selo têm período próprio"
    ]
   },
   "src/components/dashboard/__tests__/DashboardWidgetRenderer.challenges.test.tsx": {
@@ -326522,6 +327717,18 @@
     "sem atividade no dia e sem dado do hook, mostra ",
     "todos os desafios concluídos mostra 4/4 e 100% em cada um",
     "só o desafio sem fonte de dado mostra "
+   ]
+  },
+  "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx": {
+   "path": "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "DemandPrediction — observado × estimado",
+    "legendas nomeiam observado, estimado e faixa empírica (nada de ",
+    "mostra o erro medido nas horas completas",
+    "sem MAPE (nenhuma mensagem observada) diz isso em vez de inventar porcentagem",
+    "estados de carregando, erro e vazio"
    ]
   },
   "src/components/dashboard/__tests__/GamificationEffects.sparkline.test.tsx": {
@@ -327098,14 +328305,14 @@
   },
   "src/components/dashboard/overview/CsatCard.tsx": {
    "path": "src/components/dashboard/overview/CsatCard.tsx",
-   "lines": 88,
+   "lines": 90,
    "exports": [
     "function CsatCard"
    ]
   },
   "src/components/dashboard/overview/DailyGoalsCard.tsx": {
    "path": "src/components/dashboard/overview/DailyGoalsCard.tsx",
-   "lines": 111,
+   "lines": 118,
    "exports": [
     "function DailyGoalsCard"
    ],
@@ -327129,7 +328336,7 @@
   },
   "src/components/dashboard/overview/DashboardCard.tsx": {
    "path": "src/components/dashboard/overview/DashboardCard.tsx",
-   "lines": 317,
+   "lines": 326,
    "exports": [
     "function DashboardCard",
     "function SectionHeader",
@@ -327156,7 +328363,7 @@
   },
   "src/components/dashboard/overview/DashboardKpiCard.tsx": {
    "path": "src/components/dashboard/overview/DashboardKpiCard.tsx",
-   "lines": 331,
+   "lines": 340,
    "exports": [
     "type KpiDelta",
     "function DashboardKpiCard"
@@ -327169,7 +328376,7 @@
   },
   "src/components/dashboard/overview/DashboardKpiRow.tsx": {
    "path": "src/components/dashboard/overview/DashboardKpiRow.tsx",
-   "lines": 107,
+   "lines": 117,
    "exports": [
     "function DashboardKpiRow"
    ]
@@ -327236,6 +328443,13 @@
     "function OverviewSkeleton"
    ]
   },
+  "src/components/dashboard/overview/OwnPeriodBadge.tsx": {
+   "path": "src/components/dashboard/overview/OwnPeriodBadge.tsx",
+   "lines": 24,
+   "exports": [
+    "function OwnPeriodBadge"
+   ]
+  },
   "src/components/dashboard/overview/QueueHealthTable.tsx": {
    "path": "src/components/dashboard/overview/QueueHealthTable.tsx",
    "lines": 83,
@@ -327252,14 +328466,14 @@
   },
   "src/components/dashboard/overview/RecentActivityCard.tsx": {
    "path": "src/components/dashboard/overview/RecentActivityCard.tsx",
-   "lines": 54,
+   "lines": 56,
    "exports": [
     "function RecentActivityCard"
    ]
   },
   "src/components/dashboard/overview/SentimentTrendCard.tsx": {
    "path": "src/components/dashboard/overview/SentimentTrendCard.tsx",
-   "lines": 76,
+   "lines": 78,
    "exports": [
     "function SentimentTrendCard"
    ]
@@ -327278,7 +328492,7 @@
   },
   "src/components/dashboard/overview/TeamHighlightCard.tsx": {
    "path": "src/components/dashboard/overview/TeamHighlightCard.tsx",
-   "lines": 91,
+   "lines": 93,
    "exports": [
     "function TeamHighlightCard"
    ],
@@ -327292,7 +328506,7 @@
   },
   "src/components/dashboard/overview/VolumeChart.tsx": {
    "path": "src/components/dashboard/overview/VolumeChart.tsx",
-   "lines": 141,
+   "lines": 143,
    "exports": [
     "function VolumeChart"
    ]
@@ -327341,6 +328555,17 @@
     "erro da RPC mostra estado de erro, não o vazio",
     "staff com série mostra total do período, variação do último dia e mini-série",
     "dia sem amostra de tempo não entra como zero na mini-série"
+   ]
+  },
+  "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx": {
+   "path": "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "OwnPeriodBadge",
+    "mostra o texto curto e explica o que fica fora do filtro (tooltip e leitor de tela)",
+    "SectionHeader põe o selo ao lado do título e não o renderiza quando não há selo",
+    "Atividade Recente avisa que não segue o filtro do topo"
    ]
   },
   "src/components/dashboard/sla/SLAAgentTable.tsx": {
@@ -329170,7 +330395,7 @@
   },
   "src/components/inbox/AIConversationAssistant.tsx": {
    "path": "src/components/inbox/AIConversationAssistant.tsx",
-   "lines": 417,
+   "lines": 423,
    "exports": [
     "function AIConversationAssistant"
    ],
@@ -330591,7 +331816,7 @@
   },
   "src/components/inbox/TextToAudioButton.tsx": {
    "path": "src/components/inbox/TextToAudioButton.tsx",
-   "lines": 304,
+   "lines": 313,
    "exports": [
     "function TextToAudioButton"
    ],
@@ -331294,7 +332519,7 @@
   },
   "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx": {
    "path": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
-   "lines": 272,
+   "lines": 312,
    "is_test": true,
    "rule_comments": [
     "`await refetch()` não é fixado aqui: é regra de negócio em aberto."
@@ -331311,7 +332536,9 @@
     "período em dias com contato: não manda o array da tela, manda o corte e libera com menos de 5 na tela",
     "AIConversationAssistant — cancelamento e disparo repetido (IA-185)",
     "desmontar com a análise em voo não aplica, não revalida, nem dispara toast/alerta",
-    "duplo clique com a análise em voo faz UMA só chamada à IA"
+    "duplo clique com a análise em voo faz UMA só chamada à IA",
+    "AIConversationAssistant — anexos no contexto da análise (IA-139)",
+    "envia a transcrição do áudio mascarada no content, no lugar de "
    ]
   },
   "src/components/inbox/__tests__/AISuggestions.aria.test.tsx": {
@@ -332760,7 +333987,7 @@
   },
   "src/components/inbox/__tests__/NewConversationModal.accessible-name.test.tsx": {
    "path": "src/components/inbox/__tests__/NewConversationModal.accessible-name.test.tsx",
-   "lines": 188,
+   "lines": 198,
    "is_test": true,
    "doc": "N-032 — acessibilidade do NewConversationModal. Prova que: - o seletor de conexão tem nome acessível (aria-label=\"Conexão WhatsApp\"); - os campos Telefone, Nome, Mensagem e a busca têm rótulo ligado (htmlFor/id); - os botões de modo expõem aria-pressed; - sem conexão WhatsApp conectada o envio fica …",
    "tests": [
@@ -332774,7 +334001,8 @@
     "N-032 — botões de modo expõem aria-pressed",
     "N-032 — envio sem conexão conectada",
     "sem conexão o motivo aparece e o botão Enviar fica desabilitado",
-    "com conexão conectada, o mesmo formulário libera o botão Enviar"
+    "com conexão conectada, o mesmo formulário libera o botão Enviar",
+    "E41: com conexões listadas mas sem conexão efetiva definida, o botão Enviar fica desabilitado"
    ]
   },
   "src/components/inbox/__tests__/NextBestActionEngine.acoes.test.tsx": {
@@ -333298,8 +334526,11 @@
   },
   "src/components/inbox/__tests__/StatusChips.test.tsx": {
    "path": "src/components/inbox/__tests__/StatusChips.test.tsx",
-   "lines": 246,
+   "lines": 261,
    "is_test": true,
+   "rule_comments": [
+    "Resolvida COM mensagens conta; aberta SEM mensagens não conta. A regra"
+   ],
    "tests": [
     "StatusChips",
     "renderiza as contagens calculadas pelo filtro da Inbox, sem exigir a lista bruta",
@@ -333307,8 +334538,9 @@
     "maps ",
     "maps ",
     "conta ",
-    "maps ",
-    "maps ",
+    "Aguardando = conversation_status \\",
+    "Resolvidas = contacts.conversation_status \\",
+    "SL-071: Resolvidas não deriva de messages.length — vale o status persistido",
     "mostra 0 em ",
     "calls onChipTabChange with the clicked chip id",
     "chama onChipTabChange com archived ao clicar no chip Arquivadas",
@@ -333408,7 +334640,7 @@
   },
   "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx": {
    "path": "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx",
-   "lines": 272,
+   "lines": 312,
    "is_test": true,
    "params": [
     {
@@ -333425,6 +334657,8 @@
     "envio que devolve ",
     "a prévia preservada continua tocando e pausando (retry real, não só o rótulo)",
     "envio CONFIRMADO fecha o popover e descarta a prévia (regressão do caminho bom)",
+    "IA-126 — com successToast (inbox) o aceite diz ",
+    "IA-126 — com successToast, envio que devolve false não mostra aceite",
     "G6 — geração em voo é abortada ao fechar o popover",
     "não toca o áudio que chega depois do popover fechado"
    ]
@@ -334630,7 +335864,7 @@
   },
   "src/components/inbox/ai-tools/analysisConfigs.ts": {
    "path": "src/components/inbox/ai-tools/analysisConfigs.ts",
-   "lines": 137,
+   "lines": 141,
    "exports": [
     "interface AgentPerformance",
     "interface AnalysisData",
@@ -334676,6 +335910,68 @@
      "name": "analysisReferenceTime",
      "params": "analysis: AnalysisFreshnessSource",
      "body": "const coverage = analysis.coverage; if (coverage && typeof coverage === 'object' && !Array.isArray(coverage)) { const fromCoverage = parseTime((coverage as { lastMessageAt?: unknown }).lastMessageAt); if (fromCoverage !== null) return fromCoverage; } return parseTime(analysis.analyzed_at) ?? parseTime(analysis.created_at);"
+    }
+   ]
+  },
+  "src/components/inbox/ai-tools/conteudoParaIA.ts": {
+   "path": "src/components/inbox/ai-tools/conteudoParaIA.ts",
+   "lines": 85,
+   "exports": [
+    "const MAX_CONTEUDO_MENSAGEM",
+    "const MAX_TRANSCRICAO",
+    "const ORCAMENTO_CONTEXTO",
+    "function conteudoParaIA",
+    "function conteudosParaIA"
+   ],
+   "params": [
+    {
+     "name": "MAX_CONTEUDO_MENSAGEM",
+     "value": "5000"
+    },
+    {
+     "name": "MAX_TRANSCRICAO",
+     "value": "1000"
+    },
+    {
+     "name": "ORCAMENTO_CONTEXTO",
+     "value": "110000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "audio",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ptt",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "document",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "file",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "image",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "video",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "image",
+     "kind": "compara"
     }
    ]
   },
@@ -334808,6 +336104,32 @@
     "some quando não há mensagem nova ou quando a lista não é informada"
    ]
   },
+  "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts": {
+   "path": "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+   "lines": 121,
+   "is_test": true,
+   "doc": "IA-139 — anexos no contexto da análise: transcrição do áudio, legenda e nome do documento entram no `content` enviado à IA, mascarados e sem estourar o teto agregado do contrato (120000 caracteres, schemas.ts).",
+   "tests": [
+    "conteudoParaIA",
+    "texto puro passa inalterado",
+    "áudio transcrito vira ",
+    "ptt também usa a transcrição",
+    "áudio sem transcrição continua com o content original",
+    "transcrição longa é truncada no teto por áudio",
+    "documento com nome igual ao content não duplica o nome",
+    "documento com legenda inclui nome e legenda",
+    "documento com placeholder usa só o nome do arquivo",
+    "documento sem nome de arquivo fica inalterado",
+    "imagem com a legenda já no content fica inalterada (não duplica)",
+    "imagem com placeholder e legenda usa a legenda",
+    "resultado nunca passa do teto por mensagem do contrato",
+    "conteudosParaIA",
+    "CPF dentro da transcrição sai mascarado",
+    "texto puro sai igual ao mascararParaIA de hoje",
+    "acima do orçamento agregado volta as enriquecidas ao content original, das mais antigas primeiro",
+    "dentro do orçamento mantém todas as enriquecidas"
+   ]
+  },
   "src/components/inbox/chat/AIEnhanceButton.tsx": {
    "path": "src/components/inbox/chat/AIEnhanceButton.tsx",
    "lines": 201,
@@ -334903,7 +336225,7 @@
   },
   "src/components/inbox/chat/ChatInputToolbars.tsx": {
    "path": "src/components/inbox/chat/ChatInputToolbars.tsx",
-   "lines": 194,
+   "lines": 205,
    "exports": [
     "function SecondaryToolbar",
     "function TertiaryToolsMenu"
@@ -335983,6 +337305,16 @@
     "exibe card de Objeção quando a última mensagem do cliente contém ",
     "no mobile (< 768 px) o painel não aparece",
     "sem mensagens do cliente o painel não exibe cards de objeção"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/ChatInputToolbars.audio-aceito.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/ChatInputToolbars.audio-aceito.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "doc": "IA-126 — no inbox o envio do áudio TTS só é ACEITO (gravado e despachado); a entrega aparece no status da bolha. O SecondaryToolbar do inbox precisa passar ao TextToAudioButton o texto de \"na fila\", para o botão não dizer \"Áudio enviado!\".",
+   "tests": [
+    "IA-126 — SecondaryToolbar do inbox",
+    "passa ao TextToAudioButton o toast de "
    ]
   },
   "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx": {
@@ -337404,7 +338736,7 @@
   },
   "src/components/inbox/collaboration/handoffBriefing.ts": {
    "path": "src/components/inbox/collaboration/handoffBriefing.ts",
-   "lines": 34,
+   "lines": 39,
    "exports": [
     "const HANDOFF_BRIEFING_MAX_ITEMS",
     "function buildHandoffBriefing"
@@ -337418,7 +338750,7 @@
   },
   "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx": {
    "path": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
-   "lines": 291,
+   "lines": 294,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -337565,7 +338897,7 @@
   },
   "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts": {
    "path": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
-   "lines": 68,
+   "lines": 77,
    "is_test": true,
    "doc": "IA-100 — briefing automático da passagem de atendimento: foto da memória da conversa anexada à nota de handoff.",
    "tests": [
@@ -337574,7 +338906,8 @@
     "monta resumo, promessas, pendências e fatos, nessa ordem",
     "resumo cumulativo tem prioridade; sem ele usa o comercial",
     "omite seções vazias e inclui objeções quando são o único conteúdo",
-    "corta cada lista no teto e informa quantos ficaram de fora"
+    "corta cada lista no teto e informa quantos ficaram de fora",
+    "IA-091: hipótese chega ao colega rotulada, não como fato"
    ]
   },
   "src/components/inbox/contact-details/AIInsightsWidget.tsx": {
@@ -337742,7 +339075,7 @@
   },
   "src/components/inbox/contact-details/ConversationMemorySection.tsx": {
    "path": "src/components/inbox/contact-details/ConversationMemorySection.tsx",
-   "lines": 362,
+   "lines": 433,
    "exports": [
     "function ConversationMemorySection"
    ],
@@ -337833,6 +339166,16 @@
      "params": "score: number",
      "body": "if (score >= 70) return 'text-destructive'; if (score >= 40) return 'text-warning'; return 'text-success';"
     }
+   ]
+  },
+  "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx": {
+   "path": "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
+   "lines": 86,
+   "exports": [
+    "function PromessaTarefaRascunho"
+   ],
+   "rule_comments": [
+    "O rascunho abre com o texto da promessa como título (editável) e prazo"
    ]
   },
   "src/components/inbox/contact-details/SlaTimelineSection.tsx": {
@@ -338245,7 +339588,7 @@
   },
   "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx": {
    "path": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
-   "lines": 172,
+   "lines": 235,
    "is_test": true,
    "rule_comments": [
     "Linha de OUTRO contato (resposta atrasada): o id dela não pode virar alvo."
@@ -338257,7 +339600,11 @@
     "contato sem memória: dá para registrar a primeira, e vira INSERT",
     "remover item tira da lista que vai ao banco",
     "falha ao salvar mantém o que foi escrito na tela e avisa",
-    "falha de LEITURA não abre edição: oferece tentar novamente"
+    "falha de LEITURA não abre edição: oferece tentar novamente",
+    "IA-091: sem perfil resolvido, salva com updated_by null (não usa o id de auth)",
+    "IA-091: item novo marcado como hipótese vai ao banco como hipótese e aparece com selo",
+    "IA-091: item salvo preserva origem e autor originais ao salvar de novo",
+    "IA-094: "
    ]
   },
   "src/components/inbox/contact-details/__tests__/ConversationMemorySection.test.tsx": {
@@ -338355,6 +339702,19 @@
     "origem legada fora da lista aparece como ",
     "UPDATE sem linha afetada (RLS) é erro, não ",
     "UPDATE com a linha devolvida confirma o salvamento"
+   ]
+  },
+  "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx": {
+   "path": "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "doc": "IA-094 — promessa salva → rascunho de tarefa. O que fica provado: o insert leva `client_task_id` DETERMINÍSTICO da promessa (mesma chave em toda montagem, independente do título editado), e o segundo envio que bate no índice único (23505) vira \"já existe\" — sem toast de erro e sem segunda tarefa.",
+   "tests": [
+    "PromessaTarefaRascunho (IA-094)",
+    "cria a tarefa com o texto da promessa e a chave determinística",
+    "título editado não muda a chave: ela é da promessa",
+    "segundo envio da mesma promessa (23505) avisa que já existe, sem erro",
+    "erro de verdade mantém o rascunho aberto (o hook já avisou)"
    ]
   },
   "src/components/inbox/contact-details/__tests__/SlaTimelineSection.test.tsx": {
@@ -338857,7 +340217,7 @@
   },
   "src/components/inbox/conversation-list/StatusChips.tsx": {
    "path": "src/components/inbox/conversation-list/StatusChips.tsx",
-   "lines": 113,
+   "lines": 92,
    "exports": [
     "type MainTab",
     "type SubTab",
@@ -338876,18 +340236,6 @@
     {
      "name": "ChipTab",
      "values": "all | unread | attending | waiting | resolved | archived"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "conversation_status",
-     "value": "archived",
-     "kind": "compara"
-    },
-    {
-     "field": "conversation_status",
-     "value": "archived",
-     "kind": "compara"
     }
    ]
   },
@@ -351337,7 +352685,7 @@
   },
   "src/components/talkx/TalkXCampaignPaused.tsx": {
    "path": "src/components/talkx/TalkXCampaignPaused.tsx",
-   "lines": 270,
+   "lines": 265,
    "exports": [
     "function TalkXCampaignPaused"
    ],
@@ -351346,9 +352694,7 @@
     "talkx_campaign_report"
    ],
    "errors": [
-    "Campanha encerrada.",
-    "Erro ao encerrar a campanha.",
-    "Erro ao retomar a campanha."
+    "Campanha encerrada."
    ],
    "status_values": [
     {
@@ -351478,7 +352824,7 @@
   },
   "src/components/talkx/TalkXCampaignWizard.tsx": {
    "path": "src/components/talkx/TalkXCampaignWizard.tsx",
-   "lines": 911,
+   "lines": 897,
    "exports": [
     "type WizardState",
     "function TalkXCampaignWizard"
@@ -351506,6 +352852,21 @@
     {
      "field": "status",
      "value": "approved",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "server",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "manual",
      "kind": "compara"
     }
    ],
@@ -351829,7 +353190,7 @@
   },
   "src/components/talkx/TalkXSegments.tsx": {
    "path": "src/components/talkx/TalkXSegments.tsx",
-   "lines": 847,
+   "lines": 866,
    "exports": [
     "function TalkXSegments"
    ],
@@ -352183,7 +353544,7 @@
   },
   "src/components/talkx/TalkXWizardDelivery.tsx": {
    "path": "src/components/talkx/TalkXWizardDelivery.tsx",
-   "lines": 560,
+   "lines": 566,
    "exports": [
     "function TalkXWizardDelivery",
     "function TalkXWizardReview"
@@ -352229,7 +353590,8 @@
     }
    ],
    "rule_comments": [
-    "X133: horário de não perturbe e limite diário vêm das Configurações do Talk X"
+    "X133: horário de não perturbe e limite diário vêm das Configurações do Talk X",
+    "(o lançamento não pode depender de uma RPC carregando ou com erro)."
    ]
   },
   "src/components/talkx/talkxAnalyticsFilters.ts": {
@@ -352989,6 +354351,73 @@
     }
    ]
   },
+  "src/components/talkx/useWizardAudienceSummary.ts": {
+   "path": "src/components/talkx/useWizardAudienceSummary.ts",
+   "lines": 123,
+   "exports": [
+    "type WizardAudienceStatus",
+    "interface WizardAudienceSummary",
+    "function useWizardAudienceSummary",
+    "function wizardDurationLabel",
+    "function wizardAudienceNumbers"
+   ],
+   "enums": [
+    {
+     "name": "WizardAudienceStatus",
+     "values": "server | loading | error | manual | manualNarrows | none"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "server",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "server",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "server",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "server",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "manualNarrows",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useWizardAudienceSummary"
+   ]
+  },
   "src/components/talkx/__dev__/TalkXKit.tsx": {
    "path": "src/components/talkx/__dev__/TalkXKit.tsx",
    "lines": 350,
@@ -353439,8 +354868,11 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
-   "lines": 255,
+   "lines": 268,
    "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
    "tests": [
     "TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)",
     "cabeçalho nomeia a campanha pausada e o banner mostra a data da pausa",
@@ -353449,7 +354881,7 @@
     "retomar recusado pelo servidor: sem modal e sem segundo toast (o startCampaign já avisou)",
     "retomar com a chamada estourando: avisa o operador uma vez",
     "encerrar: chama o servidor e só volta para a lista depois do aceite",
-    "encerrar com a chamada estourando: avisa o operador, não navega e mantém o modal",
+    "encerrar com a chamada estourando: erro em português dentro do diálogo, sem navegar",
     "consulta com erro: mostra o erro e não o conteúdo",
     "sem a campanha na lista: mostra o vazio, não o conteúdo",
     "campanha retomada por fora: avisa o contêiner pai para navegar"
@@ -353763,7 +355195,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignWizard.resumo-servidor.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignWizard.resumo-servidor.test.tsx",
-   "lines": 323,
+   "lines": 327,
    "is_test": true,
    "rule_comments": [
     "O motor de segmentos entra REAL (catálogo de regras e validação); só as",
@@ -354532,6 +355964,18 @@
     "adicionar condição vazia mantém a contagem anterior",
     "Publicar com condição incompleta mostra toast e não chama insert",
     "erro do banco vira toast"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "tests": [
+    "TalkXSegments — CRM 360 indisponível (X048)",
+    "pede o sinal do CRM ao hook de status",
+    "CRM respondeu (true): sem aviso",
+    "sem sinal confiável (null): sem aviso — não inventa problema",
+    "CRM não respondeu (false): aviso acima da biblioteca, que continua na tela"
    ]
   },
   "src/components/talkx/__tests__/TalkXSegments.detailFresh.test.tsx": {
@@ -355651,6 +357095,21 @@
     "omite as recomendações sem inventar quando o motor não tem dados"
    ]
   },
+  "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "TalkXWizardReview — resumo do servidor (X131)",
+    "com o resumo do servidor: elegíveis, suprimidos, % e duração vêm dele",
+    "servidor consultando: ",
+    "servidor com erro: ",
+    "seleção manual sem regras: o público é a própria seleção (local)",
+    "TalkXWizardDelivery — duração e supressão do servidor (X131)",
+    "a simulação humana mostra a duração do servidor e os suprimidos dele",
+    "sem resumo (render isolado): mantém a estimativa local do editor"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx",
    "lines": 228,
@@ -356284,6 +357743,23 @@
     "sem "
    ]
   },
+  "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx": {
+   "path": "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+   "lines": 109,
+   "is_test": true,
+   "tests": [
+    "useWizardAudienceSummary (X131)",
+    "segmentos escolhidos: números e duração do servidor",
+    "regras completas sem seleção manual: consulta as regras",
+    "carregando e erro viram status próprios",
+    "seleção manual + regras: nenhum número do servidor vale (manualNarrows)",
+    "só seleção manual: o público é a seleção, sem consultar o servidor",
+    "sem recorte consultável: none",
+    "sem elegíveis no servidor: duração nula (nunca ",
+    "wizardDurationLabel (X131)",
+    "servidor manda; carregando "
+   ]
+  },
   "src/components/talkx/analytics/AnalyticsFunnel.tsx": {
    "path": "src/components/talkx/analytics/AnalyticsFunnel.tsx",
    "lines": 122,
@@ -356630,7 +358106,7 @@
   },
   "src/components/talkx/kit/ServiceStatusSheet.tsx": {
    "path": "src/components/talkx/kit/ServiceStatusSheet.tsx",
-   "lines": 132,
+   "lines": 134,
    "exports": [
     "type ServiceState",
     "function StatusRow",
@@ -357030,7 +358506,7 @@
   },
   "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx": {
    "path": "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
-   "lines": 123,
+   "lines": 148,
    "is_test": true,
    "tests": [
     "ServiceStatusSheet — X048",
@@ -357040,6 +358516,8 @@
     "WhatsApp sem conexão aparece como Indisponível",
     "WhatsApp indeterminado aparece como Verificando, nunca como Indisponível",
     "CRM e tempo real aparecem como Não monitorado — o painel não inventa sinal",
+    "CRM com sinal (status.crm): mostra o estado real e só o tempo real fica Não monitorado",
+    "CRM checando (available null) aparece como Verificando, nunca como Indisponível",
     "o botão de fechar tem nome acessível",
     "fechar chama onOpenChange(false)",
     "TalkXWhatsAppDisconnectedState — a ponta que abre o painel",
@@ -362551,6 +364029,25 @@
     "* Required for accessibility - describes the button action */"
    ]
   },
+  "src/components/ui/info-origin-badge.tsx": {
+   "path": "src/components/ui/info-origin-badge.tsx",
+   "lines": 75,
+   "exports": [
+    "type InfoOrigin",
+    "function InfoOriginBadge"
+   ],
+   "enums": [
+    {
+     "name": "InfoOrigin",
+     "values": "gerado | calculado | manual | importado"
+    }
+   ],
+   "rule_comments": [
+    "calculado por regra, informado manualmente ou importado — com a data. Um",
+    "selo de IA só pode aparecer quando um modelo de fato gerou o dado: regra",
+    "* Explicação curta: de que regra/fonte veio. */"
+   ]
+  },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
    "lines": 84
@@ -363171,6 +364668,21 @@
     "3. o portão cobre o caso que o MotionConfig da raiz não pega: pathLength infinito",
     "selo pulsante do GenericEmptyState — movimento reduzido",
     "4. o selo usa motion-safe:animate-pulse (não anima com reduzir ligado)"
+   ]
+  },
+  "src/components/ui/__tests__/info-origin-badge.test.tsx": {
+   "path": "src/components/ui/__tests__/info-origin-badge.test.tsx",
+   "lines": 50,
+   "is_test": true,
+   "doc": "IA-142 — selo padronizado de origem da informação.",
+   "tests": [
+    "InfoOriginBadge",
+    "origem %s mostra ",
+    "aria-label traz rótulo, data e detalhe",
+    "gatilho é botão nomeado (aria-label lido) e sem div aninhada",
+    "data inválida é omitida, sem quebrar",
+    "o detalhe abre pelo teclado (foco no selo)",
+    "sem violações de acessibilidade (axe)"
    ]
   },
   "src/components/ui/__tests__/liquid-metal-button.test.tsx": {
@@ -368294,7 +369806,7 @@
   },
   "src/hooks/analytics/useAIStats.ts": {
    "path": "src/hooks/analytics/useAIStats.ts",
-   "lines": 217,
+   "lines": 219,
    "exports": [
     "type PeriodOption",
     "interface TrendData",
@@ -369012,7 +370524,7 @@
   },
   "src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx": {
    "path": "src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx",
-   "lines": 159,
+   "lines": 180,
    "is_test": true,
    "rule_comments": [
     "A série diária não pode jogar crítico/desconhecido/ausente no balde 'neutro'."
@@ -369047,6 +370559,18 @@
     "preserva o sinal de valores negativos",
     "rotuloStatus",
     "traduz as situações do ledger"
+   ]
+  },
+  "src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx": {
+   "path": "src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx",
+   "lines": 67,
+   "is_test": true,
+   "env": [
+    "TZ"
+   ],
+   "tests": [
+    "useAIStats — baldes diários no fuso de SP",
+    "análise às 22:00 de SP de ontem cai no balde de ontem, com rótulo do dia de SP"
    ]
   },
   "src/hooks/analytics/__tests__/useAIStats.paginacao.test.tsx": {
@@ -369103,6 +370627,7 @@
     "as tendências comparam a janela atual com a anterior",
     "useAIStats — série por dia",
     "a série cobre exatamente os dias do período, do mais antigo ao mais recente",
+    "o rótulo do dia é o dia local da análise (não o dia anterior)",
     "cada dia traz a média das amostras válidas do dia e a quebra por classe",
     "análise fora do período não aparece na série",
     "useAIStats — transcrições e alertas",
@@ -370328,32 +371853,41 @@
   },
   "src/hooks/business/useDemandPrediction.ts": {
    "path": "src/hooks/business/useDemandPrediction.ts",
-   "lines": 119,
+   "lines": 150,
    "exports": [
     "interface PredictionPoint",
     "interface DemandInsights",
-    "function mediaPorHora",
+    "interface DemandBacktest",
+    "const DEMAND_METHODOLOGY",
+    "function buildDemandSeries",
     "function useDemandPrediction"
    ],
-   "rpc": [
-    "dashboard_hourly_volume"
+   "params": [
+    {
+     "name": "HORAS_PASSADAS",
+     "value": "4"
+    },
+    {
+     "name": "HORAS_FUTURAS",
+     "value": "4"
+    },
+    {
+     "name": "DIAS_BASE",
+     "value": "7"
+    },
+    {
+     "name": "HORA_MS",
+     "value": "3"
+    }
    ],
    "hooks": [
     "useDemandPrediction"
    ],
-   "calc_fns": [
-    {
-     "name": "generatePredictionFromHistory",
-     "params": "messageHistory: { hour: number; count: number }[]",
-     "body": "const now = new Date(); const data: PredictionPoint[] = []; const hourlyAvg = new Map<number, number>(); messageHistory.forEach(({ hour, count }) => hourlyAvg.set(hour, count)); for (let i = -4; i <= 0; i++) { const time = new Date(now.getTime() + i * 60 * 60 * 1000); const hourCount = hourlyAvg.get(appHour(time)) || 0; data.push({ time: rotuloHora(time), actual: hourCount, predicted: hourCount, lower: hourCount, upper: hourCount, isPrediction: false, }); } for (let i = 1; i <= 4; i++) { const t …"
-    }
-   ],
    "temporal": [
-    "const time = new Date(now.getTime() + i * 60 * 60 * 1000);",
     "staleTime: 5 * 60 * 1000,"
    ],
    "percents": [
-    "const variance = Math.max(2, Math.round(predicted * 0.2)) + i;"
+    "* e a faixa era ±20% fixa; agora o observado é o de hoje e a faixa sai dos dados."
    ]
   },
   "src/hooks/business/useNPSSurveys.ts": {
@@ -370948,9 +372482,26 @@
     "a RPC chamada é crisis_room_snapshot"
    ]
   },
+  "src/hooks/business/__tests__/useDemandPrediction.test.ts": {
+   "path": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "env": [
+    "TZ"
+   ],
+   "tests": [
+    "buildDemandSeries",
+    "observado é o volume de hoje (não a média) e o estimado é a média dos 7 dias na mesma hora",
+    "a faixa é o mínimo e o máximo empíricos dos 7 dias, não ±20%",
+    "backtest usa só as horas completas: MAE conhecido, hora com observado 0 fora do MAPE",
+    "sem nenhuma mensagem observada o MAPE é null (não 0% nem divisão por zero)",
+    "janela cruzando a meia-noite usa as horas de ontem e a base até D-8",
+    "sem buckets: série com zeros e 4 pontos estimados (insights nunca dão -Infinity)"
+   ]
+  },
   "src/hooks/business/__tests__/useDemandPrediction.test.tsx": {
    "path": "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
-   "lines": 133,
+   "lines": 142,
    "is_test": true,
    "rule_comments": [
     "`dashboard_hourly_volume`, e o resumo (`insights`) não pode virar NaN,",
@@ -370963,10 +372514,10 @@
     "useDemandPrediction (DASH-079)",
     "externalData=[] não lança e devolve um resumo sem NaN nem ±Infinity",
     "ponto previsto não finito é ignorado no resumo",
-    "lê a RPC dashboard_hourly_volume com 8 dias (hoje + 7 anteriores)",
+    "lê a RPC dashboard_hourly_volume com 9 dias (observado de hoje + base de 7, cobrindo a virada)",
     "mais de 1000 mensagens: 7 dias × 300 na mesma hora dão média 300 e hoje não entra",
     "erro da RPC não derruba o resumo (fica sem histórico, sem NaN)",
-    "mediaPorHora (DASH-079)",
+    "buildDemandSeries (DASH-079 + DASH-076)",
     "ignora bucket com hora ou contagem nula/não finita e soma bigint vindo como string"
    ]
   },
@@ -372677,7 +374228,7 @@
   },
   "src/hooks/chat/useNewConversation.ts": {
    "path": "src/hooks/chat/useNewConversation.ts",
-   "lines": 172,
+   "lines": 183,
    "exports": [
     "function useNewConversation"
    ],
@@ -372703,6 +374254,7 @@
     "whatsapp_connections": [
      "id",
      "instance_id",
+     "is_default",
      "name",
      "status"
     ],
@@ -372724,6 +374276,7 @@
     "Informe o número do telefone",
     "Já existe um contato com este número de telefone.",
     "Já existe um contato com este número: ${existing.name}",
+    "Nenhuma conexão WhatsApp conectada para iniciar a conversa",
     "Selecione um contato"
    ],
    "status_values": [
@@ -372748,7 +374301,7 @@
   },
   "src/hooks/chat/useNextBestAction.ts": {
    "path": "src/hooks/chat/useNextBestAction.ts",
-   "lines": 235,
+   "lines": 236,
    "exports": [
     "interface NextAction",
     "const OPEN_TASK_STATUSES",
@@ -373204,7 +374757,7 @@
   },
   "src/hooks/chat/useScheduledReports.ts": {
    "path": "src/hooks/chat/useScheduledReports.ts",
-   "lines": 201,
+   "lines": 200,
    "exports": [
     "function useScheduledReports",
     "const REPORT_TYPES",
@@ -373273,6 +374826,9 @@
      "value": "20"
     }
    ],
+   "rule_comments": [
+    "* 08:00 de Brasília, a mesma regra da edge (DASH-082); outra frequência fica no instante atual. */"
+   ],
    "hooks": [
     "useScheduledReports"
    ],
@@ -373280,7 +374836,7 @@
     {
      "name": "calculateNextSendAt",
      "params": "frequency: string",
-     "body": "const now = new Date(); const next = new Date(now); switch (frequency) { case 'daily': next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break; case 'weekly': next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break; case 'monthly': next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break; } return next.toISOString();"
+     "body": "const now = new Date(); if (frequency === 'daily' || frequency === 'weekly' || frequency === 'monthly') { return nextScheduledSend(frequency, now) ?? now.toISOString(); } return now.toISOString();"
     }
    ],
    "side_effects": [
@@ -374285,7 +375841,7 @@
   },
   "src/hooks/chat/__tests__/useNewConversation.connection.test.tsx": {
    "path": "src/hooks/chat/__tests__/useNewConversation.connection.test.tsx",
-   "lines": 259,
+   "lines": 318,
    "is_test": true,
    "rule_comments": [
     "busca de contatos existentes: .or().limit()"
@@ -374297,7 +375853,10 @@
     "P2b: contato sem conexão usa o seletor da sessão no envio (sem fallback do clique)",
     "P3: trocar de contato preserva o seletor; conexão do contato caída bloqueia com aviso e não envia",
     "P3c: seletor trocado para B depois de escolher contato com conexão A — envio e efetiva continuam A",
-    "P3b: modo novo contato envia pela conexão da sessão"
+    "P3b: modo novo contato envia pela conexão da sessão",
+    "E41: a conexão padrão (is_default) vence a primeira da lista no seletor e no envio",
+    "E41: sem conexão conectada, não cria contato nem envia — avisa",
+    "E41: contato existente sem conexão e lista ainda não carregada não envia com conexão nula"
    ]
   },
   "src/hooks/chat/__tests__/useNewConversation.test.tsx": {
@@ -374315,7 +375874,7 @@
   },
   "src/hooks/chat/__tests__/useNextBestAction.test.tsx": {
    "path": "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
-   "lines": 334,
+   "lines": 349,
    "is_test": true,
    "params": [
     {
@@ -374335,6 +375894,7 @@
     "consulta conversation_tasks pelo domínio de status atual, não pelo extinto ",
     "falha de leitura vira aviso explícito e nunca ",
     "erro em uma fonte não apaga as ações das fontes que responderam, mas mantém o aviso",
+    "IA-091: promessa/pendência no formato com origem mostra o texto, nunca ",
     "contato sem pendência e sem falha continua recebendo a sugestão de oportunidade",
     "só a primeira resposta estourada sugere escalar, nomeando esse prazo",
     "prazo de resolução estourado NÃO sugere escalar (fora de escopo)",
@@ -378456,10 +380016,15 @@
   },
   "src/hooks/crm/useConversationMemory.ts": {
    "path": "src/hooks/crm/useConversationMemory.ts",
-   "lines": 135,
+   "lines": 189,
    "exports": [
+    "type MemoryItemOrigem",
+    "type MemoryItemNatureza",
+    "interface MemoryItem",
     "interface ConversationMemoryData",
     "type ConversationMemoryStatus",
+    "function toMemoryItemList",
+    "function memoryItemText",
     "function parseConversationMemory",
     "function hasMemoryContent",
     "function useConversationMemory"
@@ -378484,6 +380049,14 @@
     ]
    },
    "enums": [
+    {
+     "name": "MemoryItemOrigem",
+     "values": "humano | ia"
+    },
+    {
+     "name": "MemoryItemNatureza",
+     "values": "declarado | hipotese | confirmado"
+    },
     {
      "name": "ConversationMemoryStatus",
      "values": "loading | ok | empty | error"
@@ -378613,7 +380186,7 @@
   },
   "src/hooks/crm/useSalvarConversationMemory.ts": {
    "path": "src/hooks/crm/useSalvarConversationMemory.ts",
-   "lines": 91,
+   "lines": 111,
    "exports": [
     "type EstadoSalvamento",
     "type MemoriaEditavel",
@@ -378635,6 +380208,9 @@
      "id"
     ]
    },
+   "rpc": [
+    "current_profile_id"
+   ],
    "enums": [
     {
      "name": "EstadoSalvamento",
@@ -378708,6 +380284,22 @@
     "KPIs buscam de novo ao remontar dentro do staleTime",
     "contadores por tipo buscam de novo ao remontar dentro do staleTime",
     "lista (contacts-search) busca de novo ao remontar, junto com os contadores"
+   ]
+  },
+  "src/hooks/crm/__tests__/conversationMemoryItens.test.ts": {
+   "path": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "doc": "IA-091 — itens da memória da conversa com origem (autoria, fato/hipótese).",
+   "tests": [
+    "toMemoryItemList",
+    "string legada vira item declarado por pessoa, sem autor",
+    "objeto com origem é lido com autor e data",
+    "valor desconhecido cai no padrão seguro; item da IA sem natureza é hipótese, nunca confirmado",
+    "objeto sem texto não some: vira JSON, como antes",
+    "parseConversationMemory aceita listas mistas (legado + objeto)",
+    "memoryItemText",
+    "lê string legada e objeto com texto"
    ]
   },
   "src/hooks/crm/__tests__/useAdvancedContactSearch.filters.test.ts": {
@@ -379029,7 +380621,7 @@
   },
   "src/hooks/dashboard/useDashboardKpi.ts": {
    "path": "src/hooks/dashboard/useDashboardKpi.ts",
-   "lines": 141,
+   "lines": 142,
    "exports": [
     "type DashboardKpiRpcResult",
     "interface DashboardKpiFilters",
@@ -379184,7 +380776,7 @@
   },
   "src/hooks/dashboard/useScheduledReportConfigs.ts": {
    "path": "src/hooks/dashboard/useScheduledReportConfigs.ts",
-   "lines": 135,
+   "lines": 129,
    "exports": [
     "interface ScheduledReportForm",
     "function useScheduledReportConfigs"
@@ -379253,7 +380845,7 @@
    ],
    "rule_comments": [
     "(regra do lint `no-restricted-imports`).",
-    "Memo do próximo envio: espelha a regra da edge (send-scheduled-report) para",
+    "Memo do próximo envio: a MESMA regra da edge (send-scheduled-report), 08:00 de Brasília",
     "avançado), já enviado no ciclo (200 duplicate) e dono sem permissão (403",
     "forbidden). Fora de 2xx o corpo só é lido por `error.context`."
    ],
@@ -379264,7 +380856,7 @@
     {
      "name": "calculateNextSendAt",
      "params": "frequency: string",
-     "body": "const next = new Date(); switch (frequency) { case 'daily': next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break; case 'weekly': next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break; case 'biweekly': next.setDate(next.getDate() + 14); next.setHours(8, 0, 0, 0); break; case 'monthly': next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break; // custom é sob demanda (botão \"Enviar agora\") — nunca agenda. default: return nu …"
+     "body": ""
     }
    ],
    "side_effects": [
@@ -379342,7 +380934,7 @@
   },
   "src/hooks/dashboard/__tests__/useDashboardKpi.fallback.test.tsx": {
    "path": "src/hooks/dashboard/__tests__/useDashboardKpi.fallback.test.tsx",
-   "lines": 52,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "useDashboardKpi — migration do período ainda não aplicada",
@@ -379352,7 +380944,7 @@
   },
   "src/hooks/dashboard/__tests__/useDashboardKpi.periodo.test.tsx": {
    "path": "src/hooks/dashboard/__tests__/useDashboardKpi.periodo.test.tsx",
-   "lines": 102,
+   "lines": 104,
    "is_test": true,
    "tests": [
     "useDashboardKpi — período escolhido (E34)",
@@ -385551,9 +387143,10 @@
   },
   "src/hooks/integrations/useTalkXServiceStatus.ts": {
    "path": "src/hooks/integrations/useTalkXServiceStatus.ts",
-   "lines": 61,
+   "lines": 102,
    "exports": [
     "interface TalkXServiceStatus",
+    "interface TalkXServiceStatusOptions",
     "function useTalkXServiceStatus"
    ],
    "tables": [
@@ -385886,6 +387479,23 @@
    "rule_comments": [
     "(etapa X086, ainda não existente no banco) não é chamável. A regra de negócio,",
     "* Regra de sugestão (X092/T04-046, a mesma de `talkx_template_suggestions()`): só vale"
+   ]
+  },
+  "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts": {
+   "path": "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
+   "lines": 59,
+   "exports": [
+    "interface WhatsAppMaintenanceWindow",
+    "function useWhatsAppMaintenanceWindow"
+   ],
+   "rule_comments": [
+    "libera o botão no máximo 1 min depois do fim da janela."
+   ],
+   "hooks": [
+    "useWhatsAppMaintenanceWindow"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/integrations/useWhatsAppStatus.ts": {
@@ -387579,14 +389189,19 @@
   },
   "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts": {
    "path": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
-   "lines": 84,
+   "lines": 131,
    "is_test": true,
    "doc": "X048 (TL-106) — testes do hook useTalkXServiceStatus. Cobre as 3 combinações do campo whatsapp.connected.",
    "tests": [
     "useTalkXServiceStatus",
     "whatsapp.connected = true quando existe conexão ativa",
     "whatsapp.connected = false quando não existe conexão ativa",
-    "whatsapp.connected = null quando a consulta falha (não acusa "
+    "whatsapp.connected = null quando a consulta falha (não acusa ",
+    "useTalkXServiceStatus — CRM 360 (opt-in)",
+    "sem o opt-in não chama o CRM e não devolve ",
+    "crm.available = true quando a edge diz que o CRM respondeu",
+    "crm.available = false quando a edge diz que o CRM não respondeu",
+    "crm.available = null quando a própria chamada falha (não acusa "
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXSuppression.hook-morto.test.ts": {
@@ -389385,10 +391000,11 @@
   },
   "src/hooks/sla/useSLAHistory.ts": {
    "path": "src/hooks/sla/useSLAHistory.ts",
-   "lines": 206,
+   "lines": 214,
    "exports": [
     "type HistoryPeriod",
     "function historyWindowStart",
+    "function historyDayKeys",
     "const useSLAHistory"
    ],
    "tables": [
@@ -389434,7 +391050,7 @@
   },
   "src/hooks/sla/useSLAMetrics.ts": {
    "path": "src/hooks/sla/useSLAMetrics.ts",
-   "lines": 205,
+   "lines": 211,
    "exports": [
     "type PeriodFilter",
     "interface SLADashboardData",
@@ -389918,6 +391534,20 @@
      "params": "v: number",
      "body": "return (FAIXAS as readonly number[]).includes(v);"
     }
+   ]
+  },
+  "src/hooks/sla/__tests__/periodosFusoSP.test.ts": {
+   "path": "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "env": [
+    "TZ"
+   ],
+   "tests": [
+    "getPeriodStart — fuso de São Paulo",
+    "histórico de SLA — janela e dias em SP",
+    "a janela de 7 dias começa 6 dias antes do dia de SP, às 03:00Z",
+    "os dias da janela são os 7 dias civis de SP, terminando no "
    ]
   },
   "src/hooks/sla/__tests__/slaAlertPreferences.test.ts": {
@@ -396848,7 +398478,7 @@
    "enums": [
     {
      "name": "CRMIntegrationAction",
-     "values": "rpc | select | mutate | contactLookup | contactLookupBatch | emailContactContext | linkEmailContactCompany | enqueueSync | health | companyNames | roleNames"
+     "values": "rpc | select | mutate | contactLookup | contactLookupBatch | emailContactContext | linkEmailContactCompany | enqueueSync | health | availability | companyNames | roleNames"
     }
    ],
    "side_effects": [
@@ -398444,6 +400074,23 @@
     "function safeSetJSON"
    ],
    "doc": "Safe localStorage wrapper that handles exceptions (quota exceeded, private mode, etc.)"
+  },
+  "src/lib/scheduledReportSchedule.ts": {
+   "path": "src/lib/scheduledReportSchedule.ts",
+   "lines": 56,
+   "exports": [
+    "const SCHEDULED_REPORT_HOUR",
+    "function nextScheduledSend"
+   ],
+   "params": [
+    {
+     "name": "SCHEDULED_REPORT_HOUR",
+     "value": "8"
+    }
+   ],
+   "rule_comments": [
+    "independente do fuso do navegador. CÓPIA da regra da edge `send-scheduled-report`"
+   ]
   },
   "src/lib/secureRandom.ts": {
    "path": "src/lib/secureRandom.ts",
@@ -401066,6 +402713,26 @@
     "formatação WhatsApp continua funcionando após o escape",
     "Simulação: utilidades de classes (fuzz)",
     "cn aceita qualquer combinação sem lançar (200 casos)"
+   ]
+  },
+  "src/lib/__tests__/scheduledReportSchedule.test.ts": {
+   "path": "src/lib/__tests__/scheduledReportSchedule.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "env": [
+    "TZ"
+   ],
+   "rule_comments": [
+    "(cópia da regra da edge). Processo em UTC de propósito: o fuso do navegador não pode mudar"
+   ],
+   "tests": [
+    "nextScheduledSend — 08:00 de Brasília",
+    "daily às 23:30 de SP (02:30Z do dia seguinte) vai para o dia seguinte de SP às 11:00Z",
+    "weekly num domingo 22h de SP (segunda em UTC) cai na segunda seguinte de SP",
+    "weekly agendado numa segunda vai para a segunda seguinte",
+    "biweekly +14 dias de SP às 11:00Z",
+    "monthly às 22h de SP do último dia → dia 1 do mês seguinte; dezembro vira janeiro",
+    "custom → null; frequência desconhecida → o instante atual"
    ]
   },
   "src/lib/__tests__/sec-fe-01-supabase-url-import-meta.test.ts": {
@@ -404635,6 +406302,28 @@
      "name": "TalkMeTelemetryEvent",
      "values": "abertura | aceite_ok | conflito | resultado_desconhecido | offline | erro_fila | erro_shader"
     }
+   ]
+  },
+  "src/lib/tasks/promiseTaskKey.ts": {
+   "path": "src/lib/tasks/promiseTaskKey.ts",
+   "lines": 35,
+   "exports": [
+    "function normalizarPromessa",
+    "function promiseTaskKey"
+   ]
+  },
+  "src/lib/tasks/__tests__/promiseTaskKey.test.ts": {
+   "path": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "doc": "IA-094 — chave determinística da tarefa de uma promessa.",
+   "tests": [
+    "promiseTaskKey",
+    "mesma entrada gera a mesma chave, no formato UUID v5",
+    "contato diferente gera chave diferente",
+    "texto diferente gera chave diferente",
+    "normaliza espaços e caixa",
+    "sem crypto.subtle devolve null (quem cria cai no uuid aleatório)"
    ]
   },
   "src/lib/whatsapp/sendConnection.ts": {
@@ -409554,6 +411243,24 @@
     "deixa passar conteúdo sem assinatura confiável (texto) — item 2 do cartão"
    ]
   },
+  "supabase/functions/_shared/ai-attachment-guard.ts": {
+   "path": "supabase/functions/_shared/ai-attachment-guard.ts",
+   "lines": 84,
+   "exports": [
+    "const ALLOWED_INLINE_IMAGE_MIMES",
+    "function sniffImageMime",
+    "function sniffAudioFormat",
+    "function isActiveImageMime",
+    "function looksBinary"
+   ],
+   "params": [
+    {
+     "name": "BINARY_PROBE_BYTES",
+     "value": "8"
+    }
+   ],
+   "doc": "IA-133 — guarda comum de anexos enviados à IA: os BYTES decidem o tipo. Antes, imagem, áudio e arquivo da base de conhecimento confiavam só no `content-type` ou na extensão declarados. Um SVG (conteúdo ativo) passava como imagem, e um binário com extensão `.txt` virava artigo. Puro TypeScript, sem D …"
+  },
   "supabase/functions/_shared/ai-audio-authz.ts": {
    "path": "supabase/functions/_shared/ai-audio-authz.ts",
    "lines": 181,
@@ -409590,7 +411297,7 @@
   },
   "supabase/functions/_shared/ai-audio-input.ts": {
    "path": "supabase/functions/_shared/ai-audio-input.ts",
-   "lines": 538,
+   "lines": 549,
    "exports": [
     "const MAX_INLINE_AUDIO_BYTES",
     "const ALLOWED_AUDIO_BUCKETS",
@@ -409938,6 +411645,29 @@
     "— a observabilidade quebrada não pode derrubar a IA (degradação honesta é"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/ai-citations.ts": {
+   "path": "supabase/functions/_shared/ai-citations.ts",
+   "lines": 55,
+   "exports": [
+    "interface InjectedArticle",
+    "interface ValidCitation",
+    "function citationKey",
+    "function citationTag",
+    "function isCitationAbsent",
+    "function validateCitation"
+   ],
+   "rule_comments": [
+    "* IA-087 — validação de citações da base de conhecimento."
+   ],
+   "doc": "IA-087 — validação de citações da base de conhecimento. O modelo só pode citar artigo que RECEBEU no prompt. A citação chega como o id exato do artigo (o valor após `KB:` no bloco injetado) e só vale se estiver no conjunto injetado nesta chamada; título livre, id inventado ou tipo errado viram `null …",
+   "calc_fns": [
+    {
+     "name": "validateCitation",
+     "params": "raw: unknown, injected: Map<string, InjectedArticle>",
+     "body": "if (typeof raw !== \"string\") return null; const key = citationKey(raw); if (!key) return null; const article = injected.get(key); if (!article) return null; return { id: article.id, title: article.title, version: article.version };"
+    }
+   ]
   },
   "supabase/functions/_shared/ai-conversation-pipeline.ts": {
    "path": "supabase/functions/_shared/ai-conversation-pipeline.ts",
@@ -410486,7 +412216,7 @@
   },
   "supabase/functions/_shared/ai-image-input.ts": {
    "path": "supabase/functions/_shared/ai-image-input.ts",
-   "lines": 467,
+   "lines": 543,
    "exports": [
     "const MAX_INLINE_IMAGE_BYTES",
     "const ALLOWED_IMAGE_BUCKETS",
@@ -410499,6 +412229,7 @@
     "function toInlineImage"
    ],
    "errors": [
+    "IMAGE_CONTENT_MISMATCH",
     "IMAGE_DOWNLOAD_FAILED",
     "IMAGE_STORAGE_UNAVAILABLE",
     "IMAGE_TYPE_INVALID",
@@ -410533,6 +412264,7 @@
    ],
    "rule_comments": [
     "4. LIMITE de `MAX_INLINE_IMAGE_BYTES` (4 MiB): conferido no `content-length` ANTES",
+    "5. `content-type` precisa ser `image/*` e não pode ser SVG/`+xml`; qualquer outro é",
     "* Limite vigente (bytes) — preenchido em TOO_LARGE. */",
     "* Erro de limite com o tamanho MEDIDO e o limite vigente, como manda a decisão. */",
     "* Bytes de um payload base64 (sem decodificar: só o tamanho, para o limite). */",
@@ -410665,13 +412397,14 @@
   },
   "supabase/functions/_shared/ai-kb-ingest.ts": {
    "path": "supabase/functions/_shared/ai-kb-ingest.ts",
-   "lines": 186,
+   "lines": 190,
    "exports": [
     "const KB_INGEST_BUCKET",
     "const KB_FILE_PROCESSING_STATUSES",
     "type KbFileProcessingStatus",
     "const KB_TEXT_EXTENSIONS",
     "const KB_MAX_TEXT_CHARS",
+    "const MAX_KB_FILE_BYTES",
     "function kbExtension",
     "function isKbTextExtractable",
     "interface KbStorageObject",
@@ -410698,6 +412431,10 @@
     {
      "name": "KB_MAX_TEXT_CHARS",
      "value": "200"
+    },
+    {
+     "name": "MAX_KB_FILE_BYTES",
+     "value": "10"
     }
    ],
    "rule_comments": [
@@ -410901,7 +412638,7 @@
   },
   "supabase/functions/_shared/ai-response-contracts.ts": {
    "path": "supabase/functions/_shared/ai-response-contracts.ts",
-   "lines": 373,
+   "lines": 377,
    "exports": [
     "const DEPARTMENT_VALUES",
     "const CONVERSATION_STATUS_VALUES",
@@ -411034,7 +412771,7 @@
     {
      "name": "ChatbotL1Output",
      "kind": "object",
-     "body": "{ handled: z.boolean(), response: z.string().min(1), transfer_to_human: z.boolean(), transfer_reason: z.string().nullable().optional(), confidence: z.number().min(0).max(1).optional(), matched_article: z.string().nullable().optional(), detected_intent: z.string().nullable().optional(), detected_sentiment: sentimentSchema.optional(), }",
+     "body": "{ handled: z.boolean(), response: z.string().min(1), transfer_to_human: z.boolean(), transfer_reason: z.string().nullable().optional(), confidence: z.number().min(0).max(1).optional(), matched_article: z.string().nullable().optional(), // IA-087: id do artigo citado. Tolerante de propósito — tipo errado aqui NÃO // pode virar `invalid_output` (calaria o bot); a validação contra os artigos // injetados acontece depois, em `validateCitation`. matched_article_id: z.unknown().optional(), detected_intent: z.string().nullable().optional(), detected_sentiment: sentimentSchema.optional(), }",
      "refines": [],
      "chain": []
     },
@@ -411145,6 +412882,7 @@
    ],
    "rule_comments": [
     "* Regra de ouro deste contrato:",
+    "pode virar `invalid_output` (calaria o bot); a validação contra os artigos",
     "─── Capacidade: calculadora de prazo ────────────────────────"
    ]
   },
@@ -412456,7 +414194,7 @@
   },
   "supabase/functions/_shared/evolution-control-authz.ts": {
    "path": "supabase/functions/_shared/evolution-control-authz.ts",
-   "lines": 381,
+   "lines": 384,
    "exports": [
     "type EvolutionActionKind",
     "const CONTROL_ACTIONS",
@@ -413005,7 +414743,7 @@
   },
   "supabase/functions/_shared/evolution-types.ts": {
    "path": "supabase/functions/_shared/evolution-types.ts",
-   "lines": 103,
+   "lines": 104,
    "exports": [
     "type EvolutionRow",
     "interface EvolutionDbError",
@@ -413355,7 +415093,7 @@
   },
   "supabase/functions/_shared/evolution-webhook-messages.ts": {
    "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "lines": 1561,
+   "lines": 1576,
    "exports": [
     "interface InboundResult",
     "interface OptOutKeyword",
@@ -413480,7 +415218,7 @@
     },
     {
      "table": "messages",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "messages",
@@ -413518,6 +415256,7 @@
      "message_type",
      "sender",
      "status",
+     "transcription",
      "whatsapp_connection_id"
     ],
     "whatsapp_connections": [
@@ -414665,7 +416404,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1006,
+   "lines": 1013,
    "exports": [
     "const UUIDSchema",
     "const EmailSchema",
@@ -414704,6 +416443,7 @@
     "const ElevenLabsDialogueSchema",
     "const ElevenLabsVoiceDesignPreviewSchema",
     "const ElevenLabsVoiceDesignCreateSchema",
+    "const ALLOWED_LANGUAGES",
     "const TranscribeAudioSchema",
     "const ClassifyAudioMemeSchema",
     "const ClassifyEmojiSchema",
@@ -414725,8 +416465,7 @@
     "interface ContextVersionEvaluation",
     "function evaluateContextVersionSupersession",
     "type ContextRevalidationResult",
-    "function revalidateContextBeforeEffect",
-    "function contextCancelledEnvelope"
+    "function revalidateContextBeforeEffect"
    ],
    "zod": [
     {
@@ -414874,7 +416613,7 @@
     {
      "name": "TranscribeAudioSchema",
      "kind": "object",
-     "body": "{ audioUrl: z.string().url(\"Invalid audio URL\").max(2048), messageId: z.string().max(100).optional(), languageCode: z.enum(ALLOWED_LANGUAGES).optional().default('por'), enableDiarization: z.boolean().optional().default(false), tagAudioEvents: z.boolean().optional().default(true), }",
+     "body": "{ audioUrl: z.string().url(\"URL do áudio inválida\").max(2048), messageId: z.string().max(100).optional(), languageCode: z.enum(ALLOWED_LANGUAGES, { errorMap: () => ({ message: `Idioma não suportado: use um de ${ALLOWED_LANGUAGES.join(', ')}` }), }).optional().default('por'), enableDiarization: z.boolean().optional().default(false), tagAudioEvents: z.boolean().optional().default(true), }",
      "refines": [],
      "chain": []
     },
@@ -414954,6 +416693,10 @@
     {
      "name": "ELEVENLABS_STS_MODEL_IDS",
      "values": "'eleven_multilingual_sts_v2'"
+    },
+    {
+     "name": "ALLOWED_LANGUAGES",
+     "values": "'por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'"
     }
    ],
    "params": [
@@ -415575,6 +417318,19 @@
    ],
    "doc": "Verificação BLOQUEANTE de assinatura de webhook (IA-013). Por que existe, separado de `hmac-validation.ts`: os helpers de lá são de **modo sombra** — por contrato nunca lançam e o retorno NUNCA pode gatear a resposta (ver `hmac-validation.ts`, bloco \"SHADOW MODE helpers\"). Eles seguem valendo para o …"
   },
+  "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "doc": "IA-133 — guarda comum de anexos: os bytes decidem o tipo. Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+   "tests": [
+    "IA-133: sniffImageMime reconhece PNG/JPEG/GIF/WEBP pelos bytes",
+    "IA-133: sniffImageMime recusa SVG, HTML, WAV e RIFF sem WEBP",
+    "IA-133: sniffAudioFormat reconhece mp3 (ID3 e frame sync) e wav; recusa AAC/OGG/HTML",
+    "IA-133: SVG e +xml são conteúdo ativo",
+    "IA-133: looksBinary pega PDF, ZIP, imagem e NUL; texto e UTF-16 com BOM passam"
+   ]
+  },
   "supabase/functions/_shared/__tests__/ai-audio-authz-runtime.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-audio-authz-runtime.test.ts",
    "lines": 159,
@@ -415654,6 +417410,20 @@
     "requireAiIdentity: identidade de serviço é recusada (403), não tratada como usuário"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/__tests__/ai-citations.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "doc": "IA-087 — citação da base só vale se o artigo foi injetado no prompt.",
+   "tests": [
+    "IA-087: id injetado passa, com título do banco e versão",
+    "IA-087: uuid que não foi injetado vira null",
+    "IA-087: título livre no lugar do id vira null",
+    "IA-087: tipo errado (número, objeto, null, vazio) vira null",
+    "IA-087: updated_at ausente dá versão null, e a tag não escreve ",
+    "IA-087: ausência de citação (null, vazio, "
+   ]
   },
   "supabase/functions/_shared/__tests__/ai-context-atomic-persist.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-context-atomic-persist.test.ts",
@@ -416687,13 +418457,17 @@
   },
   "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts": {
    "path": "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
-   "lines": 152,
+   "lines": 242,
    "is_test": true,
    "tests": [
     "G1: ",
     "G1: resposta 200 sem texto (fallback de formato) vira failed, nunca completed vazio",
     "G1: resposta não-ok (5xx) marca failed",
-    "G1: auto_transcription_enabled="
+    "G1: auto_transcription_enabled=",
+    "IA-124: a trava inclui ",
+    "IA-124: mensagem já transcrita ou em processing (trava devolve 0 linhas) não chama a Edge",
+    "IA-124: erro na trava não chama a Edge (sem trava, sem gasto)",
+    "IA-124: dois eventos concorrentes do mesmo áudio pagam o provedor UMA vez"
    ]
   },
   "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts": {
@@ -418970,7 +420744,7 @@
   },
   "supabase/functions/ai-kb-ingest/index.test.ts": {
    "path": "supabase/functions/ai-kb-ingest/index.test.ts",
-   "lines": 510,
+   "lines": 566,
    "is_test": true,
    "errors": [
     "fetch real bloqueado no teste: ${url}"
@@ -418993,13 +420767,16 @@
     "R2-API-054: fileId inválido não chega ao banco",
     "R2-API-054: extensões de texto são aceitas e binárias não",
     "R2-API-054: extração remove marcação HTML e recusa vazio",
-    "R2-API-054: resolução de objeto do storage usa lista de PERMITIDOS"
+    "R2-API-054: resolução de objeto do storage usa lista de PERMITIDOS",
+    "IA-133: arquivo acima do teto fica ",
+    "IA-133: binário (PDF) renomeado como .md fica ",
+    "IA-133: arquivo com NUL nos primeiros bytes é binário; texto puro segue virando artigo"
    ],
    "uses_service_role": true
   },
   "supabase/functions/ai-kb-ingest/index.ts": {
    "path": "supabase/functions/ai-kb-ingest/index.ts",
-   "lines": 282,
+   "lines": 302,
    "exports": [
     "function handleAiKbIngest"
    ],
@@ -419053,6 +420830,11 @@
     {
      "field": "status",
      "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "unsupported",
      "kind": "escreve"
     },
     {
@@ -419572,6 +421354,25 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/ai-transcribe-audio/contrato.test.ts": {
+   "path": "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+   "lines": 200,
+   "is_test": true,
+   "rule_comments": [
+    "─── Limite de tamanho ──────────────────────────────────────────────────────"
+   ],
+   "doc": "IA-121 — contrato único da transcrição: idiomas, formatos e erros. Aceite (PLANO_IA_200_ETAPAS): cada idioma e formato anunciado tem teste de contrato, e a falha é compreensível (PT-BR) quando não é suportado. Chama o handler REAL com deps injetadas (sem rede, banco ou env real), no padrão de index. …",
+   "tests": [
+    "IA-121: idioma anunciado ",
+    "IA-121: prompt do fallback nomeia ",
+    "IA-121: sem languageCode o provedor principal recebe ",
+    "IA-121: sem languageCode o prompt do fallback pede português do Brasil (não ",
+    "IA-121: idioma fora da lista → 422 VALIDATION_ERROR com mensagem PT-BR, sem chamar provedor",
+    "IA-121: URL inválida → 422 com mensagem PT-BR",
+    "IA-121: formato ${f.nome} é reconhecido pelos magic bytes e vai como ${f.mime}",
+    "IA-121: áudio acima de 25 MB depois do download → 400 com mensagem PT-BR, sem provedor"
+   ]
+  },
   "supabase/functions/ai-transcribe-audio/index.test.ts": {
    "path": "supabase/functions/ai-transcribe-audio/index.test.ts",
    "lines": 959,
@@ -419819,7 +421620,7 @@
   },
   "supabase/functions/ai-transcribe-audio/openrouter-stt.ts": {
    "path": "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
-   "lines": 215,
+   "lines": 234,
    "exports": [
     "const OPENROUTER_STT_ENDPOINT",
     "const OPENROUTER_STT_MODEL_PADRAO",
@@ -420722,7 +422523,7 @@
   },
   "supabase/functions/chatbot-l1/index.test.ts": {
    "path": "supabase/functions/chatbot-l1/index.test.ts",
-   "lines": 777,
+   "lines": 870,
    "is_test": true,
    "errors": [
     "${mensagem} — recebi ${JSON.stringify(recebido)}, esperava ${JSON.stringify(esperado)}"
@@ -420755,6 +422556,10 @@
     {
      "name": "ENTRADA",
      "value": "\"OBRIGADO-PELO-RETORNO-789\""
+    },
+    {
+     "name": "VERSAO",
+     "value": "\"2026-11-30T10:00:00+00:00\""
     }
    ],
    "rule_comments": [
@@ -420786,7 +422591,12 @@
     "IA-089: com artigo recuperado e matched_article omitido → o bot responde",
     "IA-089: consulta da base usa termos significativos unidos por OR (não AND da frase inteira)",
     "IA-089: frase realista chega à RPC como OR dos termos e o artigo achado fundamenta a resposta",
-    "IA-089: mensagem só de saudação não chama a RPC (evita ILIKE "
+    "IA-089: mensagem só de saudação não chama a RPC (evita ILIKE ",
+    "IA-087: citação de artigo injetado devolve id, versão e o título do banco",
+    "IA-087: id que não foi injetado vira null e citation_invalid, sem calar o bot",
+    "IA-087: citação de tipo errado não vira invalid_output",
+    "IA-087: string vazia ou ",
+    "IA-087: artigo sem updated_at entra como "
    ],
    "pagination": [
     "1"
@@ -420795,7 +422605,7 @@
   },
   "supabase/functions/chatbot-l1/index.ts": {
    "path": "supabase/functions/chatbot-l1/index.ts",
-   "lines": 388,
+   "lines": 432,
    "exports": [
     "function buildKbSearchQuery",
     "function handleChatbotL1Request"
@@ -420807,6 +422617,10 @@
     },
     {
      "table": "chatbot_flows",
+     "op": "select"
+    },
+    {
+     "table": "knowledge_base_articles",
      "op": "select"
     },
     {
@@ -420835,6 +422649,10 @@
      "is_active",
      "trigger_type",
      "whatsapp_connection_id"
+    ],
+    "knowledge_base_articles": [
+     "id",
+     "updated_at"
     ],
     "messages": [
      "contact_id",
@@ -422129,7 +423947,7 @@
   },
   "supabase/functions/crm-integration/index.test.ts": {
    "path": "supabase/functions/crm-integration/index.test.ts",
-   "lines": 992,
+   "lines": 1023,
    "is_test": true,
    "env": [
     "CRON_SECRET"
@@ -422147,6 +423965,7 @@
     "a resposta vazou campo de contato",
     "a sugestão não pode ler contatos: ${contatos.join(",
     "ambiguous linked phone received data",
+    "availability must not expose queue health",
     "cargos inesperados (dedupe/trim/vazio): ${JSON.stringify(cargos)}",
     "chamou a RPC de escrita sem vínculo",
     "dedupe/trim/vazio falhou: ${JSON.stringify(cargos)}",
@@ -422156,6 +423975,8 @@
     "esperado 409 de participante ausente, veio: ${JSON.stringify(body)}",
     "expected HTTP ${expected}, got ${actual}",
     "expected customer@example.com, got ${participant}",
+    "expected external_reachable=false",
+    "expected external_reachable=true",
     "expected owner@example.com, got ${participant}",
     "identity mismatch did not fail closed",
     "intelligence identity mismatch did not fail closed",
@@ -422171,10 +423992,7 @@
     "nomes inesperados (dedupe/trim/vazio): ${JSON.stringify(nomes)}",
     "o lote não pode inventar linha para contato sem resposta do CRM: ${JSON.stringify(payload?.p_rows)}",
     "o teto não foi respeitado: ${cortado.length}",
-    "oversized response was accepted",
-    "phone bound to a null external_contact_id link received data",
-    "phone divergent from the stable link received data",
-    "phone proven for one link was released despite a divergent link row"
+    "oversized response was accepted"
    ],
    "params": [
     {
@@ -422248,17 +424066,22 @@
     "X038 attributesBatch: lote inválido é recusado antes de qualquer leitura",
     "X038 attributesBatch: sem permissão de ver contatos a Edge responde 403",
     "X038 attributesBatch: grava só quem o CRM devolveu, com os campos traduzidos",
-    "X038 attributesBatch: contato sem vínculo com o CRM não gera gravação"
+    "X038 attributesBatch: contato sem vínculo com o CRM não gera gravação",
+    "availability returns only the reachable flag when the external CRM answers",
+    "availability reports false (never throws) when the external RPC returns an error",
+    "availability reports false (never throws) when the external call rejects",
+    "cron credential cannot drive the availability action"
    ],
    "uses_service_role": true
   },
   "supabase/functions/crm-integration/index.ts": {
    "path": "supabase/functions/crm-integration/index.ts",
-   "lines": 1040,
+   "lines": 1062,
    "exports": [
     "const MAX_NAME_SUGGESTIONS",
     "function sentimentForExternalCrm",
     "function buildSyncInteractionArgs",
+    "function checkExternalAvailability",
     "type ContactLookupResolution",
     "function resolveContactLookup",
     "function resolveContactLookupBatch",
@@ -422601,7 +424424,8 @@
     "* Núcleo testável do lookup individual. Mantém validação, vínculo estável,",
     "limite de resposta e telemetria sem PII em um único caminho para os três",
     "somente após sync_interaction_from_zapp detectava a troca tarde demais.",
-    "passed both the named permission and all thread/contact visibility checks."
+    "passed both the named permission and all thread/contact visibility checks.",
+    "X048: qualquer operador autenticado (requireAuth + rate limit acima)."
    ],
    "calc_fns": [
     {
@@ -423463,9 +425287,10 @@
   },
   "supabase/functions/evolution-api/index.ts": {
    "path": "supabase/functions/evolution-api/index.ts",
-   "lines": 1749,
+   "lines": 1772,
    "exports": [
     "function isInstanceGonePayload",
+    "function maintenanceWindowState",
     "interface EvolutionApiDeps",
     "function handleEvolutionApi"
    ],
@@ -423488,6 +425313,10 @@
     },
     {
      "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "global_settings",
      "op": "select"
     },
     {
@@ -423863,6 +425692,21 @@
     "5000"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/evolution-api/maintenance-status.test.ts": {
+   "path": "supabase/functions/evolution-api/maintenance-status.test.ts",
+   "lines": 155,
+   "is_test": true,
+   "rule_comments": [
+    "No instante exato do fim a janela já não vale (mesma regra `>` do gate)."
+   ],
+   "tests": [
+    "maintenanceWindowState: vazio, inválido, passado, futuro e limite exato",
+    "SL-017: atendente lê a janela ativa sem instância e sem tocar no provedor",
+    "SL-017: sem janela gravada responde inativa",
+    "SL-017: falha ao ler global_settings responde inativa (o gate segue bloqueando)",
+    "SL-017: o gate de reconexão continua com a mesma mensagem durante a janela"
+   ]
   },
   "supabase/functions/evolution-api/session-flavor-routes.test.ts": {
    "path": "supabase/functions/evolution-api/session-flavor-routes.test.ts",
@@ -429110,7 +430954,7 @@
   },
   "supabase/functions/send-scheduled-report/index.test.ts": {
    "path": "supabase/functions/send-scheduled-report/index.test.ts",
-   "lines": 1151,
+   "lines": 1187,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -429196,6 +431040,12 @@
     "dash085: ",
     "dash085: cron com config custom negada → 403 sem gravar next_send_at",
     "dash085: tabela legada scheduled_reports não revalida dono (sem regressão)",
+    "dash082: daily às 23:30 de SP (02:30Z do dia seguinte) vai para o dia seguinte de SP às 11:00Z",
+    "dash082: weekly num domingo 22h de SP (segunda em UTC) cai na segunda seguinte de SP, não 7 dias depois",
+    "dash082: weekly agendado numa segunda vai para a segunda seguinte",
+    "dash082: biweekly +14 dias de SP às 11:00Z",
+    "dash082: monthly às 22h de SP do último dia → dia 1 do mês seguinte de SP às 11:00Z",
+    "dash082: custom → null; frequência desconhecida → o instante atual",
     "ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)",
     "ia068: nenhuma nota estimada → ",
     "ia068: e-mail rotula a satisfação como estimada pela IA"
@@ -429206,7 +431056,7 @@
   },
   "supabase/functions/send-scheduled-report/index.ts": {
    "path": "supabase/functions/send-scheduled-report/index.ts",
-   "lines": 727,
+   "lines": 782,
    "exports": [
     "const CLAIM_LEASE_SECONDS",
     "interface ScheduledReportDeps",
@@ -429215,7 +431065,8 @@
     "function isTrustedRecipient",
     "function handleScheduledReport",
     "function occurrenceKeyFor",
-    "function ownerStillPrivileged"
+    "function ownerStillPrivileged",
+    "function nextScheduledSend"
    ],
    "tables": [
     {
@@ -429301,6 +431152,14 @@
     {
      "name": "MAX_RECIPIENTS_PER_REPORT",
      "value": "20"
+    },
+    {
+     "name": "REPORT_TIMEZONE",
+     "value": "\"America/Sao_Paulo\""
+    },
+    {
+     "name": "REPORT_HOUR",
+     "value": "8"
     }
    ],
    "status_values": [
@@ -429362,13 +431221,6 @@
     "Limite por relatório: acima dele NADA é enviado (falha fechada).",
     "carimbo; sem violação, o carimbo da resposta = no prazo; sem nenhum dos dois =",
     "regra; o relatório agendado passa a usá-la também."
-   ],
-   "calc_fns": [
-    {
-     "name": "calculateNextSend",
-     "params": "frequency: string",
-     "body": "const next = new Date(); switch (frequency) { case \"daily\": next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break; case \"weekly\": next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break; case \"biweekly\": next.setDate(next.getDate() + 14); next.setHours(8, 0, 0, 0); break; case \"monthly\": next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break; } return next.toISOString();"
-    }
    ],
    "temporal": [
     "const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);"
@@ -439583,7 +441435,7 @@
   },
   "tests/contracts/ai-image-input.contract.test.ts": {
    "path": "tests/contracts/ai-image-input.contract.test.ts",
-   "lines": 511,
+   "lines": 585,
    "is_test": true,
    "errors": [
     "esperava AiImageInputError, mas a chamada resolveu",
@@ -439637,6 +441489,7 @@
     "toJSON() entrega o corpo do erro com code, bytes e limite",
     "toInlineImage — data URL já pronta (sem rede)",
     "devolve a data URL como está, sem nenhuma chamada de fetch",
+    "data URL percent-encoded: cada %XX é um byte (PNG com %89 não vira MISMATCH)",
     "data URL que não é imagem é recusada sem rede",
     "toInlineImage — storageIdentity (R2-INF-022: download privado sob a identidade certa)",
     "sem storageIdentity falha FECHADA: não existe fallback silencioso para service role",
@@ -439645,7 +441498,14 @@
     "kind:",
     "kind:",
     "kind:",
-    "kind:"
+    "kind:",
+    "toInlineImage — IA-133: os bytes decidem o tipo",
+    "SVG/HTML servido como image/png vira IMAGE_CONTENT_MISMATCH (415)",
+    "content-type image/svg+xml é recusado antes de ler o corpo (IMAGE_TYPE_INVALID)",
+    "JPEG real gravado como image/png vai com o mime dos bytes (não perde a imagem)",
+    "data:image/svg+xml é IMAGE_TYPE_INVALID sem rede",
+    "data URL image/png com bytes que não são imagem é IMAGE_CONTENT_MISMATCH",
+    "data URL com mime trocado (WEBP declarado como png) sai com o mime real"
    ],
    "uses_service_role": true
   },
@@ -441129,7 +442989,7 @@
   },
   "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts": {
    "path": "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
-   "lines": 888,
+   "lines": 901,
    "is_test": true,
    "errors": [
     "nao encontrado",
@@ -441212,6 +443072,7 @@
     "sem storageIdentity falha FECHADO, sem nenhuma rede",
     "recusa URL de outro projeto e bucket fora da allowlist",
     "tipo não-áudio, formato não suportado e tamanho acima do teto são erros TIPADOS",
+    "IA-133: bytes que não são mp3 servidos como audio/mpeg não vão ao provedor",
     "corpo chunked SEM content-length: para de puxar e cancela ao passar do teto",
     "cancel() que devolve promessa PENDENTE não prende a rejeição por AUDIO_TOO_LARGE",
     "corpo bloqueado depois dos headers: o timeout aborta a leitura do corpo",
@@ -442121,12 +443982,167 @@
   }
  },
  "git": {
-  "sha": "65707eeb6f48ebb2ab8d12e29e46a57a5ed5fe11",
+  "sha": "34b71483430307f6727d26ff0294a96afec7cfb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
    {
-    "sha": "65707ee",
+    "sha": "34b71483",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão honesta (DASH-008/028/029/082/076, IA-139/133/126/124/121, IA-091/094/142/087, X051, X048, X131, SL-017, E13, E41, SL-071) (#3529)",
+    "files": [
+     "ESTADO.md",
+     "docs/CONEXOES_WHATSAPP_RUNBOOK.md",
+     "docs/audits/edge-functions-authz-coverage.md",
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+     "docs/pendencias/banner-honesto-da-janela-de-bloqueio-da-meta-sl017.md",
+     "docs/pendencias/compromisso-aprovado-a-tarefa-ia094.md",
+     "docs/pendencias/confirmaa-a-o-de-a-udio-enviado-ia126.md",
+     "docs/pendencias/contrato-a-nico-de-transcria-a-o-ia121.md",
+     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-124.md",
+     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-ia121.md",
+     "docs/pendencias/estados-whatsapp-desconectado-crm-indispona-vel--x048.md",
+     "docs/pendencias/fluxo-a-nico-pausar-retomar-cancelar-nas-5-telas-x051.md",
+     "docs/pendencias/frequa-ncia-apresentada-dash082.md",
+     "docs/pendencias/ingesta-o-segura-de-anexos-ia133.md",
+     "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--028.md",
+     "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--029.md",
+     "docs/pendencias/mema-ria-humana-preservada-com-origem-ia091.md",
+     "docs/pendencias/nova-conversa-sempre-com-conexa-o-e41.md",
+     "docs/pendencias/observado-a-estimado-metodologia-dash076.md",
+     "docs/pendencias/origem-de-cada-informaa-a-o-ia142.md",
+     "docs/pendencias/pera-odos-padronizados-sa-o-paulo-dash008.md",
+     "docs/pendencias/remover-derivaa-a-o-por-messages-length-status-r-sl071.md",
+     "docs/pendencias/resumo-da-campanha-calculado-no-servidor-x131.md",
+     "docs/pendencias/sinalizar-conexa-o-sem-credencial-e13.md",
+     "docs/pendencias/validar-citaa-a-es-ia087.md",
+     "docs/runbooks/bloqueio-meta.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/ai/ChurnPredictionDashboard.tsx",
+     "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
+     "src/components/ai/churnRisk.ts",
+     "src/components/alerts/EvolutionDisconnectBanner.tsx",
+     "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
+     "src/components/connections/ConnectionCard.tsx",
+     "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
+     "src/components/dashboard/DashboardView.tsx",
+     "src/components/dashboard/DashboardWidgetRenderer.tsx",
+     "src/components/dashboard/DemandPrediction.tsx",
+     "src/components/dashboard/__tests__/DashboardKpiRow.test.tsx",
+     "src/components/dashboard/__tests__/DashboardView.test.tsx",
+     "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
+     "src/components/dashboard/overview/CsatCard.tsx",
+     "src/components/dashboard/overview/DailyGoalsCard.tsx",
+     "src/components/dashboard/overview/DashboardCard.tsx",
+     "src/components/dashboard/overview/DashboardKpiCard.tsx",
+     "src/components/dashboard/overview/DashboardKpiRow.tsx",
+     "src/components/dashboard/overview/OwnPeriodBadge.tsx",
+     "src/components/dashboard/overview/RecentActivityCard.tsx",
+     "src/components/dashboard/overview/SentimentTrendCard.tsx",
+     "src/components/dashboard/overview/TeamHighlightCard.tsx",
+     "src/components/dashboard/overview/VolumeChart.tsx",
+     "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
+     "src/components/inbox/AIConversationAssistant.tsx",
+     "src/components/inbox/NewConversationModal.tsx",
+     "src/components/inbox/TextToAudioButton.tsx",
+     "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+     "src/components/inbox/__tests__/NewConversationModal.accessible-name.test.tsx",
+     "src/components/inbox/__tests__/StatusChips.test.tsx",
+     "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx",
+     "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
+     "src/components/inbox/ai-tools/analysisConfigs.ts",
+     "src/components/inbox/ai-tools/conteudoParaIA.ts",
+     "src/components/inbox/chat/ChatInputToolbars.tsx",
+     "src/components/inbox/chat/ChatToolPanels.tsx",
+     "src/components/inbox/chat/__tests__/ChatInputToolbars.audio-aceito.test.tsx",
+     "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+     "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+     "src/components/inbox/collaboration/handoffBriefing.ts",
+     "src/components/inbox/contact-details/ConversationMemorySection.tsx",
+     "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
+     "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+     "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
+     "src/components/inbox/conversation-list/StatusChips.tsx",
+     "src/components/talkx/TalkXCampaignPaused.tsx",
+     "src/components/talkx/TalkXCampaignWizard.tsx",
+     "src/components/talkx/TalkXSegments.tsx",
+     "src/components/talkx/TalkXWizardDelivery.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignWizard.resumo-servidor.test.tsx",
+     "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
+     "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
+     "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
+     "src/components/talkx/kit/ServiceStatusSheet.tsx",
+     "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
+     "src/components/talkx/useWizardAudienceSummary.ts",
+     "src/components/ui/__tests__/info-origin-badge.test.tsx",
+     "src/components/ui/info-origin-badge.tsx",
+     "src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx",
+     "src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx",
+     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+     "src/hooks/analytics/useAIStats.ts",
+     "src/hooks/business/__tests__/useDemandPrediction.test.ts",
+     "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
+     "src/hooks/business/useDemandPrediction.ts",
+     "src/hooks/chat/__tests__/useNewConversation.connection.test.tsx",
+     "src/hooks/chat/__tests__/useNewConversation.test.tsx",
+     "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
+     "src/hooks/chat/useNewConversation.ts",
+     "src/hooks/chat/useNextBestAction.ts",
+     "src/hooks/chat/useScheduledReports.ts",
+     "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+     "src/hooks/crm/useConversationMemory.ts",
+     "src/hooks/crm/useSalvarConversationMemory.ts",
+     "src/hooks/dashboard/__tests__/useDashboardKpi.fallback.test.tsx",
+     "src/hooks/dashboard/__tests__/useDashboardKpi.periodo.test.tsx",
+     "src/hooks/dashboard/useDashboardKpi.ts",
+     "src/hooks/dashboard/useScheduledReportConfigs.ts",
+     "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+     "src/hooks/integrations/useTalkXServiceStatus.ts",
+     "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
+     "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
+     "src/hooks/sla/useSLAHistory.ts",
+     "src/hooks/sla/useSLAMetrics.ts",
+     "src/lib/__tests__/scheduledReportSchedule.test.ts",
+     "src/lib/crmIntegration.ts",
+     "src/lib/scheduledReportSchedule.ts",
+     "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
+     "src/lib/tasks/promiseTaskKey.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
+     "supabase/functions/_shared/__tests__/ai-citations.test.ts",
+     "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
+     "supabase/functions/_shared/ai-attachment-guard.ts",
+     "supabase/functions/_shared/ai-audio-input.ts",
+     "supabase/functions/_shared/ai-citations.ts",
+     "supabase/functions/_shared/ai-image-input.ts",
+     "supabase/functions/_shared/ai-kb-ingest.ts",
+     "supabase/functions/_shared/ai-response-contracts.ts",
+     "supabase/functions/_shared/evolution-control-authz.ts",
+     "supabase/functions/_shared/evolution-types.ts",
+     "supabase/functions/_shared/evolution-webhook-messages.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/ai-kb-ingest/index.test.ts",
+     "supabase/functions/ai-kb-ingest/index.ts",
+     "supabase/functions/ai-transcribe-audio/contrato.test.ts",
+     "supabase/functions/ai-transcribe-audio/index.ts",
+     "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
+     "supabase/functions/chatbot-l1/index.test.ts",
+     "supabase/functions/chatbot-l1/index.ts",
+     "supabase/functions/crm-integration/index.test.ts",
+     "supabase/functions/crm-integration/index.ts",
+     "supabase/functions/evolution-api/index.ts",
+     "supabase/functions/evolution-api/maintenance-status.test.ts",
+     "supabase/functions/send-scheduled-report/index.test.ts",
+     "supabase/functions/send-scheduled-report/index.ts",
+     "tests/contracts/ai-image-input.contract.test.ts",
+     "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts"
+    ]
+   },
+   {
+    "sha": "65707eeb",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)",
@@ -442135,7 +444151,7 @@
     ]
    },
    {
-    "sha": "d536c04",
+    "sha": "d536c046",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)",
@@ -442144,7 +444160,7 @@
     ]
    },
    {
-    "sha": "a3de236",
+    "sha": "a3de2363",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)",
@@ -442157,7 +444173,7 @@
     ]
    },
    {
-    "sha": "315ae2c",
+    "sha": "315ae2c2",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)",
@@ -442168,7 +444184,7 @@
     ]
    },
    {
-    "sha": "3fd97b0",
+    "sha": "3fd97b0c",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)",
@@ -442189,7 +444205,7 @@
     ]
    },
    {
-    "sha": "a188d90",
+    "sha": "a188d90c",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)",
@@ -442198,7 +444214,7 @@
     ]
    },
    {
-    "sha": "050fd9d",
+    "sha": "050fd9dc",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)",
@@ -442220,7 +444236,7 @@
     ]
    },
    {
-    "sha": "30d87d5",
+    "sha": "30d87d55",
     "date": "2026-12-02",
     "author": "dependabot[bot]",
     "subject": "⬆️ deps: Bump the deps-semanal group across 1 directory with 18 updates (#3525)",
@@ -442230,7 +444246,7 @@
     ]
    },
    {
-    "sha": "83c20c5",
+    "sha": "83c20c53",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F75) (#3514)",
@@ -442264,7 +444280,7 @@
     ]
    },
    {
-    "sha": "eafca0d",
+    "sha": "eafca0d3",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)",
@@ -442284,7 +444300,7 @@
     ]
    },
    {
-    "sha": "d8ff4f1",
+    "sha": "d8ff4f15",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Team Chat: presença real dos colegas e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) (#3515)",
@@ -442314,7 +444330,7 @@
     ]
    },
    {
-    "sha": "d895601",
+    "sha": "d8956015",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Chat de equipe: entrada por código no canal bloqueado; catálogo sem carrinho; Talk X sem rascunho morto (C-03/C-17/C-11) (#3520)",
@@ -442335,7 +444351,7 @@
     ]
    },
    {
-    "sha": "9afc580",
+    "sha": "9afc5801",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522)",
@@ -442357,7 +444373,7 @@
     ]
    },
    {
-    "sha": "1ba0ce5",
+    "sha": "1ba0ce54",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Contatos: trocar responsável na ficha, seed local com 150+ contatos, linha de base de cliques/segundos e contraste das badges do detalhe (CT-082, CT-003, CT-001, CT-69) (#3530)",
@@ -442380,7 +444396,7 @@
     ]
    },
    {
-    "sha": "f3904f1",
+    "sha": "f3904f1e",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.integration (#3521)",
@@ -442397,7 +444413,7 @@
     ]
    },
    {
-    "sha": "61ad1a4",
+    "sha": "61ad1a48",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)",
@@ -442410,7 +444426,7 @@
     ]
    },
    {
-    "sha": "62e47ab",
+    "sha": "62e47abc",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)",
@@ -442419,7 +444435,7 @@
     ]
    },
    {
-    "sha": "299f629",
+    "sha": "299f629d",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)",
@@ -442431,7 +444447,7 @@
     ]
    },
    {
-    "sha": "8f71229",
+    "sha": "8f712299",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#3524)",
@@ -442440,7 +444456,7 @@
     ]
    },
    {
-    "sha": "7152451",
+    "sha": "71524516",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "docs(qa): auditoria completa do sistema e plano de correcao em 300 etapas (#3523)",
@@ -442454,7 +444470,7 @@
     ]
    },
    {
-    "sha": "6f10751",
+    "sha": "6f10751a",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "Talk X: dias da semana e \"não perturbe\" no wizard e no modal de limites, e busca no catálogo de filtros de segmento (#3510)",
@@ -442481,7 +444497,7 @@
     ]
    },
    {
-    "sha": "dc8d247",
+    "sha": "dc8d2473",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074, X004, X109) (#3512)",
@@ -442508,7 +444524,7 @@
     ]
    },
    {
-    "sha": "0d297a0",
+    "sha": "0d297a07",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para admin (IA-077/102/149) (#3508)",
@@ -442533,7 +444549,7 @@
     ]
    },
    {
-    "sha": "d5f3a72",
+    "sha": "d5f3a728",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de \"24h\" no copiloto (IA-068/006/113/118) (#3507)",
@@ -442565,7 +444581,7 @@
     ]
    },
    {
-    "sha": "c3a6f1d",
+    "sha": "c3a6f1d4",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "Dashboard: análises de IA sem teto de 1.000, presença real no ranking, série NPS no gráfico e fixtures de escala (DASH-033/060/063/093) (#3499)",
@@ -442590,7 +444606,7 @@
     ]
    },
    {
-    "sha": "efa252d",
+    "sha": "efa252dc",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "IA: matriz de contrato dos provedores, cancelamento com resposta em voo e E2E do percurso de IA (IA-182/185/186) (#3509)",
@@ -442608,7 +444624,7 @@
     ]
    },
    {
-    "sha": "9ca99b5",
+    "sha": "9ca99b5d",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "Reescrita com desfazer e comparação, registro de uso da sugestão de IA após o envio e estados dos painéis de IA (IA-072, IA-080, IA-144) (#3503)",
@@ -442639,7 +444655,7 @@
     ]
    },
    {
-    "sha": "61d572d",
+    "sha": "61d572d3",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "E2E do Dashboard: smoke com dados, 9 abas por papel e estado de erro (E46, DASH-094) (#3500)",
@@ -442651,7 +444667,7 @@
     ]
    },
    {
-    "sha": "4d9661c",
+    "sha": "4d9661cf",
     "date": "2026-12-01",
     "author": "adm01-debug",
     "subject": "Dashboard: erro distinto de vazio, alertas de IA para supervisor, previsão sem corte/NaN e cabeçalho de seção acessível (#3497)",
@@ -442682,44 +444698,6 @@
      "src/hooks/business/useDemandPrediction.ts",
      "src/hooks/sla/useSLAMetrics.ts"
     ]
-   },
-   {
-    "sha": "4450cff",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "IA: análise recebe fila/canal/atendente reais, marca análise desatualizada, mostra erros das ferramentas e valida saída de voz (#3506)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/delimitar-contexto-profissional-ia065.md",
-     "docs/pendencias/detectar-ana-lise-desatualizada-ia070.md",
-     "docs/pendencias/erros-silenciosos-das-ferramentas-ia079.md",
-     "docs/pendencias/validar-toda-saa-da-de-modelo-ia025.md",
-     "src/components/admin/SupervisorCopilot.tsx",
-     "src/components/admin/__tests__/SupervisorCopilot.errors.test.tsx",
-     "src/components/inbox/AIConversationAssistant.tsx",
-     "src/components/inbox/AISuggestions.tsx",
-     "src/components/inbox/__tests__/AISuggestions.aria.test.tsx",
-     "src/components/inbox/__tests__/AISuggestions.empty.test.tsx",
-     "src/components/inbox/ai-tools/AnalysisTabs.tsx",
-     "src/components/inbox/ai-tools/HistoryTab.tsx",
-     "src/components/inbox/ai-tools/__tests__/analysisFreshness.test.tsx",
-     "src/components/inbox/ai-tools/analysisFreshness.ts",
-     "src/hooks/chat/useConversationAnalyses.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/ai-conversation-pipeline.ts",
-     "supabase/functions/_shared/ai-response-contracts.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/ai-conversation-analysis/contexto-operacional.test.ts",
-     "supabase/functions/ai-conversation-analysis/index.ts",
-     "supabase/functions/ai-transcribe-audio/index.test.ts",
-     "supabase/functions/ai-transcribe-audio/index.ts",
-     "supabase/functions/classify-audio-meme/index.test.ts",
-     "supabase/functions/classify-audio-meme/index.ts",
-     "supabase/functions/voice-agent/index.test.ts",
-     "supabase/functions/voice-agent/index.ts",
-     "tests/contracts/ai-conversation-messages.contract.test.ts",
-     "tests/contracts/ai-response-contracts.behavior.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -442728,79 +444706,79 @@
     6
    ],
    [
-    "supabase/deployment-manifest.json",
+    "docs/pendencias/_ordem.md",
     4
    ],
    [
     "docs/talkx/ESTADOS.md",
+    4
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    4
+   ],
+   [
+    "src/hooks/analytics/__tests__/useAIStats.test.tsx",
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "src/hooks/analytics/useAIStats.ts",
     3
    ],
    [
     "src/hooks/sla/useSLAMetrics.ts",
+    3
+   ],
+   [
+    "src/components/ai/ChurnPredictionDashboard.tsx",
     2
    ],
    [
-    "bun.lock",
+    "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
     2
    ],
    [
-    "src/components/team-chat/TeamChatPanel.tsx",
+    "src/components/ai/churnRisk.ts",
     2
    ],
    [
-    "src/components/docs/featuresSectionsData.ts",
+    "src/components/connections/ConnectionCard.tsx",
     2
    ],
    [
-    "playwright.config.ts",
+    "src/components/dashboard/DashboardView.tsx",
     2
    ],
    [
-    "docs/qa/00-RESUMO.md",
+    "src/components/dashboard/overview/TeamHighlightCard.tsx",
     2
    ],
    [
-    "docs/qa/01-INVENTARIO.md",
+    "src/components/inbox/AIConversationAssistant.tsx",
     2
    ],
    [
-    "docs/qa/03-ACHADOS.md",
+    "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
     2
    ],
    [
-    "docs/qa/04-PLANO.md",
+    "src/components/inbox/ai-tools/analysisConfigs.ts",
     2
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "src/components/inbox/chat/ChatToolPanels.tsx",
     2
    ],
    [
-    "src/hooks/inbox/useObjectionDetector.ts",
+    "src/components/talkx/TalkXSegments.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
+    "src/components/talkx/TalkXWizardDelivery.tsx",
     2
    ],
    [
-    "src/components/admin/SupervisorCopilot.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/AIQuickAccess.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+    "src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx",
     2
    ]
   ]

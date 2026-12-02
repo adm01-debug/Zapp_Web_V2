@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 220,
+ "total": 222,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 3,
-  "lib": 160,
+  "lib": 162,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 415,
+   "usado_por": 416,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -2467,7 +2467,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/admin",
     "components/inbox",
@@ -3794,8 +3794,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 34,
+   "usado_por": 39,
    "usado_por_modulos": [
+    "components/alerts",
     "components/contacts",
     "components/dashboard",
     "components/inbox",
@@ -3806,12 +3807,13 @@
     "hooks/dashboard",
     "hooks/inbox",
     "hooks/integrations",
+    "hooks/sla",
     "hooks/tasks",
     "lib",
     "lib/journey",
     "pages/admin-telemetria"
    ],
-   "coberto_por_testes": 17,
+   "coberto_por_testes": 18,
    "orfao": false
   },
   {
@@ -3839,7 +3841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 217,
+   "usado_por": 218,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4874,6 +4876,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/scheduledReportSchedule.ts",
+   "camada": "lib",
+   "exports": [
+    "SCHEDULED_REPORT_HOUR",
+    "nextScheduledSend"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks/chat",
+    "hooks/dashboard"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/schemas/slaRule.ts",
    "camada": "lib",
    "exports": [
@@ -5469,6 +5496,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/tasks/promiseTaskKey.ts",
+   "camada": "lib",
+   "exports": [
+    "normalizarPromessa",
+    "promiseTaskKey"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/teamChatDraftSession.ts",
    "camada": "lib",
    "exports": [
@@ -5622,7 +5673,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 487,
+   "usado_por": 488,
    "usado_por_modulos": [
     "components",
     "components/a11y",

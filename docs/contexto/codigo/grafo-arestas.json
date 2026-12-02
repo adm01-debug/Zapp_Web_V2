@@ -693,12 +693,14 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/info-origin-badge.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ai/churnRisk.ts": [
+   "src/components/ui/info-origin-badge.tsx",
    "src/lib/ai-vocabulary.ts"
   ],
   "src/components/ai/ticketClassification.ts": [
@@ -706,8 +708,10 @@
   ],
   "src/components/alerts/EvolutionDisconnectBanner.tsx": [
    "src/hooks/inbox/useConnectionsRealtime.ts",
+   "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
    "src/hooks/system/useConnectionAlertPreferences.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
   "src/components/auth/PasswordInput.tsx": [
@@ -2413,12 +2417,14 @@
   ],
   "src/components/dashboard/overview/CsatCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/business/useCSAT.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/overview/DailyGoalsCard.tsx": [
    "src/components/dashboard/GoalsConfigDialog.tsx",
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/analytics/useGoalsDashboard.ts",
    "src/lib/utils.ts"
   ],
@@ -2481,6 +2487,7 @@
   ],
   "src/components/dashboard/overview/RecentActivityCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/dashboard/useRecentConversationEvents.ts",
    "src/hooks/system/useNavigationHistory.ts",
    "src/lib/avatar-colors.ts",
@@ -2488,6 +2495,7 @@
   ],
   "src/components/dashboard/overview/SentimentTrendCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/dashboard/useSentimentTrend.ts",
    "src/lib/chart-theme.ts"
   ],
@@ -2499,12 +2507,14 @@
   ],
   "src/components/dashboard/overview/TeamHighlightCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/gamification/useLeaderboard.ts",
    "src/lib/avatar-colors.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/overview/VolumeChart.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/business/useDemandPrediction.ts",
    "src/hooks/dashboard/useTodayHourlyVolume.ts",
    "src/lib/chart-theme.ts"
@@ -2882,6 +2892,7 @@
    "src/components/inbox/ai-tools/VisionIcon.tsx",
    "src/components/inbox/ai-tools/analysisConfigs.ts",
    "src/components/inbox/ai-tools/analysisFreshness.ts",
+   "src/components/inbox/ai-tools/conteudoParaIA.ts",
    "src/components/inbox/ai-tools/periodCutoff.ts",
    "src/components/inbox/ai-tools/useAnalysisTts.ts",
    "src/components/ui/button.tsx",
@@ -3663,6 +3674,10 @@
   "src/components/inbox/ai-tools/analysisConfigs.ts": [
    "src/lib/invokeEdge.ts"
   ],
+  "src/components/inbox/ai-tools/conteudoParaIA.ts": [
+   "src/components/inbox/ai-tools/analysisConfigs.ts",
+   "src/hooks/copilot/useDataMasking.ts"
+  ],
   "src/components/inbox/ai-tools/periodCutoff.ts": [
    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx"
   ],
@@ -4239,6 +4254,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/inbox/contact-details/ConversationMemorySection.tsx": [
+   "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
    "src/components/inbox/contact-details/sidebar/SidebarEmpty.tsx",
    "src/components/inbox/contact-details/sidebar/SidebarSection.tsx",
    "src/components/ui/button.tsx",
@@ -4279,6 +4295,13 @@
    "src/hooks/crm/useContactLeadRisk.ts",
    "src/hooks/system/useUserRole.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx": [
+   "src/components/tasks/shared/new-task/PrazoField.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/tasks/useMyWorkItems.ts",
+   "src/lib/tasks/promiseTaskKey.ts"
   ],
   "src/components/inbox/contact-details/SlaTimelineSection.tsx": [
    "src/components/inbox/chat/motion/index.ts",
@@ -6697,6 +6720,7 @@
    "src/components/talkx/tracking/TalkXSentSummaryChart.tsx",
    "src/components/talkx/tracking/talkxKeyMetrics.ts",
    "src/components/talkx/tracking/talkxSentSummary.ts",
+   "src/components/talkx/useTalkXLifecycle.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/lib/supabaseHelpers.ts"
   ],
@@ -6756,6 +6780,7 @@
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/useCampaignEditor.ts",
    "src/components/talkx/useTalkXMediaUpload.ts",
+   "src/components/talkx/useWizardAudienceSummary.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/dropdown-menu.tsx",
@@ -6767,7 +6792,6 @@
    "src/hooks/crm/useCRMAdminAccess.ts",
    "src/hooks/crm/useContactCustomFields.ts",
    "src/hooks/integrations/useTalkX.ts",
-   "src/hooks/integrations/useTalkXCampaignSummary.ts",
    "src/hooks/integrations/useTalkXLinks.ts",
    "src/hooks/integrations/useTalkXSegments.ts",
    "src/hooks/system/useNavigationHistory.ts",
@@ -6859,6 +6883,7 @@
   "src/components/talkx/TalkXSegments.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/dashboard/overview/DashboardKpiCard.tsx",
+   "src/components/talkx/kit/ServiceStatusSheet.tsx",
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/segments/SegmentAudienceTabs.tsx",
    "src/components/talkx/segments/SegmentSideList.tsx",
@@ -6870,6 +6895,7 @@
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/integrations/useTalkXSegments.ts",
+   "src/hooks/integrations/useTalkXServiceStatus.ts",
    "src/lib/utils.ts"
   ],
   "src/components/talkx/TalkXSettings.tsx": [
@@ -7005,6 +7031,7 @@
    "src/components/talkx/tracking/talkxCampaignRules.ts",
    "src/components/talkx/useCampaignEditor.ts",
    "src/components/talkx/useTalkXLifecycle.tsx",
+   "src/components/talkx/useWizardAudienceSummary.ts",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7437,6 +7464,12 @@
    "src/components/ui/alert-dialog.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/talkx/useWizardAudienceSummary.ts": [
+   "src/components/talkx/TalkXCampaignWizard.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/useCampaignEditor.ts",
+   "src/hooks/integrations/useTalkXCampaignSummary.ts"
   ],
   "src/components/tasks/TasksEmptyState.tsx": [
    "src/components/ui/button.tsx"
@@ -8172,6 +8205,11 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/ui/info-origin-badge.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/tooltip.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/input.tsx": [
    "src/lib/utils.ts"
   ],
@@ -8478,6 +8516,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/ai-values.ts",
    "src/lib/fetchAllRows.ts",
+   "src/lib/localDay.ts",
    "src/lib/sentiment-classes.ts"
   ],
   "src/hooks/analytics/useAIUsageDashboard.ts": [
@@ -8665,6 +8704,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/business/useDemandPrediction.ts": [
+   "src/hooks/dashboard/useTodayHourlyVolume.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/localDay.ts"
   ],
@@ -8926,6 +8966,7 @@
    "src/services/outbound-message.service.ts"
   ],
   "src/hooks/chat/useNextBestAction.ts": [
+   "src/hooks/crm/useConversationMemory.ts",
    "src/hooks/tasks/workItem.types.ts",
    "src/integrations/supabase/client.ts"
   ],
@@ -8974,7 +9015,8 @@
   "src/hooks/chat/useScheduledReports.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/scheduledReportSchedule.ts"
   ],
   "src/hooks/chat/useTeamChat.ts": [
    "src/hooks/team-chat/teamChatTypes.ts",
@@ -9429,7 +9471,8 @@
   ],
   "src/hooks/dashboard/useScheduledReportConfigs.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/invokeEdge.ts"
+   "src/lib/invokeEdge.ts",
+   "src/lib/scheduledReportSchedule.ts"
   ],
   "src/hooks/dashboard/useSentimentTrend.ts": [
    "src/integrations/supabase/client.ts"
@@ -9959,7 +10002,8 @@
    "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXServiceStatus.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/crmIntegration.ts"
   ],
   "src/hooks/integrations/useTalkXSettings.ts": [
    "src/integrations/supabase/client.ts"
@@ -9984,6 +10028,10 @@
   ],
   "src/hooks/integrations/useTalkXTemplatesConversion.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/integrations/useWhatsAppStatus.ts": [
    "src/integrations/supabase/client.ts",
@@ -10151,12 +10199,14 @@
   "src/hooks/sla/useSLAHistory.ts": [
    "src/hooks/sla/slaFirstResponse.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/fetchAllRows.ts",
+   "src/lib/localDay.ts"
   ],
   "src/hooks/sla/useSLAMetrics.ts": [
    "src/hooks/sla/slaFirstResponse.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/fetchAllRows.ts",
+   "src/lib/localDay.ts"
   ],
   "src/hooks/sla/useSLANotifications.ts": [
    "src/components/catalog/useSendProduct.ts",
@@ -10934,6 +10984,9 @@
   "src/lib/safeStorage.ts": [
    "src/lib/logger.ts"
   ],
+  "src/lib/scheduledReportSchedule.ts": [
+   "src/lib/localDay.ts"
+  ],
   "src/lib/securityAlerts.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -11532,6 +11585,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/_shared/ai-audio-input.ts": [
+   "supabase/functions/_shared/ai-attachment-guard.ts",
    "supabase/functions/_shared/ssrf.ts"
   ],
   "supabase/functions/_shared/ai-auth.ts": [
@@ -11575,6 +11629,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/_shared/ai-image-input.ts": [
+   "supabase/functions/_shared/ai-attachment-guard.ts",
    "supabase/functions/_shared/ssrf.ts"
   ],
   "supabase/functions/_shared/ai-provider-egress.ts": [
@@ -11841,6 +11896,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-kb-ingest/index.ts": [
+   "supabase/functions/_shared/ai-attachment-guard.ts",
    "supabase/functions/_shared/ai-kb-ingest.ts",
    "supabase/functions/_shared/edge-boot.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11973,6 +12029,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/chatbot-l1/index.ts": [
+   "supabase/functions/_shared/ai-citations.ts",
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-json.ts",

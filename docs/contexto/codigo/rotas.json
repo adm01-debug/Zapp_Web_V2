@@ -622,11 +622,13 @@
     "useWarRoomMetrics",
     "useWatch",
     "useWebAuthn",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhatsAppTemplates",
     "useWhisperChannel",
     "useWhisperCount",
     "useWhisperMessagesMutation",
+    "useWizardAudienceSummary",
     "useWorkItemNotifications",
     "useZenMode"
    ],
@@ -1177,11 +1179,13 @@
     "useWarRoomData",
     "useWarRoomMetrics",
     "useWebAuthn",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhatsAppTemplates",
     "useWhisperChannel",
     "useWhisperCount",
     "useWhisperMessagesMutation",
+    "useWizardAudienceSummary",
     "useWorkItemNotifications",
     "useZenMode"
    ],
@@ -1332,8 +1336,8 @@
     "count_searchbox_sessions_this_month",
     "create_department_invite",
     "create_team_group_conversation",
+    "current_profile_id",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
@@ -1566,7 +1570,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1677
+   "arquivos_puxados": 1685
   },
   {
    "protegida": false,
@@ -2329,6 +2333,7 @@
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
     "useConversationTabCounts",
@@ -2542,6 +2547,7 @@
     "useContactStats",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
     "useConversationTabCounts",
@@ -2833,7 +2839,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 494
+   "arquivos_puxados": 496
   },
   {
    "protegida": false,
@@ -4324,6 +4330,7 @@
    ],
    "edges": [
     "auth-login",
+    "crm-integration",
     "detect-new-device",
     "promogifts-catalog"
    ],
@@ -4344,7 +4351,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 137
+   "arquivos_puxados": 138
   },
   {
    "id": "chatbot",
@@ -4406,7 +4413,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 14
   },
   {
    "id": "connections",
@@ -5152,7 +5159,6 @@
    "rpcs": [
     "app_bootstrap",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
@@ -5192,7 +5198,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 207
+   "arquivos_puxados": 209
   },
   {
    "id": "diagnostics",
@@ -6298,6 +6304,7 @@
     "close_conversation_atomic",
     "contacts_count_by_type",
     "count_searchbox_sessions_this_month",
+    "current_profile_id",
     "delivery_stats",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -6410,7 +6417,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 733
+   "arquivos_puxados": 738
   },
   {
    "id": "integrations",
@@ -6740,6 +6747,7 @@
    ],
    "edges": [
     "auth-login",
+    "crm-integration",
     "detect-new-device",
     "multiplix-audience",
     "multiplix-dispatch",
@@ -6763,7 +6771,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "id": "nps",
@@ -6854,6 +6862,7 @@
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
     "useConversationTabCounts",
@@ -7074,6 +7083,7 @@
     "useContactStats",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
     "useConversationTabCounts",
@@ -7379,7 +7389,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 528
+   "arquivos_puxados": 530
   },
   {
    "id": "omnichannel",
@@ -8157,7 +8167,7 @@
     "listitem",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "id": "supervisao",
@@ -8402,7 +8412,8 @@
     "useToast",
     "useUserRole",
     "useVirtualizer",
-    "useVolumeRocker"
+    "useVolumeRocker",
+    "useWizardAudienceSummary"
    ],
    "hooks_locais": [
     "useActiveDepartments",
@@ -8497,7 +8508,8 @@
     "useTeamProfiles",
     "useToast",
     "useUserRole",
-    "useVolumeRocker"
+    "useVolumeRocker",
+    "useWizardAudienceSummary"
    ],
    "tabelas": [
     "ai_conversation_tags",
@@ -8602,7 +8614,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 293
+   "arquivos_puxados": 294
   },
   {
    "id": "talkx-kit",
@@ -8682,6 +8694,7 @@
    ],
    "edges": [
     "auth-login",
+    "crm-integration",
     "detect-new-device"
    ],
    "canais_realtime": [
@@ -8699,7 +8712,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "id": "tasks",

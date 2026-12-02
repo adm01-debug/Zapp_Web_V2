@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4718)",
+   "TypeScript (4749)",
    "Markdown (4011)",
    "SQL (3093)",
    "JSON (1939)",
@@ -1346,7 +1346,7 @@
   {
    "arquivo": "docs/CONEXOES_WHATSAPP_RUNBOOK.md",
    "titulo": "Runbook — Conexões de WhatsApp (V2)",
-   "linhas": 235
+   "linhas": 241
   },
   {
    "arquivo": "docs/CRM360_TECHNICAL_DOCS.md",
@@ -1875,7 +1875,7 @@
    },
    {
     "host": "edge.test",
-    "arquivos": 22
+    "arquivos": 23
    },
    {
     "host": "example.invalid",
@@ -1898,15 +1898,15 @@
     "arquivos": 14
    },
    {
+    "host": "local.test",
+    "arquivos": 13
+   },
+   {
     "host": "supabase-test.example",
     "arquivos": 13
    },
    {
     "host": "api.elevenlabs.io",
-    "arquivos": 12
-   },
-   {
-    "host": "local.test",
     "arquivos": 12
    },
    {
@@ -2994,7 +2994,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 73
+    "ocorrencias": 74
    },
    {
     "papel": "agent",
@@ -3053,12 +3053,12 @@
     "ocorrencias": 14
    },
    {
-    "papel": "progressbar",
+    "papel": "menuitem",
     "ocorrencias": 12
    },
    {
-    "papel": "menuitem",
-    "ocorrencias": 11
+    "papel": "progressbar",
+    "ocorrencias": 12
    },
    {
     "papel": "option",

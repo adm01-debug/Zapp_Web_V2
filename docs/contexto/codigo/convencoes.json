@@ -7,24 +7,24 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (928)",
+   "src/components (931)",
    "src/pages (31)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (468)",
-   "src/components (73)",
+   "src/hooks (469)",
+   "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (160)",
+   "src/lib (162)",
    "src/services (21)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2207)",
+   "co-localizado (__tests__) (2226)",
    "outro (261)",
-   "co-localizado (*.test) (209)"
+   "co-localizado (*.test) (211)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (968)"
+  ".tsx (971)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão honesta (DASH-008/028/029/082/076, IA-139/133/126/124/121, IA-091/094/142/087, X051, X048, X131, SL-017, E13, E41, SL-071) (#3529)",
    "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)",
    "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)",
    "E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)",
-   "Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)",
-   "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)"
+   "Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

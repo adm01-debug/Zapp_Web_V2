@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2508,
- "arestas": 8691,
+ "nos": 2518,
+ "arestas": 8736,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 489
+   "importado_por": 490
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 460
+   "importado_por": 461
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 430
+   "importado_por": 431
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 233
+   "importado_por": 234
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 232
+   "importado_por": 233
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,11 +30,11 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 204
+   "importado_por": 206
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 182
+   "importado_por": 183
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
-   "importado_por": 66
+   "importado_por": 68
   },
   {
    "arquivo": "src/hooks/tasks/workItem.types.ts",
@@ -94,6 +94,10 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 58
+  },
+  {
+   "arquivo": "src/lib/localDay.ts",
    "importado_por": 57
   },
   {
@@ -101,16 +105,16 @@
    "importado_por": 53
   },
   {
+   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+   "importado_por": 52
+  },
+  {
    "arquivo": "src/hooks/integrations/useExternalCatalog.ts",
    "importado_por": 51
   },
   {
-   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
-   "importado_por": 51
-  },
-  {
-   "arquivo": "src/lib/localDay.ts",
-   "importado_por": 51
+   "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
+   "importado_por": 48
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -119,10 +123,6 @@
   {
    "arquivo": "src/hooks/integrations/useTalkX.ts",
    "importado_por": 48
-  },
-  {
-   "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
-   "importado_por": 47
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
@@ -220,6 +220,14 @@
     ]
    },
    {
+    "tamanho": 3,
+    "arquivos": [
+     "src/components/talkx/TalkXCampaignWizard.tsx",
+     "src/components/talkx/TalkXWizardDelivery.tsx",
+     "src/components/talkx/useWizardAudienceSummary.ts"
+    ]
+   },
+   {
     "tamanho": 2,
     "arquivos": [
      "src/components/catalog/useSendProduct.ts",
@@ -238,13 +246,6 @@
     "arquivos": [
      "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
      "src/components/inbox/ai-tools/periodCutoff.ts"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/components/talkx/TalkXCampaignWizard.tsx",
-     "src/components/talkx/TalkXWizardDelivery.tsx"
     ]
    },
    {
@@ -578,7 +579,7 @@
   },
   {
    "modulo": "components/inbox",
-   "depende_de": 49,
+   "depende_de": 50,
    "importado_por": 14
   },
   {
@@ -589,7 +590,7 @@
   {
    "modulo": "hooks/integrations",
    "depende_de": 22,
-   "importado_por": 27
+   "importado_por": 28
   },
   {
    "modulo": "hooks/ui",

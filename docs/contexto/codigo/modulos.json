@@ -610,7 +610,7 @@
    "modulo": "components/ai",
    "arquivos": 4,
    "testes": 3,
-   "linhas": 781,
+   "linhas": 786,
    "itens_menu": [
     "Classificador IA",
     "Previsão Churn"
@@ -666,8 +666,8 @@
   {
    "modulo": "components/alerts",
    "arquivos": 1,
-   "testes": 5,
-   "linhas": 167,
+   "testes": 6,
+   "linhas": 185,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -686,7 +686,8 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useTeamAlertsPreference",
-    "useToast"
+    "useToast",
+    "useWhatsAppMaintenanceWindow"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -729,6 +730,7 @@
    ],
    "depende_de_modulos": [
     "hooks/inbox",
+    "hooks/integrations",
     "hooks/system",
     "integrations/supabase",
     "lib"
@@ -1128,6 +1130,7 @@
    ],
    "edges": [
     "auth-login",
+    "crm-integration",
     "detect-new-device",
     "promogifts-catalog"
    ],
@@ -1394,8 +1397,8 @@
   {
    "modulo": "components/connections",
    "arquivos": 16,
-   "testes": 27,
-   "linhas": 2387,
+   "testes": 28,
+   "linhas": 2405,
    "itens_menu": [
     "Conexões"
    ],
@@ -1998,9 +2001,9 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 74,
-   "testes": 54,
-   "linhas": 10093,
+   "arquivos": 75,
+   "testes": 56,
+   "linhas": 10183,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -2012,7 +2015,7 @@
     "warroom"
    ],
    "rotas_http": [],
-   "componentes": 62,
+   "componentes": 63,
    "hooks_locais": [
     "useAIFeatureNavigation",
     "useAIInsights",
@@ -2124,7 +2127,6 @@
    "rpcs": [
     "app_bootstrap",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
@@ -2843,9 +2845,9 @@
   },
   {
    "modulo": "components/inbox",
-   "arquivos": 274,
-   "testes": 353,
-   "linhas": 47822,
+   "arquivos": 276,
+   "testes": 356,
+   "linhas": 48078,
    "itens_menu": [
     "Chat"
    ],
@@ -2853,7 +2855,7 @@
     "inbox"
    ],
    "rotas_http": [],
-   "componentes": 229,
+   "componentes": 230,
    "hooks_locais": [
     "useAddressAutocomplete",
     "useAdvanceDealStage",
@@ -3221,6 +3223,7 @@
     "close_conversation_atomic",
     "contacts_count_by_type",
     "count_searchbox_sessions_this_month",
+    "current_profile_id",
     "delivery_stats",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -3415,6 +3418,7 @@
     "lib/calls",
     "lib/inbox",
     "lib/journey",
+    "lib/tasks",
     "lib/whatsapp",
     "services",
     "types",
@@ -3589,6 +3593,7 @@
    ],
    "edges": [
     "auth-login",
+    "crm-integration",
     "detect-new-device",
     "promogifts-catalog",
     "talkx-send"
@@ -4278,6 +4283,7 @@
     "useWhisperChannel",
     "useWhisperCount",
     "useWhisperMessagesMutation",
+    "useWizardAudienceSummary",
     "useWorkItemNotifications",
     "useZenMode"
    ],
@@ -4481,8 +4487,8 @@
     "count_searchbox_sessions_this_month",
     "create_department_invite",
     "create_team_group_conversation",
+    "current_profile_id",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
@@ -5182,6 +5188,7 @@
    "hooks_definidos": [],
    "edges": [
     "auth-login",
+    "crm-integration",
     "detect-new-device",
     "multiplix-audience",
     "multiplix-dispatch",
@@ -5484,6 +5491,7 @@
     "useContactStats",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
     "useConversationTabCounts",
@@ -6542,8 +6550,8 @@
     "count_searchbox_sessions_this_month",
     "create_department_invite",
     "create_team_group_conversation",
+    "current_profile_id",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
@@ -7589,9 +7597,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 116,
-   "testes": 185,
-   "linhas": 28321,
+   "arquivos": 117,
+   "testes": 188,
+   "linhas": 28452,
    "itens_menu": [
     "Campanhas"
    ],
@@ -7694,7 +7702,8 @@
     "useTeamProfiles",
     "useToast",
     "useUserRole",
-    "useVolumeRocker"
+    "useVolumeRocker",
+    "useWizardAudienceSummary"
    ],
    "hooks_definidos": [
     "useTalkXHelpSearch",
@@ -7704,7 +7713,8 @@
     "useCampaignRowActions",
     "useTalkXLifecycle",
     "useTalkXLifecycleWith",
-    "useTalkXMediaUpload"
+    "useTalkXMediaUpload",
+    "useWizardAudienceSummary"
    ],
    "edges": [
     "auth-login",
@@ -8385,13 +8395,13 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 82,
-   "testes": 36,
-   "linhas": 9170,
+   "arquivos": 83,
+   "testes": 37,
+   "linhas": 9245,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 75,
+   "componentes": 76,
    "hooks_locais": [
     "useAccessibleToast",
     "useAnnounce",
@@ -8583,6 +8593,7 @@
     "@radix-ui/react-tooltip",
     "class-variance-authority",
     "cmdk",
+    "date-fns",
     "framer-motion",
     "lucide-react",
     "react-day-picker",
@@ -9174,8 +9185,8 @@
   {
    "modulo": "hooks/analytics",
    "arquivos": 18,
-   "testes": 18,
-   "linhas": 3057,
+   "testes": 19,
+   "linhas": 3059,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9574,8 +9585,8 @@
   {
    "modulo": "hooks/business",
    "arquivos": 16,
-   "testes": 8,
-   "linhas": 3065,
+   "testes": 9,
+   "linhas": 3096,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9612,6 +9623,7 @@
     "useSupabaseRealtime",
     "useTeamAlertsPreference",
     "useToast",
+    "useTodayHourlyVolume",
     "useWarRoomAlerts",
     "useWarRoomData",
     "useWarRoomMetrics"
@@ -9659,7 +9671,6 @@
     "whatsapp_connections"
    ],
    "rpcs": [
-    "dashboard_hourly_volume",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
@@ -9698,7 +9709,6 @@
      "whatsapp_connections"
     ],
     "rpcs": [
-     "dashboard_hourly_volume",
      "is_within_business_hours",
      "nps_metrics",
      "warroom_agent_today",
@@ -9720,6 +9730,7 @@
    ],
    "depende_de_modulos": [
     "hooks/crm",
+    "hooks/dashboard",
     "hooks/realtime",
     "hooks/system",
     "hooks/ui",
@@ -9860,7 +9871,7 @@
    "modulo": "hooks/chat",
    "arquivos": 54,
    "testes": 57,
-   "linhas": 9604,
+   "linhas": 9615,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9882,6 +9893,7 @@
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHistoryTimeline",
+    "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationTabCounts",
     "useCreateTeamConversation",
@@ -10787,8 +10799,8 @@
   {
    "modulo": "hooks/crm",
    "arquivos": 29,
-   "testes": 22,
-   "linhas": 2535,
+   "testes": 23,
+   "linhas": 2609,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10908,6 +10920,7 @@
    "rpcs": [
     "can_delete_contacts",
     "contacts_count_by_type",
+    "current_profile_id",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_conversation_tab_counts",
@@ -10949,6 +10962,7 @@
      "sales_pipeline_stages"
     ],
     "rpcs": [
+     "current_profile_id",
      "get_team_profiles",
      "get_visible_agent_ids",
      "is_admin_or_supervisor",
@@ -10999,7 +11013,7 @@
    "modulo": "hooks/dashboard",
    "arquivos": 10,
    "testes": 11,
-   "linhas": 1016,
+   "linhas": 1011,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11095,7 +11109,8 @@
    },
    "importado_por_outros_modulos": [
     "components/dashboard",
-    "hooks/analytics"
+    "hooks/analytics",
+    "hooks/business"
    ],
    "depende_de_modulos": [
     "components/dashboard",
@@ -11505,6 +11520,7 @@
     "useContactQuickActions",
     "useContactSearch",
     "useContactStats",
+    "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationTabCounts",
     "useDataMasking",
@@ -11716,9 +11732,9 @@
   },
   {
    "modulo": "hooks/integrations",
-   "arquivos": 76,
+   "arquivos": 77,
    "testes": 73,
-   "linhas": 13886,
+   "linhas": 13986,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11848,6 +11864,7 @@
     "useTeamAlertsPreference",
     "useToast",
     "useUserRole",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhatsAppTemplates"
    ],
@@ -11951,6 +11968,7 @@
     "useTalkXTemplates",
     "useTalkXTemplateLibraryStats",
     "useTalkXTemplateStats",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhatsAppTemplates"
    ],
@@ -12142,6 +12160,7 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
+    "components/alerts",
     "components/calls",
     "components/catalog",
     "components/chatbot",
@@ -12682,8 +12701,8 @@
   {
    "modulo": "hooks/sla",
    "arquivos": 18,
-   "testes": 11,
-   "linhas": 2487,
+   "testes": 12,
+   "linhas": 2501,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13502,11 +13521,13 @@
     "useWarRoomData",
     "useWarRoomMetrics",
     "useWebAuthn",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhatsAppTemplates",
     "useWhisperChannel",
     "useWhisperCount",
     "useWhisperMessagesMutation",
+    "useWizardAudienceSummary",
     "useWorkItemNotifications",
     "useZenMode"
    ],
@@ -13775,8 +13796,8 @@
     "count_searchbox_sessions_this_month",
     "create_department_invite",
     "create_team_group_conversation",
+    "current_profile_id",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
@@ -14857,9 +14878,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 120,
+   "arquivos": 121,
    "testes": 0,
-   "linhas": 11185,
+   "linhas": 11241,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15102,7 +15123,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 118,
+   "testes": 119,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -15504,6 +15525,36 @@
    "depende_de_modulos": [
     "lib"
    ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/tasks",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 35,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/inbox"
+   ],
+   "depende_de_modulos": [],
    "pacotes_externos": []
   },
   {
@@ -16124,11 +16175,13 @@
     "useWarRoomData",
     "useWarRoomMetrics",
     "useWebAuthn",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhatsAppTemplates",
     "useWhisperChannel",
     "useWhisperCount",
     "useWhisperMessagesMutation",
+    "useWizardAudienceSummary",
     "useWorkItemNotifications",
     "useZenMode"
    ],
@@ -16338,8 +16391,8 @@
     "count_searchbox_sessions_this_month",
     "create_department_invite",
     "create_team_group_conversation",
+    "current_profile_id",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
@@ -17580,11 +17633,13 @@
     "useWarRoomData",
     "useWarRoomMetrics",
     "useWebAuthn",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhatsAppTemplates",
     "useWhisperChannel",
     "useWhisperCount",
     "useWhisperMessagesMutation",
+    "useWizardAudienceSummary",
     "useWorkItemNotifications",
     "useZenMode"
    ],
@@ -17798,8 +17853,8 @@
     "count_searchbox_sessions_this_month",
     "create_department_invite",
     "create_team_group_conversation",
+    "current_profile_id",
     "dashboard_contact_counts",
-    "dashboard_hourly_volume",
     "dashboard_kpi",
     "dashboard_leaderboard",
     "dashboard_sentiment_alerts",
