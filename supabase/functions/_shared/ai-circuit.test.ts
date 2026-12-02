@@ -707,12 +707,15 @@ Deno.test("IA-044: budget_denied não consome quota nem entra como chamada paga"
   const { contaParaQuota, linhaConsomeQuota } = await import("./ai-usage.ts");
   const { AI_BUDGET_DENIED_STATUS } = await import("./ai-generate.ts");
 
-  const linha = { id: "l1", status: AI_BUDGET_DENIED_STATUS, attempt: 1 };
-  assertEquals(linhaConsomeQuota(linha), false, "chamada que não aconteceu não gasta cota diária");
+  // `linhaConsomeQuota` recebe `Pick<LinhaDeConsumo, "status" | "attempt">`: literal com
+  // campo a mais nao compila (TS2353). `contaParaQuota` recebe a linha inteira.
+  const paraQuota = { status: AI_BUDGET_DENIED_STATUS, attempt: 1 };
+  const linha = { id: "l1", ...paraQuota };
+  assertEquals(linhaConsomeQuota(paraQuota), false, "chamada que não aconteceu não gasta cota diária");
   assertEquals(contaParaQuota(linha).cobra, false);
   assertEquals(contaParaQuota(linha).motivo, "sem_chamada_ao_provedor");
 
   // Controle negativo: com 'error' (o comportamento de antes) a negação consumia a
   // cota diária do vendedor por uma chamada que nunca saiu.
-  assertEquals(linhaConsomeQuota({ id: "l2", status: "error", attempt: 1 }), true);
+  assertEquals(linhaConsomeQuota({ status: "error", attempt: 1 }), true);
 });
