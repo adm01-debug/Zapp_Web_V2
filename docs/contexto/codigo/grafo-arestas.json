@@ -1551,7 +1551,9 @@
    "src/components/contacts/ContactNotes.tsx",
    "src/components/contacts/ContactPortrait.tsx",
    "src/components/contacts/ContactTypeBadge.tsx",
+   "src/components/contacts/TrocarResponsavelDialog.tsx",
    "src/components/contacts/contactDisplay.ts",
+   "src/components/contacts/contactPermissions.ts",
    "src/components/contacts/types.ts",
    "src/components/inbox/contact-details/sidebar/SidebarEmpty.tsx",
    "src/components/inbox/contact-details/sidebar/SinguProfileTile.tsx",
@@ -1780,6 +1782,12 @@
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx"
+  ],
+  "src/components/contacts/TrocarResponsavelDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/hooks/crm/useAgents.ts",
+   "src/services/contact-bulk.service.ts"
   ],
   "src/components/contacts/contactDisplay.ts": [
    "src/components/contacts/contactTypeConfig.tsx",

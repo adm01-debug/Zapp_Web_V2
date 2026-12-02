@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2933,
+ "total": 2936,
  "por_tipo": {
   "contrato": 120,
-  "e2e": 78,
+  "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2630
+  "unit": 2632
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2192
+   "arquivos": 2194
   },
   {
    "padrao": "outro",
@@ -32,7 +32,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 78
+   "arquivos": 79
   }
  ],
  "arquivos": [
@@ -292,6 +292,13 @@
    "linhas": 78,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "e2e/contatos-linha-de-base-jornada1.spec.ts",
+   "tipo": "e2e",
+   "linhas": 188,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "e2e/conversation.spec.ts",
@@ -4567,6 +4574,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+   "tipo": "unit",
+   "linhas": 194,
+   "testa": [
+    "src/components/catalog/ProductDetailDialog.tsx",
+    "src/hooks/integrations/useExternalCatalog.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/catalog/__tests__/CT70_reducedMotion.test.tsx",
    "tipo": "unit",
    "linhas": 208,
@@ -5319,6 +5336,15 @@
     "src/components/contacts/ContactDetailPanel.tsx"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+   "tipo": "unit",
+   "linhas": 175,
+   "testa": [
+    "src/components/contacts/ContactDetailPanel.tsx"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/components/contacts/__tests__/ContactDialogs.fabToque.test.ts",
@@ -27000,7 +27026,7 @@
   "src/components/catalog/ExternalProductCatalog.tsx": 7,
   "src/components/catalog/ExternalProductManagement.tsx": 8,
   "src/components/catalog/MetaTemplatesDialog.tsx": 1,
-  "src/components/catalog/ProductDetailDialog.tsx": 6,
+  "src/components/catalog/ProductDetailDialog.tsx": 7,
   "src/components/catalog/SendProductDialog.tsx": 5,
   "src/components/catalog/SendTemplateDialog.tsx": 1,
   "src/components/catalog/WhatsAppTemplatesManager.tsx": 4,
@@ -27037,7 +27063,7 @@
   "src/components/contacts/ContactCard.tsx": 8,
   "src/components/contacts/ContactCompareDialog.tsx": 1,
   "src/components/contacts/ContactContentArea.tsx": 1,
-  "src/components/contacts/ContactDetailPanel.tsx": 6,
+  "src/components/contacts/ContactDetailPanel.tsx": 7,
   "src/components/contacts/ContactDialogs.tsx": 1,
   "src/components/contacts/ContactEmptyState.tsx": 1,
   "src/components/contacts/ContactEngagementScore.tsx": 1,
@@ -27961,7 +27987,7 @@
   "src/hooks/integrations/useEmailThreadForContact.ts": 1,
   "src/hooks/integrations/useEvolutionApi.ts": 2,
   "src/hooks/integrations/useEvolutionContactProfile.ts": 1,
-  "src/hooks/integrations/useExternalCatalog.ts": 37,
+  "src/hooks/integrations/useExternalCatalog.ts": 38,
   "src/hooks/integrations/useExternalDB.ts": 1,
   "src/hooks/integrations/useGmail.ts": 30,
   "src/hooks/integrations/useGmailDataPurge.ts": 1,

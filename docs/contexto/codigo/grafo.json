@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2495,
- "arestas": 8616,
+ "nos": 2496,
+ "arestas": 8622,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 425
+   "importado_por": 426
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 104
+   "importado_por": 105
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -101,16 +101,16 @@
    "importado_por": 52
   },
   {
+   "arquivo": "src/hooks/integrations/useExternalCatalog.ts",
+   "importado_por": 51
+  },
+  {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "importado_por": 51
   },
   {
    "arquivo": "src/lib/localDay.ts",
    "importado_por": 51
-  },
-  {
-   "arquivo": "src/hooks/integrations/useExternalCatalog.ts",
-   "importado_por": 50
   },
   {
    "arquivo": "src/hooks/integrations/useTalkX.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3904f1e5b42c93557df16f7ed17d75467910f53",
+  "commit": "1ba0ce549e7a9f0343ca15bc7f9680cd1373abf8",
   "branch": "main",
-  "data_commit": "2026-12-01T19:22:04Z",
+  "data_commit": "2026-12-02T03:41:05Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ba0ce54",
+    "data": "2026-12-02",
+    "assunto": "Contatos: trocar responsável na ficha, seed local com 150+ contatos, linha de base de cliques/segundos e contraste das b"
+   },
    {
     "sha": "f3904f1e",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "b5060e06",
     "data": "2026-12-01",
     "assunto": "Chatbot L1 deixa de responder sem artigo relevante e separa falha da base de base vazia (IA-089) (#3486)"
-   },
-   {
-    "sha": "c9a1e139",
-    "data": "2026-12-01",
-    "assunto": "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)"
    }
   ],
-  "arquivos_mudados_7d": 2142,
+  "arquivos_mudados_7d": 2149,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 150
+    "mudancas": 154
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "playwright.config.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
-   },
-   {
-    "arquivo": "playwright.config.ts",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15049,
-  "arquivos_codigo": 5336,
-  "linhas_codigo": 989082,
+  "arquivos_total": 15053,
+  "arquivos_codigo": 5340,
+  "linhas_codigo": 989816,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 961,
+  "componentes": 962,
   "hooks": 548,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2933,
+  "testes": 2936,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -453,6 +453,10 @@
   "e2e/contacts-views.spec.ts": {
    "arquivos": 1,
    "linhas": 78
+  },
+  "e2e/contatos-linha-de-base-jornada1.spec.ts": {
+   "arquivos": 1,
+   "linhas": 188
   },
   "e2e/conversation.spec.ts": {
    "arquivos": 1,
@@ -616,7 +620,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 414
+   "linhas": 422
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -747,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2390,
-   "linhas": 407447
+   "arquivos": 2393,
+   "linhas": 407985
   },
   "src/config": {
    "arquivos": 3,
@@ -950,8 +954,8 @@
   }
  ],
  "qualidade": {
-  "any": 400,
-  "console_log": 505,
+  "any": 401,
+  "console_log": 506,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 54,

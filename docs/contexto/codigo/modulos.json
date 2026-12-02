@@ -1060,8 +1060,8 @@
   {
    "modulo": "components/catalog",
    "arquivos": 24,
-   "testes": 47,
-   "linhas": 8103,
+   "testes": 48,
+   "linhas": 8106,
    "itens_menu": [
     "Catálogo",
     "Templates WA"
@@ -1529,9 +1529,9 @@
   },
   {
    "modulo": "components/contacts",
-   "arquivos": 53,
-   "testes": 63,
-   "linhas": 10365,
+   "arquivos": 54,
+   "testes": 64,
+   "linhas": 10531,
    "itens_menu": [
     "Contatos"
    ],
@@ -1539,11 +1539,14 @@
     "contacts"
    ],
    "rotas_http": [],
-   "componentes": 42,
+   "componentes": 43,
    "hooks_locais": [
     "useActionFeedback",
     "useAddressAutocomplete",
     "useAdvancedContactSearch",
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
+    "useAgents",
     "useAppBootstrap",
     "useAudienceEstimate",
     "useAudiencePage",
@@ -1580,6 +1583,7 @@
     "useIsMobile",
     "useLayoutScroll",
     "useMessageUpdateBatcher",
+    "useMyPresenceStatus",
     "useNarrowViewport",
     "useNavigationHistory",
     "useNotificationSettings",
@@ -1633,6 +1637,8 @@
     "feature_flags",
     "messages",
     "profiles",
+    "queue_members",
+    "queues",
     "talkx_blacklist",
     "user_roles",
     "user_settings",
@@ -1658,6 +1664,7 @@
    ],
    "buckets": [],
    "canais_realtime": [
+    "agent-presence-changes",
     "chat-reactions:${messageId}"
    ],
    "env": [

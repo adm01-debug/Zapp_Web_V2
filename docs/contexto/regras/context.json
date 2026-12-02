@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3904f1e5b42c93557df16f7ed17d75467910f53",
+  "sha": "1ba0ce549e7a9f0343ca15bc7f9680cd1373abf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 19:23 UTC",
-  "files_total": 14897,
-  "code_files": 8402,
-  "code_lines": 1270810
+  "generated_at": "2026-12-02 04:22 UTC",
+  "files_total": 14901,
+  "code_files": 8406,
+  "code_lines": 1271573
  },
  "version": "1.3.2",
- "facts_hash": "347aa165837438d3",
+ "facts_hash": "f332402a2dc57e3e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2571,
-   ".ts": 2113,
+   ".tsx": 2574,
+   ".ts": 2114,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74708,7 +74708,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2392,
+  "components_count": 2395,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77411,7 +77411,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1292,
+   "lines": 1300,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -77739,8 +77739,8 @@
   },
   {
    "module": "e2e",
-   "files": 81,
-   "lines": 19200,
+   "files": 82,
+   "lines": 19388,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -77785,6 +77785,7 @@
     "node:module",
     "node:os",
     "node:path",
+    "node:perf_hooks",
     "node:test",
     "node:url"
    ],
@@ -77817,6 +77818,7 @@
     "e2e/contacts-tabs-geometry.spec.ts",
     "e2e/contacts-view.spec.ts",
     "e2e/contacts-views.spec.ts",
+    "e2e/contatos-linha-de-base-jornada1.spec.ts",
     "e2e/conversation.spec.ts",
     "e2e/ct94-ui-429.spec.ts",
     "e2e/dashboard-smoke.spec.ts",
@@ -77873,8 +77875,7 @@
     "e2e/fixtures/supabase-env.ts",
     "e2e/fixtures/talkx-demo.ts",
     "e2e/fixtures/arquivos-local/dados.ts",
-    "e2e/fixtures/arquivos-local/seed.ts",
-    "e2e/fixtures/arquivos-local/tema.ts"
+    "e2e/fixtures/arquivos-local/seed.ts"
    ]
   },
   {
@@ -77896,7 +77897,7 @@
   {
    "module": "scripts",
    "files": 508,
-   "lines": 107138,
+   "lines": 107167,
    "tables": [
     "a",
     "alem_do_limite",
@@ -78233,8 +78234,8 @@
   },
   {
    "module": "src/components",
-   "files": 2390,
-   "lines": 407447,
+   "files": 2393,
+   "lines": 407985,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94001,6 +94002,14 @@
     "msg": "Perfil não encontrado"
    },
    {
+    "file": "src/components/contacts/TrocarResponsavelDialog.tsx",
+    "msg": ">\n        <p className="
+   },
+   {
+    "file": "src/components/contacts/TrocarResponsavelDialog.tsx",
+    "msg": "Erro ao trocar o responsável. Nada foi alterado."
+   },
+   {
     "file": "src/components/contacts/useContactsCRUD.ts",
     "msg": "Já existe outro contato com este número de telefone."
    },
@@ -100310,6 +100319,10 @@
    },
    {
     "file": "src/components/contacts/ContactDetailPanel.tsx",
+    "text": "* CT-082 — permissão de edição por contato (`can_delete_contacts`, o mesmo"
+   },
+   {
+    "file": "src/components/contacts/ContactDetailPanel.tsx",
     "text": "erro e vazio são explicitamente tratados — contato sem envio não pode"
    },
    {
@@ -100351,6 +100364,10 @@
    {
     "file": "src/components/contacts/ContactsView.tsx",
     "text": "* Mesclar não tem permissão por contato: a RPC `merge_contacts_atomic` recusa"
+   },
+   {
+    "file": "src/components/contacts/TrocarResponsavelDialog.tsx",
+    "text": "(lido pela aba Histórico) e a regra de quem pode atribuir fica no banco"
    },
    {
     "file": "src/components/contacts/contactDisplay.ts",
@@ -143449,6 +143466,14 @@
     "name": "paginação vai para a página 2 e volta"
    },
    {
+    "file": "e2e/contatos-linha-de-base-jornada1.spec.ts",
+    "name": "CT-001 — linha de base Contatos → conversa (${largura}px)"
+   },
+   {
+    "file": "e2e/contatos-linha-de-base-jornada1.spec.ts",
+    "name": "rota ${rota}: ${descricao}"
+   },
+   {
     "file": "e2e/conversation.spec.ts",
     "name": "Conversation state transitions"
    },
@@ -150881,6 +150906,30 @@
     "name": "o par cru do vermelho (--destructive × --destructive-foreground) reprova no claro e no escuro"
    },
    {
+    "file": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+    "name": "CT-69 — contraste das badges Novo/Top do diálogo de detalhe (4,5:1 nos 4 temas)"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+    "name": "Novo (is_new) usa --success × --success-foreground e fecha 4,5:1"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+    "name": "Top (is_bestseller) usa --warning × --warning-foreground e fecha 4,5:1"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+    "name": "CT-69 — o medidor do diálogo não é vácuo"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+    "name": "a classe crua de antes (bg-emerald-500) não resolve a token do tema"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+    "name": "um par de token sem contraste reprova (texto da mesma cor do fundo)"
+   },
+   {
     "file": "src/components/catalog/__tests__/CT70_reducedMotion.test.tsx",
     "name": "CT-70 — contrato de fonte"
    },
@@ -154319,6 +154368,46 @@
    {
     "file": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
     "name": "não renderiza grupo de redes sociais quando não há link"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "CT-082 — Trocar responsável na ficha do contato"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "troca só o contato aberto, avisa o sucesso e chama onResponsavelAlterado"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "recusa por RLS (0 linhas) vira aviso de permissão, sem sucesso"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "recusa do gatilho anti-sequestro (42501) também vira aviso de permissão"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "outro erro do banco vira erro genérico, sem sucesso"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "sem permissão de edição (can_delete=false) a ação não aparece"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "sem onResponsavelAlterado a ação não aparece"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "lista de atendentes: carregando"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "erro ao carregar atendentes mostra o motivo e tenta de novo"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+    "name": "sem atendentes ativos mostra o vazio"
    },
    {
     "file": "src/components/contacts/__tests__/ContactDialogs.fabToque.test.ts",
@@ -290821,7 +290910,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 414,
+   "lines": 422,
    "exports": [
     "default defineConfig"
    ],
@@ -301772,6 +301861,30 @@
     "paginação vai para a página 2 e volta"
    ]
   },
+  "e2e/contatos-linha-de-base-jornada1.spec.ts": {
+   "path": "e2e/contatos-linha-de-base-jornada1.spec.ts",
+   "lines": 188,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CARREGANDO_MODULO",
+     "value": "'Carregando conteúdo do módulo'"
+    }
+   ],
+   "temporal": [
+    "await expect(busca).toBeVisible({ timeout: 30_000 });",
+    "await expect(cards).toHaveCount(1, { timeout: 20_000 });",
+    "await expect(ficha).toBeVisible({ timeout: 15_000 });",
+    "await expect(page).toHaveURL(/[?&]view=inbox/, { timeout: 20_000 });",
+    "await expect(page.getByRole('heading', { level: 2, name: ALVO.name })).toBeVisible({ timeout: 20_000 });",
+    "await expect(page.getByRole('main', { name: 'Conteúdo principal' })).toBeVisible({ timeout: 60_000 });",
+    "await expect(page.getByText(CARREGANDO_MODULO, { exact: false })).toHaveCount(0, { timeout: 60_000 });"
+   ],
+   "tests": [
+    "CT-001 — linha de base Contatos → conversa (${largura}px)",
+    "rota ${rota}: ${descricao}"
+   ]
+  },
   "e2e/conversation.spec.ts": {
    "path": "e2e/conversation.spec.ts",
    "lines": 116,
@@ -308388,7 +308501,7 @@
   },
   "scripts/db/seed-contatos-redesign-local.sql": {
    "path": "scripts/db/seed-contatos-redesign-local.sql",
-   "lines": 138
+   "lines": 167
   },
   "scripts/db-audit/ai-projection-version-guard.test.mjs": {
    "path": "scripts/db-audit/ai-projection-version-guard.test.mjs",
@@ -319167,7 +319280,7 @@
   },
   "src/components/catalog/ProductDetailDialog.tsx": {
    "path": "src/components/catalog/ProductDetailDialog.tsx",
-   "lines": 694,
+   "lines": 697,
    "exports": [
     "function ProductDetailDialog"
    ],
@@ -319851,6 +319964,34 @@
     "Promo (is_on_sale) fecha 4,5:1 nos 4 temas",
     "CT-69 — o medidor não é vácuo (ele pega a regressão)",
     "o par cru do vermelho (--destructive × --destructive-foreground) reprova no claro e no escuro"
+   ]
+  },
+  "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx": {
+   "path": "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+   "lines": 194,
+   "is_test": true,
+   "errors": [
+    "--${fundo} não existe neste tema",
+    "--${texto} não existe neste tema",
+    "bloco \\"
+   ],
+   "params": [
+    {
+     "name": "LIMIAR",
+     "value": "4.5"
+    }
+   ],
+   "rule_comments": [
+    "Cor em pixel: o jsdom não carrega o CSS do app (mesmo limite do teste do card).",
+    "O hover do Badge default (`hover:bg-primary/80`) não pode sobrar: no hover o"
+   ],
+   "tests": [
+    "CT-69 — contraste das badges Novo/Top do diálogo de detalhe (4,5:1 nos 4 temas)",
+    "Novo (is_new) usa --success × --success-foreground e fecha 4,5:1",
+    "Top (is_bestseller) usa --warning × --warning-foreground e fecha 4,5:1",
+    "CT-69 — o medidor do diálogo não é vácuo",
+    "a classe crua de antes (bg-emerald-500) não resolve a token do tema",
+    "um par de token sem contraste reprova (texto da mesma cor do fundo)"
    ]
   },
   "src/components/catalog/__tests__/CT70_reducedMotion.test.tsx": {
@@ -322244,7 +322385,7 @@
   },
   "src/components/contacts/ContactDetailPanel.tsx": {
    "path": "src/components/contacts/ContactDetailPanel.tsx",
-   "lines": 913,
+   "lines": 941,
    "exports": [
     "interface ContactActivity",
     "function ContactCatalogSendHistory",
@@ -322273,6 +322414,7 @@
     }
    ],
    "rule_comments": [
+    "* CT-082 — permissão de edição por contato (`can_delete_contacts`, o mesmo",
     "erro e vazio são explicitamente tratados — contato sem envio não pode"
    ]
   },
@@ -322691,7 +322833,7 @@
   },
   "src/components/contacts/ContactsView.tsx": {
    "path": "src/components/contacts/ContactsView.tsx",
-   "lines": 382,
+   "lines": 384,
    "exports": [
     "function ContactsView"
    ],
@@ -322721,6 +322863,20 @@
    "lines": 31,
    "exports": [
     "function HighlightText"
+   ]
+  },
+  "src/components/contacts/TrocarResponsavelDialog.tsx": {
+   "path": "src/components/contacts/TrocarResponsavelDialog.tsx",
+   "lines": 136,
+   "exports": [
+    "function TrocarResponsavelDialog"
+   ],
+   "errors": [
+    ">\n        <p className=",
+    "Erro ao trocar o responsável. Nada foi alterado."
+   ],
+   "rule_comments": [
+    "(lido pela aba Histórico) e a regra de quem pode atribuir fica no banco"
    ]
   },
   "src/components/contacts/contactDisplay.ts": {
@@ -323243,6 +323399,28 @@
     "ficha do contato — visão geral (ZD-074)",
     "mostra só o que existe: nada de ",
     "não renderiza grupo de redes sociais quando não há link"
+   ]
+  },
+  "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx": {
+   "path": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+   "lines": 175,
+   "is_test": true,
+   "rule_comments": [
+    "* Renderiza o painel REAL e prova: a ação só aparece com permissão e com o",
+    "permissão sem anunciar sucesso; e a lista de atendentes tem carregando,"
+   ],
+   "doc": "CT-082 — \"Trocar responsável\" de UM contato, na ficha. Renderiza o painel REAL e prova: a ação só aparece com permissão e com o callback; a troca grava `assigned_to` só no contato aberto pelo mesmo caminho do lote; a recusa do banco (RLS 0 linhas ou gatilho 42501) vira aviso de permissão sem anuncia …",
+   "tests": [
+    "CT-082 — Trocar responsável na ficha do contato",
+    "troca só o contato aberto, avisa o sucesso e chama onResponsavelAlterado",
+    "recusa por RLS (0 linhas) vira aviso de permissão, sem sucesso",
+    "recusa do gatilho anti-sequestro (42501) também vira aviso de permissão",
+    "outro erro do banco vira erro genérico, sem sucesso",
+    "sem permissão de edição (can_delete=false) a ação não aparece",
+    "sem onResponsavelAlterado a ação não aparece",
+    "lista de atendentes: carregando",
+    "erro ao carregar atendentes mostra o motivo e tenta de novo",
+    "sem atendentes ativos mostra o vazio"
    ]
   },
   "src/components/contacts/__tests__/ContactDialogs.fabToque.test.ts": {
@@ -440653,10 +440831,33 @@
   }
  },
  "git": {
-  "sha": "f3904f1e5b42c93557df16f7ed17d75467910f53",
+  "sha": "1ba0ce549e7a9f0343ca15bc7f9680cd1373abf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1ba0ce5",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Contatos: trocar responsável na ficha, seed local com 150+ contatos, linha de base de cliques/segundos e contraste das badges do detalhe (CT-082, CT-003, CT-001, CT-69) (#3530)",
+    "files": [
+     "docs/pendencias/150-contatos-de-teste-no-banco-local-ct003.md",
+     "docs/pendencias/contraste-dos-badges-novo-top-promo-a-4-5-1-ct69.md",
+     "docs/pendencias/media-a-o-inicial-cliques-segundos-ct001.md",
+     "docs/pendencias/trocar-responsa-vel-1-a-1-com-hista-rico-ct082.md",
+     "e2e/contatos-linha-de-base-jornada1.spec.ts",
+     "playwright.config.ts",
+     "scripts/db/README-seed-contatos-redesign.md",
+     "scripts/db/seed-contatos-redesign-local.sh",
+     "scripts/db/seed-contatos-redesign-local.sql",
+     "src/components/catalog/ProductDetailDialog.tsx",
+     "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
+     "src/components/contacts/ContactDetailPanel.tsx",
+     "src/components/contacts/ContactsView.tsx",
+     "src/components/contacts/TrocarResponsavelDialog.tsx",
+     "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx"
+    ]
+   },
    {
     "sha": "f3904f1",
     "date": "2026-12-01",
@@ -441239,22 +441440,6 @@
      "src/components/admin/useAdminData.ts",
      "src/hooks/admin/useAiKillSwitch.ts"
     ]
-   },
-   {
-    "sha": "ac7bf68",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)",
-    "files": [
-     "docs/pendencias/passagem-de-atendimento-com-evida-ncias-ia100.md",
-     "src/components/inbox/RealtimeCollaboration.tsx",
-     "src/components/inbox/collaboration/HandoffDialog.tsx",
-     "src/components/inbox/collaboration/InternalNotesPanel.tsx",
-     "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
-     "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
-     "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
-     "src/components/inbox/collaboration/handoffBriefing.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -441281,6 +441466,10 @@
    [
     "src/components/inbox/AIConversationAssistant.tsx",
     3
+   ],
+   [
+    "playwright.config.ts",
+    2
    ],
    [
     "docs/qa/00-RESUMO.md",
@@ -441332,10 +441521,6 @@
    ],
    [
     "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/ai-tools/HistoryTab.tsx",
     2
    ]
   ]

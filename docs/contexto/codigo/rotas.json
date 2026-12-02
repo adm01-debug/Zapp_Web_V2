@@ -1551,7 +1551,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1661
+   "arquivos_puxados": 1662
   },
   {
    "protegida": false,
@@ -4537,6 +4537,9 @@
     "useActionFeedback",
     "useAddressAutocomplete",
     "useAdvancedContactSearch",
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
+    "useAgents",
     "useAppBootstrap",
     "useAudienceEstimate",
     "useAudiencePage",
@@ -4583,6 +4586,7 @@
     "useMessageUpdateBatcher",
     "useMotionValue",
     "useMutation",
+    "useMyPresenceStatus",
     "useNarrowViewport",
     "useNavigationHistory",
     "useNotificationLeader",
@@ -4622,6 +4626,9 @@
     "useActionFeedback",
     "useAddressAutocomplete",
     "useAdvancedContactSearch",
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
+    "useAgents",
     "useAppBootstrap",
     "useAudienceEstimate",
     "useAudiencePage",
@@ -4658,6 +4665,7 @@
     "useIsMobile",
     "useLayoutScroll",
     "useMessageUpdateBatcher",
+    "useMyPresenceStatus",
     "useNarrowViewport",
     "useNavigationHistory",
     "useNotificationSettings",
@@ -4696,6 +4704,8 @@
     "feature_flags",
     "messages",
     "profiles",
+    "queue_members",
+    "queues",
     "talkx_blacklist",
     "user_roles",
     "user_settings",
@@ -4728,6 +4738,7 @@
     "promogifts-catalog"
    ],
    "canais_realtime": [
+    "agent-presence-changes",
     "chat-reactions:${messageId}"
    ],
    "flags": [
@@ -4761,7 +4772,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 245
   },
   {
    "id": "copilot-retention",

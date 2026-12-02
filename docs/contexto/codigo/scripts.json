@@ -4011,7 +4011,7 @@
   {
    "arquivo": "scripts/db/seed-contatos-redesign-local.sql",
    "descricao": null,
-   "linhas": 138,
+   "linhas": 167,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

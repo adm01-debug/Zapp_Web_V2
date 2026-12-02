@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 961,
+ "total": 962,
  "orfaos": 38,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -1632,7 +1632,7 @@
     "ProductDetailDialog"
    ],
    "export_default": null,
-   "linhas": 694,
+   "linhas": 697,
    "dominio": "components/catalog",
    "hooks_locais": [
     "useCatalogFavorites",
@@ -2255,7 +2255,7 @@
     "ContactDetailPanel"
    ],
    "export_default": null,
-   "linhas": 913,
+   "linhas": 941,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useCatalogSendHistory",
@@ -2580,7 +2580,7 @@
     "ContactsView"
    ],
    "export_default": null,
-   "linhas": 382,
+   "linhas": 384,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useCRMAdminAccess",
@@ -2731,6 +2731,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contacts/TrocarResponsavelDialog.tsx",
+   "exports": [
+    "TrocarResponsavelDialog"
+   ],
+   "export_default": null,
+   "linhas": 136,
+   "dominio": "components/contacts",
+   "hooks_locais": [
+    "useAgents"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -14001,7 +14017,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 421,
+   "usado_por": 422,
    "orfao": false
   },
   {
@@ -14176,7 +14192,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {

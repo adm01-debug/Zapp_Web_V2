@@ -6810,9 +6810,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/agents/AgentsView.tsx",
+    "src/components/contacts/TrocarResponsavelDialog.tsx",
     "src/components/dashboard/DashboardFilters.tsx",
     "src/components/inbox/InboxFilters.tsx",
     "src/components/inbox/TransferDialog.tsx",
@@ -8776,7 +8777,7 @@
     "src/components/catalog/sendProductUtils.ts",
     "src/hooks/integrations/index.ts"
    ],
-   "coberto_por_testes": 37
+   "coberto_por_testes": 38
   },
   {
    "arquivo": "src/hooks/integrations/useExternalDB.ts",
