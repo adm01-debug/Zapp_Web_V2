@@ -34,8 +34,13 @@
  * `crm360`: `src/lib/slaTimeline.ts`, o hook `useContactSlaTimeline` e os testes já
  * estavam na main e faltava só a tela. Valor conhecido a mais, chave de storage
  * intacta, e FORA de DEFAULT_OPEN_SECTIONS — a leitura dos marcos só roda ao abrir.
+ *
+ * `campos` (Campos personalizados do contato) entrou em 2026-12-01 pela mesma regra:
+ * a tabela `contact_custom_fields` e o hook `useContactCustomFields` já existiam e
+ * faltava a tela de edição. Valor conhecido a mais, chave de storage intacta, e FORA
+ * de DEFAULT_OPEN_SECTIONS — a leitura dos campos só roda ao abrir.
  */
-export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline'] as const;
+export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos'] as const;
 export type SidebarSectionValue = (typeof SIDEBAR_SECTIONS)[number];
 
 export const DEFAULT_OPEN_SECTIONS: SidebarSectionValue[] = ['professional', 'personal', 'singu', 'intelligence', 'delivery'];
