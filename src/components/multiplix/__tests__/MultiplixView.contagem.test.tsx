@@ -8,6 +8,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
 // Dublê do virtualizador (mesmo de `tres-regioes`/`lista-virtualizada`).
+// F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
+// teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+
 vi.mock('@tanstack/react-virtual', () => ({
   useVirtualizer: (options: { count: number; estimateSize: (i: number) => number }) => {
     const size = options.estimateSize(0);
