@@ -198,7 +198,7 @@ export const sections: FeatureSection[] = [
     id: 19, title: "Automações", icon: Zap, color: "text-warning",
     items: [
       "Gerenciador de automações", "Atribuição automática de chats",
-      "Métodos de distribuição (round-robin, aleatório, menor carga)",
+      "Métodos de distribuição por fila (rodízio, menos ocupado, por habilidade)",
       "Timeout de inatividade", "Auto-fechamento de conversas inativas",
       "Configuração de horas de inatividade", "Mensagem de encerramento customizável",
       "Transcrição automática de áudios"
