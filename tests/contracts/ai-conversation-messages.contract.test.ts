@@ -111,3 +111,33 @@ describe('IA-024 · medição do contexto (versão + recorte) usada no envelope'
     expect(S.measureConversationContext([{ content: 'a' }]).periodDays).toBeNull();
   });
 });
+
+describe('IA-070 · impressão digital do recorte analisado (coverage)', () => {
+  const recorte = [
+    { id: 'a', created_at: '2026-11-30T10:00:00.000Z' },
+    { id: 'c', created_at: '2026-11-30T12:00:00.000Z' },
+    { id: 'b', created_at: '2026-11-30T11:00:00.000Z' },
+  ];
+
+  it('lastMessageAt/lastMessageId apontam para a mensagem mais nova', () => {
+    const fp = S.fingerprintConversationContext(recorte);
+    expect(fp.lastMessageAt).toBe('2026-11-30T12:00:00.000Z');
+    expect(fp.lastMessageId).toBe('c');
+    expect(fp.fingerprint).toMatch(/^[0-9a-f]{8}$/);
+  });
+
+  it('hash é determinístico e muda quando o recorte muda', () => {
+    const a = S.fingerprintConversationContext(recorte).fingerprint;
+    expect(S.fingerprintConversationContext([...recorte]).fingerprint).toBe(a);
+    expect(
+      S.fingerprintConversationContext([...recorte, { id: 'd', created_at: '2026-11-30T13:00:00.000Z' }]).fingerprint,
+    ).not.toBe(a);
+  });
+
+  it('created_at inválido ou ausente é ignorado; recorte vazio diz null', () => {
+    const fp = S.fingerprintConversationContext([{ id: 'x', created_at: 'lixo' }, {}]);
+    expect(fp.lastMessageAt).toBeNull();
+    expect(fp.lastMessageId).toBeNull();
+    expect(S.fingerprintConversationContext([]).lastMessageAt).toBeNull();
+  });
+});

@@ -18,6 +18,13 @@ import { Message } from '@/types/chat';
 import { Package, Layers, MapPin, Clock, Zap, PenTool, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+/** IA-126 — no inbox o envio do áudio TTS só é ACEITO (gravado e despachado); a
+ *  entrega real aparece no status da bolha (MessageStatus: Enviado/Entregue/Lido). */
+const AUDIO_ACEITO_TOAST = {
+  title: 'Áudio na fila de envio',
+  description: 'Acompanhe a entrega no status da mensagem na conversa (Enviado, Entregue, Lido).',
+};
+
 type QuickReplyItem = { id: string; title: string; shortcut: string; content: string; category: string };
 
 interface SecondaryToolbarProps {
@@ -81,7 +88,11 @@ export function SecondaryToolbar({
       )}
       <RichTextToggle active={showRichToolbar} onToggle={onToggleRichToolbar} />
       <VoiceDictationButton onTranscript={onVoiceDictation} disabled={isRecordingAudio} />
-      <TextToAudioButton inputValue={inputValue} onAudioReady={onAudioSend} />
+      <TextToAudioButton
+        inputValue={inputValue}
+        onAudioReady={onAudioSend}
+        successToast={AUDIO_ACEITO_TOAST}
+      />
     </div>
   );
 }

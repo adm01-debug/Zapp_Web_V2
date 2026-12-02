@@ -21,6 +21,7 @@ import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { WhatsAppTemplatesManager } from '../WhatsAppTemplatesManager';
 import './catalogMocks';
+import { __resetUnsupportedForTests, markUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 const template = vi.hoisted(() => ({
   id: 'tpl-1',
@@ -92,6 +93,8 @@ const renderManager = () => {
 };
 
 beforeEach(() => {
+  sessionStorage.clear();
+  __resetUnsupportedForTests();
   role.isAdmin = true;
   role.isSupervisor = true;
   mockTemplates.mockReturnValue(baseReturn([template]));
@@ -164,5 +167,15 @@ describe('botão Enviar (send-template) só para template aprovado no cadastro l
     renderManager();
     expect(screen.queryByRole('button', { name: 'Enviar confirmacao_pedido' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Editar confirmacao_pedido' })).toBeInTheDocument();
+  });
+});
+
+describe('botão Enviar na Evolution GO (E43)', () => {
+  it('depois do notSupported do send-template o Enviar some; o resto da linha fica', () => {
+    markUnsupported('send-template');
+    renderManager();
+    expect(screen.queryByRole('button', { name: 'Enviar confirmacao_pedido' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Editar confirmacao_pedido' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Visualizar confirmacao_pedido' })).toBeInTheDocument();
   });
 });

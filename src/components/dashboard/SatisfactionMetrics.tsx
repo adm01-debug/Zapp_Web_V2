@@ -1,9 +1,10 @@
 import { useState, useMemo } from 'react';
 import { MessageCircle, Users, Crown, TrendingUp, BarChart3, Star, Layers, X, Lightbulb, Calendar, User, Minus } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useSatisfactionBreakdown } from '@/hooks/business/useCSAT';
-import { useNPSMetrics, useNPSSurveys } from '@/hooks/business/useNPSSurveys';
+import { useNPSMetrics, useNPSSurveys, NPS_SURVEY_LIMIT } from '@/hooks/business/useNPSSurveys';
 import { DashboardCard, SectionHeader, CardSelect, PrimaryButton, InitialsAvatar } from './overview/DashboardCard';
 import { DashboardKpiCard } from './overview/DashboardKpiCard';
 import { CHART_TICK_FONT_SIZE_SM, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
@@ -45,7 +46,7 @@ export function SatisfactionMetrics() {
   const [queueMode, setQueueMode] = useState('csat');
   const [topN, setTopN] = useState('5');
   const { data: breakdown, isLoading, isError, refetch } = useSatisfactionBreakdown(periodDays as 7 | 30 | 90);
-  const { surveys: npsSurveys } = useNPSSurveys();
+  const { surveys: npsSurveys, isTruncated: npsTruncado } = useNPSSurveys();
   // NPS do período agregado no banco (DASH-034): a leitura local de até 500 linhas
   // não dava conta de períodos com mais respostas que isso.
   const { metrics: npsPeriodo } = useNPSMetrics(periodDays);
@@ -54,7 +55,6 @@ export function SatisfactionMetrics() {
 
   const hasCsat = (breakdown?.totalResponses ?? 0) > 0;
   const hasQueue = (breakdown?.byQueue?.length ?? 0) > 0;
-  const hasTimeline = breakdown?.timeline?.some(t => t.csatPercent !== null) ?? false;
   // A V2 não envia pesquisa NPS (CSAT automático é o PD-34): sem nenhuma linha na
   // tabela, o KPI de NPS fica sem número — o rótulo tem de dizer isso, não "sem
   // respostas no período".
@@ -62,10 +62,51 @@ export function SatisfactionMetrics() {
 
   // `t.date` já vem formatado ('dd/MM') de useSatisfactionBreakdown — não é ISO,
   // reformatar com date-fns aqui lança RangeError (Invalid time value).
+  // DASH-063: NPS diário (−100 a 100) a partir das respostas já lidas, na mesma janela de
+  // dias locais da timeline de CSAT (início do dia de hoje − (período − 1)), chave 'dd/MM'.
+  // A lista vem do mais novo ao mais antigo com teto de NPS_SURVEY_LIMIT: se truncou, o dia
+  // da resposta mais antiga carregada (e os anteriores) pode estar incompleto e fica null.
+  // `cortouDias` só é verdadeiro quando o corte tira algum dia da janela: se as respostas lidas
+  // já começam antes do início do período, o teto não deixou nenhum dia da série sem ponto.
+  const { porDia: npsPorDia, cortouDias: npsCortouDias } = useMemo(() => {
+    const porDia = new Map<string, number>();
+    const lista = npsSurveys ?? [];
+    if (lista.length === 0) return { porDia, cortouDias: false };
+    const inicio = new Date();
+    inicio.setHours(0, 0, 0, 0);
+    inicio.setDate(inicio.getDate() - (periodDays - 1));
+    let corte = inicio.getTime();
+    let cortouDias = false;
+    if (npsTruncado) {
+      const diaParcial = new Date(lista[lista.length - 1].created_at);
+      diaParcial.setHours(0, 0, 0, 0);
+      diaParcial.setDate(diaParcial.getDate() + 1);
+      cortouDias = diaParcial.getTime() > inicio.getTime();
+      corte = Math.max(corte, diaParcial.getTime());
+    }
+    const baldes = new Map<string, { promotores: number; detratores: number; total: number }>();
+    for (const s of lista) {
+      const quando = new Date(s.created_at);
+      if (quando.getTime() < corte) continue;
+      const chave = format(quando, 'dd/MM');
+      const b = baldes.get(chave) ?? { promotores: 0, detratores: 0, total: 0 };
+      b.total += 1;
+      if (s.score >= 9) b.promotores += 1;
+      else if (s.score <= 6) b.detratores += 1;
+      baldes.set(chave, b);
+    }
+    for (const [chave, b] of baldes) porDia.set(chave, Math.round(((b.promotores - b.detratores) / b.total) * 100));
+    return { porDia, cortouDias };
+  }, [npsSurveys, npsTruncado, periodDays]);
+
   const timelineData = (breakdown?.timeline ?? []).map(t => ({
     date: t.date,
     CSAT: t.csatPercent != null ? Math.round(t.csatPercent) : null,
+    NPS: npsPorDia.get(t.date) ?? null,
   }));
+  const mostrarNps = chartMode === 'both';
+  // Em 'Somente CSAT' só o CSAT conta: NPS sozinho não pode trocar o vazio por gráfico vazio.
+  const hasTimeline = timelineData.some(t => t.CSAT !== null || (mostrarNps && t.NPS !== null));
 
   const distributionData = (breakdown?.distribution ?? []).map(d => ({
     nota: `Nota ${d.rating}`, count: d.count,
@@ -158,15 +199,21 @@ export function SatisfactionMetrics() {
                 <div
                   className="h-full w-full"
                   role="img"
-                  aria-label={`Evolução da satisfação: ${timelineData.length} pontos de CSAT e NPS`}
+                  aria-label={`Evolução da satisfação: ${timelineData.length} pontos de ${mostrarNps ? 'CSAT e NPS' : 'CSAT'}`}
                 >
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={timelineData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+                    <LineChart data={timelineData} margin={{ top: 8, right: mostrarNps ? 24 : 8, left: -12, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border)/0.4)" vertical={false} />
                     <XAxis dataKey="date" tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} />
+                    <YAxis yAxisId="csat" tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} />
+                    {mostrarNps && (
+                      <YAxis yAxisId="nps" orientation="right" tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} domain={[-100, 100]} ticks={[-100, -50, 0, 50, 100]} />
+                    )}
                     <Tooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: CHART_TOOLTIP_FONT_SIZE }} />
-                    <Line type="monotone" dataKey="CSAT" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: 'hsl(var(--primary))' }} connectNulls />
+                    <Line yAxisId="csat" type="monotone" dataKey="CSAT" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: 'hsl(var(--primary))' }} connectNulls />
+                    {mostrarNps && (
+                      <Line yAxisId="nps" type="monotone" dataKey="NPS" stroke="hsl(var(--dash-green))" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: 'hsl(var(--dash-green))' }} connectNulls />
+                    )}
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -176,6 +223,11 @@ export function SatisfactionMetrics() {
               <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-primary" />CSAT</span>
               {chartMode === 'both' && <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-dash-green" />NPS</span>}
             </div>
+            {mostrarNps && npsCortouDias && (
+              <p className="mt-2 text-center text-2xs text-muted-foreground" data-testid="sat-nps-truncado">
+                NPS diário baseado nas últimas {NPS_SURVEY_LIMIT} respostas; dias mais antigos ficam sem ponto.
+              </p>
+            )}
           </DashboardCard>
 
           <DashboardCard testid="sat-distribution-card" variant="comfortable">

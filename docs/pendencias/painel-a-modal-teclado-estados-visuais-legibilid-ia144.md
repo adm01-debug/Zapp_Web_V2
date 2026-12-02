@@ -1,6 +1,8 @@
 # IA-144 — Painel × modal, teclado, estados visuais, legibilidade
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3503
+  - As 4 ferramentas de IA da conversa (ChatToolPanels) abrem o painel na hora, com "Carregando…" em `role=status` enquanto o chunk lazy carrega, e todas têm SectionErrorBoundary DENTRO do painel (erro não tira o "Fechar painel"/Esc). Ctrl/⌘+Enter da Ajuda dos Universitários só age com o foco dentro do painel (antes disparava também ao salvar notas). Fontes de 9px trocadas por `text-3xs` (10px) em UniversityHelp, AIConversationAssistant, HistoryTab e AIResponseCard.
+  - Fora: a escolha painel lateral × modal é decisão de produto (hoje o modal é coerente: aria-modal + backdrop). Outros `text-[9px]` fora das ferramentas de IA não foram tocados.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

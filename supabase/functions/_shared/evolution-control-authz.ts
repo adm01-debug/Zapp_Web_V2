@@ -183,6 +183,9 @@ export const READ_ACTIONS: ReadonlySet<string> = new Set([
   'group-invite-code',
   // prévia de um convite (nome/participantes) antes de aceitar — restaurada após o #2054
   'invite-info',
+  // SL-017: janela de manutenção (só { until, active } de uma única chave de
+  // global_settings; não chama o provedor) — o banner avisa antes do clique.
+  'maintenance-status',
 ]);
 
 /**

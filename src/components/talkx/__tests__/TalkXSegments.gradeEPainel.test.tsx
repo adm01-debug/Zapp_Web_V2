@@ -209,9 +209,11 @@ describe('TalkXSegments · painel de detalhes', () => {
     const painel = (await screen.findByText('Detalhes do segmento')).closest('section') as HTMLElement;
 
     expect(within(painel).getByText('Criado em')).toBeInTheDocument();
-    expect(await within(painel).findByText('Amostra de contatos (5)')).toBeInTheDocument();
-    expect(within(painel).getByText('Ana Souza')).toBeInTheDocument();
-    expect(within(painel).getByText('Bruno Lima')).toBeInTheDocument();
+    const titulo = await within(painel).findByText('Amostra de contatos (5)');
+    // A aba "Prévia e Contatos" (X109) lista os mesmos contatos: confere só o bloco da amostra.
+    const amostra = titulo.parentElement as HTMLElement;
+    expect(within(amostra).getByText('Ana Souza')).toBeInTheDocument();
+    expect(within(amostra).getByText('Bruno Lima')).toBeInTheDocument();
   });
 
   it('"Recontar público" fica desabilitado enquanto conta — clique duplo não dispara duas contagens', async () => {

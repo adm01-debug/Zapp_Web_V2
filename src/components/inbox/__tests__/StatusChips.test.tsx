@@ -22,6 +22,7 @@ function makeConversation(overrides: Partial<ConversationWithMessages['contact']
     contact: {
       id: contactOverrides.id ?? 'c1',
       assigned_to: null,
+      conversation_status: 'open',
       ...contactOverrides,
     } as ConversationWithMessages['contact'],
     messages: hasMessages ? [{ id: 'm1' } as never] : [],
@@ -34,8 +35,8 @@ describe('StatusChips', () => {
   const conversations: ConversationWithMessages[] = [
     makeConversation({ id: 'c1', assigned_to: CURRENT_PROFILE_ID, unreadCount: 2 }),
     makeConversation({ id: 'c2', assigned_to: OTHER_PROFILE_ID }),
-    makeConversation({ id: 'c3', assigned_to: null }),
-    makeConversation({ id: 'c4', hasMessages: false }),
+    makeConversation({ id: 'c3', assigned_to: null, conversation_status: 'waiting' }),
+    makeConversation({ id: 'c4', hasMessages: false, conversation_status: 'resolved' }),
   ];
 
   it('renderiza as contagens calculadas pelo filtro da Inbox, sem exigir a lista bruta', () => {
@@ -79,14 +80,28 @@ describe('StatusChips', () => {
     expect(screen.getByTestId('status-chip-attending').querySelector('span')?.textContent).toBe('1');
   });
 
-  it('maps "Aguardando" to unassigned open conversations', () => {
+  it('Aguardando = conversation_status \'waiting\'', () => {
     render(<StatusChips conversations={conversations} chipTab="all" onChipTabChange={() => {}} />);
     expect(screen.getByTestId('status-chip-waiting')).toHaveTextContent('1');
   });
 
-  it('maps "Resolvidas" to conversations with no messages', () => {
+  it('Resolvidas = contacts.conversation_status \'resolved\'', () => {
     render(<StatusChips conversations={conversations} chipTab="all" onChipTabChange={() => {}} />);
     expect(screen.getByTestId('status-chip-resolved')).toHaveTextContent('1');
+  });
+
+  it('SL-071: Resolvidas não deriva de messages.length — vale o status persistido', () => {
+    // Resolvida COM mensagens conta; aberta SEM mensagens não conta. A regra
+    // antiga (`messages.length === 0`) daria o inverso: 1 pela aberta vazia e 0
+    // pela resolvida com histórico.
+    const lista: ConversationWithMessages[] = [
+      makeConversation({ id: 'r1', conversation_status: 'resolved' }),
+      makeConversation({ id: 'o1', hasMessages: false, conversation_status: 'open' }),
+    ];
+    render(<StatusChips conversations={lista} chipTab="all" onChipTabChange={() => {}} />);
+    expect(screen.getByTestId('status-chip-resolved').querySelector('span')?.textContent).toBe('1');
+    // A aberta sem mensagem também não entra em Todas (guarda de atividade da lista).
+    expect(screen.getByTestId('status-chip-all').querySelector('span')?.textContent).toBe('0');
   });
 
   it('mostra 0 em "Arquivadas" quando a fixture padrão não tem conversation_status archived', () => {

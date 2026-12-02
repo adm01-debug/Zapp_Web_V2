@@ -9,13 +9,13 @@ import { MessageTemplates } from '../MessageTemplates';
 import { QuickRepliesManager } from '../QuickRepliesManager';
 
 /**
- * U1 — as 21 ações do inbox que só apareciam no hover.
+ * U1 — as 20 ações do inbox que só apareciam no hover.
  *
  * O defeito: `opacity-0 group-hover:opacity-100` só acende a camada com ponteiro
  * que tem hover. No celular (sem hover) a ação fica invisível para sempre e no
  * teclado o Tab chega ao botão sem nada acender na tela.
  *
- * O teste guarda o contrato dos 21 pontos (todos passam pela constante de
+ * O teste guarda o contrato dos 20 pontos (todos passam pela constante de
  * `hoverActions.ts`, nenhum repete a classe antiga) e prova na tela real, com o
  * `MessageTemplates` montado, que a camada de ações traz o padrão e que os
  * botões seguem no caminho do teclado com nome acessível.
@@ -34,8 +34,9 @@ const VIAS = [
 ];
 
 /**
- * Os 21 pontos do U1, por arquivo: quantas camadas de hover cada um tem.
- * Soma 21 — o mesmo número do levantamento do relatório de paridade.
+ * Os pontos do U1, por arquivo: quantas camadas de hover cada um tem.
+ * Eram 21 no levantamento do relatório de paridade; o `MessageContextActions`
+ * (código morto, sem tela que o montasse) foi apagado no E43 — sobram 20.
  */
 const PONTOS: Array<[string, number]> = [
   ['AISuggestions.tsx', 1],
@@ -44,7 +45,6 @@ const PONTOS: Array<[string, number]> = [
   ['GlobalSearch.tsx', 1],
   ['LinkPreview.tsx', 3],
   ['MediaPreview.tsx', 1],
-  ['MessageContextActions.tsx', 1],
   ['MessageReactions.tsx', 2],
   ['MessageTemplates.tsx', 1],
   ['QuickRepliesManager.tsx', 1],
@@ -80,7 +80,7 @@ describe('hoverActions — o padrão único', () => {
   });
 });
 
-describe('os 21 pontos do U1 passam pela constante', () => {
+describe('os 20 pontos do U1 passam pela constante', () => {
   it.each(PONTOS)('%s usa hoverActions nas %i camada(s)', (arquivo, camadas) => {
     // Sem a linha de import: o que sobra são os usos reais na tela.
     const corpo = ler(arquivo).replace(/^import .*HOVER_REVEAL.*$/gm, '');
@@ -89,8 +89,8 @@ describe('os 21 pontos do U1 passam pela constante', () => {
     expect(corpo).not.toContain(CLASSE_ANTIGA);
   });
 
-  it('cobre os 21 pontos do levantamento, sem sobra', () => {
-    expect(PONTOS.reduce((soma, [, camadas]) => soma + camadas, 0)).toBe(21);
+  it('cobre os 20 pontos do levantamento, sem sobra', () => {
+    expect(PONTOS.reduce((soma, [, camadas]) => soma + camadas, 0)).toBe(20);
   });
 });
 

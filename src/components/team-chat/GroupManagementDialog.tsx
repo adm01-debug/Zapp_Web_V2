@@ -35,7 +35,10 @@ interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   conversation: TeamConversation;
+  /** Renomear e excluir: a RLS de UPDATE/DELETE em team_conversations exige o created_by. */
   isGroupCreator: boolean;
+  /** Remover membro: a RPC remove_team_member aceita dono (member_role) ou criador. */
+  canManageMembers?: boolean;
   currentUserId: string;
   isRenamePending?: boolean;
   isRemovePending?: boolean;
@@ -52,6 +55,7 @@ export function GroupManagementDialog({
   onOpenChange,
   conversation,
   isGroupCreator,
+  canManageMembers = isGroupCreator,
   currentUserId,
   isRenamePending,
   isLeavePending,
@@ -63,7 +67,26 @@ export function GroupManagementDialog({
 }: Props) {
   const [name, setName] = useState(conversation.name ?? '');
 
-  const members = (conversation.members ?? []) as unknown as MemberItem[];
+  // `members` são linhas de team_conversation_members: o id do membro para "você" e
+  // para a remoção é o profile_id (o id da linha não casa com nada na RLS).
+  const members: MemberItem[] = (conversation.members ?? []).map(m => ({
+    id: m.profile_id,
+    name: m.profile?.name ?? null,
+    avatar_url: m.profile?.avatar_url ?? null,
+  }));
+
+  // A RPC leave_team_group promove o membro mais antigo quando sai o último dono e
+  // exclui o grupo quando sai o único membro: o aviso de saída diz o que vai acontecer.
+  const membros = conversation.members ?? [];
+  const eu = membros.find(m => m.profile_id === currentUserId);
+  const souMembro = !!eu;
+  const souDono = eu?.member_role === 'owner';
+  const donos = membros.filter(m => m.member_role === 'owner').length;
+  const saidaAviso = membros.length <= 1
+    ? 'Você é o único membro: o grupo e as mensagens serão excluídos.'
+    : souDono && donos === 1
+      ? 'Você é o único dono: o membro mais antigo passa a ser o dono do grupo.'
+      : 'Você precisará ser adicionado novamente para participar.';
 
   const handleRename = () => {
     const trimmed = name.trim();
@@ -137,7 +160,7 @@ export function GroupManagementDialog({
                             você
                           </span>
                         )}
-                        {isGroupCreator && !isMe && (
+                        {canManageMembers && !isMe && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button
@@ -178,7 +201,7 @@ export function GroupManagementDialog({
             </>
           )}
 
-          {!isGroupCreator && (
+          {souMembro && (
             <>
               <Separator />
               <AlertDialog>
@@ -197,8 +220,7 @@ export function GroupManagementDialog({
                   <AlertDialogHeader>
                     <AlertDialogTitle>Sair do grupo</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Sair de <strong>{conversation.name}</strong>? Você precisará
-                      ser adicionado novamente para participar.
+                      Sair de <strong>{conversation.name}</strong>? {saidaAviso}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>

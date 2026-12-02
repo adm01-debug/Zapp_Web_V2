@@ -65,6 +65,18 @@ export function useObjectionDetector(
       .map(m => m.content);
   }, [hasPeriodMessages, periodFilter.filteredMessages, lastMessages]);
 
+  // IA-077 — o modelo recebe o DIÁLOGO (as duas partes, em ordem cronológica)
+  // para não listar objeção que o atendente já respondeu e o cliente superou.
+  // `clientMessages` continua sendo o gate/contador da tela.
+  const dialogue = useMemo(() => {
+    if (!hasPeriodMessages) return lastMessages.map(t => `Cliente: ${umaLinha(t)}`);
+    const tempo = (iso: string) => new Date(iso).getTime() || 0;
+    return [...periodFilter.filteredMessages]
+      .filter(m => m.content && m.content.trim().length > 0)
+      .sort((a, b) => tempo(a.created_at) - tempo(b.created_at))
+      .map(m => `${m.sender === 'agent' ? 'Atendente' : 'Cliente'}: ${umaLinha(m.content)}`);
+  }, [hasPeriodMessages, periodFilter.filteredMessages, lastMessages]);
+
   useEffect(() => {
     // Troca de contato: descarta resposta em voo e zera o estado do contato anterior.
     invalidateRequests();
@@ -104,13 +116,14 @@ CONTEXTO DO NEGÓCIO — Identifique o tipo de conversa:
 • SAC: Reclamações — insatisfação, devoluções, garantia.
 
 Analise as mensagens e identifique objeções/resistências do interlocutor. Para cada uma, sugira um contra-argumento persuasivo e adequado ao contexto do departamento.
+O diálogo vem em ordem cronológica: "Cliente:" é o interlocutor e "Atendente:" é a nossa empresa. Liste só objeções do Cliente que ainda estão pendentes: se o Atendente respondeu uma objeção e depois o Cliente a aceitou ou superou, ela NÃO entra na lista.
 ${contactName ? `IMPORTANTE: O nome do contato é "${contactName.split(' ')[0]}". TODA resposta (counterArgument) DEVE começar mencionando o nome do contato de forma natural (ex: "${contactName.split(' ')[0]}, entendo sua preocupação..." ou "${contactName.split(' ')[0]}, compreendo perfeitamente..."). Isso é OBRIGATÓRIO para humanizar o atendimento.` : ''}
 ${activePrompt}
 Responda APENAS em JSON válido com este formato:
 [{"objection":"texto da objeção","counterArgument":"sugestão de resposta","confidence":0.85}]
 Se não houver objeções, retorne []`,
             },
-            { role: 'user', content: `Mensagens do cliente:\n${mascararParaIA(clientMessages.join('\n'))}` },
+            { role: 'user', content: `Diálogo em ordem cronológica:\n${mascararParaIA(dialogue.join('\n'))}` },
           ],
           model: 'google/gemini-3-flash-preview',
           // IA-051 — o id do clique (IA-048) para o log de consumo do `ai-proxy`.
@@ -153,7 +166,7 @@ Se não houver objeções, retorne []`,
     }
     if (!isRequestCurrent(request)) return;
     setAnalyzed(true); setLoading(false);
-  }, [beginRequest, clientMessages, contactName, isRequestCurrent, selectedTone]);
+  }, [beginRequest, clientMessages, contactName, dialogue, isRequestCurrent, selectedTone]);
 
   const rewriteSingle = useCallback(async (idx: number) => {
     const target = objections[idx];
@@ -194,6 +207,12 @@ Se não houver objeções, retorne []`,
     if (isRequestCurrent(request)) setRewritingIdx(null);
   }, [contactName, isRequestCurrent, objections, selectedTone, snapshotRequest]);
 
+  useEffect(() => {
+    // IA-185 — desmontar (fechar o painel) descarta resposta em voo: sem toast nem
+    // estado de uma análise que não está mais na tela.
+    return () => { invalidateRequests(); };
+  }, [invalidateRequests]);
+
   const handleSelect = useCallback((text: string, onSelectSuggestion?: (text: string) => void) => {
     onSelectSuggestion?.(text);
     toast.success('Resposta inserida no chat!');
@@ -218,4 +237,9 @@ Se não houver objeções, retorne []`,
     periodFilter,
     analyze, rewriteSingle, handleSelect, handleCopy, resetAnalysis,
   };
+}
+
+/** IA-077: uma fala = uma linha. Quebra de linha no texto do cliente não pode forjar um "Atendente:" no diálogo. */
+function umaLinha(texto: string): string {
+  return texto.replace(/\s+/g, ' ').trim();
 }

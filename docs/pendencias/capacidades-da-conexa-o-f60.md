@@ -1,6 +1,8 @@
 # F60 — Capacidades da conexão
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3514
+  Admin declara as capacidades da conexão (menu da conexão → "Capacidades de envio": áudio, imagem, vídeo, documento em 3 estados + máximo de caracteres; merge no jsonb, "não declarado" remove a chave, 0 linhas = erro). O compositor do Multiplix ganhou "Conexão de envio" (Automática por padrão; lista só conectadas, sem fixture E2E, filtrada por fila para quem não é admin/supervisor) e manda `whatsapp_connection_id` no `draft.create`, com aviso de `max_chars`.
+  Fora: a edge `draft.create`/`draft.update` ainda não valida no servidor se o usuário pode usar a conexão escolhida (o filtro por fila é só no front); `hourly_limit` não é exposto (regra: sem limite por hora).
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 

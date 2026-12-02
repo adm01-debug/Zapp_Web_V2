@@ -25,24 +25,40 @@
 import { useCallback, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
-import type { ConversationMemoryData } from '@/hooks/crm/useConversationMemory';
+import type { ConversationMemoryData, MemoryItem } from '@/hooks/crm/useConversationMemory';
 
 export type EstadoSalvamento = 'parado' | 'salvando' | 'erro';
 
 /** Campos editáveis — `updatedAt` é do banco e não vem da tela. */
 export type MemoriaEditavel = Omit<ConversationMemoryData, 'updatedAt'>;
 
+/**
+ * IA-091 — cada item vai ao jsonb com a origem. Item acrescentado nesta edição
+ * (`novo`) é carimbado com o autor e a hora; item que não foi mexido mantém os
+ * metadados que já tinha — um salvamento não reescreve a autoria dos outros.
+ */
+function itensParaBanco(itens: MemoryItem[], autor: string | null, agora: string) {
+  return itens.map((item) => ({
+    texto: item.texto,
+    origem: item.novo ? 'humano' : item.origem,
+    natureza: item.natureza,
+    autor_profile_id: item.novo ? autor : item.autorProfileId,
+    em: item.novo ? agora : item.em,
+  }));
+}
+
 function paraBanco(contactId: string, dados: MemoriaEditavel, autor: string | null) {
+  const agora = new Date().toISOString();
   return {
     contact_id: contactId,
-    facts: dados.facts,
-    objections_handled: dados.objectionsHandled,
-    promises_made: dados.promisesMade,
-    pending_items: dados.pendingItems,
+    facts: itensParaBanco(dados.facts, autor, agora),
+    objections_handled: itensParaBanco(dados.objectionsHandled, autor, agora),
+    promises_made: itensParaBanco(dados.promisesMade, autor, agora),
+    pending_items: itensParaBanco(dados.pendingItems, autor, agora),
     commercial_summary: dados.commercialSummary,
     cumulative_summary: dados.cumulativeSummary,
     updated_by: autor,
-    updated_at: new Date().toISOString(),
+    updated_at: agora,
   };
 }
 
@@ -54,12 +70,16 @@ export function useSalvarConversationMemory() {
       if (!contactId) return false;
       setEstado('salvando');
 
-      // Autor da edição. `updated_by` é opcional na tabela, então falha ao
-      // resolver o usuário não impede o registro do conteúdo.
+      // Autor da edição. `updated_by` referencia `profiles(id)` — NÃO o id de
+      // auth (IA-091: gravar `auth.uid()` violava a FK e todo salvamento caía
+      // com 23503). `current_profile_id()` devolve o perfil do usuário logado.
+      // `updated_by` é opcional, então falha ao resolver o autor não impede o
+      // registro do conteúdo.
       let autor: string | null = null;
       try {
-        const { data } = await supabase.auth.getUser();
-        autor = data?.user?.id ?? null;
+        const { data, error } = await supabase.rpc('current_profile_id');
+        if (error) log.error('Nao foi possivel identificar o autor da edicao da memoria:', error);
+        else autor = typeof data === 'string' ? data : null;
       } catch (e) {
         log.error('Nao foi possivel identificar o autor da edicao da memoria:', e);
       }

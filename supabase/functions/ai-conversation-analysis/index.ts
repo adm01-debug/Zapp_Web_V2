@@ -1,13 +1,13 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, requireAuth, createAuthedClient } from "../_shared/validation.ts";
-import { AiConversationAnalysisSchema, CONTEXT_CONTRACT_VERSION, CONTEXT_SUPERSEDED_REASON, contextCancelledEnvelope, measureConversationContext, parseBody, revalidateContextBeforeEffect, validationErrorResponse } from "../_shared/schemas.ts";
+import { AiConversationAnalysisSchema, CONTEXT_CONTRACT_VERSION, CONTEXT_SUPERSEDED_REASON, contextCancelledEnvelope, fingerprintConversationContext, measureConversationContext, parseBody, revalidateContextBeforeEffect, validationErrorResponse } from "../_shared/schemas.ts";
 import { normalizeSentiment, normalizeUrgency, urgencyToOperationalPriority } from "../_shared/ai-vocabulary.ts";
 import { normalizeScore } from "../_shared/ai-values.ts";
 import { ConversationAnalysisOutput, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { parseJsonObject } from "../_shared/ai-json.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, loadContactProjectionVersion, loadContactPromptContext, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
+import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, formatOperationalContext, hasOperationalContext, loadContactProjectionVersion, loadContactPromptContext, loadOperationalContext, type OperationalPromptContext, loadPeriodMessages, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolvePeriodSince, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     const parsed = parseBody(AiConversationAnalysisSchema, await req.json());
     if (!parsed.success) return validationErrorResponse(parsed, req);
 
-    const { messages, contactName, contactId, periodDays } = parsed.data;
+    const { contactName, contactId, periodDays, periodStart } = parsed.data;
     // IA-048: identidade da requisição e versão do contexto declarada pelo cliente.
     const requestId = parsed.data.requestId ?? null;
     // `contextVersion` (nome semântico) ou `periodKey` (nome canônico do frontend):
@@ -41,6 +41,21 @@ Deno.serve(async (req) => {
 
     // Visibilidade do contato (IA-004): este client é service_role (bypassa RLS).
     const visibleContactId = await resolveVisibleContactId(req, contactId);
+
+    // IA-062: com contato visível e período em dias, o histórico do período vem
+    // do BANCO (cliente do usuário → RLS), não só do que a tela tinha carregado.
+    // Sem isso (qualquer data, personalizado, última interação), vale o corpo.
+    const messages = visibleContactId && typeof periodDays === 'number'
+      ? await loadPeriodMessages(await createAuthedClient(req), visibleContactId, resolvePeriodSince(periodDays, periodStart))
+      : (parsed.data.messages ?? []);
+    if (messages.length < 5) {
+      return jsonResponse(buildAiEnvelope({
+        capability: 'ai-conversation-analysis',
+        status: 'error',
+        error: `O período escolhido tem ${messages.length} mensagem(ns); a análise precisa de pelo menos 5. Escolha um período maior.`,
+        context: measureConversationContext(messages, periodDays),
+      }), 422, req);
+    }
 
     // IA-048: versão do contato no INÍCIO da requisição (antes de chamar o modelo).
     // `undefined` sinaliza "não foi possível medir" — a revalidação NÃO cancela no
@@ -59,6 +74,7 @@ Deno.serve(async (req) => {
     }
 
     let contactContext = '';
+    let operational: OperationalPromptContext | null = null;
     if (visibleContactId) {
       const { contact, recentAnalyses } = await loadContactPromptContext({
         supabase,
@@ -77,6 +93,11 @@ Deno.serve(async (req) => {
         const previousSentiment = normalizeSentiment(contact.ai_sentiment);
         if (previousSentiment.value) contactContext += `, Sentimento anterior: ${previousSentiment.value}`;
       }
+
+      // IA-065 — fila, canal/conexão e cargo/departamento do atendente REAIS.
+      // Falha nesta leitura devolve null e a análise segue como antes.
+      operational = await loadOperationalContext(supabase, visibleContactId);
+      contactContext += formatOperationalContext(operational);
 
       if (recentAnalyses.length > 0) {
         // Histórico sem "undefined%": nota ausente é dita como ausente (IA-023).
@@ -122,6 +143,7 @@ CONTEXTO DO NEGÓCIO — Nossa empresa opera múltiplos departamentos que se com
 • SAC/SUPORTE: Atende clientes finais com reclamações, trocas, devoluções e pós-venda.
 
 REGRA CRÍTICA: Identifique SEMPRE qual departamento e qual tipo de relação está em jogo (vendedor→cliente, comprador→fornecedor, logística→transportadora, RH→colaborador, etc.). Isso muda completamente a interpretação do sentimento, urgência e próximos passos.
+Se o "Contexto operacional" abaixo trouxer fila ou departamento, use-o como departamento da conversa; só divirja se a conversa for claramente de outra área e, nesse caso, cite nos pontos-chave quais assuntos pertencem a outra área. Não misture assuntos de áreas diferentes no mesmo próximo passo.
 
 ${contactContext}
 
@@ -295,7 +317,13 @@ Responda em português brasileiro.`;
             sales_opportunity: analysis.salesOpportunity ?? null,
             analysis_version: CONTEXT_CONTRACT_VERSION,
             period_days: periodDays ?? null,
-            coverage: contextBudget,
+            // IA-070: impressão digital do recorte; IA-065: contexto operacional
+            // usado no prompt (auditoria). `contextBudget` (envelope) não muda.
+            coverage: {
+              ...contextBudget,
+              ...fingerprintConversationContext(messages),
+              ...(hasOperationalContext(operational) ? { operational } : {}),
+            },
             ai_priority: operationalPriority,
           }),
           p_analyzed_at: new Date().toISOString(),

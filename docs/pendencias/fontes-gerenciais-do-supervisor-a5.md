@@ -1,6 +1,10 @@
 # A5 — Fontes gerenciais do supervisor
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3485
+  - O Copiloto do Supervisor (`src/components/admin/SupervisorCopilot.tsx`) passa a receber, por fila, aguardando, em atendimento, SLA estourado, em risco de SLA e espera média (RPC `warroom_queue_stats`, estado atual). Por agente, recebe conversas abertas/capacidade, resolvidas hoje, mediana da 1ª resposta e CSAT (RPC `warroom_agent_today`, dia em SP). Resolvido junto com o IA-117.
+  - Falha, `[]` (sem permissão) ou campo `null` viram "não medido", nunca zero. A pergunta não cai se uma RPC falhar.
+  - Fora: "motivos de encerramento" e "conversas sem resposta há mais de 1h" — fonte existe (`conversation_closures.close_reason` / `conversation_sla` `first_message_at`/`first_response_at`), ainda não ligada ao copiloto. "Tempo de atendimento" segue sem fonte. O contexto declara isso, e o modelo responde "não disponível" a essas perguntas.
+  - Estado segue IMPLEMENTADO: o critério de aceite (métricas reais) não pede essas métricas.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.2 Registro de achados IA-003 / lacunas IA-004 (residuais)
 

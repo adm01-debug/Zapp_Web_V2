@@ -6,6 +6,7 @@ import { playNotificationSound, showBrowserNotification } from '@/utils/notifica
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 import { goalPeriodRange, localDayKey } from '@/lib/localDay';
+import { contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao } from './goalCounts';
 import type { Json } from '@/integrations/supabase/types';
 
 interface GoalConfiguration {
@@ -171,23 +172,13 @@ export function useGoalNotifications() {
           .not('resolved_at', 'is', null)
           .gte('resolved_at', start.toISOString())
           .lte('resolved_at', end.toISOString()));
-      // Mesmo cálculo do painel (useGoalsDashboard): contatos atribuídos ao
-      // perfil no período — é também o denominador da taxa de resolução.
+      // Mesmo cálculo do painel (useGoalsDashboard, via goalCounts): conversas
+      // respondidas no período (DASH-054) — é também o denominador da taxa de
+      // resolução — e encerramentos feitos pelo perfil no período (DASH-053).
       const countContactsHandled = (period: Period, start: Date, end: Date) => countOnce(`contacts_handled:${period}`, () =>
-        supabase
-          .from('contacts')
-          .select('*', { count: 'exact', head: true })
-          .eq('assigned_to', profile.id)
-          .gte('created_at', start.toISOString())
-          .lte('created_at', end.toISOString()), true);
-      const countContactsResolved = (period: Period, start: Date, end: Date) => countOnce(`contacts_resolved:${period}`, () =>
-        supabase
-          .from('contacts')
-          .select('*', { count: 'exact', head: true })
-          .eq('assigned_to', profile.id)
-          .eq('conversation_status', 'resolved')
-          .gte('created_at', start.toISOString())
-          .lte('created_at', end.toISOString()), true);
+        contarAtendidosNoPeriodo(profile.id, start, end).then((count) => ({ count, error: null })), true);
+      const countClosures = (period: Period, start: Date, end: Date) => countOnce(`closures:${period}`, () =>
+        contarEncerramentosNoPeriodo(profile.id, start, end).then((count) => ({ count, error: null })), true);
 
       type Measured = { goal: GoalConfiguration; period: Period; target: number; start: Date; current: number; hasData: boolean };
 
@@ -214,18 +205,19 @@ export function useGoalNotifications() {
             current = await countContactsHandled(period, start, end);
             break;
           case 'resolution_rate': {
-            // Mesmo cálculo do painel (useGoalsDashboard): conversas encerradas
-            // sobre as atendidas no período, pelo campo canônico
-            // `contacts.conversation_status`. Não sai de `conversation_analyses`
-            // — só quem foi analisado tem registro lá, e isso divergia do painel.
+            // Mesmo cálculo do painel (useGoalsDashboard): encerramentos do
+            // perfil sobre as conversas atendidas no período, com teto de 100%.
+            // Não sai de `conversation_analyses` — só quem foi analisado tem
+            // registro lá, e isso divergia do painel.
             const [total, resolved] = await Promise.all([
               countContactsHandled(period, start, end),
-              countContactsResolved(period, start, end),
+              countClosures(period, start, end),
             ]);
             // 0/0 não é 0%: sem atendimento no período não há taxa. Marca a
             // ausência de dado para não dar a meta por cumprida nem anunciar.
-            if (!total) { hasData = false; break; }
-            current = Math.round((resolved / total) * 100);
+            const taxa = taxaDeResolucao(resolved, total);
+            if (taxa === null) { hasData = false; break; }
+            current = taxa;
             break;
           }
           case 'response_time':

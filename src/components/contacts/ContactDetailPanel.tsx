@@ -13,6 +13,8 @@ import { ContactActivityTimeline } from './ContactActivityTimeline';
 import { ContactNotes } from './ContactNotes';
 import { ContactPortrait } from './ContactPortrait';
 import { ContactTypeBadge } from './ContactTypeBadge';
+import { TrocarResponsavelDialog } from './TrocarResponsavelDialog';
+import { canDeleteContact } from './contactPermissions';
 import { toContactDisplay } from './contactDisplay';
 import type { Contact } from './types';
 import { format } from 'date-fns';
@@ -52,6 +54,12 @@ interface ContactDetail {
    */
   address?: string | null;
   assigned_to?: string | null;
+  /**
+   * CT-082 — permissão de edição por contato (`can_delete_contacts`, o mesmo
+   * predicado `can_edit_contact` da policy de UPDATE). `false` esconde
+   * "Trocar responsável"; ausente não esconde (o banco decide).
+   */
+  can_delete?: boolean;
 }
 
 interface ContactDetailPanelProps<T extends ContactDetail> {
@@ -74,6 +82,11 @@ interface ContactDetailPanelProps<T extends ContactDetail> {
   singuOrigem?: boolean;
   /** Abre o diálogo de busca no CRM (o `ContactCRMDialog` vive no ContactsView). */
   onBuscarCRM?: () => void;
+  /**
+   * CT-082 — chamado depois que o banco confirmou a troca de responsável (a
+   * lista recarrega). Sem a prop a ação "Trocar responsável" não aparece.
+   */
+  onResponsavelAlterado?: () => void;
 }
 
 /** Atividade de um contato: nº de mensagens + data da última (ou `null` = sem mensagens). */
@@ -379,7 +392,7 @@ function SinguTab({ contactId, onBuscarCRM }: { contactId: string; onBuscarCRM?:
 }
 export function ContactDetailPanel<T extends ContactDetail>({
   contact, onClose, onOpenChat, onEdit,
-  resultadoAtual, onNavigate, singuOrigem, onBuscarCRM,
+  resultadoAtual, onNavigate, singuOrigem, onBuscarCRM, onResponsavelAlterado,
 }: ContactDetailPanelProps<T>) {
   const activity = useContactActivity(contact?.id);
   const activityReady = !!activity.data && !activity.isError;
@@ -387,6 +400,9 @@ export function ContactDetailPanel<T extends ContactDetail>({
   // Aba selecionada. Volta para "Visão geral" quando o operador troca de
   // contato pela navegação anterior/próximo: a aba de um não é a do outro.
   const [aba, setAba] = useState<ProfileTab>('details');
+  // CT-082 — muda a cada troca de responsável confirmada: remonta a aba
+  // Histórico (que não usa React Query) para ela reler o evento novo.
+  const [versaoHistorico, setVersaoHistorico] = useState(0);
   const idAtualRef = useRef(contact?.id);
   useEffect(() => {
     if (idAtualRef.current !== contact?.id) {
@@ -648,6 +664,17 @@ export function ContactDetailPanel<T extends ContactDetail>({
                     </Button>
                   </div>
 
+                  {onResponsavelAlterado && canDeleteContact(contact) && (
+                    <TrocarResponsavelDialog
+                      contactId={contact.id}
+                      contactName={contact.name}
+                      onAlterado={() => {
+                        setVersaoHistorico((v) => v + 1);
+                        onResponsavelAlterado();
+                      }}
+                    />
+                  )}
+
                   {/* CT-52 — envia um produto do catálogo com ESTE contato já
                       pré-selecionado; o envio grava `catalog_send_events` com o
                       contact_id do perfil (CT-14). Sem WhatsApp o catálogo é
@@ -890,6 +917,7 @@ export function ContactDetailPanel<T extends ContactDetail>({
 
                   {aba === 'history' && (
                     <ContactActivityTimeline
+                      key={versaoHistorico}
                       contactId={contact.id}
                       contactCreatedAt={contact.created_at}
                     />

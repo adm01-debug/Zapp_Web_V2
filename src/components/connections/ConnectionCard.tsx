@@ -9,7 +9,7 @@ import {
 import {
   Smartphone, MoreVertical, Trash2, Copy, QrCode, Wifi, WifiOff,
   Star, Clock, Loader2, RefreshCw, History, Link2, Settings,
-  BatteryCharging, BatteryLow, BatteryMedium, BatteryFull, FileClock, HeartPulse,
+  BatteryCharging, BatteryLow, BatteryMedium, BatteryFull, FileClock, HeartPulse, KeyRound, SlidersHorizontal,
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -22,6 +22,7 @@ import { BusinessHoursIndicator } from './BusinessHoursIndicator';
 import { ConnectionDisconnectDialog } from './ConnectionDisconnectDialog';
 import { ConnectionDeleteDialog } from './ConnectionDeleteDialog';
 import { ConnectionAuditDialog } from './ConnectionAuditDialog';
+import { ConnectionCapabilitiesDialog } from './ConnectionCapabilitiesDialog';
 import type { WhatsAppConnection } from '@/hooks/inbox/useConnectionsManager';
 
 const statusConfig: Record<string, { label: string; color: string; icon: typeof Wifi }> = {
@@ -71,6 +72,7 @@ export function ConnectionCard({
   const [disconnectError, setDisconnectError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [auditOpen, setAuditOpen] = useState(false);
+  const [capabilitiesOpen, setCapabilitiesOpen] = useState(false);
 
   // Enquanto o desconectar está em voo (estado `disconnecting` vindo da view),
   // o diálogo fica aberto com o spinner; só fecha quando onDisconnect resolve.
@@ -147,20 +149,38 @@ export function ConnectionCard({
                   )}
                 </div>
                 {connection.health_status && (
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex flex-wrap items-center gap-2 mt-1" data-testid="connection-health">
                     <span className="relative flex h-2 w-2">
                       {connection.health_status === 'healthy' && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />}
                       <span className={cn('relative inline-flex rounded-full h-2 w-2',
                         connection.health_status === 'healthy' && 'bg-success',
-                        connection.health_status === 'degraded' && 'bg-warning',
+                        (connection.health_status === 'degraded' || connection.health_status === 'no_credentials') && 'bg-warning',
                         (connection.health_status === 'error' || connection.health_status === 'timeout' || connection.health_status === 'disconnected') && 'bg-destructive',
                       )} />
                     </span>
-                    <span className="text-3xs text-muted-foreground">
+                    {/* E13: a checagem grava 'no_credentials' quando a instância não tem
+                        credencial própria ou o provedor recusa a que temos (401/403).
+                        Não é queda de sessão: mostrar "Desconectado" mandava o admin
+                        para o lugar errado. Estado desconhecido segue "Desconectado". */}
+                    {connection.health_status === 'no_credentials' && (
+                      <KeyRound className="w-3 h-3 text-warning" aria-hidden="true" data-testid="health-no-credentials" />
+                    )}
+                    <span className="text-3xs text-muted-foreground" data-testid="connection-health-label">
                       {connection.health_status === 'healthy' ? 'Saudável' : connection.health_status === 'degraded' ? 'Degradado' :
-                       connection.health_status === 'timeout' ? 'Timeout' : connection.health_status === 'error' ? 'Erro' : 'Desconectado'}
+                       connection.health_status === 'timeout' ? 'Timeout' : connection.health_status === 'error' ? 'Erro' :
+                       connection.health_status === 'no_credentials' ? 'Sem credencial' : 'Desconectado'}
                       {connection.health_response_ms != null && <> · {connection.health_response_ms}ms</>}
                     </span>
+                    {connection.health_status === 'no_credentials' && !isAdmin && (
+                      <span className="text-3xs text-muted-foreground" data-testid="health-no-credentials-hint">
+                        Peça a um administrador para sincronizar a credencial.
+                      </span>
+                    )}
+                    {connection.health_status === 'no_credentials' && isAdmin && connection.status !== 'connected' && (
+                      <span className="text-3xs text-muted-foreground" data-testid="health-no-credentials-hint">
+                        Clique em Conectar e use “Sincronizar credencial”.
+                      </span>
+                    )}
                   </div>
                 )}
                 {connection.last_health_check && !Number.isNaN(new Date(connection.last_health_check).getTime()) && (
@@ -234,6 +254,8 @@ export function ConnectionCard({
                       {connection.instance_id && (
                         <DropdownMenuItem onClick={() => setAuditOpen(true)}><FileClock className="w-4 h-4 mr-2" />Auditoria da conexão</DropdownMenuItem>
                       )}
+                      {/* F60: capacidades declaradas (lidas pelo worker do Multiplix). */}
+                      <DropdownMenuItem onClick={() => setCapabilitiesOpen(true)}><SlidersHorizontal className="w-4 h-4 mr-2" />Capacidades de envio</DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem className="text-destructive" onClick={() => setConfirmDelete(true)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
                     </>
@@ -268,6 +290,15 @@ export function ConnectionCard({
           onOpenChange={setAuditOpen}
           connectionName={connection.name}
           instanceId={connection.instance_id ?? null}
+        />
+      )}
+      {/* Monta só aberto: cada abertura relê o jsonb atual antes do merge. */}
+      {isAdmin && capabilitiesOpen && (
+        <ConnectionCapabilitiesDialog
+          open={capabilitiesOpen}
+          onOpenChange={setCapabilitiesOpen}
+          connectionId={connection.id}
+          connectionName={connection.name}
         />
       )}
     </motion.div>

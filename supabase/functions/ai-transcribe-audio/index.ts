@@ -22,6 +22,7 @@ import {
 } from "../_shared/schemas.ts";
 import { parseApprovedStorageUrl } from "../_shared/ssrf.ts";
 import { logAiUsageDetached } from "../_shared/ai-usage.ts";
+import { parseModelOutput, TranscriptionProviderOutput } from "../_shared/ai-response-contracts.ts";
 import {
   transcreverViaOpenRouter,
   OPENROUTER_STT_MODEL_PADRAO,
@@ -168,7 +169,7 @@ async function downloadAudio(
   }
   const buffer = await data.arrayBuffer();
   if (buffer.byteLength > MAX_AUDIO_SIZE) {
-    return { error: "Audio file too large (max 25MB)" };
+    return { error: "Arquivo de áudio grande demais (máximo 25 MB)" };
   }
   return { buffer, contentType: data.type || "audio/ogg" };
 }
@@ -716,7 +717,7 @@ export async function handleTranscribeAudio(
     const { buffer: audioBuffer, contentType } = downloadResult;
 
     if (audioBuffer.byteLength > MAX_AUDIO_SIZE) {
-      return errorResponse("Audio file too large (max 25MB)", 400, req);
+      return errorResponse("Arquivo de áudio grande demais (máximo 25 MB)", 400, req);
     }
 
     // Determine correct MIME type and file extension — SL-195a: os magic bytes do
@@ -770,7 +771,7 @@ export async function handleTranscribeAudio(
     const formData = new FormData();
     formData.append("file", audioBlob, fileName);
     formData.append("model_id", "scribe_v2");
-    formData.append("language_code", languageCode ?? "pt");
+    formData.append("language_code", languageCode ?? "por");
     formData.append("tag_audio_events", String(tagAudioEvents));
     formData.append("diarize", String(enableDiarization));
 
@@ -875,8 +876,20 @@ export async function handleTranscribeAudio(
       return errorResponse("Failed to transcribe audio", 500, req);
     }
 
-    const data = await response.json();
-    const transcription = typeof data.text === "string" ? data.text : "";
+    // IA-025: `text` ausente ou que não é string é saída inválida do provedor
+    // — vira `failed`, nunca `completed` vazio. String vazia (áudio sem fala)
+    // continua válida, como no caminho OpenRouter.
+    const validated = parseModelOutput(TranscriptionProviderOutput, await response.json());
+    if (!validated.ok) {
+      log.error("Resposta do provedor de transcrição fora do contrato", {
+        errors: validated.errors.map((e) => `${e.path || "(raiz)"}: ${e.message}`),
+        messageId,
+      });
+      await persistState({ status: "failed" });
+      return jsonResponse({ error: "Resposta do provedor de transcrição inválida" }, 502, req);
+    }
+    const data = validated.data as { text: string; words?: unknown[]; audio_events?: unknown[]; speakers?: unknown[] };
+    const transcription = data.text;
     // O SERVIDOR grava o texto: a re-execução reusa isto (não paga de novo).
     await persistState({ transcription, status: "completed" });
     log.done(200, { transcriptionLength: transcription.length });

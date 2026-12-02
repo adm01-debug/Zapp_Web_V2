@@ -1,6 +1,12 @@
 # X051 — Fluxo único pausar/retomar/cancelar nas 5 telas
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3511
+  - A tela Pausada (`TalkXCampaignPaused.tsx`) era a única fora do controlador; agora retomar (um clique) e encerrar (diálogo único `TalkXLifecycleDialog`) passam por `useTalkXLifecycleWith`, com as operações do mesmo `useTalkX`. As 5 telas (Visão geral, Andamento, Agendada, Monitor, Revisão do wizard) e a Pausada usam o mesmo fluxo.
+  - Mantidos o vocabulário "Encerrar", o toast "Campanha encerrada." e as mensagens em português; mudança proposital: o erro ao encerrar aparece dentro do diálogo (role=alert), como na tela Andamento, em vez de toast.
+  - Testes: `src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx`. Fora: nenhum E2E cobre a tela Pausada.
+  - A tela Pausada (`TalkXCampaignPaused.tsx`) era a única fora do controlador; agora retomar (um clique) e encerrar (diálogo único `TalkXLifecycleDialog`) passam por `useTalkXLifecycleWith`, com as operações do mesmo `useTalkX`. As 5 telas (Visão geral, Andamento, Agendada, Monitor, Revisão do wizard) e a Pausada usam o mesmo fluxo.
+  - Mantidos o vocabulário "Encerrar", o toast "Campanha encerrada." e as mensagens em português; mudança proposital: o erro ao encerrar aparece dentro do diálogo (role=alert), como na tela Andamento, em vez de toast.
+  - Testes: `src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx`. Fora: nenhum E2E cobre a tela Pausada.
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
