@@ -1,6 +1,8 @@
 # IA-016 — Restringir destinos de rede
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3502 (parcial: texto + redirect)
+  - O dispatch (`ai-generate.ts`, `ai-proxy/index.ts`) valida `api_endpoint` com `validateAiProviderEndpoint` (https, sem credencial, sem IP literal/privado, porta padrão, sem host interno) e falha como `ProviderConfigError` antes de qualquer fetch; os adaptadores `callOpenAICompatible`/`callCustomWebhook` repetem a guarda e usam `redirect: "manual"` (3xx volta como erro permanente, sem seguir nem repassar a chave).
+  - Fora: validação por DNS resolvido/rede privada por resolução (`validatedAiFetch`) continua desligada até haver prova de `Deno.resolveDns` no Edge Runtime.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

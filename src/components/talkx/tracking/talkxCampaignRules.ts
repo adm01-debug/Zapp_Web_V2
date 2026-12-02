@@ -5,36 +5,47 @@
  * Fica fora dos arquivos `.tsx` de propósito: eles exportam só componentes (a regra de
  * fast refresh do projeto reprova constante/função exportada junto de componente).
  *
- * A9 (base mínima): cada linha da tela só existe quando a campanha traz o dado. As
- * colunas de dias de envio (`send_days`) e de não perturbe (`respect_dnd`) ainda não
- * existem em `talkx_campaigns` — quando a trilha de banco criar as colunas, o mesmo
- * payload (`select('*')` de `useTalkX`) passa a trazer os campos e as linhas aparecem.
+ * A9 (base mínima): cada linha da tela só existe quando a campanha traz o dado.
+ * X060: os dias de envio ficam em `talkx_campaigns.send_weekdays` (smallint[],
+ * 0=dom … 6=sáb; nulo = todos os dias) e o "não perturbe" em `respect_dnd`
+ * (NOT NULL, padrão true). Os dois já estão em `TalkXCampaign`.
  */
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { msToSeconds, secondsToMs, intervalForProfile, isValidIntervalSeconds } from '../talkxLimits';
 
-/**
- * Campos que `talkx_campaigns` ainda vai ganhar pela trilha de banco.
- * `max_per_minute` já existe na tabela; dias e DND, não.
- */
+/** `max_per_minute` já existe na tabela, mas ainda não está tipado em `TalkXCampaign`. */
 export interface TalkXCampaignWithRules extends TalkXCampaign {
   max_per_minute?: number | null;
-  send_days?: string[] | null;
-  respect_dnd?: boolean | null;
 }
 
-const WEEKDAY_LABEL: Record<string, string> = {
-  mon: 'Seg', tue: 'Ter', wed: 'Qua', thu: 'Qui', fri: 'Sex', sat: 'Sáb', sun: 'Dom',
-};
-const WEEK_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+/** Dias da semana no formato da coluna (`extract(dow)`: 0=dom … 6=sáb). */
+export const TALKX_WEEKDAYS: ReadonlyArray<{ value: number; label: string }> = [
+  { value: 0, label: 'Dom' }, { value: 1, label: 'Seg' }, { value: 2, label: 'Ter' },
+  { value: 3, label: 'Qua' }, { value: 4, label: 'Qui' }, { value: 5, label: 'Sex' },
+  { value: 6, label: 'Sáb' },
+];
+export const ALL_WEEKDAYS: number[] = TALKX_WEEKDAYS.map((day) => day.value);
+/** Ordem de exibição: semana começando na segunda. */
+const DISPLAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+/**
+ * Dias marcados → valor canônico do banco: sem repetição, ordenado, só 0..6.
+ * Nenhum dia ou os 7 viram `null` (= sem restrição de dia).
+ */
+export function normalizeSendWeekdays(days: readonly number[] | null | undefined): number[] | null {
+  const known = Array.from(new Set((days ?? []).filter((day) => Number.isInteger(day) && day >= 0 && day <= 6)))
+    .sort((a, b) => a - b);
+  if (known.length === 0 || known.length === ALL_WEEKDAYS.length) return null;
+  return known;
+}
 
 /** Dias de envio → rótulo curto. Sem dias informados não há linha (A9). */
-export function formatSendDays(days: string[] | null | undefined): string | null {
-  const known = (days ?? []).filter((day) => WEEKDAY_LABEL[day]);
+export function formatSendDays(days: readonly number[] | null | undefined): string | null {
+  const known = DISPLAY_ORDER.filter((day) => (days ?? []).includes(day));
   if (known.length === 0) return null;
-  if (known.length === WEEK_ORDER.length) return 'Todos os dias';
-  if (WEEK_ORDER.slice(0, 5).every((day) => known.includes(day))) return 'Dias úteis (seg a sex)';
-  return WEEK_ORDER.filter((day) => known.includes(day)).map((day) => WEEKDAY_LABEL[day]).join(', ');
+  if (known.length === DISPLAY_ORDER.length) return 'Todos os dias';
+  if (known.length === 5 && [1, 2, 3, 4, 5].every((day) => known.includes(day))) return 'Dias úteis (seg a sex)';
+  return known.map((day) => TALKX_WEEKDAYS[day].label).join(', ');
 }
 
 /** Janela de envio (`time` do Postgres, "08:00:00") → "08:00 - 18:00". */
@@ -51,6 +62,10 @@ export interface TalkXLimitsDraft {
   windowStart: string;
   windowEnd: string;
   businessHoursOnly: boolean;
+  /** X060: dias marcados (0=dom … 6=sáb). Os 7 marcados = sem restrição. */
+  sendWeekdays: number[];
+  /** X060: respeitar o horário "não perturbe" global (`talkx_settings.dnd_hours`). */
+  respectDnd: boolean;
 }
 
 /**
@@ -67,11 +82,18 @@ export type TalkXLimitsPayload = {
   send_window_start: string | null;
   send_window_end: string | null;
   business_hours_only: boolean;
+  /**
+   * X060: `[]` = todos os dias. Nunca `null`: a RPC valida a chave com
+   * `validate_talkx_send_weekdays`, e JSON `null` não é array (responde 22023).
+   */
+  send_weekdays: number[];
+  respect_dnd: boolean;
 };
 
 export const EMPTY_LIMITS_DRAFT: TalkXLimitsDraft = {
   speedProfile: 'moderate', intervalMin: 0, intervalMax: 0,
   windowStart: '', windowEnd: '', businessHoursOnly: false,
+  sendWeekdays: [...ALL_WEEKDAYS], respectDnd: true,
 };
 
 /** Campanha (banco) → rascunho do formulário (segundos, "HH:mm"). */
@@ -83,6 +105,8 @@ export function limitsDraftFromCampaign(campaign: TalkXCampaign): TalkXLimitsDra
     windowStart: campaign.send_window_start?.slice(0, 5) ?? '',
     windowEnd: campaign.send_window_end?.slice(0, 5) ?? '',
     businessHoursOnly: campaign.business_hours_only ?? false,
+    sendWeekdays: normalizeSendWeekdays(campaign.send_weekdays) ?? [...ALL_WEEKDAYS],
+    respectDnd: campaign.respect_dnd !== false,
   };
 }
 
@@ -90,8 +114,8 @@ export function limitsDraftFromCampaign(campaign: TalkXCampaign): TalkXLimitsDra
  * Rascunho (segundos) → payload aceito pela RPC `update_talkx_campaign_limits`
  * (supabase/migrations/20260930180000_talkx_update_campaign_limits_rpc.sql): só as
  * chaves da lista branca dela. Qualquer outra faz o servidor responder
- * `invalid_talkx_limits_field`. Limite por minuto, dias da semana e DND entram aqui
- * quando a trilha de banco criar as colunas e a RPC aceitar as chaves.
+ * `invalid_talkx_limits_field`. X060: dias da semana e DND seguem junto (a RPC
+ * aceita `send_weekdays` e `respect_dnd`); limite por minuto ainda não tem campo.
  */
 export function limitsPayload(draft: TalkXLimitsDraft): TalkXLimitsPayload {
   return {
@@ -101,6 +125,8 @@ export function limitsPayload(draft: TalkXLimitsDraft): TalkXLimitsPayload {
     send_window_start: draft.windowStart ? `${draft.windowStart}:00` : null,
     send_window_end: draft.windowEnd ? `${draft.windowEnd}:00` : null,
     business_hours_only: draft.businessHoursOnly,
+    send_weekdays: normalizeSendWeekdays(draft.sendWeekdays) ?? [],
+    respect_dnd: draft.respectDnd,
   };
 }
 
@@ -114,7 +140,10 @@ export function isValidLimitsDraft(draft: TalkXLimitsDraft): boolean {
   return (
     isValidIntervalSeconds(draft.intervalMin) &&
     isValidIntervalSeconds(draft.intervalMax) &&
-    draft.intervalMin <= draft.intervalMax
+    draft.intervalMin <= draft.intervalMax &&
+    // X060: nenhum dia marcado iria ao servidor como `[]` = TODOS os dias, o
+    // contrário do que o operador quis.
+    draft.sendWeekdays.length > 0
   );
 }
 

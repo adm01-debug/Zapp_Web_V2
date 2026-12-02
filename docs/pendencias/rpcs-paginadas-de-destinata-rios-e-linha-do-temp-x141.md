@@ -1,6 +1,9 @@
 # X141 — RPCs paginadas de destinatários e linha do tempo
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3487
+  - Aba "Mensagens" da campanha em andamento deixou de parar nas 100 últimas: agora pagina por cursor no servidor (`updated_at|id`, 50 por página, botão "Carregar mais"/"Fim da lista") em `src/hooks/integrations/useTalkXCampaignMessagesPage.ts`, mantendo a mesma ordem, o realtime e os estados carregando/erro/vazio.
+  - Destinatários (RPC `talkx_campaign_recipients_page`, X144) e linha do tempo (keyset em `useTalkXCampaignTimeline.ts`) já paginavam no servidor antes desta PR.
+  - Fora: aplicar em produção a RPC `talkx_campaign_timeline_page` (migration 20261011003004, 0 statements no ledger) é DDL e fica com o dono; o hook da timeline já pagina sem ela.
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 

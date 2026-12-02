@@ -47,6 +47,20 @@ export function isInstanceGonePayload(payload: { error?: unknown; status?: unkno
     || message.includes('não existe')
     || message.includes('nao existe');
 }
+/**
+ * SL-017: estado da janela de manutenção (proteção contra bloqueio da Meta) a
+ * partir do valor bruto de `global_settings.whatsapp_maintenance_until`.
+ * Ativa só com data válida no futuro; `until` sai em ISO (ou null). Usada pelo
+ * gate das ações de reconexão e pela leitura `maintenance-status` do banner —
+ * as duas decidem igual.
+ */
+export function maintenanceWindowState(value: unknown, nowMs: number): { until: string | null; active: boolean } {
+  if (value === null || value === undefined || value === '') return { until: null, active: false };
+  const until = new Date(value as string);
+  if (Number.isNaN(until.getTime())) return { until: null, active: false };
+  return { until: until.toISOString(), active: until.getTime() > nowMs };
+}
+
 import { classifyEvolutionAction, decideControlAuthz, decideMessageAuthorAuthz, decideSendAuthz, extractTargetMessageExternalId, sanitizeStatusPayload, type EvolutionAuthzDecision, type MessageAuthorRow } from "../_shared/evolution-control-authz.ts";
 import { AUTO_PAUSE_MINUTES, AUTO_PAUSE_REASON, PAUSE_BLOCKED_ACTIONS } from "../_shared/instance-pause-actions.ts";
 import { isInstancePaused } from "../_shared/instance_pause.ts";
@@ -323,14 +337,23 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
     // durante a mesma janela de risco).
     // sync-instance-token entra junto: é o passo de reparo do mesmo fluxo de
     // reconexão (e o connect o executa por dentro no auto-reparo).
+    // SL-017: leitura da janela para o banner avisar ANTES do clique. Só
+    // devolve { until, active } — nenhuma outra chave de global_settings, nada
+    // do provedor. Sai antes do gate e do proxy; erro de leitura = inativa
+    // (o gate abaixo continua sendo quem bloqueia de fato).
+    if (action === 'maintenance-status') {
+      const { data: maint, error: maintError } = await supabase.from('global_settings').select('value').eq('key', 'whatsapp_maintenance_until').maybeSingle();
+      const state = maintError ? { until: null, active: false } : maintenanceWindowState(maint?.value, Date.now());
+      return new Response(JSON.stringify(state), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
     const MAINTENANCE_GATED_ACTIONS = new Set(['connect', 'restart-instance', 'disconnect', 'create-instance', 'create-connection', 'sync-instance-token', 'pairing-code']);
     if (MAINTENANCE_GATED_ACTIONS.has(action)) {
       const { data: maint } = await supabase.from('global_settings').select('value').eq('key', 'whatsapp_maintenance_until').maybeSingle();
-      const until = maint?.value ? new Date(maint.value) : null;
-      if (until && !Number.isNaN(until.getTime()) && until.getTime() > Date.now()) {
+      const janela = maintenanceWindowState(maint?.value, Date.now());
+      if (janela.active && janela.until) {
         return new Response(JSON.stringify({
           error: true,
-          message: `Ação bloqueada: janela de manutenção do WhatsApp até ${until.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (proteção contra bloqueio da Meta — evita tentativas de login em loop).`,
+          message: `Ação bloqueada: janela de manutenção do WhatsApp até ${new Date(janela.until).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (proteção contra bloqueio da Meta — evita tentativas de login em loop).`,
         }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
     }

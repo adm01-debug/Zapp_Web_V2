@@ -46,7 +46,7 @@ const DEBOUNCE_MS = 500;
 export interface InboxUnreadTotal {
   /** Conversas com mensagem do contato não lida (RPC `inbox_unread_total`). */
   count: number;
-  /** Total de não lidas do Teams (cache do inbox, sem consulta nova). */
+  /** Total de não lidas do Teams (`useTeamUnreadTotal`, também com o módulo fechado). */
   teams: number;
   isLoading: boolean;
   isError: boolean;
@@ -60,7 +60,7 @@ export interface InboxUnreadTotal {
  */
 export function useInboxUnreadTotal(enabled = true): InboxUnreadTotal {
   const queryClient = useQueryClient();
-  const teams = useTeamUnreadTotal();
+  const teams = useTeamUnreadTotal(enabled);
 
   const query = useQuery({
     queryKey: inboxUnreadTotalQueryKey,

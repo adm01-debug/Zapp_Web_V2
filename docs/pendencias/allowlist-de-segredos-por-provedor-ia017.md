@@ -1,6 +1,9 @@
 # IA-017 — Allowlist de segredos por provedor
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3502
+  - `_shared/ai-provider-egress.ts` ganhou `AI_PROVIDER_SECRET_HOSTS` (secret → hosts) e `validateAiProviderSecretBinding` (hostname exato, https, fail-closed). `ai-generate.ts` e `ai-proxy/index.ts` só leem a chave se o host do endpoint for o do provedor da chave — também no `custom_webhook`/`custom_agent` e no lovable (endpoint fixo).
+  - Conferido em produção (só leitura, 01/12): os 3 provedores ativos (GLM `api.z.ai`, OpenRouter `openrouter.ai`, DeepSeek `api.deepseek.com`) casam com o mapa; nenhum `custom_webhook` cadastrado.
+  - Fora: vínculo também no banco (CHECK nome↔host) seria DDL; provedor novo exige acrescentar o host no mapa (comentário no código).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

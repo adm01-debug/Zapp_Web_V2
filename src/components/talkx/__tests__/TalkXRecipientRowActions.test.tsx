@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TalkXRecipientRowActions } from '../tracking/TalkXRecipientRowActions';
 import type { TalkXRecipient } from '@/hooks/integrations/useTalkX';
@@ -8,6 +8,10 @@ import { toast } from 'sonner';
 
 const rpcMock = vi.hoisted(() => vi.fn());
 const papel = vi.hoisted(() => ({ isSupervisor: true }));
+const navigateToView = vi.hoisted(() => vi.fn());
+
+// Evita trocar a URL/history do jsdom entre testes; o que importa é o pedido de navegação.
+vi.mock('@/hooks/system/useNavigationHistory', () => ({ navigateToView }));
 
 vi.mock('@/hooks/system/useUserRole', () => ({
   useUserRole: () => ({ isSupervisor: papel.isSupervisor, isAdmin: false }),
@@ -92,17 +96,50 @@ describe('TalkXRecipientRowActions', () => {
     expect(rpcMock).not.toHaveBeenCalled();
   });
 
-  it('clicar "Abrir conversa" dispara o evento open-contact-chat', () => {
-    const dispatch = vi.fn();
-    vi.spyOn(window, 'dispatchEvent').mockImplementation(dispatch);
-    wrap(<TalkXRecipientRowActions recipient={baseRecipient} />);
-    fireEvent.click(screen.getByRole('button', { name: /abrir conversa/i }));
-    expect(dispatch).toHaveBeenCalledWith(
-      expect.objectContaining({
-        type: 'open-contact-chat',
-        detail: { contactId: 'ct1' },
-      }),
-    );
+  describe('"Abrir conversa"', () => {
+    type AppWindow = Window & { __pendingOpenContactId?: string };
+    let dispatchSpy: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      vi.useFakeTimers();
+      dispatchSpy = vi.spyOn(window, 'dispatchEvent').mockImplementation(() => true);
+    });
+
+    afterEach(() => {
+      // O inbox não está montado: limpar o pending encerra a cadeia de retry
+      // de openContactChat (ela para quando o pending muda).
+      delete (window as AppWindow).__pendingOpenContactId;
+      vi.runOnlyPendingTimers();
+      vi.useRealTimers();
+      dispatchSpy.mockRestore();
+    });
+
+    it('leva o operador ao inbox e entrega o contato pelo evento open-contact-chat', () => {
+      wrap(<TalkXRecipientRowActions recipient={baseRecipient} />);
+      fireEvent.click(screen.getByRole('button', { name: /abrir conversa/i }));
+
+      expect(navigateToView).toHaveBeenCalledWith('inbox');
+      expect((window as AppWindow).__pendingOpenContactId).toBe('ct1');
+
+      vi.advanceTimersByTime(150);
+      expect(dispatchSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'open-contact-chat',
+          detail: { contactId: 'ct1' },
+        }),
+      );
+    });
+
+    it('sem contact_id não navega nem dispara evento', () => {
+      wrap(<TalkXRecipientRowActions recipient={{ ...baseRecipient, contact_id: '' }} />);
+      fireEvent.click(screen.getByRole('button', { name: /abrir conversa/i }));
+      vi.advanceTimersByTime(500);
+
+      expect(navigateToView).not.toHaveBeenCalled();
+      expect(dispatchSpy).not.toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'open-contact-chat' }),
+      );
+    });
   });
 
   it('ao confirmar bloqueio, chama talkx_block_recipient só com o id do destinatário e chama onActionDone UMA vez', async () => {

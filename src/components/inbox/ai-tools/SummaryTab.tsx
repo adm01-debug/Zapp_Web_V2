@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { VisionIcon } from './VisionIcon';
-import { type AnalysisData, statusConfig, urgencyConfig, departmentConfig, churnConfig } from './analysisConfigs';
+import { type AnalysisData, statusConfig, urgencyConfig, departmentConfig, churnConfig, ESTIMATED_SATISFACTION_LABEL, ESTIMATED_SATISFACTION_HINT } from './analysisConfigs';
 
 interface SummaryTabProps {
   analysis: AnalysisData;
@@ -71,8 +71,8 @@ export function SummaryTab({ analysis, ttsButtonClass, isTtsLoading, isTtsPlayin
 
       {analysis.customerSatisfaction !== undefined && (
         <div className="flex items-center justify-between rounded-xl border border-border/50 bg-muted/20 p-3">
-          <span className="text-xs font-medium text-muted-foreground">Satisfação</span>
-          <div className="flex items-center gap-0.5">
+          <span className="text-xs font-medium text-muted-foreground" title={ESTIMATED_SATISFACTION_HINT}>{ESTIMATED_SATISFACTION_LABEL}</span>
+          <div className="flex shrink-0 items-center gap-0.5">
             {[1, 2, 3, 4, 5].map((star) => (
               <Star key={star} className={`h-4 w-4 ${star <= (analysis.customerSatisfaction || 0) ? 'fill-warning text-warning' : 'text-muted'}`} />
             ))}

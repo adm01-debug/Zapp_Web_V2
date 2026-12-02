@@ -1,6 +1,9 @@
 # IA-025 — Validar toda saída de modelo
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+  - classify-audio-meme: resposta vazia ou categoria fora da lista sai como `basis: 'none'`, `state: 'low_confidence'`, `error_code` EMPTY_RESPONSE/INVALID_CATEGORY (antes virava `outros` como conclusão); sucesso traz `state: 'ok'`.
+  - ai-transcribe-audio: resposta do provedor validada por `TranscriptionProviderOutput` (zod); `text` ausente ou não-string grava `failed` e devolve 502 — texto vazio (áudio sem fala) continua `completed`. voice-agent: argumentos da ferramenta validados por `VoiceAgentRawOutput`; JSON quebrado ou ação fora da lista sai com `state: 'invalid_output'`.
+  - Fora: o front não exibe `state` do voice-agent (processTranscript só usa action/response); reclassificação em lote de áudio-meme com falha do provedor sem `state` segue o comportamento antigo.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

@@ -70,7 +70,7 @@ const JWT_USUARIO = "jwt-usuario-sintetico";
 const USER_ID = "11111111-2222-4333-8444-555555555555";
 const ANON_KEY = "anon-key-sintetica";
 const SERVICE_KEY = "service-role-sintetica-1234567890";
-const PROVIDER_ENDPOINT = "https://provedor-visao.test/v1/chat/completions";
+const PROVIDER_ENDPOINT = "https://api.openai.com/v1/chat/completions";
 const PROVIDER_SECRET_NAME = "OPENAI_API_KEY";
 const MODELO_VISAO = "modelo-visao-teste";
 
@@ -244,7 +244,7 @@ function withFetch(rotas: Rotas) {
     }
 
     // Provedor de visão — desfecho controlado pelo caso.
-    if (url.startsWith("https://provedor-visao.test/")) {
+    if (url.startsWith("https://api.openai.com/")) {
       const responder = rotas.provedor ??
         (() => new Response("sem stub de provedor", { status: 599 }));
       return Promise.resolve(responder());
@@ -296,7 +296,7 @@ const downloadsDoStorage = (calls: Chamada[]) =>
 
 /** POSTs ao provedor de IA. */
 const chamadasAoProvedor = (calls: Chamada[]) =>
-  calls.filter((c) => c.url.startsWith("https://provedor-visao.test/"));
+  calls.filter((c) => c.url.startsWith("https://api.openai.com/"));
 
 /** Inserts do registrador em `ai_usage_logs`. */
 const insertsDeLog = (calls: Chamada[]) =>

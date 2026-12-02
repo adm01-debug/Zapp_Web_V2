@@ -10,6 +10,7 @@ import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
 import type { WhatsAppConnection } from '@/hooks/chat/useGroupsManager';
 import { EPHEMERAL_OPTIONS, extrairCodigoConvite } from './groupEvolutionOptions';
 import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNotSupported';
+import { markUnsupported, useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 /**
  * Diálogos da tela de Grupos que usam `invite-info`/`accept-invite` e
@@ -18,7 +19,9 @@ import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNo
  * portas de entrada que faltavam. Na Evolution GO (provedor padrão) algumas
  * rotas não existem: a Edge responde `notSupported` e a tela mostra um aviso em
  * português. Sem `invite-info`, ainda dá para entrar no grupo sem a prévia
- * (`accept-invite` funciona na GO).
+ * (`accept-invite` funciona na GO). Depois do primeiro `notSupported` a entrada
+ * some (`useUnsupportedActions`): o botão "Ver convite" e o item "Mensagens
+ * temporárias" da lista de grupos deixam de aparecer.
  */
 
 function mensagemDeErro(err: unknown, padrao: string): string {
@@ -39,7 +42,7 @@ export function JoinGroupByInviteDialog({ open, onOpenChange, connections, onJoi
   const [convite, setConvite] = useState('');
   const [info, setInfo] = useState<InviteInfo | null>(null);
   // A prévia do convite não existe nesta conexão (GO): libera entrar sem ela.
-  const [semPrevia, setSemPrevia] = useState(false);
+  const semPrevia = useIsUnsupported('invite-info');
   const [consultando, setConsultando] = useState(false);
   const [entrando, setEntrando] = useState(false);
 
@@ -48,7 +51,7 @@ export function JoinGroupByInviteDialog({ open, onOpenChange, connections, onJoi
   const instancia = connections.find((c) => c.id === conexaoEfetiva)?.instance_id ?? '';
 
   const fechar = (aberto: boolean) => {
-    if (!aberto) { setConvite(''); setInfo(null); setSemPrevia(false); }
+    if (!aberto) { setConvite(''); setInfo(null); }
     onOpenChange(aberto);
   };
 
@@ -58,13 +61,12 @@ export function JoinGroupByInviteDialog({ open, onOpenChange, connections, onJoi
     if (!codigo) { toast.error('Informe o link ou o código do convite.'); return; }
     setConsultando(true);
     setInfo(null);
-    setSemPrevia(false);
     try {
       const data = await getInviteInfo(instancia, codigo);
       setInfo((data && typeof data === 'object' ? data : {}) as InviteInfo);
     } catch (err) {
       if (isEvolutionNotSupported(err)) {
-        setSemPrevia(true);
+        markUnsupported('invite-info');
         toast.warning(mensagemNaoSuportado('A prévia do convite'));
         return;
       }
@@ -75,9 +77,12 @@ export function JoinGroupByInviteDialog({ open, onOpenChange, connections, onJoi
   };
 
   const entrar = async () => {
+    const codigo = extrairCodigoConvite(convite);
+    if (!instancia) { toast.error('Escolha a conexão.'); return; }
+    if (!codigo) { toast.error('Informe o link ou o código do convite.'); return; }
     setEntrando(true);
     try {
-      await acceptInvite(instancia, extrairCodigoConvite(convite));
+      await acceptInvite(instancia, codigo);
       fechar(false);
       onJoined?.();
     } catch {
@@ -97,7 +102,7 @@ export function JoinGroupByInviteDialog({ open, onOpenChange, connections, onJoi
         <div className="space-y-4">
           <div>
             <Label htmlFor="convite-conexao">Conexão</Label>
-            <Select value={conexaoEfetiva} onValueChange={(v) => { setConexao(v); setInfo(null); setSemPrevia(false); }}>
+            <Select value={conexaoEfetiva} onValueChange={(v) => { setConexao(v); setInfo(null); }}>
               <SelectTrigger id="convite-conexao" aria-label="Conexão"><SelectValue placeholder="Escolha a conexão" /></SelectTrigger>
               <SelectContent>
                 {connections.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
@@ -107,11 +112,13 @@ export function JoinGroupByInviteDialog({ open, onOpenChange, connections, onJoi
           <div>
             <Label htmlFor="convite-link">Link ou código do convite</Label>
             <div className="flex gap-2">
-              <Input id="convite-link" value={convite} onChange={(e) => { setConvite(e.target.value); setInfo(null); setSemPrevia(false); }}
+              <Input id="convite-link" value={convite} onChange={(e) => { setConvite(e.target.value); setInfo(null); }}
                 placeholder="https://chat.whatsapp.com/..." />
-              <Button variant="outline" onClick={() => { void verConvite(); }} disabled={consultando}>
-                {consultando && <Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />}Ver convite
-              </Button>
+              {!semPrevia && (
+                <Button variant="outline" onClick={() => { void verConvite(); }} disabled={consultando}>
+                  {consultando && <Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />}Ver convite
+                </Button>
+              )}
             </div>
           </div>
           {info && (
@@ -129,7 +136,7 @@ export function JoinGroupByInviteDialog({ open, onOpenChange, connections, onJoi
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => fechar(false)}>Cancelar</Button>
-          <Button onClick={() => { void entrar(); }} disabled={(!info && !semPrevia) || entrando}>
+          <Button onClick={() => { void entrar(); }} disabled={(!info && !(semPrevia && extrairCodigoConvite(convite))) || entrando}>
             {entrando && <Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />}Entrar no grupo
           </Button>
         </DialogFooter>
@@ -161,7 +168,9 @@ export function GroupEphemeralDialog({ open, onOpenChange, instanceName, groupJi
       onOpenChange(false);
     } catch (err) {
       if (isEvolutionNotSupported(err)) {
+        markUnsupported('toggle-ephemeral');
         toast.warning(mensagemNaoSuportado('Mensagens temporárias'));
+        onOpenChange(false);
         return;
       }
       toast.error(mensagemDeErro(err, 'Não foi possível alterar as mensagens temporárias'));

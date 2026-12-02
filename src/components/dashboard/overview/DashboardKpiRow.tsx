@@ -25,9 +25,19 @@ interface DashboardKpiRowProps {
 
 export function DashboardKpiRow({ stats, realtime, kpi, isStaff = true, myActiveConversations = 0, isLoading = false }: DashboardKpiRowProps) {
   const onlinePct = stats.totalAgents > 0 ? Math.round((stats.onlineAgents / stats.totalAgents) * 100) : 0;
-  const responseTooltip = kpi?.p90ResponseToday != null
-    ? <span title={`p90 hoje: ${formatShortDuration(kpi.p90ResponseToday)} (9 em cada 10 atendimentos responderam mais rápido que isso)`}><Info className="w-3 h-3 text-muted-foreground" /></span>
-    : undefined;
+  // DASH-029: a manchete é a MEDIANA do período (percentile_cont(0.5) na RPC), o p90 vem junto e
+  // as barras são a MÉDIA por faixa de 3h — o tooltip dá nome a cada estatística, com ou sem p90.
+  const p90Texto = kpi?.p90ResponseToday != null
+    ? ` p90: ${formatShortDuration(kpi.p90ResponseToday)} (9 em cada 10 responderam mais rápido).`
+    : '';
+  const responseTooltip = (
+    <span
+      data-testid="kpi-response-tooltip"
+      title={`Mediana do período (metade dos atendimentos respondeu mais rápido).${p90Texto} Barras: média por faixa de 3h.`}
+    >
+      <Info className="w-3 h-3 text-muted-foreground" />
+    </span>
+  );
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5">
@@ -56,7 +66,7 @@ export function DashboardKpiRow({ stats, realtime, kpi, isStaff = true, myActive
       <DashboardKpiCard
         index={2}
         isLoading={isLoading}
-        label={isStaff ? 'Tempo Médio de Resposta' : 'Meu Tempo Médio de Resposta'}
+        label={isStaff ? 'Tempo Mediano de Resposta' : 'Meu Tempo Mediano de Resposta'}
         labelAdornment={responseTooltip}
         value={kpi?.avgResponseToday != null ? formatShortDuration(kpi.avgResponseToday) : '—'}
         delta={kpi?.deltaResponsePct != null ? { pct: kpi.deltaResponsePct, invert: true } : null}

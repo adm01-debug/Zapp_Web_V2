@@ -50,7 +50,7 @@ export const AIResponseCard = memo(function AIResponseCard({
       <p className="text-xs text-foreground leading-relaxed whitespace-pre-wrap">{response}</p>
 
       <div className="flex items-center justify-between pt-1.5 border-t border-primary/10">
-        <span className="text-[9px] text-muted-foreground tabular-nums">
+        <span className="text-3xs text-muted-foreground tabular-nums">
           {wordCount} {wordCount === 1 ? 'palavra' : 'palavras'} · {response.length} chars
         </span>
         <div className="flex items-center gap-1">

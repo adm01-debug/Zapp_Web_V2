@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, jsonResponse, requireEnv, Logger } from "../_shared/validation.ts";
+import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 
 /**
@@ -151,13 +151,24 @@ export async function handleSyncCallRecords(req: Request) {
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
 
+  // M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min).
+  const rl = await enforceRateLimit(`sync-call-records:${getClientIP(req)}`, 30, 60_000, { req });
+  if (!rl.allowed) return errorResponse("Too many requests", 429, req, 60);
+
   try {
-    // Quem chama e o N8N: exige a service_role (segredo que ja existe, nenhum novo).
+    // A-056 (etapa 034): quem chama e o N8N, e a senha de entrada e um segredo
+    // DEDICADO a esta integracao -- nao mais a service_role, que ignora toda a RLS
+    // e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role
+    // continua sendo usada logo abaixo para ESCREVER no banco; ela so deixou de ser
+    // a credencial de entrada. Mesmo padrao de _shared/cron-secret-auth.ts.
+    // Deliberadamente NAO aceita os dois segredos: enquanto a service_role for aceita,
+    // ela continua tendo de existir no N8N, e o problema permanece.
     const authHeader = req.headers.get("Authorization") ?? "";
     const token = authHeader.replace(/^Bearer\s+/i, "");
-    const serviceRole = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
-    if (!token || !timingSafeStringEqual(token, serviceRole)) return errorResponse("Unauthorized", 401, req);
+    const sharedSecret = requireEnv("SYNC_CALLS_SHARED_SECRET");
+    if (!token || !timingSafeStringEqual(token, sharedSecret)) return errorResponse("Unauthorized", 401, req);
 
+    const serviceRole = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
     const supabase = createClient(requireEnv("SUPABASE_URL"), serviceRole, { auth: { persistSession: false } });
 
     const webhook = Deno.env.get("BITRIX_WEBHOOK_URL");

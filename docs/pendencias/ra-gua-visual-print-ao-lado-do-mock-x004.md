@@ -1,6 +1,9 @@
 # X004 — Régua visual (print ao lado do mock)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3512
+  - Telas 13 (pausada) e 14 (relatório da concluída) entram na régua: `e2e/talkx-visual.spec.ts` abre cada uma pela rota `?campaign=&screen=`, e a 14 só captura depois de "Resumo da Campanha" aparecer (prova que não é skeleton nem erro). Cobertura: 16 de 17 telas; a 15 (importação CRM360) não se aplica — é do Singu.
+  - `e2e/fixtures/talkx-demo.ts` passa a responder, por nome exato e só via POST, as RPCs de leitura que a fixture traz em `rpc` (relatório, heatmap, fila e progresso por segmento, benchmarks); escrita (start/pause/cancel) segue 403. Fixture 14 populada com a campanha concluída.
+  - Fora: a tela 13 sai sem série por hora e sem benchmarks (a fixture 13 não traz `rpc`); o `lado-a-lado.mjs` não tem estado "não aplicável", então a 15 aparece como "não existe".
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.1 Talk X — Fase 0 · Régua e governança (X001–X005: 2 concluídos, 3 pendentes)
 

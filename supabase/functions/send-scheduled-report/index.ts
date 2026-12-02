@@ -16,8 +16,10 @@ import { timingSafeEqual } from "../_shared/hmac-validation.ts";
  *   - preflight CORS continua livre;
  *   - autorização acontece ANTES de parsear `reportId` e ANTES de criar/usar o
  *     cliente service-role;
- *   - execução automática exige `CRON_SECRET` não vazio, enviado no header
- *     dedicado `x-cron-secret`, comparado em tempo constante;
+ *   - execução automática exige o header `x-cron-secret` igual ao `CRON_SECRET`
+ *     (env compartilhado) OU ao segredo dedicado do Vault
+ *     `scheduled_report_cron_secret` (o que o cron de `trigger_due_scheduled_report_configs`
+ *     realmente envia — DASH-083), comparado em tempo constante;
  *   - execução manual exige JWT válido cujo usuário seja admin/supervisor pela
  *     RPC canônica `is_admin_or_supervisor` (mesma do migrate-media-storage);
  *   - falha fechada quando a credencial interna está ausente/vazia ou quando a
@@ -148,24 +150,30 @@ export async function handleScheduledReport(
 
     // ── Autorização (ANTES de parsear o corpo e antes de qualquer from()) ──
     const cronHeader = req.headers.get("x-cron-secret");
-    let cronSecret: string | undefined;
+    let isCron: boolean;
     if (typeof deps.cronSecret !== "undefined") {
       // Override de teste: valor exato (vazio = fail-closed), sem rede nem Vault.
-      cronSecret = deps.cronSecret;
+      const testSecret = deps.cronSecret;
+      isCron = Boolean(cronHeader && testSecret && timingSafeEqual(cronHeader, testSecret));
+    } else if (!cronHeader) {
+      isCron = false;
     } else {
-      cronSecret = Deno.env.get("CRON_SECRET");
-      if (!cronSecret && cronHeader) {
-        // Última fonte: segredo dedicado do Vault (padrão multiplix-send /
-        // connection-health-check). Só consultado quando há header a conferir.
+      const envSecret = Deno.env.get("CRON_SECRET") || "";
+      let matched = Boolean(envSecret && timingSafeEqual(cronHeader, envSecret));
+      if (!matched) {
+        // DASH-083: CRON_SECRET é env compartilhado entre várias edges; o cron
+        // deste job (trigger_due_scheduled_report_configs) envia o segredo
+        // dedicado do Vault, não o CRON_SECRET. Sem conferir os dois, um
+        // CRON_SECRET definido para outra edge causa 401 permanente aqui.
         // Fail-closed: sem RPC, não autoriza.
         const { data, error } = typeof supabase?.rpc === "function"
           ? await supabase.rpc("get_scheduled_report_cron_secret")
           : { data: null, error: new Error("rpc unavailable") };
-        cronSecret = error ? "" : typeof data === "string" ? data : "";
+        const vaultSecret = error ? "" : typeof data === "string" ? data : "";
+        matched = Boolean(vaultSecret && timingSafeEqual(cronHeader, vaultSecret));
       }
+      isCron = matched;
     }
-    // Fail-closed: sem segredo interno não vazio, o header não autoriza nada.
-    const isCron = Boolean(cronHeader && cronSecret && timingSafeEqual(cronHeader, cronSecret));
 
     if (!isCron) {
       const authHeader = req.headers.get("Authorization") || "";
@@ -218,6 +226,41 @@ export async function handleScheduledReport(
 
     if (reportError || !report) {
       return errorResponse("Report not found", 404, req);
+    }
+
+    // DASH-085 — revalida o DONO da config no momento do envio (cron e manual).
+    // Quem criou a config pode ter sido rebaixado ou removido depois; sem isso
+    // o cron seguiria enviando dados do sistema em nome de quem não pode mais.
+    // Falha fechada: sem dono, perfil ausente, erro ou sem papel → nega, sem
+    // claim, sem consulta de dados e sem Resend. A tabela legada fica como está.
+    if (usingConfig) {
+      const ownerCheck = await ownerStillPrivileged(supabase, report.created_by);
+      if (!ownerCheck.ok) {
+        log.error("Dono da config sem permissão de envio", { reason: ownerCheck.reason });
+        // Cron: pula o ciclo (avança só `next_send_at`, nunca `last_sent_at`)
+        // para a config negada não ficar vencida e ocupar o LIMIT do tick.
+        if (isCron && report.frequency !== "custom") {
+          const { error: skipError } = await supabase
+            .from(lookupTable)
+            .update({ next_send_at: nextScheduledSend(String(report.frequency ?? "")) })
+            .eq("id", recordId)
+            .select("id");
+          if (skipError) {
+            log.error("Falha ao pular o ciclo da config negada", { error: (skipError as Error).message });
+          }
+        }
+        log.done(403, { status: "forbidden", reason: ownerCheck.reason });
+        return jsonResponse({
+          success: false,
+          status: "forbidden",
+          delivered: 0,
+          failed: 0,
+          total: 0,
+          rejected: 0,
+          last_sent_advanced: false,
+          error: "O criador deste relatório não tem mais permissão de envio",
+        }, 403, req);
+      }
     }
 
     // DASH-084 — ocorrência idempotente. A config do dashboard passa a ter uma
@@ -316,7 +359,15 @@ export async function handleScheduledReport(
           period: `${weekAgo.toLocaleDateString("pt-BR")} - ${now.toLocaleDateString("pt-BR")}`,
           totalAnalyses: analyses?.length || 0,
           avgSentiment: analyses?.length ? Math.round(analyses.reduce((sum: number, a: Record<string, unknown>) => sum + ((a.sentiment_score as number) || 50), 0) / analyses.length) : 0,
-          avgSatisfaction: analyses?.length ? (analyses.reduce((sum: number, a: Record<string, unknown>) => sum + ((a.customer_satisfaction as number) || 3), 0) / analyses.length).toFixed(1) : "N/A",
+          // IA-068 — `customer_satisfaction` é a satisfação ESTIMADA pela IA (não CSAT
+          // respondido). Só entra na média a nota que existe: antes a ausência virava 3
+          // e inventava valor (regra IA-023: ausência não vira número).
+          avgSatisfaction: (() => {
+            const notas = (analyses || [])
+              .map((a: Record<string, unknown>) => a.customer_satisfaction)
+              .filter((n: unknown): n is number => typeof n === "number" && Number.isFinite(n));
+            return notas.length ? (notas.reduce((sum: number, n: number) => sum + n, 0) / notas.length).toFixed(1) : "N/A";
+          })(),
         };
         break;
       }
@@ -458,7 +509,7 @@ export async function handleScheduledReport(
 
     // DASH-083: custom é sob demanda (botão "Enviar agora") — nunca avança o
     // `next_send_at`; o cron volta a elegê-lo por `next_send_at IS NULL`.
-    const nextSendAt = report.frequency === "custom" ? null : calculateNextSend(report.frequency);
+    const nextSendAt = report.frequency === "custom" ? null : nextScheduledSend(String(report.frequency ?? ""), now);
     const { data: updatedRows, error: scheduleError } = await supabase
       .from(lookupTable)
       .update({
@@ -594,15 +645,103 @@ function pad2(value: number): string {
   return String(value).padStart(2, "0");
 }
 
-function calculateNextSend(frequency: string): string {
-  const next = new Date();
+/**
+ * DASH-085 — o dono da config (`created_by` = `profiles.id`, NÃO o id de login)
+ * ainda é admin/supervisor? Resolve perfil → `user_id` e lê `user_roles` direto
+ * com o cliente service-role (sem depender de EXECUTE da RPC para esse papel).
+ * Qualquer erro ou ausência nega; o motivo não carrega id nem e-mail.
+ */
+export async function ownerStillPrivileged(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  createdBy: unknown,
+): Promise<{ ok: true } | { ok: false; reason: string }> {
+  if (typeof createdBy !== "string" || createdBy === "") return { ok: false, reason: "no_owner" };
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("user_id")
+    .eq("id", createdBy)
+    .maybeSingle();
+  if (profileError) return { ok: false, reason: "profile_error" };
+  const userId = (profile as { user_id?: unknown } | null)?.user_id;
+  if (typeof userId !== "string" || userId === "") return { ok: false, reason: "no_profile" };
+
+  const { data: roles, error: rolesError } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .in("role", ["admin", "supervisor"])
+    .limit(1);
+  if (rolesError) return { ok: false, reason: "role_error" };
+  if (!Array.isArray(roles) || roles.length === 0) return { ok: false, reason: "not_privileged" };
+  return { ok: true };
+}
+
+/** Fuso do calendário dos relatórios: a UI promete "às 8h" de Brasília (DASH-082). */
+const REPORT_TIMEZONE = "America/Sao_Paulo";
+const REPORT_HOUR = 8;
+
+/** Dia de calendário (`yyyy-MM-dd`) de um instante em `REPORT_TIMEZONE`. */
+function reportDayKey(at: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: REPORT_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(at);
+}
+
+/** Desloca uma chave `yyyy-MM-dd` em dias, por aritmética de calendário (UTC, sem horas). */
+function shiftDayKey(key: string, delta: number): string {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d) + delta * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** Instante em que o relógio de `REPORT_TIMEZONE` marca `hour`:00 no dia `key`. */
+function reportWallTimeToInstant(key: string, hour: number): Date {
+  const [y, m, d] = key.split("-").map(Number);
+  const guess = Date.UTC(y, m - 1, d, hour);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: REPORT_TIMEZONE,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).formatToParts(new Date(guess));
+  const v = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? "0");
+  const asUtc = Date.UTC(v("year"), v("month") - 1, v("day"), v("hour") % 24, v("minute"), v("second"));
+  // asUtc - guess = deslocamento do fuso naquele instante (ex.: -3h em SP).
+  return new Date(guess - (asUtc - guess));
+}
+
+/**
+ * DASH-082 — próximo envio às 08:00 de Brasília. Antes era `setHours(8)` no fuso do runtime
+ * (UTC nas edges): do 2º envio em diante o relatório saía às 05:00 de Brasília. Os dias são
+ * contados no calendário de SP, para que entre 21h e 24h de Brasília o "amanhã"/a "próxima
+ * segunda" não pulem um dia. CÓPIA em src/lib/scheduledReportSchedule.ts (mesmos casos de teste).
+ * `custom` → null (sob demanda); frequência desconhecida → o instante atual.
+ */
+export function nextScheduledSend(frequency: string, now: Date = new Date()): string | null {
+  if (frequency === "custom") return null;
+  const today = reportDayKey(now);
+  const dow = new Date(`${today}T00:00:00.000Z`).getUTCDay();
+  let target: string;
   switch (frequency) {
-    case "daily": next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break;
-    case "weekly": next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break;
-    case "biweekly": next.setDate(next.getDate() + 14); next.setHours(8, 0, 0, 0); break;
-    case "monthly": next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break;
+    case "daily": target = shiftDayKey(today, 1); break;
+    case "weekly": target = shiftDayKey(today, (1 + 7 - dow) % 7 || 7); break;
+    case "biweekly": target = shiftDayKey(today, 14); break;
+    case "monthly": {
+      const [y, m] = today.split("-").map(Number);
+      target = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
+      break;
+    }
+    default: return now.toISOString();
   }
-  return next.toISOString();
+  return reportWallTimeToInstant(target, REPORT_HOUR).toISOString();
 }
 
 function buildReportEmail(data: Record<string, unknown>): string {
@@ -633,7 +772,7 @@ function formatKey(key: string): string {
   const map: Record<string, string> = {
     totalMessages: "Total de Mensagens", messagesReceived: "Mensagens Recebidas", messagesSent: "Mensagens Enviadas",
     newContacts: "Novos Contatos", totalAnalyses: "Análises Realizadas", avgSentiment: "Sentimento Médio",
-    avgSatisfaction: "Satisfação Média", evaluatedConversations: "Conversas Avaliadas",
+    avgSatisfaction: "Satisfação Estimada (IA) — média", evaluatedConversations: "Conversas Avaliadas",
     onTimeResponses: "Respostas no Prazo", pendingResponses: "Sem 1ª Resposta (pendentes)",
     responseComplianceRate: "Taxa de Resposta no Prazo",
     responseBreaches: "Violações de Resposta",

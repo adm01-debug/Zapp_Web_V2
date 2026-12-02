@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
 import { PRESENCE_OPTIONS, type Presenca } from './instancePresenceOptions';
 import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNotSupported';
+import { markUnsupported, useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 /**
  * Aba "Presença" do InstanceSettingsDialog.
@@ -15,12 +16,14 @@ import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNo
  * Edge, mas nenhuma tela o chamava — e o #2054 apagou a rota. Esta aba é a
  * porta de entrada que faltava, no diálogo de administração da conexão (a
  * ação é de admin/supervisor). Na Evolution GO a rota não existe: a Edge
- * responde `notSupported`: vira um aviso em português (nunca sucesso).
+ * responde `notSupported`: vira um aviso em português (nunca sucesso), o
+ * formulário dá lugar a uma nota e a aba some do diálogo (`useUnsupportedActions`).
  */
 export function PresenceTabContent({ instanceName }: { instanceName: string }) {
   const { setPresence } = useEvolutionApi();
   const [presenca, setPresenca] = useState<Presenca>('available');
   const [enviando, setEnviando] = useState(false);
+  const indisponivel = useIsUnsupported('set-presence');
 
   const aplicar = async () => {
     setEnviando(true);
@@ -29,6 +32,7 @@ export function PresenceTabContent({ instanceName }: { instanceName: string }) {
       toast.success('Presença atualizada');
     } catch (err) {
       if (isEvolutionNotSupported(err)) {
+        markUnsupported('set-presence');
         toast.warning(mensagemNaoSuportado('A troca de presença'));
         return;
       }
@@ -37,6 +41,14 @@ export function PresenceTabContent({ instanceName }: { instanceName: string }) {
       setEnviando(false);
     }
   };
+
+  if (indisponivel) {
+    return (
+      <p role="note" data-testid="presenca-indisponivel" className="mt-4 rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm">
+        {mensagemNaoSuportado('A troca de presença')}
+      </p>
+    );
+  }
 
   return (
     <div className="space-y-4 mt-4">
