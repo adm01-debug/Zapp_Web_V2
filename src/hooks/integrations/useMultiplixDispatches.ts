@@ -402,6 +402,11 @@ export interface CreateMultiplixDispatchInput {
   startNow: boolean;
   /** F17: confirmacao explicita quando o total passa do teto de destinatarios. */
   confirmOverLimit?: boolean;
+  /**
+   * F60: conexao de envio escolhida no compositor. Ausente/`null` = automatica
+   * (o worker escolhe a primeira conectada, comportamento anterior).
+   */
+  whatsappConnectionId?: string | null;
 }
 
 /**
@@ -469,6 +474,9 @@ function dispatchRequestIdentity(input: CreateMultiplixDispatchInput): string {
     input.scheduledAt ?? null,
     input.companyIds,
     input.contactIds ?? [],
+    // F60: trocar so a conexao e OUTRO disparo — sem isto a RPC idempotente
+    // devolveria o rascunho anterior, com a conexao antiga.
+    input.whatsappConnectionId ?? null,
   ]);
 }
 
@@ -538,6 +546,9 @@ export function useCreateMultiplixDispatch() {
         client_request_id: clientRequestId,
         scheduled_at: input.scheduledAt ?? null,
         confirm_over_limit: input.confirmOverLimit ?? false,
+        // F60: so vai quando o operador escolheu uma conexao; "Automatica" nao
+        // manda a chave (a edge grava NULL e o worker escolhe, como antes).
+        ...(input.whatsappConnectionId ? { whatsapp_connection_id: input.whatsappConnectionId } : {}),
       });
 
       const envelope = (body ?? null) as { data?: DraftCreateRow | DraftCreateRow[] | null } | null;

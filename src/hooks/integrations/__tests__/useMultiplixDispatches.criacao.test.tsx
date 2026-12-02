@@ -143,6 +143,24 @@ describe('useCreateMultiplixDispatch — criacao pela edge de dominio (F44)', ()
     expect(keys[1]).toBe(keys[0]);
   });
 
+  it('F60: conexao escolhida vai no draft.create e trocar SO a conexao gera chave nova', async () => {
+    functionsInvoke
+      .mockRejectedValueOnce(new Error('Failed to fetch'))
+      .mockResolvedValueOnce(CREATED);
+
+    const { result } = renderHook(() => useCreateMultiplixDispatch(), { wrapper: createWrapper() });
+    const CONN_A = '22222222-2222-4222-8222-222222222222';
+    const CONN_B = '33333333-3333-4333-8333-333333333333';
+
+    await expect(result.current.mutateAsync({ ...INPUT, whatsappConnectionId: CONN_A })).rejects.toThrow('Failed to fetch');
+    await result.current.mutateAsync({ ...INPUT, whatsappConnectionId: CONN_B });
+
+    const payloads = draftPayloads();
+    expect(payloads.map((p) => p.whatsapp_connection_id)).toEqual([CONN_A, CONN_B]);
+    // Mesma chave devolveria o rascunho da conexao A como se fosse o da B.
+    expect(sentKeys()[1]).not.toBe(sentKeys()[0]);
+  });
+
   it('libera a chave depois do SUCESSO: um novo disparo recebe chave nova', async () => {
     const { result } = renderHook(() => useCreateMultiplixDispatch(), { wrapper: createWrapper() });
 

@@ -144,6 +144,14 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     return !!(profile?.id && conversation.created_by === profile.id);
   }, [profile, conversation.created_by]);
 
+  // A RPC remove_team_member aceita dono (member_role) OU criador. Quem virou dono
+  // pela promoção do leave_team_group não é o created_by e precisa remover membros.
+  const canManageMembers = useMemo(() => {
+    if (isGroupCreator) return true;
+    const me = conversation.members?.find(m => m.profile_id === profile?.id);
+    return me?.member_role === 'owner';
+  }, [isGroupCreator, conversation.members, profile?.id]);
+
   // A RPC transfer_team_conversation_ownership só aceita grupo e exige criador/
   // dono ou admin/supervisor; o criador precisa dela para poder sair do grupo.
   const canTransferOwnership = conversation.type === 'group' && (isGroupCreator || canTransfer);
@@ -543,6 +551,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     canTransfer,
     canTransferDepartment,
     isGroupCreator,
+    canManageMembers,
     canTransferOwnership,
     conversationPinned,
     conversationArchived,
