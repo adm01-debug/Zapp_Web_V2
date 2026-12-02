@@ -1,6 +1,9 @@
 # IA-118 — Períodos gerenciais uniformes
 
-- **Estado**: PARCIAL
+- **Estado**: PARCIAL (01/12/2026) — PR #3507. Falta "expediente" e a adoção do contrato em `useSLAMetrics`/`useAIStats` (o painel ainda pode divergir do copiloto).
+  - Contrato único `src/lib/managerialPeriods.ts`: "hoje" = desde 00:00 de São Paulo (`appDayStart`), "últimas 24h" = janela móvel; rótulos com horário de SP.
+  - Copiloto do supervisor (`src/components/admin/SupervisorCopilot.tsx`) conta mensagens nos dois recortes, declara ambos no contexto e o prompt manda usar "hoje" quando a pergunta diz "hoje".
+  - Fora: "expediente" (horário é por conexão; falta definir qual vale para métrica gerencial) e o "Hoje" de `useSLAMetrics`/`useAIStats` (escopo do DASH-008).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

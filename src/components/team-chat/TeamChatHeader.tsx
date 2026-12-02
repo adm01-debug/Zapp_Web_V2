@@ -265,7 +265,8 @@ export function TeamChatHeader({
                 Renomear grupo
               </DropdownMenuItem>
             )}
-            {isGroup && !isGroupCreator && onLeaveGroup && (
+            {/* leave_team_group promove outro dono quando sai o último: o criador também sai. */}
+            {isGroup && onLeaveGroup && (
               <DropdownMenuItem onClick={onLeaveGroup} className="text-destructive focus:text-destructive">
                 <LogOut className="w-4 h-4 mr-2" />
                 Sair do grupo

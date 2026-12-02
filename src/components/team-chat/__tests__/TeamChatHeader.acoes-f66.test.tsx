@@ -74,16 +74,18 @@ describe('TeamChatHeader — fixar/arquivar', () => {
 });
 
 describe('TeamChatHeader — renomear, sair, transferir', () => {
-  it('criador vê Renomear e Transferir propriedade; não vê Sair', () => {
+  it('criador vê Renomear, Transferir propriedade e Sair (F46: a RPC promove outro dono)', () => {
     const onRenameGroup = vi.fn();
     const onTransfer = vi.fn();
-    renderHeader({ isGroupCreator: true, canTransfer: true, onRenameGroup, onLeaveGroup: vi.fn(), onTransfer });
+    const onLeaveGroup = vi.fn();
+    renderHeader({ isGroupCreator: true, canTransfer: true, onRenameGroup, onLeaveGroup, onTransfer });
 
     fireEvent.click(screen.getByRole('button', { name: 'Renomear grupo' }));
     fireEvent.click(screen.getByRole('button', { name: 'Transferir propriedade' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sair do grupo' }));
     expect(onRenameGroup).toHaveBeenCalledTimes(1);
     expect(onTransfer).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('button', { name: 'Sair do grupo' })).toBeNull();
+    expect(onLeaveGroup).toHaveBeenCalledTimes(1);
   });
 
   it('membro comum vê Sair do grupo e não vê Renomear', () => {
@@ -151,5 +153,56 @@ describe('GroupManagementDialog — membros vêm da linha de membership', () => 
     fireEvent.click(screen.getByRole('button', { name: 'Remover Bruno' }));
     fireEvent.click(screen.getByRole('button', { name: 'Remover' }));
     expect(onRemoveMember).toHaveBeenCalledWith('u2');
+  });
+});
+
+describe('GroupManagementDialog — sair com promoção de dono (F46)', () => {
+  const comPapeis = (papeis: Record<string, 'owner' | 'member'>, membros = grupo.members!) => ({
+    ...grupo,
+    members: membros.map(m => ({ ...m, member_role: papeis[m.profile_id] ?? 'member' })),
+  }) as TeamConversation;
+  const abrirSaida = () => fireEvent.click(screen.getByRole('button', { name: 'Sair do grupo' }));
+
+  it('o criador e único dono vê Sair e o aviso de promoção do membro mais antigo', () => {
+    const onLeave = vi.fn();
+    render(
+      <GroupManagementDialog open onOpenChange={vi.fn()} conversation={comPapeis({ u1: 'owner' })} isGroupCreator
+        currentUserId="u1" onRename={vi.fn()} onRemoveMember={vi.fn()} onLeave={onLeave} />,
+    );
+    abrirSaida();
+    expect(screen.getByText(/o membro mais antigo passa a ser o dono do grupo/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Sair' }));
+    expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+
+  it('único membro é avisado de que o grupo e as mensagens serão excluídos', () => {
+    render(
+      <GroupManagementDialog open onOpenChange={vi.fn()} conversation={comPapeis({ u1: 'owner' }, [grupo.members![0]])}
+        isGroupCreator currentUserId="u1" onRename={vi.fn()} onRemoveMember={vi.fn()} onLeave={vi.fn()} />,
+    );
+    abrirSaida();
+    expect(screen.getByText(/o grupo e as mensagens serão excluídos/)).toBeInTheDocument();
+  });
+
+  it('membro comum vê o aviso padrão e não vê remover', () => {
+    render(
+      <GroupManagementDialog open onOpenChange={vi.fn()} conversation={comPapeis({ u1: 'owner' })} isGroupCreator={false}
+        currentUserId="u2" onRename={vi.fn()} onRemoveMember={vi.fn()} onLeave={vi.fn()} />,
+    );
+    expect(screen.queryByRole('button', { name: /^Remover / })).toBeNull();
+    abrirSaida();
+    expect(screen.getByText(/precisará ser adicionado novamente/)).toBeInTheDocument();
+  });
+
+  it('dono promovido (não criador) remove membros, mas não renomeia (RLS exige created_by)', () => {
+    const onRemoveMember = vi.fn();
+    render(
+      <GroupManagementDialog open onOpenChange={vi.fn()} conversation={comPapeis({ u2: 'owner' })} isGroupCreator={false}
+        canManageMembers currentUserId="u2" onRename={vi.fn()} onRemoveMember={onRemoveMember} onLeave={vi.fn()} />,
+    );
+    expect(screen.queryByLabelText('Nome do grupo')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Remover Ana' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remover' }));
+    expect(onRemoveMember).toHaveBeenCalledWith('u1');
   });
 });

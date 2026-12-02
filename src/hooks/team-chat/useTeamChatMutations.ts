@@ -210,27 +210,55 @@ export function useRemoveConversationMember() {
   });
 }
 
+/**
+ * Exceções da RPC `leave_team_group` (versão viva = 20261006170426) → toast PT-BR.
+ * Chave ausente cai na mensagem genérica.
+ */
+export const LEAVE_GROUP_ERROR_MESSAGES: Record<string, string> = {
+  not_authenticated: 'Sua sessão expirou. Entre de novo para sair do grupo.',
+  conversation_not_found: 'Este grupo não existe mais.',
+  not_a_group_conversation: 'Só é possível sair de grupos.',
+  not_a_member: 'Você já não faz parte deste grupo.',
+};
+
+export function leaveGroupErrorMessage(error: unknown): string {
+  const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+  return (code && LEAVE_GROUP_ERROR_MESSAGES[code]) || 'Erro ao sair do grupo';
+}
+
+/** Retorno jsonb da RPC `leave_team_group`. */
+export interface LeaveGroupResult {
+  group_deleted: boolean;
+  new_owner: string | null;
+}
+
 export function useLeaveConversation() {
-  const { profile } = useAuth();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ conversationId }: { conversationId: string }) => {
-      if (!profile) throw new Error('Not authenticated');
-      // O ultimo owner so sai depois de transferir a propriedade; a policy
-      // tcm_delete_own_or_admin barra o DELETE em silencio (0 linhas) (QA5-10).
-      const { data, error } = await supabase
-        .from('team_conversation_members')
-        .delete()
-        .eq('conversation_id', conversationId)
-        .eq('profile_id', profile.id)
-        .select('id');
+    mutationFn: async ({ conversationId }: { conversationId: string }): Promise<LeaveGroupResult> => {
+      // DELETE direto esbarra na policy tcm_delete_own_or_admin, que barra o último
+      // owner (0 linhas, QA5-10). A RPC SECURITY DEFINER promove o membro mais antigo
+      // quando sai o último owner e exclui o grupo quando sai o único membro.
+      const { data, error } = await supabase.rpc('leave_team_group', {
+        p_conversation_id: conversationId,
+      });
       if (error) throw error;
-      if (!data || data.length === 0) throw new Error('membership_delete_blocked');
+      const result = (data ?? {}) as { group_deleted?: boolean; new_owner?: string | null };
+      return { group_deleted: result.group_deleted === true, new_owner: result.new_owner ?? null };
     },
-    onSuccess: () => {
+    onSuccess: (result?: LeaveGroupResult) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      if (result?.group_deleted) {
+        toast({ title: 'Grupo excluído', description: 'Você era o único membro.' });
+      } else if (result?.new_owner) {
+        toast({ title: 'Você saiu do grupo', description: 'A propriedade passou para outro membro.' });
+      } else {
+        toast({ title: 'Você saiu do grupo' });
+      }
     },
-    onError: () => { toast({ title: 'Erro ao sair do grupo', variant: 'destructive' }); },
+    onError: (error: unknown) => {
+      toast({ title: leaveGroupErrorMessage(error), variant: 'destructive' });
+    },
   });
 }
 

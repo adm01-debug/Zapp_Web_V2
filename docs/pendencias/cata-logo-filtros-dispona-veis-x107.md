@@ -1,6 +1,9 @@
 # X107 — Catálogo "Filtros disponíveis"
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3510
+  - Catálogo "Filtros" do construtor de segmentos ganhou busca por nome (sem acento/caixa); categorias sem resultado somem e há o vazio "Nenhum filtro encontrado". Clique e arrastar seguem iguais.
+  - O catálogo deixou de ser `hidden xl:block`: aparece em qualquer largura, abaixo dos grupos. Ctrl+Z dentro da busca não desfaz mais uma condição.
+  - Fora: arrastar no toque (HTML5 DnD não funciona em celular; o clique funciona).
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.10 Talk X — Fase 9 · Segmentos (X099–X117: 1 concluído, 18 pendentes)
 
