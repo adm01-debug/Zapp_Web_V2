@@ -82,6 +82,14 @@ export async function readAiErrorEnvelope<T>(error: unknown): Promise<AiEnvelope
   return null;
 }
 
+/**
+ * IA-068 — `customerSatisfaction` é estimada pela IA a partir da conversa; não é resposta
+ * de pesquisa CSAT. O mesmo rótulo e a mesma explicação em todas as abas, para não ser
+ * confundida com o CSAT respondido pelo cliente.
+ */
+export const ESTIMATED_SATISFACTION_LABEL = 'Satisfação estimada (IA)';
+export const ESTIMATED_SATISFACTION_HINT = 'Inferida pela IA a partir da conversa — não é resposta de pesquisa CSAT';
+
 export const statusConfig: Record<string, { label: string; icon: React.ElementType; className: string }> = {
   resolvido: { label: 'Resolvido', icon: CheckCircle2, className: 'bg-success/20 text-success border-success/30' },
   pendente: { label: 'Pendente', icon: Clock, className: 'bg-warning/20 text-warning border-warning/30' },

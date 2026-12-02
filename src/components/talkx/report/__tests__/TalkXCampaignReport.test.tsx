@@ -11,6 +11,8 @@ const { state } = vi.hoisted(() => ({
     recipients: [] as unknown[],
     report: null as unknown,
     segments: [] as unknown[],
+    heatmap: null as unknown,
+    heatmapError: null as unknown,
   },
 }));
 const { pdfBuilder, toastError } = vi.hoisted(() => ({
@@ -47,6 +49,9 @@ vi.mock('@/lib/supabaseHelpers', () => {
     supabase: {
       from: fromTable,
       rpc: (name: string) => {
+        if (name === 'talkx_campaign_heatmap') {
+          return Promise.resolve({ data: state.heatmapError ? null : state.heatmap, error: state.heatmapError });
+        }
         if (name === 'talkx_campaign_segment_progress') {
           return Promise.resolve({ data: state.segments, error: null });
         }
@@ -67,7 +72,18 @@ vi.mock('../TalkXReportFunnel', () => ({
   TalkXReportFunnel: () => React.createElement('div', { 'data-testid': 'funnel' }),
 }));
 vi.mock('../TalkXReportHeatmap', () => ({
-  TalkXReportHeatmap: () => React.createElement('div', { 'data-testid': 'heatmap' }),
+  TalkXReportHeatmap: ({ matrix, metric, onMetricChange }: {
+    matrix: number[][]; metric: string; onMetricChange: (m: string) => void;
+  }) =>
+    React.createElement(
+      'div',
+      {
+        'data-testid': 'heatmap',
+        'data-metric': metric,
+        'data-sum': String(matrix.flat().reduce((a, b) => a + b, 0)),
+      },
+      React.createElement('button', { type: 'button', onClick: () => onMetricChange('sent') }, 'métrica envios'),
+    ),
 }));
 
 describe('talkxReportData', () => {
@@ -187,6 +203,8 @@ describe('TalkXCampaignReport', () => {
     state.recipients = [];
     state.report = null;
     state.segments = [];
+    state.heatmap = null;
+    state.heatmapError = null;
   });
 
   function renderReport(campanha: TalkXCampaign = campaign, creators?: Record<string, string>) {
@@ -311,5 +329,59 @@ describe('TalkXCampaignReport', () => {
     renderReport();
     expect(await screen.findByText('Fila por Segmento')).toBeInTheDocument();
     expect(screen.getByText('Linha do Tempo Operacional')).toBeInTheDocument();
+  });
+  describe('X074 — mapa de Envios vem da RPC talkx_campaign_heatmap', () => {
+    const kpis = {
+      total_recipients: 3, sent_count: 3, delivered_count: 3,
+      read_count: 0, failed_count: 0, outcome_unknown_count: 0,
+      delivery_rate_pct: 100, duration_secs: 60,
+    };
+    // Amostra do cliente: 1 envio. A RPC conta a campanha inteira: 500.
+    const amostra = [{ sent_at: '2026-10-05T10:00:00Z', delivered_at: null, replied_at: '2026-10-05T11:00:00Z' }];
+    const rpc = { campaign_id: 'camp-test-1', tz: 'America/Sao_Paulo', cells: [{ dow: 1, hour: 7, sent: 500, delivered: 480, replied: 40 }] };
+
+    async function abrirEnvios() {
+      fireEvent.click(await screen.findByRole('button', { name: 'métrica envios' }));
+      return screen.getByTestId('heatmap');
+    }
+
+    it('com a métrica Envios, a grade é a da RPC (campanha inteira), não a da amostra', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = rpc;
+      renderReport();
+      const heatmap = await abrirEnvios();
+      expect(heatmap.getAttribute('data-metric')).toBe('sent');
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('500'));
+    });
+
+    it('Respostas continua pela hora da resposta, na amostra (a RPC conta pela hora do envio)', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = rpc;
+      renderReport();
+      const heatmap = await screen.findByTestId('heatmap');
+      expect(heatmap.getAttribute('data-metric')).toBe('replied');
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
+    });
+
+    it('fuso da campanha diferente do fuso da RPC → volta para a amostra', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = rpc;
+      renderReport({ ...campaign, schedule_timezone: 'America/Manaus' });
+      await abrirEnvios();
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
+    });
+
+    it('RPC com erro de permissão (42501) → volta para a amostra sem quebrar a tela', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmapError = { code: '42501', message: 'not found' };
+      renderReport();
+      await abrirEnvios();
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
+      expect(screen.getByText('Resumo da Campanha')).toBeInTheDocument();
+    });
   });
 });

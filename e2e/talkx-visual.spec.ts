@@ -29,7 +29,8 @@ declare global {
  * Contrato de crescimento (X003/X004): a régua só captura a tela cuja fixture
  * tem dados reais (hoje só a 01). Fixture vazia (`{}`) é PULADA, não falha — ela
  * cresce na etapa da própria tela (docs/talkx/v4/etapas/F00-regua-e-governanca.md).
- * Telas cujo componente ainda não existe (hoje 13, 14 e 15) gravam um marcador
+ * Telas sem componente neste produto (hoje só a 15, importação CRM360, que é do
+ * Singu) gravam um marcador
  * `nao-existe-NN.txt` em vez de falhar. O `scripts/talkx/lado-a-lado.mjs` monta
  * as duplas (mock | captura) a partir daqui.
  */
@@ -100,8 +101,10 @@ const TELAS: Tela[] = [
   { n: '10', nome: 'Campanha agendada', existe: true, abrir: (p) => abrirCampanha(p, 'Promoção de Outubro') },
   { n: '11', nome: 'Monitor ao vivo', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-501&screen=monitor'); await expect(p.getByRole('tab', { name: 'Visão geral' })).toBeHidden(); await expect(p.getByRole('button', { name: 'Linha do Tempo', exact: true })).toBeVisible({ timeout: 30_000 }); } },
   { n: '12', nome: 'Campanha em andamento', existe: true, abrir: (p) => abrirCampanha(p, 'Lançamento Linha Office') },
-  { n: '13', nome: 'Campanha pausada e retomada', existe: false },
-  { n: '14', nome: 'Relatório da campanha concluída', existe: false },
+  { n: '13', nome: 'Campanha pausada e retomada', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-701&screen=paused'); await expect(p.getByRole('tab', { name: 'Visão geral' })).toBeHidden(); await expect(p.getByRole('heading', { name: /Campanha Pausada • Campanha Pausada Renova/ })).toBeVisible({ timeout: 30_000 }); } },
+  // "Resumo da Campanha" só aparece com os KPIs da RPC carregados: prova que a
+  // captura é o relatório, não o skeleton nem a tela de erro.
+  { n: '14', nome: 'Relatório da campanha concluída', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-702&screen=report'); await expect(p.getByRole('heading', { name: 'Relatório da Campanha' })).toBeVisible({ timeout: 30_000 }); await expect(p.getByText('Resumo da Campanha')).toBeVisible({ timeout: 30_000 }); } },
   { n: '15', nome: 'Importação e vinculação CRM360', existe: false },
   { n: '16', nome: 'Ajuda Talk X', existe: true, abrir: (p) => abrirAjuda(p) },
   { n: '17', nome: 'Estados do sistema e modais', existe: true, abrir: (p) => abrirTab(p, 'Configurações') },
