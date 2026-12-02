@@ -774,3 +774,96 @@ Deno.test("IA-089: mensagem só de saudação não chama a RPC (evita ILIKE '%%'
     },
   );
 });
+
+// ── IA-087: citação validada contra os artigos injetados ────────────────────
+
+const ARTIGO_UUID = "6f1c2b9e-1a2b-4c3d-8e4f-0123456789ab";
+const ARTIGO_COM_ID: Linha = { ...ARTIGO_PADRAO, id: ARTIGO_UUID };
+const VERSAO = "2026-11-30T10:00:00+00:00";
+
+function saidaCitando(id: unknown): string {
+  return JSON.stringify({
+    handled: true,
+    response: "Entregamos em 5 dias úteis.",
+    transfer_to_human: false,
+    confidence: 0.9,
+    matched_article: "Texto livre do modelo",
+    matched_article_id: id,
+  });
+}
+
+Deno.test("IA-087: citação de artigo injetado devolve id, versão e o título do banco", async () => {
+  await comCenario(
+    {
+      fluxos: [flow("flow-a", CONEXAO_A)],
+      mensagens: [],
+      kbHits: [ARTIGO_COM_ID],
+      artigos: [{ id: ARTIGO_UUID, updated_at: VERSAO }],
+      saidaModelo: saidaCitando(ARTIGO_UUID),
+    },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.handled, true, "citação válida não muda o atendimento");
+      igual(corpo.matched_article_id, ARTIGO_UUID, "id do artigo citado");
+      igual(corpo.matched_article_version, VERSAO, "versão = updated_at do artigo");
+      igual(corpo.matched_article, "Prazo de entrega", "título do banco, não o texto livre do modelo");
+      igual(corpo.citation_invalid, false, "citação válida");
+      afirma(vivo.prompts[0].includes(`[KB:${ARTIGO_UUID} v:${VERSAO}]`), "o prompt identifica o artigo por id e versão");
+    },
+  );
+});
+
+Deno.test("IA-087: id que não foi injetado vira null e citation_invalid, sem calar o bot", async () => {
+  await comCenario(
+    {
+      fluxos: [flow("flow-a", CONEXAO_A)],
+      mensagens: [],
+      kbHits: [ARTIGO_COM_ID],
+      artigos: [{ id: ARTIGO_UUID, updated_at: VERSAO }],
+      saidaModelo: saidaCitando("00000000-0000-4000-8000-000000000000"),
+    },
+    async () => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.handled, true, "citação inválida é registrada, não derruba a resposta");
+      igual(corpo.matched_article_id, null, "id inventado não é devolvido");
+      igual(corpo.matched_article, null, "sem citação válida não há título");
+      igual(corpo.citation_invalid, true, "citação inválida é sinalizada");
+    },
+  );
+});
+
+Deno.test("IA-087: citação de tipo errado não vira invalid_output", async () => {
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_COM_ID], saidaModelo: saidaCitando(42) },
+    async () => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.handled, true, "o contrato tolera o campo; a validação é depois");
+      igual(corpo.citation_invalid, true, "número no lugar do id é citação inválida");
+    },
+  );
+});
+
+Deno.test("IA-087: string vazia ou 'null' no lugar de null não é citação inválida", async () => {
+  for (const raw of ["", "null"]) {
+    await comCenario(
+      { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_COM_ID], saidaModelo: saidaCitando(raw) },
+      async () => {
+        const { corpo } = await chamarChatbot(CONEXAO_A);
+        igual(corpo.citation_invalid, false, `ausência escrita como ${JSON.stringify(raw)} não gera alarme`);
+        igual(corpo.matched_article_id, null, "sem citação");
+      },
+    );
+  }
+});
+
+Deno.test("IA-087: artigo sem updated_at entra como 'sem-versao' e sem citação não há flag", async () => {
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_COM_ID] },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.citation_invalid, false, "modelo que não cita não é citação inválida");
+      igual(corpo.matched_article_id, null, "sem citação");
+      afirma(vivo.prompts[0].includes(`[KB:${ARTIGO_UUID} v:sem-versao]`), "versão ausente não vira a string 'null'");
+    },
+  );
+});

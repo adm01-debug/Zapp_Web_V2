@@ -1,5 +1,6 @@
 import { differenceInDays } from 'date-fns';
 import { normalizeSentiment } from '@/lib/ai-vocabulary';
+import type { InfoOrigin } from '@/components/ui/info-origin-badge';
 
 export interface ChurnContact {
   id: string;
@@ -20,6 +21,10 @@ export interface ChurnRisk {
   totalMessages: number;
   sentiment: string | null;
   reasons: string[];
+  /** IA-142 — de onde veio o score (selo de origem na tela). */
+  origin: InfoOrigin;
+  originDetail: string;
+  originAt: string;
 }
 
 /**
@@ -33,6 +38,9 @@ export const CHURN_INDEX_METHOD = {
   local: 'Primeira leitura (estimativa local, no navegador): pontos por dias sem atualização do cadastro (acima de 30 dias, até 40), sentimento negativo (30) ou neutro (10), contato novo sem follow-up (20) e inativo há mais de 60 dias (10).',
   server: 'Depois de "Análise IA" (recalculado no servidor a partir das mensagens): pontos por dias sem mensagem, queda de ritmo nos últimos 30 dias frente à média mensal e poucas mensagens no total. Sentimento não entra.',
 } as const;
+/** IA-142: o score local é regra, não previsão de IA. */
+export const ORIGEM_REGRA_LOCAL =
+  'Regra local: dias desde a última atualização do contato + sentimento; não é previsão de IA';
 
 export function getRiskLevel(score: number): ChurnRisk['riskLevel'] {
   if (score >= 80) return 'critical';
@@ -94,5 +102,8 @@ export function computeChurnRisk(contact: ChurnContact, now: Date = new Date()):
     totalMessages: 0,
     sentiment: contact.ai_sentiment,
     reasons,
+    origin: 'calculado',
+    originDetail: ORIGEM_REGRA_LOCAL,
+    originAt: now.toISOString(),
   };
 }

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { WorkItemStatus } from '@/hooks/tasks/workItem.types';
+import { memoryItemText } from '@/hooks/crm/useConversationMemory';
 import {
   Zap,
   MessageSquare,
@@ -158,7 +159,7 @@ export function buildNextBestActions(sources: NextBestActionSources, contactName
       suggestedActions.push({
         type: 'resolve_pending',
         label: `Resolver ${pending.length} pendência(s)`,
-        description: String(pending[0] || 'Itens pendentes registrados'),
+        description: memoryItemText(pending[0]) || 'Itens pendentes registrados',
         priority: 'medium',
         icon: Clock,
       });
@@ -167,7 +168,7 @@ export function buildNextBestActions(sources: NextBestActionSources, contactName
       suggestedActions.push({
         type: 'fulfill_promise',
         label: 'Cumprir promessa feita',
-        description: String(promises[0] || 'Promessa registrada ao cliente'),
+        description: memoryItemText(promises[0]) || 'Promessa registrada ao cliente',
         priority: 'high',
         icon: UserCheck,
       });
