@@ -12,6 +12,7 @@
     "verify_jwt_true": 78,
     "verify_jwt_false": 16
   },
+  "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
     {
       "path": "supabase/functions/_shared/ai-attachment-guard.ts",
@@ -3082,5 +3083,5 @@
       ]
     }
   ],
-  "manifest_sha256": "bbb10134bc188d915867f66c63d422e31e05d2bb61ada19a14fef7c5d9f52d11"
+  "manifest_sha256": "3071859501f05be31c12877d806f84360a3a8c4b7341d58f3ec66245eba31bff"
 }
