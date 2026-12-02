@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "⬆️ deps: Bump the deps-semanal group across 1 directory with 18 updates (#3525)",
    "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F75) (#3514)",
    "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)",
    "Team Chat: presença real dos colegas e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) (#3515)",
-   "Chat de equipe: entrada por código no canal bloqueado; catálogo sem carrinho; Talk X sem rascunho morto (C-03/C-17/C-11) (#3520)",
-   "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522)"
+   "Chat de equipe: entrada por código no canal bloqueado; catálogo sem carrinho; Talk X sem rascunho morto (C-03/C-17/C-11) (#3520)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83c20c53a2b490c9cf650cf1a51e7014bf5fe7dd",
+  "commit": "30d87d557720983b037f65fdc39a79d3cbcc1472",
   "branch": "main",
-  "data_commit": "2026-12-02T06:13:28Z",
+  "data_commit": "2026-12-02T06:25:44Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "30d87d55",
+    "data": "2026-12-02",
+    "assunto": "⬆️ deps: Bump the deps-semanal group across 1 directory with 18 updates (#3525)"
+   },
    {
     "sha": "83c20c53",
     "data": "2026-12-02",
@@ -126,11 +131,6 @@
     "sha": "b708b67c",
     "data": "2026-12-01",
     "assunto": "Team Chat: fixar, arquivar, renomear, sair e transferir propriedade passam a funcionar no cabeçalho (F66) (#3496)"
-   },
-   {
-    "sha": "36b659f8",
-    "data": "2026-12-01",
-    "assunto": "chore(build): tirar canvg e html2canvas do bundle e remover placeholder.svg morto (-92,8 KB gzip) (#3505)"
    }
   ],
   "arquivos_mudados_7d": 2221,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 282
    },
    {
     "autor": "github-actions[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 5
    }
   ]
  },

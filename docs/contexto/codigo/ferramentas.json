@@ -87,8 +87,8 @@
   "dev_dependencias": 33,
   "principais": {
    "@supabase/supabase-js": "^2.119.2",
-   "@tanstack/react-query": "^5.108.1",
-   "@tanstack/react-virtual": "^3.14.26",
+   "@tanstack/react-query": "^5.108.4",
+   "@tanstack/react-virtual": "^3.14.28",
    "date-fns": "^3.6.0",
    "framer-motion": "^12.43.0",
    "i18next": "^26.7.2",
@@ -100,7 +100,7 @@
    "react-i18next": "^17.1.13",
    "react-resizable-panels": "^2.1.9",
    "react-router-dom": "^7",
-   "recharts": "^3.11.0",
+   "recharts": "^3.11.2",
    "tailwindcss-animate": "^1.0.7",
    "zod": "^4.6.7"
   },
@@ -1824,7 +1824,7 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.23.1"
+    "versao": "^1.24.0"
    },
    {
     "pacote": "i18next",
@@ -1839,7 +1839,7 @@
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.1"
+    "versao": "^5.108.4"
    },
    {
     "pacote": "@supabase/supabase-js",
