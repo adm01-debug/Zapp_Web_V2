@@ -225,7 +225,7 @@ function connectionLabel(connection: TalkXConnectionRef | null): string {
 }
 
 function TabConfig({ c, connection }: { c: TalkXCampaignWithRules; connection: TalkXConnectionRef | null }) {
-  const daysLabel = formatSendDays(c.send_days);
+  const daysLabel = formatSendDays(c.send_weekdays);
   return (
     <RailCard title="Configurações da Campanha" color="amber" icon={Activity}>
       <div className="pt-1 space-y-0.5">

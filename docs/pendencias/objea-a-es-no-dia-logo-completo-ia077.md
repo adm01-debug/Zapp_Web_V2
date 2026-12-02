@@ -1,6 +1,9 @@
 # IA-077 — Objeções no diálogo completo
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3508
+  - Feito: o detector de objeções envia ao modelo o diálogo das duas partes ("Cliente:"/"Atendente:"), ordenado por horário, e o prompt manda ignorar objeção que o atendente já respondeu e o cliente aceitou/superou (`src/hooks/inbox/useObjectionDetector.ts`; teste `useObjectionDetector.ia077.test.tsx`).
+  - O contador/estado vazio da tela continua contando só mensagens do cliente.
+  - Fora: o histórico continua sendo o que a tela carregou (busca do período no servidor é a IA-062); custo por chamada sobe por incluir as falas do atendente.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

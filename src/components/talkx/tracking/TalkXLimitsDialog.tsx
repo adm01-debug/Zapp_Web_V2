@@ -15,7 +15,7 @@ import {
 import { toast } from 'sonner';
 import { LIMITS_MIN_S, LIMITS_MAX_S } from '../talkxLimits';
 import {
-  isValidLimitsDraft, limitsPayload, profileIntervalSeconds,
+  TALKX_WEEKDAYS, isValidLimitsDraft, limitsPayload, profileIntervalSeconds,
   type TalkXLimitsDraft, type TalkXLimitsPayload,
 } from './talkxCampaignRules';
 
@@ -36,7 +36,19 @@ export function TalkXLimitsDialog({ open, onOpenChange, draft, onChange, onSave,
     return draft.intervalMin !== minS || draft.intervalMax !== maxS;
   }, [draft.speedProfile, draft.intervalMin, draft.intervalMax]);
 
+  const toggleWeekday = (day: number) => {
+    const next = draft.sendWeekdays.includes(day)
+      ? draft.sendWeekdays.filter((d) => d !== day)
+      : [...draft.sendWeekdays, day].sort((a, b) => a - b);
+    onChange({ sendWeekdays: next });
+  };
+
   const handleSave = () => {
+    // X060: nenhum dia marcado chegaria ao servidor como "todos os dias".
+    if (draft.sendWeekdays.length === 0) {
+      toast.error('Escolha ao menos um dia de envio.');
+      return;
+    }
     if (draft.intervalMin > draft.intervalMax) {
       toast.error('Intervalo mínimo não pode ser maior que o máximo.');
       return;
@@ -117,6 +129,40 @@ export function TalkXLimitsDialog({ open, onOpenChange, draft, onChange, onSave,
               className="rounded"
             />
             <span className="text-xs text-foreground">Apenas horário comercial (seg–sex 8h–18h)</span>
+          </label>
+          {/* X060: dias da semana e "não perturbe" por campanha (send_weekdays / respect_dnd). */}
+          <div className="space-y-1">
+            <p id="limits-weekdays-label" className="text-xs font-semibold text-foreground">Dias de envio</p>
+            <div role="group" aria-labelledby="limits-weekdays-label" className="flex flex-wrap gap-1.5">
+              {TALKX_WEEKDAYS.map((day) => {
+                const active = draft.sendWeekdays.includes(day.value);
+                return (
+                  <button
+                    key={day.value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleWeekday(day.value)}
+                    className={`h-8 min-w-[44px] px-2 rounded-lg border text-xs font-medium ${active ? 'border-primary bg-primary/10 text-foreground' : 'border-border/70 bg-input/40 text-muted-foreground'}`}
+                  >
+                    {day.label}
+                  </button>
+                );
+              })}
+            </div>
+            {draft.sendWeekdays.length === 0 && (
+              <p role="alert" className="text-2xs text-destructive">Escolha ao menos um dia de envio.</p>
+            )}
+          </div>
+          <label className="flex items-start gap-2 cursor-pointer">
+            <input
+              type="checkbox" checked={draft.respectDnd}
+              onChange={(e) => onChange({ respectDnd: e.target.checked })}
+              className="rounded mt-0.5"
+            />
+            <span className="text-xs text-foreground">
+              Respeitar horário de não perturbe
+              <span className="block text-2xs text-muted-foreground">Pausa os envios no horário de não perturbe definido nas Configurações do Talk X.</span>
+            </span>
           </label>
         </div>
         <AlertDialogFooter>
