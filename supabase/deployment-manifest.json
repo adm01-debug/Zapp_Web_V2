@@ -645,8 +645,8 @@
     },
     {
       "path": "supabase/functions/crm-integration/index.ts",
-      "bytes": 57779,
-      "sha256": "e87b0d7a53c2c7a1e49c84e44e9eb6a6386cedbe9f7dcd2d545ca246c5aa3e2c"
+      "bytes": 58674,
+      "sha256": "4bce015e7a60cd0e680216ab0c8c8074376434018346781b9ecff8c0d5c9fe8e"
     },
     {
       "path": "supabase/functions/csp-report/index.ts",
@@ -1894,7 +1894,7 @@
       "name": "crm-integration",
       "entrypoint": "supabase/functions/crm-integration/index.ts",
       "verify_jwt": false,
-      "source_sha256": "1b23cdc4557919bd9de4aea67641f516423717babb5476016c335cd7af8c4727",
+      "source_sha256": "ab685771699387130334fd8d4353557bad552f7ff03832b5b132fc956ce8d5d3",
       "source_files": [
         "supabase/functions/_shared/ai-vocabulary.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3082,5 +3082,5 @@
       ]
     }
   ],
-  "manifest_sha256": "f826a75a578813c23a759a9ed93cef5d9711d59b3ff8a1d2e83bebf12b9831f8"
+  "manifest_sha256": "49b8b981814d96c723e7f0ddc5324e00d8d5b0194eecb38005fd72920d3ddc0b"
 }

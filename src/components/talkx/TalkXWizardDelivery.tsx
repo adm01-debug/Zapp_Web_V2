@@ -13,8 +13,9 @@ import { PrimaryButton, Pill } from '@/components/dashboard/overview/DashboardCa
 import { cn } from '@/lib/utils';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import type { WizardState } from './TalkXCampaignWizard';
-import { IconTile, WhatsAppBubble, RailCard, MetaRow, InsightCard, OBJECTIVES, SPEED_PROFILES, fmtInt, fmtPct, fmtDateTime, fmtDurationShort, personalizePreview, extractVariables, TalkXWhatsAppDisconnectedState } from './talkxShared';
+import { IconTile, WhatsAppBubble, RailCard, MetaRow, InsightCard, OBJECTIVES, SPEED_PROFILES, fmtInt, fmtDateTime, fmtDurationShort, personalizePreview, extractVariables, TalkXWhatsAppDisconnectedState } from './talkxShared';
 import { useTalkXLifecycle, TalkXLifecycleDialog } from './useTalkXLifecycle';
+import { wizardAudienceNumbers, type WizardAudienceSummary } from './useWizardAudienceSummary';
 import type { TalkXPreviewInteractive } from './TalkXMessagePreview';
 import { TalkXNoData } from './kit/states';
 import { TalkXTestSendCard } from './tracking/TalkXTestSendCard';
@@ -79,7 +80,9 @@ function readDailyLimit(rows: SettingRow[] | undefined): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
+export function TalkXWizardDelivery({ ed, audience }: { ed: WizardState; audience?: WizardAudienceSummary }) {
+  // X131 — duração e supressão do mesmo resumo do servidor que o rail.
+  const numbers = wizardAudienceNumbers(audience, ed);
   const scheduleLabel = ed.isScheduled && ed.scheduledAt
     ? formatLocalSchedule(ed.scheduledAt, ed.scheduleTimezone)
     : 'Envio imediato ao lançar';
@@ -192,7 +195,7 @@ export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
             </div>
             <div className="rounded-lg border border-primary/30 bg-primary/10 p-3 flex items-start gap-2.5">
               <Sliders className="w-4 h-4 text-[hsl(var(--primary-text))] shrink-0 mt-0.5" />
-              <div><p className="text-xs font-semibold text-foreground">Simulação humana ativa</p><p className="text-2xs text-foreground-secondary">~{ed.messagesPerMinute} mensagens/min · {ed.estimatedTime ? `duração estimada ${ed.estimatedTime}` : 'selecione o público para estimar a duração'}.</p>{dailyLimit !== null && <p className="text-2xs text-foreground-secondary">Limite diário por conexão: {fmtInt(dailyLimit)} mensagens (Configurações do Talk X).</p>}</div>
+              <div><p className="text-xs font-semibold text-foreground">Simulação humana ativa</p><p className="text-2xs text-foreground-secondary">~{ed.messagesPerMinute} mensagens/min · {numbers.duration ? `duração estimada ${numbers.duration}` : 'selecione o público para estimar a duração'}.</p>{dailyLimit !== null && <p className="text-2xs text-foreground-secondary">Limite diário por conexão: {fmtInt(dailyLimit)} mensagens (Configurações do Talk X).</p>}</div>
             </div>
           </div>
         </div>
@@ -255,7 +258,7 @@ export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           <label className="flex items-start gap-3 rounded-xl border border-border/60 bg-input/20 p-3 cursor-pointer">
             <Checkbox checked={ed.respectSuppression} onCheckedChange={(v) => ed.setRespectSuppression(!!v)} className="mt-0.5" />
-            <div><p className="text-[13px] font-medium text-foreground">Não enviar para contatos em lista de supressão</p><p className="text-2xs text-foreground-secondary">Opt-outs, bloqueios manuais e LGPD são removidos do público{ed.suppressedCount > 0 ? ` (${ed.suppressedCount} no público atual)` : ''}.</p></div>
+            <div><p className="text-[13px] font-medium text-foreground">Não enviar para contatos em lista de supressão</p><p className="text-2xs text-foreground-secondary">Opt-outs, bloqueios manuais e LGPD são removidos do público{numbers.suppressed > 0 && !numbers.pending ? ` (${numbers.suppressedText} no público atual)` : ''}.</p></div>
           </label>
           <div className="flex items-start gap-3 rounded-xl border border-border/60 bg-input/20 p-3">
             <Checkbox checked disabled className="mt-0.5" />
@@ -354,7 +357,10 @@ function ForecastRow({ icon: Icon, label }: { icon: React.ElementType; label: st
   );
 }
 
-export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed: WizardState; campaign: TalkXCampaign | null; onLaunched: (id: string, status: 'scheduled' | 'sending') => void; onEditStep?: (step: 1 | 2 | 3, returnTo: 4) => void }) {
+export function TalkXWizardReview({ ed, audience, campaign, onLaunched, onEditStep }: { ed: WizardState; audience?: WizardAudienceSummary; campaign: TalkXCampaign | null; onLaunched: (id: string, status: 'scheduled' | 'sending') => void; onEditStep?: (step: 1 | 2 | 3, returnTo: 4) => void }) {
+  // X131 — números do servidor quando o wizard tem o resumo; o portão `audienceOk` segue local
+  // (o lançamento não pode depender de uma RPC carregando ou com erro).
+  const numbers = wizardAudienceNumbers(audience, ed);
   // X051 — o disparo passa pelo controlador ÚNICO de ciclo de vida: UM diálogo de confirmação
   // (alertdialog do kit) e o executor do wizard (`ed.handleSave`), que salva o rascunho e gera o
   // snapshot antes de iniciar. As três confirmações obrigatórias (X136) seguem no cartão da revisão
@@ -441,10 +447,10 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
     if (!launchAllowed) return;
     lifecycle.request({
       kind: 'start',
-      target: { id: campaign?.id ?? 'novo', name: ed.name || null, total_recipients: ed.eligibleCount },
+      target: { id: campaign?.id ?? 'novo', name: ed.name || null, total_recipients: numbers.eligible },
       details: [
         { label: 'Segmento', value: ed.audienceSource === 'segment' ? (ed.selectedSegments.length > 0 ? ed.selectedSegments.map((sg) => sg.name).join(', ') : '—') : 'Contatos ZAPP' },
-        { label: 'Destinatários', value: `${fmtInt(ed.eligibleCount)} contatos` },
+        { label: 'Destinatários', value: `${numbers.eligibleText} contatos` },
         { label: 'Envio', value: scheduledLaunch ? formatLocalSchedule(ed.scheduledAt, ed.scheduleTimezone) : 'Imediato' },
       ],
       // Executor próprio do wizard: `false` mantém o diálogo aberto com o erro do controlador.
@@ -462,8 +468,8 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
       <Section icon={FileText} title="Resumo da campanha" subtitle="Verifique se todas as informações estão corretas.">
         <Row icon={FileText} label="Nome da campanha" value={ed.name || '—'} step={1} onEditStep={onEditStep} />
         <Row icon={Target} label="Objetivo" value={objective} sub={objectiveSub} step={1} onEditStep={onEditStep} />
-        <Row icon={ed.audienceSource === 'segment' ? Bookmark : Users} label={ed.audienceSource === 'segment' ? 'Segmentos selecionados' : 'Público selecionado'} value={ed.audienceSource === 'segment' ? (ed.selectedSegments.length > 0 ? ed.selectedSegments.map((s) => s.name).join(', ') : '—') : `${fmtInt(ed.selectedContacts.length)} contatos`} sub={ed.audienceSource === 'segment' ? (ed.selectedSegments.length > 0 ? `${fmtInt(ed.audienceTotal)} contatos na união · ${ed.selectedSegments.map((s) => `${s.name} (${fmtInt(ed.segmentEstimates?.[s.id] ?? s.estimated_count ?? 0)})`).join(' · ')}` : `${fmtInt(ed.audienceTotal)} contatos na união`) : `${fmtInt(ed.eligibleCount)} contatos elegíveis`} ok={audienceOk} step={1} onEditStep={onEditStep} />
-        <Row icon={Ban} label="Exclusões / Supressão" value={ed.respectSuppression ? 'Lista de supressão ativa' : 'Supressão desativada'} sub={ed.respectSuppression ? `${fmtInt(ed.suppressedCount)} contatos excluídos` : 'Atenção: opt-outs ainda são pulados no envio'} ok={ed.respectSuppression} step={3} onEditStep={onEditStep} />
+        <Row icon={ed.audienceSource === 'segment' ? Bookmark : Users} label={ed.audienceSource === 'segment' ? 'Segmentos selecionados' : 'Público selecionado'} value={ed.audienceSource === 'segment' ? (ed.selectedSegments.length > 0 ? ed.selectedSegments.map((s) => s.name).join(', ') : '—') : `${fmtInt(ed.selectedContacts.length)} contatos`} sub={ed.audienceSource === 'segment' ? (ed.selectedSegments.length > 0 ? `${fmtInt(ed.audienceTotal)} contatos na união · ${ed.selectedSegments.map((s) => `${s.name} (${fmtInt(ed.segmentEstimates?.[s.id] ?? s.estimated_count ?? 0)})`).join(' · ')}` : `${fmtInt(ed.audienceTotal)} contatos na união`) : `${numbers.eligibleText} contatos elegíveis`} ok={audienceOk} step={1} onEditStep={onEditStep} />
+        <Row icon={Ban} label="Exclusões / Supressão" value={ed.respectSuppression ? 'Lista de supressão ativa' : 'Supressão desativada'} sub={ed.respectSuppression ? `${numbers.suppressedText} contatos excluídos` : 'Atenção: opt-outs ainda são pulados no envio'} ok={ed.respectSuppression} step={3} onEditStep={onEditStep} />
         <Row icon={MessageSquare} label="Template de mensagem" value={ed.selectedTemplate?.name ?? 'Mensagem personalizada'} sub={ed.selectedTemplate ? (ed.selectedTemplate.status === 'approved' ? 'Template aprovado' : 'Template em revisão') : `${ed.messageTemplate.length} caracteres`} ok={ed.selectedTemplate ? ed.selectedTemplate.status === 'approved' : undefined} step={2} onEditStep={onEditStep} />
         <Row icon={Sliders} label="Variáveis de personalização" value={variables.length > 0 ? variables.join(', ') : 'Nenhuma'} sub={`${variables.length} variáveis configuradas`} step={2} onEditStep={onEditStep} />
         <Row icon={Gauge} label="Velocidade de entrega" value={SPEED_PROFILES.find((p) => p.value === ed.speedProfile)?.label ?? ed.speedProfile} sub={`~${ed.messagesPerMinute} mensagens/min`} step={3} onEditStep={onEditStep} />
@@ -490,9 +496,9 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
 
       <div className="space-y-4 min-w-0">
         <RailCard icon={Users} title="Resumo operacional">
-          <MetaRow icon={Users} label="Público total" value={<span><b className="text-[15px]">{fmtInt(ed.eligibleCount)}</b> <span className="text-foreground-secondary font-normal">contatos elegíveis</span></span>} />
-          <MetaRow icon={Clock} label="Tempo estimado de entrega" value={<span><b className="text-[15px]">{ed.estimatedTime ?? '—'}</b> <span className="text-foreground-secondary font-normal">a ~{ed.messagesPerMinute} msg/min</span></span>} />
-          <MetaRow icon={Ban} label="Suprimidos" value={<span><b className="text-[15px]">{fmtInt(ed.suppressedCount)}</b> <span className="text-foreground-secondary font-normal">{fmtPct(ed.suppressedCount, ed.audienceTotal)}</span></span>} />
+          <MetaRow icon={Users} label="Público total" value={<span><b className="text-[15px]">{numbers.eligibleText}</b> <span className="text-foreground-secondary font-normal">contatos elegíveis</span></span>} />
+          <MetaRow icon={Clock} label="Tempo estimado de entrega" value={<span><b className="text-[15px]">{numbers.duration ?? '—'}</b> <span className="text-foreground-secondary font-normal">a ~{ed.messagesPerMinute} msg/min</span></span>} />
+          <MetaRow icon={Ban} label="Suprimidos" value={<span><b className="text-[15px]">{numbers.suppressedText}</b> <span className="text-foreground-secondary font-normal">{numbers.suppressedPct}</span></span>} />
           <ForecastRow icon={MessageSquare} label="Taxa de resposta projetada" />
           <ForecastRow icon={ShieldAlert} label="Risco de opt-out" />
         </RailCard>

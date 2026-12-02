@@ -1,4 +1,4 @@
-import { distinctCompanyNames, distinctNameSuggestions, emailCompanySocials, escapeIlikeExact, externalParticipantEmail, handleCRMIntegrationRequest, MAX_NAME_SUGGESTIONS, resolveContactLookup, resolveContactLookupBatch } from './index.ts';
+import { checkExternalAvailability, distinctCompanyNames, distinctNameSuggestions, emailCompanySocials, escapeIlikeExact, externalParticipantEmail, handleCRMIntegrationRequest, MAX_NAME_SUGGESTIONS, resolveContactLookup, resolveContactLookupBatch } from './index.ts';
 
 function assertStatus(actual: number, expected: number) {
   if (actual !== expected) throw new Error(`expected HTTP ${expected}, got ${actual}`);
@@ -987,5 +987,36 @@ Deno.test('X038 attributesBatch: contato sem vínculo com o CRM não gera grava�
     } finally {
       stub.restore();
     }
+  });
+});
+
+// X048 — sinal de disponibilidade do CRM para operadores (não-admin).
+Deno.test('availability returns only the reachable flag when the external CRM answers', async () => {
+  const result = await checkExternalAvailability(() => Promise.resolve({ data: { found: false }, error: null }));
+  if (result.external_reachable !== true) throw new Error('expected external_reachable=true');
+  if (Object.keys(result).join(',') !== 'external_reachable') throw new Error(`unexpected keys: ${Object.keys(result)}`);
+});
+
+Deno.test('availability reports false (never throws) when the external RPC returns an error', async () => {
+  const result = await checkExternalAvailability(() => Promise.resolve({ data: null, error: { code: 'PGRST301' } }));
+  if (result.external_reachable !== false) throw new Error('expected external_reachable=false');
+  if ('queue' in result) throw new Error('availability must not expose queue health');
+});
+
+Deno.test('availability reports false (never throws) when the external call rejects', async () => {
+  const result = await checkExternalAvailability(() => Promise.reject(new Error('network down')));
+  if (result.external_reachable !== false) throw new Error('expected external_reachable=false');
+});
+
+Deno.test('cron credential cannot drive the availability action', async () => {
+  await withCronSecretEnv('test-cron-secret', async () => {
+    Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
+    Deno.env.set('SUPABASE_URL', 'https://tnnnlkbymytvtqngbbqh.supabase.co');
+    const response = await handleCRMIntegrationRequest(new Request('https://edge.invalid', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-cron-secret': 'test-cron-secret' },
+      body: JSON.stringify({ action: 'availability' }),
+    }));
+    assertStatus(response.status, 403);
   });
 });

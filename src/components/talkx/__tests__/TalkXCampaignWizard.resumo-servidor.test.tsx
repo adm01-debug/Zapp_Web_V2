@@ -149,6 +149,10 @@ describe('WizardRail — resumo da campanha calculado no servidor (X131)', () =>
     expect(tileText('Elegíveis para envio')).toContain('95,1%');
     expect(tileText('Bloqueados por supressão')).toContain('61');
     expect(tileText('Bloqueados por supressão')).toContain('4,9%');
+    // A duração também sai dos 1.187 elegíveis do servidor: pela contagem local
+    // (seleção vazia = 0 elegíveis) o tile ficaria em "—".
+    expect(tileText('Duração estimada')).toMatch(/~\d/);
+    expect(tileText('Duração estimada')).not.toContain('—');
     // A seleção manual está vazia e `countAudience` responderia 3: nenhum
     // número local pode ter alimentado o painel.
     expect(rpcMock).toHaveBeenCalledWith('talkx_resolve_audience', expect.objectContaining({ p_mode: 'count' }));

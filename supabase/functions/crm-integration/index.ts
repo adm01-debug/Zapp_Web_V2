@@ -130,6 +130,23 @@ async function withTimeout<T>(operation: PromiseLike<T>): Promise<T> {
   }
 }
 
+/**
+ * X048 — sinal de disponibilidade do CRM 360 para qualquer operador autenticado.
+ * Responde só o booleano (nada de fila, que continua restrita ao `health`) e
+ * NUNCA lança: erro, timeout ou rede caída viram `false`, para o front mostrar
+ * "CRM indisponível" em vez de tratar o 502 como "sem sinal".
+ */
+export async function checkExternalAvailability(
+  callRpc: () => PromiseLike<{ error: unknown }>,
+): Promise<{ external_reachable: boolean }> {
+  try {
+    const result = await withTimeout(callRpc());
+    return { external_reachable: !result.error };
+  } catch {
+    return { external_reachable: false };
+  }
+}
+
 type ContactLookupKind = '360' | 'intelligence' | 'sidebar';
 
 interface ContactLookupDependencies {
@@ -998,6 +1015,11 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       } else {
         data = { synced: false, queued: true, reason: first?.error_code || 'already_queued' };
       }
+    } else if (action === 'availability') {
+      // X048: qualquer operador autenticado (requireAuth + rate limit acima).
+      data = await checkExternalAvailability(
+        () => externalClient.rpc('get_contact_360_by_phone', { p_phone: '00000000' }),
+      );
     } else if (action === 'health') {
       if (!isServiceRequest && !isCronRequest) {
         const { data: isAdmin, error: adminError } = await canonical.rpc('is_admin_or_supervisor', { _user_id: userId });
