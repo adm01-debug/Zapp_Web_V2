@@ -76,15 +76,21 @@ teste, nem toca `.github/workflows`, `known-violations.json`, `replay-known-fail
 
 ## 4. Achados fora do escopo das PRs (não corrigidos aqui)
 
-1. **E2E logado morto na `main`** — o grupo `authenticated` falha antes de rodar qualquer teste, em
-   `restore-versioned-routine-owners`, com `[ownership] reason: sql-process-failed`. Causa: o SQL de
-   `scripts/e2e-isolated/routine-ownership.mjs` levanta `isolated_owner_precondition_rejected`
-   (`ON_ERROR_STOP=1` ⇒ psql sai != 0) quando o SHA256 de `pg_get_functiondef` de alguma das 8
-   rotinas fixas difere do valor cravado no arquivo. No banco oficial (PG 17.6) **3 dos 8 hashes já
-   não batem**: `enqueue_outbound_message`, `claim_outbound_message` e `mark_outbound_post_started`
-   — redefinidas por `20261113171600_agendadas_conexao_do_contato_caida.sql` e
-   `20261127200000_pd79_outbound_post_started.sql`, migrations posteriores ao comentário do arquivo.
-   Consequência: os fluxos 1, 5, 6, 7 e 8 de `docs/PRONTO_PRODUCAO.md` seguem sem prova de E2E.
+1. **E2E logado morto na `main`** — CORRIGIDO na PR #3535 nesta sessão. O grupo `authenticated`
+   falhava antes de rodar qualquer teste, em `restore-versioned-routine-owners`, com
+   `[ownership] reason: sql-process-failed`: o SQL de `scripts/e2e-isolated/routine-ownership.mjs`
+   levanta `isolated_owner_precondition_rejected` (`ON_ERROR_STOP=1` ⇒ psql sai != 0) quando o
+   SHA256 de `pg_get_functiondef` de alguma das 8 rotinas cravadas difere. Último run verde na
+   `main`: 29/11 10:33 UTC (`3a12cbb`); a `20261127200000_pd79_outbound_post_started.sql` entrou
+   em 29/11 21:54 BRT (#3433) e redefiniu `claim_outbound_message` e `mark_outbound_post_started`
+   sem atualizar os hashes. Para essas duas, o corpo da migration bate md5 exato com o de produção
+   (`852df0ff…` e `3bf8b4ed…`), então os hashes novos são os do replay. O hash de
+   `enqueue_outbound_message` foi **mantido**: nenhuma migration a tocou depois de 13/11 e o
+   replay segue produzindo o valor de 14/11 (#3069). Produção devolve outro SHA para ela só porque
+   guardou a função sem os comentários `--` (6.105 caracteres contra 8.433 no arquivo); normalizado,
+   o md5 é o mesmo (`4aecf18dae10e4756e39fd2cfc0d2d2a`) — mesma lógica, mesma checagem de
+   `send_messages`, sem efeito em produção. Até o primeiro run verde do `e2e-logado.yml` na `main`,
+   os fluxos 1, 5, 6, 7 e 8 de `docs/PRONTO_PRODUCAO.md` seguem sem prova de E2E.
 2. **Erro sem CORS no `talkx-link`** — as respostas 422 e 500 do `POST convert`
    (`supabase/functions/talkx-link/index.ts:299,302`) não mandam `getCorsHeaders(req)`, só o sucesso
    manda. Chamada de browser vê erro de CORS em vez da mensagem.
