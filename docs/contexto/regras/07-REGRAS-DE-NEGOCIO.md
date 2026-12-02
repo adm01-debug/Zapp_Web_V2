@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30d87d5577` · branch `main` · 2026-12-02 06:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `050fd9dc35` · branch `main` · 2026-12-02 06:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1888,6 +1888,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TalkXResumeBlocker | connection_not_connected \| outside_send_window \| recipients_suppressed | `src/hooks/integrations/useTalkXServerResumePrecheck.ts` |
 | SuppressionActivityAction | add \| remove \| update \| import \| export | `src/hooks/integrations/useTalkXSuppression.ts` |
 | SUPPRESSION_ACTIVITY_EVENT_TYPES | 'suppression_add', 'suppression_remove', 'suppression_update', 'suppression_import', 'suppression_export', | `src/hooks/integrations/useTalkXSuppression.ts` |
+| SuppressionReasonTone | informativo \| alerta \| crítico | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
+| SUPPRESSION_REASONS_QUERY_KEY | 'talkx-suppression-reasons' | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
 | TALKX_TEMPLATE_STATS_PERIODS | 7, 30, 90 | `src/hooks/integrations/useTalkXTemplateStats.ts` |
 | RealtimeChannelHealth | connecting \| connected \| error | `src/hooks/realtime/realtimeStatusStore.ts` |
 | RealtimeStatus | idle \| connecting \| connected \| disconnected | `src/hooks/realtime/realtimeStatusStore.ts` |
@@ -1930,9 +1932,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TeamConversationType | direct \| group \| department | `src/hooks/team-chat/teamChatTypes.ts` |
 | TeamMemberRole | owner \| admin \| member | `src/hooks/team-chat/teamChatTypes.ts` |
 | DEPARTMENT_AUDIT_ACTIONS | 'accept_invite', 'create_invite', 'join_department', 'leave_department', 'remove_member', 'update_settings', 'delete_department', 'create_department', 'update_role', 'kick_member', 'create_group', 'delete_group', 'whatsapp_updated', 'access_requested', 'invite_created', 'invite_revoked', 'invite_acc … | `src/hooks/team-chat/teamChatTypes.ts` |
-| TeamMessageStatusType | sending \| sent \| delivered \| read \| failed \| deleted | `src/hooks/team-chat/teamMessageStatus.ts` |
-| TeamFileKind | image \| document \| audio \| other | `src/hooks/team-chat/useTeamFiles.ts` |
-| … +181 linhas — lista completa em `context.json` | | |
+| … +183 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3051,6 +3051,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   qc.invalidateQueries({ queryKey: ['talkx-segments'] }); // Publicar/editar/excluir segmento muda o estoque e a origem dos KPIs: sem // isto o total do topo fica velho até o próximo recarregamento. qc.invalidateQueries({ queryKey: LIBRARY_STATS_QUERY_KEY });
   ```
+- **invalidate()** — `src/hooks/integrations/useTalkXSuppressionReasons.ts`
+  ```
+  qc.invalidateQueries({ queryKey: SUPPRESSION_REASONS_QUERY_KEY });
+  ```
 - **invalidate()** — `src/hooks/integrations/useTalkXTemplates.ts`
   ```
   qc.invalidateQueries({ queryKey: ['talkx-templates'] });
@@ -3910,6 +3914,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CONTACT_OVERSCAN` | `6` | `src/components/talkx/TalkXContactSelector.tsx` |
 | `FIELD` | `'h-9 text-xs bg-input/40 border-border/70'` | `src/components/talkx/TalkXInteractiveEditor.tsx` |
 | `REFETCH` | `4000` | `src/components/talkx/TalkXLiveMonitor.tsx` |
+| `OTHER_REASON` | `'__outro'` | `src/components/talkx/TalkXSuppression.tsx` |
 | `ADD_CONTACT_LIST_LIMIT` | `50` | `src/components/talkx/TalkXSuppression.tsx` |
 | `CONTACT_SEARCH_DEBOUNCE_MS` | `300` | `src/components/talkx/TalkXSuppression.tsx` |
 | `PHONE_MIN_DIGITS` | `10` | `src/components/talkx/TalkXSuppression.tsx` |
@@ -3968,7 +3973,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `NOTA` | `'text-2xs text-foreground-secondary'` | `src/components/talkx/tracking/TalkXAbTestResults.tsx` |
 | `SPARK_POINTS` | `7` | `src/components/talkx/tracking/TalkXLiveKpiRow.tsx` |
 | `MAX_DAY_OPTIONS` | `31` | `src/components/talkx/tracking/TalkXMonitorHeader.tsx` |
-| `PAGE_SIZE` | `50` | `src/components/talkx/tracking/TalkXRecipientsTable.tsx` |
 | `DATA_JOB_GRACE_CYCLES` | `2` | `src/components/talkx/tracking/talkxDataJobs.ts` |
 | `TALKX_STALL_MIN_MS` | `180` | `src/components/talkx/tracking/talkxHealth.ts` |
 | `TALKX_RATE_WINDOW_MIN` | `5` | `src/components/talkx/tracking/talkxHealth.ts` |
@@ -4162,6 +4166,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gcTime: 60 * 60 * 1000,` | `src/hooks/integrations/useTalkXInsights.ts` |
 | `staleTime: 60 * 60 * 1000,` | `src/hooks/integrations/useTalkXInsights.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/integrations/useTalkXSettings.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
 | `const HORA = 60 * 60 * 1000;` | `src/hooks/security/useAuditLogDashboard.ts` |
 | `return new Date(agora - period * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/security/useContactAuditTrail.ts` |
 | `export const SLA_ALERT_DEDUPE_TTL_MS = 24 * 60 * 60 * 1000;` | `src/hooks/sla/useSLANotifications.ts` |
@@ -4311,8 +4316,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_window := interval '60 seconds';` | `supabase/migrations/20261007000311_catalogo_rate_limit_politica_confiavel.sql` |
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
-| `-- create or replace function public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text default 'B …` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| … +100 linhas — lista completa em `context.json` | |
+| … +101 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4757,7 +4761,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1929 linhas — lista completa em `context.json` | |
+| … +1932 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4834,7 +4838,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24050 testes em 2551 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24065 testes em 2552 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5138,7 +5142,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContactSearchV2.test.tsx` | 17 | useContactSearchV2 — busca na primeira letra, no debounce curto · consulta a RPC local no debounce (≤ 300 ms) e devolve o resultado · espaço em volta não vira busca e o campo vazio não consulta · useContactSearchV2 — corrida entre buscas … |
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
-| … +2251 linhas — lista completa em `context.json` | | |
+| … +2252 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

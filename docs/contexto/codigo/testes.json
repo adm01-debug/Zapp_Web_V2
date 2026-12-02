@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2946,
+ "total": 2947,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2642
+  "unit": 2643
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2204
+   "arquivos": 2205
   },
   {
    "padrao": "outro",
@@ -13280,6 +13280,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+   "tipo": "unit",
+   "linhas": 175,
+   "testa": [
+    "src/components/talkx/TalkXLiveMonitor.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
    "tipo": "unit",
    "linhas": 306,
@@ -13736,11 +13745,11 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
    "tipo": "unit",
-   "linhas": 514,
+   "linhas": 541,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
@@ -13763,7 +13772,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.authoring.test.tsx",
    "tipo": "unit",
-   "linhas": 260,
+   "linhas": 263,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
@@ -13844,11 +13853,12 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 251,
    "testa": [
-    "src/components/talkx/TalkXSuppression.tsx"
+    "src/components/talkx/TalkXSuppression.tsx",
+    "src/hooks/integrations/useTalkXSuppressionReasons.ts"
    ],
-   "casos": 3
+   "casos": 11
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplateEditor.campos.test.tsx",
@@ -27662,7 +27672,7 @@
   "src/components/talkx/TalkXContactSelector.tsx": 1,
   "src/components/talkx/TalkXHelp.tsx": 1,
   "src/components/talkx/TalkXInteractiveEditor.tsx": 1,
-  "src/components/talkx/TalkXLiveMonitor.tsx": 7,
+  "src/components/talkx/TalkXLiveMonitor.tsx": 8,
   "src/components/talkx/TalkXMediaDropzone.tsx": 1,
   "src/components/talkx/TalkXMessageEditor.tsx": 3,
   "src/components/talkx/TalkXMessagePreview.tsx": 1,
@@ -28135,6 +28145,7 @@
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": 1,
   "src/hooks/integrations/useTalkXServiceStatus.ts": 2,
   "src/hooks/integrations/useTalkXSuppression.ts": 2,
+  "src/hooks/integrations/useTalkXSuppressionReasons.ts": 1,
   "src/hooks/integrations/useTalkXTemplateStats.ts": 1,
   "src/hooks/integrations/useTalkXTemplates.ts": 6,
   "src/hooks/integrations/useTalkXTemplatesConversion.ts": 1,

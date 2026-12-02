@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30d87d557720983b037f65fdc39a79d3cbcc1472",
+  "sha": "050fd9dc359564333436372ab8b836e2f4b05e2e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 06:27 UTC",
-  "files_total": 14920,
-  "code_files": 8425,
-  "code_lines": 1274117
+  "generated_at": "2026-12-02 06:36 UTC",
+  "files_total": 14923,
+  "code_files": 8428,
+  "code_lines": 1274714
  },
  "version": "1.3.2",
- "facts_hash": "261da75bc7f58602",
+ "facts_hash": "1d413857c9e746d3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2586,
-   ".ts": 2121,
+   ".tsx": 2588,
+   ".ts": 2122,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74708,7 +74708,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2408,
+  "components_count": 2410,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76527,6 +76527,10 @@
     "file": "src/hooks/integrations/useTalkXSuppression.ts"
    },
    {
+    "name": "useTalkXSuppressionReasons",
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts"
+   },
+   {
     "name": "useTalkXTemplateLibraryStats",
     "file": "src/hooks/integrations/useTalkXTemplateStats.ts"
    },
@@ -78250,8 +78254,8 @@
   },
   {
    "module": "src/components",
-   "files": 2406,
-   "lines": 409973,
+   "files": 2408,
+   "lines": 410419,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78598,8 +78602,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1109,
-   "lines": 180461,
+   "files": 1110,
+   "lines": 180612,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -85988,7 +85992,6 @@
     "src/components/talkx/TalkXAnalytics.tsx"
    ],
    "talkx_campaign_recipients_page": [
-    "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
     "src/hooks/integrations/useTalkXRecipientsPage.ts"
    ],
    "talkx_campaign_report": [
@@ -89519,6 +89522,16 @@
     "file": "src/hooks/integrations/useTalkXSuppression.ts",
     "name": "SUPPRESSION_ACTIVITY_EVENT_TYPES",
     "values": "'suppression_add', 'suppression_remove', 'suppression_update', 'suppression_import', 'suppression_export',"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+    "name": "SuppressionReasonTone",
+    "values": "informativo | alerta | crítico"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+    "name": "SUPPRESSION_REASONS_QUERY_KEY",
+    "values": "'talkx-suppression-reasons'"
    },
    {
     "file": "src/hooks/integrations/useTalkXTemplateStats.ts",
@@ -95712,6 +95725,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
     "msg": ">\n          <p className={NOTA}>Não foi possível carregar o resultado por variante.</p>\n          {onRetry && (\n            <button\n              type="
    },
@@ -97074,6 +97091,14 @@
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
     "msg": "Selecione ao menos um segmento."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+    "msg": "O nome do motivo não pode ficar vazio."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+    "msg": "Use ao menos uma letra no nome do motivo."
    },
    {
     "file": "src/hooks/integrations/useTalkXTemplates.ts",
@@ -102052,6 +102077,10 @@
     "text": "segmentos não pode abrir construtor nenhum: cai na biblioteca."
    },
    {
+    "file": "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
+    "text": "(a RLS e a guarda do banco aplicam a mesma regra)."
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
     "text": "divide por tamanho de array nem reimplementa a regra."
    },
@@ -102106,14 +102135,6 @@
    {
     "file": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
     "text": "Bloquear é do gestor (admin/supervisor): mesma regra do banco (talkx_block_recipient"
-   },
-   {
-    "file": "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
-    "text": "cliente mínimo tipado aqui, sem `any` solto e sem eslint-disable."
-   },
-   {
-    "file": "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
-    "text": "Só a primeira página mostra o esqueleto: carregar mais não pode apagar a lista."
    },
    {
     "file": "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
@@ -104066,6 +104087,10 @@
    {
     "file": "src/hooks/integrations/useTalkXSuppression.ts",
     "text": "atividade é da lista do mesmo jeito; o que o usuário não pode ver, o RLS barra."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+    "text": "A RLS filtra o UPDATE em silêncio: 0 linhas = sem permissão."
    },
    {
     "file": "src/hooks/integrations/useTalkXTemplateStats.ts",
@@ -118596,6 +118621,11 @@
    },
    {
     "file": "src/components/talkx/TalkXSuppression.tsx",
+    "name": "OTHER_REASON",
+    "value": "'__outro'"
+   },
+   {
+    "file": "src/components/talkx/TalkXSuppression.tsx",
     "name": "ADD_CONTACT_LIST_LIMIT",
     "value": "50"
    },
@@ -118883,11 +118913,6 @@
     "file": "src/components/talkx/tracking/TalkXMonitorHeader.tsx",
     "name": "MAX_DAY_OPTIONS",
     "value": "31"
-   },
-   {
-    "file": "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
-    "name": "PAGE_SIZE",
-    "value": "50"
    },
    {
     "file": "src/components/talkx/tracking/talkxDataJobs.ts",
@@ -140169,6 +140194,12 @@
     "body": "qc.invalidateQueries({ queryKey: ['talkx-segments'] }); // Publicar/editar/excluir segmento muda o estoque e a origem dos KPIs: sem // isto o total do topo fica velho até o próximo recarregamento. qc.invalidateQueries({ queryKey: LIBRARY_STATS_QUERY_KEY });"
    },
    {
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+    "name": "invalidate",
+    "params": "",
+    "body": "qc.invalidateQueries({ queryKey: SUPPRESSION_REASONS_QUERY_KEY });"
+   },
+   {
     "file": "src/hooks/integrations/useTalkXTemplates.ts",
     "name": "invalidate",
     "params": "",
@@ -141464,6 +141495,10 @@
    },
    {
     "file": "src/hooks/integrations/useTalkXSettings.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
@@ -181223,6 +181258,30 @@
     "name": "sem payload da RPC a faixa usa a campanha e nao inventa comparativo"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+    "name": "X150 — tabela unificada de destinatários no Monitor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+    "name": "mostra a linha com mensagem e erro, sem abrir uma segunda paginação"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+    "name": "a busca vai à RPC paginada do Monitor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+    "name": "o filtro de status mantém o nome acessível "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+    "name": "sem próxima página não há "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+    "name": "ação de linha concluída invalida a chave que a lista usa"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
     "name": "matriz de estados — TalkXLiveMonitor (X047c)"
    },
@@ -182540,6 +182599,10 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
+    "name": "X071 — motivo só com espaços mantém o Remover travado e nada chega ao banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
     "name": "erro da mutação aparece em aviso, não em sucesso"
    },
    {
@@ -182836,19 +182899,51 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
-    "name": "TalkXSuppression · modal Gerenciar motivos (X182/T06-057)"
+    "name": "X070 — catálogo de motivos de supressão"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
-    "name": "lista os motivos de sistema com o uso de cada um"
+    "name": "lista os motivos do banco com "
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
-    "name": "marca cada motivo como de sistema, sem ação de desativar"
+    "name": "motivo do sistema não tem renomear nem desativar"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
-    "name": "fecha pelo botão Fechar"
+    "name": "cria um motivo com code em slug aceito pela CHECK do banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "rótulo duplicado vira aviso claro"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "renomeia um motivo que não é do sistema"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "desativa e reativa motivos que não são do sistema"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "UPDATE barrado pela RLS (0 linhas) avisa falta de permissão, não sucesso"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "perfil sem admin/supervisor só lê"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "erro ao ler o catálogo mostra o aviso e os motivos do sistema, sem escrita"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "o Adicionar lista só os motivos ativos e grava o reason_code do catálogo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+    "name": "reasonCodeFromLabel gera só [a-z_]"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXTemplateEditor.campos.test.tsx",
@@ -351340,7 +351435,7 @@
   },
   "src/components/talkx/TalkXLiveMonitor.tsx": {
    "path": "src/components/talkx/TalkXLiveMonitor.tsx",
-   "lines": 397,
+   "lines": 384,
    "exports": [
     "function TalkXLiveMonitor"
    ],
@@ -351633,7 +351728,7 @@
   },
   "src/components/talkx/TalkXSuppression.tsx": {
    "path": "src/components/talkx/TalkXSuppression.tsx",
-   "lines": 900,
+   "lines": 918,
    "exports": [
     "function TalkXSuppression"
    ],
@@ -351667,6 +351762,10 @@
     "Opt-out/LGPD não pode ser afrouxado pela edição; remova com a confirmação obrigatória."
    ],
    "params": [
+    {
+     "name": "OTHER_REASON",
+     "value": "'__outro'"
+    },
     {
      "name": "ADD_CONTACT_LIST_LIMIT",
      "value": "50"
@@ -353805,6 +353904,19 @@
     "sem payload da RPC a faixa usa a campanha e nao inventa comparativo"
    ]
   },
+  "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+   "lines": 175,
+   "is_test": true,
+   "tests": [
+    "X150 — tabela unificada de destinatários no Monitor",
+    "mostra a linha com mensagem e erro, sem abrir uma segunda paginação",
+    "a busca vai à RPC paginada do Monitor",
+    "o filtro de status mantém o nome acessível ",
+    "sem próxima página não há ",
+    "ação de linha concluída invalida a chave que a lista usa"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
    "lines": 306,
@@ -354523,8 +354635,14 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
-   "lines": 514,
+   "lines": 541,
    "is_test": true,
+   "params": [
+    {
+     "name": "MOTIVO_REMOCAO",
+     "value": "'Cliente pediu para voltar a receber'"
+    }
+   ],
    "temporal": [
     "const ontem = new Date(Date.now() - 24 * 60 * 60 * 1000);"
    ],
@@ -354542,6 +354660,7 @@
     "edição em massa não rebaixa opt-out/LGPD para manual em silêncio",
     "remoção em massa usa texto de confirmação da seleção no plural",
     "abre a data de expiração convertida para a data local do usuário",
+    "X071 — motivo só com espaços mantém o Remover travado e nada chega ao banco",
     "erro da mutação aparece em aviso, não em sucesso"
    ]
   },
@@ -354586,7 +354705,7 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.authoring.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.authoring.test.tsx",
-   "lines": 260,
+   "lines": 263,
    "is_test": true,
    "rule_comments": [
     "consulta com .order(...).limit(...) — o mock precisa aceitar o encadeamento."
@@ -354750,13 +354869,24 @@
   },
   "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
-   "lines": 154,
+   "lines": 251,
    "is_test": true,
+   "rule_comments": [
+    "barrado pela RLS (0 linhas) virando aviso de permissão, perfil sem papel só"
+   ],
    "tests": [
-    "TalkXSuppression · modal Gerenciar motivos (X182/T06-057)",
-    "lista os motivos de sistema com o uso de cada um",
-    "marca cada motivo como de sistema, sem ação de desativar",
-    "fecha pelo botão Fechar"
+    "X070 — catálogo de motivos de supressão",
+    "lista os motivos do banco com ",
+    "motivo do sistema não tem renomear nem desativar",
+    "cria um motivo com code em slug aceito pela CHECK do banco",
+    "rótulo duplicado vira aviso claro",
+    "renomeia um motivo que não é do sistema",
+    "desativa e reativa motivos que não são do sistema",
+    "UPDATE barrado pela RLS (0 linhas) avisa falta de permissão, não sucesso",
+    "perfil sem admin/supervisor só lê",
+    "erro ao ler o catálogo mostra o aviso e os motivos do sistema, sem escrita",
+    "o Adicionar lista só os motivos ativos e grava o reason_code do catálogo",
+    "reasonCodeFromLabel gera só [a-z_]"
    ]
   },
   "src/components/talkx/__tests__/TalkXTemplateEditor.campos.test.tsx": {
@@ -357683,6 +357813,19 @@
     }
    ]
   },
+  "src/components/talkx/suppression/SuppressionReasonsDialog.tsx": {
+   "path": "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
+   "lines": 144,
+   "exports": [
+    "function SuppressionReasonsDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "(a RLS e a guarda do banco aplicam a mesma regra)."
+   ]
+  },
   "src/components/talkx/tracking/TalkXAbTestResults.tsx": {
    "path": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
    "lines": 177,
@@ -357906,7 +358049,7 @@
   },
   "src/components/talkx/tracking/TalkXRecipientsTable.tsx": {
    "path": "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
-   "lines": 227,
+   "lines": 222,
    "exports": [
     "type RecipientRow",
     "type RecipientKpis",
@@ -357914,20 +358057,7 @@
     "type SegmentOption",
     "function TalkXRecipientsTable"
    ],
-   "rpc": [
-    "talkx_campaign_recipients_page"
-   ],
-   "params": [
-    {
-     "name": "PAGE_SIZE",
-     "value": "50"
-    }
-   ],
-   "rule_comments": [
-    "cliente mínimo tipado aqui, sem `any` solto e sem eslint-disable.",
-    "Só a primeira página mostra o esqueleto: carregar mais não pode apagar a lista."
-   ],
-   "doc": "TalkXRecipientsTable.tsx — N-131: aba Destinatários da campanha em andamento. Lista os destinatários por paginação de cursor (keyset) via RPC `talkx_campaign_recipients_page`, com filtro por status, busca por nome/telefone e KPIs calculados no servidor (nunca contados sobre a página carregada). Sem …"
+   "doc": "TalkXRecipientsTable.tsx — N-131/X150: tabela única de destinatários da campanha. Lista os destinatários por paginação de cursor (keyset) via RPC `talkx_campaign_recipients_page` (hook `useTalkXRecipientsPage`), com filtro por status, busca por nome/telefone, \"Carregar mais\" e KPIs calculados no ser …"
   },
   "src/components/talkx/tracking/TalkXResumeChecklist.tsx": {
    "path": "src/components/talkx/tracking/TalkXResumeChecklist.tsx",
@@ -384719,7 +384849,7 @@
   },
   "src/hooks/integrations/useTalkXRecipientsPage.ts": {
    "path": "src/hooks/integrations/useTalkXRecipientsPage.ts",
-   "lines": 183,
+   "lines": 186,
    "exports": [
     "interface TalkXRecipientPageRow",
     "interface TalkXRecipientsPageKpis",
@@ -385353,6 +385483,49 @@
    "hooks": [
     "useTalkXSuppressionActivity",
     "useTalkXSuppressionStats"
+   ]
+  },
+  "src/hooks/integrations/useTalkXSuppressionReasons.ts": {
+   "path": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+   "lines": 148,
+   "exports": [
+    "type SuppressionReasonTone",
+    "interface SuppressionReason",
+    "const SUPPRESSION_REASONS_QUERY_KEY",
+    "const SYSTEM_REASONS_FALLBACK",
+    "function reasonCodeFromLabel",
+    "function suppressionReasonErrorMessage",
+    "function useTalkXSuppressionReasons"
+   ],
+   "errors": [
+    "O nome do motivo não pode ficar vazio.",
+    "Use ao menos uma letra no nome do motivo."
+   ],
+   "enums": [
+    {
+     "name": "SuppressionReasonTone",
+     "values": "informativo | alerta | crítico"
+    },
+    {
+     "name": "SUPPRESSION_REASONS_QUERY_KEY",
+     "values": "'talkx-suppression-reasons'"
+    }
+   ],
+   "rule_comments": [
+    "A RLS filtra o UPDATE em silêncio: 0 linhas = sem permissão."
+   ],
+   "hooks": [
+    "useTalkXSuppressionReasons"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidate",
+     "params": "",
+     "body": "qc.invalidateQueries({ queryKey: SUPPRESSION_REASONS_QUERY_KEY });"
+    }
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/integrations/useTalkXTemplateStats.ts": {
@@ -441778,10 +441951,32 @@
   }
  },
  "git": {
-  "sha": "30d87d557720983b037f65fdc39a79d3cbcc1472",
+  "sha": "050fd9dc359564333436372ab8b836e2f4b05e2e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "050fd9d",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)",
+    "files": [
+     "docs/pendencias/tabela-de-motivos-de-supressa-o-x070.md",
+     "docs/pendencias/tabela-unificada-de-destinata-rios-x150.md",
+     "docs/pendencias/trilha-da-supressa-o-e-fim-do-delete-fa-sico-x071.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXLiveMonitor.tsx",
+     "src/components/talkx/TalkXSuppression.tsx",
+     "src/components/talkx/__tests__/TalkXLiveMonitor.recipientsTable.test.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.authoring.test.tsx",
+     "src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx",
+     "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
+     "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
+     "src/hooks/integrations/useTalkXRecipientsPage.ts",
+     "src/hooks/integrations/useTalkXSuppressionReasons.ts"
+    ]
+   },
    {
     "sha": "30d87d5",
     "date": "2026-12-02",
@@ -442410,26 +442605,6 @@
      "supabase/functions/_shared/evolution-media.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts"
     ]
-   },
-   {
-    "sha": "2fa4d67",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Badge \"Teams\" da barra lateral conta não lidas com o Team Chat fechado (F83/SL-043/TC-76) (#3488)",
-    "files": [
-     "docs/pendencias/badge-teams-na-barra-lateral-f83.md",
-     "docs/pendencias/badge-teams-na-barra-lateral-sl043.md",
-     "docs/pendencias/badge-teams-na-barra-lateral-tc76.md",
-     "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
-     "src/hooks/inbox/useInboxUnreadTotal.ts",
-     "src/hooks/team-chat/README.md",
-     "src/hooks/team-chat/__tests__/queryKeys.test.ts",
-     "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx",
-     "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
-     "src/hooks/team-chat/queryKeys.ts",
-     "src/hooks/team-chat/useTeamMessages.ts",
-     "src/hooks/team-chat/useTeamUnreadTotal.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -442442,11 +442617,11 @@
     8
    ],
    [
-    "src/components/team-chat/TeamChatPanel.tsx",
+    "docs/talkx/ESTADOS.md",
     3
    ],
    [
-    "src/hooks/team-chat/README.md",
+    "src/components/team-chat/TeamChatPanel.tsx",
     3
    ],
    [
@@ -442490,6 +442665,10 @@
     2
    ],
    [
+    "src/hooks/team-chat/README.md",
+    2
+   ],
+   [
     "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
     2
    ],
@@ -442507,10 +442686,6 @@
    ],
    [
     "docs/qa/00-RESUMO.md",
-    2
-   ],
-   [
-    "docs/qa/01-INVENTARIO.md",
     2
    ]
   ]

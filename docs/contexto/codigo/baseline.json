@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30d87d557720983b037f65fdc39a79d3cbcc1472",
+  "commit": "050fd9dc359564333436372ab8b836e2f4b05e2e",
   "branch": "main",
-  "data_commit": "2026-12-02T06:25:44Z",
+  "data_commit": "2026-12-02T06:35:28Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "050fd9dc",
+    "data": "2026-12-02",
+    "assunto": "Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)"
+   },
    {
     "sha": "30d87d55",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "a31a563c",
     "data": "2026-12-01",
     "assunto": "Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e"
-   },
-   {
-    "sha": "b708b67c",
-    "data": "2026-12-01",
-    "assunto": "Team Chat: fixar, arquivar, renomear, sair e transferir propriedade passam a funcionar no cabeçalho (F66) (#3496)"
    }
   ],
-  "arquivos_mudados_7d": 2221,
+  "arquivos_mudados_7d": 2231,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -156,15 +156,15 @@
     "mudancas": 538
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 430
-   },
-   {
     "pasta": "docs/_arquivo/analise-prs",
     "mudancas": 429
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/fix",
+    "mudancas": 424
+   },
+   {
+    "pasta": "src/components/talkx",
     "mudancas": 424
    },
    {
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 169
+    "mudancas": 171
    },
    {
     "pasta": "src/components/dashboard",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/copilot-live/index.test.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "playwright.config.ts",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15072,
-  "arquivos_codigo": 5359,
-  "linhas_codigo": 992360,
+  "arquivos_total": 15075,
+  "arquivos_codigo": 5362,
+  "linhas_codigo": 992957,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 966,
-  "hooks": 552,
+  "componentes": 967,
+  "hooks": 553,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2946,
+  "testes": 2947,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2406,
-   "linhas": 409973
+   "arquivos": 2408,
+   "linhas": 410419
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1109,
-   "linhas": 180461
+   "arquivos": 1110,
+   "linhas": 180612
   },
   "src/i18n": {
    "arquivos": 2,

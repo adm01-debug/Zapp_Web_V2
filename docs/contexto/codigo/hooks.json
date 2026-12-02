@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 552,
+ "total": 553,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -9901,7 +9901,7 @@
    "hooks_exportados": [
     "useTalkXRecipientsPage"
    ],
-   "linhas": 183,
+   "linhas": 186,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [
@@ -9914,9 +9914,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/talkx/TalkXLiveMonitor.tsx"
+    "src/components/talkx/TalkXLiveMonitor.tsx",
+    "src/components/talkx/tracking/TalkXRecipientsTable.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -10125,6 +10126,29 @@
     "src/components/talkx/TalkXSuppression.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+   "hooks_exportados": [
+    "useTalkXSuppressionReasons"
+   ],
+   "linhas": 148,
+   "dominio": "hooks/integrations",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/talkx/TalkXSuppression.tsx",
+    "src/components/talkx/suppression/SuppressionReasonsDialog.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXTemplates.ts",
@@ -12338,7 +12362,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 966,
+ "total": 967,
  "orfaos": 37,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -3711,7 +3711,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -11679,7 +11679,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -12055,6 +12055,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
+   "exports": [
+    "SuppressionReasonsDialog"
+   ],
+   "export_default": null,
+   "linhas": 144,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/TalkXAnalytics.tsx",
    "exports": [
     "TalkXAnalytics"
@@ -12223,7 +12239,7 @@
     "TalkXLiveMonitor"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 384,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXConnectionStatus",
@@ -12370,13 +12386,14 @@
     "TalkXSuppression"
    ],
    "export_default": null,
-   "linhas": 900,
+   "linhas": 918,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAuth",
     "useDebounce",
     "useTalkXFilterState",
     "useTalkXSuppressionActivity",
+    "useTalkXSuppressionReasons",
     "useTalkXSuppressionStats"
    ],
    "tabelas": [
@@ -12687,12 +12704,14 @@
     "TalkXRecipientsTable"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 222,
    "dominio": "components/talkx",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useTalkXRecipientsPage"
+   ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -14540,7 +14559,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 181,
+   "usado_por": 182,
    "orfao": false
   },
   {
@@ -14554,7 +14573,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "orfao": false
   },
   {
