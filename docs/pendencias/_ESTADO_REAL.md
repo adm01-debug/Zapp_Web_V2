@@ -40,24 +40,39 @@ está pronto" passa por **refutação adversarial de duas lentes** (ligação po
 do escopo): um componente que exista sem estar ligado, ou uma entrega que cubra só parte do
 critério de aceite, volta para "ainda falta".
 
-Resultado dos **32 primeiros**: **9 sobreviveram à refutação** como já entregues — **28%**. A
-refutação derrubou vários que na primeira leitura pareciam prontos, e é por isso que o número
-honesto é esse, não o da primeira passada. Os outros 53 itens estão em revisão; esta linha será
-atualizada com o total.
+**Resultado dos 85, completo**: **26 sobreviveram à refutação** como já entregues — **31%**. A
+refutação derrubou vários que na primeira leitura pareciam prontos (a primeira passada dava 44%),
+e é por isso que o número honesto é 31%.
 
-Os 9 estão marcados `✅ ENTREGUE (reverificado em 02/12/2026)` no próprio arquivo, com a prova
-(arquivo:linha ou objeto do banco) e o registro de que nenhuma lente derrubou: B4, TC-59, L-11,
-U03, IA-075, S066, S067, S070 e ARQ-19.
+Os 26 estão marcados `✅ ENTREGUE (reverificado em 02/12/2026)` no próprio arquivo, com a prova
+(arquivo:linha ou objeto do banco) e o registro de que nenhuma lente derrubou:
+
+| | | |
+|---|---|---|
+| A11Y-CRM-01 | ARQ-19 | B4 |
+| B8 | DASH-024 | DASH-032 |
+| DASH-034 | DASH-084 | F72 |
+| F89 | IA-075 | L-11 |
+| OBS-3 | S019 | S026 |
+| S066 | S067 | S070 |
+| SEC-02 | TC-59 | U03 |
+| U04 | X118 | X140 |
+| X143 | X156 | |
+
+Os outros 59: **34** ainda faltam de verdade, **20** dependem do dono (DDL em produção, segredo,
+decisão de negócio, pessoa real) e **1** ficou incerto pela via somente-leitura. Um dos "fecha
+rápido" era o **X095**, e ele foi entregue no mesmo dia (`envio-de-arquivo-no-lugar-da-url-x095.md`).
 
 Exemplo do padrão, conferido à mão: **A11Y-CRM-01** ("faltam 2 aria-labels") estava `PARCIAL`,
 mas os dois existem — `ContactDetailPanel.tsx:552` e `ContactNotes.tsx:249`.
 
 ### Estimativa do que realmente falta
 
-Dos ~877 itens não entregues, aplicando as duas correções medidas (**17%** de duplicatas e
-**28%** de já-entregues no que resta): sobram de verdade da ordem de **~520 itens distintos** —
-e boa parte deles depende do dono (DDL em produção, segredo, decisão de negócio, pessoa de
-verdade). O número exato sai quando a reverificação dos 85 P1 terminar e for estendida a P2/P3.
+Dos ~877 itens não entregues, aplicando as duas correções **medidas** (17% de duplicatas e 31%
+de já-entregues no que resta): sobram de verdade da ordem de **~500 itens distintos** — e, pela
+proporção medida nos 85 P1, cerca de **1 em cada 4** depende do dono (DDL em produção, segredo,
+decisão de negócio, pessoa real), não de engenharia. A medição foi feita só na faixa P1; estender
+a P2/P3 deve mexer no número, e é trabalho de reverificação, não de implementação.
 
 ## O gargalo real não é o backlog
 
