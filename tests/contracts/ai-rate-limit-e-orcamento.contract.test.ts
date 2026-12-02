@@ -116,7 +116,7 @@ function stubDeno(comEnv = true): void {
           ? ({
               SUPABASE_URL: 'https://projeto.teste.supabase.co',
               SUPABASE_SERVICE_ROLE_KEY: 'service-role-ficticia',
-              FAKE_PROVIDER_KEY: 'segredo-de-provedor-ficticio',
+              OPENAI_API_KEY: 'segredo-de-provedor-ficticio',
             }[key])
           : undefined,
     },
@@ -756,8 +756,14 @@ function provedorDoTeste(): Record<string, unknown> {
     id: 'p-deepseek',
     name: 'DeepSeek',
     provider_type: 'openai_compatible',
-    api_endpoint: 'https://provedor.teste/v1/chat/completions',
-    api_key_secret_name: 'FAKE_PROVIDER_KEY',
+    // IA-017 (#3502): o secret só sai para o host VINCULADO a ele em
+    // `AI_PROVIDER_SECRET_HOSTS` (`_shared/ai-provider-egress.ts`), e o nome tem
+    // de estar em `AI_PROVIDER_SECRET_ALLOWLIST`. Com um par inventado,
+    // `requireSecret` recusa com ProviderConfigError ANTES da reserva de
+    // orçamento e do fetch dublado. A rede é dublada aqui, então o host só
+    // precisa casar com o vínculo.
+    api_endpoint: 'https://api.openai.com/v1/chat/completions',
+    api_key_secret_name: 'OPENAI_API_KEY',
     model: 'deepseek-chat',
     system_prompt: null,
     config: null,
