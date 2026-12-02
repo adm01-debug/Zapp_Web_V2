@@ -132,7 +132,7 @@ export default defineConfig({
       // As specs do módulo MAPA (E71-E74) ficam de fora: usam sessão FALSA e não
       // podem depender do login real — ver o projeto `chromium-mapa` abaixo.
       name: 'chromium-authenticated',
-      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts|dashboard-smoke\.spec\.ts/,
+      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts|contatos-linha-de-base-jornada1\.spec\.ts|dashboard-smoke\.spec\.ts/,
       retries: RETRIES_LOGADOS,
       dependencies: ['setup'],
       use: {
@@ -169,6 +169,14 @@ export default defineConfig({
       // nenhuma sessão salva alimentar esta régua.
       name: 'chromium-tarefas-linha-de-base',
       testMatch: /tarefas-linha-de-base\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], storageState: { cookies: [], origins: [] } },
+    },
+    {
+      // CT-001 do PLANO_CONTATOS_POR_JORNADA: linha de base (cliques e segundos) de
+      // Contatos até a conversa aberta. Sessão FALSA, backend mockado e rede real
+      // barrada — DESLOGADO (sem `setup`, sem secrets). Só mede; não entra no job de PR.
+      name: 'chromium-contatos-linha-de-base',
+      testMatch: /contatos-linha-de-base-jornada1\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], storageState: { cookies: [], origins: [] } },
     },
     {
