@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a3de236308823ab083d664a75d04aa6b25f85e7c",
+  "commit": "d536c046d94aac26d6f4c93bf61a2edda778f8b3",
   "branch": "main",
-  "data_commit": "2026-12-02T07:18:11Z",
+  "data_commit": "2026-12-02T07:28:11Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d536c046",
+    "data": "2026-12-02",
+    "assunto": "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)"
+   },
    {
     "sha": "a3de2363",
     "data": "2026-12-02",
@@ -126,11 +131,6 @@
     "sha": "efa252dc",
     "data": "2026-12-01",
     "assunto": "IA: matriz de contrato dos provedores, cancelamento com resposta em voo e E2E do percurso de IA (IA-182/185/186) (#3509)"
-   },
-   {
-    "sha": "9ca99b5d",
-    "data": "2026-12-01",
-    "assunto": "Reescrita com desfazer e comparação, registro de uso da sugestão de IA após o envio e estados dos painéis de IA (IA-072,"
    }
   ],
   "arquivos_mudados_7d": 2246,

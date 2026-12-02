@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)",
    "E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)",
    "Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)",
    "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)",
-   "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)",
-   "Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)"
+   "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

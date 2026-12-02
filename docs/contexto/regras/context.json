@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a3de236308823ab083d664a75d04aa6b25f85e7c",
+  "sha": "d536c046d94aac26d6f4c93bf61a2edda778f8b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-02 07:24 UTC",
+  "generated_at": "2026-12-02 08:23 UTC",
   "files_total": 14926,
   "code_files": 8431,
   "code_lines": 1275267
@@ -442121,10 +442121,19 @@
   }
  },
  "git": {
-  "sha": "a3de236308823ab083d664a75d04aa6b25f85e7c",
+  "sha": "d536c046d94aac26d6f4c93bf61a2edda778f8b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d536c04",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)",
+    "files": [
+     "docs/PRONTO_PRODUCAO.md"
+    ]
+   },
    {
     "sha": "a3de236",
     "date": "2026-12-02",
@@ -442738,38 +442747,6 @@
      "supabase/functions/copilot-live/index.test.ts",
      "supabase/functions/voice-agent/index.test.ts"
     ]
-   },
-   {
-    "sha": "b708b67",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Team Chat: fixar, arquivar, renomear, sair e transferir propriedade passam a funcionar no cabeçalho (F66) (#3496)",
-    "files": [
-     "docs/pendencias/cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md",
-     "src/components/team-chat/GroupManagementDialog.tsx",
-     "src/components/team-chat/TeamChatHeader.tsx",
-     "src/components/team-chat/TeamChatPanel.tsx",
-     "src/components/team-chat/TeamConversationList.tsx",
-     "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
-     "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
-     "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-     "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
-     "src/components/team-chat/useTeamChatPanel.ts",
-     "src/hooks/team-chat/README.md",
-     "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
-     "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
-     "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-     "src/hooks/team-chat/teamChatTypes.ts",
-     "src/hooks/team-chat/useTeamChatMutations.ts",
-     "src/hooks/team-chat/useTeamConversations.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -442786,10 +442763,6 @@
     3
    ],
    [
-    "src/components/team-chat/TeamChatPanel.tsx",
-    3
-   ],
-   [
     "docs/pendencias/_ordem.md",
     3
    ],
@@ -442798,39 +442771,7 @@
     2
    ],
    [
-    "src/components/team-chat/GroupManagementDialog.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/TeamChatHeader.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/useTeamChatPanel.ts",
-    2
-   ],
-   [
-    "src/hooks/team-chat/README.md",
-    2
-   ],
-   [
-    "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/team-chat/useTeamChatMutations.ts",
+    "src/components/team-chat/TeamChatPanel.tsx",
     2
    ],
    [
@@ -442851,6 +442792,42 @@
    ],
    [
     "docs/qa/03-ACHADOS.md",
+    2
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    2
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    2
+   ],
+   [
+    "src/hooks/inbox/useObjectionDetector.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    2
+   ],
+   [
+    "src/components/admin/SupervisorCopilot.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/AIQuickAccess.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/analytics/useAIStats.ts",
     2
    ]
   ]
