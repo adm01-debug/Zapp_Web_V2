@@ -4,10 +4,12 @@ import { CallChannelBadge } from './CallChannelBadge';
 import { CallContactCell } from './CallContactCell';
 import { CallDirectionCell } from './CallDirectionCell';
 import { CallResultCell } from './CallResultCell';
+import { CallRowMobile } from './CallRowMobile';
 import { toResult, type CallChannel } from '@/lib/calls/callStatus';
 import { formatClock, talkSeconds } from '@/lib/calls/duration';
 import { formatarDataHora } from '@/lib/calls/historyFormat';
 import type { SearchMyCallsRow } from '@/hooks/calls/useMyCalls';
+import { ABAIXO_DE_SM, useMediaQuery } from '@/hooks/ui/useMediaQuery';
 
 interface CallHistoryTableProps {
   rows: SearchMyCallsRow[];
@@ -22,6 +24,26 @@ interface CallHistoryTableProps {
 const COLUNAS = ['Contato', 'Canal', 'Direção', 'Resultado', 'Data e hora', 'Duração', 'Ações'];
 
 export function CallHistoryTable({ rows, selecionadaId, onSelecionar, onLimparSelecao, onLigarDeVolta }: CallHistoryTableProps) {
+  // T77: no celular (< 640px) as 7 colunas não cabem — vira lista de CallRowMobile
+  // com a mesma seleção, o mesmo Esc e as mesmas setas.
+  const celular = useMediaQuery(ABAIXO_DE_SM);
+  if (celular) {
+    return (
+      <ul role="list" aria-label="Histórico de chamadas" data-testid="tel-history-list">
+        {rows.map((row) => (
+          <CallRowMobile
+            key={row.id}
+            row={row}
+            selecionada={row.id === selecionadaId}
+            onSelecionar={onSelecionar}
+            onLimparSelecao={onLimparSelecao}
+            onLigarDeVolta={onLigarDeVolta}
+          />
+        ))}
+      </ul>
+    );
+  }
+
   return (
     <table className="w-full table-fixed border-collapse" data-testid="tel-history-table">
       {/* T76: nome acessivel da tabela. O caption nao aparece na tela (sr-only) e

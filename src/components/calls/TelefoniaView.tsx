@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import {
   Phone, PhoneCall, PhoneIncoming, PhoneOutgoing, PhoneMissed, Clock, FileAudio,
   Loader2, Search, X, Save,
@@ -35,6 +36,7 @@ import { formatClock, talkSeconds } from '@/lib/calls/duration';
 import { CallsKpiGrid } from './CallsKpiGrid';
 import { useTelefoniaFilters } from '@/hooks/calls/useTelefoniaFilters';
 import type { PeriodoValue } from './periodos';
+import { ABAIXO_DE_XL, useMediaQuery } from '@/hooks/ui/useMediaQuery';
 
 const DIRECTION_OPTIONS: { value: 'all' | 'inbound' | 'outbound'; label: string }[] = [
   { value: 'all', label: 'Todas' },
@@ -70,6 +72,9 @@ export function TelefoniaView() {
   // vem do `useSipClient` e é repassado pelo `CallSessionApi` — acesso direto,
   // já tipado pelo domínio (`CapabilityReason | null`).
   const sipReason = sip.sipReason ?? null;
+  // T77: abaixo de 1280px não há coluna lateral — o detalhe da ligação abre num
+  // Sheet e o slot lateral (empilhado) fica só com o discador/ligação ativa.
+  const estreito = useMediaQuery(ABAIXO_DE_XL);
   const { addCallNotes } = useCalls();
   const queryClient = useQueryClient();
 
@@ -278,7 +283,7 @@ export function TelefoniaView() {
         <div ref={ladoRef} tabIndex={-1} className="xl:sticky xl:top-4" data-testid="tel-side-panel">
           <Card className="border-secondary/30">
             <CardContent className="p-6">
-              {selectedCall ? (
+              {selectedCall && !estreito ? (
                 <SelectedCallPanel call={selectedCall} onClose={resetSelection} />
               ) : sessaoAtiva ? (
                 <ActiveCallPanel segundos={sip.callDuration} />
@@ -289,6 +294,22 @@ export function TelefoniaView() {
           </Card>
         </div>
       </div>
+
+      {estreito && (
+        <Sheet open={!!selectedCall} onOpenChange={(aberto) => { if (!aberto) resetSelection(); }}>
+          {/* O X do Sheet fica escondido: o painel já tem o "Fechar detalhe". Esc e
+              clique fora fecham pelo onOpenChange, que limpa o ?call da URL. */}
+          <SheetContent
+            side="right"
+            aria-describedby={undefined}
+            data-testid="tel-detail-sheet"
+            className="w-full overflow-y-auto sm:max-w-md [&>button]:hidden"
+          >
+            <SheetTitle className="sr-only">Detalhe da ligação</SheetTitle>
+            {selectedCall && <SelectedCallPanel call={selectedCall} onClose={resetSelection} />}
+          </SheetContent>
+        </Sheet>
+      )}
     </div>
   );
 }
