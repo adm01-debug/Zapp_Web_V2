@@ -359,7 +359,7 @@ async function buscar(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Buscar' }).click();
   // O `hasSearched` liga a tabela; a primeira linha é a prova de que a página 0
   // chegou (o `count` é uma RPC independente e pode responder antes/depois).
-  await expect(page.getByRole('cell', { name: EMPRESA_P1, exact: true })).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: `Selecionar ${EMPRESA_P1}` })).toBeVisible();
 }
 
 /** Rodapé fixo da seleção (dentro da região 01). */
@@ -487,7 +487,7 @@ test.describe('Multiplix — E2E do módulo (F90, tela de 3 regiões)', () => {
     // (origem: af9a275cd, src/components/multiplix/MultiplixView.tsx L188-190;
     // em código, runSearch só chama setRows([])/setRows(data), sem setSelected).
     await page.getByRole('button', { name: 'Buscar' }).click();
-    await expect(page.getByRole('cell', { name: EMPRESA_P1, exact: true })).toBeVisible();
+    await expect(page.getByRole('checkbox', { name: `Selecionar ${EMPRESA_P1}` })).toBeVisible();
     await expect(rodapeSelecao(page, 2)).toBeVisible();
     await expect(page.getByRole('checkbox', { name: `Selecionar ${EMPRESA_P1}` })).toBeChecked();
 
