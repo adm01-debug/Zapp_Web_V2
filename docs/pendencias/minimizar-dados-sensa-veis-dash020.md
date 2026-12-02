@@ -12,6 +12,45 @@ Minimizar dados sensíveis.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes).
 
+## O que ainda faltava e foi fechado (02/12/2026)
+
+A entrega de 01/11 (#3497) cobriu **um** dos três pontos. Os outros dois:
+
+### 1. `useSentimentData` espalhava o `details` inteiro (FECHADO nesta PR)
+
+`src/components/dashboard/useSentimentData.ts:117-123` montava o alerta como
+`{ id, contactId, createdAt, ...entry.details }` — spread do jsonb do `audit_logs`. Ou seja: o
+mesmo defeito que o DASH-020 corrigiu em `useAIStats` continuava de pé no outro consumidor da
+mesma RPC. Telefone do cliente, ids internos e o payload bruto entravam no estado do app.
+
+As telas que renderizam o alerta (`SentimentAlertsDashboard`, `SentimentTabContent`) usam
+**6 chaves** e **nunca o telefone**. Agora o hook monta campo por campo, com coerção de tipo
+(tipo errado vira ausência, não valor inventado — IA-023), e `contact_phone` saiu do tipo
+`SentimentAlert`.
+
+Testes em `src/components/dashboard/__tests__/useSentimentData.test.tsx`, com **controle
+negativo**: com o hook da `main`, 3 dos casos reprovam.
+
+### 2. A RPC devolve o `details` inteiro (migration pronta, aguarda o dono)
+
+`pg_get_functiondef(dashboard_sentiment_alerts)` em produção:
+`SELECT a.id, a.entity_id, a.created_at, a.details FROM public.audit_logs a ...`.
+
+A cadeia confirmada ponta a ponta em 02/12/2026:
+`supabase/functions/sentiment-alert/index.ts:124` grava `contact_phone: contact.phone` no
+`details` → `persist_sentiment_alert` faz `INSERT INTO public.audit_logs (..., details)` com
+`action='sentiment_alert'` → a RPC entrega o jsonb inteiro ao navegador do supervisor.
+
+**Hoje não há vazamento ativo**: `audit_logs` tem **0 linhas** com `action='sentiment_alert'`
+na janela retida — o alerta não disparou. Mas o caminho está vivo: o próximo alerta leva o
+telefone. Com a correção do front (ponto 1), o dado já não entra no estado do app; a migration
+fecha o furo na origem, para o dado não sair do banco.
+
+A migration está escrita e a projeção foi validada com dado sintético no banco oficial
+(completo → mantém as 6 e descarta `contact_phone`/`conversation_id`/`raw`; só-sensível → `{}`;
+vazio → `{}`; nulo → `null`). É DDL em produção, então segue o fluxo de
+`docs/agentes/banco.md` e **precisa do dono** — vai em PR separada.
+
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
