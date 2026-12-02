@@ -1,6 +1,9 @@
 # F73 — Presença real
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3515
+  - O Team Chat (cabeçalho da conversa direta e bolinha dos membros do grupo) passa a ler a presença real de `agent_presence` via `useAgentPresenceMap()`, pela chave auth user id (`user_id` agora vem em `MemberProfile`): Online / Ausente / Offline. Antes `is_active` marcava todo colega como "Online".
+  - Testes: `src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx` (sem presença → Offline; online; away; chave errada; grupo).
+  - Fora: o hook órfão `src/hooks/team-chat/useTeamPresence.ts` (canal realtime por conversa, sem uso) não foi removido; a lista de conversas não mostra presença.
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
