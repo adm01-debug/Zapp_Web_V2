@@ -2990,7 +2990,7 @@
    "hooks_exportados": [
     "useDemandPrediction"
    ],
-   "linhas": 150,
+   "linhas": 154,
    "dominio": "hooks/business",
    "tabelas": [],
    "rpcs": [],
@@ -3045,7 +3045,7 @@
    "hooks_exportados": [
     "useOnlineCapacity"
    ],
-   "linhas": 32,
+   "linhas": 55,
    "dominio": "hooks/business",
    "tabelas": [
     "profiles"
@@ -3054,6 +3054,7 @@
    "edges": [],
    "hooks_internos": [
     "useAgentPresenceMap",
+    "useMemo",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -3061,7 +3062,7 @@
    "usado_por_arquivos": [
     "src/components/dashboard/DemandPrediction.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/business/useQueueAnalytics.ts",

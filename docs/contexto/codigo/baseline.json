@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34b71483430307f6727d26ff0294a96afec7cfb2",
+  "commit": "b26c95961ad00e2b4dec5ab31ab5338a3350dff0",
   "branch": "main",
-  "data_commit": "2026-12-02T12:10:29Z",
+  "data_commit": "2026-12-02T16:01:52Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b26c9596",
+    "data": "2026-12-02",
+    "assunto": "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)"
+   },
    {
     "sha": "34b71483",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "0d297a07",
     "data": "2026-12-01",
     "assunto": "Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para a"
-   },
-   {
-    "sha": "d5f3a728",
-    "data": "2026-12-01",
-    "assunto": "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de"
    }
   ],
-  "arquivos_mudados_7d": 1086,
+  "arquivos_mudados_7d": 1072,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 182
+    "mudancas": 184
    },
    {
     "pasta": "src/hooks/integrations",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15109,
-  "arquivos_codigo": 5396,
-  "linhas_codigo": 997511,
+  "arquivos_total": 15111,
+  "arquivos_codigo": 5398,
+  "linhas_codigo": 997758,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2970,
+  "testes": 2972,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2427,
-   "linhas": 412814
+   "arquivos": 2428,
+   "linhas": 412922
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1115,
-   "linhas": 181281
+   "arquivos": 1116,
+   "linhas": 181420
   },
   "src/i18n": {
    "arquivos": 2,
