@@ -9265,7 +9265,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 22,
+   "usado_por": 21,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXAnalytics.tsx",
     "src/components/talkx/TalkXCampaignPaused.tsx",
@@ -9279,7 +9279,6 @@
     "src/components/talkx/TalkXView.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx",
     "src/components/talkx/report/TalkXCampaignReport.tsx",
-    "src/components/talkx/talkxCampaignDraft.ts",
     "src/components/talkx/talkxScheduleStatus.ts",
     "src/components/talkx/tracking/talkxCampaignRules.ts",
     "src/components/talkx/useCampaignEditor.ts",
@@ -9290,7 +9289,7 @@
     "src/lib/talkxCsv.ts",
     "src/lib/talkxReportPdf.ts"
    ],
-   "coberto_por_testes": 28
+   "coberto_por_testes": 27
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXAbStats.ts",
@@ -12571,7 +12570,7 @@
    "hooks_exportados": [
     "useRedeemDepartmentInvite"
    ],
-   "linhas": 68,
+   "linhas": 67,
    "dominio": "hooks/team-chat",
    "tabelas": [],
    "rpcs": [

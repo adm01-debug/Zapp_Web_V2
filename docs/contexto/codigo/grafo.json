@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2497,
+ "nos": 2496,
  "arestas": 8627,
  "hubs": [
   {
@@ -113,11 +113,11 @@
    "importado_por": 51
   },
   {
-   "arquivo": "src/hooks/integrations/useTalkX.ts",
-   "importado_por": 50
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 48
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
+   "arquivo": "src/hooks/integrations/useTalkX.ts",
    "importado_por": 48
   },
   {
@@ -491,10 +491,8 @@
   "src/components/reports/ScheduledReportsManager.tsx",
   "src/components/settings/ConnectionAlertPreferences.tsx",
   "src/components/talkx/TalkXHelp.tsx",
-  "src/components/talkx/talkxCampaignDraft.ts",
   "src/components/tasks/list/taskRowCells.tsx",
   "src/components/tasks/shared/TaskCheckbox.tsx",
-  "src/components/team-chat/EnterDepartmentByCode.tsx",
   "src/components/team-chat/ParticipantStatsGraph.tsx",
   "src/components/team-chat/TeamChatA11y.tsx",
   "src/components/ui/SkeletonList.tsx",

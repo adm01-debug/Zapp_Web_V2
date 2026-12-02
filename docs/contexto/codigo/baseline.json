@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9afc5801e0b9ff2b668e103e53882f31f20a24a7",
+  "commit": "d8956015c52b76832853743e9ecab3d9e0a5921b",
   "branch": "main",
-  "data_commit": "2026-12-02T04:44:59Z",
+  "data_commit": "2026-12-02T05:32:11Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d8956015",
+    "data": "2026-12-02",
+    "assunto": "Chat de equipe: entrada por código no canal bloqueado; catálogo sem carrinho; Talk X sem rascunho morto (C-03/C-17/C-11)"
+   },
    {
     "sha": "9afc5801",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "728988a3",
     "data": "2026-12-01",
     "assunto": "Inbox mostra o texto que o cliente tocou em resposta a botão/lista (L-02) (#3489)"
-   },
-   {
-    "sha": "2fa4d676",
-    "data": "2026-12-01",
-    "assunto": "Badge \"Teams\" da barra lateral conta não lidas com o Team Chat fechado (F83/SL-043/TC-76) (#3488)"
    }
   ],
-  "arquivos_mudados_7d": 2163,
+  "arquivos_mudados_7d": 2174,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -156,12 +156,12 @@
     "mudancas": 538
    },
    {
-    "pasta": "docs/_arquivo/analise-prs",
-    "mudancas": 429
+    "pasta": "src/components/talkx",
+    "mudancas": 430
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 428
+    "pasta": "docs/_arquivo/analise-prs",
+    "mudancas": 429
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/fix",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "playwright.config.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
+   },
+   {
+    "arquivo": "playwright.config.ts",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15055,
-  "arquivos_codigo": 5342,
-  "linhas_codigo": 990216,
+  "arquivos_total": 15054,
+  "arquivos_codigo": 5341,
+  "linhas_codigo": 990177,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2395,
-   "linhas": 408354
+   "arquivos": 2394,
+   "linhas": 408316
   },
   "src/config": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1103,
-   "linhas": 179936
+   "linhas": 179935
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1406,7 +1406,6 @@
    "src/components/talkx/TalkXHelp.tsx",
    "src/components/tasks/list/taskRowCells.tsx",
    "src/components/tasks/shared/TaskCheckbox.tsx",
-   "src/components/team-chat/EnterDepartmentByCode.tsx",
    "src/components/team-chat/ParticipantStatsGraph.tsx",
    "src/components/team-chat/TeamChatA11y.tsx",
    "src/components/ui/empty-states.tsx",

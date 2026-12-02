@@ -7207,9 +7207,6 @@
   "src/components/talkx/suppression/ProtectionGauge.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/talkx/talkxCampaignDraft.ts": [
-   "src/hooks/integrations/useTalkX.ts"
-  ],
   "src/components/talkx/talkxLimits.ts": [
    "src/components/talkx/talkxShared.ts"
   ],
@@ -7756,6 +7753,7 @@
   ],
   "src/components/team-chat/TeamChatPanel.tsx": [
    "src/components/team-chat/AddMembersDialog.tsx",
+   "src/components/team-chat/EnterDepartmentByCode.tsx",
    "src/components/team-chat/GroupManagementDialog.tsx",
    "src/components/team-chat/TeamChatHeader.tsx",
    "src/components/team-chat/TeamChatInputArea.tsx",

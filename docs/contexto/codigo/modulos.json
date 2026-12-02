@@ -2292,8 +2292,8 @@
   {
    "modulo": "components/docs",
    "arquivos": 2,
-   "testes": 2,
-   "linhas": 558,
+   "testes": 3,
+   "linhas": 560,
    "itens_menu": [
     "Documentação"
    ],
@@ -4113,6 +4113,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRemindMessage",
     "useReminderOffer",
@@ -4454,6 +4455,7 @@
     "whisper_messages"
    ],
    "rpcs": [
+    "accept_department_invite",
     "admin_set_role",
     "app_bootstrap",
     "archive_talkx_template",
@@ -6271,6 +6273,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRemindMessage",
     "useReminderOffer",
@@ -6506,6 +6509,7 @@
     "whisper_messages"
    ],
    "rpcs": [
+    "accept_department_invite",
     "admin_set_role",
     "app_bootstrap",
     "assume_conversation",
@@ -7562,9 +7566,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 116,
-   "testes": 185,
-   "linhas": 28205,
+   "arquivos": 115,
+   "testes": 184,
+   "linhas": 28177,
    "itens_menu": [
     "Campanhas"
    ],
@@ -7980,7 +7984,7 @@
    "modulo": "components/team-chat",
    "arquivos": 27,
    "testes": 30,
-   "linhas": 4571,
+   "linhas": 4570,
    "itens_menu": [
     "Teams"
    ],
@@ -13284,6 +13288,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRemindMessage",
     "useReminderOffer",
@@ -13703,6 +13708,7 @@
     "whisper_messages"
    ],
    "rpcs": [
+    "accept_department_invite",
     "admin_set_role",
     "app_bootstrap",
     "archive_talkx_template",
@@ -14192,7 +14198,7 @@
    "modulo": "hooks/team-chat",
    "arquivos": 22,
    "testes": 30,
-   "linhas": 2571,
+   "linhas": 2570,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15897,6 +15903,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRemindMessage",
     "useReminderOffer",
@@ -16251,6 +16258,7 @@
     "whisper_messages"
    ],
    "rpcs": [
+    "accept_department_invite",
     "admin_set_role",
     "app_bootstrap",
     "archive_talkx_template",
@@ -17340,6 +17348,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRemindMessage",
     "useReminderOffer",
@@ -17702,6 +17711,7 @@
     "whisper_messages"
    ],
    "rpcs": [
+    "accept_department_invite",
     "admin_set_role",
     "app_bootstrap",
     "archive_talkx_template",

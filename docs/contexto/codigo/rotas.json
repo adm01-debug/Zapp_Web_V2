@@ -450,6 +450,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useReducer",
     "useRef",
@@ -1012,6 +1013,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRemindMessage",
     "useReminderOffer",
@@ -1306,6 +1308,7 @@
     "whisper_messages"
    ],
    "rpcs": [
+    "accept_department_invite",
     "admin_set_role",
     "app_bootstrap",
     "archive_talkx_template",
@@ -1551,7 +1554,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1663
+   "arquivos_puxados": 1665
   },
   {
    "protegida": false,
@@ -8852,6 +8855,7 @@
     "useRealtimeNotifications",
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRef",
     "useRemoveConversationMember",
@@ -8922,6 +8926,7 @@
     "useRealtimeNotifications",
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
+    "useRedeemDepartmentInvite",
     "useReducedMotion",
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
@@ -8969,6 +8974,7 @@
     "user_settings"
    ],
    "rpcs": [
+    "accept_department_invite",
     "create_department_invite",
     "create_team_group_conversation",
     "enqueue_outbound_message",
@@ -9033,7 +9039,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 166
   },
   {
    "id": "telemetry",
