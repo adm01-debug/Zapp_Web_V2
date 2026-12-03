@@ -12,6 +12,28 @@ Minimizar dados sensíveis.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes).
 
+## Metade que falta: a RPC ainda devolve o `details` inteiro (02/12/2026)
+
+O front está entregue e ligado: `src/hooks/analytics/useAIStats.ts:185-196` monta o alerta só
+com `contact_name`, `sentiment_score` e `consecutive_low` (sem spread de `details`); o hook é
+consumido por `AIStatsWidget.tsx:66` e `AIQuickAccess.tsx:90`, com teste em
+`useAIStats.test.tsx:515-544`.
+
+Mas a camada declarada do item é **banco** e o critério é "só campos necessários". Em produção
+(`tnnnlkbymytvtqngbbqh`), `pg_get_functiondef(dashboard_sentiment_alerts)` é:
+
+```sql
+SELECT a.id, a.entity_id, a.created_at, a.details FROM public.audit_logs a ...
+```
+
+A RPC continua devolvendo o **`details` jsonb inteiro** (telefone, agente, trecho da mensagem,
+ids) para o navegador do supervisor. O front joga fora o que não usa, mas o dado sai do banco e
+atravessa a rede. `useSentimentData` consome a mesma RPC.
+
+**Falta**: migration que projete só os 3 campos do `details` dentro da própria RPC. É DDL em
+produção, então segue o fluxo de `docs/agentes/banco.md` (arquivo → PR → merge → deploy do
+código → apply) e **precisa do dono**.
+
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
