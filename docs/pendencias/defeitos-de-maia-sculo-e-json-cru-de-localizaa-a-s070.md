@@ -1,6 +1,6 @@
 # S070 — Defeitos "De" maiúsculo e JSON cru de localização
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.5 Journey histórico completo (07/10) — S001–S100 + K01–K11
 
@@ -9,6 +9,20 @@
 Defeitos "De" maiúsculo e JSON cru de localização.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/04-contatos-crm-email.md` (3.5 Journey histórico completo (07/10) — S001–S100 + K01–K11).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`PARCIAL`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: Ligar (corrigidos só na lib; a aba exibia "2 De Outubro De 2026" em JourneyTab.tsx:69-75,138 e truncate(content) cru em useConversationHistoryTimeline.ts:168)
+- **Prova de hoje**: A aba Journey hoje delega o cabeçalho de dia e o texto do episódio à lib corrigida: /home/user/Zapp_Web_V2/src/components/inbox/tabs/journey/JourneyTimeline.tsx:151 (`const rotuloDia = formatDayLabel(dia.date)`) e /home/user/Zapp_Web_V2/src/components/inbox/tabs/journey/JourneyEventCard.tsx:138 (`const resumo = safeEventText(event.summary)`); formatDayLabel em /home/user/Zapp_Web_V2/src/lib/journey/model.ts:276 usa `format(dia, "d 'de' MMMM 'de' yyyy")` (minúsculo) e safeEventText (model.ts:313-345) troca JSON de localização por "Localização: …". JourneyTab está montada: /home/user/Zapp_Web_V2/src/components/inbox/chat/ConversationTabContent.tsx:35-36,200. Mappers passam o conteúdo da mensagem por safeEventText (/home/user/Zapp_Web_V2/src/lib/journey/mappers.ts:463,466). Teste do rótulo: /home/user/Zapp_Web_V2/src/components/inbox/tabs/journey/__tests__/JourneyTimeline.test.tsx:63 (`/^Hoje, .+ de .+ de \d{4}$/`). O segundo ponto citado (truncate cru) sobrevive em /home/user/Zapp_Web_V2/src/hooks/chat/useConversationHistoryTimeline.ts:147,217, mas esse hook não tem nenhum importador fora de __tests__ (grep por `from '@/hooks/chat/useConversationHistoryTimeline'` só retorna arquivos de teste) — não chega a nenhuma tela.
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 
