@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (2228)",
-   "outro (261)",
+   "outro (262)",
    "co-localizado (*.test) (211)"
   ],
   "edge_functions": "supabase/functions",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)",
+   "fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)",
+   "chore(db): sincronizar artefatos derivados do banco (#3453)",
    "fix(ia): mascara CPF/CNPJ/cartão no servidor antes de sair para o provedor (L-40) (#3556)",
-   "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)",
-   "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão honesta (DASH-008/028/029/082/076, IA-139/133/126/124/121, IA-091/094/142/087, X051, X048, X131, SL-017, E13, E41, SL-071) (#3529)",
-   "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)",
-   "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)"
+   "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

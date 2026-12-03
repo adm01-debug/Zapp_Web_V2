@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3ffcb94f174d117ea94463948466e18f105e349",
+  "sha": "9a4f020f5543c53e8bf43a877766108e07d480be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-03 20:26 UTC",
-  "files_total": 14959,
-  "code_files": 8464,
-  "code_lines": 1279583
+  "generated_at": "2026-12-03 21:06 UTC",
+  "files_total": 14960,
+  "code_files": 8465,
+  "code_lines": 1279731
  },
  "version": "1.3.2",
- "facts_hash": "608a0497b4896915",
+ "facts_hash": "a549def9aff4c923",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
    ".sql": 3093,
    ".tsx": 2607,
    ".ts": 2139,
-   ".mjs": 498,
+   ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -77770,7 +77770,7 @@
   {
    "module": "e2e",
    "files": 82,
-   "lines": 19388,
+   "lines": 19405,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -77926,8 +77926,8 @@
   },
   {
    "module": "scripts",
-   "files": 508,
-   "lines": 107195,
+   "files": 509,
+   "lines": 107301,
    "tables": [
     "a",
     "alem_do_limite",
@@ -78916,7 +78916,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 16234,
+   "lines": 16259,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -304202,7 +304202,7 @@
   },
   "e2e/multiplix.spec.ts": {
    "path": "e2e/multiplix.spec.ts",
-   "lines": 632,
+   "lines": 649,
    "is_test": true,
    "params": [
     {
@@ -309856,6 +309856,10 @@
     "adicionar um parametro) deve MANTER a funcao: o CREATE vem depois no texto e",
     "e NO-OP (NOTICE ... skipping) e a funcao SOBREVIVE. O guard nao pode retirar"
    ]
+  },
+  "scripts/ci/tailwind-classes-de-token.unit.mjs": {
+   "path": "scripts/ci/tailwind-classes-de-token.unit.mjs",
+   "lines": 106
   },
   "scripts/ci/talk-me-closure-dimensions.unit.mjs": {
    "path": "scripts/ci/talk-me-closure-dimensions.unit.mjs",
@@ -398118,7 +398122,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 16161,
+   "lines": 16186,
    "exports": [
     "type Json",
     "type Database",
@@ -444091,10 +444095,47 @@
   }
  },
  "git": {
-  "sha": "f3ffcb94f174d117ea94463948466e18f105e349",
+  "sha": "9a4f020f5543c53e8bf43a877766108e07d480be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9a4f020f",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/pendencias/contraste-de-selos-60-na-s-y1704.md",
+     "scripts/automation.config.json",
+     "scripts/ci/tailwind-classes-de-token.unit.mjs",
+     "src/components/inbox/AgentReassignmentPanel.tsx",
+     "src/components/queues/QueuesComparisonDashboard.tsx",
+     "src/components/sla/SLAEscalationPanel.tsx"
+    ]
+   },
+   {
+    "sha": "308223d0",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)",
+    "files": [
+     "e2e/multiplix.spec.ts"
+    ]
+   },
+   {
+    "sha": "d99417fd",
+    "date": "2026-12-03",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar artefatos derivados do banco (#3453)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "scripts/db-audit/grants-baseline.json",
+     "src/integrations/supabase/types.ts",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "f3ffcb94",
     "date": "2026-12-03",
@@ -444717,89 +444758,15 @@
      "supabase/functions/send-scheduled-report/index.test.ts",
      "supabase/functions/send-scheduled-report/index.ts"
     ]
-   },
-   {
-    "sha": "c3a6f1d4",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Dashboard: análises de IA sem teto de 1.000, presença real no ranking, série NPS no gráfico e fixtures de escala (DASH-033/060/063/093) (#3499)",
-    "files": [
-     "docs/pendencias/ana-lises-sentimento-agregados-dash033.md",
-     "docs/pendencias/fixtures-de-escala-dash093.md",
-     "docs/pendencias/presena-a-real-no-ranking-dash060.md",
-     "docs/pendencias/sa-rie-nps-no-gra-fico-dash063.md",
-     "scripts/db-audit/dashboard-rls-authorization.test.sh",
-     "src/components/dashboard/AIQuickAccess.tsx",
-     "src/components/dashboard/SatisfactionMetrics.tsx",
-     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-     "src/components/dashboard/__tests__/SatisfactionMetrics.serieNps.test.tsx",
-     "src/components/leaderboard/__tests__/Leaderboard.erro.test.tsx",
-     "src/hooks/analytics/__tests__/useAIStats.paginacao.test.tsx",
-     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-     "src/hooks/analytics/__tests__/useRecentAnalyses.test.tsx",
-     "src/hooks/analytics/useAIStats.ts",
-     "src/hooks/analytics/useRecentAnalyses.ts",
-     "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
-     "src/hooks/gamification/useLeaderboard.ts"
-    ]
-   },
-   {
-    "sha": "efa252dc",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "IA: matriz de contrato dos provedores, cancelamento com resposta em voo e E2E do percurso de IA (IA-182/185/186) (#3509)",
-    "files": [
-     "docs/pendencias/e2e-do-percurso-de-ia-ia186.md",
-     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-182.md",
-     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-185.md",
-     "e2e/ia-percurso.spec.ts",
-     "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
-     "src/components/inbox/__tests__/AISuggestions.ia048.test.tsx",
-     "src/components/inbox/__tests__/ConversationSummary.ia048.test.tsx",
-     "src/hooks/inbox/__tests__/useObjectionDetector.ia048.test.tsx",
-     "src/hooks/inbox/useObjectionDetector.ts",
-     "tests/contracts/ai-provider-matrix.contract.test.ts"
-    ]
-   },
-   {
-    "sha": "9ca99b5d",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Reescrita com desfazer e comparação, registro de uso da sugestão de IA após o envio e estados dos painéis de IA (IA-072, IA-080, IA-144) (#3503)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/comparar-original-a-reescrita-ia072.md",
-     "docs/pendencias/gerar-a-usar-a-aprovar-a-enviar-ia080.md",
-     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-ia144.md",
-     "src/components/inbox/AIConversationAssistant.tsx",
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/UniversityHelp.tsx",
-     "src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx",
-     "src/components/inbox/ai-tools/AIResponseCard.tsx",
-     "src/components/inbox/ai-tools/HistoryTab.tsx",
-     "src/components/inbox/chat/AIRewriteButton.tsx",
-     "src/components/inbox/chat/AITextDiffPreview.tsx",
-     "src/components/inbox/chat/ChatInputArea.tsx",
-     "src/components/inbox/chat/ChatToolPanels.tsx",
-     "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
-     "src/components/inbox/chat/useChatPanelHandlers.ts",
-     "src/components/inbox/tabs/AiTab.tsx",
-     "src/lib/__tests__/aiDraftOrigin.test.ts",
-     "src/lib/__tests__/textDiff.test.ts",
-     "src/lib/aiDraftOrigin.ts",
-     "src/lib/textDiff.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "ESTADO.md",
-    6
+    "supabase/deployment-manifest.json",
+    5
    ],
    [
-    "supabase/deployment-manifest.json",
+    "ESTADO.md",
     5
    ],
    [
@@ -444809,6 +444776,14 @@
    [
     "docs/talkx/ESTADOS.md",
     4
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    2
    ],
    [
     "src/components/dashboard/DemandPrediction.tsx",
@@ -444839,19 +444814,7 @@
     2
    ],
    [
-    "src/components/inbox/AIConversationAssistant.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
-    2
-   ],
-   [
     "src/components/inbox/ai-tools/analysisConfigs.ts",
-    2
-   ],
-   [
-    "src/components/inbox/chat/ChatToolPanels.tsx",
     2
    ],
    [
@@ -444863,15 +444826,19 @@
     2
    ],
    [
-    "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/analytics/useAIStats.ts",
-    2
-   ],
-   [
     "src/hooks/sla/useSLAMetrics.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.ts",
     2
    ]
   ]

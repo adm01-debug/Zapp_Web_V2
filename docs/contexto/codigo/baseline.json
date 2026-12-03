@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3ffcb94f174d117ea94463948466e18f105e349",
+  "commit": "9a4f020f5543c53e8bf43a877766108e07d480be",
   "branch": "main",
-  "data_commit": "2026-12-03T17:25:48-03:00",
+  "data_commit": "2026-12-03T21:05:31Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9a4f020f",
+    "data": "2026-12-03",
+    "assunto": "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)"
+   },
+   {
+    "sha": "308223d0",
+    "data": "2026-12-03",
+    "assunto": "fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)"
+   },
+   {
+    "sha": "d99417fd",
+    "data": "2026-12-03",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3453)"
+   },
    {
     "sha": "f3ffcb94",
     "data": "2026-12-03",
@@ -116,24 +131,9 @@
     "sha": "8f712299",
     "data": "2026-12-01",
     "assunto": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#3524)"
-   },
-   {
-    "sha": "71524516",
-    "data": "2026-12-01",
-    "assunto": "docs(qa): auditoria completa do sistema e plano de correcao em 300 etapas (#3523)"
-   },
-   {
-    "sha": "6f10751a",
-    "data": "2026-12-01",
-    "assunto": "Talk X: dias da semana e \"não perturbe\" no wizard e no modal de limites, e busca no catálogo de filtros de segmento (#35"
-   },
-   {
-    "sha": "dc8d2473",
-    "data": "2026-12-01",
-    "assunto": "Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074,"
    }
   ],
-  "arquivos_mudados_7d": 926,
+  "arquivos_mudados_7d": 919,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 756
+    "mudancas": 757
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -235,6 +235,10 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 9
    },
    {
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 8
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 281
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 13
+    "commits": 14
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15111,
-  "arquivos_codigo": 5398,
-  "linhas_codigo": 997826,
+  "arquivos_total": 15112,
+  "arquivos_codigo": 5399,
+  "linhas_codigo": 997974,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2972,
+  "testes": 2973,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4011
@@ -528,7 +528,7 @@
   },
   "e2e/multiplix.spec.ts": {
    "arquivos": 1,
-   "linhas": 632
+   "linhas": 649
   },
   "e2e/navegacao-modulos.spec.ts": {
    "arquivos": 1,
@@ -643,8 +643,8 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 231,
-   "linhas": 50620
+   "arquivos": 232,
+   "linhas": 50726
   },
   "scripts/db": {
    "arquivos": 2,
@@ -780,7 +780,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 16234
+   "linhas": 16259
   },
   "src/lib": {
    "arquivos": 312,
@@ -854,7 +854,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16161
+   "linhas": 16186
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

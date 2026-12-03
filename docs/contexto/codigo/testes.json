@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 2972,
+ "total": 2973,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2668
+  "unit": 2669
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 261
+   "arquivos": 262
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -563,7 +563,7 @@
   {
    "arquivo": "e2e/multiplix.spec.ts",
    "tipo": "e2e",
-   "linhas": 632,
+   "linhas": 649,
    "testa": [],
    "casos": 4
   },
@@ -2093,6 +2093,13 @@
    "linhas": 497,
    "testa": [],
    "casos": 25
+  },
+  {
+   "arquivo": "scripts/ci/tailwind-classes-de-token.unit.mjs",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "scripts/ci/talk-me-closure-dimensions.unit.mjs",

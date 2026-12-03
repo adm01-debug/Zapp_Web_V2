@@ -7,7 +7,7 @@
    "Markdown (4011)",
    "SQL (3093)",
    "JSON (1939)",
-   "JavaScript (526)",
+   "JavaScript (527)",
    "Shell (257)",
    "Python (125)",
    "YAML (43)"
@@ -1326,7 +1326,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Zapp_Web_V2",
-   "linhas": 713
+   "linhas": 714
   },
   {
    "arquivo": "docs/BACKUP-RECOVERY-STRATEGY.md",
