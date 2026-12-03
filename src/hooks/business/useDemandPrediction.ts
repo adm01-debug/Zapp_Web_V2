@@ -19,7 +19,8 @@ export interface DemandInsights {
   currentActual: number;
   trend: 'up' | 'down';
   peakTime: string;
-  capacityRisk: boolean;
+  /** `null` = sem referência de capacidade (nenhum número informado). */
+  capacityRisk: boolean | null;
 }
 
 /**
@@ -105,7 +106,10 @@ type DashboardHourlyVolumeRpc = (
   args: { p_days: number; p_queue: string | null; p_agent: string | null },
 ) => Promise<{ data: unknown; error: { message: string } | null }>;
 
-export function useDemandPrediction(externalData?: PredictionPoint[], currentCapacity = 35) {
+// Sem default: um número de capacidade chutado no código (era 35) faz o card
+// "Capacidade" acusar risco por acaso. Quem não informa capacidade recebe
+// `capacityRisk: null`.
+export function useDemandPrediction(externalData?: PredictionPoint[], currentCapacity?: number) {
   const { data: buckets, isPending, isError } = useQuery({
     // Chave PRÓPRIA: o VolumeChart usa ['today-hourly-volume', ...] com outro formato de retorno.
     queryKey: ['demand-prediction-hourly'],
@@ -134,7 +138,7 @@ export function useDemandPrediction(externalData?: PredictionPoint[], currentCap
     const currentActual = (observados.length > 1 ? observados[observados.length - 2] : observados[0])?.actual ?? 0;
     const trend = (predictions[predictions.length - 1]?.predicted ?? 0) > currentActual ? 'up' : 'down';
     const peakTime = predictions.find(p => p.predicted === maxPredicted)?.time || '';
-    const capacityRisk = maxPredicted > currentCapacity;
+    const capacityRisk = currentCapacity === undefined ? null : maxPredicted > currentCapacity;
     return { maxPredicted, avgPredicted, currentActual, trend, peakTime, capacityRisk };
   }, [data, currentCapacity]);
 
