@@ -24897,12 +24897,12 @@
   {
    "arquivo": "supabase/functions/_shared/redact-pii.test.ts",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 77,
    "testa": [
     "supabase/functions/_shared/redact-pii.ts",
     "supabase/functions/_shared/validation.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/validation.cors.test.ts",

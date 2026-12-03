@@ -3002,7 +3002,7 @@
    },
    {
     "papel": "user",
-    "ocorrencias": 40
+    "ocorrencias": 41
    },
    {
     "papel": "supervisor",
@@ -3073,15 +3073,15 @@
     "ocorrencias": 10
    },
    {
+    "papel": "system",
+    "ocorrencias": 10
+   },
+   {
     "papel": "combobox",
     "ocorrencias": 9
    },
    {
     "papel": "note",
-    "ocorrencias": 9
-   },
-   {
-    "papel": "system",
     "ocorrencias": 9
    },
    {
@@ -3113,12 +3113,12 @@
     "ocorrencias": 4
    },
    {
-    "papel": "complementary",
+    "papel": "assistant",
     "ocorrencias": 4
    },
    {
-    "papel": "assistant",
-    "ocorrencias": 3
+    "papel": "complementary",
+    "ocorrencias": 4
    },
    {
     "papel": "cliente",

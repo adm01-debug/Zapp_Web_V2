@@ -710,7 +710,7 @@
    "nome": "ai-proxy",
    "entrada": "supabase/functions/ai-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 1003,
+   "linhas": 1006,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -731,6 +731,7 @@
     "ai-providers.ts",
     "ai-routing.ts",
     "ai-usage.ts",
+    "redact-pii.ts",
     "schemas.ts",
     "validation.ts"
    ],

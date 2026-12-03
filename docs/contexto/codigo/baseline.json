@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b26c95961ad00e2b4dec5ab31ab5338a3350dff0",
+  "commit": "f3ffcb94f174d117ea94463948466e18f105e349",
   "branch": "main",
-  "data_commit": "2026-12-02T16:01:52Z",
+  "data_commit": "2026-12-03T17:25:48-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3ffcb94",
+    "data": "2026-12-03",
+    "assunto": "fix(ia): mascara CPF/CNPJ/cartão no servidor antes de sair para o provedor (L-40) (#3556)"
+   },
    {
     "sha": "b26c9596",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "dc8d2473",
     "data": "2026-12-01",
     "assunto": "Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074,"
-   },
-   {
-    "sha": "0d297a07",
-    "data": "2026-12-01",
-    "assunto": "Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para a"
    }
   ],
-  "arquivos_mudados_7d": 1072,
+  "arquivos_mudados_7d": 926,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 271
+    "mudancas": 274
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15111,
   "arquivos_codigo": 5398,
-  "linhas_codigo": 997758,
+  "linhas_codigo": 997826,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -828,7 +828,7 @@
   },
   "supabase/functions": {
    "arquivos": 460,
-   "linhas": 138527
+   "linhas": 138595
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -902,7 +902,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/ai-generate.ts",
-   "linhas": 1178
+   "linhas": 1185
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
