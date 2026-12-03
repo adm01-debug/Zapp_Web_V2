@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (4751)",
-   "Markdown (4011)",
+   "Markdown (4012)",
    "SQL (3093)",
    "JSON (1939)",
    "JavaScript (527)",
@@ -1497,7 +1497,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 1093
+   "arquivos_md": 1094
   },
   {
    "pasta": "docs/_arquivo",

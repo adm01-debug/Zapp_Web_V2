@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9a4f020f5543c53e8bf43a877766108e07d480be",
+  "commit": "e6df5de235de0ac9079a34ef0e4102eecc04d2d8",
   "branch": "main",
-  "data_commit": "2026-12-03T21:05:31Z",
+  "data_commit": "2026-12-03T21:31:20Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e6df5de2",
+    "data": "2026-12-03",
+    "assunto": "docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)"
+   },
+   {
+    "sha": "4a53e71d",
+    "data": "2026-12-03",
+    "assunto": "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)"
+   },
    {
     "sha": "9a4f020f",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "62e47abc",
     "data": "2026-12-01",
     "assunto": "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)"
-   },
-   {
-    "sha": "299f629d",
-    "data": "2026-12-01",
-    "assunto": "fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)"
-   },
-   {
-    "sha": "8f712299",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#3524)"
    }
   ],
-  "arquivos_mudados_7d": 919,
+  "arquivos_mudados_7d": 948,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 434
+    "mudancas": 432
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15112,
+  "arquivos_total": 15113,
   "arquivos_codigo": 5399,
   "linhas_codigo": 997974,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 2973,
   "workflows": 26,
   "scripts": 459,
-  "docs_md": 4011
+  "docs_md": 4012
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

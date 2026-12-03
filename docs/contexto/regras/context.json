@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "9a4f020f5543c53e8bf43a877766108e07d480be",
+  "sha": "e6df5de235de0ac9079a34ef0e4102eecc04d2d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-03 21:06 UTC",
-  "files_total": 14960,
+  "generated_at": "2026-12-03 22:02 UTC",
+  "files_total": 14961,
   "code_files": 8465,
   "code_lines": 1279731
  },
@@ -444095,10 +444095,72 @@
   }
  },
  "git": {
-  "sha": "9a4f020f5543c53e8bf43a877766108e07d480be",
+  "sha": "e6df5de235de0ac9079a34ef0e4102eecc04d2d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e6df5de2",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)",
+    "files": [
+     "docs/pendencias/_ESTADO_REAL.md",
+     "docs/pendencias/a-b-completo-com-vencedor-x065.md",
+     "docs/pendencias/aa-a-es-de-linha-persistidas-x080.md",
+     "docs/pendencias/alerta-de-desconexa-o-do-whatsapp-obs1.md",
+     "docs/pendencias/alertas-de-fila-tempo-de-espera-e-mensagens-pend-filaal.md",
+     "docs/pendencias/allowlist-de-vozes-modelos-tts-b4.md",
+     "docs/pendencias/auto-merge-do-pr-de-sync-e22.md",
+     "docs/pendencias/auto-merge-do-sync-sl025.md",
+     "docs/pendencias/barras-de-progresso-sem-nome-a11y06.md",
+     "docs/pendencias/base-de-demonstraa-a-o-das-17-telas-x003.md",
+     "docs/pendencias/busca-no-servidor-f69.md",
+     "docs/pendencias/busca-no-servidor-tc62.md",
+     "docs/pendencias/cabea-alho-fixar-arquivar-renomear-sair-transfer-tc59.md",
+     "docs/pendencias/campanha-recorrente-x059.md",
+     "docs/pendencias/campanhas-cla-ssicas-envio-em-massa-l11.md",
+     "docs/pendencias/card-fila-por-segmento-x149.md",
+     "docs/pendencias/checklist-para-retomar-x159.md",
+     "docs/pendencias/chip-e-mail-n-na-barra-de-abas-do-chat-u03.md",
+     "docs/pendencias/comparaa-a-o-temporal-equivalente-dash069.md",
+     "docs/pendencias/conhecimento-relevante-nas-sugesta-es-ia075.md",
+     "docs/pendencias/defeitos-de-maia-sculo-e-json-cru-de-localizaa-a-s066.md",
+     "docs/pendencias/defeitos-de-maia-sculo-e-json-cru-de-localizaa-a-s067.md",
+     "docs/pendencias/defeitos-de-maia-sculo-e-json-cru-de-localizaa-a-s070.md",
+     "docs/pendencias/encaminhar-por-item-carta-o-lista-tabela-detalhe-arq19.md",
+     "docs/pendencias/estoque-a-fluxo-dash024.md",
+     "docs/pendencias/execua-a-o-idempotente-dash084.md",
+     "docs/pendencias/fontes-ligaa-a-o-e-e-mail-s019.md",
+     "docs/pendencias/fontes-ligaa-a-o-e-e-mail-s026.md",
+     "docs/pendencias/gerenciador-de-links-rastrea-veis-no-editor-x118.md",
+     "docs/pendencias/integraa-a-o-da-fila-contra-banco-f89.md",
+     "docs/pendencias/kill-switch-no-servidor-b8.md",
+     "docs/pendencias/metas-agregadas-no-servidor-dash032.md",
+     "docs/pendencias/nome-acessa-vel-nos-bota-es-sa-de-a-cone-a11ycrm01.md",
+     "docs/pendencias/notificaa-a-o-de-deploy-automa-tico-com-falha-obs3.md",
+     "docs/pendencias/nps-sem-teto-de-500-dash034.md",
+     "docs/pendencias/ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md",
+     "docs/pendencias/rota-por-situaa-a-o-url-x143.md",
+     "docs/pendencias/rpc-talkx-monitor-panel-x140.md",
+     "docs/pendencias/selo-no-a-cone-de-e-mail-do-painel-u04.md",
+     "docs/pendencias/tela-13-campanha-pausada-x156.md",
+     "docs/pendencias/tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md"
+    ]
+   },
+   {
+    "sha": "4a53e71d",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)",
+    "files": [
+     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
+     "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
+     "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
+     "docs/pendencias/restringir-destinos-de-rede-ia016.md",
+     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-182.md"
+    ]
+   },
    {
     "sha": "9a4f020f",
     "date": "2026-12-03",
@@ -444701,81 +444763,20 @@
      "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
      "src/hooks/integrations/useTalkXSegments.ts"
     ]
-   },
-   {
-    "sha": "0d297a07",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para admin (IA-077/102/149) (#3508)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/objea-a-es-no-dia-logo-completo-ia077.md",
-     "docs/pendencias/roteamento-determina-stico-ia102.md",
-     "docs/pendencias/separar-administraa-a-o-e-operaa-a-o-ia149.md",
-     "src/components/settings/AIProvidersManager.tsx",
-     "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
-     "src/components/settings/ai-providers/__tests__/remocao-provedor-fallback.test.tsx",
-     "src/components/settings/ai-providers/__tests__/useAIProviders.select.test.tsx",
-     "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
-     "src/hooks/inbox/useObjectionDetector.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/ai-queue-policy.test.ts",
-     "supabase/functions/_shared/ai-queue-policy.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/ai-auto-tag/index.ts",
-     "supabase/functions/ai-auto-tag/queue-routing.test.ts"
-    ]
-   },
-   {
-    "sha": "d5f3a728",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de \"24h\" no copiloto (IA-068/006/113/118) (#3507)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/estimativa-a-medida-ia068.md",
-     "docs/pendencias/natureza-do-indicador-visa-vel-na-tela-ia006.md",
-     "docs/pendencias/pera-odos-gerenciais-uniformes-ia118.md",
-     "docs/pendencias/score-a-probabilidade-ia113.md",
-     "src/components/admin/SupervisorCopilot.tsx",
-     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-     "src/components/ai/ChurnPredictionDashboard.tsx",
-     "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
-     "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
-     "src/components/ai/churnRisk.ts",
-     "src/components/inbox/ai-tools/SentimentTab.tsx",
-     "src/components/inbox/ai-tools/SummaryTab.tsx",
-     "src/components/inbox/ai-tools/__tests__/SummaryTab.rotulo-estimado.test.tsx",
-     "src/components/inbox/ai-tools/analysisConfigs.ts",
-     "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactDetails.inteligencia.test.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx",
-     "src/lib/__tests__/managerialPeriods.test.ts",
-     "src/lib/managerialPeriods.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/send-scheduled-report/index.test.ts",
-     "supabase/functions/send-scheduled-report/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
+    "docs/talkx/ESTADOS.md",
+    4
+   ],
+   [
     "supabase/deployment-manifest.json",
-    5
+    3
    ],
    [
     "ESTADO.md",
-    5
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    4
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    4
+    3
    ],
    [
     "scripts/automation.config.json",
@@ -444798,23 +444799,11 @@
     2
    ],
    [
-    "src/components/ai/ChurnPredictionDashboard.tsx",
-    2
-   ],
-   [
-    "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
-    2
-   ],
-   [
-    "src/components/ai/churnRisk.ts",
+    "docs/pendencias/_ordem.md",
     2
    ],
    [
     "src/components/connections/ConnectionCard.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/ai-tools/analysisConfigs.ts",
     2
    ],
    [
@@ -444830,15 +444819,31 @@
     2
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
+    "bun.lock",
     2
    ],
    [
-    "supabase/functions/send-scheduled-report/index.test.ts",
+    "src/components/team-chat/TeamChatPanel.tsx",
     2
    ],
    [
-    "supabase/functions/send-scheduled-report/index.ts",
+    "src/components/docs/featuresSectionsData.ts",
+    2
+   ],
+   [
+    "docs/qa/00-RESUMO.md",
+    2
+   ],
+   [
+    "docs/qa/01-INVENTARIO.md",
+    2
+   ],
+   [
+    "docs/qa/03-ACHADOS.md",
+    2
+   ],
+   [
+    "docs/qa/04-PLANO.md",
     2
    ]
   ]

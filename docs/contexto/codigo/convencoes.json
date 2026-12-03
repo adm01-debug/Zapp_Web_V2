@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)",
+   "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)",
    "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)",
    "fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)",
-   "chore(db): sincronizar artefatos derivados do banco (#3453)",
-   "fix(ia): mascara CPF/CNPJ/cartão no servidor antes de sair para o provedor (L-40) (#3556)",
-   "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)"
+   "chore(db): sincronizar artefatos derivados do banco (#3453)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
