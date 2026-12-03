@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6df5de235de0ac9079a34ef0e4102eecc04d2d8",
+  "commit": "0a91a469c6881adb1fe08d44346509e3a7618f78",
   "branch": "main",
-  "data_commit": "2026-12-03T21:31:20Z",
+  "data_commit": "2026-12-03T22:20:50Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a91a469",
+    "data": "2026-12-03",
+    "assunto": "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)"
+   },
    {
     "sha": "e6df5de2",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "61ad1a48",
     "data": "2026-12-01",
     "assunto": "docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)"
-   },
-   {
-    "sha": "62e47abc",
-    "data": "2026-12-01",
-    "assunto": "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)"
    }
   ],
   "arquivos_mudados_7d": 948,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 274
+    "mudancas": 276
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "ESTADO.md",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15113,
   "arquivos_codigo": 5399,
-  "linhas_codigo": 997974,
+  "linhas_codigo": 998058,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -828,7 +828,7 @@
   },
   "supabase/functions": {
    "arquivos": 460,
-   "linhas": 138595
+   "linhas": 138679
   },
   "tailwind.config.ts": {
    "arquivos": 1,

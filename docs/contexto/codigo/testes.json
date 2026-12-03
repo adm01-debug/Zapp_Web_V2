@@ -23915,11 +23915,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
    "tipo": "unit",
-   "linhas": 164,
+   "linhas": 195,
    "testa": [
     "supabase/functions/_shared/ai-guards.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
@@ -25266,7 +25266,7 @@
   {
    "arquivo": "supabase/functions/classify-emoji/index.test.ts",
    "tipo": "unit",
-   "linhas": 580,
+   "linhas": 586,
    "testa": [
     "supabase/functions/classify-emoji/index.ts"
    ],
@@ -25302,7 +25302,7 @@
   {
    "arquivo": "supabase/functions/copilot-live/index.test.ts",
    "tipo": "unit",
-   "linhas": 495,
+   "linhas": 508,
    "testa": [
     "supabase/functions/copilot-live/index.ts"
    ],
@@ -26168,7 +26168,7 @@
   {
    "arquivo": "supabase/functions/voice-agent/index.test.ts",
    "tipo": "unit",
-   "linhas": 300,
+   "linhas": 305,
    "testa": [
     "supabase/functions/voice-agent/index.ts"
    ],
@@ -26177,7 +26177,7 @@
   {
    "arquivo": "supabase/functions/voice-changer/index.test.ts",
    "tipo": "unit",
-   "linhas": 621,
+   "linhas": 624,
    "testa": [
     "supabase/functions/_shared/sts-upload.ts",
     "supabase/functions/voice-changer/index.ts"

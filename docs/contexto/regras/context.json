@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e6df5de235de0ac9079a34ef0e4102eecc04d2d8",
+  "sha": "0a91a469c6881adb1fe08d44346509e3a7618f78",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-03 22:02 UTC",
+  "generated_at": "2026-12-03 22:22 UTC",
   "files_total": 14961,
   "code_files": 8465,
-  "code_lines": 1279731
+  "code_lines": 1279815
  },
  "version": "1.3.2",
- "facts_hash": "a549def9aff4c923",
+ "facts_hash": "b906b55cab9c0730",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -79692,7 +79692,7 @@
   {
    "module": "supabase/functions",
    "files": 460,
-   "lines": 138595,
+   "lines": 138679,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -226335,7 +226335,11 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
-    "name": "IA-054 guarda: erro na consulta mantém fail-open (decisão pendente)"
+    "name": "REV-RL guarda: erro na consulta da cota FECHA (503), não libera a chamada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    "name": "REV-RL guarda: contador compartilhado indisponível FECHA (503), não cai no pré-filtro"
    },
    {
     "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
@@ -412249,7 +412253,7 @@
   },
   "supabase/functions/_shared/ai-guards.ts": {
    "path": "supabase/functions/_shared/ai-guards.ts",
-   "lines": 262,
+   "lines": 288,
    "exports": [
     "type AiRateLimitScope",
     "interface AiGuardOptions",
@@ -417657,7 +417661,7 @@
   },
   "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
-   "lines": 164,
+   "lines": 195,
    "is_test": true,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -417686,7 +417690,8 @@
     "IA-054 guarda: retry da fila (attempt > 1) não consome cota",
     "IA-054 guarda: status sem chamada ao provedor não consomem cota",
     "IA-054 guarda: contagem exata via HEAD, sem ler linhas (não depende de max_rows)",
-    "IA-054 guarda: erro na consulta mantém fail-open (decisão pendente)"
+    "REV-RL guarda: erro na consulta da cota FECHA (503), não libera a chamada",
+    "REV-RL guarda: contador compartilhado indisponível FECHA (503), não cai no pré-filtro"
    ],
    "uses_service_role": true
   },
@@ -422958,7 +422963,7 @@
   },
   "supabase/functions/classify-emoji/index.test.ts": {
    "path": "supabase/functions/classify-emoji/index.test.ts",
-   "lines": 580,
+   "lines": 586,
    "is_test": true,
    "errors": [
     "index.ts nao registrou handler via Deno.serve — o bootstrap mudou?",
@@ -423774,7 +423779,7 @@
   },
   "supabase/functions/copilot-live/index.test.ts": {
    "path": "supabase/functions/copilot-live/index.test.ts",
-   "lines": 495,
+   "lines": 508,
    "is_test": true,
    "params": [
     {
@@ -433095,7 +433100,7 @@
   },
   "supabase/functions/voice-agent/index.test.ts": {
    "path": "supabase/functions/voice-agent/index.test.ts",
-   "lines": 300,
+   "lines": 305,
    "is_test": true,
    "errors": [
     "index.ts nao registrou handler via Deno.serve"
@@ -433251,7 +433256,7 @@
   },
   "supabase/functions/voice-changer/index.test.ts": {
    "path": "supabase/functions/voice-changer/index.test.ts",
-   "lines": 621,
+   "lines": 624,
    "is_test": true,
    "params": [
     {
@@ -444095,10 +444100,26 @@
   }
  },
  "git": {
-  "sha": "e6df5de235de0ac9079a34ef0e4102eecc04d2d8",
+  "sha": "0a91a469c6881adb1fe08d44346509e3a7618f78",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0a91a469",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+     "supabase/functions/_shared/ai-guards.ts",
+     "supabase/functions/classify-emoji/index.test.ts",
+     "supabase/functions/copilot-live/index.test.ts",
+     "supabase/functions/voice-agent/index.test.ts",
+     "supabase/functions/voice-changer/index.test.ts"
+    ]
+   },
    {
     "sha": "e6df5de2",
     "date": "2026-12-03",
@@ -444736,46 +444757,19 @@
      "src/components/talkx/tracking/talkxCampaignRules.ts",
      "src/components/talkx/useCampaignEditor.ts"
     ]
-   },
-   {
-    "sha": "dc8d2473",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074, X004, X109) (#3512)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/mapa-de-calor-top-segmentos-ranking-x074.md",
-     "docs/pendencias/ra-gua-visual-print-ao-lado-do-mock-x004.md",
-     "docs/pendencias/sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md",
-     "docs/talkx/ESTADOS.md",
-     "docs/talkx/v4/etapas/F00-regua-e-governanca.md",
-     "e2e/fixtures/talkx-demo.ts",
-     "e2e/fixtures/talkx-demo/14-relatorio-campanha-concluida.json",
-     "e2e/talkx-visual.spec.ts",
-     "src/components/talkx/TalkXSegments.tsx",
-     "src/components/talkx/__tests__/SegmentAudienceTabs.test.tsx",
-     "src/components/talkx/__tests__/TalkXSegments.gradeEPainel.test.tsx",
-     "src/components/talkx/report/TalkXCampaignReport.tsx",
-     "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-     "src/components/talkx/segments/SegmentAudienceTabs.tsx",
-     "src/hooks/integrations/__tests__/useTalkXCampaignHeatmap.test.tsx",
-     "src/hooks/integrations/__tests__/useTalkXSegments.audienciaSobreposicao.test.tsx",
-     "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
-     "src/hooks/integrations/useTalkXSegments.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/talkx/ESTADOS.md",
+    "supabase/deployment-manifest.json",
     4
    ],
    [
-    "supabase/deployment-manifest.json",
+    "ESTADO.md",
     3
    ],
    [
-    "ESTADO.md",
+    "docs/talkx/ESTADOS.md",
     3
    ],
    [
@@ -444799,15 +444793,7 @@
     2
    ],
    [
-    "docs/pendencias/_ordem.md",
-    2
-   ],
-   [
     "src/components/connections/ConnectionCard.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/TalkXSegments.tsx",
     2
    ],
    [
@@ -444845,6 +444831,14 @@
    [
     "docs/qa/04-PLANO.md",
     2
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    2
+   ],
+   [
+    "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
+    1
    ]
   ]
  }

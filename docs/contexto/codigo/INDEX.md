@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6df5de235de0ac9079a34ef0e4102eecc04d2d8` (2026-12-03T21:31:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a91a469c6881adb1fe08d44346509e3a7618f78` (2026-12-03T22:20:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15113 |
 | arquivos_codigo | 5399 |
-| linhas_codigo | 997974 |
+| linhas_codigo | 998058 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,13 +406,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99116 nós · 167264 arestas · 9094 comunidades · grafo do commit `e6df5de2`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), TalkXSuppression.tsx (1538), lucide-react (1295), react (1276), cn (994), vitest (906), validation.ts (663), DashboardView.tsx (580), ref_node_assert (571), react-router-dom (560), ref_https (470), e2e-isolated-runtime.unit.mjs (433)
+- 99117 nós · 167265 arestas · 8952 comunidades · grafo do commit `0a91a469`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), TalkXSuppression.tsx (1363), vitest (1342), react (1246), @tanstack/react-query (914), utils.ts (655), FilesTab.tsx (615), ref_node_assert (614), useTeamChatPanel.ts (578), cn (518), ExternalProductManagement.tsx (480), ChatPanel.tsx (474)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (39)
+- supabase/deployment-manifest.json (40)
 - ESTADO.md (32)
 - docs/DB-INVENTORY.md (28)
 - docs/talkx/ESTADOS.md (24)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `0a91a469` fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)
 - 2026-12-03 `e6df5de2` docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)
 - 2026-12-03 `4a53e71d` docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)
 - 2026-12-03 `9a4f020f` fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `315ae2c2` Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)
 - 2026-12-02 `3fd97b0c` Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)
 - 2026-12-02 `a188d90c` Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)
-- 2026-12-02 `050fd9dc` Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
