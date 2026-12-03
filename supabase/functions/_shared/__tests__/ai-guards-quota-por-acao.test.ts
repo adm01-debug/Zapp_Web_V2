@@ -1,4 +1,4 @@
-// IA-054 — a cota diária da guarda conta AÇÕES, só com campos do servidor.
+﻿// IA-054 — a cota diária da guarda conta AÇÕES, só com campos do servidor.
 //
 // Regra: contagem EXATA no servidor (HEAD + Prefer count=exact, sem baixar
 // linhas — não depende de max_rows) das linhas do usuário no dia que (a) tiveram
@@ -157,7 +157,38 @@ Deno.test("IA-054 guarda: contagem exata via HEAD, sem ler linhas (não depende 
   assertStringIncludes(url, "or=(attempt.is.null,attempt.lte.1)");
 });
 
-Deno.test("IA-054 guarda: erro na consulta mantém fail-open (decisão pendente)", async () => {
+Deno.test("REV-RL guarda: erro na consulta da cota FECHA (503), não libera a chamada", async () => {
   const { res } = await comCota("erro", 1);
-  assertEquals(res, null);
+  assert(res instanceof Response, "sem leitura da cota não se libera chamada paga");
+  assertEquals(res!.status, 503);
+  assertStringIncludes(await res!.text(), "Internal server error");
+});
+
+Deno.test("REV-RL guarda: contador compartilhado indisponível FECHA (503), não cai no pré-filtro", async () => {
+  const original = globalThis.fetch;
+  const restaurarEnv = stubEnv();
+  globalThis.fetch = ((input: RequestInfo | URL) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if (url.includes("/rest/v1/feature_flags")) {
+      return Promise.resolve(new Response("null", { status: 200, headers: { "content-type": "application/json" } }));
+    }
+    if (url.includes("/rpc/ai_rate_limit_hit")) {
+      return Promise.resolve(
+        new Response(JSON.stringify({ code: "PGRST000", message: "indisponivel" }), {
+          status: 503,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+    }
+    return Promise.resolve(new Response(null, { status: 200, headers: { "content-range": "*/0" } }));
+  }) as typeof fetch;
+  try {
+    const res = await enforceAiGuards({ functionName: "ai-proxy", userId: USER, req: req(), perUserPerMinute: 1000 });
+    assert(res instanceof Response, "sem contador compartilhado não se libera tráfego ilimitado ao provedor");
+    assertEquals(res!.status, 503);
+    assertStringIncludes(await res!.text(), "Internal server error");
+  } finally {
+    globalThis.fetch = original;
+    restaurarEnv();
+  }
 });

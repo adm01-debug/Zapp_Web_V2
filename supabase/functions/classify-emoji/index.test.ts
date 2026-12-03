@@ -199,9 +199,15 @@ function withFetch(rotas: Rotas) {
       ]));
     }
 
-    // RPCs de cota compartilhada (`ai_rate_limit_hit`) e orçamento
-    // (`ai_budget_reserve`): erro de infraestrutura → ambas falham ABERTO por
-    // desenho (ai-guards.ts / ai-budget.ts), então a execução segue.
+    // RPC de cota compartilhada (`ai_rate_limit_hit`): janela nova → 0 hits,
+    // veredito "permitido" da fonte atômica. REV-RL: erro aqui FECHA o guard
+    // (503) e não é mais um caminho válido do stub.
+    if (url.includes("/rest/v1/rpc/ai_rate_limit_hit")) {
+      return Promise.resolve(new Response("0", { status: 200, headers: { "content-type": "application/json" } }));
+    }
+
+    // RPC de orçamento (`ai_budget_reserve`): erro de infraestrutura → falha
+    // ABERTO por desenho (ai-budget.ts), então a execução segue.
     if (url.includes("/rest/v1/rpc/")) {
       return Promise.resolve(
         json({ code: "PGRST000", message: "rpc indisponivel no stub" }, 400),
