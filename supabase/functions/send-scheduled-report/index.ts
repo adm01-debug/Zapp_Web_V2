@@ -745,7 +745,6 @@ export async function recordDeliveryOutcome(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   args: { usingConfig: boolean; recordId?: string | null; status: DeliveryStatus; error?: string | null; at: Date },
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   log: { error: (msg: string, meta?: Record<string, unknown>) => void },
 ): Promise<void> {
   if (!args.usingConfig || !args.recordId) return;
