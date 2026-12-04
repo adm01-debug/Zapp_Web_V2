@@ -839,6 +839,78 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
           .select('contact_id,numero_e164').in('numero_e164', phones.flatMap((phone) => [phone, `+${phone}`])),
         callCompaniesBatch: (phones) => externalClient.rpc('get_companies_by_phones_batch', { p_phones: phones }),
       });
+    } else if (action === 'linkBatch') {
+      // X036 ? vinculo em lote ZAPP -> CRM 360 COM TRILHA. A outbox so vincula contato que
+      // ja trocou mensagem; contato sem interacao nunca era ligado e o publico "clientes do
+      // CRM" nao se resolvia (crm_contact_links com 0 linhas em producao).
+      // 1) a fila vem do banco (talkx_run_crm_link_batch): contatos ainda sem vinculo;
+      // 2) o CRM e consultado em lote pelo telefone normalizado;
+      // 3) o resultado volta por talkx_record_crm_link_batch_result: vinculo pela RPC
+      //    guardada ou falha na trilha talkx_crm_link_issues.
+      const batchLimit = typeof body.limit === 'number' ? Math.trunc(body.limit) : 100;
+      if (batchLimit < 1 || batchLimit > 100) {
+        return errorResponse('Link batch is invalid', 400, req);
+      }
+      if (!isServiceRequest && !isCronRequest) {
+        const { data: isAdmin, error: adminError } = await canonical.rpc('is_admin_or_supervisor', { _user_id: userId });
+        if (adminError || !isAdmin) return errorResponse('Forbidden', 403, req);
+      }
+      const { data: queue, error: queueError } = await canonical.rpc('talkx_run_crm_link_batch', { p_limit: batchLimit });
+      if (queueError) throw new Error(`CRM_LINK_QUEUE:${queueError.code || 'unknown'}`);
+      const pending = Array.isArray(queue?.rows) ? queue.rows as Array<Record<string, unknown>> : [];
+      const phoneByContact = new Map<string, string>();
+      for (const row of pending) {
+        const contactId = typeof row.contact_id === 'string' ? row.contact_id : null;
+        const phone = typeof row.normalized_phone === 'string' ? row.normalized_phone : '';
+        if (contactId) phoneByContact.set(contactId, phone);
+      }
+      const results: Array<Record<string, unknown>> = [];
+      const phones = [...new Set([...phoneByContact.values()].filter((phone) => phone.length > 0))];
+      let matches: Record<string, unknown> = {};
+      if (phones.length > 0) {
+        const found = await withTimeout(externalClient.rpc('get_companies_by_phones_batch', { p_phones: phones }));
+        if (found.error) throw new Error(`CRM_LINK_LOOKUP:${found.error.code || 'unknown'}`);
+        if (!found.data || typeof found.data !== 'object' || Array.isArray(found.data)
+          || JSON.stringify(found.data).length > 512_000) {
+          throw new Error('CRM_INVALID_RESPONSE');
+        }
+        matches = found.data as Record<string, unknown>;
+      }
+      const allowedPhones = new Set(phones);
+      for (const [contactId, phone] of phoneByContact) {
+        if (!phone) {
+          results.push({ contact_id: contactId, status: 'no_phone' });
+          continue;
+        }
+        const raw = allowedPhones.has(phone) ? matches[phone] : null;
+        const candidates = Array.isArray(raw)
+          ? raw.map((item) => ({
+            externalContactId: typeof (item as Record<string, unknown>)?.externalContactId === 'string'
+              ? ((item as Record<string, unknown>).externalContactId as string) : null,
+            companyId: typeof (item as Record<string, unknown>)?.companyId === 'string'
+              ? ((item as Record<string, unknown>).companyId as string) : null,
+          })).filter((item) => item.externalContactId)
+          : [];
+        if (candidates.length === 0) {
+          results.push({ contact_id: contactId, status: 'no_match', detail: 'sem contato no CRM para este telefone' });
+        } else if (candidates.length > 1) {
+          // Dois contatos do CRM no mesmo telefone: escolher um seria chute de identidade.
+          results.push({ contact_id: contactId, status: 'conflict', detail: 'telefone com mais de um contato no CRM' });
+        } else {
+          results.push({
+            contact_id: contactId,
+            status: 'linked',
+            external_contact_id: candidates[0].externalContactId,
+            external_company_id: candidates[0].companyId,
+            normalized_phone: phone,
+          });
+        }
+      }
+      const { data: recorded, error: recordError } = results.length > 0
+        ? await canonical.rpc('talkx_record_crm_link_batch_result', { p_rows: results })
+        : { data: { received: 0, linked: 0, issues: 0 }, error: null };
+      if (recordError) throw new Error(`CRM_LINK_RECORD:${recordError.code || 'unknown'}`);
+      data = { queued: pending.length, ...(recorded as Record<string, unknown> || {}) };
     } else if (action === 'attributesBatch') {
       // X038 · traz do CRM 360 os atributos comerciais (estágio, score, sentimento, origem)
       // dos contatos vinculados e grava na projeção `talkx_contact_attributes` em lote.

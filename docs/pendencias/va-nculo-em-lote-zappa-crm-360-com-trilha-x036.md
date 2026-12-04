@@ -75,3 +75,41 @@ aparecia como "nunca executou" — registro sem executor.
 levantado, não implementado nesta rodada).
 
 **NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
+
+---
+
+## Evidência de conclusão (05/12/2026)
+
+**Diagnóstico.** `crm_contact_links` existia com **0 linhas** em produção: a única via de escrita era
+`upsert_crm_contact_link_guarded`, chamada pela Edge `crm-integration` só dentro de `processOutbox` — ou seja,
+o contato só era vinculado depois de trocar mensagem. Contato que nunca escreveu nunca era ligado, e o público
+"clientes do CRM" (X125) não tinha de onde sair. `talkx_crm_link_issues` não existia. O banco também não tem
+`postgres_fdw`/`dblink`, então o lote precisa ser orquestrado pela Edge.
+
+**Entregue.**
+
+- `supabase/migrations/20261205184000_x036_vinculo_em_lote_crm.sql`:
+  - `talkx_crm_link_issues` (PK `contact_id`, `status` com CHECK `linked|no_match|no_phone|conflict|error`,
+    `attempts`, `last_error`, `detail`), RLS: admin/supervisor leem;
+  - `talkx_run_crm_link_batch(p_limit)` — devolve a fila de contatos sem vínculo (com telefone normalizado);
+  - `talkx_record_crm_link_batch_result(p_rows jsonb)` — vincula pela RPC guardada ou grava a falha na trilha.
+- `supabase/functions/crm-integration/index.ts`, ação `linkBatch`: exige `is_admin_or_supervisor`, busca o
+  telefone no CRM externo (`get_companies_by_phones_batch`) e trata 0 candidato (`no_match`), 1 (`linked`) e
+  N (`conflict` — escolher um seria chute de identidade).
+
+**Verificado** (Postgres 16 descartável `pg_x036`, cenário com 3 contatos):
+
+| Cenário | Resultado |
+|---|---|
+| 1º lote | `{ linked: 1, issues: 2 }` |
+| 2º lote (fila restante) | `{ linked: 1, issues: 1 }` |
+| conflito de `external_contact_id` (UNIQUE) | não derruba o lote → `{ linked: 0, issues: 1 }`, `vinculos = 1` |
+| trilha final | `conflict: 3 | no_phone: 1` |
+| RLS | `anon` barrado; admin/supervisor leem |
+
+**Edge** (`deno test --allow-all supabase/functions/crm-integration/`, handler real com rede dublada na
+fronteira): **53/53 verdes**, incluindo os 3 testes novos do X036 — 403 sem permissão (não toca a fila),
+400 para lote inválido (`0`, `101`, `-1`), e o caminho feliz provando que o resultado chega a
+`talkx_record_crm_link_batch_result` com `status=linked` e telefone normalizado.
+
+**NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).

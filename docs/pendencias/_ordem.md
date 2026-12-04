@@ -97,7 +97,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 91. [L-40](<anonimizaa-a-o-de-cpf-carta-o-nos-prompts-logs-d-l40.md>) — Anonimização de CPF/cartão nos prompts/logs de IA · **P1** · NAO_INICIADO
 92. [BKP-1](<pitr-backup-semanal-drill-widget-bkp1.md>) — PITR, backup semanal, drill, widget · **P1** · NAO_VERIFICAVEL
 93. [X023](<prova-de-paridade-de-deploy-das-5-edges-x023.md>) — Prova de paridade de deploy das 5 edges · **P1** · ✅ IMPLEMENTADO
-94. [X036](<va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md>) — Vínculo em lote ZAPP↔CRM 360 com trilha · **P1** · PARCIAL (executor entregue; falta vínculo em lote)
+100. 94. [X036](<va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md>) — Vínculo em lote ZAPP↔CRM 360 com trilha · **P1** · ✅ IMPLEMENTADO
 95. [X041](<nega-cio-ganho-vira-conversa-o-receita-e-roi-x041.md>) — Negócio ganho vira conversão; receita e ROI · **P1** · ✅ IMPLEMENTADO
 96. [X056](<cidade-uf-origem-preenchidas-em-contacts-x056.md>) — Cidade/UF/origem preenchidas em contacts · **P1** · IMPLEMENTADO · depende: X037, X040
 97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · PARCIAL
