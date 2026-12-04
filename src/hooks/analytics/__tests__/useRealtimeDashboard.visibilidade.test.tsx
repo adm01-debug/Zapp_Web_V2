@@ -46,9 +46,9 @@ type Chamada = { metodo: string; args: unknown[] };
 /** Todas as consultas montadas (`from()`), na ordem em que o hook as pediu. */
 const consultasFeitas: Array<{ table: string; chamadas: Chamada[] }> = [];
 
-/** Uma rodada completa do snapshot = 4 contagens (`head: true`) + a lista de
- * `contact_id` das conversas ativas. */
-const CONSULTAS_POR_RODADA = 5;
+/** Uma rodada completa do snapshot = 4 contagens (`head: true`). As conversas ativas
+ * (DASH-036) vêm de RPC e não passam por `from()`. */
+const CONSULTAS_POR_RODADA = 4;
 
 function resultadoQuery(table: string, chamadas: Chamada[]) {
   const select = chamadas.find(c => c.metodo === 'select');
@@ -61,7 +61,7 @@ function resultadoQuery(table: string, chamadas: Chamada[]) {
     if (chamadas.some(c => c.metodo === 'lt')) return { count: 4, data: null, error: null };
     return { count: 10, data: null, error: null };
   }
-  return { count: null, data: [{ contact_id: 'contato-1' }], error: null };
+  return { count: null, data: [], error: null };
 }
 
 function makeBuilder(table: string) {
@@ -82,6 +82,12 @@ function makeBuilder(table: string) {
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => makeBuilder(table),
+    rpc: (fn: string) =>
+      Promise.resolve(
+        fn === 'dashboard_active_conversations'
+          ? { data: { activeConversations: 1 }, error: null }
+          : { data: null, error: { message: `rpc ${fn} ausente` } }
+      ),
     channel: (topic: string) => mockChannel(topic),
     removeChannel: (...args: unknown[]) => mockRemoveChannel(...args),
   },

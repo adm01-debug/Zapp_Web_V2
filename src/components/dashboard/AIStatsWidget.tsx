@@ -28,6 +28,10 @@ const TrendIndicator = ({ trend, label, periodDays }: { trend: TrendData; label:
   const getTooltipMessage = () => {
     if (trend.direction === 'stable') return `${label} manteve-se estável nos últimos ${periodDays} dias comparado ao período anterior`;
     const direction = trend.direction === 'up' ? 'aumentou' : 'diminuiu';
+    // DASH-074: sem amostra no período anterior não existe base para "%".
+    if (trend.semBase) {
+      return `${label} ${direction} ${Math.abs(trend.change)} no período; o período anterior não tinha registro para comparar`;
+    }
     const absPercentage = Math.abs(trend.percentage).toFixed(1);
     return `${label} ${direction} ${absPercentage}% nos últimos ${periodDays} dias${isSignificant ? ' (mudança significativa!)' : ''}`;
   };
@@ -48,7 +52,7 @@ const TrendIndicator = ({ trend, label, periodDays }: { trend: TrendData; label:
     <TooltipProvider><TooltipUI><TooltipTrigger asChild>
       <motion.div className={cn("flex items-center gap-0.5 cursor-help", colorClass, isSignificant && "animate-pulse")} initial={{ opacity: 0, x: -5 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
         <Icon className={cn("w-3 h-3", isSignificant && "drop-shadow-[0_0_3px_currentColor]")} />
-        <span className={cn("text-3xs font-medium", isSignificant && "font-bold")}>{isUp ? '+' : ''}{trend.percentage.toFixed(0)}%</span>
+        <span className={cn("text-3xs font-medium", isSignificant && "font-bold")}>{isUp ? '+' : ''}{trend.semBase ? Math.abs(trend.change) : `${trend.percentage.toFixed(0)}%`}</span>
       </motion.div>
     </TooltipTrigger><TooltipContent side="top" className="max-w-[200px] text-xs"><p>{getTooltipMessage()}</p></TooltipContent></TooltipUI></TooltipProvider>
   );
