@@ -82,13 +82,13 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-002 | Mapa de dependências | PARCIAL | PARCIAL | `docs/dashboard/README.md` não foi relido; sem sinal de atualização. | Atualizar (aba IA, relatórios). | P3 |
 | DASH-004 | Repositório × banco | BLOQUEADO (leitura de produção) | BLOQUEADO | O snapshot existe, mas sem cron/edges (`docs/contexto/supabase/cron.md`, `edge-functions.md`). | Dar acesso ao coletor. | P2 |
 | DASH-005 | Identidades documentadas | PARCIAL | PARCIAL | — | Documento. | P3 |
-| DASH-006 | Dicionário de indicadores | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `grep -ri "dicionário de indicadores" docs` sem resultado. | Dicionário. | P1 |
+| DASH-006 | Dicionário de indicadores | IMPLEMENTADO | IMPLEMENTADO | `docs/dashboard/DICIONARIO-INDICADORES.md`: cada indicador com população, janela, fuso, fonte (RPC/tabela), papel e armadilha; ligado às regras reais (`slaFirstResponse.ts`, `getPeriodStart`, `DEMAND_METHODOLOGY`, `dashboard_active_conversations`). | — | P1 |
 | DASH-007 | Matriz de acesso aprovada | BLOQUEADO (aprovação do dono) | PARCIAL | `special_agent` saiu do sistema (#2692, `20261113172000_remove_enum_special_agent.sql`). | Aprovação + regra de perda de papel. | P2 |
 | DASH-009 | Contrato analítico versionado | PARCIAL | PARCIAL | Casts seguem nos hooks. | Envelope tipado. | P3 |
 | DASH-010 | Conjunto de aceitação | PARCIAL | PARCIAL | — | Cenários de transferência/reabertura. | P2 |
 | DASH-012 | Controle no servidor das abas | PARCIAL | PARCIAL | — | Matriz completa. | P2 |
-| DASH-016 | Revalidar aba ao perder papel | PARCIAL | PARCIAL | `Tabs value={tab} onValueChange={setTab}` sem efeito de reset (`DashboardView.tsx:98,190`). | `useEffect` que volta para overview. | P3 |
-| DASH-017 | Isolar caches | PARCIAL | PARCIAL | A chave `['scheduled-reports']` não leva o usuário (`useScheduledReportConfigs.ts:22`). | Chave com identidade. | P3 |
+| DASH-016 | Revalidar aba ao perder papel | IMPLEMENTADO | IMPLEMENTADO | Reset derivado no render: se a aba ativa saiu de `visibleTabs`, o estado volta para a Visão Geral e o `Tabs` usa a aba válida (`DashboardView.tsx`, `activeTab`); sem effect que pisca a aba antiga. Teste `DashboardView.test.tsx` derruba a correção quando removida. | — | P3 |
+| DASH-017 | Isolar caches | IMPLEMENTADO | IMPLEMENTADO | `scheduledReportsQueryKey(userId)` → `['scheduled-reports', userId]`, usada na leitura e em todas as invalidações; sessão encerrada usa `anon`. Teste em `useScheduledReportConfigs.test.tsx`. | — | P3 |
 | DASH-018 | INVOKER/DEFINER intencional | PARCIAL | PARCIAL | Lotes de `search_path` (`20261016170000_*`, `20261016190000_*`). | Revisão das RPCs do dashboard. | P3 |
 | DASH-019 | Validar parâmetros no backend | NÃO VERIFICÁVEL | NÃO VERIFICÁVEL | — | — | P3 |
 | DASH-038/039 | Índices e restrições | NÃO VERIFICÁVEL (2) | NÃO VERIFICÁVEL | — | EXPLAIN. | P3 |
