@@ -55,6 +55,8 @@
 | public.client_wallet_rules | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
 | public.connection_alert_preferences | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.connection_health_logs | connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
+| public.contact_consent_history | changed_by | auth.users | id | SET NULL | NO ACTION |
+| public.contact_consent_history | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_custom_fields | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_notes | author_id | public.profiles | id | CASCADE | NO ACTION |
 | public.contact_notes | contact_id | public.contacts | id | CASCADE | NO ACTION |
@@ -126,6 +128,10 @@
 | public.geo_blocking_settings | updated_by | auth.users | id | NO ACTION | NO ACTION |
 | public.gmail_accounts | user_id | auth.users | id | RESTRICT | NO ACTION |
 | public.gmail_oauth_states | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.goals_configuration_history | changed_by | public.profiles | id | SET NULL | NO ACTION |
+| public.goals_configuration_history | goal_configuration_id | public.goals_configurations | id | CASCADE | NO ACTION |
+| public.goals_configuration_history | profile_id | public.profiles | id | CASCADE | NO ACTION |
+| public.goals_configuration_history | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.goals_configurations | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.goals_configurations | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.instance_pauses | investigated_by | public.profiles | id | SET NULL | NO ACTION |

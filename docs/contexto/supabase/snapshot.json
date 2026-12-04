@@ -8478,6 +8478,110 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "contact_consent_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "from_status",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "to_status",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'system'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_by",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "note",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "contact_custom_fields",
         "type": "uuid"
       },
@@ -15812,6 +15916,162 @@
         "schema": "public",
         "table": "gmail_oauth_states",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "goal_configuration_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "profile_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "queue_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "goal_type",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "daily_target",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "weekly_target",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "monthly_target",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_active",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valid_from",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valid_to",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Perfil que fez a mudança; NULL quando veio de automação/service role.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_by",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -25679,6 +25939,123 @@
         "schema": "public",
         "table": "sla_violations",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dia",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "respondidas",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latencia_media_s",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latencia_p50_s",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latencia_p90_s",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latencia_p95_s",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latencia_maxima_s",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "estouradas",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dentro_do_prazo_pct",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "slo_inbound_latency_daily",
+        "type": "numeric"
       },
       {
         "comment": null,
@@ -37552,6 +37929,112 @@
       },
       {
         "columns": [
+          "changed_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (changed_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "contact_consent_history_changed_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "contact_consent_history_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "from_status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (from_status IS NULL OR (from_status = ANY (ARRAY['granted'::text, 'unknown'::text, 'revoked'::text])))",
+        "name": "contact_consent_history_from_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "contact_consent_history_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "source"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (source = ANY (ARRAY['admin'::text, 'agent'::text, 'system'::text]))",
+        "name": "contact_consent_history_source_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "to_status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (to_status = ANY (ARRAY['granted'::text, 'unknown'::text, 'revoked'::text]))",
+        "name": "contact_consent_history_to_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_consent_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "contact_id"
         ],
         "deferrable": false,
@@ -41202,6 +41685,135 @@
         "schema": "public",
         "table": "gmail_oauth_states",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "changed_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (changed_by) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "goals_configuration_history_changed_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "goal_configuration_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (goal_configuration_id) REFERENCES goals_configurations(id) ON DELETE CASCADE",
+        "name": "goals_configuration_history_goal_configuration_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "goals_configurations",
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "goals_configuration_history_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "profile_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "goals_configuration_history_profile_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "queue_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (queue_id) REFERENCES queues(id) ON DELETE CASCADE",
+        "name": "goals_configuration_history_queue_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "queues",
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "profile_id",
+          "queue_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (profile_id IS NOT NULL AND queue_id IS NULL OR profile_id IS NULL AND queue_id IS NOT NULL)",
+        "name": "goals_history_owner_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valid_to",
+          "valid_from"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valid_to IS NULL OR valid_to > valid_from)",
+        "name": "goals_history_period_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -54912,6 +55524,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_since timestamp with time zone, p_agent_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/analytics/useRealtimeDashboard.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-036: conversas ativas (contact_id distintos em messages desde p_since, opcionalmente de um agente). Mesmo recorte da leitura do painel; conta no servidor para não depender do teto de linhas do PostgREST.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "9c0871501a7d3342",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "dashboard_active_conversations",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_since timestamp with time zone, p_until timestamp with time zone, p_queue uuid, p_agent uuid",
         "callers": {
           "code": [
@@ -55872,12 +56519,12 @@
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "Guarda LGPD de public.contacts.consent_status: barra a troca fora de admin/service_role/rotina interna (registrando a tentativa em audit_logs) e, quando aceita, grava a decisão em public.contact_consent_history.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "be29360ec54399a3",
+        "definition_sha": "e94fd34baf30a1c2",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -58142,7 +58789,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 77,
+          "code_total_files": 78,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -58797,7 +59444,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 34,
+          "code_total_files": 35,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -58859,6 +59506,108 @@
         "name": "get_voip_profile_credentials",
         "owner": "postgres",
         "returns": "TABLE(ramal text, sip_password text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_goal_configuration_id uuid, p_at timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-056 — alvo da meta vigente no instante informado (sem versão vigente, NULL).",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "3ad7d9b6d5399d17",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "goal_target_at",
+        "owner": "postgres",
+        "returns": "TABLE(daily_target integer, weekly_target integer, monthly_target integer, is_active boolean, valid_from timestamp with time zone)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_goal_configuration_ids uuid[], p_at timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/analytics/useGoalsDashboard.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-056 — alvo vigente de várias metas no instante informado (uma linha por configuração; sem versão, fora do resultado).",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "50717fc8a63f9ba0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "goal_target_at_period",
+        "owner": "postgres",
+        "returns": "TABLE(goal_configuration_id uuid, daily_target integer, weekly_target integer, monthly_target integer, is_active boolean)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204120000_dash056_vigencia_metas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.goals_configurations.goals_configurations_historico"
+          ],
+          "views": []
+        },
+        "comment": "DASH-056 — registra no histórico toda mudança de alvo/estado de goals_configurations.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ce95e92d4ba9b7bc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "goals_configurations_historico",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -59820,7 +60569,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 35,
+          "code_total_files": 36,
           "cron": [],
           "db": [
             "public.enforce_contacts_consent_status_guard",
@@ -60594,7 +61343,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 432,
+          "code_total_files": 435,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -70107,6 +70856,41 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "512a86a251e04cad",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "talkx_current_profile_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_link_id uuid",
         "callers": {
           "code": [
@@ -76227,6 +77011,35 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX contact_consent_history_pkey ON public.contact_consent_history USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contact_consent_history_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_consent_history"
+      },
+      {
+        "columns": [
+          "contact_id",
+          "changed_at"
+        ],
+        "definition": "CREATE INDEX idx_contact_consent_history_contact ON public.contact_consent_history USING btree (contact_id, changed_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contact_consent_history_contact",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_consent_history"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX contact_custom_fields_pkey ON public.contact_custom_fields USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -79093,6 +79906,66 @@
         "predicate": null,
         "schema": "public",
         "table": "gmail_oauth_states"
+      },
+      {
+        "columns": [
+          "goal_configuration_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX goals_configuration_history_aberta_uidx ON public.goals_configuration_history USING btree (goal_configuration_id) WHERE (valid_to IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "goals_configuration_history_aberta_uidx",
+        "predicate": "(valid_to IS NULL)",
+        "schema": "public",
+        "table": "goals_configuration_history"
+      },
+      {
+        "columns": [
+          "profile_id",
+          "goal_type",
+          "valid_from"
+        ],
+        "definition": "CREATE INDEX goals_configuration_history_owner_idx ON public.goals_configuration_history USING btree (profile_id, goal_type, valid_from DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "goals_configuration_history_owner_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "goals_configuration_history"
+      },
+      {
+        "columns": [
+          "queue_id",
+          "goal_type",
+          "valid_from"
+        ],
+        "definition": "CREATE INDEX goals_configuration_history_owner_queue_idx ON public.goals_configuration_history USING btree (queue_id, goal_type, valid_from DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "goals_configuration_history_owner_queue_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "goals_configuration_history"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX goals_configuration_history_pkey ON public.goals_configuration_history USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "goals_configuration_history_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "goals_configuration_history"
       },
       {
         "columns": [
@@ -85799,6 +86672,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.contact_consent_history.contact_consent_history_changed_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['owner_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.conversation_ownership.conversation_ownership_owner_user_id_fkey",
         "severity": "BAIXA"
@@ -85807,6 +86686,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['message_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.conversation_tasks.conversation_tasks_message_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.goals_configuration_history.goals_configuration_history_changed_by_fkey",
         "severity": "BAIXA"
       },
       {
@@ -85854,6 +86739,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.contact_consent_history.contact_consent_history_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.conversation_ownership.conversation_ownership_select_staff",
         "severity": "BAIXA"
       },
@@ -85873,6 +86764,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.followup_steps.Admins can view followup steps",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.goals_configuration_history.Metas: historico visivel para quem ve a meta",
         "severity": "BAIXA"
       },
       {
@@ -93154,6 +94051,36 @@
         "statements": 2,
         "statements_sha": "3a46e6d5009cd594",
         "version": "20261130160000"
+      },
+      {
+        "name": "x061_bucket_talkx_media",
+        "statements": 13,
+        "statements_sha": "736aac1b13c4647e",
+        "version": "20261204090000"
+      },
+      {
+        "name": "dash036_contagem_ativas",
+        "statements": 3,
+        "statements_sha": "66ab0038581bd005",
+        "version": "20261204100000"
+      },
+      {
+        "name": "dash056_vigencia_metas",
+        "statements": 22,
+        "statements_sha": "d081ca88af1ffe93",
+        "version": "20261204120000"
+      },
+      {
+        "name": "obs2_slo_inbound_latency_daily",
+        "statements": 4,
+        "statements_sha": "22033d8ab55a69a6",
+        "version": "20261204130000"
+      },
+      {
+        "name": "cs1_consentimento_historico",
+        "statements": 14,
+        "statements_sha": "fe2c9e3a243edb92",
+        "version": "20261204140000"
       }
     ],
     "policies": [
@@ -94344,6 +95271,18 @@
         "schema": "public",
         "table": "contact_block_audit",
         "using": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "contact_consent_history_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_consent_history",
+        "using": "(is_admin_or_supervisor(auth.uid()) OR (contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.assigned_to IN ( SELECT get_visible_agent_ids(auth.uid()) AS get_visible_agent_ids)))))",
         "with_check": null
       },
       {
@@ -95904,6 +96843,18 @@
         "schema": "public",
         "table": "gmail_accounts",
         "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Metas: historico visivel para quem ve a meta",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "goals_configuration_history",
+        "using": "((profile_id IN ( SELECT profiles.id\n   FROM profiles\n  WHERE (profiles.user_id = auth.uid()))) OR (queue_id IN ( SELECT qm.queue_id\n   FROM (queue_members qm\n     JOIN profiles p ON ((p.id = qm.profile_id)))\n  WHERE (p.user_id = auth.uid()))) OR is_admin_or_supervisor(auth.uid()))",
         "with_check": null
       },
       {
@@ -99904,6 +100855,18 @@
       },
       {
         "cmd": "DELETE",
+        "name": "talkx_media_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
         "name": "talkx_media_delete_proprio_ou_admin",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -99913,6 +100876,18 @@
         "table": "objects",
         "using": "((bucket_id = 'talkx-media'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin_or_supervisor(auth.uid())))",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "talkx_media_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))"
       },
       {
         "cmd": "INSERT",
@@ -99928,6 +100903,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "talkx_media_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "talkx_media_select_proprio_ou_admin",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -99937,6 +100924,18 @@
         "table": "objects",
         "using": "((bucket_id = 'talkx-media'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin_or_supervisor(auth.uid())))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "talkx_media_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))",
+        "with_check": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))"
       },
       {
         "cmd": "UPDATE",
@@ -101423,6 +102422,21 @@
         "schema": "public"
       },
       {
+        "comment": "CS1: consentimento LGPD por contato — uma linha por mudança aceita, com autor, data, de/para e origem.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "contact_consent_history",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.contact_custom_fields (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]\n2 contact_id uuid NOT NULL\n3 field_name text NOT NULL\n4 field_value text NULLABLE\n5 field_type text NOT NULL [DEFAULT/EXPRESSION DEFINED]\n6 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\n7 updated_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\nConstraints:\ncontact_custom_fields_contact_id_fkey: FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE\ncontact_custom_fields_pkey: PRIMARY KEY (id)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n\"Authenticated can delete own custom fields\" [command=DELETE; roles=authenticated; PERMISSIVE]\n\"Authenticated can update own custom fields\" [command=UPDATE; roles=authenticated; PERMISSIVE]\n\"Authenticated can view custom fields\" [command=SELECT; roles=authenticated; PERMISSIVE]\n\"Users can insert custom fields for assigned contacts\" [command=INSERT; roles=authenticated; PERMISSIVE]",
         "from_extension": false,
         "is_partition": false,
@@ -102193,6 +103207,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "gmail_oauth_states",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "DASH-056 — histórico imutável das metas: cada mudança fecha a versão anterior (valid_to) e abre a nova (valid_from).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "goals_configuration_history",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -104698,6 +105727,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER goals_configurations_historico AFTER INSERT OR UPDATE ON goals_configurations FOR EACH ROW EXECUTE FUNCTION goals_configurations_historico()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.goals_configurations_historico",
+        "level": "ROW",
+        "name": "goals_configurations_historico",
+        "schema": "public",
+        "status": "enabled",
+        "table": "goals_configurations",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER update_goals_configurations_updated_at BEFORE UPDATE ON goals_configurations FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -106341,6 +107381,22 @@
         "name": "searchbox_usage_daily",
         "options": [
           "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "OBS-2: latência de 1a resposta por dia (SP) com p50/p90/p95 e % dentro do prazo. security_invoker: herda RLS de conversation_sla.",
+        "definition": " WITH medido AS (\n         SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo'::text)::date AS dia,\n            EXTRACT(epoch FROM s.first_response_at - s.first_message_at) AS segundos,\n            COALESCE(s.first_response_breached, false) AS estourou\n           FROM conversation_sla s\n          WHERE s.first_message_at IS NOT NULL AND s.first_response_at IS NOT NULL AND s.first_response_at >= s.first_message_at\n        )\n SELECT dia,\n    count(*)::integer AS respondidas,\n    round(avg(segundos))::integer AS latencia_media_s,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p50_s,\n    round(percentile_cont(0.9::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p90_s,\n    round(percentile_cont(0.95::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p95_s,\n    max(segundos)::integer AS latencia_maxima_s,\n    count(*) FILTER (WHERE estourou)::integer AS estouradas,\n    round(100.0 * count(*) FILTER (WHERE NOT estourou)::numeric / NULLIF(count(*), 0)::numeric, 2) AS dentro_do_prazo_pct\n   FROM medido\n  GROUP BY dia;",
+        "depends_on": [
+          "public.conversation_sla"
+        ],
+        "kind": "view",
+        "name": "slo_inbound_latency_daily",
+        "options": [
+          "security_invoker=on"
         ],
         "owner": "postgres",
         "populated": null,

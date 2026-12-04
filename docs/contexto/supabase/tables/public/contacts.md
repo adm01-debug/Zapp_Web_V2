@@ -169,6 +169,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | public.campaign_contacts | campaign_contacts_contact_id_fkey | contact_id | CASCADE |
 | public.catalog_send_events | catalog_send_events_contact_id_fkey | contact_id | CASCADE |
 | public.chatbot_executions | chatbot_executions_contact_id_fkey | contact_id | CASCADE |
+| public.contact_consent_history | contact_consent_history_contact_id_fkey | contact_id | CASCADE |
 | public.contact_custom_fields | contact_custom_fields_contact_id_fkey | contact_id | CASCADE |
 | public.contact_notes | contact_notes_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_analyses | conversation_analyses_contact_id_fkey | contact_id | CASCADE |

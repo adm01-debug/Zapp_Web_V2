@@ -1190,3 +1190,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261129190000 | [x119_x130_campanha_interativa](migrations/20261129190000_x119_x130_campanha_interativa.sql) | 17 |
 | 20261129190100 | [x119_rpc_rascunho_interativo](migrations/20261129190100_x119_rpc_rascunho_interativo.sql) | 8 |
 | 20261130160000 | [profiles_is_active_so_admin](migrations/20261130160000_profiles_is_active_so_admin.sql) | 2 |
+| 20261204090000 | [x061_bucket_talkx_media](migrations/20261204090000_x061_bucket_talkx_media.sql) | 13 |
+| 20261204100000 | [dash036_contagem_ativas](migrations/20261204100000_dash036_contagem_ativas.sql) | 3 |
+| 20261204120000 | [dash056_vigencia_metas](migrations/20261204120000_dash056_vigencia_metas.sql) | 22 |
+| 20261204130000 | [obs2_slo_inbound_latency_daily](migrations/20261204130000_obs2_slo_inbound_latency_daily.sql) | 4 |
+| 20261204140000 | [cs1_consentimento_historico](migrations/20261204140000_cs1_consentimento_historico.sql) | 14 |

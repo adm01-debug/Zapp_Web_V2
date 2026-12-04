@@ -390,6 +390,39 @@ SELECT (created_at AT TIME ZONE 'America/Sao_Paulo'::text)::date AS dia,
   ORDER BY ((created_at AT TIME ZONE 'America/Sao_Paulo'::text)::date) DESC;
 ```
 
+## public.slo_inbound_latency_daily (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=on |
+| depende de | public.conversation_sla |
+| populada | n/a |
+| comentário | OBS-2: latência de 1a resposta por dia (SP) com p50/p90/p95 e % dentro do prazo. security_invoker: herda RLS de conversation_sla. |
+
+
+```sql
+WITH medido AS (
+         SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo'::text)::date AS dia,
+            EXTRACT(epoch FROM s.first_response_at - s.first_message_at) AS segundos,
+            COALESCE(s.first_response_breached, false) AS estourou
+           FROM conversation_sla s
+          WHERE s.first_message_at IS NOT NULL AND s.first_response_at IS NOT NULL AND s.first_response_at >= s.first_message_at
+        )
+ SELECT dia,
+    count(*)::integer AS respondidas,
+    round(avg(segundos))::integer AS latencia_media_s,
+    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p50_s,
+    round(percentile_cont(0.9::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p90_s,
+    round(percentile_cont(0.95::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p95_s,
+    max(segundos)::integer AS latencia_maxima_s,
+    count(*) FILTER (WHERE estourou)::integer AS estouradas,
+    round(100.0 * count(*) FILTER (WHERE NOT estourou)::numeric / NULLIF(count(*), 0)::numeric, 2) AS dentro_do_prazo_pct
+   FROM medido
+  GROUP BY dia;
+```
+
 ## public.talkx_campaign_metrics (view)
 
 | campo | valor |

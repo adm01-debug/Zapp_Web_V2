@@ -149,6 +149,8 @@ Uso e tamanho em `stats.md`.
 | public.contact_block_audit | contact_block_audit_pkey | btree | id | sim | sim |  |
 | public.contact_block_audit | idx_contact_block_audit_contact | btree | contact_id, performed_at | não | sim |  |
 | public.contact_block_audit | idx_contact_block_audit_recent | btree | performed_at | não | sim |  |
+| public.contact_consent_history | contact_consent_history_pkey | btree | id | sim | sim |  |
+| public.contact_consent_history | idx_contact_consent_history_contact | btree | contact_id, changed_at | não | sim |  |
 | public.contact_custom_fields | contact_custom_fields_pkey | btree | id | sim | sim |  |
 | public.contact_custom_fields | idx_contact_custom_fields_contact_id | btree | contact_id | não | sim |  |
 | public.contact_custom_fields | idx_contact_custom_fields_unique | btree | contact_id, field_name | sim | sim |  |
@@ -351,6 +353,10 @@ Uso e tamanho em `stats.md`.
 | public.gmail_oauth_states | gmail_oauth_states_open_user_state_idx | btree | user_id, state | não | sim | `(consumed_at IS NULL)` |
 | public.gmail_oauth_states | gmail_oauth_states_pkey | btree | id | sim | sim |  |
 | public.gmail_oauth_states | idx_gmail_oauth_states_user_id | btree | user_id | não | sim |  |
+| public.goals_configuration_history | goals_configuration_history_aberta_uidx | btree | goal_configuration_id | sim | sim | `(valid_to IS NULL)` |
+| public.goals_configuration_history | goals_configuration_history_owner_idx | btree | profile_id, goal_type, valid_from | não | sim |  |
+| public.goals_configuration_history | goals_configuration_history_owner_queue_idx | btree | queue_id, goal_type, valid_from | não | sim |  |
+| public.goals_configuration_history | goals_configuration_history_pkey | btree | id | sim | sim |  |
 | public.goals_configurations | goals_configurations_pkey | btree | id | sim | sim |  |
 | public.goals_configurations | goals_configurations_profile_id_goal_type_key | btree | profile_id, goal_type | sim | sim |  |
 | public.goals_configurations | goals_configurations_queue_id_goal_type_key | btree | queue_id, goal_type | sim | sim |  |
