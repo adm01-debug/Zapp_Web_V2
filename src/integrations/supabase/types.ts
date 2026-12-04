@@ -13390,6 +13390,10 @@ export type Database = {
           pending: number
         }[]
       }
+      dashboard_active_conversations: {
+        Args: { p_since: string; p_agent_id?: string | null }
+        Returns: Json
+      }
       decide_talkx_ab_winner: {
         Args: { p_campaign_id: string; p_variant_id?: string }
         Returns: Json
