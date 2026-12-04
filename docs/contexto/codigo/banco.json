@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1187,
+ "migrations": 1189,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -117,6 +117,7 @@
   "password_reset_requests_safe",
   "profiles_public",
   "searchbox_usage_daily",
+  "slo_inbound_latency_daily",
   "talkx_campaign_metrics",
   "talkx_campaign_optouts",
   "talkx_engine_health",
@@ -7437,6 +7438,92 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "contact_consent_history": {
+   "colunas": {
+    "changed_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "changed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "from_status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "note": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'system'",
+     "ref": null
+    },
+    "to_status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "contact_consent_history_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_contact_consent_history_contact",
+     "colunas": "contact_id, changed_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "changed_by->auth",
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261204140000_cs1_consentimento_historico.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "contact_custom_fields": {
    "colunas": {
     "contact_id": {
@@ -8168,13 +8255,6 @@
      "default": null,
      "ref": null
     },
-    "consent_status": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": "'unknown'",
-     "ref": null
-    },
     "contact_type": {
      "tipo": "text",
      "nn": false,
@@ -8575,9 +8655,11 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": []
+    "so_no_types": [
+     "consent_status"
+    ]
    },
-   "usada_no_front": 60,
+   "usada_no_front": 61,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -20587,7 +20669,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 64,
+   "usada_no_front": 65,
    "usada_em_edges": [
     "_shared",
     "actions",

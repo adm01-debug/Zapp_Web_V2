@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 555,
+ "total": 557,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -6903,6 +6903,33 @@
    "coberto_por_testes": 8
   },
   {
+   "arquivo": "src/hooks/crm/useContactConsentHistory.ts",
+   "hooks_exportados": [
+    "useContactConsentHistory",
+    "useSetContactConsent"
+   ],
+   "linhas": 96,
+   "dominio": "hooks/crm",
+   "tabelas": [
+    "contact_consent_history",
+    "contacts",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contacts/ContactConsentPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/crm/useContactCrm360.ts",
    "hooks_exportados": [
     "useAdvanceDealStage",
@@ -11256,6 +11283,28 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/sla/useSLOLatency.ts",
+   "hooks_exportados": [
+    "useSLOLatency"
+   ],
+   "linhas": 72,
+   "dominio": "hooks/sla",
+   "tabelas": [
+    "slo_inbound_latency_daily"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/dashboard/sla/SLOLatencyCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/sticker-picker/useStickerPicker.ts",
    "hooks_exportados": [
     "useStickerPicker"
@@ -12416,7 +12465,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -12432,6 +12481,7 @@
     "src/components/connections/InstancePausesPanel.tsx",
     "src/components/connections/NumberReputationMonitor.tsx",
     "src/components/connections/SyncCredentialAction.tsx",
+    "src/components/contacts/ContactConsentPanel.tsx",
     "src/components/contacts/ContactsView.tsx",
     "src/components/crm360/CRM360ExplorerView.tsx",
     "src/components/dashboard/DashboardView.tsx",
@@ -12446,8 +12496,7 @@
     "src/components/layout/Sidebar.tsx",
     "src/components/layout/SidebarUserPill.tsx",
     "src/components/mobile/MobileDrawerMenu.tsx",
-    "src/components/security/MfaAdminNudge.tsx",
-    "src/components/security/SecurityOverview.tsx"
+    "src/components/security/MfaAdminNudge.tsx"
    ],
    "coberto_por_testes": 5
   },

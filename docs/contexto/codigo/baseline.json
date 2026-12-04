@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3be1ea55418d69bffb67d8391f671731d58cd176",
+  "commit": "fd2b2655a7457bbd5035b05789b4becdd22355c7",
   "branch": "main",
-  "data_commit": "2026-12-04T16:39:41Z",
+  "data_commit": "2026-12-04T17:02:19Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd2b2655",
+    "data": "2026-12-04",
+    "assunto": "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)"
+   },
    {
     "sha": "3be1ea55",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "b26c9596",
     "data": "2026-12-02",
     "assunto": "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)"
-   },
-   {
-    "sha": "34b71483",
-    "data": "2026-12-02",
-    "assunto": "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão hone"
    }
   ],
-  "arquivos_mudados_7d": 947,
+  "arquivos_mudados_7d": 958,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 756
+    "mudancas": 755
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -181,19 +181,19 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 192
+    "mudancas": 195
    },
    {
     "pasta": "src/hooks/integrations",
     "mudancas": 173
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/contacts",
     "mudancas": 158
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 154
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 158
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15123,
-  "arquivos_codigo": 5407,
-  "linhas_codigo": 999488,
+  "arquivos_total": 15132,
+  "arquivos_codigo": 5414,
+  "linhas_codigo": 1000058,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 150,
-  "componentes": 971,
-  "hooks": 555,
+  "componentes": 973,
+  "hooks": 557,
   "edge_functions": 94,
-  "tabelas": 226,
-  "migrations": 1187,
+  "tabelas": 227,
+  "migrations": 1189,
   "cron_jobs": 31,
-  "testes": 2979,
+  "testes": 2981,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4013
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2431,
-   "linhas": 413444
+   "arquivos": 2435,
+   "linhas": 413833
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1117,
-   "linhas": 181747
+   "arquivos": 1119,
+   "linhas": 181915
   },
   "src/i18n": {
    "arquivos": 2,
@@ -783,8 +783,8 @@
    "linhas": 16259
   },
   "src/lib": {
-   "arquivos": 316,
-   "linhas": 41630
+   "arquivos": 317,
+   "linhas": 41643
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1356,6 +1356,7 @@
   ],
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
+   "contacts",
    "edge_rate_limits",
    "feature_flags",
    "global_settings",

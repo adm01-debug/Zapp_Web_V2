@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2979,
+ "total": 2981,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2675
+  "unit": 2677
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2234
+   "arquivos": 2236
   },
   {
    "padrao": "outro",
@@ -5333,6 +5333,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/contacts/ContactConsentPanel.tsx",
+    "src/hooks/crm/useContactConsentHistory.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/contacts/__tests__/ContactDeleteEntryPoints.test.tsx",
    "tipo": "unit",
    "linhas": 91,
@@ -5385,11 +5395,11 @@
   {
    "arquivo": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
    "tipo": "unit",
-   "linhas": 179,
+   "linhas": 189,
    "testa": [
     "src/components/contacts/ContactDetailPanel.tsx"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
@@ -6535,6 +6545,16 @@
     "src/components/dashboard/sla/SLASummaryCard.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/dashboard/sla/SLOLatencyCard.tsx",
+    "src/lib/formatDuration.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
@@ -27477,6 +27497,7 @@
   "src/components/contacts/ContactBulkTagDialog.tsx": 1,
   "src/components/contacts/ContactCard.tsx": 8,
   "src/components/contacts/ContactCompareDialog.tsx": 1,
+  "src/components/contacts/ContactConsentPanel.tsx": 1,
   "src/components/contacts/ContactContentArea.tsx": 1,
   "src/components/contacts/ContactDetailPanel.tsx": 7,
   "src/components/contacts/ContactDialogs.tsx": 1,
@@ -27569,6 +27590,7 @@
   "src/components/dashboard/overview/formatShortDuration.ts": 1,
   "src/components/dashboard/sla/SLAConfigTable.tsx": 1,
   "src/components/dashboard/sla/SLASummaryCard.tsx": 1,
+  "src/components/dashboard/sla/SLOLatencyCard.tsx": 1,
   "src/components/dashboard/systemHealth.ts": 1,
   "src/components/dashboard/useSentimentData.ts": 1,
   "src/components/dashboard/war-room/WarRoomAlertRow.tsx": 1,
@@ -28346,6 +28368,7 @@
   "src/hooks/crm/useAgentReassignment.ts": 1,
   "src/hooks/crm/useAgents.ts": 3,
   "src/hooks/crm/useAgentsLite.ts": 8,
+  "src/hooks/crm/useContactConsentHistory.ts": 1,
   "src/hooks/crm/useContactCrm360.ts": 3,
   "src/hooks/crm/useContactCustomFields.ts": 2,
   "src/hooks/crm/useContactEnrichedData.ts": 2,
@@ -28684,6 +28707,7 @@
   "src/lib/fetchAllRows.ts": 1,
   "src/lib/fileSenderIdentity.ts": 6,
   "src/lib/filesPeriod.ts": 3,
+  "src/lib/formatDuration.ts": 1,
   "src/lib/formatters.ts": 4,
   "src/lib/forward-limits.ts": 1,
   "src/lib/gmailOAuth.ts": 3,
@@ -29133,6 +29157,7 @@
    "src/hooks/security/useCityWhitelist.ts",
    "src/hooks/security/usePasswordResetRequests.ts",
    "src/hooks/sla/useContactFirstResponseSLA.ts",
+   "src/hooks/sla/useSLOLatency.ts",
    "src/hooks/system/useFeatureFlag.ts",
    "src/hooks/system/useIdleCallback.ts",
    "src/hooks/system/useMultiplixDeadLetters.ts",

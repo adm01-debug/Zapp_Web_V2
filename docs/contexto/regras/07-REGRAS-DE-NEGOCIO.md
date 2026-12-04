@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3be1ea5541` · branch `main` · 2026-12-04 16:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd2b2655a7` · branch `main` · 2026-12-04 17:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -423,7 +423,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `connection_health_logs` | Admins can insert health logs | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
 | `connection_health_logs` | Admins can delete health logs | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
 | `rate_limit_configs` | Admins can manage rate limit configs | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
-| … +294 linhas — lista completa em `context.json` | | | | | | |
+| … +295 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
 | `user_devices` | `id` | PK; default gen_random_uuid() |
-| … +1435 linhas — lista completa em `context.json` | | |
+| … +1442 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1285,6 +1285,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `message_reports` | `status` | `dismissed`, `open`, `resolved` | `open` |
 | `qr_attempts` | `status` | `connected`, `error`, `expired`, `pending` |  |
 | `copilot_objection_catalog` | `status` | **livre (sem enum/CHECK)** | `pending_review` |
+| `contact_consent_history` | `from_status` | `granted`, `revoked`, `unknown` |  |
+| `contact_consent_history` | `to_status` | `granted`, `revoked`, `unknown` |  |
 | `_zapp_mig133_log` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1838,6 +1840,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SensitiveAction | discount_above_10 \| discount_above_20 \| payment_extension \| price_history_view \| bulk_negotiation \| competitor_price_match \| free_mockup | `src/hooks/copilot/useVendorAuthorization.ts` |
 | DictationState | idle \| recording \| transcribing \| generating \| error | `src/hooks/copilot/useVoiceDictation.ts` |
 | PresenceStatus | online \| away \| offline | `src/hooks/crm/useAgentPresence.ts` |
+| ConsentStatus | granted \| unknown \| revoked | `src/hooks/crm/useContactConsentHistory.ts` |
 | ContactNoteCategory | note \| fact \| objection \| promise | `src/hooks/crm/useContactNotes.ts` |
 | MemoryItemOrigem | humano \| ia | `src/hooks/crm/useConversationMemory.ts` |
 | MemoryItemNatureza | declarado \| hipotese \| confirmado | `src/hooks/crm/useConversationMemory.ts` |
@@ -1931,8 +1934,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | WorkItemDateFormat | datetime \| day | `src/hooks/tasks/workItemFormat.ts` |
 | MES_CURTO_PT_BR | 'jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.', | `src/hooks/tasks/workItemFormat.ts` |
 | DuePreset | today \| tomorrow \| nextWeek | `src/hooks/tasks/workItemPresets.ts` |
-| RemindPreset | in1h \| tomorrow9 \| nextMonday9 | `src/hooks/tasks/workItemPresets.ts` |
-| … +189 linhas — lista completa em `context.json` | | |
+| … +190 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2502,6 +2504,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `team_message_read_state` | `SELECT m.id AS message_id, m.conversation_id, COUNT(DISTINCT tcm.profile_id) AS member_count, COUNT(DISTINCT CASE WHEN r.status = 'read' AND r.profile_id <> m.sender_id THEN r.profile_id END) AS read_count, COUNT(DISTINCT CASE WHEN r.status = 'read' AND r.profile_id <> m.sender_id THEN r.profile_id …` |
 | `talkx_campaign_optouts` | `SELECT b.campaign_id, count(*)::bigint AS optout_count, count(*) FILTER (WHERE b.origin = 'auto_optout')::bigint AS auto_optout_count, max(b.created_at) AS last_optout_at FROM public.talkx_blacklist AS b WHERE b.campaign_id IS NOT NULL AND b.reason_code = 'opt_out' GROUP BY b.campaign_id` |
 | `talkx_engine_health` | `WITH sending_activity AS ( SELECT c.id AS campaign_id, COALESCE( (SELECT max(r.sent_at) FROM public.talkx_recipients AS r WHERE r.campaign_id = c.id AND r.sent_at IS NOT NULL), c.started_at, c.updated_at ) AS last_activity_at FROM public.talkx_campaigns AS c WHERE c.status = 'sending' ) SELECT 'stal …` |
+| `slo_inbound_latency_daily` | `WITH medido AS ( SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo')::date AS dia, EXTRACT(EPOCH FROM (s.first_response_at - s.first_message_at)) AS segundos, COALESCE(s.first_response_breached, false) AS estourou FROM public.conversation_sla s WHERE s.first_message_at IS NOT NULL AND s.fir …` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -4007,7 +4010,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DURACAO_SAIDA_MS` | `300` | `src/components/ui/accessible-toast.tsx` |
 | `BALLOON_GAP` | `8` | `src/components/ui/quick-peek.tsx` |
 | `BAR_COUNT` | `24` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| … +782 linhas — lista completa em `context.json` | | |
+| … +783 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4375,6 +4378,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `src/hooks/chat/useTeamChatNotifications.ts` |
 | 5 | `src/hooks/communication/useSipClient.ts` |
 | 1 | `src/hooks/copilot/useCopilotSession.ts` |
+| 100 | `src/hooks/crm/useContactConsentHistory.ts` |
 | 20 | `src/hooks/crm/useContactCrm360.ts` |
 | 5000 | `src/hooks/dashboard/useQueueHealth.ts` |
 | 20 | `src/hooks/gamification/useAgentGamification.ts` |
@@ -4758,7 +4762,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1932 linhas — lista completa em `context.json` | |
+| … +1933 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4835,7 +4839,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24353 testes em 2583 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24365 testes em 2585 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5139,7 +5143,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
 | `src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts` | 17 | normalizarResumo · devolve estrutura vazia quando a RPC não retorna nada · converte números em texto e ignora itens inválidos · ordena funções por reservado e dias por data … |
 | `src/hooks/chat/__tests__/useForwardMedia.test.ts` | 17 | forwardMediaMessages — etapa 36: copia por par e locator do path copiado · 2 arquivos x 2 destinos = 4 copias e 4 envios, mediaUrl = getPublicUrl do path copiado · item de áudio copia e gera locator no bucket audio-messages · item não resolvível é marcado como não encaminhável e NÃO tenta copiar … |
-| … +2283 linhas — lista completa em `context.json` | | |
+| … +2285 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5661,4 +5665,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | - o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a | `src/components/inbox/contact-details/LeadRiskScorePanel.tsx` |
 | O rascunho abre com o texto da promessa como título (editável) e prazo | `src/components/inbox/contact-details/PromessaTarefaRascunho.tsx` |
 | Marco sem prazo fica neutro. | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
-| … +1983 linhas — lista completa em `context.json` | |
+| … +1984 linhas — lista completa em `context.json` | |

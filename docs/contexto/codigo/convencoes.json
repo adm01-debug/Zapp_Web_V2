@@ -7,22 +7,22 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (931)",
+   "src/components (933)",
    "src/pages (31)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (469)",
+   "src/hooks (471)",
    "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (164)",
+   "src/lib (165)",
    "src/services (21)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2234)",
+   "co-localizado (__tests__) (2236)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (971)"
+  ".tsx (973)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)",
    "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)",
    "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)",
    "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)",
-   "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)",
-   "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)"
+   "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3be1ea55418d69bffb67d8391f671731d58cd176",
+  "sha": "fd2b2655a7457bbd5035b05789b4becdd22355c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 16:41 UTC",
-  "files_total": 14971,
-  "code_files": 8474,
-  "code_lines": 1281331
+  "generated_at": "2026-12-04 17:06 UTC",
+  "files_total": 14980,
+  "code_files": 8483,
+  "code_lines": 1282060
  },
  "version": "1.3.2",
- "facts_hash": "edec9a245a236c1e",
+ "facts_hash": "489a6d2488bd3d0f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,9 +367,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3094,
-   ".tsx": 2611,
-   ".ts": 2143,
+   ".sql": 3096,
+   ".tsx": 2615,
+   ".ts": 2146,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -18571,6 +18571,70 @@
     "comment": "IA-108: quem responde a conversa (atendente ou bot) e até quando. Posse vencida = livre.",
     "origin": "migration"
    },
+   "contact_consent_history": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     },
+     {
+      "name": "contact_id",
+      "type": "uuid NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE",
+      "fk": "contacts.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     },
+     {
+      "name": "from_status",
+      "type": "text CHECK (from_status IS NULL OR from_status IN ('granted', 'unknown', 'revoked'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     },
+     {
+      "name": "to_status",
+      "type": "text NOT NULL CHECK (to_status IN ('granted', 'unknown', 'revoked'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     },
+     {
+      "name": "source",
+      "type": "text NOT NULL DEFAULT 'system' CHECK (source IN ('admin', 'agent', 'system'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     },
+     {
+      "name": "changed_by",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     },
+     {
+      "name": "note",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     },
+     {
+      "name": "changed_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
+    "comment": "CS1: consentimento LGPD por contato — uma linha por mudança aceita, com autor, data, de/para e origem.",
+    "origin": "migration"
+   },
    "auth.users": {
     "columns": [
      {
@@ -25075,6 +25139,16 @@
     "using": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
     "check": "",
     "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "name": "contact_consent_history_select",
+    "table": "contact_consent_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid()) OR contact_id IN ( SELECT c.id FROM public.contacts c WHERE c.assigned_to IN (SELECT public.get_visible_agent_ids(auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -34918,14 +34992,15 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261016010744_consent_status_guard.sql",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.consent_status IS NOT DISTINCT FROM OLD.consent_status THEN RETURN NEW; END IF; IF COALESCE(auth.role(), '') IN ('service_role', '') OR COALESCE(public.has_role(auth.uid(), 'admin'), false) THEN RETURN NEW; END IF; INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details) VALUES ( auth.uid(), 'contact_consent_status_change_denied', 'contacts', OLD.id, jsonb_build_object( 'contact_id', OLD.id, 'from', OLD.consent_status, 'to', NEW.consent_status ) ); NEW.consent_status := OLD.consent_status; RETURN NEW; END;",
+    "body": "DECLARE v_autorizado boolean; BEGIN IF NEW.consent_status IS NOT DISTINCT FROM OLD.consent_status THEN RETURN NEW; END IF; v_autorizado := COALESCE(auth.role(), '') IN ('service_role', '') OR COALESCE(public.has_role(auth.uid(), 'admin'), false); IF NOT v_autorizado THEN INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details) VALUES ( auth.uid(), 'contact_consent_status_change_denied', 'contacts', OLD.id, jsonb_build_object('contact_id', OLD.id, 'from', OLD.consent_status, 'to', NEW.consent_status) ); NEW.consent_status := OLD.consent_status; RETURN NEW; END IF; INSERT INTO public.contact_consent_history (contact_id, from_status, to_status, source, changed_by) VALUES …",
     "raises": [],
     "tables": [
      "OLD",
-     "audit_logs"
+     "audit_logs",
+     "contact_consent_history"
     ]
    },
    "crm_sync_outbox_cron_enabled": {
@@ -46711,6 +46786,14 @@
     "src": "supabase/migrations/20261129180000_x037_projecao_atributos_crm.sql"
    },
    {
+    "name": "idx_contact_consent_history_contact",
+    "table": "contact_consent_history",
+    "columns": "contact_id, changed_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
     "name": "idx_ai_conversation_tags_contact_id",
     "table": "ai_conversation_tags",
     "columns": "contact_id",
@@ -47039,6 +47122,10 @@
    "talkx_engine_health": {
     "body": "WITH sending_activity AS ( SELECT c.id AS campaign_id, COALESCE( (SELECT max(r.sent_at) FROM public.talkx_recipients AS r WHERE r.campaign_id = c.id AND r.sent_at IS NOT NULL), c.started_at, c.updated_at ) AS last_activity_at FROM public.talkx_campaigns AS c WHERE c.status = 'sending' ) SELECT 'stalled_campaign'::text AS kind, a.campaign_id, NULL::uuid AS recipient_id, NULL::text AS status, NULL::text AS return_message, NULL::bigint AS metric_count, NULL::numeric AS metric_rate, jsonb_build_object( 'last_activity_at', a.last_activity_at, 'stalled_minutes', floor(EXTRACT(epoch FROM (now() - a.l …",
     "src": "supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql"
+   },
+   "slo_inbound_latency_daily": {
+    "body": "WITH medido AS ( SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo')::date AS dia, EXTRACT(EPOCH FROM (s.first_response_at - s.first_message_at)) AS segundos, COALESCE(s.first_response_breached, false) AS estourou FROM public.conversation_sla s WHERE s.first_message_at IS NOT NULL AND s.first_response_at IS NOT NULL AND s.first_response_at >= s.first_message_at ) SELECT dia, COUNT(*)::int AS respondidas, ROUND(AVG(segundos))::int AS latencia_media_s, ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY segundos))::int AS latencia_p50_s, ROUND(percentile_cont(0.9) WITHIN GROUP (ORDER BY s …",
+    "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
    }
   },
   "sources": [
@@ -49407,6 +49494,8 @@
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
+   "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
+   "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -49727,6 +49816,7 @@
    "city_whitelist": "enabled",
    "sla_violations": "enabled",
    "conversation_ownership": "enabled",
+   "contact_consent_history": "enabled",
    "zz_prova_sem_rls": "enabled",
    "zz_prova_policy": "enabled"
   },
@@ -65198,6 +65288,54 @@
    {
     "kind": "grant",
     "privs": "select",
+    "object": "slo_inbound_latency_daily",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "slo_inbound_latency_daily",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
     "object": "profiles",
     "objkind": "table",
     "roles": "authenticated, service_role",
@@ -71186,7 +71324,8 @@
    "column:talkx_contact_attributes.seller_name": "X037 · nome do vendedor responsável, copiado de profiles.name via contacts.assigned_to.",
    "column:talkx_contact_attributes.relationship_stage": "X037/X038 · estágio do relacionamento vindo do CRM 360; NULL enquanto o contato não foi sincronizado.",
    "column:talkx_contact_attributes.crm_synced_at": "X037/X038 · quando os campos de CRM desta linha foram atualizados pela última vez.",
-   "column:talkx_campaigns.interactive": "Talk X (X119): botoes OU enquete da mensagem da campanha. NULL = mensagem simples. Forma igual a talkx_templates.interactive."
+   "column:talkx_campaigns.interactive": "Talk X (X119): botoes OU enquete da mensagem da campanha. NULL = mensagem simples. Forma igual a talkx_templates.interactive.",
+   "table:contact_consent_history": "CS1: consentimento LGPD por contato — uma linha por mudança aceita, com autor, data, de/para e origem."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -74780,7 +74919,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2433,
+  "components_count": 2437,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75971,6 +76110,14 @@
     "file": "src/hooks/crm/useCRMAdminAccess.ts"
    },
    {
+    "name": "useContactConsentHistory",
+    "file": "src/hooks/crm/useContactConsentHistory.ts"
+   },
+   {
+    "name": "useSetContactConsent",
+    "file": "src/hooks/crm/useContactConsentHistory.ts"
+   },
+   {
     "name": "useContactCrm360",
     "file": "src/hooks/crm/useContactCrm360.ts"
    },
@@ -76825,6 +76972,10 @@
    {
     "name": "useSLAScopeNames",
     "file": "src/hooks/sla/useSLAScopeNames.ts"
+   },
+   {
+    "name": "useSLOLatency",
+    "file": "src/hooks/sla/useSLOLatency.ts"
    },
    {
     "name": "useSlaAlertEvents",
@@ -78334,8 +78485,8 @@
   },
   {
    "module": "src/components",
-   "files": 2431,
-   "lines": 413444,
+   "files": 2435,
+   "lines": 413833,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78682,8 +78833,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1117,
-   "lines": 181747,
+   "files": 1119,
+   "lines": 181915,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79012,8 +79163,8 @@
   },
   {
    "module": "src/lib",
-   "files": 316,
-   "lines": 41630,
+   "files": 317,
+   "lines": 41643,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -79156,6 +79307,7 @@
     "src/lib/fetchAllRows.ts",
     "src/lib/fileSenderIdentity.ts",
     "src/lib/filesPeriod.ts",
+    "src/lib/formatDuration.ts",
     "src/lib/formatters.ts",
     "src/lib/forward-limits.ts",
     "src/lib/gmailOAuth.ts",
@@ -79188,8 +79340,7 @@
     "src/lib/plural.ts",
     "src/lib/popupManager.ts",
     "src/lib/postLoginRedirect.ts",
-    "src/lib/postgrestFilters.ts",
-    "src/lib/productName.ts"
+    "src/lib/postgrestFilters.ts"
    ]
   },
   {
@@ -80001,8 +80152,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1187,
-   "lines": 120652,
+   "files": 1189,
+   "lines": 120811,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -80917,6 +81068,7 @@
      "src/components/inbox/contact-details/EditContactDialog.tsx",
      "src/components/settings/SkillBasedRoutingSettings.tsx",
      "src/hooks/business/useQueues.ts",
+     "src/hooks/crm/useContactConsentHistory.ts",
      "src/hooks/crm/useContactLeadRisk.ts",
      "src/hooks/crm/useContactSummaryNote.ts",
      "src/hooks/groups/actions.ts",
@@ -81941,6 +82093,7 @@
      "src/hooks/copilot/useCopilotRetention.ts",
      "src/hooks/crm/useAgents.ts",
      "src/hooks/crm/useAgentsLite.ts",
+     "src/hooks/crm/useContactConsentHistory.ts",
      "src/hooks/dashboard/useDashboardStats.ts",
      "src/hooks/dashboard/useRecentConversationEvents.ts",
      "src/hooks/gamification/useAgentCelebrations.ts",
@@ -86822,7 +86975,8 @@
     "sla_alert_events",
     "away_message_log",
     "sla_violations",
-    "conversation_ownership"
+    "conversation_ownership",
+    "contact_consent_history"
    ],
    "users": [
     "copilot_retention_aggregates",
@@ -87073,6 +87227,7 @@
    "catalog_rate_limits",
    "city_whitelist",
    "contact_block_audit",
+   "contact_consent_history",
    "contact_deletion_audit",
    "conversation_ownership",
    "copilot_conversation_scores",
@@ -89369,6 +89524,11 @@
     "file": "src/hooks/crm/useAgentPresence.ts",
     "name": "PresenceStatus",
     "values": "online | away | offline"
+   },
+   {
+    "file": "src/hooks/crm/useContactConsentHistory.ts",
+    "name": "ConsentStatus",
+    "values": "granted | unknown | revoked"
    },
    {
     "file": "src/hooks/crm/useContactNotes.ts",
@@ -96558,6 +96718,10 @@
    {
     "file": "src/hooks/crm/useAgentReassignment.ts",
     "msg": "Erro ao reatribuir conversas de agentes sobrecarregados"
+   },
+   {
+    "file": "src/hooks/crm/useContactConsentHistory.ts",
+    "msg": "Não foi possível registrar o consentimento"
    },
    {
     "file": "src/hooks/crm/useContactCustomFields.ts",
@@ -104654,6 +104818,10 @@
    {
     "file": "src/hooks/sla/useSLARulesCounts.ts",
     "text": "* Consequência: uma regra com `company` + `queue_id` aparece nas duas abas e"
+   },
+   {
+    "file": "src/hooks/sla/useSLOLatency.ts",
+    "text": "* % das respondidas no dia que ficaram dentro do prazo (0–100). */"
    },
    {
     "file": "src/hooks/sticker-picker/useStickerPicker.ts",
@@ -117544,6 +117712,41 @@
     "rule": "PRIMARY KEY (contact_id, whatsapp_connection_id)"
    },
    {
+    "table": "contact_consent_history",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "contact_consent_history",
+    "column": "contact_id",
+    "rule": "obrigatório; FK → contacts.id ON DELETE CASCADE"
+   },
+   {
+    "table": "contact_consent_history",
+    "column": "from_status",
+    "rule": "CHECK from_status IS NULL OR from_status IN ('granted', 'unknown', 'revoked')"
+   },
+   {
+    "table": "contact_consent_history",
+    "column": "to_status",
+    "rule": "obrigatório; CHECK to_status IN ('granted', 'unknown', 'revoked')"
+   },
+   {
+    "table": "contact_consent_history",
+    "column": "source",
+    "rule": "default 'system'; CHECK source IN ('admin', 'agent', 'system')"
+   },
+   {
+    "table": "contact_consent_history",
+    "column": "changed_by",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "contact_consent_history",
+    "column": "changed_at",
+    "rule": "default now()"
+   },
+   {
     "table": "auth.users",
     "column": "id",
     "rule": "PK"
@@ -120459,6 +120662,11 @@
     "file": "src/hooks/sla/useSLANotifications.ts",
     "name": "FALLBACK_FIRST_RESPONSE_MINUTES",
     "value": "5"
+   },
+   {
+    "file": "src/hooks/sla/useSLOLatency.ts",
+    "name": "SLO_HISTORY_DAYS",
+    "value": "14"
    },
    {
     "file": "src/hooks/sla/useSlaAlertEvents.ts",
@@ -154923,6 +155131,26 @@
     "name": "fecha com Esc e devolve o foco ao gatilho"
    },
    {
+    "file": "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+    "name": "ContactConsentPanel"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+    "name": "admin troca o consentimento e o pedido vai para o banco com o contato certo"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+    "name": "não-admin só consulta: sem botões de troca, com o aviso explícito"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+    "name": "histórico mostra de/para, autor e origem"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+    "name": "sem registro não inventa linha; erro de consulta não vira "
+   },
+   {
     "file": "src/components/contacts/__tests__/ContactDeleteEntryPoints.test.tsx",
     "name": "ContactsTable · item Excluir (visão Tabela)"
    },
@@ -155076,7 +155304,11 @@
    },
    {
     "file": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
-    "name": "expõe as quatro abas com ARIA completo e "
+    "name": "expõe as cinco abas com ARIA completo e "
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
+    "name": "clicar em "
    },
    {
     "file": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
@@ -158457,6 +158689,30 @@
    {
     "file": "src/components/dashboard/sla/__tests__/SLASummaryCard.semAmostra.test.tsx",
     "name": "com amostra: mostra a taxa e a cor do token"
+   },
+   {
+    "file": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+    "name": "formatSegundos"
+   },
+   {
+    "file": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+    "name": "escreve segundos, minutos, horas e dias sem estourar"
+   },
+   {
+    "file": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+    "name": "SLOLatencyCard"
+   },
+   {
+    "file": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+    "name": "mostra os dias do mais recente para o mais antigo, com p50, p90 e % no prazo"
+   },
+   {
+    "file": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+    "name": "sem linhas mostra "
+   },
+   {
+    "file": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+    "name": "falha de consulta não vira ausência de dado"
    },
    {
     "file": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
@@ -247719,6 +247975,16 @@
     "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
    },
    {
+    "name": "contact_consent_history_select",
+    "table": "contact_consent_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid()) OR contact_id IN ( SELECT c.id FROM public.contacts c WHERE c.assigned_to IN (SELECT public.get_visible_agent_ids(auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
     "name": "Users can update own notifications",
     "table": "notifications",
     "cmd": "UPDATE",
@@ -257560,14 +257826,15 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261016010744_consent_status_guard.sql",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.consent_status IS NOT DISTINCT FROM OLD.consent_status THEN RETURN NEW; END IF; IF COALESCE(auth.role(), '') IN ('service_role', '') OR COALESCE(public.has_role(auth.uid(), 'admin'), false) THEN RETURN NEW; END IF; INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details) VALUES ( auth.uid(), 'contact_consent_status_change_denied', 'contacts', OLD.id, jsonb_build_object( 'contact_id', OLD.id, 'from', OLD.consent_status, 'to', NEW.consent_status ) ); NEW.consent_status := OLD.consent_status; RETURN NEW; END;",
+    "body": "DECLARE v_autorizado boolean; BEGIN IF NEW.consent_status IS NOT DISTINCT FROM OLD.consent_status THEN RETURN NEW; END IF; v_autorizado := COALESCE(auth.role(), '') IN ('service_role', '') OR COALESCE(public.has_role(auth.uid(), 'admin'), false); IF NOT v_autorizado THEN INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details) VALUES ( auth.uid(), 'contact_consent_status_change_denied', 'contacts', OLD.id, jsonb_build_object('contact_id', OLD.id, 'from', OLD.consent_status, 'to', NEW.consent_status) ); NEW.consent_status := OLD.consent_status; RETURN NEW; END IF; INSERT INTO public.contact_consent_history (contact_id, from_status, to_status, source, changed_by) VALUES …",
     "raises": [],
     "tables": [
      "OLD",
-     "audit_logs"
+     "audit_logs",
+     "contact_consent_history"
     ]
    },
    "crm_sync_outbox_cron_enabled": {
@@ -264967,6 +265234,10 @@
    "talkx_engine_health": {
     "body": "WITH sending_activity AS ( SELECT c.id AS campaign_id, COALESCE( (SELECT max(r.sent_at) FROM public.talkx_recipients AS r WHERE r.campaign_id = c.id AND r.sent_at IS NOT NULL), c.started_at, c.updated_at ) AS last_activity_at FROM public.talkx_campaigns AS c WHERE c.status = 'sending' ) SELECT 'stalled_campaign'::text AS kind, a.campaign_id, NULL::uuid AS recipient_id, NULL::text AS status, NULL::text AS return_message, NULL::bigint AS metric_count, NULL::numeric AS metric_rate, jsonb_build_object( 'last_activity_at', a.last_activity_at, 'stalled_minutes', floor(EXTRACT(epoch FROM (now() - a.l …",
     "src": "supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql"
+   },
+   "slo_inbound_latency_daily": {
+    "body": "WITH medido AS ( SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo')::date AS dia, EXTRACT(EPOCH FROM (s.first_response_at - s.first_message_at)) AS segundos, COALESCE(s.first_response_breached, false) AS estourou FROM public.conversation_sla s WHERE s.first_message_at IS NOT NULL AND s.first_response_at IS NOT NULL AND s.first_response_at >= s.first_message_at ) SELECT dia, COUNT(*)::int AS respondidas, ROUND(AVG(segundos))::int AS latencia_media_s, ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY segundos))::int AS latencia_p50_s, ROUND(percentile_cont(0.9) WITHIN GROUP (ORDER BY s …",
+    "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
    }
   },
   "pagination": [
@@ -265193,6 +265464,10 @@
    {
     "file": "src/hooks/copilot/useCopilotSession.ts",
     "limit": "1"
+   },
+   {
+    "file": "src/hooks/crm/useContactConsentHistory.ts",
+    "limit": "100"
    },
    {
     "file": "src/hooks/crm/useContactCrm360.ts",
@@ -266223,6 +266498,30 @@
      "allowed": [],
      "default": "pending_review",
      "type": "TEXT NOT NULL DEFAULT 'pending_review'"
+    },
+    {
+     "table": "contact_consent_history",
+     "column": "from_status",
+     "enum": "",
+     "allowed": [
+      "granted",
+      "revoked",
+      "unknown"
+     ],
+     "default": "",
+     "type": "text CHECK (from_status IS NULL OR from_status IN ('granted', 'unknown', 'revoked'))"
+    },
+    {
+     "table": "contact_consent_history",
+     "column": "to_status",
+     "enum": "",
+     "allowed": [
+      "granted",
+      "revoked",
+      "unknown"
+     ],
+     "default": "",
+     "type": "text NOT NULL CHECK (to_status IN ('granted', 'unknown', 'revoked'))"
     },
     {
      "table": "_zapp_mig133_log",
@@ -270002,6 +270301,15 @@
      "authenticated: false"
     ]
    },
+   "contact_consent_history": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid()) OR contact_id IN ( SELECT c.id FROM public.contacts c WHERE c.assigned_to IN (SELEC"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "contact_custom_fields": {
     "rls": "enabled",
     "SELECT": [
@@ -273650,6 +273958,8 @@
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+   "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
+   "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -289675,6 +289985,54 @@
    {
     "kind": "grant",
     "privs": "select",
+    "object": "slo_inbound_latency_daily",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "slo_inbound_latency_daily",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "contact_consent_history",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
     "object": "profiles",
     "objkind": "table",
     "roles": "authenticated, service_role",
@@ -291150,6 +291508,7 @@
    "conversation_ownership": [
     "updated_at"
    ],
+   "contact_consent_history": [],
    "auth.users": [],
    "storage.buckets": [],
    "storage.objects": [],
@@ -293118,7 +293477,7 @@
    "`message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "166/231 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "166/232 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -324763,6 +325122,13 @@
     "mesmo limite na seleção do módulo). Menos de 2 não é comparação."
    ]
   },
+  "src/components/contacts/ContactConsentPanel.tsx": {
+   "path": "src/components/contacts/ContactConsentPanel.tsx",
+   "lines": 124,
+   "exports": [
+    "function ContactConsentPanel"
+   ]
+  },
   "src/components/contacts/ContactContentArea.tsx": {
    "path": "src/components/contacts/ContactContentArea.tsx",
    "lines": 231,
@@ -324778,7 +325144,7 @@
   },
   "src/components/contacts/ContactDetailPanel.tsx": {
    "path": "src/components/contacts/ContactDetailPanel.tsx",
-   "lines": 941,
+   "lines": 951,
    "exports": [
     "interface ContactActivity",
     "function ContactCatalogSendHistory",
@@ -325709,6 +326075,19 @@
     "fecha com Esc e devolve o foco ao gatilho"
    ]
   },
+  "src/components/contacts/__tests__/ContactConsentPanel.test.tsx": {
+   "path": "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "doc": "CS1 — consentimento LGPD do contato: estado atual, troca privada ao admin e trilha com autor.",
+   "tests": [
+    "ContactConsentPanel",
+    "admin troca o consentimento e o pedido vai para o banco com o contato certo",
+    "não-admin só consulta: sem botões de troca, com o aviso explícito",
+    "histórico mostra de/para, autor e origem",
+    "sem registro não inventa linha; erro de consulta não vira "
+   ]
+  },
   "src/components/contacts/__tests__/ContactDeleteEntryPoints.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactDeleteEntryPoints.test.tsx",
    "lines": 91,
@@ -325774,7 +326153,7 @@
   },
   "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
-   "lines": 179,
+   "lines": 189,
    "is_test": true,
    "doc": "ZD-071..080 — ficha do contato do redesign (Fase G). Contratos verificados aqui, todos medidos no design (`docs/design/contatos-redesign-2026-10-12/comportamento`): - casca: header com breadcrumb, navegação anterior/próximo só quando há recorte com mais de um contato, e o rótulo de fechar que o app …",
    "tests": [
@@ -325785,7 +326164,8 @@
     "último do recorte volta para o primeiro (circular)",
     "clique no overlay fecha a ficha",
     "ficha do contato — abas (ZD-073)",
-    "expõe as quatro abas com ARIA completo e ",
+    "expõe as cinco abas com ARIA completo e ",
+    "clicar em ",
     "clicar em ",
     "clicar em ",
     "setas do teclado ciclam as abas e movem o foco",
@@ -327571,7 +327951,7 @@
   },
   "src/components/dashboard/SLAMetricsDashboard.tsx": {
    "path": "src/components/dashboard/SLAMetricsDashboard.tsx",
-   "lines": 158,
+   "lines": 160,
    "exports": [
     "function SLAMetricsDashboard"
    ],
@@ -329098,6 +329478,13 @@
     "// Sem amostra não há taxa: o número vira travessão e a barra some — nada de 0% pintado de crítico."
    ]
   },
+  "src/components/dashboard/sla/SLOLatencyCard.tsx": {
+   "path": "src/components/dashboard/sla/SLOLatencyCard.tsx",
+   "lines": 95,
+   "exports": [
+    "function SLOLatencyCard"
+   ]
+  },
   "src/components/dashboard/sla/slaRate.ts": {
    "path": "src/components/dashboard/sla/slaRate.ts",
    "lines": 33,
@@ -329145,6 +329532,20 @@
    ],
    "side_effects": [
     ".add('dark'"
+   ]
+  },
+  "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx": {
+   "path": "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "doc": "OBS-2 — latência diária de 1ª resposta: dados, sem dados e erro são estados distintos.",
+   "tests": [
+    "formatSegundos",
+    "escreve segundos, minutos, horas e dias sem estourar",
+    "SLOLatencyCard",
+    "mostra os dias do mais recente para o mais antigo, com p50, p90 e % no prazo",
+    "sem linhas mostra ",
+    "falha de consulta não vira ausência de dado"
    ]
   },
   "src/components/dashboard/war-room/WarRoomAgentCard.tsx": {
@@ -380129,6 +380530,54 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/hooks/crm/useContactConsentHistory.ts": {
+   "path": "src/hooks/crm/useContactConsentHistory.ts",
+   "lines": 96,
+   "exports": [
+    "type ConsentStatus",
+    "interface ConsentHistoryEntry",
+    "const CONSENT_LABEL",
+    "const CONSENT_SOURCE_LABEL",
+    "const contactConsentHistoryKey",
+    "function useContactConsentHistory",
+    "function useSetContactConsent"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "id",
+     "name"
+    ],
+    "contacts": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Não foi possível registrar o consentimento"
+   ],
+   "enums": [
+    {
+     "name": "ConsentStatus",
+     "values": "granted | unknown | revoked"
+    }
+   ],
+   "hooks": [
+    "useContactConsentHistory",
+    "useSetContactConsent"
+   ],
+   "pagination": [
+    "100"
+   ]
+  },
   "src/hooks/crm/useContactCrm360.ts": {
    "path": "src/hooks/crm/useContactCrm360.ts",
    "lines": 211,
@@ -391906,6 +392355,28 @@
     "useSLAScopeNames"
    ]
   },
+  "src/hooks/sla/useSLOLatency.ts": {
+   "path": "src/hooks/sla/useSLOLatency.ts",
+   "lines": 72,
+   "exports": [
+    "interface SLOLatencyDay",
+    "const SLO_HISTORY_DAYS",
+    "function fetchSLOLatency",
+    "const useSLOLatency"
+   ],
+   "params": [
+    {
+     "name": "SLO_HISTORY_DAYS",
+     "value": "14"
+    }
+   ],
+   "rule_comments": [
+    "* % das respondidas no dia que ficaram dentro do prazo (0–100). */"
+   ],
+   "hooks": [
+    "useSLOLatency"
+   ]
+  },
   "src/hooks/sla/useSlaAlertEvents.ts": {
    "path": "src/hooks/sla/useSlaAlertEvents.ts",
    "lines": 192,
@@ -399643,6 +400114,14 @@
    "rule_comments": [
     "* Intervalo em epoch ms, INCLUSIVO nas duas pontas. `null` numa ponta = sem limite daquele lado"
    ]
+  },
+  "src/lib/formatDuration.ts": {
+   "path": "src/lib/formatDuration.ts",
+   "lines": 13,
+   "exports": [
+    "function formatSegundos"
+   ],
+   "doc": "Segundos em texto curto: 45s, 12min, 1h01, 2d7h. Valor inválido vira travessão."
   },
   "src/lib/formatters.ts": {
    "path": "src/lib/formatters.ts",
@@ -440598,6 +441077,16 @@
    "path": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "lines": 86
   },
+  "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql": {
+   "path": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
+   "lines": 34,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261204140000_cs1_consentimento_historico.sql": {
+   "path": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
+   "lines": 125,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -444636,10 +445125,33 @@
   }
  },
  "git": {
-  "sha": "3be1ea55418d69bffb67d8391f671731d58cd176",
+  "sha": "fd2b2655a7457bbd5035b05789b4becdd22355c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "fd2b2655",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/11-paridade-v3.md",
+     "src/components/contacts/ContactConsentPanel.tsx",
+     "src/components/contacts/ContactDetailPanel.tsx",
+     "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
+     "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
+     "src/components/dashboard/SLAMetricsDashboard.tsx",
+     "src/components/dashboard/sla/SLOLatencyCard.tsx",
+     "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
+     "src/hooks/crm/useContactConsentHistory.ts",
+     "src/hooks/sla/useSLOLatency.ts",
+     "src/lib/formatDuration.ts",
+     "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
+     "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+    ]
+   },
    {
     "sha": "3be1ea55",
     "date": "2026-12-04",
@@ -445179,27 +445691,6 @@
      "analise-prs/progresso.json",
      "analise-prs/prs.json"
     ]
-   },
-   {
-    "sha": "3fd97b0c",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/campos-customiza-veis-de-contato-l24.md",
-     "docs/pendencias/integraa-a-o-bitrix24-configuraa-a-o-pela-tela-l25.md",
-     "src/components/inbox/ContactDetails.tsx",
-     "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactCustomFieldsSection.test.tsx",
-     "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
-     "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
-     "src/components/integrations/BitrixIntegrationView.tsx",
-     "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-     "src/components/talkx/kit/__tests__/barrel.test.ts",
-     "src/components/talkx/kit/personalize.ts",
-     "src/hooks/crm/useContactCustomFields.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -445212,8 +445703,16 @@
     4
    ],
    [
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
     "src/hooks/dashboard/useScheduledReportConfigs.ts",
     3
+   ],
+   [
+    "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
+    2
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -445264,10 +445763,6 @@
     2
    ],
    [
-    "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
     "supabase/schema-catalog.json",
     2
    ],
@@ -445277,10 +445772,6 @@
    ],
    [
     "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/business/useDemandPrediction.ts",
     2
    ]
   ]

@@ -1555,6 +1555,13 @@
    "src/lib/avatar-colors.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/contacts/ContactConsentPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/crm/useContactConsentHistory.ts",
+   "src/hooks/system/useUserRole.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/contacts/ContactContentArea.tsx": [
    "src/components/contacts/ContactAnalyticsDashboard.tsx",
    "src/components/contacts/ContactCard.tsx",
@@ -1575,6 +1582,7 @@
    "src/components/catalog/ExternalProductCatalog.tsx",
    "src/components/contacts/ContactActivityTimeline.tsx",
    "src/components/contacts/ContactCard.tsx",
+   "src/components/contacts/ContactConsentPanel.tsx",
    "src/components/contacts/ContactEngagementScore.tsx",
    "src/components/contacts/ContactNotes.tsx",
    "src/components/contacts/ContactPortrait.tsx",
@@ -2277,6 +2285,7 @@
    "src/components/dashboard/sla/SLAAgentTable.tsx",
    "src/components/dashboard/sla/SLAConfigTable.tsx",
    "src/components/dashboard/sla/SLASummaryCard.tsx",
+   "src/components/dashboard/sla/SLOLatencyCard.tsx",
    "src/components/dashboard/sla/slaRate.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
@@ -2544,6 +2553,13 @@
    "src/components/dashboard/sla/slaRate.ts",
    "src/hooks/sla/useSLAMetrics.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/dashboard/sla/SLOLatencyCard.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/sla/slaRate.ts",
+   "src/hooks/sla/useSLOLatency.ts",
+   "src/lib/formatDuration.ts",
+   "src/lib/localDay.ts"
   ],
   "src/components/dashboard/systemHealth.ts": [
    "src/hooks/system/useSystemHealthSignals.ts"
@@ -9355,6 +9371,9 @@
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/crm/useContactConsentHistory.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/crm/useContactCrm360.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -10238,6 +10257,10 @@
    "src/hooks/sla/isValidUUID.ts",
    "src/hooks/sla/useSLARules.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/sla/useSLOLatency.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/localDay.ts"
   ],
   "src/hooks/sla/useSlaAlertEvents.ts": [
    "src/hooks/auth/useAuth.tsx",

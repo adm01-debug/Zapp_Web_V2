@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 971,
+ "total": 973,
  "orfaos": 36,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -2250,6 +2250,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contacts/ContactConsentPanel.tsx",
+   "exports": [
+    "ContactConsentPanel"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "dominio": "components/contacts",
+   "hooks_locais": [
+    "useContactConsentHistory",
+    "useSetContactConsent",
+    "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contacts/ContactContentArea.tsx",
    "exports": [
     "ContactContentArea"
@@ -2289,7 +2307,7 @@
     "ContactDetailPanel"
    ],
    "export_default": null,
-   "linhas": 941,
+   "linhas": 951,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useCatalogSendHistory",
@@ -3712,7 +3730,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -4139,12 +4157,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/dashboard/sla/SLOLatencyCard.tsx",
+   "exports": [
+    "SLOLatencyCard"
+   ],
+   "export_default": null,
+   "linhas": 95,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useSLOLatency"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/dashboard/SLAMetricsDashboard.tsx",
    "exports": [
     "SLAMetricsDashboard"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 160,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useSLAHistory",
@@ -14120,7 +14154,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 232,
+   "usado_por": 233,
    "orfao": false
   },
   {
@@ -14157,7 +14191,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 427,
+   "usado_por": 428,
    "orfao": false
   },
   {

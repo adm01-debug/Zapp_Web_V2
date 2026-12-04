@@ -127,6 +127,7 @@
     "useConnectionsRealtime",
     "useContactActivity",
     "useContactAgenda",
+    "useContactConsentHistory",
     "useContactCrm360",
     "useContactCustomFields",
     "useContactDeliveryStats",
@@ -477,6 +478,7 @@
     "useSLARules",
     "useSLARulesCounts",
     "useSLAScopeNames",
+    "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
     "useSaveDepartmentWhatsApp",
@@ -494,6 +496,7 @@
     "useSentimentAlerts",
     "useSentimentData",
     "useSentimentTrend",
+    "useSetContactConsent",
     "useSetTeamMemberFlags",
     "useSidebarCollapse",
     "useSidebarFavorites",
@@ -733,6 +736,7 @@
     "useConnectionsManager",
     "useConnectionsRealtime",
     "useContactAgenda",
+    "useContactConsentHistory",
     "useContactCrm360",
     "useContactCustomFields",
     "useContactDeliveryStats",
@@ -1046,6 +1050,7 @@
     "useSLARules",
     "useSLARulesCounts",
     "useSLAScopeNames",
+    "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
     "useSaveDepartmentWhatsApp",
@@ -1061,6 +1066,7 @@
     "useSentimentAlerts",
     "useSentimentData",
     "useSentimentTrend",
+    "useSetContactConsent",
     "useSetTeamMemberFlags",
     "useSidebarCollapse",
     "useSidebarFavorites",
@@ -1223,6 +1229,7 @@
     "client_wallet_rules",
     "connection_alert_preferences",
     "connection_health_logs",
+    "contact_consent_history",
     "contact_custom_fields",
     "contact_notes",
     "contacts",
@@ -1294,6 +1301,7 @@
     "sla_alert_preferences",
     "sla_configurations",
     "sla_rules",
+    "slo_inbound_latency_daily",
     "stickers",
     "talkx_blacklist",
     "talkx_campaign_metrics",
@@ -1575,7 +1583,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1688
+   "arquivos_puxados": 1693
   },
   {
    "protegida": false,
@@ -4583,6 +4591,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useContactActivity",
+    "useContactConsentHistory",
     "useContactFormValidation",
     "useContactNotes",
     "useContactSearch",
@@ -4639,6 +4648,7 @@
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
+    "useSetContactConsent",
     "useState",
     "useSyncExternalStore",
     "useTalkXMediaUrl",
@@ -4669,6 +4679,7 @@
     "useCatalogSendHistory",
     "useCatalogSendReadiness",
     "useCatalogStats",
+    "useContactConsentHistory",
     "useContactFormValidation",
     "useContactNotes",
     "useContactSearch",
@@ -4712,6 +4723,7 @@
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
+    "useSetContactConsent",
     "useTalkXMediaUrl",
     "useTalkXSegments",
     "useTalkXServiceStatus",
@@ -4724,6 +4736,7 @@
     "ai_conversation_tags",
     "catalog_favorites",
     "catalog_send_events",
+    "contact_consent_history",
     "contact_custom_fields",
     "contact_notes",
     "contacts",
@@ -4801,7 +4814,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 245
+   "arquivos_puxados": 247
   },
   {
    "id": "copilot-retention",
@@ -5054,6 +5067,7 @@
     "useSLAHistory",
     "useSLAMetrics",
     "useSLARules",
+    "useSLOLatency",
     "useSatisfactionBreakdown",
     "useScheduledReportConfigs",
     "useSearchParams",
@@ -5123,6 +5137,7 @@
     "useSLAHistory",
     "useSLAMetrics",
     "useSLARules",
+    "useSLOLatency",
     "useSatisfactionBreakdown",
     "useScheduledReportConfigs",
     "useSentimentTrend",
@@ -5157,6 +5172,7 @@
     "scheduled_report_configs",
     "sla_configurations",
     "sla_rules",
+    "slo_inbound_latency_daily",
     "user_roles",
     "user_settings",
     "whatsapp_connections"
@@ -5203,7 +5219,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 210
+   "arquivos_puxados": 213
   },
   {
    "id": "diagnostics",

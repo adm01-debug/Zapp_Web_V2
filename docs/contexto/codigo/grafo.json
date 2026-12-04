@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2520,
- "arestas": 8744,
+ "nos": 2525,
+ "arestas": 8759,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 490
+   "importado_por": 491
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 461
+   "importado_por": 463
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 431
+   "importado_por": 432
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 234
+   "importado_por": 235
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -93,16 +93,16 @@
    "importado_por": 59
   },
   {
+   "arquivo": "src/lib/localDay.ts",
+   "importado_por": 59
+  },
+  {
    "arquivo": "supabase/functions/_shared/schemas.ts",
    "importado_por": 58
   },
   {
-   "arquivo": "src/lib/localDay.ts",
-   "importado_por": 57
-  },
-  {
    "arquivo": "src/hooks/system/useUserRole.ts",
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
@@ -114,7 +114,7 @@
   },
   {
    "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
-   "importado_por": 48
+   "importado_por": 49
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
