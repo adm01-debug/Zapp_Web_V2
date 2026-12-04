@@ -12,6 +12,15 @@ const { invokeMock, toastMock } = vi.hoisted(() => ({
 
 vi.mock('sonner', () => ({ toast: toastMock }));
 
+// DASH-017: a chave do cache leva o usuário logado.
+const h = vi.hoisted(() => ({ userId: 'user-1' as string | null }));
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ user: h.userId ? { id: h.userId } : null }),
+}));
+
+/** Cliente alternativo usado pelos testes de DASH-087 (que precisam gravar as chamadas). */
+const supabaseBox = vi.hoisted(() => ({ override: null as unknown }));
+
 vi.mock('@/integrations/supabase/client', () => {
   const builder = {
     select: () => builder,
@@ -19,13 +28,14 @@ vi.mock('@/integrations/supabase/client', () => {
   };
   return {
     supabase: {
-      from: () => builder,
+      from: (...args: unknown[]) =>
+        (supabaseBox.override as { from: (...a: unknown[]) => unknown } | null)?.from(...args) ?? builder,
       functions: { invoke: invokeMock },
     },
   };
 });
 
-import { useScheduledReportConfigs } from '../useScheduledReportConfigs';
+import { useScheduledReportConfigs, scheduledReportsQueryKey } from '../useScheduledReportConfigs';
 
 /** Erro de HTTP como o supabase-js entrega (FunctionsHttpError com `context`). */
 function httpError(status: number, body: unknown) {
@@ -53,6 +63,7 @@ async function send(result: ReturnType<typeof setup>['result']) {
 describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    h.userId = 'user-1';
   });
 
   it('sent → toast de sucesso e chama a edge com o configId', async () => {
@@ -62,7 +73,7 @@ describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
     expect(invokeMock).toHaveBeenCalledWith('send-scheduled-report', { body: { configId: 'cfg-1' } });
     await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Relatório enviado'));
     expect(toastMock.error).not.toHaveBeenCalled();
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-1') });
   });
 
   it('partial (207, success:false) → aviso com entregues/total, sem erro', async () => {
@@ -104,7 +115,7 @@ describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
       expect(toastMock.error).toHaveBeenCalledWith('O criador deste relatório não tem mais permissão de envio'),
     );
     expect(toastMock.success).not.toHaveBeenCalled();
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-1') });
   });
 
   it('inativa (409 duplicate) → erro dizendo que nada foi enviado', async () => {
@@ -135,5 +146,114 @@ describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
     await send(result);
     await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Failed to fetch'));
     expect(toastMock.success).not.toHaveBeenCalled();
+  });
+});
+
+describe('useScheduledReportConfigs — cache por usuário (DASH-017)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('a chave do cache carrega o usuário logado (ninguém vê a lista de outro)', () => {
+    expect(scheduledReportsQueryKey('user-1')).toEqual(['scheduled-reports', 'user-1']);
+    expect(scheduledReportsQueryKey('user-1')).not.toEqual(scheduledReportsQueryKey('user-2'));
+    // Sessão encerrada não herda a chave de ninguém.
+    expect(scheduledReportsQueryKey(null)).toEqual(['scheduled-reports', 'anon']);
+  });
+
+  it('a leitura e a invalidação usam a chave do usuário da sessão', async () => {
+    h.userId = 'user-2';
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const invalidate = vi.spyOn(qc, 'invalidateQueries');
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+    );
+    const { result } = renderHook(() => useScheduledReportConfigs(), { wrapper });
+    await act(async () => {
+      await result.current.sendNow.mutateAsync('cfg-1').catch(() => undefined);
+    });
+    await waitFor(() =>
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-2') }),
+    );
+    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+  });
+});
+
+// DASH-087 — reativar recalcula o próximo envio e excluir confere as linhas afetadas.
+describe('useScheduledReportConfigs (DASH-087)', () => {
+  type Chamada = { tabela: string; acao: string; payload?: unknown; id?: string; colunas?: string };
+  let chamadas: Chamada[];
+
+  /** Builder mínimo que registra o que o hook pediu ao PostgREST. */
+  function mockSupabase(deleteRows: Array<{ id: string }>) {
+    chamadas = [];
+    const builder = (tabela: string) => {
+      const registro: Chamada = { tabela, acao: '' };
+      chamadas.push(registro);
+      const b: Record<string, unknown> = {
+        select: (colunas?: string) => { registro.colunas = colunas; return b; },
+        order: () => Promise.resolve({ data: [], error: null }),
+        update: (payload: unknown) => { registro.acao = 'update'; registro.payload = payload; return b; },
+        delete: () => { registro.acao = 'delete'; return b; },
+        eq: (_col: string, id: string) => { registro.id = id; return b; },
+        then: (resolve: (v: unknown) => unknown) =>
+          Promise.resolve({ data: registro.acao === 'delete' ? deleteRows : null, error: null }).then(resolve),
+      };
+      return b;
+    };
+    return { from: (tabela: string) => builder(tabela) };
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    supabaseBox.override = null;
+  });
+
+  it('reativar grava novo next_send_at (o antigo mandaria o cron disparar na hora)', async () => {
+    supabaseBox.override = mockSupabase([]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.toggleActive.mutateAsync({ id: 'cfg-1', isActive: false, frequency: 'weekly' });
+    });
+    const update = chamadas.find((c) => c.acao === 'update');
+    expect(update?.payload).toMatchObject({ is_active: true });
+    const next = (update?.payload as { next_send_at?: string }).next_send_at;
+    expect(typeof next).toBe('string');
+    expect(new Date(next as string).getTime()).toBeGreaterThan(Date.now());
+  });
+
+  it('pausar não reescreve a data do próximo envio', async () => {
+    supabaseBox.override = mockSupabase([]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.toggleActive.mutateAsync({ id: 'cfg-1', isActive: true, frequency: 'weekly' });
+    });
+    const update = chamadas.find((c) => c.acao === 'update');
+    expect(update?.payload).toEqual({ is_active: false });
+  });
+
+  it('excluir que não removeu linha (RLS/id inexistente) vira erro, não sucesso', async () => {
+    supabaseBox.override = mockSupabase([]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.deleteConfig.mutateAsync('cfg-1').catch(() => undefined);
+    });
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith('Relatório não encontrado ou sem permissão para excluir'),
+    );
+    expect(toastMock.success).not.toHaveBeenCalledWith('Relatório removido');
+    expect(chamadas.find((c) => c.acao === 'delete')?.colunas).toBe('id');
+  });
+
+  it('excluir que removeu a linha confirma a remoção', async () => {
+    supabaseBox.override = mockSupabase([{ id: 'cfg-1' }]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.deleteConfig.mutateAsync('cfg-1');
+    });
+    await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Relatório removido'));
   });
 });

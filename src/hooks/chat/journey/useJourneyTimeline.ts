@@ -571,6 +571,8 @@ export function buildStatsInput(sources: JourneySources): StatsInput {
       at: call.startedAt,
       talkSeconds: call.talkSeconds,
       durationSeconds: call.durationSeconds,
+      answeredAt: call.answeredAt,
+      endedAt: call.endedAt,
     })),
     emails: (sources.emails ?? []).map((email) => ({
       id: email.id,

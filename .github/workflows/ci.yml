@@ -186,6 +186,9 @@ jobs:
         env:
           CI: true
 
+      - name: 🧭 Layout-guard nas views roteadas (0 violações)
+        run: node scripts/ui-audit/layout-guard.mjs
+
       - name: 📊 Verificar placar V4 (--check)
         run: node scripts/talkx/v4-status.mjs --check --ref HEAD
 
