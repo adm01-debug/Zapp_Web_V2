@@ -7,7 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
   X, MessageSquare, Edit, Phone, Mail, Calendar, Tag, Clock,
   Package, Gauge, ChevronLeft, ChevronRight, ContactRound, Brain, History,
-  NotebookPen, Database, MapPin, UserRound, BarChart3, Building, Globe,
+  NotebookPen, Database, MapPin, UserRound, BarChart3, Building, Globe, ShieldCheck,
 } from 'lucide-react';
 import { ContactActivityTimeline } from './ContactActivityTimeline';
 import { ContactNotes } from './ContactNotes';
@@ -26,6 +26,7 @@ import { normalizeE164BR } from '@/lib/calls/phone';
 import { ExternalProductCatalog } from '@/components/catalog/ExternalProductCatalog';
 import { useCatalogSendHistory } from '@/hooks/integrations/useCatalogSendHistory';
 import { ContactService } from '@/services/contact.service';
+import { ContactConsentPanel } from './ContactConsentPanel';
 import { useContactSidebar } from '@/hooks/crm/useContactSidebar';
 import { SinguProfileTile } from '@/components/inbox/contact-details/sidebar/SinguProfileTile';
 import { SidebarEmpty } from '@/components/inbox/contact-details/sidebar/SidebarEmpty';
@@ -202,7 +203,7 @@ export function ContactCatalogSendHistory({ contactId }: { contactId: string }) 
   );
 }
 /** Ordem canônica das abas da ficha — é a mesma do design: as setas ciclam nela. */
-const TAB_ORDER = ['details', 'singu', 'history', 'notes'] as const;
+const TAB_ORDER = ['details', 'singu', 'history', 'notes', 'consent'] as const;
 type ProfileTab = (typeof TAB_ORDER)[number];
 
 const TAB_LABEL: Record<ProfileTab, string> = {
@@ -210,6 +211,7 @@ const TAB_LABEL: Record<ProfileTab, string> = {
   singu: 'Perfil Singu',
   history: 'Histórico',
   notes: 'Anotações',
+  consent: 'Consentimento',
 };
 
 const TAB_ICON: Record<ProfileTab, typeof ContactRound> = {
@@ -217,6 +219,7 @@ const TAB_ICON: Record<ProfileTab, typeof ContactRound> = {
   singu: Brain,
   history: History,
   notes: NotebookPen,
+  consent: ShieldCheck,
 };
 
 /** Linha rótulo/valor de um grupo. Campo vazio nunca vira linha na ficha. */
@@ -412,7 +415,7 @@ export function ContactDetailPanel<T extends ContactDetail>({
   }, [contact?.id]);
 
   const abaRefs = useRef<Record<ProfileTab, HTMLButtonElement | null>>({
-    details: null, singu: null, history: null, notes: null,
+    details: null, singu: null, history: null, notes: null, consent: null,
   });
   const fecharRef = useRef<HTMLButtonElement | null>(null);
   const caixaRef = useRef<HTMLDivElement | null>(null);
@@ -924,6 +927,13 @@ export function ContactDetailPanel<T extends ContactDetail>({
                   )}
 
                   {aba === 'notes' && <ContactNotes contactId={contact.id} />}
+
+                  {aba === 'consent' && (
+                    <ContactConsentPanel
+                      contactId={contact.id}
+                      consentStatus={(contact as ContactDetail & { consent_status?: string | null }).consent_status ?? null}
+                    />
+                  )}
 
                   {aba === 'details' && (
                     <div className="mt-[13px]">
