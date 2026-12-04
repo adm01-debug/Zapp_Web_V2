@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9f2d258320559fa6a9141eb9c5264615bb899d0f",
+  "sha": "bb6eda6d13988a4743aac80918c8c950676f6bec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 10:18 UTC",
+  "generated_at": "2026-12-04 10:31 UTC",
   "files_total": 14965,
   "code_files": 8469,
-  "code_lines": 1280122
+  "code_lines": 1280212
  },
  "version": "1.3.2",
- "facts_hash": "b71777042391336d",
+ "facts_hash": "e5ea11f9a6ef2f63",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -79692,7 +79692,7 @@
   {
    "module": "supabase/functions",
    "files": 460,
-   "lines": 138679,
+   "lines": 138710,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -80121,7 +80121,7 @@
   {
    "module": "tests",
    "files": 101,
-   "lines": 21988,
+   "lines": 22047,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -234761,6 +234761,14 @@
    },
    {
     "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "ia023: nota de sentimento ausente não entra na média (antes virava 50)"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "ia023: nenhuma nota de sentimento → "
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
     "name": "ia068: e-mail rotula a satisfação como estimada pela IA"
    },
    {
@@ -237537,11 +237545,11 @@
    },
    {
     "file": "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
-    "name": "erro de RPC → decisão aberta, com source "
+    "name": "erro de RPC → decisão FECHADA, com source "
    },
    {
     "file": "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
-    "name": "guard de IA com RPC indisponível → segue (null), NÃO 429"
+    "name": "guard de IA com RPC indisponível → 503, NUNCA libera sem teto (REV-RL)"
    },
    {
     "file": "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
@@ -431187,7 +431195,7 @@
   },
   "supabase/functions/send-scheduled-report/index.test.ts": {
    "path": "supabase/functions/send-scheduled-report/index.test.ts",
-   "lines": 1187,
+   "lines": 1210,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -431281,6 +431289,8 @@
     "dash082: custom → null; frequência desconhecida → o instante atual",
     "ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)",
     "ia068: nenhuma nota estimada → ",
+    "ia023: nota de sentimento ausente não entra na média (antes virava 50)",
+    "ia023: nenhuma nota de sentimento → ",
     "ia068: e-mail rotula a satisfação como estimada pela IA"
    ],
    "pagination": [
@@ -431289,7 +431299,7 @@
   },
   "supabase/functions/send-scheduled-report/index.ts": {
    "path": "supabase/functions/send-scheduled-report/index.ts",
-   "lines": 782,
+   "lines": 790,
    "exports": [
     "const CLAIM_LEASE_SECONDS",
     "interface ScheduledReportDeps",
@@ -441173,7 +441183,7 @@
   },
   "tests/contracts/_adv_edge_legacy_producers.test.ts": {
    "path": "tests/contracts/_adv_edge_legacy_producers.test.ts",
-   "lines": 336,
+   "lines": 341,
    "is_test": true,
    "rule_comments": [
     "`_shared/__tests__/talkx-v20-window-business-hours.test.ts` e `talkx-send/v20-daily-limit.test.ts` (V20).",
@@ -441206,7 +441216,7 @@
   },
   "tests/contracts/_adv_vocabulary-consumers-gaps.test.ts": {
    "path": "tests/contracts/_adv_vocabulary-consumers-gaps.test.ts",
-   "lines": 230,
+   "lines": 226,
    "is_test": true,
    "rule_comments": [
     "não pode voltar. A normalização é pela classe canônica, não por comparação crua.",
@@ -441363,7 +441373,7 @@
   },
   "tests/contracts/ai-central-routing-ratchet.contract.test.ts": {
    "path": "tests/contracts/ai-central-routing-ratchet.contract.test.ts",
-   "lines": 316,
+   "lines": 328,
    "is_test": true,
    "external_urls": [
     "https://ai.gateway.lovable.dev/…"
@@ -441376,6 +441386,10 @@
     {
      "name": "DESPACHANTE_LOVABLE_AI",
      "value": "'supabase/functions/_shared/ai-providers.ts'"
+    },
+    {
+     "name": "GUARDA_DE_EGRESS",
+     "value": "'supabase/functions/_shared/ai-provider-egress.ts'"
     }
    ],
    "rule_comments": [
@@ -441402,7 +441416,7 @@
   },
   "tests/contracts/ai-conversation-analysis-contract.test.ts": {
    "path": "tests/contracts/ai-conversation-analysis-contract.test.ts",
-   "lines": 139,
+   "lines": 142,
    "is_test": true,
    "rpc": [
     "persist_conversation_analysis"
@@ -441856,7 +441870,7 @@
   },
   "tests/contracts/ai-provider-matrix.contract.test.ts": {
    "path": "tests/contracts/ai-provider-matrix.contract.test.ts",
-   "lines": 331,
+   "lines": 337,
    "is_test": true,
    "errors": [
     "fetch failed"
@@ -441956,7 +441970,7 @@
   },
   "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts": {
    "path": "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
-   "lines": 860,
+   "lines": 876,
    "is_test": true,
    "errors": [
     "a RPC não deveria ser chamada com orçamento degenerado"
@@ -441981,7 +441995,7 @@
     "`ai_rate_limit_hit(p_key, p_window_start)`. A decisão é `allowed = hits <= limit`",
     "— o limite EXATO é permitido (inclusivo). Erro de infraestrutura NÃO derruba a IA:",
     "(a) `hits <= limit` → `hits < limit`  ⇒ o caso do limite EXATO falha;",
-    "Cadeia tolerante e aguardável: `select/eq/limit` se encadeiam até `gte`,",
+    "Cadeia tolerante e aguardável: `select/eq/in/not/or/order/limit` se encadeiam até",
     "(1) sharedRateLimit — a decisão é `hits <= limit`, chave carrega a janela (IA-043)          */",
     "A estimativa continua registrada apenas na RESERVA.",
     "<=\\s*limit/);",
@@ -441994,8 +442008,8 @@
     "acima do limite → bloqueado",
     "a chave embute a JANELA: mesma janela → mesma chave; janela seguinte → chave diferente",
     "(2) falha aberta do contador compartilhado (IA-043)",
-    "erro de RPC → decisão aberta, com source ",
-    "guard de IA com RPC indisponível → segue (null), NÃO 429",
+    "erro de RPC → decisão FECHADA, com source ",
+    "guard de IA com RPC indisponível → 503, NUNCA libera sem teto (REV-RL)",
     "(3) enforceAiGuards: estouro do contador compartilhado → HTTP 429 (IA-043)",
     "hits acima do limite compartilhado → 429, decidido pelo caminho atômico",
     "dentro do limite compartilhado → segue (null)",
@@ -442033,7 +442047,7 @@
   },
   "tests/contracts/ai-resilience-prazos-retry.contract.test.ts": {
    "path": "tests/contracts/ai-resilience-prazos-retry.contract.test.ts",
-   "lines": 632,
+   "lines": 635,
    "is_test": true,
    "errors": [
     "ai-providers.ts não exporta classifyFailure (contrato IA-042: transient|permanent|state_unknown)",
@@ -442265,7 +442279,7 @@
   },
   "tests/contracts/ai-vision-classifiers-mock.contract.test.ts": {
    "path": "tests/contracts/ai-vision-classifiers-mock.contract.test.ts",
-   "lines": 1211,
+   "lines": 1215,
    "is_test": true,
    "dyn_from": 1,
    "errors": [
@@ -442368,7 +442382,7 @@
   },
   "tests/contracts/ai-vision-modality.contract.test.ts": {
    "path": "tests/contracts/ai-vision-modality.contract.test.ts",
-   "lines": 327,
+   "lines": 331,
    "is_test": true,
    "rule_comments": [
     "por modalidade NÃO pode depender de ser o padrão de texto."
@@ -442403,7 +442417,7 @@
   },
   "tests/contracts/ai-vocabulary-consumers.contract.test.ts": {
    "path": "tests/contracts/ai-vocabulary-consumers.contract.test.ts",
-   "lines": 247,
+   "lines": 250,
    "is_test": true,
    "rule_comments": [
     "Mapas de nível em inglês são seguros somente quando a chave vem do",
@@ -442524,7 +442538,7 @@
   },
   "tests/contracts/axe-contatos.contract.test.ts": {
    "path": "tests/contracts/axe-contatos.contract.test.ts",
-   "lines": 29,
+   "lines": 32,
    "is_test": true,
    "tests": [
     "contrato: acessibilidade dos cards de contato (axe)",
@@ -443222,7 +443236,7 @@
   },
   "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts": {
    "path": "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
-   "lines": 901,
+   "lines": 905,
    "is_test": true,
    "errors": [
     "nao encontrado",
@@ -444215,10 +444229,36 @@
   }
  },
  "git": {
-  "sha": "9f2d258320559fa6a9141eb9c5264615bb899d0f",
+  "sha": "bb6eda6d13988a4743aac80918c8c950676f6bec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bb6eda6d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)",
+    "files": [
+     "docs/multiplix/COMPONENTES.md",
+     "docs/telefonia/CONTRATO.md",
+     "src/components/ai/ChurnPredictionDashboard.tsx",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/send-scheduled-report/index.test.ts",
+     "supabase/functions/send-scheduled-report/index.ts",
+     "tests/contracts/_adv_edge_legacy_producers.test.ts",
+     "tests/contracts/_adv_vocabulary-consumers-gaps.test.ts",
+     "tests/contracts/ai-central-routing-ratchet.contract.test.ts",
+     "tests/contracts/ai-conversation-analysis-contract.test.ts",
+     "tests/contracts/ai-provider-matrix.contract.test.ts",
+     "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
+     "tests/contracts/ai-resilience-prazos-retry.contract.test.ts",
+     "tests/contracts/ai-vision-classifiers-mock.contract.test.ts",
+     "tests/contracts/ai-vision-modality.contract.test.ts",
+     "tests/contracts/ai-vocabulary-consumers.contract.test.ts",
+     "tests/contracts/axe-contatos.contract.test.ts",
+     "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts"
+    ]
+   },
    {
     "sha": "9f2d2583",
     "date": "2026-12-04",
@@ -444840,25 +444880,12 @@
      "supabase/functions/sync-call-records/index.ts",
      "supabase/functions/whatsapp-webhook/index.ts"
     ]
-   },
-   {
-    "sha": "61ad1a48",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)",
-    "files": [
-     "docs/qa/00-RESUMO.md",
-     "docs/qa/01-INVENTARIO.md",
-     "docs/qa/03-ACHADOS.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    4
+    5
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -444867,6 +444894,22 @@
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/components/ai/ChurnPredictionDashboard.tsx",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.ts",
+    2
+   ],
+   [
+    "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
+    2
    ],
    [
     "src/components/dashboard/overview/DashboardKpiCard.tsx",
@@ -444913,27 +444956,11 @@
     2
    ],
    [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "docs/multiplix/COMPONENTES.md",
     1
    ],
    [
-    "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/widgetLatency.test.ts",
-    1
-   ],
-   [
-    "src/lib/widgetLatency.ts",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md",
+    "docs/telefonia/CONTRATO.md",
     1
    ]
   ]

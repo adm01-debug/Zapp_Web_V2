@@ -2845,7 +2845,7 @@
    "nome": "send-scheduled-report",
    "entrada": "supabase/functions/send-scheduled-report/index.ts",
    "arquivos": 1,
-   "linhas": 782,
+   "linhas": 790,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [

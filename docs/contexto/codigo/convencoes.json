@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)",
    "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)",
    "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)",
    "fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)",
-   "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)",
-   "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)"
+   "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

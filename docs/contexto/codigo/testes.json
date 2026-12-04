@@ -25960,11 +25960,11 @@
   {
    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
    "tipo": "unit",
-   "linhas": 1187,
+   "linhas": 1210,
    "testa": [
     "supabase/functions/send-scheduled-report/index.ts"
    ],
-   "casos": 60
+   "casos": 62
   },
   {
    "arquivo": "supabase/functions/sentiment-alert/index.test.ts",
@@ -26307,14 +26307,14 @@
   {
    "arquivo": "tests/contracts/_adv_edge_legacy_producers.test.ts",
    "tipo": "contrato",
-   "linhas": 336,
+   "linhas": 341,
    "testa": [],
    "casos": 13
   },
   {
    "arquivo": "tests/contracts/_adv_vocabulary-consumers-gaps.test.ts",
    "tipo": "contrato",
-   "linhas": 230,
+   "linhas": 226,
    "testa": [],
    "casos": 14
   },
@@ -26351,14 +26351,14 @@
   {
    "arquivo": "tests/contracts/ai-central-routing-ratchet.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 316,
+   "linhas": 328,
    "testa": [],
    "casos": 16
   },
   {
    "arquivo": "tests/contracts/ai-conversation-analysis-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 139,
+   "linhas": 142,
    "testa": [],
    "casos": 17
   },
@@ -26441,7 +26441,7 @@
   {
    "arquivo": "tests/contracts/ai-provider-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 331,
+   "linhas": 337,
    "testa": [],
    "casos": 10
   },
@@ -26458,14 +26458,14 @@
   {
    "arquivo": "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 860,
+   "linhas": 876,
    "testa": [],
    "casos": 31
   },
   {
    "arquivo": "tests/contracts/ai-resilience-prazos-retry.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 632,
+   "linhas": 635,
    "testa": [],
    "casos": 24
   },
@@ -26508,7 +26508,7 @@
   {
    "arquivo": "tests/contracts/ai-vision-classifiers-mock.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 1211,
+   "linhas": 1215,
    "testa": [
     "supabase/functions/_shared/ai-generate.ts",
     "supabase/functions/classify-emoji/index.ts",
@@ -26519,7 +26519,7 @@
   {
    "arquivo": "tests/contracts/ai-vision-modality.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 327,
+   "linhas": 331,
    "testa": [
     "supabase/functions/_shared/ai-generate.ts",
     "supabase/functions/_shared/ai-usage.ts"
@@ -26529,7 +26529,7 @@
   {
    "arquivo": "tests/contracts/ai-vocabulary-consumers.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 247,
+   "linhas": 250,
    "testa": [
     "src/lib/ai-vocabulary.ts"
    ],
@@ -26579,7 +26579,7 @@
   {
    "arquivo": "tests/contracts/axe-contatos.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 29,
+   "linhas": 32,
    "testa": [],
    "casos": 1
   },
@@ -26829,7 +26829,7 @@
   {
    "arquivo": "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 901,
+   "linhas": 905,
    "testa": [
     "supabase/functions/_shared/ai-audio-input.ts",
     "supabase/functions/_shared/ai-generate.ts",

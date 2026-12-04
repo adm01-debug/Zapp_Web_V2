@@ -1891,6 +1891,10 @@
     "arquivos": 15
    },
    {
+    "host": "api.openai.com",
+    "arquivos": 14
+   },
+   {
     "host": "example.supabase.co",
     "arquivos": 14
    },
@@ -1913,10 +1917,6 @@
    {
     "host": "signed.test",
     "arquivos": 12
-   },
-   {
-    "host": "api.openai.com",
-    "arquivos": 11
    },
    {
     "host": "api.resend.com",
@@ -2075,7 +2075,11 @@
     "arquivos": 4
    },
    {
-    "host": "api.base.test",
+    "host": "api.deepseek.com",
+    "arquivos": 3
+   },
+   {
+    "host": "api.groq.com",
     "arquivos": 3
    },
    {
@@ -2163,10 +2167,6 @@
     "arquivos": 2
    },
    {
-    "host": "api.deepseek.test",
-    "arquivos": 2
-   },
-   {
     "host": "api.exemplo.test",
     "arquivos": 2
    },
@@ -2247,10 +2247,6 @@
     "arquivos": 2
    },
    {
-    "host": "provedor.teste",
-    "arquivos": 2
-   },
-   {
     "host": "storage.invalid",
     "arquivos": 2
    },
@@ -2312,10 +2308,6 @@
    },
    {
     "host": "a.cdn.parceiro.com",
-    "arquivos": 1
-   },
-   {
-    "host": "api.deepseek.com",
     "arquivos": 1
    },
    {
@@ -2700,6 +2692,10 @@
    },
    {
     "host": "provedor.test",
+    "arquivos": 1
+   },
+   {
+    "host": "provedor.teste",
     "arquivos": 1
    },
    {

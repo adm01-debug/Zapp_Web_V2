@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f2d258320559fa6a9141eb9c5264615bb899d0f",
+  "commit": "bb6eda6d13988a4743aac80918c8c950676f6bec",
   "branch": "main",
-  "data_commit": "2026-12-04T10:15:29Z",
+  "data_commit": "2026-12-04T10:30:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb6eda6d",
+    "data": "2026-12-04",
+    "assunto": "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)"
+   },
    {
     "sha": "9f2d2583",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "eafca0d3",
     "data": "2026-12-02",
     "assunto": "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)"
-   },
-   {
-    "sha": "d8ff4f15",
-    "data": "2026-12-02",
-    "assunto": "Team Chat: presença real dos colegas e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) (#3515)"
    }
   ],
-  "arquivos_mudados_7d": 917,
+  "arquivos_mudados_7d": 929,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 757
+    "mudancas": 756
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "ESTADO.md",
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 8
    },
@@ -254,7 +258,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 8
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "supabase/functions/copilot-live/index.test.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15117,
   "arquivos_codigo": 5403,
-  "linhas_codigo": 998365,
+  "linhas_codigo": 998455,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -828,7 +828,7 @@
   },
   "supabase/functions": {
    "arquivos": 460,
-   "linhas": 138679
+   "linhas": 138710
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -836,7 +836,7 @@
   },
   "tests/contracts": {
    "arquivos": 101,
-   "linhas": 21988
+   "linhas": 22047
   },
   "vite.config.ts": {
    "arquivos": 1,
