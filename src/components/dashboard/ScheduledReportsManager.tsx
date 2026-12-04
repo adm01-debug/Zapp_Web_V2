@@ -163,7 +163,7 @@ export function ScheduledReportsManager() {
                         <span>·</span><span>{cfg.recipients?.length ?? 0} destinatário(s)</span>
                       </div>
                     </div>
-                    <Switch aria-label={`Ativar relatório ${cfg.name}`} checked={cfg.is_active} onCheckedChange={() => toggleActive.mutate({ id: cfg.id, isActive: cfg.is_active })} />
+                    <Switch aria-label={`Ativar relatório ${cfg.name}`} checked={cfg.is_active} onCheckedChange={() => toggleActive.mutate({ id: cfg.id, isActive: cfg.is_active, frequency: cfg.frequency })} />
                                         <Button
                                           variant="outline"
                                           size="icon-sm"
