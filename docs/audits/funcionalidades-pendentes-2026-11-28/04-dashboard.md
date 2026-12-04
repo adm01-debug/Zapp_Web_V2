@@ -44,7 +44,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-034 | NPS sem teto de 500 | PARCIAL (rótulo honesto, teto mantido) | NÃO IMPLEMENTADO | `NPS_SURVEY_LIMIT = 500` (`src/hooks/business/useNPSSurveys.ts:34,68`). Agora avisa "baseado nas últimas 500 respostas" (`SatisfactionMetrics.tsx:111`). | Agregação no servidor. | P2 |
 | DASH-035 | Heatmaps agregados no banco | PARCIAL (sem corte em 1.000, mas lê tudo no cliente) | NÃO IMPLEMENTADO | `fetchAllRows` paginado sobre `messages` de até 365 dias (`ActivityHeatmap.tsx:68-74`; trava em 100 mil linhas sem aviso, `src/lib/fetchAllRows.ts:37-48`). | RPC de buckets dia/hora. | P2 |
 | DASH-036 | Ativas com DISTINCT no servidor | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `.limit(5000)` (`src/hooks/analytics/useRealtimeDashboard.ts:171`). | RPC. | P3 |
-| DASH-040 | Orçamento de desempenho | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Nada. | Metas de latência por widget. | P3 |
+| DASH-040 | Orçamento de desempenho | IMPLEMENTADO | IMPLEMENTADO | `src/lib/widgetLatency.ts` mede, por card, do mount até a primeira exibição de dado real, contra teto de 2,5 s; `DashboardKpiCard` fecha a medição quando o skeleton sai e publica as amostras em `window.__zappWidgetLatency` (só em dev/teste ou com `localStorage['zapp:widget-latency']='1'`). Nada é enviado para fora do navegador. | Metas de latência por widget. | P3 |
 | DASH-043 | Deltas imutáveis | PARCIAL | PARCIAL | `minuteCountRef` é zerado e lido fora do snapshot (`useRealtimeDashboard.ts:226,249,350`). | Copiar o contador antes do setState. | P3 |
 | DASH-047 | Invalidar todos os indicadores | PARCIAL | PARCIAL | O refresh invalida só 3 chaves (`DashboardView.tsx:146-154`). | Mapa evento → query. | P3 |
 | DASH-051 | Elegibilidade única de SLA | PARCIAL | PARCIAL | Sem mudança. | Unificar com a RPC. | P2 |
@@ -60,7 +60,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-057 | Período das metas na interface | PARCIAL | PARCIAL | Seletor Hoje/Semana/Mês voltou (#3125, commit d4dddee8). A virada do dia não foi verificada. | Tick de meia-noite. | P3 |
 | DASH-058 | Ledger de XP idempotente | PARCIAL | PARCIAL | Sem prova nova. | Teste de reabertura. | P3 |
 | DASH-059 | Ranking com variação real | PARCIAL | PARCIAL | `previousRank` vem da leitura anterior na mesma sessão (`src/hooks/gamification/useLeaderboard.ts:77,128`), não do período anterior. | Snapshot no servidor. | P3 |
-| DASH-060 | Presença real no ranking | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Ao vivo: `p.is_active AS is_online` (`dashboard_leaderboard__*.sql:56`). | Usar a presença real. | P2 |
+| DASH-060 | Presença real no ranking | IMPLEMENTADO | IMPLEMENTADO | `useLeaderboard` cruza `agent_presence` (por auth user id) com `get_team_profiles` e calcula `isOnline` fora do fetch; `is_online` da RPC (conta ativa) é ignorado. `away`/sem presença = offline. Prova em `useLeaderboard.test.tsx`. | — | P2 |
 | DASH-061 | Conceito único de CSAT | BLOQUEADO (decisão do dono) | BLOQUEADO | — | Decisão: média × % satisfeitos. | P2 |
 | DASH-062 | Cache derivado de CSAT | PARCIAL | PARCIAL | Sem mudança. | Unificar. | P3 |
 | DASH-063 | Série NPS no gráfico | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Só existe `<Line dataKey="CSAT">` (`SatisfactionMetrics.tsx:177`), mas a legenda mostra "NPS" no modo "CSAT e NPS" (`:137,185`). | Desenhar a série ou tirar a opção. | P2 |

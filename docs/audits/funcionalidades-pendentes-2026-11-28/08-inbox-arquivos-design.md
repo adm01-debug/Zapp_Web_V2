@@ -117,7 +117,7 @@ Notas sobre a contagem: nas linhas grandes (Talk Me, Skins, Fontes, Inbox 360/Fi
 ### Correção de layout (30) e tipografia (100)
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência | O que falta | Prio |
 |---|---|---|---|---|---|---|
-| SL-174 / L-CI | layout-guard rodando no CI sobre o reppositório | NÃO IMPLEMENTADO | NÃO IMPL. | `.github/workflows/ci.yml:184` roda só `layout-guard.unit.mjs` (fixtures sintéticas, `layout-guard.unit.mjs:43-67`). O `layout-guard.mjs` sobre `src/` não está em workflow nenhum | Passo `node scripts/ui-audit/layout-guard.mjs` no ci.yml | P3 |
+| SL-174 / L-CI | layout-guard rodando no CI sobre o repositório | IMPLEMENTADO | `.github/workflows/ci.yml` — passo "Layout-guard nas views roteadas" roda `node scripts/ui-audit/layout-guard.mjs` (antes só o unit com fixtures rodava) | — | — |
 | L17 | Sidebar `h-full` | NÃO IMPLEMENTADO | NÃO IMPL. | `src/components/layout/Sidebar.tsx:102`: `h-screen supports-[height:100dvh]:h-[100dvh]` | Trocar por `h-full` | P3 |
 | L6/L7/L9/L11/L20/L25/L30 | Padding e scroll duplos, header sticky, fechamento visual | PARCIAL | PARCIAL | Sem mudança | Medir e ajustar | P3 |
 | T48–T51 | Literais de `components.css` → tokens | NÃO IMPLEMENTADO | NÃO IMPL. | `src/styles/components.css:270,274,357,377,393,407` (12/11/11/9/12/16 px) | Trocar por tokens | P3 |
