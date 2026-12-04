@@ -59,7 +59,9 @@ describe('useDemandPrediction (DASH-079)', () => {
       currentActual: 0,
       trend: 'down',
       peakTime: '',
-      capacityRisk: false,
+      // `renderPrediction` não informa capacidade; sem referência não há
+      // veredito de risco (DASH-CONTROLS-001: o default 35 saiu do hook).
+      capacityRisk: null,
     });
     semNumeroInvalido(result.current.insights as unknown as Record<string, unknown>);
   });

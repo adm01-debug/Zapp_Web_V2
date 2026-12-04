@@ -262,8 +262,8 @@ export function QueuesComparisonDashboard() {
                                 assignmentRate >= 80
                                   ? 'bg-success/10 text-success'
                                   : assignmentRate >= 50
-                                  ? 'bg-warning/10 text-warning-text'
-                                  : 'bg-destructive/10 text-destructive-text'
+                                  ? 'bg-warning/10 text-[hsl(var(--warning-text))]'
+                                  : 'bg-destructive/10 text-[hsl(var(--destructive-text))]'
                               }
                             >
                               {assignmentRate}%
