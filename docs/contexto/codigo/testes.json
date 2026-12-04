@@ -3235,9 +3235,9 @@
   {
    "arquivo": "src/components/__tests__/componentesDuplicados.test.ts",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 137,
    "testa": [],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/components/__tests__/coresCruasInboxCrm.test.tsx",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec408f2a2ef050eba491426666bf1388a6b4131d",
+  "commit": "9ff034f98f5147f1bcfacd546ed543159449da27",
   "branch": "main",
-  "data_commit": "2026-12-04T15:32:14Z",
+  "data_commit": "2026-12-04T16:18:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ff034f9",
+    "data": "2026-12-04",
+    "assunto": "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)"
+   },
+   {
+    "sha": "19c2189a",
+    "data": "2026-12-04",
+    "assunto": "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)"
+   },
    {
     "sha": "ec408f2a",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "65707eeb",
     "data": "2026-12-02",
     "assunto": "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)"
-   },
-   {
-    "sha": "d536c046",
-    "data": "2026-12-02",
-    "assunto": "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)"
-   },
-   {
-    "sha": "a3de2363",
-    "data": "2026-12-02",
-    "assunto": "E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)"
    }
   ],
-  "arquivos_mudados_7d": 938,
+  "arquivos_mudados_7d": 944,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "ESTADO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15120,
   "arquivos_codigo": 5404,
-  "linhas_codigo": 998894,
+  "linhas_codigo": 998930,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2430,
-   "linhas": 413131
+   "linhas": 413167
   },
   "src/config": {
    "arquivos": 3,

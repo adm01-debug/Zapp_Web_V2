@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)",
+   "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)",
    "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)",
    "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)",
-   "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)",
-   "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)",
-   "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)"
+   "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
