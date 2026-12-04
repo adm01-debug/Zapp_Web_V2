@@ -384,7 +384,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 378. [185](<testes-reais-contratos-de-provedor-isolamento-co-185.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
 379. [IA-188](<conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md>) — Conjunto de avaliação PT-BR (200 casos) · **P2** · PARCIAL
 380. [IA-189](<ensaio-de-carga-e-ora-amento-ia189.md>) — Ensaio de carga e orçamento · **P2** · PARCIAL
-381. [A2](<normalizaa-a-o-de-sentimento-a2.md>) — Normalização de sentimento · **P2** · PARCIAL
+381. [A2](<normalizaa-a-o-de-sentimento-a2.md>) — Normalização de sentimento · **P2** · ✅ PRONTO 04/12/2026 (#3630)
 382. [B6](<toda-chamada-paga-no-ledger-b6.md>) — Toda chamada paga no ledger · **P2** · PARCIAL
 383. [B14](<cota-realmente-ata-mica-e-fechada-b14.md>) — Cota realmente atômica e fechada · **P2** · PARCIAL
 384. [DASH-007](<matriz-de-acesso-aprovada-dash007.md>) — Matriz de acesso aprovada · **P2** · PARCIAL
@@ -424,7 +424,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 418. [TC-62](<busca-no-servidor-tc62.md>) — Busca no servidor · **P2** · PARCIAL
 419. [F86](<mena-a-es-com-notificaa-a-o-f86.md>) — Menções com notificação · **P2** · PARCIAL · depende: F47
 420. [TC-79](<mena-a-es-com-notificaa-a-o-tc79.md>) — Menções com notificação · **P2** · PARCIAL · depende: F47
-421. [A2](<quem-pode-inscrever-terceiros-em-grupo-a2.md>) — Quem pode inscrever terceiros em grupo · **P2** · PARCIAL
+421. [A2](<quem-pode-inscrever-terceiros-em-grupo-a2.md>) — Quem pode inscrever terceiros em grupo · **P2** · ✅ JÁ PRONTO (20261030160000, conferido 04/12/2026)
 422. [CT-019](<ordenaa-a-o-por-a-ltimo-pedido-tempo-sem-comprar-ct019.md>) — Ordenação por último pedido/tempo sem comprar/RFM · **P2** · PARCIAL · depende: CT-023
 423. [CT-023](<lote-singu-com-campos-novos-ct023.md>) — Lote Singu com campos novos · **P2** · PARCIAL · depende: CT-111
 424. [CT-024](<lote-singu-com-campos-novos-ct024.md>) — Lote Singu com campos novos · **P2** · PARCIAL · depende: CT-111
