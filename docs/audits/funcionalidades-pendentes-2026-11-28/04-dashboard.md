@@ -56,7 +56,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-053 | Resolução por fatos operacionais | PARCIAL | NÃO IMPLEMENTADO | Deixou de vir da IA: agora conta contatos com `conversation_status='resolved'`, mas filtra pelo `created_at` do contato (`src/hooks/analytics/useGoalsDashboard.ts:126-130`). | Contar encerramentos do período (`conversation_closures`). | P1 |
 | DASH-054 | Contatos atendidos reais | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Ainda é `contacts.created_at` atribuído (`useGoalsDashboard.ts:114-115`). | Evidência de atendimento no período. | P1 |
 | DASH-055 | Metas sem configuração/zero | PARCIAL | PARCIAL | `g.current / g.target` sem guarda (`useGoalsDashboard.ts:185`). | Guardas. | P3 |
-| DASH-056 | Metas versionadas | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Nada. | Vigência. | P3 |
+| DASH-056 | Metas versionadas | IMPLEMENTADO | IMPLEMENTADO | `goal_target_at_period` lê a versão vigente da meta na data do recorte; `goals_configuration_history` guarda cada mudança (quem, quando, valor anterior) e o trigger fecha a versão aberta. Sem versão no período, cai no alvo de hoje; histórico indisponível não zera a meta. | Vigência. | P3 |
 | DASH-057 | Período das metas na interface | PARCIAL | PARCIAL | Seletor Hoje/Semana/Mês voltou (#3125, commit d4dddee8). A virada do dia não foi verificada. | Tick de meia-noite. | P3 |
 | DASH-058 | Ledger de XP idempotente | PARCIAL | PARCIAL | Sem prova nova. | Teste de reabertura. | P3 |
 | DASH-059 | Ranking com variação real | PARCIAL | PARCIAL | `previousRank` vem da leitura anterior na mesma sessão (`src/hooks/gamification/useLeaderboard.ts:77,128`), não do período anterior. | Snapshot no servidor. | P3 |

@@ -96,6 +96,8 @@ vi.mock('@/integrations/supabase/client', () => {
       removeChannel: vi.fn(),
       rpc: vi.fn((fn: string, args: Record<string, unknown>) => {
         h.rpcCalls.push({ fn, args });
+        // DASH-056: a vigência da meta tem resposta própria; o resto é a RPC de KPI.
+        if (fn === 'goal_target_at_period') return Promise.resolve({ data: [], error: null });
         return Promise.resolve(h.kpi);
       }),
     },
