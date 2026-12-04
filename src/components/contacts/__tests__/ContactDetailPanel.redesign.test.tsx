@@ -43,6 +43,8 @@ vi.mock('../ContactActivityTimeline', () => ({
   ContactActivityTimeline: () => <div data-testid="timeline" />,
 }));
 vi.mock('../ContactNotes', () => ({ ContactNotes: () => <div data-testid="notes" /> }));
+// CS1 — o conteúdo do consentimento tem teste próprio (ContactConsentPanel.test.tsx).
+vi.mock('../ContactConsentPanel', () => ({ ContactConsentPanel: ({ contactId }: { contactId: string }) => <div data-testid="consent" data-contact={contactId} /> }));
 vi.mock('../ContactEngagementScore', () => ({
   ContactEngagementScore: () => <div data-testid="engagement" />,
 }));
@@ -121,12 +123,12 @@ describe('ficha do contato — casca e navegação (ZD-071/ZD-078)', () => {
 describe('ficha do contato — abas (ZD-073)', () => {
   beforeEach(() => { vi.clearAllMocks(); });
 
-  it('expõe as quatro abas com ARIA completo e "Visão geral" selecionada', () => {
+  it('expõe as cinco abas com ARIA completo e "Visão geral" selecionada', () => {
     renderPanel();
     const tablist = screen.getByRole('tablist', { name: 'Informações do contato' });
     const abas = within(tablist).getAllByRole('tab');
     expect(abas.map((aba) => aba.textContent)).toEqual([
-      'Visão geral', 'Perfil Singu', 'Histórico', 'Anotações',
+      'Visão geral', 'Perfil Singu', 'Histórico', 'Anotações', 'Consentimento',
     ]);
     expect(abas[0]).toHaveAttribute('aria-selected', 'true');
     expect(abas[0]).toHaveAttribute('aria-controls', 'zc-profile-content');
@@ -141,6 +143,13 @@ describe('ficha do contato — abas (ZD-073)', () => {
     expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'zc-tab-history');
   });
 
+  it('clicar em "Consentimento" mostra o estado e a trilha do contato', () => {
+    renderPanel();
+    fireEvent.click(screen.getByRole('tab', { name: 'Consentimento' }));
+    expect(screen.getByTestId('consent')).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'zc-tab-consent');
+  });
+
   it('clicar em "Anotações" mostra as notas', () => {
     renderPanel();
     fireEvent.click(screen.getByRole('tab', { name: 'Anotações' }));
@@ -153,9 +162,10 @@ describe('ficha do contato — abas (ZD-073)', () => {
     primeira.focus();
     fireEvent.keyDown(screen.getByRole('tab', { name: 'Visão geral' }), { key: 'ArrowRight' });
     expect(screen.getByRole('tab', { name: 'Perfil Singu' })).toHaveAttribute('aria-selected', 'true');
+    // Para trás a partir de "Perfil Singu": a primeira da lista (ciclo completo).
     fireEvent.keyDown(document.activeElement as HTMLElement, { key: 'ArrowLeft' });
     fireEvent.keyDown(document.activeElement as HTMLElement, { key: 'ArrowLeft' });
-    expect(screen.getByRole('tab', { name: 'Anotações' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Consentimento' })).toHaveAttribute('aria-selected', 'true');
   });
 });
 
