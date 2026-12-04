@@ -1527,12 +1527,14 @@
     "article",
     "banner",
     "button",
+    "cliente",
     "combobox",
     "complementary",
     "customer",
     "dialog",
     "follower",
     "form",
+    "fornecedor",
     "grid",
     "gridcell",
     "group",
@@ -1569,10 +1571,11 @@
     "tabpanel",
     "timer",
     "toolbar",
+    "transportadora",
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1687
+   "arquivos_puxados": 1688
   },
   {
    "protegida": false,
@@ -6763,17 +6766,20 @@
    "papeis": [
     "alert",
     "alertdialog",
+    "cliente",
     "combobox",
     "dialog",
+    "fornecedor",
     "group",
     "img",
     "menu",
     "menuitem",
     "progressbar",
     "region",
-    "status"
+    "status",
+    "transportadora"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "id": "nps",

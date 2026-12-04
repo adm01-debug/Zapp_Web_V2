@@ -17,12 +17,12 @@
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (163)",
+   "src/lib (164)",
    "src/services (21)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2232)",
+   "co-localizado (__tests__) (2234)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (74%)",
+  "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)",
    "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)",
    "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)",
    "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)",
-   "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)",
-   "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)"
+   "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

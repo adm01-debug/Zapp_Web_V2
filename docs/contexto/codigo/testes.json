@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2977,
+ "total": 2979,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2673
+  "unit": 2675
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2232
+   "arquivos": 2234
   },
   {
    "padrao": "outro",
@@ -11380,6 +11380,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+   "tipo": "unit",
+   "linhas": 186,
+   "testa": [
+    "src/components/multiplix/MultiplixView.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
    "tipo": "unit",
    "linhas": 203,
@@ -22179,6 +22188,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/lib/__tests__/multiplix-frase.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/lib/multiplix-frase.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/lib/__tests__/notificationDedupe.test.ts",
    "tipo": "unit",
    "linhas": 44,
@@ -27848,7 +27866,7 @@
   "src/components/multiplix/MultiplixConnectionPicker.tsx": 1,
   "src/components/multiplix/MultiplixMonitor.tsx": 9,
   "src/components/multiplix/MultiplixSavedAudiences.tsx": 1,
-  "src/components/multiplix/MultiplixView.tsx": 9,
+  "src/components/multiplix/MultiplixView.tsx": 10,
   "src/components/notifications/NotificationItem.tsx": 1,
   "src/components/notifications/NotificationSettingsPanel.tsx": 3,
   "src/components/notifications/NotificationTypeCards.tsx": 3,
@@ -28695,6 +28713,7 @@
   "src/lib/mediaVolumeStore.ts": 13,
   "src/lib/mentionText.ts": 1,
   "src/lib/motion.ts": 2,
+  "src/lib/multiplix-frase.ts": 1,
   "src/lib/notificationDedupe.ts": 2,
   "src/lib/offlineQueue.ts": 4,
   "src/lib/omnichannel/execucaoDeCanais.ts": 1,

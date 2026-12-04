@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9ff034f98f5147f1bcfacd546ed543159449da27",
+  "sha": "3be1ea55418d69bffb67d8391f671731d58cd176",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 16:24 UTC",
-  "files_total": 14968,
-  "code_files": 8471,
-  "code_lines": 1280773
+  "generated_at": "2026-12-04 16:41 UTC",
+  "files_total": 14971,
+  "code_files": 8474,
+  "code_lines": 1281331
  },
  "version": "1.3.2",
- "facts_hash": "a5242e5f80060eb4",
+ "facts_hash": "edec9a245a236c1e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3094,
-   ".tsx": 2610,
-   ".ts": 2141,
+   ".tsx": 2611,
+   ".ts": 2143,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -74780,7 +74780,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2432,
+  "components_count": 2433,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78334,8 +78334,8 @@
   },
   {
    "module": "src/components",
-   "files": 2430,
-   "lines": 413167,
+   "files": 2431,
+   "lines": 413444,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79012,8 +79012,8 @@
   },
   {
    "module": "src/lib",
-   "files": 314,
-   "lines": 41349,
+   "files": 316,
+   "lines": 41630,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -79179,6 +79179,7 @@
     "src/lib/mentionText.ts",
     "src/lib/motion.ts",
     "src/lib/multiplix-eligibility.ts",
+    "src/lib/multiplix-frase.ts",
     "src/lib/notificationDedupe.ts",
     "src/lib/offlineQueue.ts",
     "src/lib/openContactChat.ts",
@@ -79188,8 +79189,7 @@
     "src/lib/popupManager.ts",
     "src/lib/postLoginRedirect.ts",
     "src/lib/postgrestFilters.ts",
-    "src/lib/productName.ts",
-    "src/lib/quarantineStore.ts"
+    "src/lib/productName.ts"
    ]
   },
   {
@@ -90004,6 +90004,11 @@
     "file": "src/lib/mapboxToken.ts",
     "name": "MapboxFailureKind",
     "values": "timeout | unauthorized | rate_limited | server_error | network | invalid_token | forbidden | unknown"
+   },
+   {
+    "file": "src/lib/multiplix-frase.ts",
+    "name": "MultiplixFrasePapel",
+    "values": "cliente | fornecedor | transportadora"
    },
    {
     "file": "src/lib/parseUserAgent.ts",
@@ -175558,6 +175563,30 @@
     "name": "abre o monitor do 12o disparo (fora dos oito) com o id dele"
    },
    {
+    "file": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+    "name": "MultiplixView · EVO-1 (frase -> filtros, com conferência)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+    "name": "interpretar não consulta nem dispara nada"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+    "name": "mostra o que entendeu e preenche os controles com os filtros"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+    "name": "depois de interpretar, o Buscar usa os filtros da frase"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+    "name": "o que não virou filtro aparece como Busca — a frase não some"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+    "name": "limpar devolve o controle de filtro por filtro ao operador"
+   },
+   {
     "file": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
     "name": "MultiplixView — histórico parcial ("
    },
@@ -217904,6 +217933,50 @@
    {
     "file": "src/lib/__tests__/mentionText.test.ts",
     "name": "apara, remove vazios e repetidos e ordena do mais longo ao mais curto"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "interpretarFrase"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "frase da especificação vira papel + ramo + UF"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "acento e caixa não importam"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "mato grosso do sul ganha de mato grosso (nome mais longo primeiro)"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "vários papéis na mesma frase"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "sem acento na UF também casa"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "o que não é filtro vira busca — a frase nunca some"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "sem lista de ramos do servidor, nenhum ramo é inventado"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "frase sem nada reconhecível devolve só busca — nunca uma base ampliada"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "frase vazia não produz filtro nenhum"
+   },
+   {
+    "file": "src/lib/__tests__/multiplix-frase.test.ts",
+    "name": "ramo com nome que contém outro é escolhido pelo mais específico"
    },
    {
     "file": "src/lib/__tests__/notificationDedupe.test.ts",
@@ -346739,7 +346812,7 @@
   },
   "src/components/multiplix/MultiplixView.tsx": {
    "path": "src/components/multiplix/MultiplixView.tsx",
-   "lines": 1065,
+   "lines": 1156,
    "exports": [
     "function MultiplixView"
    ],
@@ -347029,6 +347102,19 @@
     "MultiplixView — lista ",
     "mostra TODOS os disparos recebidos da edge, nao so os oito primeiros",
     "abre o monitor do 12o disparo (fora dos oito) com o id dele"
+   ]
+  },
+  "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx": {
+   "path": "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+   "lines": 186,
+   "is_test": true,
+   "tests": [
+    "MultiplixView · EVO-1 (frase -> filtros, com conferência)",
+    "interpretar não consulta nem dispara nada",
+    "mostra o que entendeu e preenche os controles com os filtros",
+    "depois de interpretar, o Buscar usa os filtros da frase",
+    "o que não virou filtro aparece como Busca — a frase não some",
+    "limpar devolve o controle de filtro por filtro ao operador"
    ]
   },
   "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx": {
@@ -400219,6 +400305,23 @@
     "* Regra: qualquer mudança no mapa entra SÓ no canônico em"
    ]
   },
+  "src/lib/multiplix-frase.ts": {
+   "path": "src/lib/multiplix-frase.ts",
+   "lines": 202,
+   "exports": [
+    "type MultiplixFrasePapel",
+    "interface MultiplixFraseFiltros",
+    "interface MultiplixFraseResultado",
+    "function normalizaFrase",
+    "function interpretarFrase"
+   ],
+   "enums": [
+    {
+     "name": "MultiplixFrasePapel",
+     "values": "cliente | fornecedor | transportadora"
+    }
+   ]
+  },
   "src/lib/notificationDedupe.ts": {
    "path": "src/lib/notificationDedupe.ts",
    "lines": 21,
@@ -402700,6 +402803,25 @@
     "duas menções na mesma nota, em ordem",
     "normalizeMentionNames",
     "apara, remove vazios e repetidos e ordena do mais longo ao mais curto"
+   ]
+  },
+  "src/lib/__tests__/multiplix-frase.test.ts": {
+   "path": "src/lib/__tests__/multiplix-frase.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "doc": "EVO-1 — \"seleção por linguagem natural, com conferência\". O que estes testes travam é o contrato da especificação §12: a frase vira filtro estruturado, o que foi entendido fica visível e a interpretação nunca amplia a base em silêncio.",
+   "tests": [
+    "interpretarFrase",
+    "frase da especificação vira papel + ramo + UF",
+    "acento e caixa não importam",
+    "mato grosso do sul ganha de mato grosso (nome mais longo primeiro)",
+    "vários papéis na mesma frase",
+    "sem acento na UF também casa",
+    "o que não é filtro vira busca — a frase nunca some",
+    "sem lista de ramos do servidor, nenhum ramo é inventado",
+    "frase sem nada reconhecível devolve só busca — nunca uma base ampliada",
+    "frase vazia não produz filtro nenhum",
+    "ramo com nome que contém outro é escolhido pelo mais específico"
    ]
   },
   "src/lib/__tests__/notificationDedupe.test.ts": {
@@ -444514,10 +444636,23 @@
   }
  },
  "git": {
-  "sha": "9ff034f98f5147f1bcfacd546ed543159449da27",
+  "sha": "3be1ea55418d69bffb67d8391f671731d58cd176",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3be1ea55",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/02-multiplix.md",
+     "src/components/multiplix/MultiplixView.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
+     "src/lib/__tests__/multiplix-frase.test.ts",
+     "src/lib/multiplix-frase.ts"
+    ]
+   },
    {
     "sha": "9ff034f9",
     "date": "2026-12-04",
@@ -445065,15 +445200,6 @@
      "src/components/talkx/kit/personalize.ts",
      "src/hooks/crm/useContactCustomFields.ts"
     ]
-   },
-   {
-    "sha": "a188d90c",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)",
-    "files": [
-     "docs/DB-INVENTORY.md"
-    ]
    }
   ],
   "hot_files": [
@@ -445087,10 +445213,6 @@
    ],
    [
     "src/hooks/dashboard/useScheduledReportConfigs.ts",
-    3
-   ],
-   [
-    "docs/DB-INVENTORY.md",
     3
    ],
    [
@@ -445139,6 +445261,10 @@
    ],
    [
     "docs/PRONTO_PRODUCAO.md",
+    2
+   ],
+   [
+    "docs/DB-INVENTORY.md",
     2
    ],
    [

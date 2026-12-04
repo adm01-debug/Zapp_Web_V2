@@ -4638,12 +4638,14 @@
     "article",
     "banner",
     "button",
+    "cliente",
     "combobox",
     "complementary",
     "customer",
     "dialog",
     "follower",
     "form",
+    "fornecedor",
     "grid",
     "gridcell",
     "group",
@@ -4680,6 +4682,7 @@
     "tabpanel",
     "timer",
     "toolbar",
+    "transportadora",
     "unknown",
     "user"
    ],
@@ -5132,8 +5135,8 @@
   {
    "modulo": "components/multiplix",
    "arquivos": 4,
-   "testes": 20,
-   "linhas": 1936,
+   "testes": 21,
+   "linhas": 2027,
    "itens_menu": [
     "Multiplix"
    ],
@@ -5225,15 +5228,18 @@
    "papeis": [
     "alert",
     "alertdialog",
+    "cliente",
     "combobox",
     "dialog",
+    "fornecedor",
     "group",
     "img",
     "menu",
     "menuitem",
     "progressbar",
     "region",
-    "status"
+    "status",
+    "transportadora"
    ],
    "diretos": {
     "edges": [],
@@ -13956,12 +13962,14 @@
     "article",
     "banner",
     "button",
+    "cliente",
     "combobox",
     "complementary",
     "customer",
     "dialog",
     "follower",
     "form",
+    "fornecedor",
     "grid",
     "gridcell",
     "group",
@@ -13998,6 +14006,7 @@
     "tabpanel",
     "timer",
     "toolbar",
+    "transportadora",
     "unknown",
     "user"
    ],
@@ -14885,9 +14894,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 122,
+   "arquivos": 123,
    "testes": 0,
-   "linhas": 11330,
+   "linhas": 11532,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14970,7 +14979,11 @@
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "cliente",
+    "fornecedor",
+    "transportadora"
+   ],
    "diretos": {
     "edges": [
      "auth-login",
@@ -15131,7 +15144,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 120,
+   "testes": 121,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -16552,12 +16565,14 @@
     "article",
     "banner",
     "button",
+    "cliente",
     "combobox",
     "complementary",
     "customer",
     "dialog",
     "follower",
     "form",
+    "fornecedor",
     "grid",
     "gridcell",
     "group",
@@ -16594,6 +16609,7 @@
     "tabpanel",
     "timer",
     "toolbar",
+    "transportadora",
     "unknown",
     "user"
    ],
@@ -18016,12 +18032,14 @@
     "article",
     "banner",
     "button",
+    "cliente",
     "combobox",
     "complementary",
     "customer",
     "dialog",
     "follower",
     "form",
+    "fornecedor",
     "grid",
     "gridcell",
     "group",
@@ -18058,6 +18076,7 @@
     "tabpanel",
     "timer",
     "toolbar",
+    "transportadora",
     "unknown",
     "user"
    ],

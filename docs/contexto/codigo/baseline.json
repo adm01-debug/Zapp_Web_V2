@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ff034f98f5147f1bcfacd546ed543159449da27",
+  "commit": "3be1ea55418d69bffb67d8391f671731d58cd176",
   "branch": "main",
-  "data_commit": "2026-12-04T16:18:22Z",
+  "data_commit": "2026-12-04T16:39:41Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3be1ea55",
+    "data": "2026-12-04",
+    "assunto": "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)"
+   },
    {
     "sha": "9ff034f9",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "34b71483",
     "data": "2026-12-02",
     "assunto": "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão hone"
-   },
-   {
-    "sha": "65707eeb",
-    "data": "2026-12-02",
-    "assunto": "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)"
    }
   ],
-  "arquivos_mudados_7d": 944,
+  "arquivos_mudados_7d": 947,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15120,
-  "arquivos_codigo": 5404,
-  "linhas_codigo": 998930,
+  "arquivos_total": 15123,
+  "arquivos_codigo": 5407,
+  "linhas_codigo": 999488,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1187,
   "cron_jobs": 31,
-  "testes": 2977,
+  "testes": 2979,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4013
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2430,
-   "linhas": 413167
+   "arquivos": 2431,
+   "linhas": 413444
   },
   "src/config": {
    "arquivos": 3,
@@ -783,8 +783,8 @@
    "linhas": 16259
   },
   "src/lib": {
-   "arquivos": 314,
-   "linhas": 41349
+   "arquivos": 316,
+   "linhas": 41630
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -909,6 +909,10 @@
    "linhas": 1160
   },
   {
+   "arquivo": "src/components/multiplix/MultiplixView.tsx",
+   "linhas": 1156
+  },
+  {
    "arquivo": "supabase/functions/connection-health-check/index.ts",
    "linhas": 1145
   },
@@ -931,10 +935,6 @@
   {
    "arquivo": "src/components/catalog/catalogShared.tsx",
    "linhas": 1066
-  },
-  {
-   "arquivo": "src/components/multiplix/MultiplixView.tsx",
-   "linhas": 1065
   },
   {
    "arquivo": "supabase/functions/crm-integration/index.ts",

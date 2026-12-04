@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 223,
+ "total": 224,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 3,
-  "lib": 163,
+  "lib": 164,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -4281,6 +4281,37 @@
     "hooks/integrations"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/multiplix-frase.ts",
+   "camada": "lib",
+   "exports": [
+    "MultiplixFraseFiltros",
+    "MultiplixFrasePapel",
+    "MultiplixFraseResultado",
+    "interpretarFrase",
+    "normalizaFrase"
+   ],
+   "export_default": null,
+   "linhas": 202,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "cliente",
+    "fornecedor",
+    "transportadora"
+   ],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/multiplix"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4756)",
+   "TypeScript (4759)",
    "Markdown (4013)",
    "SQL (3094)",
    "JSON (1939)",
@@ -3094,6 +3094,10 @@
     "ocorrencias": 7
    },
    {
+    "papel": "fornecedor",
+    "ocorrencias": 6
+   },
+   {
     "papel": "tabpanel",
     "ocorrencias": 6
    },
@@ -3114,16 +3118,12 @@
     "ocorrencias": 4
    },
    {
-    "papel": "complementary",
+    "papel": "cliente",
     "ocorrencias": 4
    },
    {
-    "papel": "cliente",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "fornecedor",
-    "ocorrencias": 3
+    "papel": "complementary",
+    "ocorrencias": 4
    },
    {
     "papel": "grid",
@@ -3303,6 +3303,10 @@
    },
    {
     "papel": "timer",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "transportadora",
     "ocorrencias": 1
    },
    {

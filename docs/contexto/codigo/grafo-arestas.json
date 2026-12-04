@@ -5519,7 +5519,8 @@
    "src/components/ui/table.tsx",
    "src/hooks/integrations/useMultiplixAudience.ts",
    "src/hooks/integrations/useMultiplixDispatches.ts",
-   "src/lib/debounce.ts"
+   "src/lib/debounce.ts",
+   "src/lib/multiplix-frase.ts"
   ],
   "src/components/notifications/GoalNotificationProvider.tsx": [
    "src/hooks/analytics/useGoalNotifications.ts",
