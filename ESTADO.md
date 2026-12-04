@@ -114,6 +114,7 @@ partir do código e falha quando:
 | `status` | E | — sem chamador no repositório — |
 | `sync-call-records` | D | `supabase/config.toml:80` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
+| `talkx-data-jobs` | E | — sem chamador no repositório — |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:128` · `supabase/config.toml:65` |
 | `talkx-report` | E | — sem chamador no repositório — |
 | `talkx-scheduler` | E | — sem chamador no repositório — |
@@ -127,7 +128,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (23) — GATE B
+## Órfãs (24) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -149,6 +150,7 @@ mantém a lista honesta.
 - `send-email`
 - `send-rate-limit-alert`
 - `status`
+- `talkx-data-jobs`
 - `talkx-report`
 - `talkx-scheduler`
 - `talkx-storage-purge`
