@@ -1524,6 +1524,31 @@ export async function handleStickerMedia(
 }
 
 // deno-lint-ignore no-explicit-any
+/**
+ * Grava `failed` SOMENTE se a linha ainda estiver em `processing`.
+ *
+ * Antes isto era um `update` cru: a Edge ja tinha gravado o estado real (por
+ * exemplo `unavailable`, quando nenhum provedor tem credencial utilizavel) e o
+ * webhook o sobrescrevia com `failed` — que a trava do IA-124 considera
+ * reivindicavel. Resultado em producao (14/11 -> 02/12): a mesma mensagem era
+ * reivindicada em cada evento seguinte e a chamada recusada era paga de novo,
+ * ~600 vezes por dia, 5.331 no total, com zero transcricoes.
+ *
+ * O `eq('transcription_status', 'processing')` preserva qualquer estado terminal
+ * que a Edge tenha escrito e mantem o `failed` para o caso em que a Edge nao
+ * chegou a gravar nada (erro de rede, 5xx sem corpo, timeout do fetch).
+ */
+async function marcarFalhaSemApagarTerminal(
+  supabase: EvolutionDbClient,
+  messageId: string,
+): Promise<void> {
+  await supabase
+    .from('messages')
+    .update({ transcription_status: 'failed' })
+    .eq('id', messageId)
+    .eq('transcription_status', 'processing');
+}
+
 export async function handleAudioTranscription(supabase: EvolutionDbClient, _contactId: string, messageId: string, mediaUrl: string, supabaseUrl: string, supabaseServiceKey: string) {
   const { data: globalSetting } = await supabase.from('global_settings')
     .select('value').eq('key', 'auto_transcription_enabled').maybeSingle();
@@ -1564,12 +1589,12 @@ export async function handleAudioTranscription(supabase: EvolutionDbClient, _con
       if (text) {
         await supabase.from('messages').update({ transcription: text, transcription_status: 'completed' }).eq('id', messageId);
       } else {
-        await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+        await marcarFalhaSemApagarTerminal(supabase, messageId);
       }
     } else {
-      await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+      await marcarFalhaSemApagarTerminal(supabase, messageId);
     }
   } catch {
-    await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+    await marcarFalhaSemApagarTerminal(supabase, messageId);
   }
 }
