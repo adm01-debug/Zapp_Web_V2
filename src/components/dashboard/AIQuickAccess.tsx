@@ -50,14 +50,18 @@ function SentimentResult({ sentiment }: { sentiment: unknown }) {
     : <span className="text-muted-foreground">—</span>;
 }
 
-function TrendText({ trend, label }: { trend?: { direction: 'up' | 'down' | 'stable'; percentage: number }; label: string }) {
+function TrendText({ trend, label }: { trend?: { direction: 'up' | 'down' | 'stable'; percentage: number; change?: number; semBase?: boolean }; label: string }) {
   if (!trend || trend.direction === 'stable') return <p className="text-xs text-muted-foreground">{label}</p>;
   const up = trend.direction === 'up';
   const Arrow = up ? TrendingUp : TrendingDown;
+  // DASH-074: período anterior sem amostra não tem base para "%". Mostra a
+  // diferença absoluta ("+3 no período") em vez de um "100%" inventado.
+  const semBase = trend.semBase === true;
   return (
     <div className="text-right">
       <p className={cn('flex items-center justify-end gap-1 text-[13px] font-semibold', up ? 'text-dash-green' : 'text-dash-red')}>
-        <Arrow className="w-3.5 h-3.5" />{up ? '+' : '-'}{Math.round(trend.percentage)}%
+        <Arrow className="w-3.5 h-3.5" />
+        {semBase ? `${up ? '+' : '-'}${Math.abs(trend.change ?? 0)} no período` : `${up ? '+' : '-'}${Math.round(trend.percentage)}%`}
       </p>
       <p className="text-xs text-muted-foreground">{label}</p>
     </div>
