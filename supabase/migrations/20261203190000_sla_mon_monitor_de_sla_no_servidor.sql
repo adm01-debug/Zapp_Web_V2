@@ -71,6 +71,11 @@ DECLARE
   v_target integer;
   r record;
 BEGIN
+  -- O pg_cron executa sem JWT: record_sla_alert exige sessao e devolve erro
+  -- silencioso (o loop engolia e retornava 0). Mesmo remedio dos outros crons
+  -- do repo (talkx_engine_tick, f58b_sweeper_itens_no_cron).
+  PERFORM set_config('request.jwt.claim.role', 'service_role', true);
+
   -- (a) Primeira resposta: o relógio corre desde a mensagem do contato.
   FOR r IN
     SELECT cs.contact_id, cs.first_response_at, cs.first_message_at
