@@ -17730,7 +17730,7 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx",
    "tipo": "unit",
-   "linhas": 304,
+   "linhas": 309,
    "testa": [
     "src/hooks/analytics/useRealtimeDashboard.ts"
    ],
@@ -17739,7 +17739,7 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
    "tipo": "unit",
-   "linhas": 358,
+   "linhas": 371,
    "testa": [
     "src/hooks/analytics/useRealtimeDashboard.ts"
    ],
@@ -17748,7 +17748,7 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
    "tipo": "unit",
-   "linhas": 192,
+   "linhas": 198,
    "testa": [
     "src/hooks/analytics/useRealtimeDashboard.ts"
    ],

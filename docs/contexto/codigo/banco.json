@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1190,
+ "migrations": 1191,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -227,6 +227,7 @@
   "crisis_room_snapshot",
   "crm_sync_outbox_cron_enabled",
   "current_profile_id",
+  "dashboard_active_conversations",
   "dashboard_contact_counts",
   "dashboard_daily_series",
   "dashboard_hourly_volume",
@@ -33266,6 +33267,11 @@
   },
   {
    "nome": "current_profile_id",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "dashboard_active_conversations",
    "definida": true,
    "usada_em": 1
   },

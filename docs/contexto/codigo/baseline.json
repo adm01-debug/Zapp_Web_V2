@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16c6dcf0c0b884d205d06bc5746628664332eca7",
+  "commit": "ffb318547191667f9218b9c4725745d7baa67b9d",
   "branch": "main",
-  "data_commit": "2026-12-04T18:17:14Z",
+  "data_commit": "2026-12-04T18:30:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ffb31854",
+    "data": "2026-12-04",
+    "assunto": "feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)"
+   },
    {
     "sha": "16c6dcf0",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "d99417fd",
     "data": "2026-12-03",
     "assunto": "chore(db): sincronizar artefatos derivados do banco (#3453)"
-   },
-   {
-    "sha": "f3ffcb94",
-    "data": "2026-12-03",
-    "assunto": "fix(ia): mascara CPF/CNPJ/cartão no servidor antes de sair para o provedor (L-40) (#3556)"
    }
   ],
-  "arquivos_mudados_7d": 956,
+  "arquivos_mudados_7d": 960,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 754
+    "mudancas": 753
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -214,11 +214,11 @@
     "mudancas": 24
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 18
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 17
    },
    {
@@ -262,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
@@ -276,10 +280,6 @@
    {
     "arquivo": "supabase/functions/copilot-live/index.test.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15134,
+  "arquivos_total": 15135,
   "arquivos_codigo": 5415,
-  "linhas_codigo": 1000239,
+  "linhas_codigo": 1000258,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -326,7 +326,7 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1190,
+  "migrations": 1191,
   "cron_jobs": 31,
   "testes": 2982,
   "workflows": 26,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1120,
-   "linhas": 182086
+   "linhas": 182101
   },
   "src/i18n": {
    "arquivos": 2,
@@ -780,7 +780,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 16269
+   "linhas": 16273
   },
   "src/lib": {
    "arquivos": 317,
@@ -854,7 +854,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16196
+   "linhas": 16200
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

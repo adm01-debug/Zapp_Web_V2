@@ -1347,6 +1347,7 @@
     "create_department_invite",
     "create_team_group_conversation",
     "current_profile_id",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",
@@ -5180,6 +5181,7 @@
    ],
    "rpcs": [
     "app_bootstrap",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",

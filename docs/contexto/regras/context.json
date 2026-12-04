@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "16c6dcf0c0b884d205d06bc5746628664332eca7",
+  "sha": "ffb318547191667f9218b9c4725745d7baa67b9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 18:18 UTC",
-  "files_total": 14982,
-  "code_files": 8485,
-  "code_lines": 1282440
+  "generated_at": "2026-12-04 18:35 UTC",
+  "files_total": 14983,
+  "code_files": 8486,
+  "code_lines": 1282490
  },
  "version": "1.3.2",
- "facts_hash": "e754e1249ad5cbe4",
+ "facts_hash": "a4e66690c2483f85",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3097,
+   ".sql": 3098,
    ".tsx": 2616,
    ".ts": 2146,
    ".mjs": 499,
@@ -36399,6 +36399,19 @@
      "profiles"
     ]
    },
+   "dashboard_active_conversations": {
+    "args": "p_since timestamptz, p_agent_id uuid DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object( 'activeConversations', ( SELECT count(DISTINCT m.contact_id) FROM public.messages m WHERE m.created_at >= p_since AND m.contact_id IS NOT NULL AND (p_agent_id IS NULL OR m.agent_id = p_agent_id) ) );",
+    "raises": [],
+    "tables": [
+     "messages"
+    ]
+   },
    "goals_configurations_historico": {
     "args": "",
     "returns": "trigger",
@@ -49674,6 +49687,7 @@
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
+   "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
    "supabase/migrations/20261204120000_dash056_vigencia_metas.sql",
    "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
    "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
@@ -65468,6 +65482,14 @@
     "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dashboard_active_conversations",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204100000_dash036_contagem_ativas.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "goals_configuration_history",
@@ -79050,7 +79072,7 @@
   {
    "module": "src/hooks",
    "files": 1120,
-   "lines": 182086,
+   "lines": 182101,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79353,7 +79375,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 16269,
+   "lines": 16273,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -80368,8 +80390,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1190,
-   "lines": 121010,
+   "files": 1191,
+   "lines": 121041,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -85834,6 +85856,9 @@
    ],
    "current_profile_id": [
     "src/hooks/crm/useSalvarConversationMemory.ts"
+   ],
+   "dashboard_active_conversations": [
+    "src/hooks/analytics/useRealtimeDashboard.ts"
    ],
    "dashboard_contact_counts": [
     "src/hooks/dashboard/useDashboardStats.ts"
@@ -103272,6 +103297,10 @@
    {
     "file": "src/hooks/analytics/useRealtimeDashboard.ts",
     "text": "serem sobrescritos por ele (leitura em voo não pode apagar o que o realtime já mostrou)."
+   },
+   {
+    "file": "src/hooks/analytics/useRealtimeDashboard.ts",
+    "text": "mensagens da última hora com `.limit(5000)` e contava no navegador — acima de 5.000"
    },
    {
     "file": "src/hooks/analytics/useRealtimeDashboard.ts",
@@ -200099,7 +200128,7 @@
    },
    {
     "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
-    "name": "conversas ativas: a consulta leva ordem determinística com desempate ANTES do corte de 5000"
+    "name": "conversas ativas: contadas no servidor, sem baixar mensagens"
    },
    {
     "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
@@ -259449,6 +259478,19 @@
      "profiles"
     ]
    },
+   "dashboard_active_conversations": {
+    "args": "p_since timestamptz, p_agent_id uuid DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object( 'activeConversations', ( SELECT count(DISTINCT m.contact_id) FROM public.messages m WHERE m.created_at >= p_since AND m.contact_id IS NOT NULL AND (p_agent_id IS NULL OR m.agent_id = p_agent_id) ) );",
+    "raises": [],
+    "tables": [
+     "messages"
+    ]
+   },
    "goals_configurations_historico": {
     "args": "",
     "returns": "trigger",
@@ -266152,6 +266194,10 @@
    {
     "file": "supabase/migrations/20261129140000_dash034_nps_agregado_no_banco.sql",
     "limit": "500"
+   },
+   {
+    "file": "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
+    "limit": "5000"
    }
   ],
   "state_machines": {
@@ -290363,6 +290409,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dashboard_active_conversations",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204100000_dash036_contagem_ativas.sql"
    },
    {
     "kind": "revoke",
@@ -371655,7 +371709,7 @@
   },
   "src/hooks/analytics/useRealtimeDashboard.ts": {
    "path": "src/hooks/analytics/useRealtimeDashboard.ts",
-   "lines": 388,
+   "lines": 379,
    "exports": [
     "interface RealtimeMetric",
     "interface RealtimeDashboardState",
@@ -371678,15 +371732,10 @@
     {
      "table": "contacts",
      "op": "select"
-    },
-    {
-     "table": "messages",
-     "op": "select"
     }
    ],
    "table_cols": {
     "messages": [
-     "contact_id",
      "created_at",
      "id",
      "is_read",
@@ -371697,6 +371746,9 @@
      "id"
     ]
    },
+   "rpc": [
+    "dashboard_active_conversations"
+   ],
    "channels": [
     "dashboard-realtime"
    ],
@@ -371729,6 +371781,7 @@
     "* Janela da hora corrente do próprio hook: expira sozinha, sem depender do refresh de 5 min. */",
     "Chegadas realtime de `messages` na última hora (o contador da hora expira por conta própria).",
     "serem sobrescritos por ele (leitura em voo não pode apagar o que o realtime já mostrou).",
+    "mensagens da última hora com `.limit(5000)` e contava no navegador — acima de 5.000",
     "A janela de 1 h expira por conta própria: um evento que saiu da hora corrente tira",
     "O lote é COPIADO e zerado ANTES do updater: o updater do React roda depois e não pode"
    ],
@@ -372232,10 +372285,11 @@
   },
   "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx": {
    "path": "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx",
-   "lines": 304,
+   "lines": 309,
    "is_test": true,
    "errors": [
-    "Nenhum handler realtime para ${table}/${event}"
+    "Nenhum handler realtime para ${table}/${event}",
+    "consulta inesperada em ${table}"
    ],
    "params": [
     {
@@ -372257,7 +372311,7 @@
   },
   "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx": {
    "path": "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
-   "lines": 358,
+   "lines": 371,
    "is_test": true,
    "errors": [
     "Nenhum handler realtime para ${table}/${event}"
@@ -372269,7 +372323,8 @@
     }
    ],
    "rule_comments": [
-    "Chegou ANTES de o snapshot voltar: a leitura em voo não pode apagá-la."
+    "Chegou ANTES de o snapshot voltar: a leitura em voo não pode apagá-la.",
+    "`.limit(5000)` e contava `contact_id` no navegador — acima de 5.000"
    ],
    "temporal": [
     "await vi.advanceTimersByTimeAsync(61 * 60 * 1000);"
@@ -372281,17 +372336,20 @@
     "janela: chegada sai da hora corrente e o contador volta ao snapshot sem evento novo",
     "fronteira snapshot/evento: chegada durante a leitura em voo não é perdida pelo snapshot",
     "não lidas: só a transição não-lida → lida de mensagem DO CONTATO decrementa, e uma vez só",
-    "conversas ativas: a consulta leva ordem determinística com desempate ANTES do corte de 5000"
+    "conversas ativas: contadas no servidor, sem baixar mensagens"
+   ],
+   "pagination": [
+    "5000"
    ]
   },
   "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx": {
    "path": "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
-   "lines": 192,
+   "lines": 198,
    "is_test": true,
    "params": [
     {
      "name": "CONSULTAS_POR_RODADA",
-     "value": "5"
+     "value": "4"
     },
     {
      "name": "CINCO_MIN",
@@ -399493,7 +399551,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 16196,
+   "lines": 16200,
    "exports": [
     "type Json",
     "type Database",
@@ -441515,6 +441573,13 @@
    "path": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "lines": 86
   },
+  "supabase/migrations/20261204100000_dash036_contagem_ativas.sql": {
+   "path": "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
+   "lines": 31,
+   "pagination": [
+    "5000"
+   ]
+  },
   "supabase/migrations/20261204120000_dash056_vigencia_metas.sql": {
    "path": "supabase/migrations/20261204120000_dash056_vigencia_metas.sql",
    "lines": 199
@@ -445567,10 +445632,25 @@
   }
  },
  "git": {
-  "sha": "16c6dcf0c0b884d205d06bc5746628664332eca7",
+  "sha": "ffb318547191667f9218b9c4725745d7baa67b9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ffb31854",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx",
+     "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
+     "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
+     "src/hooks/analytics/useRealtimeDashboard.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261204100000_dash036_contagem_ativas.sql"
+    ]
+   },
    {
     "sha": "16c6dcf0",
     "date": "2026-12-04",
@@ -446123,29 +446203,20 @@
     "files": [
      "docs/PRONTO_PRODUCAO.md"
     ]
-   },
-   {
-    "sha": "a3de2363",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)",
-    "files": [
-     "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-     "docs/pendencias/e2e-logado-na-main-sl006.md",
-     "docs/pendencias/e2e-logado-verde-e09.md",
-     "scripts/e2e-isolated/routine-ownership.mjs",
-     "scripts/e2e-isolated/run.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    5
+    6
    ],
    [
     "supabase/deployment-manifest.json",
     4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -446156,15 +446227,15 @@
     3
    ],
    [
+    "src/hooks/analytics/useRealtimeDashboard.ts",
+    2
+   ],
+   [
     "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
     2
    ],
    [
     "src/hooks/analytics/useGoalsDashboard.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -446213,10 +446284,6 @@
    ],
    [
     "src/components/dashboard/overview/DashboardKpiCard.tsx",
-    2
-   ],
-   [
-    "docs/PRONTO_PRODUCAO.md",
     2
    ]
   ]

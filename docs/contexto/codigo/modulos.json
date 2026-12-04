@@ -2131,6 +2131,7 @@
    ],
    "rpcs": [
     "app_bootstrap",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",
@@ -4501,6 +4502,7 @@
     "create_department_invite",
     "create_team_group_conversation",
     "current_profile_id",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",
@@ -6577,6 +6579,7 @@
     "create_department_invite",
     "create_team_group_conversation",
     "current_profile_id",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",
@@ -9214,7 +9217,7 @@
    "modulo": "hooks/analytics",
    "arquivos": 18,
    "testes": 21,
-   "linhas": 3146,
+   "linhas": 3137,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9330,6 +9333,7 @@
     "user_settings"
    ],
    "rpcs": [
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_sentiment_alerts",
@@ -9366,6 +9370,7 @@
      "profiles"
     ],
     "rpcs": [
+     "dashboard_active_conversations",
      "dashboard_kpi",
      "dashboard_sentiment_alerts",
      "goal_target_at_period"
@@ -13844,6 +13849,7 @@
     "create_department_invite",
     "create_team_group_conversation",
     "current_profile_id",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",
@@ -14828,7 +14834,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 16257,
+   "linhas": 16261,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16454,6 +16460,7 @@
     "create_department_invite",
     "create_team_group_conversation",
     "current_profile_id",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",
@@ -17926,6 +17933,7 @@
     "create_department_invite",
     "create_team_group_conversation",
     "current_profile_id",
+    "dashboard_active_conversations",
     "dashboard_contact_counts",
     "dashboard_kpi",
     "dashboard_leaderboard",

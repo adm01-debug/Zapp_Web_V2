@@ -2444,13 +2444,15 @@
    "hooks_exportados": [
     "useRealtimeDashboard"
    ],
-   "linhas": 388,
+   "linhas": 379,
    "dominio": "hooks/analytics",
    "tabelas": [
     "contacts",
     "messages"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "dashboard_active_conversations"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",

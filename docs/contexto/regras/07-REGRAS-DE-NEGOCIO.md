@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16c6dcf0c0` · branch `main` · 2026-12-04 18:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffb3185471` · branch `main` · 2026-12-04 18:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4458,6 +4458,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1000 | `supabase/migrations/20261003072707_ia056_agregacao_no_servidor.sql` |
 | 1 | `supabase/migrations/20261005151753_sla_first_response_granular.sql` |
 | 500 | `supabase/migrations/20261129140000_dash034_nps_agregado_no_banco.sql` |
+| 5000 | `supabase/migrations/20261204100000_dash036_contagem_ativas.sql` |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -5666,4 +5667,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | - o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a | `src/components/inbox/contact-details/LeadRiskScorePanel.tsx` |
 | O rascunho abre com o texto da promessa como título (editável) e prazo | `src/components/inbox/contact-details/PromessaTarefaRascunho.tsx` |
 | Marco sem prazo fica neutro. | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
-| … +1984 linhas — lista completa em `context.json` | |
+| … +1985 linhas — lista completa em `context.json` | |
