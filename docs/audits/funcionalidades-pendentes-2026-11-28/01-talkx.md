@@ -58,7 +58,7 @@ Comparação com 11/10 (Talk X V4): concluídas 37 → 77 (+40); parciais 114 �
 | X066 | Aprovação interna de template | PARCIAL | PARCIAL | `talkx_campaign_launch_checks` (vivo) confere `approved`, mas nada o chama (grep em `src/` e `supabase/functions/` = 0) | Ligar a checagem no lançamento | P2 |
 | X068 | Previsões no servidor (ETA, risco, sobreposição) | PARCIAL | NÃO IMPLEMENTADO | `talkx_monitor_panel` vivo devolve `forecast`/`estimated_end`, mas o front não chama; sobreposição/risco inexistentes | RPC de sobreposição/risco e consumo no front | P2 |
 | X069 | Escala, realtime, eco no Chat, auditoria | PARCIAL | PARCIAL | `talkx-send/index.ts`: nenhum insert em `messages` (eco no Chat ausente) | Eco no histórico da conversa + medição de escala | P2 |
-| X075 | Benchmarks e insights no servidor | PARCIAL | PARCIAL | `talkx_benchmarks` vivo e chamado; `talkx_insights` (migration `20261011003014`) ausente no banco; insights calculados no cliente (`hooks/integrations/useTalkXInsights.ts:228-310`) | Aplicar a RPC e trocar a fonte | P2 |
+| X075 | Benchmarks e insights no servidor | CONCLUÍDO | PARCIAL | `talkx_benchmarks` vivo e chamado. `talkx_insights` **aplicada em produção em 04/12** (migration `20261011003014`; conferida via `POST /rest/v1/rpc/talkx_insights` → HTTP 200) e consumida por `fetchServerInsights` (`hooks/integrations/useTalkXInsights.ts`), com a leitura local como fallback se a RPC faltar. Testes: `useTalkXInsights.servidor.test.tsx` | — | P2 |
 ### Talk X V4 — Fase 7 · Visão geral
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |
 |---|---|---|---|---|---|---|

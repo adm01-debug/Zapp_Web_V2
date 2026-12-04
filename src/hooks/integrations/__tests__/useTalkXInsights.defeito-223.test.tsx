@@ -83,7 +83,15 @@ const h = vi.hoisted(() => {
     return q;
   }
 
-  return { state, client: { from: (t: string) => builder(t) } };
+  return {
+    state,
+    client: {
+      from: (t: string) => builder(t),
+      // X075: este arquivo prova as regras LOCAIS (fallback do hook). A RPC
+      // `talkx_insights` responde "ausente" para o hook usar exatamente esse caminho.
+      rpc: () => Promise.resolve({ data: null, error: { code: 'PGRST202' } }),
+    },
+  };
 });
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: h.client }));
