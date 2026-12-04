@@ -99,7 +99,12 @@ async function cenario<T>(rotas: Rotas, fn: (calls: Chamada[]) => Promise<T>): P
     if (url.includes("/rest/v1/rpc/resolve_network_policy")) {
       return Promise.resolve(json([{ allowed: true, reason: null, rate_limit_max_requests: 30, rate_limit_window_seconds: 60 }]));
     }
-    // Cota compartilhada / orçamento: erro de infraestrutura → falha aberta por desenho.
+    // Cota compartilhada (`ai_rate_limit_hit`): janela nova → 0 hits, veredito
+    // "permitido" da fonte atômica. REV-RL: erro aqui FECHA o guard (503).
+    if (url.includes("/rest/v1/rpc/ai_rate_limit_hit")) {
+      return Promise.resolve(new Response("0", { status: 200, headers: { "content-type": "application/json" } }));
+    }
+    // Orçamento (`ai_budget_reserve`): erro de infraestrutura → falha aberta por desenho.
     if (url.includes("/rest/v1/rpc/")) return Promise.resolve(json({ code: "PGRST000", message: "rpc indisponivel no stub" }, 400));
     if (url.includes("/rest/v1/feature_flags")) return Promise.resolve(json({ enabled: rotas.capacidadeLigada ?? true }));
     if (url.includes("/rest/v1/ai_usage_logs") && metodo !== "POST") {

@@ -1,6 +1,6 @@
 # IA-075 — Conhecimento relevante nas sugestões
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -9,6 +9,20 @@
 Conhecimento relevante nas sugestões.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.1 Plano IA 200 etapas — itens pendentes).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`NÃO IMPLEMENTADO`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: Usar search_knowledge_base
+- **Prova de hoje**: supabase/functions/ai-suggest-reply/index.ts:68-94: pega a última mensagem do cliente e chama rpc('search_knowledge_base', { search_query, max_results: 5 }) (linha 79); em erro do RPC o contexto fica vazio, sem fallback para os 10 artigos publicados (linhas 83-85), e o prompt usa o rank como relevância (linha 90). A função search_knowledge_base existe em pg_proc do projeto oficial. Edge no manifesto: supabase/deployment-manifest.json:1472-1473. Teste offline cobrindo o POST no RPC e o artigo relevante no system: supabase/functions/ai-suggest-reply/index.test.ts:200-265 (ARTIGO_MENTIRA / TOKEN-MENTIRA-7f3a).
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 
