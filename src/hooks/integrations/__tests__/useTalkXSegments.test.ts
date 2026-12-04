@@ -141,6 +141,16 @@ describe('rulesToPostgrest — campos de audiencia novos', () => {
     } as never)).toBe('lead_origin.eq."whatsapp"');
   });
 
+  // X126 ? estágio do funil e RFM são colunas da projeção comercial e o motor
+  // passou a lê-las por LEFT JOIN (migration 20261205182000).
+  it('estágio do funil e RFM entram na estimativa (X126)', () => {
+    for (const field of ['relationship_stage', 'rfm_segment']) {
+      expect(RULE_FIELDS.find((f) => f.value === field)?.comingSoon).toBeUndefined();
+      expect(RULE_FIELDS.find((f) => f.value === field)?.kind).toBe('enum');
+      expect(isRuleComplete(regra(field, 'eq', 'negociacao'))).toBe(true);
+    }
+  });
+
   it('nao oferece "contem" para uuid: ilike em coluna uuid e erro do Postgres', () => {
     const opsUuid = (RULE_OPS.uuid ?? []).map((o) => o.value);
     expect(opsUuid).toContain('eq');
