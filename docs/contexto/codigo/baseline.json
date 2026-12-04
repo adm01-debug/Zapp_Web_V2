@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f05d1f4b47aa1d3f58a3001b199e31c66ce94067",
+  "commit": "460ca59392aa46027a459fa6336216b93adaa380",
   "branch": "main",
-  "data_commit": "2026-12-04T08:42:04Z",
+  "data_commit": "2026-12-04T09:59:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "460ca593",
+    "data": "2026-12-04",
+    "assunto": "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)"
+   },
    {
     "sha": "f05d1f4b",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "d8956015",
     "data": "2026-12-02",
     "assunto": "Chat de equipe: entrada por código no canal bloqueado; catálogo sem carrinho; Talk X sem rascunho morto (C-03/C-17/C-11)"
-   },
-   {
-    "sha": "9afc5801",
-    "data": "2026-12-02",
-    "assunto": "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522"
    }
   ],
   "arquivos_mudados_7d": 914,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 275
+    "mudancas": 273
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "ESTADO.md",
@@ -238,12 +238,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/github-ci.md",

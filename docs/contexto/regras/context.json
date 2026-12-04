@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f05d1f4b47aa1d3f58a3001b199e31c66ce94067",
+  "sha": "460ca59392aa46027a459fa6336216b93adaa380",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 09:23 UTC",
+  "generated_at": "2026-12-04 10:03 UTC",
   "files_total": 14962,
   "code_files": 8466,
   "code_lines": 1279926
@@ -444118,10 +444118,20 @@
   }
  },
  "git": {
-  "sha": "f05d1f4b47aa1d3f58a3001b199e31c66ce94067",
+  "sha": "460ca59392aa46027a459fa6336216b93adaa380",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "460ca593",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md"
+    ]
+   },
    {
     "sha": "f05d1f4b",
     "date": "2026-12-04",
@@ -444742,18 +444752,6 @@
     "files": [
      "src/components/talkx/__tests__/TalkXCampaignScheduled.start-guard.test.tsx"
     ]
-   },
-   {
-    "sha": "299f629d",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "scripts/automation.config.json",
-     "scripts/db-audit/profiles-is-active-authorization.test.sh",
-     "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -444775,10 +444773,6 @@
    ],
    [
     "supabase/schema-catalog.json",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ],
    [
@@ -444814,6 +444808,14 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md",
+    1
+   ],
+   [
     "src/hooks/analytics/__tests__/useRealtimeDashboard.deltaMinuto.test.tsx",
     1
    ],
@@ -444831,10 +444833,6 @@
    ],
    [
     "supabase/functions/_shared/ai-guards.ts",
-    1
-   ],
-   [
-    "supabase/functions/classify-emoji/index.test.ts",
     1
    ]
   ]

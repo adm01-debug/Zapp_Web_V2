@@ -306,6 +306,7 @@
     "scripts/ci/typecheck-ratchet.mjs",
     "scripts/edge-deploy/generate-manifest.mjs",
     "scripts/talkx/v4-status.mjs",
+    "scripts/ui-audit/layout-guard.mjs",
     "scripts/vercel/ignore-build.unit.mjs"
    ],
    "npm_scripts": [

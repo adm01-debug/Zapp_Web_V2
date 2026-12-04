@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f05d1f4b47aa1d3f58a3001b199e31c66ce94067` (2026-12-04T08:42:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `460ca59392aa46027a459fa6336216b93adaa380` (2026-12-04T09:59:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -406,13 +406,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99126 nós · 167279 arestas · 9011 comunidades · grafo do commit `f05d1f4b`
+- 99126 nós · 167279 arestas · 9011 comunidades · grafo do commit `460ca593`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), vitest (1331), @tanstack/react-query (1321), lucide-react (1302), react (1135), TalkXSuppression.tsx (1088), chat.ts (754), cn (592), ref_node_assert (533), ref_node_fs (505), ref_https (452), DashboardWidgetRenderer.tsx (424)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (39)
+- supabase/deployment-manifest.json (38)
 - ESTADO.md (32)
 - docs/DB-INVENTORY.md (29)
 - docs/talkx/ESTADOS.md (24)
@@ -422,8 +422,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/schema-manifest.json (16)
 - .github/workflows/db-guard.yml (10)
 - scripts/db-audit/grants-baseline.json (10)
+- .github/workflows/ci.yml (9)
 - scripts/automation.config.json (9)
-- .github/workflows/ci.yml (8)
 - docs/agentes/github-ci.md (8)
 - src/components/talkx/TalkXWizardDelivery.tsx (8)
 - supabase/functions/send-scheduled-report/index.test.ts (8)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `460ca593` infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)
 - 2026-12-04 `f05d1f4b` fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)
 - 2026-12-04 `0ef2489e` Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)
 - 2026-12-04 `96de6f21` chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `34b71483` Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão hone
 - 2026-12-02 `65707eeb` fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)
 - 2026-12-02 `d536c046` Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)
-- 2026-12-02 `a3de2363` E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
