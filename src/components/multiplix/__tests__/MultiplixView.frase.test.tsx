@@ -127,6 +127,15 @@ function descrever(frase: string) {
   fireEvent.click(screen.getByRole('button', { name: 'Interpretar a frase em filtros' }));
 }
 
+// EVO-2: a pressão de contato consulta o servidor (React Query). Estes casos
+// montam a view sem provider; a empresa não está acionada, então a lista vazia
+// é a resposta — e o alerta não aparece.
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView · EVO-1 (frase -> filtros, com conferência)', () => {
   it('interpretar não consulta nem dispara nada', () => {
     render(<MultiplixView />);

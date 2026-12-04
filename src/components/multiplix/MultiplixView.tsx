@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2 } from 'lucide-react';
+import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2, TriangleAlert } from 'lucide-react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talkx/talkxShared';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ import {
   type MultiplixSearchFilters, type MultiplixAudienceRow,
 } from '@/hooks/integrations/useMultiplixAudience';
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
+import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
@@ -568,6 +569,11 @@ export default function MultiplixView() {
 
   // Regiao 03: previa derivada da selecao (sem efeito de sincronizacao).
   const selectedRows = useMemo(() => rows.filter((r) => selected.has(r.company_id)), [rows, selected]);
+
+  // EVO-2: a empresa que já recebeu mensagem nos últimos dias é anunciada
+  // ANTES do disparo. O cálculo é do servidor; aqui só se filtra as acionadas.
+  const pressao = useMultiplixPressao(selectedRows.map((r) => r.company_id));
+  const jaAcionadas = useMemo(() => acionadasNaJanela(pressao.data ?? []), [pressao.data]);
   const previewRow = selectedRows.find((r) => r.company_id === previewCompanyId) ?? selectedRows[0] ?? null;
   const previewText = messageTemplate.replace(/\{\{\s*empresa\s*\}\}/gi, previewRow?.company_name ?? '{{empresa}}');
 
@@ -1117,6 +1123,27 @@ export default function MultiplixView() {
             <AlertDialogDescription>
               Isso envia mensagens reais no WhatsApp para {selected.size} empresa(s) — sem volta. Confirma?
             </AlertDialogDescription>
+            {jaAcionadas.length > 0 && (
+              <div
+                data-testid="multiplix-pressao-aviso"
+                className="rounded-md border border-warning/40 bg-warning/10 p-2 text-xs text-foreground"
+              >
+                <p className="flex items-center gap-1.5 font-semibold">
+                  <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  {jaAcionadas.length} empresa(s) já foram acionadas recentemente
+                </p>
+                <ul className="mt-1 list-disc pl-5">
+                  {jaAcionadas.slice(0, 5).map((r) => (
+                    <li key={r.company_id}>
+                      <strong>{r.empresa ?? 'Empresa'}</strong> — {descreverPressao(r)}
+                    </li>
+                  ))}
+                </ul>
+                {jaAcionadas.length > 5 && (
+                  <p className="mt-1 text-muted-foreground">+{jaAcionadas.length - 5} outra(s) empresa(s).</p>
+                )}
+              </div>
+            )}
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
