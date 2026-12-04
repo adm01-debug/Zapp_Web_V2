@@ -22873,13 +22873,13 @@
   {
    "arquivo": "src/lib/journey/__tests__/mappers.test.ts",
    "tipo": "unit",
-   "linhas": 1040,
+   "linhas": 1070,
    "testa": [
     "src/lib/journey/mappers.ts",
     "src/lib/journey/model.ts",
     "src/lib/journey/rawRows.ts"
    ],
-   "casos": 58
+   "casos": 60
   },
   {
    "arquivo": "src/lib/journey/__tests__/model.test.ts",

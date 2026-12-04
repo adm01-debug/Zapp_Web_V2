@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d2245ff53f090f0c84afd3b791956276ae66c8a3",
+  "sha": "7dcb957871a5aa5a52acb41ee9fe52da72e9d803",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 11:49 UTC",
+  "generated_at": "2026-12-04 13:28 UTC",
   "files_total": 14966,
   "code_files": 8469,
-  "code_lines": 1280406
+  "code_lines": 1280473
  },
  "version": "1.3.2",
- "facts_hash": "2e9b44220682cd9f",
+ "facts_hash": "02fb9966fae3bb47",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78613,7 +78613,7 @@
   {
    "module": "src/hooks",
    "files": 1117,
-   "lines": 181651,
+   "lines": 181653,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -78943,7 +78943,7 @@
   {
    "module": "src/lib",
    "files": 314,
-   "lines": 41284,
+   "lines": 41349,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -105870,6 +105870,10 @@
    },
    {
     "file": "src/lib/journey/mappers.ts",
+    "text": "* Ligação ATENDIDA — a MESMA regra da Telefonia (TEL-049): quem define o resultado é o dono"
+   },
+   {
+    "file": "src/lib/journey/mappers.ts",
     "text": "Categoria e prazo entram nos detalhes (S041)."
    },
    {
@@ -105923,6 +105927,10 @@
    {
     "file": "src/lib/journey/stats.ts",
     "text": "legado — mesma regra do histórico atual (`useConversationHistoryTimeline`), senão tarefa feita"
+   },
+   {
+    "file": "src/lib/journey/stats.ts",
+    "text": "* Status de ligação ATENDIDA — a MESMA regra da Telefonia (TEL-049): quem decide o desfecho é o"
    },
    {
     "file": "src/lib/journey/stats.ts",
@@ -135576,12 +135584,6 @@
    {
     "file": "src/lib/journey/mappers.ts",
     "field": "status",
-    "value": "ended",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/journey/mappers.ts",
-    "field": "status",
     "value": "won",
     "kind": "compara"
    },
@@ -135596,12 +135598,6 @@
     "field": "type",
     "value": "message",
     "kind": "escreve"
-   },
-   {
-    "file": "src/lib/journey/stats.ts",
-    "field": "status",
-    "value": "ended",
-    "kind": "compara"
    },
    {
     "file": "src/pages/ChatPopup.tsx",
@@ -221817,6 +221813,14 @@
    },
    {
     "file": "src/lib/journey/__tests__/mappers.test.ts",
+    "name": "TEL-049: "
+   },
+   {
+    "file": "src/lib/journey/__tests__/mappers.test.ts",
+    "name": "TEL-049: desfechos crus saem com o rótulo canônico da Telefonia, não "
+   },
+   {
+    "file": "src/lib/journey/__tests__/mappers.test.ts",
     "name": "saída que ninguém atendeu fica "
    },
    {
@@ -268008,8 +268012,6 @@
       "compara:src/components/calls/TelefoniaView.tsx",
       "compara:src/lib/calls/callStatus.ts",
       "compara:src/lib/calls/session.ts",
-      "compara:src/lib/journey/mappers.ts",
-      "compara:src/lib/journey/stats.ts",
       "escreve:src/lib/calls/session.ts"
      ],
      "dialing": [
@@ -376476,7 +376478,7 @@
   },
   "src/hooks/chat/journey/useJourneyTimeline.ts": {
    "path": "src/hooks/chat/journey/useJourneyTimeline.ts",
-   "lines": 820,
+   "lines": 822,
    "exports": [
     "const JOURNEY_TIMELINE_PAGE_SIZE",
     "function mapMessageRow",
@@ -405870,7 +405872,7 @@
   },
   "src/lib/journey/mappers.ts": {
    "path": "src/lib/journey/mappers.ts",
-   "lines": 1046,
+   "lines": 1075,
    "exports": [
     "type JourneyNames",
     "interface JourneyMapperOptions",
@@ -405953,11 +405955,6 @@
     },
     {
      "field": "status",
-     "value": "ended",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
      "value": "won",
      "kind": "compara"
     },
@@ -405972,6 +405969,7 @@
     "* Status de tarefa que já contam como concluída (mesma regra do `stats.ts`). */",
     "* Dia-calendário no formato `dd/MM/yyyy` (prazo/vencimento). Usa `calendarDayKey`, que lê o",
     "vinda duas vezes não pode virar dois episódios com o mesmo id). Quando `idCru` é nulo,",
+    "* Ligação ATENDIDA — a MESMA regra da Telefonia (TEL-049): quem define o resultado é o dono",
     "Categoria e prazo entram nos detalhes (S041).",
     "iniciada (`started_at`), concluída (`completed_at`) e atrasada (prazo vencido e não concluída,",
     "MESMA regra do `stats.ts`: prazo nulo nunca atrasa; o instante do episódio é o próprio prazo).",
@@ -406103,7 +406101,7 @@
   },
   "src/lib/journey/stats.ts": {
    "path": "src/lib/journey/stats.ts",
-   "lines": 787,
+   "lines": 793,
    "exports": [
     "const RESPONSE_WINDOW_HOURS",
     "const EPISODE_GAP_HOURS",
@@ -406201,17 +406199,11 @@
      "value": "'lost'"
     }
    ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "ended",
-     "kind": "compara"
-    }
-   ],
    "rule_comments": [
     "- Datas no FUSO LOCAL do navegador (regra do produto; `src/lib/localDay.ts`): nada de fatiar ISO.",
     "- Período é intervalo FECHADO dos dois lados (`from <= at <= to`); `from`/`to` nulos = sem limite.",
     "legado — mesma regra do histórico atual (`useConversationHistoryTimeline`), senão tarefa feita",
+    "* Status de ligação ATENDIDA — a MESMA regra da Telefonia (TEL-049): quem decide o desfecho é o",
     "* Prazo vencido e não concluída. Prazo nulo nunca atrasa. */",
     "* Limite do período em ms; data ausente ou inválida → `null` (sem limite). */"
    ],
@@ -406257,7 +406249,7 @@
   },
   "src/lib/journey/__tests__/mappers.test.ts": {
    "path": "src/lib/journey/__tests__/mappers.test.ts",
-   "lines": 1040,
+   "lines": 1070,
    "is_test": true,
    "rule_comments": [
     "* Contrato mínimo de todo evento: id, instante ISO, categoria do `kind` e alvo do clique. */"
@@ -406280,6 +406272,8 @@
     "entrada atendida: título, duração, motivo do fim e alvo da ligação",
     "saída atendida é ",
     "ligação perdida (entrada não atendida): selo Perdida e autor contato",
+    "TEL-049: ",
+    "TEL-049: desfechos crus saem com o rótulo canônico da Telefonia, não ",
     "saída que ninguém atendeu fica ",
     "motivo desconhecido sai como veio, sem virar texto técnico vazio",
     "sem autor identificável o evento é do Sistema; sem data é ignorado",
@@ -444297,10 +444291,24 @@
   }
  },
  "git": {
-  "sha": "d2245ff53f090f0c84afd3b791956276ae66c8a3",
+  "sha": "7dcb957871a5aa5a52acb41ee9fe52da72e9d803",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7dcb9578",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/05-telefonia-teamchat.md",
+     "src/hooks/chat/journey/useJourneyTimeline.ts",
+     "src/lib/journey/__tests__/mappers.test.ts",
+     "src/lib/journey/__tests__/stats.test.ts",
+     "src/lib/journey/mappers.ts",
+     "src/lib/journey/stats.ts"
+    ]
+   },
    {
     "sha": "d2245ff5",
     "date": "2026-12-04",
@@ -444904,27 +444912,6 @@
      "src/hooks/team-chat/__tests__/useTeamMemberDetails.profiles-rpc.test.tsx",
      "src/hooks/team-chat/useTeamChatMutations.ts",
      "src/hooks/team-chat/useTeamMemberDetails.ts"
-    ]
-   },
-   {
-    "sha": "d8956015",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Chat de equipe: entrada por código no canal bloqueado; catálogo sem carrinho; Talk X sem rascunho morto (C-03/C-17/C-11) (#3520)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-10-11/08-legado-e-codigo.md",
-     "docs/pendencias/convite-de-departamento-aceite-c03.md",
-     "docs/pendencias/documentaa-a-o-dentro-do-app-c17.md",
-     "docs/pendencias/talk-x-pea-as-prontas-na-o-ligadas-c11.md",
-     "src/components/docs/__tests__/featuresSectionsData.test.ts",
-     "src/components/docs/featuresSectionsData.ts",
-     "src/components/talkx/__tests__/talkxCampaignDraft.test.ts",
-     "src/components/talkx/talkxCampaignDraft.ts",
-     "src/components/team-chat/EnterDepartmentByCode.tsx",
-     "src/components/team-chat/TeamChatPanel.tsx",
-     "src/components/team-chat/__tests__/EnterDepartmentByCode.test.tsx",
-     "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
-     "src/hooks/team-chat/useRedeemDepartmentInvite.ts"
     ]
    }
   ],

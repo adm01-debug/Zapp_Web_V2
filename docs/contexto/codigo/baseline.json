@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d2245ff53f090f0c84afd3b791956276ae66c8a3",
+  "commit": "7dcb957871a5aa5a52acb41ee9fe52da72e9d803",
   "branch": "main",
-  "data_commit": "2026-12-04T11:36:40Z",
+  "data_commit": "2026-12-04T12:43:52Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7dcb9578",
+    "data": "2026-12-04",
+    "assunto": "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)"
+   },
    {
     "sha": "d2245ff5",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "a188d90c",
     "data": "2026-12-02",
     "assunto": "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)"
-   },
-   {
-    "sha": "050fd9dc",
-    "data": "2026-12-02",
-    "assunto": "Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)"
    }
   ],
-  "arquivos_mudados_7d": 930,
+  "arquivos_mudados_7d": 935,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15118,
   "arquivos_codigo": 5403,
-  "linhas_codigo": 998649,
+  "linhas_codigo": 998716,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1117,
-   "linhas": 181651
+   "linhas": 181653
   },
   "src/i18n": {
    "arquivos": 2,
@@ -784,7 +784,7 @@
   },
   "src/lib": {
    "arquivos": 314,
-   "linhas": 41284
+   "linhas": 41349
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -925,6 +925,10 @@
    "linhas": 1076
   },
   {
+   "arquivo": "src/lib/journey/mappers.ts",
+   "linhas": 1075
+  },
+  {
    "arquivo": "src/components/catalog/catalogShared.tsx",
    "linhas": 1066
   },
@@ -939,10 +943,6 @@
   {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "linhas": 1056
-  },
-  {
-   "arquivo": "src/lib/journey/mappers.ts",
-   "linhas": 1046
   },
   {
    "arquivo": "supabase/functions/multiplix-dispatch/actions/inspect.ts",

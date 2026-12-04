@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d2245ff53f090f0c84afd3b791956276ae66c8a3` (2026-12-04T11:36:40Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7dcb957871a5aa5a52acb41ee9fe52da72e9d803` (2026-12-04T12:43:52Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15118 |
 | arquivos_codigo | 5403 |
-| linhas_codigo | 998649 |
+| linhas_codigo | 998716 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99152 nós · 167345 arestas · 8981 comunidades · grafo do commit `d2245ff5`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), vitest (1392), TalkXSuppression.tsx (1128), lucide-react (1106), react (901), @tanstack/react-query (897), ref_node_fs (670), chat.ts (629), DashboardView.tsx (559), ExternalProductManagement.tsx (490), e2e-isolated-runtime.unit.mjs (454), cn (449)
+- 99153 nós · 167362 arestas · 9017 comunidades · grafo do commit `7dcb9578`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), TalkXSuppression.tsx (1511), react (1141), vitest (942), cn (868), lucide-react (760), DashboardView.tsx (732), catalogShared.tsx (721), ref_node_fs (653), sonner (605), react-router-dom (498), AiTab.tsx (494)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `7dcb9578` fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)
 - 2026-12-04 `d2245ff5` fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)
 - 2026-12-04 `fd9867a1` feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)
 - 2026-12-04 `2be52d87` docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `4a53e71d` docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)
 - 2026-12-03 `9a4f020f` fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)
 - 2026-12-03 `308223d0` fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)
-- 2026-12-03 `d99417fd` chore(db): sincronizar artefatos derivados do banco (#3453)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

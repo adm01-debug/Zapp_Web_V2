@@ -3514,7 +3514,7 @@
    "hooks_exportados": [
     "useJourneyTimeline"
    ],
-   "linhas": 820,
+   "linhas": 822,
    "dominio": "hooks/chat",
    "tabelas": [
     "calls",
