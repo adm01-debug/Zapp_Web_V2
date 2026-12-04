@@ -144,12 +144,12 @@ export function isTrustedRecipient(recipient: unknown, trustedDomains: readonly 
  */
 export function reportWindow(frequency: unknown, now: Date): { from: Date; to: Date; days: number } {
   const days: Record<string, number> = { daily: 1, weekly: 7, biweekly: 14, custom: 7 };
-  const key = String(frequency ?? "");
+  const freq = String(frequency ?? "");
   const from = new Date(now.getTime());
-  if (key === "monthly") {
+  if (freq === "monthly") {
     from.setUTCMonth(from.getUTCMonth() - 1);
   } else {
-    from.setUTCDate(from.getUTCDate() - (days[key] ?? 7));
+    from.setUTCDate(from.getUTCDate() - (days[freq] ?? 7));
   }
   return { from, to: now, days: Math.round((now.getTime() - from.getTime()) / 86_400_000) };
 }
@@ -167,7 +167,9 @@ export function reportWindow(frequency: unknown, now: Date): { from: Date; to: D
 function dashboardRpcClient(
   report: Record<string, unknown>,
   deps: ScheduledReportDeps,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   serviceClient: any,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any {
   if (deps.rpcClient) return deps.rpcClient;
   const ownerUserId = typeof report.owner_user_id === "string" ? report.owner_user_id : "";
