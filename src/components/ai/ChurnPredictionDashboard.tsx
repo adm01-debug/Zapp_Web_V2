@@ -68,7 +68,7 @@ export function ChurnPredictionDashboard() {
       if (error) throw error;
 
       const now = new Date();
-      const churnRisks: ChurnRisk[] = (contacts || []).map((contact) => (computeChurnRisk(contact, now)));
+      const churnRisks: ChurnRisk[] = (contacts || []).map((contact) => computeChurnRisk(contact, now));
 
       // Sort by risk score descending
       churnRisks.sort((a, b) => b.riskScore - a.riskScore);
