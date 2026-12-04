@@ -14,6 +14,15 @@ import {
 } from "../_shared/talkx-tracking-token.ts";
 
 const CONVERT_WINDOW_MS = 5 * 60 * 1000; // x-talkx-timestamp tolera ±5 min
+
+// Espelho EXATO do CHECK `talkx_conversions_source_check` no banco oficial
+// (conferido ao vivo em 02/12/2026 com `pg_get_constraintdef`). Serve para recusar
+// `source` inválido ANTES do banco, com o nome do campo e a lista aceita — antes
+// disso a RPC recusava e a edge devolvia `422 {"error":"invalid_value"}`, que não
+// diz qual campo está errado nem o que vale.
+// Origem desta melhoria: branch `claude/fix-talkx-conversao-source-261128-2333`
+// (commit 109060eaa, sem PR aberta).
+const CONVERSION_SOURCES = ["whatsapp", "manual", "import", "api", "checkout", "deal"] as const;
 const MAX_BODY_BYTES = 4096;             // corpo do POST até 4 KB
 
 // R2-API-035: versão do esquema de assinatura. O HMAC-SHA256 (hex minúsculo)
@@ -253,6 +262,16 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
       );
     }
     const externalRefForRpc = typeof external_ref === "string" && external_ref.trim() !== "" ? external_ref : null;
+
+    // `source` inválido é erro do PEDIDO (400), não de faixa de valor (422): não
+    // precisa ir ao banco para descobrir, e a resposta diz o que vale.
+    if (source !== undefined && source !== null
+      && !(CONVERSION_SOURCES as readonly unknown[]).includes(source)) {
+      return new Response(
+        JSON.stringify({ error: "invalid_source", accepted: CONVERSION_SOURCES }),
+        { status: 400, headers: { ...getCorsHeaders(req), "Content-Type": "application/json" } },
+      );
+    }
 
     // X022: validação de valor antes do banco — texto/negativo/não-finito → 422.
     if (value !== undefined && value !== null) {
