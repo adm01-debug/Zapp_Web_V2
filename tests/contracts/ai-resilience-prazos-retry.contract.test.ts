@@ -445,8 +445,11 @@ const PROVEDOR_TEXTO = {
   id: 'p-contrato',
   name: 'Contrato',
   provider_type: 'openai_compatible',
-  api_endpoint: 'https://exemplo.invalid/v1/chat/completions',
-  api_key_secret_name: 'OPENAI_CONTRACT_KEY',
+  // IA-017 (#3502): par secret↔host tem de existir em
+  // `AI_PROVIDER_SECRET_HOSTS`; senão `requireSecret` recusa antes do fetch
+  // dublado. A rede é dublada aqui, então o host só precisa casar com o vínculo.
+  api_endpoint: 'https://api.openai.com/v1/chat/completions',
+  api_key_secret_name: 'OPENAI_API_KEY',
   model: 'gpt-4o',
   system_prompt: null,
   config: null,
