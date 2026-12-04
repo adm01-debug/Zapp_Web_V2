@@ -3,7 +3,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import { format, subDays } from 'date-fns';
-import { appDayKeyLabel } from '@/lib/localDay';
+import { appDayKeyLabel, appDayStart } from '@/lib/localDay';
 
 /**
  * Y07 — estatísticas de IA do Dashboard (`useAIStats`). O fuso do processo é
@@ -199,7 +199,9 @@ describe('calculateTrend — variação entre janelas', () => {
 describe('useAIStats — janela de leitura', () => {
   beforeEach(() => tabelas());
 
-  it('a janela atual começa em "hoje - período" e a anterior termina exatamente onde ela começa', async () => {
+  // DASH-008: a janela fecha no DIA de calendário de São Paulo (é a régua dos baldes), não em
+  // N×24h a partir do relógio — por isso o começo é 00:00 de SP, não `agora - N dias`.
+  it('a janela atual começa no 00:00 de SP do primeiro dia do período e a anterior termina onde ela começa', async () => {
     await esperarStats(7);
 
     const leituras = h.queries.filter((q) => q.table === 'conversation_analyses');
@@ -209,16 +211,16 @@ describe('useAIStats — janela de leitura', () => {
     const anteriorInicio = leituras[1].filters.find((f) => f.op === 'gte');
     const anteriorFim = leituras[1].filters.find((f) => f.op === 'lt');
 
-    pertoDe(subDays(agora, 7).toISOString(), atual?.val);
-    pertoDe(subDays(agora, 14).toISOString(), anteriorInicio?.val);
-    pertoDe(subDays(agora, 7).toISOString(), anteriorFim?.val);
+    pertoDe(appDayStart(6).toISOString(), atual?.val);
+    pertoDe(appDayStart(13).toISOString(), anteriorInicio?.val);
+    pertoDe(appDayStart(6).toISOString(), anteriorFim?.val);
     expect(leituras[0].filters.some((f) => f.op === 'lt')).toBe(false);
   });
 
   it('período de 30 dias muda a janela e o tamanho da série', async () => {
     const { result } = await esperarStats(30);
 
-    pertoDe(subDays(agora, 30).toISOString(), h.queries[0].filters.find((f) => f.op === 'gte')?.val);
+    pertoDe(appDayStart(29).toISOString(), h.queries[0].filters.find((f) => f.op === 'gte')?.val);
     expect(result.current.data?.sentimentTrend).toHaveLength(30);
   });
 

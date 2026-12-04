@@ -1,6 +1,6 @@
 # DASH-025 — Estados contados unificados
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ ENTREGUE (04/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -38,3 +38,19 @@ Nenhuma registrada.
 
 - myActive só ativos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+---
+
+## Implementado (04/12/2026)
+
+Causa: `myActive` só excluía `resolved`/`archived`, então conversa `closed`/`pending`/`waiting`
+continuava somando em "Minhas Conversas Ativas" — número diferente de "Conversas Abertas"
+(`conversation_status = 'open'`) e que nunca zerava para o agente.
+
+- `supabase/migrations/20261204050000_dash025_myactive_so_aberta.sql` reemite
+  `dashboard_contact_counts` com `myActive` exigindo `conversation_status = 'open'`. O estoque
+  (`pending`, `open`, `waiting`, `inService`) e o fluxo (`avgResponse`, `slaRate`) ficam como
+  na DASH-024. Assinatura, STABLE, `search_path` e ACLs idênticos — nenhum GRANT/REVOKE.
+
+**Validado em produção** dentro de `BEGIN` … `ROLLBACK`: a migration aplica sem erro e a
+função resultante tem a assinatura de 4 argumentos inalterada. `scripts/db-audit/replay-local.sh`
+→ `REPLAY=verde` (0 falha inesperada).

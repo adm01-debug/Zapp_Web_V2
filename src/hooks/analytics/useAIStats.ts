@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { subDays } from 'date-fns';
-import { appDayKey, appDayKeyLabel, appShiftDayKey } from '@/lib/localDay';
+import { appDayKey, appDayKeyLabel, appDayStart, appShiftDayKey } from '@/lib/localDay';
 import { aggregateScores } from '@/lib/ai-values';
 import { classifySentiment } from '@/lib/sentiment-classes';
 import { fetchAllRows } from '@/lib/fetchAllRows';
@@ -90,8 +89,11 @@ export function useAIStats(selectedPeriod: PeriodOption) {
     queryKey: ['ai-stats-widget', selectedPeriod],
     queryFn: async (): Promise<AIStats> => {
       const now = new Date();
-      const periodStart = subDays(now, selectedPeriod);
-      const previousPeriodStart = subDays(now, selectedPeriod * 2);
+      // DASH-008: a janela é fechada nos dias de CALENDÁRIO do app (00:00 de São Paulo), a mesma
+      // régua dos baldes abaixo. Com `now - N×24h` a janela trazia a tarde do dia N e o balde mais
+      // antigo ficava parcial e o primeiro dia do período anterior vazava para a comparação.
+      const periodStart = appDayStart(selectedPeriod - 1, now);
+      const previousPeriodStart = appDayStart(selectedPeriod * 2 - 1, now);
 
       // DASH-033: um select sem range para no teto de linhas do PostgREST (1000) e o total,
       // a média e as tendências travavam nesse teto. As duas janelas são lidas por inteiro,

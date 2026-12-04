@@ -1,6 +1,6 @@
 # DASH-024 — Estoque × fluxo
 
-- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026 e novamente em 04/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

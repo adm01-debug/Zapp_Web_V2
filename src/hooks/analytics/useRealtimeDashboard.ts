@@ -344,16 +344,18 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
 
     // Collect metrics every minute
     const metricsInterval = setInterval(() => {
-      // DASH-043: a contagem do minuto é COPIADA antes do setState. O updater roda depois,
-      // quando o contador já pode ter sido zerado abaixo e recebido as chegadas do minuto
-      // seguinte — lendo a ref dentro dele, o ponto do histórico saía com o valor errado.
-      const mensagensNoMinuto = minuteCountRef.current;
+      // DASH-043: as chegadas do minuto são copiadas e zeradas ANTES do setState.
+      // O callback do updater é adiado pelo React (e reexecutado em StrictMode ou
+      // após um bailout), então ler o ref lá dentro podia contar como 0 as
+      // mensagens do minuto anterior ou perder as que chegaram entre o flush e a
+      // reexecução. Aqui o fecho carrega o valor do minuto já encerrado.
+      const chegadasNoMinuto = minuteCountRef.current;
       minuteCountRef.current = 0;
 
       setState(prev => {
         const metric: RealtimeMetric = {
           timestamp: new Date(),
-          messagesPerMinute: mensagensNoMinuto,
+          messagesPerMinute: chegadasNoMinuto,
           activeConversations: prev.activeConversationsNow,
           avgResponseTimeSeconds: null,
         };
@@ -362,7 +364,7 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
 
         return {
           ...prev,
-          messagesPerMinute: mensagensNoMinuto,
+          messagesPerMinute: chegadasNoMinuto,
           metricsHistory: newHistory,
         };
       });

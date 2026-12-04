@@ -3,7 +3,7 @@
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3498
   - `useSLAMetrics.getPeriodStart` (hoje/semana seg-dom/mês), `useSLAHistory` (início da janela, dias e chave de cada registro) e a série diária do `useAIStats` (chaves e rótulo `dd/MM`) passam a usar o fuso do app (`src/lib/localDay.ts`), não o do navegador.
   - Testes com o processo em UTC: `src/hooks/sla/__tests__/periodosFusoSP.test.ts`, `src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx`; o `it.fails` do rótulo em `useAIStats.test.tsx` virou `it`.
-  - Fora: a janela de leitura do `useAIStats` continua móvel (N×24h) e pode trazer análises de um dia antes do 1º balde; o lado do banco (RPCs em SP) não foi reverificado nesta PR.
+  - Fora (à época): a janela de leitura do `useAIStats` continuava móvel (N×24h). **Fechado em 04/12/2026**: a janela agora começa no 00:00 de São Paulo do primeiro dia do período (`appDayStart`), a mesma régua dos baldes, e o período anterior termina exatamente onde o atual começa.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
