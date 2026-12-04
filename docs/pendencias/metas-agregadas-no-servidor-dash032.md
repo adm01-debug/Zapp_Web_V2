@@ -1,6 +1,6 @@
 # DASH-032 — Metas agregadas no servidor
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -9,6 +9,20 @@
 Metas agregadas no servidor.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`NÃO IMPLEMENTADO`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: RPC (agregação no servidor, sem transportar histórico)
+- **Prova de hoje**: O caminho mudou de arquivo (src/hooks/business/useGoalsDashboard.ts não existe mais; é src/hooks/analytics/useGoalsDashboard.ts). As três contagens são agregadas no servidor: useGoalsDashboard.ts:100-107 usa .select('id', { count: 'exact', head: true }) com .gte/.lte no período (comentário :95-97 registra o motivo do corte de 1.000); src/hooks/analytics/goalCounts.ts:17-24 usa a RPC dashboard_kpi; goalCounts.ts:34-41 usa count exact/head em conversation_closures. Nenhuma linha é baixada, logo o teto de 1.000 do PostgREST não trava mais a meta. Teste existente: src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx.
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 

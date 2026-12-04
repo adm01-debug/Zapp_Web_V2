@@ -1,6 +1,6 @@
 # X118 — Gerenciador de links rastreáveis no editor
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -9,6 +9,20 @@
 Gerenciador de links rastreáveis no editor.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md` (3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`NÃO IMPLEMENTADO`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: Componente + hook
+- **Prova de hoje**: src/components/talkx/links/TalkXLinksManager.tsx (existe); src/hooks/integrations/useTalkXLinks.ts (existe); importados em src/components/talkx/TalkXCampaignWizard.tsx:27-28 e renderizado SEM condicional em :753-758 (canEdit=canEditLinks de useCRMAdminAccess, :554). RPCs no banco oficial: public.talkx_upsert_link(p_campaign_id,p_label,p_target_url,p_link_id,p_utm_source,p_utm_medium,p_utm_campaign,p_utm_content,p_utm_term) e public.talkx_delete_link(p_link_id).
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 

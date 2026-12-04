@@ -12,6 +12,32 @@ Restringir destinos de rede.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.1 Plano IA 200 etapas — itens pendentes).
 
+## Camada de DNS: parada de propósito, não esquecida (conferido em 02/12/2026)
+
+Uma auditoria apontou `validatedAiFetch` (`supabase/functions/_shared/ai-provider-egress.ts:370`)
+como função órfã — o que é verdade: `grep` fora de `__tests__` acha só a definição. Mas **não é
+trabalho esquecido**, e o motivo está escrito no próprio módulo, `ai-provider-egress.ts:100-109`:
+
+> *"Texto apenas (sem DNS): é o mesmo nível de verificação que `media-egress` usa em produção, e
+> não depende de `Deno.resolveDns` — API INSTÁVEL do Deno que o Supabase Edge Runtime não expõe
+> por flag, onde a checagem por DNS falharia em toda chamada e derrubaria a IA inteira
+> (fail-closed). A validação por DNS resolvido (`validatedAiFetch`) fica pronta no módulo e entra
+> quando houver prova de `Deno.resolveDns` no runtime."*
+
+Ou seja: ligar a guarda hoje **quebraria toda a IA em produção**, porque `Deno.resolveDns` não
+existe no Edge Runtime e a guarda é fail-closed. A função fica pronta no módulo, com teste
+próprio (`_shared/__tests__/ai-provider-egress.test.ts`), esperando a condição declarada.
+
+O que ESTÁ ativo e cobre o risco principal por texto, sem DNS:
+`validateAiProviderEndpoint` + `assertAiProviderEndpoint` (https obrigatório, sem credencial na
+URL, sem IP literal nem rede privada, porta padrão, sem host interno) em
+`ai-generate.ts:556-562`, `:627`, `:654`, `ai-proxy/index.ts:118`, `ai-providers.ts:134` e `:191`,
+com `redirect: "manual"` em `:169` e `:218`. E o vínculo credencial↔host do IA-017
+(`AI_PROVIDER_SECRET_HOSTS`), que impede a chave de um provedor de sair para o endpoint de outro.
+
+**Condição para reabrir**: prova de que `Deno.resolveDns` responde no Supabase Edge Runtime. Até
+lá, "ligar o `validatedAiFetch`" não é pendência — é regressão.
+
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.

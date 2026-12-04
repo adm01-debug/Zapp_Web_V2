@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Contrato executável do `copilot-live` (tick do RADAR → sessão + sugestão ao vivo).
  *
  * O index sobe o servidor com `serve` do std@0.168.0 no nível do módulo e não exporta
@@ -151,6 +151,13 @@ async function cenario<T>(rotas: Rotas, fn: (calls: Chamada[]) => Promise<T>): P
         corpo = init.body;
       }
     }
+    if (url.includes("/rpc/ai_rate_limit_hit")) {
+      // enforceAiGuards (ai-guards.ts): contador compartilhado. 0 = janela nova,
+      // veredito "permitido" da fonte atômica (REV-RL: ausência de stub = 599 e
+      // o guard FECHA com 503, que é o comportamento correto).
+      calls.push({ url, metodo, corpo });
+      return Promise.resolve(new Response("0", { status: 200, headers: { "content-type": "application/json" } }));
+    }
     calls.push({ url, metodo, corpo });
 
     if (url.includes("/auth/v1/user")) {
@@ -196,6 +203,12 @@ async function cenario<T>(rotas: Rotas, fn: (calls: Chamada[]) => Promise<T>): P
             message: "JSON object requested, multiple (or no) rows returned",
           }, 406),
       );
+    }
+    if (url.includes("/rpc/ai_rate_limit_hit")) {
+      // enforceAiGuards (ai-guards.ts): contador compartilhado. 0 = janela nova,
+      // veredito "permitido" da fonte atômica (REV-RL: ausência de stub = 599 e
+      // o guard FECHA com 503, que é o comportamento correto).
+      return Promise.resolve(new Response("0", { status: 200, headers: { "content-type": "application/json" } }));
     }
     if (url.includes("/rest/v1/ai_usage_logs")) {
       // enforceAiGuards (ai-guards.ts): select(..., { count: "exact", head: true })
