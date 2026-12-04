@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd2b2655a7` · branch `main` · 2026-12-04 17:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16c6dcf0c0` · branch `main` · 2026-12-04 18:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -119,6 +119,7 @@
 | `global_settings` | enabled | authenticated: is_admin(auth.uid())<br>authenticated: is_admin(auth.uid()) OR ( is_admin_or_supervisor(auth.uid()) AND key !~ '(_api_key\|_secret\|_token)$' ) | authenticated: is_admin(auth.uid()) | authenticated: is_admin(auth.uid()) | authenticated: is_admin(auth.uid()) |
 | `gmail_accounts` | enabled | authenticated: user_id = auth.uid() | authenticated: false | authenticated: false | authenticated: false |
 | `gmail_oauth_states` | enabled | — | — | — | — |
+| `goals_configuration_history` | enabled | public: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR queue_id IN ( SELECT qm.queue_id FROM queue_members qm JOIN pr | — | — | — |
 | `goals_configurations` | enabled | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid())<br>authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) |
 | `instance_pauses` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid()) | — | — | — |
 | `ip_whitelist` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
@@ -562,6 +563,7 @@
 - `get_team_profiles`
 - `get_team_unread_counts`
 - `get_visible_agent_ids`
+- `goals_configurations_historico`
 - `grant_agent_achievement`
 - `grant_agent_achievement_internal`
 - `handle_inbound_message_reopen`
@@ -907,11 +909,11 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | all | `talkx_settings` |
 | grant | anon, authenticated, service_role | execute | `multiplix_audiences_validate_shared_roles`, `multiplix_audiences_validate_shared_roles`, `auth.uid`, `auth.uid` |
 | grant | authenticated | delete | `multiplix_recipients` |
-| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +214 |
+| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +216 |
 | grant | authenticated | insert | `search_events` |
 | grant | authenticated | insert, select | `t3_errs` |
 | grant | authenticated | insert, update, delete | `feature_flags` |
-| grant | authenticated | select | `profiles_public`, `password_reset_requests_safe`, `password_reset_requests_safe`, `profiles_public`, `whatsapp_connections_public`, `whatsapp_connections_public`, `login_attempts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `whatsapp_connections_agent`, `channel_connections_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `gmail_accounts_safe`, `gmail_accounts_safe` … +72 |
+| grant | authenticated | select | `profiles_public`, `password_reset_requests_safe`, `password_reset_requests_safe`, `profiles_public`, `whatsapp_connections_public`, `whatsapp_connections_public`, `login_attempts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `whatsapp_connections_agent`, `channel_connections_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `gmail_accounts_safe`, `gmail_accounts_safe` … +73 |
 | grant | authenticated | select, insert | `catalog_send_events`, `talkx_help_views`, `audit_logs` |
 | grant | authenticated | select, insert, delete | `message_favorites` |
 | grant | authenticated | select, insert, update | `sla_alert_preferences`, `connection_alert_preferences`, `notifications`, `messages` |
@@ -963,7 +965,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | truncate | `passkey_credentials` |
 | revoke | anon | update | `passkey_credentials` |
 | revoke | anon ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public REVOKE SELECT ON TABLES FROM anon | select | `public` |
-| revoke | anon, authenticated | all | `edge_rate_limits`, `crm_sync_outbox`, `crm_contact_links`, `talkx_links`, `talkx_link_clicks`, `talkx_conversions`, `security_acl_alerts`, `score_security_acl`, `purge_voice_command_logs`, `webhook_failures` |
+| revoke | anon, authenticated | all | `edge_rate_limits`, `crm_sync_outbox`, `crm_contact_links`, `talkx_links`, `talkx_link_clicks`, `talkx_conversions`, `security_acl_alerts`, `score_security_acl`, `purge_voice_command_logs`, `webhook_failures`, `goals_configuration_history` |
 | revoke | anon, authenticated | all privileges | `catalog_favorites`, `catalog_send_events`, `message_attempts` |
 | revoke | anon, authenticated | execute | `messages_sla_first_response_trigger`, `messages_sla_first_response_trigger`, `calculate_level`, `normalize_contact_phone`, `record_talkx_link_click`, `record_talkx_link_click`, `record_talkx_link_click`, `record_talkx_link_click`, `notify_due_reminders`, `expire_orphan_user_sessions` |
 | revoke | anon, authenticated | maintain | `public` |
@@ -1053,6 +1055,7 @@ Middleware matcher (Next.js): nenhum
 | `talkx_optout_keywords` | `active` |
 | `talkx_suppression_reasons` | `active` |
 | `city_whitelist` | `is_active` |
+| `goals_configuration_history` | `is_active` |
 
 ## Auditoria (colunas de rastreio)
 

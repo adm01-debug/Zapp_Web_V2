@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2981,
+ "total": 2982,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2677
+  "unit": 2678
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2236
+   "arquivos": 2237
   },
   {
    "padrao": "outro",
@@ -17683,12 +17683,21 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 651,
+   "linhas": 653,
    "testa": [
     "src/hooks/analytics/useGoalsDashboard.ts",
     "src/lib/localDay.ts"
    ],
    "casos": 36
+  },
+  {
+   "arquivo": "src/hooks/analytics/__tests__/useGoalsDashboard.vigencia.test.tsx",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/hooks/analytics/useGoalsDashboard.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/analytics/__tests__/usePerformanceSnapshots.limpeza.test.tsx",
@@ -28236,7 +28245,7 @@
   "src/hooks/analytics/useDashboardData.ts": 2,
   "src/hooks/analytics/useDashboardWidgets.ts": 5,
   "src/hooks/analytics/useGoalNotifications.ts": 4,
-  "src/hooks/analytics/useGoalsDashboard.ts": 2,
+  "src/hooks/analytics/useGoalsDashboard.ts": 3,
   "src/hooks/analytics/usePerformance.ts": 1,
   "src/hooks/analytics/usePerformanceOptimizations.ts": 1,
   "src/hooks/analytics/usePerformanceSnapshots.ts": 1,

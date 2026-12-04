@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1189,
+ "migrations": 1190,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -317,6 +317,9 @@
   "get_team_unread_counts",
   "get_visible_agent_ids",
   "get_voip_profile_credentials",
+  "goal_target_at",
+  "goal_target_at_period",
+  "goals_configurations_historico",
   "grant_agent_achievement",
   "grant_agent_achievement_internal",
   "guard_contact_note_identity",
@@ -1096,6 +1099,13 @@
    "evento": "update",
    "tabela": "gmail_accounts",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "goals_configurations_historico",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "goals_configurations",
+   "funcao": "goals_configurations_historico"
   },
   {
    "nome": "update_goals_configurations_updated_at",
@@ -14796,6 +14806,132 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "goals_configuration_history": {
+   "colunas": {
+    "changed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "daily_target": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "goal_configuration_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "goals_configurations"
+    },
+    "goal_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "monthly_target": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "profile_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "queue_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "queues"
+    },
+    "valid_from": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "valid_to": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "weekly_target": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Metas: historico visivel para quem ve a meta",
+     "comando": "select",
+     "para": "public",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "goals_configuration_history_aberta_uidx",
+     "colunas": "goal_configuration_id",
+     "unico": true
+    },
+    {
+     "nome": "goals_configuration_history_owner_idx",
+     "colunas": "profile_id, goal_type, valid_from DESC",
+     "unico": false
+    },
+    {
+     "nome": "goals_configuration_history_owner_queue_idx",
+     "colunas": "queue_id, goal_type, valid_from DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "changed_by->profiles",
+    "goal_configuration_id->goals_configurations",
+    "profile_id->profiles",
+    "queue_id->queues"
+   ],
+   "criada_em": "20261204120000_dash056_vigencia_metas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "goals_configurations": {
    "colunas": {
     "created_at": {
@@ -14920,6 +15056,7 @@
    "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
+    "goals_configurations_historico",
     "update_goals_configurations_updated_at"
    ],
    "sem_rls": false,
@@ -33344,6 +33481,11 @@
   },
   {
    "nome": "get_visible_agent_ids",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "goal_target_at_period",
    "definida": true,
    "usada_em": 1
   },

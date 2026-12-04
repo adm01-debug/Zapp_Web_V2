@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2236)",
+   "co-localizado (__tests__) (2237)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(dashboard): DASH-056 metas com vigência histórica (#3583)",
    "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)",
    "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)",
    "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)",
-   "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)",
-   "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)"
+   "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

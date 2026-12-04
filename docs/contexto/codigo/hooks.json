@@ -2297,14 +2297,16 @@
    "hooks_exportados": [
     "useGoalsDashboard"
    ],
-   "linhas": 238,
+   "linhas": 293,
    "dominio": "hooks/analytics",
    "tabelas": [
     "goals_configurations",
     "messages",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "goal_target_at_period"
+   ],
    "edges": [],
    "hooks_internos": [
     "useAuth",
@@ -2323,7 +2325,7 @@
     "src/components/dashboard/overview/DailyGoalsCard.tsx",
     "src/hooks/analytics/index.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/analytics/usePerformance.ts",

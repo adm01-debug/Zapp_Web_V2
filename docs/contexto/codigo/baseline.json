@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd2b2655a7457bbd5035b05789b4becdd22355c7",
+  "commit": "16c6dcf0c0b884d205d06bc5746628664332eca7",
   "branch": "main",
-  "data_commit": "2026-12-04T17:02:19Z",
+  "data_commit": "2026-12-04T18:17:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "16c6dcf0",
+    "data": "2026-12-04",
+    "assunto": "feat(dashboard): DASH-056 metas com vigência histórica (#3583)"
+   },
    {
     "sha": "fd2b2655",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "f3ffcb94",
     "data": "2026-12-03",
     "assunto": "fix(ia): mascara CPF/CNPJ/cartão no servidor antes de sair para o provedor (L-40) (#3556)"
-   },
-   {
-    "sha": "b26c9596",
-    "data": "2026-12-02",
-    "assunto": "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)"
    }
   ],
-  "arquivos_mudados_7d": 958,
+  "arquivos_mudados_7d": 956,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 755
+    "mudancas": 754
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/schema-catalog.json",
@@ -278,6 +278,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15132,
-  "arquivos_codigo": 5414,
-  "linhas_codigo": 1000058,
+  "arquivos_total": 15134,
+  "arquivos_codigo": 5415,
+  "linhas_codigo": 1000239,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -325,10 +325,10 @@
   "componentes": 973,
   "hooks": 557,
   "edge_functions": 94,
-  "tabelas": 227,
-  "migrations": 1189,
+  "tabelas": 228,
+  "migrations": 1190,
   "cron_jobs": 31,
-  "testes": 2981,
+  "testes": 2982,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4013
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1119,
-   "linhas": 181915
+   "arquivos": 1120,
+   "linhas": 182086
   },
   "src/i18n": {
    "arquivos": 2,
@@ -780,7 +780,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 16259
+   "linhas": 16269
   },
   "src/lib": {
    "arquivos": 317,
@@ -854,7 +854,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16186
+   "linhas": 16196
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

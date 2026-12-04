@@ -2139,6 +2139,7 @@
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
     "get_team_profiles",
+    "goal_target_at_period",
     "is_admin_or_supervisor",
     "log_audit_event",
     "messages_daily_counts",
@@ -4525,6 +4526,7 @@
     "get_team_inbox",
     "get_team_messages_page",
     "get_team_profiles",
+    "goal_target_at_period",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
@@ -6598,6 +6600,7 @@
     "get_team_inbox",
     "get_team_messages_page",
     "get_team_profiles",
+    "goal_target_at_period",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
@@ -9210,8 +9213,8 @@
   {
    "modulo": "hooks/analytics",
    "arquivos": 18,
-   "testes": 20,
-   "linhas": 3091,
+   "testes": 21,
+   "linhas": 3146,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9332,7 +9335,8 @@
     "dashboard_sentiment_alerts",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
+    "get_inbox_contact_summaries",
+    "goal_target_at_period"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -9363,7 +9367,8 @@
     ],
     "rpcs": [
      "dashboard_kpi",
-     "dashboard_sentiment_alerts"
+     "dashboard_sentiment_alerts",
+     "goal_target_at_period"
     ]
    },
    "importado_por_outros_modulos": [
@@ -13865,6 +13870,7 @@
     "get_team_inbox",
     "get_team_messages_page",
     "get_team_profiles",
+    "goal_target_at_period",
     "inbox_unread_total",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
@@ -14822,7 +14828,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 16247,
+   "linhas": 16257,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16473,6 +16479,7 @@
     "get_team_inbox",
     "get_team_messages_page",
     "get_team_profiles",
+    "goal_target_at_period",
     "inbox_unread_total",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
@@ -17945,6 +17952,7 @@
     "get_team_inbox",
     "get_team_messages_page",
     "get_team_profiles",
+    "goal_target_at_period",
     "inbox_unread_total",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
