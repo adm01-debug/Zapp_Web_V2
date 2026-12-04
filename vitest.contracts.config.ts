@@ -13,6 +13,17 @@ const DENO_IMPORT_ALIASES = [
 ] as const;
 
 export default defineConfig({
+  // O `vi.mock('https://esm.sh/...')` dos contratos casa por CAMINHO RESOLVIDO. O plugin
+  // abaixo reescreve o especificador para `supabase-edge`/`zod3`, então sem o alias o mock
+  // nunca casa e a edge fala com o client REAL (sem banco) — era a causa das 36 falhas.
+  resolve: {
+    alias: {
+      'https://esm.sh/@supabase/supabase-js@2.87.1': 'npm:@supabase/supabase-js@2.87.1',
+      'supabase-edge': 'npm:@supabase/supabase-js@2.87.1',
+      'https://esm.sh/zod@3.23.8': 'zod3',
+      'npm:zod@3.23.8': 'zod3',
+    },
+  },
   plugins: [{
     name: 'rewrite-deno-imports',
     enforce: 'pre',
