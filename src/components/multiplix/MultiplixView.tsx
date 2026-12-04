@@ -1,11 +1,13 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Send, Search, Loader2, ListChecks, ChevronDown } from 'lucide-react';
+import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2 } from 'lucide-react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talkx/talkxShared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TalkXMessageEditor } from '@/components/talkx/TalkXMessageEditor';
+import { interpretarFrase } from '@/lib/multiplix-frase';
+import type { MultiplixFraseResultado } from '@/lib/multiplix-frase';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -131,6 +133,9 @@ export default function MultiplixView() {
   const [ramoBusca, setRamoBusca] = useState('');
   const [uf, setUf] = useState('');
   const [term, setTerm] = useState('');
+  // EVO-1: a frase digitada e o que o parser entendeu dela (nulo = nada interpretado).
+  const [frase, setFrase] = useState('');
+  const [fraseLida, setFraseLida] = useState<MultiplixFraseResultado | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   // F75: empresas EXCLUÍDAS do disparo. Exclusão vence inclusão (mesma regra do
   // `applyExclusions` da edge): "selecionar todos", público aplicado e o envio
@@ -392,6 +397,25 @@ export default function MultiplixView() {
     setRoles((prev) => (prev.includes(value) ? prev.filter((r) => r !== value) : [...prev, value]));
   };
 
+  /**
+   * EVO-1 — transforma a frase em filtros e MOSTRA o que entendeu. Não consulta o
+   * público e não dispara nada: quem busca continua sendo o botão "Buscar". Filtro
+   * que a frase não mencionou fica como está (a frase soma ao que o operador já
+   * escolheu nos controles; nunca zera o trabalho dele).
+   */
+  const interpretar = () => {
+    const lido = interpretarFrase(
+      frase,
+      ramoOpcoes,
+      (ufs ?? []).map((u) => u.uf),
+    );
+    setFraseLida(lido);
+    if (lido.filtros.roles?.length) setRoles(lido.filtros.roles);
+    if (lido.filtros.ramo) setRamo(lido.filtros.ramo);
+    if (lido.filtros.uf) setUf(lido.filtros.uf);
+    if (lido.filtros.search) setTerm(lido.filtros.search);
+  };
+
   const toggleRow = (companyId: string) => {
     if (excluded.has(companyId)) return;
     setSelected((prev) => {
@@ -623,6 +647,73 @@ export default function MultiplixView() {
           </div>
 
           <div className="flex flex-col gap-3 border-b border-border p-4">
+            {/* EVO-1 — seleção por linguagem natural, COM conferência (especificação §12).
+                A frase só produz filtros; nada é consultado nem disparado ao apertar Enter.
+                O que foi entendido aparece em chips e o resto fica na busca livre — o
+                operador confere antes de buscar. */}
+            <form
+              className="flex flex-col gap-1"
+              onSubmit={(e) => {
+                e.preventDefault();
+                interpretar();
+              }}
+            >
+              <label htmlFor="multiplix-frase" className="text-xs text-muted-foreground">
+                Descrever o público
+              </label>
+              <div className="flex gap-2">
+                <Input
+                  id="multiplix-frase"
+                  aria-label="Descrever o público em uma frase"
+                  value={frase}
+                  onChange={(e) => setFrase(e.target.value)}
+                  placeholder="ex.: fornecedores de embalagens de São Paulo"
+                  autoComplete="off"
+                />
+                <Button
+                  type="submit"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Interpretar a frase em filtros"
+                  disabled={!frase.trim()}
+                >
+                  <Wand2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <p className="text-2xs text-muted-foreground">
+                Vira filtro para você conferir. Não envia nada.
+              </p>
+            </form>
+
+            {fraseLida && (
+              <div className="flex flex-wrap items-center gap-1.5" data-testid="multiplix-frase-entendido">
+                <span className="text-2xs text-muted-foreground">Entendi:</span>
+                {fraseLida.entendidos.length === 0 && (
+                  <span className="text-2xs text-muted-foreground">nada ainda — refine a frase</span>
+                )}
+                {fraseLida.entendidos.map((e) => (
+                  <span
+                    key={e.campo}
+                    className="rounded-full border border-border bg-muted px-2 py-0.5 text-2xs text-foreground"
+                  >
+                    {e.rotulo}: {e.valor}
+                  </span>
+                ))}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="h-6 px-2 text-2xs"
+                  onClick={() => {
+                    setFraseLida(null);
+                    setFrase('');
+                  }}
+                >
+                  limpar
+                </Button>
+              </div>
+            )}
+
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">Público</span>
               <Popover>
