@@ -1,6 +1,6 @@
 # DASH-034 — NPS sem teto de 500
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -9,6 +9,20 @@
 NPS sem teto de 500.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`NÃO IMPLEMENTADO`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: Agregação
+- **Prova de hoje**: A função já está no banco oficial tnnnlkbymytvtqngbbqh: pg_proc traz public.nps_metrics(p_from timestamptz, p_to timestamptz), prosecdef=false (INVOKER), provolatile='s' (STABLE), EXECUTE para authenticated=true e anon=false — ou seja o `db push` pendente no doc já ocorreu. Ligada ponta a ponta: src/hooks/business/useNPSSurveys.ts:43 e :128 chamam supabase.rpc('nps_metrics'); :208 define isMetricTruncated só quando a RPC falha; src/components/nps/NPSDashboard.tsx:46,144 consome metrics e o aviso; src/components/dashboard/SatisfactionMetrics.tsx:7,52 usa useNPSMetrics(periodDays) em vez de filtrar a lista truncada. Migration versionada em supabase/migrations/20261129140000_dash034_nps_agregado_no_banco.sql. Testes cobrindo o comportamento: src/components/dashboard/__tests__/SatisfactionMetrics.truncamento.test.tsx, SatisfactionMetrics.serieNps.test.tsx e src/hooks/business/__tests__/useNPSSurveys.falha.test.tsx. O .limit(500) que resta vale só para a LISTA de respostas, não para o indicador.
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 
