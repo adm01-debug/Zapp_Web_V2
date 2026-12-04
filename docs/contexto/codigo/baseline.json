@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d94f57d6d25032e5f4f8e0f5a590a2eacbe2a3a",
+  "commit": "9cc9eef2958b2c6c6437d14a2fdebb41cff5c4fc",
   "branch": "main",
-  "data_commit": "2026-12-04T18:53:46Z",
+  "data_commit": "2026-12-04T19:57:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9cc9eef2",
+    "data": "2026-12-04",
+    "assunto": "fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)"
+   },
    {
     "sha": "5d94f57d",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "9a4f020f",
     "data": "2026-12-03",
     "assunto": "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)"
-   },
-   {
-    "sha": "308223d0",
-    "data": "2026-12-03",
-    "assunto": "fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)"
    }
   ],
-  "arquivos_mudados_7d": 961,
+  "arquivos_mudados_7d": 962,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 753
+    "mudancas": 750
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -242,6 +242,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 9
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 8
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15136,
+  "arquivos_total": 15137,
   "arquivos_codigo": 5415,
   "linhas_codigo": 1000258,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1192,
+  "migrations": 1193,
   "cron_jobs": 31,
   "testes": 2982,
   "workflows": 26,

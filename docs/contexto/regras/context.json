@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d94f57d6d25032e5f4f8e0f5a590a2eacbe2a3a",
+  "sha": "9cc9eef2958b2c6c6437d14a2fdebb41cff5c4fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 18:56 UTC",
-  "files_total": 14984,
-  "code_files": 8487,
-  "code_lines": 1282593
+  "generated_at": "2026-12-04 20:07 UTC",
+  "files_total": 14985,
+  "code_files": 8488,
+  "code_lines": 1282703
  },
  "version": "1.3.2",
- "facts_hash": "1abdf2f23d96007e",
+ "facts_hash": "a28cc7d1237a73b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3099,
+   ".sql": 3100,
    ".tsx": 2616,
    ".ts": 2146,
    ".mjs": 499,
@@ -49686,6 +49686,7 @@
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+   "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
    "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
@@ -80391,8 +80392,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1192,
-   "lines": 121144,
+   "files": 1193,
+   "lines": 121254,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -441570,6 +441571,10 @@
    "lines": 147,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql": {
+   "path": "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
+   "lines": 110
+  },
   "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql": {
    "path": "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
    "lines": 103
@@ -445637,12 +445642,22 @@
   }
  },
  "git": {
-  "sha": "5d94f57d6d25032e5f4f8e0f5a590a2eacbe2a3a",
+  "sha": "9cc9eef2958b2c6c6437d14a2fdebb41cff5c4fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
    {
-    "sha": "5d94f57d",
+    "sha": "9cc9eef",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql"
+    ]
+   },
+   {
+    "sha": "5d94f57",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)",
@@ -445652,7 +445667,7 @@
     ]
    },
    {
-    "sha": "ffb31854",
+    "sha": "ffb3185",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)",
@@ -445667,7 +445682,7 @@
     ]
    },
    {
-    "sha": "16c6dcf0",
+    "sha": "16c6dcf",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "feat(dashboard): DASH-056 metas com vigência histórica (#3583)",
@@ -445681,7 +445696,7 @@
     ]
    },
    {
-    "sha": "fd2b2655",
+    "sha": "fd2b265",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)",
@@ -445704,7 +445719,7 @@
     ]
    },
    {
-    "sha": "3be1ea55",
+    "sha": "3be1ea5",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)",
@@ -445717,7 +445732,7 @@
     ]
    },
    {
-    "sha": "9ff034f9",
+    "sha": "9ff034f",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)",
@@ -445727,7 +445742,7 @@
     ]
    },
    {
-    "sha": "19c2189a",
+    "sha": "19c2189",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)",
@@ -445740,7 +445755,7 @@
     ]
    },
    {
-    "sha": "ec408f2a",
+    "sha": "ec408f2",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)",
@@ -445750,7 +445765,7 @@
     ]
    },
    {
-    "sha": "6c13139f",
+    "sha": "6c13139",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)",
@@ -445761,7 +445776,7 @@
     ]
    },
    {
-    "sha": "6c4adf16",
+    "sha": "6c4adf1",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)",
@@ -445771,7 +445786,7 @@
     ]
    },
    {
-    "sha": "7dcb9578",
+    "sha": "7dcb957",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)",
@@ -445785,7 +445800,7 @@
     ]
    },
    {
-    "sha": "d2245ff5",
+    "sha": "d2245ff",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)",
@@ -445801,7 +445816,7 @@
     ]
    },
    {
-    "sha": "fd9867a1",
+    "sha": "fd9867a",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)",
@@ -445816,7 +445831,7 @@
     ]
    },
    {
-    "sha": "2be52d87",
+    "sha": "2be52d8",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)",
@@ -445825,7 +445840,7 @@
     ]
    },
    {
-    "sha": "bb6eda6d",
+    "sha": "bb6eda6",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)",
@@ -445851,7 +445866,7 @@
     ]
    },
    {
-    "sha": "9f2d2583",
+    "sha": "9f2d258",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)",
@@ -445864,7 +445879,7 @@
     ]
    },
    {
-    "sha": "460ca593",
+    "sha": "460ca59",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)",
@@ -445874,7 +445889,7 @@
     ]
    },
    {
-    "sha": "f05d1f4b",
+    "sha": "f05d1f4",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)",
@@ -445884,7 +445899,7 @@
     ]
    },
    {
-    "sha": "0ef2489e",
+    "sha": "0ef2489",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)",
@@ -445893,7 +445908,7 @@
     ]
    },
    {
-    "sha": "96de6f21",
+    "sha": "96de6f2",
     "date": "2026-12-04",
     "author": "adm01-debug",
     "subject": "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)",
@@ -445903,7 +445918,7 @@
     ]
    },
    {
-    "sha": "0a91a469",
+    "sha": "0a91a46",
     "date": "2026-12-03",
     "author": "adm01-debug",
     "subject": "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)",
@@ -445919,7 +445934,7 @@
     ]
    },
    {
-    "sha": "e6df5de2",
+    "sha": "e6df5de",
     "date": "2026-12-03",
     "author": "adm01-debug",
     "subject": "docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)",
@@ -445968,7 +445983,7 @@
     ]
    },
    {
-    "sha": "4a53e71d",
+    "sha": "4a53e71",
     "date": "2026-12-03",
     "author": "adm01-debug",
     "subject": "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)",
@@ -445981,7 +445996,7 @@
     ]
    },
    {
-    "sha": "9a4f020f",
+    "sha": "9a4f020",
     "date": "2026-12-03",
     "author": "adm01-debug",
     "subject": "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)",
@@ -445996,7 +446011,7 @@
     ]
    },
    {
-    "sha": "308223d0",
+    "sha": "308223d",
     "date": "2026-12-03",
     "author": "adm01-debug",
     "subject": "fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)",
@@ -446005,7 +446020,7 @@
     ]
    },
    {
-    "sha": "d99417fd",
+    "sha": "d99417f",
     "date": "2026-12-03",
     "author": "github-actions[bot]",
     "subject": "chore(db): sincronizar artefatos derivados do banco (#3453)",
@@ -446018,7 +446033,7 @@
     ]
    },
    {
-    "sha": "f3ffcb94",
+    "sha": "f3ffcb9",
     "date": "2026-12-03",
     "author": "adm01-debug",
     "subject": "fix(ia): mascara CPF/CNPJ/cartão no servidor antes de sair para o provedor (L-40) (#3556)",
@@ -446032,7 +446047,7 @@
     ]
    },
    {
-    "sha": "b26c9596",
+    "sha": "b26c959",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)",
@@ -446047,7 +446062,7 @@
     ]
    },
    {
-    "sha": "34b71483",
+    "sha": "34b7148",
     "date": "2026-12-02",
     "author": "adm01-debug",
     "subject": "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão honesta (DASH-008/028/029/082/076, IA-139/133/126/124/121, IA-091/094/142/087, X051, X048, X131, SL-017, E13, E41, SL-071) (#3529)",
@@ -446200,21 +446215,12 @@
      "tests/contracts/ai-image-input.contract.test.ts",
      "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts"
     ]
-   },
-   {
-    "sha": "65707eeb",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)",
-    "files": [
-     "src/hooks/sla/useSLAMetrics.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    7
+    8
    ],
    [
     "supabase/deployment-manifest.json",
