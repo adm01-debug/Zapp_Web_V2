@@ -134,7 +134,13 @@ const PROVEDOR = {
   id: 'p-matriz',
   name: 'Matriz',
   provider_type: 'openai_compatible',
-  api_endpoint: 'https://provedor.teste/v1/chat/completions',
+  // IA-017: o endpoint tem de ser o host VINCULADO ao secret
+  // (`AI_PROVIDER_SECRET_HOSTS` em `_shared/ai-provider-egress.ts`). Com um
+  // host inventado, `requireSecret` recusa antes do despacho
+  // (`ProviderConfigError: Nome de secret inválido para o provedor`) e todo o
+  // bloco (B) media a recusa de configuração em vez do desfecho do provedor.
+  // A rede é dublada neste arquivo, então o host só precisa casar com o vínculo.
+  api_endpoint: 'https://api.openai.com/v1/chat/completions',
   api_key_secret_name: 'OPENAI_API_KEY',
   model: 'gpt-4o',
   system_prompt: null,
