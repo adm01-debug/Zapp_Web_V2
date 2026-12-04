@@ -1024,7 +1024,10 @@ export default function MultiplixView() {
           <AlertDialogHeader>
             <AlertDialogTitle>Iniciar disparo agora?</AlertDialogTitle>
             <AlertDialogDescription>
-              Isso envia mensagens reais no WhatsApp para {selected.size} empresa(s) — sem volta. Confirma?
+              {/* F78: o número que vale é o de MENSAGENS (contatos × blocos), o mesmo
+                  do card da composição. Antes mostrava só as empresas selecionadas,
+                  então quem confirmava via um número menor do que o enviado. */}
+              Isso envia {messageCountLabel} no WhatsApp para {contactCount === 1 ? '1 empresa' : `${contactCount} empresas`} — sem volta. Confirma?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
