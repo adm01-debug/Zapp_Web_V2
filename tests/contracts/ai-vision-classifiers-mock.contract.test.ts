@@ -105,7 +105,7 @@ const ENDPOINT_VISAO = 'https://openrouter.ai/api/v1/chat/completions';
 const MODELO_VISAO = 'google/gemini-3.8-flash';
 
 /** Provedor PADRÃO de texto (DeepSeek): jamais pode receber o pedido de visão. */
-const ENDPOINT_TEXTO_PADRAO = 'https://api.deepseek.test/v1/chat/completions';
+const ENDPOINT_TEXTO_PADRAO = 'https://api.deepseek.com/v1/chat/completions';
 const MODELO_TEXTO_PADRAO = 'deepseek-v4-flash';
 
 /** Modelo fixo do consumidor ANTIGO: não pode reaparecer no corpo da chamada. */
@@ -348,8 +348,12 @@ function linha(over: Record<string, unknown> = {}): Record<string, unknown> {
     id: 'p-base',
     name: 'Base',
     provider_type: 'openai_compatible',
-    api_endpoint: 'https://api.base.test/v1/chat/completions',
-    api_key_secret_name: 'BASE_KEY',
+    // IA-017 (#3502): o par secret↔host tem de existir em
+    // `AI_PROVIDER_SECRET_HOSTS` (`_shared/ai-provider-egress.ts`), senão
+    // `requireSecret` recusa com ProviderConfigError antes do fetch dublado.
+    // A rede é dublada aqui, então o host só precisa casar com o vínculo.
+    api_endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+    api_key_secret_name: 'GROQ_API_KEY',
     model: 'modelo-base',
     system_prompt: null,
     config: {},
