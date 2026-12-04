@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `460ca59392aa46027a459fa6336216b93adaa380` (2026-12-04T09:59:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9f2d258320559fa6a9141eb9c5264615bb899d0f` (2026-12-04T10:15:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4752), Markdown (4012), SQL (3093), JSON (1939), JavaScript (527), Shell (257), Python (125), YAML (43)
+- linguagens: TypeScript (4755), Markdown (4012), SQL (3093), JSON (1939), JavaScript (527), Shell (257), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15114 |
-| arquivos_codigo | 5400 |
-| linhas_codigo | 998169 |
+| arquivos_total | 15117 |
+| arquivos_codigo | 5403 |
+| linhas_codigo | 998365 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 226 |
 | migrations | 1186 |
 | cron_jobs | 31 |
-| testes | 2974 |
+| testes | 2976 |
 | workflows | 26 |
 | scripts | 459 |
 | docs_md | 4012 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/components (54), src/pages (22)
 - componentes: src/components (931), src/pages (31), src/features (2)
 - hooks: src/hooks (469), src/components (74), src/contexts (2)
-- servicos_logica: src/lib (162), src/services (21), src/utils (8)
-- testes: co-localizado (__tests__) (2229), outro (262), co-localizado (*.test) (211)
+- servicos_logica: src/lib (163), src/services (21), src/utils (8)
+- testes: co-localizado (__tests__) (2231), outro (262), co-localizado (*.test) (211)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (310), scripts/ci (43), scripts/e2e-isolated (41)
 - docs: docs (34), (raiz) (15), .github (1)
-- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
+- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"camelCase (74%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -143,7 +143,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/team-chat | 0 | 0 | 22 | 49 | 2 | 12 |
 | hooks/ui | 0 | 0 | 35 | 51 | 4 | 7 |
 | hooks/voice | 0 | 0 | 9 | 1 | 2 | 0 |
-| lib | 0 | 0 | 121 | 19 | 6 | 17 |
+| lib | 0 | 0 | 122 | 19 | 6 | 17 |
 | lib/calls | 0 | 0 | 22 | 2 | 1 | 0 |
 | lib/journey | 0 | 0 | 6 | 0 | 0 | 0 |
 | pages | 1 | 16 | 18 | 562 | 52 | 133 |
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99126 nós · 167279 arestas · 9011 comunidades · grafo do commit `460ca593`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), vitest (1331), @tanstack/react-query (1321), lucide-react (1302), react (1135), TalkXSuppression.tsx (1088), chat.ts (754), cn (592), ref_node_assert (533), ref_node_fs (505), ref_https (452), DashboardWidgetRenderer.tsx (424)
+- 99141 nós · 167316 arestas · 8890 comunidades · grafo do commit `9f2d2583`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), lucide-react (1038), vitest (768), utils.ts (662), react (649), DashboardView.tsx (599), ExternalProductManagement.tsx (595), ref_node_fs (552), cn (541), ai-generate.ts (531), workItem.types.ts (493), @tanstack/react-query (483)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `9f2d2583` feat(dashboard): DASH-040 orçamento de latência por widget (#3584)
 - 2026-12-04 `460ca593` infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)
 - 2026-12-04 `f05d1f4b` fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)
 - 2026-12-04 `0ef2489e` Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `b26c9596` fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)
 - 2026-12-02 `34b71483` Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão hone
 - 2026-12-02 `65707eeb` fix: tipar p_since como undefined em sla_first_response_by_actor (#3537)
-- 2026-12-02 `d536c046` Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

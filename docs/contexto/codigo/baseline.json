@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "460ca59392aa46027a459fa6336216b93adaa380",
+  "commit": "9f2d258320559fa6a9141eb9c5264615bb899d0f",
   "branch": "main",
-  "data_commit": "2026-12-04T09:59:14Z",
+  "data_commit": "2026-12-04T10:15:29Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9f2d2583",
+    "data": "2026-12-04",
+    "assunto": "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)"
+   },
    {
     "sha": "460ca593",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "d8ff4f15",
     "data": "2026-12-02",
     "assunto": "Team Chat: presença real dos colegas e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) (#3515)"
-   },
-   {
-    "sha": "d8956015",
-    "data": "2026-12-02",
-    "assunto": "Chat de equipe: entrada por código no canal bloqueado; catálogo sem carrinho; Talk X sem rascunho morto (C-03/C-17/C-11)"
    }
   ],
-  "arquivos_mudados_7d": 914,
+  "arquivos_mudados_7d": 917,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 432
+    "mudancas": 430
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 184
+    "mudancas": 186
    },
    {
     "pasta": "src/hooks/integrations",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15114,
-  "arquivos_codigo": 5400,
-  "linhas_codigo": 998169,
+  "arquivos_total": 15117,
+  "arquivos_codigo": 5403,
+  "linhas_codigo": 998365,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2974,
+  "testes": 2976,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4012
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2428,
-   "linhas": 412922
+   "arquivos": 2429,
+   "linhas": 412973
   },
   "src/config": {
    "arquivos": 3,
@@ -783,8 +783,8 @@
    "linhas": 16259
   },
   "src/lib": {
-   "arquivos": 312,
-   "linhas": 41139
+   "arquivos": 314,
+   "linhas": 41284
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -3736,7 +3736,7 @@
     "KpiDelta"
    ],
    "export_default": null,
-   "linhas": 340,
+   "linhas": 350,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useReducedMotion"

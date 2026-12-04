@@ -2002,8 +2002,8 @@
   {
    "modulo": "components/dashboard",
    "arquivos": 75,
-   "testes": 57,
-   "linhas": 10190,
+   "testes": 58,
+   "linhas": 10200,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -2153,7 +2153,8 @@
     "warroom-alerts-realtime"
    ],
    "env": [
-    "DEV"
+    "DEV",
+    "NODE_ENV"
    ],
    "flags": [
     "FEATURE_CTA",
@@ -7797,6 +7798,7 @@
    ],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED"
    ],
@@ -14878,9 +14880,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 121,
+   "arquivos": 122,
    "testes": 0,
-   "linhas": 11241,
+   "linhas": 11330,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14959,6 +14961,7 @@
    ],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
    "flags": [],
@@ -15123,7 +15126,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 119,
+   "testes": 120,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "460ca59392aa46027a459fa6336216b93adaa380",
+  "sha": "9f2d258320559fa6a9141eb9c5264615bb899d0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 10:03 UTC",
-  "files_total": 14962,
-  "code_files": 8466,
-  "code_lines": 1279926
+  "generated_at": "2026-12-04 10:18 UTC",
+  "files_total": 14965,
+  "code_files": 8469,
+  "code_lines": 1280122
  },
  "version": "1.3.2",
- "facts_hash": "7d993eec24b2cc23",
+ "facts_hash": "b71777042391336d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3093,
-   ".tsx": 2608,
-   ".ts": 2139,
+   ".tsx": 2609,
+   ".ts": 2141,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -74710,7 +74710,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2430,
+  "components_count": 2431,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78264,8 +78264,8 @@
   },
   {
    "module": "src/components",
-   "files": 2428,
-   "lines": 412922,
+   "files": 2429,
+   "lines": 412973,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78942,8 +78942,8 @@
   },
   {
    "module": "src/lib",
-   "files": 312,
-   "lines": 41139,
+   "files": 314,
+   "lines": 41284,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -84575,7 +84575,8 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "src/components/errors/ErrorBoundary.tsx",
-    "src/components/team-chat/TeamChatPanel.tsx"
+    "src/components/team-chat/TeamChatPanel.tsx",
+    "src/lib/widgetLatency.ts"
    ],
    "NO_PROXY": [
     "scripts/ci/edge-http-harness.unit.mjs"
@@ -105660,6 +105661,10 @@
     "text": "degenera para o FCP, que é o limite inferior correto."
    },
    {
+    "file": "src/lib/widgetLatency.ts",
+    "text": "* O resultado é publicado em `window.__zappWidgetLatency` (somente em dev/teste ou"
+   },
+   {
     "file": "src/lib/aiJobs/status.ts",
     "text": "terminal porque o efeito externo já pode ter acontecido e o sistema não pode"
    },
@@ -121194,6 +121199,11 @@
     "file": "src/lib/web-vitals.ts",
     "name": "TTI_QUIET_MS",
     "value": "5000"
+   },
+   {
+    "file": "src/lib/widgetLatency.ts",
+    "name": "WIDGET_BUDGET_MS",
+    "value": "2500"
    },
    {
     "file": "src/lib/assistant/dailyBrief.ts",
@@ -158268,6 +158278,18 @@
    {
     "file": "src/components/dashboard/overview/__tests__/DailyMetricsKpis.test.tsx",
     "name": "dia sem amostra de tempo não entra como zero na mini-série"
+   },
+   {
+    "file": "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
+    "name": "DashboardKpiCard — orçamento de latência (DASH-040)"
+   },
+   {
+    "file": "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
+    "name": "mede do skeleton até o dado real e publica a amostra do card"
+   },
+   {
+    "file": "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
+    "name": "carregando não fecha a medição cedo"
    },
    {
     "file": "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
@@ -219760,6 +219782,30 @@
    {
     "file": "src/lib/__tests__/web-vitals-fcp-tti.test.ts",
     "name": "fecha no pagehide quando a janela de silêncio não chegou a completar"
+   },
+   {
+    "file": "src/lib/__tests__/widgetLatency.test.ts",
+    "name": "medidor de latência por widget (DASH-040)"
+   },
+   {
+    "file": "src/lib/__tests__/widgetLatency.test.ts",
+    "name": "marca dentro do orçamento quando o dado chega antes do teto"
+   },
+   {
+    "file": "src/lib/__tests__/widgetLatency.test.ts",
+    "name": "marca estouro quando o card passa do teto"
+   },
+   {
+    "file": "src/lib/__tests__/widgetLatency.test.ts",
+    "name": "a segunda exibição não reescreve a primeira pintura"
+   },
+   {
+    "file": "src/lib/__tests__/widgetLatency.test.ts",
+    "name": "fechar sem ter aberto não inventa amostra"
+   },
+   {
+    "file": "src/lib/__tests__/widgetLatency.test.ts",
+    "name": "publica as amostras para inspeção em window"
    },
    {
     "file": "src/lib/__tests__/zappSchemas.test.ts",
@@ -328462,7 +328508,7 @@
   },
   "src/components/dashboard/overview/DashboardKpiCard.tsx": {
    "path": "src/components/dashboard/overview/DashboardKpiCard.tsx",
-   "lines": 340,
+   "lines": 350,
    "exports": [
     "type KpiDelta",
     "function DashboardKpiCard"
@@ -328654,6 +328700,17 @@
     "erro da RPC mostra estado de erro, não o vazio",
     "staff com série mostra total do período, variação do último dia e mini-série",
     "dia sem amostra de tempo não entra como zero na mini-série"
+   ]
+  },
+  "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx": {
+   "path": "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "doc": "DASH-040 — o card mede a própria latência até a primeira exibição do dado.",
+   "tests": [
+    "DashboardKpiCard — orçamento de latência (DASH-040)",
+    "mede do skeleton até o dado real e publica a amostra do card",
+    "carregando não fecha a medição cedo"
    ]
   },
   "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx": {
@@ -400925,6 +400982,32 @@
    ],
    "doc": "WebAuthn utility functions for buffer/base64url conversions and device detection."
   },
+  "src/lib/widgetLatency.ts": {
+   "path": "src/lib/widgetLatency.ts",
+   "lines": 89,
+   "exports": [
+    "const WIDGET_BUDGET_MS",
+    "interface LatencySample",
+    "function widgetBudgetMs",
+    "function startWidgetClock",
+    "function finishWidgetClock",
+    "function latencySamples",
+    "function resetLatencyForTests"
+   ],
+   "env": [
+    "NODE_ENV"
+   ],
+   "params": [
+    {
+     "name": "WIDGET_BUDGET_MS",
+     "value": "2500"
+    }
+   ],
+   "rule_comments": [
+    "* O resultado é publicado em `window.__zappWidgetLatency` (somente em dev/teste ou"
+   ],
+   "doc": "DASH-040 — orçamento de desempenho por widget. Cada card do Dashboard tem um teto de tempo entre o mount e a primeira exibição de dado real (a troca de skeleton por conteúdo). O medidor fica no card, então a medição vale para qualquer indicador que use o card, sem instrumentar cada hook. O resultado …"
+  },
   "src/lib/zappSchemas.ts": {
    "path": "src/lib/zappSchemas.ts",
    "lines": 47,
@@ -403337,6 +403420,20 @@
     "sem long task depois do FCP, o TTI vale o próprio FCP",
     "long task anterior ao FCP não empurra o TTI para trás (TTI é sempre >= FCP)",
     "fecha no pagehide quando a janela de silêncio não chegou a completar"
+   ]
+  },
+  "src/lib/__tests__/widgetLatency.test.ts": {
+   "path": "src/lib/__tests__/widgetLatency.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "doc": "DASH-040 — orçamento de desempenho por widget.",
+   "tests": [
+    "medidor de latência por widget (DASH-040)",
+    "marca dentro do orçamento quando o dado chega antes do teto",
+    "marca estouro quando o card passa do teto",
+    "a segunda exibição não reescreve a primeira pintura",
+    "fechar sem ter aberto não inventa amostra",
+    "publica as amostras para inspeção em window"
    ]
   },
   "src/lib/__tests__/zappSchemas.test.ts": {
@@ -444118,10 +444215,23 @@
   }
  },
  "git": {
-  "sha": "460ca59392aa46027a459fa6336216b93adaa380",
+  "sha": "9f2d258320559fa6a9141eb9c5264615bb899d0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9f2d2583",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "src/components/dashboard/overview/DashboardKpiCard.tsx",
+     "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
+     "src/lib/__tests__/widgetLatency.test.ts",
+     "src/lib/widgetLatency.ts"
+    ]
+   },
    {
     "sha": "460ca593",
     "date": "2026-12-04",
@@ -444743,15 +444853,6 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "62e47abc",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)",
-    "files": [
-     "src/components/talkx/__tests__/TalkXCampaignScheduled.start-guard.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -444766,6 +444867,10 @@
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/components/dashboard/overview/DashboardKpiCard.tsx",
+    2
    ],
    [
     "docs/PRONTO_PRODUCAO.md",
@@ -444808,31 +444913,27 @@
     2
    ],
    [
+    "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    1
+   ],
+   [
+    "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/widgetLatency.test.ts",
+    1
+   ],
+   [
+    "src/lib/widgetLatency.ts",
+    1
+   ],
+   [
     ".github/workflows/ci.yml",
     1
    ],
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md",
-    1
-   ],
-   [
-    "src/hooks/analytics/__tests__/useRealtimeDashboard.deltaMinuto.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/analytics/useRealtimeDashboard.ts",
-    1
-   ],
-   [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai-guards.ts",
     1
    ]
   ]

@@ -1570,7 +1570,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1685
+   "arquivos_puxados": 1686
   },
   {
    "protegida": false,
@@ -5198,7 +5198,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 209
+   "arquivos_puxados": 210
   },
   {
    "id": "diagnostics",
@@ -8614,7 +8614,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 294
+   "arquivos_puxados": 295
   },
   {
    "id": "talkx-kit",

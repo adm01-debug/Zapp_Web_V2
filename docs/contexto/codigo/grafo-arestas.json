@@ -2441,7 +2441,8 @@
   ],
   "src/components/dashboard/overview/DashboardKpiCard.tsx": [
    "src/components/ui/skeleton.tsx",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/widgetLatency.ts"
   ],
   "src/components/dashboard/overview/DashboardKpiRow.tsx": [
    "src/components/dashboard/overview/DashboardKpiCard.tsx",

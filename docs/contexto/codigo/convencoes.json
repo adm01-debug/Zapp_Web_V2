@@ -17,12 +17,12 @@
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (162)",
+   "src/lib (163)",
    "src/services (21)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2229)",
+   "co-localizado (__tests__) (2231)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)",
    "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)",
    "fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)",
    "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)",
-   "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)",
-   "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)"
+   "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
