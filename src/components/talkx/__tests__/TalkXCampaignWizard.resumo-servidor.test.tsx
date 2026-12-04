@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
@@ -47,6 +47,8 @@ vi.mock('@/hooks/integrations/useTalkXSegments', async (importOriginal) => {
   return {
     ...actual,
     useTalkXSegments: () => ({ segments: [] }),
+    // X125: o número de contatos vinculados ao CRM 360 decide se a origem está liberada.
+    useSegmentLibraryStats: () => ({ data: { crm360_connected: 812 }, isLoading: false, isError: false }),
     countAudience: countAudienceMock,
     resolveAudience: resolveAudienceMock,
   };
@@ -105,6 +107,7 @@ type PostgrestChain = {
   eq: () => PostgrestChain;
   order: () => PostgrestChain;
   range: () => Promise<{ data: { contact_id: string }[]; error: null }>;
+  then?: (resolve: (value: { data: unknown[]; error: null }) => unknown) => void;
 };
 
 function mockDraftRecipients(contactIds: string[]): void {
@@ -115,6 +118,23 @@ function mockDraftRecipients(contactIds: string[]): void {
     range: () => Promise.resolve({ data: contactIds.map((contact_id) => ({ contact_id })), error: null }),
   };
   fromMock.mockImplementation((table: string) => (table === 'talkx_recipients' ? chain : undefined));
+}
+
+/**
+ * X125 ? a origem CRM 360 s? libera o passo 1 com uma conex?o WhatsApp
+ * confirmada, ent?o o teste fornece uma conex?o viva.
+ */
+function mockLiveConnection(): Record<string, unknown> {
+  const chain: Record<string, unknown> = {};
+  chain.select = () => chain;
+  chain.eq = () => chain;
+  chain.not = () => chain;
+  chain.neq = () => chain;
+  chain.then = (resolve: (v: unknown) => void) => resolve({
+    data: [{ id: 'c1', name: 'WhatsApp', phone_number: '5511999999999', status: 'connected', instance_id: 'inst-1' }],
+    error: null,
+  });
+  return chain;
 }
 
 beforeEach(() => {
@@ -176,22 +196,29 @@ describe('WizardRail — resumo da campanha calculado no servidor (X131)', () =>
     expect(tileText('Bloqueados por supressão')).toContain('…');
   });
 
-  it('origem crm360: resumo indisponível, RPC de audiência nunca chamada', () => {
-    rpcMock.mockResolvedValue({ data: { mode: 'count', matched: 100, eligible: 80, suppressed: 20 }, error: null });
+  it('origem crm360: o público é o universo vinculado, lido do servidor (X125)', async () => {
+    rpcMock.mockImplementation(async (name: string) => {
+      if (name === 'talkx_crm360_contact_count') return { data: 812, error: null };
+      return { data: { mode: 'count', matched: 100, eligible: 80, suppressed: 20 }, error: null };
+    });
+    const live = mockLiveConnection();
+    fromMock.mockImplementation((table: string) => {
+      return table === 'whatsapp_connections' ? live : undefined;
+    });
 
     render(
-      <TalkXCampaignWizard campaign={{ audience_source: 'crm360' } as TalkXCampaign} onClose={vi.fn()} />,
+      <TalkXCampaignWizard campaign={{ name: 'Campanha CRM 360', audience_source: 'crm360', connection_id: 'c1' } as TalkXCampaign} onClose={vi.fn()} />,
       { wrapper },
     );
 
-    // Os tiles mostram '—' em vez de 0 (que seria um número real enganoso).
-    expect(tileText('Público total (estimado)')).toContain('—');
-    expect(tileText('Elegíveis para envio')).toContain('—');
-    expect(tileText('Bloqueados por supressão')).toContain('—');
-    // A RPC de audiência não é chamada porque a origem não tem filtro.
+    // O número vem de talkx_crm360_contact_count, não de seleção local nenhuma.
+    await waitFor(() => expect(rpcMock).toHaveBeenCalledWith('talkx_crm360_contact_count', expect.anything()));
+    fireEvent.click(await screen.findByRole('button', { name: /Continuar/i }));
+    await waitFor(() => expect(tileText('Público total (estimado)')).toContain('812'));
+    expect(rpcMock).toHaveBeenCalledWith('talkx_crm360_contact_count', expect.anything());
+    // A RPC de audiência ZAPP não é usada por essa origem.
     expect(rpcMock).not.toHaveBeenCalledWith('talkx_resolve_audience', expect.anything());
   });
-
   it('segmento sem segmentId escolhido: resumo indisponível, RPC nunca chamada', () => {
     rpcMock.mockResolvedValue({ data: { mode: 'count', matched: 100, eligible: 80, suppressed: 20 }, error: null });
 

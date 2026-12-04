@@ -84,10 +84,10 @@ export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'arr
   { value: 'group_category', label: 'Grupo', kind: 'enum', category: 'basico', options: GROUP_CATEGORIES.map((c) => c.value) },
   { value: 'email', label: 'E-mail', kind: 'text', category: 'basico' },
   { value: 'channel_type', label: 'Canal de origem', kind: 'text', category: 'basico' },
-  // Origem do lead: nada preenche contacts.lead_origin de forma padronizada no
-  // momento — filtrar por ela retornaria sempre vazio. Fica "em breve" até
-  // existir pipeline de atribuição de origem no banco.
-  { value: 'lead_origin', label: 'Origem do lead', kind: 'text', category: 'basico', comingSoon: true },
+  // X056 — a origem do lead passa a ser preenchida: `talkx_apply_contact_attributes_batch`
+  // reflete o `lead_source` do CRM 360 em `contacts.lead_origin` (lote de atributos),
+  // então filtrar por ela deixa de retornar sempre vazio.
+  { value: 'lead_origin', label: 'Origem do lead', kind: 'text', category: 'basico' },
   { value: 'assigned_to', label: 'Responsável', kind: 'uuid', category: 'comercial' },
   // Tipos de contato e status de conversa vem das fontes canonicas: uma regra de segmento
   // nunca pode oferecer valor que o banco rejeita (a lista local tinha 'lead'/'sicoob_gifts',

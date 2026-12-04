@@ -2,7 +2,7 @@ import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useTalkX, TalkXCampaign } from '@/hooks/integrations/useTalkX';
-import { useTalkXSegments, resolveAudience, countAudience, RULE_FIELDS, RULE_OPS, emptyRules, type SegmentRules, type SegmentRule, type SegmentRuleGroup, type RuleField, type RuleOp } from '@/hooks/integrations/useTalkXSegments';
+import { useTalkXSegments, useSegmentLibraryStats, resolveAudience, countAudience, RULE_FIELDS, RULE_OPS, emptyRules, type SegmentRules, type SegmentRule, type SegmentRuleGroup, type RuleField, type RuleOp } from '@/hooks/integrations/useTalkXSegments';
 import { useTalkXTemplates } from '@/hooks/integrations/useTalkXTemplates';
 import { fromTable } from '@/lib/supabaseHelpers';
 import { fetchAllRows } from '@/lib/fetchAllRows';
@@ -442,6 +442,9 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     refetch: refetchSegments,
   } = useTalkXSegments();
   const { templates } = useTalkXTemplates();
+  // X125 — "CRM 360° conectados" decide se a origem CRM 360 pode ser escolhida.
+  const { data: libraryStats } = useSegmentLibraryStats();
+  const crm360Connected = libraryStats?.crm360_connected ?? 0;
   const { profile } = useAuth();
 
   const [step, setStep] = useState<WizardStep>(() => initial?.step ?? initialWizardStep(campaign?.draft_step));
@@ -768,6 +771,19 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   });
   const { data: segmentUnionTotal } = segmentUnionQuery;
 
+  // X125 — público CRM 360: o servidor devolve o universo dos contatos vinculados
+  // (talkx_crm360_contact_count), não mais "?" sem saída.
+  const crm360CountQuery = useQuery({
+    queryKey: ['talkx-crm360-contact-count', crm360Connected],
+    enabled: audienceSource === 'crm360',
+    queryFn: async () => {
+      const rpc = supabase.rpc.bind(supabase) as unknown as (name: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
+      const { data, error } = await rpc('talkx_crm360_contact_count', {});
+      if (error) throw new Error(error.message);
+      return Number(data ?? 0);
+    },
+  });
+
   // Falha ou carregamento das consultas de audiência NÃO é público vazio: o
   // passo 1 só libera depois de o servidor confirmar a origem escolhida e a
   // contagem correspondente.
@@ -775,12 +791,16 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     ? contactsQuery.error ?? audienceCountQuery.error
     : audienceSource === 'segment'
       ? segmentsError ?? segmentUnionQuery.error
-      : null) as Error | null;
+      : audienceSource === 'crm360'
+        ? crm360CountQuery.error
+        : null) as Error | null;
   const audienceQueryLoading = audienceSource === 'contacts'
     ? contactsQuery.isLoading || audienceCountQuery.isLoading
     : audienceSource === 'segment'
       ? segmentsLoading || (segmentIds.length > 0 && segmentUnionQuery.isLoading)
-      : false;
+      : audienceSource === 'crm360'
+        ? crm360CountQuery.isLoading
+        : false;
   const audienceQueryReady = audienceSource === 'contacts'
     ? contactsQuery.isSuccess && audienceCountQuery.isSuccess && !audienceQueryError
     : audienceSource === 'segment'
@@ -791,15 +811,19 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
         && selectedSegments.every((segment) => segment.status === 'active')
         && segmentUnionQuery.isSuccess
         && !audienceQueryError
-      : false;
+      : audienceSource === 'crm360'
+        ? crm360CountQuery.isSuccess && !audienceQueryError
+        : false;
 
   const refetchAudience = useCallback(async () => {
     if (audienceSource === 'contacts') {
       await Promise.all([contactsQuery.refetch(), audienceCountQuery.refetch()]);
     } else if (audienceSource === 'segment') {
       await Promise.all([refetchSegments(), ...(segmentIds.length > 0 ? [segmentUnionQuery.refetch()] : [])]);
+    } else if (audienceSource === 'crm360') {
+      await crm360CountQuery.refetch();
     }
-  }, [audienceSource, contactsQuery, audienceCountQuery, refetchSegments, segmentIds.length, segmentUnionQuery]);
+  }, [audienceSource, contactsQuery, audienceCountQuery, refetchSegments, segmentIds.length, segmentUnionQuery, crm360CountQuery]);
 
   const companies = useMemo(() => {
     if (!contacts) return [] as string[];
@@ -861,7 +885,12 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   }, []);
 
   /** Público total: união dos segmentos via RPC (deduplica contatos em mais de um segmento). */
-  const audienceTotal = audienceSource === 'segment' ? (segmentUnionTotal ?? 0) : selectedContacts.length;
+  // X125 — CRM 360 não usa seleção manual: o público é o universo vinculado.
+  const audienceTotal = audienceSource === 'segment'
+    ? (segmentUnionTotal ?? 0)
+    : audienceSource === 'crm360'
+      ? (crm360CountQuery.data ?? 0)
+      : selectedContacts.length;
   /** Bloqueados por supressão dentro do público (calculado no servidor — X017). */
   const suppressedCount = useMemo(() => {
     if (audienceSource !== 'contacts') return 0;
@@ -977,7 +1006,8 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
       && audienceQueryReady
       && (audienceSource === 'segment'
         ? segmentIds.length > 0 && selectedSegments.length === segmentIds.length && (segmentUnionTotal ?? 0) > 0
-        : audienceSource === 'contacts' ? selectedContacts.length > 0 : false),
+        : audienceSource === 'contacts' ? selectedContacts.length > 0
+        : audienceSource === 'crm360' ? (crm360CountQuery.data ?? 0) > 0 : false),
     // V26 — só-mídia passa: aceita texto OU uma mídia real (URL preenchida; a RPC
     // exige media_url e media_type juntos, então um tipo sem URL não pode avançar).
     // X128 — o teto do provedor bloqueia o passo: acima de MESSAGE_LIMIT a própria
@@ -1341,7 +1371,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   return {
     step, setStep, canProceed, draftCampaignId, draftRevision,
     name, setName, description, setDescription, objective, setObjective,
-    audienceSource, setAudienceSource, segmentIds, setSegmentIds, segmentSearch, setSegmentSearch, toggleSegmentId, segments, selectedSegments, segmentEstimates, segmentUnionTotal,
+    audienceSource, setAudienceSource, crm360Connected, segmentIds, setSegmentIds, segmentSearch, setSegmentSearch, toggleSegmentId, segments, selectedSegments, segmentEstimates, segmentUnionTotal,
     templateId, applyTemplate, templates, selectedTemplate,
     // V26 — versão do template aplicada (talkx_template_versions.id do conteúdo
     // vivo, via current_version_id); nula quando o template não tem versão corrente.

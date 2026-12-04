@@ -855,8 +855,10 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       if (externalIds.length === 0) {
         data = { received: contactIds.length, linked: 0, updated: 0 };
       } else {
+        // X056 · cidade/UF vêm no mesmo lote: sem elas a projeção `talkx_contact_attributes`
+        // e `contacts` ficavam 0% preenchidas e o filtro de localização não achava ninguém.
         const result = await withTimeout(externalClient.from('contacts')
-          .select('id,relationship_stage,relationship_score,sentiment,source')
+          .select('id,relationship_stage,relationship_score,sentiment,source,city,state')
           .in('id', externalIds));
         if (result.error) throw new Error(`CRM_ATTR_READ:${result.error.code || 'unknown'}`);
         const byExternal = new Map<string, Record<string, unknown>>();
@@ -873,6 +875,8 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
             relationship_score: typeof origem.relationship_score === 'number' ? origem.relationship_score : null,
             crm_sentiment: sentimento,
             lead_source: nonEmptyText(origem.source),
+            city: nonEmptyText(origem.city),
+            state: nonEmptyText(origem.state),
           }];
         });
         const { data: updated, error: writeError } = rows.length > 0

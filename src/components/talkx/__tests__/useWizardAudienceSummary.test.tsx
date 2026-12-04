@@ -44,7 +44,7 @@ describe('useWizardAudienceSummary (X131)', () => {
   it('segmentos escolhidos: números e duração do servidor', () => {
     const { result } = renderHook(() => useWizardAudienceSummary(edWith({ audienceSource: 'segment', segmentIds: ['seg-a'] })));
 
-    expect(summaryMock).toHaveBeenCalledWith({ rules: null, segmentIds: ['seg-a'], enabled: true });
+    expect(summaryMock).toHaveBeenCalledWith({ rules: null, segmentIds: ['seg-a'], crm360: false, enabled: true });
     expect(result.current.status).toBe('server');
     expect(result.current.eligible).toBe(1187);
     expect(result.current.suppressed).toBe(61);
