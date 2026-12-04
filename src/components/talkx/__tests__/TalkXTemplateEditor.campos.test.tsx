@@ -27,6 +27,12 @@ const mocks = vi.hoisted(() => ({
   ],
 }));
 
+// X095: o editor de template monta o dropzone, que lê o perfil para montar o caminho
+// `talkx-media/<profile_id>/...` do upload.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'profile-1' } }),
+}));
+
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() } }));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
@@ -113,6 +119,18 @@ describe('X094 — campos do editor (descrição) e trilha dentro do shell', () 
     expect(trilha).toHaveTextContent('Talk X');
     expect(trilha).toHaveTextContent('Campanhas');
     expect(trilha).toHaveTextContent('Templates');
+  });
+
+  // X095 — o template era o único lugar onde a mídia entrava só por URL colada.
+  // O dropzone (o mesmo do wizard) passou a ser montado quando o template tem mídia.
+  it('mídia do template entra pelo dropzone, não por URL colada (X095)', () => {
+    renderEditor();
+
+    expect(screen.queryByText(/Adicionar mídia/)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Imagem$/ }));
+
+    expect(screen.getByText(/Adicionar mídia/)).toBeTruthy();
   });
 });
 
