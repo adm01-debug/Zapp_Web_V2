@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1186,
+ "migrations": 1187,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -579,6 +579,7 @@
   "talkx_connection_send_budget",
   "talkx_connection_send_budget_internal",
   "talkx_contact_attributes_batch",
+  "talkx_current_profile_id",
   "talkx_delete_link",
   "talkx_engine_alerts",
   "talkx_engine_cron_runs",
@@ -24468,8 +24469,20 @@
      "tipo": "permissive"
     },
     {
+     "nome": "talkx_media_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "talkx_media_delete_proprio_ou_admin",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "talkx_media_insert",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -24480,8 +24493,20 @@
      "tipo": "permissive"
     },
     {
+     "nome": "talkx_media_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "talkx_media_select_proprio_ou_admin",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "talkx_media_update",
+     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },

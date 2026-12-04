@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7dcb957871a5aa5a52acb41ee9fe52da72e9d803",
+  "commit": "6c4adf165f51c74690fe1065f851050de59cc208",
   "branch": "main",
-  "data_commit": "2026-12-04T12:43:52Z",
+  "data_commit": "2026-12-04T14:21:29Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6c4adf16",
+    "data": "2026-12-04",
+    "assunto": "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)"
+   },
    {
     "sha": "7dcb9578",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "3fd97b0c",
     "data": "2026-12-02",
     "assunto": "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)"
-   },
-   {
-    "sha": "a188d90c",
-    "data": "2026-12-02",
-    "assunto": "Inventário do banco passa a cobrir sla_violations e conversation_ownership (destrava o types-sync) (#3532)"
    }
   ],
-  "arquivos_mudados_7d": 935,
+  "arquivos_mudados_7d": 936,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15118,
+  "arquivos_total": 15119,
   "arquivos_codigo": 5403,
   "linhas_codigo": 998716,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 555,
   "edge_functions": 94,
   "tabelas": 226,
-  "migrations": 1186,
+  "migrations": 1187,
   "cron_jobs": 31,
   "testes": 2976,
   "workflows": 26,

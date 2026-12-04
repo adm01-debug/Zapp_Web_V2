@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7dcb957871a5aa5a52acb41ee9fe52da72e9d803",
+  "sha": "6c4adf165f51c74690fe1065f851050de59cc208",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 13:28 UTC",
-  "files_total": 14966,
-  "code_files": 8469,
-  "code_lines": 1280473
+  "generated_at": "2026-12-04 14:42 UTC",
+  "files_total": 14967,
+  "code_files": 8470,
+  "code_lines": 1280559
  },
  "version": "1.3.2",
- "facts_hash": "02fb9966fae3bb47",
+ "facts_hash": "b18786938ecf4b69",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3093,
+   ".sql": 3094,
    ".tsx": 2609,
    ".ts": 2141,
    ".mjs": 499,
@@ -25037,6 +25037,46 @@
     "src": "supabase/migrations/20261129160000_ia108_lease_de_posse_bot_atendente.sql"
    },
    {
+    "name": "talkx_media_select",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "check": "",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "name": "talkx_media_insert",
+    "table": "storage.objects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "name": "talkx_media_update",
+    "table": "storage.objects",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "check": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "name": "talkx_media_delete",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "check": "",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
     "name": "Users can update own notifications",
     "table": "notifications",
     "cmd": "UPDATE",
@@ -36155,6 +36195,19 @@
      "talkx_recipients",
      "v_campaign",
      "v_personalized"
+    ]
+   },
+   "talkx_current_profile_id": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select p.id from public.profiles p where p.user_id = auth.uid() limit 1",
+    "raises": [],
+    "tables": [
+     "profiles"
     ]
    },
    "uid": {
@@ -49353,6 +49406,7 @@
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+   "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -65126,6 +65180,22 @@
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_current_profile_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_current_profile_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -79931,8 +80001,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1186,
-   "lines": 120566,
+   "files": 1187,
+   "lines": 120652,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -247484,6 +247554,46 @@
     "src": "supabase/migrations/20261129160000_ia108_lease_de_posse_bot_atendente.sql"
    },
    {
+    "name": "talkx_media_select",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "check": "",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "name": "talkx_media_insert",
+    "table": "storage.objects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "name": "talkx_media_update",
+    "table": "storage.objects",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "check": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "name": "talkx_media_delete",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+    "check": "",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
     "name": "Users can update own notifications",
     "table": "notifications",
     "cmd": "UPDATE",
@@ -258604,6 +258714,19 @@
      "v_personalized"
     ]
    },
+   "talkx_current_profile_id": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select p.id from public.profiles p where p.user_id = auth.uid() limit 1",
+    "raises": [],
+    "tables": [
+     "profiles"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -269122,6 +269245,7 @@
    "is_last_team_conversation_owner",
    "is_privileged_contact_caller",
    "is_team_conversation_member",
+   "talkx_current_profile_id",
    "uid"
   ],
   "matrix": {
@@ -271456,7 +271580,8 @@
      "authenticated: objects.bucket_id = 'team-chat-files' AND ( public.is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1",
      "authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(",
      "authenticated: bucket_id = 'audio-messages' and exists ( select 1 from public.whisper_messages as w where w.audio_path = storage.objects.nam",
-     "authenticated: objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND EXISTS ( SELECT 1 FROM public.messages m "
+     "authenticated: objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND EXISTS ( SELECT 1 FROM public.messages m ",
+     "authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text"
     ],
     "INSERT": [
      "authenticated: ((bucket_id = 'custom-emojis'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())",
@@ -271466,7 +271591,8 @@
      "authenticated: bucket_id = 'team-chat-files' AND (storage.foldername(name))[1] = (public.current_profile_id())::text",
      "authenticated: bucket_id = 'avatars' AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin(auth.uid()))",
      "authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te",
-     "authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid("
+     "authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(",
+     "authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text"
     ],
     "UPDATE": [
      "authenticated: ((bucket_id = 'audio-messages'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (",
@@ -271474,7 +271600,8 @@
      "authenticated: ((bucket_id = 'stickers'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())::tex",
      "authenticated: bucket_id = 'avatars' AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin(auth.uid()))",
      "authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te",
-     "authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid("
+     "authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(",
+     "authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text"
     ],
     "DELETE": [
      "authenticated: ((bucket_id = 'team-chat-files'::text) AND is_admin_or_supervisor(auth.uid()))",
@@ -271486,7 +271613,8 @@
      "authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te",
      "authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(",
      "authenticated: bucket_id = 'audio-memes' AND public.is_admin_or_supervisor((SELECT auth.uid()))",
-     "authenticated: bucket_id = 'team-chat-files' AND (storage.foldername(name))[1] = (public.current_profile_id())::text"
+     "authenticated: bucket_id = 'team-chat-files' AND (storage.foldername(name))[1] = (public.current_profile_id())::text",
+     "authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text"
     ]
    },
    "supabase_migrations.version_reservations": {
@@ -273860,6 +273988,7 @@
    "talkx_compile_segment_rules",
    "talkx_connection_send_budget",
    "talkx_connection_send_budget_internal",
+   "talkx_current_profile_id",
    "talkx_delete_link",
    "talkx_engine_alerts",
    "talkx_engine_cron_runs",
@@ -289401,6 +289530,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_current_profile_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_current_profile_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
    },
    {
     "kind": "grant",
@@ -440253,6 +440398,10 @@
    "lines": 147,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql": {
+   "path": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
+   "lines": 86
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -444291,10 +444440,20 @@
   }
  },
  "git": {
-  "sha": "7dcb957871a5aa5a52acb41ee9fe52da72e9d803",
+  "sha": "6c4adf165f51c74690fe1065f851050de59cc208",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6c4adf16",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
+     "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
+    ]
+   },
    {
     "sha": "7dcb9578",
     "date": "2026-12-04",
@@ -444882,36 +445041,6 @@
      "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
      "src/hooks/ui/__tests__/useMediaQuery.test.ts",
      "src/hooks/ui/useMediaQuery.ts"
-    ]
-   },
-   {
-    "sha": "d8ff4f15",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Team Chat: presença real dos colegas e saída de grupo com promoção de dono (F73/TC-66, F46/TC-004/TC-38) (#3515)",
-    "files": [
-     "docs/pendencias/presena-a-real-f73.md",
-     "docs/pendencias/presena-a-real-tc66.md",
-     "docs/pendencias/sair-remover-membro-com-promoa-a-o-de-dono-f46.md",
-     "docs/pendencias/sair-remover-membro-com-promoa-a-o-de-dono-tc004.md",
-     "docs/pendencias/sair-remover-membro-com-promoa-a-o-de-dono-tc38.md",
-     "src/components/team-chat/GroupManagementDialog.tsx",
-     "src/components/team-chat/TeamChatHeader.tsx",
-     "src/components/team-chat/TeamChatPanel.tsx",
-     "src/components/team-chat/TeamMemberDetails.tsx",
-     "src/components/team-chat/TeamMemberProfileHeader.tsx",
-     "src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx",
-     "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
-     "src/components/team-chat/__tests__/TeamMemberDetails.aniversarios.test.tsx",
-     "src/components/team-chat/__tests__/TeamMemberProfileHeader.presenca.test.tsx",
-     "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
-     "src/components/team-chat/teamPresence.ts",
-     "src/components/team-chat/useTeamChatPanel.ts",
-     "src/hooks/team-chat/README.md",
-     "src/hooks/team-chat/__tests__/useTeamChatMutations.membership.test.tsx",
-     "src/hooks/team-chat/__tests__/useTeamMemberDetails.profiles-rpc.test.tsx",
-     "src/hooks/team-chat/useTeamChatMutations.ts",
-     "src/hooks/team-chat/useTeamMemberDetails.ts"
     ]
    }
   ],

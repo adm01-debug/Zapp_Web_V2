@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)",
    "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)",
    "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)",
    "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)",
-   "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)",
-   "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)"
+   "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
