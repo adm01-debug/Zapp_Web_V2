@@ -17,6 +17,7 @@ const h = vi.hoisted(() => ({ userId: 'user-1' as string | null }));
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ user: h.userId ? { id: h.userId } : null }),
 }));
+
 /** Cliente alternativo usado pelos testes de DASH-087 (que precisam gravar as chamadas). */
 const supabaseBox = vi.hoisted(() => ({ override: null as unknown }));
 
@@ -27,7 +28,8 @@ vi.mock('@/integrations/supabase/client', () => {
   };
   return {
     supabase: {
-      from: (...args: unknown[]) => (supabaseBox.override as { from: (...a: unknown[]) => unknown } | null)?.from(...args) ?? builder,
+      from: (...args: unknown[]) =>
+        (supabaseBox.override as { from: (...a: unknown[]) => unknown } | null)?.from(...args) ?? builder,
       functions: { invoke: invokeMock },
     },
   };
@@ -148,6 +150,35 @@ describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
 });
 
 describe('useScheduledReportConfigs — cache por usuário (DASH-017)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('a chave do cache carrega o usuário logado (ninguém vê a lista de outro)', () => {
+    expect(scheduledReportsQueryKey('user-1')).toEqual(['scheduled-reports', 'user-1']);
+    expect(scheduledReportsQueryKey('user-1')).not.toEqual(scheduledReportsQueryKey('user-2'));
+    // Sessão encerrada não herda a chave de ninguém.
+    expect(scheduledReportsQueryKey(null)).toEqual(['scheduled-reports', 'anon']);
+  });
+
+  it('a leitura e a invalidação usam a chave do usuário da sessão', async () => {
+    h.userId = 'user-2';
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const invalidate = vi.spyOn(qc, 'invalidateQueries');
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+    );
+    const { result } = renderHook(() => useScheduledReportConfigs(), { wrapper });
+    await act(async () => {
+      await result.current.sendNow.mutateAsync('cfg-1').catch(() => undefined);
+    });
+    await waitFor(() =>
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-2') }),
+    );
+    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+  });
+});
+
 // DASH-087 — reativar recalcula o próximo envio e excluir confere as linhas afetadas.
 describe('useScheduledReportConfigs (DASH-087)', () => {
   type Chamada = { tabela: string; acao: string; payload?: unknown; id?: string; colunas?: string };
@@ -177,28 +208,6 @@ describe('useScheduledReportConfigs (DASH-087)', () => {
     vi.clearAllMocks();
   });
 
-  it('a chave do cache carrega o usuário logado (ninguém vê a lista de outro)', () => {
-    expect(scheduledReportsQueryKey('user-1')).toEqual(['scheduled-reports', 'user-1']);
-    expect(scheduledReportsQueryKey('user-1')).not.toEqual(scheduledReportsQueryKey('user-2'));
-    // Sessão encerrada não herda a chave de ninguém.
-    expect(scheduledReportsQueryKey(null)).toEqual(['scheduled-reports', 'anon']);
-  });
-
-  it('a leitura e a invalidação usam a chave do usuário da sessão', async () => {
-    h.userId = 'user-2';
-    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    const invalidate = vi.spyOn(qc, 'invalidateQueries');
-    const wrapper = ({ children }: { children: ReactNode }) => (
-      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
-    );
-    const { result } = renderHook(() => useScheduledReportConfigs(), { wrapper });
-    await act(async () => {
-      await result.current.sendNow.mutateAsync('cfg-1').catch(() => undefined);
-    });
-    await waitFor(() =>
-      expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-2') }),
-    );
-    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
   afterEach(() => {
     supabaseBox.override = null;
   });
