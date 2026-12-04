@@ -1,6 +1,6 @@
 # DASH-084 — Execução idempotente
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -9,6 +9,20 @@
 Execução idempotente.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`NÃO IMPLEMENTADO`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: Chave por ocorrência (nada para scheduled_report_configs)
+- **Prova de hoje**: A ressalva do documento caiu. Banco oficial: SELECT count(*) FROM pg_proc WHERE proname='claim_scheduled_report' → 1; as 4 colunas estão em information_schema.columns de scheduled_report_configs (occurrence_key, last_occurrence_key, claimed_at, claimed_until → 4). Cron vivo: cron.job jobid=40 'send-scheduled-report-trigger', schedule '*/2 * * * *', active=true, command SELECT public.trigger_due_scheduled_report_configs(). Edge: supabase/functions/send-scheduled-report/index.ts:272-305 faz o claim ANTES do envio (occurrenceKeyFor em :619 e rpc('claim_scheduled_report') em :273, resposta deduplicated:true) e está no supabase/deployment-manifest.json:2746-2760. Deploy confirmado: workflow deploy-functions.yml em main, run de 2026-12-02T12:10:34Z, conclusion=success, head_sha 34b71483 — exatamente o último commit que toca esse index.ts.
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 

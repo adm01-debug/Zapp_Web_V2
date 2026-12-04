@@ -1,6 +1,6 @@
 # DASH-024 — Estoque × fluxo
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -9,6 +9,20 @@
 Estoque × fluxo.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`NÃO IMPLEMENTADO`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: Separar estoque (abertas não filtradas por updated_at)
+- **Prova de hoje**: pg_get_functiondef(dashboard_contact_counts) no banco oficial já traz a CTE "estoque AS MATERIALIZED (SELECT ... FROM contacts c, effective e WHERE (p_queue IS NULL OR c.queue_id = p_queue) AND (...agent...) AND c.deleted_at IS NULL)" — sem nenhum p_since/p_until; 'open', 'pending', 'myActive', waiting e in_service saem dessa CTE. O recorte de data ficou só em 'total' (contacts.updated_at) e no FLUXO (CTE sla_periodo, por conversation_sla.first_message_at). waiting/inService excluem 'resolved'/'archived'. Arquivo correspondente aplicado: supabase/migrations/20261129171000_dash024_estoque_x_fluxo.sql:38-52.
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 

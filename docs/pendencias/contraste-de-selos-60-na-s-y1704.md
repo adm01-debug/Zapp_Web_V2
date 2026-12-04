@@ -1,6 +1,6 @@
 # Y17-04 — Contraste de selos (60 nós)
 
-- **Estado**: ✅ JÁ PRONTO (29/11/2026)
+- **Estado**: ✅ PRONTO (02/12/2026) — reaberto e corrigido de verdade; ver "Correção real" abaixo
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -20,6 +20,39 @@ Contraste de selos (60 nós).
     claro **5,01:1** / escuro 6,8:1.
   - `text-destructive` sobre `bg-destructive/10` — escuro **3,38:1** (REPROVAVA). Trocado por
     `text-destructive-text` (`354 75% 68%`, par de texto do tema escuro): claro 5,88:1 / escuro **5,9:1**.
+
+## Correção real (02/12/2026)
+
+O "PRONTO" de 29/11/2026 era **falso**: as classes `text-warning-text` e
+`text-destructive-text` **não existem** neste projeto. `tailwind.config.ts` não tem chave
+`text:` em nenhuma cor, e o comentário do próprio config (linhas 100-102) diz explicitamente
+que o par `--{nome}-text` não vira utilitário — manda usar `hsl(var(--{nome}-text))`. O
+comentário de `src/components/catalog/__tests__/SL038_badgesTokensTema.test.tsx:36` repete a
+mesma coisa ("não existe utilitário `bg-destructive-text` gerado").
+
+Resultado: o selo compilava, passava no lint e **não recebia cor nenhuma** — herdava
+`text-secondary-foreground` do `Badge variant="secondary"`. O contraste de 5,01:1 / 5,9:1
+registrado como evidência nunca chegou à tela.
+
+Por que a auditoria de 29/11 não pegou: o medidor de contraste do repo
+(`tokenDaClasse`, em `CT69_contrasteBadges.test.tsx:142`) resolve `text-warning-text` para o
+token `warning-text`, que **existe** em `tokens.css`. Ele mede o token, não se o Tailwind
+gera a classe.
+
+### O que foi corrigido
+
+Os 5 usos passaram para a forma que o Tailwind de fato aplica:
+
+- `src/components/queues/QueuesComparisonDashboard.tsx:265-266` — selo "Taxa Atrib."
+- `src/components/sla/SLAEscalationPanel.tsx:21-22` — selos de escalonamento (150% e 200%)
+- `src/components/inbox/AgentReassignmentPanel.tsx:80` — ícone `BotOff`
+
+### Guard contra regressão
+
+`scripts/ci/tailwind-classes-de-token.unit.mjs` (rodado pelo job `🧩 Node CI Scripts`, que já
+faz `node --test scripts/ci/*.unit.mjs`) varre `src/` e reprova qualquer token `--*-text`
+usado como utilitário direto. Controle negativo conferido: com o código de antes do patch o
+guard reprova e lista os 5 locais; com o patch, passa.
 
 ## Estado real conferido
 

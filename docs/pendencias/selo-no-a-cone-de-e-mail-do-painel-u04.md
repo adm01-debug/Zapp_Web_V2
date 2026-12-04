@@ -1,6 +1,6 @@
 # U04 — Selo no ícone de e-mail do painel
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.9 E-mail — alertas de não lido (U01–U12)
 
@@ -9,6 +9,20 @@
 Selo no ícone de e-mail do painel.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/04-contatos-crm-email.md` (3.9 E-mail — alertas de não lido (U01–U12)).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`NÃO IMPLEMENTADO`) vinha da auditoria de
+12/10/2026 e **não foi reverificado desde então**. A entrega foi feita depois, por outra
+sessão, e o documento ficou para trás.
+
+- **Lacuna que o documento declarava**: Ligar
+- **Prova de hoje**: src/components/inbox/contact-details/ContactActionButtons.tsx:70 prop badgeCount no Tile; :101-110 renderiza o selo (data-testid="contact-email-unread-badge", 99+ via textoDoSelo); :143 const { count: unreadEmails } = useContactUnreadEmails(...); :146 emailLabel 'E-mail, N não lidos'; :186-192 o tile Mail recebe badgeCount={emailUnread}. Hook real em src/hooks/gmail/useContactUnreadEmails.ts:54-64 (count exact em email_messages com email_threads!inner, is_read=false, direction='inbound'). Ligado na UI por src/components/inbox/contact-details/ContactHeaderSection.tsx:21,256. Banco oficial tnnnlkbymytvtqngbbqh confirma colunas email_messages.is_read/direction/thread_id e email_threads.contact_id.
+
+Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
+submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
+**nenhuma conseguiu derrubá-la**. Um item cujo componente existisse sem estar ligado, ou
+cuja entrega cobrisse só parte do critério de aceite, teria voltado para "ainda falta".
 
 ## Estado real conferido
 

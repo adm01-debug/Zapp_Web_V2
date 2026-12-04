@@ -1,4 +1,5 @@
 // IA-059 — documento e cartão não podem sair das edges em log.
+// L-40 — e também não podem sair para o provedor de IA.
 // Mesmas regras de `mascararParaIA` (src/hooks/copilot/useDataMasking.ts), para
 // o servidor e o navegador mascararem igual.
 
@@ -37,4 +38,34 @@ export function redactDocumentosValue(value: unknown, seen?: WeakSet<object>): u
     out[key] = redactDocumentosValue(val, visited);
   }
   return out;
+}
+
+/**
+ * L-40 — o que a IA ENVIA também precisa de máscara.
+ *
+ * Redige cada `content` textual, seja string ou partes (`{type:'text', text}`).
+ * Nada é removido nem reordenado: a mensagem volta com o mesmo papel e o mesmo
+ * número de partes, só com os dígitos de documento/cartão cobertos. Entrada que
+ * não é lista volta como veio (o chamador já validou a forma).
+ */
+export function redactAiMessages<T>(messages: T): T {
+  if (!Array.isArray(messages)) return messages;
+
+  const redactContent = (content: unknown): unknown => {
+    if (typeof content === "string") return redactDocumentos(content);
+    if (!Array.isArray(content)) return content;
+    return content.map((part) => {
+      if (!part || typeof part !== "object") return part;
+      const { text } = part as { text?: unknown };
+      if (typeof text !== "string") return part;
+      return { ...(part as Record<string, unknown>), text: redactDocumentos(text) };
+    });
+  };
+
+  return messages.map((message) => {
+    if (!message || typeof message !== "object") return message;
+    const rec = message as Record<string, unknown>;
+    if (!("content" in rec)) return message;
+    return { ...rec, content: redactContent(rec.content) };
+  }) as T;
 }

@@ -40,13 +40,13 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 
 | Objeto | Quantidade |
 |---|---|
-| Tabelas (`tables`) | 216 |
+| Tabelas (`tables`) | 219 |
 | Views (`views`) | 13 |
-| Colunas (`columns`) | 2411 |
-| Funções (`functions`) | 414 |
-| Assinaturas de função (`function_signatures`) | 416 |
-| Funções de gatilho (`trigger_functions`) | 104 |
-| Restrições de verificação (`check_constraints`) | 263 |
+| Colunas (`columns`) | 2457 |
+| Funções (`functions`) | 436 |
+| Assinaturas de função (`function_signatures`) | 438 |
+| Funções de gatilho (`trigger_functions`) | 106 |
+| Restrições de verificação (`check_constraints`) | 273 |
 
 As tabelas estão inventariadas uma a uma na seção seguinte. Views, funções, colunas e restrições
 têm o inventário completo no catálogo (`supabase/schema-catalog.json`) e o manifesto com hash de
@@ -209,6 +209,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `saved_filters` | Filtros salvos pelo usuário por tipo de entidade | ativo | `src/hooks/chat/useSavedFilters.ts` |
 | `scheduled_messages` | Mensagens agendadas (conteúdo, mídia e horário) | ativo | `src/hooks/chat/useScheduledMessages.ts`, `src/test/mocks/scheduledMessagesServer.ts`, `.github/workflows/db-migrate.yml` … |
 | `scheduled_report_configs` | Configuração de relatórios agendados pela tela (frequência e destinatários) | ativo | `src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx`, `src/components/reports/ScheduledReportConfigs.tsx`, `src/hooks/dashboard/useScheduledReportConfigs.ts` … |
+| `scheduled_report_attempts` | Desfecho de cada ocorrência de um relatório agendado (uma linha por ocorrência): idempotência do envio, entregues/total/falhas e status. Existe no banco desde 2026-11 e é escrita pelas RPCs do relatório; nenhum arquivo do repositório cita o nome ainda, por isso o status é `roadmap` | roadmap | — |
 | `scheduled_reports` | Relatórios agendados (tipo, frequência, destinatários e formato) | ativo | `src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx`, `src/hooks/chat/useScheduledReports.ts`, `supabase/functions/send-scheduled-report/index.test.ts` … |
 | `search_events` | Eventos de uso da busca para análise de pesquisa. | ativo | `src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx`, `src/hooks/admin/useSearchInsights.ts` |
 | `searchbox_budget_alert_cron` | Cron de alerta de orçamento do Searchbox (agendamento mensal) | parcial | `scripts/db-audit/searchbox-budget-alert-monthly-idempotency.test.sh` |

@@ -12,6 +12,26 @@ Testes reais, contratos de provedor, isolamento, concorrência.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.1 Plano IA 200 etapas — itens pendentes).
 
+## O teste estava VERMELHO e nenhum CI rodava (corrigido em 02/12/2026)
+
+O arquivo `tests/contracts/ai-provider-matrix.contract.test.ts` existe desde o #3509, mas na
+`main` de 02/12/2026 ele reprovava: **14 falharam, 166 passaram**. Todo o bloco "(B)
+generateWithRouting: desfecho do provedor" caía porque o provedor dublado usava
+`api_key_secret_name: 'OPENAI_API_KEY'` com `api_endpoint: 'https://provedor.teste/...'`, e o
+vínculo credencial↔host do IA-017 (`a31a563c3`, #3502, 01/12 04:29 — **antes** do merge deste
+teste em `efa252dc4`, #3509, 01/12 06:07) faz `requireSecret` (`ai-generate.ts:574-577`) lançar
+`ProviderConfigError` antes do despacho. Os 14 casos mediam a recusa de configuração, não o
+desfecho do provedor: status 500 onde se esperava 400/401/404/422/408/429/503/502/504, e 0
+tentativas onde se esperava 3.
+
+A quebra passou em silêncio porque **nenhum job de CI roda `tests/contracts`**: o `unit-tests`
+(`ci.yml:109`) usa o config padrão do vitest, que não cobre `vitest.contracts.config.ts`, e o
+`edge-contracts` roda `deno test` só em `supabase/functions`. A suíte inteira — **101 arquivos,
+1.690 testes** — era invisível, e tinha 19 testes vermelhos em 13 arquivos.
+
+- Dublê corrigido e suíte toda verde: PR #3541 (101 arquivos, 1.690 testes, 0 falhas).
+- Job de CI que passa a rodar a suíte: PR #3542 (**aguardando o dono**, mexe em workflow).
+
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.

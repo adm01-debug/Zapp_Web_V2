@@ -18,8 +18,8 @@ import {
 
 /** Cor do selo por faixa. A cor é reforço: o texto de SLA_ESCALATION_LABELS é o que nomeia. */
 const CLASSE_FAIXA: Record<SlaEscalationPct, string> = {
-  150: 'bg-warning/10 text-warning-text',
-  200: 'bg-destructive/10 text-destructive-text',
+  150: 'bg-warning/10 text-[hsl(var(--warning-text))]',
+  200: 'bg-destructive/10 text-[hsl(var(--destructive-text))]',
   300: 'bg-destructive text-destructive-foreground',
 };
 
