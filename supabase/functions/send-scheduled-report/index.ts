@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, internalErrorResponse } from "../_shared/validation.ts";
 import { ScheduledReportSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { EMAIL_FONT_STACK } from "../_shared/email-font-stack.ts";
@@ -49,8 +49,7 @@ interface ReportAttempt {
  * depender do histórico (o envio já aconteceu; mentir sobre ele é pior).
  */
 async function recordReportAttempt(
-  // deno-lint-ignore no-explicit-any
-  supabase: any,
+  supabase: SupabaseClient,
   configId: string,
   occurrenceKey: string,
   attempt: ReportAttempt,
@@ -76,8 +75,7 @@ async function recordReportAttempt(
 
 /** DASH-084: adia a próxima tentativa depois de uma falha registrada. */
 async function applyFailureBackoff(
-  // deno-lint-ignore no-explicit-any
-  supabase: any,
+  supabase: SupabaseClient,
   configId: string,
   log: Logger,
 ): Promise<void> {
@@ -93,8 +91,7 @@ async function applyFailureBackoff(
  * até vencer, sem nenhum e-mail ter saído.
  */
 async function releaseFailedAttempt(
-  // deno-lint-ignore no-explicit-any
-  supabase: any,
+  supabase: SupabaseClient,
   configId: string,
   log: Logger,
 ): Promise<void> {
@@ -215,7 +212,7 @@ export async function handleScheduledReport(
 
   // DASH-084: estado do ciclo elevado para fora do `try` — o `catch` precisa
   // saber qual config/ocorrência falhou para registrar o desfecho e liberar o lease.
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let supabase: any = null;
   let usingConfig = false;
   let recordId = "";
@@ -803,8 +800,7 @@ function pad2(value: number): string {
  * Qualquer erro ou ausência nega; o motivo não carrega id nem e-mail.
  */
 export async function ownerStillPrivileged(
-  // deno-lint-ignore no-explicit-any
-  supabase: any,
+  supabase: SupabaseClient,
   createdBy: unknown,
 ): Promise<{ ok: true } | { ok: false; reason: string }> {
   if (typeof createdBy !== "string" || createdBy === "") return { ok: false, reason: "no_owner" };
