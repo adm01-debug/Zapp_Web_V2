@@ -147,7 +147,7 @@ resumidas). Estados por item seguem a tabela de Pendências e a de Fechados abai
 | Z011–Z032 (lote) / Z015p | requireAuth, timingSafeEqual, node-scripts split, test.skip | PARCIAL | — | PR #2054 (28/10), #2092 ("Z015p") | Apurar quais etapas do lote ficaram de fora | P2 |
 
 ### K. Revisão do plano de melhorias 30/10 (itens desta frente)
-| REV-RL | Rate limit de IA fail-open | PARCIAL | — | Orçamento fail-closed (`_shared/ai-budget.ts:265`); circuito fail-open por desenho (`_shared/ai-circuit.ts:181-227`) | Confirmar pré-filtro local fail-closed | P0 |
+| REV-RL | Rate limit de IA fail-open | IMPLEMENTADO | — | Orçamento fail-closed (`_shared/ai-budget.ts:265`); contador compartilhado e cota diária agora falham FECHADO (503) em `_shared/ai-guards.ts`; circuito permanece fail-open por desenho (`_shared/ai-circuit.ts:181-227`) | Pré-filtro local segue só como atalho de burst; a decisão final exige a fonte atômica (`ai_rate_limit_hit`) e a contagem de cota — sem elas, a chamada é recusada | P0 |
 | REV-EDGE | Funções edge código × runtime (82 × 85) | NÃO VERIFICÁVEL | — | `docs/contexto/supabase/edge-functions.md` (snapshot parcial) | Comparar lista viva × `supabase/functions` | P1 |
 | REV-MIG | Migração operacional | NÃO VERIFICÁVEL | — | — | — | P2 |
 

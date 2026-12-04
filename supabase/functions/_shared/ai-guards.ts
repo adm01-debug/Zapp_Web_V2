@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shared guards for AI edge functions:
  *  - Per-user rate limit: cheap in-memory pre-check + AUTHORITATIVE shared counter
  *    (`ai_rate_limit_hit` RPC over `edge_rate_limits`, IA-043)
@@ -10,7 +10,12 @@
  * (when known), per service and per provider — comes from the atomic RPC whose
  * `INSERT ... ON CONFLICT (key) DO UPDATE` runs a single statement in Postgres.
  *
- * Returns a Response on rejection (401/429), or null when allowed.
+ * Returns a Response on rejection (401/429/503), or null when allowed.
+ *
+ * REV-RL: falha de infraestrutura do contador compartilhado ou da cota diária
+ * FECHA (503), em vez de liberar a chamada. Fail-open só preservava o
+ * disponibilidade da IA e, num incidente de banco/RPC, deixava passar tráfego
+ * ilimitado para o provedor pago; o custo de recusar é o usuário tentar de novo.
  */
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { checkRateLimit, errorResponse, requireEnv } from "./validation.ts";
@@ -121,7 +126,7 @@ export async function sharedRateLimit(opts: {
 
 export interface AiRateLimitDecision {
   allowed: boolean;
-  /** "shared" = veredito da RPC atômica; "local" = infra indisponível, decisão veio do pré-filtro em memória (fail-open). */
+  /** "shared" = veredito da RPC atômica; "local" = infra indisponível, decisão veio do pré-filtro em memória (o guard recusa). */
   source: "shared" | "local";
   hits: number;
   limit: number;
@@ -154,13 +159,15 @@ export function aiRateLimitTargets(opts: AiGuardOptions, perMin: number): AiRate
 /**
  * Veredito autoritativo de rate limit para todos os escopos aplicáveis.
  *
- * Falha aberto quando a infraestrutura cai, mas o retorno registra que a decisão
- * veio do caminho local (`source: "local"`) — nunca da fonte de verdade.
+ * Falha FECHADO quando a infraestrutura cai: o retorno registra que a decisão
+ * veio do caminho local (`source: "local"`) e `allowed: false`, para o guard
+ * recusar a chamada em vez de liberar tráfego ilimitado ao provedor pago.
  */
 export async function checkSharedAiRateLimits(opts: {
   targets: AiRateLimitTarget[];
   windowSeconds?: number;
   now?: Date;
+  functionName?: string;
 }): Promise<AiRateLimitDecision> {
   const windowSeconds = opts.windowSeconds && opts.windowSeconds > 0
     ? opts.windowSeconds
@@ -184,10 +191,10 @@ export async function checkSharedAiRateLimits(opts: {
     console.warn(JSON.stringify({
       level: "warn",
       source: "edge",
-      msg: "[ai-guards] contador de rate limit compartilhado indisponivel; decisao veio do pre-filtro local (fail-open)",
+      msg: "[ai-guards] contador de rate limit compartilhado indisponivel; chamada recusada (fail-closed)",
       error: err instanceof Error ? err.message : String(err),
     }));
-    return { allowed: true, source: "local", hits: last.hits, limit: last.limit };
+    return { allowed: false, source: "local", hits: last.hits, limit: last.limit };
   }
 }
 
@@ -216,11 +223,17 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
 
   // 2) Authoritative shared/atomic limit (edge_rate_limits via ai_rate_limit_hit).
   //    Scoped per user, and per org/service/provider when the caller provides them.
+  //    REV-RL: infraestrutura do contador indisponível → recusa (503), não libera.
   const decision = await checkSharedAiRateLimits({
     targets: aiRateLimitTargets(opts, perMin),
     windowSeconds: opts.sharedWindowSeconds,
+    functionName,
   });
   if (!decision.allowed) {
+    // REV-RL: fonte "local" = contador compartilhado indisponível → recusa, não libera.
+    if (decision.source === "local") {
+      return errorResponse("Controle de uso de IA indisponível no momento. Tente novamente em instantes.", 503, req);
+    }
     // Shared-window verdict currently returns hits but not a reset timestamp.
     return errorResponse(`Limite de IA por usuário excedido (${decision.limit}/min). Tente novamente em instantes.`, 429, req);
   }
@@ -245,17 +258,30 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
       .not("status", "in", `(${STATUS_FORA_DA_QUOTA.join(",")})`)
       .or(`attempt.is.null,attempt.lte.${QUOTA_ATTEMPT_MAXIMO}`);
     if (error) {
-      // Fail open on infra error (do not block users). IA-054: decisão de
-      // produto (fail-open x fail-closed) segue pendente; comportamento mantido.
-      return null;
+      // REV-RL: sem leitura da cota não há como garantir o teto — recusa (503).
+      console.error(JSON.stringify({
+        level: "error",
+        source: "edge",
+        msg: "[ai-guards] leitura da cota diaria indisponivel; chamada recusada (fail-closed)",
+        function: functionName,
+        error: error.message,
+      }));
+      return errorResponse("Controle de uso de IA indisponível no momento. Tente novamente em instantes.", 503, req);
     }
     if ((count ?? 0) >= quota) {
       // This is a rolling 24-hour quota, so no fixed Retry-After is accurate.
       return errorResponse(`Cota diária de IA excedida (${quota}/dia). Tente novamente mais tarde.`, 429, req);
     }
-  } catch (_e) {
-    // Fail open (IA-054: decisão pendente, ver acima)
-    return null;
+  } catch (err) {
+    // REV-RL: infraestrutura indisponível → recusa (503), nunca libera sem teto.
+    console.error(JSON.stringify({
+      level: "error",
+      source: "edge",
+      msg: "[ai-guards] leitura da cota diaria falhou; chamada recusada (fail-closed)",
+      function: functionName,
+      error: err instanceof Error ? err.message : String(err),
+    }));
+    return errorResponse("Controle de uso de IA indisponível no momento. Tente novamente em instantes.", 503, req);
   }
   return null;
 }

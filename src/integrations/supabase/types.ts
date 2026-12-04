@@ -8658,6 +8658,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "sla_violations_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "sla_violations_contact_id_fkey"
             columns: ["contact_id"]
             isOneToOne: false
@@ -8669,6 +8676,20 @@ export type Database = {
             columns: ["queue_id"]
             isOneToOne: false
             referencedRelation: "queues"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sla_violations_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sla_violations_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
             referencedColumns: ["id"]
           },
         ]
@@ -12861,6 +12882,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      check_sla_violations: { Args: never; Returns: number }
       claim_ai_jobs: {
         Args: { p_lease_seconds?: number; p_limit?: number; p_worker: string }
         Returns: {
@@ -14734,10 +14756,6 @@ export type Database = {
         }
         Returns: undefined
       }
-      check_sla_violations: {
-        Args: Record<PropertyKey, never>
-        Returns: number
-      }
       record_sla_alert: {
         Args: { p_alert_type: string; p_contact_id: string; p_severity: string }
         Returns: string
@@ -14932,6 +14950,10 @@ export type Database = {
         Args: { p_contact_id: string }
         Returns: number
       }
+      resolve_applicable_resolution_minutes: {
+        Args: { p_contact_id: string }
+        Returns: number
+      }
       resolve_contact_guard_actor: { Args: never; Returns: string }
       resolve_network_policy: {
         Args: {
@@ -15026,16 +15048,7 @@ export type Database = {
         }
         Returns: number
       }
-      run_queue_rebalance: {
-        Args: never
-        Returns: {
-          enabled: boolean
-          absent: number
-          overloaded: number
-          inactive_minutes?: number
-        }
-      }
-
+      run_queue_rebalance: { Args: never; Returns: Json }
       save_talkx_campaign_draft: {
         Args: {
           p_campaign_id: string
@@ -15296,6 +15309,18 @@ export type Database = {
         Returns: string
       }
       skill_based_assign: { Args: { p_queue_id: string }; Returns: string }
+      sla_violation_upsert: {
+        Args: {
+          p_assigned_to: string
+          p_contact_id: string
+          p_elapsed: number
+          p_faixa: number
+          p_queue_id: string
+          p_target: number
+          p_tipo: string
+        }
+        Returns: number
+      }
       snapshot_talkx_campaign_audience: {
         Args: { p_campaign_id: string; p_expected_revision: number }
         Returns: Json

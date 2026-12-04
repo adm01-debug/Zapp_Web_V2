@@ -80,6 +80,7 @@ import {
   type AiPurpose,
   type AiRoutingErrorCode,
 } from "./ai-routing.ts";
+import { redactAiMessages } from "./redact-pii.ts";
 import {
   AiCapabilityError,
   assertCapabilities,
@@ -1011,8 +1012,14 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
     callFn = buildDispatch({
       provider,
       model,
+      // L-40 — nada sai para o provedor com CPF/CNPJ/cartão legível, venha a mensagem
+      // do navegador ou de um job de servidor. A máscara roda DENTRO do servidor porque
+      // o cliente é justamente quem não pode ser confiado (bundle velho, integração).
       // A política do servidor vai na posição 0; as mensagens do cliente não são mutadas.
-      messages: composeMessages(system, messages as Array<{ role: string; content: unknown }>),
+      messages: composeMessages(
+        system,
+        redactAiMessages(messages) as Array<{ role: string; content: unknown }>,
+      ),
       tools,
       toolChoice: params.toolChoice,
       extraBody,

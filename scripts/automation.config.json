@@ -1311,6 +1311,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-41fe851df31bce0d",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/tailwind-classes-de-token.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/tailwind-classes-de-token.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-2d3409317753ccf7",
       "kind": "legacy",
       "files": [
