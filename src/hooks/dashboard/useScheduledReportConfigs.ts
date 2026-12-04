@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { readEdgeErrorBody } from '@/lib/invokeEdge';
 import { nextScheduledSend } from '@/lib/scheduledReportSchedule';
+import { useAuth } from '@/hooks/auth/useAuth';
 
 const AGENDAVEIS = new Set(['daily', 'weekly', 'biweekly', 'monthly']);
 
@@ -28,11 +29,18 @@ interface SendNowResult {
  * do componente para não importar `supabase` direto em `src/components`
  * (regra do lint `no-restricted-imports`).
  */
+/** DASH-017: a chave do cache leva o usuário — a lista é escopada por RLS, então o cache de um
+ * usuário não pode sobreviver ao logout de outro na mesma aba. */
+export const scheduledReportsQueryKey = (userId: string | null | undefined) =>
+  ['scheduled-reports', userId ?? 'anon'] as const;
+
 export function useScheduledReportConfigs() {
   const qc = useQueryClient();
+  const { user } = useAuth();
+  const queryKey = scheduledReportsQueryKey(user?.id);
 
   const { data: configs = [], isLoading } = useQuery({
-    queryKey: ['scheduled-reports'],
+    queryKey,
     queryFn: async () => {
       const { data, error } = await supabase.from('scheduled_report_configs').select('*').order('created_at', { ascending: false });
       if (error) throw error;
@@ -55,7 +63,7 @@ export function useScheduledReportConfigs() {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['scheduled-reports'] });
+      qc.invalidateQueries({ queryKey });
       toast.success('Relatório criado com sucesso');
     },
     onError: (e: Error) => toast.error(e.message),
@@ -66,7 +74,7 @@ export function useScheduledReportConfigs() {
       const { error } = await supabase.from('scheduled_report_configs').update({ is_active: !isActive }).eq('id', id);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['scheduled-reports'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey }),
   });
 
   // DASH-083: dispara a edge imediatamente (configId). A edge resolve o tipo,
@@ -100,7 +108,7 @@ export function useScheduledReportConfigs() {
       return result;
     },
     onSuccess: (result) => {
-      qc.invalidateQueries({ queryKey: ['scheduled-reports'] });
+      qc.invalidateQueries({ queryKey });
       if (result.status === 'duplicate') {
         toast.info('Este relatório já foi enviado neste ciclo');
       } else if (result.status === 'partial') {
@@ -110,7 +118,7 @@ export function useScheduledReportConfigs() {
       }
     },
     onError: (e: Error) => {
-      qc.invalidateQueries({ queryKey: ['scheduled-reports'] });
+      qc.invalidateQueries({ queryKey });
       toast.error(e.message);
     },
   });
@@ -120,7 +128,7 @@ export function useScheduledReportConfigs() {
       const { error } = await supabase.from('scheduled_report_configs').delete().eq('id', id);
       if (error) throw error;
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['scheduled-reports'] }); toast.success('Relatório removido'); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey }); toast.success('Relatório removido'); },
     onError: (e: Error) => toast.error(e.message),
   });
 
