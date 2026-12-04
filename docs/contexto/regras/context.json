@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9cc9eef2958b2c6c6437d14a2fdebb41cff5c4fc",
+  "sha": "f5a8168ff1d8af11958c2101271cdc15db6e45fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 20:07 UTC",
+  "generated_at": "2026-12-04 20:37 UTC",
   "files_total": 14985,
   "code_files": 8488,
-  "code_lines": 1282703
+  "code_lines": 1282828
  },
  "version": "1.3.2",
- "facts_hash": "a28cc7d1237a73b9",
+ "facts_hash": "e227d5f323f7f247",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78726,7 +78726,7 @@
   {
    "module": "src/components",
    "files": 2435,
-   "lines": 413833,
+   "lines": 413958,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -158907,6 +158907,18 @@
    {
     "file": "src/components/dashboard/__tests__/useSentimentData.test.tsx",
     "name": "erro na página seguinte derruba o fetch e volta o loading (não finge janela completa)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/useSentimentData.test.tsx",
+    "name": "useSentimentData — DASH-020 (só os campos que a tela usa)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/useSentimentData.test.tsx",
+    "name": "descarta telefone e qualquer chave extra do "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/useSentimentData.test.tsx",
+    "name": "tipo errado no "
    },
    {
     "file": "src/components/dashboard/overview/__tests__/DailyMetricsKpis.test.tsx",
@@ -328649,7 +328661,7 @@
   },
   "src/components/dashboard/useSentimentData.ts": {
    "path": "src/components/dashboard/useSentimentData.ts",
-   "lines": 259,
+   "lines": 282,
    "exports": [
     "interface SentimentAlert",
     "interface ConversationAnalysis",
@@ -329504,7 +329516,7 @@
   },
   "src/components/dashboard/__tests__/useSentimentData.test.tsx": {
    "path": "src/components/dashboard/__tests__/useSentimentData.test.tsx",
-   "lines": 267,
+   "lines": 369,
    "is_test": true,
    "errors": [
     "tabela inesperada no mock: ${table}"
@@ -329531,7 +329543,10 @@
     "agentData: agente só com ausentes tem média null (não 0)",
     "useSentimentData — janela maior que o corte de 1000 linhas (HZ2-003)",
     "lê todas as páginas: 1000 + 1 análise na janela contam 1001 (não 1000)",
-    "erro na página seguinte derruba o fetch e volta o loading (não finge janela completa)"
+    "erro na página seguinte derruba o fetch e volta o loading (não finge janela completa)",
+    "useSentimentData — DASH-020 (só os campos que a tela usa)",
+    "descarta telefone e qualquer chave extra do ",
+    "tipo errado no "
    ]
   },
   "src/components/dashboard/goals/GoalsRail.tsx": {
@@ -445642,10 +445657,21 @@
   }
  },
  "git": {
-  "sha": "9cc9eef2958b2c6c6437d14a2fdebb41cff5c4fc",
+  "sha": "f5a8168ff1d8af11958c2101271cdc15db6e45fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f5a8168",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)",
+    "files": [
+     "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
+     "src/components/dashboard/__tests__/useSentimentData.test.tsx",
+     "src/components/dashboard/useSentimentData.ts"
+    ]
+   },
    {
     "sha": "9cc9eef",
     "date": "2026-12-04",
@@ -446060,171 +446086,12 @@
      "src/hooks/business/useDemandPrediction.ts",
      "src/hooks/business/useOnlineCapacity.ts"
     ]
-   },
-   {
-    "sha": "34b7148",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Integração: dashboard em SP, IA com anexos/transcrição, memória com origem, Talk X com resumo do servidor e conexão honesta (DASH-008/028/029/082/076, IA-139/133/126/124/121, IA-091/094/142/087, X051, X048, X131, SL-017, E13, E41, SL-071) (#3529)",
-    "files": [
-     "ESTADO.md",
-     "docs/CONEXOES_WHATSAPP_RUNBOOK.md",
-     "docs/audits/edge-functions-authz-coverage.md",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
-     "docs/pendencias/banner-honesto-da-janela-de-bloqueio-da-meta-sl017.md",
-     "docs/pendencias/compromisso-aprovado-a-tarefa-ia094.md",
-     "docs/pendencias/confirmaa-a-o-de-a-udio-enviado-ia126.md",
-     "docs/pendencias/contrato-a-nico-de-transcria-a-o-ia121.md",
-     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-124.md",
-     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-ia121.md",
-     "docs/pendencias/estados-whatsapp-desconectado-crm-indispona-vel--x048.md",
-     "docs/pendencias/fluxo-a-nico-pausar-retomar-cancelar-nas-5-telas-x051.md",
-     "docs/pendencias/frequa-ncia-apresentada-dash082.md",
-     "docs/pendencias/ingesta-o-segura-de-anexos-ia133.md",
-     "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--028.md",
-     "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--029.md",
-     "docs/pendencias/mema-ria-humana-preservada-com-origem-ia091.md",
-     "docs/pendencias/nova-conversa-sempre-com-conexa-o-e41.md",
-     "docs/pendencias/observado-a-estimado-metodologia-dash076.md",
-     "docs/pendencias/origem-de-cada-informaa-a-o-ia142.md",
-     "docs/pendencias/pera-odos-padronizados-sa-o-paulo-dash008.md",
-     "docs/pendencias/remover-derivaa-a-o-por-messages-length-status-r-sl071.md",
-     "docs/pendencias/resumo-da-campanha-calculado-no-servidor-x131.md",
-     "docs/pendencias/sinalizar-conexa-o-sem-credencial-e13.md",
-     "docs/pendencias/validar-citaa-a-es-ia087.md",
-     "docs/runbooks/bloqueio-meta.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/ai/ChurnPredictionDashboard.tsx",
-     "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
-     "src/components/ai/churnRisk.ts",
-     "src/components/alerts/EvolutionDisconnectBanner.tsx",
-     "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
-     "src/components/connections/ConnectionCard.tsx",
-     "src/components/connections/__tests__/ConnectionCard.no-credentials.test.tsx",
-     "src/components/dashboard/DashboardView.tsx",
-     "src/components/dashboard/DashboardWidgetRenderer.tsx",
-     "src/components/dashboard/DemandPrediction.tsx",
-     "src/components/dashboard/__tests__/DashboardKpiRow.test.tsx",
-     "src/components/dashboard/__tests__/DashboardView.test.tsx",
-     "src/components/dashboard/__tests__/DemandPrediction.observado.test.tsx",
-     "src/components/dashboard/overview/CsatCard.tsx",
-     "src/components/dashboard/overview/DailyGoalsCard.tsx",
-     "src/components/dashboard/overview/DashboardCard.tsx",
-     "src/components/dashboard/overview/DashboardKpiCard.tsx",
-     "src/components/dashboard/overview/DashboardKpiRow.tsx",
-     "src/components/dashboard/overview/OwnPeriodBadge.tsx",
-     "src/components/dashboard/overview/RecentActivityCard.tsx",
-     "src/components/dashboard/overview/SentimentTrendCard.tsx",
-     "src/components/dashboard/overview/TeamHighlightCard.tsx",
-     "src/components/dashboard/overview/VolumeChart.tsx",
-     "src/components/dashboard/overview/__tests__/OwnPeriodBadge.test.tsx",
-     "src/components/inbox/AIConversationAssistant.tsx",
-     "src/components/inbox/NewConversationModal.tsx",
-     "src/components/inbox/TextToAudioButton.tsx",
-     "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
-     "src/components/inbox/__tests__/NewConversationModal.accessible-name.test.tsx",
-     "src/components/inbox/__tests__/StatusChips.test.tsx",
-     "src/components/inbox/__tests__/TextToAudioButton.preview-send.test.tsx",
-     "src/components/inbox/ai-tools/__tests__/conteudoParaIA.test.ts",
-     "src/components/inbox/ai-tools/analysisConfigs.ts",
-     "src/components/inbox/ai-tools/conteudoParaIA.ts",
-     "src/components/inbox/chat/ChatInputToolbars.tsx",
-     "src/components/inbox/chat/ChatToolPanels.tsx",
-     "src/components/inbox/chat/__tests__/ChatInputToolbars.audio-aceito.test.tsx",
-     "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
-     "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
-     "src/components/inbox/collaboration/handoffBriefing.ts",
-     "src/components/inbox/contact-details/ConversationMemorySection.tsx",
-     "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
-     "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
-     "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
-     "src/components/inbox/conversation-list/StatusChips.tsx",
-     "src/components/talkx/TalkXCampaignPaused.tsx",
-     "src/components/talkx/TalkXCampaignWizard.tsx",
-     "src/components/talkx/TalkXSegments.tsx",
-     "src/components/talkx/TalkXWizardDelivery.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignWizard.resumo-servidor.test.tsx",
-     "src/components/talkx/__tests__/TalkXSegments.crmIndisponivel.test.tsx",
-     "src/components/talkx/__tests__/TalkXWizardDelivery.resumo-servidor.test.tsx",
-     "src/components/talkx/__tests__/useWizardAudienceSummary.test.tsx",
-     "src/components/talkx/kit/ServiceStatusSheet.tsx",
-     "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
-     "src/components/talkx/useWizardAudienceSummary.ts",
-     "src/components/ui/__tests__/info-origin-badge.test.tsx",
-     "src/components/ui/info-origin-badge.tsx",
-     "src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx",
-     "src/hooks/analytics/__tests__/useAIStats.fusoSP.test.tsx",
-     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-     "src/hooks/analytics/useAIStats.ts",
-     "src/hooks/business/__tests__/useDemandPrediction.test.ts",
-     "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
-     "src/hooks/business/useDemandPrediction.ts",
-     "src/hooks/chat/__tests__/useNewConversation.connection.test.tsx",
-     "src/hooks/chat/__tests__/useNewConversation.test.tsx",
-     "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
-     "src/hooks/chat/useNewConversation.ts",
-     "src/hooks/chat/useNextBestAction.ts",
-     "src/hooks/chat/useScheduledReports.ts",
-     "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
-     "src/hooks/crm/useConversationMemory.ts",
-     "src/hooks/crm/useSalvarConversationMemory.ts",
-     "src/hooks/dashboard/__tests__/useDashboardKpi.fallback.test.tsx",
-     "src/hooks/dashboard/__tests__/useDashboardKpi.periodo.test.tsx",
-     "src/hooks/dashboard/useDashboardKpi.ts",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts",
-     "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
-     "src/hooks/integrations/useTalkXServiceStatus.ts",
-     "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
-     "src/hooks/sla/__tests__/periodosFusoSP.test.ts",
-     "src/hooks/sla/useSLAHistory.ts",
-     "src/hooks/sla/useSLAMetrics.ts",
-     "src/lib/__tests__/scheduledReportSchedule.test.ts",
-     "src/lib/crmIntegration.ts",
-     "src/lib/scheduledReportSchedule.ts",
-     "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
-     "src/lib/tasks/promiseTaskKey.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
-     "supabase/functions/_shared/__tests__/ai-citations.test.ts",
-     "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
-     "supabase/functions/_shared/ai-attachment-guard.ts",
-     "supabase/functions/_shared/ai-audio-input.ts",
-     "supabase/functions/_shared/ai-citations.ts",
-     "supabase/functions/_shared/ai-image-input.ts",
-     "supabase/functions/_shared/ai-kb-ingest.ts",
-     "supabase/functions/_shared/ai-response-contracts.ts",
-     "supabase/functions/_shared/evolution-control-authz.ts",
-     "supabase/functions/_shared/evolution-types.ts",
-     "supabase/functions/_shared/evolution-webhook-messages.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/ai-kb-ingest/index.test.ts",
-     "supabase/functions/ai-kb-ingest/index.ts",
-     "supabase/functions/ai-transcribe-audio/contrato.test.ts",
-     "supabase/functions/ai-transcribe-audio/index.ts",
-     "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
-     "supabase/functions/chatbot-l1/index.test.ts",
-     "supabase/functions/chatbot-l1/index.ts",
-     "supabase/functions/crm-integration/index.test.ts",
-     "supabase/functions/crm-integration/index.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/functions/evolution-api/maintenance-status.test.ts",
-     "supabase/functions/send-scheduled-report/index.test.ts",
-     "supabase/functions/send-scheduled-report/index.ts",
-     "tests/contracts/ai-image-input.contract.test.ts",
-     "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     8
-   ],
-   [
-    "supabase/deployment-manifest.json",
-    4
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -446235,8 +446102,12 @@
     3
    ],
    [
-    "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "supabase/deployment-manifest.json",
     3
+   ],
+   [
+    "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
+    2
    ],
    [
     "src/hooks/analytics/useRealtimeDashboard.ts",
@@ -446255,48 +446126,48 @@
     2
    ],
    [
-    "docs/pendencias/_ordem.md",
-    2
-   ],
-   [
     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
     2
    ],
    [
-    "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+    "src/hooks/dashboard/useScheduledReportConfigs.ts",
     2
    ],
    [
-    "src/hooks/analytics/useAIStats.ts",
+    "supabase/schema-catalog.json",
     2
    ],
    [
-    "src/components/dashboard/DashboardView.tsx",
-    2
+    "src/components/dashboard/__tests__/useSentimentData.test.tsx",
+    1
    ],
    [
-    "src/components/dashboard/__tests__/DashboardView.test.tsx",
-    2
+    "src/components/dashboard/useSentimentData.ts",
+    1
    ],
    [
-    "src/components/ai/ChurnPredictionDashboard.tsx",
-    2
+    "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
+    1
    ],
    [
-    "supabase/functions/send-scheduled-report/index.test.ts",
-    2
+    "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
+    1
    ],
    [
-    "supabase/functions/send-scheduled-report/index.ts",
-    2
+    "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx",
+    1
    ],
    [
-    "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
-    2
+    "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
+    1
    ],
    [
-    "src/components/dashboard/overview/DashboardKpiCard.tsx",
-    2
+    "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
+    1
    ]
   ]
  }

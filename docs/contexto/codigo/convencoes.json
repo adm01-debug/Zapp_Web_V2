@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)",
    "fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)",
    "fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)",
    "feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)",
-   "feat(dashboard): DASH-056 metas com vigência histórica (#3583)",
-   "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)"
+   "feat(dashboard): DASH-056 metas com vigência histórica (#3583)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

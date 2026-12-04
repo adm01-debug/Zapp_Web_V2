@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9cc9eef2958b2c6c6437d14a2fdebb41cff5c4fc` (2026-12-04T19:57:55Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5a8168ff1d8af11958c2101271cdc15db6e45fe` (2026-12-04T20:26:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15137 |
 | arquivos_codigo | 5415 |
-| linhas_codigo | 1000258 |
+| linhas_codigo | 1000383 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,13 +406,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99257 nós · 167557 arestas · 9143 comunidades · grafo do commit `9cc9eef2`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1471), react (1194), utils.ts (1040), lucide-react (1019), button.tsx (1000), vitest (785), ref_node_fs (630), cn (602), ref_https (495), ExternalProductManagement.tsx (473), validation.ts (465)
+- 99260 nós · 167563 arestas · 8983 comunidades · grafo do commit `f5a8168f`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), react (1241), lucide-react (1235), @tanstack/react-query (1226), TalkXSuppression.tsx (1107), framer-motion (682), ref_node_fs (650), ai-generate.ts (592), DashboardView.tsx (585), vitest (556), validation.ts (542), ref_https (459)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (38)
+- supabase/deployment-manifest.json (37)
 - ESTADO.md (31)
 - docs/DB-INVENTORY.md (30)
 - docs/talkx/ESTADOS.md (24)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `f5a8168f` fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)
 - 2026-12-04 `9cc9eef2` fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)
 - 2026-12-04 `5d94f57d` fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)
 - 2026-12-04 `ffb31854` feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `7dcb9578` fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)
 - 2026-12-04 `d2245ff5` fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)
 - 2026-12-04 `fd9867a1` feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)
-- 2026-12-04 `2be52d87` docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -437,7 +437,7 @@
    "hooks_exportados": [
     "useSentimentData"
    ],
-   "linhas": 259,
+   "linhas": 282,
    "dominio": "components/dashboard",
    "tabelas": [
     "conversation_analyses",

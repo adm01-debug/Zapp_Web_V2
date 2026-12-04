@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9cc9eef2958b2c6c6437d14a2fdebb41cff5c4fc",
+  "commit": "f5a8168ff1d8af11958c2101271cdc15db6e45fe",
   "branch": "main",
-  "data_commit": "2026-12-04T19:57:55Z",
+  "data_commit": "2026-12-04T20:26:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5a8168f",
+    "data": "2026-12-04",
+    "assunto": "fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)"
+   },
    {
     "sha": "9cc9eef2",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "4a53e71d",
     "data": "2026-12-03",
     "assunto": "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)"
-   },
-   {
-    "sha": "9a4f020f",
-    "data": "2026-12-03",
-    "assunto": "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)"
    }
   ],
-  "arquivos_mudados_7d": 962,
+  "arquivos_mudados_7d": 964,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 273
+    "mudancas": 272
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 195
+    "mudancas": 197
    },
    {
     "pasta": "src/hooks/integrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15137,
   "arquivos_codigo": 5415,
-  "linhas_codigo": 1000258,
+  "linhas_codigo": 1000383,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2435,
-   "linhas": 413833
+   "linhas": 413958
   },
   "src/config": {
    "arquivos": 3,

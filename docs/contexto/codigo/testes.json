@@ -6450,11 +6450,11 @@
   {
    "arquivo": "src/components/dashboard/__tests__/useSentimentData.test.tsx",
    "tipo": "unit",
-   "linhas": 267,
+   "linhas": 369,
    "testa": [
     "src/components/dashboard/useSentimentData.ts"
    ],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "src/components/dashboard/__tests__/VolumeChart.test.tsx",

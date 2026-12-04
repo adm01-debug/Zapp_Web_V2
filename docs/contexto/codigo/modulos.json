@@ -2006,7 +2006,7 @@
    "modulo": "components/dashboard",
    "arquivos": 76,
    "testes": 59,
-   "linhas": 10311,
+   "linhas": 10334,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
