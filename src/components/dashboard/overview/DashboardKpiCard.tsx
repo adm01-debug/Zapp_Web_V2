@@ -5,6 +5,7 @@ import { TrendingUp, TrendingDown } from 'lucide-react';
 import { motion, useMotionValue, animate, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Skeleton, SkeletonRegion } from '@/components/ui/skeleton';
+import { startWidgetClock, finishWidgetClock } from '@/lib/widgetLatency';
 
 interface CountUpProps {
   value: string;
@@ -225,6 +226,15 @@ export function DashboardKpiCard({
 }: DashboardKpiCardProps) {
   const reducedMotion = useReducedMotion();
   const hero = size === 'hero';
+
+  // DASH-040: o card mede a própria latência — do mount até a primeira exibição de
+  // dado real (fim do skeleton). Sem `isLoading` o dado já veio no primeiro render e a
+  // medição fecha no mesmo tick.
+  const widgetId = testid ?? `kpi-${label}`;
+  startWidgetClock(widgetId);
+  useEffect(() => {
+    if (!isLoading) finishWidgetClock(widgetId);
+  }, [isLoading, widgetId]);
 
   if (isLoading) {
     if (!hero) {

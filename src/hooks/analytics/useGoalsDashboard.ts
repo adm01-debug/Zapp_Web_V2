@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { goalPeriodRange } from '@/lib/localDay';
+import { goalPeriodRange, appDayKey } from '@/lib/localDay';
 import { contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao } from './goalCounts';
 import { MessageSquare, Users, CheckCircle2 } from 'lucide-react';
 
@@ -113,7 +113,19 @@ export function useGoalsDashboard() {
 
   // A MESMA janela de período do aviso de conquista (useGoalNotifications), inclusive a
   // semana de segunda a domingo — as duas telas não podem contar recortes diferentes.
-  const dateRange = useMemo(() => goalPeriodRange(period), [period]);
+  // DASH-057: `dateRange` acompanha a virada do dia local; sem isso a tela aberta
+  // antes da meia-noite seguia mostrando (e mandando ao servidor) o recorte de ontem.
+  // O `dayTick` não entra no cálculo: ele existe só para forçar o recálculo.
+  const [dayTick, setDayTick] = useState(() => appDayKey(new Date()));
+  useEffect(() => {
+    const id = setInterval(() => {
+      const hoje = appDayKey(new Date());
+      setDayTick(prev => (prev === hoje ? prev : hoje));
+    }, 60_000);
+    return () => clearInterval(id);
+  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const dateRange = useMemo(() => goalPeriodRange(period), [period, dayTick]);
 
   const { data: profile, isLoading: loadingProfile } = useQuery({
     queryKey: ['my-profile', user?.id],
@@ -229,13 +241,21 @@ export function useGoalsDashboard() {
     return allGoals;
   }, [messagesCount, contactsCount, closuresCount, period, customGoals, historical]);
 
+  // DASH-055: alvo 0 (config inválida ou sem default) não divide por zero. A meta
+  // continua ativa, mas sai do denominador — antes `current / 0` virava NaN e o
+  // progresso geral da tela virava "NaN%".
   const overallProgress = useMemo(() => {
-    const active = goals.filter(g => g.hasData !== false);
+    const active = goals.filter(g => g.hasData !== false && Number.isFinite(g.target) && g.target > 0);
     if (active.length === 0) return 0;
-    return Math.round(active.reduce((acc, g) => acc + Math.min((g.current / g.target) * 100, 100), 0) / active.length);
+    const soma = active.reduce((acc, g) => acc + Math.min((Math.max(0, g.current) / g.target) * 100, 100), 0);
+    return Math.round(soma / active.length);
   }, [goals]);
 
-  const completedGoals = useMemo(() => goals.filter(g => g.current >= g.target).length, [goals]);
+  const completedGoals = useMemo(
+    // DASH-055: alvo 0 nunca está "cumprido" (0 >= 0 não prova nada).
+    () => goals.filter(g => Number.isFinite(g.target) && g.target > 0 && g.current >= g.target).length,
+    [goals],
+  );
   // Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.
   const isLoading = loadingProfile || loadingMessages || loadingContacts || loadingClosures;
 
@@ -248,7 +268,9 @@ export function useGoalsDashboard() {
       previousOverallComplete.current = true;
     } else if (!allGoalsCompleted) { previousOverallComplete.current = false; }
 
-    const currentCompletedIds = new Set(goals.filter(g => g.current >= g.target).map(g => g.id));
+    const currentCompletedIds = new Set(
+      goals.filter(g => Number.isFinite(g.target) && g.target > 0 && g.current >= g.target).map(g => g.id),
+    );
     currentCompletedIds.forEach(id => {
       if (!previousCompletedGoals.current.has(id)) {
         const goal = goals.find(g => g.id === id);
