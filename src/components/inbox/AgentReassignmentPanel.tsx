@@ -77,7 +77,7 @@ export function AgentReassignmentPanel({ className }: AgentReassignmentPanelProp
             </>
           ) : (
             <>
-              <BotOff className="mt-0.5 h-3 w-3 shrink-0 text-warning-text" />
+              <BotOff className="mt-0.5 h-3 w-3 shrink-0 text-[hsl(var(--warning-text))]" />
               Automático desligado — só o botão abaixo redistribui as conversas.
             </>
           )}

@@ -1,6 +1,6 @@
 # SL-025 — Auto-merge do sync
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ ENTREGUE (reverificado em 02/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.7 Segunda leva — CI/DevOps, Performance e seleção infra/segurança (status do TSV é de 07/10; abaixo o estado no código)
 
@@ -9,6 +9,21 @@
 Auto-merge do sync.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/07-infra-ci-banco-governanca.md` (3.7 Segunda leva — CI/DevOps, Performance e seleção infra/segurança (status do TSV é de 07/10; abaixo o estado no código)).
+
+## Reverificado em 02/12/2026: a lacuna não existe mais
+
+O estado anterior deste item (`PARCIAL`) vinha da auditoria de 12/10/2026 e **não foi
+reverificado desde então**. A entrega foi feita depois, por outra sessão, e o documento
+ficou para trás.
+
+- **Lacuna que o documento declarava**: — (item e espelho de E22: 'Planejado: E22', 'Existe hoje: ver E22')
+- **Prova de hoje**: Item sem lacuna propria: depende inteiramente de E22, que esta entregue em .github/workflows/types-sync.yml:774-780 (`gh pr merge --auto --squash` no PR aberto pelo step :660-685). Nao ha arquivo, objeto de banco nem teste exclusivo de SL-025 a verificar.
+
+Conferido com refutação adversarial: a afirmação "já está pronto" foi submetida a lentes
+independentes (ligação ponta a ponta e cobertura do critério de aceite) e **nenhuma
+conseguiu derrubá-la** (? voto(s), 0 refutação(ões)). Um item cujo componente
+existisse sem estar ligado, ou cuja entrega cobrisse só parte do critério, teria voltado
+para "ainda falta".
 
 ## Estado real conferido
 

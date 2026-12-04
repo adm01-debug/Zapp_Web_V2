@@ -46,6 +46,7 @@ import {
   type AiFeature,
   type AiModality,
 } from "../_shared/ai-capabilities.ts";
+import { redactAiMessages } from "../_shared/redact-pii.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 
 const AiProxySchema = z.object({
@@ -631,7 +632,9 @@ export async function handleAiProxy(req: Request): Promise<Response> {
     const streamRequested = stream ?? false;
     // O conteúdo pode vir em partes (vision); a checagem de capacidade recusa a
     // modalidade quando o provedor não a declara, então o formato dos helpers vale aqui.
-    const chatMessages = messages as ProxyMessage[];
+    // L-40 — CPF/CNPJ/cartão não vão legíveis para o provedor; a máscara é do SERVIDOR
+    // porque o cliente não é confiável (bundle velho, integração externa).
+    const chatMessages = redactAiMessages(messages) as ProxyMessage[];
 
     // IA-040: destino fixo. Sem `provider_id` não há provedor a diagnosticar.
     if (isTest && !provider_id) {
