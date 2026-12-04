@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0a91a469c6881adb1fe08d44346509e3a7618f78",
+  "sha": "96de6f21a2364dd16448fb51cf299981ac760623",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-03 22:22 UTC",
+  "generated_at": "2026-12-04 06:13 UTC",
   "files_total": 14961,
   "code_files": 8465,
   "code_lines": 1279815
@@ -444100,10 +444100,20 @@
   }
  },
  "git": {
-  "sha": "0a91a469c6881adb1fe08d44346509e3a7618f78",
+  "sha": "96de6f21a2364dd16448fb51cf299981ac760623",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "96de6f21",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "supabase/schema-catalog.json"
+    ]
+   },
    {
     "sha": "0a91a469",
     "date": "2026-12-03",
@@ -444730,33 +444740,6 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "6f10751a",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Talk X: dias da semana e \"não perturbe\" no wizard e no modal de limites, e busca no catálogo de filtros de segmento (#3510)",
-    "files": [
-     "docs/pendencias/cata-logo-filtros-dispona-veis-x107.md",
-     "docs/pendencias/dias-da-semana-e-na-o-perturbe-x060.md",
-     "docs/pendencias/passo-entrega-completo-x133.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXCampaignRunning.tsx",
-     "src/components/talkx/TalkXWizardDelivery.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignActionsCard.test.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
-     "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
-     "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
-     "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
-     "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
-     "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-     "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
-     "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
-     "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx",
-     "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
-     "src/components/talkx/tracking/talkxCampaignRules.ts",
-     "src/components/talkx/useCampaignEditor.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -444765,19 +444748,19 @@
     4
    ],
    [
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
     "ESTADO.md",
     3
    ],
    [
-    "docs/talkx/ESTADOS.md",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
+    "supabase/schema-catalog.json",
     2
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "scripts/automation.config.json",
     2
    ],
    [
@@ -444793,11 +444776,11 @@
     2
    ],
    [
-    "src/components/connections/ConnectionCard.tsx",
+    "docs/talkx/ESTADOS.md",
     2
    ],
    [
-    "src/components/talkx/TalkXWizardDelivery.tsx",
+    "src/components/connections/ConnectionCard.tsx",
     2
    ],
    [

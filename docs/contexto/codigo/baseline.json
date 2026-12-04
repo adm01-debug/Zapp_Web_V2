@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a91a469c6881adb1fe08d44346509e3a7618f78",
+  "commit": "96de6f21a2364dd16448fb51cf299981ac760623",
   "branch": "main",
-  "data_commit": "2026-12-03T22:20:50Z",
+  "data_commit": "2026-12-04T05:40:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "96de6f21",
+    "data": "2026-12-04",
+    "assunto": "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)"
+   },
    {
     "sha": "0a91a469",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "f3904f1e",
     "data": "2026-12-01",
     "assunto": "Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.int"
-   },
-   {
-    "sha": "61ad1a48",
-    "data": "2026-12-01",
-    "assunto": "docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)"
    }
   ],
-  "arquivos_mudados_7d": 948,
+  "arquivos_mudados_7d": 912,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -222,12 +222,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 15
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
