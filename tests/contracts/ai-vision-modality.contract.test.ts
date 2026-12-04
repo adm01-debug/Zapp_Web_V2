@@ -95,8 +95,12 @@ function linha(over: Record<string, unknown> = {}): Record<string, unknown> {
     id: 'p-base',
     name: 'Base',
     provider_type: 'openai_compatible',
-    api_endpoint: 'https://api.base.test/v1/chat/completions',
-    api_key_secret_name: 'BASE_KEY',
+    // IA-017 (#3502): o par secret↔host tem de existir em
+    // `AI_PROVIDER_SECRET_HOSTS` (`_shared/ai-provider-egress.ts`), senão
+    // `requireSecret` recusa com ProviderConfigError antes do fetch dublado.
+    // A rede é dublada aqui, então o host só precisa casar com o vínculo.
+    api_endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+    api_key_secret_name: 'GROQ_API_KEY',
     model: 'modelo-base',
     system_prompt: null,
     config: {},
@@ -153,7 +157,7 @@ describe('IA-033 — texto puro segue o caminho de hoje (padrão por finalidade)
     expect(res.providerId).toBe('deepseek');
     expect(res.model).toBe('deepseek-v4-flash');
     expect(H.fetchCalls).toHaveLength(1);
-    expect(H.fetchCalls[0].url).toBe('https://api.base.test/v1/chat/completions');
+    expect(H.fetchCalls[0].url).toBe('https://api.groq.com/openai/v1/chat/completions');
     expect(H.fetchCalls[0].body.model).toBe('deepseek-v4-flash');
   });
 
@@ -163,7 +167,7 @@ describe('IA-033 — texto puro segue o caminho de hoje (padrão por finalidade)
     const res = await gerar({ need: { modality: 'text' } });
 
     expect(res.providerId).toBe('deepseek');
-    expect(H.fetchCalls[0].url).toBe('https://api.base.test/v1/chat/completions');
+    expect(H.fetchCalls[0].url).toBe('https://api.groq.com/openai/v1/chat/completions');
   });
 });
 
