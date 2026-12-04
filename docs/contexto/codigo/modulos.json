@@ -2003,7 +2003,7 @@
    "modulo": "components/dashboard",
    "arquivos": 75,
    "testes": 58,
-   "linhas": 10200,
+   "linhas": 10206,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -9558,6 +9558,7 @@
     "hooks/chat",
     "hooks/communication",
     "hooks/crm",
+    "hooks/dashboard",
     "hooks/gamification",
     "hooks/inbox",
     "hooks/integrations",
@@ -11015,7 +11016,7 @@
    "modulo": "hooks/dashboard",
    "arquivos": 10,
    "testes": 11,
-   "linhas": 1011,
+   "linhas": 1019,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11116,6 +11117,7 @@
    ],
    "depende_de_modulos": [
     "components/dashboard",
+    "hooks/auth",
     "hooks/crm",
     "integrations/supabase",
     "lib"

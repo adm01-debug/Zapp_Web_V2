@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bb6eda6d13988a4743aac80918c8c950676f6bec",
+  "commit": "fd9867a193fe91aa21eeec317a140f0e4035e1e0",
   "branch": "main",
-  "data_commit": "2026-12-04T10:30:14Z",
+  "data_commit": "2026-12-04T10:55:27Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd9867a1",
+    "data": "2026-12-04",
+    "assunto": "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)"
+   },
+   {
+    "sha": "2be52d87",
+    "data": "2026-12-04",
+    "assunto": "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)"
+   },
    {
     "sha": "bb6eda6d",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "30d87d55",
     "data": "2026-12-02",
     "assunto": "⬆️ deps: Bump the deps-semanal group across 1 directory with 18 updates (#3525)"
-   },
-   {
-    "sha": "83c20c53",
-    "data": "2026-12-02",
-    "assunto": "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F7"
-   },
-   {
-    "sha": "eafca0d3",
-    "data": "2026-12-02",
-    "assunto": "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)"
    }
   ],
-  "arquivos_mudados_7d": 929,
+  "arquivos_mudados_7d": 930,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 186
+    "mudancas": 188
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 174
+    "mudancas": 173
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15117,
+  "arquivos_total": 15118,
   "arquivos_codigo": 5403,
-  "linhas_codigo": 998455,
+  "linhas_codigo": 998546,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -331,7 +331,7 @@
   "testes": 2976,
   "workflows": 26,
   "scripts": 459,
-  "docs_md": 4012
+  "docs_md": 4013
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2429,
-   "linhas": 412973
+   "linhas": 413019
   },
   "src/config": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1117,
-   "linhas": 181531
+   "linhas": 181576
   },
   "src/i18n": {
    "arquivos": 2,

@@ -9471,6 +9471,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/dashboard/useScheduledReportConfigs.ts": [
+   "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/invokeEdge.ts",
    "src/lib/scheduledReportSchedule.ts"

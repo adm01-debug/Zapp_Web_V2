@@ -2661,7 +2661,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -7599,7 +7599,7 @@
    "hooks_exportados": [
     "useScheduledReportConfigs"
    ],
-   "linhas": 129,
+   "linhas": 137,
    "dominio": "hooks/dashboard",
    "tabelas": [
     "scheduled_report_configs"
@@ -7609,6 +7609,7 @@
     "send-scheduled-report"
    ],
    "hooks_internos": [
+    "useAuth",
     "useMutation",
     "useQuery",
     "useQueryClient"

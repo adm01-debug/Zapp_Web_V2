@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2519,
- "arestas": 8739,
+ "arestas": 8740,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
-   "importado_por": 124
+   "importado_por": 125
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -603,14 +603,14 @@
    "importado_por": 17
   },
   {
+   "modulo": "hooks/auth",
+   "depende_de": 6,
+   "importado_por": 32
+  },
+  {
    "modulo": "components/layout",
    "depende_de": 18,
    "importado_por": 19
-  },
-  {
-   "modulo": "hooks/auth",
-   "depende_de": 6,
-   "importado_por": 31
   },
   {
    "modulo": "services",

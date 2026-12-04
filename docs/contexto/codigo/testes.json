@@ -6155,13 +6155,13 @@
   {
    "arquivo": "src/components/dashboard/__tests__/DashboardView.test.tsx",
    "tipo": "unit",
-   "linhas": 203,
+   "linhas": 243,
    "testa": [
     "src/components/dashboard/DashboardFilters.tsx",
     "src/components/dashboard/DashboardView.tsx",
     "src/hooks/dashboard/useDashboardKpi.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/components/dashboard/__tests__/DashboardWidgetRenderer.challenges.test.tsx",
@@ -19173,11 +19173,11 @@
   {
    "arquivo": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 177,
    "testa": [
     "src/hooks/dashboard/useScheduledReportConfigs.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx",

@@ -3387,7 +3387,7 @@
     "DashboardView"
    ],
    "export_default": null,
-   "linhas": 378,
+   "linhas": 384,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDashboardData",
@@ -15589,7 +15589,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "orfao": false
   },
   {

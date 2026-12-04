@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (4755)",
-   "Markdown (4012)",
+   "Markdown (4013)",
    "SQL (3093)",
    "JSON (1939)",
    "JavaScript (527)",
@@ -1597,6 +1597,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/dashboard",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/security",
    "arquivos_md": 2
   },
@@ -1606,10 +1610,6 @@
   },
   {
    "pasta": "docs/crm-integration",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/dashboard",
    "arquivos_md": 1
   },
   {

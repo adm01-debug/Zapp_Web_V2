@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bb6eda6d13988a4743aac80918c8c950676f6bec",
+  "sha": "fd9867a193fe91aa21eeec317a140f0e4035e1e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 10:31 UTC",
-  "files_total": 14965,
+  "generated_at": "2026-12-04 10:59 UTC",
+  "files_total": 14966,
   "code_files": 8469,
-  "code_lines": 1280212
+  "code_lines": 1280303
  },
  "version": "1.3.2",
- "facts_hash": "e5ea11f9a6ef2f63",
+ "facts_hash": "c6c806dbb958fb28",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78265,7 +78265,7 @@
   {
    "module": "src/components",
    "files": 2429,
-   "lines": 412973,
+   "lines": 413019,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78613,7 +78613,7 @@
   {
    "module": "src/hooks",
    "files": 1117,
-   "lines": 181531,
+   "lines": 181576,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -100665,6 +100665,10 @@
     "text": "Mesma regra para o tempo de resposta: só entra na média quem teve 1ª resposta medida."
    },
    {
+    "file": "src/components/dashboard/DashboardView.tsx",
+    "text": "DASH-016: perder o papel (staff → agente) enquanto a aba aberta é de gestão não pode"
+   },
+   {
     "file": "src/components/dashboard/DashboardWidgetRenderer.tsx",
     "text": "* Alvo de cada desafio = regra do jogo (o que a tela NÃO pode inventar é o"
    },
@@ -103587,6 +103591,10 @@
    {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
     "text": "(regra do lint `no-restricted-imports`)."
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "text": "usuário não pode sobreviver ao logout de outro na mesma aba. */"
    },
    {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
@@ -157424,6 +157432,14 @@
     "name": "a zona de números diz que o filtro vale para ela e que cartões com selo têm período próprio"
    },
    {
+    "file": "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    "name": "DashboardView — aba de gestão aberta cai para a Visão Geral ao perder o papel (DASH-016)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    "name": "supervisor na aba Métricas SLA perde o papel: a aba de gestão sai de cena e a Visão Geral assume"
+   },
+   {
     "file": "src/components/dashboard/__tests__/DashboardWidgetRenderer.challenges.test.tsx",
     "name": "ChallengesWidget (Desafios do Dia)"
    },
@@ -204950,6 +204966,18 @@
    {
     "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
     "name": "erro de rede (sem corpo) → propaga a mensagem original"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "useScheduledReportConfigs — cache por usuário (DASH-017)"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "a chave do cache carrega o usuário logado (ninguém vê a lista de outro)"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "a leitura e a invalidação usam a chave do usuário da sessão"
    },
    {
     "file": "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx",
@@ -327013,7 +327041,7 @@
   },
   "src/components/dashboard/DashboardView.tsx": {
    "path": "src/components/dashboard/DashboardView.tsx",
-   "lines": 378,
+   "lines": 384,
    "exports": [
     "function DashboardView"
    ],
@@ -327022,6 +327050,9 @@
      "name": "OVERVIEW_TAB",
      "value": "'overview'"
     }
+   ],
+   "rule_comments": [
+    "DASH-016: perder o papel (staff → agente) enquanto a aba aberta é de gestão não pode"
    ]
   },
   "src/components/dashboard/DashboardWidgetRenderer.tsx": {
@@ -327821,7 +327852,7 @@
   },
   "src/components/dashboard/__tests__/DashboardView.test.tsx": {
    "path": "src/components/dashboard/__tests__/DashboardView.test.tsx",
-   "lines": 203,
+   "lines": 243,
    "is_test": true,
    "tests": [
     "DashboardView — guard de navegacao de abas (RBAC)",
@@ -327840,7 +327871,9 @@
     "ontem + fallback (periodEndHonored=false): mostra o aviso",
     "ontem + assinatura nova (periodEndHonored=true): o aviso não aparece",
     "ontem sem dado de KPI (carregando/erro): o aviso não aparece",
-    "a zona de números diz que o filtro vale para ela e que cartões com selo têm período próprio"
+    "a zona de números diz que o filtro vale para ela e que cartões com selo têm período próprio",
+    "DashboardView — aba de gestão aberta cai para a Visão Geral ao perder o papel (DASH-016)",
+    "supervisor na aba Métricas SLA perde o papel: a aba de gestão sai de cena e a Visão Geral assume"
    ]
   },
   "src/components/dashboard/__tests__/DashboardWidgetRenderer.challenges.test.tsx": {
@@ -380966,9 +380999,10 @@
   },
   "src/hooks/dashboard/useScheduledReportConfigs.ts": {
    "path": "src/hooks/dashboard/useScheduledReportConfigs.ts",
-   "lines": 129,
+   "lines": 137,
    "exports": [
     "interface ScheduledReportForm",
+    "const scheduledReportsQueryKey",
     "function useScheduledReportConfigs"
    ],
    "tables": [
@@ -381035,6 +381069,7 @@
    ],
    "rule_comments": [
     "(regra do lint `no-restricted-imports`).",
+    "usuário não pode sobreviver ao logout de outro na mesma aba. */",
     "Memo do próximo envio: a MESMA regra da edge (send-scheduled-report), 08:00 de Brasília",
     "avançado), já enviado no ciclo (200 duplicate) e dono sem permissão (403",
     "forbidden). Fora de 2xx o corpo só é lido por `error.context`."
@@ -381211,7 +381246,7 @@
   },
   "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx": {
    "path": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-   "lines": 140,
+   "lines": 177,
    "is_test": true,
    "rule_comments": [
     "dono sem permissão, em vez de anunciar \"Relatório enviado\" para tudo."
@@ -381225,7 +381260,10 @@
     "forbidden (403) → erro claro lido do corpo do erro HTTP",
     "inativa (409 duplicate) → erro dizendo que nada foi enviado",
     "falha total (502) → mostra a mensagem da edge",
-    "erro de rede (sem corpo) → propaga a mensagem original"
+    "erro de rede (sem corpo) → propaga a mensagem original",
+    "useScheduledReportConfigs — cache por usuário (DASH-017)",
+    "a chave do cache carrega o usuário logado (ninguém vê a lista de outro)",
+    "a leitura e a invalidação usam a chave do usuário da sessão"
    ]
   },
   "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx": {
@@ -444229,10 +444267,34 @@
   }
  },
  "git": {
-  "sha": "bb6eda6d13988a4743aac80918c8c950676f6bec",
+  "sha": "fd9867a193fe91aa21eeec317a140f0e4035e1e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "fd9867a1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "docs/dashboard/DICIONARIO-INDICADORES.md",
+     "docs/dashboard/README.md",
+     "src/components/dashboard/DashboardView.tsx",
+     "src/components/dashboard/__tests__/DashboardView.test.tsx",
+     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+     "src/hooks/dashboard/useScheduledReportConfigs.ts"
+    ]
+   },
+   {
+    "sha": "2be52d87",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md"
+    ]
+   },
    {
     "sha": "bb6eda6d",
     "date": "2026-12-04",
@@ -444840,52 +444902,16 @@
      "src/hooks/system/useUserSettings.ts",
      "src/pages/QueueDetails.tsx"
     ]
-   },
-   {
-    "sha": "1ba0ce54",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Contatos: trocar responsável na ficha, seed local com 150+ contatos, linha de base de cliques/segundos e contraste das badges do detalhe (CT-082, CT-003, CT-001, CT-69) (#3530)",
-    "files": [
-     "docs/pendencias/150-contatos-de-teste-no-banco-local-ct003.md",
-     "docs/pendencias/contraste-dos-badges-novo-top-promo-a-4-5-1-ct69.md",
-     "docs/pendencias/media-a-o-inicial-cliques-segundos-ct001.md",
-     "docs/pendencias/trocar-responsa-vel-1-a-1-com-hista-rico-ct082.md",
-     "e2e/contatos-linha-de-base-jornada1.spec.ts",
-     "playwright.config.ts",
-     "scripts/db/README-seed-contatos-redesign.md",
-     "scripts/db/seed-contatos-redesign-local.sh",
-     "scripts/db/seed-contatos-redesign-local.sql",
-     "src/components/catalog/ProductDetailDialog.tsx",
-     "src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx",
-     "src/components/contacts/ContactDetailPanel.tsx",
-     "src/components/contacts/ContactsView.tsx",
-     "src/components/contacts/TrocarResponsavelDialog.tsx",
-     "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx"
-    ]
-   },
-   {
-    "sha": "f3904f1e",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.integration (#3521)",
-    "files": [
-     "docs/design/evidence/sidebar-3-secoes/flag-impacto.md",
-     "docs/pendencias/impacto-de-ligar-a-flag-sb93.md",
-     "docs/pendencias/rate-limit-nas-edges-expostas-me30.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-     "supabase/functions/elevenlabs-webhook/index.ts",
-     "supabase/functions/gmail-webhook/index.ts",
-     "supabase/functions/sync-call-records/index.ts",
-     "supabase/functions/whatsapp-webhook/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
+    4
+   ],
+   [
+    "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    3
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -444894,6 +444920,18 @@
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/components/dashboard/DashboardView.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/__tests__/DashboardView.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    2
    ],
    [
     "src/components/ai/ChurnPredictionDashboard.tsx",
@@ -444946,22 +444984,6 @@
    [
     "src/hooks/sla/useSLAMetrics.ts",
     2
-   ],
-   [
-    "src/components/team-chat/TeamChatPanel.tsx",
-    2
-   ],
-   [
-    "src/components/docs/featuresSectionsData.ts",
-    2
-   ],
-   [
-    "docs/multiplix/COMPONENTES.md",
-    1
-   ],
-   [
-    "docs/telefonia/CONTRATO.md",
-    1
    ]
   ]
  }
