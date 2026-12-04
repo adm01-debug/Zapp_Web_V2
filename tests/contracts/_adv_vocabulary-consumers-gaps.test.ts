@@ -29,16 +29,12 @@ interface Finding {
 
 /** Defeitos (comparação morta / ausência → valor). Todos com evidência no fonte. */
 const DEFEITOS: readonly Finding[] = [
-  {
-    file: 'supabase/functions/send-scheduled-report/index.ts',
-    pattern: /sentiment_score as number\) \|\| 50/,
-    what: 'ausência de nota vira 50 na média do relatório',
-  },
-  {
-    file: 'supabase/functions/send-scheduled-report/index.ts',
-    pattern: /customer_satisfaction as number\) \|\| 3/,
-    what: 'ausência de CSAT vira 3 (+ toFixed sobre valor inventado)',
-  },
+  // CORRIGIDOS: `send-scheduled-report` não inventa mais número na ausência de
+  // nota. CSAT foi corrigido no IA-068 (média só com nota existente, "N/A" sem
+  // nenhuma) e o sentimento no mesmo padrão (IA-023), com testes Deno em
+  // `supabase/functions/send-scheduled-report/index.test.ts` ("ia068:" e "ia023:").
+  // Entradas removidas daqui porque este arquivo lista defeito VIVO: manter um
+  // defeito já corrigido aqui reprova a suíte.
   {
     file: 'supabase/functions/sentiment-alert/index.ts',
     pattern: /typeof visibleAnalysis\.sentiment_score === 'number'\s*\n?\s*\?\s*visibleAnalysis\.sentiment_score\s*\n?\s*:\s*50/,
