@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ffb318547191667f9218b9c4725745d7baa67b9d",
+  "sha": "5d94f57d6d25032e5f4f8e0f5a590a2eacbe2a3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 18:35 UTC",
-  "files_total": 14983,
-  "code_files": 8486,
-  "code_lines": 1282490
+  "generated_at": "2026-12-04 18:56 UTC",
+  "files_total": 14984,
+  "code_files": 8487,
+  "code_lines": 1282593
  },
  "version": "1.3.2",
- "facts_hash": "a4e66690c2483f85",
+ "facts_hash": "1abdf2f23d96007e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3098,
+   ".sql": 3099,
    ".tsx": 2616,
    ".ts": 2146,
    ".mjs": 499,
@@ -28165,7 +28165,7 @@
     "args": "p_since timestamptz DEFAULT NULL, p_until timestamptz DEFAULT NULL, p_queue uuid DEFAULT NULL, p_agent uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261129171000_dash024_estoque_x_fluxo.sql",
+    "src": "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH effective AS MATERIALIZED ( SELECT public.is_admin_or_supervisor(auth.uid()) AS is_staff, CASE WHEN public.is_admin_or_supervisor(auth.uid()) THEN p_agent ELSE public.get_profile_id_for_user(auth.uid()) END AS agent ), estoque AS MATERIALIZED ( SELECT c.id, c.queue_id, c.assigned_to, c.conversation_status FROM contacts c, effective e WHERE (p_queue IS NULL OR c.queue_id = p_queue) AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent) AND c.deleted_at IS NULL ), sla_periodo AS ( SELECT DISTINCT ON (s.contact_id) s.contact_id, s.first_message_at, s.first_response_at, s.first_response_breached FROM conversation_sla s WHERE (p_since IS NULL OR s.first_message_at >= p_since) AND …",
@@ -49686,6 +49686,7 @@
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+   "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
    "supabase/migrations/20261204120000_dash056_vigencia_metas.sql",
@@ -80390,8 +80391,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1191,
-   "lines": 121041,
+   "files": 1192,
+   "lines": 121144,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -251244,7 +251245,7 @@
     "args": "p_since timestamptz DEFAULT NULL, p_until timestamptz DEFAULT NULL, p_queue uuid DEFAULT NULL, p_agent uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261129171000_dash024_estoque_x_fluxo.sql",
+    "src": "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH effective AS MATERIALIZED ( SELECT public.is_admin_or_supervisor(auth.uid()) AS is_staff, CASE WHEN public.is_admin_or_supervisor(auth.uid()) THEN p_agent ELSE public.get_profile_id_for_user(auth.uid()) END AS agent ), estoque AS MATERIALIZED ( SELECT c.id, c.queue_id, c.assigned_to, c.conversation_status FROM contacts c, effective e WHERE (p_queue IS NULL OR c.queue_id = p_queue) AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent) AND c.deleted_at IS NULL ), sla_periodo AS ( SELECT DISTINCT ON (s.contact_id) s.contact_id, s.first_message_at, s.first_response_at, s.first_response_breached FROM conversation_sla s WHERE (p_since IS NULL OR s.first_message_at >= p_since) AND …",
@@ -441569,6 +441570,10 @@
    "lines": 147,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql": {
+   "path": "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
+   "lines": 103
+  },
   "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql": {
    "path": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "lines": 86
@@ -445632,10 +445637,20 @@
   }
  },
  "git": {
-  "sha": "ffb318547191667f9218b9c4725745d7baa67b9d",
+  "sha": "5d94f57d6d25032e5f4f8e0f5a590a2eacbe2a3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5d94f57d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql"
+    ]
+   },
    {
     "sha": "ffb31854",
     "date": "2026-12-04",
@@ -446194,21 +446209,12 @@
     "files": [
      "src/hooks/sla/useSLAMetrics.ts"
     ]
-   },
-   {
-    "sha": "d536c046",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Pronto para produção: retrato de 02/12 com prova do banco nos 9 fluxos críticos (#3536)",
-    "files": [
-     "docs/PRONTO_PRODUCAO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    6
+    7
    ],
    [
     "supabase/deployment-manifest.json",

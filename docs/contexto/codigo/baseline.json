@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ffb318547191667f9218b9c4725745d7baa67b9d",
+  "commit": "5d94f57d6d25032e5f4f8e0f5a590a2eacbe2a3a",
   "branch": "main",
-  "data_commit": "2026-12-04T18:30:39Z",
+  "data_commit": "2026-12-04T18:53:46Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d94f57d",
+    "data": "2026-12-04",
+    "assunto": "fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)"
+   },
    {
     "sha": "ffb31854",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "308223d0",
     "data": "2026-12-03",
     "assunto": "fix(e2e): ancorar célula da empresa no início do texto no Multiplix (#3538)"
-   },
-   {
-    "sha": "d99417fd",
-    "data": "2026-12-03",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3453)"
    }
   ],
-  "arquivos_mudados_7d": 960,
+  "arquivos_mudados_7d": 961,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -254,16 +254,16 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15135,
+  "arquivos_total": 15136,
   "arquivos_codigo": 5415,
   "linhas_codigo": 1000258,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1191,
+  "migrations": 1192,
   "cron_jobs": 31,
   "testes": 2982,
   "workflows": 26,
