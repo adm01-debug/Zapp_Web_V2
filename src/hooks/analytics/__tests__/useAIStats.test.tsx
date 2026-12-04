@@ -185,8 +185,14 @@ describe('calculateTrend — variação entre janelas', () => {
     expect(t.percentage).toBe(0);
   });
 
-  it('anterior zero com atual positivo é alta de 100% (não divisão por zero)', () => {
-    expect(calculateTrend(3, 0)).toEqual({ direction: 'up', change: 3, percentage: 100 });
+  it('DASH-074: anterior zero com atual positivo é alta SEM base — nunca "100%" inventado', () => {
+    expect(calculateTrend(3, 0)).toEqual({ direction: 'up', change: 3, percentage: 0, semBase: true });
+  });
+
+  it('DASH-074: com base, a variação continua percentual e sem a marca de "sem base"', () => {
+    const t = calculateTrend(20, 10);
+    expect(t.percentage).toBe(100);
+    expect(t.semBase).toBeUndefined();
   });
 });
 

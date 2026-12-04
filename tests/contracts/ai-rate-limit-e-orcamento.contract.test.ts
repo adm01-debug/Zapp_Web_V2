@@ -32,7 +32,7 @@
  *
  * PROVA POR MUTAÇÃO (não enfraquecida para passar):
  *   (a) `hits <= limit` → `hits < limit`  ⇒ o caso do limite EXATO falha;
- *   (b) catch da falha de infraestrutura relançando ⇒ o caso de falha ABERTA falha;
+ *   (b) falha de infraestrutura do contador liberada (fail-open) ⇒ o caso FECHADO falha;
  *   (c) orçamento degenerado (`limitTokens <= 0`) tratado como bloqueio ⇒ o caso falha.
  */
 
@@ -91,16 +91,23 @@ vi.mock('https://esm.sh/@supabase/supabase-js@2.87.1', () => ({
       if (table === 'ai_providers') {
         return { select: async () => ({ data: H.providers, error: null }) };
       }
-      // Cadeia tolerante e aguardável: `select/eq/limit` se encadeiam até `gte`,
-      // `maybeSingle` ou ao próprio `await` (usado por quota e log de uso).
+      // Cadeia tolerante e aguardável: `select/eq/in/not/or/order/limit` se encadeiam até
+      // `gte`, `maybeSingle` ou ao próprio `await` (usado por quota e log de uso).
+      // REV-RL: a cota diária usa `.not(...)` e `.or(...)` na cadeia — sem eles o
+      // guard trataria a leitura como infra fora e recusaria (503) o happy path.
       const chain: Record<string, unknown> = {
         select: () => chain,
         eq: () => chain,
+        in: () => chain,
+        not: () => chain,
+        or: () => chain,
         limit: () => chain,
-        gte: async () => H.quota,
+        order: () => chain,
+        gte: () => chain,
+        // Aguardável: fecha a seleção (o ledger espera as linhas, a cota espera o `count`).
+        then: (resolve: (value: unknown) => unknown) => resolve(H.quota),
         maybeSingle: async () => ({ data: null, error: null }),
         insert: async () => ({ data: null, error: null }),
-        then: (resolve: (value: unknown) => unknown) => resolve({ data: null, error: null }),
       };
       return chain;
     },
@@ -116,7 +123,7 @@ function stubDeno(comEnv = true): void {
           ? ({
               SUPABASE_URL: 'https://projeto.teste.supabase.co',
               SUPABASE_SERVICE_ROLE_KEY: 'service-role-ficticia',
-              FAKE_PROVIDER_KEY: 'segredo-de-provedor-ficticio',
+              OPENAI_API_KEY: 'segredo-de-provedor-ficticio',
             }[key])
           : undefined,
     },
@@ -281,7 +288,10 @@ describe('(1) sharedRateLimit: contador atômico com decisão inclusiva (IA-043)
 /* ---------------------------------------------------------------------------------------- */
 
 describe('(2) falha aberta do contador compartilhado (IA-043)', () => {
-  it('erro de RPC → decisão aberta, com source "local" (nunca a fonte de verdade)', async () => {
+  // REV-RL (#3555): infraestrutura fora FECHA — sem o contador compartilhado só o
+  // pré-filtro em memória (por isolate, reseta no cold start) decidiria, e o tráfego
+  // de IA passaria ilimitado para o provedor pago.
+  it('erro de RPC → decisão FECHADA, com source "local" (nunca a fonte de verdade)', async () => {
     H.rpcImpl = () => ({ data: null, error: { message: 'conexao recusada' } });
     const { checkSharedAiRateLimits } = await carregarGuards();
 
@@ -289,12 +299,12 @@ describe('(2) falha aberta do contador compartilhado (IA-043)', () => {
       targets: [{ key: 'ai:user:ai-contrato:u-1', limit: 5 }],
     });
 
-    expect(decisao.allowed, 'infra fora deve FALHAR ABERTO').toBe(true);
+    expect(decisao.allowed, 'infra fora deve FECHAR (REV-RL)').toBe(false);
     expect(decisao.source).toBe('local');
     expect(H.calls[0].fn).toBe('ai_rate_limit_hit');
   });
 
-  it('guard de IA com RPC indisponível → segue (null), NÃO 429', async () => {
+  it('guard de IA com RPC indisponível → 503, NUNCA libera sem teto (REV-RL)', async () => {
     H.rpcImpl = () => ({ data: null, error: { message: 'timeout' } });
     const { enforceAiGuards } = await carregarGuards();
 
@@ -306,7 +316,7 @@ describe('(2) falha aberta do contador compartilhado (IA-043)', () => {
       req: REQ,
     });
 
-    expect(res, 'falha de infraestrutura não pode virar bloqueio').toBeNull();
+    expect(res?.status, 'sem contador não há teto: recusa em vez de liberar').toBe(503);
     expect(H.calls.some((c) => c.fn === 'ai_rate_limit_hit'), 'o caminho compartilhado foi consultado').toBe(
       true,
     );
@@ -756,8 +766,14 @@ function provedorDoTeste(): Record<string, unknown> {
     id: 'p-deepseek',
     name: 'DeepSeek',
     provider_type: 'openai_compatible',
-    api_endpoint: 'https://provedor.teste/v1/chat/completions',
-    api_key_secret_name: 'FAKE_PROVIDER_KEY',
+    // IA-017 (#3502): o secret só sai para o host VINCULADO a ele em
+    // `AI_PROVIDER_SECRET_HOSTS` (`_shared/ai-provider-egress.ts`), e o nome tem
+    // de estar em `AI_PROVIDER_SECRET_ALLOWLIST`. Com um par inventado,
+    // `requireSecret` recusa com ProviderConfigError ANTES da reserva de
+    // orçamento e do fetch dublado. A rede é dublada aqui, então o host só
+    // precisa casar com o vínculo.
+    api_endpoint: 'https://api.openai.com/v1/chat/completions',
+    api_key_secret_name: 'OPENAI_API_KEY',
     model: 'deepseek-chat',
     system_prompt: null,
     config: null,

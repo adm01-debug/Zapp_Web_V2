@@ -12,6 +12,12 @@ const { invokeMock, toastMock } = vi.hoisted(() => ({
 
 vi.mock('sonner', () => ({ toast: toastMock }));
 
+// DASH-017: a chave do cache leva o usuário logado.
+const h = vi.hoisted(() => ({ userId: 'user-1' as string | null }));
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ user: h.userId ? { id: h.userId } : null }),
+}));
+
 vi.mock('@/integrations/supabase/client', () => {
   const builder = {
     select: () => builder,
@@ -25,7 +31,7 @@ vi.mock('@/integrations/supabase/client', () => {
   };
 });
 
-import { useScheduledReportConfigs } from '../useScheduledReportConfigs';
+import { useScheduledReportConfigs, scheduledReportsQueryKey } from '../useScheduledReportConfigs';
 
 /** Erro de HTTP como o supabase-js entrega (FunctionsHttpError com `context`). */
 function httpError(status: number, body: unknown) {
@@ -53,6 +59,7 @@ async function send(result: ReturnType<typeof setup>['result']) {
 describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    h.userId = 'user-1';
   });
 
   it('sent → toast de sucesso e chama a edge com o configId', async () => {
@@ -62,7 +69,7 @@ describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
     expect(invokeMock).toHaveBeenCalledWith('send-scheduled-report', { body: { configId: 'cfg-1' } });
     await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Relatório enviado'));
     expect(toastMock.error).not.toHaveBeenCalled();
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-1') });
   });
 
   it('partial (207, success:false) → aviso com entregues/total, sem erro', async () => {
@@ -104,7 +111,7 @@ describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
       expect(toastMock.error).toHaveBeenCalledWith('O criador deste relatório não tem mais permissão de envio'),
     );
     expect(toastMock.success).not.toHaveBeenCalled();
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-1') });
   });
 
   it('inativa (409 duplicate) → erro dizendo que nada foi enviado', async () => {
@@ -135,5 +142,35 @@ describe('useScheduledReportConfigs.sendNow (DASH-085)', () => {
     await send(result);
     await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Failed to fetch'));
     expect(toastMock.success).not.toHaveBeenCalled();
+  });
+});
+
+describe('useScheduledReportConfigs — cache por usuário (DASH-017)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('a chave do cache carrega o usuário logado (ninguém vê a lista de outro)', () => {
+    expect(scheduledReportsQueryKey('user-1')).toEqual(['scheduled-reports', 'user-1']);
+    expect(scheduledReportsQueryKey('user-1')).not.toEqual(scheduledReportsQueryKey('user-2'));
+    // Sessão encerrada não herda a chave de ninguém.
+    expect(scheduledReportsQueryKey(null)).toEqual(['scheduled-reports', 'anon']);
+  });
+
+  it('a leitura e a invalidação usam a chave do usuário da sessão', async () => {
+    h.userId = 'user-2';
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const invalidate = vi.spyOn(qc, 'invalidateQueries');
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+    );
+    const { result } = renderHook(() => useScheduledReportConfigs(), { wrapper });
+    await act(async () => {
+      await result.current.sendNow.mutateAsync('cfg-1').catch(() => undefined);
+    });
+    await waitFor(() =>
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-2') }),
+    );
+    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
   });
 });

@@ -367,7 +367,15 @@ export async function handleScheduledReport(
           title: "Análise de Conversas",
           period: `${weekAgo.toLocaleDateString("pt-BR")} - ${now.toLocaleDateString("pt-BR")}`,
           totalAnalyses: analyses?.length || 0,
-          avgSentiment: analyses?.length ? Math.round(analyses.reduce((sum: number, a: Record<string, unknown>) => sum + ((a.sentiment_score as number) || 50), 0) / analyses.length) : 0,
+          // IA-023 (gêmeo do IA-068, abaixo): ausência de nota NÃO vira número. Antes
+          // a análise sem `sentiment_score` entrava como 50 e puxava a média para o
+          // neutro — inventando sentimento que o modelo não deu.
+          avgSentiment: (() => {
+            const notas = (analyses || [])
+              .map((a: Record<string, unknown>) => a.sentiment_score)
+              .filter((n: unknown): n is number => typeof n === "number" && Number.isFinite(n));
+            return notas.length ? Math.round(notas.reduce((sum: number, n: number) => sum + n, 0) / notas.length) : "N/A";
+          })(),
           // IA-068 — `customer_satisfaction` é a satisfação ESTIMADA pela IA (não CSAT
           // respondido). Só entra na média a nota que existe: antes a ausência virava 3
           // e inventava valor (regra IA-023: ausência não vira número).

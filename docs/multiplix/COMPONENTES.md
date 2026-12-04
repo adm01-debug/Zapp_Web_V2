@@ -13,6 +13,8 @@
 | Navegação | `src/services/navigation.service.ts` | Entrada primária `id: 'multiplix'`, permissão `multiplix.dispatch.create` |
 | Tela principal | `src/components/multiplix/MultiplixView.tsx` | Filtros de audiência (ramo/UF/busca), seleção de empresas, composição inline (região 02) e disparos recentes |
 | Monitor | `src/components/multiplix/MultiplixMonitor.tsx` | Progresso ao vivo, lista de destinatários, pausar/retomar/cancelar |
+| Conexão de envio (F60) | `src/components/multiplix/MultiplixConnectionPicker.tsx` | Escolhe a conexão do disparo ("Automática" por padrão); lista só conexões `connected`, filtra por fila para quem não é admin/supervisor e avisa quando o texto passa do `max_chars` declarado |
+| Públicos salvos (F75) | `src/components/multiplix/MultiplixSavedAudiences.tsx` | Região 01: lista/aplica públicos do próprio dono (`audience.apply`, respeitando exclusões e o teto de 10.000) e salva como lista ou regra (`audience.save`, só admin/supervisor) |
 
 ## Front — dados (hooks e lib)
 
