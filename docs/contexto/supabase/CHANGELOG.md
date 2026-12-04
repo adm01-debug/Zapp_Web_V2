@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 11:18 UTC
+
+- **colunas** adicionado (14): `public.scheduled_report_attempts.config_id`, `public.scheduled_report_attempts.created_at`, `public.scheduled_report_attempts.delivered`, `public.scheduled_report_attempts.error`, `public.scheduled_report_attempts.failed`, `public.scheduled_report_attempts.http_status`, `public.scheduled_report_attempts.id`, `public.scheduled_report_attempts.occurrence_key`, `public.scheduled_report_attempts.status`, `public.scheduled_report_attempts.total`, `public.scheduled_report_configs.consecutive_failures`, `public.scheduled_report_configs.last_attempt_at`, `public.scheduled_report_configs.last_attempt_error`, `public.scheduled_report_configs.last_attempt_status`
+- **constraints** adicionado (6): `public.scheduled_report_attempts.scheduled_report_attempts_config_id_fkey`, `public.scheduled_report_attempts.scheduled_report_attempts_delivered_check`, `public.scheduled_report_attempts.scheduled_report_attempts_failed_check`, `public.scheduled_report_attempts.scheduled_report_attempts_pkey`, `public.scheduled_report_attempts.scheduled_report_attempts_status_check`, `public.scheduled_report_attempts.scheduled_report_attempts_total_check`
+- **functions** adicionado (4): `public.backoff_scheduled_report(p_config_id uuid)`, `public.record_scheduled_report_attempt(p_config_id uuid, p_occurrence_key text, p_status text, p_delivered integer, p_total integer, p_failed integer, p_http_status integer, p_error text, p_advance_occurrence boolean)`, `public.release_scheduled_report_claim(p_config_id uuid)`, `public.talkx_insights(p_from timestamp with time zone, p_to timestamp with time zone)`
+- **functions** alterado (2): `public.is_admin_or_supervisor(_user_id uuid)`, `public.trigger_due_scheduled_report_configs()`
+- **indexes** adicionado (2): `public.idx_scheduled_report_attempts_config`, `public.scheduled_report_attempts_pkey`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.scheduled_report_attempts.scheduled_report_attempts_select_scope`
+- **policies (RLS)** adicionado (1): `public.scheduled_report_attempts.scheduled_report_attempts_select_scope`
+- **tabelas** adicionado (1): `public.scheduled_report_attempts`
+
 ## 2026-12-02 14:24 UTC
 
 - **functions** alterado (2): `public.current_profile_id()`, `public.dashboard_hourly_volume(p_days integer, p_queue uuid, p_agent uuid)`

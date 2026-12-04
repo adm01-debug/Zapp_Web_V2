@@ -554,6 +554,8 @@ Uso e tamanho em `stats.md`.
 | public.scheduled_messages | idx_scheduled_messages_pending | btree | scheduled_at | não | sim | `(status = 'pending'::text)` |
 | public.scheduled_messages | idx_scheduled_messages_whatsapp_connection_id | btree | whatsapp_connection_id | não | sim |  |
 | public.scheduled_messages | scheduled_messages_pkey | btree | id | sim | sim |  |
+| public.scheduled_report_attempts | idx_scheduled_report_attempts_config | btree | config_id, created_at | não | sim |  |
+| public.scheduled_report_attempts | scheduled_report_attempts_pkey | btree | id | sim | sim |  |
 | public.scheduled_report_configs | idx_scheduled_report_configs_created_by | btree | created_by | não | sim |  |
 | public.scheduled_report_configs | idx_scheduled_report_configs_next_send | btree | next_send_at | não | sim | `is_active` |
 | public.scheduled_report_configs | scheduled_report_configs_pkey | btree | id | sim | sim |  |

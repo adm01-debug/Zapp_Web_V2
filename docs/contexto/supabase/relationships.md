@@ -202,6 +202,7 @@
 | public.scheduled_messages | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.scheduled_messages | created_by | public.profiles | id | NO ACTION | NO ACTION |
 | public.scheduled_messages | whatsapp_connection_id | public.whatsapp_connections | id | NO ACTION | NO ACTION |
+| public.scheduled_report_attempts | config_id | public.scheduled_report_configs | id | CASCADE | NO ACTION |
 | public.scheduled_report_configs | created_by | public.profiles | id | SET NULL | NO ACTION |
 | public.search_events | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.security_alerts | resolved_by | auth.users | id | SET NULL | NO ACTION |

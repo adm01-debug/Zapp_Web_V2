@@ -23792,6 +23792,136 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "config_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurrence_key",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "text"
+      },
+      {
+        "comment": "sent = entregue a todos; partial = parte entregue; failed = nada entregue; duplicate = ciclo ja concluido.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "delivered",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "total",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "failed",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "http_status",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "scheduled_report_configs",
         "type": "uuid"
       },
@@ -23989,6 +24119,58 @@
         "schema": "public",
         "table": "scheduled_report_configs",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "DASH-084: quantas tentativas seguidas falharam; > 0 bloqueia a eleicao pelo cron ate o backoff vencer.",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "consecutive_failures",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_attempt_at",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_attempt_status",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_attempt_error",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "text"
       },
       {
         "comment": null,
@@ -44677,6 +44859,110 @@
       },
       {
         "columns": [
+          "config_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (config_id) REFERENCES scheduled_report_configs(id) ON DELETE CASCADE",
+        "name": "scheduled_report_attempts_config_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "scheduled_report_configs",
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "delivered"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (delivered >= 0)",
+        "name": "scheduled_report_attempts_delivered_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "failed"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (failed >= 0)",
+        "name": "scheduled_report_attempts_failed_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "scheduled_report_attempts_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['sent'::text, 'partial'::text, 'failed'::text, 'duplicate'::text]))",
+        "name": "scheduled_report_attempts_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "total"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (total >= 0)",
+        "name": "scheduled_report_attempts_total_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "deferrable": false,
@@ -52045,6 +52331,36 @@
         "name": "backfill_reminders_to_conversation_tasks",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_config_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-084: adia a proxima tentativa do relatorio (2,4,8,16 min, teto 30) depois de uma falha registrada.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "cfe125d813723886",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "backoff_scheduled_report",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -60290,6 +60606,7 @@
             "public.apply_client_wallet",
             "public.archive_talkx_template",
             "public.assume_conversation",
+            "public.backoff_scheduled_report",
             "public.can_delete_contacts",
             "public.can_edit_contact",
             "public.can_insert_team_conversation_member",
@@ -60349,7 +60666,9 @@
             "public.reassign_absent_agents",
             "public.reassign_overloaded_agents",
             "public.recalcular_retencao_copiloto",
+            "public.record_scheduled_report_attempt",
             "public.record_sla_alert",
+            "public.release_scheduled_report_claim",
             "public.replace_talkx_draft_recipients",
             "public.require_contact_edit_permission",
             "public.require_contact_global_admin",
@@ -60395,6 +60714,7 @@
             "public.talkx_contact_attributes_batch",
             "public.talkx_delete_link",
             "public.talkx_engine_cron_runs",
+            "public.talkx_insights",
             "public.talkx_monitor_panel",
             "public.talkx_resolve_audience",
             "public.talkx_segment_bulk_action",
@@ -64519,6 +64839,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_config_id uuid, p_occurrence_key text, p_status text, p_delivered integer, p_total integer, p_failed integer, p_http_status integer, p_error text, p_advance_occurrence boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-084: grava o desfecho da tentativa e espelha em scheduled_report_configs. Sucesso zerado as falhas seguidas.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "26e0029420bfca90",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "record_scheduled_report_attempt",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid, p_alert_type text, p_severity text",
         "callers": {
           "code": [
@@ -65166,6 +65516,36 @@
         "name": "release_multiplix_recipient_claim",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_config_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-084: devolve a ocorrencia e o lease quando a execucao nao chegou a enviar (config ausente, erro antes do envio).",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "d86b8cdc863b8d3d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "release_scheduled_report_claim",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -70012,6 +70392,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_from timestamp with time zone, p_to timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261011003014_talkx_v4_insights_rules.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "N-124/X075: dicas por regra da tela 07; so campanhas visiveis ao chamador.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "8715c2f57f7c53e3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_insights",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_value jsonb",
         "callers": {
           "code": [
@@ -72260,7 +72675,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "59ca635f51f50b46",
+        "definition_sha": "35efdea01f9fad95",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -81564,6 +81979,35 @@
       },
       {
         "columns": [
+          "config_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_scheduled_report_attempts_config ON public.scheduled_report_attempts USING btree (config_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_scheduled_report_attempts_config",
+        "predicate": null,
+        "schema": "public",
+        "table": "scheduled_report_attempts"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX scheduled_report_attempts_pkey ON public.scheduled_report_attempts USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "scheduled_report_attempts_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "scheduled_report_attempts"
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "definition": "CREATE INDEX idx_scheduled_report_configs_created_by ON public.scheduled_report_configs USING btree (created_by)",
@@ -85441,6 +85885,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.products.Admins can insert products",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.scheduled_report_attempts.scheduled_report_attempts_select_scope",
         "severity": "BAIXA"
       },
       {
@@ -97125,6 +97575,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "scheduled_report_attempts_select_scope",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "scheduled_report_attempts",
+        "using": "(is_admin_or_supervisor(auth.uid()) OR (EXISTS ( SELECT 1\n   FROM scheduled_report_configs c\n  WHERE ((c.id = scheduled_report_attempts.config_id) AND (c.created_by = auth.uid())))))",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "Admin/supervisor can insert report configs",
         "permissive": "PERMISSIVE",
@@ -102541,6 +103003,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "scheduled_messages",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "DASH-084: uma linha por tentativa de envio do relatorio agendado (enviado, parcial, falho ou ja enviado no ciclo).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "scheduled_report_attempts",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

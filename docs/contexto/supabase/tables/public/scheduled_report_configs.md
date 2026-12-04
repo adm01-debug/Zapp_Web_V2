@@ -58,6 +58,10 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | 14 | `last_occurrence_key` | `text` | sim |  |  | DASH-084: última ocorrência concluída. Reivindicar de novo devolve claimed = false. |
 | 15 | `claimed_at` | `timestamp with time zone` | sim |  |  |  |
 | 16 | `claimed_until` | `timestamp with time zone` | sim |  |  | DASH-084: fim do lease da execução em curso. Vencido, a ocorrência volta a ser elegível. |
+| 17 | `consecutive_failures` | `integer` | não | `0` |  | DASH-084: quantas tentativas seguidas falharam; > 0 bloqueia a eleicao pelo cron ate o backoff vencer. |
+| 18 | `last_attempt_at` | `timestamp with time zone` | sim |  |  |  |
+| 19 | `last_attempt_status` | `text` | sim |  |  |  |
+| 20 | `last_attempt_error` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -66,6 +70,13 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 |---|---|---|---|---|---|
 | scheduled_report_configs_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | scheduled_report_configs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+
+
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.scheduled_report_attempts | scheduled_report_attempts_config_id_fkey | config_id | CASCADE |
 
 
 ## Índices
