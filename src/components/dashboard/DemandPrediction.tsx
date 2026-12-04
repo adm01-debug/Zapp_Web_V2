@@ -24,8 +24,10 @@ interface DemandPredictionProps {
 
 export function DemandPrediction({ data: externalData, currentCapacity, className }: DemandPredictionProps) {
   const onlineCapacity = useOnlineCapacity();
+  // `null` = sem referência (lista de operacionais ou canal de presença ainda
+  // sem resposta). Sem referência o card não acusa risco nenhum.
   const capacidade = currentCapacity ?? onlineCapacity;
-  const { data, insights, backtest, methodology, isLoading, isError } = useDemandPrediction(externalData, capacidade);
+  const { data, insights, backtest, methodology, isLoading, isError } = useDemandPrediction(externalData, capacidade ?? undefined);
   const [hoveredPoint, setHoveredPoint] = useState<PredictionPoint | null>(null);
   // Carregando ou erro: a série está vazia; não mostrar tendência/capacidade/gráfico inventados a partir de zeros.
   const semDados = isLoading || isError;
@@ -87,11 +89,16 @@ export function DemandPrediction({ data: externalData, currentCapacity, classNam
           <InsightCard label="Pico Previsto" value={`${insights.maxPredicted} msgs`}
             subValue={`às ${insights.peakTime}`} icon={Clock} />
           <InsightCard label="Média Prevista" value={`${Math.round(insights.avgPredicted)} msgs`} icon={Minus} />
-          <InsightCard label="Capacidade" value={insights.capacityRisk ? 'Em Risco' : 'OK'}
-            subValue={`${capacidade} atendente${capacidade === 1 ? '' : 's'} online`}
-            icon={insights.capacityRisk ? AlertTriangle : TrendingUp}
-            color={insights.capacityRisk ? 'text-destructive' : 'text-success'}
-            alert={insights.capacityRisk} />
+          <InsightCard label="Capacidade"
+            value={insights.capacityRisk === null ? 'Sem referência' : insights.capacityRisk ? 'Em Risco' : 'OK'}
+            subValue={capacidade === null
+              ? 'aguardando a presença dos atendentes'
+              : `${capacidade} atendente${capacidade === 1 ? '' : 's'} online`}
+            icon={insights.capacityRisk === null ? Info : insights.capacityRisk ? AlertTriangle : TrendingUp}
+            color={insights.capacityRisk === null
+              ? 'text-muted-foreground'
+              : insights.capacityRisk ? 'text-destructive' : 'text-success'}
+            alert={insights.capacityRisk === true} />
         </div>
         )}
 

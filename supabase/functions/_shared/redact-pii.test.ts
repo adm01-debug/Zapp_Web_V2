@@ -1,4 +1,4 @@
-import { redactDocumentos, redactDocumentosValue } from "./redact-pii.ts";
+import { redactAiMessages, redactDocumentos, redactDocumentosValue } from "./redact-pii.ts";
 import { Logger } from "./validation.ts";
 
 function assertEquals(actual: unknown, expected: unknown, msg = "") {
@@ -25,6 +25,33 @@ Deno.test("redactDocumentosValue preserva números e estrutura", () => {
     redactDocumentosValue({ status: 500, tokens: 12345678909, ok: true, nested: ["cpf 123.456.789-09"] }),
     { status: 500, tokens: 12345678909, ok: true, nested: ["cpf ***.***.***-09"] },
   );
+});
+
+Deno.test("redactAiMessages mascara o texto enviado mantendo papel e partes (L-40)", () => {
+  const entrada = [
+    { role: "user", content: "meu cpf é 123.456.789-09" },
+    { role: "assistant", content: [{ type: "text", text: "cartão 4111 1111 1111 1111" }, { type: "image_url", image_url: { url: "x" } }] },
+    { role: "user", content: 42 },
+  ];
+  const saida = redactAiMessages(entrada) as typeof entrada;
+
+  assertEquals(saida[0], { role: "user", content: "meu cpf é ***.***.***-09" });
+  assertEquals(saida[1].role, "assistant");
+  assertEquals(saida[1].content, [
+    { type: "text", text: "cartão **** **** **** ****" },
+    { type: "image_url", image_url: { url: "x" } },
+  ]);
+  assertEquals(saida[2], { role: "user", content: 42 });
+  // A entrada NÃO é mutada: quem chamou continua com o texto original.
+  assertEquals(entrada[0].content, "meu cpf é 123.456.789-09");
+});
+
+Deno.test("redactAiMessages mantém conversa sem documento intacta", () => {
+  const entrada = [
+    { role: "system", content: "Voce e o atendente da Promo." },
+    { role: "user", content: "quando chega meu pedido 12345?" },
+  ];
+  assertEquals(redactAiMessages(entrada), entrada);
 });
 
 Deno.test("Logger não imprime CPF/cartão vindos do texto de erro do provedor (IA-059)", () => {
