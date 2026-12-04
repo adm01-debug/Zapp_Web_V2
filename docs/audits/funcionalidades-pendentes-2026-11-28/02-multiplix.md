@@ -62,7 +62,7 @@ Dois esclarecimentos sobre o placar:
 |---|---|---|---|---|---|---|
 | EVO-1 | Público por linguagem natural | NÃO IMPLEMENTADO | NÃO INICIADO | Especificação §12 (`docs/design/Multiplix_ZAPP_V2_Especificacao (1).md:297`). Nada em `src/components/multiplix`. | Transformar a frase em filtros, mostrar os filtros e o público, sem disparar direto. | P3 |
 | EVO-2 | Pressão de contato (alertar contato já acionado) | NÃO IMPLEMENTADO | NÃO INICIADO | Especificação `:299`. Grep `pressão\|já acionad` sem resultado. | Fonte única do histórico Talk X + Multiplix (depende do F85) e alerta na revisão. | P2 |
-| EVO-3 | Resposta vira tarefa | NÃO IMPLEMENTADO | NÃO INICIADO | A Sala de retornos só tem "Abrir conversa" (`MultiplixMonitor.tsx:148-155`). Grep `tarefa` sem resultado. | Botão "Criar tarefa" na linha do retorno. | P3 |
+| EVO-3 | Resposta vira tarefa | IMPLEMENTADO | Botão "Criar tarefa" em cada linha da Sala de retornos (`MultiplixMonitor.tsx`, `ReturnsRoom`): cria item no Meu Dia via `useMyWorkItems().create` com `title` = "Retornar para <empresa>", `contactId` ligado, prioridade alta e descrição com a data do retorno. Botão travado durante a criação; linha sem contato único não oferece | — | P3 |
 
 ### Extras do Multiplix (anexo 08)
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |
