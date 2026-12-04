@@ -16,6 +16,7 @@ import { TeamMessageItem } from './TeamMessageItem';
 import { TeamPerformancePanel } from './TeamPerformancePanel';
 import { useTeamChatPanel } from './useTeamChatPanel';
 import { EnterDepartmentByCode } from './EnterDepartmentByCode';
+import { TeamChatSkipLink } from './TeamChatA11y';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
 
@@ -102,6 +103,9 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
 
   return (
     <div className="flex flex-col h-full w-full relative">
+      {/* E86 — skip link para a lista de mensagens: sem ele, teclado e leitor de
+          tela atravessam cabeçalho, busca e toolbar a cada mensagem nova. */}
+      <TeamChatSkipLink />
       <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
         showSearch={s.showSearch} showPerformance={s.showStats} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
         canTransferDepartment={s.canTransferDepartment}
@@ -134,7 +138,7 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
 
       {s.showStats && <TeamPerformancePanel conversationId={conversation.id} />}
 
-      <div ref={s.scrollRef} className="flex-1 overflow-auto p-4 space-y-1 bg-muted/5" onScroll={handleScroll} role="log" aria-label="Mensagens da conversa" aria-live="polite">
+      <div ref={s.scrollRef} id="team-chat-messages" tabIndex={-1} className="flex-1 overflow-auto p-4 space-y-1 bg-muted/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring" onScroll={handleScroll} role="log" aria-label="Mensagens da conversa" aria-live="polite">
         {s.isLoading ? (
           <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <div key={i} className={cn("flex", i % 2 === 0 ? "justify-start" : "justify-end")}><Skeleton className="h-10 rounded-2xl" style={{ width: 120 + (i % 3) * 60 }} /></div>)}</div>
         ) : s.searchError ? (
