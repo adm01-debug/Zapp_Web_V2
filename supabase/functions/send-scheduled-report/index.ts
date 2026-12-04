@@ -249,6 +249,15 @@ export async function handleScheduledReport(
             log.error("Falha ao pular o ciclo da config negada", { error: (skipError as Error).message });
           }
         }
+        // DASH-085: a recusa fica visível na lista — a config parece ativa, mas
+        // nunca enviaria, e sem isso o motivo não aparecia em lugar nenhum.
+        await recordDeliveryOutcome(supabase, {
+          usingConfig,
+          recordId,
+          status: "forbidden",
+          error: "O criador deste relatório não tem mais permissão de envio",
+          at: new Date(),
+        }, log);
         log.done(403, { status: "forbidden", reason: ownerCheck.reason });
         return jsonResponse({
           success: false,
@@ -423,6 +432,13 @@ export async function handleScheduledReport(
         limit: MAX_RECIPIENTS_PER_REPORT,
       });
       log.done(422, { total: declaredRecipients.length, limit: MAX_RECIPIENTS_PER_REPORT });
+      await recordDeliveryOutcome(supabase, {
+        usingConfig,
+        recordId,
+        status: "failed",
+        error: "Relatório acima do limite de destinatários",
+        at: now,
+      }, log);
       return jsonResponse({
         success: false,
         status: "failed",
@@ -449,6 +465,13 @@ export async function handleScheduledReport(
     // avança o ciclo (nada saiu) para que a configuração seja corrigida.
     if (declaredRecipients.length > 0 && recipients.length === 0) {
       log.done(422, { rejected, total: declaredRecipients.length });
+      await recordDeliveryOutcome(supabase, {
+        usingConfig,
+        recordId,
+        status: "failed",
+        error: "Nenhum destinatário permitido (domínio não confiável)",
+        at: now,
+      }, log);
       return jsonResponse({
         success: false,
         status: "failed",
@@ -492,6 +515,15 @@ export async function handleScheduledReport(
     if (deliveryStatus === "failed") {
       const httpStatus = missingApiKey ? 503 : 502;
       log.done(httpStatus, { deliveryStatus, delivered: delivered.length, failed: failed.length, total });
+      await recordDeliveryOutcome(supabase, {
+        usingConfig,
+        recordId,
+        status: "failed",
+        error: missingApiKey
+          ? "Provedor de e-mail não configurado"
+          : "Falha no envio para todos os destinatários",
+        at: now,
+      }, log);
       return jsonResponse({
         success: false,
         status: deliveryStatus,
@@ -518,6 +550,17 @@ export async function handleScheduledReport(
         // DASH-084: marca a ocorrência como CONCLUÍDA; a próxima tentativa com
         // a mesma chave devolve `already_sent` no claim.
         ...(occurrenceKey ? { last_occurrence_key: occurrenceKey, claimed_until: null } : {}),
+        // DASH-085: o desfecho vai no MESMO update do ciclo — status e avanço
+        // do agendamento não podem divergir (um gravado, o outro não).
+        ...(usingConfig
+          ? {
+            last_delivery_status: deliveryStatus,
+            last_delivery_at: now.toISOString(),
+            last_delivery_error: deliveryStatus === "partial"
+              ? "Falha no envio para um ou mais destinatários"
+              : null,
+          }
+          : {}),
       })
       .eq("id", recordId)
       .select("id");
@@ -676,6 +719,39 @@ export async function ownerStillPrivileged(
   if (rolesError) return { ok: false, reason: "role_error" };
   if (!Array.isArray(roles) || roles.length === 0) return { ok: false, reason: "not_privileged" };
   return { ok: true };
+}
+
+/**
+ * DASH-085 — grava o desfecho do envio na própria config, para a lista do
+ * dashboard mostrar o que aconteceu no último ciclo (antes a tela só mostrava a
+ * quantidade de destinatários: quem agenda não sabia se o relatório saiu).
+ *
+ * Nunca grava endereço nem dado pessoal: `error` é motivo legível, a contagem de
+ * recusados/entregues fica no log da edge. Falha do próprio registro é logada e
+ * ignorada — registrar o status não pode transformar um envio feito em erro.
+ * A tabela legada `scheduled_reports` não tem as colunas e não é tocada.
+ */
+export type DeliveryStatus = "sent" | "partial" | "failed" | "forbidden";
+
+export async function recordDeliveryOutcome(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  args: { usingConfig: boolean; recordId?: string | null; status: DeliveryStatus; error?: string | null; at: Date },
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  log: { error: (msg: string, meta?: Record<string, unknown>) => void },
+): Promise<void> {
+  if (!args.usingConfig || !args.recordId) return;
+  const { error } = await supabase
+    .from("scheduled_report_configs")
+    .update({
+      last_delivery_status: args.status,
+      last_delivery_at: args.at.toISOString(),
+      last_delivery_error: args.error ?? null,
+    })
+    .eq("id", args.recordId);
+  if (error) {
+    log.error("Falha ao registrar o desfecho do relatório", { error: (error as Error).message });
+  }
 }
 
 /** Fuso do calendário dos relatórios: a UI promete "às 8h" de Brasília (DASH-082). */
