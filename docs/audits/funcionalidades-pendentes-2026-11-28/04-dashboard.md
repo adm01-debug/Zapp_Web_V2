@@ -43,11 +43,11 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-033 | Análises/sentimento agregados | PARCIAL | PARCIAL | A aba Sentimento usa a RPC `sentiment_trend` (`src/hooks/dashboard/useSentimentTrend.ts`). A aba IA lê linhas sem paginação (`src/hooks/analytics/useAIStats.ts:70-83`): o total trava em 1.000. | RPC também para `useAIStats`/`useAIInsights`. | P2 |
 | DASH-034 | NPS sem teto de 500 | PARCIAL (rótulo honesto, teto mantido) | NÃO IMPLEMENTADO | `NPS_SURVEY_LIMIT = 500` (`src/hooks/business/useNPSSurveys.ts:34,68`). Agora avisa "baseado nas últimas 500 respostas" (`SatisfactionMetrics.tsx:111`). | Agregação no servidor. | P2 |
 | DASH-035 | Heatmaps agregados no banco | PARCIAL (sem corte em 1.000, mas lê tudo no cliente) | NÃO IMPLEMENTADO | `fetchAllRows` paginado sobre `messages` de até 365 dias (`ActivityHeatmap.tsx:68-74`; trava em 100 mil linhas sem aviso, `src/lib/fetchAllRows.ts:37-48`). | RPC de buckets dia/hora. | P2 |
-| DASH-036 | Ativas com DISTINCT no servidor | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `.limit(5000)` (`src/hooks/analytics/useRealtimeDashboard.ts:171`). | RPC. | P3 |
+| DASH-036 | Ativas com DISTINCT no servidor | IMPLEMENTADO | IMPLEMENTADO | `public.dashboard_active_conversations(p_since, p_agent_id)` (`supabase/migrations/20261204100000_dash036_contagem_ativas.sql`) conta os `contact_id` distintos no banco; o hook só consome o JSON (nada de `.limit(5000)`). Validada em produção com `ROLLBACK`: 224 conversas em 1 h, igual à query independente. | — | P3 |
 | DASH-040 | Orçamento de desempenho | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Nada. | Metas de latência por widget. | P3 |
 | DASH-043 | Deltas imutáveis | PARCIAL | PARCIAL | `minuteCountRef` é zerado e lido fora do snapshot (`useRealtimeDashboard.ts:226,249,350`). | Copiar o contador antes do setState. | P3 |
 | DASH-047 | Invalidar todos os indicadores | PARCIAL | PARCIAL | O refresh invalida só 3 chaves (`DashboardView.tsx:146-154`). | Mapa evento → query. | P3 |
-| DASH-051 | Elegibilidade única de SLA | PARCIAL | PARCIAL | Sem mudança. | Unificar com a RPC. | P2 |
+| DASH-051 | Elegibilidade única de SLA | IMPLEMENTADO | IMPLEMENTADO | IMPLEMENTADO — divisor de `slaRate` em `dashboard_contact_counts` passa a ser só as conversas com desfecho de 1ª resposta (no prazo + violadas), igual a `slaFirstResponse.ts`. Migration `20261204090000_dash051_sla_rate_elegibilidade.sql`, validada em produção com ROLLBACK (taxa 25% = a do painel; idempotente).| Unificar com a RPC. | P2 |
 | DASH-088 | Estados de widget (erro ≠ vazio) | PARCIAL | PARCIAL | `useSLAMetrics` devolve só `{data, loading}` (`useSLAMetrics.ts:153-161`). | Expor `error`. | P2 |
 
 ### Plano Dashboard 100 — Metas, ranking, CSAT/NPS, sentimento, IA, previsão
@@ -56,11 +56,11 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-053 | Resolução por fatos operacionais | PARCIAL | NÃO IMPLEMENTADO | Deixou de vir da IA: agora conta contatos com `conversation_status='resolved'`, mas filtra pelo `created_at` do contato (`src/hooks/analytics/useGoalsDashboard.ts:126-130`). | Contar encerramentos do período (`conversation_closures`). | P1 |
 | DASH-054 | Contatos atendidos reais | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Ainda é `contacts.created_at` atribuído (`useGoalsDashboard.ts:114-115`). | Evidência de atendimento no período. | P1 |
 | DASH-055 | Metas sem configuração/zero | PARCIAL | PARCIAL | `g.current / g.target` sem guarda (`useGoalsDashboard.ts:185`). | Guardas. | P3 |
-| DASH-056 | Metas versionadas | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Nada. | Vigência. | P3 |
+| DASH-056 | Metas versionadas | IMPLEMENTADO | IMPLEMENTADO | `goal_target_at_period` lê a versão vigente da meta na data do recorte; `goals_configuration_history` guarda cada mudança (quem, quando, valor anterior) e o trigger fecha a versão aberta. Sem versão no período, cai no alvo de hoje; histórico indisponível não zera a meta. | Vigência. | P3 |
 | DASH-057 | Período das metas na interface | PARCIAL | PARCIAL | Seletor Hoje/Semana/Mês voltou (#3125, commit d4dddee8). A virada do dia não foi verificada. | Tick de meia-noite. | P3 |
 | DASH-058 | Ledger de XP idempotente | PARCIAL | PARCIAL | Sem prova nova. | Teste de reabertura. | P3 |
 | DASH-059 | Ranking com variação real | PARCIAL | PARCIAL | `previousRank` vem da leitura anterior na mesma sessão (`src/hooks/gamification/useLeaderboard.ts:77,128`), não do período anterior. | Snapshot no servidor. | P3 |
-| DASH-060 | Presença real no ranking | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Ao vivo: `p.is_active AS is_online` (`dashboard_leaderboard__*.sql:56`). | Usar a presença real. | P2 |
+| DASH-060 | Presença real no ranking | IMPLEMENTADO | IMPLEMENTADO | `useLeaderboard` cruza `agent_presence` (por auth user id) com `get_team_profiles` e calcula `isOnline` fora do fetch; `is_online` da RPC (conta ativa) é ignorado. `away`/sem presença = offline. Prova em `useLeaderboard.test.tsx`. | — | P2 |
 | DASH-061 | Conceito único de CSAT | BLOQUEADO (decisão do dono) | BLOQUEADO | — | Decisão: média × % satisfeitos. | P2 |
 | DASH-062 | Cache derivado de CSAT | PARCIAL | PARCIAL | Sem mudança. | Unificar. | P3 |
 | DASH-063 | Série NPS no gráfico | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Só existe `<Line dataKey="CSAT">` (`SatisfactionMetrics.tsx:177`), mas a legenda mostra "NPS" no modo "CSAT e NPS" (`:137,185`). | Desenhar a série ou tirar a opção. | P2 |
@@ -68,7 +68,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-068 | Total de alertas ≠ lista recente | PARCIAL | NÃO IMPLEMENTADO | Aba Sentimento: leitura paginada e "Ver todos (N)" real (`useRecentSentimentAlerts.ts:49-59`; `SentimentTrendChart.tsx:226`). Aba IA: o card "Alertas de Sentimento" ainda conta até 5 linhas de `audit_logs` de 24 h (`AIQuickAccess.tsx:79,132`; `useAIStats.ts:143-144`). | Usar a contagem real no card da aba IA. | P1 |
 | DASH-070 | Fontes de sentimento consolidadas | PARCIAL | PARCIAL | Ainda há 3 fontes: `useAIStats`, `useSentimentTrend` (RPC) e `useSentimentData` (RPC `dashboard_sentiment_alerts`, `useSentimentData.ts:113`). | Fonte única. | P3 |
 | DASH-073 | Alertas de IA por interface restrita | PARCIAL | NÃO IMPLEMENTADO | A tela de alertas usa a RPC (`useSentimentData.ts:113`). A aba IA lê `audit_logs` direto e ignora o erro (`useAIStats.ts:142-144`). | Trocar pela RPC. | P2 |
-| DASH-074 | Tendências de IA corretas | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `percentage: 100` quando o período anterior é 0 (`useAIStats.ts:55`). | Estado "sem base". | P3 |
+| DASH-074 | Tendências de IA corretas | IMPLEMENTADO | IMPLEMENTADO | IMPLEMENTADO — `TrendData.semBase` quando o período anterior é 0: `percentage: 0` e a UI (`AIStatsWidget`, `AIQuickAccess`) mostra "+N no período" com tooltip explicando a ausência de base, nunca "100%". | P3 |
 | DASH-020 | Minimizar dados sensíveis | PARCIAL | PARCIAL | `audit_logs` com `details` vai para o cliente (`useAIStats.ts:143`). | Projeção mínima/RPC. | P2 |
 | DASH-075 | "95% de confiança" | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | O tooltip diz "intervalo de confiança de 95%" (`src/components/dashboard/DemandPrediction.tsx:75`) e o card traz o selo "IA" (`:64-67`). A faixa é heurística: ±20% + i (`src/hooks/business/useDemandPrediction.ts:43-45`). | Texto honesto ("faixa estimada") e tirar o selo IA. | P1 |
 | DASH-076/077 | Observado × estimado; metodologia | NÃO IMPLEMENTADO (2) | NÃO IMPLEMENTADO | "Real" = média de 7 dias por hora (`useDemandPrediction.ts:30-35,69-71`), e isso também aparece no gráfico da Visão Geral (`overview/VolumeChart.tsx:49,58-66`). | Séries reais + backtest. | P2 |
@@ -82,13 +82,13 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-002 | Mapa de dependências | PARCIAL | PARCIAL | `docs/dashboard/README.md` não foi relido; sem sinal de atualização. | Atualizar (aba IA, relatórios). | P3 |
 | DASH-004 | Repositório × banco | BLOQUEADO (leitura de produção) | BLOQUEADO | O snapshot existe, mas sem cron/edges (`docs/contexto/supabase/cron.md`, `edge-functions.md`). | Dar acesso ao coletor. | P2 |
 | DASH-005 | Identidades documentadas | PARCIAL | PARCIAL | — | Documento. | P3 |
-| DASH-006 | Dicionário de indicadores | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `grep -ri "dicionário de indicadores" docs` sem resultado. | Dicionário. | P1 |
+| DASH-006 | Dicionário de indicadores | IMPLEMENTADO | IMPLEMENTADO | `docs/dashboard/DICIONARIO-INDICADORES.md`: cada indicador com população, janela, fuso, fonte (RPC/tabela), papel e armadilha; ligado às regras reais (`slaFirstResponse.ts`, `getPeriodStart`, `DEMAND_METHODOLOGY`, `dashboard_active_conversations`). | — | P1 |
 | DASH-007 | Matriz de acesso aprovada | BLOQUEADO (aprovação do dono) | PARCIAL | `special_agent` saiu do sistema (#2692, `20261113172000_remove_enum_special_agent.sql`). | Aprovação + regra de perda de papel. | P2 |
 | DASH-009 | Contrato analítico versionado | PARCIAL | PARCIAL | Casts seguem nos hooks. | Envelope tipado. | P3 |
 | DASH-010 | Conjunto de aceitação | PARCIAL | PARCIAL | — | Cenários de transferência/reabertura. | P2 |
 | DASH-012 | Controle no servidor das abas | PARCIAL | PARCIAL | — | Matriz completa. | P2 |
-| DASH-016 | Revalidar aba ao perder papel | PARCIAL | PARCIAL | `Tabs value={tab} onValueChange={setTab}` sem efeito de reset (`DashboardView.tsx:98,190`). | `useEffect` que volta para overview. | P3 |
-| DASH-017 | Isolar caches | PARCIAL | PARCIAL | A chave `['scheduled-reports']` não leva o usuário (`useScheduledReportConfigs.ts:22`). | Chave com identidade. | P3 |
+| DASH-016 | Revalidar aba ao perder papel | IMPLEMENTADO | IMPLEMENTADO | Reset derivado no render: se a aba ativa saiu de `visibleTabs`, o estado volta para a Visão Geral e o `Tabs` usa a aba válida (`DashboardView.tsx`, `activeTab`); sem effect que pisca a aba antiga. Teste `DashboardView.test.tsx` derruba a correção quando removida. | — | P3 |
+| DASH-017 | Isolar caches | IMPLEMENTADO | IMPLEMENTADO | `scheduledReportsQueryKey(userId)` → `['scheduled-reports', userId]`, usada na leitura e em todas as invalidações; sessão encerrada usa `anon`. Teste em `useScheduledReportConfigs.test.tsx`. | — | P3 |
 | DASH-018 | INVOKER/DEFINER intencional | PARCIAL | PARCIAL | Lotes de `search_path` (`20261016170000_*`, `20261016190000_*`). | Revisão das RPCs do dashboard. | P3 |
 | DASH-019 | Validar parâmetros no backend | NÃO VERIFICÁVEL | NÃO VERIFICÁVEL | — | — | P3 |
 | DASH-038/039 | Índices e restrições | NÃO VERIFICÁVEL (2) | NÃO VERIFICÁVEL | — | EXPLAIN. | P3 |
