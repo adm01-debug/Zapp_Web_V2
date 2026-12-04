@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6c4adf165f51c74690fe1065f851050de59cc208",
+  "commit": "6c13139fdb90d14412098927765e17753b73b68d",
   "branch": "main",
-  "data_commit": "2026-12-04T14:21:29Z",
+  "data_commit": "2026-12-04T14:54:44Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6c13139f",
+    "data": "2026-12-04",
+    "assunto": "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)"
+   },
    {
     "sha": "6c4adf16",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "315ae2c2",
     "data": "2026-12-02",
     "assunto": "Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)"
-   },
-   {
-    "sha": "3fd97b0c",
-    "data": "2026-12-02",
-    "assunto": "Campos personalizados no painel do contato e teste real da conexão Bitrix24 (L-24, L-25) (#3533)"
    }
   ],
-  "arquivos_mudados_7d": 936,
+  "arquivos_mudados_7d": 937,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 191
+    "mudancas": 192
    },
    {
     "pasta": "src/hooks/integrations",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15119,
   "arquivos_codigo": 5403,
-  "linhas_codigo": 998716,
+  "linhas_codigo": 998810,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1117,
-   "linhas": 181653
+   "linhas": 181747
   },
   "src/i18n": {
    "arquivos": 2,

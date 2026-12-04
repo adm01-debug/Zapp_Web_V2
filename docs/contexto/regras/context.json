@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6c4adf165f51c74690fe1065f851050de59cc208",
+  "sha": "6c13139fdb90d14412098927765e17753b73b68d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 14:42 UTC",
+  "generated_at": "2026-12-04 15:11 UTC",
   "files_total": 14967,
   "code_files": 8470,
-  "code_lines": 1280559
+  "code_lines": 1280653
  },
  "version": "1.3.2",
- "facts_hash": "b18786938ecf4b69",
+ "facts_hash": "95534a47b206be45",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78683,7 +78683,7 @@
   {
    "module": "src/hooks",
    "files": 1117,
-   "lines": 181653,
+   "lines": 181747,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -96609,6 +96609,10 @@
    {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
     "msg": "Relatório inativo ou inexistente; nada foi enviado"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "msg": "Relatório não encontrado ou sem permissão para excluir"
    },
    {
     "file": "src/hooks/gmail/gmailApi.ts",
@@ -205068,6 +205072,26 @@
    {
     "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
     "name": "a leitura e a invalidação usam a chave do usuário da sessão"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "useScheduledReportConfigs (DASH-087)"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "reativar grava novo next_send_at (o antigo mandaria o cron disparar na hora)"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "pausar não reescreve a data do próximo envio"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "excluir que não removeu linha (RLS/id inexistente) vira erro, não sucesso"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "excluir que removeu a linha confirma a remoção"
    },
    {
     "file": "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx",
@@ -381176,7 +381200,7 @@
   },
   "src/hooks/dashboard/useScheduledReportConfigs.ts": {
    "path": "src/hooks/dashboard/useScheduledReportConfigs.ts",
-   "lines": 137,
+   "lines": 148,
    "exports": [
     "interface ScheduledReportForm",
     "const scheduledReportsQueryKey",
@@ -381197,7 +381221,7 @@
     },
     {
      "table": "scheduled_report_configs",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -381210,7 +381234,8 @@
    ],
    "errors": [
     "Enviado para ${result.delivered ?? 0} de ${result.total ?? 0} destinatários",
-    "Relatório inativo ou inexistente; nada foi enviado"
+    "Relatório inativo ou inexistente; nada foi enviado",
+    "Relatório não encontrado ou sem permissão para excluir"
    ],
    "status_values": [
     {
@@ -381423,10 +381448,11 @@
   },
   "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx": {
    "path": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-   "lines": 177,
+   "lines": 260,
    "is_test": true,
    "rule_comments": [
-    "dono sem permissão, em vez de anunciar \"Relatório enviado\" para tudo."
+    "dono sem permissão, em vez de anunciar \"Relatório enviado\" para tudo.",
+    "* Builder mínimo que registra o que o hook pediu ao PostgREST. */"
    ],
    "doc": "DASH-085 — \"Enviar agora\" distingue enviado, parcial, já enviado no ciclo e dono sem permissão, em vez de anunciar \"Relatório enviado\" para tudo.",
    "tests": [
@@ -381440,7 +381466,12 @@
     "erro de rede (sem corpo) → propaga a mensagem original",
     "useScheduledReportConfigs — cache por usuário (DASH-017)",
     "a chave do cache carrega o usuário logado (ninguém vê a lista de outro)",
-    "a leitura e a invalidação usam a chave do usuário da sessão"
+    "a leitura e a invalidação usam a chave do usuário da sessão",
+    "useScheduledReportConfigs (DASH-087)",
+    "reativar grava novo next_send_at (o antigo mandaria o cron disparar na hora)",
+    "pausar não reescreve a data do próximo envio",
+    "excluir que não removeu linha (RLS/id inexistente) vira erro, não sucesso",
+    "excluir que removeu a linha confirma a remoção"
    ]
   },
   "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx": {
@@ -444440,10 +444471,21 @@
   }
  },
  "git": {
-  "sha": "6c4adf165f51c74690fe1065f851050de59cc208",
+  "sha": "6c13139fdb90d14412098927765e17753b73b68d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6c13139f",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)",
+    "files": [
+     "src/components/dashboard/ScheduledReportsManager.tsx",
+     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+     "src/hooks/dashboard/useScheduledReportConfigs.ts"
+    ]
+   },
    {
     "sha": "6c4adf16",
     "date": "2026-12-04",
@@ -445022,26 +445064,6 @@
      "src/hooks/integrations/useMultiplixSavedAudiences.ts",
      "src/hooks/integrations/useMultiplixSendConnections.ts"
     ]
-   },
-   {
-    "sha": "eafca0d3",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Telefonia: detalhe em Sheet abaixo de 1280px e lista compacta no celular; Tarefas com gutter interno (T77, E15) (#3517)",
-    "files": [
-     "docs/pendencias/aria-expanded-em-div-a11y09.md",
-     "docs/pendencias/gutter-interno-de-lista-e-agenda-e15.md",
-     "docs/pendencias/responsivo-1280-sheet-390-px-t77.md",
-     "src/components/calls/CallHistoryTable.tsx",
-     "src/components/calls/CallRowMobile.tsx",
-     "src/components/calls/TelefoniaView.tsx",
-     "src/components/calls/__tests__/CallRowMobile.test.tsx",
-     "src/components/calls/__tests__/TelefoniaView.responsivo.test.tsx",
-     "src/components/tasks/TasksModule.tsx",
-     "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
-     "src/hooks/ui/__tests__/useMediaQuery.test.ts",
-     "src/hooks/ui/useMediaQuery.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -445054,12 +445076,20 @@
     4
    ],
    [
+    "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    3
+   ],
+   [
     "docs/DB-INVENTORY.md",
     3
    ],
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    2
    ],
    [
     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
@@ -445075,10 +445105,6 @@
    ],
    [
     "src/components/dashboard/__tests__/DashboardView.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/dashboard/useScheduledReportConfigs.ts",
     2
    ],
    [
@@ -445119,10 +445145,6 @@
    ],
    [
     "src/hooks/business/useDemandPrediction.ts",
-    2
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
     2
    ]
   ]

@@ -11016,7 +11016,7 @@
    "modulo": "hooks/dashboard",
    "arquivos": 10,
    "testes": 11,
-   "linhas": 1019,
+   "linhas": 1030,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

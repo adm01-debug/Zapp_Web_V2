@@ -7599,7 +7599,7 @@
    "hooks_exportados": [
     "useScheduledReportConfigs"
    ],
-   "linhas": 137,
+   "linhas": 148,
    "dominio": "hooks/dashboard",
    "tabelas": [
     "scheduled_report_configs"

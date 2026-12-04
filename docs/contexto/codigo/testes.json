@@ -19173,11 +19173,11 @@
   {
    "arquivo": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
    "tipo": "unit",
-   "linhas": 177,
+   "linhas": 260,
    "testa": [
     "src/hooks/dashboard/useScheduledReportConfigs.ts"
    ],
-   "casos": 9
+   "casos": 13
   },
   {
    "arquivo": "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx",
