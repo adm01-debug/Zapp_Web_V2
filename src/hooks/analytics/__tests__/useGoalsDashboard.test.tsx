@@ -200,6 +200,25 @@ describe('useGoalsDashboard — funções de cor (limites)', () => {
 describe('useGoalsDashboard — recorte e leituras', () => {
   beforeEach(() => tabelas());
 
+  it('DASH-057: a virada do dia local move o recorte de "hoje" sem trocar de período', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ['setInterval', 'clearInterval', 'Date'] });
+    vi.setSystemTime(new Date(2026, 11, 4, 23, 59, 30));
+    try {
+      const { result } = await esperarMetas();
+      const antes = result.current.dateRange;
+      expect(antes.to.getDate()).toBe(4);
+
+      vi.setSystemTime(new Date(2026, 11, 5, 0, 0, 30));
+      await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+
+      await waitFor(() => expect(result.current.dateRange.to.getDate()).toBe(5));
+      expect(result.current.period).toBe('today');
+      expect(result.current.dateRange.from.getDate()).toBe(5);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('começa em "hoje" e o recorte cobre o dia local inteiro', async () => {
     const { result } = await esperarMetas();
 
@@ -599,13 +618,35 @@ describe('useGoalsDashboard — progresso e celebração', () => {
     expect(result.current.celebrationData.title).toBe(primeira);
   });
 
-  it.fails('meta com alvo 0 não pode contar como cumprida nem zerar o progresso com NaN', async () => {
+  it('DASH-055: meta com alvo 0 (ou sem valor) fica fora da média — nunca NaN nem "cumprida"', async () => {
     // `daily_target` é DEFAULT 0 e sem CHECK > 0 (migration 20251224024453): com zero
-    // mensagens, `(0/0)*100` = NaN e `current >= target` dá a meta por cumprida.
+    // mensagens, `(0/0)*100` = NaN e `current >= target` dava a meta por cumprida.
     tabelas({ goals_configurations: [meta('messages_sent', 0), meta('contacts_handled', 0, false), meta('resolution_rate', 0, false)] });
 
     const { result } = await esperarMetas();
     expect(Number.isNaN(result.current.overallProgress)).toBe(false);
     expect(result.current.completedGoals).toBe(0);
   });
+
+  it('DASH-055: alvo 0 sai da média em vez de puxar o progresso para baixo', async () => {
+    // Meta de 0 mensagens: com o alvo inválido contando como meta zerada a média cai
+    // para 50; fora dela, sobra a de contatos cumprida = 100.
+    const d = agora();
+    tabelas({
+      messages: [1, 2].map((n) => ({ id: `m${n}`, agent_id: PERFIL, sender: 'agent', created_at: horaAPartirDe(d) })),
+      contacts: [{ id: 'c1', assigned_to: PERFIL, created_at: horaAPartirDe(d) }],
+      // Taxa desligada: aqui só interessa quantas metas entram na média.
+      goals_configurations: [meta('messages_sent', 0), meta('contacts_handled', 2), meta('resolution_rate', 100, false)],
+    }, 2);
+
+    const { result } = await esperarMetas();
+    expect(result.current.overallProgress).toBe(100);
+    expect(result.current.completedGoals).toBe(1);
+
+    // A meta de alvo 0 continua na tela (para o usuário corrigir), fora da média.
+    const metaZero = result.current.goals.find((g) => g.id === 'messages-sent');
+    expect(metaZero?.target).toBe(0);
+    expect(metaZero?.hasData).not.toBe(false);
+  });
+
 });

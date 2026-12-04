@@ -11,6 +11,12 @@ export type PeriodOption = 7 | 14 | 30;
 export interface TrendData {
   direction: 'up' | 'down' | 'stable';
   change: number;
+  /**
+   * DASH-074: `true` quando o período anterior não tinha amostra e não existe
+   * base para uma variação percentual. `percentage` fica 0 e a UI mostra só a
+   * diferença absoluta ("+3 no período") em vez de inventar "100%".
+   */
+  semBase?: boolean;
   percentage: number;
 }
 
@@ -72,7 +78,7 @@ export const calculateTrend = (current: number | null, previous: number | null):
   // estável/0 em vez de inventar um número para a média que não existe.
   if (current === null || previous === null) return { direction: 'stable', change: 0, percentage: 0 };
   if (previous === 0 && current === 0) return { direction: 'stable', change: 0, percentage: 0 };
-  if (previous === 0) return { direction: 'up', change: current, percentage: 100 };
+  if (previous === 0) return { direction: 'up', change: current, percentage: 0, semBase: true };
   const change = current - previous;
   const percentage = (change / previous) * 100;
   if (Math.abs(percentage) < 1) return { direction: 'stable', change: 0, percentage: 0 };
