@@ -247,6 +247,7 @@
     "useFilesViewState",
     "useFirstResponseScript",
     "useFocusManagement",
+    "useFocusTrap",
     "useFocusVisible",
     "useFollowUpContent",
     "useFollowUpTiming",
@@ -844,6 +845,7 @@
     "useFilesViewState",
     "useFirstResponseScript",
     "useFocusManagement",
+    "useFocusTrap",
     "useFocusVisible",
     "useFollowUpContent",
     "useFollowUpTiming",
@@ -1570,7 +1572,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1686
+   "arquivos_puxados": 1687
   },
   {
    "protegida": false,
@@ -8875,6 +8877,7 @@
     "useDepartmentWhatsAppCredentials",
     "useEditTeamMessage",
     "useEffect",
+    "useFocusTrap",
     "useIsMobile",
     "useLayoutEffect",
     "useLeaveConversation",
@@ -8890,6 +8893,7 @@
     "useNotificationLeader",
     "useNotificationSettings",
     "useOfflineCache",
+    "usePrefersReducedMotion",
     "usePublishIncomingAlertIdentity",
     "useQuery",
     "useQueryClient",
@@ -8956,6 +8960,7 @@
     "useDepartmentProfiles",
     "useDepartmentWhatsAppCredentials",
     "useEditTeamMessage",
+    "useFocusTrap",
     "useIsMobile",
     "useLeaveConversation",
     "useMediaElementVolume",
@@ -8966,6 +8971,7 @@
     "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
+    "usePrefersReducedMotion",
     "usePublishIncomingAlertIdentity",
     "useRealtimeMessages",
     "useRealtimeNotifications",
@@ -9067,6 +9073,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "article",
     "banner",
     "button",
     "complementary",
@@ -9086,7 +9093,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 169
   },
   {
    "id": "telemetry",

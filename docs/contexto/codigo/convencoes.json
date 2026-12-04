@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2231)",
+   "co-localizado (__tests__) (2232)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -64,13 +64,13 @@
   }
  },
  "commits": {
-  "convencao": "livre",
+  "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)",
    "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)",
    "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)",
    "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)",
-   "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)",
-   "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)"
+   "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

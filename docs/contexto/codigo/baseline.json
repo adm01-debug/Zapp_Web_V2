@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6c13139fdb90d14412098927765e17753b73b68d",
+  "commit": "ec408f2a2ef050eba491426666bf1388a6b4131d",
   "branch": "main",
-  "data_commit": "2026-12-04T14:54:44Z",
+  "data_commit": "2026-12-04T15:32:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec408f2a",
+    "data": "2026-12-04",
+    "assunto": "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)"
+   },
    {
     "sha": "6c13139f",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "a3de2363",
     "data": "2026-12-02",
     "assunto": "E2E logado volta a rodar: hashes das rotinas versionadas batem com o banco e a falha diz qual rotina reprovou (#3535)"
-   },
-   {
-    "sha": "315ae2c2",
-    "data": "2026-12-02",
-    "assunto": "Relatório do resgate das PRs e branches abertas, com evidência por PR (#3534)"
    }
   ],
-  "arquivos_mudados_7d": 937,
+  "arquivos_mudados_7d": 938,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15119,
-  "arquivos_codigo": 5403,
-  "linhas_codigo": 998810,
+  "arquivos_total": 15120,
+  "arquivos_codigo": 5404,
+  "linhas_codigo": 998894,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1187,
   "cron_jobs": 31,
-  "testes": 2976,
+  "testes": 2977,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4013
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2429,
-   "linhas": 413047
+   "arquivos": 2430,
+   "linhas": 413131
   },
   "src/config": {
    "arquivos": 3,
@@ -1413,7 +1413,6 @@
    "src/components/tasks/list/taskRowCells.tsx",
    "src/components/tasks/shared/TaskCheckbox.tsx",
    "src/components/team-chat/ParticipantStatsGraph.tsx",
-   "src/components/team-chat/TeamChatA11y.tsx",
    "src/components/ui/empty-states.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/SkeletonList.tsx"

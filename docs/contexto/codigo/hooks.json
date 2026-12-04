@@ -1625,8 +1625,10 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/team-chat/TeamChatPanel.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {
@@ -4617,7 +4619,7 @@
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/index.ts"
    ],
-   "coberto_por_testes": 15
+   "coberto_por_testes": 16
   },
   {
    "arquivo": "src/hooks/chat/useTeamChatDraft.ts",

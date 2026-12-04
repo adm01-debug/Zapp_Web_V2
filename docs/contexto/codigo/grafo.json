@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2519,
- "arestas": 8742,
+ "arestas": 8743,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -495,7 +495,6 @@
   "src/components/tasks/list/taskRowCells.tsx",
   "src/components/tasks/shared/TaskCheckbox.tsx",
   "src/components/team-chat/ParticipantStatsGraph.tsx",
-  "src/components/team-chat/TeamChatA11y.tsx",
   "src/components/ui/SkeletonList.tsx",
   "src/components/ui/empty-states.tsx",
   "src/components/ui/form.tsx",

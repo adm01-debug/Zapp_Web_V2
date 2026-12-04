@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 971,
- "orfaos": 37,
+ "orfaos": 36,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -13703,8 +13703,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/team-chat/TeamChatHeader.tsx",
@@ -13744,7 +13744,7 @@
     "TeamChatPanel"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 236,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useTeamChatPanel"

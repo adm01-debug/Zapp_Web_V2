@@ -7854,6 +7854,7 @@
    "src/components/team-chat/AddMembersDialog.tsx",
    "src/components/team-chat/EnterDepartmentByCode.tsx",
    "src/components/team-chat/GroupManagementDialog.tsx",
+   "src/components/team-chat/TeamChatA11y.tsx",
    "src/components/team-chat/TeamChatHeader.tsx",
    "src/components/team-chat/TeamChatInputArea.tsx",
    "src/components/team-chat/TeamMessageItem.tsx",

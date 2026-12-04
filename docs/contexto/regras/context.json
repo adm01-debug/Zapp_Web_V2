@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6c13139fdb90d14412098927765e17753b73b68d",
+  "sha": "ec408f2a2ef050eba491426666bf1388a6b4131d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 15:11 UTC",
-  "files_total": 14967,
-  "code_files": 8470,
-  "code_lines": 1280653
+  "generated_at": "2026-12-04 15:35 UTC",
+  "files_total": 14968,
+  "code_files": 8471,
+  "code_lines": 1280737
  },
  "version": "1.3.2",
- "facts_hash": "95534a47b206be45",
+ "facts_hash": "5b167ff3a9bc25d2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3094,
-   ".tsx": 2609,
+   ".tsx": 2610,
    ".ts": 2141,
    ".mjs": 499,
    ".py": 125,
@@ -74780,7 +74780,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2431,
+  "components_count": 2432,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78334,8 +78334,8 @@
   },
   {
    "module": "src/components",
-   "files": 2429,
-   "lines": 413047,
+   "files": 2430,
+   "lines": 413131,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -189648,6 +189648,18 @@
    {
     "file": "src/components/team-chat/__tests__/TeamChatPanel.settings-wiring.test.tsx",
     "name": "aberto: monta TeamPerformancePanel com o id da conversa"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.skip-link.test.tsx",
+    "name": "E86 — skip link do Team Chat"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.skip-link.test.tsx",
+    "name": "o skip link é renderizado e aponta para a lista de mensagens"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.skip-link.test.tsx",
+    "name": "o alvo do skip link existe no DOM (o link não pula para o nada)"
    },
    {
     "file": "src/components/team-chat/__tests__/TeamChatPanel.wiring.test.tsx",
@@ -362649,7 +362661,7 @@
   },
   "src/components/team-chat/TeamChatPanel.tsx": {
    "path": "src/components/team-chat/TeamChatPanel.tsx",
-   "lines": 232,
+   "lines": 236,
    "exports": [
     "function TeamChatPanel"
    ],
@@ -363098,6 +363110,17 @@
     "TeamChatPanel — painel de performance",
     "fechado por padrão: o painel não é montado",
     "aberto: monta TeamPerformancePanel com o id da conversa"
+   ]
+  },
+  "src/components/team-chat/__tests__/TeamChatPanel.skip-link.test.tsx": {
+   "path": "src/components/team-chat/__tests__/TeamChatPanel.skip-link.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "doc": "E86 — o skip link existia em `TeamChatA11y.tsx` mas nunca foi montado, e o alvo que ele aponta (`#team-chat-messages`) não existia no DOM: o link ficava no arquivo e, se alguém o montasse, pulava para o nada.",
+   "tests": [
+    "E86 — skip link do Team Chat",
+    "o skip link é renderizado e aponta para a lista de mensagens",
+    "o alvo do skip link existe no DOM (o link não pula para o nada)"
    ]
   },
   "src/components/team-chat/__tests__/TeamChatPanel.wiring.test.tsx": {
@@ -444471,10 +444494,20 @@
   }
  },
  "git": {
-  "sha": "6c13139fdb90d14412098927765e17753b73b68d",
+  "sha": "ec408f2a2ef050eba491426666bf1388a6b4131d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ec408f2a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)",
+    "files": [
+     "src/components/team-chat/TeamChatPanel.tsx",
+     "src/components/team-chat/__tests__/TeamChatPanel.skip-link.test.tsx"
+    ]
+   },
    {
     "sha": "6c13139f",
     "date": "2026-12-04",
@@ -445030,40 +445063,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "83c20c53",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Multiplix: escolher a conexão de envio, declarar capacidades da conexão e salvar/aplicar públicos com exclusões (F60, F75) (#3514)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/capacidades-da-conexa-o-f60.md",
-     "docs/pendencias/exclusa-es-e-pa-blicos-salvos-f75.md",
-     "src/components/connections/ConnectionCapabilitiesDialog.tsx",
-     "src/components/connections/ConnectionCard.tsx",
-     "src/components/connections/__tests__/ConnectionCapabilitiesDialog.test.tsx",
-     "src/components/multiplix/MultiplixConnectionPicker.tsx",
-     "src/components/multiplix/MultiplixSavedAudiences.tsx",
-     "src/components/multiplix/MultiplixView.tsx",
-     "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.lista-virtualizada.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.painel01.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.selecao-composicao.test.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.tres-regioes.test.tsx",
-     "src/components/multiplix/__tests__/fundacaoVisual.test.tsx",
-     "src/hooks/connections/useConnectionCapabilities.ts",
-     "src/hooks/integrations/__tests__/useMultiplixDispatches.criacao.test.tsx",
-     "src/hooks/integrations/__tests__/useMultiplixSendConnections.test.ts",
-     "src/hooks/integrations/useMultiplixDispatches.ts",
-     "src/hooks/integrations/useMultiplixSavedAudiences.ts",
-     "src/hooks/integrations/useMultiplixSendConnections.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -445081,10 +445080,6 @@
    ],
    [
     "docs/DB-INVENTORY.md",
-    3
-   ],
-   [
-    "ESTADO.md",
     3
    ],
    [
@@ -445145,6 +445140,10 @@
    ],
    [
     "src/hooks/business/useDemandPrediction.ts",
+    2
+   ],
+   [
+    "ESTADO.md",
     2
    ]
   ]
