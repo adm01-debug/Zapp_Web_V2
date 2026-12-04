@@ -179,8 +179,15 @@ function dashboardRpcClient(
       auth: { persistSession: false },
       global: {
         headers: {
+          // Formato de claims do GoTrue: é o que o PostgREST lê em
+          // `request.jwt.claims` → `auth.uid()`.
           Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""}`,
-          "x-supabase-auth-claims": JSON.stringify({ sub: ownerUserId, role: "authenticated" }),
+          "x-supabase-auth-claims": JSON.stringify({
+            sub: ownerUserId,
+            role: "authenticated",
+            aud: "authenticated",
+            exp: Math.floor(Date.now() / 1000) + 60,
+          }),
         },
       },
     },
