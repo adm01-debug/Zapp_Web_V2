@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "96de6f21a2364dd16448fb51cf299981ac760623",
+  "commit": "f05d1f4b47aa1d3f58a3001b199e31c66ce94067",
   "branch": "main",
-  "data_commit": "2026-12-04T05:40:06Z",
+  "data_commit": "2026-12-04T08:42:04Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f05d1f4b",
+    "data": "2026-12-04",
+    "assunto": "fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)"
+   },
+   {
+    "sha": "0ef2489e",
+    "data": "2026-12-04",
+    "assunto": "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)"
+   },
    {
     "sha": "96de6f21",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "9afc5801",
     "data": "2026-12-02",
     "assunto": "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522"
-   },
-   {
-    "sha": "1ba0ce54",
-    "data": "2026-12-02",
-    "assunto": "Contatos: trocar responsável na ficha, seed local com 150+ contatos, linha de base de cliques/segundos e contraste das b"
-   },
-   {
-    "sha": "f3904f1e",
-    "data": "2026-12-01",
-    "assunto": "Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.int"
    }
   ],
-  "arquivos_mudados_7d": 912,
+  "arquivos_mudados_7d": 914,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 276
+    "mudancas": 275
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15113,
-  "arquivos_codigo": 5399,
-  "linhas_codigo": 998058,
+  "arquivos_total": 15114,
+  "arquivos_codigo": 5400,
+  "linhas_codigo": 998169,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2973,
+  "testes": 2974,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4012
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1116,
-   "linhas": 181420
+   "arquivos": 1117,
+   "linhas": 181531
   },
   "src/i18n": {
    "arquivos": 2,

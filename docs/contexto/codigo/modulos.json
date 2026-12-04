@@ -9185,8 +9185,8 @@
   {
    "modulo": "hooks/analytics",
    "arquivos": 18,
-   "testes": 19,
-   "linhas": 3059,
+   "testes": 20,
+   "linhas": 3063,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

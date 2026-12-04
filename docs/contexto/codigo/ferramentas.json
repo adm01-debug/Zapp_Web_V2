@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4751)",
+   "TypeScript (4752)",
    "Markdown (4012)",
    "SQL (3093)",
    "JSON (1939)",
@@ -1436,7 +1436,7 @@
   {
    "arquivo": "docs/PRONTO_PRODUCAO.md",
    "titulo": "Pronto para produção — fluxos críticos do Zapp Web V2",
-   "linhas": 110
+   "linhas": 145
   },
   {
    "arquivo": "docs/README.md",

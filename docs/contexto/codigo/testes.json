@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2973,
+ "total": 2974,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2669
+  "unit": 2670
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2228
+   "arquivos": 2229
   },
   {
    "padrao": "outro",
@@ -17661,6 +17661,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/hooks/analytics/__tests__/useRealtimeDashboard.deltaMinuto.test.tsx",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/hooks/analytics/useRealtimeDashboard.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx",
    "tipo": "unit",
    "linhas": 304,
@@ -28163,7 +28172,7 @@
   "src/hooks/analytics/usePerformanceOptimizations.ts": 1,
   "src/hooks/analytics/usePerformanceSnapshots.ts": 1,
   "src/hooks/analytics/useQueueGoalAlerts.ts": 1,
-  "src/hooks/analytics/useRealtimeDashboard.ts": 6,
+  "src/hooks/analytics/useRealtimeDashboard.ts": 7,
   "src/hooks/analytics/useRecentAnalyses.ts": 1,
   "src/hooks/analytics/useRecentSentimentAlerts.ts": 1,
   "src/hooks/analytics/useSentimentTrend.ts": 1,

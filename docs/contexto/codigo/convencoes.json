@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2228)",
+   "co-localizado (__tests__) (2229)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)",
+   "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)",
    "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)",
    "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)",
-   "docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)",
-   "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)",
-   "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)"
+   "docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
