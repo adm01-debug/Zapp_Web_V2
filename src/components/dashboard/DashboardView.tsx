@@ -96,6 +96,12 @@ export function DashboardView() {
   const isStaff = isAdmin || isSupervisor;
   const visibleTabs = isStaff ? DASHBOARD_TABS : DASHBOARD_TABS.filter(t => AGENT_TAB_VALUES.has(t.value));
   const [tab, setTab] = useState(OVERVIEW_TAB);
+  // DASH-016: perder o papel (staff → agente) enquanto a aba aberta é de gestão não pode
+  // deixar a tela numa aba invisível — o `Tabs` já não tem gatilho para ela e o conteúdo
+  // continuava montado lendo dados da operação inteira. Volta para a Visão Geral no
+  // próprio render (reset derivado), sem effect que pisca a aba antiga antes de corrigir.
+  if (!visibleTabs.some(t => t.value === tab)) setTab(OVERVIEW_TAB);
+  const activeTab = visibleTabs.some(t => t.value === tab) ? tab : OVERVIEW_TAB;
   const [filters, setFilters] = useDashboardUrlFilters();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [csatPeriod, setCsatPeriod] = useState<'today' | 'week' | 'month'>('month');
@@ -182,13 +188,13 @@ export function DashboardView() {
 
       <div className="space-y-2.5">
         <DashboardHeader
-          filters={tab === OVERVIEW_TAB ? (
+          filters={activeTab === OVERVIEW_TAB ? (
             <DashboardFilters filters={filters} onFiltersChange={setFilters} onRefresh={handleRefresh} isRefreshing={isRefreshing} showTeamFilters={isStaff} />
           ) : null}
         />
 
-        <Tabs value={tab} onValueChange={setTab}>
-          <DashboardTabs tabs={visibleTabs} activeTab={tab} />
+        <Tabs value={activeTab} onValueChange={setTab}>
+          <DashboardTabs tabs={visibleTabs} activeTab={activeTab} />
 
         <TabsContent value="overview" className="space-y-2.5 mt-2.5">
           {/* Shell da Visão Geral — placeholders com altura-alvo para o CP1 medir o ritmo vertical.
