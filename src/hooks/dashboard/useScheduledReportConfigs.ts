@@ -61,12 +61,19 @@ export function useScheduledReportConfigs() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  // DASH-087: ao reativar a config o próximo envio é recalculado a partir de
+  // agora. Sem isso, uma config pausada há semanas volta com o `next_send_at`
+  // antigo (no passado) e o cron dispara na hora, fora da cadência escolhida.
+  // Pausar não mexe na data: ela é recalculada no próximo "ligar".
   const toggleActive = useMutation({
-    mutationFn: async ({ id, isActive }: { id: string; isActive: boolean }) => {
-      const { error } = await supabase.from('scheduled_report_configs').update({ is_active: !isActive }).eq('id', id);
+    mutationFn: async ({ id, isActive, frequency }: { id: string; isActive: boolean; frequency: string }) => {
+      const patch: { is_active: boolean; next_send_at?: string | null } = { is_active: !isActive };
+      if (!isActive) patch.next_send_at = calculateNextSendAt(frequency);
+      const { error } = await supabase.from('scheduled_report_configs').update(patch).eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['scheduled-reports'] }),
+    onError: (e: Error) => toast.error(e.message),
   });
 
   // DASH-083: dispara a edge imediatamente (configId). A edge resolve o tipo,
@@ -115,10 +122,14 @@ export function useScheduledReportConfigs() {
     },
   });
 
+  // DASH-087: `.select('id')` devolve as linhas realmente removidas. Sem isso um
+  // delete barrado pela RLS (ou de um id que já não existe) "acontece" sem erro e
+  // a tela anuncia "Relatório removido" com o relatório ainda na lista.
   const deleteConfig = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('scheduled_report_configs').delete().eq('id', id);
+      const { data, error } = await supabase.from('scheduled_report_configs').delete().eq('id', id).select('id');
       if (error) throw error;
+      if (!data || data.length === 0) throw new Error('Relatório não encontrado ou sem permissão para excluir');
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['scheduled-reports'] }); toast.success('Relatório removido'); },
     onError: (e: Error) => toast.error(e.message),
