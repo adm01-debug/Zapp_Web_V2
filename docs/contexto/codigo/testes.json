@@ -6032,11 +6032,11 @@
   {
    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
    "tipo": "unit",
-   "linhas": 112,
+   "linhas": 132,
    "testa": [
     "src/components/dashboard/AIStatsWidget.tsx"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/dashboard/__tests__/AIToolsCard.test.tsx",
@@ -17578,12 +17578,12 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
    "tipo": "unit",
-   "linhas": 548,
+   "linhas": 554,
    "testa": [
     "src/hooks/analytics/useAIStats.ts",
     "src/lib/localDay.ts"
    ],
-   "casos": 26
+   "casos": 27
   },
   {
    "arquivo": "src/hooks/analytics/__tests__/useAIUsageDashboard.agregacao.test.tsx",
@@ -17644,12 +17644,12 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 610,
+   "linhas": 651,
    "testa": [
     "src/hooks/analytics/useGoalsDashboard.ts",
     "src/lib/localDay.ts"
    ],
-   "casos": 33
+   "casos": 36
   },
   {
    "arquivo": "src/hooks/analytics/__tests__/usePerformanceSnapshots.limpeza.test.tsx",

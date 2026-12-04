@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd9867a193fe91aa21eeec317a140f0e4035e1e0",
+  "sha": "d2245ff53f090f0c84afd3b791956276ae66c8a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 10:59 UTC",
+  "generated_at": "2026-12-04 11:49 UTC",
   "files_total": 14966,
   "code_files": 8469,
-  "code_lines": 1280303
+  "code_lines": 1280406
  },
  "version": "1.3.2",
- "facts_hash": "c6c806dbb958fb28",
+ "facts_hash": "2e9b44220682cd9f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78265,7 +78265,7 @@
   {
    "module": "src/components",
    "files": 2429,
-   "lines": 413019,
+   "lines": 413047,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78613,7 +78613,7 @@
   {
    "module": "src/hooks",
    "files": 1117,
-   "lines": 181576,
+   "lines": 181651,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -140337,7 +140337,7 @@
     "file": "src/hooks/analytics/useAIStats.ts",
     "name": "calculateTrend",
     "params": "current: number | null, previous: number | null",
-    "body": "// Sem amostra válida de um dos lados não há variação a afirmar (IA-023): // estável/0 em vez de inventar um número para a média que não existe. if (current === null || previous === null) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0 && current === 0) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0) return { direction: 'up', change: current, percentage: 100 }; const change = current - previous; const percentage = (change / previous) * 1 …"
+    "body": "// Sem amostra válida de um dos lados não há variação a afirmar (IA-023): // estável/0 em vez de inventar um número para a média que não existe. if (current === null || previous === null) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0 && current === 0) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0) return { direction: 'up', change: current, percentage: 0, semBase: true }; const change = current - previous; const percentage = (change / …"
    },
    {
     "file": "src/hooks/business/useAbandonmentRate.ts",
@@ -156962,6 +156962,14 @@
    {
     "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
     "name": "média fracionária vira percentual"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "name": "AIStatsWidget — tendência sem base (DASH-074)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "name": "sem amostra no período anterior mostra a diferença absoluta, nunca "
    },
    {
     "file": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
@@ -198889,7 +198897,11 @@
    },
    {
     "file": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-    "name": "anterior zero com atual positivo é alta de 100% (não divisão por zero)"
+    "name": "DASH-074: anterior zero com atual positivo é alta SEM base — nunca "
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+    "name": "DASH-074: com base, a variação continua percentual e sem a marca de "
    },
    {
     "file": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
@@ -199133,6 +199145,10 @@
    },
    {
     "file": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
+    "name": "DASH-057: a virada do dia local move o recorte de "
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
     "name": "começa em "
    },
    {
@@ -199258,6 +199274,14 @@
    {
     "file": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
     "name": "não repete a celebração da mesma meta enquanto ela continua concluída"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
+    "name": "DASH-055: meta com alvo 0 (ou sem valor) fica fora da média — nunca NaN nem "
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
+    "name": "DASH-055: alvo 0 sai da média em vez de puxar o progresso para baixo"
    },
    {
     "file": "src/hooks/analytics/__tests__/usePerformanceSnapshots.limpeza.test.tsx",
@@ -326928,7 +326952,7 @@
   },
   "src/components/dashboard/AIQuickAccess.tsx": {
    "path": "src/components/dashboard/AIQuickAccess.tsx",
-   "lines": 291,
+   "lines": 295,
    "exports": [
     "function AIQuickAccess"
    ],
@@ -326941,7 +326965,7 @@
   },
   "src/components/dashboard/AIStatsWidget.tsx": {
    "path": "src/components/dashboard/AIStatsWidget.tsx",
-   "lines": 241,
+   "lines": 245,
    "exports": [
     "function AIStatsWidget"
    ],
@@ -327594,7 +327618,7 @@
   },
   "src/components/dashboard/__tests__/AIStatsWidget.test.tsx": {
    "path": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-   "lines": 112,
+   "lines": 132,
    "is_test": true,
    "errors": [
     ");\n    expect(screen.queryByText("
@@ -327604,6 +327628,8 @@
     "média ausente renderiza ",
     "média 0 continua sendo exibida como 0%",
     "média fracionária vira percentual",
+    "AIStatsWidget — tendência sem base (DASH-074)",
+    "sem amostra no período anterior mostra a diferença absoluta, nunca ",
     "AIStatsWidget — total de alertas (DASH-068)",
     "usa activeAlertsCount quando a lista vem truncada",
     "contagem 0 (falhou) com lista não vazia cai no tamanho da lista",
@@ -370003,7 +370029,7 @@
   },
   "src/hooks/analytics/useAIStats.ts": {
    "path": "src/hooks/analytics/useAIStats.ts",
-   "lines": 219,
+   "lines": 225,
    "exports": [
     "type PeriodOption",
     "interface TrendData",
@@ -370050,7 +370076,7 @@
     {
      "name": "calculateTrend",
      "params": "current: number | null, previous: number | null",
-     "body": "// Sem amostra válida de um dos lados não há variação a afirmar (IA-023): // estável/0 em vez de inventar um número para a média que não existe. if (current === null || previous === null) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0 && current === 0) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0) return { direction: 'up', change: current, percentage: 100 }; const change = current - previous; const percentage = (change / previous) * 1 …"
+     "body": "// Sem amostra válida de um dos lados não há variação a afirmar (IA-023): // estável/0 em vez de inventar um número para a média que não existe. if (current === null || previous === null) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0 && current === 0) return { direction: 'stable', change: 0, percentage: 0 }; if (previous === 0) return { direction: 'up', change: current, percentage: 0, semBase: true }; const change = current - previous; const percentage = (change / …"
     }
    ],
    "temporal": [
@@ -370332,7 +370358,7 @@
   },
   "src/hooks/analytics/useGoalsDashboard.ts": {
    "path": "src/hooks/analytics/useGoalsDashboard.ts",
-   "lines": 216,
+   "lines": 238,
    "exports": [
     "interface Goal",
     "const PERIOD_OPTIONS",
@@ -370787,7 +370813,7 @@
   },
   "src/hooks/analytics/__tests__/useAIStats.test.tsx": {
    "path": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-   "lines": 548,
+   "lines": 554,
    "is_test": true,
    "env": [
     "TZ"
@@ -370807,7 +370833,8 @@
     "calculateTrend — variação entre janelas",
     "(%s -> %s) = %s/change %s/%% %s",
     "variação abaixo de 1% é reportada como estável, sem número inventado",
-    "anterior zero com atual positivo é alta de 100% (não divisão por zero)",
+    "DASH-074: anterior zero com atual positivo é alta SEM base — nunca ",
+    "DASH-074: com base, a variação continua percentual e sem a marca de ",
     "useAIStats — janela de leitura",
     "a janela atual começa em ",
     "período de 30 dias muda a janela e o tamanho da série",
@@ -370952,7 +370979,7 @@
   },
   "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx": {
    "path": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
-   "lines": 610,
+   "lines": 651,
    "is_test": true,
    "params": [
     {
@@ -370969,6 +370996,7 @@
     "fundo do progresso %i%% usa %s",
     "oferece exatamente os três períodos do produto",
     "useGoalsDashboard — recorte e leituras",
+    "DASH-057: a virada do dia local move o recorte de ",
     "começa em ",
     "a leitura de mensagens filtra pelo agente do perfil e pelo recorte do período",
     "troca o período e o recorte passa a ser a semana/mês",
@@ -371000,7 +371028,9 @@
     "meta percentual sem denominador sai da média (não derruba o progresso)",
     "celebra quando todas as metas do período são alcançadas",
     "celebra a meta individual com o rótulo, o número e o emoji do tipo de meta",
-    "não repete a celebração da mesma meta enquanto ela continua concluída"
+    "não repete a celebração da mesma meta enquanto ela continua concluída",
+    "DASH-055: meta com alvo 0 (ou sem valor) fica fora da média — nunca NaN nem ",
+    "DASH-055: alvo 0 sai da média em vez de puxar o progresso para baixo"
    ]
   },
   "src/hooks/analytics/__tests__/usePerformanceSnapshots.limpeza.test.tsx": {
@@ -444267,10 +444297,26 @@
   }
  },
  "git": {
-  "sha": "fd9867a193fe91aa21eeec317a140f0e4035e1e0",
+  "sha": "d2245ff53f090f0c84afd3b791956276ae66c8a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d2245ff5",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "src/components/dashboard/AIQuickAccess.tsx",
+     "src/components/dashboard/AIStatsWidget.tsx",
+     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+     "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
+     "src/hooks/analytics/useAIStats.ts",
+     "src/hooks/analytics/useGoalsDashboard.ts"
+    ]
+   },
    {
     "sha": "fd9867a1",
     "date": "2026-12-04",
@@ -444880,38 +444926,16 @@
      "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
      "src/hooks/team-chat/useRedeemDepartmentInvite.ts"
     ]
-   },
-   {
-    "sha": "9afc5801",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "Filas: tela passa a configurar distribuição, sticky, limite por atendente, transbordo e pausa (DIST-CFG, PAR-077) (#3522)",
-    "files": [
-     "docs/COMPLETE_SYSTEM_FEATURES.md",
-     "docs/pendencias/prefera-ncia-ma-todo-de-distribuia-a-o-do-usua-r-distcfg.md",
-     "docs/pendencias/roteador-sticky-round-robin-skills-par077.md",
-     "src/components/docs/featuresSectionsData.ts",
-     "src/components/queues/CreateQueueDialog.tsx",
-     "src/components/queues/EditQueueDialog.tsx",
-     "src/components/queues/QueuesView.tsx",
-     "src/components/queues/__tests__/EditQueueDialog.roteamento.test.tsx",
-     "src/components/queues/queueDistribution.ts",
-     "src/hooks/__tests__/useUserSettings.test.tsx",
-     "src/hooks/business/useQueues.ts",
-     "src/hooks/queues/useQueueDetails.ts",
-     "src/hooks/system/useUserSettings.ts",
-     "src/pages/QueueDetails.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/deployment-manifest.json",
+    "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     4
    ],
    [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    3
+    "supabase/deployment-manifest.json",
+    4
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -444920,6 +444944,14 @@
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/analytics/useAIStats.ts",
+    2
    ],
    [
     "src/components/dashboard/DashboardView.tsx",
@@ -444975,14 +445007,6 @@
    ],
    [
     "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
-    "src/components/connections/ConnectionCard.tsx",
-    2
-   ],
-   [
-    "src/hooks/sla/useSLAMetrics.ts",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd9867a193fe91aa21eeec317a140f0e4035e1e0",
+  "commit": "d2245ff53f090f0c84afd3b791956276ae66c8a3",
   "branch": "main",
-  "data_commit": "2026-12-04T10:55:27Z",
+  "data_commit": "2026-12-04T11:36:40Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d2245ff5",
+    "data": "2026-12-04",
+    "assunto": "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)"
+   },
    {
     "sha": "fd9867a1",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "050fd9dc",
     "data": "2026-12-02",
     "assunto": "Talk X: catálogo de motivos de supressão, motivo da remoção e tabela única de destinatários (X070, X071, X150) (#3531)"
-   },
-   {
-    "sha": "30d87d55",
-    "data": "2026-12-02",
-    "assunto": "⬆️ deps: Bump the deps-semanal group across 1 directory with 18 updates (#3525)"
    }
   ],
   "arquivos_mudados_7d": 930,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 188
+    "mudancas": 191
    },
    {
     "pasta": "src/hooks/integrations",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
+    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
+    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15118,
   "arquivos_codigo": 5403,
-  "linhas_codigo": 998546,
+  "linhas_codigo": 998649,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2429,
-   "linhas": 413019
+   "linhas": 413047
   },
   "src/config": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1117,
-   "linhas": 181576
+   "linhas": 181651
   },
   "src/i18n": {
    "arquivos": 2,

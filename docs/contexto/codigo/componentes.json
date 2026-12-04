@@ -3271,7 +3271,7 @@
     "AIQuickAccess"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 295,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAIFeatureNavigation",
@@ -3291,7 +3291,7 @@
     "AIStatsWidget"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 245,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAIStats"

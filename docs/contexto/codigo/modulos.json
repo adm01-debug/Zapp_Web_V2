@@ -2003,7 +2003,7 @@
    "modulo": "components/dashboard",
    "arquivos": 75,
    "testes": 58,
-   "linhas": 10206,
+   "linhas": 10214,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -9188,7 +9188,7 @@
    "modulo": "hooks/analytics",
    "arquivos": 18,
    "testes": 20,
-   "linhas": 3063,
+   "linhas": 3091,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
