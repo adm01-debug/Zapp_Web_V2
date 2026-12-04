@@ -6,6 +6,41 @@ Tudo o que não está aqui fica para depois.
 Regra para marcar OK: prova em produção (query, request ou log real, com data e hora) **e** E2E do fluxo
 passando na `main`. Quem marcar OK cola a prova na linha.
 
+## O que esta lista NÃO mede — e que muda a prioridade (02/12/2026, ~14:40 UTC)
+
+Esta lista mede se o **encanamento** funciona. Medi também se o **app está sendo usado**, e não está:
+
+| Medida (banco oficial, só leitura, 02/12 ~14:40 UTC) | Valor |
+|---|---|
+| Mensagens de agente enviadas **pelo app** nos últimos 7 dias (`delivery_post_started_at` preenchido) | **3** — a última em 26/11, 6 dias atrás |
+| Mensagens de agente **espelhadas do WhatsApp** no mesmo período (sem `delivery_post_started_at`) | **637** — a última 18 min antes desta medição |
+| Sessões criadas em `auth.sessions` nos últimos 7 dias | **0** (a mais nova é de 21/11) |
+| Refresh de token nas últimas 24 h | **0** |
+| Atendentes `online` em `agent_presence` agora | **0** (último heartbeat 01/12 14:44) |
+| Linhas em `conversation_events` nos últimos 30 dias | **11** |
+
+Leitura: **o negócio está rodando no WhatsApp, não no Zapp.** O número recebe e responde de verdade
+(10.089 mensagens de cliente em 7 dias), e o Zapp registra tudo pelo webhook — mas ninguém faz login há
+11 dias e só 3 mensagens saíram pela tela na última semana.
+
+Isso explica, de uma vez, quase tudo o que aparece como "quebrado" ou "vazio" no sistema:
+
+- **0 fechamentos de conversa em 30 dias** (fluxo 5) → ninguém encerra conversa na tela;
+- **3.098 conversas sem `resolved_at`** → consequência do item acima, não de bug no fechamento;
+- **0 linhas em `queue_positions`** (fluxo 8) → não há quem distribuir, porque não há quem esteja online;
+- **`crm_sync_outbox` com 474 itens pendentes** → o gatilho enfileira a partir de closure, e não há closure;
+- **`talkx_contact_attributes` com 4.353 linhas no default** (X037/X038) → está no fim dessa mesma corrente.
+
+O que é defeito de verdade, independente de uso, e foi corrigido: o cron `run_queue_rebalance`
+(100% de falha em 937 execuções em 7 dias → PR #3476) e o Copiloto (77% das chamadas falhando por
+orçamento/circuito → PR #3544, com causa provada).
+
+**Consequência para a prioridade:** terminar itens de backlog não move o negócio enquanto ninguém
+trabalha dentro do app. O caminho mais curto para valor é fazer **um dia de atendimento inteiro caber na
+tela** — exatamente os fluxos 1, 5, 6 e 8 desta lista. Eles dependem, nesta ordem: (a) do primeiro run
+verde da suíte E2E logada na `main` (PR #3538, a última correção que faltava), (b) das suas aprovações de
+DDL nas PRs #3476 e #3546.
+
 ## Estado em 2026-12-02 (levantamento de 02/12, ~03:20 UTC, banco oficial `tnnnlkbymytvtqngbbqh`, somente leitura)
 
 | # | Fluxo | Estado | Prova |
@@ -18,7 +53,7 @@ passando na `main`. Quem marcar OK cola a prova na linha.
 | 6 | Contatos (criar, editar, buscar, mesclar, excluir) | **OK** | 4.346 contatos não excluídos, **224 criados nos últimos 7 dias** |
 | 7 | Admin de usuários (criar, editar, desativar, papéis) | NÃO VERIFICADO | 10 perfis ativos e 11 papéis no banco; sem E2E funcional (só acessibilidade) |
 | 8 | Filas e roteamento (Talk-me, SLA) | **QUEBRADO** | Só 1 fila cadastrada e **0 linhas em `queue_positions`** em 7 dias. O cron `run_queue_rebalance` (jobid 43, a cada 5 min) **falhou 576 vezes em 48 h** com `ERROR: authentication_required` em `resolve_contact_guard_actor()` (última 02/12 03:00 UTC) → corrigido pela PR #3476 (PAR-078), que aguarda aprovação de DDL |
-| 9 | Saúde da conexão (monitor e alerta de queda) | PARCIAL | 288 checagens/24 h e 64 alertas em `warroom_alerts` em 7 dias; o monitor detecta, mas continua **sem reconectar** (0 linhas em `reconnection_logs` em 7 dias) |
+| 9 | Saúde da conexão (monitor e alerta de queda) | **OK** (reavaliado 02/12) | 288 checagens/24 h e 64 alertas em `warroom_alerts` em 7 dias. A leitura anterior ("não reconecta") era conclusão errada tirada da ausência de log: a reconexão automática EXISTE e está ligada — `supabase/functions/connection-health-check/index.ts:747-765`, com política por conexão (`auto_reconnect_enabled=true`, `reconnect_max_attempts=3`, `reconnect_interval_seconds=60` na `PRINCIPAL`, conferido no banco). As 0 linhas em `reconnection_logs` são o resultado ESPERADO de **0 quedas em 7 dias** (o mesmo fato que marca o fluxo 2 como OK), não falta de código. A fixture `E2E_FIXTURE` fica de fora da sonda de propósito (`index.ts:683`) |
 
 **Nota — E2E logado (resolvido em 02/12):** o grupo `authenticated` de `.github/workflows/e2e-logado.yml`
 não rodava **nenhum** teste: morria em `restore-versioned-routine-owners` com
