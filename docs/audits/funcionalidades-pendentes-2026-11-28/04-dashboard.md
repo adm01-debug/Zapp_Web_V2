@@ -44,11 +44,17 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-034 | NPS sem teto de 500 | PARCIAL (rótulo honesto, teto mantido) | NÃO IMPLEMENTADO | `NPS_SURVEY_LIMIT = 500` (`src/hooks/business/useNPSSurveys.ts:34,68`). Agora avisa "baseado nas últimas 500 respostas" (`SatisfactionMetrics.tsx:111`). | Agregação no servidor. | P2 |
 | DASH-035 | Heatmaps agregados no banco | PARCIAL (sem corte em 1.000, mas lê tudo no cliente) | NÃO IMPLEMENTADO | `fetchAllRows` paginado sobre `messages` de até 365 dias (`ActivityHeatmap.tsx:68-74`; trava em 100 mil linhas sem aviso, `src/lib/fetchAllRows.ts:37-48`). | RPC de buckets dia/hora. | P2 |
 | DASH-036 | Ativas com DISTINCT no servidor | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `.limit(5000)` (`src/hooks/analytics/useRealtimeDashboard.ts:171`). | RPC. | P3 |
+<<<<<<< HEAD
 | DASH-040 | Orçamento de desempenho | IMPLEMENTADO | IMPLEMENTADO | `src/lib/widgetLatency.ts` mede, por card, do mount até a primeira exibição de dado real, contra teto de 2,5 s; `DashboardKpiCard` fecha a medição quando o skeleton sai e publica as amostras em `window.__zappWidgetLatency` (só em dev/teste ou com `localStorage['zapp:widget-latency']='1'`). Nada é enviado para fora do navegador. | Metas de latência por widget. | P3 |
 | DASH-043 | Deltas imutáveis | PARCIAL | PARCIAL | `minuteCountRef` é zerado e lido fora do snapshot (`useRealtimeDashboard.ts:226,249,350`). | Copiar o contador antes do setState. | P3 |
 | DASH-047 | Invalidar todos os indicadores | PARCIAL | PARCIAL | O refresh invalida só 3 chaves (`DashboardView.tsx:146-154`). | Mapa evento → query. | P3 |
+=======
+| DASH-040 | Orçamento de desempenho | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Nada. | Metas de latência por widget. | P3 |
+| DASH-043 | Deltas imutáveis | IMPLEMENTADO | IMPLEMENTADO | O intervalo de 1 min copia `minuteCountRef.current` para o fecho (`chegadasNoMinuto`) e zera o ref ANTES do `setState` (`useRealtimeDashboard.ts:339-369`). O updater adiado/repetido pelo React não lê mais o ref vivo: o minuto encerrado publica o valor dele e as chegadas seguintes contam no minuto novo. | — (teste `useRealtimeDashboard.visibilidade.test.tsx`, prova por mutação: voltar a ler o ref dentro do updater derruba os 2 casos) | P3 |
+| DASH-047 | Invalidar todos os indicadores | IMPLEMENTADO | IMPLEMENTADO | Mapa evento → query em `src/lib/dashboard/refreshIndicators.ts` (26 famílias: Visão Geral, SLA, CSAT, sentimento, metas, IA, previsão); `DashboardView.handleRefresh` aguarda `refetch()` + a lista inteira. | — (teste `refreshIndicators.test.ts`) | P3 |
+>>>>>>> 4cf375377ec (feat(dashboard): DASH-043/047/088 — contagem por minuto imutável, refresh de todos os indicadores e erro ≠ vazio no histórico de SLA)
 | DASH-051 | Elegibilidade única de SLA | PARCIAL | PARCIAL | Sem mudança. | Unificar com a RPC. | P2 |
-| DASH-088 | Estados de widget (erro ≠ vazio) | PARCIAL | PARCIAL | `useSLAMetrics` devolve só `{data, loading}` (`useSLAMetrics.ts:153-161`). | Expor `error`. | P2 |
+| DASH-088 | Estados de widget (erro ≠ vazio) | IMPLEMENTADO | IMPLEMENTADO | `useSLAMetrics` já expunha `isError/error/refetch` e o painel consome; `useSLAHistory` passou a devolver `{ data, loading, isError, error, refetch }` (`useSLAHistory.ts:204-213`) e `SLAHistoryDashboard` separa erro de vazio pelo `isError` (`SLAHistoryDashboard.tsx:37,50-53`). | — (10 casos em `SLAHistoryDashboard.sem-dados-erro.test.tsx`, incluindo erro antes do 1º dado e estado carregando) | P2 |
 
 ### Plano Dashboard 100 — Metas, ranking, CSAT/NPS, sentimento, IA, previsão
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |

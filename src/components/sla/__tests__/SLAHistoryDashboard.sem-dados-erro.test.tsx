@@ -5,7 +5,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-let hist: { data: unknown; loading: boolean } = { data: null, loading: false };
+let hist: { data: unknown; loading: boolean; isError?: boolean } = { data: null, loading: false };
 
 vi.mock('@/hooks/sla/useSLAHistory', () => ({ useSLAHistory: () => hist }));
 vi.mock('../SLACharts', () => ({
@@ -27,7 +27,7 @@ function renderizar() {
 
 afterEach(() => {
   document.documentElement.classList.remove('dark');
-  hist = { data: null, loading: false };
+  hist = { data: null, loading: false, isError: false };
 });
 
 const trend = { direction: 'stable', percentage: 0 };
@@ -54,6 +54,22 @@ describe.each([['claro', false], ['escuro', true]] as const)('SLAHistoryDashboar
     expect(screen.getByTestId('sla-history-erro')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Tentar de novo/ })).toBeInTheDocument();
     expect(screen.queryByText('Sem dados de SLA no período')).toBeNull();
+  });
+
+  // DASH-088: a falha da consulta é anunciada pelo `isError` do hook, não inferida da
+  // ausência de `data` (que também existe antes do primeiro carregamento).
+  it('ERRO: `isError` sozinho já é erro, mesmo antes de `data` existir', () => {
+    hist = { data: null, loading: false, isError: true };
+    renderizar();
+    expect(screen.getByTestId('sla-history-erro')).toBeInTheDocument();
+    expect(screen.queryByTestId('sla-history-sem-dados')).toBeNull();
+  });
+
+  it('CARREGANDO: sem dado e sem erro ainda não é erro nem vazio', () => {
+    hist = { data: null, loading: true, isError: false };
+    renderizar();
+    expect(screen.queryByTestId('sla-history-erro')).toBeNull();
+    expect(screen.queryByTestId('sla-history-sem-dados')).toBeNull();
   });
 
   it('SEM AMOSTRA: avisa e não mostra 0.0%', () => {
