@@ -47,7 +47,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-040 | Orçamento de desempenho | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Nada. | Metas de latência por widget. | P3 |
 | DASH-043 | Deltas imutáveis | PARCIAL | PARCIAL | `minuteCountRef` é zerado e lido fora do snapshot (`useRealtimeDashboard.ts:226,249,350`). | Copiar o contador antes do setState. | P3 |
 | DASH-047 | Invalidar todos os indicadores | PARCIAL | PARCIAL | O refresh invalida só 3 chaves (`DashboardView.tsx:146-154`). | Mapa evento → query. | P3 |
-| DASH-051 | Elegibilidade única de SLA | PARCIAL | PARCIAL | Sem mudança. | Unificar com a RPC. | P2 |
+| DASH-051 | Elegibilidade única de SLA | IMPLEMENTADO | IMPLEMENTADO | IMPLEMENTADO — divisor de `slaRate` em `dashboard_contact_counts` passa a ser só as conversas com desfecho de 1ª resposta (no prazo + violadas), igual a `slaFirstResponse.ts`. Migration `20261204090000_dash051_sla_rate_elegibilidade.sql`, validada em produção com ROLLBACK (taxa 25% = a do painel; idempotente).| Unificar com a RPC. | P2 |
 | DASH-088 | Estados de widget (erro ≠ vazio) | PARCIAL | PARCIAL | `useSLAMetrics` devolve só `{data, loading}` (`useSLAMetrics.ts:153-161`). | Expor `error`. | P2 |
 
 ### Plano Dashboard 100 — Metas, ranking, CSAT/NPS, sentimento, IA, previsão
