@@ -8076,6 +8076,9 @@ export type Database = {
           id: string
           is_active: boolean
           last_sent_at: string | null
+          last_delivery_at: string | null
+          last_delivery_error: string | null
+          last_delivery_status: string | null
           name: string
           next_send_at: string | null
           recipients: string[]
@@ -8090,6 +8093,9 @@ export type Database = {
           id?: string
           is_active?: boolean
           last_sent_at?: string | null
+          last_delivery_at?: string | null
+          last_delivery_error?: string | null
+          last_delivery_status?: string | null
           name: string
           next_send_at?: string | null
           recipients?: string[]
