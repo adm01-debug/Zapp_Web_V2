@@ -53,8 +53,8 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 ### Plano Dashboard 100 — Metas, ranking, CSAT/NPS, sentimento, IA, previsão
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |
 |---|---|---|---|---|---|---|
-| DASH-053 | Resolução por fatos operacionais | PARCIAL | NÃO IMPLEMENTADO | Deixou de vir da IA: agora conta contatos com `conversation_status='resolved'`, mas filtra pelo `created_at` do contato (`src/hooks/analytics/useGoalsDashboard.ts:126-130`). | Contar encerramentos do período (`conversation_closures`). | P1 |
-| DASH-054 | Contatos atendidos reais | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Ainda é `contacts.created_at` atribuído (`useGoalsDashboard.ts:114-115`). | Evidência de atendimento no período. | P1 |
+| DASH-053 | Resolução por fatos operacionais | IMPLEMENTADO | IMPLEMENTADO | `useGoalsDashboard.ts` conta encerramentos do período por `contarEncerramentosNoPeriodo(profile.id, from, to)` — fato de `conversation_closures`, não `contacts.created_at`. Leitura com erro não vira 0%: a taxa fica sem dado e sai da média | Conferido no HEAD | P1 |
+| DASH-054 | Contatos atendidos reais | IMPLEMENTADO | IMPLEMENTADO | `useGoalsDashboard.ts` usa `contarAtendidosNoPeriodo(profile.id, from, to)` — evidência de atendimento (conversa respondida) no período, não contato criado | Conferido no HEAD | P1 |
 | DASH-055 | Metas sem configuração/zero | PARCIAL | PARCIAL | `g.current / g.target` sem guarda (`useGoalsDashboard.ts:185`). | Guardas. | P3 |
 | DASH-056 | Metas versionadas | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Nada. | Vigência. | P3 |
 | DASH-057 | Período das metas na interface | PARCIAL | PARCIAL | Seletor Hoje/Semana/Mês voltou (#3125, commit d4dddee8). A virada do dia não foi verificada. | Tick de meia-noite. | P3 |
