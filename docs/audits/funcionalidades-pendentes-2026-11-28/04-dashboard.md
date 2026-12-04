@@ -60,7 +60,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-057 | Período das metas na interface | PARCIAL | PARCIAL | Seletor Hoje/Semana/Mês voltou (#3125, commit d4dddee8). A virada do dia não foi verificada. | Tick de meia-noite. | P3 |
 | DASH-058 | Ledger de XP idempotente | PARCIAL | PARCIAL | Sem prova nova. | Teste de reabertura. | P3 |
 | DASH-059 | Ranking com variação real | PARCIAL | PARCIAL | `previousRank` vem da leitura anterior na mesma sessão (`src/hooks/gamification/useLeaderboard.ts:77,128`), não do período anterior. | Snapshot no servidor. | P3 |
-| DASH-060 | Presença real no ranking | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Ao vivo: `p.is_active AS is_online` (`dashboard_leaderboard__*.sql:56`). | Usar a presença real. | P2 |
+| DASH-060 | Presença real no ranking | IMPLEMENTADO | IMPLEMENTADO | `useLeaderboard` cruza `agent_presence` (por auth user id) com `get_team_profiles` e calcula `isOnline` fora do fetch; `is_online` da RPC (conta ativa) é ignorado. `away`/sem presença = offline. Prova em `useLeaderboard.test.tsx`. | — | P2 |
 | DASH-061 | Conceito único de CSAT | BLOQUEADO (decisão do dono) | BLOQUEADO | — | Decisão: média × % satisfeitos. | P2 |
 | DASH-062 | Cache derivado de CSAT | PARCIAL | PARCIAL | Sem mudança. | Unificar. | P3 |
 | DASH-063 | Série NPS no gráfico | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Só existe `<Line dataKey="CSAT">` (`SatisfactionMetrics.tsx:177`), mas a legenda mostra "NPS" no modo "CSAT e NPS" (`:137,185`). | Desenhar a série ou tirar a opção. | P2 |
