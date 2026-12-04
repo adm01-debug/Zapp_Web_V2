@@ -23,9 +23,11 @@
  *   de tipo desconhecido é descartado em vez de virar texto técnico na tela.
  */
 import { formatTalk } from '@/lib/calls/duration';
+import { RESULT_LABEL, RESULT_TONE, toResult } from '@/lib/calls/callStatus';
+import type { CallResult, ResultTone } from '@/lib/calls/callStatus';
 import { calendarDayKey } from '@/lib/localDay';
 import { KIND_TO_CATEGORY, safeEventText } from '@/lib/journey/model';
-import type { JourneyActor, JourneyEvent, JourneyKind, JourneyTarget } from '@/lib/journey/model';
+import type { JourneyActor, JourneyBadgeTone, JourneyEvent, JourneyKind, JourneyTarget } from '@/lib/journey/model';
 import type {
   RawActivity,
   RawCall,
@@ -124,8 +126,6 @@ const MEDIA_WITH_OWN_LABEL = new Set([
   'contact_card',
 ]);
 
-/** Mesmo contrato do `stats.ts`: ligação ATENDIDA pelo status; o resto depende do tempo falado. */
-const CALL_ANSWERED_STATUSES = new Set(['answered', 'completed']);
 /** Status de tarefa que já contam como concluída (mesma regra do `stats.ts`). */
 const TASK_CONCLUDED_STATUSES = new Set(['done', 'completed']);
 
@@ -492,16 +492,38 @@ export function mapMessages(
 // ---------------------------------------------------------------- ligações
 
 /**
- * Ligação ATENDIDA — mesmo contrato do `stats.ts`: `answered`/`completed` atendem por status;
- * `ended` decide pelo tempo falado (`talk_seconds` só existe quando alguém atendeu).
+ * Ligação ATENDIDA — a MESMA regra da Telefonia (TEL-049): quem define o resultado é o dono
+ * canônico `toResult` (`src/lib/calls/callStatus.ts`), o mesmo mapper que alimenta a coluna
+ * "Resultado" da tabela de ligações. O histórico só pergunta "foi atendida?"; o resto (perdida,
+ * não atendida, ocupado, falhou, recusada, cancelada, tocando) sai do rótulo canônico.
+ *
+ * Antes desta correção o histórico decidia por conta própria (`answered`/`completed` por status e
+ * `ended` com tempo falado) e divergia da Telefonia justamente nos desfechos que o banco já
+ * grava: `ended` com `answered_at` era "Concluída" na tela de ligações e "Sem resposta" aqui, e
+ * `busy`/`no_answer`/`failed`/`declined` apareciam todos como "Sem resposta".
  */
-function chamadaAtendida(call: RawCall): boolean {
-  const status = (call.status ?? '').trim().toLowerCase();
-  if (CALL_ANSWERED_STATUSES.has(status)) return true;
-  if (status !== 'ended') return false;
-  const falado = numero(call.talkSeconds);
-  return falado !== null && falado > 0;
+function resultadoDaChamada(call: RawCall): CallResult | null {
+  return toResult({
+    status: call.status,
+    direction: call.direction,
+    answered_at: call.answeredAt,
+    ended_at: call.endedAt,
+  });
 }
+
+/** Ligação atendida: o resultado canônico diz que houve conversa. */
+function chamadaAtendida(resultado: CallResult | null): boolean {
+  return resultado === 'completed' || resultado === 'in_progress';
+}
+
+/** Tom do resultado canônico no vocabulário de selo do histórico. */
+const TOM_DO_RESULTADO: Record<ResultTone, JourneyBadgeTone> = {
+  success: 'success',
+  destructive: 'destructive',
+  warning: 'warning',
+  muted: 'muted',
+  primary: 'primary',
+};
 
 /** Rótulo humano do `end_reason` (mesmos valores do dono canônico `src/lib/calls/callStatus.ts`). */
 const END_REASON_LABEL: Record<string, string> = {
@@ -519,7 +541,10 @@ const END_REASON_LABEL: Record<string, string> = {
 };
 
 /**
- * Ligações (`calls`) — S020–S025. Entrada não atendida é "perdida" (`call_missed`); as demais
+ * Ligações (`calls`) — S020–S025. A classificação vem do dono canônico da Telefonia (TEL-049,
+ * `toResult`): `call_missed` quando o resultado conta como não atendida; `call_in`/`call_out`
+ * quando houve atendimento. O título e o selo saem do rótulo canônico (`RESULT_LABEL`), então o
+ * histórico e a tela de ligações contam a mesma história para o mesmo registro.
  * Detalhes: duração (`talk_seconds`), motivo do fim e gravação quando existe
  * (`hasRecording`, o único sinal de gravação do tipo cru). O alvo é a ligação
  * (`call`), que é onde o detalhe com o player de gravação abre.
@@ -538,19 +563,23 @@ export function mapCalls(
     if (!at) continue;
 
     const inbound = (call.direction ?? '').trim().toLowerCase() !== 'outbound';
-    const atendida = chamadaAtendida(call);
+    const resultado = resultadoDaChamada(call);
+    const atendida = chamadaAtendida(resultado);
     const kind: JourneyKind = atendida ? (inbound ? 'call_in' : 'call_out') : inbound ? 'call_missed' : 'call_out';
 
     let title: string;
-    if (kind === 'call_missed') title = 'Chamada perdida';
-    else if (kind === 'call_in') title = 'Chamada recebida';
-    else title = 'Chamada realizada';
+    if (atendida) {
+      title = inbound ? 'Chamada recebida' : 'Chamada realizada';
+    } else if (resultado) {
+      // mesmo vocabulário da coluna "Resultado" da Telefonia ("Ocupado", "Falhou", "Não atendida"...)
+      title = `Chamada — ${RESULT_LABEL[resultado]}`;
+    } else {
+      title = 'Chamada';
+    }
 
-    const badge = atendida
-      ? { label: 'Concluída', tone: 'success' as const }
-      : kind === 'call_missed'
-        ? { label: 'Perdida', tone: 'destructive' as const }
-        : { label: 'Sem resposta', tone: 'warning' as const };
+    const badge = resultado
+      ? { label: RESULT_LABEL[resultado], tone: TOM_DO_RESULTADO[RESULT_TONE[resultado]] }
+      : undefined;
 
     const falado = numero(call.talkSeconds);
     const motivo = texto(call.endReason);
