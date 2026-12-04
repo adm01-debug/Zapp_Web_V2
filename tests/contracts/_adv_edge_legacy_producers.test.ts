@@ -203,7 +203,12 @@ const OLD_REGEX = /\[\\s\\S\]\*|\[\\s\\S\]\+/;
 
 function scan() {
   const hits: Array<{ id: string; file: string; line: number; text: string }> = [];
-  for (const file of tsFiles(EDGE)) {
+  // Produtor LEGADO é código de PRODUÇÃO. Arquivo de teste dentro de
+  // `supabase/functions/` (ex.: `ai-auto-tag/queue-routing.test.ts`) escreve o
+  // vocabulário antigo de propósito, justamente para provar a conversão — contá-lo
+  // como produtor faz o inventário pinado divergir a cada teste novo. O `tsFiles`
+  // segue varrendo tudo, porque é ele que confere a cobertura contra o glob.
+  for (const file of tsFiles(EDGE).filter((f) => !f.endsWith('.test.ts'))) {
     const src = stripComments(readFileSync(file, 'utf8'));
     src.split('\n').forEach((line, i) => {
       for (const { id, re } of PRODUCER_PATTERNS) {

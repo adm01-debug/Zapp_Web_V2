@@ -6,6 +6,11 @@ A linhagem vigente do Dashboard é o documento externo
 `docs/reconciliation/sources/Plano_Dashboard_100_Etapas_2026-09-30.md` (100 etapas) — origem distinta do
 E48, que não o substitui. Se um card mudar de fonte, atualize esta tabela na mesma PR.
 
+## Qual número é qual (DASH-006)
+
+O significado de cada indicador — população, janela, fuso, fonte e armadilha — está em
+`docs/dashboard/DICIONARIO-INDICADORES.md`. Leia antes de comparar um card com uma query.
+
 ## Matriz de escopo (regra oficial, ratificada E03)
 
 | Card/KPI | Agente comum | Staff (admin/supervisor) |
