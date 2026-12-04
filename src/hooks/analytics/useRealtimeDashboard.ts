@@ -154,29 +154,20 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
       }
 
       // Get active conversations (contacts with messages in last hour)
-      // Ordem determinística ANTES do corte: sem `.order()`, o PostgREST
-      // devolve um subconjunto ARBITRÁRIO das linhas pedidas e a contagem de
-      // conversas ativas oscilava entre refreshes (mesma janela, número
-      // diferente). Com `created_at` DESC e `id` como desempate, o corte de
-      // 5000 é sempre "as 5000 mais recentes" — reprodutível.
-      // E26: o corte continua (mitigação do cap do PostgREST; o fix definitivo
-      // é a RPC do E24/E25, que não é deste cartão).
-      let consultaAtivos = supabase
-        .from('messages')
-        .select('contact_id')
-        .gte('created_at', hourAgo.toISOString())
-        .not('contact_id', 'is', null)
-        .order('created_at', { ascending: false })
-        .order('id', { ascending: false })
-        .limit(5000);
-      if (agentId) consultaAtivos = consultaAtivos.eq('agent_id', agentId);
-
-      const { data: activeContacts, error: erroAtivos } = await consultaAtivos;
+      // DASH-036: a contagem de `contact_id` distintos sai pronta do banco. Antes ela lia as
+      // mensagens da última hora com `.limit(5000)` e contava no navegador — acima de 5.000
+      // mensagens na hora o número travava (subcontagem silenciosa conforme o volume crescia).
+      const { data: ativosResp, error: erroAtivos } = await supabase.rpc(
+        'dashboard_active_conversations',
+        { p_since: hourAgo.toISOString(), p_agent_id: agentId ?? undefined }
+      );
       if (erroAtivos) log.error('Error fetching active contacts:', erroAtivos);
 
-      const totalAtivos = activeContacts
-        ? new Set(activeContacts.map(m => m.contact_id)).size
-        : null;
+      const totalAtivos = erroAtivos
+        ? null
+        : contagemOuNulo(
+            (ativosResp as { activeConversations?: number | null } | null)?.activeConversations ?? null
+          );
 
       if (!isMountedRef.current) return;
 
