@@ -380,6 +380,8 @@ describe('mapCalls', () => {
           direction: 'inbound',
           status: 'answered',
           answeredBy: 'u1',
+          answeredAt: '2026-10-07T09:00:20.000Z',
+          endedAt: '2026-10-07T09:04:38.000Z',
           talkSeconds: 258,
           endReason: 'completed',
           hasRecording: true,
@@ -403,7 +405,7 @@ describe('mapCalls', () => {
 
   it('saída atendida é "chamada realizada"', () => {
     const [evento] = mapCalls(
-      [ligacao({ id: 'c2', startedAt: T0, direction: 'outbound', status: 'completed', agentId: 'u1', talkSeconds: 42 })],
+      [ligacao({ id: 'c2', startedAt: T0, direction: 'outbound', status: 'completed', agentId: 'u1', talkSeconds: 42, answeredAt: '2026-10-07T09:00:20.000Z', endedAt: '2026-10-07T09:01:00.000Z' })],
       { names: NAMES },
     );
     expect(evento.kind).toBe('call_out');
@@ -417,14 +419,16 @@ describe('mapCalls', () => {
     });
 
     expect(evento.kind).toBe('call_missed');
-    expect(evento.title).toBe('Chamada perdida');
+    expect(evento.title).toBe('Chamada — Perdida');
     expect(evento.badge).toEqual({ label: 'Perdida', tone: 'destructive' });
     expect(evento.actor.kind).toBe('contact');
     conferirContrato(evento);
   });
 
-  it('`ended` decide pelo tempo falado — a MESMA regra do stats.ts', () => {
-    const [atendida] = mapCalls([ligacao({ id: 'c4', startedAt: T0, status: 'ended', talkSeconds: 30 })]);
+  it('`ended` decide pelo `answered_at` — a MESMA regra da Telefonia (TEL-049)', () => {
+    const [atendida] = mapCalls([
+      ligacao({ id: 'c4', startedAt: T0, status: 'ended', answeredAt: '2026-10-07T09:00:20.000Z', talkSeconds: 30 }),
+    ]);
     expect(atendida.kind).toBe('call_in');
     expect(atendida.badge?.label).toBe('Concluída');
 
@@ -433,12 +437,38 @@ describe('mapCalls', () => {
     expect(perdida.badge?.label).toBe('Perdida');
   });
 
-  it('saída que ninguém atendeu fica "sem resposta"', () => {
+  it('TEL-049: `ended` com `answered_at` é atendida mesmo sem `talk_seconds`', () => {
+    // antes da correção o histórico olhava o tempo falado e chamava de "Sem resposta" o que a
+    // tela de ligações (`toResult`) mostra como "Concluída"
     const [evento] = mapCalls([
-      ligacao({ id: 'c6', startedAt: T0, direction: 'outbound', status: 'no_answer', endReason: 'no_answer' }),
+      ligacao({ id: 'c4b', startedAt: T0, status: 'ended', answeredAt: '2026-10-07T09:00:20.000Z', talkSeconds: null }),
+    ]);
+    expect(evento.kind).toBe('call_in');
+    expect(evento.badge).toEqual({ label: 'Concluída', tone: 'success' });
+  });
+
+  it('TEL-049: desfechos crus saem com o rótulo canônico da Telefonia, não "Sem resposta"', () => {
+    const [ocupado] = mapCalls([ligacao({ id: 'c10', startedAt: T0, direction: 'outbound', status: 'busy' })]);
+    expect(ocupado.title).toBe('Chamada — Ocupado');
+    expect(ocupado.badge).toEqual({ label: 'Ocupado', tone: 'warning' });
+
+    const [falhou] = mapCalls([ligacao({ id: 'c11', startedAt: T0, status: 'failed' })]);
+    expect(falhou.badge).toEqual({ label: 'Falhou', tone: 'destructive' });
+
+    const [recusada] = mapCalls([ligacao({ id: 'c12', startedAt: T0, status: 'declined' })]);
+    expect(recusada.badge).toEqual({ label: 'Recusada', tone: 'muted' });
+
+    const [tocando] = mapCalls([ligacao({ id: 'c13', startedAt: T0, status: 'ringing' })]);
+    expect(tocando.badge).toEqual({ label: 'Tocando', tone: 'primary' });
+  });
+
+  it('saída que ninguém atendeu fica "não atendida"', () => {
+    const [evento] = mapCalls([
+      ligacao({ id: 'c6', startedAt: T0, direction: 'outbound', status: 'ended', endReason: 'no_answer' }),
     ]);
     expect(evento.kind).toBe('call_out');
-    expect(evento.badge).toEqual({ label: 'Sem resposta', tone: 'warning' });
+    expect(evento.badge).toEqual({ label: 'Não atendida', tone: 'warning' });
+    expect(evento.title).toBe('Chamada — Não atendida');
     expect(detalheDe(evento, 'Motivo do fim')).toBe('Não atendida');
     expect(detalheDe(evento, 'Duração')).toBeUndefined();
   });
