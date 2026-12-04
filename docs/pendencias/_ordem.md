@@ -99,13 +99,13 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 93. [X023](<prova-de-paridade-de-deploy-das-5-edges-x023.md>) — Prova de paridade de deploy das 5 edges · **P1** · PARCIAL
 94. [X036](<va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md>) — Vínculo em lote ZAPP↔CRM 360 com trilha · **P1** · PARCIAL (executor entregue; falta vínculo em lote)
 95. [X041](<nega-cio-ganho-vira-conversa-o-receita-e-roi-x041.md>) — Negócio ganho vira conversão; receita e ROI · **P1** · PARCIAL · depende: X039
-96. [X056](<cidade-uf-origem-preenchidas-em-contacts-x056.md>) — Cidade/UF/origem preenchidas em contacts · **P1** · PARCIAL · depende: X037, X040
+96. [X056](<cidade-uf-origem-preenchidas-em-contacts-x056.md>) — Cidade/UF/origem preenchidas em contacts · **P1** · IMPLEMENTADO · depende: X037, X040
 97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · PARCIAL
 98. [X062](<assinar-ma-dia-do-bucket-no-envio-x062.md>) — Assinar mídia do bucket no envio · **P1** · PARCIAL · depende: X061
 99. [X095](<envio-de-arquivo-no-lugar-da-url-x095.md>) — Envio de arquivo no lugar da URL · **P1** · PARCIAL · depende: X061
 100. [X100](<compilador-de-regras-v2-no-servidor-x100.md>) — Compilador de regras v2 no servidor · **P1** · PARCIAL · depende: X037, X040
 101. [X119](<rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md>) — Rascunho com segmentos, mídia, botões, dias · **P1** · IMPLEMENTADO · depende: X057, X061, X063
-102. [X125](<origem-zapp-crm-360-resolvida-no-servidor-x125.md>) — Origem ZAPP / CRM 360 resolvida no servidor · **P1** · PARCIAL · depende: X036, X038
+102. [X125](<origem-zapp-crm-360-resolvida-no-servidor-x125.md>) — Origem ZAPP / CRM 360 resolvida no servidor · **P1** · IMPLEMENTADO · depende: X036, X038
 103. [X126](<7-filtros-de-audia-ncia-x126.md>) — 7 filtros de audiência · **P1** · PARCIAL · depende: X037, X040
 104. [X127](<va-rios-segmentos-no-wizard-x127.md>) — Vários segmentos no wizard · **P1** · IMPLEMENTADO (conferido 29/11/2026) · depende: X057
 105. [X141](<rpcs-paginadas-de-destinata-rios-e-linha-do-temp-x141.md>) — RPCs paginadas de destinatários e linha do tempo · **P1** · IMPLEMENTADO (01/12/2026)
