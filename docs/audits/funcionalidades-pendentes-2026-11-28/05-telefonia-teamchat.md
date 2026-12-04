@@ -68,10 +68,34 @@ Respostas diretas pedidas:
 | SL-247 | Seleção de canal ao discar | NÃO IMPLEMENTADO | NÃO INICIADO | `CallSessionProvider.tsx:405` fixa `voip` | Só faz sentido com motor WhatsApp (E067) | P3 |
 | TEL-047 | Contexto de empresa na chamada | NÃO IMPLEMENTADO | NÃO INICIADO | sem etapa/código | Planejar | P3 |
 | TEL-048 | Retorno vinculado a tarefa | NÃO IMPLEMENTADO | NÃO INICIADO | sem etapa/código | Planejar | P3 |
-| TEL-049 | Histórico igual no contato e na Telefonia | NÃO IMPLEMENTADO | NÃO INICIADO | `src/hooks/communication/useCalls.ts:86-97` lê `calls` direto, sem a tradução de `useMyCalls` | Usar a mesma RPC/tradução | P2 |
+| TEL-049 | Histórico igual no contato e na Telefonia | IMPLEMENTADO | CONCLUÍDO | `src/hooks/communication/useCalls.ts:86-97` lê `calls` direto, sem a tradução de `useMyCalls` | Usar a mesma RPC/tradução | P2 |
 | TEL-050 | Exportação de ligações | NÃO IMPLEMENTADO (conflita com regra "nada sai do sistema") | NÃO INICIADO | sem código | Decisão do dono | P3 |
 | TEL-051 | Credencial SIP por usuário | NÃO IMPLEMENTADO | NÃO INICIADO | ramal único `get-sip-password/index.ts:13-14` (`SIP_USER` default `phone1`) | Decisão D1 + provedor | P2 |
 | TEL-058 | Diagnóstico correlacionado | NÃO IMPLEMENTADO | NÃO INICIADO | sem código | Planejar | P3 |
+
+### TEL-049 — como foi fechado (04/12/2026)
+
+O histórico do contato já lia a tabela `calls` certa (`useJourneyCalls`), mas **traduzia o
+desfecho por conta própria**: `src/lib/journey/mappers.ts` decidia "atendida" por status
+(`answered`/`completed`) e, para `ended`, pelo tempo falado; `src/lib/journey/stats.ts` repetia a
+regra. A tela de ligações usa o dono canônico `toResult` (`src/lib/calls/callStatus.ts`), que fecha
+`ended` pelo `answered_at` gravado. Resultado da divergência para o MESMO registro: `ended` com
+`answered_at` aparecia "Concluída" na Telefonia e "Sem resposta" no contato; `busy`, `failed`,
+`declined` e `no_answer` apareciam todos como "Sem resposta".
+
+Correção: `mappers.ts` (`mapCalls`) e `stats.ts` (`isAnsweredCall`) passaram a usar `toResult` e o
+rótulo/tom canônicos (`RESULT_LABEL`/`RESULT_TONE`). Título e selo do episódio saem do mesmo
+vocabulário da coluna "Resultado" da Telefonia. `StatsCallRow` ganhou `answeredAt`/`endedAt`
+(opcionais) preenchidos por `useJourneyTimeline`.
+
+Não foi preciso RPC nova: `search_my_calls` não filtra por contato porque a Telefonia nunca lista
+"ligações de um contato" — quem faz isso é o histórico, com consulta própria. A igualdade que o
+item pede é a do **desfecho**, agora compartilhada.
+
+Evidência: `src/lib/journey/__tests__/mappers.test.ts` (casos "TEL-049: `ended` com `answered_at`
+é atendida mesmo sem `talk_seconds`" e "desfechos crus saem com o rótulo canônico"),
+`src/lib/journey/__tests__/stats.test.ts`; 754 testes verdes em `src/lib/journey`,
+`src/hooks/chat/journey` e `src/components/inbox/tabs`.
 
 ### Cartões 2ª leva — Telefonia (só os não fechados)
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |

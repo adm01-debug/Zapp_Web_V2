@@ -1182,6 +1182,28 @@ Deno.test("ia068: nenhuma nota estimada → 'N/A' (nunca 3.0)", async () => {
   assert(body.reportData.avgSatisfaction === "N/A", `sem nota deve ser N/A: ${JSON.stringify(body.reportData)}`);
 });
 
+Deno.test("ia023: série vazia não inventa sentimento (nem 50, nem 0)", async () => {
+  const rpc = rpcClientMock({ sentiment_trend: [] });
+  const mock = serviceMock({ config: configWith({ report_type: "conversations", frequency: "daily" }) });
+  const resend = withResendStub([200]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let body: any = {};
+  try {
+    await withResendKey("chave-de-teste", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), {
+        supabase: mock.supabase, cronSecret: "segredo", rpcClient: rpc.client,
+      });
+      body = await res.json();
+      assert(res.status === 200, `esperado 200, recebido ${res.status}: ${JSON.stringify(body)}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(body.reportData.totalAnalyses === "N/A", `sem série deve ser N/A: ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.sentimentIndex === "N/A", `sem série o índice deve ser N/A: ${JSON.stringify(body.reportData)}`);
+  assert(!("avgSentiment" in body.reportData), "não deve existir média de sentimento com valor inventado");
+});
+
 Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () => {
   const mock = serviceMock({
     report: analyticsReport(["a@promobrindes.com.br"]),
