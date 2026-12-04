@@ -18,6 +18,9 @@ vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ user: h.userId ? { id: h.userId } : null }),
 }));
 
+/** Cliente alternativo usado pelos testes de DASH-087 (que precisam gravar as chamadas). */
+const supabaseBox = vi.hoisted(() => ({ override: null as unknown }));
+
 vi.mock('@/integrations/supabase/client', () => {
   const builder = {
     select: () => builder,
@@ -25,7 +28,8 @@ vi.mock('@/integrations/supabase/client', () => {
   };
   return {
     supabase: {
-      from: () => builder,
+      from: (...args: unknown[]) =>
+        (supabaseBox.override as { from: (...a: unknown[]) => unknown } | null)?.from(...args) ?? builder,
       functions: { invoke: invokeMock },
     },
   };
@@ -172,5 +176,84 @@ describe('useScheduledReportConfigs — cache por usuário (DASH-017)', () => {
       expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-2') }),
     );
     expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['scheduled-reports'] });
+  });
+});
+
+// DASH-087 — reativar recalcula o próximo envio e excluir confere as linhas afetadas.
+describe('useScheduledReportConfigs (DASH-087)', () => {
+  type Chamada = { tabela: string; acao: string; payload?: unknown; id?: string; colunas?: string };
+  let chamadas: Chamada[];
+
+  /** Builder mínimo que registra o que o hook pediu ao PostgREST. */
+  function mockSupabase(deleteRows: Array<{ id: string }>) {
+    chamadas = [];
+    const builder = (tabela: string) => {
+      const registro: Chamada = { tabela, acao: '' };
+      chamadas.push(registro);
+      const b: Record<string, unknown> = {
+        select: (colunas?: string) => { registro.colunas = colunas; return b; },
+        order: () => Promise.resolve({ data: [], error: null }),
+        update: (payload: unknown) => { registro.acao = 'update'; registro.payload = payload; return b; },
+        delete: () => { registro.acao = 'delete'; return b; },
+        eq: (_col: string, id: string) => { registro.id = id; return b; },
+        then: (resolve: (v: unknown) => unknown) =>
+          Promise.resolve({ data: registro.acao === 'delete' ? deleteRows : null, error: null }).then(resolve),
+      };
+      return b;
+    };
+    return { from: (tabela: string) => builder(tabela) };
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    supabaseBox.override = null;
+  });
+
+  it('reativar grava novo next_send_at (o antigo mandaria o cron disparar na hora)', async () => {
+    supabaseBox.override = mockSupabase([]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.toggleActive.mutateAsync({ id: 'cfg-1', isActive: false, frequency: 'weekly' });
+    });
+    const update = chamadas.find((c) => c.acao === 'update');
+    expect(update?.payload).toMatchObject({ is_active: true });
+    const next = (update?.payload as { next_send_at?: string }).next_send_at;
+    expect(typeof next).toBe('string');
+    expect(new Date(next as string).getTime()).toBeGreaterThan(Date.now());
+  });
+
+  it('pausar não reescreve a data do próximo envio', async () => {
+    supabaseBox.override = mockSupabase([]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.toggleActive.mutateAsync({ id: 'cfg-1', isActive: true, frequency: 'weekly' });
+    });
+    const update = chamadas.find((c) => c.acao === 'update');
+    expect(update?.payload).toEqual({ is_active: false });
+  });
+
+  it('excluir que não removeu linha (RLS/id inexistente) vira erro, não sucesso', async () => {
+    supabaseBox.override = mockSupabase([]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.deleteConfig.mutateAsync('cfg-1').catch(() => undefined);
+    });
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith('Relatório não encontrado ou sem permissão para excluir'),
+    );
+    expect(toastMock.success).not.toHaveBeenCalledWith('Relatório removido');
+    expect(chamadas.find((c) => c.acao === 'delete')?.colunas).toBe('id');
+  });
+
+  it('excluir que removeu a linha confirma a remoção', async () => {
+    supabaseBox.override = mockSupabase([{ id: 'cfg-1' }]);
+    const { result } = setup();
+    await act(async () => {
+      await result.current.deleteConfig.mutateAsync('cfg-1');
+    });
+    await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Relatório removido'));
   });
 });
