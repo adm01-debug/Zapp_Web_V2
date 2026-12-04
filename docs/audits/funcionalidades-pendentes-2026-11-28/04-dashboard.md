@@ -126,7 +126,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 |---|---|---|---|---|---|---|
 | RES-capacidade | Capacidade máx. e deltas da Visão Geral | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `delta={null}` em Abertas/Não lidas (`overview/DashboardKpiRow.tsx:39,50`). | Fonte de dado (ver DASH-078). | P3 |
 | DASH-CONTROLS-001 | Previsão heurística (95%, 35) | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | Igual ao DASH-075/078. | — | P1 |
-| RES-limpeza | Componentes órfãos | PARCIAL | PARCIAL | `WidgetConfigSheet` agora está montado (`DashboardView.tsx`); `DraggableWidgetContainer.tsx` tem 0 imports. `src/components/reports/ScheduledReportsManager.tsx`/`ScheduledReportConfigs.tsx` seguem sem import em view. | Remover ou ligar. | P3 |
+| RES-limpeza | Componentes órfãos | IMPLEMENTADO (1 de 3) | IMPLEMENTADO (1 de 3) | `reports/ScheduledReportsManager.tsx` + `reports/ScheduledReportConfigs.tsx` ligados como aba **Agendados** em `AdvancedReportsView.tsx` (CRUD + enviar agora); o acesso ao banco saiu do componente para `hooks/dashboard/useScheduledReportConfigsAdmin.ts` (regra `no-restricted-imports`), com estado de erro. Teste `reports/__tests__/ScheduledReportsTab.integrada.test.tsx`. Resta `dashboard/DraggableWidgetContainer.tsx` (0 imports) — reordenar widgets exige decidir entre ele e o `WidgetConfigSheet` já montado. | Reordenar widgets. | P3 |
 | E47 | Web Vitals reais | PARCIAL (não reverificado) | PARCIAL | — | Speed Insights. | P3 |
 | E46 | Smoke E2E do Dashboard | PARCIAL | NÃO IMPLEMENTADO | `e2e/a11y-tarefas-dashboard.spec.ts` (mockado). | Smoke real logado. | P2 |
 | RES-geom / E53 | Geometria; card Search Box | BLOQUEADO (2, dono) | BLOQUEADO | — | Decisão. | P3 |
