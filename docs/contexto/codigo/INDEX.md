@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7555ff94c49a2d1d51e9cc1b5bc31a2b055167bd` (2026-12-05T18:32:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c59d5f155c518f9efd5d562c706a8dc54d9a297a` (2026-12-05T17:28:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15144 |
 | arquivos_codigo | 5417 |
-| linhas_codigo | 1000759 |
+| linhas_codigo | 1000765 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -409,8 +409,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99308 nós · 167634 arestas · 9071 comunidades · grafo do commit `7555ff94`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), @tanstack/react-query (1190), lucide-react (1137), cn (996), vitest (911), ref_node_fs (662), FilesTab.tsx (501), ExternalProductManagement.tsx (500), ref_https (495), validation.ts (482), chat.ts (450), e2e-isolated-runtime.unit.mjs (410)
+- 99309 nós · 167635 arestas · 8944 comunidades · grafo do commit `c59d5f15`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1322), lucide-react (1214), react (1089), vitest (784), validation.ts (742), ref_node_fs (695), cn (630), @tanstack/react-query (571), ExternalProductManagement.tsx (534), WorkItemSheet.tsx (534), select.tsx (530)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -552,6 +552,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `c59d5f15` fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)
 - 2026-12-05 `7555ff94` docs(pendencias): veredicto dos dois itens A2 (#3631)
 - 2026-12-05 `e9560860` fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)
 - 2026-12-05 `45d21bd6` feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)
@@ -566,7 +567,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `35c3b98f` fix(db): cron de rebalanceamento recebe EXECUTE na guarda de contatos (PAR-078, parte 2) (#3554)
 - 2026-12-05 `8eae0a78` docs(audits): backlog reverificado contra código e banco (05/12) (#3635)
 - 2026-12-04 `f5a8168f` fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)
-- 2026-12-04 `9cc9eef2` fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

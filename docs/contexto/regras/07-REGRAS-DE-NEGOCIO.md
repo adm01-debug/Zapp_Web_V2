@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7555ff94c4` · branch `main` · 2026-12-05 20:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c59d5f155c` · branch `main` · 2026-12-05 20:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5390,6 +5390,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | versions sem Deployment sao reportadas apenas para entradas apos o corte de | `analise-prs/resgate-regra8-261118/scripts/db-audit/check-ddl-deployments.mjs` |
 | Unskewed requests must not pay the worst-case retention (nonce map capacity). | `infrastructure/preview-egress-proxy/main_test.go` |
 | the app must remain usable even if a non-critical overlay fails to load. | `src/App.tsx` |
+| Coluna da migration 20261128190000 (LGPD-1, expurgo por prazo) em messages e contacts. Item | `src/adapters/evolutionAdapter.ts` |
 | Presenca real do WhatsApp: contato derivado apenas do historico nao tem | `src/adapters/evolutionAdapter.ts` |
 | firstResponseAt DEVE ser null (cronometro conta). So usamos a linha | `src/adapters/inboxAdapter.ts` |
 | * Global theme initializer — must be mounted at the app root. | `src/components/ThemeInitializer.tsx` |
@@ -5666,5 +5667,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | E-mail e sites aparecem como texto, sem link (regra: nenhuma informação sai | `src/components/inbox/contact-details/EvolutionContactProfileSection.tsx` |
 | - o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a | `src/components/inbox/contact-details/LeadRiskScorePanel.tsx` |
 | O rascunho abre com o texto da promessa como título (editável) e prazo | `src/components/inbox/contact-details/PromessaTarefaRascunho.tsx` |
-| Marco sem prazo fica neutro. | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
-| … +1985 linhas — lista completa em `context.json` | |
+| … +1986 linhas — lista completa em `context.json` | |

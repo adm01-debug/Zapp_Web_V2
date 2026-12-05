@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7555ff94c49a2d1d51e9cc1b5bc31a2b055167bd",
+  "sha": "c59d5f155c518f9efd5d562c706a8dc54d9a297a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 20:25 UTC",
+  "generated_at": "2026-12-05 20:44 UTC",
   "files_total": 14992,
   "code_files": 8494,
-  "code_lines": 1283633
+  "code_lines": 1283639
  },
  "version": "1.3.2",
- "facts_hash": "573b342a8bf08fcb",
+ "facts_hash": "3a6abbea76702bb9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78788,7 +78788,7 @@
   {
    "module": "src/adapters",
    "files": 5,
-   "lines": 638,
+   "lines": 644,
    "tables": [],
    "exports": [
     "evolutionAdapter.ts: jidToPhone, evolutionToRealtimeMessage, deriveContactsFromMessages, derivedToConversationContact, buildExternalConversations",
@@ -100598,6 +100598,10 @@
    {
     "file": "src/App.tsx",
     "text": "the app must remain usable even if a non-critical overlay fails to load."
+   },
+   {
+    "file": "src/adapters/evolutionAdapter.ts",
+    "text": "Coluna da migration 20261128190000 (LGPD-1, expurgo por prazo) em messages e contacts. Item"
    },
    {
     "file": "src/adapters/evolutionAdapter.ts",
@@ -317736,7 +317740,7 @@
   },
   "src/adapters/evolutionAdapter.ts": {
    "path": "src/adapters/evolutionAdapter.ts",
-   "lines": 235,
+   "lines": 241,
    "exports": [
     "function jidToPhone",
     "function evolutionToRealtimeMessage",
@@ -317767,6 +317771,7 @@
     }
    ],
    "rule_comments": [
+    "Coluna da migration 20261128190000 (LGPD-1, expurgo por prazo) em messages e contacts. Item",
     "Presenca real do WhatsApp: contato derivado apenas do historico nao tem"
    ],
    "doc": "Adapters to convert evolution_messages from external DB into the frontend's Message and Conversation types"
@@ -445945,10 +445950,19 @@
   }
  },
  "git": {
-  "sha": "7555ff94c49a2d1d51e9cc1b5bc31a2b055167bd",
+  "sha": "c59d5f155c518f9efd5d562c706a8dc54d9a297a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c59d5f1",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)",
+    "files": [
+     "src/adapters/evolutionAdapter.ts"
+    ]
+   },
    {
     "sha": "7555ff9",
     "date": "2026-12-05",
@@ -446299,32 +446313,6 @@
     "files": [
      "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md"
     ]
-   },
-   {
-    "sha": "bb6eda6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)",
-    "files": [
-     "docs/multiplix/COMPONENTES.md",
-     "docs/telefonia/CONTRATO.md",
-     "src/components/ai/ChurnPredictionDashboard.tsx",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/send-scheduled-report/index.test.ts",
-     "supabase/functions/send-scheduled-report/index.ts",
-     "tests/contracts/_adv_edge_legacy_producers.test.ts",
-     "tests/contracts/_adv_vocabulary-consumers-gaps.test.ts",
-     "tests/contracts/ai-central-routing-ratchet.contract.test.ts",
-     "tests/contracts/ai-conversation-analysis-contract.test.ts",
-     "tests/contracts/ai-provider-matrix.contract.test.ts",
-     "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
-     "tests/contracts/ai-resilience-prazos-retry.contract.test.ts",
-     "tests/contracts/ai-vision-classifiers-mock.contract.test.ts",
-     "tests/contracts/ai-vision-modality.contract.test.ts",
-     "tests/contracts/ai-vocabulary-consumers.contract.test.ts",
-     "tests/contracts/axe-contatos.contract.test.ts",
-     "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -446338,10 +446326,6 @@
    ],
    [
     "src/components/multiplix/MultiplixView.tsx",
-    2
-   ],
-   [
-    "src/components/ai/ChurnPredictionDashboard.tsx",
     2
    ],
    [
@@ -446367,6 +446351,10 @@
    [
     "src/hooks/dashboard/useScheduledReportConfigs.ts",
     2
+   ],
+   [
+    "src/adapters/evolutionAdapter.ts",
+    1
    ],
    [
     "docs/pendencias/normalizaa-a-o-de-sentimento-a2.md",
@@ -446401,11 +446389,11 @@
     1
    ],
    [
-    "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
+    "src/components/ai/ChurnPredictionDashboard.tsx",
     1
    ],
    [
-    "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
+    "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
     1
    ]
   ]
