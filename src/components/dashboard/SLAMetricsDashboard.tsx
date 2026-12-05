@@ -9,6 +9,7 @@ import { DashboardKpiCard, type KpiDelta } from './overview/DashboardKpiCard';
 import { SLAAgentTable } from './sla/SLAAgentTable';
 import { SLASummaryCard } from './sla/SLASummaryCard';
 import { SLAConfigTable } from './sla/SLAConfigTable';
+import { SLOLatencyCard } from './sla/SLOLatencyCard';
 import { getSLARateTone, SLA_RATE_TEXT_CLASS } from './sla/slaRate';
 
 const KPI_HELP: Record<string, string> = {
@@ -151,6 +152,7 @@ export function SLAMetricsDashboard() {
             <SLAConfigTable />
           </div>
         </div>
+        <SLOLatencyCard />
       </div>
     </TooltipProvider>
   );

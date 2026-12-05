@@ -75,7 +75,7 @@ describe('ChurnPredictionDashboard — natureza do indicador (IA-006/IA-113)', (
 
     render(<ChurnPredictionDashboard />);
     await screen.findByText('80/100');
-    fireEvent.click(screen.getByText('Análise IA'));
+    fireEvent.click(screen.getByText('Recalcular por regras'));
 
     await screen.findByText('70/100');
     const linha = linhaDe('Maria Silva');
