@@ -167,4 +167,4 @@ describe('MultiplixView — conta N×M e título opcional na região 02 (F78/TL-
     expect(dialogo).toHaveTextContent('1 mensagem');
     expect(dialogo).toHaveTextContent('1 empresa');
   });
-})
+});
