@@ -447,7 +447,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 441. [E20](<remover-principal-fixo-dos-fluxos-e20.md>) — Remover 'PRINCIPAL' fixo dos fluxos · **P2** · PARCIAL · depende: E16
 442. [E28](<ui-de-criaa-a-o-por-chamada-a-nica-e-monitoring--e28.md>) — UI de criação por chamada única e monitoring por instância · **P2** · PARCIAL · depende: E13
 443. [E41](<nova-conversa-sempre-com-conexa-o-e41.md>) — Nova conversa sempre com conexão · **P2** · IMPLEMENTADO (01/12/2026)
-444. [GO-03](<marcar-mensagem-como-na-o-lida-go03.md>) — Marcar mensagem como não lida · **P2** · PARCIAL
+444. [GO-03](<marcar-mensagem-como-na-o-lida-go03.md>) — Marcar mensagem como não lida · **P2** · ✅ IMPLEMENTADO
 445. [MIG-71](<csp-aplicada-mig71.md>) — CSP aplicada · **P2** · PARCIAL
 446. [MIG-16](<hardening-de-ssh-e-firewall-da-vps-hostinger-fec-mig16.md>) — Hardening de SSH e firewall da VPS Hostinger (fechar 32771/48592) · **P2** · PARCIAL
 447. [ARQ-49](<e2e-logado-da-aba-arquivos-no-ci-arq49.md>) — E2E logado da aba Arquivos no CI · **P2** · PARCIAL
@@ -984,7 +984,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 978. [SL-125](<baseline-eslint-sl125.md>) — Baseline ESLint · **P3** · PARCIAL
 979. [SL-137](<prettier-eslint-tailwind-sl137.md>) — Prettier + ESLint Tailwind · **P3** · PARCIAL
 980. [SL-225](<camada-de-servia-os-sl225.md>) — Camada de serviços · **P3** · PARCIAL
-981. [L-17](<atalhos-do-app-instalado-widget-home-screen-l17.md>) — Atalhos do app instalado / widget home screen · **P3** · PARCIAL · depende: L-15
+981. [L-17](<atalhos-do-app-instalado-widget-home-screen-l17.md>) — Atalhos do app instalado / widget home screen · **P3** · ✅ IMPLEMENTADO
 982. [L-27](<meta-conversions-api-l27.md>) — Meta Conversions API · **P3** · PARCIAL
 983. [L-29](<n8n-hub-de-integraa-a-es-l29.md>) — n8n (hub de integrações) · **P3** · PARCIAL
 984. [L-31](<whatsapp-flows-formula-rios-l31.md>) — WhatsApp Flows (formulários) · **P3** · PARCIAL · depende: L-32
@@ -1000,7 +1000,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 994. [I-375](<quebrar-god-files-do-talk-x-i375.md>) — Quebrar god-files do Talk X · **P3** · PARCIAL
 995. [C-02](<team-chat-painel-de-performance-c02.md>) — Team Chat: painel de performance · **P3** · PARCIAL
 996. [C-04](<team-chat-rpcs-e37a-e49-sem-consumidor-c04.md>) — Team Chat: RPCs E37–E49 sem consumidor · **P3** · PARCIAL
-997. [C-08](<contagem-de-e-mails-na-o-lidos-por-contato-c08.md>) — Contagem de e-mails não lidos por contato · **P3** · PARCIAL
+997. [C-08](<contagem-de-e-mails-na-o-lidos-por-contato-c08.md>) — Contagem de e-mails não lidos por contato · **P3** · ✅ IMPLEMENTADO
 998. [C-09](<hista-rico-de-envio-de-mensagem-c09.md>) — "Histórico de envio" de mensagem · **P3** · PARCIAL
 999. [C-10](<paina-is-crm-no-detalhe-do-contato-c10.md>) — Painéis CRM no detalhe do contato · **P3** · PARCIAL
 1000. [C-13](<multiplix-7-rpcs-recipient-legadas-c13.md>) — Multiplix: 7 RPCs _recipient legadas · **P3** · PARCIAL
