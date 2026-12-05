@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "282212d9cce96f2a71c48ed5e1b552c42731bb1b",
+  "commit": "e826eb797e77e8cae0424a60f03bd52c2fe6a19f",
   "branch": "main",
-  "data_commit": "2026-12-05T14:44:48Z",
+  "data_commit": "2026-12-05T14:57:47Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e826eb79",
+    "data": "2026-12-05",
+    "assunto": "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)"
+   },
    {
     "sha": "282212d9",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "9f2d2583",
     "data": "2026-12-04",
     "assunto": "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)"
-   },
-   {
-    "sha": "460ca593",
-    "data": "2026-12-04",
-    "assunto": "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)"
    }
   ],
   "arquivos_mudados_7d": 973,
@@ -282,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/scorecard.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "scripts/ci/eslint-baseline.json",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 280
+    "commits": 279
    },
    {
     "autor": "github-actions[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 7
    }
   ]
  },
