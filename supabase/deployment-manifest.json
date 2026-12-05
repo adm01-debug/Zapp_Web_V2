@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 95,
-    "source_file_count": 196,
+    "source_file_count": 197,
     "verify_jwt_true": 79,
     "verify_jwt_false": 16
   },
@@ -26,8 +26,13 @@
     },
     {
       "path": "supabase/functions/_shared/ai-audio-input.ts",
-      "bytes": 20266,
-      "sha256": "6450b7ad5fdb0d9962bf969dee34b31e1a85b3f6fa2aa3f5daab79e9fc88e1c3"
+      "bytes": 22929,
+      "sha256": "7c902c0d2d874591f6ccb6f412fd6a04fc1c376e1122dde18bb91fbb33a24528"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-audio-metadata.ts",
+      "bytes": 6980,
+      "sha256": "aa573bd89a1e620debb5c95d0bfc33e60de167023efc56aed6676543060a09ad"
     },
     {
       "path": "supabase/functions/_shared/ai-auth.ts",
@@ -1730,10 +1735,11 @@
       "name": "classify-audio-meme",
       "entrypoint": "supabase/functions/classify-audio-meme/index.ts",
       "verify_jwt": true,
-      "source_sha256": "251a76360f3ba2aa6f91a64b33cfdd7a44be37afbe0953142e3485f508ad9e27",
+      "source_sha256": "38498a999a83810796486036ce080eb9b744f792fccd15859172cdb299bda076",
       "source_files": [
         "supabase/functions/_shared/ai-attachment-guard.ts",
         "supabase/functions/_shared/ai-audio-input.ts",
+        "supabase/functions/_shared/ai-audio-metadata.ts",
         "supabase/functions/_shared/ai-auth.ts",
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -3110,5 +3116,5 @@
       ]
     }
   ],
-  "manifest_sha256": "e92ac346e812254006990234ee790f8f8c093bf5a44da2fa780c5ef076edd57f"
+  "manifest_sha256": "5b8613476f799d6f0ca6b1e47e2923959b8f4fd6ae391df016a5c8d2661a9fd5"
 }
