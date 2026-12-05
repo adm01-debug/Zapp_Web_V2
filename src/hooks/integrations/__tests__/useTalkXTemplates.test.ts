@@ -308,10 +308,25 @@ describe('useTalkXTemplates — updateTemplate (snapshot)', () => {
       p_tags: ['a'],
       p_status: 'approved',
       p_custom_variables: ['nome'],
+      p_interactive: null,
     });
     expect(updated?.updated_at).toBe('2026-10-07T12:00:00Z');
     expect(updated?.content).toBe('Texto novo');
     expect(toastSuccess).toHaveBeenCalledWith('Template atualizado');
+  });
+
+  it('X096: leva os botoes/enquete do template para a RPC de snapshot', async () => {
+    const interactive = { buttons: [{ type: 'reply', label: 'Quero' }] };
+    listResult = { data: [{ ...TEMPLATE, interactive } as unknown as TalkXTemplate], error: null };
+    const { result } = renderHook(() => useTalkXTemplates(), { wrapper: wrapper() });
+    await waitFor(() => expect(result.current.templates).toHaveLength(1));
+
+    await act(async () => {
+      await result.current.updateTemplate.mutateAsync({ ...UPDATE_INPUT, id: 'tpl-1' });
+    });
+
+    const args = calls(supabaseRpc)[0][1] as Record<string, unknown>;
+    expect(args.p_interactive).toEqual(interactive);
   });
 
   it('usa [] quando o template nao tem custom_variables', async () => {

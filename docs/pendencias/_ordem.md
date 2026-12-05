@@ -307,8 +307,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 301. [X084](<rpc-save-talkx-template-versa-o-nota-restauraa-a-x084.md>) — RPC save_talkx_template (versão, nota, restauração) · **P2** · ✅ IMPLEMENTADO · depende: X083
 302. [X085](<variantes-em-conjunto-arquivar-guarda-importaa-a-x085.md>) — Variantes em conjunto, arquivar, guarda, importação · **P2** · PARCIAL · depende: X084
 303. [X090](<aa-a-es-unificadas-aprovaa-a-o-x090.md>) — Ações unificadas + aprovação · **P2** · PARCIAL · depende: X066
-304. [X091](<kpis-e-desempenho-deste-template-pelas-rpcs-x091.md>) — KPIs e "Desempenho deste template" pelas RPCs · **P2** · PARCIAL · depende: X086
-305. [X096](<bota-es-enquete-no-template-x096.md>) — Botões/enquete no template · **P2** · PARCIAL · depende: X063
+304. [X091](<kpis-e-desempenho-deste-template-pelas-rpcs-x091.md>) — KPIs e "Desempenho deste template" pelas RPCs · **P2** · ✅ CONCLUÍDO (conferido 05/12/2026) · depende: X086
+305. [X096](<bota-es-enquete-no-template-x096.md>) — Botões/enquete no template · **P2** · ✅ CONCLUÍDO
 306. [X101](<ciclo-de-vida-do-segmento-rascunho-versa-es-tags-x101.md>) — Ciclo de vida do segmento (rascunho, versões, tags) · **P2** · PARCIAL · depende: X100
 307. [X104](<modelo-v2-no-front-x104.md>) — Modelo v2 no front · **P2** · PARCIAL · depende: X100
 308. [X107](<cata-logo-filtros-dispona-veis-x107.md>) — Catálogo "Filtros disponíveis" · **P2** · IMPLEMENTADO (01/12/2026) · depende: X100

@@ -29,12 +29,17 @@ export interface TalkXTemplate {
    * não tem versão corrente (ex.: criado antes do backfill e nunca editado).
    */
   current_version_id?: string | null;
+  /** X096: botoes/enquete anexados ao template (coluna `interactive` do banco). */
+  interactive?: unknown;
   /** Arquivamento (N-127): sai da lista ativa sem apagar histórico/variantes. */
   archived_at?: string | null;
   creator?: { name: string | null } | null;
 }
 
-export type TemplateInput = Pick<TalkXTemplate, 'name' | 'content'> & Partial<Pick<TalkXTemplate, 'description' | 'category' | 'media_url' | 'media_type' | 'tags' | 'status' | 'custom_variables'>>;
+export type TemplateInput = Pick<TalkXTemplate, 'name' | 'content'> & Partial<Pick<TalkXTemplate, 'description' | 'category' | 'media_url' | 'media_type' | 'tags' | 'status' | 'custom_variables'>> & {
+  /** X096: NULL = mensagem simples; forma igual a `TalkxInteractive`. */
+  interactive?: TalkXTemplate['interactive'];
+};
 type TemplateUpdateInput = TemplateInput & { id: string; expectedUpdatedAt: string; note?: string | null };
 type GeneratedSnapshotArgs = Database['public']['Functions']['update_talkx_template_with_snapshot']['Args'];
 type SnapshotArgs = Omit<GeneratedSnapshotArgs, 'p_description' | 'p_media_url' | 'p_media_type'> & {
@@ -165,6 +170,7 @@ export function useTalkXTemplates() {
           p_tags: next.tags ?? [],
           p_custom_variables: next.custom_variables ?? [],
           p_note: note.trim(),
+          p_interactive: (next.interactive ?? null) as SaveTemplateArgs['p_interactive'],
         };
         const { data, error } = await supabase.rpc('save_talkx_template', args as unknown as SaveTemplateArgs);
         if (error) throw error;
@@ -186,6 +192,7 @@ export function useTalkXTemplates() {
         p_tags: next.tags,
         p_status: next.status,
         p_custom_variables: next.custom_variables ?? [],
+        p_interactive: (next.interactive ?? null) as SnapshotArgs['p_interactive'],
       } satisfies SnapshotArgs;
       // PostgreSQL aceita NULL nesses parametros text (a funcao nao e STRICT),
       // mas o typegen nao representa nulabilidade de argumentos sem default.

@@ -15116,6 +15116,7 @@ export type Database = {
           p_content: string
           p_custom_variables: string[]
           p_expected_updated_at: string
+          p_interactive?: Json | null
           p_media_type: string
           p_media_url: string
           p_name: string
@@ -15918,6 +15919,7 @@ export type Database = {
           p_custom_variables: string[]
           p_description: string
           p_expected_updated_at: string
+          p_interactive?: Json | null
           p_media_type: string
           p_media_url: string
           p_name: string
