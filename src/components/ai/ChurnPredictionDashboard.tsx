@@ -135,18 +135,18 @@ export function ChurnPredictionDashboard() {
 
       const results = Array.isArray(data?.results) ? (data.results as AiChurnResult[]) : [];
       if (results.length === 0) {
-        toast.error('A IA não devolveu resultados de churn; os números locais foram mantidos.');
+        toast.error('O servidor não devolveu resultados de churn; os números locais foram mantidos.');
         return;
       }
 
       const appliedCount = applyAiResults(results);
       if (appliedCount === 0) {
-        toast.error('A IA não devolveu resultados para os contatos carregados; os números locais foram mantidos.');
+        toast.error('O servidor não devolveu resultados para os contatos carregados; os números locais foram mantidos.');
         return;
       }
-      toast.success(`Análise de IA aplicada a ${appliedCount} contato(s).`);
+      toast.success(`Recálculo por regras aplicado a ${appliedCount} contato(s).`);
     } catch {
-      toast.error('A análise de IA não pôde ser aplicada; os números locais foram mantidos.');
+      toast.error('O recálculo por regras não pôde ser aplicado; os números locais foram mantidos.');
     } finally {
       setAnalyzing(false);
     }
@@ -194,7 +194,7 @@ export function ChurnPredictionDashboard() {
           </Button>
           <Button size="sm" onClick={runAIAnalysis} disabled={analyzing} title="Recalcula no servidor por regras a partir das mensagens; não usa modelo de IA">
             {analyzing ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Brain className="w-4 h-4 mr-1" />}
-            Análise IA
+            Recalcular por regras
           </Button>
         </div>
       </div>

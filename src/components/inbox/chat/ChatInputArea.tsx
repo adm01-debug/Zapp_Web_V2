@@ -25,13 +25,12 @@ import { CustomEmojiPicker } from '../CustomEmojiPicker';
 import { RichTextToggle } from './RichTextToolbar';
 import { FileUploader } from '../FileUploader';
 import { QuickActionChips } from './QuickActionChips';
-import { Send, Mic, Check, Camera, Loader2, Plus, AlertTriangle } from 'lucide-react';
+import { Send, Mic, Check, Camera, Loader2, Plus } from 'lucide-react';
 import { toast } from '@/hooks/ui/use-toast';
 import { InputPreviewBars } from './InputPreviewBars';
 import { useChatInputLogic, setNativeValue } from './useChatInputLogic';
 import { ConnectionHealthBanner } from './ConnectionHealthBanner';
 import { useConnectionHealthBanner } from '@/hooks/inbox/useConnectionHealthBanner';
-import { useMensagemBloqueadaPorManutencao } from '@/hooks/inbox/useMensagemBloqueadaPorManutencao';
 import { RadarBoundary } from '@/components/inbox/copilot/RadarBoundary';
 
 // CV-051..060 — painel RADAR ao vivo (Fases 4-6), sob demanda. Sem sessao do motor
@@ -142,7 +141,6 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     const ts = ultima?.timestamp ? new Date(ultima.timestamp).getTime() : NaN;
     return Number.isFinite(ts) ? Math.max(0, Math.floor((Date.now() - ts) / 86_400_000)) : 0; // eslint-disable-line react-hooks/purity
   }, [messages]);
-
   // CV-077 / CV-093 — sinais de tempo: estagnação (minutos parado) e
   // speed-to-lead (relógio desde a primeira mensagem sem resposta do atendente).
   const ultimaMensagemEm = useMemo(() => {
@@ -163,9 +161,6 @@ export function ChatInputArea(props: ChatInputAreaProps) {
   }, [ultimaMensagemEm]);
 
   const connectionBanner = useConnectionHealthBanner(instanceName);
-  // E02 — durante a janela de manutenção o botão Enviar fica travado COM o motivo.
-  // Edição de mensagem já enviada continua liberada: ela não abre conexão nova.
-  const manutencao = useMensagemBloqueadaPorManutencao(Boolean(instanceName) && !editingMessage);
 
 
   const logic = useChatInputLogic({
@@ -291,18 +286,6 @@ export function ChatInputArea(props: ChatInputAreaProps) {
         {/* Regra dos três níveis (regras.md §4.2): o atendente sempre sabe que a conexão caiu. */}
         <ConnectionHealthBanner banner={connectionBanner} />
 
-        {manutencao.bloqueada && manutencao.motivo && (
-          <div
-            role="status"
-            aria-live="polite"
-            data-testid="manutencao-composer-banner"
-            className="mb-2 flex items-center gap-2 rounded-lg border border-border border-l-4 border-l-warning bg-warning/10 px-3 py-2 text-sm text-[hsl(var(--warning-text))]"
-          >
-            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{manutencao.motivo}</span>
-          </div>
-        )}
-
         <div className="flex items-end gap-2" role="toolbar" aria-label="Barra de mensagem">
           <div className={cn(
             "flex-1 min-w-0 relative flex items-end gap-1 rounded-xl bg-input border border-border",
@@ -331,9 +314,6 @@ export function ChatInputArea(props: ChatInputAreaProps) {
                 onKeyDown={(e) => {
                   // CV-061 — intercepta Tab/Esc para o ghost text antes de repassar
                   if (onGhostKeyDown?.(e as React.KeyboardEvent<HTMLTextAreaElement>)) return;
-                  // E02 — Enter dentro da janela de manutenção não envia (o botão já está
-                  // travado; aqui fecha o atalho) e a barra continua editando o rascunho.
-                  if (manutencao.bloqueada && e.key === 'Enter' && !e.shiftKey) return;
                   onKeyDown(e);
                 }}
                 onBlur={onBlur} onPaste={logic.handlePaste}
@@ -407,7 +387,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button onClick={logic.handleSendWithAnimation}
-                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending || manutencao.bloqueada}
+                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending}
                 size="icon"
                 className={cn("w-11 h-11 rounded-[10px] shrink-0 disabled:opacity-40 touch-manipulation active:scale-95 transition-all",
                   "bg-primary hover:bg-primary/90 text-primary-foreground",
@@ -416,7 +396,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
                 {isSending ? <Loader2 className="w-[18px] h-[18px] animate-spin" /> : editingMessage ? <Check className="w-[18px] h-[18px]" /> : <Send className="w-[18px] h-[18px]" />}
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="top">{editingMessage ? 'Confirmar edição' : manutencao.bloqueada ? 'Envio travado: WhatsApp em manutenção' : 'Enviar (Enter)'}</TooltipContent>
+            <TooltipContent side="top">{editingMessage ? 'Confirmar edição' : 'Enviar (Enter)'}</TooltipContent>
           </Tooltip>
         </div>
 
