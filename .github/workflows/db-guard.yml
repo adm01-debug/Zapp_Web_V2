@@ -625,6 +625,17 @@ jobs:
       # descartavel, aplica a migration real e prova: um alerta por sinal, reexecucao idempotente,
       # fechamento quando o sinal normaliza, sinal desligado que nao alarma nem fecha, reincidencia
       # reabrindo, e authenticated/anon sem EXECUTE.
+      # SL-062 (2026-12-05): departments.whatsapp_api_key em texto puro. O passo sobe PostgreSQL 17
+      # descartavel com um Vault falso (schema vault: create_secret/update_secret/decrypted_secrets),
+      # aplica a migration real e prova a migracao dos valores byte a byte, a leitura de tela e os
+      # leitores de servidor preservados, a escrita gravando no Vault, a auditoria sem segredo, o DROP
+      # da coluna sem perda de dado e a reexecucao idempotente.
+      - name: Simular segredo do WhatsApp de departamento no Vault (SL-062)
+        env:
+          SL062_VAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sl062-department-whatsapp-vault.test.sh
+
       - name: Simular alertas operacionais no servidor (C-E35)
         env:
           CE35_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}

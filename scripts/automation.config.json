@@ -10861,6 +10861,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-8032a6ea13f48117",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sl062-department-whatsapp-vault.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/sl062-department-whatsapp-vault.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio com Vault falso), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-9d26b24cd2fc0145",
       "kind": "legacy",
       "files": [
