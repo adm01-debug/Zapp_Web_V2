@@ -219,6 +219,30 @@ export const AI_REQUEST_ERROR_STATUS = "request_error";
 export const AI_DISABLED_STATUS = "denied";
 
 /**
+ * `status` do ledger para tentativa NEGADA pela RESERVA de orçamento (IA-044): o
+ * teto de reservas vivas do dono estourou, então o provedor NUNCA foi chamado.
+ *
+ * Antes esta linha era gravada como `'error'`, e isso causava três defeitos de uma
+ * vez, todos medidos em produção em 02/12/2026 (7 dias de `ai_usage_logs`:
+ * 3.574 negações de orçamento, 3.009 bloqueios de circuito e apenas 4 erros reais
+ * de provedor no `copilot-live`):
+ *
+ *  1. o circuito (IA-050) conta `'error'` como desfecho de provedor, então 5
+ *     negações seguidas ABRIAM o circuito do provedor — exatamente o que o
+ *     comentário de `AI_CIRCUIT_OPEN_STATUS` diz que não pode acontecer, e com o
+ *     mesmo efeito de travar: `circuit_open` é ignorado na derivação, então só um
+ *     `success` fecha — e o orçamento negava quase todos;
+ *  2. `linhaConsomeQuota` (`ai-usage.ts`) isenta só os status "sem chamada ao
+ *     provedor", então a negação CONSUMIA a cota diária de quem chamou, por uma
+ *     chamada que não aconteceu;
+ *  3. o relatório contava a negação como falha de provedor.
+ *
+ * `budget_denied` já estava no vocabulário de `STATUS_SEM_CHAMADA` (`ai-usage.ts`)
+ * — faltava usá-lo aqui.
+ */
+export const AI_BUDGET_DENIED_STATUS = "budget_denied";
+
+/**
  * Código estável do bloqueio por provedor DESLIGADO (SL-010 / IA-009 §2.2).
  * Diferente de orçamento e circuito: aqui não houve falha nem limite — a
  * infraestrutura paga foi desligada de propósito. Sai como HTTP 503 com ESTE
@@ -1070,7 +1094,8 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
     const motivo = `Orcamento de IA esgotado para ${functionName} (${reserva.usedTokens}/${reserva.limitTokens} tokens).`;
     await logUsage({
       model,
-      status: "error",
+      // NÃO é `'error'`: o provedor não foi chamado. Ver `AI_BUDGET_DENIED_STATUS`.
+      status: AI_BUDGET_DENIED_STATUS,
       errorMessage: motivo,
       providerId,
       providerName,
