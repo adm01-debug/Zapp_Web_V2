@@ -10904,6 +10904,21 @@
         "manual"
       ],
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d215252a39715919",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/x100-motor-whitelist.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/x100-motor-whitelist.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

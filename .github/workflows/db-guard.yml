@@ -642,6 +642,16 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ce35-ops-alertas.test.sh
 
+      # X100 (2026-12-05): o motor de audiencia do Talk X mantinha a whitelist de campos
+      # copiada inline e ignorava talkx_segment_fields (a fonte oficial). O passo sobe
+      # PostgreSQL 17 descartavel, aplica as migrations reais e prova pelo SQL que o motor
+      # executa (auto_explain): campo da tabela filtra, campo desabilitado e recusado (22023),
+      # campo ausente da tabela cai no fallback inline e `source` decide o alias (a./c.).
+      - name: Simular motor de audiencia lendo a whitelist oficial (X100)
+        env:
+          X100_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
       - name: Simular troca atomica da conexao WhatsApp padrao (#174)
         env:
           WHATSAPP_DEFAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}

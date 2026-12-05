@@ -103,7 +103,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · ? IMPLEMENTADO
 98. [X062](<assinar-ma-dia-do-bucket-no-envio-x062.md>) — Assinar mídia do bucket no envio · **P1** · IMPLEMENTADO · depende: X061
 99. [X095](<envio-de-arquivo-no-lugar-da-url-x095.md>) — Envio de arquivo no lugar da URL · **P1** · IMPLEMENTADO · depende: X061
-100. [X100](<compilador-de-regras-v2-no-servidor-x100.md>) — Compilador de regras v2 no servidor · **P1** · PARCIAL · depende: X037, X040
+100. [X100](<compilador-de-regras-v2-no-servidor-x100.md>) — Compilador de regras v2 no servidor · **P1** · IMPLEMENTADO (05/12/2026) · depende: X037, X040
 101. [X119](<rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md>) — Rascunho com segmentos, mídia, botões, dias · **P1** · IMPLEMENTADO · depende: X057, X061, X063
 102. [X125](<origem-zapp-crm-360-resolvida-no-servidor-x125.md>) — Origem ZAPP / CRM 360 resolvida no servidor · **P1** · IMPLEMENTADO · depende: X036, X038
 103. [X126](<7-filtros-de-audia-ncia-x126.md>) — 7 filtros de audiência · **P1** · IMPLEMENTADO · depende: X037, X040
