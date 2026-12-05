@@ -101,12 +101,7 @@ GRANT EXECUTE ON FUNCTION public.talkx_run_data_job_sync_contact_attributes() TO
 -- ============================================================================
 DO $$
 BEGIN
-  -- X036 (20261205160000) passou a despachar `talkx_data_jobs` por dentro do banco
-  -- a cada 15 min; com o despachante presente, este crón da edge vira duplicidade
-  -- (os dois respeitam o mesmo intervalo, mas um dos dois vira ruído/batida perdida).
-  IF to_regprocedure('public.talkx_run_data_jobs(boolean)') IS NOT NULL THEN
-    RAISE NOTICE 'X038: despachante talkx_run_data_jobs presente — cron da edge não agendado (X036 cobre).';
-  ELSIF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
     -- cron.schedule com o mesmo nome ja faz UPDATE no pg_cron; o unschedule previo
     -- garante que uma mudanca de expressao valha tambem em reaplicacao.
     IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'talkx-data-jobs-sync-attrs') THEN
