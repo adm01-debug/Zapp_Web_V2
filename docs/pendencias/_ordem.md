@@ -146,7 +146,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 140. [GO-01](<integraa-a-es-por-insta-ncia-typebot-openai-dify-go01.md>) — Integrações por instância (Typebot, OpenAI, Dify, Flowise, Chatwoot, EvolutionBot) · **P1** · ✅ IMPLEMENTADO
 141. [GO-02](<configuraa-a-es-da-insta-ncia-rejeitar-chamadas--go02.md>) — Configurações da instância (rejeitar chamadas, sempre online, ler mensagens, ignorar grupos, sincronizar histórico completo) · **P1** · ✅ IMPLEMENTADO
 142. [ARQ-19](<encaminhar-por-item-carta-o-lista-tabela-detalhe-arq19.md>) — Encaminhar por item (cartão, lista, tabela, detalhes) · **P1** · ENTREGUE (02/12/2026)
-143. [ARQ-39](<prova-autenticada-da-ca-pia-na-storage-leitura-d-arq39.md>) — Prova autenticada da cópia na Storage + leitura de mídia recebida · **P1** · PARCIAL
+143. [ARQ-39](<prova-autenticada-da-ca-pia-na-storage-leitura-d-arq39.md>) — Prova autenticada da cópia na Storage + leitura de mídia recebida · **P1** · IMPLEMENTADO
 144. [C-E35](<alertas-operacionais-conexa-es-disco-backup-erro-ce35.md>) — Alertas operacionais (conexões, disco, backup, erro de edge) · **P1** · IMPLEMENTADO
 145. [058](<jobs-lgpd-058.md>) — Jobs LGPD · **P1** · IMPLEMENTADO (migration de agendamento)
 146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · PARCIAL
