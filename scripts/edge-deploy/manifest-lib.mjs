@@ -155,7 +155,11 @@ export async function buildDeploymentManifest({ repoRoot, orphanAllowlist = [], 
 
   const functionNames = [];
   for (const entry of await readdir(functionsRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name === '_shared' || entry.name === 'graphify-out') continue;
+    // `node_modules` não é função: o `deno check`/cache local cria essa pasta
+    // dentro de `supabase/functions` e ela derrubava o preflight inteiro
+    // ("Function directory missing index.ts: node_modules") ? antes de qualquer
+    // medição ser feita (X023).
+    if (!entry.isDirectory() || entry.name === '_shared' || entry.name === 'graphify-out' || entry.name === 'node_modules') continue;
     const entrypoint = path.join(functionsRoot, entry.name, 'index.ts');
     if (!await regularFileOrNull(entrypoint)) {
       throw new Error(`Function directory missing index.ts: ${entry.name}`);

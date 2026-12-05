@@ -338,7 +338,14 @@ describe('TalkXCampaignReport', () => {
     };
     // Amostra do cliente: 1 envio. A RPC conta a campanha inteira: 500.
     const amostra = [{ sent_at: '2026-10-05T10:00:00Z', delivered_at: null, replied_at: '2026-10-05T11:00:00Z' }];
-    const rpc = { campaign_id: 'camp-test-1', tz: 'America/Sao_Paulo', cells: [{ dow: 1, hour: 7, sent: 500, delivered: 480, replied: 40 }] };
+    // X074: a mesma célula traz o balde de resposta (responded_*), e a soma de
+    // responded é só 40 para não coincidir com o 500 dos envios.
+    const rpc = {
+      campaign_id: 'camp-test-1', tz: 'America/Sao_Paulo',
+      cells: [
+        { dow: 1, hour: 7, sent: 500, delivered: 480, replied: 40, responded_dow: 1, responded_hour: 18, responded: 40 },
+      ],
+    };
 
     async function abrirEnvios() {
       fireEvent.click(await screen.findByRole('button', { name: 'métrica envios' }));
@@ -355,13 +362,25 @@ describe('TalkXCampaignReport', () => {
       await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('500'));
     });
 
-    it('Respostas continua pela hora da resposta, na amostra (a RPC conta pela hora do envio)', async () => {
+    it('métrica Respostas usa a grade de responded_* da RPC (hora da resposta, campanha inteira)', async () => {
       state.report = { kpis };
       state.recipients = amostra;
       state.heatmap = rpc;
       renderReport();
       const heatmap = await screen.findByTestId('heatmap');
       expect(heatmap.getAttribute('data-metric')).toBe('replied');
+      // 40 da RPC, não 1 da amostra do cliente
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('40'));
+    });
+
+    it('RPC antiga sem responded_* → métrica Respostas volta para a hora do replied_at da amostra', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = { campaign_id: 'camp-test-1', tz: 'America/Sao_Paulo', cells: [{ dow: 1, hour: 7, sent: 500, delivered: 480, replied: 40 }] };
+      renderReport();
+      const heatmap = await screen.findByTestId('heatmap');
+      expect(heatmap.getAttribute('data-metric')).toBe('replied');
+      // a grade de respostas do servidor estaria zerada; melhor a amostra do que uma tela vazia
       await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
     });
 

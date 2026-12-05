@@ -1020,3 +1020,102 @@ Deno.test('cron credential cannot drive the availability action', async () => {
     assertStatus(response.status, 403);
   });
 });
+
+// ---------------------------------------------------------------------------
+// X036 ? vínculo em lote ZAPP -> CRM 360 com trilha.
+//
+// A outbox só vinculava contato que já tinha trocado mensagem; contato sem
+// interação nunca era ligado (`crm_contact_links` com 0 linhas em produção) e o
+// público "clientes do CRM" não se resolvia. O lote: fila do banco -> CRM por
+// telefone -> vínculo pela RPC guardada, ou falha na trilha `talkx_crm_link_issues`.
+// ---------------------------------------------------------------------------
+
+const X036_SEM_VINCULO = '96000000-0000-4000-8000-000000000001';
+
+const X036_ROTA_PERMISSAO: LinkRoute = { match: '/rest/v1/rpc/is_admin_or_supervisor', body: true };
+const X036_ROTA_FILA: LinkRoute = {
+  match: '/rest/v1/rpc/talkx_run_crm_link_batch',
+  body: {
+    queued: 1,
+    rows: [{ contact_id: X036_SEM_VINCULO, normalized_phone: '5511988887777', phone: '+55 11 98888-7777' }],
+  },
+};
+
+function x036Request(body: Record<string, unknown>) {
+  return new Request('https://stub.supabase.co/functions/v1/crm-integration', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer token-sintetico-do-atendente', 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+Deno.test('X036 linkBatch: sem permissão de administrador a Edge responde 403 e não lê a fila', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG,
+      { match: '/rest/v1/rpc/is_admin_or_supervisor', body: false },
+    ]);
+    try {
+      const response = await handleCRMIntegrationRequest(x036Request({ action: 'linkBatch', limit: 10 }));
+      assertStatus(response.status, 403);
+      const leituras = stub.seen.filter((url) => /talkx_run_crm_link_batch|talkx_record/.test(url));
+      if (leituras.length > 0) throw new Error(`sem permissão não pode tocar a fila: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X036 linkBatch: lote inválido não chega ao banco', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, X036_ROTA_PERMISSAO]);
+    try {
+      for (const limit of [0, 101, -1]) {
+        const response = await handleCRMIntegrationRequest(x036Request({ action: 'linkBatch', limit }));
+        assertStatus(response.status, 400);
+      }
+      const leituras = stub.seen.filter((url) => /talkx_run_crm_link_batch/.test(url));
+      if (leituras.length > 0) throw new Error(`lote inválido não pode consultar a fila: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X036 linkBatch: CRM com um contato gera vínculo e leva o resultado à trilha', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, X036_ROTA_PERMISSAO, X036_ROTA_FILA,
+      { match: '/rest/v1/rpc/talkx_record_crm_link_batch_result', body: { received: 1, linked: 1, issues: 0 } },
+    ]);
+    const semInterceptar = globalThis.fetch;
+    const capturado: Array<{ p_rows?: Record<string, unknown>[] }> = [];
+    // O CRM externo é outra origem: a rota do PostgREST do projeto não a cobre.
+    const externo = 'https://pgxfvjmuubtbowutlide.supabase.co/rest/v1/rpc/get_companies_by_phones_batch';
+    globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : (input as Request).url;
+      if (url.includes('talkx_record_crm_link_batch_result')) capturado.push(JSON.parse(String(init?.body ?? '{}')));
+      if (url === externo) {
+        return Promise.resolve(new Response(JSON.stringify({
+          '5511988887777': [{ externalContactId: 'crm-contato-1', companyId: 'crm-empresa-9' }],
+        }), { status: 200, headers: { 'content-type': 'application/json' } }));
+      }
+      return semInterceptar(input as RequestInfo, init);
+    }) as typeof fetch;
+    try {
+      const response = await handleCRMIntegrationRequest(x036Request({ action: 'linkBatch', limit: 10 }));
+      assertStatus(response.status, 200);
+      const linhas = capturado[0]?.p_rows ?? [];
+      if (linhas.length !== 1) throw new Error(`esperado 1 linha de resultado, veio: ${JSON.stringify(linhas)}`);
+      if (linhas[0].status !== 'linked' || linhas[0].external_contact_id !== 'crm-contato-1') {
+        throw new Error(`vínculo não foi levado ao banco: ${JSON.stringify(linhas[0])}`);
+      }
+      if (linhas[0].normalized_phone !== '5511988887777') {
+        throw new Error(`telefone normalizado perdido: ${JSON.stringify(linhas[0])}`);
+      }
+    } finally {
+      globalThis.fetch = semInterceptar;
+      stub.restore();
+    }
+  });
+});

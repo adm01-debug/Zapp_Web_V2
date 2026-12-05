@@ -11,11 +11,14 @@ import {
 import { bootEdge, type EdgeInjected } from "../_shared/edge-boot.ts";
 import {
   buildKbArticle,
+  chunkKbText,
   extractKbText,
   isKbTextExtractable,
   kbExtension,
+  kbSourceOrigin,
   MAX_KB_FILE_BYTES,
   resolveKbStorageObject,
+  sha256Text,
 } from "../_shared/ai-kb-ingest.ts";
 import { looksBinary } from "../_shared/ai-attachment-guard.ts";
 
@@ -238,7 +241,13 @@ export async function handleAiKbIngest(
         );
       }
 
+      // IA-083 — rastreabilidade: hash do texto extraído (deduplica reingestão e
+      // detecta documento alterado), trechos recuperáveis e a origem no storage.
       const article = buildKbArticle(file.file_name, extraction.text);
+      const contentHash = await sha256Text(extraction.text);
+      const chunks = chunkKbText(extraction.text);
+      const origin = kbSourceOrigin(target.bucket, target.objectPath);
+
       const { data: created, error: insertError } = await supabase
         .from("knowledge_base_articles")
         .insert({
@@ -250,6 +259,9 @@ export async function handleAiKbIngest(
           // Nenhuma embedding é gerada aqui; a busca lexical usa search_vector gerado pelo banco.
           embedding_status: "pending",
           created_by: userId,
+          content_sha256: contentHash,
+          chunk_count: chunks.length,
+          source_origin: origin,
         })
         .select("id")
         .single();
@@ -258,12 +270,41 @@ export async function handleAiKbIngest(
       }
       createdArticleId = String(created.id);
 
+      // Trechos: falha aqui desfaz o artigo (bloco de catch abaixo), porque um
+      // artigo sem os trechos anunciados mentiria sobre `chunk_count`.
+      if (chunks.length > 0) {
+        const { error: chunkError } = await supabase.from("knowledge_base_chunks").insert(
+          chunks.map((c) => ({
+            article_id: createdArticleId,
+            chunk_index: c.index,
+            content: c.content,
+            char_start: c.charStart,
+            char_end: c.charEnd,
+          })),
+        );
+        if (chunkError) throw new Error(`falha ao gravar trechos: ${errorMessage(chunkError)}`);
+      }
+
       await markStatus("completed", { article_id: createdArticleId, extracted_text: extraction.text });
       completedLinked = true;
 
-      log.info("documento ingerido", { fileId, articleId: createdArticleId, chars: extraction.text.length });
+      log.info("documento ingerido", {
+        fileId,
+        articleId: createdArticleId,
+        chars: extraction.text.length,
+        chunks: chunks.length,
+        contentSha256: contentHash,
+        origin,
+      });
       return jsonResponse(
-        { status: "completed", articleId: createdArticleId, extractedChars: extraction.text.length },
+        {
+          status: "completed",
+          articleId: createdArticleId,
+          extractedChars: extraction.text.length,
+          chunks: chunks.length,
+          contentSha256: contentHash,
+          origin,
+        },
         200,
         req,
       );

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, useRef, useSyncExternalStore } from 'react';
+import React, { useCallback, useEffect, useState, useMemo, useRef, useSyncExternalStore } from 'react';
 import {
   X, Check, Copy, ChevronLeft, ChevronRight, FileText, BarChart3, Image, Video, Music, Send, History, RotateCcw,
 } from 'lucide-react';
@@ -30,6 +30,8 @@ import {
   IconTile, RailCard, TalkXSkeletonRows, TEMPLATE_CATEGORIES, TEMPLATE_STATUS,
   VARIABLE_KEYS, personalizePreview, fmtInt,
 } from './talkxShared';
+import { TalkXMediaDropzone } from './TalkXMediaDropzone';
+import type { TalkxMediaValue } from './useTalkXMediaUpload';
 
 /**
  * X193 — o corte de largura do painel do editor é o mesmo `xl` do Tailwind
@@ -94,6 +96,28 @@ export function TalkXTemplateEditor({
   const [eMediaUrl, setEMediaUrl] = useState(editing?.media_url ?? '');
   const [eMediaType, setEMediaType] = useState(editing?.media_type ?? '');
   const [eHasMedia, setEHasMedia] = useState(!!editing?.media_url);
+
+  // X095 — o template passa a enviar arquivo para `talkx-media` pelo MESMO componente
+  // do wizard (TalkXMediaDropzone): validação da regra do bucket (X061), upload e o
+  // caminho secundário "Usar link" para templates antigos. O formulário continua
+  // gravando `media_url`/`media_type`; só a entrada muda.
+  const mediaValue = useMemo<TalkxMediaValue | null>(() => {
+    if (!eHasMedia || !eMediaUrl) return null;
+    return {
+      media_url: eMediaUrl,
+      media_type: eMediaType ? (eMediaType as TalkxMediaValue['media_type']) : null,
+      media_file_name: null,
+      media_size_bytes: null,
+      media_width: null,
+      media_height: null,
+    };
+  }, [eHasMedia, eMediaUrl, eMediaType]);
+
+  const handleMediaChange = useCallback((next: TalkxMediaValue | null) => {
+    setEMediaUrl(next?.media_url ?? '');
+    if (next?.media_type) setEMediaType(next.media_type);
+    if (!next) { setEHasMedia(false); setEMediaType(''); }
+  }, []);
   const [eStatus, setEStatus] = useState<'draft' | 'review' | 'approved'>(editing?.status ?? 'approved');
   const [eTags, setETags] = useState<string[]>(editing?.tags ?? []);
   const [eTagInput, setETagInput] = useState('');
@@ -679,7 +703,9 @@ export function TalkXTemplateEditor({
                 })}
               </div>
             </div>
-            {eHasMedia && <Input value={eMediaUrl} onChange={(e) => setEMediaUrl(e.target.value)} placeholder="URL da mídia (ex: https://…/imagem.jpg)" className="h-9 bg-input/40 border-border/70 text-xs" />}
+            {eHasMedia && (
+              <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange} className="max-w-sm" />
+            )}
           </div>
 
 

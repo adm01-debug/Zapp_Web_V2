@@ -41,6 +41,7 @@ vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
     'suppression_import',
     'suppression_export',
   ],
+  useTalkXSuppressionList: () => ({ rows: h.rows.map((r) => toRpcRow(r as RawRow)), total: h.rows.length, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
   useTalkXSuppressionActivity: () => ({
     isLoading: false,
     isError: false,
@@ -133,6 +134,23 @@ const ROTULOS_ESPERADOS = [
 ];
 
 const contato = (name: string, phone: string) => ({ name, phone, company: null, avatar_url: null });
+
+/** Linha da RPC `talkx_suppression_list` — o contrato do servidor. */
+type RawRow = Record<string, unknown> & {
+  contacts?: { name?: string; phone?: string; company?: string | null; avatar_url?: string | null } | null;
+};
+
+const toRpcRow = (r: RawRow): Record<string, unknown> => ({
+  ...r,
+  contact_name: r.contacts?.name ?? null,
+  contact_email: null,
+  contact_avatar: r.contacts?.avatar_url ?? null,
+  phone: r.phone ?? r.contacts?.phone ?? null,
+  reason_label: null,
+  reason_tone: null,
+  campaign_name: null,
+  status: r.removed_at ? 'removido' : 'suprimido',
+});
 
 function linha(over: Record<string, unknown>): Record<string, unknown> {
   return {

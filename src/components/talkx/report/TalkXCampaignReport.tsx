@@ -14,7 +14,7 @@ import { TalkXReportFunnel } from './TalkXReportFunnel';
 import { TalkXSegmentProgressTable } from '@/components/talkx/tracking/TalkXSegmentProgressTable';
 import { TalkXOperationalTimeline } from '@/components/talkx/tracking/TalkXOperationalTimeline';
 import { useTalkXSegmentProgress } from '@/hooks/integrations/useTalkXSegmentProgress';
-import { talkxHeatmapCellsToGrid, useTalkXCampaignHeatmap } from '@/hooks/integrations/useTalkXCampaignHeatmap';
+import { talkxHeatmapCellsToGrid, talkxHeatmapHasRespondedBuckets, useTalkXCampaignHeatmap } from '@/hooks/integrations/useTalkXCampaignHeatmap';
 import { TalkXReportHeatmap } from './TalkXReportHeatmap';
 import { TalkXReportPerformance } from './TalkXReportPerformance';
 import {
@@ -195,6 +195,12 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
     const parsed = talkxHeatmapCellsToGrid(heatmapQuery.data, 'sent');
     return parsed && parsed.tz === timeZone ? parsed.grid : null;
   }, [heatmapQuery.isSuccess, heatmapQuery.data, timeZone]);
+  // X074 — grade de Respostas pela hora da RESPOSTA (responded_dow/responded_hour).
+  const serverRepliedGrid = useMemo(() => {
+    if (!heatmapQuery.isSuccess || !talkxHeatmapHasRespondedBuckets(heatmapQuery.data)) return null;
+    const parsed = talkxHeatmapCellsToGrid(heatmapQuery.data, 'responded');
+    return parsed && parsed.tz === timeZone ? parsed.grid : null;
+  }, [heatmapQuery.isSuccess, heatmapQuery.data, timeZone]);
 
   const kpis = reportQuery.data?.kpis ?? null;
   const recipients = useMemo(() => recipientsQuery.data ?? [], [recipientsQuery.data]);
@@ -209,9 +215,10 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const heatmap = useMemo(() => {
     if (heatmapMetric === 'clicked') return talkxReportHeatmapFromTimestamps(clicks, timeZone);
     if (heatmapMetric === 'sent' && serverSentGrid) return serverSentGrid;
+    if (heatmapMetric === 'replied' && serverRepliedGrid) return serverRepliedGrid;
     const key = heatmapMetric === 'sent' ? 'sent_at' : 'replied_at';
     return talkxReportHeatmapFromTimestamps(recipients.map((row) => row[key]), timeZone);
-  }, [heatmapMetric, recipients, clicks, timeZone, serverSentGrid]);
+  }, [heatmapMetric, recipients, clicks, timeZone, serverSentGrid, serverRepliedGrid]);
 
   const funnelSteps = useMemo<TalkXReportFunnelStep[]>(() => {
     if (selectedSegment) {

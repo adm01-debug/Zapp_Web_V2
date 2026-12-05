@@ -1,6 +1,6 @@
 # DASH-013 — Escopo de fila do agente
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -38,3 +38,36 @@ Nenhuma registrada.
 
 - Agente vê pendências não atribuídas das suas filas
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Veredicto
+
+**✅ IMPLEMENTADO.**
+
+A causa descrita pela auditoria estava certa e já havia sido corrigida pela
+`20261204080000_dash013_pendentes_fila_agente.sql`: o card "Fila" saiu do recorte
+`estoque` (que filtra `assigned_to = e.agent` e por isso nunca enxerga contato sem
+responsável) e passou a usar a CTE `fila`, que recorta só por fila e exclui o que
+está encerrado.
+
+Na revisão de 05/12/2026 o mesmo defeito foi encontrado **de volta** no banco: a
+`20261204150000_dash051_sla_rate_elegibilidade.sql` (DASH-051, corrigir o
+denominador do `slaRate` por fila) redefiniu `dashboard_contact_counts` a partir de
+uma cópia anterior à DASH-013 e levou o `pending` de volta para `estoque`.
+
+Correção: `20261204160000_dash013_card_fila_preservado_na_dash051.sql` reaplica a
+RPC com a CTE `fila`, preservando o denominador da DASH-051 e a trava E33 da
+DASH-024. A guarda de vigência de `scripts/db-audit/dashboard-rls-authorization.test.sh`
+passou a apontar para a nova definição vigente.
+
+### Evidência
+
+| Cenário | Resultado |
+|---|---|
+| DASH-051 sozinha, Q1 com 3 na fila + 2 do agente + 1 encerrado | `pending = 0` (defeito reproduzido) |
+| DASH-013 restaurada, mesma base | `pending = 3` |
+| `p_agent` preenchido | `pending = 3` (não é mais filtrado pelo agente) |
+| Recorte de outra fila | `pending = 0` |
+| `myActive` / `queues[].inService` | `2` / `2` — inalterados |
+
+Postgres 17 descartável com o schema mínimo; `check-migration-drift` e
+`dashboard-rls-authorization.test.sh` verdes.

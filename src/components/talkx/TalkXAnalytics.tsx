@@ -231,16 +231,20 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
     staleTime: 300_000,
   });
 
-  // X186: degraus do funil da campanha. Conversão por mensagem ainda não é medida pela
-  // plataforma (etapa de banco X073): a fonte entra como `null` e a tela mostra "sem dados
-  // ainda" — nunca um zero que não foi medido (A9).
+  // X186: degraus do funil da campanha. Conversões vêm da RPC desde a X073
+  // (`current.conversions`); se a resposta ainda não trouxer o campo (cache antigo ou banco
+  // sem a migration), entra `null` e a tela mostra "sem dados ainda" — nunca um zero que
+  // não foi medido (A9).
+  const conversoesAtribuidas = typeof analytics?.current?.conversions === 'number'
+    ? analytics.current.conversions
+    : null;
   const funnelSteps = useMemo<FunnelStep[]>(() => ([
     { key: 'sent', label: 'Enviadas', value: stats.sent, token: 'primary' },
     { key: 'delivered', label: 'Entregues', value: stats.delivered, token: 'dash-green' },
     { key: 'read', label: 'Lidas', value: stats.read, token: 'info' },
     { key: 'replied', label: 'Respostas', value: repliedTotal, token: 'violeta' },
-    { key: 'conversions', label: 'Conversões', value: null, token: 'dash-amber' },
-  ]), [stats, repliedTotal]);
+    { key: 'conversions', label: 'Conversões', value: conversoesAtribuidas, token: 'dash-amber' },
+  ]), [stats, repliedTotal, conversoesAtribuidas]);
 
   // X186: série diária do gráfico de performance. O período é o do seletor próprio do
   // gráfico; por padrão acompanha a barra quando ela usa 7/30/90 dias.
@@ -261,9 +265,9 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
         p_to: new Date(pageLoadTime).toISOString(),
       });
       if (error) throw error;
-      // `daily` é contada no servidor pelos carimbos de envio, entrega e resposta.
-      // `conversions` só passa a existir depois da etapa de banco X073: enquanto o campo
-      // não vier, a série fica nula (o gráfico mostra "sem dados ainda"), nunca zero.
+      // `daily` é contada no servidor pelos carimbos de envio, entrega, resposta, leitura
+      // e conversão (X073). Campo ausente na resposta fica nulo (o gráfico mostra "sem
+      // dados ainda"), nunca zero; presente é dado medido, inclusive zero legítimo.
       const daily = (data as unknown as { daily?: Array<Record<string, unknown>> } | null)?.daily ?? [];
       return daily.map((row): PerformancePoint => ({
         day: String(row.day ?? ''),

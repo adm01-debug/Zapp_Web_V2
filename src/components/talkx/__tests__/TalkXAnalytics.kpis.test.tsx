@@ -281,4 +281,21 @@ describe('TalkXAnalytics — filtros e KPIs da RPC (X185)', () => {
     });
     expect(screen.getAllByTestId('kpi-card')).toHaveLength(5);
   });
+
+  it('X073: conversões do período vão para o funil, e sem o campo o degrau diz "sem dados ainda"', async () => {
+    const funil = () => screen.getByRole('img', { name: /Funil da campanha/ }).getAttribute('aria-label') ?? '';
+
+    wrap(<TalkXAnalytics campaigns={campaigns} />);
+    await waitFor(() => expect(funil()).toContain('Conversões: sem dados ainda'));
+    screen.getByText('Funil da campanha');
+
+    // Mesma resposta com o campo que a X073 acrescenta à RPC.
+    document.body.innerHTML = '';
+    rpcMock.mockResolvedValue({
+      data: statsPayload({ current: { ...statsPayload().current, conversions: 7 } }),
+      error: null,
+    });
+    wrap(<TalkXAnalytics campaigns={campaigns} />);
+    await waitFor(() => expect(funil()).toMatch(/Conversões: 7 /));
+  });
 });

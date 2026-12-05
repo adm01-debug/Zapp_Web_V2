@@ -168,6 +168,98 @@ async function resolveActivityContactLabels(
   return labels;
 }
 
+/* -------------------------------------------------------------------------- */
+/* X176 — lista da supressão lida do servidor (`talkx_suppression_list`)      */
+/* -------------------------------------------------------------------------- */
+
+/** Linha de `talkx_suppression_list`, no formato do contrato da RPC. */
+export interface TalkXSuppressionListRow {
+  id: string;
+  contact_id: string | null;
+  contact_name: string | null;
+  contact_email: string | null;
+  contact_avatar: string | null;
+  phone: string | null;
+  origin: string;
+  reason_code: string | null;
+  reason_label: string | null;
+  reason_tone: string | null;
+  reason: string | null;
+  campaign_id: string | null;
+  campaign_name: string | null;
+  created_at: string;
+  expires_at: string | null;
+  removed_at: string | null;
+  status: string;
+}
+
+export interface TalkXSuppressionListPage {
+  rows: TalkXSuppressionListRow[];
+  total: number;
+}
+
+export interface FetchTalkXSuppressionListOptions {
+  busca?: string | null;
+  origens?: string[] | null;
+  motivos?: string[] | null;
+  campanha?: string | null;
+  de?: string | null;
+  ate?: string | null;
+  status?: 'suprimido' | 'expirado' | 'removido' | 'todos';
+  ordenacao?: 'contato' | 'origem' | 'motivo' | 'data' | 'status';
+  direcao?: 'asc' | 'desc';
+  limite?: number;
+  offset?: number;
+}
+
+/**
+ * X176 — a lista de supressão passa a ler `talkx_suppression_list` em vez de
+ * puxar a tabela inteira no navegador (busca, filtro de origem, ordenação,
+ * status e paginação no servidor). O contrato é o da RPC criada na migration
+ * `20261009071216_talkx_suppression_read_rpcs.sql`.
+ */
+export async function fetchTalkXSuppressionList({
+  busca = null, origens = null, motivos = null, campanha = null, de = null, ate = null,
+  status = 'suprimido', ordenacao = 'data', direcao = 'desc', limite = 25, offset = 0,
+}: FetchTalkXSuppressionListOptions = {}): Promise<TalkXSuppressionListPage> {
+  // A RPC não está em `types.ts` ainda (migration de outra trilha): o cast mantém
+  // o payload do contrato em um só lugar, sem `any` espalhado.
+  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXSuppressionStatsRpc;
+  const { data, error } = await rpc('talkx_suppression_list', {
+    p_busca: busca,
+    p_origens: origens,
+    p_motivos: motivos,
+    p_campanha: campanha,
+    p_de: de,
+    p_ate: ate,
+    p_status: status,
+    p_ordenacao: ordenacao,
+    p_direcao: direcao,
+    p_limite: limite,
+    p_offset: offset,
+  });
+  if (error) throw new Error(error.message);
+  const page = (data ?? {}) as { rows?: TalkXSuppressionListRow[]; total?: number };
+  const rows = Array.isArray(page.rows) ? page.rows : [];
+  return { rows, total: typeof page.total === 'number' ? page.total : rows.length };
+}
+
+/** Lista paginada da supressão (X176). Chave inclui busca/filtros/ordem/página. */
+export function useTalkXSuppressionList(options: FetchTalkXSuppressionListOptions = {}) {
+  const query = useQuery({
+    queryKey: ['talkx-suppression-list', options],
+    queryFn: () => fetchTalkXSuppressionList(options),
+  });
+  return {
+    rows: query.data?.rows ?? [],
+    total: query.data?.total ?? 0,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: (query.error as Error | null) ?? null,
+    refetch: query.refetch,
+  };
+}
+
 export interface FetchTalkXSuppressionActivityOptions {
   /** Itens por página (5 no rail, 20 no histórico). */
   limit?: number;
@@ -183,11 +275,52 @@ export async function fetchTalkXSuppressionActivity({
   page = 0,
   eventType = 'all',
 }: FetchTalkXSuppressionActivityOptions = {}): Promise<SuppressionActivityPage> {
+  // X176 — a trilha vem de `talkx_suppression_activity` (evento + ator + contato
+  // em uma chamada, já paginada e com o total). O caminho antigo (eventos +
+  // duas consultas para resolver o rótulo do contato) fica como rede de
+  // segurança enquanto a migration não estiver em produção.
+  {
+    const rpc = supabase.rpc.bind(supabase) as unknown as TalkXSuppressionStatsRpc;
+    const { data, error } = await rpc('talkx_suppression_activity', {
+      p_limite: limit,
+      p_offset: page * limit,
+    });
+    // Sem a função no banco (migration pendente) o erro é 404 — não é falha da
+    // tela: cai no caminho antigo em vez de mostrar "não foi possível carregar".
+    if (error && !/could not find the function|does not exist|404/i.test(error.message)) {
+      throw new Error(error.message);
+    }
+    const payload = (data ?? {}) as {
+      rows?: {
+        id: string; event_type: string; actor_name: string | null;
+        contact_name: string | null; contact_email: string | null; contact_phone: string | null;
+        /** Contagem do lote (importação) — mesmo campo `message` do evento. */
+        message?: string | null;
+        created_at: string;
+      }[];
+      total?: number;
+    };
+    const rpcRows = Array.isArray(payload.rows) ? payload.rows : [];
+    if (!error) {
+      return {
+      items: rpcRows.map((row) => ({
+        id: row.id,
+        action: suppressionActivityAction(row.event_type as SuppressionActivityEventType),
+        title: suppressionActivityTitle(row.event_type as SuppressionActivityEventType, row.message ?? null),
+        contactLabel: row.contact_email?.trim() || (row.contact_phone ? `+${row.contact_phone.replace(/\D/g, '')}` : row.contact_name),
+        actorName: row.actor_name,
+        createdAt: row.created_at,
+      })),
+      total: typeof payload.total === 'number' ? payload.total : rpcRows.length,
+      };
+    }
+  }
+
   const from = page * limit;
   let query = fromTable('talkx_campaign_events')
     .select('id,event_type,message,created_at,entity_id,actor:actor_id(name)', { count: 'exact' })
     .in('event_type', SUPPRESSION_ACTIVITY_EVENT_TYPES);
-  if (eventType !== 'all') query = query.eq('event_type', eventType);
+  query = query.eq('event_type', eventType);
 
   const { data, error, count } = await query
     .order('created_at', { ascending: false })

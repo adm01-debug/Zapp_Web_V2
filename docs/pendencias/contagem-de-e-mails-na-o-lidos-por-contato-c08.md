@@ -1,6 +1,6 @@
 # C-08 — Contagem de e-mails não lidos por contato
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -38,3 +38,13 @@ Nenhuma registrada.
 
 - PLANO_EMAIL_ALERTAS U02 (área 04)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## ✅ Entregue (reverificado em 05/12/2026)
+
+O hook deixou de ser só de teste: `useContactUnreadEmails` (contagem exata no banco, `head: true`) é
+chamado em `src/components/inbox/RealtimeInboxView.tsx:225` e alimenta `emailUnread` da barra de abas
+(L.419) → `ConversationTabs` (L.143) → `EmailUnreadChip`, que só aparece com `count > 0`; o clique abre
+o módulo de E-mail na conversa do contato (`abrirEmailDoContato`, L.226, `navigateToView('email-chat', …)`).
+
+Prova: `npx vitest run src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx src/hooks/gmail`
+— **26/26 verdes** (contagem certa no chip, clique levando ao e-mail, e nenhum chip com 0 ou erro).

@@ -49,3 +49,32 @@ Nenhuma registrada.
 
 - Quem prometeu, prazo, situação
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Veredicto (2026-12-05) — ✅ IMPLEMENTADO
+
+**Estado real encontrado**: `contact_notes` com `category='promise'` já existia (com
+`due_date` e `is_done`), mas só sabia *aberta/concluída*; não havia condição, não havia
+responsável distinto de quem digitou, e `conversation_memory.promises_made` (jsonb solto)
+nunca virava registro — exatamente o "promessas se perdem" apontado pela auditoria.
+
+**O que foi entregue** (migration nova `20261205191000_ia093_compromissos_estados.sql`,
+aditiva; a `20260907230000` não foi tocada):
+
+| Camada | Entrega |
+| --- | --- |
+| Banco | `contact_notes.promise_status` (`proposta\|confirmada\|alterada\|cancelada\|cumprida`), `promise_condition`, `promise_owner_id` (FK `profiles`), check coerência (cancelada ≠ cumprida), índice parcial das promessas abertas |
+| Banco | `sincronizar_promessas_da_memoria(contact_id, autor_id)` converte `conversation_memory.promises_made` em registros, deduplicando por texto; promessa declarada por humano nasce `confirmada`, a extraída pela IA nasce `proposta` |
+| Tipos | `PromiseStatus`, `promiseStatusOf()`, `PROMISE_STATUS_LABEL`, `PROMISE_STATUS_FLOW`, `ContactNoteUpdate` + colunas no `types.ts` gerado |
+| Serviço | `ContactService.addNote` aceita os campos de compromisso (só envia o que vier); `fetchNotes` resolve o perfil do responsável além do autor |
+| Hook | `setPromiseStatus`, `setPromiseDetails`; `toggleNoteDone` grava `cumprida` ao concluir e `confirmada` ao desmarcar (nota comum continua só `is_done`) |
+| UI | `PromiseItem` com selo de estado, seletor de estado, edição da condição ("Se: …") e "Resp.:" quando o responsável difere do autor |
+
+**Decisões**: `is_done` continua sendo a verdade de "cumprida" (estado descreve o ciclo de
+vida); `promise_owner_id` nulo significa "quem registrou" — não inventamos o autor no banco
+para não congelar informação falsa.
+
+**Evidência**: migration aplicada 2× em Postgres 17 sem erro (idempotente); estado inválido
+e `cancelada + is_done` recusados por constraint (`check_violation`); sincronização criou 3
+promessas e devolveu 0 na segunda chamada; `useContactNotes.compromissos.test.tsx` 7/7;
+suíte de notas/CRM/inbox 235/235; `tsc -b --noEmit` e `eslint` limpos; drift 1209 arquivos.
+
+**Fora de escopo (permanece para IA-094)**: transformar compromisso confirmado em tarefa.

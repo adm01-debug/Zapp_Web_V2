@@ -1,6 +1,6 @@
 # GO-02 — Configurações da instância (rejeitar chamadas, sempre online, ler mensagens, ignorar grupos, sincronizar histórico completo)
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.8 Evolution GO — recursos da v2 sem equivalente na GO e botões que quebram
 
@@ -10,31 +10,33 @@ Configurações da instância (rejeitar chamadas, sempre online, ler mensagens, 
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/05-tarefas-catalogo-mapa-go.md` (3.8 Evolution GO — recursos da v2 sem equivalente na GO e botões que quebram).
 
-## Estado real conferido
+## Veredicto
 
-- **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: `/settings/set|find` → sem rota (evolution-api/index.ts:812-813)
-- **Existe hoje** (evidência da auditoria): Sim. InstanceSettingsDialog (src/components/connections/InstanceSettingsDialog.tsx:40, 53)
-- **Falta**: —
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+O defeito do item é o mesmo do GO-01 do outro lado do diálogo: **a tela de Configurações
+oferecia sete interruptores que a Evolution GO não sabe gravar** e, quando a Edge respondia
+`notSupported`, o operador via erro de conexão em vez da verdade.
 
-## Camadas afetadas
+## O que foi feito
 
-banco, functions, integrações, UI, jobs
+| Camada | Arquivo | Mudança |
+| --- | --- | --- |
+| Edge | `supabase/functions/evolution-api/index.ts:1375-1384` | `get-settings`/`set-settings` respondem `goActionNotSupported` quando o provedor é GO (já estava: contrato explícito, HTTP 200 com `notSupported:true`). |
+| Leitura | `InstanceSettingsDialog.tsx` (`loadSettings`) | `err.notSupported` marca a ação e **não** vira "verifique a conexão"; a aba Config some. |
+| Aba | `InstanceSettingsDialog.tsx` | `useIsUnsupported('get-settings')` esconde o gatilho da aba; se o conteúdo estiver montado, mostra a nota "Este provedor de WhatsApp não expõe as configurações da instância". |
+| Preservado | `InstanceSettingsDialog.tsx` | Na v2 (provedor que tem a rota) nada muda: `get-settings`/`set-settings` continuam indo para `/settings/find|set`, `camposIndisponiveis` continua marcando só o campo que a Edge não devolveu, e erro real mantém "Tentar de novo". |
+| Preservado | — | O GO **continua** oferecendo o que ele faz de verdade: as abas Perfil (nome, recado, foto) e Privacidade, que têm rota própria. |
 
-## Regras de negócio aplicáveis
+## Evidência
 
-Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
+- `src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx` — 2/2 (notSupported
+  some com a aba Config e não vira erro; falha real mantém a aba e o botão "Tentar de novo").
+- Suíte `src/components/connections/__tests__/InstanceSettingsDialog*`: **22 passed** (1 todo).
+- `npx tsc -b --noEmit` e `eslint` limpos nos arquivos tocados.
+- Contrato da Edge coberto em `supabase/functions/evolution-api/index.test.ts` (`goActionNotSupported`
+  para `get-settings`/`set-settings`); suíte Edge local: **2958 passed, 0 failed**.
 
-## Raio de impacto
+## Por que os interruptores não aparecem como "desligados"
 
-A aba de configurações não carrega nem salva
-
-## Dependências
-
-Nenhuma registrada.
-
-## Critério de aceite
-
-- `/settings/set|find` → sem rota (evolution-api/index.ts:812-813)
-- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+Um interruptor desligado que o provedor ignora é pior que a ausência do interruptor: o operador
+acha que desligou "Sempre online" e a conta continua online. A aba some inteira — a lista de
+configurações só existe onde o `set-settings` funciona.

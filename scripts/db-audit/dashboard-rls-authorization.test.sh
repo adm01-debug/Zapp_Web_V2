@@ -181,8 +181,12 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 # passa a ser a definicao vigente. O corpo preserva a trava E33 (is_admin_or_supervisor
 # + get_profile_id_for_user), SET search_path e o filtro deleted_at IS NULL; muda so
 # os filtros de data do fluxo e o myActive pela resolucao de perfil.
+# DASH-051 (20261204150000_dash051_sla_rate_elegibilidade.sql) redefine a mesma RPC
+# para corrigir o denominador do slaRate por fila, mas levou junto o card "Fila"
+# para o recorte de `estoque` (zerava para o agente). 20261204160000 restaura a
+# CTE `fila` da DASH-013 por cima da DASH-051 e passa a ser a definicao vigente.
 assert_last_definer 'RPC dashboard_contact_counts' \
-  '20261129171000_dash024_estoque_x_fluxo.sql' \
+  '20261204160000_dash013_card_fila_preservado_na_dash051.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
 
 # DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de

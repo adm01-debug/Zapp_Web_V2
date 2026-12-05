@@ -620,6 +620,57 @@ jobs:
         env:
           WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/whatsapp-media-select-scope.test.sh
+      # C-E35 (2026-12-05): os alertas operacionais do servidor (disco, conexoes, atraso de WAL,
+      # WhatsApp caido) rodam no pg_cron e escrevem em warroom_alerts. O passo sobe PostgreSQL 17
+      # descartavel, aplica a migration real e prova: um alerta por sinal, reexecucao idempotente,
+      # fechamento quando o sinal normaliza, sinal desligado que nao alarma nem fecha, reincidencia
+      # reabrindo, e authenticated/anon sem EXECUTE.
+      # SL-062 (2026-12-05): departments.whatsapp_api_key em texto puro. O passo sobe PostgreSQL 17
+      # descartavel com um Vault falso (schema vault: create_secret/update_secret/decrypted_secrets),
+      # aplica a migration real e prova a migracao dos valores byte a byte, a leitura de tela e os
+      # leitores de servidor preservados, a escrita gravando no Vault, a auditoria sem segredo, o DROP
+      # da coluna sem perda de dado e a reexecucao idempotente.
+      - name: Simular segredo do WhatsApp de departamento no Vault (SL-062)
+        env:
+          SL062_VAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sl062-department-whatsapp-vault.test.sh
+
+      - name: Simular alertas operacionais no servidor (C-E35)
+        env:
+          CE35_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ce35-ops-alertas.test.sh
+
+      # X100 (2026-12-05): o motor de audiencia do Talk X mantinha a whitelist de campos
+      # copiada inline e ignorava talkx_segment_fields (a fonte oficial). O passo sobe
+      # PostgreSQL 17 descartavel, aplica as migrations reais e prova pelo SQL que o motor
+      # executa (auto_explain): campo da tabela filtra, campo desabilitado e recusado (22023),
+      # campo ausente da tabela cai no fallback inline e `source` decide o alias (a./c.).
+      - name: Simular motor de audiencia lendo a whitelist oficial (X100)
+        env:
+          X100_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      # X073 (2026-12-05): talkx_overview_stats passa a devolver lidas, conversoes e
+      # receita (current/previous e a serie diaria). O passo sobe PostgreSQL 17
+      # descartavel, aplica as migrations reais e prova os numeros contra os dados
+      # gravados, alem de conferir que os campos da X072 continuam identicos.
+      - name: Conferir lidas/conversoes/receita na visao geral (X073)
+        env:
+          X073_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x073-overview-lidas-receita.test.sh
+
+      # X074 (2026-12-05): talkx_campaign_heatmap passa a devolver responded_dow/
+      # responded_hour/responded (respostas pela hora do replied_at) sem mexer em
+      # dow/hour/sent/delivered/replied. O passo prova que as celulas de envio
+      # ficaram identicas, que a resposta cai na hora em que foi dada e que a
+      # permissao continua 42501.
+      - name: Conferir mapa de calor pela hora da resposta (X074)
+        env:
+          X074_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x074-heatmap-hora-resposta.test.sh
+
       - name: Simular troca atomica da conexao WhatsApp padrao (#174)
         env:
           WHATSAPP_DEFAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}

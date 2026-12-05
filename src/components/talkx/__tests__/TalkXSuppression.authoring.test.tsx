@@ -33,6 +33,39 @@ const getUser = vi.fn();
 // que o modal do kit fica aberto enquanto a mutation não volta.
 const updateGate = { segurar: false, liberar: [] as Array<() => void> };
 
+/** Linha da RPC `talkx_suppression_list` — o contrato do servidor. */
+type RawRow = Record<string, unknown> & {
+  contacts?: { name?: string; phone?: string; company?: string | null; avatar_url?: string | null } | null;
+};
+
+const toRpcRow = (r: RawRow): Record<string, unknown> => ({
+  ...r,
+  contact_name: r.contacts?.name ?? null,
+  contact_email: null,
+  contact_avatar: r.contacts?.avatar_url ?? null,
+  phone: r.phone ?? r.contacts?.phone ?? null,
+  reason_label: null,
+  reason_tone: null,
+  campaign_name: null,
+  status: r.removed_at ? 'removido' : 'suprimido',
+});
+
+const authoringRows: RawRow[] = [
+  {
+    id: 'bl-1',
+    contact_id: 'c1',
+    reason: 'Manual',
+    reason_code: 'manual',
+    blocked_by: 'profile-1',
+    created_at: '2026-09-01T10:00:00.000Z',
+    origin: 'manual',
+    campaign_id: null,
+    expires_at: null,
+    removed_by: null,
+    contacts: { name: 'Ana Souza', phone: '+5511988887777', company: 'ACME', avatar_url: null },
+  },
+];
+
 vi.mock('@/integrations/supabase/client', () => {
   const chain = (data: unknown[]) => {
     const self: Record<string, unknown> = {};
@@ -155,6 +188,7 @@ vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
     'suppression_import',
     'suppression_export',
   ],
+  useTalkXSuppressionList: () => ({ rows: authoringRows.map(toRpcRow), total: authoringRows.length, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
   useTalkXSuppressionActivity: () => ({
     isLoading: false,
     isError: false,

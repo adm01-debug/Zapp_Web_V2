@@ -1,6 +1,6 @@
 # SLA-MON — Monitor de violação de SLA no servidor
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -38,3 +38,25 @@ Nenhuma registrada.
 
 - Alerta sem depender de tela aberta
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Veredicto — 05/12/2026
+
+**✅ IMPLEMENTADO.** O monitor deixou de depender de tela aberta.
+
+| Peça | Onde | O que faz |
+| --- | --- | --- |
+| Chave do incidente (fonte única) | `src/lib/slaIncidentKey.ts` | FNV-1a 64 bits em duas passadas sobre o conjunto **ordenado** de ids; separador `0x2c` para `['a','bc']` diferir de `['ab','c']`. |
+| Monitor do navegador | `src/hooks/business/useWarRoomAlerts.ts` | Passou a **importar** a chave (`export { slaIncidentKey }` reexportado para compatibilidade). Nada muda no comportamento. |
+| Monitor do servidor | `supabase/migrations/20261204170000_slamon_monitor_no_servidor.sql` | `public.sla_incident_key(text[])` reproduz a chave em PL/pgSQL; `public.sla_monitor_check()` (SECURITY DEFINER) varre `conversation_sla.first_response_breached = true` e faz INSERT idempotente em `warroom_alerts` pela `dedupe_key` (índice único parcial). Retorna `'criado'`, `'existe'` ou `'sem-violacao'`. |
+| Agendamento | mesma migration | `cron.schedule('slamon-monitor', '*/15 * * * *', …)`, no mesmo padrão da L-09 (tolera ambiente sem `pg_cron`). |
+| Prova do contrato | `src/lib/__tests__/slaIncidentKey.contract.test.ts` | Vetores medidos em Postgres 17 e conferidos contra a função TS: `3113b4bdbaa4292b`, `9555fbd76173c343`, `841afa8b6c8c6731`, vazio `811c9dc5c2b2ae35`. |
+
+**Validação executada** (Postgres 17 descartável, migration aplicada de ponta a ponta):
+
+- hash SQL == hash TS nos 4 vetores (byte a byte);
+- 1ª chamada → `criado`; 2ª chamada sem mudança → `existe` (uma única linha em `warroom_alerts`);
+- novo breach no conjunto → `criado` (2ª linha);
+- todas resolvidas → `sem-violacao`;
+- incidente reaberto → `criado`, e repetição → `existe` (sem duplicar).
+
+`tsc -b --noEmit` RC=0, `eslint` RC=0, drift de migrations OK (1.207 arquivos).

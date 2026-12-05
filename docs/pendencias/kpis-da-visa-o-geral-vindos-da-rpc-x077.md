@@ -1,6 +1,6 @@
 # X077 — KPIs da Visão geral vindos da RPC
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.8 Talk X — Fase 7 · Visão geral (X077–X082: 0 concluídos)
 
@@ -38,3 +38,13 @@ X072
 
 - useTalkXOverviewStats
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## ✅ Entregue (X176/X077 fechados em 05/12/2026)
+
+O hook existe e está ligado ponta a ponta: `useTalkXOverviewStats` (`src/hooks/integrations/useTalkXOverviewStats.ts:79`,
+com `parseOverviewStats`) é chamado em `src/components/talkx/TalkXOverview.tsx:300` com o período e o intervalo
+escolhidos na tela, e devolve KPIs + comparativo. A aba de analytics usa `talkx_overview_stats` direto em
+`src/components/talkx/TalkXAnalytics.tsx:263` (montada em `TalkXView.tsx:797`), com os cinco KPIs e o comparativo.
+
+Prova: `src/components/talkx/__tests__/TalkXOverview.comparativo.test.tsx` (payload cru da RPC → número na tela) e
+`TalkXOverview.filters.test.tsx` (o período escolhido chega ao hook) rodam verdes na suíte do TalkX.

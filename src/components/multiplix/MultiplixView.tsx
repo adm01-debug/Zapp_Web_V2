@@ -26,6 +26,7 @@ import {
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
+import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
 
 const DISPATCH_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'warning' | 'info' | 'violet' | 'muted' }> = {
@@ -143,6 +144,9 @@ export default function MultiplixView() {
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
   // F60: conexão de envio escolhida; `null` = automática (comportamento anterior).
   const [whatsappConnectionId, setWhatsappConnectionId] = useState<string | null>(null);
+  // F60/F76: `max_chars` declarado da conexão escolhida vira o teto do compositor.
+  const { data: sendConnectionsData } = useMultiplixSendConnections();
+  const sendConnections = sendConnectionsData ?? [];
   // F72: a composição vive na região 02 da própria tela (antes, só dentro do
   // MultiplixComposerDialog, que o Radix não montava fechado).
   const [name, setName] = useState('');
@@ -518,10 +522,21 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
-  // F76: acima de MULTIPLIX_MESSAGE_MAX_CHARS o disparo não sai. Conta o texto
+  // F76/F60: o teto do texto é o da CONEXÃO escolhida quando ele é menor que o
+  // do Multiplix — a conexão com `max_chars` declarado recusa o item no worker, e
+  // o compositor não pode deixar isso passar só no disparo. Sem conexão escolhida
+  // (automática) ou sem `max_chars` declarado vale o teto do Multiplix.
+  const maxCharsDaConexao = whatsappConnectionId
+    ? sendConnections.find((c) => c.id === whatsappConnectionId)?.capabilities.max_chars
+    : undefined;
+  const messageMaxChars = typeof maxCharsDaConexao === 'number' && Number.isFinite(maxCharsDaConexao) && maxCharsDaConexao > 0
+    ? Math.min(maxCharsDaConexao, MULTIPLIX_MESSAGE_MAX_CHARS)
+    : MULTIPLIX_MESSAGE_MAX_CHARS;
+
+  // F76: acima de messageMaxChars o disparo não sai. Conta o texto
   // SEM trim — a mesma base do contador do editor (`value.length`), para o botão
   // nunca travar com o contador dentro do limite (nem o contrário).
-  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= MULTIPLIX_MESSAGE_MAX_CHARS && selected.size > 0 && tituloEfetivo.length > 0;
+  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
@@ -1010,7 +1025,7 @@ export default function MultiplixView() {
               onChange={setMessageTemplate}
               placeholder="Olá {{empresa}}, {{saudacao}}!"
               rows={7}
-              limit={MULTIPLIX_MESSAGE_MAX_CHARS}
+              limit={messageMaxChars}
               knownVariables={MULTIPLIX_KNOWN_VARIABLES}
             />
             <div className="flex flex-wrap gap-2 pt-1">
