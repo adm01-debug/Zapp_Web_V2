@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Save } from 'lucide-react';
 import { useDepartmentWhatsAppCredentials, useSaveDepartmentWhatsApp } from '@/hooks/team-chat/useDepartmentManagement';
+import { toast } from '@/hooks/ui/use-toast';
 
 type Mode = 'none' | 'evolution' | 'official';
 
@@ -46,6 +47,21 @@ export function DepartmentWhatsAppView({ departmentId, currentUserName, isAdmin 
         official_token: officialToken || undefined,
       },
       actorName: currentUserName,
+    }, {
+      // E37 — a RPC recusa com `{ok:false}` em HTTP 200 (not_authorized, invalid_mode,
+      // department_not_found). Sem retorno na tela o admin achava que tinha gravado.
+      onSuccess: () => {
+        setEvolutionApiKey('');
+        setOfficialToken('');
+        toast({ title: 'WhatsApp do departamento salvo' });
+      },
+      onError: (error: unknown) => {
+        toast({
+          title: 'Não foi possível salvar o WhatsApp do departamento',
+          description: error instanceof Error ? error.message : undefined,
+          variant: 'destructive',
+        });
+      },
     });
   };
 
@@ -132,6 +148,12 @@ export function DepartmentWhatsAppView({ departmentId, currentUserName, isAdmin 
             autoComplete="new-password"
           />
         </div>
+      )}
+
+      {saveMutation.isError && (
+        <p role="alert" className="text-sm text-destructive">
+          {saveMutation.error instanceof Error ? saveMutation.error.message : 'Falha ao salvar a configuração.'}
+        </p>
       )}
 
       {isAdmin && (
