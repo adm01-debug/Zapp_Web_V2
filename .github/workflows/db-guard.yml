@@ -620,6 +620,17 @@ jobs:
         env:
           WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/whatsapp-media-select-scope.test.sh
+      # C-E35 (2026-12-05): os alertas operacionais do servidor (disco, conexoes, atraso de WAL,
+      # WhatsApp caido) rodam no pg_cron e escrevem em warroom_alerts. O passo sobe PostgreSQL 17
+      # descartavel, aplica a migration real e prova: um alerta por sinal, reexecucao idempotente,
+      # fechamento quando o sinal normaliza, sinal desligado que nao alarma nem fecha, reincidencia
+      # reabrindo, e authenticated/anon sem EXECUTE.
+      - name: Simular alertas operacionais no servidor (C-E35)
+        env:
+          CE35_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ce35-ops-alertas.test.sh
+
       - name: Simular troca atomica da conexao WhatsApp padrao (#174)
         env:
           WHATSAPP_DEFAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}

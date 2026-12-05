@@ -4115,17 +4115,31 @@
     {
       "id": "legacy-78fbc8009ba89bab",
       "kind": "legacy",
-      "files": ["scripts/db-audit/check-webhook-failures-replay.test.sh"],
-      "manual": ["sh", "scripts/db-audit/check-webhook-failures-replay.test.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/db-audit/check-webhook-failures-replay.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/check-webhook-failures-replay.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-f9fd67e33134c002",
       "kind": "legacy",
-      "files": ["scripts/db-audit/city-whitelist-network-policy.test.sh"],
-      "manual": ["sh", "scripts/db-audit/city-whitelist-network-policy.test.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/db-audit/city-whitelist-network-policy.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/city-whitelist-network-policy.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
@@ -7326,9 +7340,16 @@
     {
       "id": "legacy-e115addc13fe1204",
       "kind": "legacy",
-      "files": ["scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"],
-      "manual": ["sh", "scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
@@ -10838,6 +10859,36 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-9d26b24cd2fc0145",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ce35-ops-alertas.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/ce35-ops-alertas.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-fb7205862f847820",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/whatsapp-media-select-scope.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/whatsapp-media-select-scope.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
