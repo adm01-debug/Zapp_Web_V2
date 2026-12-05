@@ -14569,19 +14569,6 @@ export type Database = {
         Args: { p_connection_id: string }
         Returns: Json
       }
-      multiplix_pressao_de_contato: {
-        Args: { p_company_ids: string[]; p_dias?: number }
-        Returns: {
-          acionamentos: number
-          canal_marketing: number
-          canal_operacional: number
-          company_id: string
-          em_conversa: boolean
-          empresa: string
-          origens: string[]
-          ultimo_acionamento: string
-        }[]
-      }
       multiplix_create_draft: {
         Args: {
           p_client_request_id: string
