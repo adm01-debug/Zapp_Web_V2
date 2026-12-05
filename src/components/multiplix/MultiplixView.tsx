@@ -1130,7 +1130,10 @@ export default function MultiplixView() {
           <AlertDialogHeader>
             <AlertDialogTitle>Iniciar disparo agora?</AlertDialogTitle>
             <AlertDialogDescription>
-              Isso envia mensagens reais no WhatsApp para {selected.size} empresa(s) — sem volta. Confirma?
+              {/* F78: a confirmacao repete a conta da tela (empresas x blocos); antes
+                  so dizia o numero de empresas e quem confirmava aprovava às cegas. */}
+              Isso envia <strong>{messageCountLabel}</strong> no WhatsApp para{' '}
+              {contactCount} empresa{contactCount === 1 ? '' : 's'} — sem volta. Confirma?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
