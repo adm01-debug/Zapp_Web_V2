@@ -212,7 +212,7 @@ export function TalkXLiveMonitor({
     return (
       <TalkXQueryBoundary
         query={{ isLoading: campaignLoading, isFetching, isError: campaignError, error: campaignErrorObj }}
-        entity="campanhas"
+        entity="as campanhas"
         onRetry={() => refetchCampaign()}
         skeleton={<div className="space-y-4"><div className="h-32 bg-muted rounded-2xl" /><TalkXSkeletonRows rows={3} variant="kpi" /></div>}
         isEmpty={!campaign}
@@ -280,7 +280,7 @@ export function TalkXLiveMonitor({
             <p className="text-sm font-bold text-foreground mb-3">Ritmo de Entrega <span className="text-xs font-normal text-foreground-secondary ml-1">(últimos 60 min · estimado)</span></p>
             <TalkXQueryBoundary
               query={{ isLoading: rateLoading, isError: rateError, error: null }}
-              entity="estimativas de ritmo"
+              entity="o ritmo de entrega"
               onRetry={() => refetchRate()}
               skeleton={<TalkXSkeletonRows rows={3} variant="rail" />}
               isEmpty={chartData.length === 0}
@@ -353,7 +353,7 @@ export function TalkXLiveMonitor({
           <p className="text-[15px] font-bold text-foreground mb-3">Linha do Tempo Operacional</p>
           <TalkXQueryBoundary
             query={{ isLoading: eventsLoading, isError: eventsError, error: eventsErrorObj }}
-            entity="atividades da campanha"
+            entity="as atividades da campanha"
             onRetry={() => refetchEvents()}
             skeleton={<TalkXSkeletonRows rows={3} />}
             isEmpty={events.length === 0}

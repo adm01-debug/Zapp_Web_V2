@@ -46,7 +46,7 @@ export function TalkXEngineAlertsCard({ campaignId }: TalkXEngineAlertsCardProps
     >
       <TalkXQueryBoundary
         query={{ isLoading, isError, error }}
-        entity="alertas do motor"
+        entity="os alertas do motor"
         onRetry={refetch}
         skeleton={<TalkXSkeletonRows rows={2} />}
         isEmpty={total === 0}

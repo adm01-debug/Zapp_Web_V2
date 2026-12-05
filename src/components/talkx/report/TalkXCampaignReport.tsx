@@ -334,7 +334,7 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
 
       <TalkXQueryBoundary
         query={boundaryQuery}
-        entity="dados do relatório"
+        entity="os dados do relatório"
         onRetry={() => { void reportQuery.refetch(); }}
         skeleton={<div className="rounded-2xl border border-border/50 bg-card p-4"><TalkXSkeletonRows rows={5} /></div>}
         isEmpty={!kpis}

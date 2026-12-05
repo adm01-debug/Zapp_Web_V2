@@ -155,7 +155,7 @@ export function TalkXSegmentProgressTable({
     >
       <TalkXQueryBoundary
         query={{ isLoading, isFetching: isLoading, isError, error: null }}
-        entity="informações dos segmentos"
+        entity="as informações dos segmentos"
         onRetry={onRetry}
         skeleton={<TalkXSkeletonRows rows={previewSize} />}
         isEmpty={items.length === 0}

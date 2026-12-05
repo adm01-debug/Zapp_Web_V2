@@ -97,6 +97,18 @@ export const TALKX_CAMPAIGN_LIST_COLUMNS = [
 export const TALKX_CAMPAIGN_SEARCH_COLUMNS = ['name', 'description', 'message_template'] as const;
 
 export interface TalkXCampaignListFilters {
+  /**
+   * Recorte que o servidor não sabe fazer por coluna (ex.: objetivo da campanha
+   * na Visão geral). Recebe a página já recortada e devolve as linhas visíveis —
+   * o filtro roda sobre a página, nunca sobre a base inteira.
+   */
+  refinar?: (rows: TalkXCampaign[]) => TalkXCampaign[];
+  /** Página controlada pelo chamador (0-based? não: 1-based). Sem ela, a página é do hook. */
+  page?: number;
+  /** Avisa o chamador da página que o hook resolveu quando a pedida deixou de existir. */
+  onPageChange?: (page: number) => void;
+  /** Avisa o chamador da mudança de itens por página feita pelo hook. */
+  onPageSizeChange?: (pageSize: TalkXCampaignPageSize) => void;
   /** Busca livre (nome, descrição e mensagem). */
   search?: string;
   /** Status da campanha; `'all'`, vazio ou nulo não filtra. */
@@ -299,7 +311,12 @@ export function useTalkXCampaignList(filters: TalkXCampaignListFilters = {}) {
     to = null,
     sortBy = 'created_at',
     sortAscending = false,
+    refinar,
   } = filters;
+
+  // Página controlada: a tela é dona do estado (o recorte dela muda mais coisas
+  // do que a consulta). `undefined` mantém o comportamento original do hook.
+  const paginaControlada = filters.page;
 
   const normalized = useMemo(
     () => normalizeFilters({ search, status, segmentId, createdBy, from, to, sortBy, sortAscending }),
@@ -320,6 +337,7 @@ export function useTalkXCampaignList(filters: TalkXCampaignListFilters = {}) {
     page: 1,
   });
   const requestedPage = pagination.recorte === recorteKey ? pagination.page : 1;
+  const paginaPedida = paginaControlada ?? requestedPage;
 
   const fetchCampaignPage = async (target: number): Promise<TalkXCampaignPage> => {
     const { data, error, count } = await buildTalkXCampaignListQuery(normalized, target, pageSize);
@@ -331,13 +349,13 @@ export function useTalkXCampaignList(filters: TalkXCampaignListFilters = {}) {
     // A chave carrega a página PEDIDA (estável). Quando ela não existe mais, a
     // consulta devolve a última página real — mesmo desenho do histórico de
     // chamadas (`useMyCalls`), que também corrige a página dentro do queryFn.
-    queryKey: ['talkx-campaigns', 'list', normalized, requestedPage, pageSize],
+    queryKey: ['talkx-campaigns', 'list', normalized, paginaPedida, pageSize],
     // Mantém a página anterior na tela enquanto a próxima chega (sem piscar).
     placeholderData: keepPreviousData,
     queryFn: async (): Promise<TalkXCampaignPage> => {
-      const requested = await fetchCampaignPage(requestedPage);
+      const requested = await fetchCampaignPage(paginaPedida);
       const lastPage = Math.max(1, Math.ceil(requested.count / pageSize));
-      if (requestedPage <= lastPage) return requested;
+      if (paginaPedida <= lastPage) return requested;
       // A página pedida deixou de existir (exclusão em outra sessão, filtro do
       // servidor): uma consulta extra traz a última página real em vez de
       // devolver tabela vazia anunciando "página 3 de 2".
@@ -351,19 +369,23 @@ export function useTalkXCampaignList(filters: TalkXCampaignListFilters = {}) {
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
   // A página pedida é um teto: enquanto ela não existir, a lista mostra a última
   // página real (a página efetiva vem do resultado da consulta).
-  const page = listQuery.data?.page ?? requestedPage;
+  const page = listQuery.data?.page ?? paginaPedida;
 
   const goToPage = useCallback(
     (next: number) => {
       const target = Number.isFinite(next) ? Math.floor(next) : 1;
-      setPagination({ recorte: recorteKey, page: Math.min(Math.max(1, target), totalPages) });
+      const clamped = Math.min(Math.max(1, target), totalPages);
+      // Página controlada: o chamador é dono do estado (o hook só informa).
+      if (paginaControlada === undefined) setPagination({ recorte: recorteKey, page: clamped });
+      filters.onPageChange?.(clamped);
     },
-    [recorteKey, totalPages],
+    [recorteKey, totalPages, paginaControlada, filters],
   );
 
   const setPageSize = useCallback((next: TalkXCampaignPageSize) => {
     setPageSizeState(next);
-  }, []);
+    filters.onPageSizeChange?.(next);
+  }, [filters]);
 
   useEffect(() => {
     const flushUpdates = () => {
@@ -443,8 +465,13 @@ export function useTalkXCampaignList(filters: TalkXCampaignListFilters = {}) {
     };
   }, [queryClient]);
 
+  const rows = listQuery.data?.rows ?? [];
+  const visibleRows = refinar ? refinar(rows) : rows;
+
   return {
-    campaigns: listQuery.data?.rows ?? [],
+    campaigns: visibleRows,
+    /** Linhas da página exatamente como o servidor devolveu (sem `refinar`). */
+    rows,
     totalCount,
     totalPages,
     page,

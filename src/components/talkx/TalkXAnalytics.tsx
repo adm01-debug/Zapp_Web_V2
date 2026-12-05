@@ -328,7 +328,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
     return (
       <TalkXQueryBoundary
         query={{ isLoading, isError }}
-        entity="as analytics"
+        entity="as analytics do período"
         skeleton={<TalkXSkeletonRows rows={6} />}
         isEmpty={campaigns.length === 0}
         empty={<TalkXEmptyState icon={BarChart3} title="Nenhuma campanha para analisar" description="Execute pelo menos uma campanha para ver os analytics." />}
@@ -411,7 +411,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
         {analyticsError && !current ? (
           // Erro do servidor não é "sem dados": a tela diz que falhou e oferece retentar.
           <div className="col-span-full">
-            <TalkXErrorState entity="estatísticas do período" onRetry={() => { void refetchAnalytics(); }} />
+            <TalkXErrorState entity="as estatísticas do período" onRetry={() => { void refetchAnalytics(); }} />
           </div>
         ) : analyticsPending && !current ? (
           Array.from({ length: 5 }).map((_, i) => <KpiCardSkeleton key={i} />)
@@ -541,7 +541,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
             </div>
           </div>
           {rankingIsError ? (
-            <TalkXErrorState entity="campanhas do ranking" onRetry={() => { void refetchRanking(); }} />
+            <TalkXErrorState entity="as campanhas do ranking" onRetry={() => { void refetchRanking(); }} />
           ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse">
@@ -575,7 +575,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
             </div>
           </div>
           {topSegmentsIsError ? (
-            <TalkXErrorState entity="segmentos" onRetry={() => { void refetchTopSegments(); }} />
+            <TalkXErrorState entity="os segmentos" onRetry={() => { void refetchTopSegments(); }} />
           ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[500px] border-collapse">
@@ -728,7 +728,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
             </select>
             <div className="space-y-2">
               {compareError && !compareStats ? (
-                <TalkXErrorState entity="estatísticas do comparativo" onRetry={() => { void refetchCompare(); }} />
+                <TalkXErrorState entity="as estatísticas do comparativo" onRetry={() => { void refetchCompare(); }} />
               ) : compareRows.map((row) => (
                 <div key={row.label} className="grid grid-cols-2 gap-2 items-center rounded-lg border border-border/60 bg-input/20 px-3 py-2">
                   <div className="min-w-0">

@@ -113,7 +113,7 @@ export function TalkXCampaignScheduled({ campaignId, onBack, onEdit, onStatusCha
   return (
     <TalkXQueryBoundary
       query={{ isLoading, isFetching, isError, error }}
-      entity="campanhas agendadas"
+      entity="as campanhas agendadas"
       onRetry={() => { void refetchCampaigns(); }}
       skeleton={<TalkXSkeletonRows rows={3} variant="cards" />}
       isEmpty={!campaign}

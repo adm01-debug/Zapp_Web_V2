@@ -301,7 +301,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 295. [X073](<lidas-conversa-es-receita-no-talkx-overview-stat-x073.md>) — Lidas/conversões/receita no talkx_overview_stats · **P2** · ✅ IMPLEMENTADO (05/12/2026)
 296. [X075](<benchmarks-e-insights-no-servidor-x075.md>) — Benchmarks e insights no servidor · **P2** · PARCIAL · depende: X074
 297. [X077](<kpis-da-visa-o-geral-vindos-da-rpc-x077.md>) — KPIs da Visão geral vindos da RPC · **P2** · ✅ IMPLEMENTADO
-298. [X078](<listagem-paginada-no-servidor-x078.md>) — Listagem paginada no servidor · **P2** · PARCIAL
+298. [X078](<listagem-paginada-no-servidor-x078.md>) — Listagem paginada no servidor · **P2** · ✅ IMPLEMENTADO (05/12/2026)
 299. [X080](<aa-a-es-de-linha-persistidas-x080.md>) — Ações de linha persistidas · **P2** · ENTREGUE (02/12/2026) · depende: X051
 300. [X083](<colunas-canal-a-cone-ma-dia-interativo-arquivo-x083.md>) — Colunas canal/ícone/mídia/interativo/arquivo · **P2** · PARCIAL · depende: X061, X063
 301. [X084](<rpc-save-talkx-template-versa-o-nota-restauraa-a-x084.md>) — RPC save_talkx_template (versão, nota, restauração) · **P2** · PARCIAL · depende: X083

@@ -116,7 +116,7 @@ export function TalkXCampaignPaceCard({
           Apenas administradores e supervisores veem o orçamento de envio desta campanha.
         </p>
       ) : isError ? (
-        <TalkXErrorState entity="cotas de envio" message={errorMessage ?? undefined} onRetry={onRetry} />
+        <TalkXErrorState entity="as cotas de envio" message={errorMessage ?? undefined} onRetry={onRetry} />
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
