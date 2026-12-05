@@ -339,13 +339,13 @@ export function ScheduledReportsManager() {
               {formErrors.name && <p role="alert" className="text-[12px] text-destructive mt-1">{formErrors.name}</p>}
             </div>
             <div><label className="text-[13px] font-medium mb-1 block">Tipo</label>
-              <Select value={formType} onValueChange={setFormType}>
+              <Select value={formType} onValueChange={(v) => { setFormType(v); revalidate({ report_type: v }); }}>
                 <SelectTrigger aria-label="Tipo" className="bg-input border-border"><SelectValue /></SelectTrigger>
                 <SelectContent>{Object.entries(REPORT_TYPE_LABELS).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div><label className="text-[13px] font-medium mb-1 block">Frequência</label>
-              <Select value={formFrequency} onValueChange={setFormFrequency}>
+              <Select value={formFrequency} onValueChange={(v) => { setFormFrequency(v); revalidate({ frequency: v }); }}>
                 <SelectTrigger aria-label="Frequência" className="bg-input border-border"><SelectValue /></SelectTrigger>
                 <SelectContent>{Object.entries(FREQUENCY_LABELS).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
               </Select>

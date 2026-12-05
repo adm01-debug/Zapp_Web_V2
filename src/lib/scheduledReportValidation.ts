@@ -13,8 +13,12 @@ export const DEFAULT_TRUSTED_EMAIL_DOMAINS = 'promobrindes.com.br';
 /** Limite de destinatários por relatório (mesmo valor da edge). */
 export const MAX_RECIPIENTS_PER_REPORT = 20;
 
-/** Tipos aceitos por `scheduled_report_configs.report_type` (CHECK no banco). */
-export const REPORT_TYPES = ['performance', 'satisfaction', 'sla', 'conversations', 'agents', 'full'] as const;
+/**
+ * Tipos aceitos por `scheduled_report_configs.report_type` (CHECK no banco).
+ * `dashboard` é o default antigo da coluna; a edge o resolve para o resumo
+ * executivo (`CONFIG_TO_REPORT_TYPE` em `send-scheduled-report/index.ts:84`).
+ */
+export const REPORT_TYPES = ['performance', 'satisfaction', 'sla', 'conversations', 'agents', 'full', 'dashboard'] as const;
 
 /** Frequências aceitas por `scheduled_report_configs.frequency` (CHECK no banco). */
 export const REPORT_FREQUENCIES = ['daily', 'weekly', 'biweekly', 'monthly', 'custom'] as const;
