@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "35c3b98f07866e82bc7604c35eade33a5e60ad0e",
+  "commit": "3a74d1ca14f049a752e177fa2d5ef74ef7934e10",
   "branch": "main",
-  "data_commit": "2026-12-05T12:02:14Z",
+  "data_commit": "2026-12-05T12:16:01Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a74d1ca",
+    "data": "2026-12-05",
+    "assunto": "feat(db): dashboard_sentiment_alerts projeta só os campos que a tela usa (DASH-020) (#3548)"
+   },
    {
     "sha": "35c3b98f",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "96de6f21",
     "data": "2026-12-04",
     "assunto": "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)"
-   },
-   {
-    "sha": "0a91a469",
-    "data": "2026-12-03",
-    "assunto": "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)"
    }
   ],
-  "arquivos_mudados_7d": 966,
+  "arquivos_mudados_7d": 967,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15139,
+  "arquivos_total": 15140,
   "arquivos_codigo": 5415,
   "linhas_codigo": 1000383,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1194,
+  "migrations": 1195,
   "cron_jobs": 31,
   "testes": 2982,
   "workflows": 26,

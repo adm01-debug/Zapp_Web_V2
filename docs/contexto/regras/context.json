@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "35c3b98f07866e82bc7604c35eade33a5e60ad0e",
+  "sha": "3a74d1ca14f049a752e177fa2d5ef74ef7934e10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 12:04 UTC",
-  "files_total": 14987,
-  "code_files": 8489,
-  "code_lines": 1282846
+  "generated_at": "2026-12-05 12:18 UTC",
+  "files_total": 14988,
+  "code_files": 8490,
+  "code_lines": 1282925
  },
  "version": "1.3.2",
- "facts_hash": "c7596c7f944c4aa8",
+ "facts_hash": "942c86a99c95ccf9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3101,
+   ".sql": 3102,
    ".tsx": 2616,
    ".ts": 2146,
    ".mjs": 499,
@@ -28179,16 +28179,17 @@
     ]
    },
    "dashboard_sentiment_alerts": {
-    "args": "p_since timestamptz DEFAULT NULL",
-    "returns": "TABLE(id uuid, entity_id uuid, created_at timestamptz, details jsonb)",
+    "args": "p_since timestamp with time zone DEFAULT NULL::timestamp with time zone",
+    "returns": "TABLE(id uuid, entity_id uuid, created_at timestamp with time zone, details jsonb)",
     "lang": "sql",
-    "src": "supabase/migrations/20260925194151_dashboard_e39_sentiment_alerts_rpc.sql",
+    "src": "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT a.id, a.entity_id, a.created_at, a.details FROM public.audit_logs a WHERE public.is_admin_or_supervisor(auth.uid()) AND a.action = 'sentiment_alert' AND (p_since IS NULL OR a.created_at >= p_since) ORDER BY a.created_at DESC;",
+    "body": "SELECT a.id, a.entity_id, a.created_at, CASE WHEN a.details IS NULL THEN NULL::jsonb ELSE COALESCE( ( SELECT jsonb_object_agg(e.key, e.value) FROM jsonb_each(a.details) AS e(key, value) WHERE e.key IN ( 'contact_name', 'sentiment_score', 'consecutive_low', 'agent_name', 'message', 'email_sent' ) ), '{}'::jsonb ) END AS details FROM public.audit_logs a WHERE public.is_admin_or_supervisor(auth.uid()) AND a.action = 'sentiment_alert' AND (p_since IS NULL OR a.created_at >= p_since) ORDER BY a.created_at DESC;",
     "raises": [],
     "tables": [
-     "audit_logs"
+     "audit_logs",
+     "jsonb_each"
     ]
    },
    "dashboard_leaderboard": {
@@ -49687,6 +49688,7 @@
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
+   "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
    "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
    "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
@@ -80401,8 +80403,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1194,
-   "lines": 121272,
+   "files": 1195,
+   "lines": 121351,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -251281,16 +251283,17 @@
     ]
    },
    "dashboard_sentiment_alerts": {
-    "args": "p_since timestamptz DEFAULT NULL",
-    "returns": "TABLE(id uuid, entity_id uuid, created_at timestamptz, details jsonb)",
+    "args": "p_since timestamp with time zone DEFAULT NULL::timestamp with time zone",
+    "returns": "TABLE(id uuid, entity_id uuid, created_at timestamp with time zone, details jsonb)",
     "lang": "sql",
-    "src": "supabase/migrations/20260925194151_dashboard_e39_sentiment_alerts_rpc.sql",
+    "src": "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT a.id, a.entity_id, a.created_at, a.details FROM public.audit_logs a WHERE public.is_admin_or_supervisor(auth.uid()) AND a.action = 'sentiment_alert' AND (p_since IS NULL OR a.created_at >= p_since) ORDER BY a.created_at DESC;",
+    "body": "SELECT a.id, a.entity_id, a.created_at, CASE WHEN a.details IS NULL THEN NULL::jsonb ELSE COALESCE( ( SELECT jsonb_object_agg(e.key, e.value) FROM jsonb_each(a.details) AS e(key, value) WHERE e.key IN ( 'contact_name', 'sentiment_score', 'consecutive_low', 'agent_name', 'message', 'email_sent' ) ), '{}'::jsonb ) END AS details FROM public.audit_logs a WHERE public.is_admin_or_supervisor(auth.uid()) AND a.action = 'sentiment_alert' AND (p_since IS NULL OR a.created_at >= p_since) ORDER BY a.created_at DESC;",
     "raises": [],
     "tables": [
-     "audit_logs"
+     "audit_logs",
+     "jsonb_each"
     ]
    },
    "dashboard_leaderboard": {
@@ -441609,6 +441612,10 @@
    "lines": 18,
    "uses_service_role": true
   },
+  "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql": {
+   "path": "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
+   "lines": 79
+  },
   "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql": {
    "path": "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
    "lines": 110
@@ -445680,10 +445687,19 @@
   }
  },
  "git": {
-  "sha": "35c3b98f07866e82bc7604c35eade33a5e60ad0e",
+  "sha": "3a74d1ca14f049a752e177fa2d5ef74ef7934e10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3a74d1c",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(db): dashboard_sentiment_alerts projeta só os campos que a tela usa (DASH-020) (#3548)",
+    "files": [
+     "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql"
+    ]
+   },
    {
     "sha": "35c3b98",
     "date": "2026-12-05",
@@ -446086,33 +446102,12 @@
     "files": [
      "e2e/multiplix.spec.ts"
     ]
-   },
-   {
-    "sha": "d99417f",
-    "date": "2026-12-03",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#3453)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "scripts/db-audit/grants-baseline.json",
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     8
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    3
    ],
    [
     "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
@@ -446123,11 +446118,19 @@
     2
    ],
    [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
     "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
     2
    ],
    [
     "src/hooks/analytics/useGoalsDashboard.ts",
+    2
+   ],
+   [
+    "docs/DB-INVENTORY.md",
     2
    ],
    [
@@ -446147,8 +446150,8 @@
     2
    ],
    [
-    "supabase/schema-catalog.json",
-    2
+    "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
+    1
    ],
    [
     "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
