@@ -1,0 +1,2690 @@
+# Auditoria do backlog Zapp Web V2 — 05/12/2026
+
+Fonte: docs/pendencias (1.083 cartões → 893 itens distintos) + 98 itens fora de pendencias (planos, auditorias, raiz). Cada item confrontado com código (main f5a8168), banco de produção (só leitura) e regras; mudanças de estado passaram por refutação adversarial.
+
+# docs/pendencias
+
+## ENTREGUE_COM_DEFEITO (128)
+
+- **P1 CRM-R3 — Ativar front (VITE_CRM_INTEGRATION_ENABLED)**
+  - Falta: O dono precisa cadastrar no vault os 2 segredos da fila do CRM. Sem eles, 474 atendimentos encerrados nunca foram enviados ao CRM e a fila está parada desde 05/10.
+  - Evidência: O front está ligado: .env.production:15 VITE_CRM_INTEGRATION_ENABLED=true; src/hooks/system/useCRMIntegrationEnabled.ts:7 (isExternalConfigured && runtimeEnabled); na produção, feature_flags crm.integration=true (atualizada em 13/10). O critério 'ponta a ponta (banco → functions → UI)' falha na sincronização. crm_sync_outbox tem 474 linhas 'pending' (de 26/09 a 05/10), todas com attempt_count=0 e já vencidas, e nenhuma linha nova em 30 dias. O cron crm-sync-outbox (jobid 22) roda a cada 2 min com 'succeeded', mas public.crm_sync_outbox_cron_enabled() retorna false: os segredos do vault 'crm_sync_outbox_url' e 'crm_sync_outbox_cron_secret' não existem (contagem 0). Por isso trigger_crm_sync_outbox() sai sem chamar a edge crm-integration (action processOutbox). Não foi possível confirmar se a edge está publicada nem se tem EXTERNAL_SUPABASE_*: o snapshot edge-functions.md está sem Management API.
+- **P1 DASH-006 — Dicionário de indicadores**
+  - Falta: Corrigir no dicionário a fonte da taxa de SLA (hoje cita uma função do banco que não existe) ou mergear a PR #3578
+  - Evidência: docs/dashboard/DICIONARIO-INDICADORES.md existe (commit fd9867a19, #3581) com população/janela/fonte por KPI. Mas a linha 'Taxa de 1ª resposta no prazo' aponta como fonte a RPC `sla_first_response_metrics(p_since)` (DASH-031), que não está no banco: grep em supabase/functions.md do snapshot não acha a função; ela só existe na PR aberta #3578 (open_prs.tsv). Hoje a taxa sai de useSLAMetrics.ts (leitura paginada de conversation_sla + slaFirstResponse.ts).
+- **P1 DASH-022 — Autoria e fila do momento do fato**
+  - Falta: Fazer o SLA por atendente contar como violada a conversa que estourou o prazo sem resposta, igual ao número geral
+  - Evidência: Prod sla_first_response_by_actor existe (migration 20261129170000 no ledger, migrations.md:1184) e useSLAMetrics.ts:141 a chama. Mas a RPC só conta violação quando há carimbo de resposta (`count(*) filter (where avaliado and breached)`, com avaliado = first_response_at is not null), e manda para 'pending' a violação sem carimbo. A regra única em src/hooks/sla/slaFirstResponse.ts:28 diz que a violação manda (`if (row.first_response_breached) return 'breached'`). Resultado: o SLA por agente diverge do total geral. Além disso, sem evento a RPC cai em `coalesce(agent_no_fato, current_agent)`, que é o dono atual.
+- **P1 DASH-035 — Heatmaps agregados no banco**
+  - Falta: Criar no banco a contagem por dia da semana × hora para o mapa de calor de conversas, que hoje mostra no máximo ~1000 mensagens
+  - Evidência: ActivityHeatmap.tsx:70 usa rpc('messages_daily_counts') (existe em prod, functions.md:295; migration 20261129150000 no ledger). Mas o mapa dia×hora da mesma tela (DashboardView.tsx:333 `<ConversationHeatmap />`) lê messages cru de 30 dias sem paginação nem agregação (src/components/dashboard/ConversationHeatmap.tsx:59-62), então para no limite de linhas do PostgREST. O critério pede 'buckets dia/hora no servidor', e não existe RPC de hora. reports/ConversationHeatmap.tsx:50 pagina, mas baixa as linhas todas.
+- **P1 E37 — Departamento → conexão**
+  - Falta: O Salvar funciona, mas o departamento nunca fica ligado a um número de WhatsApp: a URL digitada se perde e não há como escolher a conexão.
+  - Evidência: useDepartmentManagement.ts:253-257 chama rpc('set_department_whatsapp_config') só com p_department_id, p_whatsapp_mode e p_api_key, sem p_instance_id. A função em produção aceita p_instance_id e grava departments.whatsapp_instance_id (linha 27 do snapshot). Fora de types.ts, nenhum arquivo do front usa whatsapp_instance_id. O comentário em useDepartmentManagement.ts:236-238 admite que evolution_url 'não é gravado'. Mesmo assim, DepartmentWhatsAppView.tsx:98-106 mostra o campo 'URL da Evolution API' e o envia (:44), e o valor se perde.
+- **P1 E43 — Remover ações que a GO não tem**
+  - Falta: Em cada aba nova, o primeiro clique nesses botões ainda dá erro antes de eles sumirem. O sistema precisa saber que o número é Evolution GO e escondê-los desde o início.
+  - Evidência: src/hooks/evolution/useUnsupportedActions.ts:13 cobre só 4 ações (toggle-ephemeral, invite-info, send-template, set-presence). A marca só é feita depois de a Edge responder notSupported (markUnsupported) e fica no sessionStorage da aba. O hook é usado em 6 componentes (SendTemplateDialog, WhatsAppTemplatesManager, InstanceSettingsDialog, InstancePresenceTab, GroupsView, GroupEvolutionDialogs). MessageContextActions.tsx foi apagado (ls: No such file). O critério 'limpar ~45 ações' ficou sem prova por leitura nesta revisão. O próprio cartão reconhece que a primeira tentativa ainda falha.
+- **P1 F76 — Bloco de texto com contador/validação**
+  - Falta: Travar o envio, e ajustar o contador, quando a mensagem passa do limite de caracteres da conexão escolhida.
+  - Evidência: O contador e a trava de 65.536 caracteres funcionam (MultiplixView.tsx:524 canSubmit e :1013 limit={MULTIPLIX_MESSAGE_MAX_CHARS}). O seletor de conexão existe e a escolha chega até a edge (MultiplixView.tsx:536 e :998, multiplix-dispatch/index.ts:222). Quando o texto passa do max_chars da conexão escolhida, aparece só um aviso (MultiplixConnectionPicker.tsx:32-33 e :64-68). O canSubmit (MultiplixView.tsx:524) não olha esse teto e o contador continua mostrando /65536. Resultado: o disparo sai e os destinatários caem como 'skipped' no envio (multiplix-send/index.ts:745-757, connectionCapabilityDenial). Isso é justamente o 'erro só aparece no envio' que o cartão quer eliminar.
+- **P1 GO-02 — Configurações da instância (rejeitar chamadas, sempre online, ler mensagens, ignorar grupos, sincronizar histórico completo)**
+  - Falta: Na conexão de produção (Evolution GO) a aba Configurações mostra erro com 'Tentar de novo' que nunca resolve; precisa dizer que o provedor não oferece esses ajustes e esconder/desabilitar os campos
+  - Evidência: evolution-api/index.ts:381 provedor padrão 'go'; index.ts:1374-1380 get/set-settings → goActionNotSupported (comentário promete 'a tela marca os campos como indisponíveis'); useEvolutionApiCore.ts:152-158 transforma notSupported em exceção; InstanceSettingsDialog.tsx:104-107 cai no catch → setErroConfig(ERRO_CONFIG) e zera camposIndisponiveis; l.211 mostra erro com 'Tentar de novo'. Não há useIsUnsupported para settings (ACOES em useUnsupportedActions.ts só tem toggle-ephemeral/invite-info/send-template/set-presence)
+- **P1 IA-049 — Registro de consumo nunca perdido**
+  - Falta: Confirmar o secret AI_OUTBOX_HMAC_SECRET nas edges e criar algo que leia outbox_events, ou tirar essa gravação que ninguém usa
+  - Evidência: A fila principal funciona: consultei a produção. A tabela ai_usage_outbox tem 4 linhas e todas foram processadas (são testes de 07/11). O cron ai-usage-outbox-drain está ativo a cada 10 min, com 0 falhas em 1008 execuções em 7 dias (última em 05/12 03:03). Ele chama reprocessarLogEssencial (ai-usage-outbox-drain/index.ts:130). O defeito: o registro paralelo em outbox_events (_shared/ai-usage.ts:819-834) grava numa tabela que nada lê. Grep em src, api, server, scripts e functions só acha quem grava. A tabela tem 0 linhas. Esse registro depende do secret AI_OUTBOX_HMAC_SECRET (ai-usage.ts:675; sem ele nada é gravado), e não dá para confirmar por leitura se o secret existe nas edges. A falta dele não quebra a fila principal
+- **P1 IA-073 — Proteger números/condições**
+  - Falta: Mostrar ao atendente que a reescrita foi cancelada para não mudar um valor (preço, prazo ou data) e qual valor foi protegido, em vez da mensagem de sucesso. Vale para os dois botões de reescrita.
+  - Evidência: O servidor está certo: supabase/functions/ai-enhance-message/index.ts:86-124 confere os números, tenta de novo uma vez e, se ainda faltar valor, devolve o texto original com reverteuPorNumeros, numerosPerdidos e aviso. A tela não usa nada disso. As duas telas que chamam essa função, src/components/inbox/chat/AIRewriteButton.tsx:62-71 e src/components/inbox/chat/AIEnhanceButton.tsx:73-87, só leem data.enhanced e mostram 'Mensagem reescrita com IA!' ou 'Mensagem aprimorada!', mesmo quando a reescrita foi cancelada. Buscar reverteuPorNumeros e numerosPerdidos em src não acha nada.
+- **P1 IA-093 — Registro de compromissos**
+  - Falta: Guardar quem prometeu (separado de quem anotou), a condição e a situação da promessa, e criar as promessas a partir da memória da IA.
+  - Evidência: NotesTab.tsx:204 mostra 'Por: {note.author?.name}', ou seja, quem registrou a nota e não quem prometeu, e :205 mostra o selo 'Vencida'. As colunas reais de contact_notes são id, contact_id, author_id, content, created_at, updated_at, category, is_done, due_date e is_pinned: não há responsável, condição nem situação proposta/confirmada/cancelada. SQL em produção: 0 linhas com category='promise'. O próprio cartão (registro-de-compromissos-ia093.md) lista os 4 itens que faltam. Nenhuma PR aberta.
+- **P1 IA-107 — Transferência real para humano**
+  - Falta: Quando o bot desistir, mandar a conversa para a fila ou para um atendente e avisar a equipe. Depois, ligar o bot em produção (flag e fluxo), o que é decisão do dono.
+  - Evidência: O webhook já chama o bot (evolution-webhook-messages.ts:1404, triggerChatbotL1IfNeeded :872). Quando a resposta não é tratada ou vem vazia, ele só faz return (:947-948, comentário 'o atendente assume'): ninguém põe a conversa numa fila, atribui atendente, registra posse ou avisa a equipe. SQL em produção: 0 flags ai.capability.chatbot*, 0 chatbot_flows ai_l1 ativos, 0 chatbot_executions e 0 linhas em conversation_ownership.
+- **P1 L-04 — Chatbot / fluxos e Chatbot L1**
+  - Falta: Criar o motor que executa os fluxos visuais e registra cada execução; o L1 só responde depois de ligar a flag, ter o segredo e criar um fluxo ai_l1.
+  - Evidência: O L1 está ligado ao webhook: _shared/evolution-webhook-messages.ts:872 (triggerChatbotL1IfNeeded), chamado em :1405. Mas só responde se existir o segredo CHATBOT_L1_WEBHOOK_SECRET (:889-893) e se a flag estiver ligada (:896). Os fluxos visuais não têm motor, como admite src/components/chatbot/ChatbotHonestNotice.tsx:3-12. Em produção, chatbot_flows e chatbot_executions têm 0 linhas (SELECT count). O critério do cartão (gatilhos keyword, first_message, menu, webhook e schedule) não foi atendido.
+- **P1 SB-91 — Ligar crm.integration e verificar com contatos reais**
+  - Falta: Abrir o painel com 5 contatos reais, confirmar que a RPC existe no banco do Singu e registrar a evidência
+  - Evidência: A parte 'ligar' está feita: .env.production:15 VITE_CRM_INTEGRATION_ENABLED=true, e flag-impacto.md registra a flag true em produção desde 13/10. A parte 'verificar' não: flag-impacto.md:83-89 diz que faltam a checagem com 5 contatos reais e a confirmação da RPC get_contact_sidebar_by_phone no Singu. Também fica aberto que a edge só relê a flag nas ações de e-mail. A decisão do dono (D1) não bloqueia mais, porque a flag já está ligada
+- **P1 SL-003/SL-102 — Monitor de uptime externo + SLO**
+  - Falta: O site só é checado uma vez por hora pelo GitHub; falta um monitor externo de minuto a minuto com histórico de disponibilidade para medir a meta de 99,9% (escolha/conta do serviço é decisão do dono).
+  - Evidência: .github/workflows/front-release-targets.yml:12-13 cron '17 * * * *' roda scripts/vercel/verify-release-targets.mjs:158 (GET /version.json); falha abre issue via notifica-falha-main.yml:20-22 — critério literal 'check de /version.json com alerta' existe, mas só de hora em hora. docs/runbooks/slo.md:59 marca o SLO 'Front disponível 99,9%' como PARCIAL (falta cadência de 1 min e histórico); nenhum UptimeRobot/BetterStack fora de docs (grep).
+- **P1 SL-136 — Aposentar dispatcher N8N**
+  - Falta: Desligar e arquivar os 3 workflows Graph Sync (o Heartbeat ainda está ligado) e trocar a credencial que ficou gravada nos nós.
+  - Evidência: Consulta n8n search_workflows('Graph Sync') feita agora: 'Graph Sync — Dispatcher' 67dWSoWEPUGTX5mA active:false, '— GitHub Webhook' active:false, mas '— Heartbeat Monitor' qWH83goQCASyCXJW segue active:true. Nenhum dos três está arquivado. O cartão ainda lista 'rotacionar credencial' como pendente e depende de uma pessoa (Joaquim).
+- **P1 SLA-ESC — Escalonamento automático de SLA (DOC-CRON-001)**
+  - Falta: Ninguém é avisado quando a conversa passa de 150/200/300% do prazo: falta o aviso (n8n ou o canal sla_alert_events). Também é preciso revisar as 769 violações graves abertas e entender por que nunca aparece violação de primeira resposta.
+  - Evidência: SQL somente leitura em produção hoje: cron sla-escalation-5min ativo=1, 288 execuções ok em 24h; sla_violations tem 923 linhas, 769 abertas na faixa 300% e 0 de first_response; a coluna notified_at não existe (information_schema=0), embora o cartão diga que existe. A migration 20261129120000_slaesc_escalonamento_automatico.sql:51-64 também não cria essa coluna. Painel ligado: src/pages/SLAHistory.tsx:6,34 com rota em src/routes/AppRoutes.tsx:21,141. Nenhuma edge em supabase/functions lê sla_violations, e o próprio cartão registra que o webhook n8n do aceite não foi criado.
+- **P1 T94/T95 — Deploy das Edges e verificação em produção**
+  - Falta: Ver qual Edge reprovou na checagem de saúde depois do último deploy, corrigir e rodar o deploy de novo até ficar verde
+  - Evidência: O deploy automático existe (.github/workflows/deploy-functions.yml:35, push na main). O run mais recente, 47316530639 (main, sha bb6eda6, 2026-12-04 10:30), falhou no passo 23, 'Verificação de saúde pós-deploy (5 min)'. Correção da evidência anterior: a falha não foi a trava de refs/heads/main (:134-135). Os 7 runs anteriores, de 01/12 a 03/12, deram success. Desde então não houve run verde que prove as Edges saudáveis em produção.
+- **P1 TC-005 — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal)**
+  - Falta: Mostrar o botão de gestão ao admin, passar membros e auditoria por função segura do banco e permitir que o admin abra qualquer canal
+  - Evidência: Parte foi feita: a RPC set_department_whatsapp_config é chamada em src/hooks/team-chat/useDepartmentManagement.ts:253, e o convite passa pela RPC create_department_invite (:136). O resto continua errado. src/components/team-chat/TeamChatView.tsx:122-128 renderiza TeamConversationList sem canManageDepartments, então o botão de gestão (TeamConversationList.tsx:232) nunca aparece e isAdmin (:257) fica sempre false. Os membros mudam por UPDATE direto em profiles (useDepartmentManagement.ts:179-180 e :203-204), e a auditoria é inserida pelo front (:159, :183, :207). Isso contraria o critério 'Tudo por RPC segura; admin acessa qualquer canal' do cartão.
+- **P1 X141 — RPCs paginadas de destinatários e linha do tempo**
+  - Falta: A linha do tempo do Monitor ao vivo continua cortada em 50 eventos. Basta trocar pelo hook que já pagina, sem depender da RPC. Aplicar a RPC no banco é opcional e é DDL do dono.
+  - Evidência: Destinatários estão OK: a RPC talkx_campaign_recipients_page está em produção (functions.md:472) e é usada em useTalkXRecipientsPage.ts. A linha do tempo pagina por cursor em useTalkXCampaignTimeline.ts:86-92, mas só o relatório usa esse hook (TalkXCampaignReport.tsx:380). O Monitor ao vivo continua em useTalkXEvents.ts:46 .limit(50) (TalkXLiveMonitor.tsx:63). A RPC talkx_campaign_timeline_page não existe em produção: a migration 20261011003004 tem 0 statements (migrations.md:918).
+- **P2 ARQ-NP4 — Encaminhar para grupos**
+  - Falta: Encaminhar mensagem/arquivo para grupo de WhatsApp ainda não funciona; falta ligar o encaminhamento à função de envio para grupos que já existe no banco.
+  - Evidência: Só o erro foi resolvido, escondendo a aba: ChatDialogs.tsx:71 e FilesTab.tsx:659 passam targets="contacts", e com isso ForwardMessageDialog.tsx:50 deixa allowGroups=false. O critério de aceite do cartão ('Caminho de envio para whatsapp_groups') não foi cumprido: useChatPanelHandlers.ts:445 continua recusando grupos com 'ainda não é suportado'. O comentário em :444 diz que grupo não tem destino seguro, mas isso está desatualizado: a RPC enqueue_group_outbound_message existe em produção (snapshot functions.md:161) e já é usada pelo módulo de grupos (src/hooks/groups/actions.ts).
+- **P2 DASH-004 — Comparar repositório × banco**
+  - Falta: Gerar a comparação das funções do Dashboard (código × banco) e consertar o coletor, que hoje não traz os 32 agendamentos nem a lista de edges.
+  - Evidência: A leitura de produção só com SELECT existe: o snapshot (scripts/supabase_snapshot/snapshot.py) gera functions.md, que tem 13 entradas dashboard_*. Não existe a comparação das RPCs do Dashboard entre o código do repositório e o banco: nenhum script ou documento faz isso (grep em scripts/ e docs/dashboard). O coletor também tem defeitos comprovados hoje. O cron.md do snapshot diz '_nenhum_', mas em produção 'select count(*) from cron.job' = 32. O edge-functions.md diz 'Management API desabilitada: defina SUPABASE_PROJECT_REF e SUPABASE_ACCESS_TOKEN'.
+- **P2 DASH-078 — Capacidade configurada**
+  - Falta: O alerta de capacidade compara mensagens previstas com número de atendentes e acusa risco à toa; falta uma capacidade real configurável (mensagens/hora por atendente) e a linha do gráfico não aparece.
+  - Evidência: O 35 fixo saiu (src/hooks/business/useDemandPrediction.ts:109-112). Mas em useDemandPrediction.ts:141, capacityRisk = maxPredicted > currentCapacity. O pico previsto é em mensagens (DemandPrediction.tsx:89 mostra 'N msgs'). A capacidade vem de useOnlineCapacity.ts:28-58, que é a contagem de atendentes online (DemandPrediction.tsx:26-29, subtítulo '{n} atendentes online' em :94-96). São grandezas diferentes, e o card dá 'Em Risco' sempre que o pico em mensagens passa do número de pessoas. DashboardView.tsx:329 monta <DemandPrediction /> sem a prop currentCapacity, então a linha 'Capacidade' do gráfico (:148) nunca é desenhada, mas a legenda 'Capacidade Máxima' (:165) aparece sempre. Não existe capacidade configurável.
+- **P2 DASH-089 — Acessibilidade das 9 abas**
+  - Falta: Falta medir e corrigir o contraste (tema claro e escuro, desktop e celular) e os nomes acessíveis das 9 abas do dashboard, incluindo texto alternativo nos gráficos.
+  - Evidência: O cartão diz 'IMPLEMENTADO — PR #3497', mas só a parte de teclado (A11Y-09: <button> dentro de CollapsibleTrigger, com o teste ProgressiveDisclosure.a11y.test.tsx) foi feita. O próprio cartão (docs/pendencias/acessibilidade-das-9-abas-dash089.md:4-5) admite que o E2E de color-contrast das 9 abas não foi escrito e que A11Y-01/03/05/07/08/10-13 não foram reverificados. O único e2e/*.spec.ts com color-contrast é o e2e/a11y-contraste.spec.ts, e ele mede contatos e talkx (:128, :225, :253), não o dashboard. dashboard-smoke.spec.ts só confere aria-selected e o tabpanel. O cartão A11Y-14 (gráficos sem alternativa textual) continua com estado NÃO IMPLEMENTADO. O critério 'Teclado, nomes, contraste' está coberto só em teclado.
+- **P2 E87 — Quarentena E2E formal**
+  - Falta: Levar o fixme da telefonia para a quarentena com issue e prazo (ou corrigir o defeito)
+  - Evidência: A estrutura existe: e2e/quarantine.js com a lista vazia e playwright.config.ts:31 com testIgnore. A checagem de prazo roda no CI, ao contrário do que dizia a evidência anterior: scripts/ci/check-quarantine.unit.mjs:68-77 valida o repositório real com a data de hoje e é executado por 'node --test scripts/ci/*.unit.mjs' no job node-scripts. O defeito que sobra: e2e/telefonia.spec.ts:297 tem um test.fixme solto (número fora do Brasil vira +55), sem issue e sem prazo, fora da quarentena
+- **P2 F60 — Capacidades da conexão**
+  - Falta: Fazer o servidor recusar disparo por conexão que o usuário não pode usar (hoje só a tela esconde).
+  - Evidência: multiplix-dispatch/index.ts:79,93 só confere que whatsapp_connection_id tem formato de UUID (z.string().uuid()) e repassa o valor direto para a RPC (:222). multiplix-audience/index.ts:298,595 faz o mesmo. Em produção, multiplix_create_draft só grava a coluna (functions/public/multiplix_create_draft__*.sql:126-129), sem conferir fila, departamento ou status da conexão. O filtro por fila existe só no front, como o próprio cartão admite. A parte de UI está ligada: ConnectionCapabilitiesDialog em ConnectionCard e MultiplixConnectionPicker em MultiplixView.
+- **P2 F80 — Monitor com erro legível e paginação**
+  - Falta: Traduzir para português o motivo da falha de cada destinatário no monitor.
+  - Evidência: Paginação resolvida: o limit(500) virou páginas de 500 até 10.000, com aviso de amostra (useMultiplixDispatches.ts:184-194 e :259-290). Os erros de leitura do disparo saem traduzidos (MultiplixMonitor.tsx:49-66). Já o erro de cada destinatário aparece cru (MultiplixMonitor.tsx:182 `{r.error_message}`), sem tradução no front. O worker grava textos técnicos nesse campo: 'multiplix_block_resolution_failed: ...' (multiplix-send/index.ts:709), 'Provider outcome unknown: ...' (:1183) e a mensagem de exceção crua (:1170).
+- **P2 F90 — E2E no e2e-logado.yml**
+  - Falta: O teste do Multiplix usa respostas simuladas. Faltam um teste contra o banco descartável de verdade (confirmar, gerar a fila e ver o servidor recusar) e os testes de escopo e de 'Singu fora'.
+  - Evidência: A parte 'CI que conclua' está resolvida: e2e/multiplix.spec.ts roda no projeto chromium-authenticated (playwright.config.ts:134-135; o testIgnore não o exclui), e o e2e-logado.yml executa esse projeto (:52-58). A suíte passou em 7 de 8 execuções da main em 04/12 (por exemplo, run 47421681642). A outra metade do critério, 'teste com fluxo real', não foi atendida. O backend do teste é falso: as edges multiplix-audience, multiplix-dispatch e multiplix-send respondem por page.route (multiplix.spec.ts:246, :264, :342), o resto da rede é bloqueado (:402-405) e o 'confirm' devolve sucesso fabricado (:295). O teste cobre seleção (:459), prévia (:602), botões desabilitados (:543-544) e monitor (:624). Faltam, porém, o caso de confirmação recusada pelo servidor (confirm_required só aparece em comentário, :62) e os testes de escopo e de degradação previstos em PLANO_FINALIZACAO_MULTIPLIX_100_ETAPAS_2026-09-29.md:179, item ainda marcado [ ].
+- **P2 IA-080 — Gerar → usar → aprovar → enviar**
+  - Falta: Ligar o painel Radar fase 7 e os dois botões de reescrita à marcação da sugestão, definir a etapa de aprovação e mostrar numa tela quanto o atendente muda as sugestões da IA.
+  - Evidência: O caminho gerar → usar → enviar existe e está ligado: src/lib/aiDraftOrigin.ts é usado em AiTab.tsx, ChatInputArea.tsx, ChatPanel.tsx e useChatPanelHandlers.ts:152. Depois do envio, src/hooks/copilot/useCopilotFeedback.ts:78 grava em copilot_feedback com feedback_type='edit_distance'. A tabela existe em produção com o CHECK e as regras de acesso de insert e select (tables.md:80). O critério do cartão ('transições formais até o envio') não está todo coberto: não existe uma etapa de aprovação separada; RadarPhase7Panel.tsx, AIRewriteButton.tsx e AIEnhanceButton.tsx não usam aiDraftOrigin (o grep não acha); e o próprio cartão admite essas lacunas e que nenhuma tela mostra a métrica (só useCopilotFeedback.ts grava edit_distance).
+- **P2 IA-098 — Resolver identidades com cautela**
+  - Falta: No atendimento por WhatsApp, avisar quando o telefone bate com mais de um contato do CRM e deixar o atendente escolher, como já é feito no e-mail.
+  - Evidência: A ambiguidade só aparece para o usuário no e-mail: crm-integration/index.ts:733-738 devolve status 'ambiguous' com os candidatos, e EmailContactPanel.tsx:251 (usado em EmailChatInbox.tsx) pede para escolher a empresa. No WhatsApp, que é o canal principal, resolveContactLookupBatch (crm-integration/index.ts:262-275) descarta em silêncio o telefone ambíguo ou divergente (fail-closed). Nada mostra a ambiguidade: grep por 'ambig' em src/ só acha o fluxo de e-mail. Isso evita misturar históricos, mas não deixa a ambiguidade explícita, como pede o aceite.
+- **P2 IA-124 — Transcrição automática controlada**
+  - Falta: A transcrição automática falha em 100% dos áudios em produção. Falta corrigir a causa e pôr um teto de gasto por serviço.
+  - Evidência: Dedupe feito: trava atômica em _shared/evolution-webhook-messages.ts:1538-1541 (update processing só se null/pending/failed). Sem orçamento: grep 'budget|quota|ai_usage|enforceRateLimit' em ai-transcribe-audio/index.ts = vazio. Produção (SQL de leitura em 05/12): áudios com 4641 failed e 352 pending, nenhum completed; últimos 7 dias = 737 failed, último em 04/12 21:00, ou seja, segue falhando.
+- **P2 IA-126 — Confirmação de áudio enviado**
+  - Falta: Trocar a mensagem 'Áudio enviado!' do trocador de voz pelo aviso 'na fila' e pelo status da bolha.
+  - Evidência: No inbox o TTS foi corrigido: ChatInputToolbars.tsx:24 'Áudio na fila de envio' via successToast (:94). Mas o VoiceChangerPicker, também montado no inbox (ChatInputToolbars.tsx:72), ainda chama toast.success('Áudio enviado! 🎤') em VoiceChangerPicker.tsx:328 assim que o envio é aceito, sem confirmação de entrega. O próprio cartão admite que isso ficou de fora.
+- **P2 IA-129 — Comandos de voz autenticados e por papel**
+  - Falta: Pedir confirmação antes de comandos de voz que mudam dados e ligar essa ação a uma tela; hoje nenhuma tela chama a função.
+  - Evidência: Sessão e papel checados em voice-copilot-action (authz em _shared/voice-copilot-authz.ts para assign_conversation). Mas grep 'confirm' em voice-copilot-action/index.ts = vazio: os efeitos rodam sem confirmação, e o cartão exige 'Sessão + permissão + confirmação'. Nenhum código do front chama a edge: grep 'voice-copilot' em src só acha o comentário em src/lib/postgrestFilters.ts:16.
+- **P2 IA-139 — Anexos no contexto da análise**
+  - Falta: A análise do servidor precisa ler transcrição, legenda e nome do arquivo, e o webhook precisa gravar legenda e nome do arquivo. Hoje a IA quase nunca recebe o conteúdo dos anexos.
+  - Evidência: O enriquecimento existe só no cliente: AIConversationAssistant.tsx:119 usa conteudosParaIA apenas quando !serverPeriod. Pelo servidor, _shared/ai-conversation-pipeline.ts:118 lê só 'id, sender, content, message_type, created_at', sem transcription/caption/media_filename. O webhook não grava legenda nem nome de arquivo: grep 'caption|media_filename' em evolution-webhook-messages.ts = 0. A transcrição está em 0 completed em produção (SQL 05/12).
+- **P2 IA-142 — Origem de cada informação**
+  - Falta: O selo de origem aparece só na Previsão de Churn; falta colocá-lo nas demais telas com informação gerada por IA, calculada ou importada.
+  - Evidência: O selo src/components/ui/info-origin-badge.tsx:45 cobre os 4 tipos (gerado, calculado, manual, importado), mas o único lugar que o usa é src/components/ai/ChurnPredictionDashboard.tsx:267 (grep em src sem testes). Ali a origem é sempre 'calculado' (linha 111). O próprio cartão docs/pendencias/origem-de-cada-informaa-a-o-ia142.md admite 'Fora: o selo nas demais telas com score'. O critério de aceite pede integração ponta a ponta, e só uma tela tem o selo. A PR #3622 (aberta, 04/12) ainda mexe no rótulo de IA do churn.
+- **P2 L-14 — Métricas de satisfação**
+  - Falta: Depende de o envio de CSAT (L-12) e de NPS (L-13) funcionar para a tela mostrar dados reais.
+  - Evidência: A tela está ligada: src/components/dashboard/DashboardView.tsx:17 importa e :363 renderiza <SatisfactionMetrics />. Mas em produção csat_surveys e nps_surveys têm 0 linhas (SELECT count), então a tela não mostra dado real. Existe o job csat-reply-capture-tick (*/2), mas nenhuma pesquisa foi criada.
+- **P2 L-19 — Relatórios agendados por e-mail**
+  - Falta: Mergear as PRs abertas, conferir a chave do Resend e fazer um envio real de teste para um e-mail.
+  - Evidência: O agendamento existe: o job send-scheduled-report-trigger roda a cada 2 minutos e estava ativo; as últimas execuções às 03:10, 03:12 e 03:14 UTC de 05/12 deram 'succeeded' (cron.job_run_details). A migration é supabase/migrations/20261120080000_scheduled_report_cron.sql. A tela está ligada em DashboardView.tsx:19 e :376 (ScheduledReportsManager). Mas scheduled_report_configs e scheduled_report_attempts têm 0 linhas em produção, ou seja, nenhum envio real aconteceu. O envio depende de RESEND_API_KEY (send-scheduled-report/index.ts:208), que não foi conferido. Há 4 PRs abertas no mesmo tema: #3582, #3574, #3573 e #3565.
+- **P2 L-38 — Whitelist de IP, IP bloqueado, bloqueio por país**
+  - Falta: Um IP ou país bloqueado com sessão válida ainda usa cerca de 25 edges (envio Talk X, copiloto, convite, e-mail) e o banco direto; falta aplicar a política nessas entradas.
+  - Evidência: O item do cartão está feito: requireAuth chama resolveNetworkPolicy e nega com 403/503 (supabase/functions/_shared/validation.ts:534-557); a RPC resolve_network_policy lê ip_whitelist, blocked_ips, geo_blocking_settings, allowed_countries e blocked_countries (snapshot resolve_network_policy.sql:56-98); as telas existem (IPWhitelistPanel.tsx, BlockedIPsPanel.tsx, useGeoBlocking.ts:123/175) e os deploys das edges deram certo (gh run 47216384635). Defeito: das 94 edges, só 40 usam requireAuth. Outras 25 autenticam o usuário por conta própria (auth.getUser) e não consultam a política de rede, por exemplo talkx-send/index.ts:194, copilot-live/index.ts:51, invite-user/index.ts:89, gmail-send, send-email, external-db-proxy e talkx-ai; contagem feita com grep -L requireAuth | xargs grep -l auth.getUser. Fora isso, o PostgREST, acessado direto pelo front, não aplica bloqueio de IP ou país. O país depende do cabeçalho cf-ipcountry (request-policy.ts:41), e não dá para confirmar por leitura que ele chega às edges do Supabase.
+- **P2 L9 — hasPermission no servidor**
+  - Falta: A checagem no servidor vale só para envio de mensagens, Multiplix e poucas outras ações; as demais ações protegidas confiam só na checagem feita no navegador.
+  - Evidência: A RPC public.user_has_permission (SECURITY DEFINER) existe em produção (snapshot functions.md:563). Ela é chamada por funções do banco (enqueue_outbound_message, edit_message, dispatch_scheduled_messages, enqueue_group_outbound_message, app_bootstrap), por edges (multiplix-send, multiplix-audience, crm-integration) e por só 2 policies (grep em policies.md = 2). No front, hasPermission em usePermissions.ts:134 apenas checa uma lista carregada no navegador (userPermissions.includes). O checkPermissionServer (:124) existe, mas a checagem padrão é a do cliente, e a imposição no servidor fica restrita a poucos objetos.
+- **P2 R2-INB-021 — Favoritar/Fixar mensagem, Responder depois, Reportar, "Adicionar tag" no header, /note e /tag**
+  - Falta: Pôr de volta 'Adicionar tag' no cabeçalho da conversa e os comandos /note e /tag, cada um com ação real
+  - Evidência: Fixar, Favoritar, Responder depois e Denunciar voltaram: MessageActionMenuItems.tsx:13-16,62-66,137 usa useMessagePins, useMessageFavorites e useReportMessage. As tabelas public.message_pins, message_favorites e message_reports existem em produção, com RLS (snapshot tables.md:127-130). O que continua fora: 'Adicionar tag' no cabeçalho (chat/ChatPanelHeader.tsx:269-270, comentário de remoção) e os comandos /note e /tag (slashCommandsData.ts, comentário R2-INB-021 dizendo que saíram da lista). Existe /whisper, mas ele não substitui /note nem /tag.
+- **P2 SL-103 — Initial JS ≤ 300 KB**
+  - Falta: A meta era 300 KB, mas o limite do CI foi afrouxado para 325 KB e já houve medição de 323 KB; o carregamento inicial pode estar acima da meta sem o CI acusar.
+  - Evidência: performance-budget.json initial-js maxKB=325 (nota: 300 em 12/10, relaxado para 325 em SL-103D 26/10); gate em .github/workflows/ci.yml:322-323 (bundle-budget.mjs) aceita até 325. Medições conflitantes: nota do budget cita ~292-294 KB, mas docs/_arquivo/RELATORIO_CI.md:26 (31/10) mediu 323,0 KB gzip — acima da meta de 300. Medição atual NÃO VERIFICADA (sem node_modules/dist neste ambiente).
+- **P2 X002 — Placar automático do V4**
+  - Falta: O placar existe, mas lê uma avaliação congelada e continua mostrando 2 de 200. Falta reavaliar o P046 ou trocar a fonte do placar para refletir o que já foi entregue.
+  - Evidência: scripts/talkx/v4-status.mjs:11-14,37-40: a única fonte é docs/reconciliation/tasks/P046.json e só conta STATUS_CONCLUIDO='DONE_VERIFIED'. Pela leitura de P046.json: DONE_VERIFIED=2, PARTIAL=114, NOT_IMPLEMENTED=50, e X055 aparece como NOT_IMPLEMENTED e X050/X053 como PARTIAL, mas os três já existem no código. docs/talkx/v4/STATUS.md segue em '2 de 200', com a Fase 5 em 0/15.
+- **P2 X063 — Modelo de mensagem interativa**
+  - Falta: O modelo de mensagem não guarda nem valida botões/enquete; isso só existe dentro da campanha.
+  - Evidência: Na campanha está pronto: talkx_campaigns.interactive (coluna 79) tem CHECK talkx_campaigns_interactive_valid via talkx_interactive_is_valid (tables/public/talkx_campaigns.md:218,234). O editor TalkXInteractiveEditor está no TalkXCampaignWizard.tsx:733, e talkx-send/process-recipient.ts:516,672 envia. No modelo (template) não: talkx_templates.interactive (coluna 18) não tem CHECK, só existem os de channel, icon, media_type e status (tables.md:211). grep por 'interactive' em TalkXTemplates.tsx e TalkXTemplateEditor.tsx não acha uso real. Nenhuma linha usa interativo em produção (0 campanhas e 0 modelos).
+- **P2 X073 — Lidas/conversões/receita no talkx_overview_stats**
+  - Falta: A tela de Analytics mostra 'Conversões' sempre vazio no funil, mesmo com o servidor já calculando o número.
+  - Evidência: A RPC já devolve read, conversions, revenue, conversion_rate_pct e segment_conversion_rate_pct, e o funil inclui conversions (talkx_overview_stats SQL:79-109). Receita aparece em TalkXAnalytics.tsx:138-140 e :434-436. Porém o passo 'Conversões' do funil no Analytics está fixo em null (TalkXAnalytics.tsx:242: value: null) e ignora o número que a RPC já calcula. O comentário em :265 ainda diz que conversions 'só passa a existir depois da etapa de banco X073'.
+- **P2 X074 — Mapa de calor, top segmentos, ranking**
+  - Falta: O mapa de calor de respostas e cliques ainda usa uma amostra no navegador em vez da campanha inteira no servidor.
+  - Evidência: As 3 RPCs estão vivas (functions.md:253). talkx_campaign_ranking e talkx_top_segments são chamadas em TalkXAnalytics.tsx:213,226, e talkx_campaign_heatmap em useTalkXCampaignHeatmap.ts:59, usado por TalkXCampaignReport.tsx:192. Mas o próprio relatório (TalkXCampaignReport.tsx:47-49) admite que o mapa só usa o servidor para Envios, e só quando o fuso bate. Respostas e cliques continuam numa amostra limitada feita no navegador.
+- **P2 X104 — Modelo v2 no front**
+  - Falta: O modelo v2 existe mas não é usado: a tela e o hook de segmentos ainda trabalham com o modelo antigo.
+  - Evidência: src/segments/segmentRules.ts só é importado pelo próprio teste (src/segments/__tests__/segmentRules.test.ts:2); um grep em src não acha nenhum outro import. Tela e hook seguem no modelo legado: useTalkXSegments.ts:34 'SegmentRule { ... value: string }'. Nenhuma PR aberta trata disso.
+- **P2 X142 — Progresso por segmento e pré-checagem de retomada**
+  - Falta: Mostrar o progresso por segmento enquanto a campanha roda (Monitor e Em andamento) e a pré-checagem na tela de campanha pausada. Hoje o progresso por segmento só aparece depois que a campanha termina.
+  - Evidência: As 2 RPCs estão em produção (functions/public/talkx_campaign_segment_progress e talkx_campaign_resume_precheck .sql) e são chamadas por useTalkXSegmentProgress.ts:27 e useTalkXServerResumePrecheck.ts:66. Mas useTalkXSegmentProgress só é usado no relatório da campanha concluída (TalkXCampaignReport.tsx:143); TalkXLiveMonitor, TalkXCampaignRunning e TalkXCampaignPaused não mostram o progresso por segmento. A pré-checagem só aparece no Monitor (TalkXLiveMonitor.tsx:263), não na tela de pausada.
+- **P2 X146 — KPIs ao vivo com comparativos**
+  - Falta: O servidor precisa calcular a previsão. Sem isso, o comparativo 'vs. previsto' do card de Enviadas nunca aparece.
+  - Evidência: Os mini-gráficos e o 'vs. ontem' vêm do servidor (TalkXLiveMonitor.tsx:175-185, TalkXLiveKpiRow.tsx:113-124). O 'vs. previsto' depende de forecast.pct_vs_forecast (TalkXLiveMonitor.tsx:174), que a RPC devolve como NULL fixo (talkx_monitor_panel sql:220). Por isso esse comparativo nunca aparece. O 'Falta: Comparativos/forecast' do cartão continua só em parte resolvido.
+- **P2 X147 — Ritmo, previsto e término**
+  - Falta: Fazer a RPC calcular o ritmo previsto e o horário de término, e mostrar 'término às HH:MM' na tela.
+  - Evidência: O ritmo e o tempo estimado saem da série do servidor (TalkXCampaignRunning.tsx:602-606 mostra '{etaMinutes} min'). Mas forecast.per_minute e estimated_end continuam NULL fixos na RPC (talkx_monitor_panel sql:220), e nenhuma tela lê estimated_end (só o tipo em useTalkXMonitorPanel.ts:65). Sem o previsto e sem o horário de término.
+- **P2 X148 — "Saúde da campanha"**
+  - Falta: O card de saúde precisa ler o estado do motor que o servidor já calcula (lease travado, alertas), em vez de deduzir no navegador.
+  - Evidência: O critério 'Lê saúde do worker' não é cumprido. A RPC monta health.worker_state e health.motor a partir de talkx_engine_health (talkx_monitor_panel sql:187-230), mas nenhum código fora de types lê worker_state ou motor. O cartão recebe só status, last_activity_at e rate_per_minute (TalkXLiveMonitor.tsx:302-313) e classifica no navegador (talkxHealth.ts:4-14). Também só está no Monitor ao vivo.
+- **P2 X168 — Exportar PDF/CSV**
+  - Falta: Registrar quem exportou o relatório e quando (evento 'report_exported'), como pede o cartão
+  - Evidência: Os botões de exportação existem e estão ligados: handleCsvExport e handlePdfExport em src/components/talkx/report/TalkXCampaignReport.tsx:241-257 chamam downloadFileWithPermission (sem window.print), e a tela é carregada por TalkXView.tsx:57. Falta a 'trilha' que o cartão exige. O banco já aceita o evento 'report_exported' (CHECK talkx_campaign_events_type_check) e a linha do tempo sabe exibi-lo (talkxTimelineCopy.ts:162). Mesmo assim, nada no código grava esse evento: grep 'report_exported' em src/ e supabase/functions acha só o rótulo de exibição. SQL em produção: 0 eventos report_exported.
+- **P2 X176 — RPCs de leitura da supressão**
+  - Falta: Fazer a lista e a atividade da tela de supressão usarem as RPCs que já existem no banco
+  - Evidência: As três RPCs existem no banco: talkx_suppression_stats, talkx_suppression_list e talkx_suppression_activity (migration 20261009071216_talkx_suppression_read_rpcs.sql; functions/talkx_suppression_activity no snapshot). O front só chama a de números (stats), em useTalkXSuppression.ts:288. A lista ainda consulta a tabela direto (TalkXSuppression.tsx:324 .from('talkx_blacklist')) e a atividade também (useTalkXSuppression.ts:187 fromTable('talkx_campaign_events')). Grep de talkx_suppression_list e talkx_suppression_activity em src, fora de types: 0 ocorrências. O critério 'Lista/KPIs/atividade' está coberto só nos KPIs.
+- **P2 008/SL-121 — PR Size Gate + Notify CI Failure**
+  - Falta: Criar o bloqueio de PR grande e mandar o aviso de falha da main por WhatsApp (hoje só abre issue no GitHub).
+  - Evidência: Metade está feita, mas fora do critério. O .github/workflows/notifica-falha-main.yml só abre uma issue quando 8 workflows críticos falham na main (permissions issues:write); grep 'whatsapp|evolution' no arquivo não acha nada, então não há aviso por WhatsApp em menos de 2 min. Nenhum dos 26 workflows de .github/workflows mede o tamanho da PR: o ci.yml:330 só mostra o tamanho do bundle, e o 'additions' do db-guard.yml:112-118 é para migrations renomeadas.
+- **P2 016/SL-123 — Cobertura com ratchet por pasta/arquivo**
+  - Falta: Fazer o CI medir a cobertura e cobrar os pisos, com uma linha de base que só sobe e é apertada toda semana, como já acontece com o lint.
+  - Evidência: vitest.config.ts:38-60 tem pisos global, por escopo (mapa e catálogo) e por arquivo (ContactForm.tsx, mapboxLoader.ts), todos fixos à mão. Defeito maior: o CI não mede cobertura. Segundo ci.yml:340-342, o Vitest roda em shards sem coletar coverage, e grep '--coverage' em .github/workflows não acha nada. Então esses pisos nunca são cobrados no CI; só valem quem roda 'bun run test:coverage' à mão (package.json:23). Não há script de ratchet de cobertura em scripts/ci (só de lint, typecheck, implicit-any e a11y) nem aperto semanal.
+- **P2 028/029/DASH-027 — Instante de referência, filtros previsíveis, média×mediana**
+  - Falta: Trocar o gráfico por hora para mediana no banco e fazer todos os cartões seguirem o mesmo período do filtro.
+  - Evidência: Os cartões 028 e 029 estão IMPLEMENTADOS pela PR #3498. Defeito visível: DashboardKpiRow.tsx:69 mostra 'Tempo Mediano de Resposta', mas as barrinhas do mesmo cartão (:75 responseHourly8) vêm de avg(response_seconds) na função de produção dashboard_kpi (functions/public/dashboard_kpi__37292448b58a30e5.sql:40 e :50); ou seja, o número é mediana e o gráfico é média. Também falta o corte único: o OwnPeriodBadge aparece em 8 arquivos de src porque cada cartão segue com período próprio.
+- **P2 034 — Correlation ID ponta a ponta**
+  - Falta: Fazer o mesmo id seguir do clique até o recibo do webhook da Evolution.
+  - Evidência: O front envia o id: src/lib/invokeEdge.ts:41-43 define x-correlation-id e x-request-id, e talkx-send, multiplix-send e multiplix-dispatch o leem. A busca 'correlation|x-request-id|requestId' em supabase/functions/evolution-webhook não achou nada, e docs/runbooks/slo.md:127-129 confirma que o id NÃO atravessa clique → multiplix-send → evolution-webhook.
+- **P2 035/SL-051 — Edges health/status/metrics**
+  - Falta: Ligar um monitor externo periódico que consulte health/status/metrics e avise quando cair.
+  - Evidência: As edges supabase/functions/{health,status,metrics} existem. O 'health check pós-deploy' (deploy-functions.yml:591-606) não chama essas edges: ele mede a taxa de 5xx pela API de analytics (scripts/edge-deploy/health-check.mjs). Nenhum workflow nem cron consulta functions/v1/health ou functions/v1/metrics (grep sem resultado), e não há monitor externo. O snapshot edge-functions.md está vazio ('Management API desabilitada'), então o deploy delas em produção é NÃO VERIFICADO.
+- **P2 126/IA-125 — Reprodução/streaming e confirmação de áudio enviado**
+  - Falta: O trocador de voz no inbox deve dizer 'Áudio na fila de envio' em vez de 'Áudio enviado!', como já faz o botão de texto para áudio
+  - Evidência: Pelo TTS a separação aceito/entregue existe: TextToAudioButton.tsx:21-25,150-157 com successToast, passado em ChatInputToolbars.tsx:94. Há testes de prévia e interrupção: TextToAudioButton.preview-send.test.tsx, VoiceChangerPicker.preview-send.test.tsx e playTtsAudio.interrupcao.test.ts. Defeito: o VoiceChangerPicker, usado no inbox (ChatInputToolbars.tsx:9), ainda mostra 'Áudio enviado! 🎤' quando o envio só foi aceito (VoiceChangerPicker.tsx:328). Isso viola o aceite do IA-126 ('separar gerado/aceito/entregue'); o próprio cartão ia126 registra que isso ficou de fora.
+- **P3 A11Y-14 — Gráficos sem alternativa textual**
+  - Falta: Dar descrição em texto para leitor de tela aos dois gráficos da aba Sentimento do Dashboard (e aos de SLA, Filas e Monitoramento)
+  - Evidência: VolumeChart.tsx:73-79,105 tem role=img e aria-label (é o caso que o cartão cita). Mas src/components/dashboard/SentimentTrendChart.tsx tem 2 ResponsiveContainer (:165 gráfico de área, :261 pizza) e nenhum role="img" ou aria-label. Ele é exibido na aba Sentimento do Dashboard (DashboardView.tsx:369-371). Fora do dashboard, SLACharts, QueueCharts, MonitoringMessageChart, TelemetryCharts, DemandForecast e TeamPerformancePanel também não têm alternativa textual. A afirmação de que são 8 com role=img contra 8 gráficos está errada: SentimentTrendChart tem 0 de 2.
+- **P3 A7A/B — Índice keyset, página por cursor, leitura em lote, view de leitura, busca com trecho**
+  - Falta: Pôr o id no índice das mensagens do Team Chat e fazer a busca devolver um trecho destacado
+  - Evidência: Feito: get_team_messages_page desempata por id, exige p_limit>0 e corta em 200, e é usada por useTeamMessages.ts:72; a view team_message_read_state existe (views.md:574) e é lida por useTeamReadState.ts:78. Falta: o índice é só (conversation_id, created_at) (indexes.md:760, sem id), e search_team_messages devolve o content inteiro, sem trecho destacado.
+- **P3 C-02 — Team Chat: painel de performance**
+  - Falta: O gráfico por participante da equipe continua sem aparecer na tela; falta ligá-lo ao painel de performance ou apagá-lo.
+  - Evidência: O painel principal está ligado: TeamChatHeader.tsx:167-176 tem o botão ativo 'Ver performance', TeamChatPanel.tsx:119 o liga e :139 renderiza <TeamPerformancePanel>, que usa useTeamPerformance (consulta real em team_messages, useTeamPerformance.ts:17). Mas ParticipantStatsGraph.tsx, que o cartão lista entre os componentes órfãos a ligar, continua sem nenhum importador (grep em src = só o próprio arquivo). Ele ainda carrega SIMULATION_DATA com nomes fictícios (:11-15), ou seja, é código morto com mock.
+- **P3 C-04 — Team Chat: RPCs E37–E49 sem consumidor**
+  - Falta: Falta a tela para promover ou rebaixar membro de grupo do chat interno (set_team_member_role), ou apagar essa função que não é usada.
+  - Evidência: grep em src mostra chamadores para 9 das 10 RPCs: get_team_inbox (useTeamConversations.ts), get_team_messages_page (useTeamMessages.ts:72), search_team_messages (useTeamMessageSearch.ts), toggle_team_reaction, mark_team_conversation_read, leave_team_group, remove_team_member, set_team_member_pref (useTeamChatMutations.ts:139) e transfer_team_conversation_department (:345). set_team_member_role tem 0 chamadores em src e em supabase/functions, mas segue em produção (functions.md, listada como dependente de is_admin_or_supervisor e is_last_team_conversation_owner).
+- **P3 C-08 — Contagem de e-mails não lidos por contato**
+  - Falta: Reconectar a conta Gmail (sessão expirada desde 13/11) e ter contatos com e-mail; hoje o selo de e-mails não lidos fica sempre em zero
+  - Evidência: O código está ligado: RealtimeInboxView.tsx:225,419 mostra o selo EmailUnreadChip (ConversationTabs.tsx:145) e ContactActionButtons.tsx:143 também usa a contagem. A consulta real é email_messages is_read=false/inbound junto com email_threads.contact_id. Mas em produção (SQL só leitura) o selo nunca aparece: email_threads tem 2460 conversas e 0 com contact_id; última mensagem sincronizada em 2026-10-08; a única gmail_accounts está em sync_status='reauth_required' (invalid_grant); só 3 contatos têm e-mail e nenhum casa com remetente. O vínculo existe no código (gmail-webhook/index.ts:324-338, _shared/gmail-helpers.ts:389-393), mas não tem dado para trabalhar.
+- **P3 C-10 — Painéis CRM no detalhe do contato**
+  - Falta: O adaptador Singu (singu-adapter.ts) não é usado por nenhuma tela: ligar na lista/ficha de contatos ou apagar
+  - Evidência: Os painéis estão ligados: ContactDetails.tsx:12-13 importa, :134 tem <ContactIntelligencePanel> e :152 tem <ExternalContact360Panel> ('Visão 360 do CRM'). useExternalContact360.ts depende da flag crm.integration, que está true em produção (SQL: feature_flags crm.integration=true). Mas o adaptador Singu do CT-002, src/services/crm/singu-adapter.ts, não tem nenhum importador fora de types/contactSingu.ts e __tests__/singu-adapter.bundle.test.ts. Os dados do Singu nesse formato único não chegam a nenhuma tela. Não verifiquei com chamada real se a edge crm-integration responde em produção: a Management API está indisponível no snapshot.
+- **P3 C-18 — Configuração WhatsApp por departamento**
+  - Falta: O número salvo no departamento não é usado para enviar mensagens e a URL digitada se perde: a tela salva, mas não tem efeito
+  - Evidência: A tela existe: TeamConversationList.tsx:10 -> DepartmentManagementDialog.tsx:7 -> DepartmentWhatsAppView. Ela salva via useDepartmentManagement.ts:240-262 (rpc set_department_whatsapp_config) e lê via :117-127 (rpc get_department_whatsapp_mode). Defeitos: (1) nenhuma edge nem outro código lê whatsapp_mode/whatsapp_api_key/whatsapp_instance_id/get_department_whatsapp_* (grep em supabase/functions vazio; só useDepartmentManagement.ts), então a configuração não muda o número usado no envio. (2) A 'URL da Evolution API' digitada (DepartmentWhatsAppView.tsx:44,98-104) é descartada, porque a RPC só recebe p_whatsapp_mode e p_api_key. (3) Em produção a tabela departments tem 0 linhas (SQL só leitura).
+- **P3 CT-039 — Aniversário e redes**
+  - Falta: A ficha do contato deve mostrar as redes reais vindas do Singu e o aviso de aniversário no mês; hoje mostra um texto fixo.
+  - Evidência: ContactDetailPanel.tsx:902-906 bloco 'Redes sociais e links' mostra texto fixo 'Nenhuma rede social vinculada a este contato.' para todos, embora o payload Singu tenha social[] (src/types/contactSidebar.ts:35-42). Nenhum aviso de aniversário em src/components/contacts/*.tsx (grep birth/anivers = 0); o aviso só existe no inbox (PersonalSection.tsx).
+- **P3 CT-052 — Avatar foto/iniciais estáveis**
+  - Falta: Usar a mesma cor estável por pessoa em todas as telas de contato, ou registrar que o fundo neutro do redesign substitui esse item.
+  - Evidência: ContactPortrait.tsx:33-37: o fundo das iniciais é o mesmo gradiente neutro para todos, sem cor por pessoa. É usado em card, lista, tabela, kanban, ficha e rail. Já ContactCompareDialog.tsx e ContactMapView.tsx usam getAvatarColor (cor por hash). O plano CT-052 (PLANO_CONTATOS_POR_JORNADA:106) pede 'sempre da mesma cor' por pessoa; RD-053 escolheu fundo neutro, então as telas ficam inconsistentes.
+- **P3 CT-084/CT-085 — Comparar/mesclar 2–3 com prévia**
+  - Falta: Limitar a mesclagem a no máximo 3 contatos. Hoje dá para mesclar a página inteira de uma vez, e isso apaga os secundários de forma definitiva.
+  - Evidência: Comparar é limitado a 3 (ContactCompareDialog.tsx:19 MAX_CONTATOS=3, :56 slice). Mesclar não tem teto: ContactToolbar.tsx:188-200 mostra 'Mesclar' com >=2 selecionados; ContactMergeDialog.tsx:70 só exige >=2; 'Selecionar todos' marca a página inteira (useContactsViewState.ts:49-52). Produção: pg_get_functiondef(merge_contacts_atomic) contém DELETE FROM contacts e não usa deleted_at (SQL somente leitura).
+- **P3 CT-94 — Print da UI reagindo ao 429**
+  - Falta: Tirar um novo print com o aviso de 429 e os botões desabilitados aparecendo na tela, e confirmar que o teste novo do CT-94 passa.
+  - Evidência: O critério de aceite do cartão é o print. Abri docs/catalogo/evidencias/ct94-ui-429-20261003.png: é o catálogo normal (7.748 produtos, botão Atualizar habilitado), sem o aviso 'Muitas requisições, aguarde 1 min' e sem nada desabilitado. Ou seja, não mostra a reação ao 429. O teste e2e/ct94-ui-429.spec.ts foi reescrito para simular o 429 (cabeçalho :8-24). A falha anotada em ARQUITETURA_V2_DESCOBERTAS.md:716 e :734 ('espera 429 e recebe 503') é da versão antiga, que chamava o catálogo real. Se a versão nova passa: NÃO VERIFICADO (não rodei o Playwright).
+- **P3 CT-99 — Checkboxes do plano de 11/09**
+  - Falta: Marcar as 41 etapas já feitas (ou registrar que o plano superado não será marcado) e rodar o validador de novo.
+  - Evidência: Metade feita. O validador foi corrigido e aceita [ ], [x] e [X] (scripts/catalog/validate-plan.mjs:68-69, OTH-011); rodado hoje: 'OK: 100 etapas × 10 sub-etapas × checklist'. Mas docs/catalogo/PLANO_IMPLEMENTACAO_CATALOGO_100.md tem 397 caixas '- [ ]' e 0 '- [x]': nenhuma marcada, embora o próprio cabeçalho registre 41 etapas DONE. O critério de aceite 'marcar e manter o validador verde' não foi cumprido na parte de marcar.
+- **P3 DASH-002 — Mapa de dependências atual**
+  - Falta: Registrar no mapa as duas telas de relatório que ficaram sem uso (ou removê-las) e dizer qual é a versão de verdade.
+  - Evidência: docs/dashboard/README.md cobre a aba IA (linha 40: useAIStats/AIQuickAccess/AIStatsWidget) e os relatórios agendados do Dashboard (linha 42). Mas não cobre os 'relatórios órfãos' que o cartão pede. src/components/reports/ScheduledReportsManager.tsx e src/components/reports/ScheduledReportConfigs.tsx não são usados por nenhuma tela: o DashboardView.tsx:19 usa a cópia de ./dashboard, e os dois só aparecem em testes ou um no outro. O mapa não cita nenhum dos dois.
+- **P3 DASH-017 — Isolar caches**
+  - Falta: Pôr o usuário/papel na chave de cache das análises recentes e dos insights de IA
+  - Evidência: #3581 pôs o usuário só na chave dos relatórios agendados. src/hooks/analytics/useRecentAnalyses.ts:24 `queryKey: ['ai-recent-analyses', limit]` e :69 `['ai-insights', period]` continuam sem usuário/papel. O cartão cita explicitamente useRecentAnalyses.ts:22 como ponto a corrigir.
+- **P3 DASH-040 — Orçamento de desempenho**
+  - Falta: Falta a meta de volume (quantas linhas e requisições cada tela pode fazer) e um aviso visível em produção; hoje a medição só aparece para desenvolvedor e só nos cartões de indicador.
+  - Evidência: src/lib/widgetLatency.ts:1-12 cobre só a latência (WIDGET_BUDGET_MS=2500) e só publica em window.__zappWidgetLatency em dev ou com flag no localStorage. É usado só em DashboardKpiCard.tsx:8. Não há meta de volume (linhas/requisições), que o critério do cartão pede ('Metas de latência/volume').
+- **P3 DASH-055 — Metas sem configuração/zero**
+  - Falta: O cartão 'Metas do Dia' mostra como concluída uma meta com alvo zero, o que contradiz o contador de metas cumpridas ao lado; falta aplicar a mesma proteção do painel nesse cartão.
+  - Evidência: O hook está correto: useGoalsDashboard.ts:244-256 tira alvo 0 do progresso geral e de 'cumprida'. Mas src/components/dashboard/overview/DailyGoalsCard.tsx:48 (cartão da tela principal, DashboardView.tsx:37) marca cada meta como feita com `done: g.current >= g.target`, sem guarda: alvo 0 com 0 realizado aparece como concluído. Alvo 0 é possível porque GoalsConfigDialog.tsx:273-307 aceita min={0} e campo vazio vira 0. GoalProgressRing.tsx:16 também divide value/target sem guarda.
+- **P3 DASH-056 — Metas versionadas**
+  - Falta: Depois de editar uma meta, a tela continua mostrando o alvo antigo por até 5 minutos; falta recarregar o alvo vigente ao salvar.
+  - Evidência: Em produção: tabela goals_configuration_history, trigger goals_configurations_historico (AFTER INSERT OR UPDATE) e RPC goal_target_at_period (functions.md:218), consumidos em useGoalsDashboard.ts:188-206. Defeito: GoalsConfigDialog.tsx:175-176 só invalida ['goals-config'] e ['goals-messages']. A chave ['goals-config-vigente', ...] não casa com esse prefixo e não muda quando uma meta existente é editada (mesmos ids), e o alvo vigente tem prioridade sobre o atual (useGoalsDashboard.ts:60-70). Com staleTime de 5 min (src/lib/queryClient.ts:13), a tela segue com o alvo antigo.
+- **P3 DASH-059 — Ranking com variação real**
+  - Falta: Ao trocar o período do ranking aparecem setas de subiu/caiu falsas; falta guardar o rank anterior separado por período (de preferência no servidor) para a variação ser real.
+  - Evidência: useLeaderboard.ts:79,125,135,144 calcula previousRank a partir de previousRanksRef (a leitura anterior), mas o ref não é zerado nem separado por período: ao trocar timeRange (:163,172) o rank de 'hoje' é comparado com o de 'semana/mês' e a seta de subiu/caiu (LeaderboardHelpers.tsx:31) mostra uma variação que não existe. O retrato fica só em memória e se perde ao recarregar a página.
+- **P3 DEC-1 — Gate de cobertura do módulo**
+  - Falta: Fazer o CI rodar a cobertura (juntando os shards) para que um PR que derrube o Catálogo abaixo de 80% seja barrado.
+  - Evidência: A configuração existe: vitest.config.ts:31-33 coloca src/components/catalog/** no coverage.include e vitest.config.ts:61 fixa o piso em lines 80 / branches 80. Mas o CI nunca aplica esse piso. .github/workflows/ci.yml:109 roda `bun vitest run --shard=N/3` sem --coverage, e o próprio ci.yml:340-342 diz que o Vitest roda em shards sem coletar coverage e que os thresholds não são aplicados no CI. Nenhum workflow chama test:coverage. O piso de 80% só vale quando alguém roda `bun run test:coverage` à mão.
+- **P3 E70 — Job "🦕 Edge contracts"**
+  - Falta: Voltar a rodar o teste Go do proxy de egress (go test) num job próprio do CI
+  - Evidência: A parte Deno foi entregue: ci.yml:253-274 tem o job edge-contracts separado (deno check + deno test) e o ci-gate (ci.yml:461) depende dele. A parte Go do critério ('Separar Deno/Go do lint') não: os arquivos Go infrastructure/preview-egress-proxy/main.go e main_test.go existem (git ls-files '*.go' = 2), mas grep 'setup-go|go test|go vet' em .github/workflows/*.yml = 0. Ou seja, o teste Go deixou de rodar em qualquer workflow
+- **P3 E71 — Pular jobs pesados em draft**
+  - Falta: Fazer também o E2E (e a mutação do mapa) pular quando a PR está em rascunho
+  - Evidência: Já têm 'if: draft != true': unit-tests (ci.yml:86), build (ci.yml:281) e db-guard.yml:49, e o ci-gate aceita 'skipped' em draft (ci.yml:474-485). Mas o job mais pesado não pula: e2e (ci.yml:493-497, Playwright em 3 engines, timeout de 20 min) não tem nenhum if de draft. O mutation-mapa (ci.yml:622-624) também roda em todo pull_request
+- **P3 E75 — Fonte única de toolchain**
+  - Falta: Fazer os workflows lerem as versões do toolchain.json, ou registrar formalmente que a checagem de drift substitui isso
+  - Evidência: .github/toolchain.json existe (bun 1.4.0, deno 2.9.5, playwright 1.65.1) e o drift é checado (comentário em ci.yml:403, check-workflow-pins.mjs). Mas os YAML continuam com versão literal: bun-version '1.4.0' (ci.yml:56,96,138,234,291,361,506,679), deno-version '2.9.5' (ci.yml:133,268) e playwright@1.65.1 (ci.yml:537). O critério é 'nenhum YAML com versão literal'
+- **P3 F93 — Guards do banco regenerados**
+  - Falta: Regenerar o catálogo, o manifesto e o grants-baseline a partir do banco de produção e deixar o db-guard e o db-live-guard verdes de novo.
+  - Evidência: Os objetos do Multiplix estão nos catálogos (supabase/schema-catalog.json: 243 ocorrências de 'multiplix'; schema-manifest.json: 617). Mas a condição de 'feito' do plano (PLANO_FINALIZACAO_MULTIPLIX_100_ETAPAS_2026-09-29.md:182: 'db-guard e db-live-guard verdes') deixou de valer. O db-live-guard falhou em 04/12 16:37Z: 'Catalogo desatualizado' (faltam talkx_current_profile_id e talkx_insights), 'Manifesto desatualizado' (faltam conversation_ownership, scheduled_report_attempts, 22 funções e 63 grants de rotina) e 'grants-baseline desatualizado' (o hash vivo ce3a9c1f… difere do commitado a26fa9e5…). O db-guard da main também está vermelho nos 3 últimos runs (fixtures E85 e testes de send_window). Na HEAD f5a8168ff, schema-catalog.json continua sem talkx_insights. A diferença vem de outros módulos, não do Multiplix, mas os artefatos não estão mais em dia com produção.
+- **P3 FASE1 — Metas: delta "Progresso Geral", sparklines, kebab "Ações"**
+  - Falta: Mostrar a tendência contra o período anterior e as barras no Progresso Geral, e transformar os três pontos da tabela em um menu de ações de verdade.
+  - Evidência: src/components/dashboard/GoalsDashboard.tsx:124-125: o card 'Progresso Geral' ainda tem delta={null} e bars={null}, exatamente o que o cartão manda corrigir. Nos outros 3 KPIs o 'delta' é texto fixo ('de N metas', 'metas ativas', 'precisa de atenção'; :137, 144, 151), sem comparar com o período anterior. O botão de três pontos em goals/GoalsTable.tsx:150-152 só abre a configuração (onClick={onConfigure}); não é um menu de ações.
+- **P3 FASE3 — SLA: deltas "No Prazo"/"Total"**
+  - Falta: Calcular uma tendência própria para 'No Prazo' e outra para 'Total de conversas', em vez de repetir a da taxa geral.
+  - Evidência: src/components/dashboard/SLAMetricsDashboard.tsx:120: o card 'No Prazo' usa trendToDelta(history?.trends.overall), a mesma tendência da 'Taxa Geral' (:112), e não uma própria. :135: 'Total Conversas' tem delta={null}. De quebra, 'Violações' (:128) mostra a tendência de primeira resposta (trends.firstResponse), que não mede violações.
+- **P3 GO-07 — Chamada de voz/vídeo do WhatsApp (iniciar)**
+  - Falta: Em produção (GO) o botão 'Enviar toque no WhatsApp' sempre falha; esconder após a primeira recusa (como grupos/presença) ou remover
+  - Evidência: NewCallPanel.tsx:238-241 (rota via TelefoniaView.tsx:17) sempre mostra OfferCallButton em canal whatsapp; evolution-api/index.ts:1745-1748 offer-call → notSupported na GO (padrão de produção, index.ts:381); OfferCallButton.tsx:29-33 só dá toast.error e não chama markUnsupported, o botão continua visível. É só 'toque' de 5 s, não chamada
+- **P3 GO-11 — Fila RabbitMQ/SQS/Kafka/NATS/Pusher, EvoAI, n8n, proxy, catálogo business, presença da instância, leitura de webhook, find-chats**
+  - Falta: Em produção (GO) os botões de catálogo do contato e 'conversas no aparelho' sempre dão erro; esconder após a recusa como já se faz com presença
+  - Evidência: Limpeza E43 feita: useEvolutionApi.ts:18-21 registra a remoção e grep rabbitmq|kafka|pusher|evoai em src/ e evolution-api não acha uso. Mas catálogo e find-chats foram restaurados com UI que quebra na GO: WhatsAppCatalogSection.tsx (ligado em ContactSidebarSections.tsx:12) botão 'Ver catálogo WhatsApp do contato' → get-catalog notSupported (index.ts:1740-1743) → catch l.47 toast.error, sem markUnsupported; DeviceChatsPanel.tsx:30-33 idem para find-chats. Só set-presence esconde (InstancePresenceTab.tsx:35)
+- **P3 HAND-GO — "Gaps GO sem UX ativa, com 501 explícito"**
+  - Falta: Ainda há telas ativas que sempre falham na GO (configurações, toque, catálogo, conversas do aparelho); faltam esconder/desabilitar
+  - Evidência: Resposta explícita existe (200 + notSupported em vez de 501, evolution-api/index.ts:19-29, aplicada a settings, mark-unread, invite-info, toggle-ephemeral, offer-call, get-catalog, find-chats). Porém a meta 'sem UX ativa' não vale: InstanceSettingsDialog.tsx:104-107/211 (erro + Tentar de novo), OfferCallButton.tsx:29-33, WhatsAppCatalogSection.tsx:47 e DeviceChatsPanel.tsx:30-33 continuam visíveis e falham na GO
+- **P3 IA-119 — Inteligência importada do CRM rotulada**
+  - Falta: Mostrar a data/validade do dado do CRM e rotular o perfil DISC como vindo do CRM, não como 'Insights da IA'.
+  - Evidência: Origem rotulada em ContactIntelligencePanel.tsx:77 ('Alerta do CRM'), :132 (title 'Índice de risco vindo do CRM'), :217. Falta validade: grep 'updated_at|fetched_at|last_sync|synced' no painel = vazio. DISC: AIInsightsWidget.tsx:54 tem o cabeçalho 'Insights da IA' e só cita o CRM no estado vazio (:83). BehaviorRadar em Contact360Helpers.tsx:311 não mostra de onde vem o dado.
+- **P3 IA-125 — Reprodução/streaming de áudio**
+  - Falta: Tocar o áudio enquanto ele chega (streaming de verdade) em vez de esperar o arquivo completo.
+  - Evidência: Cancelamento e limpeza OK: src/hooks/communication/useTextToSpeech.ts:156-158 aborta e :300 guarda o AbortController. Mas o modo 'elevenlabs-tts-stream' (:315) é lido com response.blob() (:347): espera o áudio inteiro, sem getReader nem MediaSource, então não há streaming progressivo, e o cartão lista o streaming no que falta.
+- **P3 IA-130 — Comandos realmente executados**
+  - Falta: Ordenar por comando de voz e filtrar por sentimento, categoria e atribuição ainda não funcionam.
+  - Evidência: VoiceActionBridge está montado em AppShell.tsx:3. Em src/hooks/voice/voiceActionPlan.ts a busca vira ?q= na inbox (lido por useInboxFilters). O filtro aplica status/não lidas/tipo, mas ignora sentimento, categoria e atribuição (avisa como 'sem efeito'). 'sort' devolve 'Ordenação por comando de voz ainda não está disponível.' O cartão pede buscar, filtrar e ordenar ligados ao estado.
+- **P3 IA-132 — Categoria × falha técnica**
+  - Falta: Fazer as telas de figurinha, emoji e áudio-meme do chat tratarem falha técnica como falha, não como categoria 'outros'.
+  - Evidência: As edges já devolvem state/error_code, inclusive classify-audio-meme/index.ts:64-77 (degraded + state low_confidence). A evidência anterior dizia 'sem state' e está errada. Só a biblioteca respeita o state (useMediaLibrary.ts:239, useMediaUpload.ts:83). Ignoram o state e gravam 'outros' como categoria: MessageBubble.tsx:330, useStickerPicker.ts:149, useAudioMemes.ts:253, useCustomEmojis.ts:145, AIGenerateDialog.tsx:59.
+- **P3 L-16 — Internacionalização PT/EN/ES**
+  - Falta: Traduzir as telas ou tirar o seletor de idioma.
+  - Evidência: A busca por useTranslation, i18n.t( ou t('...') em src/*.ts(x) só acha src/components/settings/LanguageSelector.tsx. Nenhuma outra tela traduz textos, então o seletor promete uma troca de idioma que não acontece.
+- **P3 L-17 — Atalhos do app instalado / widget home screen**
+  - Falta: Não existe widget de tela inicial, e os atalhos nunca foram testados com o app instalado num aparelho.
+  - Evidência: index.html:14 aponta para /manifest.json, que tem 4 atalhos (public/manifest.json:49,67,85,103 com ?view=inbox, team-chat, email-chat, contacts), e o roteador lê ?view=. O service worker está desligado: src/hooks/system/useServiceWorker.ts:14-21 remove os registros quando SERVICE_WORKER_ENABLED é falso (o PWA depende de L-15). Não existe widget de tela inicial no código. Só dá para testar o atalho com o app instalado num aparelho.
+- **P3 L-21 — Carrinho de compras e mensagem de pagamento PIX no chat**
+  - Falta: Tirar 'Mensagem de pagamento (PIX)' da documentação dentro do app, nas duas listas, ou implementar.
+  - Evidência: O carrinho saiu da documentação dentro do app (src/components/docs/featuresSectionsData.ts:152-153, C-17). Mas a mesma lista ainda anuncia 'Mensagem de pagamento (PIX, status)' na linha :156 e 'Mensagem de pagamento' na :60. A busca por PaymentMessage em src não acha nada.
+- **P3 L11/L20/L25/L30/L6/L7/L9 — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual**
+  - Falta: Corrigir a tela de Tarefas (falta largura total) e ensinar o guard a olhar a div de dentro quando a tela é embrulhada por um provider; depois conferir o visual na tela.
+  - Evidência: O padding duplo foi resolvido: `node --test scripts/ui-audit/layout-guard.unit.mjs view-container-padding.unit.mjs` dá 15 aprovados e 0 falhas. Já o 'layout-guard 0 violações' esconde um caso real. O guard só olha a primeira tag da tela, e em 9 telas roteadas essa tag não tem className (provider ou fragment), então ele lê vazio. Exemplo: o extrator devolve [""] para TasksModule.tsx, cuja raiz é <TasksUiProvider>. Por isso a div de TasksModule.tsx:326 (`flex flex-col h-full gap-4 …`), com h-full e sem w-full/flex-1, continua sem w-full e passa invisível ao guard. O mesmo acontece em GroupsView, AutomationsManager, ScheduleCalendarView, CRM360ExplorerView e AchievementsSystem. O 'fechamento visual' não dá para medir só lendo o código.
+- **P3 L27 — layout-guard verde**
+  - Falta: Pôr largura total na div da tela de Tarefas e fazer o guard enxergar telas embrulhadas em provider, para o 'verde' ser verdadeiro.
+  - Evidência: `node scripts/ui-audit/layout-guard.mjs` dá '0 violations across 53 view files', mas o verde é falso para o caso exato do cartão. A className que o cartão apontou continua em TasksModule.tsx:326 ('flex flex-col h-full gap-4 px-4 …', sem w-full/flex-1). Ela só sumiu do relatório porque a raiz passou a ser <TasksUiProvider>, que não tem className: extractRootClassNames(TasksModule.tsx) devolve [""], e a regra 'h-full without w-full/flex-1' (layout-guard.mjs:126-128) nunca é testada nela.
+- **P3 LOV-T3 — Busca CRM no GlobalSearch/CommandPalette**
+  - Falta: Levar os resultados do CRM, com o selo, também para a paleta de comandos (Ctrl+K).
+  - Evidência: Na busca global (GlobalSearch), o CRM está ligado: useGlobalSearchData.ts:302-331 chama a RPC search_contacts_advanced via callCRMIntegration, cruza com crm_contact_links e marca o tipo 'crm' (com selo na lista de resultados). A busca global está montada em RealtimeInboxView e ChatDialogs. A busca CRM só roda para supervisor e com a flag ligada (:302, como o próprio cartão prevê). Na paleta de comandos, o CRM não existe: `grep -ic crm` dá 0 em src/components/CommandPalette.tsx, ui/command-palette.tsx e keyboard/CommandPaletteHost.tsx.
+- **P3 M-E13 — Concurrency em todos os workflows**
+  - Falta: Pôr o bloco concurrency nos 3 workflows que faltam; mudança em workflow precisa do dono para o merge.
+  - Evidência: Rodei um loop `grep -q concurrency` em .github/workflows/*.yml. Ficaram sem concurrency e2e-baselines.yml, notifica-falha-main.yml e vercel-env-cleanup.yml. O talkx-status-regen.yml, apontado pelo cartão, já tem. O critério 'concurrency em 100%' não foi atingido.
+- **P3 PAR-073 — Segmentos dinâmicos de contatos**
+  - Falta: Uma regra real de 'sem resposta há N dias' baseada na última mensagem da conversa, e não na data em que o contato foi editado
+  - Evidência: Os segmentos com regra estão ligados na tela: TalkXSegments.tsx:11,41 usa useTalkXSegments. Mas a regra 'Última interação' lê contacts.updated_at (useTalkXSegments.ts:106). No banco de produção, nenhum gatilho em public.messages atualiza contacts.updated_at (snapshot tables/public/messages.md, seção Triggers). Então a data muda quando alguém edita o contato, e não quando chega ou sai mensagem. A tabela contacts só tem last_seen_at; não existe coluna de última mensagem.
+- **P3 Q05/S46 — E2E quick-controls-volume.spec.ts (B1–B5)**
+  - Falta: Fazer o teste rodar na CI (com o banco local descartável); hoje ele só roda se alguém executar à mão
+  - Evidência: O teste cobre o que o cartão pede: B1 :228, B2 toque :439, B3 dica no hover :485 e no foco :503, B4 :254, B5 roda do mouse :332. Porém e2e/quick-controls-volume.spec.ts:51-54 pula o teste inteiro sem VITE_ZAPP_LOCAL_SUPABASE_URL/ANON_KEY. Nenhum workflow em .github/workflows menciona o arquivo (grep vazio), então ele nunca roda na CI. O risco que o cartão quer cobrir ('Regressão de usabilidade pode voltar') continua sem proteção automática.
+- **P3 S096 — Paginação por rolagem sem teto**
+  - Falta: Carregar os próximos itens sozinho ao rolar a jornada, em vez de exigir clique no botão 'Carregar mais'
+  - Evidência: O teto de 500/200 saiu: useJourneyTimeline.ts:68-69 PAGE_SIZE=200 e :689-695 useInfiniteQuery com getNextPageParam por 'paginou'. A aba está ligada (ConversationTabContent.tsx:36 importa JourneyTab). Mas o que o cartão diz que falta ('Falta: Rolagem') não mudou: JourneyTab.tsx:235-243 ainda é um botão manual 'Carregar mais', sem IntersectionObserver nem onScroll (grep vazio). A auditoria já registrava esse mesmo botão como o que existia. Detalhe: a estatística ainda tem teto próprio de MAX_PAGINAS_ESTATISTICA=100 (:392)
+- **P3 S46 — Lição no CLAUDE.md**
+  - Falta: Corrigir a regra: as estatísticas do contato já comparam com o período anterior, e o % dessa comparação é legítimo
+  - Evidência: docs/agentes/regras-dominio.md:35-36 reproduz a frase antiga do plano quase palavra por palavra (PLANO_SALESVIEW_JOURNEY_50_ETAPAS_2026-10-02.md:347): 'Estatísticas de contato não têm série histórica'. O código desmente isso: src/lib/journey/stats.ts:748-788 compara com o período anterior (previousResponse, trendPct) e useJourneyTimeline.ts usa previousRange. O cartão pedia justamente 'Atualizar texto', e a frase errada continua lá
+- **P3 SEC-EDGE-04 — listUsers sem paginação, CORS , HTML sem escape, erro do provedor no 502**
+  - Falta: Paginar, ou trocar, a busca de usuário por e-mail no login por passkey (webauthn)
+  - Evidência: Três das quatro partes estão corrigidas. CORS: get-call-recording/index.ts:7,21 usa getCorsHeaders. Escape de HTML: talkx-report/index.ts:161,172-175 (escHtml/safeCampaignName). 502: talkx-report :219 devolve só reason e código, sem o corpo do provedor. A quarta continua aberta: supabase/functions/webauthn/index.ts:340-341 chama admin.auth.admin.listUsers() sem paginação e procura o e-mail só na primeira página
+- **P3 SL-057 — contract-kit 422, versionamento, invokeEdge, paridade FE↔edge**
+  - Falta: O 'contrato único' das funções foi escrito mas nenhuma função o usa, e quase todo o front ainda chama as funções sem o padrão comum — os formatos de erro continuam dependendo de cada função.
+  - Evidência: supabase/functions/_shared/contract-kit.ts:1-30 declara-se 'porta ÚNICA de validação' (parseOrReject + x-contract-version), mas `grep -rln contract-kit supabase/functions src` fora do próprio arquivo = 0 (nenhuma edge importa); src/lib/invokeEdge.ts usado em 8 chamadas contra 86 `functions.invoke(` diretas em src (grep, sem testes); nenhum x-contract-version enviado pelo front.
+- **P3 SL-084 — Testes do módulo**
+  - Falta: Ainda há avisos de qualidade de código guardados como exceção em 6 arquivos do Team Chat e falta o teste de permissão com usuário real no banco de teste.
+  - Evidência: Feito: 30 arquivos em src/components/team-chat/__tests__ (incl. TeamConversationList.estados.test.tsx e TeamMemberProfileHeader.presenca.test.tsx = RTL de lista/cabeçalho), 0 expect(true).toBe(true). Falta do critério 'baseline ESLint limpa': scripts/ci/eslint-baseline.json ainda tem 14 entradas de 6 arquivos team-chat (DepartmentManagementDialog, TeamChatInputArea, TeamConversationList, TeamMemberProfileHeader, queryKeys, useTeamMessages); it.todo remanescente em src/hooks/team-chat/__tests__/rls-contract.test.ts:171 (RLS com papel real). Nenhuma PR aberta sobre isso (open_prs.tsv).
+- **P3 SL-105 — FCP<1,5 s, TTI<3 s, Lighthouse>90**
+  - Falta: Medir com Lighthouse (meta acima de 90) e provar que FCP e TTI estão dentro da meta; hoje só existem os alvos e a coleta.
+  - Evidência: performance-budget.json: web-vitals FCP target 1500 e TTI target 3000, lidos por src/lib/web-vitals.ts:17. A própria nota do arquivo diz que 'O alvo Lighthouse >= 90 ... segue sem gate neste repositório'. `ls lighthouserc*` não acha nada e não há lighthouse em .github/workflows. Também não há medição registrada mostrando que FCP e TTI ficam dentro da meta.
+- **P3 SL-197 — Tentativas por mensagem (message_attempts)**
+  - Falta: Mostrar na tela a lista de tentativas de cada mensagem com o erro de cada tentativa.
+  - Evidência: Banco e servidor prontos: tabela public.message_attempts em produção (tables.md:126, RLS só para admin), RPCs list_message_attempts e list_message_attempts_admin (functions.md:269-270, consumidores '—'), gravação em supabase/functions/message-delivery/index.ts:491 via log_message_attempt. A tela não usa: em src, fora de types.ts, a tabela só aparece num comentário (messageSendTimeline.ts:29) que ainda a chama de 'futuro'.
+- **P3 SL-206 — Presets de filtros e deep link ?contact=/?message= na Inbox**
+  - Falta: Fazer o link ?contact= ou ?message= abrir a conversa ou a mensagem na Inbox.
+  - Evidência: Filtros salvos funcionam: InboxSavedFiltersMenu é montado em InboxFilters.tsx:137 e recebe savedFilters de ConversationListSidebar.tsx:411/457. O link direto não existe: a Inbox só lê o parâmetro 'type' da URL (useInboxFilters.ts:106,168). params.get('contact') só aparece no catálogo (ExternalProductManagement.tsx:646) e em tarefas (workItemFilters.ts:58).
+- **P3 SL-212 — public/version.json com Evolution antiga**
+  - Falta: Apagar o arquivo estático public/version.json, que está morto e tem data velha.
+  - Evidência: O endereço já foi corrigido: public/version.json aponta para evolution-go-rxj2.srv1481814.hstgr.cloud e não mais para atomicabr. Mas o arquivo estático continua lá com buildDate 2026-06-13, e o que o cartão pede ('Remover arquivo estático') não foi feito. O build gera um version.json próprio com o mesmo nome ({buildId}, vite.config.ts:18-24), que é o lido por src/lib/deployment-update.ts:72.
+- **P3 T4 — Sentimento na lista de conversas/header em tempo real**
+  - Falta: Fazer o sentimento ser calculado e gravado automaticamente (por exemplo ao chegar mensagem) para o selo e a cor aparecerem; hoje nenhum contato tem sentimento.
+  - Evidência: A tela existe: o selo está em src/components/inbox/VirtualizedRealtimeList.tsx:386-387,575-579 (lê contact.ai_sentiment), e a cor ambiente em src/components/inbox/ChatPanel.tsx:479-482 vem de src/adapters/inboxAdapter.ts:128. Mas em produção `select ai_sentiment,count(*) from contacts group by 1` devolve 5473 linhas, todas NULL: nenhum contato tem sentimento gravado. Assim, nem o selo nem a cor aparecem para ninguém. O sentimento só é calculado sob demanda pela edge ai-conversation-analysis (index.ts:83-93), chamada a partir de AIConversationAssistant, e não 'em tempo real'.
+- **P3 T75 — Motion sob reduced-motion**
+  - Falta: Ajustar os botões Atender/Desligar/Mudo do diálogo de chamada para o toque leve de 0,98, igual ao painel de chamada ativa.
+  - Evidência: KPI fade 150 ms (src/components/calls/CallKpiCard.tsx:27,39), troca de painel 120 ms e whileTap 0,98 sob useReducedMotion (ActiveCallPanel.tsx:48,74,114-169), cobertos por telefoniaMotion.test.tsx:131-155. Correção ao veredito anterior: a parte de reduced-motion do CallDialog está atendida, porque o MotionConfig reducedMotion="user" da raiz (src/App.tsx:83-88) desliga animações de escala. O defeito que sobra: CallDialog.tsx:343,364,386,397 usa whileHover 1.1 e whileTap 0.9, fora da regra de 0,98. Esse componente é o diálogo real de chamada recebida e de chamada feita (App.tsx:116-117, via IncomingCallAlert.tsx:215 e OutboundCallDialog.tsx:33).
+- **P3 T92 — CAPACIDADES/CONTRATO revisados**
+  - Falta: Corrigir o roteiro de homologação (a linha wpp2 não existe) e revisar os documentos quando o desligamento do Bitrix (PR #3600) for decidido
+  - Evidência: O ponto citado no cartão foi corrigido: docs/telefonia/CAPACIDADES.md:26 agora aponta o SIP para supabase/functions/get-sip-password/index.ts:13-15. Mas os documentos ainda se contradizem: docs/telefonia/HOMOLOGACAO.md:19 e :60 (cenário 8) mandam testar a linha WhatsApp 'wpp2', e CAPACIDADES.md:29 diz 'Não existe linha wpp2'. Além disso, a PR aberta #3600 (desliga o Bitrix) muda o provedor SIP que CAPACIDADES.md:26 descreve.
+- **P3 X049 — Modal único do kit com presets**
+  - Falta: Os modais de campanha (excluir, duplicar, cancelar, confirmar disparo) ainda não usam os textos e o visual únicos do kit; só a Supressão e os Templates usam.
+  - Evidência: Corrijo a evidência anterior: TalkXSuppression.tsx:37,863-873 usa PRESETS_DO_MOCK.removerSupressao. Os outros 4 presets do mock em kit/dialogPresets.ts:33-70 (excluirCampanha, duplicarCampanha, cancelarCampanha, confirmarDisparo) não têm consumidor no código. DIALOG_PRESETS (l.142) também não é usado. useTalkXLifecycle.tsx:120-154 tem os próprios textos ('Confirmar disparo?', 'Pausar campanha?', 'Cancelar campanha?') e usa AlertDialog (l.408), não o kit. Até a prancha __dev__/TalkXKit.tsx:202-215 escreve os textos à mão em vez de usar os presets.
+- **P3 X103 — RPC da biblioteca + histórico diário**
+  - Falta: Falta um agendamento diário que chame talkx_refresh_segment_library_history (o histórico parou em 23/10) e a contagem diária por segmento, que o cartão pede e que não tem tabela.
+  - Evidência: A RPC está ligada na tela (useTalkXSegments.ts:640 rpc('talkx_segment_library_stats'), TalkXSegments.tsx:456). SQL somente leitura em produção (tnnnlkbymytvtqngbbqh): 32 jobs em cron.job, nenhum com 'segment' no comando; talkx_segment_library_history tem 8 linhas, max(counted_on)=2026-10-23 e max(captured_at)=2026-10-23 14:16; to_regclass('public.talkx_segment_count_history')=null. A migration 20261009063248:49-52 adia o job 'talkx-segment-counts-daily' de propósito. O retrato só foi gravado uma vez, pela chamada manual na linha 388 da migration.
+- **P3 X105 — Grupos E/OU como no mock**
+  - Falta: Falta a visão em árvore do mock; o conector E entre grupos aparece no código, mas a busca de audiência não o aplica.
+  - Evidência: O selo E/OU por grupo e o divisor entre grupos existem em src/components/talkx/segments/TalkXSegmentBuilder.tsx:268-302. A visão em árvore, que o critério de aceite pede ('Selo, divisor, árvore'), não aparece: grep 'árvore|tree' na pasta segments volta vazio. O comentário em :269-270 diz que o conector entre grupos é sempre OU e que o motor não lê 'join'. Isso confirma useTalkXSegments.ts:130,139, onde emptyRules usa join 'or' e rulesJoin cai em 'or' por padrão.
+- **P3 X152 — Linha do tempo operacional do servidor**
+  - Falta: Trocar a lista antiga de eventos do Monitor ao vivo pela linha do tempo nova, que já existe e pagina.
+  - Evidência: TalkXOperationalTimeline (tipos, ícones, 'Ver todos', paginação por cursor em useTalkXCampaignTimeline.ts:86-92) só aparece no relatório (TalkXCampaignReport.tsx:380). O Monitor ao vivo ainda usa a lista antiga useTalkXEvents com .limit(50) (useTalkXEvents.ts:46; TalkXLiveMonitor.tsx:63). A RPC talkx_campaign_timeline_page tem 0 statements em produção (migrations.md:918), mas o hook funciona sem ela.
+- **P3 X184 — Atividade recente**
+  - Falta: Gravar um evento de atividade a cada inclusão, remoção ou alteração na supressão (trigger X071); sem isso o painel fica sempre vazio
+  - Evidência: O painel existe e lê os eventos suppression_* de talkx_campaign_events (useTalkXSuppression.ts:21-36,187; TalkXSuppression.tsx:210-213,310). Nada grava esses eventos. O trigger trg_talkx_blacklist_audit (BEFORE INSERT OR UPDATE, função talkx_blacklist_audit_trigger) só normaliza o telefone e preenche reason_code, blocked_by e removed_by; não insere em talkx_campaign_events. A inclusão na tela (TalkXSuppression.tsx:481) só insere em talkx_blacklist. Grep de suppression_add/remove/update em src e supabase/functions, fora de rótulos e tipos: 0 gravações. SQL em produção: 0 eventos suppression_* (a talkx_blacklist também está vazia).
+- **P3 Y22-8 — Ajuda do catálogo com prints reais**
+  - Falta: Tirar os 5 prints reais logado (dá para usar o e2e logado) e colocá-los nos passos da ajuda do catálogo.
+  - Evidência: CatalogHelpSheet.tsx:24-27 tem a nota 'CT-83, aceite parcial: prints reais NÃO existem… passos em texto, sem imagens'; grep '<img|src=' no arquivo não acha nada. A ajuda está ligada na tela (ExternalProductManagement.tsx:55 importa CatalogHelpSheet), mas o critério '5 passos com prints' não foi cumprido.
+- **P3 017 — Flaky detector + regression gate**
+  - Falta: Ligar a quarentena no CI e detectar instabilidade também nos testes unitários, comparando várias execuções.
+  - Evidência: No E2E existe um bloqueio: scripts/e2e-isolated/results.mjs:173 e :230 contam 'flaky' (passou só no retry) como reprovação, e e2e-logado.yml:204 lista os flaky no alerta. A quarentena (scripts/ci/check-quarantine.mjs) não roda em nenhum workflow: grep 'quarantine' em .github/workflows não acha nada, e scripts/automation.config.json:716 só a registra como execução manual. Não há detecção para os testes unitários (vitest) nem histórico entre execuções.
+- **P3 018 — Nightly E2E completo + regressão visual**
+  - Falta: Estender os prints claro/escuro às outras telas principais (inbox, dashboard, catálogo etc.) e rodá-los todo dia.
+  - Evidência: O E2E logado já conclui: os 5 últimos runs na main deram success em 2026-12-04 (gh run list -w 'E2E logado'), disparado por workflow_run e não à noite; nenhum workflow e2e*.yml tem schedule. A regressão visual (toHaveScreenshot) só existe em e2e/contacts-snapshots.spec.ts:166, com os 6 prints de Contatos em e2e/__screenshots__ (mais security-acl-alerts só no tema claro). O critério pedia 6 telas em claro e escuro, e hoje só Contatos está coberta.
+- **P3 039 — Self-test HMAC de webhooks**
+  - Falta: Botão de autoteste na tela de monitoramento e tratamento do evento 'selftest' dentro do evolution-webhook
+  - Evidência: A ação 'selftest' existe em supabase/functions/webhook-diagnostic/index.ts:81-104 e manda o evento reservado 'selftest' para o evolution-webhook. Defeito 1: grep -rni 'selftest|autoteste' em supabase/functions/evolution-webhook e _shared deu 0 resultados, então o 'evento reservado' citado no comentário não existe. Defeito 2: o front só chama 'full-diagnostic' ou 'auto-fix' (src/components/monitoring/hooks/useMonitoringActions.ts:79), e nenhum arquivo em src usa 'selftest'.
+- **P3 092 — bundle-secret-guard pós-deploy**
+  - Falta: Varredura diária automática do site publicado em produção procurando chave secreta exposta
+  - Evidência: scripts/ci/check-bundle-secrets.mjs roda só sobre o dist/ do build no CI (ci.yml). O próprio script diz em :24-25: 'Pós-deploy ... Nao implementado aqui de proposito'. Nenhum workflow com 'schedule:' chama o script (grep check-bundle-secrets só encontra ci.yml). O critério do cartão, 'Varredura diária do bundle', não é atendido.
+- **P3 Z03 — Dicas uniformes + legenda do ponto azul nos 6 controles**
+  - Falta: Pôr a legenda do ponto azul no cadeado e trocar a dica do tema para 'Tema: escuro — clique para claro'; conferir os 2 controles restantes
+  - Evidência: O padrão 'Nome: estado — ação' foi aplicado em ScreenProtectionToggle.tsx:40-42, PushNotificationToggle.tsx:22-24 e VolumeTriggerButton. A legenda 'ponto = ligado' só existe no sino (PushNotificationToggle.tsx:75). O cadeado mostra o ponto azul (ScreenProtectionToggle.tsx:61), mas a dica é só o rótulo, sem legenda (:69). O tema segue 'Modo claro'/'Modo escuro', fora do padrão (Sidebar.tsx:259,262).
+- **- X081 — Filtros, grade e massa**
+  - Falta: Levar os filtros ao servidor e exigir motivo na pausa em massa
+  - Evidência: Filtros no cliente: TalkXOverview.tsx:180-197 (campaigns.filter por status/objetivo/segmento/criador/busca) — critério pede 'filtros no servidor'. Pausa em massa sem motivo: TalkXOverview.tsx:284 onPause?.(c.id,'') e TalkXView.tsx:762 pauseCampaign(id) sem reason; talkx-send/index.ts:502 aceita reason nulo, então a regra 'pausar com motivo' do X080 (useCampaignRowActions.tsx:168-176) é contornada
+- **- X083 — Colunas canal/ícone/mídia/interativo/arquivo**
+  - Falta: Ligar as colunas novas (arquivo, botões, ícone) no editor e no salvamento do template
+  - Evidência: Banco: talkx_templates tem channel, icon, interactive, media_file_name, media_width etc. (snapshot tables/public/talkx_templates.md:23-28). Front: grep icon/interactive/media_file_name em src/hooks/integrations/useTalkXTemplates.ts = 0; prévia do editor sem interactive (TalkXTemplateEditor.tsx:409-414). PR aberta #3549 (X095) só envia arquivo e declara que media_file_name/size/width/height 'ficam' sem uso
+- **- X084 — RPC save_talkx_template (versão, nota, restauração)**
+  - Falta: Fazer o editor salvar pela RPC nova e gravar a nota da versão
+  - Evidência: RPC public.save_talkx_template(...,p_note) viva (functions.md:410, migration 20261011000012), mas grep em src (fora types) = 0 chamadas; salvamento usa update_talkx_template_with_snapshot sem nota (src/hooks/integrations/useTalkXTemplates.ts:164)
+- **- X085 — Variantes em conjunto, arquivar, guarda, importação**
+  - Falta: Salvar as variantes em lote pela RPC transacional já existente
+  - Evidência: save_talkx_template_variants viva (functions.md:411) e não chamada; variantes gravadas uma a uma direto na tabela: useTalkXTemplates.ts:270 update, :273 insert, :280 delete — critério 'lote transacional' não atendido
+- **- X086 — Métricas de template**
+  - Falta: Ligar ou remover as 2 RPCs de métricas sem uso e levar as sugestões ao servidor
+  - Evidência: Desempenho/KPIs chegam ao usuário por talkx_template_library_stats e talkx_template_stats (useTalkXTemplateStats.ts:103,129) e sugestões calculadas no cliente sobre talkx_campaign_metrics (useTalkXTemplatesConversion.ts:106). Já talkx_template_metrics e talkx_template_library_kpis estão vivas (functions.md:520,522; migrations 20261108202000_talkx_x086 e 20261117120000) sem nenhuma chamada em src ou supabase/functions — RPCs órfãs
+- **- X100 — Compilador de regras v2 no servidor**
+  - Falta: Ligar o compilador novo na resolução do público e na publicação dos segmentos
+  - Evidência: talkx_compile_segment_rules(p_rules,p_depth) viva (functions.md:481, migration 20261011003001) mas nenhuma outra função do snapshot a referencia (grep em functions/public/*.sql só acha o próprio arquivo) e 0 chamadas em src/supabase/functions; comentário em 20261009054459:20 prevê publish validar com ela, não ocorre
+
+## PARALISADO (31)
+
+- **P1 CRM-R2 — Worker de sincronização (outbox → CRM)**
+  - Falta: Mergear a PR 3632, rodar o lote manual e ligar o worker (decisão do dono); a fila também parou de receber atendimentos novos desde 07/10.
+  - Evidência: Produção: o cron crm-sync-outbox (a cada 2 min) existe, mas trigger_crm_sync_outbox() devolve 0 se crm_sync_outbox_cron_enabled() for falso. A fila continua com 474 pending, 6 failed, 1 dead_letter e 0 succeeded; última atualização em 14/10, último item criado em 07/10. A PR 3632 (aberta, 05/12) cita CRM-R2. .github/workflows/crm-sync-worker.yml está sem agendamento.
+- **P1 E02 — Banner "WhatsApp indisponível" e bloqueio honesto no compositor**
+  - Falta: Falta mergear a PR #3621, que trava o envio na janela de manutenção mostrando o motivo, e confirmar o deploy.
+  - Evidência: Na main, o compositor ainda não lê whatsapp_maintenance_until: o único uso em src é o comentário em EvolutionDisconnectBanner.tsx:97. A correção está na PR aberta #3621 (claude/fix-e02-composer-lock-261204-1500, de 04/12), ainda sem merge.
+- **P1 L-09 — Auto-fechamento de conversas inativas**
+  - Falta: Mergear uma das PRs abertas (#3570 ou #3632) e conferir que o job aparece no banco e roda.
+  - Evidência: Nenhum job auto-close entre os 32 do banco (cron.job). auto_close_config tem 1 linha em produção, ou seja, configurado mas sem nada rodando. Duas PRs abertas: #3570 'auto-close-conversations roda por cron' e #3632 '...agenda os jobs (L-09...)', em open_prs.tsv.
+- **P1 SLA-MON — Monitor de violação de SLA no servidor**
+  - Falta: Revisar e mergear a PR #3562 e confirmar que o cron gera alerta sem tela aberta.
+  - Evidência: O alerta continua dependendo do navegador: src/hooks/business/useWarRoomAlerts.ts:233 setInterval 60000 e src/hooks/sla/useSLANotifications.ts:228 chama record_sla_alert pelo front. Não há edge de SLA em supabase/functions. A PR #3562 (claude/feat-slamon-monitor-no-servidor-261204-0100, 'monitor de SLA grava risco/estouro no servidor por cron') está aberta, atualizada em 04/12.
+- **P1 X036 — Vínculo em lote ZAPP↔CRM 360 com trilha**
+  - Falta: Nenhum contato está ligado ao CRM: falta o job em lotes, a tabela de problemas e as métricas; parte está na PR #3632.
+  - Evidência: Produção: crm_contact_links = 0 linhas; to_regclass('talkx_crm_link_issues') e ('talkx_data_sync_runs') = null; só talkx_data_jobs existe. Há PR aberta, a #3632 (05/12, 'agenda os jobs … X036').
+- **P1 X037 — Projeção talkx_contact_attributes**
+  - Falta: A tabela existe, mas está vazia de dados comerciais; os filtros comerciais devolvem zero até os jobs rodarem.
+  - Evidência: Produção: talkx_contact_attributes tem 4456 linhas, crm_synced_at=0, rfm_segment=0, purchases_synced_at=0; os jobs recompute_purchase_metrics e sync_contact_attributes têm last_started_at nulo. Estrutura em 20261129180000_x037_projecao_atributos_crm.sql; o preenchimento depende das PRs #3595 e #3632.
+- **P1 X038 — Atualizar projeção pelo CRM 360 em lotes**
+  - Falta: Agendar e rodar o job de sincronização (PR #3595); sem crm_contact_links preenchido (X036), mesmo rodando não atualiza ninguém.
+  - Evidência: supabase/functions/crm-integration/index.ts:842 tem a action attributesBatch e o RPC talkx_apply_contact_attributes_batch existe em produção, mas o job sync_contact_attributes nunca começou (last_started_at nulo, crm_synced_at=0) e não há cron que o chame (só talkx-scheduler-1min). A PR #3595 está aberta ('executa o job sync_contact_attributes').
+- **P1 X056 — Cidade/UF/origem preenchidas em contacts**
+  - Falta: Puxar cidade/UF/origem do CRM e preencher os contatos. Hoje o filtro por localização não tem nenhum dado.
+  - Evidência: Produção: contacts tem 4451 ativos com 0 com city, 0 com state e 0 com lead_origin; talkx_contact_attributes tem 4456 linhas e 0 com city (SQL de leitura). Nenhuma função ou código talkx_backfill_contact_fields (grep src/supabase vazio; pg_proc vazio). Existem a projeção X037 (talkx_sync_contact_attribute_mirror) e o lote X038 (talkx_apply_contact_attributes_batch, crm-integration/index.ts:879). A dependência está na PR aberta #3595 (feat-x038-sync-atributos-crm, atualizada em 04/12).
+- **P1 X095 — Envio de arquivo no lugar da URL**
+  - Falta: Concluir e mergear a PR #3549
+  - Evidência: PR aberta #3549 claude/feat-x095-dropzone-no-editor-261202-1620 (atualizada 04/12). Na main o editor de template ainda usa URL (TalkXTemplateEditor.tsx:94,204 'Informe uma URL de mídia HTTPS'); TalkXMediaDropzone só montado no wizard (TalkXCampaignWizard.tsx:726)
+- **P1 X127 — Vários segmentos no wizard**
+  - Falta: Mergear a PR #3551. Hoje, ao reabrir um rascunho com vários segmentos, só aparece o primeiro, e salvar de novo pode gravar a lista reduzida.
+  - Evidência: useCampaignEditor.ts:471 inicia a seleção com campaign?.segment_ids, mas talkx_campaigns só tem segment_id (snapshot tables/public/talkx_campaigns.md:27). Nenhum código em src/ ou supabase/functions preenche segment_ids a partir de talkx_campaign_segments (a única leitura dessa tabela é useTalkXResumeChecklist.ts:233, só o status). Por isso, ao reabrir, aparece só o primeiro segmento. A correção está na PR aberta #3551 (claude/fix-x057-volta-segmentos-261202-1830, atualizada em 2026-12-04, open_prs.tsv:33).
+- **P1 058 — Jobs LGPD**
+  - Falta: Mergear as PRs de expurgo, criar a purga definitiva por contato e corrigir o prazo para 15 dias
+  - Evidência: PRs abertas #3440 (feat lgpd expurgo por prazo) e #3459 (delete_contact apaga RADAR); cron.job sem job LGPD; pedido de exclusao so grava audit log e promete '30 dias' (src/components/compliance/LGPDComplianceView.tsx:35-49) contra regra de 15 dias e eliminacao real (07-REGRAS-DE-NEGOCIO.md:93); consentimento existe (contact_consent_history, ContactConsentPanel)
+- **P2 DASH-008 — Períodos padronizados (São Paulo)**
+  - Falta: Mergear a PR #3572 para a janela das análises de IA começar à meia-noite de São Paulo
+  - Evidência: useSLAMetrics.ts:3 e useSLAHistory.ts:6 importam @/lib/localDay (fuso do app). useAIStats.ts:93-94 ainda usa `subDays(now, selectedPeriod)` (janela móvel N×24h, não fecha no dia de SP). A correção está na PR aberta #3572 'janela de IA fecha no dia de SP' (open_prs.tsv, atualizada 04/12).
+- **P2 DASH-025 — Estados contados unificados**
+  - Falta: Mergear a PR #3572 para os cards usarem o mesmo critério de 'ativa'
+  - Evidência: Prod: myActive já exclui resolved/archived, mas 'open' conta só status='open' enquanto myActive/waiting contam qualquer não encerrado (predicados diferentes); PR aberta #3572 "'Minhas Ativas' só conta aberta (DASH-008/024/025)"
+- **P2 DASH-031 — SLA agregado no servidor**
+  - Falta: Mergear a PR #3578 e aplicar a RPC em produção
+  - Evidência: useSLAMetrics.ts:125-129 ainda baixa conversation_sla com fetchAllRows; RPC sla_first_response_metrics ausente no banco; PR aberta #3578 'DASH-031 agrega o SLA de 1a resposta no servidor'
+- **P2 DASH-051 — Elegibilidade única de SLA**
+  - Falta: Mergear a PR #3634 e aplicar a migration em produção (DDL) para o painel, a fila e o ranking usarem o mesmo denominador.
+  - Evidência: Migration supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql está na main mas com versão duplicada (mesma de 20261204090000_x061_bucket_talkx_media.sql); ledger de produção (migrations.md:1193) só tem x061 e a função dashboard_contact_counts em produção não contém o novo denominador. PR #3634 aberta para renumerar.
+- **P2 DASH-086 — Relatório = Dashboard**
+  - Falta: O e-mail do relatório mostra números diferentes do dashboard; falta mergear a PR #3574, que reusa as RPCs
+  - Evidência: send-scheduled-report/index.ts:327-328,341,356,384: selects crus em messages/contacts/conversation_analyses/conversation_sla sem paginação (o teto de 1000 linhas trunca totalMessages) e sem as RPCs do dashboard. PR aberta #3574 (feat-dash086-relatorio-dashboard, atualizada em 04/12)
+- **P2 EVO-2 — Pressão de contato**
+  - Falta: Revisar e mergear a PR #3592
+  - Evidência: PR #3592 aberta 'feat(multiplix): avisa quem já foi acionado antes do disparo (EVO-2)' (open_prs.tsv, atualizada 04/12); grep 'EVO-2' em src/supabase na main: 0
+- **P2 F64 — Ativos e permissões de voz**
+  - Falta: Fica parado até existir a função que gera o áudio (F65) e a tela de bloco de voz (F77) usar a lista de vozes.
+  - Evidência: A tabela multiplix_voice_assets existe com 0 linhas (SQL só leitura). A edge supabase/functions/multiplix-voices/index.ts lista vozes com permissão e assina o link do áudio, e já corta o acesso de voz revogada. Mas nenhum código do front chama 'multiplix-voices' (grep 0). Não há preparação de áudio, porque a edge de preparo (F65) não existe. Não deu para confirmar o deploy da edge: edge-functions.md diz que a Management API está desabilitada.
+- **P2 IA-006 — Natureza do indicador visível na tela**
+  - Falta: Mergear a PR #3622 e rotular origem (IA/cálculo/manual/importado) nos demais cards
+  - Evidência: Parte feita: ChurnPredictionDashboard.tsx:23,234 já diz 'heurística, não é probabilidade'; DemandPrediction.tsx sem '95% de confiança' (só offsets de gradiente); PR #3622 aberta (claude/fix-ia006-rotulo-regra, 'churn deixa de chamar de IA um cálculo por regra')
+- **P2 IA-016 — Restringir destinos de rede**
+  - Falta: Provar que a checagem de DNS funciona no Supabase de produção, separar o que é de cada PR (#3594 e #3593) e mergear
+  - Evidência: Na main só existe a checagem por texto: validateAiProviderEndpoint em ai-proxy/index.ts:119 e _shared/ai-generate.ts:558; assertAiProviderEndpoint em _shared/ai-providers.ts:134,191. validatedAiFetch (_shared/ai-provider-egress.ts:370) não é chamada em nenhum lugar fora dos testes. O critério do cartão pede checagem de DNS e rede privada em toda chamada, e o próprio cartão diz 'Fora: validação por DNS'. A PR aberta #3594 (atualizada em 04/12) muda ai-providers.ts. O diff dela também carrega a mudança de MessageBubble.tsx da PR #3593, então as duas PRs se sobrepõem
+- **P2 IA-025 — Validar toda saída de modelo**
+  - Falta: Mergear a #3593 e fazer a mesma checagem de estado em useAudioMemes, useStickerPicker, useCustomEmojis e AIGenerateDialog, para falha não virar 'outros'
+  - Evidência: As edges já devolvem o estado da classificação: classify-audio-meme/index.ts:63-80, classify-sticker/index.ts:179-268. Na tela, só useMediaUpload.ts:83-86 olha esse estado. Os outros pontos de upload gravam 'outros' quando a IA falha, sem olhar o estado: useAudioMemes.ts:253, MessageBubble.tsx:330, useStickerPicker.ts:148 (o arquivo nem tem 'state'), useCustomEmojis.ts:142 e AIGenerateDialog.tsx:59. A PR aberta #3593 corrige só MessageBubble.tsx, então mesmo mergeada a falha continua nos outros 4 lugares
+- **P2 L6 — Webhook Evolution sem assinatura**
+  - Falta: Depende de a Evolution GO passar a assinar o webhook; só então dá para ligar o modo estrito.
+  - Evidência: supabase/functions/evolution-webhook/index.ts:33-35 e :133 usam `new WebhookSecurityService(secret, /* strictMode */ false)` porque a Evolution GO não assina as requisições. Hoje a proteção é: assinatura presente mas inválida devolve 401 (:140) e, sem assinatura, vale o token no corpo (:160-162).
+- **P2 TL-180 — E95 vínculo/pendentes/sugestões de conversão**
+  - Falta: Concluir o vínculo em lote com o CRM (X036) e criar a tela de pendências e sugestões de conversão
+  - Evidência: O snapshot tables.md não tem public.talkx_crm_link_issues; só existe talkx_data_jobs. Nenhum componente em src/components/talkx mostra pendências de vínculo. A dependência X036 está na PR aberta #3632 (restaura X040 e agenda jobs, incluindo X036).
+- **P2 X040 — RFM calculado localmente**
+  - Falta: Recriar a função de RFM e o job (PR #3632), religar o filtro RFM na tela; sem compras (X039), o RFM sai vazio.
+  - Evidência: A função talkx_recompute_purchase_metrics foi removida em produção (20261103201500:50; pg_proc não a tem); o filtro RFM segue desligado (src/components/talkx/TalkXAudienceFilters.tsx:56 field:null). A PR #3632 está aberta ('restaura X040').
+- **P2 X075 — Benchmarks e insights no servidor**
+  - Falta: Ligar a tela de insights à RPC do servidor (PR #3598 aberta).
+  - Evidência: talkx_benchmarks é usado (TalkXCampaignPaused.tsx:143). talkx_insights existe no banco (migration 20261011003014), mas nenhum código do front o chama (grep src vazio). A PR #3598 'feat(talkx): insights no servidor (X075)' está aberta (04/12).
+- **P2 122/124/128/IA-121 — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos**
+  - Falta: Mergear a PR #3628 (limite de 10 min e de canais); pôr um teto de gasto por serviço na transcrição automática; mostrar o custo e validar diálogos e efeitos antes de gerar
+  - Evidência: Parte do contrato STT entregue: supabase/functions/ai-transcribe-audio/contrato.test.ts. A deduplicação também: ai-transcribe-audio/index.ts:668-678 reusa a transcrição já gravada e não chama o provedor de novo. O limite de duração e de canais (IA-122) está só na PR aberta #3628 (claude/fix-ia122-limites-audio-261204-2000, atualizada em 04/12); na main, index.ts não tem nenhum limite de duração. O 'orçamento por serviço' do IA-124 não aparece em ai-transcribe-audio/index.ts (grep orcamento/budget/quota sem resultado). Do IA-128 ('contratos reais e custo antes de gerar'): as edges elevenlabs-dialogue, elevenlabs-sfx e elevenlabs-sts existem, mas não há estimativa de custo antes de gerar.
+- **P2 182/183/185/IA-181 — Testes reais, contratos de provedor, isolamento, concorrência**
+  - Falta: Mergear a PR #3542 para a CI rodar os contratos e escrever os testes de isolamento entre usuários e de concorrência
+  - Evidência: Os contratos existem em tests/contracts/ai-*.ts, mas não rodam na CI. O script test:contracts usa vitest.contracts.config.ts (package.json:30), e a config padrão só inclui src/** (vitest.config:19). Nenhum workflow cita tests/contracts nem test:contracts (grep em .github/workflows sem resultado). A PR #3542 ('ci: rodar a suíte tests/contracts') está aberta desde 04/12. Não há referência a IA-181 nem a IA-183 em src, tests ou supabase/functions.
+- **P3 DASH-070 — Fontes de sentimento consolidadas**
+  - Falta: Mergear a PR #3630 e fazer as três abas de sentimento lerem da mesma fonte/classificação.
+  - Evidência: Normalizador comum (src/lib/sentiment-classes.ts) usado em useRecentSentimentAlerts.ts, mas src/components/dashboard/useSentimentData.ts ainda classifica por conta própria; PR #3630 aberta (fix(a2): painel de sentimento conta a linha legada em inglês) altera só esse hook.
+- **P3 DASH-081 — Validar configuração de relatório**
+  - Falta: Mergear a PR #3565 e aplicar a trava de tipo/frequência/e-mail no banco (DDL em produção, decisão do dono)
+  - Evidência: Produção: scheduled_report_configs tem 0 CHECK (pg_constraint contype='c' → null; só PK/FK). Front: ScheduledReportsManager.tsx:75 só faz split/trim, sem validar formato de e-mail; :288 só exige campos preenchidos. PR aberta #3565 (claude/feat-dash081-validar-configuracao, 04/12) com a trava no banco
+- **P3 EVO-3 — Resposta vira tarefa**
+  - Falta: Revisar e mergear a PR #3589
+  - Evidência: PR #3589 aberta 'feat(multiplix): retorno da Sala vira tarefa no Meu Dia (EVO-3)' (open_prs.tsv, 04/12); nada na main (grep EVO-3: 0)
+- **P3 IA-167 — Recomendação de horário sustentada**
+  - Falta: Mergear a PR #3598 para usar a amostra completa calculada no servidor
+  - Evidência: main ainda usa HOUR_SAMPLE_LIMIT=2000 (src/hooks/integrations/useTalkXInsights.ts:70,233); PR #3598 aberta (feat(talkx): insights no servidor) troca para RPC public.talkx_insights, que já existe em produção (functions.md)
+
+## INICIADO_ABANDONADO (136)
+
+- **P1 ARQ-39 — Prova autenticada da cópia na Storage + leitura de mídia recebida**
+  - Falta: Escrever o teste autenticado (copiar permitido/negado e ler mídia recebida nos 4 tipos); a regra de banco já está no ar.
+  - Evidência: Policy está em produção: storage.objects 'Users can read assigned whatsapp media' já inclui o EXISTS via messages.media_url (snapshot policies.md:559; migration 20261003142707 no ledger, migrations.md:777). Teste autenticado não existe: grep 'storage.copy|.copy(' em e2e/ e tests/ = 0; e2e/files-tab.spec.ts só testa download image/png (linhas 186-238), sem os 4 prefixos image/ video/ document/ audio/. Nenhuma PR aberta sobre o tema.
+- **P1 F79 — Painel 03: prévia, aptidão, revisão**
+  - Falta: Mostrar a prévia real do servidor (bolhas iguais ao que sai) e o resumo de aptos e inaptos antes de disparar.
+  - Evidência: A região 03 existe, mas a prévia é só local e substitui apenas {{empresa}} (MultiplixView.tsx:572, aviso 'Prévia local' em :1090). O front não chama as ações preview, validate e eligibility.summary da edge (index.ts:421-423; nenhum invokeMultiplixDispatch com elas). Também não mostra quem está apto.
+- **P1 IA-019 — Minimizar dados enviados ao modelo**
+  - Falta: Criar a lista do que pode ir ao modelo em cada finalidade e tirar as notas internas do prompt de sugestão
+  - Evidência: CPF, CNPJ e cartão já são mascarados antes de ir ao provedor (redactAiMessages em _shared/ai-generate.ts:1021 e ai-proxy/index.ts:637). Mas ai-suggest-reply/index.ts:113-130 ainda manda notas internas (contact_notes) e campos customizados inteiros no prompt; não há lista do que pode sair para cada finalidade
+- **P1 IA-059 — Retirar dado sensível dos logs**
+  - Falta: Tirar dos logs tokens, prompts e trechos de conversa e definir por quanto tempo os logs de IA ficam guardados
+  - Evidência: _shared/redact-pii.ts mascara CPF, CNPJ e cartão nos logs (_shared/validation.ts:89, redactDocumentosValue). Não há redação de tokens, prompts ou trechos de conversa, nem retenção de ai_usage_logs: o único cron de retenção é copilot-retention-daily
+- **P1 IA-083 — Ingestão rastreável**
+  - Falta: Ler PDF/DOCX, guardar hash, trechos e versão de cada arquivo da base de conhecimento.
+  - Evidência: _shared/ai-kb-ingest.ts:36-51 lê só formatos de texto (txt/md/csv/json/html…); grep pdf|docx|hash|chunk no ingest não acha nada; knowledge_base_files (tables.md:122) não tem coluna de hash nem de trechos.
+- **P1 L-05 — Automações genéricas (regras gatilho→ação)**
+  - Falta: Executor que dispare as ações quando o gatilho acontecer.
+  - Evidência: Só existe o cadastro: useAutomations.ts, com rota 'automations' em ViewRouter.tsx:65 e no menu em navigation.service.ts:88. Fora do hook, nenhum código lê a tabela automations (grep 0 em supabase/functions). Nenhum job agendado no banco (cron.job, 32 jobs) executa automações. Banco: automations com 0 linhas. Nenhuma PR aberta.
+- **P1 L-06 — Sequências de follow-up**
+  - Falta: Executor que envie cada passo da sequência respeitando o intervalo entre passos.
+  - Evidência: Existem a tela de cadastro (FollowUpSequences.tsx) e o histórico (FollowUpExecutionsHistory.tsx:24, só leitura). Nada grava em followup_executions, nem nas edges nem nas migrations. Nenhum job agendado de follow-up em cron.job. Banco: followup_sequences e followup_executions com 0 linhas.
+- **P1 L-12 — Pesquisa CSAT ao cliente**
+  - Falta: Criar o convite ao encerrar a conversa e o envio da pesquisa pelo WhatsApp; a captura da nota já existe.
+  - Evidência: A migration 20261015210626_csat_pipeline.sql criou a função claim_due_csat_surveys e o job csat-reply-capture-tick (*/2, 720 execuções ok em 24 h). Mas nenhuma edge ou código chama claim_due_csat_surveys (grep só acha types.ts) e nada cria o convite quando a conversa encerra. Banco: csat_surveys e csat_auto_config com 0 linhas.
+- **P1 LGPD-2 — Exportação/portabilidade e exclusão a pedido do titular**
+  - Falta: Fazer a exportação de dados do titular e o processamento real do pedido de exclusão (prazo de 15 dias); o dono decide se a exportação pode ser liberada.
+  - Evidência: src/components/compliance/LGPDComplianceView.tsx (rota 'privacy', ViewRouter.tsx:67): a exportação está desligada de propósito (:21-24 toast 'Exportação bloqueada', botão disabled em :122). A exclusão só grava log_audit_event (:35) e promete 'processar em até 30 dias' (:49), mas nada processa o pedido. Não existe edge de exportação e não há PR aberta.
+- **P1 X023 — Prova de paridade de deploy das 5 edges**
+  - Falta: Rodar a checagem comparando com o que está no ar (com token do Supabase) e guardar a prova verde.
+  - Evidência: docs/talkx/recovery/evidence/X023/preflight-2026-11-08.json: verificado.remoto=false, secrets=false, verde=false ('preflight incompleto'); nenhum workflow em .github/workflows chama talkx-preflight; não há PR aberta.
+- **P2 ARQ-49 — E2E logado da aba Arquivos no CI**
+  - Falta: Criar um job no CI que rode o teste da aba Arquivos com banco local ou contato de teste. Mexer em workflow exige o dono mergear.
+  - Evidência: e2e/files-tab.spec.ts:113-120 só roda com CONJUNTO_LOCAL (VITE_ZAPP_LOCAL_SUPABASE_*). grep 'files-tab|VITE_ZAPP_LOCAL_SUPABASE' em .github/workflows = 0, então nenhum job do CI executa o spec. Nenhuma PR aberta.
+- **P2 C-12 — Multiplix: vozes, retornos e fila de falhas**
+  - Falta: Tela/uso da escolha de voz do Multiplix (edge multiplix-voices existe mas ninguém chama)
+  - Evidência: Ligados: useMultiplixReplies em MultiplixMonitor.tsx; useMultiplixDeadLetters em AdminCRMDashboard.tsx; multiplix_audiences via useMultiplixSavedAudiences.ts:44 -> MultiplixSavedAudiences em MultiplixView.tsx. Falta: edge supabase/functions/multiplix-voices sem nenhum chamador em src/api/server (grep vazio); nenhuma PR aberta sobre vozes
+- **P2 C-E20/M-E24 — Replay integral verde**
+  - Falta: Corrigir as 26 migrations que falham no replay para o banco local bater com produção
+  - Evidência: Ligado ao CI: .github/workflows/db-guard.yml:1786-1845 roda replay-local.sh e :1982 replay-classify.test.sh. Mas scripts/db-audit/replay-known-failures.json (atualizado 2026-11-09) tem 26 falhas esperadas — subiu de 21, não reduziu
+- **P2 CT-019 — Ordenação por último pedido/tempo sem comprar/RFM**
+  - Falta: Ordenar por último pedido, tempo sem comprar e RFM; depende de o Singu mandar esses campos (CT-023).
+  - Evidência: ContactToolbar.tsx:25-29 tem só 5 ordenações (nome A-Z/Z-A, mais recentes, mais antigos, atualizado). Não ordena por último pedido, tempo sem comprar nem RFM.
+- **P2 CT-086/CT-087 — Lixeira 30 dias + telas de lixeira/higiene de legados**
+  - Falta: Função de restaurar/apagar de vez, purga após 30 dias e tela de lixeira/higiene para o admin.
+  - Evidência: Soft delete existe (contacts.deleted_at, snapshot tables/public/contacts.md:46); restore_contact ausente no banco (functions.md grep=0) e no front (grep=0); nenhum cron de purga 30 dias (cron.md); /admin/auditoria-contatos só lista exclusões. Sem PR aberta.
+- **P2 CT-74 — Lighthouse ≥ 90 e CLS < 0,05**
+  - Falta: Achar o que realmente faz a tela pular, corrigir e medir de novo no Lighthouse em 4G.
+  - Evidência: PLANO_FINALIZACAO_CATALOGO_100.md:1190 diz que a correção não resolveu o CLS (perf 44 / CLS 0,2452 depois do deploy). Não houve medição nova nem nova busca da causa desde 02/10 (auditoria 28/11 linha 81).
+- **P2 DASH-010 — Conjunto de aceitação**
+  - Falta: Cenários de teste de transferência e fila vazia para as RPCs do dashboard
+  - Evidência: scripts/db-audit/dashboard-rls-authorization.test.sh:504 cobre só reabertura no mesmo dia; grep transfer/fila vazia em supabase/tests/dashboard_rpc_filters.sql e dashboard_kpi_edge_cases.sql = 0
+- **P2 DASH-012 — Controle no servidor das abas gerenciais**
+  - Falta: Fechar a matriz: cada RPC/tabela das abas gerenciais negar não-staff no servidor
+  - Evidência: Prod: dashboard_daily_series tem RAISE 'requires_staff', leaderboard/kpi/hourly_volume têm is_admin_or_supervisor; sentiment_trend, dashboard_active_conversations, nps_metrics e messages_daily_counts sem guarda de staff (0 ocorrências) — dependem só de RLS; abas só escondidas no front (DashboardView.tsx:92 AGENT_TAB_VALUES)
+- **P2 E-04 — SLO/SLI e alertas acionáveis**
+  - Falta: Faltam o monitor de disponibilidade a cada 1 minuto e o alerta automático quando cada meta (SLO) for violada.
+  - Evidência: docs/runbooks/slo.md:19,47,59-64: as linhas estão PARCIAL/PENDENTE e não há monitor externo nem alerta por SLO. No banco existem a view public.slo_inbound_latency_daily e o cron connection-health-check (a cada 5 min). A PR aberta #3586 (OBS-2) cuida da latência de 1ª resposta, não de alertas.
+- **P2 E05 — Zero issues de alerta**
+  - Falta: Falta resolver as causas das 7 issues de alerta abertas (deploy de edge, migrate, db-guard, types-sync, settings-guard) e fechá-las.
+  - Evidência: As issues #1454 e #1854 foram fechadas (REST: closed, 67 e 44 comentários). Mas há 7 issues de alerta novas abertas: #3597 (deploy edge falhou), #3462, #3461 (db-live-guard), #3460 (types-sync), #3439 (10 comentários), #3423 (DB Migrate produção falhou) e #3369 (settings-guard).
+- **P2 E051/E052 — Webhook CALL completo + mapa de motivos**
+  - Falta: Falta o webhook de ligação do WhatsApp gravar o motivo do fim da chamada (recusada, perdida, ocupado...) e tratar reenvio.
+  - Evidência: supabase/functions/_shared/evolution-webhook-handlers.ts:463-477 só normaliza o status e chama record_incoming_call_event. Nem o handler nem a RPC (snapshot record_incoming_call_event__83ea1c3f.sql) gravam end_reason. O mapeamento de end_reason só existe para Bitrix, em sync-call-records/index.ts:128. O arquivo não muda desde #3524 (deps).
+- **P2 E20 — Remover 'PRINCIPAL' fixo dos fluxos**
+  - Falta: Tirar o nome 'PRINCIPAL' fixo e os fallbacks da instância padrão nas edges.
+  - Evidência: supabase/functions/evolution-api/index.ts:462 `Deno.env.get('EVOLUTION_INSTANCE_NAME') || 'PRINCIPAL'`; _shared/evolution-send.ts:61-84 fallback da instância padrão por EVOLUTION_INSTANCE_NAME/TOKEN ('remover em E21'). E16/E23 já entregues, sem PR aberta sobre isso.
+- **P2 E45/SL-074 — Prova de som real (audio.volume em 5 players)**
+  - Falta: Hoje só 1 dos 5 players de mídia tem prova de que respeita o volume; faltam os outros 4, com mídia de teste num banco local.
+  - Evidência: e2e/media-volume.spec.ts:189-205 mede element.volume (0.16) só no player de áudio da conversa de teste e não tem mais test.fixme. Não há medição nos outros 4 players (vídeo, galeria etc.) nem banco local com mídia semeada. Nenhuma PR aberta sobre isso.
+- **P2 F12/R9 — Autorização por is_admin_or_supervisor**
+  - Falta: Trocar profiles.role por is_admin_or_supervisor na transferência de conversa e no pedido de acesso
+  - Evidência: create_department_invite já usa is_admin(auth.uid()) (produção). Mas transfer_team_conversation_department ainda autoriza por 'p.role IN (admin,supervisor)' (20261003272707) e é chamada em useTeamChatMutations.ts:345; request_department_access também escolhe quem notificar por p.role (20261011131142)
+- **P2 F3 — react-hooks/**
+  - Falta: Corrigir os 115 avisos de hooks React que ainda existem, pasta por pasta, até zerar.
+  - Evidência: scripts/ci/eslint-baseline.json (atualizado 01/12/2026): ainda há 115 avisos react-hooks/* (76 set-state-in-effect, 13 exhaustive-deps, 10 refs, 6 purity, 3 use-memo, 3 incompatible-library, 2 preserve-manual-memoization, 1 static-components, 1 immutability). Eram 233. O lint-ratchet só impede que o número cresça. Nenhuma PR aberta sobre isso em open_prs.tsv.
+- **P2 F47 — set_profile_department, request_department_access, notify_team_mentions**
+  - Falta: Criar as funções de trocar departamento do perfil e de avisar quem foi mencionado no chat interno, e colocar na tela o botão de pedir acesso a departamento.
+  - Evidência: Só public.request_department_access(p_department_id) existe no banco (functions.md:384; migrations 20261010024534 e 20261011131142), mas nenhum código em src/ ou supabase/functions a chama (grep 0). set_profile_department e notify_team_mentions não existem no banco nem no repo (grep 0).
+- **P2 F77 — Blocos de voz IA / gravação / arquivo**
+  - Falta: Criar na composição os blocos de voz IA, de gravação e de arquivo, com player tocando o arquivo real.
+  - Evidência: Backend pronto: blocks.ts:44 aceita BlockTypeSchema com voice_ai, audio_recorded e file; a edge multiplix-voices existe; o worker lê multiplix_voice_assets (multiplix-send:834). A UI não tem nada: grep de voice_ai, audio_recorded e file em src/components/multiplix sai vazio, e o compositor só tem 1 bloco de texto (MultiplixView.tsx:503-506).
+- **P2 F78 — N × M sempre visível + autosave**
+  - Falta: Salvar o rascunho sozinho no servidor enquanto o operador compõe.
+  - Evidência: A conta N×M fica sempre visível (MultiplixView.tsx:499-508,985), com título sugerido (:510-518). Autosave não existe: só o botão manual 'Salvar rascunho' (:1104), e grep de autosave sai vazio. A PR #3627, aberta, trata só da contagem na confirmação.
+- **P2 F86/TC-79 — Menções com notificação**
+  - Falta: Autocomplete só com membros da conversa e notificação para quem foi mencionado (RPC nova, que exige migration).
+  - Evidência: TeamChatInputArea.tsx:55,138 usa useMentions e o MentionAutocomplete genérico do inbox. A RPC notify_team_mentions não existe em supabase/migrations, em supabase/functions nem em functions.md de produção.
+- **P2 IA-012 — Identidades de serviço próprias**
+  - Falta: Trocar a chave mestra por credencial de escopo mínimo na transcrição e nos webhooks e workers
+  - Evidência: Crons usam segredo próprio por job no Vault (ex.: vault ai_usage_outbox_drain_cron_secret, header x-cron-secret em ai-usage-outbox-drain/index.ts:22). A transcrição automática ainda chama com a chave mestra: _shared/evolution-webhook-messages.ts:1513 'Bearer ${SUPABASE_SERVICE_ROLE_KEY}'. Nenhuma PR aberta
+- **P2 IA-021 — Sentimento com o mesmo significado em todo lugar**
+  - Falta: Fazer o envio ao CRM usar o sentimento da análise de IA no lugar de 'neutral' fixo
+  - Evidência: src/components/inbox/CRMAutoSync.tsx:94 ainda manda sentiment:'neutral' fixo ao CRM. A PR aberta #3630 (sentimento canônico) mexe só no painel, não no envio ao CRM
+- **P2 IA-045 — Operações longas em fila durável**
+  - Falta: Passar análise e resumo longos a entrar na fila e ligar a flag de geração
+  - Evidência: A fila (lease e heartbeat) está pronta e o cron ai-jobs-tick-1min está ativo. A flag AI_JOBS_ENABLE_AI_GENERATE (ai-jobs-worker/index.ts:84) vem desligada por padrão. Só _shared/effect-reconcile.ts:200 enfileira trabalho; em produção ai_jobs só tem kinds copilot.tick e effect.reconcile, nenhum ai.generate
+- **P2 IA-053 — Contabilizar streaming e cancelamentos**
+  - Falta: Conferir o cancelamento real contra a cobrança do provedor e provar que o registro aparece
+  - Evidência: medirStream está ligado em ai-proxy/index.ts:924 e registra cancelled (_shared/ai-usage.ts:1020). Em produção, ai_usage_logs não tem nenhuma linha com status 'cancelled' em 60 dias; status vistos: error, circuit_open, success, request_error. Nada compara o cancelamento com o que o provedor cobrou
+- **P2 IA-055 — Tarifas versionadas e custo conciliado**
+  - Falta: Importar o extrato de cada provedor e conferir com o custo calculado
+  - Evidência: As tarifas com vigência existem: ai_model_prices tem 8 linhas, todas source='internal'. A tela mostra 'reconciliado' (AIUsageDashboard.tsx:186), mas não há importação nem conferência com o extrato do provedor; nenhuma tarifa vem com source reconciliado
+- **P2 IA-060 — Medir utilidade da IA**
+  - Falta: Descobrir por que nada é gravado e criar o painel de aceitação, edição e tempo de resposta
+  - Evidência: Existe gravação de feedback: useCopilotFeedback.ts:75,100 insere em copilot_feedback, chamado em useChatPanelHandlers.ts:372. Mas copilot_feedback tem 0 linhas em produção e nenhuma tela lê essa tabela
+- **P2 IA-067 — Conclusões ligadas às mensagens**
+  - Falta: Fazer a IA citar o ID da mensagem de cada conclusão, validar no servidor e mostrar o link na tela.
+  - Evidência: Só existe o campo genérico evidence no envelope (_shared/ai-response-contracts.ts:339-371); ai-conversation-analysis não pede nem valida IDs de mensagem; nenhum componente em src/components/inbox/ai-tools mostra evidence.
+- **P2 IA-081 — Recuperação de conhecimento compartilhada**
+  - Falta: Criar um módulo único de busca na base de conhecimento, com regra de acesso, usado por todas as ferramentas de IA.
+  - Evidência: ai-suggest-reply:79, automation-suggest-reply:230 e chatbot-l1:177 já chamam a mesma RPC search_knowledge_base, mas cada edge monta a própria consulta, limite e fallback, sem módulo _shared comum; chatbot-l1:198 lê knowledge_base_articles direto; ai-suggest-reply usa service_role (linha 65), e a RPC não filtra por permissão, só por is_published.
+- **P2 IA-122 — Limites de áudio**
+  - Falta: Medir a duração/canais do áudio e recusar o que passar do limite antes de pagar a transcrição.
+  - Evidência: Tamanho/MIME ok (_shared/ai-audio-input.ts:39 5 MiB; ai-transcribe-audio/index.ts:36 25MB). Limite de duração existe só no tipo (_shared/ai-capabilities.ts:54,255 max_audio_seconds/audioSeconds) mas nenhuma edge passa audioSeconds (grep vazio); canais não checados.
+- **P2 IA-152 — Recomendar produtos com restrições reais**
+  - Falta: Filtrar por quantidade mínima, técnica e prazo (precisa desses dados no catálogo PromoGifts)
+  - Evidência: src/hooks/chat/useRecommendedProducts.ts:52 filtra só estoque>0; linha 37 declara que quantidade mínima/técnica/prazo não têm fonte autorizada no catálogo; sem PR aberta
+- **P2 IA-161 — Rascunho de campanha por IA**
+  - Falta: IA que monta a campanha inteira (não só reescreve a mensagem)
+  - Evidência: talkx-ai só aceita insight_text/message_variation/segment_suggestion (supabase/functions/talkx-ai/index.ts:34); tabela talkx_ai_requests existe em produção (tables.md:187); botão de variação em TalkXCampaignWizard.tsx:566; nenhum kind de rascunho de campanha
+- **P2 L-03 — Exportar relatórios (wizard, PDF, Excel, CSV, botão rápido)**
+  - Falta: Botão de exportar (CSV/PDF) na tela de Relatórios, liberado só para quem tem a permissão de download.
+  - Evidência: A tela pega getExportData (AdvancedReportsView.tsx:42) mas não usa em lugar nenhum; ele só existe em useReportsData.ts:240. Não há botão de exportar nem assistente em reports/. jspdf continua no package.json:99-100 e só o Talk X usa (src/lib/talkxReportPdf.ts). A regra já define quem pode exportar: a flag can_download (07-REGRAS-DE-NEGOCIO.md:105). Nenhuma PR aberta.
+- **P2 L-37 — LGPD — portabilidade e eliminação**
+  - Falta: Criar a fila de pedidos e a eliminação definitiva por contato (só admin) e corrigir o prazo na tela para 15 dias
+  - Evidência: LGPDComplianceView.tsx:22 exportação bloqueada; :35-49 o pedido de exclusão só grava log_audit_event 'gdpr_deletion_request' e o toast promete 'até 30 dias', contra a regra de 15 dias (regras.md §7); não existe função de purga por contato no functions.md; a PR aberta #3440 (LGPD-1) é expurgo por prazo, não atende o pedido do titular
+- **P2 L-39 — Códigos de backup do 2FA**
+  - Falta: Guardar o hash dos códigos no banco, aceitar o código no login e colocar a tela na configuração do 2FA
+  - Evidência: src/components/mfa/MFABackupCodes.tsx só é importado por testes (MFABackupCodes.test.tsx, Y29_gateDownloadOutros.test.tsx); não há tabela nem validação de backup code no banco (nenhuma migration com backup_code/recovery_code)
+- **P2 MIG-71 — CSP aplicada**
+  - Falta: Passar a política de segurança de conteúdo (CSP) de 'só relatório' para bloqueio real, depois de revisar os relatórios de violação.
+  - Evidência: vercel.json:50 continua só com 'Content-Security-Policy-Report-Only'; não há cabeçalho CSP aplicado de fato, nem PR aberta sobre CSP em open_prs.tsv.
+- **P2 SB-92 — Deploy/smoke da edge**
+  - Falta: Rodar e registrar o smoke autenticado da edge crm-integration em produção
+  - Evidência: O código está na main: supabase/functions/crm-integration/index.test.ts:26-44 tem o lookup 'sidebar' chamando get_contact_sidebar_by_phone. O smoke autenticado em produção não tem registro (flag-impacto.md:84, 01/12/2026). O snapshot edge-functions.md não lista as edges (Management API desabilitada)
+- **P2 SLA-RES — SLA de resolução**
+  - Falta: Gravar o estouro do prazo de resolução e o fim da conversa no SLA, e mostrar essa métrica no dashboard de SLA.
+  - Evidência: Medição parcial vinda do SLA-ESC: check_sla_violations grava violações do tipo 'resolution' (migration 20261129120000:218-229; 923 linhas em produção). Ainda assim nenhum código escreve conversation_sla.resolution_breached (grep só encontra leitura e testes; produção tem 0 linhas com true) e 0 linhas com resolved_at. useSLAMetrics.ts/useSLAHistory.ts não têm 'resolution', e useSLAHistory.test.tsx:130 diz 'Só SLA de 1ª resposta conta'.
+- **P2 T76/T84 — Acessibilidade (axe 0 serious/critical)**
+  - Falta: Rodar axe no navegador real na tela de Telefonia, ociosa e com chamada ativa, e conferir os alvos de 44 px.
+  - Evidência: Existe axe em jsdom (src/components/calls/__tests__/TelefoniaView.a11y.test.tsx). Nenhum spec do Playwright roda axe na Telefonia: e2e/telefonia.spec.ts não tem 'axe', e os specs com AxeBuilder (a11y-contraste, a11y-inbox-teams etc.) não cobrem telefonia/voip. O contraste foi medido em docs/design/telefonia-baseline-2026-09-29/contraste.md.
+- **P2 W4-1 — Inlinar predicado de visibilidade no search_contacts**
+  - Falta: Migration que coloca a regra de visibilidade direto na busca de contatos para acelerar a lista
+  - Evidência: Em produção, search_contacts (snapshot functions/public/search_contacts__dda050ca61ba4029.sql:33) ainda chama public.can_edit_contact(...) por linha. Os parâmetros foram içados (20260929810000), mas nada foi inlinado. Não há migration posterior nem PR aberta sobre isso.
+- **P2 X078 — Listagem paginada no servidor**
+  - Falta: Ligar a lista de campanhas à paginação e aos filtros do servidor. Hoje a tela baixa todas as campanhas.
+  - Evidência: useTalkXCampaignList.ts:282 continua órfão: nenhum .tsx o importa (grep). TalkXOverview.tsx:89-90 e :224 paginam em memória (sorted.slice). TalkXPagination em :461 usa filtered.length. Nenhuma PR aberta para X078.
+- **P2 X090 — Ações unificadas + aprovação**
+  - Falta: Menu único de ações do template e fluxo de aprovação
+  - Evidência: Só a janela de teste foi unificada (TalkXTemplateTestDialog.tsx:2 'X050/X090'); não há menu ⋮ nem hook de ações de template (ls src/components/talkx: só useCampaignRowActions); botões soltos por cartão (TalkXTemplates.tsx:648) e aprovação é só um select de status no editor com padrão 'approved' (TalkXTemplateEditor.tsx:97,619); git log --grep=X090 vazio
+- **P2 X096 — Botões/enquete no template**
+  - Falta: Montar o editor de botões/enquete no template e gravar a coluna
+  - Evidência: Coluna talkx_templates.interactive existe (snapshot col 18), TalkXInteractiveEditor só montado no wizard (TalkXCampaignWizard.tsx:32,733); editor de template não importa nem grava interactive (grep em TalkXTemplateEditor.tsx/useTalkXTemplates.ts = 0); sem PR aberta
+- **P2 X101 — Ciclo de vida do segmento (rascunho, versões, tags)**
+  - Falta: Criar as RPCs de rascunho/publicar e a tela de versões do segmento
+  - Evidência: Colunas draft_rules/draft_saved_at/published_at/published_by/tags em talkx_segments e tabela talkx_segment_versions existem (migration 20261009054459), mas RPCs save_talkx_segment_draft/publish_talkx_segment não existem no banco (ausentes do functions.md) e o front não usa draft_rules/versões (grep em src = 0); sem PR
+- **P2 X109 — Sub-abas "Prévia e Contatos" e "Sobreposição"**
+  - Falta: Faltam as sub-abas dentro do construtor, a escolha de 25/50/100 por página, a busca, o clique que abre o contato e o diagrama de sobreposição com a ação de excluir.
+  - Evidência: SegmentAudienceTabs existe e só é usado no painel de detalhe (TalkXSegments.tsx:18,848). TalkXSegmentBuilder.tsx:402-404 mostra apenas a amostra de 5. Não há PR aberta para o restante.
+- **P2 X110 — Salvar × Publicar, autosave, versões**
+  - Falta: Falta na tela separar salvar rascunho de publicar, salvar automaticamente e listar ou restaurar versões.
+  - Evidência: O banco já tem status 'draft' e a tabela talkx_segment_versions (migration 20261009054459), mas em produção há 0 versões. O construtor tem um botão único 'Publicar segmento/Salvar' (TalkXSegmentBuilder.tsx:208), sem autosave.
+- **P2 X196 — Banco limpo (replay, ledger, permissões)**
+  - Falta: Reconciliar as 26 migrations que não aplicam do zero até o replay rodar sem lista de exceções
+  - Evidência: Gate 'Replay local das migrations' existe (db-guard.yml:1796) mas tolera 26 falhas esperadas em scripts/db-audit/replay-known-failures.json (_atualizado_em 2026-11-09); replay do zero ainda não é limpo; sem PR aberta sobre o tema
+- **P2 060/091 — CSP enforce + headers**
+  - Falta: Passar a politica de seguranca do site de 'so observar' para 'bloquear'
+  - Evidência: Ainda so Report-Only: vercel.json:50 'Content-Security-Policy-Report-Only', supabase/functions/_shared/validation.ts:119 e _shared/schemas.ts:775; edge csp-report coleta; nenhuma PR aberta sobre CSP
+- **P2 360-54/FID-53/SL-077 — 18/22 checks funcionais por clique**
+  - Falta: Escrever os testes E2E que clicam em cada aba da conversa e conferem os 18-22 comportamentos
+  - Evidência: INBOX_360_STATUS.md:29 os 18 checks funcionais de navegador 'NÃO DEMONSTRADOS', verificados só por leitura de código; e2e cobre só a aba Arquivos (e2e/files-tab.spec.ts) e conversation.spec.ts:47,108 não clica nas abas
+- **P3 ARQ-47 — Checklist de teclado executado e gravado**
+  - Falta: Rodar o fluxo completo só pelo teclado e salvar a gravação na pasta de evidências.
+  - Evidência: Já existem testes parciais de teclado: e2e/files-tab.spec.ts:452 (prévia por teclado/Esc) e src/components/inbox/__tests__/MediaPreview.teclado.test.tsx. Mas docs/design/evidence/arquivos-chat-2026-10/ só tem diagnostico.md e matriz-preservacao.md: nenhuma gravação do fluxo localizar→selecionar 2→detalhes→fechar.
+- **P3 C-16 — Código morto de UI**
+  - Falta: Apagar os ~13 componentes que continuam sem uso (lista na evidência)
+  - Evidência: Limpeza parcial: sumiram MessageContextMenu, SwipeableListItem, ChatHeader, MetricComparison, TrendIndicator, ui/{menubar,pagination,resizable,sidebar}. Seguem sem importador: inbox/{LinkPreview,SentimentIndicator,AIToolsPopover,TemplatesWithVariables}.tsx, inbox/chat/ChatHeaderToolbar.tsx, dashboard/{DraggableWidgetContainer,SatisfactionAgentRanking,MetricComponents}.tsx, gamification/AchievementDetailDialog.tsx, a11y/KeyboardNavigation.tsx, effects/{ParallaxContainer,ScrollEffects}.tsx
+- **P3 C100-94 — Seção "Contatos" no CLAUDE.md**
+  - Falta: Escrever as 4 regras faltantes (6 tipos, Sicoob desligado, excluir só via delete_contact, ícone/cor em contactTypeConfig.tsx) em regras-dominio.md
+  - Evidência: CLAUDE.md virou @AGENTS.md (sem seção Contatos); docs/agentes/regras-dominio.md:13-18 só tem critério de visibilidade/include_legacy; grep por sicoob/delete_contact/contactTypeConfig/'tipos canônicos' vazio
+- **P3 C100-95 — Runbook exclusão/legados**
+  - Falta: Rodar as 2 receitas em Postgres descartável e registrar resultado no runbook
+  - Evidência: docs/runbooks/contatos-exclusao-e-legados.md:78-85 ainda diz que as 2 receitas 'seguem não testadas por execução'; nenhum registro de execução posterior
+- **P3 CP11 — QA de fidelidade completo**
+  - Falta: Fazer a passada de QA em todas as telas, em celular, tablet e desktop, com acessibilidade e console limpo.
+  - Evidência: Existem testes de acessibilidade e responsividade isolados: e2e/a11y-*.spec.ts (6 specs com axe), multiplix-responsivo.spec.ts e talkx-visual.spec.ts. Não há QA de fidelidade completo do design system Promo Gifts, cobrindo todas as telas, responsivo, acessibilidade e console.
+- **P3 CT-004 — Fixtures Singu canônicas**
+  - Falta: Trocar a amostra por fixtures definitivas e ligar o adaptador Singu na tela de Contatos.
+  - Evidência: src/services/crm/singu-adapter.mock.ts:8-10 ainda diz que 'as fixtures canônicas chegam no CT-004'; só existe a amostra completo/incompleto/longo. getSinguAdapter (singu-adapter.ts:149) não é chamado fora do próprio arquivo, então o adaptador ainda não está ligado na UI.
+- **P3 CT-018 — Filtros salvos (renomear/atualizar/padrão)**
+  - Falta: Criar renomear, atualizar e padrão, e guardar no banco para o filtro não sumir ao trocar de máquina.
+  - Evidência: FilterPresets.tsx:45,53 guarda só no localStorage; não tem renomear, atualizar nem padrão, e nada vai para o servidor.
+- **P3 CT-020 — Abas por tipo legíveis no celular**
+  - Falta: Mostrar no celular que as abas rolam para o lado (degradê ou seta).
+  - Evidência: ContactTypeTabs.tsx:57 usa overflow-x-auto com scrollbar-thin, sem degradê nem seta indicando que dá para rolar.
+- **P3 CT-036 — Ficha completa Singu (360)**
+  - Falta: Levar a visão 360 (empresa, decisores, histórico, canais) para a ficha do módulo Contatos.
+  - Evidência: ExternalContact360Panel só montado no inbox (src/components/inbox/ContactDetails.tsx:13,152); ficha do módulo (ContactDetailPanel.tsx) não importa o painel 360 — só a aba de perfil Singu. Sem PR aberta.
+- **P3 CT-037/CT-038 — Resumo de interações + briefing**
+  - Falta: Mostrar briefing e últimas conversas/ligações/e-mails na ficha do módulo Contatos.
+  - Evidência: ContactIntelligencePanel (briefing/churn/melhor horário) agora montado no inbox (src/components/inbox/ContactDetails.tsx:12,134) — não é mais órfão; mas a ficha do módulo não o usa e ContactActivityTimeline.tsx:17 só tem mensagens/notas/atribuição (sem ligações/e-mails).
+- **P3 CT-081 — Tags + filtro e/ou/sem**
+  - Falta: Filtrar por várias etiquetas com 'e', 'ou' e 'sem a etiqueta'.
+  - Evidência: ContactAdvancedFilters.tsx:35,121 Select de uma única etiqueta (filterTag: string); grep tagMode/excludeTags = 0.
+- **P3 CT-083 — Detectar duplicados**
+  - Falta: Varredura da base que avise quando dois contatos parecem a mesma pessoa.
+  - Evidência: Detecção só no formulário (ContactForm.tsx, useContactFormValidation.ts); grep duplicate em hooks/pages/edges de contatos = 0; nenhuma função de duplicados no banco (functions.md).
+- **P3 DASH-005 — Identidades documentadas**
+  - Falta: Escrever o documento auth.uid × profiles.id e corrigir README/dicionário que dizem auth.uid onde é profile id
+  - Evidência: Prod dashboard_contact_counts usa get_profile_id_for_user(auth.uid()) (snapshot functions/public/dashboard_contact_counts); nenhum doc de identidades em docs/dashboard/ (só README, DICIONARIO, rls-snapshot); docs/dashboard/README.md:74 e DICIONARIO-INDICADORES.md:12 dizem 'trava p_agent = auth.uid()', confundindo auth.uid com profiles.id
+- **P3 DASH-018 — SECURITY INVOKER/DEFINER intencional**
+  - Falta: Revisar e registrar o motivo de INVOKER/DEFINER de cada função do dashboard
+  - Evidência: Só contact_counts com search_path revisado; dashboard_sentiment_alerts e dashboard_daily_series seguem SECURITY DEFINER sem registro de revisão; nenhum commit/doc com DASH-018 fora de docs/pendencias e auditorias
+- **P3 DASH-019 — Validar parâmetros no backend**
+  - Falta: Pôr limite em p_limit do ranking (e revisar as demais RPCs)
+  - Evidência: Prod: dashboard_hourly_volume limita p_days a 1..31 (linha 24) e dashboard_daily_series a 1..90 (linha 8); dashboard_leaderboard usa 'LIMIT p_limit' sem teto (linha 77)
+- **P3 DASH-047 — Invalidar todos os indicadores**
+  - Falta: Criar um mapa único 'o que mudou → quais números recarregar' e aplicar nos salvamentos de metas, CSAT e botão atualizar.
+  - Evidência: Sem mapa evento→query (grep DASH-047 vazio). DashboardView.tsx:155-157 invalida só 3 chaves; GoalsConfigDialog.tsx:175-176 invalida 'goals-config'/'goals-messages' mas não 'goals-config-vigente' (useGoalsDashboard.ts:193); useCSAT.ts:114 não invalida 'csat-breakdown'.
+- **P3 DASH-058 — Ledger de XP idempotente**
+  - Falta: Criar registro único por evento de XP (para repetição/reabertura não somar duas vezes) e o teste que prove isso.
+  - Evidência: Não existe tabela de ledger de XP no banco (tables.md sem xp_ledger); handle_conversation_closure_gamification soma +1 em agent_stats a cada INSERT de closure sem chave de idempotência; nenhum teste de reabertura (grep DASH-058 vazio).
+- **P3 DASH-062 — Cache derivado de CSAT**
+  - Falta: Ao registrar uma avaliação, atualizar também o detalhamento por fila/agente do CSAT.
+  - Evidência: src/hooks/business/useCSAT.ts:114 invalida só ['csat-surveys'] ao enviar avaliação; ['csat-breakdown'] (:251) não é atualizado junto; grep DASH-062 vazio.
+- **P3 DASH-095 — Testes de concorrência/realtime**
+  - Falta: Teste da virada da meia-noite e da queda/reconexão do canal realtime do dashboard
+  - Evidência: src/hooks/analytics/__tests__/useRealtimeDashboard.{reconciliacao,visibilidade,deltaMinuto,escopo}.test.tsx cobrem corridas e a volta online/foco; nenhum caso de virada da meia-noite nem de reconexão do canal (CHANNEL_ERROR→resubscribe) para o dashboard; sem PR aberta
+- **P3 E-07 — Cobertura além de src/lib e src/services**
+  - Falta: Falta medir a cobertura de testes também de hooks, componentes e edge functions, com piso mínimo.
+  - Evidência: vitest.config.ts:25-33: o coverage.include só tem src/lib, src/services, location-picker, ContactForm e catalog. Nenhum src/hooks, demais componentes ou supabase/functions. A issue #376 continua aberta, sem comentários.
+- **P3 E-08 — Remover any explícito**
+  - Falta: Faltam remover os 49 'any' que restam e baixar o baseline do lint.
+  - Evidência: Contei 49 ': any'/'as any' fora de testes em src/ (mesmo número da auditoria de 12/10). A trava já existe de fato: scripts/ci/eslint-baseline.json tem 38 entradas @typescript-eslint/no-explicit-any controladas pelo lint-ratchet. A issue #374 continua aberta.
+- **P3 E-09 — Consolidar EmptyState em 1 componente**
+  - Falta: Faltam unificar os 5+ componentes de 'tela vazia' em um só e apagar o arquivo órfão ui/empty-states.tsx.
+  - Evidência: Continuam existindo ui/EmptyState.tsx, ui/GenericEmptyState.tsx (usado em gmail/GmailInboxView), ui/empty-states/ContextualEmptyState.tsx, tasks/TasksEmptyState.tsx, contacts/ContactEmptyState.tsx e ui/contextual-empty-states. ui/empty-states.tsx segue sem nenhum importador.
+- **P3 E-11 — Camada de serviços completa**
+  - Falta: Falta migrar os hooks para chamarem o banco pelos serviços, não direto.
+  - Evidência: src/services tem 20 arquivos, mas 268 arquivos em src/hooks ainda importam @/integrations/supabase/client direto. A regra no-restricted-imports em eslint.config.js:54 freia novos usos; a migração está parada.
+- **P3 E-12 — Orçamento/alerta de custo multiplataforma**
+  - Falta: Faltam alertas de gasto de Vercel, Supabase e ElevenLabs; provavelmente exige tokens de cobrança das plataformas dados pelo dono.
+  - Evidência: Só existem o cron searchbox-budget-alert (diário 12:00), a edge searchbox-budget-alert e o orçamento de IA (ai-usage-outbox-drain). A busca por alerta de custo de Vercel, Supabase e ElevenLabs em src/, supabase/functions, .github e scripts deu 0 resultados.
+- **P3 EN-088/OTH-014 — Medição de memória/GPU em browser real**
+  - Falta: Criar teste Playwright que mede memória e tempo de render do e-mail num navegador real
+  - Evidência: Só existe a medição em jsdom (docs/design/EMAIL_NAVY_EN088_MEDICAO_2026-10-05.md, guardada por scripts/ci/email-en088-medicao-docs.unit.mjs). grep 'usedJSHeapSize|measureUserAgentSpecificMemory|EN-088' em e2e/ = 0; nenhuma PR aberta
+- **P3 ES-45 — Homologação visual com dados reais**
+  - Falta: Rodar o teste visual na tela real com uma empresa de verdade, completa e com falhas
+  - Evidência: e2e/email-navy-visual.spec.ts:4 usa mockEmailNavy (fixture); não há spec com empresa real nem PR aberta (open_prs.tsv sem ES-45)
+- **P3 F09/R5/TC-18 — Vocabulário único de auditoria de departamento**
+  - Falta: Reduzir a lista de ações da auditoria aos 8 verbos combinados
+  - Evidência: O código do convite já saiu de details (create_department_invite grava só invite_id e max_uses). Mas department_audit_logs_action_check (produção) ainda aceita 22 verbos, novos e antigos misturados (create_invite e invite_created, add_member e member_added...)
+- **P3 F1 — Mecânicas seguras**
+  - Falta: Corrigir os 6 avisos de lint restantes
+  - Evidência: scripts/ci/eslint-baseline.json (01/12): react-hooks/use-memo 3 + react-hooks/incompatible-library 3 = 6 casos (meta 0; a auditoria contava 5)
+- **P3 F2 — only-export-components**
+  - Falta: Mover os 83 exports que não são componentes para arquivos próprios
+  - Evidência: scripts/ci/eslint-baseline.json: 83 avisos de react-refresh/only-export-components (eram 98, depois 96; meta 0); sem PR aberta
+- **P3 F4 — no-explicit-any**
+  - Falta: Tipar as 38 variáveis que ainda usam o tipo genérico 'any'.
+  - Evidência: scripts/ci/eslint-baseline.json: ainda há 38 ocorrências de @typescript-eslint/no-explicit-any. Eram 335+13, e a auditoria contou 61. O ratchet impede crescer. Nenhuma PR aberta.
+- **P3 F5 — no-restricted-imports**
+  - Falta: Tirar o acesso direto ao banco de 106 telas e componentes e passar para hooks ou services.
+  - Evidência: scripts/ci/eslint-baseline.json: ainda há 106 avisos no-restricted-imports, de componentes e páginas que importam o client do Supabase direto (regra em eslint.config.js:44-59, nível warn). Eram 133, e a auditoria contou 124. Nenhuma PR aberta.
+- **P3 F58/TC-52 — Mutações**
+  - Falta: Trocar o aviso antigo do chat interno pelo componente de aviso padrão e fazer o renomear grupo passar por uma função segura no banco.
+  - Evidência: Parte feita: as RPCs set_team_member_pref (useTeamChatMutations.ts:139), leave_team_group (:242) e transfer_team_conversation_ownership (:303). Parte pendente: o arquivo ainda importa toast de '@/hooks/ui/use-toast' (:4) em vez de sonner, e o renomear grupo ainda faz UPDATE direto em team_conversations (.update({ name }) em :155-156).
+- **P3 F67 — Modos same_audio / personalized**
+  - Falta: Mostrar na tela do Multiplix a escolha 'mesmo áudio para todos' ou 'personalizado', com contador de versões.
+  - Evidência: Os dois modos existem só no servidor (supabase/functions/_shared/multiplix-content.ts:129-136, 218). grep 'same_audio|personalized' em src/components/multiplix devolve 0: não há alternador nem contador de versões na tela. PLANO:141 com '[ ]'.
+- **P3 F69 — Falha de TTS → media_pending**
+  - Falta: Criar o gerador de voz (F65) e o caminho de falha dele, que marca media_pending sem mandar só parte do envio ao contato.
+  - Evidência: multiplix-send/index.ts:829-859: bloco de voz sem ativo lança multiplix_block_pending_media e volta à fila em backoff. Não existe gerador de TTS que grave em multiplix_voice_assets: nenhum insert/upsert em supabase/functions, e multiplix-voices só lista e assina. Dependência F65 ausente.
+- **P3 F70/TC-63 — Lista de conversas**
+  - Falta: Falta a busca com debounce, o atalho Ctrl/Cmd+F e o aria-setsize/posinset nos itens.
+  - Evidência: Feito: chip Arquivadas (TeamConversationList.tsx:30,71, archived_by_me em useTeamConversations.ts:103), skeleton (:149-155) e role=list/listitem no lugar do listbox vazio (:169,180). Não feito: debounce (o filtro é local, :63), aria-setsize/posinset e atalho Ctrl/Cmd+F (sem ocorrência no grep).
+- **P3 F81 — Detalhe por bloco + histórico com filtros**
+  - Falta: Filtros no histórico de disparos e o detalhamento do resultado por bloco.
+  - Evidência: O histórico pagina por offset com total do servidor (MultiplixView.tsx:213-250; não é keyset). Não há filtros no histórico nem detalhe por bloco no monitor (grep vazio).
+- **P3 F85/TC-78 — "Digitando…"**
+  - Falta: Ligar o 'digitando…' no campo de mensagem e mostrá-lo no cabeçalho e na lista do Team Chat.
+  - Evidência: useTeamTyping existe só na própria definição (src/hooks/team-chat/useTeamTyping.ts:16), sem consumidor. grep de Digitando e typingUsers em src/components/team-chat sai vazio.
+- **P3 F92/TC-86 — Faxina de órfãos**
+  - Falta: Apagar ou ligar src/i18n/team-chat.ts e src/styles/team-chat-tokens.css.
+  - Evidência: Já ligados: TeamChatA11y (src/components/team-chat/TeamChatPanel.tsx:19) e o script de validação, movido para scripts/team-chat/team-chat-db-validate.mjs e chamado no CI (ci.yml:182). Ainda órfãos: src/i18n/team-chat.ts e src/styles/team-chat-tokens.css; nenhum import no repositório (grep 'team-chat-tokens|i18n/team-chat' só encontra docs).
+- **P3 GO-12 — Exclusivos da GO não aproveitados: código de pareamento (login sem QR), criar/editar etiqueta, lista de bloqueados, carrossel/link, comunidades/canais, "reproduzido", logs/forcereconnect**
+  - Falta: Botão 'conectar por código' na tela de conexões e as demais funções exclusivas da GO
+  - Evidência: Só o pareamento por código existe na edge (evolution-api/index.ts:741-772, action pairing-code), sem nenhum chamador no front (grep 'pairing-code|pareamento' em src/ → nada); sem actions de criar etiqueta, lista de bloqueados, carrossel, comunidades, played ou forcereconnect no roteador; sem PR aberta
+- **P3 I-375 — Quebrar god-files do Talk X**
+  - Falta: Dividir os arquivos grandes do Talk X (editor de campanha, campanha rodando, supressão, wizard)
+  - Evidência: wc -l: src/components/talkx/useCampaignEditor.ts 1379, TalkXCampaignRunning.tsx 950, TalkXSuppression.tsx 917, TalkXCampaignWizard.tsx 896; issue #375 open; nenhuma PR aberta de divisão em open_prs.tsv
+- **P3 IA-002 — Mapa completo dos fluxos de IA**
+  - Falta: Refazer o inventário de IA no código atual incluindo ai-kb-ingest e talkx-ai
+  - Evidência: docs/ia/IA-002-inventario-functions-ia.md com 'Data/hora da leitura: 2026-09-29'; grep ai-kb-ingest e talkx-ai nos inventários IA-002 → 0 ocorrências, embora supabase/functions/ai-kb-ingest e talkx-ai existam; sem PR aberta
+- **P3 IA-057 — Indicadores de saúde dos provedores**
+  - Falta: Calcular latência, erros e disponibilidade por provedor sobre todas as chamadas do período
+  - Evidência: src/components/settings/ai-providers/AIProviderHealthPanel.tsx:61-66 ainda lê só as últimas 50 linhas de ai_usage_logs (.limit(50)) e calcula p50/p95 em :87-88, sem separar por provedor ou fallback
+- **P3 IA-061 — Resumo × análise aprofundada unificados**
+  - Falta: Fazer o resumo usar a mesma busca de período no servidor e o mesmo formato da análise
+  - Evidência: As duas edges usam _shared/ai-conversation-pipeline.ts, mas ai-conversation-analysis/index.ts:48-49 busca as mensagens do período no servidor, enquanto ai-conversation-summary/index.ts:33 ainda usa as mensagens mandadas pela tela. Para o mesmo pedido, as bases de dados são diferentes
+- **P3 IA-064 — Datas e sessões padronizadas**
+  - Falta: Criar uma regra única de fuso, início/fim de dia e sessão para as ferramentas de IA, com testes na virada do dia.
+  - Evidência: Só existe resolvePeriodSince (supabase/functions/_shared/ai-conversation-pipeline.ts:86-94, janela em ms sem fuso/limite de dia) e filtro de período local; fuso America/Sao_Paulo espalhado em ~20 arquivos (ex.: src/components/dashboard/dashboardFilterDefaults.ts) sem módulo único; nenhum código cita IA-064; sem PR aberta (open_prs.tsv).
+- **P3 IA-069 — Histórico sem nova geração**
+  - Falta: Abrir o histórico sem gerar análise nova, com filtro e comparação entre duas análises.
+  - Evidência: HistoryTab só aparece dentro de AnalysisTabs, que exige `analysis` (AIConversationAssistant.tsx:376); analysis começa null e é zerada ao trocar de contato (linhas 45 e 90), então ver o histórico exige gerar uma análise paga; HistoryTab.tsx (131 linhas) não tem filtro nem comparação.
+- **P3 IA-071 — Modos de tom harmonizados**
+  - Falta: Criar uma lista única de tons/tamanho e fazer os três botões usarem ela.
+  - Evidência: Continuam três listas de tom diferentes: TONE_CHIPS em src/components/inbox/AISuggestions.tsx:20-25 ('mais-formal'…), ToneSelector.tsx:5-8 ('professional'/'friendly'/'casual') e AIRewriteButton.tsx:17 (id 'casual' descrito como 'Amigável e descontraído'); não há módulo compartilhado.
+- **P3 IA-076 — Seleção de contexto transparente**
+  - Falta: Mostrar ao usuário quais mensagens a IA leu e qual limite cortou o resto.
+  - Evidência: Só o contador filtradas/total do PeriodFilterSelector.tsx:214 (UniversityHelp.tsx:79-80, ObjectionDetector.tsx:176-177); a tela não mostra quais mensagens foram ao modelo nem o limite aplicado, e AIConversationAssistant.tsx:250-253 corta em .slice(-10)/.slice(0,1000) sem informar o usuário.
+- **P3 IA-128 — Diálogos/STS/efeitos/música**
+  - Falta: Mostrar o custo estimado antes de gerar diálogo/efeito/voz e documentar o que cada um aceita.
+  - Evidência: Ledger de uso existe (elevenlabs-dialogue/index.ts:101-116, elevenlabs-sfx/index.ts:64, elevenlabs-sts/index.ts:124); nenhuma estimativa de custo antes de gerar (grep 'custo estimado|estimativa' vazio em src/); não há edge de música.
+- **P3 IA-141 — Experiência de IA unificada**
+  - Falta: Unificar os pontos de entrada de IA da conversa com nomes e estados iguais
+  - Evidência: Dois pontos de entrada separados: AnalysisTabs em src/components/inbox/AIConversationAssistant.tsx:27,377 e ToolPanel em src/components/inbox/chat/ChatToolPanels.tsx:3; nenhum commit/PR com IA-141 (git log --grep vazio; open_prs.tsv sem item)
+- **P3 IA-163 — Personalização por destinatário**
+  - Falta: Validar por destinatário se cada variável tem valor antes do envio
+  - Evidência: Validação só no texto-modelo: talkx-ai/index.ts:200-201 (missing_variable) e TalkXCampaignWizard.tsx:598-613; nenhuma checagem de variável vazia por destinatário
+- **P3 IA-164 — Variações controladas**
+  - Falta: Gerar várias variações com fatos (preço, prazo, link) travados
+  - Evidência: message_variation gera uma reescrita e só trava {{variáveis}} (talkx-ai/index.ts:143-144,200); não trava fatos (preço, datas, links) nem gera várias variações; DDL que bloqueava já aplicado (talkx_ai_requests em produção)
+- **P3 L-29 — n8n (hub de integrações)**
+  - Falta: Salvar de verdade os webhooks e fluxos do n8n e disparar os eventos
+  - Evidência: N8nIntegrationView.tsx:27 com selo 'Demonstração' e nenhuma chamada ao supabase no arquivo; IntegrationsHub.tsx:22 'Tela de demonstração — ainda não há integração real'; não existe tabela de webhooks/workflows do n8n no snapshot (só a outbox_events genérica)
+- **P3 L-41 — Busca semântica / embeddings da Base de Conhecimento**
+  - Falta: Gerar os embeddings, ativar o pgvector e criar a busca por similaridade (tem custo de API de embeddings)
+  - Evidência: supabase/functions/ai-kb-ingest/index.ts:250-251 'Nenhuma embedding é gerada aqui', embedding_status 'pending'; knowledge_base_articles só tem search_vector tsvector (busca lexical por search_knowledge_base); a extensão vector não aparece em extensions.md
+- **P3 M-E36/SL-229 — Web Vitals reais × alvos**
+  - Falta: Gerar o relatório que compara as métricas reais do Vercel com os alvos e ajustar as telas que estiverem fora.
+  - Evidência: A coleta funciona: src/lib/web-vitals.ts (alvos lidos de performance-budget.json) e speed-insights.ts são chamados em main.tsx:9,41. Mas não há relatório nem script que compare o Speed Insights real com os alvos (scripts e docs sem resultado), e não há PR aberta.
+- **P3 RES-4 — Resíduos técnicos**
+  - Falta: Remover o import morto e o alias sem uso
+  - Evidência: Índices feitos (migrations 20261010180000/180001, aplicadas segundo migrations.md). Restos: import Filter sem uso em src/components/tasks/TasksModule.tsx:3; useMyWorkItemsBadge (useMyWorkItems.ts:718) só reexportado em useMyTasks.ts:2 e mockado em testes, sem consumidor real
+- **P3 RES-CAPACIDADE — Capacidade máxima e deltas da Visão Geral**
+  - Falta: Fonte de dado para os deltas que faltam e para a capacidade máxima na Visão Geral
+  - Evidência: src/components/dashboard/overview/DashboardKpiRow.tsx: deltas reais só em resposta (:72) e resolvidas (:108); :49, :60 e :96 seguem delta={null}; nenhuma capacidade máxima na Visão Geral (só em DemandPrediction.tsx:165)
+- **P3 RES-LIMPEZA — Componentes sem uso**
+  - Falta: Remover ou ligar DraggableWidgetContainer.tsx
+  - Evidência: WidgetConfigSheet foi ligado (DashboardView.tsx:46,216). DraggableWidgetContainer.tsx continua órfão: grep fora do próprio arquivo = 0
+- **P3 S42 — Matriz de prints**
+  - Falta: Tirar o par de prints claro+escuro da SalesView atual
+  - Evidência: docs/design/salesview-journey/ tem 00-antes-*, 01-barra(-claro), 02-salesview-vazio, 03-salesview-cheio, 04-journey(-claro), mas nenhum print escuro da SalesView; a tela mudou depois (compras removidas em 03/11)
+- **P3 SL-125 — Baseline ESLint**
+  - Falta: Corrigir as 538 violações de ESLint até zerar; ninguém está trabalhando nisso e o número subiu.
+  - Evidência: scripts/ci/eslint-baseline.json tem hoje 538 issues: local/no-secret-compare 195, no-restricted-imports 106, react-refresh 83. O cartão planejava 522 → 0 e a auditoria contou 498, então a dívida cresceu. O lint-ratchet (ci.yml:214-251) só impede que o número aumente. Não há PR aberta sobre lint em open_prs.tsv.
+- **P3 SL-137 — Prettier + ESLint Tailwind**
+  - Falta: Regra ESLint de Tailwind não existe
+  - Evidência: .prettierrc:11 plugins prettier-plugin-tailwindcss; eslint.config.js grep tailwind = 0; package.json sem eslint-plugin-tailwindcss
+- **P3 SL-161/SL-179 — Dívida ESLint por módulo / budget e ratchets**
+  - Falta: Corrigir os 40 achados de ESLint em src/components/ui e os 29 em settings.
+  - Evidência: O escopo real está em docs/plans/PENDENCIAS_DO_DONO_2026-10-08.md:25-26: dívida de ESLint em settings (SL-161) e em src/components/ui com 44 achados (SL-179). No baseline atual: src/components/ui tem 40 issues e src/components/settings tem 29. Os ratchets (lint, typecheck, implicit-any, bundle) existem em scripts/ci, mas a dívida não foi zerada em nenhum dos dois módulos, não há orçamento por módulo e não há PR aberta.
+- **P3 SL-201 — Recursos exclusivos da GO (mute/pin de chat, carrossel, link, enquetes, comunidades, newsletter)**
+  - Falta: Silenciar/fixar chat, carrossel, link, comunidades e newsletter
+  - Evidência: Enquete ligada (ChatInputToolbars.tsx:166 → AdvancedMessageMenu; message-delivery/index.ts:305 sendPoll); useEvolutionMessaging.ts:10-11 diz que pinChat/muteChat foram removidos por falta de tratador; sem newsletter/comunidade/carrossel em src ou edges
+- **P3 SL-225 — Camada de serviços**
+  - Falta: Migrar os ~273 hooks que ainda falam direto com o Supabase para a camada de serviços.
+  - Evidência: src/services tem 20 itens (19 *.service.ts + crm/); só 29 hooks importam @/services, mas 273 arquivos em src/hooks ainda importam integrations/supabase/client direto (grep -rl). Nenhuma PR aberta sobre o tema em open_prs.tsv.
+- **P3 T2/T3/T33/T34/T39/T88 — 13/15px, 9px, baseline 24/09, guard de família/peso**
+  - Falta: Zerar os 9px, trocar os 13/15px por tokens, versionar o baseline de 24/09 e ligar o --check no CI.
+  - Evidência: Guard de família e peso existe em scripts/qa/medir-tipografia.cjs:13-24 (F8), mas o CI roda só o teste unitário (ci.yml:176) e não o --check. Em .tsx continuam 82 text-[9px], 208 text-[13px] e 48 text-[15px] (grep). Não há arquivo baseline-2026-09-24.json no repositório (find vazio).
+- **P3 T3 — Botão Sync CRM com "último sync"/"Sem CRM"**
+  - Falta: Mostrar o badge 'último sync' na tela, usando o CRMSyncButton no menu ou no cabeçalho.
+  - Evidência: O estado 'Sem CRM' foi feito: ContactActionButtons.tsx:33-40 mostra 'CRM não configurado' desabilitado, e o toast com score está em :46-50. CRMSyncButton, que tem o badge de último sync (CRMAutoSync.tsx:49), continua órfão: só é importado por __tests__/CRMSyncButton.dica-focavel.test.tsx.
+- **P3 T85 — Cobertura do motor SIP**
+  - Falta: Transformar os 2 it.todo em testes reais e medir a cobertura de src/lib/calls.
+  - Evidência: Continuam os it.todo de calls-access.test.ts:259 (useMyCalls p_scope='all') e :263 (espera, transferência e conferência). Não há registro de medição de cobertura de 100% de branches em lib/calls.
+- **P3 TL-179 — Afirmações falsas nos docs**
+  - Falta: Reescrever o PARIDADE e os demais docs do Talk X com base em evidência (etapa X197)
+  - Evidência: docs/talkx/PARIDADE.md recebeu só os avisos 'SUBSTITUÍDO' e '⚠️ DESATUALIZADO' (linhas 1-10). As dezenas de ✅ refutados continuam no texto. O último commit que tocou o arquivo foi 8f7122998 (01/12, mudança de dependência, sem relação com o tema). A regeneração depende do X197, que está como não iniciado em docs/pendencias/_ordem.md. Não há PR aberta sobre isso. Não é defeito de algo entregue: o critério 'Corrigir 40+' simplesmente não foi cumprido.
+- **P3 X097 — Aba Variações A/B**
+  - Falta: Mostrar lado a lado o resultado e a vencedora na aba do template
+  - Evidência: Aba A/B do template só edita variantes e peso (TalkXTemplateEditor.tsx:420-430); resultado/vencedora existe apenas por campanha (tracking/TalkXAbTestResults.tsx, decide_talkx_ab_winner), não na aba do template; sem PR
+- **P3 X098 — Nota da versão, atalhos, histórico**
+  - Falta: Campo de nota ao salvar e exibição da nota no histórico
+  - Evidência: Atalhos ⌘S/⌘Enter (TalkXTemplateEditor.tsx:648-649), proteção de alterações (isDirty :187,229,554) e histórico (:449) existem; nota da versão não: nenhum campo de nota no editor e o salvar não envia p_note (useTalkXTemplates.ts:155-166)
+- **P3 X102 — Saúde do segmento**
+  - Falta: A função de saúde não existe no banco de produção e nenhuma tela mostra risco, composição ou sugestões.
+  - Evidência: supabase/migrations/20261011003010_talkx_segment_health.sql:12 cria talkx_segment_health e consta no ledger, mas em produção pg_proc proname='talkx_segment_health' = 0; nenhuma chamada em src/ (grep vazio).
+- **P3 X106 — Campos de valor por tipo**
+  - Falta: Faltam os campos de vários valores, de intervalo de datas e de moeda nas condições do segmento.
+  - Evidência: RuleValueInput.tsx:79,93,126 trata só enum, data (atalhos de dias) e número. Não há multivalor nem moeda (grep 'multi|moeda|currency' vazio).
+- **P3 X108 — Resumo do segmento com números do servidor**
+  - Falta: A estimativa já vem do servidor, mas falta a variação do segmento ao longo do tempo.
+  - Evidência: O resumo usa countAudience via rpc talkx_resolve_audience (useTalkXSegments.ts:343-344; TalkXSegmentBuilder.tsx:396-399). Não há variação nem tendência por segmento, que dependem do histórico de X103.
+- **P3 X178 — Hook único + paginação servidor**
+  - Falta: Um único hook de supressão que pagina no servidor via talkx_suppression_list
+  - Evidência: RPC paginada talkx_suppression_list (p_limite/p_offset, migration 20261009071216:65-99) criada e nunca usada; TalkXSuppression.tsx:319-347 ainda baixa todas as páginas no cliente (fetchAllTalkXPages) por consulta direta; leitura espalhada em 3 caminhos (tela, useTalkXSuppressionActivity, useTalkXSuppressionStats). Sem PR aberta
+- **P3 X190 — 8 tópicos e 5 guias**
+  - Falta: Escrever mais 5 tópicos e 4 guias e levar todos os artigos para 300 a 500 palavras
+  - Evidência: docs/talkx/help/ continua igual ao que a auditoria viu: 3 tópicos (primeira-campanha, segmentacao-crm-360, templates-com-variaveis) com 5 artigos, mais 1 guia. Contagem com wc -w: 119 a 206 palavras por arquivo (963 no total), abaixo das 300 a 500 pedidas. A central está ligada (talkxHelpIndex.ts:63 importa os .md com import.meta.glob). Não é defeito de algo dado como pronto: o conteúdo é parcial, ninguém o ampliou e não há PR aberta sobre ajuda ou X190 em open_prs.tsv.
+- **P3 049/088 — p95 de leitura/claim, desempenho**
+  - Falta: Medir p95 da fila e do 'pegar atendimento' e fixar um limite
+  - Evidência: Unica medicao e pontual: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md:84 ('Métrica pontual registrada; não é p95'); nenhum teste/script de p95 para talk_me_list_waiting/talk_me_claim em scripts/ ou e2e/
+- **P3 095/SL-232 — Ratchets TS/@ts-nocheck/dead-code**
+  - Falta: Adicionar detector de codigo morto e apertar a checagem de tipos aos poucos
+  - Evidência: Ratchets existem (scripts/ci/typecheck-ratchet.mjs, implicit-any-ratchet.mjs, lint-ratchet.mjs), mas sem knip (nenhum knip.* nem script em package.json), tsconfig.app.json:28 strict: false e 3 arquivos com ts-nocheck em src/
+- **P3 166/IA-165 — Elegibilidade e estimativa de lote**
+  - Falta: Mostrar número de destinatários, custo e tempo estimados da geração com IA e permitir pausar o lote antes de gastar
+  - Evidência: Elegibilidade existe (evento skipped_suppressed em talkx_campaign_events; teto mensal 429 budget_exceeded em supabase/functions/talkx-ai/index.test.ts:12,226). Estimativa de custo/tempo antes de gerar em lote: nenhum código (grep 'custo estimado|estimatedCost' em src/components/talkx sem resultado; só 'Público estimado' em TalkXCampaignWizard.tsx:809); sem PR aberta
+- **P3 170/IA-169 — A/B controlado e explicação pós-campanha**
+  - Falta: Definir a janela (prazo) do teste A/B, comparar descadastros entre variantes e basear a explicação pós-campanha em métricas medidas, não em heurística
+  - Evidência: Existem amostra mínima e corte de ruído: decide_talkx_ab_winner com ab_min_sample, motivos min_sample e difference_within_noise (snapshot, linhas 34, 57 e 75). Existe a métrica-objetivo ab_metric (TalkXCampaignRunning.tsx:621), chamada por useTalkXAbStats.ts:149. A janela do experimento, exigida no aceite ('amostra/janela'), não existe: as colunas ab_* das migrations são só enabled, min_sample, metric e winner_*, e não há nada sobre janela em useTalkXAbStats.ts. Nenhuma PR aberta trata disso. Não é defeito do que foi entregue: o que falta nunca foi feito.
+- **P3 360-51/FID-52/SL-208 — Prints das 8 abas e medidas Playwright**
+  - Falta: Gerar os prints e medidas das 8 abas da conversa via Playwright com sessão falsa ou backend descartável
+  - Evidência: docs/design/INBOX_360_STATUS.md:11,29 prints inbox-11-*.png 'NÃO DEMONSTRADOS'; e2e/__screenshots__ sem prints da inbox. O bloqueio (login QA) já tem saída técnica no repo: sessão falsa + mocks (e2e/skins-e2e.spec.ts:15-20) e backend descartável (.github/workflows/e2e-logado-isolado.yml); ninguém retomou
+
+## NAO_INICIADO (112)
+
+- **P1 CT-111/CT-112 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)**
+  - Falta: Escrever os 2 documentos (dados/filtros novos; área provisória e aprovação) com o SQL proposto e entregar ao Singu.
+  - Evidência: Nenhum documento de pedido no repo: find docs -iname '*singu*' só traz PONTE_SINGU.md/ADR-007 (outro tema). O pedido só é citado em src/types/contactSingu.ts:6 e PLANO_CONTATOS_POR_JORNADA_2026-10-08.md:207-208.
+- **P1 IA-058 — Alerta de consumo anômalo**
+  - Falta: Criar os sinais de consumo fora do normal, o alerta sem duplicata e o bloqueio por capacidade
+  - Evidência: Grep por 'anomal' em src, supabase/functions e migrations não acha nada de consumo (só elevenlabs e hmac, sem relação). Só existe o projeto em docs/audits/PROJETO_IA058_ALERTAS_DE_CONSUMO_ANOMALO_2026-10-03.md. Não há cron de alerta. Em produção, 60 dias somam 15.780 erros e 7.548 circuit_open sem nenhum alerta
+- **P1 IA-074 — Conferir promessas antes de sugerir**
+  - Falta: Conferir estoque, prazo e desconto em fonte real antes de a sugestão prometer algo ao cliente (depende do IA-081).
+  - Evidência: grep 'promessa|estoque|stock' em supabase/functions/ai-suggest-reply não acha nada; nenhum código cita IA-074; não existe verificador de estoque, entrega ou desconto na geração de sugestões.
+- **P1 IA-110 — Homologar bot sem envio**
+  - Falta: Criar o modo 'só observa' por conexão (bot sugere sem enviar) e rodar o ensaio, que depende do ambiente de teste do IA-010 ser liberado pelo dono.
+  - Evidência: grep 'shadow_mode|observation_mode|modo observa|bot_mode' em src/ e supabase/functions: nenhum modo observação de bot (só EVOLUTION_WEBHOOK_ENFORCE=shadow em evolution-webhook/index.ts:46, que é outro assunto). Dependência IA-010 segue BLOQUEADO (docs/pendencias/ambiente-de-ensaio-com-dados-sinta-ticos-ia010.md:3).
+- **P2 ARQ-50 — Homologação visual + relatório final**
+  - Falta: Gerar os prints (4 combinações × 3 modos × 4/6/8 colunas, claro e escuro) e o relatório final.
+  - Evidência: `ls docs/design | grep RELATORIO_REDESIGN` não retorna nada; docs/design/evidence/arquivos-chat-2026-10 não tem prints.
+- **P2 B15 — RLS de messages × ciclo de vida; bucket audio-memes público**
+  - Falta: Tornar o bucket de áudios-meme privado e esconder mensagens apagadas na regra de leitura (mudança de banco em produção passa pelo dono).
+  - Evidência: SQL só leitura em produção: storage.buckets audio-memes public=true (custom-emojis e stickers também true). A messages_select_policy não filtra mensagens apagadas: só testa is_admin_or_supervisor / assigned_to / queue_members.
+- **P2 CT-088/CT-089 — Retirar edição em massa; seleção limitada a 3**
+  - Falta: Remover edição em massa do Zapp e limitar a seleção a 3 para comparar/mesclar.
+  - Evidência: BulkActionsBar montada (ContactsView.tsx:370) com etiquetas/atribuir/tipo em massa (BulkActionsBar.tsx:230,251,276); seleção sem teto (useContactsViewState.ts:49-52). Plano registra a intenção (PLANO_CONTATOS_POR_JORNADA:163-164).
+- **P2 CT-93 — Breadcrumbs catalog. + alerta no Sentry**
+  - Falta: Instalar o Sentry no app, registrar os passos do catálogo e criar o alerta (precisa do DSN/conta do dono).
+  - Evidência: grep -c '"@sentry' package.json = 0. Nenhum addBreadcrumb em src. Só existe o formulário SentryIntegrationView.tsx.
+- **P2 DASH-014 — Histórico por autoria × RLS**
+  - Falta: Definir como o agente vê o próprio histórico após transferência sem enxergar dados alheios
+  - Evidência: Prod sla_first_response_by_actor é SECURITY INVOKER (sem DEFINER) e faz LEFT JOIN em contacts sob a RLS de quem chama; nenhum desenho de atribuição histórica sem vazamento; git log --grep DASH-014 vazio
+- **P2 DIST-6 — Painel de monitoramento da distribuição e alertas de fallback**
+  - Falta: Falta criar o painel com % de conversas na fila manual e % por rodízio, e o alerta quando a distribuição cai no fallback.
+  - Evidência: Buscar 'fila manual', 'distribution_alert', 'assignment_fallback' e 'DistributionMonitor' em src/, supabase/functions e supabase/migrations deu 0 resultados. QueueCharts.tsx:82 só mostra 'Distribuição de Status'. Nenhum cron de alerta de distribuição em cron.job (32 jobs lidos ao vivo).
+- **P2 E14 — Rotação do token de instância**
+  - Falta: Ação que gera um token novo na GO, grava no Vault e botão na tela de conexões para trocar token vazado.
+  - Evidência: git grep 'rotate-instance-token|rotateInstanceToken' = 0 em src/ e supabase/; evolution-api/index.ts só tem bootstrap-instance-token (:455) e sync-instance-token (:477-500, copia o token atual da GO para o Vault, não gera um novo).
+- **P2 E21 — Aposentar EVOLUTION_INSTANCE_TOKEN/NAME**
+  - Falta: Migrar as 9 edges para o token do Vault e depois o dono apagar os dois secrets do Supabase.
+  - Evidência: Os secrets ainda são lidos em 9 edges (evolution-api, multiplix-send, talkx-send, webhook-diagnostic, evolution-webhook, connection-health-check, _shared/evolution-go-token-sync, evolution-api-proxy, evolution-send, evolution-instance-token); dependências E16/E23 já entregues, então não está mais bloqueado tecnicamente.
+- **P2 F65 — Edge multiplix-prepare-voice**
+  - Falta: Criar a função que gera um áudio de voz IA por roteiro distinto (fila de TTS no ElevenLabs) e o guarda no bucket privado.
+  - Evidência: ls supabase/functions: só existem multiplix-audience, multiplix-dispatch, multiplix-send e multiplix-voices, nenhuma multiplix-prepare-voice. No PLANO_FINALIZACAO_MULTIPLIX:139, F65 está '[ ]'. multiplix_voice_assets tem 0 linhas.
+- **P2 F85 — Registrar envio como interação no Singu**
+  - Falta: Registrar no Singu (CRM) cada envio do Multiplix como interação com a empresa.
+  - Evidência: sync_interaction_from_zapp existe só na edge crm-integration (index.ts:626, sync geral). multiplix-send não chama o CRM nem registra interação (grep de crm, interaction e singu em multiplix-send/index.ts sai vazio).
+- **P2 GO-05 — Votos e resultado de enquete**
+  - Falta: Processar votos de enquete no webhook, guardar e mostrar o resultado na conversa
+  - Evidência: grep -rn 'pollUpdate|pollVote|poll_update|polls/' supabase/functions → nenhum resultado; só pollCreationMessage em src/hooks/realtime/realtimeUtils.ts:25-29; nenhuma tabela de votos no snapshot (tables.md)
+- **P2 IA-063 — Conversas > 200 mensagens**
+  - Falta: Processar conversas longas em lotes e juntar o resultado numa análise só
+  - Evidência: _shared/schemas.ts:35 ainda limita a maxMessages:200 e loadPeriodMessages para em 200 mensagens. Não há código que divida em lotes e junte os resultados
+- **P2 IA-082 — Documentos com versão e validade**
+  - Falta: Criar no banco as colunas de dono, versão, vigência e aprovação dos artigos, com o fluxo de aprovação (exige migration aprovada pelo dono).
+  - Evidência: knowledge_base_articles em produção tem só id/title/content/category/tags/is_published/embedding_status/created_by/updated_at/created_at/search_vector (tables.md:121), sem dono, versão, vigência ou aprovação; _shared/ai-citations.ts:9-10 diz que updated_at é 'substituto técnico até existir versão com aprovação de verdade (IA-082)'.
+- **P2 IA-084 — Melhorar busca textual**
+  - Falta: Ajustar a busca para códigos, SKUs e siglas e criar um conjunto de consultas para medir o acerto.
+  - Evidência: search_knowledge_base em produção (functions/public/search_knowledge_base__77e7f58b1796ace4.sql) segue com websearch_to_tsquery('portuguese') + ILIKE, sem tratar SKU ou sigla; nenhuma migration nova mexeu nela e não existe conjunto de consultas de teste.
+- **P2 IA-092 — Extrair fatos como propostas**
+  - Falta: A IA propor fatos e promessas extraídos da conversa para o atendente aprovar ou rejeitar.
+  - Evidência: Nenhuma edge lê ou grava conversation_memory nem promises_made (grep em supabase/functions sem resultado); a memória só é preenchida à mão pela UI.
+- **P2 IA-096 — Memória por atendimento/assunto**
+  - Falta: Separar a memória por atendimento ou assunto, não só por contato.
+  - Evidência: Em produção, conversation_memory tem só contact_id como chave (colunas id, contact_id, facts, objections_handled, promises_made, pending_items, summaries, updated_by) — sem episódio nem assunto.
+- **P2 IA-101 — Governar etiquetas**
+  - Falta: Catálogo oficial de etiquetas com sinônimos, versão e revisão.
+  - Evidência: Produção só tem ai_conversation_tags (tag_name texto livre, source ai/human/manual); não há tabela de catálogo, alias ou revisão de etiquetas (tables.md). A parte existente é a do IA-028.
+- **P2 IA-103 — Escalonamento e retorno**
+  - Falta: Motivos, limites e o ciclo de escalar e devolver o atendimento.
+  - Evidência: Não há ciclo de escalonamento da IA com motivos e limites; grep 'escalat' só acha SLA, connection-health e NextBestAction, sem tabela nem fluxo de retorno.
+- **P2 IA-123 — Transcrição revisável (original + correção)**
+  - Falta: Tabela de versões da transcrição (preserva original) + UI de correção; exige migration aprovada.
+  - Evidência: Mesmo achado: nenhuma coluna/tabela de correção de transcrição no banco (tables.md) nem no código (grep vazio).
+- **P2 IA-151 — Conversa → briefing comercial**
+  - Falta: IA que monta o briefing comercial (finalidade, público, quantidade, orçamento) a partir da conversa
+  - Evidência: 'Briefing' existente é o pré-contato do CRM (src/components/inbox/contact-details/ContactIntelligencePanel.tsx:52) e o de passagem de atendimento (collaboration/HandoffDialog.tsx); nada extrai finalidade/público/quantidade/orçamento da conversa
+- **P2 IA-190 — Decisão técnica de liberação**
+  - Falta: Registro de liberar/bloquear cada capacidade de IA com base nas medições
+  - Evidência: Nenhum gate/documento de liberar/bloquear por capacidade (grep IA-190 em src/supabase/scripts/tests = 0); depende do Bloco 19 (IA-188/189 ainda abertos)
+- **P2 L-08 — Mensagens automáticas de boas-vindas e encerramento**
+  - Falta: Envio automático de boas-vindas e encerramento, ou confirmar que fica só no Chatbot L1 e no Auto-fechamento (que depende do L-09).
+  - Evidência: A própria tela diz que nada envia: MessagesSettings.tsx:22 e :200 ('Nenhum executor versionado lê ou envia esta mensagem'). Ela manda configurar em outros lugares: boas-vindas no Chatbot L1 (:104) e encerramento no Auto-fechamento (:109). Nenhuma edge envia welcome_message ou closing_message (grep 0).
+- **P2 L-13 — NPS periódico**
+  - Falta: Disparo periódico automático da pesquisa NPS ao cliente.
+  - Evidência: O NPS só é registrado à mão: useNPSSurveys.ts:173 usa survey_type 'manual' por padrão. No banco só existe a função nps_metrics, sem função de envio e sem job agendado. nps_surveys com 0 linhas.
+- **P2 L-42 — Rotação de credenciais Evolution GO + runbook**
+  - Falta: Escrever o passo a passo de rotação das chaves da Evolution com agenda; quem executa a troca é o dono/Joaquim
+  - Evidência: docs/runbooks/secret-rotation.md só cita a Evolution em :162-163 (não usar o container dela) e não tem passo para EVOLUTION_API_KEY/EVOLUTION_INSTANCE_TOKEN; docs/agentes/evolution-go.md não tem procedimento de rotação; o cartão irmão SEC-ROT está BLOQUEADO
+- **P2 L11 — departments.whatsapp_api_key em texto puro**
+  - Falta: Guardar a chave do WhatsApp do departamento no cofre (Vault) em vez de texto puro na tabela.
+  - Evidência: A coluna public.departments.whatsapp_api_key ainda é text comum (snapshot tables/public/departments.md:44) e nenhuma migration a move para o Vault. Há só uma proteção parcial: o acesso de escrita foi tirado do usuário comum (migration 20260928540000:8 e 20260930530000:41), a leitura direta foi revogada (20260902210000_revoke_departments_secrets_from_authenticated.sql) e a RPC get_department_whatsapp_config devolve só se a chave existe.
+- **P2 SL-104 — UPDATE "marcar como lido" 551 ms**
+  - Falta: Migration tirando REPLICA IDENTITY FULL de messages e medir o UPDATE de marcar como lido
+  - Evidência: Snapshot prod tables/public/messages.md:78 'replica identity | full'; migrations 20251220150341:10, 20260628110559:37, 20260826210200:11 setam FULL e nenhuma reverte; 20261016030211_messages_transcribed_at.sql:10-17 só preparou o hook para quando o FULL sair
+- **P2 X066 — Aprovação interna de template**
+  - Falta: Fluxo de enviar para revisão e aprovação por outra pessoa. Hoje o autor aprova o próprio modelo.
+  - Evidência: Não há RPC submit/review de template (pg_proc vazio para %template%review% e %submit%template%). TalkXTemplateEditor.tsx:97 começa com status 'approved' e :619 deixa o próprio autor escolher draft/review/approved. O CHECK de status com 'review' existe, mas nenhuma regra impede o autor de se autoaprovar (guard_talkx_template_update não trata quem aprova).
+- **P2 X068 — Previsões no servidor (ETA, risco, sobreposição)**
+  - Falta: Cálculo no servidor de hora prevista de término, risco e sobreposição de campanhas. Hoje o monitor não mostra previsão.
+  - Evidência: Não existe talkx_campaign_forecast (pg_proc e functions.md vazios). talkx_monitor_panel devolve forecast fixo em NULL (linha 220: per_minute, pct_vs_forecast e estimated_end todos NULL). TalkXLiveMonitor.tsx:174 então mostra sempre vazio.
+- **P2 X069 — Escala, realtime, eco no Chat, auditoria**
+  - Falta: Fazer a mensagem enviada pela campanha aparecer na conversa do Chat e medir a escala.
+  - Evidência: talkx-send não grava em messages (grep em supabase/functions/talkx-send só acha a origem talkx_recipients). A tabela messages não tem coluna de campanha ou talkx (information_schema vazio). Não há medição 50k/300 ms no repo. Eco via webhook fromMe não pode ser comprovado: 0 talkx_recipients enviados nos últimos 60 dias.
+- **P2 X177 — Importar/exportar em lote (RPC)**
+  - Falta: RPCs de importação com prévia e lotes, e de exportação da lista de supressão
+  - Evidência: Nenhuma RPC de import/export de supressão em functions.md (só suppress_contact/list/stats/activity); grep import/export/csv em TalkXSuppression.tsx só acha rótulos de ícone (linhas 214-226); sem PR aberta
+- **P2 X183 — Importar CSV/XLSX/TXT e exportar**
+  - Falta: Assistente de 4 passos para importar opt-outs de planilha/TXT e exportar a lista
+  - Evidência: src/components/talkx/suppression/ só tem ProtectionGauge.tsx e SuppressionReasonsDialog.tsx; nenhum assistente de import/export em TalkXSuppression.tsx; depende de X177 (também não iniciado)
+- **P2 023/DASH-021 — Ciclo de atendimento e recomposição histórica**
+  - Falta: Criar o modelo 'atendimento' separado de 'contato' e recompor o histórico (backfill).
+  - Evidência: Nenhuma tabela de ciclo ou atendimento no snapshot (tables/public só tem *_sessions sem relação). O grep 'attendance_cycle|service_cycle|ciclo de atendimento' em src e migrations dá 0. A auditoria de 28/11 (04-dashboard.md:38) diz 'Nada novo'.
+- **P3 ARQ-NP2 — Unificar seletor "Layout" de Contatos e Arquivos**
+  - Falta: Fazer um só seletor de Layout e usá-lo em Contatos e em Arquivos.
+  - Evidência: Os dois componentes continuam separados: src/components/contacts/ContactViewSwitcher.tsx (usado em ContactToolbar.tsx) e src/components/inbox/tabs/FilesLayoutPopover.tsx (usado em FilesToolbar.tsx).
+- **P3 C-15 — external-db-bridge**
+  - Falta: Remover a edge external-db-bridge (código + projeto remoto) ou dar uso; apagar no remoto precisa de admin
+  - Evidência: supabase/functions/external-db-bridge ainda no repo, sem nenhum chamador em src/api/server (grep vazio); front usa external-db-proxy
+- **P3 C-E31 — Índices faltantes com carga**
+  - Falta: Pegar as consultas mais lentas, rodar EXPLAIN, criar os índices que faltam e medir de novo.
+  - Evidência: Nenhum commit desde 12/10 com EXPLAIN antes/depois ou criação de índice por carga (git log --grep índice/index só traz itens de outros assuntos). Não há documento com o EXPLAIN registrado.
+- **P3 CP2 — AppHeader global (seção atual, busca ⌘K, pílula do usuário)**
+  - Falta: Criar o cabeçalho fixo global (seção atual, busca ⌘K, usuário) ou o dono cancelar a ideia.
+  - Evidência: grep AppHeader|HeaderSectionAnchor|GlobalSearchTrigger|HeaderUserPill em src só acha src/components/dashboard/overview/DashboardTopBar.tsx, que é a barra do dashboard e não um cabeçalho global.
+- **P3 CP3/SL-171 — BreadcrumbBar + "Teletransporte"**
+  - Falta: Criar a barra fixa de navegação com caminho e botão voltar.
+  - Evidência: grep BreadcrumbBar|Teletransport em src só acha TalkXMonitorHeader.tsx, um cabeçalho do Talk X que não tem relação com isto. Não existe barra global com o caminho e o botão voltar.
+- **P3 CT-051 — KPIs do topo filtram ao clicar**
+  - Falta: Clicar num KPI do topo aplicar o filtro correspondente na lista.
+  - Evidência: src/components/contacts/ContactStatsCards.tsx:12 props sem onClick; ContactKpiCard.tsx:131 sem handler de clique; grep onClick nos dois arquivos = 0.
+- **P3 CT-060 — Revisão visual J2**
+  - Falta: Revisão visual e de acessibilidade da Jornada 2 depois dos itens CT-053..056.
+  - Evidência: Plano PLANO_CONTATOS_POR_JORNADA_2026-10-08.md:114 depende de CT-050..056; auditoria 28/11 (06-contatos-crm-email.md:65) marca CT-053..056/060 como NÃO, dependentes de CT-023. Nenhum doc/teste de revisão J2 encontrado.
+- **P3 CT-090 — E2E J4**
+  - Falta: Teste ponta a ponta provando que o vendedor mantém os dados em ordem sem estragá-los.
+  - Evidência: e2e/ sem spec da Jornada 4 (só contatos-linha-de-base-jornada1.spec.ts e afins); depende de CT-086/087/089 ainda não feitos.
+- **P3 CT-113 — Testes de contrato Singu**
+  - Falta: Primeiro o Singu entregar os campos novos (CT-111); depois, criar um teste que compare o formato real que o Singu devolve e avise quando ele mudar.
+  - Evidência: Nada foi feito com a etiqueta CT-113. Os testes que existem são de outras tarefas e só conferem o lado do Zapp com dados de exemplo: src/services/crm/__tests__/singu-adapter.test.ts e supabase/functions/_shared/__tests__/crm-integration-contract.test.ts (formato de telefone, URL e chave fixadas, RPC que recusa o que não conhece). Nenhum roda contra o Singu de verdade. A tarefa da qual o CT-113 depende (CT-111) também não começou: docs/pendencias/_ordem.md:68. Não há o que chamar de 'feito com defeito', então volta para NAO_INICIADO.
+- **P3 DASH-009 — Contrato analítico versionado**
+  - Falta: Tipar as respostas das RPCs do dashboard com envelope (amostra/escopo) e remover os casts
+  - Evidência: Casts continuam: useDashboardKpi.ts:97 '(supabase as unknown as', useDashboardStats.ts:69 'data as unknown as DashboardContactCounts', useLeaderboard.ts:100 'as unknown as LeaderboardRpcRow[]'; nenhum envelope com amostra/escopo; git log sem DASH-009
+- **P3 DASH-090 — Instrumentar confiabilidade**
+  - Falta: Medir tempo de carga e completude de cada widget do dashboard
+  - Evidência: grep por performance.now/latência/telemetria por widget em src/components/dashboard e src/hooks/dashboard → nada; não há tabela nem evento de latência/completude
+- **P3 E-03 — Gate Lighthouse + matriz responsiva**
+  - Falta: Falta um teste automático no CI que reprove a mudança quando o desempenho (Lighthouse) cair, testando as telas em vários tamanhos.
+  - Evidência: lighthouse/@lhci não aparece em package.json nem em .github/workflows (27 workflows, nenhum de Lighthouse). scripts/ci/catalog-perf-meta-docs.unit.mjs:5-9 declara a meta Lighthouse como PENDENTE. Só existe o projeto Playwright 'chromium-multiplix-responsivo' (playwright.config.ts:125), que cobre um único módulo.
+- **P3 E-06 — Release candidata, sign-off, canary**
+  - Falta: Falta um processo de versão candidata com aprovação e liberação gradual (canary) antes de ir para todos.
+  - Evidência: Não há workflow de release candidata, canary ou sign-off em .github/workflows. front-release-targets.yml só confere, depois do deploy, se o SHA publicado na Vercel bate com a main; não é release candidata nem canary.
+- **P3 E-13 — E2E dos fluxos de automação/chatbot**
+  - Falta: Falta um teste automático que crie e execute um fluxo de chatbot/automação de ponta a ponta.
+  - Evidência: e2e/ não tem spec de chatbot ou automação: ls e2e | grep chatbot/automa/flow/bot dá vazio. Só e2e/navegacao-modulos.spec.ts:133-134 abre as telas Chatbot e Automações por navegação. A dependência L-04 está no cartão.
+- **P3 E32 — Instância desconhecida no webhook → 202**
+  - Falta: O webhook ainda processa eventos de número que não existe no sistema; falta responder 'recebido e ignorado' (202) logo no começo.
+  - Evidência: supabase/functions/evolution-webhook/index.ts:215-331 usa payload.instance direto nos handlers, sem consulta prévia a whatsapp_connections e sem retorno 'unknown_instance'. grep 'unknown_instance|status: 202' em evolution-webhook/ e _shared/ não acha nada.
+- **P3 E45 — Evidências em docs/evidencias/plano-quadro-tarefas/**
+  - Falta: Falta guardar as saídas e as capturas do plano do Quadro de Tarefas na pasta de evidências.
+  - Evidência: `ls docs/evidencias/plano-quadro-tarefas` → No such file or directory. Em docs/evidencias/ só existe plano-volume-50/.
+- **P3 E46 — §7 "Estado de execução" do plano**
+  - Falta: Falta preencher a seção 7 do plano com o que foi executado.
+  - Evidência: docs/plans/PLANO_FUSAO_QUADRO_TAREFAS_50_ETAPAS_2026-10-07.md:256-258: '## 7. Estado de execução' contém só '_Preenchido na etapa E46._'
+- **P3 E48 — Observabilidade por instância**
+  - Falta: Falta uma tela com o volume de mensagens e os erros de cada número; hoje isso só aparece nos logs.
+  - Evidência: src/components/monitoring/MonitoringWebhookPanel.tsx e MonitoringConnectionsList.tsx só testam, reconfiguram e mostram o status de cada instância, sem contagem de eventos ou erros. A RPC instance_auth_event_series existe no banco, mas nenhum arquivo em src/ a chama (grep vazio fora de types.ts).
+- **P3 ES-27 — Transportadora isolada**
+  - Falta: Criar um teste do painel com empresa só transportadora
+  - Evidência: Rótulo existe em src/components/email/EmailContactPanel.tsx:253 (transportadora: 'Transportadora'), mas nenhum teste cita transportadora: grep em src/components/email/__tests__ e e2e/email-navy-visual.spec.ts sem resultado
+- **P3 ES-40 — Medir custo das consultas do painel**
+  - Falta: Medir quantas consultas e quanto tempo o painel de contato do e-mail gasta ao abrir, e fixar um limite
+  - Evidência: PLANO_EMAIL_SIDEBAR...md:153 '- [ ] ES-40'; nenhuma medição (performance.now/limite de chamadas) em EmailContactPanel.tsx
+- **P3 ES-50 — Fechamento do checklist**
+  - Falta: Marcar no plano as etapas já feitas, com evidência
+  - Evidência: PLANO_EMAIL_SIDEBAR_CONTATO_50_ETAPAS_2026-10-03.md: 0 '- [x]' e 50 '- [ ]' (grep -c)
+- **P3 F67/TC-60 — Tokens e contraste do módulo**
+  - Falta: Trocar as cores fixas do chat interno pelas cores do tema e apagar o CSS próprio que não é usado.
+  - Evidência: Ainda há 13 ocorrências de bg-black/bg-card/bg-background em 9 arquivos .tsx de src/components/team-chat (grep, sem contar testes). src/styles/team-chat-tokens.css continua no repo e não é importado em lugar nenhum (grep 0), ou seja, é CSS morto.
+- **P3 F68 — Gravação no compositor**
+  - Falta: Colocar no compositor do Multiplix o mesmo gravador de áudio do Chat.
+  - Evidência: grep 'useAudioRecorder|audioToMp3' em src/components/multiplix devolve 0. PLANO_FINALIZACAO_MULTIPLIX:142 com F68 '[ ]'.
+- **P3 F74 — Voz do TTS persiste**
+  - Falta: Ligar o seletor de voz ao handleVoiceChange para a escolha ficar salva depois de recarregar.
+  - Evidência: TeamChatPanel.tsx:87 e :120 ainda passam s.tts.setVoiceId. handleVoiceChange (useTeamChatPanel.ts:168), que grava em user_settings, não tem consumidor. TeamChatHeader.tsx:90 também ignora a prop (_onVoiceChange).
+- **P3 F82 — "Repetir com inteligência"**
+  - Falta: Botão para refazer o disparo só para quem não respondeu, quem falhou ou contatos novos.
+  - Evidência: grep de repetir, não respondidos e resend em src/components/multiplix, nos hooks e nas actions do multiplix-dispatch: nenhuma ocorrência funcional.
+- **P3 F83 — Exportação CSV/JSON pela edge**
+  - Falta: Ação de exportar o disparo (CSV/JSON) na edge, respeitando o escopo do usuário, e o botão na tela.
+  - Evidência: O mapa de ações em multiplix-dispatch/index.ts:407-430 não tem export, e grep de csv/exportar em src/components/multiplix sai vazio.
+- **P3 F96/TC-90 — Remover RPCs deprecated**
+  - Falta: Criar a migration que apaga as 2 funções antigas e aplicar em produção.
+  - Evidência: O pré-requisito está pronto: o front não chama mais as RPCs (grep em src só acha o comentário em useTeamConversations.ts:22-23). Mas public.get_team_conversation_previews e public.get_team_unread_counts continuam em produção, marcadas 'deprecated: usar get_team_inbox()' (snapshot functions.md:210,214), e não há migration de DROP.
+- **P3 FID-13/SL-199 — Presença "Online" por contato na lista**
+  - Falta: Mostrar o ponto 'online' de cada contato na lista de conversas, usando o presence_status que já existe.
+  - Evidência: A fonte de presença já existe: supabase/functions/_shared/evolution-webhook-handlers.ts:266-340 grava contacts.presence_status. Ela só aparece no cabeçalho do chat e no painel do contato (ContactPresenceIndicator, ChatPanelHeader.tsx:9, ContactHeaderSection.tsx:20). A lista de conversas não usa presence_status; ConversationListSidebar.tsx:381 mostra o status da conexão, não o do contato.
+- **P3 FID-45/SL-200 — Card de produto dentro da mensagem**
+  - Falta: Criar o cartão de produto exibido dentro da mensagem do chat.
+  - Evidência: grep 'ProductCard|ProductMessage|product_card' em src/components/inbox e src/components/chat não encontra nada. Só existe a seção de catálogo no painel lateral (contact-details/WhatsAppCatalogSection.tsx); não há renderização de produto no balão.
+- **P3 FID-54 — Mobile 390 e light com print**
+  - Falta: Tirar e anexar os prints do Inbox no celular (390px) e no tema claro.
+  - Evidência: git ls-files não tem nenhum print do Inbox em 390px ou tema claro; só os de Contatos (docs/audits/contatos-redesign-baseline*/contatos-390-light.png). O teste de acessibilidade a 390px (e2e/a11y-inbox-teams.spec.ts:264-266) verifica acessibilidade, não fidelidade visual com print.
+- **P3 FILA-PER — Alertas de fila persistidos**
+  - Falta: Criar uma tabela para guardar os alertas de fila e as dispensas, com histórico.
+  - Evidência: src/components/queues/QueuesView.tsx:59: dispensar continua sendo estado local (useState<Set>), lido em :88. No snapshot do banco não há tabela de alertas de fila; existem sla_alert_events, warroom_alerts e talkx_alerts, mas nenhuma de filas.
+- **P3 GO-10 — Fixar, silenciar, favoritar, limpar chat e mensagens temporárias**
+  - Falta: Criar ações de fixar/silenciar usando /chat/pin e /chat/mute da GO e ligar na lista de conversas
+  - Evidência: src/hooks/evolution/useEvolutionMessaging.ts:88-96: pin/unpin/mute/star/clear/set-disappearing removidos do hook; nenhuma action pin/mute no roteador evolution-api/index.ts nem tradução em _shared/evolution-go-routes.ts
+- **P3 IA-078 — Evidência da objeção**
+  - Falta: Ligar cada objeção à mensagem de onde veio e deixar o atendente contestar.
+  - Evidência: A severidade ainda vem só da confiança: ObjectionDetector.tsx:58 (severityFromConfidence); não há ID de mensagem citado nem botão de contestar/feedback no ObjectionDetector nem no useObjectionDetector.
+- **P3 IA-085 — Avaliar busca vetorial**
+  - Falta: Fazer o comparativo busca vetorial × textual para decidir se vale ativar embeddings.
+  - Evidência: Nenhuma extensão vector nos snapshots; embedding_status não é gravado por nenhuma edge, só lido em KnowledgeBaseView.tsx:151, onde o card 'Indexados' sempre conta 0; não há benchmark.
+- **P3 IA-086 — Recuperação híbrida + reordenação**
+  - Falta: Busca combinando texto e significado, com reordenação, provada por testes (depende de IA-085).
+  - Evidência: RPC search_knowledge_base em produção (snapshot functions/public/search_knowledge_base__*.sql) é só FTS ts_rank + ILIKE, sem vetor nem reordenação; knowledge_base_articles tem só embedding_status='pending', sem coluna de embedding.
+- **P3 IA-088 — Políticas conflitantes**
+  - Falta: Regra que escolhe a política vigente quando dois artigos se contradizem.
+  - Evidência: knowledge_base_articles não tem vigência/área/precedência (colunas: title, content, category, tags, is_published, updated_at...); chatbot-l1 não tem regra de precedência (grep sem resultado).
+- **P3 IA-095 — Detectar contradições**
+  - Falta: Avisar quando prazo ou preço dito na conversa diverge do que foi registrado.
+  - Evidência: grep 'contradi' em src/supabase só acha um comentário em chatbot-l1/index.ts:155 (IA-108); não há detector de divergência de prazo ou preço.
+- **P3 IA-097 — Validade temporal da memória**
+  - Falta: Data de validade e correção dos itens da memória.
+  - Evidência: conversation_memory não tem vigência (valid_until) nem correção; o grep 'valid_until' em src e functions não acha uso ligado à memória.
+- **P3 IA-099 — Preferências autorizadas**
+  - Falta: Guardar canal, horário e tratamento que o cliente autorizou.
+  - Evidência: contacts em produção não tem coluna de preferência de canal, horário ou tratamento (grep prefer/best_time no snapshot só acha channel_type e channel_connection_id).
+- **P3 IA-120 — Simulador de capacidade**
+  - Falta: Construir a tela de simulação de equipe com premissas editáveis (volume, capacidade por agente, SLA).
+  - Evidência: grep 'simulador|what-if|capacity.*simul' em src/: nada; só useDemandPrediction.ts:109 (previsão, sem simulador).
+- **P3 IA-123 — Transcrição revisável**
+  - Falta: Criar onde guardar original, correções e marcações de tempo, e a tela para corrigir.
+  - Evidência: Banco só tem messages.transcription/transcription_status/transcribed_at (tables.md); grep 'transcription_(original|corrected|versions|segments)' vazio em src/ e supabase/.
+- **P3 IA-140 — Busca semântica de mídias**
+  - Falta: Criar índice de significado das mídias (pgvector + embeddings) e a busca na tela
+  - Evidência: extensions.md do snapshot sem 'vector' (só tsvector em knowledge_base_articles.search_vector); nenhuma busca de mídia por significado em src/ (grep MediaSearch/semantic = 0 consumidores)
+- **P3 IA-143 — Abrir evidência sem perder a conversa**
+  - Falta: Painel lateral de fontes que abre a evidência sem sair da conversa
+  - Evidência: grep SourcesPanel/EvidencePanel em src/ = 0; só ocorrências não relacionadas em inbox/copilot (BrindeMeter/RadarPanel); depende de IA-067
+- **P3 IA-150 — Preferências de formato por usuário**
+  - Falta: Guardar e aplicar preferência de profundidade/formato/áudio por usuário
+  - Evidência: Nenhuma tabela/coluna de preferência de IA por usuário; 'response_format' só aparece como parâmetro repassado ao provedor em supabase/functions/_shared/ai-routing.ts:124
+- **P3 L-22 — Avatar gerado por IA**
+  - Falta: Tirar 'Gerador de avatar por IA' da documentação dentro do app (featuresSectionsData.ts:81).
+  - Evidência: O recurso não existe: nenhum arquivo AIAvatar nem edge de avatar por IA. A documentação dentro do app ainda anuncia 'Gerador de avatar por IA' (featuresSectionsData.ts:81), e o conserto do doc pedido no cartão não foi feito.
+- **P3 L-44 — Eventos Evolution STATUS_INSTANCE, LOGOUT_INSTANCE, SEND_MESSAGE_UPDATE**
+  - Falta: Tratar os 3 eventos no webhook, ou tirar SEND_MESSAGE_UPDATE da assinatura
+  - Evidência: evolution-webhook/index.ts:225-334 trata 21 eventos, sem send.message.update, status.instance e logout.instance; mesmo assim evolution-api/index.ts:1424 assina SEND_MESSAGE_UPDATE no webhook (evento recebido e descartado)
+- **P3 L17 — Sidebar h-full**
+  - Falta: Trocar a altura fixa de tela da barra lateral por altura do contêiner (h-full).
+  - Evidência: src/components/layout/Sidebar.tsx:102 continua com 'h-screen supports-[height:100dvh]:h-[100dvh]', a mesma classe que a auditoria apontou, e não foi trocado para h-full.
+- **P3 LOV-T6 — Indicador CRM na lista de conversas**
+  - Falta: Mostrar na lista de conversas um ícone ou o nome da empresa quando o contato está ligado ao CRM.
+  - Evidência: Não existe CRMConversationBadge em src (busca vazia). Em src/components/inbox/conversation-list/* e ConversationListSidebar.tsx não há nada de CRM; VirtualizedRealtimeList.tsx:25 só importa useAgentsLite.
+- **P3 PAR-074 — CRM plugável (crm_sync_config)**
+  - Falta: Tabela de configuração e camada que permita trocar o CRM por configuração
+  - Evidência: grep 'crm_sync_config' em src, supabase/functions e migrations = 0; snapshot do banco tem só public.crm_sync_outbox (fixo no Singu), sem tabela de configuração de provedor
+- **P3 RES-2 — Recorrência, subtarefas, colunas personalizáveis, anexos, comentários, arrastar na Agenda, parser de linguagem natural, virtualização, push do navegador**
+  - Falta: Toda a v2 do módulo de tarefas (recorrência, subtarefas, anexos, comentários etc.)
+  - Evidência: public.conversation_tasks sem colunas recurr*/parent_*/subtask* (snapshot tables/public/conversation_tasks.md); grep de recorrência/subtarefa/Notification.requestPermission em src/components/tasks e src/hooks/tasks = 0
+- **P3 S095 — Teste "nada sai do sistema" na aba**
+  - Falta: Teste que garanta que a aba Jornada não oferece exportar ou baixar dados
+  - Evidência: Só existe src/components/inbox/tabs/__tests__/JourneyTab.test.tsx, e grep por exportar/download/'nada sai'/S095 nele e em journey/__tests__ = 0
+- **P3 SB-01/SB-85/SB-87 — Capturas antes/depois e mobile**
+  - Falta: Tirar as capturas antes/depois e mobile do painel do contato
+  - Evidência: ls docs/design/evidence/sidebar-3-secoes/ → só flag-impacto.md e orfaos.md, nenhum PNG
+- **P3 SB-03 — Script de cobertura Singu**
+  - Falta: Criar o script SQL que mede a cobertura de dados Singu no painel
+  - Evidência: scripts/db-audit/ não tem singu-sidebar-coverage.sql (ls | grep singu vazio)
+- **P3 SB-100 — Relatório final §9**
+  - Falta: Escrever o relatório final do plano do painel (PRs, SHAs, estado)
+  - Evidência: PLANO_SIDEBAR_CONTATO_3_SECOES_100_ETAPAS_2026-10-02.md:346-348 '## 9. Relatório de execução _(preenchido ao final; vazio…)_'
+- **P3 SL-115 — Concorrência 30k/100k, sort**
+  - Falta: Teste de carga com 30k/100k registros e ordenação
+  - Evidência: Nenhum teste de carga em e2e/ ou scripts/ (ls sem perf/load/bench/k6); auditoria 2026-11-28 09-infra:104 registra '—'
+- **P3 SL-148/SL-158 — Tags v2.0.0-hostinger, catalog-v1.0.0 + release notes**
+  - Falta: Criar as tags e releases com notas (pontos de rollback)
+  - Evidência: git ls-remote --tags origin: só talkx-v1.0.0 + arquivo/, resgate/, edge-deploy/; sem v2.0.0-hostinger nem catalog-v1.0.0; gh api releases → 0
+- **P3 T100 — Regra de tipografia no CLAUDE.md**
+  - Falta: Escrever no AGENTS.md a regra 'tamanho e família de fonte só por token'.
+  - Evidência: CLAUDE.md só faz @AGENTS.md. grep -i 'tipografia|font-size|text-\[' em AGENTS.md, docs/agentes e .claude não encontra regra; a única ocorrência de 'token' em AGENTS.md (linhas 21/31/35) é sobre tokens de IA ou segredo.
+- **P3 T35 — Medição renderizada antes/depois**
+  - Falta: Criar o script que mede no navegador o tamanho real de cada ocorrência, antes e depois.
+  - Evidência: scripts/qa só tem medir-tipografia.cjs, que é estático e lê classes de src. Não há script que meça a tipografia renderizada por ocorrência (ls scripts/qa).
+- **P3 T80/T88 — Fechamentos das fases 8 e 9**
+  - Falta: Rodar os gates, tirar os 3 screenshots com axe da Fase 8 e fechar a Fase 9 com a PR de testes.
+  - Evidência: PLANO_TELEFONIA_FINALIZACAO_100_ETAPAS_2026-09-29.md:200 '- [ ] **T80**' e :212 '- [ ] **T88**' continuam desmarcados. Não há screenshots de fechamento da Fase 8 em qa/tel (só 06/07/08-after.png).
+- **P3 T89 — Gates completos + bundle do chunk calls**
+  - Falta: Rodar os 8 gates, registrar as saídas e conferir que o chunk calls cresceu no máximo 12 KB gz.
+  - Evidência: PLANO_TELEFONIA_FINALIZACAO_100_ETAPAS_2026-09-29.md:216 '- [ ] **T89**' segue desmarcado e não há as 8 saídas registradas. scripts/ci/bundle-budget.mjs existe, mas grep 'calls' no budget não encontra limite para o chunk calls.
+- **P3 T90 — Trava para text-[Npx] < 12px**
+  - Falta: Adicionar no guard ou no lint a regra que bloqueia text-[Npx] abaixo de 12px.
+  - Evidência: eslint.config.js não tem regra para text-\[ (grep vazio). medir-tipografia.cjs não tem trava para tamanho abaixo de 12px. Seguem 82 text-[9px] e 42 text-[10px] em .tsx.
+- **P3 T99 — Seção "Telefonia" no CLAUDE.md**
+  - Falta: Escrever o guia de telefonia para agentes (provedor SIP, segredo, RPCs, notes×agent_notes)
+  - Evidência: CLAUDE.md só contém '@AGENTS.md'. AGENTS.md não tem seção Telefonia (títulos nas linhas 6-115) e docs/agentes/ não tem arquivo de telefonia (grep -li telefonia não retornou nada).
+- **P3 U08/U09/U12 — Verificações finais e fechamento**
+  - Falta: Conferir logado (contato com e sem e-mail novo, clique abre a conversa) e registrar o fechamento no plano
+  - Evidência: docs/plans/PLANO_EMAIL_ALERTAS_NAO_LIDO_12_ETAPAS_2026-10-07.md §7 'Estado de execução' segue '_A preencher._'. Não há e2e de e-mail não lido: grep EmailUnread em e2e/ não retornou nada. A auditoria de 28/11 (06-contatos-crm-email.md:140-141) marca U07-U11 como NV e U12 como não implementado.
+- **P3 W4-4 — Contagem exata COUNT() OVER em 100k**
+  - Falta: Trocar a contagem exata por aproximada/cache na lista de contatos
+  - Evidência: search_contacts em produção ainda usa 'COUNT(*) OVER () AS total_count' (snapshot search_contacts__dda050ca61ba4029.sql:14). Não há contagem aproximada nem cache.
+- **P3 W4-6 — Cronometrar limiares 10k–100k**
+  - Falta: Medir o tempo da busca de contatos com 10k a 100k registros
+  - Evidência: grep por W4-6/benchmark de search_contacts em scripts/ e docs/ não encontrou nenhum script nem resultado de benchmark (só as próprias auditorias citam o item).
+- **P3 X113 — Abas Regras Avançadas, Audiências, Modelos**
+  - Falta: As três abas existem só como botões desligados, sem nenhuma tela por trás.
+  - Evidência: TalkXSegments.tsx:410-412 mostra os botões 'Regras Avançadas', 'Audiências' e 'Modelos' com disabled, sem conteúdo.
+- **P3 X117 — Insights com IA nos segmentos**
+  - Falta: Falta tudo: sugestões da IA aplicáveis ao segmento, e antes delas a saúde do segmento.
+  - Evidência: TalkXSegments.tsx:413 mostra a aba 'Insights com IA' com disabled. A dependência X102 (talkx_segment_health) não existe em produção.
+- **P3 X132 — Prévia em moldura de celular com contato real**
+  - Falta: Pôr a moldura de celular já existente ('Ver no celular') na prévia do wizard da campanha.
+  - Evidência: O wizard só desenha a bolha: TalkXCampaignWizard.tsx:885 e TalkXWizardDelivery.tsx:482 usam WhatsAppBubble com sample = ed.contacts?.[0]. Não há PhoneFrame nem 'Ver no celular' no wizard: o PhoneFrame (TalkXMessagePreview.tsx:424) só aparece no editor de template (TalkXTemplateEditor.tsx:406).
+- **P3 X169 — Compartilhar por link/e-mail**
+  - Falta: Botão de compartilhar relatório por link interno e por e-mail
+  - Evidência: grep 'Compartilhar|share|clipboard|talkx-report' em src/components/talkx/report e TalkXCampaignRunning.tsx = 0; edge supabase/functions/talkx-report existe mas nenhum invoke no front (grep functions.invoke('talkx-report' = 0)
+- **P3 X197 — Documentação refeita por evidência**
+  - Falta: Reescrever a PARIDADE do Talk X a partir do código real (ou removê-la em favor do STATUS.md)
+  - Evidência: docs/talkx/PARIDADE.md:1-5 ainda com banners 'SUBSTITUÍDO pelo V4' e '⚠️ DESATUALIZADO (auditoria de 2026-09-29)'; só o placar docs/talkx/v4/STATUS.md é regenerado (talkx-status-regen.yml), a paridade não
+- **P3 019 — Fuzz/stress de edges**
+  - Falta: Criar o teste de carga das edges (200 eventos/min, p95 < 800 ms).
+  - Evidência: O grep por k6/autocannon/stress/fuzz em scripts e .github/workflows não acha nenhum teste de carga; não há pasta de load test.
+- **P3 030/DASH-026 — Limites de dashboard_kpi; integridade temporal**
+  - Falta: Auditar e travar as datas extremas ou invertidas da RPC dashboard_kpi.
+  - Evidência: dashboard_kpi(p_from,p_until) ao vivo (dashboard_kpi__37292448b58a30e5.sql:10-12) não valida p_until < p_from nem limita o tamanho do intervalo: com p_until menor, v_len fica negativo. A auditoria de 28/11 (04-dashboard.md:41) diz 'limites não foram auditados'.
+- **P3 033/231/SL-230 — Web Vitals → edge client-observability**
+  - Falta: Criar a edge de coleta e mandar para ela os Web Vitals do navegador, com uma fonte única.
+  - Evidência: Coleta local em src/lib/web-vitals.ts (iniciada por main.tsx:39), mas só registra em log (web-vitals.ts:76 log.info). Não há edge client-observability em supabase/functions, nem tabela de vitals.
+- **P3 036 — db-health-monitor + snapshots**
+  - Falta: Criar job diario que guarda o tamanho do banco/tabelas e tela para ver o crescimento
+  - Evidência: cron.job (32 jobs, SQL ao vivo) sem nenhum job de tamanho; nenhuma tabela/funcao de snapshot de tamanho (pg_database_size/pg_total_relation_size so aparece em cleanup_link_preview_cache); nada em src/ ou supabase/functions
+- **P3 099/SL-221 — MCP server real read-only**
+  - Falta: Criar servidor MCP somente leitura que respeite as permissoes de cada usuario
+  - Evidência: Nenhuma edge/api/server MCP (ls supabase/functions api server | grep mcp = vazio; grep jsonrpc/tools/list = 0); so o gateway mcp_exec
+- **P3 Z02 — Ícones de categoria nas abas Tarefas/Notas/CRM 360°**
+  - Falta: Usar os mesmos ícones/cores de categoria da Jornada nas abas Tarefas, Notas e CRM 360°
+  - Evidência: CATEGORY_META (src/lib/journey/model.ts:132) só é usado por JourneyTab/JourneyEventCard/useJourneyTimeline; TasksTab.tsx:2 usa ícones próprios do lucide, NotesTab.tsx e Crm360Tab.tsx não importam journey/model
+
+## BLOQUEADO_DONO (134)
+
+- **P0 CRM-R4 — Revogar anon das 5 RPCs antigas no banco do CRM, rotacionar anon key, remover VITE_CLIENTES_**
+  - Falta: O admin do CRM externo precisa revogar o acesso anon das 5 funções e trocar a anon key.
+  - Evidência: docs/crm-external-grants.md:23,27 'GATE C — pendente'. grep VITE_CLIENTES_ em src e .env* não acha nada, então essa parte já foi feita. A revogação no projeto pgxfvjmuubtbowutlide não pode ser conferida: não há MCP desse banco e o acesso é só leitura.
+- **P0 CT-10 — Primeiro envio real de produto (2 fotos + legenda)**
+  - Falta: Fazer um envio real de produto pela tela em produção e registrar os ids.
+  - Evidência: docs/catalogo/ENVIO_E2E.md:54,83 'evidência AINDA NÃO COLETADA — depende do envio do Joaquim'; produção public.catalog_send_events ~0 linhas (snapshot stats.md:70).
+- **P0 LGPD-1 — Purge/anonimização por prazo**
+  - Falta: O dono precisa confirmar os prazos (2 anos para contatos e mensagens, 90 dias para logs) e aprovar a PR #3440 com a alteração no banco.
+  - Evidência: A PR #3440 (claude/feat-lgpd1-expurgo-por-prazo, 'expurgo e anonimizacao por prazo (LGPD-1)') está aberta e sem merge. No banco de produção: SELECT count(*) FROM pg_proc WHERE proname ILIKE '%anonymi%' deu 0, e só existem os expurgos pontuais (purge_talkx_expired_data, ai_rate_limit_purge e similares). O cartão depende da 'decisão de prazos/DPO'.
+- **P0 T96/T97 — Homologação de áudio (9 cenários) + 0 presas em ringing**
+  - Falta: Atendente real fazer as 9 ligações de teste e decidir o provedor SIP, já que o Bitrix está sendo desligado; agendar o varredor de chamadas presas
+  - Evidência: A tabela de recibos em docs/telefonia/HOMOLOGACAO.md (linhas 1-9) continua vazia. O varredor public.close_stale_calls existe (migration 20261014014129), mas o snapshot cron.md mostra '_nenhum_' agendamento, então não está agendado. A PR aberta #3600 desliga o Bitrix (provedor SIP).
+- **P0 TL-099 — Revogar token GitHub vazado**
+  - Falta: Dono revogar o PAT vazado e gerar um token fine-grained
+  - Evidência: O cartão diz 'sem evidência de revogação', com dependência de Joaquim. Revogar e gerar o token fine-grained é ação na conta do dono e não pode ser verificado pelo código.
+- **P0 WA-00 — Fazer/atender ligação WhatsApp com áudio no sistema**
+  - Falta: Dono escolher o caminho (Meta Calling API ou outro) para ligar pelo WhatsApp com áudio
+  - Evidência: src/lib/calls/WhatsAppCallAdapter.ts ainda só tem NotSupportedError (motivo whatsapp_no_outbound) e o botão 'Ignorar' (:55). Não há nenhum código de Calling API em src/ ou supabase/functions; o único hit de graph.facebook é MetaCAPIView, que é Conversions API. O cartão depende de 'Decisão do dono'.
+- **P0 WA-A — Caminho A — Meta Calling API (recomendado)**
+  - Falta: Dono confirmar no Business Manager (limite ≥2.000, migração do número, tarifa); depois escrever o plano
+  - Evidência: Não há plano nem código de Cloud API/Calling API: grep em src e supabase/functions sem hits além de MetaCAPIView (Conversions API). O item depende do dono confirmar limite, migração do número e tarifa no Business Manager.
+- **P0 X035 — Ensaio real com ≥ 50 números da equipe e queda proposital**
+  - Falta: O dono precisa liberar os ≥50 números da equipe e o chip; depois, rodar o ensaio com queda proposital e registrar.
+  - Evidência: Produção: talkx_recipients com sent_at = 0 e max(sent_at) nulo (10 campanhas, nenhum envio); não existe docs/talkx/recovery/ENSAIO_MOTOR.md; depende de N04 (números e chip da equipe).
+- **P1 BKP-1 — PITR, backup semanal, drill, widget**
+  - Falta: O dono decide e contrata o PITR; depois, criar o backup semanal, o teste de restauração (drill) e o widget de status.
+  - Evidência: Nada no repositório: .github/workflows não tem backup, drill nem restore; cron.md sem job de backup; grep PITR em docs/agentes e src = 0. PITR é add-on pago do Supabase e não dá para conferir por leitura do código. O cartão lista 'dono' como dependência.
+- **P1 C-E33/M-E21/SL-029 — PITR + teste de restore**
+  - Falta: O dono precisa ligar o PITR no painel do Supabase (é plano pago); depois um restore de teste num ambiente descartável, com o resultado documentado.
+  - Evidência: docs/BACKUP-RECOVERY-STRATEGY.md:315-321: checklist com 0 de 7 itens marcados, incluindo ligar o PITR e testar o restore. git log --grep restore/PITR não mostra nenhum teste de restore.
+- **P1 C-E35 — Alertas operacionais (conexões, disco, backup, erro de edge)**
+  - Falta: Configurar no painel do Supabase/Vercel os alertas de disco, conexões, backup e erro de edge, e escrever o runbook.
+  - Evidência: cron.job só tem connection-health-check (saúde das conexões de WhatsApp, a cada 5 min) e searchbox-budget-alert. Não há alerta de disco, de conexões do Postgres, de backup ou de erro de edge.
+- **P1 CT-021 — RLS: vendedor vê só os próprios contatos**
+  - Falta: O dono decidir a regra de carteira (inclusive para os contatos sem dono); depois migration de RLS por vendedor.
+  - Evidência: Snapshot can_edit_contact (versão de 5 parâmetros): libera o contato para qualquer membro ativo da fila (EXISTS em queue_members). A policy contacts_select_policy usa essa função, então o vendedor da fila vê a carteira inteira.
+- **P1 CT-11 — Envio com falha induzida → partial**
+  - Falta: Repetir o envio real com uma foto inválida e confirmar a linha 'partial' no log.
+  - Evidência: Lógica existe (src/components/catalog/useSendProduct.ts:214 status sent/failed/partial; CHECK em catalog_send_events), mas nenhum envio real registrado (catalog_send_events ~0 linhas, stats.md:70); depende de CT-10.
+- **P1 CT-18 — Envio real pelo chat**
+  - Falta: O dono precisa fazer 1 envio real pelo chat no número de teste e registrar em ENVIO_E2E.md.
+  - Evidência: O envio pelo chat existe (InputExtraTools/ChatInputToolbars usam o fluxo do catálogo). catalog_send_events não tem coluna de origem: as 2 linhas de produção (failed 02/10, sent 11/10) não provam que algum envio saiu do chat. PLANO_FINALIZACAO:116 continua '[ ]'.
+- **P1 DASH-013 — Escopo de fila do agente**
+  - Falta: Aplicar a migration DASH-013 em produção (DDL pelo fluxo do banco)
+  - Evidência: Correção mergeada (commit 9cc9eef2 #3576, supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql com CTE 'fila'), mas não aplicada: ledger migrations.md não tem 20261204080000 e a função em produção ainda calcula 'pending' sobre estoque filtrado por assigned_to = agente (sempre 0 para agente)
+- **P1 E49/E50 — Documentação final + aceite com 2 instâncias reais**
+  - Falta: Falta o dono fornecer um segundo número real para o teste com 2 conexões e, depois, o dossiê final.
+  - Evidência: O único dossiê é docs/audits/DOSSIE_EXECUCAO_PLANO_50_2026-09-20.md (o antigo). Não há dossiê de 8 passos. O aceite precisa de um 2º número real conectado na GO (docs/reconciliation/reports/modules/MULTI_CONEXAO_50.md:5: 'aceite com dois números não foi consultado').
+- **P1 E90/SL-159 — Notificar falha da main por WhatsApp**
+  - Falta: Dono definir para qual número ou grupo o aviso vai e como evitar avisos repetidos; depois criar o aviso N8N → Evolution
+  - Evidência: grep -i 'whatsapp|evolution|n8n' em .github/workflows encontra só referências que não têm relação (deploy-functions.yml:11, db-migrate.yml:1119); nenhum passo de aviso existe
+- **P1 F97 — GATE C (RPCs antigas do Singu com anon)**
+  - Falta: O dono decidir e revogar o acesso anônimo das 5 RPCs antigas no banco do Singu.
+  - Evidência: docs/crm-external-grants.md:23-27 ainda diz 'Aviso de segurança (GATE C — pendente)' / 'Decisão pendente'. O caminho de fechamento está documentado (:68 e docs/multiplix/PONTE_SINGU.md:310). A revogação exige DDL no banco do Singu, que é de terceiro.
+- **P1 LGPD-3 — DPO, RIPD, registro de atividades**
+  - Falta: O dono nomeia o encarregado (DPO); depois é preciso escrever o RIPD e o registro de atividades de tratamento.
+  - Evidência: docs/LGPD-RETENTION-POLICY.md:384 mostra 'DPO (Encarregado) | [A definir]', e o canal do DPO (:369) segue desmarcado. Não há nenhum arquivo RIPD/ROPA em docs/ (busca vazia).
+- **P1 M-E29 — Rotação de secrets >90 d**
+  - Falta: O dono precisa rotacionar as chaves da Evolution e da IA e registrar as datas no runbook.
+  - Evidência: O checklist semestral em docs/runbooks/secret-rotation.md:176-183 está todo desmarcado e sem nenhuma data de rotação registrada. O cartão depende do Joaquim.
+- **P1 MIG-97 — Rotação das credenciais expostas na migração**
+  - Falta: O dono precisa rotacionar service_role, a senha do banco e a GLOBAL_API_KEY, e registrar as datas.
+  - Evidência: O cartão marca dependência 'Joaquim (só ele rotaciona segredos)'. Não há registro de rotação no repositório: o checklist de secret-rotation.md:176-183 está desmarcado.
+- **P1 SEC-ROT — Rotação de credenciais (Evolution, service_role, senha DB, Lovable Bearer, MCP)**
+  - Falta: O dono precisa rotacionar as chaves (Evolution, service_role, senha do banco, Bearer Lovable, MCP) e registrar a data.
+  - Evidência: gh api repos/adm01-debug/Zapp_Web_V2/issues/380 → state=open, updated_at 2026-09-13 ('Agendar rotação de credenciais Evolution GO'); AGENTS.md: rotação de segredos só com o dono.
+- **P1 SL-062 — departments.whatsapp_api_key → Vault**
+  - Falta: Mover a chave do WhatsApp do departamento para o cofre (Vault) e apagar a coluna — DDL em produção que exige aval do dono.
+  - Evidência: Snapshot tables/public/departments.md:12 'whatsapp_api_key text NULLABLE' ainda em texto puro; mitigação parcial em migrations 20260902210000_revoke_departments_secrets_from_authenticated.sql e 20261006213734_team_chat_f10_department_whatsapp_safe_config.sql; nenhuma migration de Vault/DROP no repo nem PR aberta.
+- **P1 T11 — Persistência real da chamada SIP**
+  - Falta: Uma pessoa real precisa fazer uma ligação SIP para provar que o histórico grava provider_call_id e end_reason na mesma linha.
+  - Evidência: Produção: public.calls tem 24 linhas (12 voip). Só 2 têm provider_call_id e end_reason, ambas channel='whatsapp' (23/11). Nenhuma chamada voip tem o recibo. O plano de telefonia (linha 65) mantém T11 aberto 'aguarda a chamada real de aceite'.
+- **P1 TL-099 — Revogar token GitHub (E08)**
+  - Falta: Dono revogar o token na conta GitHub
+  - Evidência: Ação manual na conta GitHub do dono (cartão: dependência 'dono'). Pela leitura do repositório não há como confirmar se foi revogado.
+- **P1 X039 — Negócios ganhos do Bitrix24 → contact_purchases**
+  - Falta: O dono precisa definir o funil ou etapa 'ganho' do Bitrix24; depois, recriar a tabela de compras e a importação somente leitura.
+  - Evidência: grep 'pull_won_deals|won_deals' em src e supabase/functions sem resultado; em produção to_regclass('public.contact_purchases') = null (tabela removida por 20261103201500_remove_pagamentos_e_special_agent.sql:8-16); depende de N36 (funil do Bitrix24, decisão do dono).
+- **P1 X041 — Negócio ganho vira conversão; receita e ROI**
+  - Falta: O relatório de receita/ROI fica zerado: falta trazer as vendas do Bitrix (X039) e recriar a atribuição na janela da campanha.
+  - Evidência: talkx_attribute_purchases foi removida (20261103201500:49; ausente do pg_proc em produção); talkx_campaign_revenue existe e é usada em src/components/talkx/analytics/TalkXCampaignRevenueCard.tsx, mas talkx_conversions = 0 linhas; depende de X039 (Bitrix, decisão do dono).
+- **P1 X125 — Origem ZAPP / CRM 360 resolvida no servidor**
+  - Falta: O público do CRM 360 não pode ser usado até o dono decidir o vínculo Zapp↔CRM; só a origem ZAPP funciona.
+  - Evidência: TalkXCampaignWizard.tsx:458 mostra o cartão CRM 360° com disabled e o selo 'Vinculação CRM 360° não configurada'. A dependência X036 está reaberta e espera decisão do dono; X038 está PARCIAL (docs/pendencias/va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md).
+- **P1 X126 — 7 filtros de audiência**
+  - Falta: Os filtros 'Estágio no funil' e 'RFM' seguem desligados até existirem dados do CRM e compras, o que depende de decisão do dono.
+  - Evidência: TalkXAudienceFilters.tsx:54,56: 'Estágio no funil' e 'RFM' com field: null, porque o motor não aceita os campos da projeção. O RFM depende de X039, que está BLOQUEADO, e a projeção depende de X036, que espera decisão do dono.
+- **P1 X198 — Aceite visual 17/17 com o dono**
+  - Falta: Dono passar pelas 17 telas e registrar o aceite no caderno ACEITE.md
+  - Evidência: find docs -iname '*aceite*' não acha docs/talkx/ACEITE.md (só cartões em docs/pendencias); depende do dono revisar as 17 telas
+- **P1 X199 — 1ª campanha para clientes + 7 dias**
+  - Falta: Dono aprovar e disparar a primeira campanha real e acompanhar 7 dias
+  - Evidência: SQL prod: talkx_campaigns = 9 draft + 1 cancelled; nenhuma campanha jamais enviada; depende de X198 e X035
+- **P1 031/032/SL-037/SL-056 — Sentry front + edges**
+  - Falta: O dono escolher Sentry ou GlitchTip e criar a conta/DSN; depois, instrumentar front e edges.
+  - Evidência: package.json não tem @sentry; nenhum @sentry em src ou supabase/functions. SentryIntegrationView.tsx:33,42 diz que a 'integração real ainda não está disponível' (a tela só simula). O cartão depende de 'decisão do dono' (Sentry ou GlitchTip, conta/DSN).
+- **P2 AG-08 — Rotacionar Bearer Lovable; command_allowlist e fail_closed dos hooks secundários**
+  - Falta: O dono rotacionar o token Lovable e decidir os limites de comandos dos agentes
+  - Evidência: Não há command_allowlist em hooks/config do repo (grep só acha scripts/db-audit, que é outro assunto); a rotação do token Lovable é segredo do dono; o cartão registra 'Falta: Decisão' e a dependência Joaquim
+- **P2 B10/SL-058 — Perfil somente-leitura**
+  - Falta: O dono decide se quer o papel 'leitor' e o que ele vê; depois disso, criar o papel e as regras de acesso no banco.
+  - Evidência: O enum public.app_role em produção tem só admin, supervisor, agent (snapshot types-enums.md:6). Não existe papel de leitor nem policies para ele. O cartão B10 depende de decisão do dono.
+- **P2 C-20 — Sincronização com CRM (outbox → Singu)**
+  - Falta: Dono decidir religar; então ligar o gate do cron e cadastrar URL/segredo no vault para drenar os 474 contatos parados
+  - Evidência: Produção: cron crm-sync-outbox roda a cada 2 min ('succeeded') mas trigger_crm_sync_outbox() sai cedo: crm_sync_outbox_cron_enabled()=false e 0 segredos crm_sync_outbox_url/_cron_secret no vault; crm_sync_outbox = 474 pending (último 05/10/2026), 6 failed, 1 dead_letter; .github/workflows/crm-sync-worker.yml:7 schedule comentado 'decisao pendente do dono'
+- **P2 C100-11 — Desligar Sicoob Bridge (D2)**
+  - Falta: Admin apagar sicoob-bridge e sicoob-bridge-reply do projeto Supabase e tirar da allowlist
+  - Evidência: supabase/deployment-manifest.json:15 orphan_allowlist ainda tem sicoob-bridge e sicoob-bridge-reply; não há fonte em supabase/functions. Não consegui confirmar se seguem publicadas (lista de edges indisponível no snapshot)
+- **P2 C-E23/M-E15 — Índices sem uso (472/675)**
+  - Falta: Fazer a planilha dos índices sem uso e apagá-los em lotes; apagar índice em produção é DDL e precisa da aprovação do dono.
+  - Evidência: Produção (SELECT de hoje): pg_stat_database.stats_reset=null; 614 de 812 índices em public têm idx_scan=0 (o problema cresceu desde 472/675). Nenhuma planilha de índices nem migration que apague índices em lote.
+- **P2 CT-023/CT-024 — Lote Singu com campos novos**
+  - Falta: O CRM externo (Singu) passar a mandar cargo, depto, apelido e último pedido no lote; só então o Zapp mapeia.
+  - Evidência: useExternalContact360Batch.ts:17-25 recebe só 8 campos. singu-adapter.ts:82-92 deixa apelido, cargo, departamento, ramo, UF, dias sem comprar e último pedido como null, com o comentário 'o lote não devolve'.
+- **P2 CT-03 — REVOKE de zapp_catalog_stats() para authenticated no PromoGifts**
+  - Falta: Responsável pelo PromoGifts aplicar o REVOKE no banco dele.
+  - Evidência: docs/catalogo/PLANO_FINALIZACAO_CATALOGO_100.md:60-64 'DECISÃO DO JOAQUIM: NÃO EXECUTAR — DDL em banco externo é proibida'; vira pendência do responsável pelo PromoGifts. AGENTS.md proíbe escrita em banco externo.
+- **P2 CT-114 — Validação com dados reais do Singu**
+  - Falta: O Singu precisa entregar os dados; depois, conferir os dados de teste contra os reais.
+  - Evidência: Depende do Singu entregar os dados pedidos no CT-111, que nem foi escrito. O plano diz 'aplicados por quem o Joaquim indicar' (PLANO_CONTATOS_POR_JORNADA_2026-10-08.md:14). O adaptador de teste ainda é usado em dev (singu-adapter.mock.ts).
+- **P2 CT-12 — Fechamento do bloco A**
+  - Falta: Aplicar o REVOKE no PromoGifts (dono) e registrar em ENVIO_E2E.md o envio real que já existe em produção.
+  - Evidência: PLANO_FINALIZACAO_CATALOGO_100.md:60 CT-03 (REVOKE no banco PromoGifts, que para nós é só leitura) ainda '[ ]'. ENVIO_E2E.md:54 diz 'AINDA NÃO COLETADA'. Mas catalog_send_events em produção tem 1 linha 'sent' com 2 message_ids em 2026-10-11 (id 037a0dac).
+- **P2 CT-82 — e2e/catalog.spec.ts verde nos 3 browsers**
+  - Falta: O dono precisa confirmar o SKU de teste e manter a conexão ativa para o teste rodar com envio nos 3 navegadores.
+  - Evidência: e2e/catalog.spec.ts existe e roda em firefox-catalog/webkit-catalog (.github/workflows/e2e-logado.yml:52-58). Fica pulado (test.skip, linha 155) enquanto E2E_CATALOG_PRODUCT_SKU_VERIFIED não for true (e2e/fixtures/catalog.ts:48). O envio de verdade exige conexão ativa.
+- **P2 CT-91 — RLS testada com 2 usuários reais**
+  - Falta: Fazer login com um agente e um supervisor reais e conferir o que cada um vê nos envios do catálogo.
+  - Evidência: Só a leitura de SECURITY.md §7. Exige duas sessões reais (agente e supervisor); o cartão e a auditoria de 28/11 (linha 83) apontam o Joaquim.
+- **P2 DASH-007 — Matriz de acesso aprovada**
+  - Falta: Dono aprovar a matriz incluindo special_agent e o que acontece quando alguém perde o papel
+  - Evidência: docs/dashboard/README.md:14-21 tem a matriz só com 'Agente comum' x 'Staff'; grep 'special' no README = 0; cartão lista dependência 'Dono'
+- **P2 DASH-020 — Minimizar dados sensíveis**
+  - Falta: Dono aprovar e aplicar a PR #3548 para o banco parar de enviar o telefone do cliente ao navegador
+  - Evidência: Front entregue (useAIStats monta o alerta com campos explícitos). Mas em produção supabase/functions/public/dashboard_sentiment_alerts__4bb9774f03037199.sql:2,7 ainda retorna `details jsonb` (`SELECT a.id, a.entity_id, a.created_at, a.details`), com telefone e trecho da mensagem. A migration está na PR aberta #3548 (open_prs.tsv); é DDL em produção e o AGENTS.md exige o dono.
+- **P2 DASH-061 — Conceito único de CSAT**
+  - Falta: O dono precisa decidir se CSAT é a média das notas ou o % de clientes satisfeitos.
+  - Evidência: Cartão exige decisão (média × % satisfeitos); useCSAT.ts:154,238 usa % com nota>=4; nenhuma decisão registrada em regras/07-REGRAS-DE-NEGOCIO.md.
+- **P2 DASH-094 — E2E das 9 abas**
+  - Falta: Usuários de teste agente/supervisor e a credencial E2E (dono) para provar a RLS por papel nas 9 abas
+  - Evidência: e2e/dashboard-smoke.spec.ts existe, com backend mockado (admin e agente). Não há spec logada contra o banco real nem papel supervisor; depende de 'Credencial E2E' e de usuários semeados (cartão, Dependências)
+- **P2 DASH-099 — Revisão independente**
+  - Falta: Uma pessoa revisar o dashboard
+  - Evidência: Cartão: Dependências 'Humano', critério 'Revisão humana'; nada a conferir no código
+- **P2 DASH-100 — Liberação autorizada**
+  - Falta: Autorização explícita do dono para liberar o dashboard
+  - Evidência: Cartão: Dependências 'Joaquim', critério 'Autorização explícita'
+- **P2 E-05 — Game day / exercício de DR / restore provado**
+  - Falta: Falta fazer um exercício real de recuperar o backup e registrar a prova; depende de acesso a backup e infra liberado pelo dono.
+  - Evidência: Só existe docs/BACKUP-RECOVERY-STRATEGY.md. Não há registro de exercício de restore em docs/ (a busca por 'game day' e 'restore provado' só acha planos e o próprio cartão). A dependência declarada no cartão é Joaquim/infra.
+- **P2 E04 — Número reserva (swap)**
+  - Falta: O dono precisa decidir se haverá número reserva e como a troca deve funcionar.
+  - Evidência: Nenhum código de número reserva/swap em src/components/connections (a busca por swap, standby e backup_number deu 0). O cartão registra a dependência 'Joaquim' e 'Decisão de negócio'.
+- **P2 E18/SL-020 — Contraste ≥4,5:1 do player/slider**
+  - Falta: Dono decidir entre manter o azul atual ou aceitar uma cor com contraste acessível (AA) no player/slider.
+  - Evidência: Cartões E18/SL-020: ajuste #1435 revertido por #1458 a pedido do dono (manter azul); nenhum commit posterior de contraste do player/slider (git log -i --grep=contraste só traz badges/selos, #3530/#3539).
+- **P2 E26 — Role ci_readonly**
+  - Falta: Dono criar no banco um usuário só-leitura para os guardas do CI e trocar o secret DESTINO_URL do environment banco-leitura.
+  - Evidência: git grep ci_readonly|DESTINO_URL_RO em código = 0; db-live-guard.yml:101 e types-sync (environment banco-leitura) usam secrets.DESTINO_URL com usuário postgres.<ref> (scripts/db-audit/database-identity.mjs:62); roles.md não tem ci_readonly.
+- **P2 E34/E36 — Revisão real / conta de agentes**
+  - Falta: Falta uma segunda conta ou um GitHub App para os agentes, para existir revisão humana real antes do merge. Isso é decisão e custo do dono.
+  - Evidência: .github/CODEOWNERS:1 `* @adm01-debug` (só o dono). scripts/ci/github-settings-baseline.json: required_approving_review_count=0 e nenhuma chave prevent_self_review.
+- **P2 E61 — Rollback automático de edge**
+  - Falta: Hoje o rollback só acontece se alguém disparar à mão; falta voltar sozinho quando o teste pós-deploy falhar, com um ensaio feito na presença do dono (workflow de CI é área do dono).
+  - Evidência: .github/workflows/deploy-functions.yml:65-69 tem o input manual rollback_to_last_success (W66), que :143-178 resolve para o último deploy bom. Não existe rollback disparado por falha do smoke: o smoke em :578-587 não aciona rollback.
+- **P2 E90 — Restringir o token público da Mapbox aos domínios da Vercel**
+  - Falta: Joaquim restringir o token aos domínios no painel da Mapbox e provar que um domínio de fora recebe 403
+  - Evidência: A restrição fica no painel da Mapbox, fora do repo; não há prova de resposta 403 registrada em docs/mapa
+- **P2 ES-03 — Dicionário empresarial do Singu vivo**
+  - Falta: A administração do Singu precisa liberar a leitura do esquema de empresa (campo Sobre, redes sociais, papéis) para confirmar o significado de cada campo
+  - Evidência: docs/design/PLANO_EMAIL_SIDEBAR_CONTATO_50_ETAPAS_2026-10-03.md:95 '- [ ] ES-03' e :268 'bloqueio externo... responsável: administração do CRM Singu'; o painel lê customers.sobre sem o dicionário confirmado
+- **P2 ES-04 — Matriz de permissões com atendente real**
+  - Falta: Testar com uma conta real de atendente na edge publicada e com o Singu ligado
+  - Evidência: supabase/functions/crm-integration/index.test.ts:581-598 só cobre 403/404 com atendente sintético; plano ES-04 continua '- [ ]' (PLANO_EMAIL_SIDEBAR...md:96, :271)
+- **P2 ES-49 — Publicação + smoke autenticado**
+  - Falta: Confirmar a publicação da edge crm-integration e fazer um teste logado com uma empresa conhecida (precisa do aval e do flag do dono)
+  - Evidência: PLANO_EMAIL_SIDEBAR...md:168 '- [ ] ES-49' e :269-270 (smoke e publicação pendentes); o snapshot edge-functions.md não confirma a versão publicada ('Management API desabilitada')
+- **P2 F63 — Teste real de PTT**
+  - Falta: O dono precisa indicar um número interno e autorizar um envio real de áudio Opus e MP3 para ver qual chega como nota de voz.
+  - Evidência: docs/multiplix/CANAL.md:69 ('## 5. O que fica pendente para E091 (bloqueante)') e :18 ('MP3 → PTT não foi testado'). PLANO_FINALIZACAO_MULTIPLIX:129 com F63 '[ ]' e :257 'F63 depende do Joaquim (numero interno + autorizacao de disparo real)'.
+- **P2 F66 — Estimativa de consumo de voz e teto**
+  - Falta: O dono precisa definir o teto de gasto com voz IA por envio e por departamento.
+  - Evidência: Só existe a estimativa de caracteres e renderizações de voz (MultiplixMonitor.tsx:516, F50). Não existe teto por envio ou por departamento: PLANO_FINALIZACAO_MULTIPLIX:140 com F66 '[ ]' e marcado 🔒 (decisão de custo).
+- **P2 F98 — Go-live + 72 h**
+  - Falta: Aprovação do dono para liberar aos demais departamentos, os pilotos e 3 dias de métricas estáveis.
+  - Evidência: PLANO_FINALIZACAO_MULTIPLIX_100_ETAPAS:188 descreve F98 como decisão do dono e diz que a lacuna 'NÃO é código'. Depende dos pilotos F95/F96 com envios reais e de 72 h reais de observação.
+- **P2 IA-010 — Ambiente de ensaio com dados sintéticos**
+  - Falta: O dono precisa autorizar a criação dos 4 usuários de teste e dizer em qual banco o script pode rodar
+  - Evidência: scripts/ia/ensaio-provisionamento.mjs existe (só insere dados, não cria usuário nem papel); nenhum perfil de teste em auth; o cartão depende de autorização para escrever em auth
+- **P2 IA-015 — Separar leitura de alteração (perfil só leitura)**
+  - Falta: O dono precisa decidir se cria o perfil só leitura; depois vem a DDL do papel e das permissões
+  - Evidência: No banco, types-enums.md:6 mostra public.app_role = admin, supervisor, agent; não existe papel de leitor. O cartão depende de decisão do dono
+- **P2 IA-018 — Limite do CRM externo**
+  - Falta: Obter do responsável pelo CRM externo o parecer sobre as permissões das funções (RPCs)
+  - Evidência: O contrato está documentado em docs/crm-external-grants.md. O CRM pgxfvjmuubtbowutlide é externo e só pode ser lido; falta o parecer do responsável
+- **P2 IA-118 — Períodos gerenciais uniformes**
+  - Falta: Dono definir qual horário de expediente vale para os números gerenciais; depois ligar esse recorte no painel e no copiloto.
+  - Evidência: Contrato src/lib/managerialPeriods.ts usado em SupervisorCopilot.tsx:11; 'hoje' do painel já é dia de SP (useSLAMetrics.ts:62 appDayStart; useAIStats.ts:146). managerialPeriods.ts:10 declara 'Expediente não entra' porque o horário é por conexão.
+- **P2 IA-188 — Conjunto de avaliação PT-BR (200 casos)**
+  - Falta: 200 casos em português revisados por uma pessoa
+  - Evidência: tests/contracts/ai-quality-golden-set.contract.test.ts com 7 testes anotados por agente; docs/ia/IA-005-metas-de-qualidade.md:31 exige 200 casos revisados por pessoa; guard scripts/ci/ia-metas-qualidade-docs.unit.mjs:82 mantém a dependência aberta
+- **P2 IA-189 — Ensaio de carga e orçamento**
+  - Falta: Ensaio de volume acima dos limites em ambiente de ensaio (gasta crédito de IA; precisa aval e ambiente do dono)
+  - Evidência: Só scripts/qa/prova-orcamento-rate-limit.sh (prova pontual); nenhum script de carga (k6/autocannon) no repo; IA-005 M8/M9 'A MEDIR' (docs/ia/IA-005-metas-de-qualidade.md:35)
+- **P2 IA-191 — Topologia real confirmada**
+  - Falta: Acesso aos ambientes para comparar o que está implantado com o código
+  - Evidência: Cartão depende de 'Joaquim' e acesso aos ambientes; snapshot de produção não lista edges (edge-functions.md: 'Management API desabilitada')
+- **P2 IA-193 — Integrações reais com escopo mínimo**
+  - Falta: Dono autorizar e criar contas de teste com permissão mínima
+  - Evidência: Cartão: dependência 'Autorização + contas'; nenhuma conta de teste/fixture de integração real referida no repo
+- **P2 L-15 — PWA completo + Web Push**
+  - Falta: Dono decide se reativa as notificações push (service worker, inscrições guardadas e envio) ou se o item sai dos documentos.
+  - Evidência: Desligado de propósito: src/config/service_worker.ts:7-8 (SERVICE_WORKER_ENABLED=false, PUSH derivado dele). public/sw.js não existe. Nenhuma tabela de push no banco (information_schema 0).
+- **P2 L-30 — Sentry (monitoramento de erros)**
+  - Falta: Dono criar a conta e o DSN do Sentry; depois instalar o SDK e enviar os source maps a cada versão
+  - Evidência: package.json sem @sentry/*; nenhum import @sentry em src; SentryIntegrationView.tsx:57,64 com selo 'Demonstração'; vite.config.ts:49 sourcemap: isProd ? false : true (não gera source maps em produção)
+- **P2 L-32 — Provedor WhatsApp Cloud API oficial**
+  - Falta: Dono abrir a conta Meta Business/Cloud API; depois criar o provider de envio oficial
+  - Evidência: supabase/functions/_shared/providers/registry.ts:82-86 case 'cloud' lança 'provider cloud (WhatsApp Cloud API) ainda nao implementado (etapa 048)'
+- **P2 L-34 — Canais Instagram/Telegram/Messenger/Webchat**
+  - Falta: Dono fornecer as credenciais de cada canal; depois criar os executores de recebimento e envio
+  - Evidência: src/lib/omnichannel/execucaoDeCanais.ts:102-107 'Cadastro sem executor… não ativa recebimento nem envio'; o menu leva a 'Canais Omnichannel' (navigation.service.ts:115)
+- **P2 L-35 — API pública**
+  - Falta: Dono decidir se quer a API pública e aprovar o novo desenho de segurança (chaves com hash, rotação, auditoria)
+  - Evidência: supabase/functions/public-api/index.ts:7 responde 410 'Public API is disabled'; ViewRouter.tsx:90 ainda mapeia 'public-api' para PublicApiDashboard, que está fora do menu e não tem como ser aberta. O cartão pede credenciais 'por empresa', o que conflita com a decisão de empresa única (regras.md §8)
+- **P2 L-43 — Gravação e reconciliação de chamadas**
+  - Falta: Dono decidir entre manter o Bitrix (e cadastrar o segredo + agendar) ou desligar de vez como propõe a PR #3600
+  - Evidência: docs/prod-readiness.md:252,262: BLOQUEADO_DONO — segredo BITRIX_WEBHOOK_URL ausente em produção e sync-call-records sem cron (nenhuma migration agenda o job). A PR aberta #3600 faz sync-call-records responder 410 (Bitrix desligado)
+- **P2 MIG-16 — Hardening de SSH e firewall da VPS Hostinger (fechar 32771/48592)**
+  - Falta: Conferir e fechar na VPS as portas 32771/48592 e endurecer o SSH; depende do dono.
+  - Evidência: Não dá para conferir pelo repositório: o cartão diz 'Falta: Conferência na VPS', a dependência é o Joaquim e o MCP da Hostinger não está disponível nesta sessão. Não há evidência de que as portas 32771/48592 foram fechadas.
+- **P2 RES-1 — Delegar tarefa a outra pessoa (assigned_to)**
+  - Falta: Dono decidir quem pode delegar; depois liberar o trigger e criar o seletor de responsável
+  - Evidência: Produção: trigger trg_task_set_assignee em conversation_tasks executa 'NEW.assigned_to := NEW.created_by'; nenhuma UI de delegação em src/components/tasks; cartão depende de 'decisão de produto'
+- **P2 SL-018 — Espera, transferência, conferência**
+  - Falta: Dono decidir se espera/transferência/conferência de ligação entram no produto e se o provedor SIP suporta; nada implementado.
+  - Evidência: grep por hold/refer/transferCall/conferenc em src → 0 ocorrências de telefonia; cartão: 'Decidir se entra no produto', dependência 'Decisão do dono + provedor'.
+- **P2 SL-188 — Registry de provedores, provider fake, Cloud API, switchover**
+  - Falta: Decisão/conta Meta para Cloud API; depois implementar o provider e ligar o registry nas edges de envio
+  - Evidência: supabase/functions/_shared/providers/registry.ts:1-8 (evolution|cloud|fake; cloud 'reservado, sem implementação, gated por conta Meta Business'); nenhuma edge importa _shared/providers (código morto fora dos testes)
+- **P2 X195 — Régua visual como trava**
+  - Falta: Transformar a régua em comparação real com baseline, manter 2 semanas verde e o dono autorizar torná-la check obrigatório
+  - Evidência: .github/workflows/e2e-talkx.yml:7,21 'NÃO required — é informativo' (agora 17 telas, linha 115); required checks em scripts/ci/github-settings-baseline.json não incluem Talk X visual; e2e/talkx-visual.spec.ts sem toHaveScreenshot (só captura)
+- **P2 030/090/096/099 — Homologação humana, piloto, ampliação**
+  - Falta: O dono homologar o Talk Me e autorizar o piloto controlado.
+  - Evidência: O cartão tem a dependência 'dono'; 'sem artefato' de aceite nominal ou piloto. Não há nada a verificar no código.
+- **P2 057 — Scanner de arquivos (VirusTotal)**
+  - Falta: Dono decidir o servico de antivirus e fornecer a chave; depois ligar a varredura no upload
+  - Evidência: grep virustotal/clamav/malware scan em src e supabase/functions = 0; so quarentena na tela (src/components/security/QuarantinePanel.tsx, useQuarantineMedia.ts:22 com campo scan_engine sem motor)
+- **P3 AC-002/AC-010 — Certificação visual contra referência**
+  - Falta: O dono enviar a imagem de referência do e-mail para comparar
+  - Evidência: `git ls-files | grep 01_EMAIL_DIRECAO_VISUAL` não acha nada: o PNG de referência não está no repo; dependência registrada: 'Dono fornecer PNG'
+- **P3 B8 — DM sem consentimento do alvo**
+  - Falta: O dono define a regra de consentimento para mensagem direta no Team Chat; depois, implementar.
+  - Evidência: grep 'dm_consent|dm_request|allow_direct' em supabase/migrations e src = 0. O cartão diz 'Falta: Decidir regra' e depende de decisão do dono.
+- **P3 C-06 — Videochamada**
+  - Falta: Dono decidir se haverá videochamada (e com qual serviço); hoje o botão só diz 'Em breve'
+  - Evidência: ContactActionButtons.tsx:138 useFeatureFlag('video_call', false); :181 só toast 'Em breve'; flag video_call nem existe em feature_flags (SELECT em produção só achou crm.integration)
+- **P3 C-13 — Multiplix: 7 RPCs _recipient legadas**
+  - Falta: Migration de DROP das RPCs legadas aplicada em produção (DDL destrutivo exige o dono)
+  - Evidência: pg_proc em produção ainda tem claim_multiplix_recipient, complete_multiplix_recipient, mark_multiplix_recipient_dispatch_started, persist_multiplix_recipient_message_snapshot, record_multiplix_recipient_sent/delivered, release_multiplix_recipient_claim, reschedule_multiplix_recipient; únicas referências no repo = src/integrations/supabase/types.ts
+- **P3 C-14 — Agente de voz conversacional (ElevenLabs ConvAI)**
+  - Falta: Dono decidir: construir o agente de voz ou apagar a edge elevenlabs-agent-token
+  - Evidência: supabase/functions/elevenlabs-agent-token existe e não tem chamador em src/api/server (grep vazio); @elevenlabs/react (package.json:51) agora é usado só em RealtimeTranscription.tsx (transcrição), não por agente ConvAI
+- **P3 C-19 — Prévia de links no chat (proxy de saída)**
+  - Falta: Subir o proxy na VPS (DNS/TLS/Traefik) e cadastrar os 2 segredos nas edges
+  - Evidência: infrastructure/preview-egress-proxy/ (Dockerfile, docker-compose.yml, go.mod) pronto; supabase/functions/_shared/secure-egress.ts:97-99 exige PREVIEW_EGRESS_PROXY_URL/PREVIEW_EGRESS_SHARED_SECRET; sem PR aberta. Não consegui listar secrets das edges (Management API desabilitada no snapshot)
+- **P3 C-E11/M-E04/SL-135 — Remotos ≤ 25**
+  - Falta: Podar branches remotas já mergeadas/abandonadas (dono autoriza ou executa)
+  - Evidência: git ls-remote --heads origin = 68 branches (61 claude/, 3 dependabot, automation, contexto, contexto-sync, main) contra meta ≤25; só 41 PRs abertas (open_prs.tsv); cartão: guarda proíbe agente apagar branch alheia
+- **P3 C-E40/M-E44/SL-213 — MCPs quebrados**
+  - Falta: O dono precisa tirar ou consertar os MCPs quebrados na configuração de conectores da conta.
+  - Evidência: Nesta sessão continuam falhando ao conectar: CLOUDFLARE_-_MCP_-_WORKERS (410), LALAMOVE_V2_-_MCP_-_LOVABLE_CLOUD_SUPABASE (404), supabase-artes-mcp (404) e PLAYWRIGHT_-_MCP (timeout). Não há .mcp.json no repo: a configuração fica na conta do dono.
+- **P3 COLUNA-2/VIDEOCHAMADA — Botão Vídeo**
+  - Falta: O dono decide o provedor de videochamada (ou cancela a ideia); hoje o botão não faz nada.
+  - Evidência: ContactActionButtons.tsx:138 useFeatureFlag('video_call', false); :181 o clique só mostra o aviso 'Em breve'. A flag video_call não existe na tabela feature_flags de produção, então o botão fica escondido.
+- **P3 CT-057 — Mapa/analytics sob controle**
+  - Falta: Definir teto/alerta de custo na conta Mapbox (decisão e acesso do dono).
+  - Evidência: Vistas em 'Mais visualizações' (ContactViewSwitcher.tsx:29-30,83); token só buscado sob demanda (ContactForm.tsx:96-98) e edge com rate limit (supabase/functions/get-mapbox-token/index.ts:12). Teto de gasto do Mapbox não existe no código — é configuração da conta Mapbox.
+- **P3 CT-100 — Release v1 (tag catalog-v1.0.0 + seção no CLAUDE.md)**
+  - Falta: Liberação do dono para criar a tag e a seção Catálogo, após o envio real.
+  - Evidência: PLANO_FINALIZACAO_CATALOGO_100.md:912-918 'HANDOFF_v1 FEITO; tag e CLAUDE.md NÃO, por instrução'; git ls-remote --tags sem catalog-v1.0.0; CLAUDE.md só '@AGENTS.md', sem seção Catálogo. Depende também de CT-10/11.
+- **P3 CT-22 — "Mais pedidos" volta sozinho quando houver dado**
+  - Falta: Criar a flag has_order_data na RPC do PromoGifts e fazer a tela mostrar 'Mais pedidos' só quando ela vier ligada.
+  - Evidência: A opção continua oculta sempre, sem condição: ExternalProductManagement.tsx:567-568 e CatalogAdvancedFilters.tsx:81-83 dizem 'falta has_order_data na RPC zapp_catalog_stats'. A RPC fica no banco externo PromoGifts, que para nós é só leitura.
+- **P3 CT-60 — Select de fornecedor com contagem**
+  - Falta: O PromoGifts precisa expor a contagem de produtos por fornecedor; depois, mostrá-la no seletor.
+  - Evidência: Categoria com contagem feita (catalogShared.tsx:601). O fornecedor continua sem contagem: ExternalProductManagement.tsx:862-865 e ExternalProductCatalog.tsx:475 dizem que ExternalSupplier não tem esse campo. O dado teria de vir do PromoGifts (banco externo, para nós só leitura).
+- **P3 E08/M-E07 — Política de merge / enforce_admins**
+  - Falta: Falta conferir a proteção da main com um token de administrador, que só o dono tem, e registrar a prova.
+  - Evidência: scripts/ci/github-settings-baseline.json declara enforce_admins:true, approvals 0 e strict:true, e marca branch_protection em 'nao_verificavel_automaticamente'. Ler ao vivo com gh api .../branches/main/protection retorna HTTP 403 'Resource not accessible by integration'. A issue #3369 do settings-guard está aberta.
+- **P3 E38/E39 — Filas por conexão e mesmo contato em 2 números**
+  - Falta: Falta o dono decidir o que acontece quando o mesmo cliente fala por dois números diferentes (uma conversa ou duas, quem atende).
+  - Evidência: Hoje já existe um consumidor na edge: supabase/functions/ai-auto-tag/index.ts:334-339 lê whatsapp_connection_queues para rotear. A política para o mesmo contato em 2 números continua sem decisão: docs/reconciliation/reports/modules/MULTI_CONEXAO_50.md:59 marca PRODUCT_DECISION_REQUIRED.
+- **P3 E53/RES-GEOM — Geometria; card Search Box**
+  - Falta: Falta o dono decidir se o card de consumo da busca de endereços entra e em qual painel.
+  - Evidência: docs/dashboard/README.md:113-117: o card não tem slot no painel de KPIs e o lugar seria AdminTelemetriaPage (card novo); o README diz 'Decisão de produto, não deste plano'.
+- **P3 E62 — db-migrate enxuto**
+  - Falta: O workflow de migração continua com ~1.500 linhas; falta o dono aprovar o enxugamento sem perder as 17 validações.
+  - Evidência: `wc -l .github/workflows/db-migrate.yml` → 1493 linhas, contra a meta de ~150. O cartão depende de 'decisão do dono' sobre a opção (b).
+- **P3 E65 — 4º print (teclado virtual aberto)**
+  - Falta: Joaquim tirar o print do mapa num celular de verdade com o teclado aberto
+  - Evidência: docs/mapa/prints/ tem 5 PNG (desktop-1280, mobile-360, tema-escuro, f3-*), nenhum com teclado; docs/mapa/prints/README.md:28 diz que o print do teclado virtual exige aparelho real e não sai em browser headless
+- **P3 E80 — Concurrency por SHA na main**
+  - Falta: Dono decidir, com o número medido, se adota concurrency por SHA na main ou mantém como está
+  - Evidência: ci.yml:33-35 segue com group ci-${{ PR || ref }} e cancel-in-progress só em PR, ou seja, nada por SHA. docs/plans/PENDENCIAS_DO_DONO_2026-10-08.md:30 mediu o cancelamento (36% em 03-04/10, 0/16 de 05 a 09/10) e diz que a mudança em ci.yml/db-guard.yml cabe ao dono decidir. Não há decisão registrada
+- **P3 E89 — Podar GitHub Apps**
+  - Falta: Dono escolher quais apps do GitHub ficam (no máximo 3) e desinstalar os outros
+  - Evidência: scripts/ci/github-settings-baseline.json, campo nao_verificavel_automaticamente.github_apps_instalados: 'o token da sessao nao lista instalacoes (E89 decide)'
+- **P3 E91 — Alerta de custo por e-mail**
+  - Falta: Dono criar o segredo searchbox_alert_cron_secret no Vault e o CRON_SECRET da edge, para o e-mail de custo sair
+  - Evidência: SQL em produção: cron.job 'searchbox-budget-alert' ativo (0 12 * * *) com runs succeeded em 02, 03 e 04/12; vault.secrets com nome '%searchbox%' = 0. A edge supabase/functions/searchbox-budget-alert existe. Sem o segredo, o e-mail falha fechado (403)
+- **P3 ES-30 — "Abrir no CRM"**
+  - Falta: O dono decide se o botão abre o Singu fora do sistema ou a aba CRM interna; depois é só criar o botão
+  - Evidência: grep 'Abrir no CRM' em src: 0 resultados; só existe 'Vincular empresa ao contato' em EmailContactPanel.tsx:268; a auditoria 2026-11-28/06-contatos-crm-email.md:137 diz 'Decidir (regra "nada sai") ou levar à aba CRM interna'
+- **P3 F100 — Handoff + aceite**
+  - Falta: O dono precisa dar o aceite final do Multiplix
+  - Evidência: Existe docs/handoffs/HANDOFF_MULTIPLIX_2026-10-08.md; o cartão depende do aceite do dono
+- **P3 F87 — Push → abre conversa / ?cid= na URL**
+  - Falta: Para o push de verdade abrir a conversa, o dono precisa decidir religar o push/PWA; o link com ?cid= já funciona dentro do app.
+  - Evidência: Parte do ?cid= feita: src/components/team-chat/TeamChatView.tsx:13-22,49-71 lê e limpa ?cid=; o clique na notificação do navegador navega com cid (src/hooks/chat/useTeamChatNotifications.ts:243). Mas o clique em push do service worker (useTeamChatNotifications.ts:262-274) só escuta uma mensagem NOTIFICATION_CLICK que nenhum service worker envia: vite.config.ts:27 'PWA disabled', e não há notificationclick em public/ nem em src/.
+- **P3 F91 — correlation_id em envio real**
+  - Falta: Rastrear 1 envio real do clique ao webhook, o que exige o piloto com fornecedores reais autorizado pelo dono.
+  - Evidência: Os runbooks existem: docs/runbooks/multiplix-incidentes.md e docs/runbooks/slo.md:106 (seção Multiplix F91). O correlation_id passa pela edge: supabase/functions/multiplix-send/index.ts:176,401. Coluna no banco: multiplix_events.correlation_id. Falta o rastreio de 1 envio real, que depende do piloto F95 (PLANO_FINALIZACAO_MULTIPLIX:180).
+- **P3 GO-08 — Templates oficiais da Meta (enviar, criar, listar, apagar)**
+  - Falta: Dono decidir contratar/configurar número na API oficial da Meta (Cloud API); hoje a tela esconde o envio após a 1ª falha
+  - Evidência: Rotas send-template/create-/find-/delete-template em evolution-api/index.ts:1715-1737 (notSupported na GO); UI em src/components/catalog/WhatsAppTemplatesManager.tsx:20-53 (MetaTemplatesDialog, SendTemplateDialog com markUnsupported); só funciona com instância WhatsApp Cloud API na Evolution v2, que não existe em produção (instância PRINCIPAL é GO)
+- **P3 IA-187 — Avaliar voz/multimodal**
+  - Falta: Pessoa real avaliar amostras de voz/imagem como referência
+  - Evidência: Só scripts/qa/prova-visao-classificadores.mjs (+ .unit.mjs); nenhuma amostra com referência humana no repo
+- **P3 L-18 — Exportação automática**
+  - Falta: Dono decide pela LGPD se a exportação automática existe ou se o item é retirado.
+  - Evidência: AutoExportManager.tsx foi removido (o arquivo não existe) e não aparece mais no menu (navigation.service.ts, grep 0). Não há exportação automática em lugar nenhum. O cartão depende de decisão de LGPD do dono.
+- **P3 L-27 — Meta Conversions API**
+  - Falta: Dono fornecer Pixel e token da Meta; depois criar a edge que envia os eventos e marca sent_to_meta
+  - Evidência: MetaCAPIView.tsx:60 avisa que 'o envio para a Meta Conversions API (graph.facebook.com) ainda não foi implementado'; nenhuma edge chama graph.facebook.com (grep sem resultado em supabase/functions); a tabela meta_capi_events existe com sent_to_meta; o menu mostra a tela em 'Em Desenvolvimento' (navigation.service.ts:149)
+- **P3 L-28 — Google Calendar**
+  - Falta: Dono criar as credenciais OAuth do Google; depois fazer o login e a sincronização da agenda
+  - Evidência: GoogleCalendarIntegration.tsx:44-46 'Funcionalidade em demonstração… OAuth ainda não foi implementado'; está em ViewRouter.tsx:74 e no menu 'Em Desenvolvimento' (navigation.service.ts:150); não há edge nem tabela de sincronização
+- **P3 L-31 — WhatsApp Flows (formulários)**
+  - Falta: Depende da conta Meta/Cloud API (L-32); até lá, a tela deveria avisar que é só rascunho
+  - Evidência: WhatsAppFlowsBuilder.tsx:38-41,209 mostra só 'Rascunho' (published_at nunca é preenchido); não há edge de publicar ou enviar; a tela está no menu principal (navigation.service.ts:89) sem aviso de demonstração; depende do provider oficial (L-32), que não existe (registry.ts:82-86)
+- **P3 L-33 — Templates WhatsApp com aprovação oficial**
+  - Falta: Depende da Cloud API (L-32) para sincronizar a aprovação com a Meta
+  - Evidência: useWhatsAppTemplates.ts:38-45 TEMPLATE_STATUS_SCOPE='local', selos 'Aprovado (local)'; nenhum fluxo grava retorno da Meta; depende de L-32
+- **P3 SB-07 — Registrar decisões D1–D7**
+  - Falta: Dono confirmar D1–D7 com data e registrar no topo do plano
+  - Evidência: PLANO_SIDEBAR_CONTATO_3_SECOES_100_ETAPAS_2026-10-02.md:5 'decisões D1–D7 têm recomendação, mas são do Joaquim', e o topo do plano não registra decisões datadas. orfaos.md:65-84 lista 'decisões adotadas' sem data nem dono, e a D1 diz flag desligada, mas a flag está true desde 13/10 (SELECT feature_flags)
+- **P3 SL-120/SL-124 — Edge contracts / DB Live Guard obrigatórios**
+  - Falta: Dono aprovar incluir Edge contracts nos checks obrigatórios (DB Live Guard em PR descartado por desenho)
+  - Evidência: Job '🦕 Edge contracts' existe (.github/workflows/ci.yml:254) mas scripts/ci/github-settings-baseline.json required_status_checks tem só 4 (CI Gate, Build, TypeCheck, Replay migrations); DB Live Guard fora de PR por desenho; mudar branch protection é item 'chame o dono' (AGENTS.md)
+- **P3 SL-129/SL-142 — Apps, approvals=1, CODEOWNERS**
+  - Falta: Dono decidir approvals=1 e quais GitHub Apps manter
+  - Evidência: .github/CODEOWNERS existe (* @adm01-debug); github-settings-baseline.json required_approving_review_count:0 e 'github_apps_instalados: E89 decide' (não verificável pelo token)
+- **P3 SL-207 — Composer nas outras abas**
+  - Falta: Dono decidir se o compositor aparece em todas as abas
+  - Evidência: src/components/inbox/chat/ConversationTabContent.tsx:133 chat 'hidden' fora da aba Chat; auditoria 2026-11-28 08-inbox:111 BLOQUEADO (decisão de produto)
+- **P3 T43/T44/T76 — Tokens fluidos e piso de 11px**
+  - Falta: O dono precisa decidir se adota os tokens fluidos e o piso de 11px.
+  - Evidência: Os cartões T43/T44/T76 registram como dependência a decisão do dono ('Falta: Decisão'). O código segue sem piso: 82 text-[9px] e 42 text-[10px] em .tsx (grep).
+- **P3 T93 — Snapshot final do banco**
+  - Falta: Alguém com acesso a produção rodar o snapshot final e comparar com o pos-fase-0
+  - Evidência: Só existe docs/design/telefonia-baseline-2026-09-29/pos-fase-0.json. O find não encontrou nenhum final.json no repositório. O script scripts/db-audit/telefonia-snapshot.mjs existe, mas precisa de DESTINO_URL de produção (cartão: 'Produção proibida a agente').
+- **P3 WIDE-10 — QA global do módulo**
+  - Falta: O dono precisa mandar os prompts das 9 telas; só depois de redesenhadas dá para fazer o QA geral.
+  - Evidência: docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md:120-121: WIDE-1…9 NÃO IMPLEMENTADO e dependem de 'prompts por tela a serem enviados' pelo dono; WIDE-10 (QA) depende deles; nenhum código wide (grep 1920 em src/components/dashboard vazio).
+- **P3 X191 — Checklist, suporte, especialista, vídeos**
+  - Falta: Dono definir contato de suporte/especialista e gravar os vídeos; depois ligar botões na central de ajuda
+  - Evidência: talkx_help_views existe e é gravada (recordTalkXHelpView.ts:9), mas grep support_contact/vídeo/especialista em src/components/talkx/help = 0 (só texto 'fale com o suporte' em TalkXHelpCenter.tsx:275); depende de N40 + gravação de vídeos
+- **P3 X200 — Release e encerramento**
+  - Falta: Tag de release e pós-release depois do aceite e do piloto
+  - Evidência: Depende de X198 e X199 (ambos bloqueados pelo dono); nenhuma campanha enviada em produção (talkx_campaigns sem status além de draft/cancelled)
+- **P3 004/SL-146 — CODEOWNERS por área + ownership-gate**
+  - Falta: Ter um segundo colaborador para existir revisão obrigatória por área.
+  - Evidência: .github/CODEOWNERS tem só '* @adm01-debug'; github-settings-baseline.json mostra required_approving_review_count:0.
+- **P3 048/049/050/051/058/TEL-047 — Itens da auditoria de 60 sem etapa no plano vivo**
+  - Falta: Dono decidir exportacao e ramal; depois unificar historico e ligar chamada a tarefa/empresa
+  - Evidência: Historico de chamadas ainda com leitura propria em src/hooks/chat/journey/useJourneyCalls.ts:115 vs src/hooks/communication/useCalls.ts:94; calls sem task_id/company_id (information_schema); credencial SIP por usuario ja existe (src/components/admin/VoipRamalField.tsx, usado em AdminView). Exportacao conflita com regra de nao-exportacao; cartao pede decisao
+- **P3 082/083/PAR-081 — Outlook/Graph; tracking pixel; Resend+IMAP, templates e assinaturas de e-mail**
+  - Falta: Dono decidir Azure AD/dominio Resend; depois Outlook, rastreio e telas de modelos/assinaturas (tabela de assinaturas ja existe sem tela)
+  - Evidência: grep outlook/graph.microsoft/imap/tracking pixel em src e supabase/functions = 0; tabela email_signatures criada (supabase/migrations/20261012115237_email_signatures.sql) mas sem nenhum uso no codigo (orfa); send-email usa Resend so com template fixo (supabase/functions/send-email/index.ts:103); dependencia declarada: decisao Azure AD e dominio Resend
+- **P3 093/SL-226 — PWA/Service Worker**
+  - Falta: Dono decidir religar o app instalavel/notificacoes push
+  - Evidência: src/config/service_worker.ts: SERVICE_WORKER_ENABLED = false e PUSH_NOTIFICATIONS_ENABLED derivado; VitePWA ausente por decisao
+- **P3 097/098/TL-096 — N04, N36, N40**
+  - Falta: Dono responder as perguntas N04, N36 e N40
+  - Evidência: Cartao: 'Planejado: Informações do dono', 'Falta: Respostas', dependencia 'dono'; nada a conferir no codigo sem as respostas
+- **P3 098/DASH-097 — Backfill e carga**
+  - Falta: Dono autorizar o ensaio de carga (ou ambiente separado) e entao rodar backfill/carga
+  - Evidência: Cartao pede 'Ensaios autorizados' com dependencia 'Ambiente'; nenhum script de carga/backfill do Dashboard em scripts/ ou e2e/; ensaio de carga no banco de producao exige autorizacao
+- **P3 100 — Deploy e verificação em produção**
+  - Falta: Conferir as skins no site em produção com uma conta de QA válida (senha do usuário QA depende do dono)
+  - Evidência: docs/design/SKINS_OPERA_GX_STATUS.md:16 'prod=BLOQUEADO (etapa 100 pulada)' e :88 login qa.visual retorna 401; skins no código (src/components/settings/theme/presets.ts:2) e e2e com sessão falsa (e2e/skins-e2e.spec.ts:15-20) cobrem CP8/CP9, mas não a etapa 100 em produção
+- **P3 100 — Verificação final em produção**
+  - Falta: Joaquim conferir pessoalmente o módulo Tarefas em produção
+  - Evidência: SQL leitura: cron.job 'tasks-notify-due active=true' (sem registro recente em cron.job_run_details); aceite do cartão é 'Conferência presencial' do Joaquim
+- **P3 221/SL-220 — rpc_app_bootstrap, MCP server real**
+  - Falta: O dono decidir se o servidor MCP de leitura para agentes deve ser construído e publicado em produção; o atalho de boot do app já está pronto
+  - Evidência: A metade rpc está entregue: public.app_bootstrap existe no snapshot functions.md:48, é chamada em src/hooks/system/useAppBootstrap.ts:90 e usada por useUserRole.ts:35. O MCP server não existe: não há função mcp* em supabase/functions, server/ ou api/. Não é defeito, nunca foi construído. docs/architecture/mcp-e-grafo-de-conhecimento.md:26-57 registra que ele tem gate [PROD] (deploy e concessão de acesso a agente) e precisa de autorização do dono. Duplica o cartão SL-221.
+- **P3 233 — Service Worker / chunks >500 kB**
+  - Falta: Dono decidir religar o Service Worker; dividir o maior chunk para ficar abaixo de 500 KB
+  - Evidência: src/config/service_worker.ts:7 SERVICE_WORKER_ENABLED=false (decisão; auditoria 07 linha 186 marca 'dono'); budget largest-chunk ainda 550 KB (bundle-budget json) e vite.config.ts:45 chunkSizeWarningLimit 1200 esconde o aviso
+
+## NAO_VERIFICAVEL (13)
+
+- **P1 L-02/R2-INB-003 — Mensagens interativas (botões/listas)**
+  - Falta: Fazer um envio real pela Evolution GO para um celular e confirmar que os botões e listas aparecem e que a resposta do cliente volta certa.
+  - Evidência: O envio está ligado: src/components/inbox/chat/useChatPanelHandlers.ts:647-695 manda 'list' e 'buttons' por sendRichOutboundMessage. A edge supabase/functions/message-delivery/index.ts:361 chama /message/sendButtons e :408 chama /message/sendList. A resposta do cliente é lida em _shared/evolution-media.ts:203-213 e :298. Busca por ENVIO_INTERATIVO_INDISPONIVEL não acha nada. Em produção não existe nenhuma mensagem do tipo buttons, list ou reply (SELECT em messages: 0 linhas), então o fluxo nunca rodou de verdade. O clique dentro do inbox ainda só mostra aviso (useChatPanelHandlers.ts:697-704). O próprio cartão L-02 diz que os exemplos de teste são inventados.
+- **P2 ADV-1 — Advisors de segurança/performance do backend de e-mail**
+  - Falta: Rodar os advisors oficiais do Supabase no projeto e registrar o resultado
+  - Evidência: Os advisors oficiais não foram rodados: o MCP autorizado (ZAPP WEB V2) não tem a ferramenta. O lints.md do snapshot de hoje tem 0 achados ALTA/CRÍTICA (grep -c 'ALTA|CRÍTICA' = 0); o único achado de e-mail é searchbox_budget_alert_emails rls_no_policies (MÉDIA, só service_role).
+- **P2 CT-73 — Payload de list_products < 30 KB por página**
+  - Falta: Medir o tamanho real de uma página de 24 produtos em produção e confirmar que fica abaixo de 30 KB.
+  - Evidência: O corte de campos está no código: promogifts-catalog/index.ts:69-74 deixa compact=true como padrão e :481 usa PRODUCT_FIELDS_COMPACT. Mas não há medição nova depois dos 81,5 KB de 02/10 (auditoria 28/11 linha 80). Para medir é preciso chamar a edge logado e ter o deploy confirmado (snapshot de edges desligado).
+- **P3 A07B/F08/V02 — Verificações visuais do Claude**
+  - Falta: Rodar o app, tirar os prints da aba Arquivos e guardar como prova
+  - Evidência: Item é rodar uma pré-visualização visual. Não há print nem registro: docs/design/evidence/arquivos-chat-2026-10/ só tem diagnostico.md e matriz-preservacao.md; a auditoria 06-inbox-arquivos-design.md:133 diz 'sem registro em docs'.
+- **P3 C-E01/E02/E04/E06/E41/E49 — Bundle, stashes, branches locais, worktrees, MCP renomeado**
+  - Falta: Conferência na máquina do dono
+  - Evidência: Higiene da máquina local do dono (stashes, bundles, worktrees, MCP); nada disso fica no repositório nem no banco
+- **P3 DASH-064 — Janelas das avaliações**
+  - Falta: Definir o que deveria ser verificado (qual janela de qual avaliação) antes de qualquer conferência.
+  - Evidência: Cartão e a auditoria de origem (docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md:279) não trazem plano, falta nem critério (todos '—'); não há o que confrontar.
+- **P3 E-02 — Web Vitals oficial + coletor (RUM)**
+  - Falta: Confirmar no painel da Vercel (Speed Insights do projeto) que as métricas dos usuários estão chegando; o código já está pronto.
+  - Evidência: O código está ligado. package.json:89 tem @vercel/speed-insights ^2.1.1. src/main.tsx:41 importa src/lib/speed-insights.ts de forma dinâmica, e esse módulo chama injectSpeedInsights(). Já src/lib/web-vitals.ts:69-79 (onMetric) só escreve as métricas no log local e não envia para lugar nenhum: o único coletor é o Speed Insights. O comentário em speed-insights.ts:8-10 registra que o painel já teve zero datapoints em 90 dias. Não consegui confirmar se os dados chegam hoje: a chamada mcp__Vercel__list_projects devolveu 0 projetos (sem acesso ao time), então não dá para consultar o painel.
+- **P3 E49 — Prova audiovisual pós-deploy**
+  - Falta: Alguém precisa ouvir um áudio e um vídeo numa conversa real em produção e registrar o resultado.
+  - Evidência: O E2E (e2e/media-volume.spec.ts) prova a UI, o que fica salvo e element.volume, mas não o som audível. Ouvir áudio e vídeo numa conversa real exige uma pessoa com aparelho, o que não dá para conferir lendo código.
+- **P3 RES-SLA — Rótulo SLA violado / barra Equipe**
+  - Falta: Definir o defeito esperado e conferir com dados reais
+  - Evidência: Cartão não tem plano nem 'Falta' (auditoria: 'Depende de dados'). O rótulo existe (overview/NowPanel.tsx:22 'SLA violado hoje'; WarRoomDashboard.tsx:138), mas conferir se o valor está certo exige dados reais de SLA na tela
+- **P3 S41 — 0 erros de console no fluxo**
+  - Falta: Abrir SalesView/Journey em produção e confirmar console sem erros
+  - Evidência: Última medição em docs/design/salesview-journey/VERIFICACAO_S38_S41_S42_S43_2026-10-02.md:35 (401 get-sip-password + 7 chunks 404); nenhuma remedição posterior registrada. Exige abrir a app logada em produção e ler o console, o que não dá para fazer só lendo código
+- **P3 005/009/035/041/044/050/068/098 — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online**
+  - Falta: Fazer a rodada de QA logado em produção e registrar as provas (aba oculta, rascunho, reversão, buildId).
+  - Evidência: O código existe: useTalkMeQueue.ts:350-370 pausa a reconciliação com document.hidden/visibilitychange; main.tsx:11,24 registra APP_BUILD_ID. Mas o que falta são evidências de revisão autenticada online; a auditoria (06-inbox-arquivos-design.md:164) aponta a dependência 'QA logado'. Não dá para confirmar só lendo o código.
+- **P3 039/DASH-038 — Índices e restrições com evidência**
+  - Falta: Definir quais consultas do painel medir e registrar o EXPLAIN de cada uma
+  - Evidência: Cartao nao lista quais consultas do Dashboard devem passar por EXPLAIN nem meta; lints.md do snapshot nao traz achados de indice (unindexed/unused/duplicate = 0), mas nao ha registro de EXPLAIN do Dashboard para conferir
+- **P3 100 — Verificação em produção**
+  - Falta: Tirar print do Dashboard em produção, medir cores e fechar o CP12
+  - Evidência: docs/design/REDESIGN_DASHBOARD_STATUS.md:16 'CP12 Entrega [ ]' nunca fechado; tokens kpi/dash presentes em tailwind.config.ts:115-125. Screenshot/cores em produção exigem sessão logada em produção, impossível por leitura
+
+## OBSOLETO (32)
+
+- **P1 E24 — Service role fora do repo**
+  - Evidência: .github/workflows/e2e-logado.yml:3-8 roda com 'Supabase descartável' e 'este workflow não toca a produção' (teardown removido na migration 20261124120000); grep SERVICE_ROLE em e2e-*.yml = 0.
+- **P1 E25 — RPC de limpeza E2E**
+  - Evidência: e2e-logado.yml:7-8 o controller cria e limpa um backend descartável; o curl -X DELETE com service role sumiu (grep 'curl.*DELETE|e2e_cleanup' em workflows = 0).
+- **P1 GO-01 — Integrações por instância (Typebot, OpenAI, Dify, Flowise, Chatwoot, EvolutionBot)**
+  - Evidência: src/components/connections/IntegrationsPanel.tsx não existe mais (ls src/components/connections); src/hooks/integrations/useEvolutionApi.ts:18-21 registra que o hook de integrações sem equivalente na GO (Chatwoot, Typebot, OpenAI, Dify, Flowise…) foi deletado (SL-075 E43); evolution-api/index.ts sem nenhuma action typebot/openai/dify/flowise/chatwoot
+- **P2 E10 — SonarCloud**
+  - Falta: Só falta registrar no cartão que o SonarCloud deixou de rodar (desinstalado na prática).
+  - Evidência: gh api commits/f5a8168 (HEAD main)/check-runs: nenhum check 'SonarCloud Code Analysis' (lista: CI Gate, Build, TypeCheck, Edge contracts etc.); idem nos 15 últimos commits da main; sem sonar-project.properties. O vermelho permanente que motivou o cartão não existe mais.
+- **P2 L-20 — Pipeline de Vendas (Kanban de negócios)**
+  - Evidência: A tela foi removida e o link antigo ?view=pipeline redireciona para Tarefas (useNavigationHistory.ts:112-115, 'E07 fusão Quadro→Tarefas'). Banco: sales_deals com 0 linhas.
+- **P2 L-26 — Links de pagamento**
+  - Falta: Só limpeza: apagar o stub e a tela órfã de pagamentos e fechar o cartão
+  - Evidência: Decisão do dono de 2026-11-03 de remover pagamentos (regras/manual/regras.md §8); migration 20261103201500_remove_pagamentos_e_special_agent.sql apaga payment_links; tabela ausente do snapshot de produção; PaymentLinksView não está no ViewRouter nem no menu. Sobra código morto: src/hooks/payments/usePaymentLinks.ts:1-8 (stub com TODO que lança 'não implementado' em :48,51) e src/components/payments/PaymentLinksView.tsx
+- **P3 ARQ-01 — Diagnóstico ao vivo G1–G5**
+  - Falta: Registrar no documento que o diagnóstico ao vivo foi superado pelas correções
+  - Evidência: docs/design/evidence/arquivos-chat-2026-10/diagnostico.md:9-10 continua BLOQUEADA e não foi atualizado. Os bugs que o diagnóstico confirmaria já foram corrigidos no código: G1 encaminhar ligado (FileCard.tsx:187, FilesTab openForward); G3 apagadas filtradas (useContactMedia.ts:96 NOT_DELETED_OR).
+- **P3 B9 — Cálculo local não consome cota de IA**
+  - Falta: Se o dono ainda quiser tirar os cálculos locais da cota, precisa reverter a decisão IA-054.
+  - Evidência: Há decisão registrada no código contra o que o cartão pede: supabase/functions/_shared/ai-usage.ts:1118-1135 (IA-054) diz que a cota conta AÇÃO e que a ação calculada (registrarAcaoCalculada) continua contando de propósito, porque 'virariam bypass'. ai-guards.ts:241-258 aplica a mesma regra.
+- **P3 BU-E02/E03 — Backup do self-hosted, congelamento, graphify antigo**
+  - Evidência: A auditoria de origem classifica o item como 'C (obsoleto)' com 'baseline divergente / superado' (docs/audits/funcionalidades-pendentes-2026-10-11/07-infra-ci-banco-governanca.md:156); o cartão converteu isso por engano em 'JÁ PRONTO'. O plano de banco único está marcado 'NÃO EXECUTÁVEL' (:154), e o banco oficial é o Cloud tnnnlkbymytvtqngbbqh (AGENTS.md).
+- **P3 CP6/SL-172 — StarBackground**
+  - Falta: Só registrar que foi cancelado.
+  - Evidência: grep StarBackground em src não acha nada. O próprio cartão diz que a reconciliação de Skins aceitou a ausência ('Falta: Decidir cancelar'); é só cosmético.
+- **P3 DASH-080 — Semântica dos heatmaps**
+  - Falta: Só se o dono ainda quiser heatmap de conversas e resoluções: criar uma fonte para cada
+  - Evidência: ActivityHeatmap.tsx:36-41: a prop metric foi removida e o rótulo ficou fixo em 'mensagens' (COUNT_LABEL), batendo com a consulta messages_daily_counts (:70). Trocar a métrica já não é possível, então o rótulo não mente mais. Não existem fontes de conversas nem de resoluções
+- **P3 E17 — Compatibilidade de URLs antigas de filtro por UUID → nome**
+  - Evidência: Ordem do dono 12/10 (src/lib/__tests__/semTagDeContato.test.ts:2-3: 'a função de tags de contato/conversa não deve existir'); regras/context.json: 'o painel Filtros não oferece mais recorte por etiqueta'; hook useInboxFilterTags não existe mais em src/ (só mocks em testes).
+- **P3 E18 — Teste dedicado do helper de etiquetas**
+  - Evidência: src/lib/tags.ts está em desmonte pela ordem do dono de 12/10 (semTagDeContato.test.ts:1-16: parseWhatsAppTag já deixou de ser exportado; os outros helpers caem junto com BulkActionsBar/ContactBulkTagDialog/useContactsSearch). Testar a função que vai sair não tem valor.
+- **P3 E27 — Cor da etiqueta derivada (hash)**
+  - Evidência: Etiquetas removidas por ordem do dono (12/10); src/services/inbox.service.ts:11-23 fetchInboxFilterTags com cor fixa #6366f1 não tem consumidor fora de testes (código morto); src/components/inbox/useGlobalSearchData.ts:157-161 ainda lê contacts.tags com cor fixa.
+- **P3 F18 — Drift 20260926180000**
+  - Evidência: docs/audits/funcionalidades-pendentes-2026-11-28/02-multiplix.md:91 'CANCELADO. A premissa foi refutada... arquivo e ledger idênticos'; o arquivo supabase/migrations/20260926180000_multiplix_send_engine.sql existe
+- **P3 F92 — Flag por departamento**
+  - Evidência: docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md:367 registra 'NAO_INICIADO (decidido não fazer)', com 'HANDOFF §6: manter kill switch por permissão' (decisão de 08/10). docs/multiplix/DESIGN_TOKENS_MAP.md:52-55: o único controle é a permissão nomeada. multiplix_enabled_departments não aparece em src/ nem no banco.
+- **P3 I-382 — Status por fase do plano Talk X 100**
+  - Evidência: Plano de 100 etapas substituído pelo V4 (docs/talkx/v4/etapas/F07-visao-geral.md, docs/talkx/PARIDADE.md); issue #382 ainda open só por pendência de fechamento
+- **P3 L-10 — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout)**
+  - Evidência: O hook não expõe mais o campo de propósito: useUserSettings.test.tsx:150 ('não expõe auto_assignment_method (distribuição é configurada por fila)'). A distribuição roda por fila no job run_queue_rebalance (*/5). Nenhuma função do banco lê auto_assignment_method (pg_proc 0). A coluna continua em user_settings sem uso.
+- **P3 L-23 — Versionamento de registros (histórico de versões)**
+  - Evidência: useVersions foi removido de propósito, por segurança: src/hooks/system/__tests__/useVersionsAusente.test.ts:5-11 ('fazia UPDATE cego de snapshot... fora da trava das RPCs') impede que o hook volte. entity_versions com 0 linhas.
+- **P3 L-36 — Stripe e Google Sheets no hub**
+  - Falta: Dono confirmar se ainda quer o Google Sheets; senão, tirar o item da documentação
+  - Evidência: IntegrationsHub.tsx traz só n8n, Sentry e Bitrix24; a parte do Stripe caiu com a decisão de remover pagamentos (regras.md §8, migration 20261103201500); do Google Sheets não há nada no código nem pedido ativo
+- **P3 L-45 — Etiqueta do WhatsApp → estágio do pipeline**
+  - Falta: Tirar o item da documentação (só reabre se o dono trouxer o pipeline de volta)
+  - Evidência: O pipeline de vendas foi removido (cartão L-20: tela removida, pipeline_stages fora do catálogo); _shared/evolution-webhook-handlers.ts:389-418 só grava a tag wa:<id>:<nome>, o que basta sem pipeline
+- **P3 PLANO/PLANO/PLANO/PLANO/PLANO/PLANO — Total**
+  - Evidência: total-plano-01..07.md são a linha 'Total' do placar por plano (seção '2. Placar por plano' de cada anexo), com Planejado='Bloqueado', Existe='Concluído', Falta='Não iniciado' (cabeçalhos de coluna da tabela). Não é uma funcionalidade, e sim um artefato da conversão da tabela
+- **P3 S14/SV-001 — Rótulo "Compras concluídas"**
+  - Evidência: CommercialSummaryStrip.tsx:27-28 só tem tiles 'Propostas' e 'Em aberto' (tile 'Compras' não existe); SalesViewTab.tsx:16 'O módulo de compras foi removido em 2026-11-03 (decisão do dono)'
+- **P3 S15 — Teste negativo de erro de insert**
+  - Evidência: SalesViewTab.tsx não tem mais botão '+ Novo' nem insert (grep 'Novo|insert' vazio); módulo de compras removido em 03/11 (SalesViewTab.tsx:16); SalesViewTab.test.tsx:57 'sem módulo de compras'
+- **P3 S18 — Teste com compra pending fora da contagem**
+  - Evidência: Contagem de compras não existe mais: CommercialSummaryStrip.tsx:27-28 (só Propostas/Em aberto); SalesViewTab.tsx:16 módulo de compras removido por decisão do dono
+- **P3 SB-97/SB-99 — Atualizar CRM360_TECHNICAL_DOCS / PAINEL_STATUS**
+  - Evidência: O painel voltou a ser accordion com as seções resgatadas: ContactDetails.tsx:124 <Accordion>, :129-152 seções Inteligência/Entrega/Visão 360. Assim, CRM360_TECHNICAL_DOCS.md:58-59 ('Accordion section') confere com o código atual, e a nota '3 seções' que faltava no PAINEL_STATUS não descreve mais a tela
+- **P3 SB-98 — Limpeza de órfãos**
+  - Evidência: Os 3 'órfãos' voltaram a ser usados: ContactDetails.tsx:12-13 importa ContactIntelligencePanel e ExternalContact360Panel (usados em :134 e :152), e ExternalContact360Panel.tsx:15 importa Contact360Helpers. A etapa 98 do plano manda mantê-los se tiverem consumidor
+- **P3 SL-130/SL-147 — --update-baseline próprio / .nvmrc 20.19.0**
+  - Evidência: .nvmrc=24, .github/toolchain.json node '24', package.json engines node >=24 (20.19.0 superado); --update-baseline já existe em scripts/ci/lint-ratchet.mjs:472 e a11y-button-name-ratchet.mjs:277
+- **P3 T06 — Screenshot "antes" + erros de console**
+  - Evidência: qa/tel/ só tem 06-after.png, 07-after.png e 08-after.png, sem 00-before.png. A tela já mudou (fases 0–7 fechadas, segundo PLANO_TELEFONIA_FINALIZACAO_100_ETAPAS_2026-09-29.md:3), e o próprio cartão manda 'registrar como obsoleto'.
+- **P3 TC — Funcionalidade**
+  - Evidência: docs/pendencias/funcionalidade-tc.md é o cabeçalho de uma tabela convertido em cartão por engano: os campos dizem literalmente 'Planejado', 'O que existe hoje', 'O que falta', 'Dependência'. Não é um item real.
+- **P3 020/177/207/208/SL-173 — ver 3.7/3.9/3.8/3.5**
+  - Evidência: O cartão é só um ponteiro, sem conteúdo (06-inbox-arquivos-design.md:241 com tudo '—'). Os itens reais têm cartão próprio: composer-nas-outras-abas-sl207.md, prints-das-8-abas-e-medidas-playwright-sl208.md, contraste-a-4-5-1-do-player-slider-sl020.md.
+- **P3 119/121/122/123/SL-117 — Bump toolchain, E2E auth no logado, sentinel, docs canônicos, perFile**
+  - Evidência: Cartão-guarda-chuva sem plano nem aceite ('ver E77/E88/008/009/016'). Partes já existem por outros itens: Node 24/Bun 1.4.0/Deno 2.9.5 em ci.yml:126,138,133; e2e/auth.setup.ts + .github/workflows/e2e-logado-isolado.yml; perFile recusado por decisão registrada em vitest.config.ts:47-52 (trocado por piso por arquivo SL-123)
+
+## ENTREGUE (307)
+
+- **P0 DASH-083 — Cadeia de execução dos relatórios**
+  - Evidência: Produção: cron.job 'send-scheduled-report-trigger' */2 ativo, última execução succeeded em 2026-12-05 02:12Z. A edge send-scheduled-report lê scheduled_report_configs e faz o claim (index.ts:222,273). A UI está montada (DashboardView.tsx:376). Ressalva: 0 configs e 0 scheduled_report_attempts em produção, ou seja nenhum envio real ponta a ponta foi exercido; o RESEND_API_KEY não foi conferido (NÃO VERIFICADO)
+- **P0 E09 — E2E logado verde**
+  - Evidência: gh api .../workflows/e2e-logado.yml/runs?branch=main: 9 dos 10 últimos runs em 04/12 terminaram em success, inclusive o HEAD f5a8168f às 20:44Z. Isso acontece depois da correção #3535 (hashes das rotinas). O cartão ainda diz 'REABERTO', mas está defasado.
+- **P0 E16 — Proxy evolution-api resolve o token pela instância**
+  - Evidência: supabase/functions/evolution-api/index.ts:312-314 proxy passa resolveInstanceToken(supabase, instance) (Vault/get_instance_token com cache); _shared/evolution-api-proxy.ts:149-163 usa instanceToken e recusa rota sem credencial (fallback só para a padrão); banco: public.get_instance_token e public.set_instance_token existem (functions.md:197,430).
+- **P0 E23 — QR, connect, status, logout e restart com o token certo**
+  - Evidência: supabase/functions/evolution-api/index.ts:868-935 rotas de conexão usam token da instância do Vault (get_instance_token) e respondem 401 instance_token_missing/invalid; auto-reparo via syncInstanceTokenFromGo (:477-500).
+- **P0 E83 — Alerta da suíte logada**
+  - Evidência: e2e-logado.yml:171-177 usa (failure() || cancelled()). A PR #3535 (a3de2363) corrigiu os hashes em scripts/e2e-isolated/routine-ownership.mjs:29,35. 'gh run list -w e2e-logado.yml -b main' mostra 9 de 10 runs em success em 04/12/2026, o último às 20:44Z
+- **P0 F17 — Ritmo e teto por conexão**
+  - Evidência: Produção: multiplix_connection_daily_usage e talkx_connection_send_budget_internal chamam talkx_multiplix_connection_sent_count, que lê multiplix_delivery_items (pg_get_functiondef)
+- **P0 L-01 — Envio de mensagem agendada**
+  - Evidência: SQL leitura: cron 'dispatch-scheduled-messages' ativo '* * * * *', 1440 execuções succeeded nas últimas 24h; função public.dispatch_scheduled_messages em produção (functions.md:143); UI src/hooks/chat/useScheduledMessages.ts:68. Obs.: scheduled_messages tem 0 linhas (nunca usado em produção) e o snapshot cron.md mostra '_nenhum_' (coleta falha)
+- **P0 SL-006 — E2E logado na main**
+  - Evidência: Fix #3535 (a3de23630, 02/12) mergeado; gh run list -w e2e-logado.yml -b main: 7 de 8 últimos runs 'success' em 04/12 (último 20:44Z success), 1 failure isolado às 17:26Z.
+- **P0 X018 — Limites por minuto/dia/conexão**
+  - Evidência: Produção: public.talkx_multiplix_connection_sent_count soma talkx_recipients + multiplix_delivery_items + multiplix_recipients legado sem contar duas vezes; é usada por talkx_connection_send_budget_internal (l.35-36) e multiplix_connection_daily_usage.
+- **P0 X019 — Envio pela conexão escolhida com ritmo**
+  - Evidência: supabase/functions/talkx-send/index.ts:588 chama rpc talkx_connection_send_budget (minute/day remaining); multiplix-send/index.ts:474 usa multiplix_connection_daily_usage (mesma contagem compartilhada); teste supabase/functions/talkx-send/x019-connection-budget.test.ts.
+- **P1 A11Y-02 — Combobox de filtros sem nome acessível**
+  - Evidência: src/components/dashboard/DashboardFilters.tsx:225 aria-label="Filtrar por fila", :246 aria-label="Filtrar por agente"
+- **P1 A11Y-04 — Botões só ícone sem nome**
+  - Evidência: src/components/dashboard/SentimentAlertsDashboard.tsx:28 Button size=icon aria-label="Atualizar dados"; :22 SelectTrigger aria-label="Filtrar período"
+- **P1 A11Y-CRM-01 — Nome acessível nos botões só de ícone**
+  - Evidência: src/components/contacts/ContactDetailPanel.tsx:555 aria-label="Fechar detalhes do contato"; src/components/contacts/ContactNotes.tsx:249 aria-label 'Nova nota'/'Fechar nova nota'
+- **P1 A11Y-CRM-02 — Abas da conversa sem nome < 1536 px**
+  - Evidência: src/components/inbox/chat/ConversationTabs.tsx:81 aria-label="Seções da conversa"; :96 aria-label={tab.label}
+- **P1 A11Y-CRM-03 — Selects sem nome nos filtros e no CRM 360°**
+  - Evidência: src/components/contacts/ContactAdvancedFilters.tsx tem 5 aria-label; src/components/crm360/DataExplorerTable.tsx:96 SelectTrigger aria-label="Itens por página"; o teste src/__tests__/a11y/select-names.test.ts falha se algum SelectTrigger ficar sem nome
+- **P1 A11Y-CRM-04 — Botões de ícone do CRM 360°**
+  - Evidência: src/components/crm360/DataExplorerTable.tsx:87 'Limpar busca', :104 'Atualizar', :173 'Página anterior', :174 'Próxima página'
+- **P1 A5 — Fontes gerenciais do supervisor**
+  - Evidência: src/components/admin/SupervisorCopilot.tsx:154-155 rpc warroom_queue_stats e warroom_agent_today; as duas funções existem no banco (functions/public/warroom_*.sql); a tela entra por SupervisaoView.tsx:7
+- **P1 ARQ-19 — Encaminhar por item (cartão, lista, tabela, detalhes)**
+  - Evidência: FileCard.tsx:187 onClick={onForward}; FilesListView.tsx:145 e FilesTableView.tsx:246 onClick={() => onForward(item)}; FileDetailPanel.tsx:37 recebe onForward. Nenhum 'Disponível em breve' sobra em src/components/inbox/tabs fora dos testes.
+- **P1 B4 — Allowlist de vozes/modelos TTS**
+  - Evidência: supabase/functions/_shared/schemas.ts:262-328 tem a lista fechada ELEVENLABS_VOICE_IDS (SL-008) com isAllowedElevenLabsVoiceId/StsModel, e voice_id usa .refine(isAllowedElevenLabsVoiceId) em :347. Um teste de contrato (tests/contracts/schemas.contract.test.ts) amarra a lista ao que a interface oferece.
+- **P1 B8 — Kill switch no servidor**
+  - Evidência: supabase/functions/_shared/ai-guards.ts:204-211: enforceAiCapability (IA-009) roda antes do rate limit e da cota, e falha em leitura fecha a chamada (fail-closed/503).
+- **P1 DASH-024 — Estoque × fluxo**
+  - Evidência: Prod dashboard_contact_counts: CTE 'estoque' sem filtro de data e 'sla_periodo' por first_message_at; migration 20261129171000_dash024_estoque_x_fluxo no ledger
+- **P1 DASH-032 — Metas agregadas no servidor**
+  - Evidência: src/hooks/analytics/goalCounts.ts:17 rpc('dashboard_kpi') e :36 count exact/head; useGoalsDashboard.ts:148 count exact/head em messages
+- **P1 DASH-034 — NPS sem teto de 500**
+  - Evidência: Prod tem nps_metrics (functions/public/nps_metrics__*.sql); useNPSSurveys.ts:43 e :128 chamam rpc('nps_metrics'); migration 20261129140000 no ledger
+- **P1 DASH-053 — Resolução por fatos operacionais**
+  - Evidência: src/hooks/analytics/goalCounts.ts:28-49 conta conversation_closures.closed_by e taxaDeResolucao; usado em useGoalsDashboard.ts:6 e useGoalNotifications.ts:9.
+- **P1 DASH-054 — Contatos atendidos reais**
+  - Evidência: src/hooks/analytics/goalCounts.ts:16-23 usa answeredTodayCount da RPC dashboard_kpi(p_from,p_until,...) que existe em produção (functions.md:129); usado no painel e no aviso de metas.
+- **P1 DASH-068 — Total de alertas ≠ lista recente**
+  - Evidência: src/hooks/analytics/useAIStats.ts:181-191 total = tamanho do retorno da RPC dashboard_sentiment_alerts (sem LIMIT no corpo em produção); AIStatsWidget.tsx:124 e AIQuickAccess.tsx:114 mostram o total e cortam a lista em 5. Cartão ainda diz 'PR <a abrir>', mas o código está na main.
+- **P1 DASH-075 — Previsão sem "95% de confiança"**
+  - Evidência: DemandPrediction.tsx:68 badge 'Heurística', :76 tooltip com DEMAND_METHODOLOGY ('Não é modelo estatístico'); useDemandPrediction.ts:36-39 descreve o método real; '95' só aparece em offsets de gradiente (:133-141)
+- **P1 DASH-084 — Execução idempotente**
+  - Evidência: scheduled_report_configs tem occurrence_key/last_occurrence_key/claimed_until/consecutive_failures (snapshot tables/public/scheduled_report_configs.md:13-17); a edge index.ts:273 chama rpc('claim_scheduled_report') antes do envio. Complemento (registro de desfecho/backoff) na PR aberta #3561
+- **P1 DASH-085 — Controle de entrega/acesso**
+  - Evidência: A edge revalida o dono a cada envio (index.ts:670-679 lê profiles e user_roles; :198 is_admin_or_supervisor). O 'Enviar agora' distingue os estados no hook. Guardar o resultado do último envio (DDL) está na PR aberta #3573
+- **P1 DASH-CONTROLS-001 — Previsão heurística (95%, 35)**
+  - Evidência: O '95%' saiu (DemandPrediction.tsx:68,76). O 35 saiu (useDemandPrediction.ts:109-112 sem default; useOnlineCapacity.ts devolve number|null; testes useOnlineCapacity.test.tsx e DemandPrediction.capacidade.test.tsx). A comparação de unidades ainda errada está registrada em DASH-078
+- **P1 E13 — Settings guard**
+  - Evidência: scripts/ci/github-settings-guard.mjs:213-231: campo de merge null ou ausente vira 'ausente' ou NaoVerificavel, não divergência; settings-guard.yml:62 ADMIN_READ_TOKEN = SETTINGS_GUARD_TOKEN (environment perimetro-leitura, :30), issues: write (:33). `gh run list --workflow settings-guard.yml` deu 8/8 runs success de 27/11 a 04/12. Log do run 47369791721 (04/12): 'Leitura administrativa: SETTINGS_GUARD_TOKEN', 'branch protection: OK', 'actions: OK', 'selected actions: OK', 'rulesets: OK', 'environments: OK'.
+- **P1 E35 — Conexão padrão única e atômica**
+  - Evidência: A migration supabase/migrations/20261006234158_whatsapp_default_connection_rpc_atomica.sql está no repo e aparece no ledger do snapshot (migrations.md:844). Em produção, a função public.set_default_whatsapp_connection tem advisory lock, is_admin_or_supervisor e verifica que sobra exatamente uma conexão padrão (v_padroes<>1 → exception). Na UI, ConnectionCard.tsx:230 ('Definir como padrão') chama ConnectionsView.tsx:266, que chama useConnectionsManager.ts:419 rpc('set_default_whatsapp_connection'). known-violations.json tem known:[] e a exceção está em _resolvido.
+- **P1 F06/R1/TC-12 — Anexos: ler e apagar os próprios arquivos (storage)**
+  - Evidência: pg_policies em storage.objects (produção): SELECT 'Team chat files readable by owner admin or conversation member' com foldername[1]=current_profile_id(); DELETE 'Users can delete own team chat files' com foldername[1]=current_profile_id(); INSERT team_chat_files_insert igual
+- **P1 F66/TC-59 — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas**
+  - Evidência: TeamChatPanel.tsx:109-119 passa ao TeamChatHeader: onRenameGroup e onLeaveGroup (abrem GroupManagementDialog), onTransfer (TransferConversationDialog), onTogglePin e onToggleArchive (flagsMutation is_pinned/is_archived) e onTogglePerformance. Os diálogos estão montados em :218 e :230. O header renderiza os itens em TeamChatHeader.tsx:148-156 e :250-270.
+- **P1 F72 — Tela de 3 regiões (Público / Composição / Prévia)**
+  - Evidência: MultiplixView.tsx:636 tem o grid de 3 colunas e as regiões aria-label '01 Público' (:640), '02 Composição' (:970) e '03 Prévia e revisão' (:1040). Tela ligada em ViewRouter.tsx:101.
+- **P1 F83/SL-043/TC-76 — Badge "Teams" na barra lateral**
+  - Evidência: useTeamUnreadTotal.ts:70-74 usa a RPC get_team_inbox (existe em produção) com realtime (:114,122). Ligação: useInboxUnreadTotal.ts:63 → Index.tsx:101,125 → AppShell.tsx:113 teamsBadge → Sidebar.tsx:151, e também MobileShell.tsx:61.
+- **P1 F89 — Integração da fila contra banco**
+  - Evidência: scripts/db-audit/multiplix-delivery-leases.test.sh:848 tem a seção F89 'CONFIRMA → DRENA → RECONCILIA', com blocos reais em um Postgres descartável. O CI roda esse teste: .github/workflows/db-guard.yml:945.
+- **P1 IA-009 — Kill switch (desligar IA no servidor)**
+  - Evidência: _shared/ai-feature-flags.ts:49-96 (ai.capability.*), :280-363 (ai.provider.*, ai.bot.*); isAiProviderEnabled em ai-proxy/index.ts:747,801 e _shared/ai-generate.ts:933 (talkx-ai passa pelo ai-proxy); webhook do bot barrado em _shared/evolution-webhook-messages.ts:896-903 (readChatbotL1Flag + isAiBotPaused); tela admin AiKillSwitchTab em AdminView.tsx:28,511
+- **P1 IA-054 — Quota por ação (não por linha de log)**
+  - Evidência: O cartão aponta linhaConsomeQuota em _shared/ai-usage.ts e a contagem exata em _shared/ai-guards.ts (PR #3491). Existe o teste _shared/__tests__/ai-guards-quota-por-acao.test.ts. O fail-open em erro de infra continua por decisão de produto registrada
+- **P1 IA-062 — Buscar histórico do período no servidor**
+  - Evidência: loadPeriodMessages está em _shared/ai-conversation-pipeline.ts:107 e é usado em ai-conversation-analysis/index.ts:48-49; o front manda periodDays em src/components/inbox/AIConversationAssistant.tsx:135. Os recortes 'Personalizado' e 'Qualquer data' ficaram fora, como o cartão registra
+- **P1 IA-066 — Métricas de tempo calculadas por código**
+  - Evidência: computeConversationTiming em _shared/ai-conversation-pipeline.ts:185, usado em ai-conversation-analysis/index.ts:119 (tempos medidos entram no prompt com a ordem de não estimar).
+- **P1 IA-075 — Conhecimento relevante nas sugestões**
+  - Evidência: ai-suggest-reply/index.ts:79 chama rpc('search_knowledge_base', ...) com a última mensagem do cliente; a função existe no banco (functions.md:417).
+- **P1 IA-089 — Abster-se sem fundamento**
+  - Evidência: chatbot-l1/index.ts:182 devolve reason 'kb_unavailable' em falha da base; :380-385 abstém com transfer_reason 'no_grounding' e :417 reason 'no_kb_match'; buildKbSearchQuery em :52. Em produção há 0 artigos publicados e o bot está desligado (sem flag).
+- **P1 IA-100 — Passagem de atendimento com evidências**
+  - Evidência: HandoffDialog.tsx:14,47 monta o briefing com buildHandoffBriefing; o diálogo chega à UI por RealtimeCollaboration, usado em ContactActionButtons.tsx:213. O TransferDialog do chat continua sem briefing (fora do escopo, segundo o cartão).
+- **P1 IA-108 — Disputa bot × atendente**
+  - Evidência: As migrations 20261129160000, 161000 e 162000 (ia108) aparecem no ledger de produção (migrations.md:1181-1183) e a tabela conversation_ownership existe (tables.md:75). chatbot-l1/index.ts:155-166 consulta conversation_owner sem arriscar (fail-closed) e se cala quando o dono é 'agent'. O webhook não aciona o bot se a conversa tem assigned_to (evolution-webhook-messages.ts:885). A UI chama assume_conversation e return_conversation_to_queue (useConversationActions.ts:387 e :400, ChatPanelHeader.tsx:62-64). O cartão está defasado. Ressalva: em produção há 0 linhas de posse porque o bot está desligado.
+- **P1 IA-117 — Supervisor com métricas reais**
+  - Evidência: SupervisorCopilot.tsx:107-126,154 chama RPCs warroom_queue_stats/warroom_agent_today (existem no banco: functions.md:566-567); falha vira 'não medido' (:67). Usado em SupervisaoView.tsx.
+- **P1 IA-127 — Lista fechada de vozes/modelos TTS**
+  - Evidência: _shared/schemas.ts:272-298 tem a lista fechada de vozes e modelos. :333 ElevenLabsTTSSchema recusa voiceId/modelId fora da lista, Dialogue também (voice_id refine). elevenlabs-sts/index.ts:101 usa resolveElevenLabsStsInputs. voice-changer só aceita presets do servidor. Produção: user_settings.tts_voice_id = EXAVITQu4vr4xnSDxMaL (4 linhas), que está na lista, então nenhum usuário fica quebrado. Cartão defasado: dizia voice_id livre. Que o deploy das edges contém isso NÃO FOI VERIFICADO: o snapshot não tem a Management API.
+- **P1 IA-184 — Testes de injeção de prompt**
+  - Evidência: tests/contracts/ia184-injecao-de-prompt.contract.test.ts (5 ataques: turno forjado, system, separador, roleplay, delimitador) + supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts; rodado via test:contracts (package.json:30)
+- **P1 L-07 — Mensagem de ausência / horário de atendimento**
+  - Evidência: sendAwayMessageIfNeeded está em _shared/evolution-webhook-messages.ts:450, é chamado em :1390 e consulta a função do banco should_send_away_message (:465), que existe em produção (pg_proc=1). O texto da tela já foi corrigido: MessagesSettings.tsx:42-47 descreve as travas reais. Nenhuma conexão tem a ausência ligada em produção (away_messages com 0 linhas), então o envio nunca foi exercitado.
+- **P1 L-11 — Campanhas Clássicas (envio em massa)**
+  - Evidência: Resolvido retirando a tela: src/components/campaigns/ não existe e nenhum código lê from('campaigns') (grep 0). Banco: campaigns com 0 linhas. O envio em massa é feito pelo Talk X.
+- **P1 L-40 — Anonimização de CPF/cartão nos prompts/logs de IA**
+  - Evidência: supabase/functions/_shared/redact-pii.ts:6-23 mascara CPF, CNPJ e cartão, e redactAiMessages (redact-pii.ts:51) mascara cada conteúdo de texto. A máscara é aplicada em ai-proxy/index.ts:637 e em _shared/ai-generate.ts:1021, dentro do servidor e antes do envio ao provedor. O histórico de conversa também é mascarado (ai-conversation-pipeline.ts:141), e os logs usam redactDocumentosValue (validation.ts:24). ai-providers.ts só é importado por ai-proxy e ai-generate, e nenhuma outra edge chama o provedor de texto direto; a exceção é ai-transcribe-audio, que é áudio. O commit f3ffcb94f (#3556) entrou em 03/12 às 17:25 (-03), e o deploy das edges que veio em seguida terminou com sucesso (run 47195853812, 03/12 20:25Z).
+- **P1 OBS-3 — Notificação de deploy automático com falha**
+  - Evidência: .github/workflows/notifica-falha-main.yml:3-5 escuta 'Deploy Edge Functions'; :26 só dispara com conclusion == 'failure' e abre/comenta issue
+- **P1 PAR-078 — Rebalanceamento de filas e escalonamento de SLA**
+  - Evidência: Produção: cron.job 'run_queue_rebalance' */5 ativo, últimas 3 execuções 'succeeded' (05/12 02:25-02:35 UTC); função run_queue_rebalance existe; status na War Room em AgentReassignmentPanel.tsx. Edge queue-rebalance e tabela sla_history não foram criadas (substituídas por cron no banco + conversation_events/sla_violations, como o cartão registra)
+- **P1 RES-3 — Segurança: INSERT de tarefa com contact_id de qualquer contato**
+  - Evidência: supabase/migrations/20261009090603_sec_y25_01_insert_alvo.sql:76 recria tasks_insert_own com WITH CHECK do contato; em produção o trigger prevent_conversation_task_field_forgery também valida is_contact_visible_to_user
+- **P1 S019/S026 — Fontes ligação e e-mail**
+  - Evidência: src/hooks/chat/journey/useJourneyTimeline.ts:44-45,65 consome useJourneyCalls/useJourneyEmails; JourneyTab.tsx:64,232 renderiza; aba carregada em ConversationTabContent.tsx:35
+- **P1 S066/S067/S070 — Defeitos "De" maiúsculo e JSON cru de localização**
+  - Evidência: Nenhum 'capitalize' em src/components/inbox/tabs/journey/ nem em JourneyTab.tsx (grep=0); JourneyEventCard.tsx:41 usa safeEventText; JourneyTab.tsx:232 monta JourneyTimeline
+- **P1 SEC-01 — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem)**
+  - Evidência: Produção, pg_policies de messages: o INSERT 'Users can insert messages' exige (sender='agent') salvo is_privileged_contact_caller(); o UPDATE fixa NOT (sender IS DISTINCT FROM message_sender_atual(id)). Migration 20261009061939_messages_insert_update_sender_origin.sql
+- **P1 SEC-02/SEC-03 — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts**
+  - Evidência: Migration supabase/migrations/20261009055051_sec_rls_02_03_oraculo_uuid_contato.sql. Reverificação de 02/12 registrada no cartão (pg_get_functiondef com erro único 'contact_not_authorized' 42501)
+- **P1 SL-016 — Camada de dados sobre as RPCs novas**
+  - Evidência: src/hooks/team-chat/useTeamConversations.ts:25 rpc('get_team_inbox'); useTeamMessages.ts:72 rpc('get_team_messages_page'), :176 rpc('mark_team_conversation_read'), :93-101 useTeamReadState → status 'read' → TeamMessageItem.tsx:221 <MessageStatus>; useTeamReadState.ts:78 lê view team_message_read_state (security_invoker=true em views.md:579) e :112 realtime de team_message_receipts; useTeamMessageReactions.ts:76-78 realtime + :116 rpc toggle_team_reaction. Produção: as 4 funções em functions.md:211,212,287,536; tabelas team_* na publicação supabase_realtime (realtime.md:42-46).
+- **P1 U03 — Chip "E-mail (n)" na barra de abas do chat**
+  - Evidência: ConversationTabs.tsx:143-145 renderiza EmailUnreadChip só quando count > 0. RealtimeInboxView.tsx:225 chama useContactUnreadEmails, e a linha 419 passa emailUnread={{count, onOpen: abrirEmailDoContato}}.
+- **P1 U04 — Selo no ícone de e-mail do painel**
+  - Evidência: ContactActionButtons.tsx:143-146 usa useContactUnreadEmails e põe a contagem no nome acessível. A linha 190 passa badgeCount={emailUnread}, e o selo data-testid='contact-email-unread-badge' é renderizado em :104-106.
+- **P1 X057 — Vários segmentos por campanha**
+  - Evidência: A tabela talkx_campaign_segments existe em produção com CHECK de posição de 1 a 10, PK (campaign_id, segment_id) e RLS (tables.md:191). save_talkx_campaign_draft lê p_payload->'segment_ids', aceita de 1 a 10 sem repetidos e sincroniza (linhas 106-191 da SQL). snapshot_talkx_campaign_audience lê talkx_campaign_segments (linha 62) e conta count(DISTINCT). No front, useCampaignEditor.ts:1005 grava segment_ids, :760-767 calcula a união com countAudience(null, segmentIds), e TalkXCampaignWizard.tsx:468-492 tem a seleção múltipla com toggleSegmentId. Ressalva: talkx_campaign_segments tem 0 linhas em produção (SQL só leitura), então o fluxo nunca foi usado de verdade.
+- **P1 X061 — Bucket privado talkx-media**
+  - Evidência: storage.buckets talkx-media: public=false, file_size_limit=16777216. 8 policies talkx_media_* em storage.objects, todas restritas ao prefixo do profile. Upload em useTalkXMediaUpload.ts:205-208, usado pelo TalkXCampaignWizard e pelo TalkXMediaDropzone.
+- **P1 X062 — Assinar mídia do bucket no envio**
+  - Evidência: process-recipient.ts:49-52 lista os buckets, incluindo TALKX_MEDIA_BUCKET='talkx-media'. Por volta da linha 105 assina com createSignedUrl(path,300) e por volta das linhas 115-117 tira o nome do arquivo. O front grava a referência talkx-media/<profile_id>/<uuid>-<arquivo> (useTalkXMediaUpload.ts:173). SQL só leitura confirma que o bucket existe e é privado (storage.buckets: 1 linha, public=false). Ressalvas: 0 objetos no bucket, então nunca foi usado; não deu para confirmar o deploy da edge, porque o snapshot de edge-functions está desabilitado. Há também políticas de storage duplicadas e divergentes, umas pelo prefixo do profile_id e outras pelo auth.uid (policies.md:572-576).
+- **P1 X118 — Gerenciador de links rastreáveis no editor**
+  - Evidência: TalkXCampaignWizard.tsx:27 (import) e :753 (TalkXLinksManager renderizado), useTalkXLinks.ts. As funções talkx_upsert_link e talkx_delete_link existem em produção (snapshot functions/public).
+- **P1 X119 — Rascunho com segmentos, mídia, botões, dias**
+  - Evidência: save_talkx_campaign_draft, talkx_validate_interactive e talkx_campaign_send_payload existem em produção, e talkx_campaigns tem a coluna interactive. O editor usa em useCampaignEditor.ts:526,720. Nenhuma edge chama talkx_campaign_send_payload (grep em supabase/functions vazio); o envio é escopo de X127/X130.
+- **P1 X120 — Checagens de lançamento no servidor**
+  - Evidência: A função talkx_campaign_launch_checks existe em produção. O hook useTalkXLaunchChecks é chamado em TalkXWizardDelivery.tsx:23,428 e os bloqueios do servidor são exibidos na tela.
+- **P1 X129 — Anexar mídia por upload**
+  - Evidência: TalkXCampaignWizard.tsx:726 monta <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange}/>. O bucket talkx-media tem 8 políticas em policies.md.
+- **P1 X140 — RPC talkx_monitor_panel**
+  - Evidência: public.talkx_monitor_panel existe em produção e devolve kpis, vs_yesterday, spark, series, reply_peak e health.worker_state/motor (snapshot functions/public/talkx_monitor_panel__032f4b11625e13c0.sql:209-231). É consumida por useTalkXMonitorPanel.ts:113. Observação: o bloco 'forecast' volta sempre NULL (:220); isso está registrado em X146/X147.
+- **P1 X143 — Rota por situação + URL**
+  - Evidência: talkxRoute.ts:187 SCREENS inclui 'paused' e 'report'; :204-209 screenForStatus. TalkXView.tsx:438-443 faz o roteamento por status (paused→openPaused, completed→openReport).
+- **P1 X151 — Ações por linha: conversa, reenviar, bloquear**
+  - Evidência: TalkXRecipientRowActions está ligado em TalkXLiveMonitor.tsx:343. A conversa abre via openContactChat (TalkXRecipientRowActions.tsx:11 e :102). As RPCs retry_talkx_recipients e talkx_block_recipient existem em produção (functions.md). Ressalva: no Em andamento a tabela não tem ações por linha.
+- **P1 X156 — Tela 13 "Campanha pausada"**
+  - Evidência: TalkXView.tsx:531 renderiza <TalkXCampaignPaused>, e :439/:448 mandam as campanhas pausadas para ela. talkxRoute.ts:204 mapeia paused→'paused'.
+- **P1 Y16-01 — Botões Lista/Quadro/Agenda sem nome no celular**
+  - Evidência: src/components/tasks/shared/ModeSwitcher.tsx:34-35 aria-label={label} aria-pressed={active}; texto visual hidden sm:inline em :47
+- **P1 Y17-01 — Botões só de ícone sem nome (142 nós)**
+  - Evidência: aria-label em QueueCard.tsx:39,76,85; WarRoomAlertRow.tsx:35; WarRoomDashboard.tsx:107-109 (pontos citados pela auditoria)
+- **P1 Y17-02 — Barras de progresso sem nome (38 nós)**
+  - Evidência: WarRoomAgentCard.tsx:45, WarRoomQueueRow.tsx:41, queues/SLAAgentTable.tsx:96 com aria-label; varredura de <Progress em src: todos os 6 restantes também têm aria-label (Churn, Agents, Monitoring x3, Security)
+- **P1 Y17-03 — Rolagem horizontal no celular em /queues/comparison**
+  - Evidência: src/components/queues/QueuesComparisonDashboard.tsx:220 tabela dentro de <ScrollArea className="h-[300px] overflow-x-auto">; Table do shadcn já envolve em div overflow-auto (comportamento em aparelho real não testado)
+- **P1 Y17-04 — Contraste de selos (60 nós)**
+  - Evidência: Os 5 usos agora são text-[hsl(var(--warning-text))]/--destructive-text: QueuesComparisonDashboard.tsx:265-266, SLAEscalationPanel.tsx:21-22, AgentReassignmentPanel.tsx:80; o guard scripts/ci/tailwind-classes-de-token.unit.mjs existe; o grep não encontrou mais nenhum utilitário '-text' inválido em src.
+- **P2 A06B — Nome acessível do play com nome do arquivo**
+  - Evidência: src/components/inbox/tabs/AudioPlayButton.tsx:217-218 labeled() acrescenta o displayName; :224 aria-label={labeled(playing ? 'Pausar áudio' : 'Tocar áudio')}; teste src/components/inbox/tabs/__tests__/AudioPlayButton.test.tsx procura 'Tocar áudio recado.ogg'; usado em FileCard.tsx:152, FilesListView.tsx:140, FilesTableView.tsx:242. O cartão está desatualizado.
+- **P2 A11Y-06 — Barras de progresso sem nome**
+  - Evidência: src/components/ui/progress.tsx:18-20,27 nome padrão 'Progresso'; teste src/components/ui/__tests__/progress.test.tsx:7-8
+- **P2 A11Y-09 — aria-expanded em div**
+  - Evidência: src/components/dashboard/ProgressiveDisclosureDashboard.tsx:96-105 CollapsibleTrigger asChild envolve <button type="button">; usado por overview/GamificationSection.tsx:3
+- **P2 A2 — Quem pode inscrever terceiros em grupo**
+  - Evidência: policies.md: tcm_insert_member é a única policy de INSERT em team_conversation_members e usa WITH CHECK can_insert_team_conversation_member(). A função (functions/public/can_insert_team_conversation_member__ee2b7fbde5c30758.sql) só aceita member_role='member' vindo de admin/supervisor, de quem é 'owner' NAQUELE grupo, ou do criador se inscrevendo no grupo ainda vazio. Origem: migration 20261030160000. Membro comum não inscreve mais ninguém, que era o risco do cartão. Ressalva: o dono do grupo (pode ser um atendente) também inscreve. É coerente com create_team_group_conversation, que deixa qualquer usuário criar um grupo com membros (p_member_ids), mas é mais amplo que o texto literal 'só admin/supervisor'.
+- **P2 ARQ-NP3 — Política D2 ("só dentro do ZAPP") nas bolhas do chat**
+  - Evidência: src/components/inbox/MediaPreview.tsx:89-93: handleOpen agora abre o visualizador interno (setPreviewOpen → MediaPreviewDialog em :153); o window.open citado no cartão (:78-80) sumiu. grep window.open em src/components/inbox só acha LocationMessage, InteractiveMessage e MediaPreviewDialog.tsx:140. Esse último é o 'Abrir' de documento não-PDF, a exceção D2a que o plano aceita explicitamente (docs/design/PLANO_REDESIGN_ARQUIVOS_CHAT_PANEL_50_ETAPAS_2026-10-01.md:116, :201). O botão Baixar respeita canDownload (MediaPreview.tsx:55-58). O teste MediaPreview.teclado.test.tsx:111 cobre isso.
+- **P2 B14 — Cota realmente atômica e fechada**
+  - Evidência: supabase/functions/_shared/ai-guards.ts:194 (contador compartilhado fail-closed), :265 e :280 (erro na leitura da cota diária recusa a chamada, fail-closed), :271-273 (429 ao estourar a cota).
+- **P2 B6 — Toda chamada paga no ledger**
+  - Evidência: supabase/functions/voice-changer/index.ts:12 importa logAiUsageDetached e o chama em :175. tests/contracts/ai-provider-matrix.contract.test.ts cobre o voice-changer.
+- **P2 C-01 — Team Chat: sair/renomear grupo e transferir departamento**
+  - Evidência: TeamChatPanel.tsx:111-114 passa onRenameGroup/onLeaveGroup (que abrem GroupManagementDialog, :218-229, com leaveMutation → RPC leave_team_group) e onTransfer (que abre TransferConversationDialog, de transferência de PROPRIEDADE via transfer_team_conversation_ownership, useTeamChatMutations.ts:303). A transferência de departamento fica no menu do cabeçalho: 'Mover para outro departamento' (TeamChatHeader.tsx:256-260) abre MoveDepartmentDialog (:316), que usa useTransferConversationDepartment → RPC transfer_team_conversation_department (useTeamChatMutations.ts:345). A evidência anterior atribuía o departamento ao TransferConversationDialog, o que é impreciso, mas a função existe e está ligada. As RPCs existem em produção (functions.md).
+- **P2 C-03 — Convite de departamento (aceite)**
+  - Evidência: src/hooks/team-chat/useRedeemDepartmentInvite.ts:43 chama supabase.rpc('accept_department_invite'). EnterDepartmentByCode.tsx é renderizado em TeamChatPanel.tsx. A RPC existe em produção (snapshot functions.md).
+- **P2 C-07 — Histórico (Journey): ligações e e-mails**
+  - Evidência: JourneyTab.tsx:6,64 usa useJourneyTimeline; useJourneyTimeline.ts:44-45,65-66 importa useJourneyCalls/useJourneyEmails; JourneyStatsHero importado em JourneyTab.tsx:17
+- **P2 C-11 — Talk X: peças prontas não ligadas**
+  - Evidência: Cartão registra PR 3520 (01/12/2026) com conferência por peça; talkxCampaignDraft.ts apagado; resto (X078 visão geral, filtro A9 com DDL) foi movido para outros cartões. Não reconferi cada peça além do cartão
+- **P2 C-17 — Documentação dentro do app**
+  - Evidência: featuresSectionsData.ts:152-153 comentário C-17, carrinho removido; :382-399 FEATURE_GATES por estado real (push/SW); 'Agendar mensagem' (:222) mantido
+- **P2 CT-001 — Medição inicial cliques/segundos**
+  - Evidência: O arquivo e2e/contatos-linha-de-base-jornada1.spec.ts existe (PR 3516). Ressalva do próprio cartão: mede com backend mockado e não roda no CI.
+- **P2 CT-003 — 150+ contatos de teste no banco local**
+  - Evidência: scripts/db/seed-contatos-redesign-local.sql (166 linhas): ids 41-170, cerca de 170 contatos (PR 3516).
+- **P2 CT-082 — Trocar responsável 1 a 1 com histórico**
+  - Evidência: TrocarResponsavelDialog.tsx:12-19 (troca de um contato na ficha) montado em ContactDetailPanel.tsx:670 e ligado em ContactsView.tsx:357; histórico via gatilho trg_log_assignment_change e guarda trg_prevent_contact_assignee_hijack ativos em produção (snapshot triggers.md:36,38).
+- **P2 CT-49 — Rail "Envios hoje / 7 dias"**
+  - Evidência: src/hooks/integrations/useCatalogSendCounts.ts:46-50 lê catalog_send_stats (grao='dia'). O hook é chamado em ExternalProductManagement.tsx:288 e os números são passados ao rail em :997 e :1154. O rail mostra 'Hoje' e 'Últimos 7 dias' em CatalogRail.tsx:338-346. A tela tem rota: src/pages/lazyViews.ts:16. A view existe em produção (views.md:175) e respeita as permissões do usuário que consulta (security_invoker). A permissão de catalog_send_events (policies.md:84) libera tudo para admin e supervisor, então o gestor vê o volume da equipe toda. Ressalva: o bloco some quando não houve envio nos últimos 7 dias (CatalogRail.tsx:339).
+- **P2 CT-69 — Contraste dos badges Novo/Top/Promo ≥ 4,5:1**
+  - Evidência: ProductDetailDialog.tsx:412-413 usa bg-success/text-success-foreground e bg-warning/text-warning-foreground. Não sobra bg-emerald-500/orange-500/rose-500 em src/components/catalog (grep = 0). Os tokens variam por tema em src/styles/tokens.css:145-149,482-486.
+- **P2 DASH-033 — Análises/sentimento agregados**
+  - Evidência: useAIStats.ts:101 e useRecentAnalyses.ts:74 leem conversation_analyses via fetchAllRows (sem teto de 1000); troca pela RPC ai_sentiment_summary registrada como decisão do dono
+- **P2 DASH-060 — Presença real no ranking**
+  - Evidência: src/hooks/gamification/useLeaderboard.ts:178-196 deriva isOnline de useAgentPresenceMap cruzado com useTeamProfiles; RPC continua com is_active (limitação documentada).
+- **P2 DASH-063 — Série NPS no gráfico**
+  - Evidência: src/components/dashboard/SatisfactionMetrics.tsx:210,215 desenha <Line dataKey="NPS"> com eixo próprio; componente renderizado em DashboardView.tsx:17. Observação: V2 não envia pesquisa NPS, então em produção a série tende a ficar vazia.
+- **P2 DASH-067 — Ponderar por amostra**
+  - Evidência: src/hooks/dashboard/useSentimentTrend.ts:101-119: summarizeWindow soma as contagens e o total do período (percentual = Σcontagem/Σtotal) e pondera o score pelo total de cada dia. SentimentTrendChart.tsx:41-43 usa esse resumo nos períodos atual e anterior. O componente é renderizado em DashboardView.tsx, e a RPC sentiment_trend existe em produção (functions.md:423).
+- **P2 DASH-069 — Comparação temporal equivalente**
+  - Evidência: SentimentTrendChart.tsx:38-43 compara período atual × anterior; useSentimentTrend.ts:128-175 pede 2×dias à RPC sentiment_trend (generate_series) e separa as janelas.
+- **P2 DASH-073 — Alertas de IA por interface restrita**
+  - Evidência: src/hooks/analytics/useAIStats.ts:188-190 chama rpc('dashboard_sentiment_alerts') e lança erro (if (alertError) throw); a função está em produção (functions.md: public.dashboard_sentiment_alerts, authenticated); nenhuma leitura de audit_logs no hook
+- **P2 DASH-079 — Entradas vazias/NaN na previsão**
+  - Evidência: useDemandPrediction.ts:43 paraNumero + :62 descarta hora/contagem inválida; :132-134 filtra Number.isFinite e trata vazio; a leitura usa rpc('dashboard_hourly_volume', p_days 9) (:119) em vez do select cortado em 1000
+- **P2 DASH-082 — Frequência apresentada**
+  - Evidência: A opção 'Personalizada — Sob demanda' (ScheduledReportsManager.tsx:53) agora tem botão 'Enviar agora' (:170, sendNow) e next_send_at nulo (useScheduledReportConfigs.ts:53-55, AGENDAVEIS). O calendário fica em src/lib/scheduledReportSchedule.ts. Em produção há 0 configs, então o horário 08:00 BRT não foi observado ao vivo
+- **P2 DASH-088 — Estados de widget padronizados**
+  - Evidência: useSLAMetrics.ts:200-209 expõe isError/error/refetch; 'Tentar de novo' em AIQuickAccess.tsx e AIStatsWidget.tsx
+- **P2 DASH-093 — Fixtures de escala**
+  - Evidência: scripts/db-audit/dashboard-rls-authorization.test.sh tem o BLOCO E (650 NPS em nps_metrics, 1.200 análises em sentiment_trend; 13 ocorrências de 'BLOCO E|nps_metrics') e roda no db-guard
+- **P2 DIST-CFG — Preferência "método de distribuição" do usuário**
+  - Evidência: src/components/queues/queueDistribution.ts define least_busy/round_robin/skill. CreateQueueDialog.tsx:31,83 e EditQueueDialog gravam queues.distribution. A função do banco public.queue_pick_agent lê distribution (4 ocorrências no snapshot). useUserSettings não expõe mais auto_assignment_method (useUserSettings.test.tsx:150).
+- **P2 E15 — Gutter interno de Lista e Agenda**
+  - Evidência: src/components/tasks/TasksModule.tsx:326 raiz com px-4/md:px-[var(--layout-gutter)]; :407 contêiner rolável com pb-4/md:pb-[var(--layout-gutter)]; teste src/components/tasks/__tests__/TasksModule.gutter.test.tsx existe. Conferência visual em navegador não feita.
+- **P2 E22 — Auto-merge do PR de sync**
+  - Evidência: .github/workflows/types-sync.yml:780 `gh pr merge --auto --squash "$PR_NUMBER"`; últimos 3 runs types-sync = success (04/12).
+- **P2 E28 — UI de criação por chamada única e monitoring por instância**
+  - Evidência: src/hooks/inbox/useConnectionsManager.ts:224-234: createConnection (src/hooks/evolution/useEvolutionInstance.ts:15 → action 'create-connection', supabase/functions/evolution-api/index.ts:541) e em seguida handleShowQrCode. Polling por instância com controle de geração em :245+. Selo 'Sem credencial' em src/components/connections/ConnectionCard.tsx:157-183. Quem grava o estado: supabase/functions/connection-health-check/index.ts:857,1029. Banco de produção (só leitura): cron 'connection-health-check' '2-57/5 * * * *' ativo; último connection_health_logs.checked_at em 2026-12-05 03:02; 2 conexões em whatsapp_connections (connected:1, degraded:1). A prova de criação ponta a ponta com 2 instâncias reais na GO não dá para conferir só lendo.
+- **P2 E33 — Fechar alerta CodeQL #13**
+  - Evidência: Pela API do GitHub, o alerta #13 está state=fixed (fixed_at 2026-10-26, validation.ts:152). O #31 (validation.ts:224, jsonResponse) está dismissed como 'false positive' desde 06/11. Hoje supabase/functions/_shared/validation.ts:147-150 troca a mensagem 5xx por 'Internal server error', e :166-182 tem logServerError/internalErrorResponse. O caminho de origem do #31 (ai-proxy/index.ts:495, fail('NETWORK',502,errorText(netErr))) devolve a mensagem de erro de rede, não a stack, e só num diagnóstico que exige is_admin_or_supervisor (ai-proxy/index.ts:591). Risco residual baixo.
+- **P2 E41 — Nova conversa sempre com conexão**
+  - Evidência: src/hooks/chat/useNewConversation.ts:53 escolhe primeiro a conexão is_default e só depois a 1ª conectada. :133-136 bloqueia a criação e o envio quando connectionId é null (comentário E41). Commit 34b71483 (#3529).
+- **P2 E46 — Smoke E2E do Dashboard**
+  - Evidência: e2e/dashboard-smoke.spec.ts (PR #3500) com 4 testes: carga com KPI, 9 abas para admin, agente, vazio e erro. playwright.config.ts:65 o inclui no projeto chromium, e .github/workflows/ci.yml:555 roda --project=chromium. O backend é mockado: não prova RLS real, o que está fora do escopo deste cartão.
+- **P2 E86 — Supabase local p/ suíte logada**
+  - Evidência: e2e-logado.yml:34 é o job 'E2E logado (backend descartável)' e a linha 158 roda 'bash scripts/e2e-isolated/run.sh suite'. scripts/e2e-isolated/README.md:3 diz que roda sem credenciais de produção. gh run list --workflow e2e-logado.yml -b main: 5 últimos runs com success, em 04/12/2026
+- **P2 E94 — Envio real de localização confirmado no WhatsApp**
+  - Evidência: SQL somente leitura em produção (tnnnlkbymytvtqngbbqh): audit_logs com action='location_sent' = 8, o último em 2026-11-18 12:39Z; messages com type location, sender agent = 6, das quais 3 com status delivered/read, a última em 2026-11-18 12:38Z. O 'print' pedido no critério não é verificável por leitura, mas a entrega confirmada pelo WhatsApp já prova o envio
+- **P2 E98-B — Contraste no inbox (7 achados SERIOUS)**
+  - Evidência: e2e/inbox-contraste.spec.ts:24-59 abre /?view=inbox, roda o axe com as regras color-contrast e button-name e exige 0 violações (expect toHaveLength(0)). Roda no projeto chromium-authenticated (playwright.config.ts:134), que faz parte do e2e-logado.yml:51-58, e esses runs estão verdes na main em 04/12
+- **P2 EN-025/OTH-005 — Lista só por página no servidor**
+  - Evidência: A rota legada ainda está registrada (src/pages/ViewRouter.tsx:89 'gmail' -> GmailInboxView), mas a tela agora usa listQuery paginada, com pasta, busca, status e página indo ao servidor (src/components/gmail/GmailInboxView.tsx:46-67). useGmail.ts:43-47 diz que não existe mais caminho 'full'; a consulta é por .range (useGmail.ts:300) e a busca usa cursor p_after (useGmail.ts:260)
+- **P2 F29/TC-002 — Conversa direta sem duplicar**
+  - Evidência: Produção (snapshot functions/public/find_or_create_direct_conversation__7a922e575bf2c92d.sql:24-31 par ordenado v_a/v_b; :58-61 INSERT ... ON CONFLICT (direct_member_a, direct_member_b) WHERE type='direct' DO NOTHING; :65-71 relê o par se perdeu a corrida); indexes.md:747 idx_team_conversations_direct_pair único parcial (type='direct'); front chama em src/hooks/team-chat/useTeamChatMutations.ts:92
+- **P2 F35 — Fechar escrita em department_invites**
+  - Evidência: policies.md:196-198: public.department_invites tem só SELECT, INSERT e DELETE, todos exigindo is_admin(). Não há policy de UPDATE. A tabela nova department_invitations também está fechada: escrita só para admin, leitura para admin ou supervisor (policies.md:194-195). O front só cria e aceita convites pelas RPCs create_department_invite e accept_department_invite (useDepartmentManagement.ts:136, useRedeemDepartmentInvite.ts:43). As duas RPCs existem em produção (functions.md:21,119), e create_department_invite chama is_admin. grep em src não acha nenhum .from('department_invites').
+- **P2 F46/TC-004/TC-38 — Sair/remover membro com promoção de dono**
+  - Evidência: useTeamChatMutations.ts:242 chama rpc('leave_team_group') e :196 chama rpc('remove_team_member'). No banco, leave_team_group usa tcm.member_role e promove outro membro quando sai o último dono (functions/public/leave_team_group__19d37df376b8df0a.sql:22-40). UI ligada em TeamChatHeader.tsx:268-270 e GroupManagementDialog.tsx:40,78.
+- **P2 F59 — Recalcular público agendado**
+  - Evidência: O dono aprovou a política no ADR-007 D5 (docs/adr/ADR-007-multiplix-ponte-singu-canal-e-aptidao.md:78-93): no disparo recalcula-se a elegibilidade, não o público. multiplix-send/index.ts confere o opt-out logo depois do claim (:605-612) e de novo antes do envio (:934-940). Em produção, SQL só leitura: cron multiplix-send-trigger com '0-58/2 * * * *', active=true, última execução 2026-12-05 03:08 succeeded. O snapshot cron.md veio vazio. As RPCs list_multiplix_dead_letters e count_multiplix_dead_letters existem (functions.md:117,272).
+- **P2 F69/TC-62 — Busca no servidor**
+  - Evidência: src/components/team-chat/useTeamChatPanel.ts:303 chama supabase.rpc('search_team_messages'). A RPC existe no banco (functions.md:419). O hook é usado pelo TeamChatPanel.
+- **P2 F73 — Painel 01 completo**
+  - Evidência: Debounce de 300 ms na busca por texto: MultiplixView.tsx:354, que dispara sozinho depois da primeira busca. Vários papéis: MultiplixView.tsx:129. O filtro vai como p_roles para a RPC: supabase/functions/multiplix-dispatch/actions/audience.ts:110 aceita array de até 3, :580 envia p_roles. Ramo com busca sem acento: MultiplixView.tsx:131-133 e :281-285. A seleção sobrevive à troca de filtro: :302. Ressalva: a RPC roda no CRM externo, então o casamento por OU no servidor não foi conferido.
+- **P2 F73/TC-66 — Presença real**
+  - Evidência: TeamMemberProfileHeader.tsx:12,55 e TeamMemberDetails.tsx:19,48 usam useAgentPresenceMap() (tabela agent_presence existe em produção). Sobra: o hook useTeamPresence.ts continua sem uso.
+- **P2 F75 — Exclusões e públicos salvos**
+  - Evidência: <MultiplixSavedAudiences> renderizado em MultiplixView.tsx:800. Exclusões em :143,180,363,383. A edge registra 'audience.save' e 'audience.apply' em multiplix-dispatch/index.ts:418-419, e as tabelas multiplix_audiences e multiplix_audience_members existem em produção. Deploy da edge não verificável: o snapshot não tem a Management API.
+- **P2 F84 — Sala de retornos**
+  - Evidência: ReturnsRoom (MultiplixMonitor.tsx:100-160) usa useMultiplixReplies, que chama a action 'status' da edge (useMultiplixReplies.ts:264). Tem estados de carregando, erro com 'Tentar de novo' e vazio, e o botão 'Abrir conversa' abre o chat do contato. Está renderizado em MultiplixMonitor.tsx:546, e o monitor abre por MultiplixView.tsx:577. A edge devolve replied_at e reply_attribution (multiplix-dispatch/actions/lifecycle.ts:345-361). No banco de produção, as colunas multiplix_delivery_items.replied_at e reply_attribution existem (snapshot tables.md:138). Elas são preenchidas pela RPC attribute_multiplix_item_reply, chamada em supabase/functions/_shared/talkx-reply.ts:33. A PR #3589, aberta, é evolução (retorno vira tarefa), não faz parte deste item.
+- **P2 F94/TC-88 — E2E Team Chat**
+  - Evidência: e2e/team-chat.spec.ts existe (392 linhas), com 6 testes em :271-377: abrir grupo, enviar mensagem e conferir o que o backend recebe, reagir, silenciar, ticks de leitura (PE-70) e acessibilidade. Ele entra no projeto chromium-authenticated (playwright.config.ts:135, não está no testIgnore), que o e2e-logado.yml executa (:52-58, verde em 04/12). O critério do cartão é só o próprio arquivo. Ressalva: a sessão é falsa e o backend simulado (installFakeSession :142, page.route :146-249), então o teste não passa pelo banco real.
+- **P2 FASE7 — Relatórios: "Personalizada"**
+  - Evidência: O componente usado na tela (DashboardView.tsx:19,376 → src/components/dashboard/ScheduledReportsManager.tsx) mostra 'Personalizada — Sob demanda' (:53) e tem o botão 'Enviar agora' (:170-173), que chama a edge send-scheduled-report (src/hooks/dashboard/useScheduledReportConfigs.ts:95). Ao criar uma configuração custom, o próximo envio fica vazio (:55 do hook, AGENDAVEIS). O cron ignora custom (migration 20261120080000_scheduled_report_cron.sql:39), e a edge não agenda novo envio para custom (send-scheduled-report/index.ts:520, 737). A edge foi publicada em produção ('Deployed … send-scheduled-report' e 'PASS send-scheduled-report' no run 47316530639). Esse run terminou vermelho só pelo health check geral de 5xx (13%). Observação: src/components/reports/ScheduledReportsManager.tsx parece código morto, pois nenhum arquivo o importa.
+- **P2 FILA-AL — Alertas de fila "tempo de espera" e "mensagens pendentes"**
+  - Evidência: src/hooks/business/useQueueGoals.ts:62-66 define as 4 métricas (waiting_contacts, avg_wait_minutes, messages_pending, assignment_rate) e chama rpc_queue_goal_metrics. A função existe em produção (snapshot functions.md:404). QueuesView.tsx gera os alertas a partir dessas métricas.
+- **P2 GO-03 — Marcar mensagem como não lida**
+  - Evidência: MessageHoverToolbar.tsx:113-137 (usado por MessageBubble.tsx; item de menu l.211) grava is_read=false no Zapp via services/message-unread.service.ts:19-44 (checa erro e 0 linhas) e só depois tenta o provedor, engolindo notSupported/erro como log; evolution-api/index.ts:1550-1554 v2 usa /chat/markChatUnread, GO responde notSupported. O atendente não recebe mais erro (raio de impacto do cartão resolvido)
+- **P2 GO-04 — Sincronizar histórico da conexão**
+  - Evidência: ConnectionsView.tsx:115-123 trata data.notSupported/success=false com toast.warning 'Histórico não suportado' (antes era 'Sincronização concluída! 0 mensagens') e seta historyNotSupported; passado em l.271; ConnectionCard.tsx:240 esconde o item quando historyNotSupported
+- **P2 IA-017 — Allowlist de segredos por provedor**
+  - Evidência: validateAiProviderSecretBinding em ai-proxy/index.ts:135,377 e _shared/ai-generate.ts:575,663 (mapa AI_PROVIDER_SECRET_HOSTS em _shared/ai-provider-egress.ts)
+- **P2 IA-020 — Invalidar caches/acesso**
+  - Evidência: src/hooks/auth/useAuth.tsx:173-179: na troca de usuário remove e reseta as consultas guardadas; :243-255: um assinante de ['user-roles'] descarta os resultados quando o papel muda
+- **P2 IA-065 — Delimitar contexto profissional**
+  - Evidência: loadOperationalContext em supabase/functions/_shared/ai-conversation-pipeline.ts:405, chamado em ai-conversation-analysis/index.ts:99 (fila/canal/departamento no prompt e em coverage.operational). Versão da edge em produção NÃO VERIFICADA: snapshot edge-functions.md sem Management API.
+- **P2 IA-068 — Estimativa × medida**
+  - Evidência: ESTIMATED_SATISFACTION_LABEL em src/components/inbox/ai-tools/analysisConfigs.ts:94, usado em SummaryTab.tsx:74 e SentimentTab.tsx:50; send-scheduled-report/index.ts:783 usa 'Satisfação Estimada (IA) — média'. Nenhuma outra tela do src mostra customer_satisfaction da IA sem esse rótulo.
+- **P2 IA-070 — Detectar análise desatualizada**
+  - Evidência: fingerprintConversationContext (_shared/schemas.ts:88) gravado em ai-conversation-analysis/index.ts:324; analysisFreshness usado em AIConversationAssistant.tsx:34 (aviso role=status 'desde esta análise', linhas 366-374) e no HistoryTab.tsx:7 (StaleBadge).
+- **P2 IA-072 — Comparar original × reescrita**
+  - Evidência: src/lib/textDiff.ts existe; AIRewriteButton.tsx:13 importa AITextDiffPreview; botões 'Desfazer reescrita' (linha 117) e 'Comparar com o original' (linha 133); AIRewriteButton é montado em ChatInputArea/ChatInputToolbars/TeamChatInputArea.
+- **P2 IA-077 — Objeções no diálogo completo**
+  - Evidência: src/hooks/inbox/useObjectionDetector.ts:69-76 monta o diálogo 'Cliente:'/'Atendente:' em ordem de horário; o prompt (linha 119) manda ignorar objeção já superada.
+- **P2 IA-079 — Erros silenciosos das ferramentas**
+  - Evidência: SupervisorCopilot.tsx:161,188,191 lança CopilotError e mostra toast.error (197) e texto destrutivo (264); AISuggestions.tsx:130-131 trata lista vazia como erro; useUniversityHelp.ts:152-165 e useObjectionDetector já tratavam erro.
+- **P2 IA-087 — Validar citações**
+  - Evidência: supabase/functions/_shared/ai-citations.ts existe; chatbot-l1/index.ts:366 registra citation_invalid e :410-414 devolve matched_article_id/version validados. Ressalva: o bot está desligado em produção (feature_flags sem chave chatbot, 0 chatbot_flows ai_l1 ativos, 0 artigos publicados — consulta de hoje).
+- **P2 IA-090 — Revogar fontes em todas as camadas**
+  - Evidência: src/hooks/*/useKnowledgeBase.ts:165-185 exclui o artigo vinculado (article_id) antes do Storage; :47 invalida a query ['knowledge-base-search'].
+- **P2 IA-091 — Memória humana preservada com origem**
+  - Evidência: src/hooks/crm/useSalvarConversationMemory.ts:36-44 grava origem/natureza por item e :80 usa a RPC current_profile_id (existe em produção, functions.md:124); ConversationMemorySection é usado em ContactDetails.tsx. Tabela conversation_memory tem 0 linhas em produção.
+- **P2 IA-094 — Compromisso aprovado → tarefa**
+  - Evidência: src/components/inbox/contact-details/PromessaTarefaRascunho.tsx é usado em ConversationMemorySection.tsx; a chave idempotente está em src/lib/tasks/promiseTaskKey.ts.
+- **P2 IA-102 — Roteamento determinístico**
+  - Evidência: supabase/functions/_shared/ai-queue-policy.ts (com teste) é importado em ai-auto-tag/index.ts:15; dryRun em :76, :244, :357; ai-auto-tag é chamado pelo assistant-gateway (_shared/assistant-gateway.ts:252). Tela de simulação fica fora (decisão de produto).
+- **P2 IA-109 — Evitar loops**
+  - Evidência: O gatilho do bot (evolution-webhook-messages.ts:1404) fica dentro do bloco 'if (tx.outcome === 'inserted' && !key.fromMe ...)' (:1366-1413). Assim, ecos de mensagens próprias e reentregas que não inserem nada não acionam o bot. Há também idempotência por mensagem recebida (:912-922: client_message_id determinístico, com consulta prévia e 23505 tratado em :779). O cartão está defasado.
+- **P2 IA-111 — Inatividade real**
+  - Evidência: Servidor mede só mensagens (supabase/functions/ai-churn-analysis/index.ts:83); cliente usa updated_at+limit(500) (ChurnPredictionDashboard.tsx:64-66) mas rotulado como estimativa local (churnRisk.ts:36-43, ORIGEM_REGRA_LOCAL). Decisão de projeto registrada no cartão.
+- **P2 IA-113 — Score × probabilidade**
+  - Evidência: ChurnPredictionDashboard.tsx:234 'índice de risco (0–100, heurístico, não é probabilidade calibrada)'; :265 mostra N/100; ContactIntelligencePanel.tsx:131-132 rotula índice do CRM; CHURN_INDEX_METHOD em churnRisk.ts:36.
+- **P2 IA-133 — Ingestão segura de anexos**
+  - Evidência: supabase/functions/_shared/ai-attachment-guard.ts usado por ai-image-input.ts, ai-audio-input.ts e ai-kb-ingest/index.ts (status 'unsupported' com reason :193-215). UI da Base de Conhecimento não exibe o reason (fora declarado).
+- **P2 IA-149 — Separar administração e operação**
+  - Evidência: src/components/settings/AIProvidersManager.tsx:19,45-54 monta CRUD só para isAdmin e mostra aviso ao supervisor; matriz de papéis em src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx
+- **P2 IA-186 — E2E do percurso de IA**
+  - Evidência: e2e/ia-percurso.spec.ts existe (gerar→aplicar→enviar→histórico + 429/500) com backend mockado; versão contra IA real depende de IA-010
+- **P2 L-24 — Campos customizáveis de contato**
+  - Evidência: src/components/inbox/ContactDetails.tsx:18,164 importa e renderiza ContactCustomFieldsSection; seção usa useContactCustomFields (ContactCustomFieldsSection.tsx:29,60); tabela public.contact_custom_fields existe no snapshot de produção (tables/public/contact_custom_fields.md)
+- **P2 L-25 — Integração Bitrix24 (configuração pela tela)**
+  - Evidência: BitrixIntegrationView.tsx:14-15 explica que a URL é o segredo BITRIX_WEBHOOK_URL da edge e não pede mais URL/domínio; :44 chama bitrix-api. Ressalvas: docs/prod-readiness.md:262,320 registra o segredo BITRIX_WEBHOOK_URL ausente em produção (o teste da tela dá erro), e a PR aberta #3600 (chore-desliga-bitrix) tira o card do hub e faz bitrix-api/sync-call-records responderem 410
+- **P2 M-E30 — Rate limit nas edges expostas**
+  - Evidência: Busca por enforceRateLimit/RateLimit nos 4 index.ts devolveu 2 ocorrências em cada (elevenlabs-webhook, gmail-webhook, whatsapp-webhook, sync-call-records); exemplo: gmail-webhook/index.ts:76 `enforceRateLimit('gmail-webhook:'+IP, 300, 60_000)`. PR #3521.
+- **P2 OBS-1 — Alerta de desconexão do WhatsApp**
+  - Evidência: connection-health-check/index.ts:61-63 e :229-276 mandam push e e-mail (Resend) para admin e supervisor. No banco, cron.job 'connection-health-check:2-57/5 * * * *:true' está ativo em produção (consulta SQL de leitura).
+- **P2 PAR-077 — Roteador sticky + round-robin + skills**
+  - Evidência: Produção: queue_pick_agent lê sticky_enabled, round_robin e queue_skill_requirements e é chamada pelo trigger auto_assign_to_queue_agent (SQL pg_proc); UI src/components/queues/EditQueueDialog.tsx (PR #3522, commit 9afc5801e); requisitos de habilidade em SkillBasedRoutingSettings.tsx:66-116, montado em SettingsView.tsx:19
+- **P2 R2-INB-060 — Detalhes do arquivo após trocar de item**
+  - Evidência: src/components/inbox/tabs/FileDetailPanel.tsx:65-70: o erro agora fica preso à URL que falhou (failedUrl === displayUrl). Ao trocar de arquivo, a URL muda e o erro some; a renovação da URL também volta a mostrar a imagem. Isso cobre o critério 'reset do erro de imagem por item' sem precisar de key por item. O teste com rerender citado pelo outro agente (__tests__/FileDetailPanel.test.tsx:130) não foi conferido nesta revisão.
+- **P2 RES-PERSONALIZADA — Tile "Personalizada"**
+  - Evidência: O defeito original (DASH-082: 'grava custom sem executor') foi resolvido. Na tela, ScheduledReportsManager.tsx:53 mostra o tile 'Personalizada – Sob demanda' e o botão 'Enviar agora' (:170-173) chama a edge send-scheduled-report (useScheduledReportConfigs.ts:95). A edge não reagenda custom (index.ts:518-520, 737). O agendamento automático (migration 20261120080000) só pega frequências daily/weekly/biweekly/monthly. Produção, consulta só de leitura: cron.job 'send-scheduled-report-trigger' está ativo. Ressalvas: scheduled_report_configs tem 0 linhas em produção, então o tile nunca foi usado de verdade. O deploy da edge e a chave do provedor de e-mail não foram verificados (snapshot sem Management API).
+- **P2 S084 — JourneyStatsHero**
+  - Evidência: src/components/inbox/tabs/JourneyTab.tsx:17 importa e :150 monta <JourneyStatsHero>
+- **P2 SB-93 — Impacto de ligar a flag**
+  - Evidência: O critério do cartão é o próprio arquivo, e ele existe: docs/design/evidence/sidebar-3-secoes/flag-impacto.md, com gate, hooks, telas, o que escreve e a seção 'Erros conhecidos abertos' em :80-89. Os erros que ainda estão abertos pertencem ao SB-91 e ao SB-92
+- **P2 SEC-FRONTEND-02 — href sem validação (XSS no clique)**
+  - Evidência: src/lib/urlSafety.ts:24-32 isSafeExternalHref aceita só http/https/mailto/tel (bloqueia javascript:/data:); src/components/inbox/contact-details/Contact360Helpers.tsx:20 importa, :143 website e :253 redes sociais só viram <a> se passarem no guard, :120 logo via isSafeHttpUrl; teste Contact360Helpers.href-seguro.test.tsx; usado em ExternalContact360Panel.tsx. Outras fontes de href também filtradas: MessagePreview.tsx:72 regex só https?://, LinkPreview.tsx:22 isSafeUrl, EmailContactPanel.tsx:77 normalizeExternalUrl, link_preview vem de fetch-link-preview (URL http/https buscada).
+- **P2 SEC-GMAIL — OIDC Gmail bloqueante**
+  - Evidência: supabase/functions/gmail-webhook/index.ts:82-97 verificação OIDC bloqueante (GMAIL_OIDC_AUDIENCE/GMAIL_OIDC_EMAIL obrigatórios) antes de qualquer efeito; valores dos secrets da edge não são legíveis por leitura (snapshot edge-functions.md: Management API desabilitada).
+- **P2 SL-017 — Banner honesto da janela de bloqueio da Meta**
+  - Evidência: supabase/functions/evolution-api/index.ts:344 action 'maintenance-status'; src/components/alerts/EvolutionDisconnectBanner.tsx:9,31 usa useWhatsAppMaintenanceWindow; banner montado em src/pages/Index.tsx; merge #3529 e deploy-functions success 03/12.
+- **P2 SL-025 — Auto-merge do sync**
+  - Evidência: .github/workflows/types-sync.yml:780 'gh pr merge --auto --squash "$PR_NUMBER"'.
+- **P2 SL-050 — Zod no corpo do evolution-api**
+  - Evidência: supabase/functions/evolution-api/index.ts:68 importa EvolutionApiRequestSchema/parseBody/validationErrorResponse; :154-155 rejeita com 422 antes de chamar o provedor; validações extras por ação em :166,:182,:389; schema z.object(...).superRefine em supabase/functions/_shared/schemas.ts:887-912 (ação enum, instanceName, callDuration 1-15). Deploy de edge é automático no merge (deploy-functions.yml); versão implantada NÃO VERIFICADA (snapshot edge-functions.md sem Management API).
+- **P2 SL-070 — Fila offline (IndexedDB) e throttle com dedupe entre abas**
+  - Evidência: src/lib/offlineQueue.ts:19 banco 'zapp-offline-outbox', :197-198 driver IndexedDB, :17 lock entre abas (crossTabDrainLock); src/services/outbound-message.service.ts:441-448 sendOutboundMessage enfileira offline quando navigator.onLine=false, :452 crossTabSendDedupe.claim; drenagem useOfflineSendQueueDrain.ts:28 montada em App.tsx:140-145 via <DeferredHooks/> (:203); serviço usado por 14 módulos incl. hooks/realtime/messageSender.ts e inbox/chat/useChatPanelHandlers.ts.
+- **P2 SL-071 — Remover derivação por messages.length (status "Resolvidas")**
+  - Evidência: src/components/inbox/conversation-list/StatusChips.tsx:7,41 usa countByChip (conversation_status) — sem messages.length.
+- **P2 SL-149 — E2E fluxo de mensagens + runbook**
+  - Evidência: e2e/messaging.spec.ts:40 envia a mensagem pela fixture e espera ela aparecer. O spec está nos projetos chromium-authenticated (playwright.config.ts:91), firefox (:316) e webkit (:328), todos executados por e2e-logado.yml:52. Consulta da API do GitHub: 7 de 8 runs de 04/12 na main com conclusão success (1 failure às 17:26Z). Runbook: docs/INCIDENT-RUNBOOK.md:120 'Mensagens Não Estão Chegando'.
+- **P2 T1 — Painel "Inteligência Comercial" (briefing, DISC, gatilhos, rapport, horários, churn)**
+  - Evidência: src/components/inbox/ContactDetails.tsx:12,129-135 monta ContactIntelligencePanel numa SidebarSection do accordion ('Inteligência comercial'), com briefing, churn e horários (ContactIntelligencePanel.tsx:52-157) e estados de carregando/vazio (:183-198). DISC e rapport/gatilhos ficam na seção Singu (ContactSidebarSections.tsx:10). O painel é liberado pelo gate da linha 253, ligado à flag crm.integration, que está enabled=true e rollout 100 em produção (public.feature_flags). Os dados vêm da edge crm-integration (src/lib/crmIntegration.ts:20), que respondeu ao ping (alive, 364 ms). O cartão está desatualizado.
+- **P2 T77 — Responsivo (<1280 Sheet, 390 px)**
+  - Evidência: src/components/calls/TelefoniaView.tsx:10,75-76,235,299-311: abaixo de xl(1280) o detalhe abre em Sheet. src/components/calls/CallHistoryTable.tsx:7 usa CallRowMobile (arquivo existe).
+- **P2 T86 — E2E Telefonia no CI**
+  - Evidência: .github/workflows/e2e-logado.yml:64 roda --project=chromium-telefonia, firefox-telefonia e webkit-telefonia, definidos em playwright.config.ts:117,371,377. Na execução mais recente do E2E logado na main (run 47421681642, 04/12/2026), o job 'deslogado-secundario (--project=chromium-telefonia ...)' terminou com conclusion=success, e as 5 execuções anteriores também ficaram verdes.
+- **P2 TL-001 — E2E "wizard advances to step 2" vermelho**
+  - Evidência: O teste está ativo em e2e/talkx.spec.ts:213, e não há skip nem fixme no arquivo (grep vazio). A quarentena está vazia (e2e/quarantine.js:22). Os shards do e2e-logado.yml:52-58 incluem firefox-talkx e webkit-talkx. Os 5 últimos runs do e2e-logado na main deram success: 47421681642 e 47417639797, ambos de 2026-12-04, e outros três.
+- **P2 X003 — Base de demonstração das 17 telas**
+  - Evidência: ls -la e2e/fixtures/talkx-demo/: 17 fixtures, nenhuma de 3 bytes (02=2263 … 17=608); a 15 (209 B) registra 'aplicavel:false'.
+- **P2 X004 — Régua visual (print ao lado do mock)**
+  - Evidência: e2e/talkx-visual.spec.ts: viewport 1672×941 (l.25), telas 01-17 com existe:true, exceto a 15 (l.108, não se aplica); .github/workflows/e2e-talkx.yml roda em pull_request (l.26-29).
+- **P2 X048 — Estados WhatsApp desconectado / CRM indisponível / sem permissão**
+  - Evidência: crm-integration/index.ts:1018 action 'availability'; src/components/talkx/TalkXSegments.tsx:44 useTalkXServiceStatus({ crm: true }); teste TalkXSegments.crmIndisponivel.test.tsx. Deploy da edge NÃO VERIFICADO (o snapshot edge-functions.md está sem a Management API).
+- **P2 X051 — Fluxo único pausar/retomar/cancelar nas 5 telas**
+  - Evidência: TalkXOverview.tsx:572 <TalkXLifecycleDialog controller={lifecycle} />; TalkXCampaignPaused usa useTalkXLifecycleWith (PR #3511), com teste src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx.
+- **P2 X052 — Aba e campanha na URL**
+  - Evidência: src/components/talkx/talkxRoute.ts:46 OPEN_TARGETS ['campaign','segment','template'], l.103 readOpenTarget(params,'campaign'); o E2E abre /?view=talkx&campaign=camp-501&screen=monitor (e2e/talkx-visual.spec.ts:102).
+- **P2 X058 — Fila por segmento e lista paginada**
+  - Evidência: As RPCs talkx_campaign_queue_by_segment, talkx_campaign_segment_progress e talkx_campaign_recipients_page estão vivas (functions.md:253). TalkXCampaignReport.tsx:126 chama a fila por segmento e :371 renderiza TalkXSegmentProgressTable. TalkXRecipientsTable (paginada pelo servidor) é usada por TalkXLiveMonitor e TalkXCampaignRunning. Report e Monitor estão montados em TalkXView.tsx. O nome planejado talkx_campaign_segment_queue virou queue_by_segment.
+- **P2 X059 — Campanha recorrente**
+  - Evidência: talkx_campaigns.recurrence_frequency existe (information_schema). talkx-scheduler/index.ts:58 chama schedule_next_talkx_recurrence. cron talkx-scheduler-1min ativo (cron.job). UI em TalkXCampaignScheduled.tsx:193-200.
+- **P2 X060 — Dias da semana e "não perturbe"**
+  - Evidência: Colunas send_weekdays e respect_dnd em talkx_campaigns (information_schema). Motor: _shared/talkx-window.ts:26-40, talkx-send/index.ts:939,1046 e process-recipient.ts:551. dnd_hours fica em talkx_settings (talkx-send/index.ts:533-543). Tela: TalkXLimitsDialog.tsx:133.
+- **P2 X064 — Envio interativo com fallback**
+  - Evidência: talkx-send/process-recipient.ts:37 importa _shared/talkx-interactive-send.ts. postTalkxInteractive em :295-303 envia sendButtons/sendPoll e cai para texto reserva quando o provedor recusa (comentário em :514).
+- **P2 X065 — A/B completo com vencedor**
+  - Evidência: talkx_campaigns.ab_enabled e ab_winner_variant_id existem (information_schema). RPCs decide_talkx_ab_winner e set_talkx_campaign_ab citadas no card. useTalkXAbStats → TalkXAbTestResults em TalkXCampaignRunning.
+- **P2 X067 — Envio de teste com trilha e limite**
+  - Evidência: A tabela talkx_test_sends existe com RLS (leitura do dono/admin, escrita só pela service_role) (tables.md:213). talkx-send/index.ts:262-281 lê o limite em talkx_settings (padrão 5), conta pela conexão numa janela de 10 min e devolve 429; :355 grava a auditoria. TalkXTestSendCard (src/components/talkx/tracking) está montado em TalkXWizardDelivery.tsx:487. Ressalva: 0 linhas em talkx_test_sends em produção; o deploy da edge não foi verificado.
+- **P2 X070 — Tabela de motivos de supressão**
+  - Evidência: Tabela talkx_suppression_reasons com guard (functions.md). Coluna reason_code em talkx_blacklist (information_schema). useTalkXSuppressionReasons e SuppressionReasonsDialog usados em TalkXSuppression.tsx. Ressalva do próprio card: o modal de editar ainda usa os 6 motivos fixos.
+- **P2 X071 — Trilha da supressão e fim do DELETE físico**
+  - Evidência: talkx_blacklist tem removal_reason e import_batch_id (information_schema). Funções talkx_blacklist_audit_trigger e talkx_blacklist_no_delete vivas. TalkXSuppression.tsx:498-509 grava e limpa removal_reason. Nenhum .delete() em useTalkXSuppression ou TalkXSuppression (grep).
+- **P2 X077 — KPIs da Visão geral vindos da RPC**
+  - Evidência: TalkXOverview.tsx:298-306 lê current e previous de useTalkXOverviewStats (hook em src/hooks/integrations/useTalkXOverviewStats.ts:78, RPC talkx_overview_stats), com comparativo do período anterior. TalkXOverview está montado em TalkXView.tsx. O cartão está defasado: os KPIs não são mais calculados no navegador.
+- **P2 X080 — Ações de linha persistidas**
+  - Evidência: src/components/talkx/useCampaignRowActions.tsx:168-176 pausa exige motivo e passa motivo; TalkXOverview.tsx:108-120 roteia para useTalkXLifecycle; talkx-send/index.ts:498-510 grava p_pause_reason; RPCs duplicate_talkx_campaign/delete_talkx_campaign no functions.md
+- **P2 X107 — Catálogo "Filtros disponíveis"**
+  - Evidência: TalkXSegmentBuilder.tsx:62 (busca sem acento), :351-363 (busca e 'Nenhum filtro encontrado'), :376 (draggable). Fica fora o arrastar no celular, como o cartão declara.
+- **P2 X121 — 3 confirmações gravadas + quem lançou**
+  - Evidência: useCampaignEditor.ts:1056 chama a rpc confirm_talkx_campaign_launch, que existe em produção. talkx_campaigns tem as colunas launch_confirmations e launch_confirmed_by.
+- **P2 X123 — Restaurar rascunho inteiro**
+  - Evidência: useCampaignEditor.ts:12,526,720 chama hydrateTalkxInteractive ao carregar a campanha, junto com o passo, os filtros e o público já restaurados.
+- **P2 X130 — Botões na campanha**
+  - Evidência: Coluna talkx_campaigns.interactive com CHECK talkx_campaigns_interactive_valid em produção. TalkXCampaignWizard.tsx:733 tem o <TalkXInteractiveEditor>. A edge envia o CTA da campanha (talkx-send/process-recipient.ts:516 e :672). A prévia de Entrega recebe o interactive (TalkXWizardDelivery.tsx:482). O deploy da edge não foi verificado: o snapshot de edge-functions está vazio.
+- **P2 X131 — Resumo da campanha calculado no servidor**
+  - Evidência: useWizardAudienceSummary.ts:43 usa a RPC talkx_resolve_audience, que existe em produção (functions.md). É chamado em TalkXCampaignWizard.tsx:72 e repassado à Entrega (TalkXWizardDelivery.tsx:18 wizardAudienceNumbers).
+- **P2 X133 — Passo Entrega completo**
+  - Evidência: TalkXWizardDelivery.tsx:147-152 tem dias da semana e 'Todos os dias'; :71/:79 leem dnd_hours e daily_limit_per_connection; :137 mostra o fuso. O editor grava send_weekdays/respect_dnd pela RPC de limites (useCampaignEditor.ts:1147-1155). As colunas send_weekdays e respect_dnd existem em produção (talkx_campaigns.md:210-211).
+- **P2 X136 — Modal "Confirmar disparo" com 3 confirmações**
+  - Evidência: useCampaignEditor.ts:1056 chama confirm_talkx_campaign_launch com as 3 confirmações. Em produção existem as colunas launch_confirmations, launch_confirmed_by e launch_confirmed_at (talkx_campaigns.md:207-209) e a RPC confirm_talkx_campaign_launch (functions.md).
+- **P2 X144 — Hooks das RPCs com realtime/degradado**
+  - Evidência: Os 5 hooks existem e são usados: useTalkXMonitorPanel, useTalkXRecipientsPage, useTalkXSegmentProgress, useTalkXServerResumePrecheck e useTalkXCampaignTimeline (src/hooks/integrations). Para o modo realtime/degradado, TalkXLiveMonitor.tsx:142 usa refetchInterval = liveChannel.live ? false : panelPollMs.
+- **P2 X149 — Card "Fila por segmento"**
+  - Evidência: A RPC talkx_campaign_queue_by_segment está em produção. TalkXCampaignReport.tsx:126 faz a consulta e :371 renderiza <TalkXSegmentProgressTable>.
+- **P2 X150 — Tabela unificada de destinatários**
+  - Evidência: O mesmo <TalkXRecipientsTable> aparece no Monitor (TalkXLiveMonitor.tsx:325) e no Em andamento (TalkXCampaignRunning.tsx:915), alimentado pela RPC paginada talkx_campaign_recipients_page.
+- **P2 X159 — "Checklist para retomar"**
+  - Evidência: src/components/talkx/TalkXCampaignRunning.tsx:17-18,715,904 renderiza TalkXResumeChecklist; tela montada em TalkXView.tsx:574; RPCs vivas no banco: log_talkx_campaign_checklist(p_campaign_id,p_items) e talkx_campaign_resume_precheck (functions.md:278,475)
+- **P2 Y09/Y10/Y12 — E2E navegação, tarefas/quadro, busca global**
+  - Evidência: tarefas-quadro.spec.ts está no projeto deslogado 'chromium' (playwright.config.ts:64-65), que roda no ci.yml:555. navegacao-modulos.spec.ts e busca-global-paleta.spec.ts caem no chromium-authenticated (playwright.config.ts:134-135), presente nos 3 shards autenticados do e2e-logado.yml:52-58. gh run view da última execução do E2E logado (04/12): os jobs authenticated 1, 2 e 3 de 3 terminaram em success; as últimas 5 execuções foram success. A quarentena (e2e/quarantine.js) está vazia.
+- **P2 Y11 — E2E telefonia**
+  - Evidência: Os projetos chromium-telefonia, firefox-telefonia e webkit-telefonia (playwright.config.ts:117,371,377) formam o grupo deslogado-secundario no e2e-logado.yml:64. gh run view da última execução: job 'deslogado-secundario, --project=chromium-telefonia...' terminou em success. O único test.fixme do spec (telefonia.spec.ts:297) registra um defeito de produto (número fora do Brasil vira +55), não uma falha de cobertura do CI.
+- **P2 Y22-6 — Downloads do catálogo (CSV e fotos) ignoram can_download**
+  - Evidência: O download de fotos tem trava: SendProductDialog.tsx:184 (useDownloadPermission), :363 (sem permissão → notifyDownloadBlocked) e :371; sendProductUtils.ts:187-188 recusa sem canDownload. useDownloadPermission lê profiles.can_download, que existe em produção (tables/public/profiles.md:79, NOT NULL default false, com o trigger prevent_can_download_escalation). O CSV saiu do produto: catalogExport.ts:4-11 só exporta a URL pública do PromoGifts, e grep de '.csv'/'text/csv' em src/components/catalog sem testes não acha nada. O cartão está defasado.
+- **P2 037/046/074 — Ler histórico antes de aceitar**
+  - Evidência: Produção: pg_proc tem talk_me_list_pending_messages (SECURITY DEFINER, revalida membro ativo da fila ou admin, feature_flags 'inbox.talk-me' = true em produção). Front: src/features/talk-me/useTalkMeQueue.ts:523 chama a RPC. TalkMeView.tsx:706-716 tem o botão 'Ver histórico'; o painel de :865-910 mostra os estados carregando, erro com nova tentativa e pronto. 'Ler mensagem completa' em :688. O cartão está desatualizado.
+- **P2 077/DASH-076 — Observado × estimado; metodologia**
+  - Evidência: src/hooks/business/useDemandPrediction.ts:51-95,119 usa RPC dashboard_hourly_volume (existe em producao) com observado de hoje e backtest; src/components/dashboard/DemandPrediction.tsx:30,105-111,162 mostra 'Observado (hoje)' e erro medio; usado em DashboardView.tsx:13
+- **P2 145/146/147/IA-144 — Painel × modal, teclado, estados visuais, legibilidade**
+  - Evidência: src/components/inbox/chat/ChatToolPanels.tsx:13 (carregamento/erro dentro do painel); ChatToolPanels.test.tsx:49-100 (estados + legibilidade, sem text-[9px]); UniversityHelp.tsx:46 e ferramentas-ia.anuncio-estado.test.tsx:214 (atalho Ctrl+Enter só na ferramenta ativa); HistoryTab.tsx:38-49 (estado desatualizado); e2e a11y-*.spec.ts. Cartões 145-147 defasados
+- **P3 A7C/TC-009 — Recibos e reações com conversation_id forçado**
+  - Evidência: triggers.md:153-156: team_reactions_force_conversation_id_trig (BEFORE INSERT OR UPDATE), team_receipts_fill_conversation_id_trig (BEFORE INSERT OR UPDATE) e team_receipts_no_own_sender_trig (BEFORE INSERT), todos ativos. As duas funções de força sempre gravam NEW.conversation_id a partir de team_messages (sem condição IS NULL) e dão erro se vier nulo. team_receipts_no_own_sender recusa recibo do próprio remetente. O front grava via RPC mark_team_conversation_read, que só cria recibo de mensagem de outra pessoa (useTeamMessages.ts:171-177).
+- **P3 ACH-2/SL-246 — Escolha de saída de áudio / alto-falante**
+  - Evidência: CallDialog.tsx:85-94 detecta se o navegador tem setSinkId; :110-113 lista os aparelhos audiooutput; :217-223 chama setSinkId no elemento 'sip-remote-audio', criado em SipCallAdapter.ts:19,191-194; :363-375 o botão 'Saída de áudio' só aparece onde há suporte. CallDialog é usado em OutboundCallDialog.tsx:33 e IncomingCallAlert.tsx:215. A troca física de fone/alto-falante não foi testada em aparelho real.
+- **P3 B13 — ai-auto-tag/auth_test.ts no CI**
+  - Evidência: O arquivo foi renomeado para supabase/functions/ai-auto-tag/auth.test.ts. Os 2 Deno.test (:46, :61) não têm mais ignore e sobem o handler real handleAiAutoTag (index.ts:46) em 127.0.0.1. O job edge-contracts (.github/workflows/ci.yml:253-274) coleta git ls-files 'supabase/functions/**/*.test.ts' e roda deno test com --allow-net=127.0.0.1.
+- **P3 C-05 — Encaminhar arquivo (aba Arquivos)**
+  - Evidência: O cartão está desatualizado: não há mais nenhum 'Disponível em breve' em src/components/inbox/tabs/. FilesTab.tsx:408 openForward é ligado ao cartão (:582), à seleção em lote (:541) e ao painel de detalhe (:601/:609). :655 abre <ForwardMessageDialog> -> :417 forwardMediaMessages (useForwardMedia.ts:194), que copia o arquivo no storage e chama sendOutboundMessage (a fila real de envio). FilesTab é montado em ConversationTabContent.tsx:33,189. Botões Encaminhar: FileCard.tsx:187, FilesListView.tsx:145, FilesTableView.tsx:246, FileDetailPanel.tsx:190.
+- **P3 C-09 — "Histórico de envio" de mensagem**
+  - Evidência: MessageHoverToolbar.tsx:7 importa MessageSendHistorySheet. :217-224 cria o item de menu 'Histórico de envio' só para mensagens do atendente, e :235 renderiza o Sheet. A toolbar é usada por MessageBubble.tsx:11. A linha do tempo (messageSendTimeline.ts:36-46) usa colunas reais de messages (status, status_updated_at, delivery_attempt_count, delivery_claimed_at), que chegam ao front porque realtime.service.ts:144-145 faz select('*') e realtimeUtils.ts:144-155 repassa os campos.
+- **P3 CT-011 — Busca na 1ª letra com destaque**
+  - Evidência: Ligado na UI: ContactsView.tsx:17 importa ContactToolbar, e ContactToolbar.tsx:104 renderiza ContactSearchV2Field. O campo usa useContactSearchV2, que busca já na 1ª letra (useContactSearchV2.ts:14 e :152, sem tamanho mínimo, só busca !== ''), com debounce de 300 ms ou menos. Respostas atrasadas são descartadas pela geração (:170). A busca chama a RPC local search_contacts (contact.service.ts:38). O trecho encontrado aparece destacado no nome, apelido, empresa e cargo (ContactToolbar.tsx:363-375), além de HighlightText no nome em ContactsTable.tsx:233, ContactCard.tsx:217 e ContactListItem.tsx:139. A RPC também procura em 7 colunas: isso inclui nome e empresa e não descumpre o critério 'nome do contato ou empresa, destaque'. Por isso o defeito apontado antes não se sustenta. Ressalva menor: nos cards da grade, a empresa aparece sem destaque (ContactCard.tsx:224, texto puro); no menu suspenso da busca ela é destacada. O tempo de resposta real em produção não foi medido.
+- **P3 CT-025 — Contagem exata + anúncio por leitor de tela**
+  - Evidência: src/components/contacts/ContactsView.tsx:278-282 <p className=sr-only role=status aria-live=polite> anuncia 'N contatos na tela, de TOTAL no total'; ContactResultsSummary.tsx:64 'Exibindo X–Y de TOTAL' com aria-live=polite; TOTAL = total_count da RPC (src/hooks/crm/useContactsSearch.ts:145). O cartão pedia 'aria-live no resumo' e agora existe.
+- **P3 CT-034 — Perfil Singu na ficha**
+  - Evidência: ContactDetailPanel.tsx:206-211 aba 'Perfil Singu'; :315-390 SinguTab via useContactSidebar (edge crm-integration) com DISC/VAK/Big Five/MBTI/Eneagrama/Temperamento e estados loading/desligado/erro/não encontrado; :917-918 renderiza. Produção: feature_flags crm.integration enabled=true (SQL somente leitura). Gate de build isExternalConfigured (VITE_*) não conferido no Vercel; é o mesmo gate do sidebar do inbox, que já funciona.
+- **P3 CT-040 — Contato sem vínculo Singu**
+  - Evidência: ContactDetailPanel.tsx:351-358: com status not_found mostra 'Este contato ainda não tem perfil no Singu.' e o botão 'Buscar no CRM'; ContactsView.tsx:354-355 liga onBuscarCRM ao ContactCRMDialog quando a flag CRM está ligada (crm.integration=true em produção).
+- **P3 CT-061 — Conversar com um toque**
+  - Evidência: Botão 'Conversar' na ficha (ContactDetailPanel.tsx:657-662 onClick onOpenChat) além de card/lista/tabela (ContactContentArea).
+- **P3 CT-52 — Botão "Enviar produto" no perfil do contato**
+  - Evidência: ContactDetailPanel.tsx:686-705 abre o ExternalProductCatalog com o contato já escolhido (presetContact) e desabilita o botão quando o contato não tem WhatsApp. O contato segue até SendProductDialog.tsx:113,179,651, e o envio grava contact_id em useCatalogContactSearch.ts:105. O painel é usado em ContactsView.tsx. Produção, consulta de hoje: catalog_send_events tem 2 linhas, as 2 com contact_id. Não dá para provar que alguma saiu do perfil, porque não existe coluna que guarde de onde veio o envio.
+- **P3 CT-64 — Filtro "Novidades" com contagem vinda da edge**
+  - Evidência: supabase/functions/promogifts-catalog/index.ts:194-204 (aplicarContagemCanonicaDeNovidades, com .gt('novelty_expires_at', now)) e o mesmo critério na listagem em :415. O front leva o filtro is_new (ExternalProductManagement.tsx:480,593). Deploy da edge NÃO VERIFICADO: o snapshot de edges está desligado por falta de token.
+- **P3 CT-97 — Manifesto de edges = versão deployada**
+  - Evidência: deploy-functions.yml:229 roda generate-manifest --check. Com SUPABASE_ACCESS_TOKEN (:238-244, falha se o token faltar), :456 e :569 rodam collect-remote.mjs, que exige igualdade local/remoto (scripts/edge-deploy/README.md:23-28). As 4 execuções de deploy-functions na main de 01/12 a 03/12 deram success. A de 04/12 (run 47316530639) falhou só no passo 23, 'Verificação de saúde pós-deploy', depois da conferência com o remoto. O token existe e o --check remoto roda.
+- **P3 DASH-001 — Versão publicada identificada**
+  - Evidência: vite.config.ts:8,22,30 grava o commit (VERCEL_GIT_COMMIT_SHA) em /version.json e em __ZAPP_BUILD_ID__. src/main.tsx:24 registra no log e src/lib/deployment-update.ts:72 consulta a versão. Conferido hoje: 'curl https://zapp-web-v2.vercel.app/version.json' devolveu buildId f5a8168ff1d8, igual ao HEAD da main (git rev-parse HEAD). O que está em produção é identificado e bate com o repositório.
+- **P3 DASH-016 — Revalidar aba ao perder papel**
+  - Evidência: src/components/dashboard/DashboardView.tsx:103 faz `setTab(OVERVIEW_TAB)` se a aba saiu de visibleTabs; :104 activeTab derivado; :196 `<Tabs value={activeTab}>` e :197 DashboardTabs com activeTab. Commit fd9867a19 (#3581) descreve causa e teste. Critério 'aba vedada não fica aberta' atendido.
+- **P3 DASH-036 — Ativas com DISTINCT no servidor**
+  - Evidência: src/hooks/analytics/useRealtimeDashboard.ts:157-170 chama supabase.rpc('dashboard_active_conversations') sem .limit(5000); a RPC existe em produção (snapshot functions.md:125, SECURITY INVOKER, grant para authenticated); o hook é usado em src/components/dashboard/overview/DashboardKpiRow.tsx e NowPanel.tsx.
+- **P3 DASH-043 — Deltas imutáveis**
+  - Evidência: useRealtimeDashboard.ts:338-342 copia minuteCountRef.current para const mensagensNoMinuto e zera antes do setState, e o updater usa a cópia. O lote pending é copiado e zerado antes do updater (:318-319).
+- **P3 DASH-049 — Respostas fora de ordem**
+  - Evidência: src/hooks/gamification/useLeaderboard.ts:73,86-87,95,115 usa um contador de requisição (requisicaoRef) e descarta a resposta obsoleta antes e depois da segunda leitura; o erro só aparece para a requisição atual. useNPSSurveys.ts (useNPSMetrics) usa a flag 'vivo', zerada no cleanup do efeito quando periodDays muda.
+- **P3 DASH-057 — Período das metas na interface**
+  - Evidência: useGoalsDashboard.ts:116-128 confere o dia a cada 60 s (dayTick) e recalcula dateRange = goalPeriodRange(period) na virada do dia; dateRange alimenta as consultas (:150,162,172). useGoalNotifications.ts:190 recalcula goalPeriodRange a cada checagem.
+- **P3 DASH-074 — Tendências de IA corretas**
+  - Evidência: src/hooks/analytics/useAIStats.ts:81 com previous===0 devolve {direction:'up', change:current, percentage:0, semBase:true}, então não sai mais '+100%'. A tela usa o semBase: AIStatsWidget.tsx:32 e :55 mostram '+N' em vez de '%', e AIQuickAccess.tsx:59-64 mostra '+N no período'. Os dois componentes estão montados: DashboardWidgetRenderer.tsx:19 e DashboardView.tsx:10. Critério 'Base zero sem 100%' satisfeito; o cartão está defasado.
+- **P3 DASH-087 — Endurecer alterações**
+  - Evidência: src/hooks/dashboard/useScheduledReportConfigs.ts:136-140 faz delete().eq('id').select('id') e lança erro quando volta 0 linhas. src/components/dashboard/ScheduledReportsManager.tsx:177-193 pede confirmação ('Excluir relatório agendado') antes do deleteConfig.mutate. O caminho está montado: DashboardView.tsx:19. Observação: src/components/reports/ScheduledReportConfigs.tsx:70-77 ainda faz o delete sem conferir linhas, mas é código morto (o único que importa esse arquivo é reports/ScheduledReportsManager.tsx, e nenhum arquivo de src importa este). O critério vale para o fluxo em uso.
+- **P3 DIF-2 — "Ver no CRM" no Resumo Comercial**
+  - Evidência: src/components/inbox/tabs/SalesViewTab.tsx:32 tem a ação 'Ver no CRM →', que chama onTabChange('crm'). Ela está montada em src/components/inbox/chat/ConversationTabContent.tsx:169 com onTabChange passado, e a aba crm é renderizada em ConversationTabContent.tsx:161-164 (Crm360Tab). O design pedia exatamente isto: docs/design/PLANO_PAINEL_DIREITO_TABBED.md:193 diz "Ver no CRM" → aba CRM 360° central. Logo, o link interno é o planejado, e a dependência 'URL do Singu' do cartão não se aplica. A auditoria de 28/11 também registra o item como entregue (docs/audits/funcionalidades-pendentes-2026-11-28/06-contatos-crm-email.md:187, #2690).
+- **P3 E-10 — Eliminar componentes duplicados**
+  - Evidência: As cópias da raiz já não existem: ls src/components/dashboard/MetricComparison.tsx e src/components/BulkActionsBar.tsx falham. A guarda src/components/__tests__/componentesDuplicados.test.ts existe. Os 3 pares que restam estão justificados no cartão como distintos de propósito.
+- **P3 E100 — "Edge contracts" obrigatório**
+  - Evidência: .github/workflows/ci.yml:253 job edge-contracts sem filtro `if`/paths; :461 ci-gate needs inclui edge-contracts e o bloco if exige edge-contracts == success; o baseline (scripts/ci/github-settings-baseline.json) tem '✅ CI Gate (required check)' como check obrigatório, então Edge contracts barra o merge. Defeito cosmético: o comentário em ci.yml:257-258 ainda diz 'não é required check ainda (E100 adiciona após 7 dias verde)' e está desatualizado.
+- **P3 E12 — Preset órfão "Pipeline vazio/Criar Deal" e placeholder da paleta**
+  - Evidência: src/components/CommandPalette.tsx:80 placeholder 'Buscar módulo… (ex: tarefas, chatbot)'; `git grep 'Criar Deal\|Pipeline vazio' -- src` só encontra testes: src/components/ui/__tests__/EmptyState.test.tsx:19, que prova que o preset saiu, e ContactViewsJ.redesign.test.tsx:63, que é a visão de funil de Contatos e não o preset.
+- **P3 E30/E37/E73 — allowed_actions / validity checks / limpeza de artifacts**
+  - Evidência: Medição administrativa ativa: no log do settings-guard de 04/12 (run 47369791721), 'actions: OK' e 'selected actions: OK' com SETTINGS_GUARD_TOKEN. Baseline: allowed_actions 'selected' com 15 padrões; secret_scanning_validity_checks fica fora porque exige plano pago (comentário em security_and_analysis). Limpeza de artifacts: os 13 workflows com upload-artifact têm retention-days em todos os uploads (contagem por arquivo, por exemplo ci.yml 2/2 e e2e-logado-isolado.yml 4/4).
+- **P3 E31 — Varredura final sem "pipeline" como id**
+  - Evidência: E12 fechado. `git grep "'pipeline'" -- src` sem testes deixa só 3 linhas legítimas: src/hooks/system/useNavigationHistory.ts:112 LEGACY_BOARD_VIEW_ID (redireciona link antigo), src/hooks/crm/useContactsSearch.ts:20 (modo de visão de Contatos) e src/hooks/ui/useNavShortcuts.ts:11 (comentário que registra a remoção de KeyP). `git grep '"pipeline"' -- src` sem testes não retorna nada.
+- **P3 E47 — Web Vitals reais**
+  - Evidência: package.json:89 tem @vercel/speed-insights ^2.1.1. src/main.tsx:41 faz o import dinâmico de initSpeedInsights, e src/lib/speed-insights.ts chama injectSpeedInsights() em tempo ocioso. O coletor fala com /_vercel/* no mesmo domínio, o que a CSP (vercel.json:51, connect-src 'self', e ainda só Report-Only) permite. Não confirmei se há datapoints chegando no painel da Vercel.
+- **P3 E53 — Resumo de drift em 1 linha**
+  - Evidência: Em scripts/db-audit/check-migration-drift.mjs, a linha :157 monta `${version} | disco | ledger | motivo` e :1131-1134 imprime essas linhas primeiro no stdout quando há drift (também em :1111). A regex DIVERGENCE_LINE_RE está em :1011. Rodei `node --test scripts/ci/migration-drift-stdout.unit.mjs`: pass 2, fail 0. O script roda na CI em db-migrate.yml:245 e :1493.
+- **P3 E67 — Cache do Bun**
+  - Evidência: grep 'bun/install/cache' .github/workflows: ci.yml:61,101,143,239,296,366,511,685; db-guard.yml:191; e2e-baselines.yml:79; e2e-logado.yml:119 (passo 'Cache do Bun')
+- **P3 E69 — Paralelizar ci.yml**
+  - Evidência: Em ci.yml só há 2 'needs:': a linha 280 (build depende de typecheck e unit-tests) e a 461 (ci-gate). Os jobs security (347), e2e (493) e edge-contracts (253) não têm needs, e o job lint-and-typecheck não existe mais. Runs de CI na main verdes em 04/12 (gh run list)
+- **P3 E77 — Bump semanal de toolchain**
+  - Evidência: scripts/ci/bump-toolchain.mjs existe: lê toolchain.json, consulta as releases e escreve em GITHUB_STEP_SUMMARY (linha 111). Roda em branch-hygiene-audit.yml:61 com cron '56 7 * * 1' (linha 22), toda segunda; o teste scripts/ci/toolchain-schedule.unit.mjs:10-12 trava essa ligação. O script só avisa, não abre PR, o que cobre o critério (script + agenda)
+- **P3 E81/SL-031 — Ajuste Playwright**
+  - Evidência: Plano: 'retries 2 só logados, trace retain-on-failure, video off'. playwright.config.ts:26 tem RETRIES_LOGADOS = CI ? 2 : 0, :35 retries 0 global, :44 trace 'retain-on-failure' e :45 video 'off'. A regra é travada por scripts/ci/playwright-config-e81.unit.mjs
+- **P3 E88 — E2E de PR só Chromium**
+  - Evidência: No E2E de PR (ci.yml:554-555) firefox-auth e webkit-auth saíram; ficaram chromium-* e email-navy em webkit/firefox, mantidos de propósito (comentário em ci.yml:558-575). firefox-auth e webkit-auth rodam em e2e-logado.yml:61 e e2e-logado-isolado.yml:163
+- **P3 EVO-1 — Público por linguagem natural**
+  - Evidência: src/lib/multiplix-frase.ts:119 interpretarFrase (+ src/lib/__tests__/multiplix-frase.test.ts); MultiplixView.tsx:9 importa, :406-417 interpretar() aplica roles/ramo/uf/search sem disparar busca, :650-700 campo 'Descrever o público' sem flag + chips 'Entendi:' (data-testid multiplix-frase-entendido); view montada em src/pages/ViewRouter.tsx:101; commit 3be1ea554 (#3591). Critério 'frase → filtros mostrados' atendido.
+- **P3 F10 — Documentação do filtro de data**
+  - Evidência: docs/design/ARQUIVOS_FILTRO_DATA.md (252 linhas); os 14 caminhos citados existem no HEAD (filesPeriod.ts, PeriodFilterSelector.tsx, FilesTab/Toolbar/Content, filesSort.ts, useFilesViewState.ts, useContactMedia*.ts e testes) — conferido por script
+- **P3 F27 — Resolver em lotes de 1.000**
+  - Evidência: supabase/functions/multiplix-audience/index.ts:112 RESOLVE_RPC_MAX_ROWS=1_000, :161-185 planResolveBatches reparte em lotes e lança MultiplixPolicyLimitError acima de 10.000; :270-273 erro nomeado multiplix_resolve_truncated com count:'exact' (:553,:584), devolvido em :660-665; front chama via src/hooks/integrations/useMultiplixAudience.ts:9,112 e trata multiplix_over_policy_limit em MultiplixSavedAudiences.tsx:25. RPC Singu (_foreign/singu/20261005103000) devolve empresa_papeis e last_interaction_at (:49), edge repassa para elegíveis (:347-352). Deploy da edge não conferível pelo snapshot (Management API desabilitada em edge-functions.md).
+- **P3 F43/TC-37 — Contrato de reação**
+  - Evidência: useTeamMessageReactions.ts:116 chama supabase.rpc('toggle_team_reaction'). Em produção a RPC devolve jsonb {action, emoji} (functions/public/toggle_team_reaction__*.sql:2,35,43). O front atualiza a tela antes da resposta e não lê o retorno (onMutate/onSettled :121-136). O hook é usado em useTeamChatPanel.ts:118. Na prática o contrato ficou em jsonb, porque o único consumidor não depende do formato. Ressalva: não achei a decisão registrada em ADR. A policy team_message_reactions_insert (policies.md:475) continua permitindo INSERT direto, mas só para membro da conversa, então não é brecha.
+- **P3 F6 — constant-condition + ban-ts-comment**
+  - Evidência: scripts/ci/eslint-baseline.json: 0 ocorrências de no-constant-condition e de @typescript-eslint/ban-ts-comment. grep '@ts-ignore|@ts-nocheck' em src só acha 3 comentários de teste dizendo que não usam.
+- **P3 F61 — Rascunho com colar imagem**
+  - Evidência: src/hooks/chat/__tests__/useTeamChatDraft.colar-imagem.test.tsx:73-92 testa handlePaste: imagem acima de MAX_TEAM_CHAT_FILE_SIZE é recusada com toast e sem upload, imagem dentro do limite é enviada. Ligado na tela em TeamChatInputArea.tsx:141 (onPaste={draft.handlePaste}), e o componente é renderizado por TeamChatPanel.tsx:14. O critério do cartão era só o teste de handlePaste.
+- **P3 F62 — Leitura/reprodução e respostas**
+  - Evidência: evolution-go-adapter.ts:226-233 converte o recibo do GO para PLAYED. evolution-webhook-msg-handlers.ts:107 mapeia PLAYED para 'read'. Com 'read', chama record_talkx_recipient_receipt (:219-233) e record_multiplix_item_delivered com p_event='read' (:269-276). As respostas são atribuídas por evolution-webhook-messages.ts:3 (attributeTalkXReply e attributeMultiplixReply). Risco não comprovado: no adaptador (:233), qualquer estado de recibo desconhecido (ex.: retry, sender, server-error) também cai em PLAYED e conta como lido. Não deu para confirmar quais estados o Evolution GO manda de fato (não há tabela com o payload bruto).
+- **P3 F70 — Fundação visual (tokens)**
+  - Evidência: `grep -c 'px\]'` dá 0 nos quatro arquivos de src/components/multiplix/ (MultiplixView, MultiplixMonitor, MultiplixConnectionPicker, MultiplixSavedAudiences). O cartão contava 8+3 ocorrências. A regra é travada pelo teste src/components/multiplix/__tests__/fundacaoVisual.test.tsx. Os valores arbitrários que sobram não são px (max-h-[30rem] e text-[hsl(var(--primary-text))] em MultiplixMonitor.tsx), então ficam dentro do critério 'zero px arbitrário'.
+- **P3 F71 — Nav + rota /multiplix**
+  - Evidência: src/routes/AppRoutes.tsx:185 tem `<Route path="/multiplix" element={<Navigate to="/?view=multiplix" replace />} />`, então o link direto passa a funcionar. A permissão continua valendo pela navegação: src/services/navigation.service.ts:60 exige 'multiplix.dispatch.create'. O teste é src/routes/__tests__/AppRoutes.multiplixCurta.test.tsx.
+- **P3 F88/TC-81 — Realtime robusto**
+  - Evidência: Os três pontos do critério estão no código. (1) Log de queda: src/hooks/team-chat/useTeamConversations.ts:130-132 e useTeamMessages.ts:137-139 registram CHANNEL_ERROR e TIMED_OUT. (2) Recarga ao reconectar: useTeamMessages.ts:140-142 refaz a página quando o canal se inscreve de novo (jaInscrito). A lista não recarrega ao reconectar, mas consulta de novo a cada 30 s (refetchInterval: 30000, :109). (3) removeChannel ao sair: :134 e :144. A lista só é usada em um lugar (TeamChatView.tsx:33), então o nome de canal fixo 'team-chat-updates' não causa conflito. Há testes em src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx e useTeamMessages.canal-e-reconexao.test.tsx.
+- **P3 F88 — Testes unitários no ci.yml**
+  - Evidência: O job edge-contracts (.github/workflows/ci.yml:252-273) roda deno test em todos os supabase/functions/**/*.test.ts. Isso inclui _shared/__tests__/multiplix-eligibility.test.ts, multiplix-send/index.test.ts (personalização :37-69, backoff MX05 :2086 e MX02 :2643) e multiplix-dispatch/actions/__tests__/lifecycle.test.ts. O comentário em ci.yml:256 diz que o job não é obrigatório, mas está desatualizado: o CI Gate exige edge-contracts (ci.yml:461). Na última execução da main (run 47418648101, 04/12), 'Edge contracts' e o CI Gate passaram.
+- **P3 F99 — Grafo + CHANGELOG do módulo**
+  - Evidência: docs/multiplix/CHANGELOG_MULTIPLIX.md existe (29 linhas) e é conferido por src/__tests__/multiplix-changelog-registry.test.ts. Está referenciado em CHANGELOG.md:33, docs/README.md:23 e docs/COMPLETE_SYSTEM_FEATURES.md:982,994. A parte do grafo no plano (GRAPH_REPORT.md commitado) foi descartada de propósito: graphify-out/ está no .gitignore:118 e o CHANGELOG.md:33 registra que o grafo é artefato local.
+- **P3 GO-06 — Ver status/stories dos contatos**
+  - Evidência: Critério do cartão é 'find-status-messages → notSupported (EVENT_IGNORE_STATUS=true, GO_GAPS D5)': evolution-api/index.ts:1581 goHistoryNotSupported na GO; useWhatsAppStatus.ts:146-149,246,260 memoriza a instância sem Status e para de consultar; WhatsAppStatusSection.tsx:109 retorna null sem stories (sem erro na tela); seção ligada em ContactSidebarSections.tsx:65. Ausência de stories na GO é limitação planejada, não bug
+- **P3 GO-09 — Grupos: info do convite e mensagens temporárias**
+  - Evidência: Critério do cartão é 'inviteInfo/toggleEphemeral → sem rota': evolution-api/index.ts:1624-1631 notSupported na GO; GroupEvolutionDialogs.tsx:69 e :171 chamam markUnsupported; l.44 semPrevia libera entrar no grupo sem prévia; GroupsView.tsx:48 esconde 'mensagens temporárias' após a recusa (useUnsupportedActions.ts, persistido em sessionStorage). Degradação tratada, sem botão quebrado permanente
+- **P3 I-1265 — Reação cross-team no Team Chat**
+  - Evidência: Ledger de produção (snapshot migrations.md:687) tem 20260930260000_team_reaction_membership_guard; corpo ao vivo functions/public/toggle_team_reaction__*.sql:14-25 deriva a conversa da mensagem com JOIN team_conversation_members e RAISE 'not_member'
+- **P3 I-1266 — get_team_messages_page quebrada / recursão tcm_select_own**
+  - Evidência: migrations.md:688 aplicada 20260930280000_team_rpc_ambiguity_and_tcm_recursion; policies.md:466 tcm_select_own usa is_team_conversation_member (SECURITY DEFINER, sem recursão); front chama a RPC em src/hooks/team-chat/useTeamMessages.ts:72
+- **P3 I-1267 — Guards Multiplix fail-open**
+  - Evidência: migrations.md:690 aplicada 20260930300000_multiplix_guards_fail_closed; corpos ao vivo enforce_multiplix_dispatch_mutability__*.sql:14 e enforce_multiplix_recipient_mutability__*.sql:16 têm RAISE 'multiplix_guard_auth_role_undefined' (fail-closed)
+- **P3 I-378 — Auto-delete de branch pós-merge**
+  - Evidência: `gh api repos/adm01-debug/Zapp_Web_V2 --jq .delete_branch_on_merge` → true (ao vivo); scripts/ci/github-settings-baseline.json merge.delete_branch_on_merge=true; .github/workflows/branch-hygiene-audit.yml existe. Só a issue #378 segue aberta (burocracia)
+- **P3 IA-106 — Contexto correto para o bot**
+  - Evidência: chatbot-l1/index.ts:224-231 busca as 15 últimas mensagens filtradas por contato e conexão. :240-242 tira a mensagem de entrada duplicada e :246 inverte para a ordem cronológica. As respostas do bot são gravadas com sender 'agent' (evolution-webhook-messages.ts:770) e por isso viram 'assistant' no histórico. Evidência verificável: os artigos entram com a tag 'KB:' (:291) e a resposta cita matched_article_id (:301, :362, :412). Ressalva: o bot está desligado em produção (veja IA-107), então nada disso roda hoje.
+- **P3 IA-121 — Contrato único de transcrição**
+  - Evidência: supabase/functions/ai-transcribe-audio/contrato.test.ts:13,71 cobre ALLOWED_LANGUAGES de _shared/schemas.ts; MAX_AUDIO_SIZE 25MB em index.ts:36.
+- **P3 IA-162 — Público em linguagem natural → filtro**
+  - Evidência: Ligado na tela: TalkXView.tsx:49 e :770 carregam TalkXSegments, que monta TalkXSegmentBuilder. O construtor chama useTalkxAi com kind segment_suggestion (TalkXSegmentBuilder.tsx:100-123), converte a resposta em regras tipadas (sugestaoParaRegras, src/hooks/talkx/talkxAiSuggestions.ts:74), descarta as inexistentes e oferece Desfazer. A edge supabase/functions/talkx-ai/index.ts:205 valida a saída. Em produção, só leitura: a edge talkx-ai responde (ping alive=true) e talkx_settings.ai_insights=true, com orçamento de 20 USD. A trilha talkx_ai_requests tem 0 linhas: o recurso funciona, mas ninguém usou em produção ainda (não é defeito). O cartão 'BLOQUEADO' está defasado.
+- **P3 L-CI/SL-174 — Guard de layout no CI (trava do shell)**
+  - Evidência: .github/workflows/ci.yml:189-190 tem o passo '🧭 Layout-guard nas views roteadas (0 violações)', que roda `node scripts/ui-audit/layout-guard.mjs` (sai com exit 1 quando há violação, layout-guard.mjs:224-226). Os testes de unidade dele estão em ci.yml:184-185. Ressalva: o guard tem um ponto cego em telas embrulhadas por provider, registrado em L27.
+- **P3 M07 — Documentação da aba Arquivos**
+  - Evidência: O critério é 'doc em docs/design': existem docs/design/ARQUIVOS_FILTRO_DATA.md e docs/design/ARQUIVOS_MINIATURAS_E_FIGURINHAS.md, que citam os arquivos reais (src/lib/filesPeriod.ts, src/hooks/chat/useFilesViewState.ts, useContactMedia.ts, src/components/inbox/tabs/Files*).
+- **P3 OBS-2 — View slo_inbound_latency_daily**
+  - Evidência: A migration 20261204130000_obs2_slo_inbound_latency_daily.sql está no ledger de produção (snapshot migrations.md:1196), e o snapshot da tabela conversation_sla lista a view public.slo_inbound_latency_daily (tables/public/conversation_sla.md:37), com GRANT SELECT para authenticated. O caminho até a tela fecha: useSLOLatency.ts:42 lê a view; SLOLatencyCard é renderizado em SLAMetricsDashboard.tsx:155, que é renderizado em DashboardView.tsx:353.
+- **P3 Q07/S50 — Documentação**
+  - Evidência: docs/design/CONTROLES_VOLUME_SIDEBAR.md existe. Linhas 1-5 se apresentam como 'Documento de estado real' da etapa S50, e o texto descreve os 6 botões com os arquivos reais (Sidebar.tsx, SoundVolumeControl.tsx, MediaVolumeControl.tsx). O critério do cartão é só 'docs/design', e está atendido.
+- **P3 S43 — Contraste por elemento no alto-contraste**
+  - Evidência: O critério (medição por elemento) está cumprido: VERIFICACAO_S38_S41_S42_S43_2026-10-02.md:258-290, 44 elementos medidos no alto-contraste. O defeito do chip 'Todas' (2,40:1) que o outro agente apontou já foi corrigido: src/styles/accessibility.css:55-64 tem a regra '.high-contrast:not(.dark) .status-chip-active { color: hsl(var(--accent-foreground)) }' (8,77:1). StatusChips.tsx:46 ('Todas') e :72 aplicam a classe status-chip-active, e o teste StatusChips.contrasteChipAtendendo.test.tsx:122-178 confere a regra. Só o texto do PLANO_SALESVIEW_JOURNEY:445/474 ficou defasado
+- **P3 SEC-ELEVEN — Replay/insert no webhook ElevenLabs (IA-WEBHOOK-001)**
+  - Evidência: supabase/functions/elevenlabs-webhook/index.ts:17-19,105-139: dedupe_key estável com índice único ux_audit_logs_dedupe_key ('replay deduplicado'); :176 devolve 500 em falha
+- **P3 SEC-FRONTEND-01/SEC-SAIDAS-03 — Figurinha p/ bucket público; JWT para host não validado**
+  - Evidência: MessageBubble.tsx:39-60: figurinha recebida é copiada para o caminho do usuário e não publica mídia de conversa no bucket público. useTalkXTemplates.ts:4,244-248 manda o JWT só para SUPABASE_URL de @/config/supabase, não para o VITE_SUPABASE_URL injetado
+- **P3 SL-001 — Merge do PR #1343**
+  - Evidência: gh api repos/adm01-debug/Zapp_Web_V2/pulls/1343 → merged_at 2026-10-01T14:46:52Z ('chore(db): sincronizar artefatos derivados do banco').
+- **P3 SL-027 — Política Deno/lock**
+  - Evidência: scripts/ci/DENO_REPRODUCIBILITY.md e scripts/ci/deno.lock existem (ls).
+- **P3 SL-032 — approvals, audit prod bloqueante, husky, Node 24**
+  - Evidência: .github/workflows/ci.yml:387 audit-prod.mjs --level high no job security; :461 CI Gate exige needs.security success (:479); .husky/{commit-msg,pre-commit,pre-push}; .nvmrc=24; package.json:156 node>=24. approvals: scripts/ci/github-settings-baseline.json required_approving_review_count=0 é decisão registrada do dono (AGENTS.md 'Mergeie sem aprovação PR sua pronta'), então o item pendente 'approvals' foi descartado por decisão.
+- **P3 SL-061 — Evolution webhook sem assinatura**
+  - Evidência: supabase/functions/evolution-webhook/index.ts:46-55 EVOLUTION_WEBHOOK_ENFORCE padrão 'token' (rejeita sem token; valor inválido lança erro); valor ao vivo do secret não legível por leitura.
+- **P3 SL-081 — README de canais, tipos derivados, fábrica de queryKeys**
+  - Evidência: src/hooks/team-chat/README.md (contrato de canais, verificado por __tests__/contratosModulo.test.ts); src/hooks/team-chat/queryKeys.ts importado por 22 arquivos de hooks/components; teamChatTypes.ts:1-15 deriva de Database['public']['Tables'] (comentário SL-081 F51).
+- **P3 SL-090 — noImplicitAny**
+  - Evidência: tsconfig.app.json:18 "noImplicitAny": true.
+- **P3 SL-145 — Tabela canônica do perímetro**
+  - Evidência: docs/agentes/github-ci.md:23 'Perímetro do GitHub — estado canônico' + scripts/ci/github-settings-baseline.json + scripts/ci/github-settings-guard.mjs
+- **P3 SL-184 — docs/DB-INVENTORY.md**
+  - Evidência: docs/DB-INVENTORY.md existe (302 linhas) e é gerado a partir de supabase/schema-catalog.json, com propósito, status e consumidores de cada tabela; último commit em 04/12. A guarda scripts/ci/db-inventory-doc.unit.mjs roda no CI (ci.yml:166 `node --test scripts/ci/*.unit.mjs`).
+- **P3 SL-198 — Timeline de envio por mensagem**
+  - Evidência: src/components/inbox/chat/MessageHoverToolbar.tsx:217-221 tem o item 'Histórico de envio' no menu das mensagens do agente, que abre MessageSendHistorySheet (:235). MessageHoverToolbar é montado em MessageBubble.tsx:214. Há teste em __tests__/MessageHoverToolbar.historico-envio.test.tsx. O erro por tentativa fica a cargo do SL-197.
+- **P3 SL-222 — Duplicata useDebounce.test**
+  - Evidência: find: só src/hooks/__tests__/useDebounce.test.ts
+- **P3 T78 — Contraste WCAG 3 temas**
+  - Evidência: docs/design/telefonia-baseline-2026-09-29/contraste.md existe (173 linhas, medido em 08/10/2026) e usa como critério 'tabela ≥4,5:1 ou resíduo registrado' (linhas 7-8). Os pares que não passam estão na tabela com a marca 'resíduo' (linhas 84-98; por exemplo --warning sobre --card dá 2,14 no tema claro). Há guarda em src/components/calls/__tests__/telefoniaContraste.test.tsx. O aceite do cartão (medir e registrar) está atendido.
+- **P3 TL-002 — Hook morto com DELETE físico**
+  - Evidência: src/hooks/integrations/useTalkXSuppression.ts não tem mais .delete(). Só exporta as funções de atividade e estatística (:71, :83, :181, :218, :283), e essas são usadas em src/components/talkx/TalkXSuppression.tsx:311, :312 e :434. Um teste de guarda impede a volta do hook: src/hooks/integrations/__tests__/useTalkXSuppression.hook-morto.test.ts.
+- **P3 U05/U06 — Testes a11y/tempo real; documentação**
+  - Evidência: Os três arquivos existem (ls): src/components/inbox/chat/__tests__/EmailUnreadChip.a11y.test.tsx, src/hooks/gmail/__tests__/useContactUnreadEmails.realtime.test.tsx e docs/design/EMAIL_NAO_LIDO_ALERTAS.md. As dependências U03 e U04 constam como prontas em docs/pendencias/_ordem.md:70-71. O cartão não tem critério de aceite específico ('—'). Não rodei os testes.
+- **P3 X050 — Trocar window.confirm**
+  - Evidência: Busca por 'window.confirm' e 'confirm(' em src (Talk X, fora de testes): só aparecem comentários e controller.confirm() (useTalkXLifecycle.tsx:459). TalkXTemplateEditor.tsx:28,87 usa useTalkXConfirm; as linhas 229, 311, 386 e 554 chamam await confirmar(PRESETS_DO_PRODUTO.*). O diálogo é renderizado em {dialogo} (l.813).
+- **P3 X053 — Cabeçalho com trilha e indicador**
+  - Evidência: TalkXView.tsx:661-675: ModuleHeader com breadcrumb={moduleTrail(activeTab, activeSub)} (função na l.81) e ActiveCampaignIndicator, que abre a campanha por onView. O ModuleHeader exibe a trilha (kit/primitives.tsx:69-72). No Monitor, a trilha é clicável e volta à lista (TalkXView.tsx:642).
+- **P3 X054 — Busca ⌘K do módulo**
+  - Evidência: useTalkXCommandItems.ts:90-140 traz campanhas, segmentos e templates do banco (talkx_campaigns, l.41-45). Cada item abre pela URL: replaceTalkXRoute({campaignId}) na l.99 e replaceTalkXOpenRoute segment/template nas l.120/139. openTalkXItem (l.25-30) dispara popstate quando o Talk X já está aberto. O hook está ligado em CommandPaletteHost.tsx:29, que é montado por GlobalKeyboardProvider.tsx:156. As telas leem a rota: TalkXSegments.tsx:87 e TalkXTemplates.tsx:132.
+- **P3 X055 — Prancha TalkXKit e matriz tela×estado**
+  - Evidência: src/components/talkx/__dev__/TalkXKit.tsx (349 linhas, com as seções Estados e Modais Críticos, l.196-215) está registrada em ViewRouter.tsx:100,134 como 'talkx-kit', com a trava isTalkXKitEnabled, e carregada sob demanda por lazyViews.ts:60. O estado forçado ?talkxState funciona no TalkXQueryBoundary (kit/states.tsx:374-389). A matriz tela×estado é gerada em docs/talkx/ESTADOS.md por scripts/talkx/gen-estados.mjs. Ressalva menor: useTalkXServiceStatus não lê o estado forçado, mas isso não faz parte do critério do cartão.
+- **P3 X076 — Infra de IA (talkx-ai)**
+  - Evidência: A tabela talkx_ai_requests existe e talkx_settings tem ai_daily_requests_per_user=20, ai_monthly_budget_usd=20 e ai_insights=true (SQL). A edge talkx-ai está no deployment-manifest.json:2815. useTalkxAi é usado em kit/insight.tsx, TalkXSegmentBuilder e TalkXCampaignWizard. Ressalva: 0 requisições registradas até hoje, então o uso real em produção não foi comprovado.
+- **P3 X111 — Tela 03 com rota e breadcrumb**
+  - Evidência: O construtor tem rota própria '?view=talkx&tab=segments&segment=<id>&mode=edit|new' em src/components/talkx/segments/talkxSegmentsRoute.ts:1-11, usada em TalkXSegments.tsx:22,82-83,126-147 (ler a rota ao abrir e ao voltar no navegador), :260-263 (pushTalkXSegmentsRoute ao abrir) e :278 (limpar ao sair). A trilha 'Talk X › Campanhas › Segmentos' fica em TalkXSegments.tsx:384-390. A trilha é só texto, sem links, mas o critério de aceite pede apenas a rota própria.
+- **P3 X112 — Lista lateral "Meus segmentos"**
+  - Evidência: SegmentSideList.tsx:35-38 tem as abas Todos/Meus/Favoritos; o filtro 'Meus' usa created_by === currentUserId (:146). A busca está em :121,144,172, os filtros de status e origem em :185-186, e a estrela de favorito com atualização otimista em :126-130. A lista está ligada em TalkXSegments.tsx:19,425 (coluna) e :436 (gaveta). O campo is_favorite existe na tabela de produção talkx_segments (snapshot tables/public/talkx_segments.md), e a ordenação usa esse campo em useTalkXSegments.ts:936.
+- **P3 X122 — Wizard no shell (teclado, saída com pendência)**
+  - Evidência: src/components/talkx/TalkXCampaignWizard.tsx:185 mostra ModuleBreadcrumb. O rodapé fixo fica em :239-243 ('sticky bottom-0', com Voltar, Salvar rascunho e Continuar). O teclado nos passos está em :212 (handleStepKeyDown). A saída com pendência usa beforeunload em :84-85 e um aviso em :280-296 (Continuar editando / Salvar e sair). O wizard é aberto a partir de TalkXView.tsx. O cartão (que pede trilha e rodapé) está defasado.
+- **P3 X124 — Passo 1: nome, objetivo com ícone, responsável**
+  - Evidência: TalkXCampaignWizard.tsx:360 marca o nome inválido com aria-invalid (curto ou longo demais). Em :384 a escolha do objetivo usa OBJECTIVES com ícone e descrição. Em :420-432 o Responsável é um Select com avatar. Em src/components/talkx/useCampaignEditor.ts, :500 e :649 guardam o responsável (o padrão é o usuário logado), :1016 o inclui no rascunho salvo, e :974-975 impedem avançar com nome fora do mínimo e do máximo.
+- **P3 X128 — Editor único no wizard (abas, 4096)**
+  - Evidência: Atende ao critério 'Abas por tipo de mídia': TalkXCampaignWizard.tsx:653-660 mostra as abas Texto + MEDIA_TYPES acima do editor único TalkXMessageEditor (:663). O limite está em useCampaignEditor.ts:41 (MESSAGE_LIMIT = 4096) e bloqueia o passo (:983). O cartão está defasado.
+- **P3 X145 — Aba "Monitor" no módulo**
+  - Evidência: talkxRoute.ts:23 tem TALKX_TABS com 'monitor', e :95 converte ?screen=monitor na aba. TalkXView.tsx:489 renderiza <TalkXLiveMonitor> na aba.
+- **P3 001/SL-035 — Hooks de commit**
+  - Evidência: Os três ganchos existem e o husky é instalado pelo package.json:36 ('prepare': 'husky || true') e :139 (husky ^9.1.7). O .husky/commit-msg roda scripts/ci/commit-msg-lint.mjs e faz o papel do commitlint. O .husky/pre-commit roda 'lint-ratchet.mjs --staged' só nos arquivos do commit e faz o papel do lint-staged. O .husky/pre-push roda o typecheck-ratchet, o lint-ratchet e o check-migration-drift. A troca é intencional e está documentada (regra de não instalar dependência nova).
+- **P3 009/010/SL-122 — ESTADO.md, FEATURE_REGISTRY.md, TESTING_CONVENTION.md**
+  - Evidência: Os três arquivos existem na raiz: ESTADO.md (154 linhas, commit de 2026-12-02, #3529), FEATURE_REGISTRY.md (108 linhas, 56 views com classificação Full/Partial) e TESTING_CONVENTION.md (103 linhas). A guarda scripts/ci/docs-estado-registry-convention.unit.mjs roda no CI (ci.yml:166 'node --test scripts/ci/*.unit.mjs'); rodei aqui: 9 pass, 0 fail. O cartão está defasado.
+- **P3 024/SL-023 — Dedupe de falha do types-sync / filtro head_branch**
+  - Evidência: .github/workflows/types-sync.yml:733-738 filtra por head_branch 'automation/types-sync' (E21).
+- **P3 051 — Convite com token TTL**
+  - Evidência: A edge invite-user responde em produção (functions_ping: alive=true, 280 ms). supabase/functions/invite-user/index.ts:131 usa auth.admin.inviteUserByEmail, que gera link com validade do Auth, e um supervisor só consegue convidar 'agent' (:120-124). InviteAgentDialog é importado em src/components/agents/AgentsView.tsx:6. O critério do cartão ('invite-user') está cumprido. A validade do link é a padrão do Auth e não está configurada no repositório.
+- **P3 052 — Revogar sessão por dispositivo**
+  - Evidência: A edge revoke-auth-sessions responde em produção (alive=true) e aceita scope local com target_session_id (index.ts:28-30,79-81). src/hooks/ui/useDeviceDetection.ts:131-132 e :162-163 revogam com scope local e target_session_id; :173 revoga com scope others. DevicesPanel.tsx:14,28,46 usa endSession com AlertDialog e está montado em SecurityView.tsx:125, rota 'security' em src/pages/ViewRouter.tsx:61. Produção: 112 de 125 user_sessions têm auth_session_id.
+- **P3 055 — Logs de segurança/alertas de ACL**
+  - Evidência: Produção: tabela dedicada security_acl_alerts com 15 linhas e security_alerts com 140. O cron 'security-acl-score' (23 * * * *) está ativo e a última execução, em 2026-12-05 03:23, terminou com succeeded. A função score_security_acl existe. AclAlertsPanel lê security_acl_alerts e está montado em src/components/security/SecurityView.tsx:19,164.
+- **P3 079 — Cron administrável**
+  - Evidência: Produção: pg_proc tem admin_list_cron_jobs e admin_toggle_cron_job. src/components/admin/useTarefasAgendadas.ts:51 lista os jobs e :79 liga e desliga. CronJobsTab é importado em src/components/admin/AdminView.tsx:27 e montado em :507. A recusa para quem não é admin é tratada (AdminView.tsx:190).
+- **P3 097/098/SL-095 — Cache Bun, paralelizar, drafts**
+  - Evidência: Cartões E67, E69 e E71 (07-infra-ci-banco-governanca.md:101-104). E67: .github/workflows/ci.yml:59-61 e os demais jobs usam actions/cache em ~/.bun/install/cache. E69: os jobs typecheck, unit-tests, node-scripts, lint-ratchet, edge-contracts, security e workflow-lint rodam sem 'needs' serial; só build depende de [typecheck, unit-tests] (:280) e ci-gate agrega tudo (:461). E71: 'if: github.event.pull_request.draft != true' em unit-tests (:86) e build (:281), e o gate aceita skipped quando é draft (:474-485).
+- **P3 100/SL-096 — Cache Playwright / artifacts**
+  - Evidência: .github/workflows/ci.yml:527-529 actions/cache com path ~/.cache/ms-playwright; ci.yml:316 e :595 actions/upload-artifact
+- **P3 120/SL-026 — Edge contracts**
+  - Evidência: .github/workflows/ci.yml:253-274: o job 'Edge contracts' roda deno check em supabase/functions/*/index.ts e deno test em 147 arquivos *.test.ts (E70). ci.yml:461,477: o CI Gate depende de edge-contracts e falha se o resultado não for success. O CI Gate é check obrigatório em scripts/ci/github-settings-baseline.json (required_status_checks), o que efetiva o E100. Resta só um comentário desatualizado em ci.yml:258, que ainda diz 'não é required check ainda'.
+- **P3 Z01 — Fonte única do cálculo de período**
+  - Evidência: src/lib/filesPeriod.ts:2-7 importa isWithin, resolveLastDays e resolveRange de '@/lib/journey/periodRange', e :11-16 declara que desde o Z01 é um adaptador fino. O frase 'a unificação fica para depois' citada no cartão não existe mais em periodRange.ts. Está ligado na UI: src/components/inbox/tabs/FilesTab.tsx:31 e filesSort.ts:3. Há teste de equivalência em src/lib/__tests__/periodEquivalence.test.ts.
+- **- X079 — Tabela nas colunas do mock**
+  - Evidência: src/components/talkx/TalkXOverview.tsx:10 importa TalkXTable do kit; :315 comentário 'Colunas do mock da tela 01 (X079)'; :323 célula com mediaUrl/mediaType (miniatura); :349 coluna Progresso. Critério 'TalkXTable com miniatura, chips' atendido
+- **- X082 — Painel lateral (3 números, dica do dia)**
+  - Evidência: TalkXOverview.tsx:19,300 useTalkXOverviewStats (RPC talkx_overview_stats viva em functions.md); :543 HeroCard com os números; :568 TipCard com TIPS (kit/constants.ts:86)
+- **- X087 — Editor único de mensagem**
+  - Evidência: TalkXMessageEditor usado por TalkXCampaignWizard.tsx:26,663 e TalkXTemplateEditor; catálogo VARIABLE_KEYS (kit/constants.ts:73, 8 variáveis) resolvidas no servidor em supabase/functions/_shared/messaging/personalize.ts:108-116 (nome, nome_completo, apelido, empresa, vendedor...)
+- **- X088 — Prévia fiel ao WhatsApp**
+  - Evidência: TalkXMessagePreview.tsx com Dialog de tela cheia (:4), botões/enquete (:235-236, PreviewInteractive :350,:417); usado no editor de template (TalkXTemplateEditor.tsx:409) e no wizard com interactive (TalkXWizardDelivery.tsx:482). Botões não aparecem na prévia do template porque o template não grava interactive (defeito do X083, não da prévia)
+- **- X089 — Galeria do mock 04**
+  - Evidência: TalkXTemplates.tsx:450 TalkXPagination; :21 TalkXEmptyState/TalkXFilteredEmptyState/TalkXSkeletonRows; FilterBarV2 importado; aba montada em TalkXView.tsx:50
+- **- X091 — KPIs e "Desempenho deste template" pelas RPCs**
+  - Evidência: KPIs da biblioteca via RPC talkx_template_library_stats (useTalkXTemplateStats.ts:103; KpiCard em TalkXTemplateEditor/TalkXTemplates com libStats) e desempenho por template via talkx_template_stats (useTalkXTemplateStats.ts:129); ambas vivas no snapshot functions.md
+- **- X092 — Rail: mais convertidos, sugestões**
+  - Evidência: TalkXTemplates.tsx:467 RailCard 'Mais convertidos' alimentado por talkx_campaign_metrics real (useTalkXTemplatesConversion.ts:106); critério 'dados reais' atendido
+- **- X093 — Importar/exportar templates**
+  - Evidência: TalkXTemplates.tsx:12 importa TalkXTemplateImportDialog (montado :558) e :19 funções de talkxTemplateFile (CSV/JSON); diálogo com prévia/conflito (TalkXTemplates.tsx:181-183)
+- **- X094 — Tela 05 no shell (rota, sub-abas)**
+  - Evidência: src/components/talkx/talkxTemplateRoute.ts:3-5 (?template=<id|new>&ttab=conteudo|ab|historico); usado em TalkXTemplates.tsx:26 (parse/push/replaceTalkXTemplateRoute)
+# Fora de pendencias (NOVO)
+
+## ENTREGUE_COM_DEFEITO (11)
+
+- **P1 NOVO-3-08 — Conta desativada: passkey entra (trigger de ban inexistente) e 18 edges não checam is_active — A-016/A-017**
+  - Falta: Criar no banco a trava que bane a conta desativada e conferir perfil ativo nas edges restantes
+  - Evidência: supabase/functions/webauthn/index.ts:125-133 cita trg_profile_deactivate_ban e isBanned() só lê banned_until; o trigger não está em nenhuma migration (grep só acha webauthn/index.ts) nem em functions.md do snapshot (lá só existe trg_revoke_sessions_on_profile_deactivate). grep -cE 'is_active|requireAuth' = 0 em evolution-api, copilot-live, multiplix-send, external-db-proxy e external-db-bridge
+- **P1 NOVO-3-31 — Coletor do contexto grava 'nenhum' para cron, storage, edges e auth enquanto produção tem 30 jobs e 9 buckets — A-107**
+  - Falta: Dar ao coletor acesso de leitura a cron e storage (token ou segredo do dono) e gravar o erro em vez de 'nenhum'
+  - Evidência: ctx/docs/contexto/supabase/cron.md:5 e storage.md:5 mostram '_nenhum_'; edge-functions.md:3 diz 'Management API desabilitada: defina SUPABASE_PROJECT_REF e SUPABASE_ACCESS_TOKEN'
+- **P1 NOVO-3-33 — Schema _bkp_261023 (PII de contatos excluídos) e tabelas-resíduo seguem no banco, mas o ledger diz que o DROP foi aplicado — A-021/A-073**
+  - Falta: Executar de fato a remoção do backup e das tabelas-resíduo (destrutivo, precisa do OK do dono)
+  - Evidência: supabase/migrations/20261026240300_drop_bkp_261023.sql existe e migrations.md:1070 do snapshot o marca como aplicado, mas tables.md:7-15 ainda lista _bkp_261023.* (contacts com 3730 linhas de snapshot) e tables.md:17 lista public._rb_message_reactions_contato_20261007001008
+- **P2 NOVO-1-PERM-MATRIX — Matriz de permissões tem chaves que não controlam nada**
+  - Falta: Ligar cada permissão da tela a um bloqueio real ou tirar da tela as que não bloqueiam nada; o dono decide se o controle é por papel ou por permissão.
+  - Evidência: grep -rlw em src+supabase/functions: export_reports, manage_queues, manage_contacts, manage_agents, manage_settings, manage_blocked_ips, view_audit_logs = 0 arquivos; view_reports só em src/hooks/__tests__/usePermissions.test.tsx:62. A tela src/components/permissions/PermissionMatrix.tsx:54-64 grava essas permissões nos papéis, mas nenhum código as consulta.
+- **P2 NOVO-1-SNAPSHOT — Snapshot de contexto do banco mostra 0 cron jobs e 0 buckets (coleta silenciosamente incompleta)**
+  - Falta: A coleta automática precisa enxergar os cron jobs e os buckets, ou avisar quando não consegue.
+  - Evidência: ctx/docs/contexto/supabase/README.md:31 'cron jobs | 0' e :34 'buckets | 0'; cron.md = '_nenhum_'. Banco real (SQL somente leitura hoje): count(cron.job)=32, count(storage.buckets)=10.
+- **P2 NOVO-2-05/CV-121/CV-123/CV-124/CV-125/CV-127/CV-128/CV-129/CV-130/CV-131/CV-132/CV-134/CV-135/CV-136/CV-137/CV-138/CV-139/CV-141/CV-142 — RADAR (Copiloto de Vendas), Fases 13-15: supervisor, pedido de ajuda, nota da conversa, aprendizado e painel de custo**
+  - Falta: Ligar a torre do supervisor, o pedido de ajuda, a nota e o aprendizado a uma tela e às tabelas, e gravar o uso e o resultado da venda (ou apagar o que não for ser usado).
+  - Evidência: Confirmado. grep nas 7 tabelas (copilot_outcomes, copilot_usage, copilot_learning_moments, copilot_help_requests, copilot_seller_settings, copilot_objection_catalog, copilot_conversation_scores) em src, supabase/functions, api e server não acha nada (fora types.ts). As tabelas existem em produção (snapshot tables.md:79-89, com RLS). Os hooks useCostDashboard, useCopilotSupervisor, useCopilotLearning, useSupervisorDashboard, useSupervisorInsights, usePromptVersioning, useConversationScore e useLearningMoment só aparecem em src/hooks/copilot/index.ts:107,133 (reexport); o único componente que importa '@/hooks/copilot' é ImageAnalysisPanel.tsx:15, que usa só useImageAnalysis. useCostDashboard.ts:14 tem BRL_PER_1K_TOKENS=0.02 fixo. Nenhuma PR aberta trata disso (open_prs.tsv). Não reconferi aqui a contagem de 0 linhas.
+- **P2 NOVO-2-06/CV-083/CV-086/CV-088 — RADAR: os cartões de prazo reverso, rascunho de orçamento e upsell nunca recebem dados e por isso nunca aparecem**
+  - Falta: Passar ao painel a data do evento, o produto citado e os itens do orçamento, tirados da conversa ou do catálogo.
+  - Evidência: Confirmado. src/components/inbox/chat/ChatInputArea.tsx:233-240 monta o RadarPhase8to15Panel só com lastClientMessage, draftText, daysSinceLastContact, clientName e onInsertText. O arquivo citado está em src/components/copilot/RadarPhase8to15Panel.tsx, não em inbox/chat. Nele, as linhas 50-52 usam os padrões eventDate=undefined, productType='' e quoteDraftItems=[]; a linha 70 passa items: quoteDraftItems (vazio); a linha 74 faz productMentioned: productType || null (null); a linha 196 só mostra o cartão de prazo com eventDate.
+- **P2 NOVO-2-14/R1/R2 — Inbox (paridade V3): reenviar a MESMA mensagem que falhou, com limite de 3 tentativas e auditoria, para qualquer tipo de mensagem**
+  - Falta: Fazer a própria mensagem que falhou voltar para 'enviando', com limite de tentativas e registro, valendo também para áudio, imagem e documento.
+  - Evidência: Confirmado. src/components/inbox/chat/SendErrorBanner.tsx:39-52: podeReenviarComoTexto aceita só type==='text'. A linha 118 chama await onSendMessage(ultima.content), que cria uma mensagem nova (o próprio comentário da linha 39 diz isso). functions.md não tem RPC de reenvio de mensagem da inbox: só retry_talkx_* (linhas 400-401) e sweep_stuck_outbound_messages, que 'nunca reenvia' (linha 447). Nenhuma PR aberta trata disso.
+- **P2 NOVO-2-16/MP1/MP2/MP3 — Inbox: a prioridade marcada à mão pelo atendente é sobrescrita pela IA**
+  - Falta: Separar a prioridade manual da prioridade da IA (precisa de coluna nova no banco), para que a análise automática não apague a escolha do atendente.
+  - Evidência: Confirmado. src/components/inbox/chat/useChatPanelHandlers.ts:547 grava a prioridade manual em contacts.ai_priority. A IA escreve na mesma coluna sem olhar se a escolha foi manual: supabase/functions/ai-auto-tag/index.ts:284 (updateData.ai_priority) e ai-conversation-summary/index.ts:265 (ai_priority: operationalPriority). O snapshot de contacts só tem a coluna 18 ai_priority, sem coluna de prioridade manual ou de origem. grep por priority_source ou manual_priority em src e migrations não acha nada.
+- **P2 NOVO-3-17 — Auditoria de departamento nunca grava (só há policy de SELECT) — A-038**
+  - Falta: Gravar a auditoria por RPC ou trigger e mostrar a falha em vez de descartá-la
+  - Evidência: policies.md:193 do snapshot: department_audit_logs tem só dept_audit_select_own_dept (SELECT). useDepartmentManagement.ts:159,183,207 faz insert com await e não lê o error
+- **P2 NOVO-3-22 — Botão 'Testar entrega do webhook' sempre 401 e teste injeta mensagem que não consegue apagar — A-074/A-075**
+  - Falta: Fazer o botão chamar uma edge de diagnóstico autenticada que não grave mensagem falsa numa conversa real
+  - Evidência: useMonitoringActions.ts:31 chama supabase.functions.invoke('evolution-webhook') a partir do navegador, sem HMAC nem token da instância. evolution-webhook/index.ts:132-143 e 187-189 devolvem 401. Botão ligado em EvolutionMonitoringDashboard.tsx:320,337. O delete em :43 não confere o resultado
+
+## PARALISADO (6)
+
+- **P1 NOVO-1-COPILOT-ORC — Copiloto ao vivo falhando por orçamento de tokens (0/1200) e circuito aberto**
+  - Falta: Revisar e mergear a PR #3567 e confirmar queda das falhas no ai_usage_logs.
+  - Evidência: ai_usage_logs 7d copilot-live: 3375 'Orcamento de IA esgotado (0/1200 tokens)', 2686 circuit_open DeepSeek, 2040 sucesso (~75% falha). Correção na PR #3567 aberta (updated 04/12), não mergeada.
+- **P1 NOVO-2-11/CV-115 — RADAR LGPD: excluir um contato apaga também os dados do Copiloto**
+  - Falta: Fazer o merge da PR #3459 e aplicar a migration.
+  - Evidência: A PR #3459 (claude/fix-cv115-lgpd-radar-261130-0148) está aberta, com última atualização em 04/12. Em produção copilot_insights tem cerca de 20,8 mil linhas e copilot_sessions 1.154 (SQL de hoje), que hoje ficariam órfãs ao excluir o contato.
+- **P1 NOVO-3-16 — Copiloto RADAR falha na maioria dos ticks e continua enfileirando — A-036**
+  - Falta: Mergear a correção de orçamento/disjuntor e parar de enfileirar quando o circuito está aberto
+  - Evidência: ai_jobs copilot.tick últimos 7 dias: 6.360 failed × 1.975 succeeded (SQL hoje); PR aberta #3567 'tira o teto impossível do copiloto'
+- **P2 NOVO-1-DBLIVEGUARD — DB Live Guard vermelho (catálogo, manifesto, types.ts, paridade)**
+  - Falta: Mergear #3634 e #3626 e rodar o guard de novo até verde.
+  - Evidência: gh run list db-live-guard.yml: 30/11 schedule failure e 04/12 dispatch failure — 'Contrato vivo quebrado em: Regenerar catálogo..., manifesto..., frescor do types.ts, Paridade tripla'. PR #3626 automation/types-sync aberta; PR #3634 (versão de migration duplicada) aberta.
+- **P2 NOVO-2-08/CV-073/CV-077/CV-093 — RADAR: cartão de concorrente (battlecard), detector de 'vou pensar' e alerta de velocidade de resposta**
+  - Falta: Terminar a CI e fazer o merge da PR #3623.
+  - Evidência: A PR #3623 (claude/feat-radar-battle-stall-speed-261204-1700) está aberta desde 04/12. Na main, useVouPensarDetector e SpeedToLeadAlert têm 0 importadores.
+- **P2 NOVO-3-38 — Remoção do Bitrix24 (ondas 0 a 3)**
+  - Falta: Mergear a onda 0 e executar ondas 1–3 (código, banco, segredos) após decisões D0–D6
+  - Evidência: PR aberta #3600 'desliga a integracao sem apagar o codigo (onda 0)'; supabase/functions/bitrix-api e sync-call-records seguem no repo; src/hooks/integrations/useBitrixApi.ts ativo
+
+## INICIADO_ABANDONADO (7)
+
+- **P2 NOVO-2-10/CV-112/CV-113/CV-114/CV-116/CV-117/CV-120 — RADAR guardrails: dados sensíveis, filtro LGPD, viés, autorização por vendedor e alçada de negociação**
+  - Falta: Aplicar esses filtros antes de mostrar a sugestão ao vendedor e registrar a autorização de cada vendedor.
+  - Evidência: usePIIDetector, useLgpdFilter, useBiasChecker, useVendorAuthorization, useNegotiationGuard e useLiveScoring têm 0 importadores. A tabela copilot_seller_settings, que seria a autorização por vendedor, tem 0 linhas e nenhum código a usa. CV-113 (prompt injection) e CV-120 (revisão de segurança) não aparecem no código.
+- **P2 NOVO-3-44 — CodeQL: alertas abertos, SAST fora do PR (só 1×/dia) e restos de analise-prs/ no repo (N09/A-049/A-051/W84)**
+  - Falta: Ler/corrigir alertas, rodar CodeQL no PR e terminar de tirar analise-prs/
+  - Evidência: .github/workflows/codeql.yml:22-23 só schedule diário; analise-prs/ ainda com 43 arquivos (45 MB) após remoção parcial (commit 51918129 citado na doc)
+- **P2 NOVO-3-46 — Resgate de 38 caminhos da adjudicação 17/11: 19 ainda fora da main (edição de memória da conversa, AIAutoTagsConfig, useMultimodalAnalysis, guards GA13-17/GA25/docker-pins, testes talkx-attribution/rfm, register-deployments)**
+  - Falta: Recuperar das tags arquivo/ e integrar os 19 caminhos ou registrar descarte
+  - Evidência: Conferência de arquivo: 19 FALTA (ex.: src/components/inbox/ConversationMemoryPanel.tsx, scripts/ci/ga25-ddl-check.mjs, scripts/db-audit/talkx-rfm.test.sh); 0 branches hermes/* no remoto (só tags arquivo/, 154)
+- **P3 NOVO-2-07/CV-032/CV-033/CV-034/CV-076/CV-078/CV-080/CV-084/CV-087/CV-090/CV-094/CV-095/CV-096/CV-097/CV-098 — RADAR: medidor B·R·I·N·D·E, perguntas que faltam, etapa da venda, troca em vez de desconto, quantidade mínima, recuperação pós-'não', urgência honesta, frete, follow-up e silêncio estão prontos mas sem uso**
+  - Falta: Montar esses cartões no painel do RADAR, que hoje está em ChatInputArea, ou remover o código morto.
+  - Evidência: Contagem de importadores igual a 0 (excluindo testes) para BrindeMeter, MissingQuestions, StageIndicator, RadarPhase8Panel, RadarPhase9Panel, RadarPhase10Panel, useTradeOffer, useMinQuantityAlert, useMinQuantityAlternative, usePostRejection, useHonestUrgency, useFreightEstimate, useUrgencyEscalation, useFirstResponseScript, useFollowUpTiming, useFollowUpContent, useNonAnnoyingFollowUp e useSilenceDetector. Nenhuma PR aberta cobre esses itens (open_prs.tsv).
+- **P3 NOVO-2-09/CV-101/CV-102/CV-103/CV-104/CV-105/CV-110 — RADAR multimodal: áudio, tom de voz, imagem e PDF, logo, cores da marca e privacidade de mídia**
+  - Falta: Fazer o RADAR receber áudio, imagem e documento do cliente e respeitar o limite de custo e a privacidade.
+  - Evidência: useAudioTranscription, useAudioTone, usePdfExtraction, useLogoAnalysis, useBrandColors e useMediaPrivacy têm 0 importadores fora dos testes. CV-106, CV-107 e CV-108 não aparecem em nenhum lugar de src/supabase (grep de 'CV-106' a 'CV-108' igual a 0).
+- **P3 NOVO-3-25 — Tópico de tempo real compartilhado: primeiro a desmontar derruba o canal dos outros — A-064**
+  - Falta: Contar consumidores por tópico nos 5 canais restantes
+  - Evidência: Doc revalidada 01/12: 1 de 6 pontos corrigido (canal de conexões); demais seguem (docs/qa/03-ACHADOS.md:857)
+- **P3 NOVO-3-32 — Módulo de pagamentos removido pela metade (stub que lança erro) — A-095/N-03**
+  - Falta: Apagar os arquivos restantes e o teste
+  - Evidência: src/hooks/payments/usePaymentLinks.ts e src/components/payments/PaymentLinksView.tsx ainda existem, só com testes
+
+## NAO_INICIADO (40)
+
+- **P0 NOVO-3-02 — Exclusão de contatos: qualquer atendente apaga em massa e a tela diz 'definitivo' mas só esconde — A-008/A-020/A-022**
+  - Falta: Exigir admin na exclusão em massa e dizer na tela que a exclusão oculta (o expurgo real está em LGPD-1)
+  - Evidência: pg_get_functiondef(delete_contacts) sem is_admin (só can_edit_contact); 1.022 contatos com deleted_at no banco (SQL hoje)
+- **P0 NOVO-3-36 — Endurecer o Auth: A-01 (config de cadastro), senha mínima, captcha, timeout de inatividade, SMTP próprio**
+  - Falta: Corrigir A-01, exigir senha forte, timeout por inatividade e configurar SMTP próprio
+  - Evidência: Sem timeout de inatividade no front (grep idle/inactivity em src = 0); front aceita senha de 8 (src/pages/ResetPassword.tsx:21); config do Auth não legível pelo snapshot (auth.md 'indisponível')
+- **P1 NOVO-3-01 — Atendente não vê aviso de conexão caída, flags e regras de SLA (RLS só admin/supervisor) — A-004/A-005/A-006**
+  - Falta: Criar leitura segura (RPC) para o atendente ver saúde da conexão, flags e regras de SLA
+  - Evidência: Banco: policy whatsapp_connections SELECT = is_admin_or_supervisor; feature_flags_select_admin_supervisor; 'SLA rules visible to admins only'. Front lê direto: src/hooks/inbox/useConnectionHealthBanner.ts:49, src/hooks/system/useFeatureFlag.ts:42. Regra 07-REGRAS:59 diz 'RPC get_contact_connection_health — DDL pendente'
+- **P1 NOVO-3-03 — Supervisor escreve em filas, IPs liberados, desconecta instância e pede QR Code (dono decidiu só admin) — A-009/A-010/A-011**
+  - Falta: Separar leitura de escrita e restringir QR/conexão/IPs/filas a admin
+  - Evidência: Banco: queues 'Admins can manage queues' ALL = is_admin_or_supervisor; ip_whitelist idem; get_connection_qr_code usa is_admin_or_supervisor (SQL hoje)
+- **P1 NOVO-3-04 — Bloqueio de download (can_download) só no navegador: gravações e mídia recuperada baixam sem checar — A-012**
+  - Falta: Conferir can_download nas duas edges antes de devolver o arquivo
+  - Evidência: grep can_download em supabase/functions/get-call-recording/index.ts e recover-message-media/index.ts = 0
+- **P1 NOVO-3-05 — Senha do tronco SIP entregue a qualquer usuário logado — A-013**
+  - Falta: Exigir papel/telefonia habilitada antes de devolver a senha e rotacionar depois
+  - Evidência: supabase/functions/get-sip-password/index.ts:51-52 só requireAuth (JWT+ativo), sem checar papel
+- **P1 NOVO-3-07 — copilot-live lê a agenda de contato alheio antes de conferir propriedade — A-015**
+  - Falta: Conferir se o contato é visível ao usuário antes de ler a agenda
+  - Evidência: supabase/functions/copilot-live/index.ts:108-116 consulta conversation_tasks por payload.contact_id com service_role, sem checagem de visibilidade do contato
+- **P1 NOVO-3-12 — SLA: prazo padrão é 5 min (regra é 15/30) e relógio não para fora do horário comercial — A-023/A-024**
+  - Falta: Ajustar o prazo padrão para 15/30 e pausar o SLA fora do expediente
+  - Evidência: sla_configurations ativas: Urgente=2, Normal=5, Baixa=15 (SQL hoje); src/hooks/sla/useSLACalculation.ts sem business_hours (grep = 0); regra 07-REGRAS:45 'parcial — minutos padrão e pausa fora do horário pendentes'
+- **P1 NOVO-3-13 — Arquivamento automático após 30 dias sem interação não existe — A-026/A-027**
+  - Falta: Job diário que arquiva conversas sem interação há 30 dias (migration com aprovação)
+  - Evidência: cron.job sem job de arquivamento (SQL: nenhum jobname/command com archiv); 2.115 contatos 'open' parados há +30 dias; regra 07-REGRAS:46 'pendente de implementação'
+- **P1 NOVO-3-14 — Mensagens presas em 'enviando' e 911 falhas sem alerta; sabor GO sem sonda de histórico — A-029/A-030/A-037**
+  - Falta: Alerta agregado de falhas/presas e resolução automática no sabor GO
+  - Evidência: messages status='sending' >1 dia = 1; status='failed' = 911 (SQL hoje)
+- **P1 NOVO-3-15 — Chamadas externas sem prazo (envio Evolution GO, ai-proxy, Gmail etc.) e 429 sem respeitar Retry-After — A-031/A-032/A-033/A-034**
+  - Falta: Prazo (AbortSignal) em todo fetch externo e respeitar Retry-After
+  - Evidência: supabase/functions/message-delivery/index.ts:462-471 send(...) com undefined no lugar do signal; ai-proxy/index.ts:325-327 só aplica timeout se timeoutMs vier; _shared/ai-providers.ts sem 'Retry-After' (grep = 0)
+- **P1 NOVO-3-18 — Bucket avatars legível por qualquer logado e 3.665 fotos de contato quebradas (URL pública em bucket privado) — A-040/A-041/A-042**
+  - Falta: Fechar leitura por dono do contato, gravar URL assinada e corrigir as URLs já salvas
+  - Evidência: storage policy 'avatars authenticated read' = bucket_id='avatars' (SQL hoje); contacts com avatar_url '/object/public/avatars/' = 3.665
+- **P1 NOVO-3-26 — Campanha Talk X nasce com envio 24 h por dia (horário comercial desligado por padrão) — A-104**
+  - Falta: Nova campanha começar respeitando o horário comercial
+  - Evidência: supabase/migrations/20260908120000_talkx_segments_templates_events.sql:74 business_hours_only DEFAULT false; src/components/talkx/useCampaignEditor.ts:536 !!campaign?.business_hours_only
+- **P1 NOVO-3-39 — N8N autentica com a chave service_role em sync-call-records — A-056**
+  - Falta: Trocar por segredo próprio da integração (ou remover junto com o Bitrix)
+  - Evidência: supabase/functions/sync-call-records/index.ts:171 compara o Bearer com SUPABASE_SERVICE_ROLE_KEY
+- **P2 NOVO-1-CONVITE — Convite de usuário sem redirectTo (link cai no site_url protegido)**
+  - Falta: Passar redirectTo com a URL do app no convite (e/ou dono corrigir site_url).
+  - Evidência: supabase/functions/invite-user/index.ts:131-134 chama inviteUserByEmail(email,{data:{role}}) sem redirectTo.
+- **P2 NOVO-2-01 — Contatos: botão verde 'Novo contato' fica por baixo dos cards no celular e a tela perdeu o controle central de 'movimento reduzido' (plano de correção de 60 etapas nunca executado)**
+  - Falta: Corrigir o botão para responder ao toque no celular, trocar o atalho de teclado do teste por toque real e devolver o 'movimento reduzido' à tela inteira de Contatos.
+  - Evidência: e2e/a11y-toque-44px.spec.ts:135-140 ainda diz que no celular os cards passam por cima do FAB e aciona o botão pelo teclado, ou seja, o problema continua. src/components/contacts/ContactsView.tsx não tem nenhum <MotionConfig> (grep vazio); o movimento reduzido só existe em alguns componentes (ContactKpiCard.tsx:40, ContactTypeTabs.tsx:51). A parte do cabeçalho (etapas 07-08) foi superada pelo redesign: ContactsTitleBar + h1 sr-only em ContactsView.tsx:191-200.
+- **P2 NOVO-2-02/TG-A/TG-B/TG-C/TG-D/TG-E/TG-F/TG-G/TG-H/TG-I — Remover a função de Tags/etiquetas de contato e de conversa (ordem do dono de 12/10)**
+  - Falta: Tirar as tags das telas de Inbox, Contatos, Configurações e Talk X, além das edges; depois a migration que arquiva e remove a coluna, que só o dono aplica.
+  - Evidência: As tags continuam na tela: ContactCard.tsx:236-242, ContactsTable.tsx:286 e AiTab.tsx:61. A edge supabase/functions/ai-auto-tag ainda existe. No banco de produção, contacts.tags ainda existe (3 contatos com tag, consulta SQL de hoje); ai_conversation_tags, add_contact_tag e talkx_segment_tags também continuam (functions.md:23,509). Não há migration de remoção nem teste-trava. Isso contradiz a pendência CT-081 (tags + filtro), que ainda está como PARCIAL.
+- **P2 NOVO-3-06 — Qualquer atendente obtém link de convite de grupos de WhatsApp da empresa — A-014**
+  - Falta: Tirar group-invite-code/group-participants da lista de leitura livre
+  - Evidência: supabase/functions/_shared/evolution-control-authz.ts:183 'group-invite-code' segue em READ_ACTIONS (só JWT)
+- **P2 NOVO-3-09 — Rotas de supervisão sem exigência de papel e botão 'Configurar' fila para atendente — A-018/A-019**
+  - Falta: Exigir admin/supervisor nas 4 rotas e esconder o botão do atendente
+  - Evidência: src/routes/AppRoutes.tsx:110-140 /queue/:id, /queues/comparison, /sla, /sla/history sem requiredRoles (grep requiredRoles no trecho = 0)
+- **P2 NOVO-3-10 — Falha ao carregar papel vira 'Acesso restrito'; timeout de 7 s nega acesso; erro vira lista vazia — A-001/A-002/A-003**
+  - Falta: Mostrar erro com 'tentar de novo' em vez de negar acesso ou mostrar vazio
+  - Evidência: src/pages/ViewRouter.tsx não lê rolesLoadError (grep = 0); src/components/auth/ProtectedRoute.tsx:87 setTimeout 7000 força decisão
+- **P2 NOVO-3-19 — Mídias de cliente com URL expirada do CDN do WhatsApp e sem botão de recuperar — A-086**
+  - Falta: Ligar a recuperação de mídia na tela (e/ou job em lote)
+  - Evidência: messages com media_url mmg/pps.whatsapp.net = 631 (SQL hoje); edge recover-message-media sem chamador em src (grep = 0)
+- **P2 NOVO-3-20 — Mensagem de cliente em conversa aberta nunca marcada como lida — A-063**
+  - Falta: Marcar como lida a mensagem que chega com a conversa aberta
+  - Evidência: messages sender='contact' is_read=false = 36.905 (SQL hoje; eram 20.259 na auditoria)
+- **P2 NOVO-3-21 — Conexão relata estados contraditórios (connected/degraded) e credencial errada aparece como 'Desconectado' — A-057/A-058**
+  - Falta: Unificar o estado da conexão e mostrar 'chave inválida' quando for erro de credencial
+  - Evidência: whatsapp_connections real: status=connected, health_status=degraded (SQL hoje)
+- **P2 NOVO-3-23 — UNIQUE global em messages.external_id contradiz o upsert do webhook; recibo pode marcar mensagem de outra conexão — A-068/A-076**
+  - Falta: Alinhar o índice único ao alvo de conflito e filtrar recibo pela conexão
+  - Evidência: Banco: messages_external_id_uq UNIQUE(external_id) e ux_messages_dedup(whatsapp_connection_id, external_id, sender) coexistem (SQL hoje)
+- **P2 NOVO-3-42 — Scorecard: permissão padrão de workflow 'write' e install-deps do Playwright sem versão (N07/N-PIN)**
+  - Falta: Trocar padrão para read e fixar a versão do Playwright nos 3 workflows
+  - Evidência: scripts/ci/github-settings-baseline.json default_workflow_permissions 'write'; bunx playwright install-deps sem versão em .github/workflows/ci.yml:543, e2e-baselines.yml:100, e2e-talkx.yml:98
+- **P3 NOVO-1-CLOSURE-INSERT — Escrita direta em conversation_closures fora da RPC de fechamento**
+  - Falta: Migration que tire INSERT direto do authenticated e deixe só close_conversation_atomic (DDL com o dono).
+  - Evidência: pg_policies: 'Agents can create closures for their contacts' (INSERT, authenticated) ativa; grant INSERT a authenticated mantido.
+- **P3 NOVO-1-GRUPO-ENTREGA — Aviso de entrega não confirmada não funciona em conversa de grupo**
+  - Falta: Passar o grupo ao painel quando o inbox abrir conversa de grupo.
+  - Evidência: src/components/inbox/ChatPanel.tsx:526 monta <UnconfirmedMessagesPanel contactId=...> sem groupId.
+- **P3 NOVO-1-AI-FALLBACK — Modelo de último recurso errado por provedor (gpt-4o para Gemini/DeepSeek)**
+  - Falta: Trocar o padrão para um modelo que exista em cada provedor.
+  - Evidência: supabase/functions/_shared/ai-routing.ts:76-77 openai_compatible e google_gemini → 'gpt-4o'; ai-providers.ts:141 default 'gpt-4o'.
+- **P3 NOVO-2-03 — Tarefas: a Lista em tabela com colunas (Tarefa, Contato, Prioridade, Prazo, Lembrete, Estado), como na imagem de referência**
+  - Falta: Trocar os cartões da Lista por uma tabela com colunas, linhas de grupo (Atrasadas/Hoje/Amanhã) e escolha de densidade.
+  - Evidência: src/components/tasks/list/ não tem o arquivo TasksListTable.tsx previsto no plano (etapa 050). TasksListMode.tsx:5 ainda monta a Lista com WorkItemCard (cartões empilhados), e não há role=table nem columnheader. Os outros blocos do mesmo plano foram entregues: KPIs com anel e clique em TasksKpiStrip.tsx:29-41, barra do limite em BoardColumn.tsx:147 e o NewTaskDialog com 12 testes.
+- **P3 NOVO-2-04 — Tarefas: a Agenda com o painel 'Resumo do dia', o painel da tarefa selecionada, a faixa 'Próximos 7 dias' com nota e o dia guardado na URL**
+  - Falta: Fazer o painel lateral com o resumo do dia e a tarefa selecionada, a faixa de 7 dias com legenda, ?day= na URL com atalho T e 'Adiar' na linha.
+  - Evidência: src/components/tasks/agenda/TasksAgendaMode.tsx tem 183 linhas. Nenhuma ocorrência de 'Resumo do dia', 'Selecione uma tarefa', 'Próximos 7 dias', 'O lembrete avisa', '?day' ou 'Adiar' em agenda/ (grep vazio). O único item do bloco feito é o QuickAdd do dia selecionado (linhas 17-57).
+- **P3 NOVO-2-15/VC1/VC2/VC3 — Inbox (paridade V3): status 'Visualizada' no lugar de 'Lido' e os estados de entrega played, failed_auth e failed_retries**
+  - Falta: Trocar o rótulo e aceitar os novos estados sem que um status de prioridade menor sobrescreva um maior.
+  - Evidência: src/components/inbox/MessageStatus.tsx:35 ainda mostra label 'Lido'. A palavra 'Visualizada' não aparece em nenhum .tsx de src (grep vazio).
+- **P3 NOVO-2-17/ES1/ES2/ES3 — Inbox: escopo 'Meus / Departamento / Todos' conforme a permissão, com auditoria de tentativa indevida**
+  - Falta: Acrescentar o escopo por departamento, controlado por permissão, e registrar quem tentar ver fora do que pode.
+  - Evidência: src/hooks/inbox/useInboxFilters.ts:137-218 só tem o alternador showAll (meus ou todos). Não há opção 'Departamento' nem gravação de tentativa indevida (grep 'Departamento' e 'scope' em useInboxFilters e ConversationListSidebar vazio).
+- **P3 NOVO-3-24 — Índice do recuperador de ai_jobs não cobre o status 'partial' — A-080**
+  - Falta: Índice que cubra 'partial' para o reap_expired
+  - Evidência: Índices parciais de ai_jobs só para queued, running e expires_at (SQL hoje)
+- **P3 NOVO-3-28 — Menu do computador nunca mostra 'Avançado' (9 telas de admin só via Ctrl+K) e /install sem porta — A-099/A-100/A-101**
+  - Falta: Exibir a seção Avançado no desktop e dar entrada para /install
+  - Evidência: src/components/layout/Sidebar.tsx:82 advancedNav só entra em favoritos, não é renderizado; src/routes/AppRoutes.tsx:104 rota /install
+- **P3 NOVO-3-29 — Vitrine 'Funcionalidades do sistema' anuncia recursos que não rodam (alertas de rate limit, Bitrix bidirecional) — A-105**
+  - Falta: Corrigir a vitrine para listar só o que funciona
+  - Evidência: src/components/docs/featuresSectionsData.ts:309 'Bitrix24 CRM (bidirecional)', :373-374 cleanup-rate-limit-logs/send-rate-limit-alert (sem chamador em src)
+- **P3 NOVO-3-34 — Funções ai_provider_*_is_safe com search_path mutável**
+  - Falta: Fixar search_path nas duas funções
+  - Evidência: pg_proc proconfig IS NULL nas 2 funções (SQL hoje); supabase/migrations/20261125120000_ai_providers_endpoint_secret_binding.sql:22,37 sem SET search_path
+- **P3 NOVO-3-35 — 51 policies com auth.uid() sem subselect e FK city_whitelist.created_by sem índice**
+  - Falta: Migration envolvendo auth.uid() em (select ...) e índice da FK
+  - Evidência: lints.md: 51 policy_auth_fn_not_wrapped; idx city_whitelist(created_by) = 0 (SQL hoje; o de conversation_tasks.message_id já existe)
+- **P3 NOVO-3-47 — Talk X: segmentar por lead score / risk score ('em breve')**
+  - Falta: Calcular lead/risk score no banco e liberar a regra de segmento
+  - Evidência: src/components/talkx/segments/RuleRow.tsx:41 'Em breve: este indicador ainda não é calculado'
+- **P3 NOVO-3-48 — Proteção contra edição simultânea (versão otimista em conversas/contatos) e validação Zod nos formulários**
+  - Falta: Coluna de versão + checagem no update e schemas Zod nos formulários críticos
+  - Evidência: Auditoria 20 dimensões: só 1 coluna de versão no banco; Zod em 1 arquivo do front (AUDITORIA_TECNICA_20_DIMENSOES:67,123)
+- **P3 NOVO-3-49 — Tipagem estrita: strict off, no-unused-vars desligado, 11 ciclos de import (auth/realtime)**
+  - Falta: Ligar strict por pasta, reativar no-unused-vars e quebrar ciclos de auth/realtime
+  - Evidência: tsconfig.app.json:28 "strict": false; eslint.config.js:35 no-unused-vars 'off'
+
+## BLOQUEADO_DONO (21)
+
+- **P0 NOVO-1-AI-CRED — Chaves de IA recusadas: transcrição de áudio (ElevenLabs+OpenRouter) e classificação de figurinha mortas**
+  - Falta: Dono trocar/recarregar as chaves ElevenLabs e OpenRouter no painel do Supabase; depois mergear a #3566.
+  - Evidência: ai_usage_logs 7d: ai-transcribe-audio elevenlabs_http_401=1070 e openrouter_http_401=1070, 0 sucessos; 248 erros nas últimas 24h; classify-sticker HTTP 401=224. PR #3566 (parar de pagar a chamada recusada) aberta desde 04/12.
+- **P0 NOVO-3-40 — Retirar 7 segredos de servidor do preview da Vercel — token do workflow é só leitura (V043–V067, A-055)**
+  - Falta: Dono remover no painel (ou dar token com escrita) e rotacionar service_role/JWT/senha
+  - Evidência: .github/workflows/vercel-env-cleanup.yml:54 usa VERCEL_READONLY_TOKEN; :15 'nao apaga nada'
+- **P1 NOVO-1-TALKX-LINK — Link curto/conversão do Talk X fora do ar por falta de TALKX_CONVERT_SECRET**
+  - Falta: Dono gravar TALKX_CONVERT_SECRET (e TALKX_LINK_BASE_URL) nos secrets das edges.
+  - Evidência: GET https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/talkx-link?s=slug-inexistente-audit → 503 'Service unavailable' (05/12); talkx-link/index.ts:99 fecha 503 sem o segredo.
+- **P1 NOVO-1-SIP — Telefonia SIP: senha/porta WSS não configuradas e credencial por ramal ignorada**
+  - Falta: Dono confirmar porta WSS com FaleFácil, gravar SIP_* como secret e decidir se usa credencial por usuário.
+  - Evidência: get-sip-password/index.ts:74-78 devolve 503 SIP_NOT_CONFIGURED sem SIP_PASSWORD e lê só SIP_* globais; voip_profile_credentials = 0 linhas; calls 30d = 2.
+- **P1 NOVO-1-MFA — Nenhum usuário com segundo fator (MFA/passkey) — política não decidida**
+  - Falta: Dono escolher MFA obrigatório para todos, só admins ou opcional; depois implementar cadastro/verificação.
+  - Evidência: auth.mfa_factors=0, passkey_credentials=0, mfa_sessions=0 para 10 usuários; /auth/v1/settings → passkeys_enabled=false.
+- **P1 NOVO-1-AUTH-CFG — Endurecer Auth: cadastro público aberto, senha mínima, HIBP e SMTP próprio**
+  - Falta: Dono desligar signup público, subir senha mínima, ligar proteção de senha vazada e configurar SMTP.
+  - Evidência: GET /auth/v1/settings (05/12) → disable_signup=false (qualquer um cria conta); demais configs só no painel.
+- **P1 NOVO-2-18/V002/V017/V023/V043-V066/V138/V161/V175/V176 — Vercel: token de leitura, remoção das variáveis com segredo de servidor e das integrações mortas, WAF e pausa ou remoção do projeto legado**
+  - Falta: O dono remover do painel da Vercel as variáveis de servidor e as de integração morta, criar o token de leitura e decidir sobre o projeto legado.
+  - Evidência: A execução marca V002, V043-V066, V138, V161, V175 e V176 como '🔒 JOAQUIM'. PENDENCIAS.md:203 ('3-A SEGREDO DE SERVIDOR na Vercel', 14/11) diz que é o item mais urgente. O Vercel MCP desta sessão devolve projects=[] (sem acesso), então não dá para confirmar a remoção. A parte de código está entregue: ignoreCommand em vercel.json:7, sourcemap desligado em vite.config.ts:49 e robots Disallow. Observação: V017 (domínio apex) parte de uma premissa errada, porque zappweb.app.br serve a V3 (docs/agentes/vercel-deploy.md:10).
+- **P1 NOVO-3-37 — 2FA obrigatória para admin/supervisor (0 de 10 usuários com 2FA) — PEND-MFA**
+  - Falta: Dono decidir obrigar 2FA; depois exigir cadastro do fator para admin/supervisor
+  - Evidência: auth.mfa_factors verificados = 0 de 10 usuários (SQL hoje); src/components/auth/ProtectedRoute.tsx:126 só pede aal2 se o fator já existir
+- **P2 NOVO-1-SUPA-GH-APP — App 'Supabase for GitHub' cria preview em projeto errado a cada PR**
+  - Falta: Dono remover o repo da instalação do app Supabase no GitHub ou desligar a integração no painel.
+  - Evidência: PR #3634 head: check-run app 'supabase' / 'Supabase Preview' presente (cancelled) — app continua instalado.
+- **P2 NOVO-1-GMAIL-REAUTH — Gmail desconectado (reauth_required) e push do Google sem segredo**
+  - Falta: Dono reconectar a conta Google e gravar GMAIL_OIDC_AUDIENCE/EMAIL.
+  - Evidência: gmail_accounts.sync_status = reauth_required; Vault sem segredo de OIDC; entrada de e-mail só pelo cron gmail-incremental-sync.
+- **P2 NOVO-2-12/CV-009/CV-144/CV-145/CV-146/CV-147/CV-148 — RADAR: decisões D1-D5 do dono (teto de custo, quem entra no piloto, alçada de desconto, grupo de controle, gravação para aprendizado) e o piloto medido com grupo de controle**
+  - Falta: O dono responder D1 a D5; depois disso, rodar o piloto com 20% das conversas sem RADAR e medir o resultado.
+  - Evidência: Não existe ADR do CV-009 (grep 'CV-009' em src/supabase/scripts igual a 0, e docs/copiloto só tem CV-001 a 008 e 016). CV-144 a CV-147 também não aparecem (grep igual a 0). O motor já roda: 1.154 sessões, a última em 04/12 (SQL), sem grupo de controle nem relatório de impacto.
+- **P2 NOVO-3-11 — Fixtures de E2E com papel admin/supervisor em produção (6 de 10 perfis são teste) — A-007**
+  - Falta: Dono decidir como isolar contas de teste sem apagar as fixtures
+  - Evidência: auth.users = 10 (SQL hoje); doc mede 6 perfis de teste com papéis de operação; AGENTS.md proíbe apagar fixtures de E2E
+- **P2 NOVO-3-43 — Checks obrigatórios: 4 na baseline × 6 citados nos docs; E2E fora do obrigatório (N01/A-044)**
+  - Falta: Dono decidir a lista final (Edge contracts/E2E) e alinhar baseline + docs
+  - Evidência: github-settings-baseline.json required_status_checks = CI Gate, Build, TypeCheck, Replay (4)
+- **P3 NOVO-1-EDGES-ORFAS — Edges sem chamador: decidir ligar ou remover (recover-*, send-email, send-rate-limit-alert, cleanup-rate-limit-logs, talkx-storage-purge)**
+  - Falta: Dono decidir por edge: agendar/expor como ação de admin ou apagar.
+  - Evidência: Pastas existem em supabase/functions/; ESTADO.md lista como órfãs; cron.job (32 jobs) não tem job para talkx-storage-purge nem recover-*; nenhum invoke em src/.
+- **P3 NOVO-1-STICKERS-5MB — Figurinhas acima de 5 MB recusadas pelo bucket**
+  - Falta: Dono decidir subir o limite ou reduzir os arquivos.
+  - Evidência: storage.buckets id=stickers file_size_limit=5242880.
+- **P3 NOVO-1-BUSINESS-HOURS — Conexão PRINCIPAL sem horário comercial: alerta de queda dispara em fim de semana**
+  - Falta: Dono cadastrar o horário comercial da conexão ou aceitar o alerta de fim de semana.
+  - Evidência: business_hours = 0 linhas (05/12).
+- **P3 NOVO-1-DEMO-PLACEHOLDER — Telas de demonstração e botões 'em breve' visíveis no produto**
+  - Falta: Dono decidir por tela: implementar ou retirar.
+  - Evidência: N8nIntegrationView.tsx:27 'Demonstração'; TalkXCampaignScheduled.tsx:564 'Personalizado (em breve)'; VirtualizedRealtimeList.tsx:449/734 toast 'em breve'; ViewRouter.tsx:238.
+- **P3 NOVO-1-ACTIONS-HIGIENE — Higiene de Actions: secrets sem uso, cadência horária do front-release, inventário duplicado**
+  - Falta: Dono apagar secrets sem uso e escolher cadência e fonte única de inventário.
+  - Evidência: .github/workflows/front-release-targets.yml:13 cron '17 * * * *' (de hora em hora); inventario-estado-semanal.yml:21 segue ativo ao lado de contexto.yml; listagem de secrets negada pelo proxy (403).
+- **P3 NOVO-3-27 — number_reputation: tabela sem quem alimente e limite diário que ninguém lê — A-092**
+  - Falta: Dono decidir se constrói o aquecimento e limite por número ou se remove tabela e cartão
+  - Evidência: NumberReputationMonitor.tsx:109-113 esconde o cartão quando a tabela está vazia e :127-136 avisa que limite e aquecimento não são aplicados. O próprio A-092 (03-ACHADOS.md:1152-1157) retira a acusação de tela enganosa. O que resta é decidir se o recurso de aquecimento será construído ou removido
+- **P3 NOVO-3-41 — Vercel: WAF, ensaio de rollback, apagar projeto legado zapp-web, monitoramento pago e reexecutar 53 checagens ao vivo (V138/V170/V175/V176/V167/V186/V187)**
+  - Falta: Dono decidir custo/janela; checagens ao vivo podem rodar com o token de leitura já existente
+  - Evidência: Plano Vercel 190 marcado 🔒 (dono/custo) no anexo 09:138-143; nada no repo altera firewall ou projeto legado
+- **P3 NOVO-3-45 — Secrets de Actions sem uso (RESEND_API_KEY etc.) e cadência horária do front-release-targets (N11/PEND-SEC2/PEND-FRT)**
+  - Falta: Dono apagar/documentar secrets e escolher a cadência
+  - Evidência: front-release-targets.yml:13 cron '17 * * * *'; anexo 09:133,156-157 marca decisão do dono
+
+## NAO_VERIFICAVEL (7)
+
+- **P0 NOVO-1-VERCEL-SECRETS — Segredos de servidor (service_role, JWT secret, senha Postgres) no target preview da Vercel**
+  - Falta: Dono remover as 12 variáveis do preview na Vercel e rotacionar service_role, JWT secret e senha do Postgres.
+  - Evidência: Vercel MCP desta sessão não enxerga o projeto (list_projects search=zapp → 0). Workflow .github/workflows/vercel-env-cleanup.yml presente, depende de token com escrita.
+- **P1 NOVO-1-MULTIPLIX-ENVIO — Multiplix: envio pela tela nunca provado (MX01; F37/F42/F48/F55/F56 validados com falha)**
+  - Falta: Fazer 1 disparo real pequeno e conferir itens enviados.
+  - Evidência: multiplix_dispatches e multiplix_delivery_items = 0 linhas em produção; código de 'Iniciar agora' mudou (MultiplixMonitor.tsx:607, MultiplixView.tsx:1124) — sem disparo real não há prova.
+- **P2 NOVO-2-13/CV-065/CV-066 — RADAR: a medição de aceitação e edição das sugestões (copilot_feedback) não registra nada em produção**
+  - Falta: Ver o log do navegador ou da API ao usar uma sugestão do RADAR para confirmar se a gravação falha.
+  - Evidência: O código está ligado: useChatPanelHandlers.ts:153 e 372 chamam recordEditDistance, e RadarPhase7Panel.tsx:93 usa recordFeedback. A política de INSERT e o padrão de created_by estão corretos. Mesmo assim copilot_feedback tem 0 linhas com 1.154 sessões do copiloto (SQL de hoje). O insert engole o erro com log.warn (useCopilotFeedback.ts:84 e 109). Não dá para saber, só lendo, se ninguém usou a sugestão ou se o insert falha (conversation_id é NOT NULL).
+- **P2 NOVO-3-30 — Edges publicadas sem chamador e lista de edges código × produção não conferida — A-091/REV-EDGE**
+  - Falta: Listar as edges ao vivo, decidir ligar ou aposentar cada órfã
+  - Evidência: recover-message-media, talkx-report, multiplix-voices, elevenlabs-agent-token, voice-copilot-action, send-rate-limit-alert, cleanup-rate-limit-logs: 0 chamadores em src; snapshot edge-functions.md vazio ('Management API desabilitada'); 94 pastas em supabase/functions
+- **P2 NOVO-3-51 — Catálogo PromoGifts: 5xx e p95 ~141 s na integração**
+  - Falta: Medir latência/erros atuais e definir timeout e retry
+  - Evidência: Achado vem de logs de 30/10 (REVISAO_PLANO_MELHORIAS:33); logs de edge não estão no snapshot nem no repo
+- **P3 NOVO-3-50 — Readiness do Postgres no DB Guard (falso vermelho na main)**
+  - Falta: Conferir runs do DB Guard na main desde a mudança
+  - Evidência: scripts/db-audit/talkx-ai-requests-trail.test.mjs:104-108 agora exige 2 SELECT 1 seguidos, mas sem pausa entre eles; não há run recente para provar estabilidade (histórico local raso)
+- **P3 NOVO-3-52 — Plano de auditoria 500 commits (Z001–Z200) sem reconciliação**
+  - Falta: Reconciliar etapa a etapa ou declarar o plano substituído
+  - Evidência: Anexo 09:146-147: só 6 IDs Z citados em commits; lote Z011–Z032 parcial (#2054, #2092); sem registro de substituição
+
+## OBSOLETO (2)
+
+- **P3 NOVO-1-EVO-GAPS — Gaps Evolution (HMAC, retry, dead-letter, eventos PRESENCE/CONTACTS/CHATS/CALL/LABELS)**
+  - Evidência: Doc de 12/04 sobre outro repo/Evolution v1; evolution-webhook/index.ts:305-322 trata presence, contacts, chats, labels e call; dead-letter em webhook_failures; HMAC já no cartão L6.
+- **P3 NOVO-3-53 — Aba special_agent na PermissionMatrix (ADR-009)**
+  - Evidência: supabase/migrations/20261103201500_remove_pagamentos_e_special_agent.sql:3 remove o papel; grep special_agent em src = 0
+
+## ENTREGUE (4)
+
+- **P1 NOVO-1-PACOTE6 — Aplicar as 6 migrations do pacote 6**
+  - Evidência: migrations.md do snapshot: 20261113170200 (linha 1123) ... 20261114173000 (linha 1142) aplicadas; RPCs should_send_away_message/record_away_message existem.
+- **P2 NOVO-1-RADAR — RADAR Copiloto: escolher painel, ligar motor e subir teto do bundle**
+  - Evidência: src/components/inbox/chat/ChatInputArea.tsx:38,246 monta RadarLive (opção A); ai-jobs-worker/index.ts:253-287 registra copilot.tick; migrations 20261115010000/20261115030000 no ledger (migrations.md:1143,1145); produção: feature_flags ai.capability.copilot_live=true, 25.410 ai_jobs copilot.tick, 1.154 copilot_sessions (última 2026-12-04); performance-budget.json total-assets maxKB 4240.
+- **P2 NOVO-1-CRON-TIMEOUT — Episódios de 'job startup timeout' no pg_cron**
+  - Evidência: SQL somente leitura hoje: cron.job_run_details com 'startup timeout' nos últimos 7 dias = 0; falhas em 24h só em run_queue_rebalance (153), que é outro problema, já registrado no cartão PAR-078.
+- **P3 NOVO-1-ADR006 — Cache de whatsapp_connections nas edges (ADR-006 'Proposto')**
+  - Evidência: supabase/functions/_shared/evolution-helpers.ts:240 CONNECTION_CACHE_TTL_MS = 5 min, :264-267 lê o cache; pg_stat_user_tables whatsapp_connections idx_scan/seq_scan = 92876/2617 (antes o índice nunca era usado).
