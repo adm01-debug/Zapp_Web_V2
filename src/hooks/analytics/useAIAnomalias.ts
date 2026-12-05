@@ -38,10 +38,16 @@ export interface CapacidadeBloqueada {
   incident_id: string | null;
 }
 
+// O tipo gerado ainda não conhece as tabelas desta migration (types.ts é
+// regenerado do banco): o cast some quando a regeneração rodar.
+type Resultado = Promise<{ data: unknown; error: unknown }>;
 const rpc = supabase.rpc.bind(supabase) as unknown as (
   fn: string,
   args?: Record<string, unknown>,
-) => Promise<{ data: unknown; error: unknown }>;
+) => Resultado;
+const tabela = supabase.from.bind(supabase) as unknown as (nome: string) => {
+  select: (colunas: string) => { order: (col: string, opts: { ascending: boolean }) => { limit: (n: number) => Resultado } };
+};
 
 /** Rótulo da capacidade afetada: `(modality, purpose)` é o que o bloqueio pausa. */
 export function rotuloCapacidade(i: Pick<IncidenteIA, 'modality' | 'purpose' | 'alvo_id'>): string {
@@ -63,8 +69,7 @@ export function useAIAnomalias() {
   const incidentes = useQuery({
     queryKey: ['ai-anomalias', 'incidentes'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('ai_usage_incidents')
+      const { data, error } = await tabela('ai_usage_incidents')
         .select('id,escopo,alvo_id,sinal,janela,modality,purpose,status,severidade,valor,limiar,samples,ocorrencias,ultima_deteccao,reconhecido_em,resolvido_em')
         .order('ultima_deteccao', { ascending: false })
         .limit(100);
@@ -77,8 +82,7 @@ export function useAIAnomalias() {
   const capacidades = useQuery({
     queryKey: ['ai-anomalias', 'capabilities'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('ai_capability_blocks')
+      const { data, error } = await tabela('ai_capability_blocks')
         .select('modality,purpose,status,bloqueado_em,liberado_em,motivo,incident_id')
         .order('bloqueado_em', { ascending: false })
         .limit(100);

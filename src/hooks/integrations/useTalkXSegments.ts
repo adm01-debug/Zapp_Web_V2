@@ -26,7 +26,8 @@ export type RuleField =
   | 'consent_status' | 'lead_score' | 'risk_score' | 'ai_priority' | 'ai_sentiment'
   | 'lead_origin' | 'updated_at' | 'created_at' | 'email'
   | 'city' | 'state' | 'assigned_to' | 'group_category'
-  | 'real_sector' | 'real_uf';
+  | 'real_sector' | 'real_uf'
+  | 'relationship_stage' | 'rfm_segment';
 export type RuleOp =
   | 'eq' | 'neq' | 'contains' | 'not_contains' | 'gt' | 'gte' | 'lt' | 'lte'
   | 'in_last_days' | 'not_in_last_days' | 'is_set' | 'is_empty';

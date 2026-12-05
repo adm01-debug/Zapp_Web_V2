@@ -207,7 +207,7 @@ describe('WizardRail — resumo da campanha calculado no servidor (X131)', () =>
     });
 
     render(
-      <TalkXCampaignWizard campaign={{ name: 'Campanha CRM 360', audience_source: 'crm360', connection_id: 'c1' } as TalkXCampaign} onClose={vi.fn()} />,
+      <TalkXCampaignWizard campaign={{ name: 'Campanha CRM 360', audience_source: 'crm360', connection_id: 'c1' } as unknown as TalkXCampaign} onClose={vi.fn()} />,
       { wrapper },
     );
 

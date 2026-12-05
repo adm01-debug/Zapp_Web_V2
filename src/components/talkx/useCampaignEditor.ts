@@ -1020,7 +1020,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     // X133: nenhum dia marcado viraria "todos os dias" no servidor.
     3: scheduleConfigIsValid && sendWeekdays.length > 0,
     4: confirmConsent && confirmContent && confirmSuppression,
-  }), [name, connectionIsReady, audienceQueryReady, audienceSource, segmentIds, selectedSegments.length, selectedContacts.length, segmentUnionTotal, messageTemplate, hasMedia, mediaUrl, interactive, scheduleConfigIsValid, sendWeekdays.length, confirmConsent, confirmContent, confirmSuppression]);
+  }), [name, connectionIsReady, audienceQueryReady, audienceSource, segmentIds, selectedSegments.length, selectedContacts.length, segmentUnionTotal, crm360CountQuery.data, messageTemplate, hasMedia, mediaUrl, interactive, scheduleConfigIsValid, sendWeekdays.length, confirmConsent, confirmContent, confirmSuppression]);
 
   const buildPayload = useCallback((): Partial<TalkXCampaign> => ({
     name, description: description || null, objective, message_template: messageTemplate,
