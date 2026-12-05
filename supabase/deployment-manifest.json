@@ -7,9 +7,9 @@
     "sha256": "e281325190a78e3b5972633a9a4b5ff8c332abfba4d7a4066c8d7e3fd89c7a18"
   },
   "summary": {
-    "function_count": 94,
-    "source_file_count": 194,
-    "verify_jwt_true": 78,
+    "function_count": 95,
+    "source_file_count": 195,
+    "verify_jwt_true": 79,
     "verify_jwt_false": 16
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
@@ -913,6 +913,11 @@
       "path": "supabase/functions/talkx-ai/index.ts",
       "bytes": 25756,
       "sha256": "b9922a3c46806468f97a748d0ea254ee6b1efd17eff2abf52607fa02e0b63a95"
+    },
+    {
+      "path": "supabase/functions/talkx-data-jobs/index.ts",
+      "bytes": 11805,
+      "sha256": "dcfc5a8631f35c2a5bb6707f4c3f2818e77ce5dde61a7e32722d7468c4813cef"
     },
     {
       "path": "supabase/functions/talkx-link/index.ts",
@@ -2830,6 +2835,22 @@
       ]
     },
     {
+      "name": "talkx-data-jobs",
+      "entrypoint": "supabase/functions/talkx-data-jobs/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "0ae58ff21423ff35f705d754a31a40be765b2144635b8f46ea67ecddb6036e7c",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/talkx-data-jobs/index.ts"
+      ]
+    },
+    {
       "name": "talkx-link",
       "entrypoint": "supabase/functions/talkx-link/index.ts",
       "verify_jwt": false,
@@ -3083,5 +3104,5 @@
       ]
     }
   ],
-  "manifest_sha256": "c3071aa7248ec3e3e42703df8b23cc0414cd3da658c30c3df22fab6f620ec878"
+  "manifest_sha256": "d58f99988268d4f690d5237830c8c47033b8d240188f7c94383b64ab77aa50b0"
 }
