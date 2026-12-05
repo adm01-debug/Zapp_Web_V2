@@ -10934,6 +10934,21 @@
         "manual"
       ],
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-5d2a7c1e94b36f08",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/x074-heatmap-hora-resposta.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/x074-heatmap-hora-resposta.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio) do mapa de calor pela hora da resposta (X074). Roda no db-guard e manualmente; o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
