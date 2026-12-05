@@ -2981,7 +2981,7 @@
     "RadarPhase10PanelProps"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 120,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useLeadThermometer",
@@ -3020,7 +3020,7 @@
     "RadarPhase8PanelProps"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 138,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useBattleCard",
@@ -3040,9 +3040,10 @@
     "RadarPhase8to15Panel"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 313,
    "dominio": "components/copilot",
    "hooks_locais": [
+    "useBattleCard",
     "useCoachingTip",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
@@ -3053,6 +3054,8 @@
     "useProductRecommendation",
     "usePurchaseSignals",
     "useQuoteDraft",
+    "useSpeedToLead",
+    "useStallDetector",
     "useUpsellSuggestion"
    ],
    "tabelas": [],
@@ -5315,7 +5318,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 395,
+   "linhas": 416,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",

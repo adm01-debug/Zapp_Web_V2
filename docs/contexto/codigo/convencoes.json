@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2238)",
+   "co-localizado (__tests__) (2239)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)",
    "fix(ai): churn deixa de chamar de \"IA\" um cálculo por regra (IA-006) (#3622)",
    "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)",
    "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)",
-   "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)",
-   "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)"
+   "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

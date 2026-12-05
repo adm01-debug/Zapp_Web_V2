@@ -5502,9 +5502,10 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/copilot/RadarPhase8Panel.tsx",
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 0
@@ -6551,9 +6552,10 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/copilot/RadarPhase10Panel.tsx",
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 0
@@ -6570,9 +6572,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/copilot/RadarPhase8Panel.tsx",
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 0

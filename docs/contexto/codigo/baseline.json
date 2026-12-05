@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ead14f18be8a3d8d44982e331d8d8454778f8912",
+  "commit": "45d21bd6c3ac37bd3efd11dc5ea60007e6a1f62e",
   "branch": "main",
-  "data_commit": "2026-12-05T16:15:51Z",
+  "data_commit": "2026-12-05T17:03:54Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "45d21bd6",
+    "data": "2026-12-05",
+    "assunto": "feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)"
+   },
    {
     "sha": "ead14f18",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "d2245ff5",
     "data": "2026-12-04",
     "assunto": "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)"
-   },
-   {
-    "sha": "fd9867a1",
-    "data": "2026-12-04",
-    "assunto": "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)"
    }
   ],
-  "arquivos_mudados_7d": 988,
+  "arquivos_mudados_7d": 986,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 753
+    "mudancas": 754
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15143,
-  "arquivos_codigo": 5416,
-  "linhas_codigo": 1000523,
+  "arquivos_total": 15144,
+  "arquivos_codigo": 5417,
+  "linhas_codigo": 1000742,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 228,
   "migrations": 1197,
   "cron_jobs": 34,
-  "testes": 2983,
+  "testes": 2984,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2436,
-   "linhas": 414098
+   "arquivos": 2437,
+   "linhas": 414317
   },
   "src/config": {
    "arquivos": 3,

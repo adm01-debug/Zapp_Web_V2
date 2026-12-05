@@ -1954,6 +1954,7 @@
    "src/components/copilot/PurchaseSignalAlert.tsx",
    "src/components/copilot/QuoteDraftCard.tsx",
    "src/components/copilot/UpsellCard.tsx",
+   "src/hooks/copilot/useBattleCard.ts",
    "src/hooks/copilot/useCoachingTip.ts",
    "src/hooks/copilot/useDeadlineCalculator.ts",
    "src/hooks/copilot/useDiscountGuardrail.ts",
@@ -1964,6 +1965,8 @@
    "src/hooks/copilot/useProductRecommendation.ts",
    "src/hooks/copilot/usePurchaseSignals.ts",
    "src/hooks/copilot/useQuoteDraft.ts",
+   "src/hooks/copilot/useSpeedToLead.ts",
+   "src/hooks/copilot/useStallDetector.ts",
    "src/hooks/copilot/useUpsellSuggestion.ts",
    "src/lib/utils.ts"
   ],
