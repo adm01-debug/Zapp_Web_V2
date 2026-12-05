@@ -115,7 +115,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 109. [F89](<integraa-a-o-da-fila-contra-banco-f89.md>) — Integração da fila contra banco · **P1** · ENTREGUE (02/12/2026)
 110. [IA-009](<kill-switch-desligar-ia-no-servidor-ia009.md>) — Kill switch (desligar IA no servidor) · **P1** · IMPLEMENTADO (01/12/2026)
 111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · PARCIAL
-112. [IA-049](<registro-de-consumo-nunca-perdido-ia049.md>) — Registro de consumo nunca perdido · **P1** · PARCIAL
+112. [IA-049](<registro-de-consumo-nunca-perdido-ia049.md>) — Registro de consumo nunca perdido · **P1** · ✅ IMPLEMENTADO
 113. [IA-054](<quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md>) — Quota por ação (não por linha de log) · **P1** · IMPLEMENTADO (01/12/2026)
 114. [IA-058](<alerta-de-consumo-ana-malo-ia058.md>) — Alerta de consumo anômalo · **P1** · ✅ IMPLEMENTADO
 115. [IA-059](<retirar-dado-sensa-vel-dos-logs-ia059.md>) — Retirar dado sensível dos logs · **P1** · ✅ IMPLEMENTADO
@@ -144,7 +144,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 138. [E37](<departamento-a-conexa-o-e37.md>) — Departamento → conexão · **P1** · IMPLEMENTADO
 139. [E43](<remover-aa-a-es-que-a-go-na-o-tem-e43.md>) — Remover ações que a GO não tem · **P1** · IMPLEMENTADO (01/12/2026)
 140. [GO-01](<integraa-a-es-por-insta-ncia-typebot-openai-dify-go01.md>) — Integrações por instância (Typebot, OpenAI, Dify, Flowise, Chatwoot, EvolutionBot) · **P1** · ✅ IMPLEMENTADO
-141. [GO-02](<configuraa-a-es-da-insta-ncia-rejeitar-chamadas--go02.md>) — Configurações da instância (rejeitar chamadas, sempre online, ler mensagens, ignorar grupos, sincronizar histórico completo) · **P1** · PARCIAL
+141. [GO-02](<configuraa-a-es-da-insta-ncia-rejeitar-chamadas--go02.md>) — Configurações da instância (rejeitar chamadas, sempre online, ler mensagens, ignorar grupos, sincronizar histórico completo) · **P1** · ✅ IMPLEMENTADO
 142. [ARQ-19](<encaminhar-por-item-carta-o-lista-tabela-detalhe-arq19.md>) — Encaminhar por item (cartão, lista, tabela, detalhes) · **P1** · ENTREGUE (02/12/2026)
 143. [ARQ-39](<prova-autenticada-da-ca-pia-na-storage-leitura-d-arq39.md>) — Prova autenticada da cópia na Storage + leitura de mídia recebida · **P1** · PARCIAL
 144. [C-E35](<alertas-operacionais-conexa-es-disco-backup-erro-ce35.md>) — Alertas operacionais (conexões, disco, backup, erro de edge) · **P1** · PARCIAL
