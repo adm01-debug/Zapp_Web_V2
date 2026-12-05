@@ -16,6 +16,7 @@
  */
 
 import { localDayKey } from '@/lib/localDay';
+import { toResult } from '@/lib/calls/callStatus';
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
@@ -39,12 +40,11 @@ export const TREND_LIMIT_PCT = 999;
  */
 const TASK_CONCLUDED_STATUSES = new Set(['done', 'completed']);
 /**
- * Status de ligação ATENDIDA: `answered` (em andamento) e `completed`. `ended` entra pelo sinal
- * de conversa: `talk_seconds` só existe quando alguém atendeu, então `ended` com tempo falado é
- * chamada atendida (e `ended` sem tempo falado, para entrada, é chamada perdida — `callStatus.ts`).
+ * Status de ligação ATENDIDA — a MESMA regra da Telefonia (TEL-049): quem decide o desfecho é o
+ * dono canônico `toResult` (`src/lib/calls/callStatus.ts`), o mesmo mapper da coluna "Resultado"
+ * da tela de ligações. `answered`/`completed` atendem por status; `ended` decide pelo
+ * `answered_at` gravado (não pelo tempo falado, que era um segundo critério só desta tela).
  */
-const CALL_ANSWERED_STATUSES = new Set(['answered', 'completed']);
-/** Status de ligação PERDIDA (`missed`/`no_answer` são os dois rótulos "não falou com ninguém"). */
 const CALL_MISSED_STATUSES = new Set(['missed', 'no_answer']);
 const DEAL_WON_STATUS = 'won';
 const DEAL_LOST_STATUS = 'lost';
@@ -71,6 +71,10 @@ export interface StatsCallRow {
   at: string;
   talkSeconds: number | null;
   durationSeconds: number | null;
+  /** `calls.answered_at` — o desfecho de `ended` vem daqui (TEL-049, `toResult`). */
+  answeredAt?: string | null;
+  /** `calls.ended_at` — idem: `ended`/`ringing` com término fecham por `answered_at`. */
+  endedAt?: string | null;
 }
 
 export interface StatsEmailRow {
@@ -474,11 +478,13 @@ function callSeconds(row: StatsCallRow): number | null {
 }
 
 function isAnsweredCall(row: StatsCallRow): boolean {
-  const status = normalized(row.status);
-  if (CALL_ANSWERED_STATUSES.has(status)) return true;
-  if (status !== 'ended') return false;
-  const talk = finite(row.talkSeconds);
-  return talk !== null && talk > 0;
+  const resultado = toResult({
+    status: row.status,
+    direction: row.direction,
+    answered_at: row.answeredAt,
+    ended_at: row.endedAt,
+  });
+  return resultado === 'completed' || resultado === 'in_progress';
 }
 
 function callsOf(buckets: Buckets): JourneyCallStats {

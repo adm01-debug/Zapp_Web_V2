@@ -10,7 +10,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 4. [E16](<proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md>) — Proxy evolution-api resolve o token pela instância · **P0** · ✅ JÁ PRONTO
 5. [E23](<qr-connect-status-logout-e-restart-com-o-token-c-e23.md>) — QR, connect, status, logout e restart com o token certo · **P0** · ✅ JÁ PRONTO
 6. [SL-006](<e2e-logado-na-main-sl006.md>) — E2E logado na main · **P0** · ✅ JÁ PRONTO
-7. [LGPD-1](<purge-anonimizaa-a-o-por-prazo-lgpd1.md>) — Purge/anonimização por prazo · **P0** · NAO_INICIADO
+7. [LGPD-1](<purge-anonimizaa-a-o-por-prazo-lgpd1.md>) — Purge/anonimização por prazo · **P0** · ✅ JÁ PRONTO
 8. [X018](<limites-por-minuto-dia-conexa-o-x018.md>) — Limites por minuto/dia/conexão · **P0** · ✅ JÁ PRONTO
 9. [X019](<envio-pela-conexa-o-escolhida-com-ritmo-x019.md>) — Envio pela conexão escolhida com ritmo · **P0** · ✅ JÁ PRONTO
 10. [L-01](<envio-de-mensagem-agendada-l01.md>) — Envio de mensagem agendada · **P0** · ✅ JÁ PRONTO
@@ -316,7 +316,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 310. [X123](<restaurar-rascunho-inteiro-x123.md>) — Restaurar rascunho inteiro · **P2** · IMPLEMENTADO · depende: X119
 311. [X131](<resumo-da-campanha-calculado-no-servidor-x131.md>) — Resumo da campanha calculado no servidor · **P2** · PARCIAL · depende: X068
 312. [X133](<passo-entrega-completo-x133.md>) — Passo Entrega completo · **P2** · PARCIAL · depende: X060
-313. [X136](<modal-confirmar-disparo-com-3-confirmaa-a-es-x136.md>) — Modal "Confirmar disparo" com 3 confirmações · **P2** · PARCIAL · depende: X121
+313. [X136](<modal-confirmar-disparo-com-3-confirmaa-a-es-x136.md>) — Modal "Confirmar disparo" com 3 confirmações · **P2** · ✅ JÁ PRONTO (conferido 04/12/2026, N-099) · depende: X121
 314. [X142](<progresso-por-segmento-e-pra-checagem-de-retomad-x142.md>) — Progresso por segmento e pré-checagem de retomada · **P2** · PARCIAL · depende: X057
 315. [X144](<hooks-das-rpcs-com-realtime-degradado-x144.md>) — Hooks das RPCs com realtime/degradado · **P2** · ✅ JÁ PRONTO · depende: X140, X142
 316. [X146](<kpis-ao-vivo-com-comparativos-x146.md>) — KPIs ao vivo com comparativos · **P2** · PARCIAL · depende: X140
@@ -332,7 +332,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 326. [F64](<ativos-e-permissa-es-de-voz-f64.md>) — Ativos e permissões de voz · **P2** · PARCIAL · depende: F65
 327. [F73](<painel-01-completo-f73.md>) — Painel 01 completo · **P2** · PARCIAL
 328. [F75](<exclusa-es-e-pa-blicos-salvos-f75.md>) — Exclusões e públicos salvos · **P2** · PARCIAL
-329. [F78](<n-a-m-sempre-visa-vel-autosave-f78.md>) — N × M sempre visível + autosave · **P2** · PARCIAL
+329. [F78](<n-a-m-sempre-visa-vel-autosave-f78.md>) — N × M sempre visível + autosave · **P2** · ✅ JÁ PRONTO (#3627)
 330. [F80](<monitor-com-erro-lega-vel-e-paginaa-a-o-f80.md>) — Monitor com erro legível e paginação · **P2** · PARCIAL
 331. [F84](<sala-de-retornos-f84.md>) — Sala de retornos · **P2** · PARCIAL
 332. [F90](<e2e-no-e2e-logado-yml-f90.md>) — E2E no e2e-logado.yml · **P2** · PARCIAL
@@ -364,9 +364,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 358. [IA-101](<governar-etiquetas-ia101.md>) — Governar etiquetas · **P2** · PARCIAL
 359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · IMPLEMENTADO (01/12/2026)
 360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · PARCIAL
-361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · PARCIAL
+361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · ✅ JÁ PRONTO (decisão de projeto: cliente é estimativa local)
 362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · PARCIAL (falta expediente e useSLAMetrics/useAIStats)
-363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · PARCIAL
+363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · ✅ IMPLEMENTADO 04/12/2026 (#3628)
 364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · PARCIAL
 365. [IA-126](<confirmaa-a-o-de-a-udio-enviado-ia126.md>) — Confirmação de áudio enviado · **P2** · PARCIAL
 366. [IA-133](<ingesta-o-segura-de-anexos-ia133.md>) — Ingestão segura de anexos · **P2** · PARCIAL
@@ -385,8 +385,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 379. [IA-188](<conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md>) — Conjunto de avaliação PT-BR (200 casos) · **P2** · PARCIAL
 380. [IA-189](<ensaio-de-carga-e-ora-amento-ia189.md>) — Ensaio de carga e orçamento · **P2** · PARCIAL
 381. [A2](<normalizaa-a-o-de-sentimento-a2.md>) — Normalização de sentimento · **P2** · PARCIAL
-382. [B6](<toda-chamada-paga-no-ledger-b6.md>) — Toda chamada paga no ledger · **P2** · PARCIAL
-383. [B14](<cota-realmente-ata-mica-e-fechada-b14.md>) — Cota realmente atômica e fechada · **P2** · PARCIAL
+382. [B6](<toda-chamada-paga-no-ledger-b6.md>) — Toda chamada paga no ledger · **P2** · ✅ JÁ PRONTO (conferido 04/12/2026)
+383. [B14](<cota-realmente-ata-mica-e-fechada-b14.md>) — Cota realmente atômica e fechada · **P2** · ✅ JÁ PRONTO (fail-closed, conferido 04/12/2026)
 384. [DASH-007](<matriz-de-acesso-aprovada-dash007.md>) — Matriz de acesso aprovada · **P2** · PARCIAL
 385. [DASH-008](<pera-odos-padronizados-sa-o-paulo-dash008.md>) — Períodos padronizados (São Paulo) · **P2** · PARCIAL
 386. [DASH-010](<conjunto-de-aceitaa-a-o-dash010.md>) — Conjunto de aceitação · **P2** · PARCIAL
