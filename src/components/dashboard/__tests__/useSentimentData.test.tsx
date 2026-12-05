@@ -366,3 +366,67 @@ describe('useSentimentData — DASH-020 (só os campos que a tela usa)', () => {
     expect(alerta.contact_name).toBeUndefined();
   });
 });
+
+// A2 — bloco portado de claude/fix-a2-sentimento-canonico-261204-2200 (PR #3630)
+describe('useSentimentData — sentimento canônico (A2)', () => {
+  const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
+  const analysis = (over: Record<string, unknown>) => ({
+    id: String(over.id ?? 'x'),
+    contact_id: 'c1',
+    sentiment: 'neutro',
+    sentiment_score: null,
+    created_at: daysAgo(1),
+    analyzed_by: null,
+    ...over,
+  });
+
+  beforeEach(() => {
+    h.rpc.mockReset();
+    h.analyses.mockReset();
+    h.profiles.mockReset();
+    h.rpc.mockResolvedValue({ data: [], error: null });
+    h.analyses.mockResolvedValue({ data: [], error: null });
+    h.profiles.mockResolvedValue({ data: null, error: null });
+  });
+
+  it('linha legada em inglês entra na contagem e no rótulo como o pt-BR canônico', async () => {
+    h.analyses.mockResolvedValue({
+      data: [
+        analysis({ id: '1', sentiment: 'positive', sentiment_score: 80 }),
+        analysis({ id: '2', sentiment: 'negative', sentiment_score: 10 }),
+        analysis({ id: '3', sentiment: 'neutral', sentiment_score: 50 }),
+        analysis({ id: '4', sentiment: 'positivo', sentiment_score: 90 }),
+        analysis({ id: '5', sentiment: 'negativo', sentiment_score: 5 }),
+        analysis({ id: '6', sentiment: 'neutro', sentiment_score: 60 }),
+      ],
+      error: null,
+    });
+    const { result } = renderHook(() => useSentimentData('7'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.stats.positiveAnalyses).toBe(2);
+    expect(result.current.stats.negativeAnalyses).toBe(2);
+    expect(result.current.stats.neutralAnalyses).toBe(2);
+    // 4 de 6 negativos/não — a taxa só sai certa se o legado contar.
+    expect(result.current.stats.negativeRate).toBe(33);
+
+    const yesterday = result.current.dailyData[result.current.dailyData.length - 2];
+    expect(yesterday.positive).toBe(2);
+    expect(yesterday.negative).toBe(2);
+    expect(yesterday.neutral).toBe(2);
+  });
+
+  it('o ranking por agente também soma o legado', async () => {
+    h.profiles.mockResolvedValue({ data: [{ id: 'ag1', name: 'Ana', avatar_url: null }], error: null });
+    h.analyses.mockResolvedValue({
+      data: [
+        analysis({ id: '1', sentiment: 'positive', sentiment_score: 70, analyzed_by: 'ag1' }),
+        analysis({ id: '2', sentiment: 'positive', sentiment_score: 80, analyzed_by: 'ag1' }),
+      ],
+      error: null,
+    });
+    const { result } = renderHook(() => useSentimentData('7'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.agentData[0]?.positive).toBe(2);
+  });
+});
