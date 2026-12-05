@@ -104,6 +104,8 @@ for f in \
   20261003272707_reconcile_local_replay_with_canonical.sql \
   20261006064630_dashboard_contact_counts_restaura_trava_e33.sql \
   20261129171000_dash024_estoque_x_fluxo.sql \
+  20261204080000_dash013_pendentes_fila_agente.sql \
+  20261204150000_dash051_sla_rate_elegibilidade.sql \
   20261007013217_conversation_closures_reopen_same_day.sql \
   20261026210000_dashboard_kpi_periodo_aditivo.sql \
   20261129140000_dash034_nps_agregado_no_banco.sql \
