@@ -10,6 +10,7 @@
 -- Rollback (SQL executavel, na ordem):
 --   drop function if exists public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[], jsonb);
 --   drop function if exists public.save_talkx_template(uuid, timestamptz, text, text, text, text, text, text, text[], text[], text, jsonb);
+--   drop function if exists public.talkx_template_interactive_valid(jsonb);
 --   (re)aplicar 20261011000017_talkx_template_snapshot_second_update.sql
 --   (re)aplicar 20261011000012_talkx_template_save_rpc.sql
 
@@ -139,7 +140,12 @@ $function$;
 REVOKE ALL ON FUNCTION public.talkx_template_interactive_valid(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.talkx_template_interactive_valid(jsonb) TO authenticated, service_role;
 
--- 3) RPC canonica (sem nota): grava o CTA junto do resto.
+-- 3) RPC canonica (sem nota): grava o CTA junto do resto. Um parametro com DEFAULT
+--    NO FIM nao casa com CREATE OR REPLACE: e preciso derrubar a assinatura antiga
+--    (o grant acompanha a funcao nova, recriado no fim).
+DROP FUNCTION IF EXISTS
+  public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[]);
+
 CREATE OR REPLACE FUNCTION public.update_talkx_template_with_snapshot(
   p_template_id uuid,
   p_expected_updated_at timestamptz,
@@ -273,6 +279,9 @@ END;
 $function$;
 
 -- 4) RPC com nota: mesmo tratamento do CTA.
+DROP FUNCTION IF EXISTS
+  public.save_talkx_template(uuid, timestamptz, text, text, text, text, text, text, text[], text[], text);
+
 CREATE OR REPLACE FUNCTION public.save_talkx_template(
   p_template_id uuid,
   p_expected_updated_at timestamptz,

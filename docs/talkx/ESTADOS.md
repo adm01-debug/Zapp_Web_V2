@@ -14,7 +14,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 
 | Tela | Vazio | Carregando (esqueleto) | Erro de consulta | CRM 360 indisponível | WhatsApp desconectado | Sem permissão |
 |---|---|---|---|---|---|---|
-| `src/components/talkx/TalkXAnalytics.tsx` | `330` | `328`, `413` | `325` | — | — | — |
+| `src/components/talkx/TalkXAnalytics.tsx` | `334` | `332`, `417` | `329` | — | — | — |
 | `src/components/talkx/TalkXAudienceFilters.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `169` | `166` | `162` | — | — | — |
 | `src/components/talkx/TalkXCampaignRunning.tsx` | — | `182`, `476`, `589`, `873` | `176`, `309`, `472`, `583`, `869` | — | — | — |
@@ -23,16 +23,16 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXLiveMonitor.tsx` | `219` | `217`, `285`, `358` | `213`, `281`, `354` | — | — | — |
+| `src/components/talkx/TalkXLiveMonitor.tsx` | `219` | `217`, `285`, `362` | `213`, `281`, `358` | — | — | — |
 | `src/components/talkx/TalkXMediaDropzone.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessageEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessagePreview.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXOverview.tsx` | `388`, `439` | `381`, `383` | `373` | — | — | — |
+| `src/components/talkx/TalkXOverview.tsx` | `454`, `523` | `447`, `449`, `506` | `439`, `511` | — | — | — |
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXSegments.tsx` | `535`, `537` | `448`, `533`, `643` | `458`, `529` | `473` | — | — |
+| `src/components/talkx/TalkXSegments.tsx` | `553`, `555` | `466`, `551`, `661` | `476`, `547` | `491` | — | — |
 | `src/components/talkx/TalkXSettings.tsx` | — | `33` | `29` | — | — | — |
-| `src/components/talkx/TalkXSuppression.tsx` | `646`, `648` | `644`, `724`, `888` | `640` | — | — | — |
-| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `524` | `520` | — | — | — |
+| `src/components/talkx/TalkXSuppression.tsx` | `653`, `655` | `651`, `731`, `895` | `647` | — | — | — |
+| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `544` | `540` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplates.tsx` | `432`, `436`, `443` | `384`, `430`, `472`, `506` | `426` | — | — | — |
