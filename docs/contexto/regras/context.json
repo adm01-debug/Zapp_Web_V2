@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "462e1497bde3967b66e046299683db028c398334",
+  "sha": "282212d9cce96f2a71c48ed5e1b552c42731bb1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 14:26 UTC",
+  "generated_at": "2026-12-05 14:46 UTC",
   "files_total": 14990,
   "code_files": 8492,
   "code_lines": 1283257
@@ -445847,10 +445847,20 @@
   }
  },
  "git": {
-  "sha": "462e1497bde3967b66e046299683db028c398334",
+  "sha": "282212d9cce96f2a71c48ed5e1b552c42731bb1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "282212d",
+    "date": "2026-12-05",
+    "author": "dependabot[bot]",
+    "subject": "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)",
+    "files": [
+     ".github/workflows/codeql.yml",
+     ".github/workflows/scorecard.yml"
+    ]
+   },
    {
     "sha": "462e149",
     "date": "2026-12-05",
@@ -446246,19 +446256,6 @@
      "docs/pendencias/tela-13-campanha-pausada-x156.md",
      "docs/pendencias/tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md"
     ]
-   },
-   {
-    "sha": "4a53e71",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)",
-    "files": [
-     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
-     "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
-     "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
-     "docs/pendencias/restringir-destinos-de-rede-ia016.md",
-     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-182.md"
-    ]
    }
   ],
   "hot_files": [
@@ -446268,10 +446265,6 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    2
-   ],
-   [
-    "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
     2
    ],
    [
@@ -446311,6 +446304,14 @@
     2
    ],
    [
+    ".github/workflows/codeql.yml",
+    1
+   ],
+   [
+    ".github/workflows/scorecard.yml",
+    1
+   ],
+   [
     "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
     1
    ],
@@ -446336,10 +446337,6 @@
    ],
    [
     "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
-    1
-   ],
-   [
-    "docs/audits/backlog-reverificado-2026-12-05.md",
     1
    ]
   ]

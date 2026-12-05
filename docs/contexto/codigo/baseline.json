@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "462e1497bde3967b66e046299683db028c398334",
+  "commit": "282212d9cce96f2a71c48ed5e1b552c42731bb1b",
   "branch": "main",
-  "data_commit": "2026-12-05T14:13:16Z",
+  "data_commit": "2026-12-05T14:44:48Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "282212d9",
+    "data": "2026-12-05",
+    "assunto": "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)"
+   },
    {
     "sha": "462e1497",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "460ca593",
     "data": "2026-12-04",
     "assunto": "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)"
-   },
-   {
-    "sha": "f05d1f4b",
-    "data": "2026-12-04",
-    "assunto": "fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)"
    }
   ],
-  "arquivos_mudados_7d": 971,
+  "arquivos_mudados_7d": 973,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 280
    },
    {
     "autor": "github-actions[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 6
    }
   ]
  },
