@@ -441,6 +441,6 @@ describe('mapServerInsights (X075)', () => {
     const rel = mapServerInsights({ insights: [{ id: 'x', type: 'timing', priority: 'high', action: 'nada' }], summary: { estimated_lift_pct: null } });
     expect(rel).toEqual({ insights: [], estimatedLiftPct: null });
     expect(mapServerInsights(null)).toBeNull();
-    expect(mapServerInsights({ sem: 'insights' })).toBeNull();
+    expect(mapServerInsights({ sem: 'insights' } as never)).toBeNull();
   });
 });
