@@ -203,13 +203,6 @@ export function snapshotDoManifest(): string {
  */
 const cacheTransito = new Map<string, Set<string>>();
 
-/** Tabelas `public.*` que o manifest do banco real registra (com ou sem policy). */
-function tabelasDoManifest(): string[] {
-  const manifest = JSON.parse(
-    readFileSync(join(process.cwd(), 'supabase', 'schema-manifest.json'), 'utf8'),
-  ) as { policies?: Record<string, string> };
-  return [...new Set(Object.keys(manifest.policies ?? {}).map((chave) => `public.${chave.split('.')[0]}`))];
-}
 
 export function tabelasComPolicyPosterior(snapshotIso: string = snapshotDoManifest()): Set<string> {
   const guardado = cacheTransito.get(snapshotIso);
@@ -218,26 +211,30 @@ export function tabelasComPolicyPosterior(snapshotIso: string = snapshotDoManife
   const dir = join(process.cwd(), 'supabase', 'migrations');
   const tocadas = new Set<string>();
   const operacao = /\bPOLICY\b[\s\S]{0,140}?\bON\s+(?:public\s*\.\s*)?"?([A-Za-z_]\w*)/gi;
-  const migracoes: string[] = [];
+  const criadasPorPolicy = new Set<string>();
+  const citadas = new Set<string>();
+  const criacao = /\bCREATE\s+(?:OR\s+REPLACE\s+)?POLICY\b[\s\S]{0,140}?\bON\s+(?:public\s*\.\s*)?"?([A-Za-z_]\w*)/gi;
+  const tabelasDoManifest = new Set(
+    Object.keys(
+      JSON.parse(readFileSync(join(process.cwd(), 'supabase', 'schema-manifest.json'), 'utf8'))
+        .policies as Record<string, string>,
+    ).map((chave) => chave.split('.')[0]),
+  );
   for (const nome of readdirSync(dir).filter((arquivo) => arquivo.endsWith('.sql')).sort()) {
     const sql = semComentarios(readFileSync(join(dir, nome), 'utf8'));
     const versao = nome.slice(0, 14);
-    const posterior = /^\d{14}$/.test(versao) && versao > limite;
-    if (posterior) {
+    if (/^\d{14}$/.test(versao) && versao > limite) {
       for (const op of sql.matchAll(operacao)) tocadas.add(`public.${op[1].toLowerCase()}`);
     }
-    migracoes.push(sql);
+    for (const op of sql.matchAll(criacao)) criadasPorPolicy.add(op[1].toLowerCase());
+    for (const tabela of tabelasDoManifest) {
+      if (new RegExp(`(?<![A-Za-z0-9_])${tabela}(?![A-Za-z0-9_])`, 'i').test(sql)) citadas.add(tabela);
+    }
   }
-  const citadaEmAlguma = (tabela: string) => {
-    const nome = tabela.split('.').pop()!;
-    const re = new RegExp(`(?<![A-Za-z0-9_])"?${nome}"?(?![A-Za-z0-9_])`, 'i');
-    return migracoes.some((sql) => re.test(sql));
-  };
-  // Tabela cujo nome nao aparece em NENHUMA migration foi criada fora do repositorio: as
-  // policies do manifest vieram do banco vivo. Nao ha paridade a exigir — o registro dessa
-  // excecao fica com `docs/DB-INVENTORY.md` (status `roadmap`), nao com este guarda.
-  for (const tabela of tabelasDoManifest()) {
-    if (!citadaEmAlguma(tabela)) tocadas.add(tabela);
+  // Tabela que nao aparece em NENHUMA migration foi criada fora do repositorio: a policy do
+  // manifest veio do banco vivo e nao ha paridade a exigir. O registro fica no inventario.
+  for (const tabela of tabelasDoManifest) {
+    if (!citadas.has(tabela) && !criadasPorPolicy.has(tabela)) tocadas.add(`public.${tabela}`);
   }
   cacheTransito.set(snapshotIso, tocadas);
   return tocadas;
