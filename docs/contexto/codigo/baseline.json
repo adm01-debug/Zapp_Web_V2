@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e826eb797e77e8cae0424a60f03bd52c2fe6a19f",
+  "commit": "d16423103f0616ea64aaf1186309f6820615a511",
   "branch": "main",
-  "data_commit": "2026-12-05T14:57:47Z",
+  "data_commit": "2026-12-05T15:15:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d1642310",
+    "data": "2026-12-05",
+    "assunto": "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)"
+   },
    {
     "sha": "e826eb79",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "bb6eda6d",
     "data": "2026-12-04",
     "assunto": "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)"
-   },
-   {
-    "sha": "9f2d2583",
-    "data": "2026-12-04",
-    "assunto": "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)"
    }
   ],
-  "arquivos_mudados_7d": 973,
+  "arquivos_mudados_7d": 985,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -230,16 +230,16 @@
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 278
    },
    {
     "autor": "github-actions[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 8
    }
   ]
  },

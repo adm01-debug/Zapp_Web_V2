@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e826eb797e77e8cae0424a60f03bd52c2fe6a19f",
+  "sha": "d16423103f0616ea64aaf1186309f6820615a511",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 14:59 UTC",
+  "generated_at": "2026-12-05 15:26 UTC",
   "files_total": 14990,
   "code_files": 8492,
   "code_lines": 1283257
@@ -445847,10 +445847,32 @@
   }
  },
  "git": {
-  "sha": "e826eb797e77e8cae0424a60f03bd52c2fe6a19f",
+  "sha": "d16423103f0616ea64aaf1186309f6820615a511",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d164231",
+    "date": "2026-12-05",
+    "author": "dependabot[bot]",
+    "subject": "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)",
+    "files": [
+     ".github/workflows/auto-update-pr-branch.yml",
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/check-talkx-pr-body.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/db-guard.yml",
+     ".github/workflows/db-live-guard.yml",
+     ".github/workflows/db-migrate.yml",
+     ".github/workflows/deploy-functions.yml",
+     ".github/workflows/front-release-targets.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/settings-guard.yml",
+     ".github/workflows/targeted-ledger-evidence.yml",
+     ".github/workflows/vercel-env-cleanup.yml"
+    ]
+   },
    {
     "sha": "e826eb7",
     "date": "2026-12-05",
@@ -446200,28 +446222,16 @@
      "docs/DB-INVENTORY.md",
      "supabase/schema-catalog.json"
     ]
-   },
-   {
-    "sha": "0a91a46",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
-     "supabase/functions/_shared/ai-guards.ts",
-     "supabase/functions/classify-emoji/index.test.ts",
-     "supabase/functions/copilot-live/index.test.ts",
-     "supabase/functions/voice-agent/index.test.ts",
-     "supabase/functions/voice-changer/index.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     8
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     ".github/workflows/scorecard.yml",
@@ -446252,10 +446262,6 @@
     2
    ],
    [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
-    2
-   ],
-   [
     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
     2
    ],
@@ -446264,39 +446270,39 @@
     2
    ],
    [
-    "supabase/deployment-manifest.json",
-    2
-   ],
-   [
-    ".github/workflows/codeql.yml",
+    ".github/workflows/auto-update-pr-branch.yml",
     1
    ],
    [
-    "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
+    ".github/workflows/automation-local.yml",
     1
    ],
    [
-    "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
+    ".github/workflows/check-talkx-pr-body.yml",
     1
    ],
    [
-    "docs/LGPD-RETENTION-POLICY.md",
+    ".github/workflows/contexto.yml",
     1
    ],
    [
-    "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+    ".github/workflows/db-guard.yml",
     1
    ],
    [
-    "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
+    ".github/workflows/db-live-guard.yml",
     1
    ],
    [
-    "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
+    ".github/workflows/db-migrate.yml",
     1
    ],
    [
-    "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
+    ".github/workflows/deploy-functions.yml",
+    1
+   ],
+   [
+    ".github/workflows/front-release-targets.yml",
     1
    ]
   ]
