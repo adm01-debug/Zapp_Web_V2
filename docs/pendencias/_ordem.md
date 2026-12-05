@@ -566,7 +566,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 560. [F83](<exportaa-a-o-csv-json-pela-edge-f83.md>) — Exportação CSV/JSON pela edge · **P3** · NAO_INICIADO
 561. [F92](<flag-por-departamento-f92.md>) — Flag por departamento · **P3** · NAO_INICIADO
 562. [EVO-1](<pa-blico-por-linguagem-natural-evo1.md>) — Público por linguagem natural · **P3** · NAO_INICIADO
-563. [EVO-3](<resposta-vira-tarefa-evo3.md>) — Resposta vira tarefa · **P3** · NAO_INICIADO · depende: F84
+563. [EVO-3](<resposta-vira-tarefa-evo3.md>) — Resposta vira tarefa · **P3** · ✅ IMPLEMENTADO · depende: F84
 564. [TL-002](<hook-morto-com-delete-fa-sico-tl002.md>) — Hook morto com DELETE físico · **P3** · NAO_INICIADO
 565. [IA-078](<evida-ncia-da-objea-a-o-ia078.md>) — Evidência da objeção · **P3** · NAO_INICIADO
 566. [IA-085](<avaliar-busca-vetorial-ia085.md>) — Avaliar busca vetorial · **P3** · NAO_INICIADO

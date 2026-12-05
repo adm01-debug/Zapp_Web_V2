@@ -38,3 +38,13 @@ F84
 
 - Tarefa a partir do retorno
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Veredicto (05/12/2026)
+
+**✅ IMPLEMENTADO.** O trabalho já existia parcial na branch
+`claude/feat-evo3-retorno-vira-tarefa-261204-1240` (PR #3589, CI vermelha por
+erro de ambiente, não de código): a sala de retornos do Multiplix
+(`ReturnsRoom` em `src/components/multiplix/MultiplixMonitor.tsx`) ganhou o
+botão "Criar tarefa" em cada retorno, que cria o item do Meu Dia já vinculado
+ao contato (`useMyWorkItems().create`, `contactId`, `priority: high`), com
+título/descrição derivados do disparo e da data da resposta. Portado para a
+`main` junto com `MultiplixMonitor.replies.test.tsx` (8 testes verdes).
