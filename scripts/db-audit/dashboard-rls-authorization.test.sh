@@ -104,6 +104,8 @@ for f in \
   20261003272707_reconcile_local_replay_with_canonical.sql \
   20261006064630_dashboard_contact_counts_restaura_trava_e33.sql \
   20261129171000_dash024_estoque_x_fluxo.sql \
+  20261204080000_dash013_pendentes_fila_agente.sql \
+  20261204150000_dash051_sla_rate_elegibilidade.sql \
   20261007013217_conversation_closures_reopen_same_day.sql \
   20261026210000_dashboard_kpi_periodo_aditivo.sql \
   20261129140000_dash034_nps_agregado_no_banco.sql \
@@ -181,8 +183,11 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 # passa a ser a definicao vigente. O corpo preserva a trava E33 (is_admin_or_supervisor
 # + get_profile_id_for_user), SET search_path e o filtro deleted_at IS NULL; muda so
 # os filtros de data do fluxo e o myActive pela resolucao de perfil.
+# DASH-013 (20261204080000) e DASH-051 (20261204150000) redefinem de novo so os contadores
+# (pendentes da fila do agente; elegibilidade do sla_rate) e mantem a trava E33, o
+# SET search_path e o deleted_at IS NULL; a vigente passa a ser a DASH-051.
 assert_last_definer 'RPC dashboard_contact_counts' \
-  '20261129171000_dash024_estoque_x_fluxo.sql' \
+  '20261204150000_dash051_sla_rate_elegibilidade.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
 
 # DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de
