@@ -21,6 +21,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { cn } from '@/lib/utils';
 import { DashboardCard, SectionHeader, PrimaryButton, Pill, VerTodasButton } from './overview/DashboardCard';
 import { useScheduledReportConfigs } from '@/hooks/dashboard/useScheduledReportConfigs';
+import {
+  MAX_RECIPIENTS_PER_REPORT,
+  parseRecipientList,
+  validateScheduledReportForm,
+  type ScheduledReportFormErrors,
+} from '@/lib/scheduledReportValidation';
 
 const FREQUENCY_LABELS: Record<string, string> = {
   daily: 'Diário', weekly: 'Semanal', biweekly: 'Quinzenal', monthly: 'Mensal',
@@ -60,6 +66,8 @@ export function ScheduledReportsManager() {
   const [formType, setFormType] = useState('performance');
   const [formFrequency, setFormFrequency] = useState('weekly');
   const [formRecipients, setFormRecipients] = useState('');
+  const [formErrors, setFormErrors] = useState<ScheduledReportFormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
   const [tipDismissed, setTipDismissed] = useState(false);
   const [freqFilter, setFreqFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'paused'>('all');
@@ -71,14 +79,27 @@ export function ScheduledReportsManager() {
     setShowCreate(true);
   };
 
+  // DASH-081: valida formato/domínio/limite antes de salvar — a edge só recusa
+  // no envio, quando a config já está criada e o cron já pode disparar.
   const handleCreate = () => {
-    const recipients = formRecipients.split(',').map(r => r.trim()).filter(Boolean);
-    createConfig.mutate({ name: formName, report_type: formType, frequency: formFrequency, recipients }, {
+    setSubmitted(true);
+    const values = { name: formName, report_type: formType, frequency: formFrequency, recipients: formRecipients };
+    const errors = validateScheduledReportForm(values);
+    setFormErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+    createConfig.mutate({ ...values, name: formName.trim(), recipients: parseRecipientList(formRecipients) }, {
       onSuccess: () => {
         setShowCreate(false);
         setFormName(''); setFormType('performance'); setFormFrequency('weekly'); setFormRecipients('');
+        setFormErrors({}); setSubmitted(false);
       },
     });
+  };
+
+  /** Revalida enquanto o usuário corrige, depois da primeira tentativa de salvar. */
+  const revalidate = (patch: Partial<Record<'name' | 'report_type' | 'frequency' | 'recipients', string>>) => {
+    const values = { name: formName, report_type: formType, frequency: formFrequency, recipients: formRecipients, ...patch };
+    if (submitted) setFormErrors(validateScheduledReportForm(values));
   };
 
   const filtered = configs
@@ -268,7 +289,9 @@ export function ScheduledReportsManager() {
         <DialogContent className="bg-card border-border max-w-md">
           <DialogHeader><DialogTitle>Novo Relatório Agendado</DialogTitle></DialogHeader>
           <div className="space-y-4 py-2">
-            <div><label className="text-[13px] font-medium mb-1 block">Nome do relatório</label><Input value={formName} onChange={e => setFormName(e.target.value)} placeholder="Ex: Relatório semanal de performance" className="bg-input border-border" /></div>
+            <div><label className="text-[13px] font-medium mb-1 block">Nome do relatório</label><Input value={formName} aria-invalid={!!formErrors.name} onChange={e => { setFormName(e.target.value); revalidate({ name: e.target.value }); }} placeholder="Ex: Relatório semanal de performance" className="bg-input border-border" />
+              {formErrors.name && <p role="alert" className="text-[12px] text-destructive mt-1">{formErrors.name}</p>}
+            </div>
             <div><label className="text-[13px] font-medium mb-1 block">Tipo</label>
               <Select value={formType} onValueChange={setFormType}>
                 <SelectTrigger aria-label="Tipo" className="bg-input border-border"><SelectValue /></SelectTrigger>
@@ -281,11 +304,15 @@ export function ScheduledReportsManager() {
                 <SelectContent>{Object.entries(FREQUENCY_LABELS).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div><label className="text-[13px] font-medium mb-1 block">Destinatários</label><Input value={formRecipients} onChange={e => setFormRecipients(e.target.value)} placeholder="email1@empresa.com, email2@empresa.com" className="bg-input border-border" /></div>
+            <div><label className="text-[13px] font-medium mb-1 block">Destinatários</label><Input value={formRecipients} aria-invalid={!!formErrors.recipients} onChange={e => { setFormRecipients(e.target.value); revalidate({ recipients: e.target.value }); }} placeholder="email1@promobrindes.com.br, email2@promobrindes.com.br" className="bg-input border-border" />
+              {formErrors.recipients
+                ? <p role="alert" className="text-[12px] text-destructive mt-1">{formErrors.recipients}</p>
+                : <p className="text-[11px] text-muted-foreground mt-1">Separe por vírgula · até {MAX_RECIPIENTS_PER_REPORT} endereços · domínio @promobrindes.com.br</p>}
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowCreate(false)}>Cancelar</Button>
-            <Button onClick={handleCreate} disabled={!formName || !formRecipients || createConfig.isPending} className="bg-primary">
+            <Button onClick={handleCreate} disabled={createConfig.isPending} className="bg-primary">
               {createConfig.isPending ? <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> : <Plus className="w-4 h-4 mr-2" />}Criar relatório
             </Button>
           </DialogFooter>
