@@ -52,6 +52,26 @@ describe('AIStatsWidget — zero e ausência (IA-023)', () => {
   });
 });
 
+describe('AIStatsWidget — tendência sem base (DASH-074)', () => {
+  beforeEach(() => h.stats.mockReset());
+
+  it('sem amostra no período anterior mostra a diferença absoluta, nunca "100%"', () => {
+    h.stats.mockReturnValue({
+      data: {
+        ...baseStats,
+        trends: {
+          ...baseStats.trends,
+          analyses: { direction: 'up' as const, change: 3, percentage: 0, semBase: true },
+        },
+      },
+      isLoading: false,
+    });
+    render(<AIStatsWidget />);
+    expect(screen.queryByText('100%')).toBeNull();
+    expect(screen.getAllByText('+3').length).toBeGreaterThan(0);
+  });
+});
+
 // DASH-068: o total de alertas vem da contagem exata (activeAlertsCount),
 // não do tamanho da lista truncada em 5.
 const makeAlerts = (n: number) =>

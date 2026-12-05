@@ -1,6 +1,6 @@
 # PAR-078 — Rebalanceamento de filas e escalonamento de SLA
 
-- **Estado**: ✅ IMPLEMENTADO (29/11/2026) — aguarda aplicação da migration em produção
+- **Estado**: PARCIAL (03/12/2026) — migration `20261129130000` aplicada em produção, mas o cron `run_queue_rebalance` falha 100% (`authentication_required`); correções `20261129210100` + `20261130170000` aguardam apply
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -70,6 +70,9 @@ Nenhuma registrada.
 
 ### O que falta para considerar 100%
 
-- Aplicar a migration em produção (`supabase db push`) e confirmar `cron.job` com `jobname = 'run_queue_rebalance'`.
+- ~~Aplicar a migration em produção~~ — aplicada (ledger `20261129130000`, `cron.job` `run_queue_rebalance` ativo); **o job falha em 100% das execuções** com `authentication_required`.
+  - Causa 1 (03/12/2026): o `postgres` do Supabase Cloud não é superusuário, então o cron não passa na guarda de contatos → corrigido trocando o comando do job para entrar como `service_role` (`20261129210100`).
+  - Causa 2 (03/12/2026, medida em produção com transação revertida): `resolve_contact_guard_actor()` continua sem `EXECUTE` para `service_role` (o `REVOKE ... FROM service_role` de `20260930460000`) → `permission denied for function resolve_contact_guard_actor`. Com o grant, o caminho completo do cron devolve `{"absent": 0, "enabled": true, "overloaded": 5, "inactive_minutes": 30}` sem erro. Correção: `20261130170000_par078_grant_guard_exec_para_cron.sql`.
+  - Depois do apply das duas: conferir `cron.job_run_details` com `status = 'succeeded'` em execuções seguidas.
 - Não foi criada a **edge `queue-rebalance`** citada na auditoria: a automação ficou no banco, que é onde as RPCs de reatribuição já vivem. Edge function só se for necessário acionar de fora do banco.
 - `sla_history` do critério de aceite: o histórico de reatribuição já está em `conversation_events`; o histórico de SLA está em `sla_alert_events` + `sla_violations` (SLA-ESC). Não há tabela `sla_history` no repositório — decidir se vale criar antes de duplicar dado.
