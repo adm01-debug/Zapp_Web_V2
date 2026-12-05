@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 02:17 UTC
+
+- **functions** alterado (3): `public.dashboard_contact_counts(p_since timestamp with time zone, p_until timestamp with time zone, p_queue uuid, p_agent uuid)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`
+- **migrations** adicionado (1): `20261204080000_dash013_pendentes_fila_agente`
+
 ## 2026-12-04 19:40 UTC
 
 - **colunas** adicionado (29): `public.contact_consent_history.changed_at`, `public.contact_consent_history.changed_by`, `public.contact_consent_history.contact_id`, `public.contact_consent_history.from_status`, `public.contact_consent_history.id`, `public.contact_consent_history.note`, `public.contact_consent_history.source`, `public.contact_consent_history.to_status`, `public.goals_configuration_history.changed_by`, `public.goals_configuration_history.daily_target`, `public.goals_configuration_history.goal_configuration_id`, `public.goals_configuration_history.goal_type`, `public.goals_configuration_history.id`, `public.goals_configuration_history.is_active`, `public.goals_configuration_history.monthly_target`, `public.goals_configuration_history.profile_id`, `public.goals_configuration_history.queue_id`, `public.goals_configuration_history.valid_from`, `public.goals_configuration_history.valid_to`, `public.goals_configuration_history.weekly_target`, `public.slo_inbound_latency_daily.dentro_do_prazo_pct`, `public.slo_inbound_latency_daily.dia`, `public.slo_inbound_latency_daily.estouradas`, `public.slo_inbound_latency_daily.latencia_maxima_s`, `public.slo_inbound_latency_daily.latencia_media_s`, `public.slo_inbound_latency_daily.latencia_p50_s`, `public.slo_inbound_latency_daily.latencia_p90_s`, `public.slo_inbound_latency_daily.latencia_p95_s`, `public.slo_inbound_latency_daily.respondidas`

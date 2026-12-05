@@ -55577,12 +55577,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Contagens do dashboard. DASH-013: \"pending\" é a fila (sem responsável, não encerrada) do recorte de fila, sem recorte de agente — antes era sempre 0 para o agente.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "18aafd25cf88f704",
+        "definition_sha": "4c2912bf244abea2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58789,7 +58789,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 78,
+          "code_total_files": 79,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -61343,7 +61343,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 435,
+          "code_total_files": 436,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -94051,6 +94051,12 @@
         "statements": 2,
         "statements_sha": "3a46e6d5009cd594",
         "version": "20261130160000"
+      },
+      {
+        "name": "dash013_pendentes_fila_agente",
+        "statements": 2,
+        "statements_sha": "2dfd89bb02be5966",
+        "version": "20261204080000"
       },
       {
         "name": "x061_bucket_talkx_media",
