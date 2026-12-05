@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "45d21bd6c3ac37bd3efd11dc5ea60007e6a1f62e",
+  "commit": "e956086044ef11d0917838b7c94cd020832b9862",
   "branch": "main",
-  "data_commit": "2026-12-05T17:03:54Z",
+  "data_commit": "2026-12-05T17:44:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e9560860",
+    "data": "2026-12-05",
+    "assunto": "fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)"
+   },
    {
     "sha": "45d21bd6",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "7dcb9578",
     "data": "2026-12-04",
     "assunto": "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)"
-   },
-   {
-    "sha": "d2245ff5",
-    "data": "2026-12-04",
-    "assunto": "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)"
    }
   ],
   "arquivos_mudados_7d": 986,
@@ -230,16 +230,16 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15144,
   "arquivos_codigo": 5417,
-  "linhas_codigo": 1000742,
+  "linhas_codigo": 1000759,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2437,
-   "linhas": 414317
+   "linhas": 414334
   },
   "src/config": {
    "arquivos": 3,
@@ -910,7 +910,7 @@
   },
   {
    "arquivo": "src/components/multiplix/MultiplixView.tsx",
-   "linhas": 1156
+   "linhas": 1159
   },
   {
    "arquivo": "supabase/functions/connection-health-check/index.ts",

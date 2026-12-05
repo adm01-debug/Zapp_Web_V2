@@ -11403,11 +11403,11 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 168,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx",

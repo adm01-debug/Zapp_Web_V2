@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "45d21bd6c3ac37bd3efd11dc5ea60007e6a1f62e",
+  "sha": "e956086044ef11d0917838b7c94cd020832b9862",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 17:21 UTC",
+  "generated_at": "2026-12-05 18:02 UTC",
   "files_total": 14992,
   "code_files": 8494,
-  "code_lines": 1283616
+  "code_lines": 1283633
  },
  "version": "1.3.2",
- "facts_hash": "bc54d1a13274a601",
+ "facts_hash": "573b342a8bf08fcb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78817,7 +78817,7 @@
   {
    "module": "src/components",
    "files": 2437,
-   "lines": 414317,
+   "lines": 414334,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -176294,6 +176294,10 @@
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
     "name": "mantém o envio bloqueado sem mensagem (o bloco de texto continua exigido)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
+    "name": "a confirmação de "
    },
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx",
@@ -347965,7 +347969,7 @@
   },
   "src/components/multiplix/MultiplixView.tsx": {
    "path": "src/components/multiplix/MultiplixView.tsx",
-   "lines": 1156,
+   "lines": 1159,
    "exports": [
     "function MultiplixView"
    ],
@@ -348226,7 +348230,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
-   "lines": 154,
+   "lines": 168,
    "is_test": true,
    "params": [
     {
@@ -348240,7 +348244,8 @@
     "mostra a conta sempre visível e acompanha seleção + composição",
     "envia SEM nomear: o disparo sai com o título sugerido (público + assunto)",
     "usa o título digitado quando existe (a sugestão é editável)",
-    "mantém o envio bloqueado sem mensagem (o bloco de texto continua exigido)"
+    "mantém o envio bloqueado sem mensagem (o bloco de texto continua exigido)",
+    "a confirmação de "
    ]
   },
   "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx": {
@@ -445940,10 +445945,20 @@
   }
  },
  "git": {
-  "sha": "45d21bd6c3ac37bd3efd11dc5ea60007e6a1f62e",
+  "sha": "e956086044ef11d0917838b7c94cd020832b9862",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e956086",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)",
+    "files": [
+     "src/components/multiplix/MultiplixView.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx"
+    ]
+   },
    {
     "sha": "45d21bd",
     "date": "2026-12-05",
@@ -446312,16 +446327,6 @@
      "src/lib/__tests__/widgetLatency.test.ts",
      "src/lib/widgetLatency.ts"
     ]
-   },
-   {
-    "sha": "460ca59",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "infra(ci): layout-guard sobre as views roteadas no CI (SL-174) (#3588)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md"
-    ]
    }
   ],
   "hot_files": [
@@ -446330,11 +446335,11 @@
     8
    ],
    [
-    "src/components/ai/ChurnPredictionDashboard.tsx",
+    "src/components/multiplix/MultiplixView.tsx",
     2
    ],
    [
-    ".github/workflows/ci.yml",
+    "src/components/ai/ChurnPredictionDashboard.tsx",
     2
    ],
    [
@@ -446364,6 +446369,10 @@
    [
     "src/hooks/dashboard/useScheduledReportConfigs.ts",
     2
+   ],
+   [
+    "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
+    1
    ],
    [
     "src/components/copilot/RadarPhase10Panel.tsx",
@@ -446399,10 +446408,6 @@
    ],
    [
     "src/components/inbox/chat/ChatMessageInput.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
     1
    ]
   ]
