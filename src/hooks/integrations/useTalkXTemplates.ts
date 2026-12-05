@@ -35,13 +35,14 @@ export interface TalkXTemplate {
 }
 
 export type TemplateInput = Pick<TalkXTemplate, 'name' | 'content'> & Partial<Pick<TalkXTemplate, 'description' | 'category' | 'media_url' | 'media_type' | 'tags' | 'status' | 'custom_variables'>>;
-type TemplateUpdateInput = TemplateInput & { id: string; expectedUpdatedAt: string };
+type TemplateUpdateInput = TemplateInput & { id: string; expectedUpdatedAt: string; note?: string | null };
 type GeneratedSnapshotArgs = Database['public']['Functions']['update_talkx_template_with_snapshot']['Args'];
 type SnapshotArgs = Omit<GeneratedSnapshotArgs, 'p_description' | 'p_media_url' | 'p_media_type'> & {
   p_description: string | null;
   p_media_url: string | null;
   p_media_type: string | null;
 };
+type SaveTemplateArgs = Database['public']['Functions']['save_talkx_template']['Args'];
 
 /** Texto do erro sem assumir a forma (Error, PostgrestError ou desconhecido). */
 /**
@@ -141,10 +142,38 @@ export function useTalkXTemplates() {
   });
 
   const updateTemplate = useMutation({
-    mutationFn: async ({ id, expectedUpdatedAt, ...updates }: TemplateUpdateInput) => {
+    mutationFn: async ({ id, expectedUpdatedAt, note, ...updates }: TemplateUpdateInput) => {
       const current = query.data?.find((template) => template.id === id);
       if (!current) throw new Error('Template desatualizado; recarregue e tente novamente');
       const next = { ...current, ...updates };
+      // X084 — com nota, o salvamento vai pela RPC `save_talkx_template`: ela grava o
+      // histórico (estado anterior) e a nota na MESMA instrução, e é a única que
+      // conhece `talkx_template_versions.note`. Sem nota, o caminho canônico
+      // (`update_talkx_template_with_snapshot`) continua sendo usado.
+      if (note && note.trim()) {
+        // PostgreSQL aceita NULL nesses parâmetros text (a função não é STRICT), mas o
+        // typegen não representa nulabilidade de argumentos sem default.
+        const args = {
+          p_template_id: id,
+          p_expected_updated_at: expectedUpdatedAt,
+          p_name: next.name,
+          p_content: next.content,
+          p_category: next.category,
+          p_status: next.status,
+          p_media_url: next.media_url ?? null,
+          p_media_type: next.media_type ?? null,
+          p_tags: next.tags ?? [],
+          p_custom_variables: next.custom_variables ?? [],
+          p_note: note.trim(),
+        };
+        const { data, error } = await supabase.rpc('save_talkx_template', args as unknown as SaveTemplateArgs);
+        if (error) throw error;
+        const versionId = data as string | null;
+        if (!versionId) throw new Error('Atualização não confirmada pelo banco');
+        const saved = await query.refetch();
+        const persisted = saved.data?.find((template) => template.id === id);
+        return { ...next, updated_at: persisted?.updated_at ?? current.updated_at };
+      }
       const snapshotArgs = {
         p_template_id: id,
         p_expected_updated_at: expectedUpdatedAt,
@@ -229,7 +258,7 @@ export function useTalkXTemplates() {
   const fetchVersionHistory = async (templateId: string) => {
     const { data } = await supabase
       .from('talkx_template_versions')
-      .select('id,template_id,version_number,name,description,content,category,status,media_url,media_type,tags,custom_variables,created_at')
+      .select('id,template_id,version_number,name,description,content,category,status,media_url,media_type,tags,custom_variables,created_at,note')
       .eq('template_id', templateId)
       .order('version_number', { ascending: false })
       .limit(10);

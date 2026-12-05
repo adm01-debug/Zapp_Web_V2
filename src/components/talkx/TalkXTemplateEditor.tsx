@@ -91,6 +91,9 @@ export function TalkXTemplateEditor({
   // Inicializa campos do template sendo editado
   const [eName, setEName] = useState(editing?.name ?? '');
   const [eDesc, setEDesc] = useState(editing?.description ?? '');
+  // X084 — nota do salvamento: vai para `talkx_template_versions.note` pela RPC
+  // `save_talkx_template`, como o autor da mudança a leu no histórico.
+  const [eNote, setENote] = useState('');
   const [eCat, setECat] = useState(editing?.category ?? 'geral');
   const [eContent, setEContent] = useState(editing?.content ?? '');
   const [eMediaUrl, setEMediaUrl] = useState(editing?.media_url ?? '');
@@ -132,7 +135,7 @@ export function TalkXTemplateEditor({
   const [versions, setVersions] = useState<Array<{
     id: string; template_id: string; version_number: number; name: string; description: string | null; content: string;
     category: string; status: string; media_url: string|null; media_type: string|null;
-    tags: string[]; custom_variables: string[]; created_at: string;
+    tags: string[]; custom_variables: string[]; created_at: string; note?: string | null;
   }>>([]);
   const [loadingVersions, setLoadingVersions] = useState(false);
   // Sub-aba que o ENDEREÇO pediu: ela segue aberta quando a biblioteca lateral troca de
@@ -239,7 +242,7 @@ export function TalkXTemplateEditor({
     try {
       if (activeTemplateId) {
         if (!expectedUpdatedAt) throw new Error('Versão do template indisponível; reabra o editor');
-        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload });
+        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload, note: eNote });
       }
       else await createTemplate.mutateAsync(payload);
       onClose();
@@ -475,8 +478,11 @@ export function TalkXTemplateEditor({
                 <div className="min-w-0">
                   <p className="text-2xs font-semibold text-foreground">v{v.version_number} · {v.name.slice(0, 20)}</p>
                   <p className="text-3xs text-muted-foreground">{new Date(v.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</p>
+                  {v.note && v.note.trim() && (
+                    <p className="text-3xs text-foreground-secondary mt-0.5 break-words" title={v.note}>{v.note}</p>
+                  )}
                 </div>
-                <button type="button" onClick={() => { void restoreVersion(v); }} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
+                <button type="button" aria-label={`Restaurar versão ${v.version_number}`} title={`Restaurar versão ${v.version_number}`} onClick={() => { void restoreVersion(v); }} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
               </div>
             ))}
           </div>
@@ -646,6 +652,19 @@ export function TalkXTemplateEditor({
               </Select>
             </div>
           </div>
+
+          {/* X084 — nota do salvamento: entra no histórico junto com a versão que já
+              foi substituída, para o operador lembrar por que mudou. */}
+          {activeTemplateId && (
+            <div>
+              <Label htmlFor="talkx-template-nota" className="text-xs text-foreground-secondary">Nota desta alteração (vai para o histórico)</Label>
+              <Input
+                id="talkx-template-nota" value={eNote} onChange={(e) => setENote(e.target.value)}
+                placeholder="Ex.: ajuste do cupom depois do retorno da Promo (opcional)"
+                maxLength={280} className="mt-1.5 h-10 bg-input/40 border-border/70"
+              />
+            </div>
+          )}
 
           <div>
             <Label htmlFor="talkx-template-descricao" className="text-xs text-foreground-secondary">Descrição</Label>
