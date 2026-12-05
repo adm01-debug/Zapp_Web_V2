@@ -471,7 +471,13 @@ export async function fetchAudiencePage(rules: SegmentRules | null | undefined, 
 }
 
 /** Paginação Anterior/Próxima sobre fetchAudiencePage; a pilha de cursores zera quando as regras mudam. */
-export function useAudiencePage(rules: SegmentRules | null | undefined, pageSize = 25, enabled = true) {
+export function useAudiencePage(
+  rules: SegmentRules | null | undefined,
+  pageSize = 25,
+  enabled = true,
+  /** X109 — filtro por nome/telefone/e-mail aplicado sobre a página (o telefone chega mascarado). */
+  search: string = '',
+) {
   const rulesSig = JSON.stringify(rules ?? null);
   const [cursor, setCursor] = useState<{ forRules: string; stack: (string | null)[] }>({ forRules: rulesSig, stack: [null] });
   const stack = cursor.forRules === rulesSig ? cursor.stack : [null];
@@ -483,8 +489,18 @@ export function useAudiencePage(rules: SegmentRules | null | undefined, pageSize
     staleTime: 15_000,
   });
   const data = query.data;
+  // A busca não pode ir para a RPC (o keyset é do servidor, a paginação ficaria
+  // furada): filtra a página já carregada, o que basta para achar um contato na prévia.
+  const term = search.trim().toLowerCase();
+  const filtered = term && data
+    ? {
+        ...data,
+        rows: data.rows.filter((c) =>
+          [c.name, c.nickname, c.phone, c.company].some((v) => (v ?? '').toLowerCase().includes(term))),
+      }
+    : data;
   return {
-    data,
+    data: filtered,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     isError: query.isError,

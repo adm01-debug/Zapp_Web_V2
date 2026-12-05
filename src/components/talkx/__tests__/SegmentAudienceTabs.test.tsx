@@ -114,8 +114,9 @@ describe('SegmentAudienceTabs', () => {
 
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Sobreposição' }), { button: 0, ctrlKey: false });
     expect(await screen.findByText('4 · 40,0%')).toBeInTheDocument();
-    expect(screen.getByText('Segmento b')).toBeInTheDocument();
-    await waitFor(() => expect(contagens()).toBe(3));
+    expect(screen.getAllByText('Segmento b')).not.toHaveLength(0);
+    // base do segmento + os 2 comparados
+    await waitFor(() => expect(contagens()).toBe(2 + 1));
   });
 
   it('Sobreposição sem outros segmentos mostra o estado vazio', async () => {
@@ -123,5 +124,85 @@ describe('SegmentAudienceTabs', () => {
     renderTabs([]);
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Sobreposição' }), { button: 0, ctrlKey: false });
     expect(await screen.findByText('Não há outros segmentos para comparar.')).toBeInTheDocument();
+  });
+  it('X109 busca filtra a página por nome, telefone ou empresa sem refazer a RPC', async () => {
+    const contato = (id: string, name: string, company: string | null, phone: string | null) => ({ id, name, nickname: null, phone, company, avatar_url: null, tags: null });
+    f.rpc.mockResolvedValue({
+      data: { mode: 'page', rows: [contato('c1', 'Ana Souza', 'Acme', '55119****0001'), contato('c2', 'Bruno Lima', 'Beta', '55219****0002')], has_more: false, next_after: null },
+      error: null,
+    });
+    renderTabs();
+    await screen.findByText('Ana Souza');
+    const chamadas = f.rpc.mock.calls.length;
+
+    fireEvent.change(screen.getByLabelText('Buscar contato na prévia'), { target: { value: 'beta' } });
+    expect(screen.queryByText('Ana Souza')).not.toBeInTheDocument();
+    expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
+    expect(f.rpc.mock.calls.length).toBe(chamadas);
+
+    fireEvent.change(screen.getByLabelText('Buscar contato na prévia'), { target: { value: '55119' } });
+    expect(screen.getByText('Ana Souza')).toBeInTheDocument();
+    expect(screen.queryByText('Bruno Lima')).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Buscar contato na prévia'), { target: { value: 'nao existe' } });
+    expect(screen.getByText(/Nenhum contato desta página bate/)).toBeInTheDocument();
+  });
+
+  it('X109 troca de 25 para 50 contatos por página refaz a consulta com o novo limite', async () => {
+    f.rpc.mockResolvedValue({ data: { mode: 'page', rows: [], has_more: false, next_after: null }, error: null });
+    renderTabs();
+    await screen.findByText('Nenhum contato elegível para este segmento.');
+    const primeiroLimite = (f.rpc.mock.calls[0][1] as { p_limit: number }).p_limit;
+    expect(primeiroLimite).toBe(25);
+
+    fireEvent.change(screen.getByLabelText('Contatos por página'), { target: { value: '50' } });
+    await waitFor(() => expect(f.rpc.mock.calls.some(([, a]) => (a as { p_limit: number }).p_limit === 50)).toBe(true));
+  });
+
+  it('X109 clique na linha do contato abre a conversa (onOpenContact)', async () => {
+    f.rpc.mockResolvedValue({
+      data: { mode: 'page', rows: [{ id: 'c9', name: 'Carla Dias', nickname: null, phone: null, company: null, avatar_url: null, tags: null }], has_more: false, next_after: null },
+      error: null,
+    });
+    const onOpenContact = vi.fn();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={qc}>
+        <SegmentAudienceTabs segment={seg('a', 'VIP')} others={[]} onOpenContact={onOpenContact} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(await screen.findByTitle('Abrir o contato'));
+    expect(onOpenContact).toHaveBeenCalledWith(expect.objectContaining({ id: 'c9' }));
+  });
+
+  it('X109 sub-aba controlada pelo endereço: abre em Sobreposição e avisa a troca', async () => {
+    f.rpc.mockResolvedValue({ data: { mode: 'count', eligible: 5 }, error: null });
+    const onTabChange = vi.fn();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={qc}>
+        <SegmentAudienceTabs segment={seg('a', 'VIP')} others={[seg('b', 'Office')]} activeTab="overlap" onTabChange={onTabChange} />
+      </QueryClientProvider>,
+    );
+    expect(await screen.findAllByText('Segmento b')).not.toHaveLength(0);
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Prévia e Contatos' }), { button: 0, ctrlKey: false });
+    expect(onTabChange).toHaveBeenCalledWith('preview');
+  });
+
+  it('X109 Sobreposição compara no máximo 3 segmentos por vez', async () => {
+    f.rpc.mockImplementation((_n: string, args: { p_mode: string }) => Promise.resolve({
+      data: args.p_mode === 'count'
+        ? { mode: 'count', eligible: 4 }
+        : { mode: 'page', rows: [], has_more: false, next_after: null },
+      error: null,
+    }));
+    const outros = ['b', 'c', 'd', 'e'].map((id) => seg(id, `T${id}`));
+    renderTabs(outros);
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Sobreposição' }), { button: 0, ctrlKey: false });
+    expect(await screen.findAllByText('Segmento b')).not.toHaveLength(0);
+    // base + (comparam + união) de cada segmento comparado
+    await waitFor(() => expect(contagens()).toBe(1 + 3 * 2), { timeout: 3000 });
+    expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(3);
+    expect(screen.getByRole('button', { name: 'Comparar com Segmento e' })).toBeDisabled();
   });
 });
