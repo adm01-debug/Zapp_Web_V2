@@ -13356,6 +13356,16 @@ export type Database = {
             Args: { p_agent?: string; p_queue?: string; p_since?: string }
             Returns: Json
           }
+      goal_target_at_period: {
+        Args: { p_goal_configuration_ids: string[]; p_at?: string }
+        Returns: {
+          goal_configuration_id: string
+          daily_target: number
+          weekly_target: number
+          monthly_target: number
+          is_active: boolean
+        }[]
+      }
       dashboard_leaderboard: {
         Args: { p_limit?: number; p_period?: string }
         Returns: Json
@@ -13379,6 +13389,10 @@ export type Database = {
           breached: number
           pending: number
         }[]
+      }
+      dashboard_active_conversations: {
+        Args: { p_since: string; p_agent_id?: string | null }
+        Returns: Json
       }
       decide_talkx_ab_winner: {
         Args: { p_campaign_id: string; p_variant_id?: string }

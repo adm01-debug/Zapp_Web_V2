@@ -36,7 +36,7 @@ export interface ChurnRisk {
 export const CHURN_INDEX_METHOD = {
   summary: 'Índice de risco de 0 a 100, somado por regras fixas. Não é probabilidade calibrada nem previsão de modelo, e nenhum modelo de IA é usado.',
   local: 'Primeira leitura (estimativa local, no navegador): pontos por dias sem atualização do cadastro (acima de 30 dias, até 40), sentimento negativo (30) ou neutro (10), contato novo sem follow-up (20) e inativo há mais de 60 dias (10).',
-  server: 'Depois de "Análise IA" (recalculado no servidor a partir das mensagens): pontos por dias sem mensagem, queda de ritmo nos últimos 30 dias frente à média mensal e poucas mensagens no total. Sentimento não entra.',
+  server: 'Depois de "Recalcular por regras" (recalculado no servidor a partir das mensagens): pontos por dias sem mensagem, queda de ritmo nos últimos 30 dias frente à média mensal e poucas mensagens no total. Sentimento não entra.',
 } as const;
 /** IA-142: o score local é regra, não previsão de IA. */
 export const ORIGEM_REGRA_LOCAL =

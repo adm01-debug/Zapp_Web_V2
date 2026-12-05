@@ -14,12 +14,21 @@ function sentimentScoreValue(raw: unknown): number | null {
   return normalizeScore(raw, { min: 0, max: 100, scale: 'percent' }).value;
 }
 
+/**
+ * DASH-020 — só o que a tela mostra.
+ *
+ * `contact_phone` SAIU: `SentimentAlertsDashboard` e `SentimentTabContent` nunca o
+ * renderizam, e o `details` do `audit_logs` traz telefone do cliente. Antes este
+ * tipo era preenchido por `...entry.details` (spread do jsonb inteiro), então
+ * telefone e qualquer outra chave que o alerta carregasse entravam no estado do app
+ * — o mesmo defeito que o DASH-020 já havia corrigido em `useAIStats`, e que tinha
+ * ficado de pé aqui.
+ */
 export interface SentimentAlert {
   id: string;
   contactId: string | null;
   createdAt: string;
   contact_name?: string;
-  contact_phone?: string;
   sentiment_score?: number;
   consecutive_low?: number;
   agent_name?: string;
@@ -114,12 +123,26 @@ export function useSentimentData(period: string) {
 
       if (alertError) throw alertError;
 
-      const formattedAlerts = ((alertData ?? []) as Array<{ id: string; entity_id: string | null; created_at: string; details: Record<string, unknown> | null }>).map(entry => ({
-        id: entry.id,
-        contactId: entry.entity_id,
-        createdAt: entry.created_at,
-        ...((entry.details || {}) as Record<string, unknown>),
-      })) as SentimentAlert[];
+      // DASH-020: campo por campo, nunca `...entry.details`. O spread trazia o
+      // jsonb inteiro do `audit_logs` (telefone, ids internos, o que mais o alerta
+      // tivesse) para o estado do app, mesmo com a tela usando 6 chaves.
+      const texto = (v: unknown): string | undefined => (typeof v === 'string' && v !== '' ? v : undefined);
+      const numero = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
+      const booleano = (v: unknown): boolean | undefined => (typeof v === 'boolean' ? v : undefined);
+      const formattedAlerts: SentimentAlert[] = ((alertData ?? []) as Array<{ id: string; entity_id: string | null; created_at: string; details: Record<string, unknown> | null }>).map(entry => {
+        const d = (entry.details ?? {}) as Record<string, unknown>;
+        return {
+          id: entry.id,
+          contactId: entry.entity_id,
+          createdAt: entry.created_at,
+          contact_name: texto(d.contact_name),
+          sentiment_score: numero(d.sentiment_score),
+          consecutive_low: numero(d.consecutive_low),
+          agent_name: texto(d.agent_name),
+          message: texto(d.message),
+          email_sent: booleano(d.email_sent),
+        };
+      });
 
       setAlerts(formattedAlerts);
 
