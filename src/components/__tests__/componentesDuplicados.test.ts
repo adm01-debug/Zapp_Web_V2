@@ -98,3 +98,39 @@ describe('componentes duplicados do inventário (SL-175)', () => {
     expect(referencias).toEqual([]);
   });
 });
+
+/**
+ * Os 3 pares que a auditoria listava como duplicata e que são, na verdade,
+ * componentes distintos por propósito. Se alguém "unificar" um deles, quebra
+ * aqui: cada um tem consumidor próprio, e a versão única perderia metade do
+ * comportamento. Detalhe em docs/pendencias/eliminar-componentes-duplicados-e10.md.
+ */
+const PARES_INTENCIONAIS = [
+  { esquecer: 'FloatingParticles (dashboard DOM x voice Canvas)' },
+];
+
+describe('pares que NÃO são duplicata', () => {
+  it('FloatingParticles continua duplicado por desenho (DOM x Canvas)', () => {
+    // O de dashboard/ é DOM + framer-motion numa camada fixa de 15+ telas;
+    // o de voice/ é Canvas + requestAnimationFrame e recebe a fase do agente.
+    expect(existsSync(join(raiz, 'src/components/dashboard/FloatingParticles.tsx'))).toBe(true);
+    expect(existsSync(join(raiz, 'src/components/voice/FloatingParticles.tsx'))).toBe(true);
+    expect(PARES_INTENCIONAIS).toHaveLength(1);
+  });
+
+  it('ConversationHeatmap de dashboard e de reports seguem ambos vivos', () => {
+    // Telas diferentes: o de dashboard é o card da home, o de reports tem
+    // paginação própria e é uma aba de AdvancedReportsView.
+    expect(existsSync(join(raiz, 'src/components/dashboard/ConversationHeatmap.tsx'))).toBe(true);
+    expect(existsSync(join(raiz, 'src/components/reports/ConversationHeatmap.tsx'))).toBe(true);
+  });
+
+  it('ScheduledReportsManager aponta cada versão para o seu schema', () => {
+    // dashboard -> scheduled_report_configs; reports -> a legada scheduled_reports.
+    // A edge send-scheduled-report suporta as duas (DASH-083).
+    const dashboard = readFileSync(join(raiz, 'src/components/dashboard/ScheduledReportsManager.tsx'), 'utf8');
+    const reports = readFileSync(join(raiz, 'src/components/reports/ScheduledReportsManager.tsx'), 'utf8');
+    expect(dashboard).toContain('useScheduledReportConfigs');
+    expect(reports).toContain('useScheduledReports');
+  });
+});

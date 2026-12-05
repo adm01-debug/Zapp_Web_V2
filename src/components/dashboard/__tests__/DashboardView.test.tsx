@@ -200,3 +200,43 @@ describe('DashboardView — aviso do fim do período só quando a RPC não o res
     expect(screen.getByTestId('dash-kpis-scope-note')).toHaveTextContent('cartões com selo usam período próprio');
   });
 });
+
+describe('DashboardView — aba de gestão aberta cai para a Visão Geral ao perder o papel (DASH-016)', () => {
+  beforeEach(() => {
+    roleState.isAdmin = false;
+    roleState.isSupervisor = true;
+  });
+
+  it('supervisor na aba Métricas SLA perde o papel: a aba de gestão sai de cena e a Visão Geral assume', () => {
+    const { rerender } = renderWithProviders();
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Métricas SLA' }));
+    expect(screen.getByTestId('stub-sla')).toBeInTheDocument();
+
+    roleState.isSupervisor = false;
+    rerender(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter initialEntries={['/']}>
+          <DashboardView />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    // A aba de gestão não fica órfã (sem gatilho na barra) mostrando a operação inteira.
+    expect(screen.queryByTestId('stub-sla')).not.toBeInTheDocument();
+    expect(screen.getByTestId('dash-tabs')).not.toHaveTextContent('Métricas SLA');
+    expect(screen.getByTestId('stub-greeting')).toBeInTheDocument();
+
+    // E o estado não fica preso na aba de gestão: voltando a ser staff, quem manda é a
+    // última aba escolhida de verdade (a Visão Geral), não a que sumiu.
+    roleState.isSupervisor = true;
+    rerender(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter initialEntries={['/']}>
+          <DashboardView />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(screen.getByTestId('stub-greeting')).toBeInTheDocument();
+    expect(screen.queryByTestId('stub-sla')).not.toBeInTheDocument();
+  });
+});
