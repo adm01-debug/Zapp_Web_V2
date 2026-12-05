@@ -100,6 +100,7 @@ export function ScheduledReportConfigs() {
                   <Button
                     size="icon"
                     variant="ghost"
+                    aria-label={`Remover configuração ${cfg.name}`}
                     className="h-7 w-7 text-muted-foreground hover:text-destructive"
                     onClick={() => deleteConfig(cfg.id)}
                   >
