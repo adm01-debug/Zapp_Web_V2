@@ -149,7 +149,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 143. [ARQ-39](<prova-autenticada-da-ca-pia-na-storage-leitura-d-arq39.md>) — Prova autenticada da cópia na Storage + leitura de mídia recebida · **P1** · IMPLEMENTADO
 144. [C-E35](<alertas-operacionais-conexa-es-disco-backup-erro-ce35.md>) — Alertas operacionais (conexões, disco, backup, erro de edge) · **P1** · IMPLEMENTADO
 145. [058](<jobs-lgpd-058.md>) — Jobs LGPD · **P1** · IMPLEMENTADO (migration de agendamento)
-146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · PARCIAL
+146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · ? IMPLEMENTADO
 147. [L-04](<chatbot-fluxos-e-chatbot-l1-l04.md>) — Chatbot / fluxos e Chatbot L1 · **P1** · ENTREGUE
 148. [L-05](<automaa-a-es-gena-ricas-regras-gatilhoa-aa-a-o-l05.md>) — Automações genéricas (regras gatilho→ação) · **P1** · IMPLEMENTADO (05/12/2026)
 149. [L-06](<sequa-ncias-de-follow-up-l06.md>) — Sequências de follow-up · **P1** · IMPLEMENTADO (05/12/2026)
