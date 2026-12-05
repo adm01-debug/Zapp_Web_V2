@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { readEdgeErrorBody } from '@/lib/invokeEdge';
 import { nextScheduledSend } from '@/lib/scheduledReportSchedule';
+import { useAuth } from '@/hooks/auth/useAuth';
 
 const AGENDAVEIS = new Set(['daily', 'weekly', 'biweekly', 'monthly']);
 
@@ -28,11 +29,18 @@ interface SendNowResult {
  * do componente para não importar `supabase` direto em `src/components`
  * (regra do lint `no-restricted-imports`).
  */
+/** DASH-017: a chave do cache leva o usuário — a lista é escopada por RLS, então o cache de um
+ * usuário não pode sobreviver ao logout de outro na mesma aba. */
+export const scheduledReportsQueryKey = (userId: string | null | undefined) =>
+  ['scheduled-reports', userId ?? 'anon'] as const;
+
 export function useScheduledReportConfigs() {
   const qc = useQueryClient();
+  const { user } = useAuth();
+  const queryKey = scheduledReportsQueryKey(user?.id);
 
   const { data: configs = [], isLoading } = useQuery({
-    queryKey: ['scheduled-reports'],
+    queryKey,
     queryFn: async () => {
       const { data, error } = await supabase.from('scheduled_report_configs').select('*').order('created_at', { ascending: false });
       if (error) throw error;
@@ -55,18 +63,25 @@ export function useScheduledReportConfigs() {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['scheduled-reports'] });
+      qc.invalidateQueries({ queryKey });
       toast.success('Relatório criado com sucesso');
     },
     onError: (e: Error) => toast.error(e.message),
   });
 
+  // DASH-087: ao reativar a config o próximo envio é recalculado a partir de
+  // agora. Sem isso, uma config pausada há semanas volta com o `next_send_at`
+  // antigo (no passado) e o cron dispara na hora, fora da cadência escolhida.
+  // Pausar não mexe na data: ela é recalculada no próximo "ligar".
   const toggleActive = useMutation({
-    mutationFn: async ({ id, isActive }: { id: string; isActive: boolean }) => {
-      const { error } = await supabase.from('scheduled_report_configs').update({ is_active: !isActive }).eq('id', id);
+    mutationFn: async ({ id, isActive, frequency }: { id: string; isActive: boolean; frequency: string }) => {
+      const patch: { is_active: boolean; next_send_at?: string | null } = { is_active: !isActive };
+      if (!isActive) patch.next_send_at = calculateNextSendAt(frequency);
+      const { error } = await supabase.from('scheduled_report_configs').update(patch).eq('id', id);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['scheduled-reports'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey }),
+    onError: (e: Error) => toast.error(e.message),
   });
 
   // DASH-083: dispara a edge imediatamente (configId). A edge resolve o tipo,
@@ -100,7 +115,7 @@ export function useScheduledReportConfigs() {
       return result;
     },
     onSuccess: (result) => {
-      qc.invalidateQueries({ queryKey: ['scheduled-reports'] });
+      qc.invalidateQueries({ queryKey });
       if (result.status === 'duplicate') {
         toast.info('Este relatório já foi enviado neste ciclo');
       } else if (result.status === 'partial') {
@@ -110,17 +125,21 @@ export function useScheduledReportConfigs() {
       }
     },
     onError: (e: Error) => {
-      qc.invalidateQueries({ queryKey: ['scheduled-reports'] });
+      qc.invalidateQueries({ queryKey });
       toast.error(e.message);
     },
   });
 
+  // DASH-087: `.select('id')` devolve as linhas realmente removidas. Sem isso um
+  // delete barrado pela RLS (ou de um id que já não existe) "acontece" sem erro e
+  // a tela anuncia "Relatório removido" com o relatório ainda na lista.
   const deleteConfig = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('scheduled_report_configs').delete().eq('id', id);
+      const { data, error } = await supabase.from('scheduled_report_configs').delete().eq('id', id).select('id');
       if (error) throw error;
+      if (!data || data.length === 0) throw new Error('Relatório não encontrado ou sem permissão para excluir');
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['scheduled-reports'] }); toast.success('Relatório removido'); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey }); toast.success('Relatório removido'); },
     onError: (e: Error) => toast.error(e.message),
   });
 

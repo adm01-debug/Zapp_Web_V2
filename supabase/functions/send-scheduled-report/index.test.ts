@@ -1166,6 +1166,29 @@ Deno.test("ia068: nenhuma nota estimada → 'N/A' (nunca 3.0)", async () => {
   assert(body.reportData.avgSatisfaction === "N/A", `sem nota deve ser N/A: ${JSON.stringify(body.reportData)}`);
 });
 
+Deno.test("ia023: nota de sentimento ausente não entra na média (antes virava 50)", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(),
+    slaRows: [{ sentiment_score: 80 }, { sentiment_score: null }, { sentiment_score: 70 }],
+  });
+  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  const body = await res.json();
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(body.reportData.avgSentiment === 75, `média deve ser 75 (não 67): ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.totalAnalyses === 3, `análises deve ser 3: ${JSON.stringify(body.reportData)}`);
+});
+
+Deno.test("ia023: nenhuma nota de sentimento → 'N/A' (nunca 50 nem 0)", async () => {
+  const mock = serviceMock({
+    report: analyticsReport(),
+    slaRows: [{ sentiment_score: null }, {}],
+  });
+  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  const body = await res.json();
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(body.reportData.avgSentiment === "N/A", `sem nota deve ser N/A: ${JSON.stringify(body.reportData)}`);
+});
+
 Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () => {
   const mock = serviceMock({
     report: analyticsReport(["a@promobrindes.com.br"]),
