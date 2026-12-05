@@ -149,6 +149,11 @@ async function confirmarNoDialogo(acionLabel: string) {
   const dialog = await screen.findByRole('alertdialog');
   fireEvent.click(within(dialog).getByRole('button', { name: acionLabel }));
 }
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — rascunho se inicia pelo confirm (F51/MX01)', () => {
   it('Iniciar agora de um rascunho chama a acao `confirm` com a versao revisada e NAO o worker', async () => {

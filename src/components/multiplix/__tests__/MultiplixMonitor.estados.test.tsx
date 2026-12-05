@@ -100,6 +100,11 @@ beforeEach(() => {
   };
   h.skippedCountError = false;
 });
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — estado de erro do disparo (F80)', () => {
   it('mostra o erro legivel e a saida quando a leitura do disparo falha (nunca o skeleton eterno)', () => {

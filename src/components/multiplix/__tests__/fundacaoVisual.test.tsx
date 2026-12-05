@@ -201,6 +201,10 @@ vi.mock('@tanstack/react-virtual', () => ({
 }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 vi.mock('@/hooks/integrations/useMultiplixAudience', () => ({
   useMultiplixRamos: () => ({ data: [], isLoading: false }),

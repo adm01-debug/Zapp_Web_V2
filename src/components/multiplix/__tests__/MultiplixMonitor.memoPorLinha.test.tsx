@@ -117,6 +117,11 @@ beforeEach(() => {
   h.pills = [];
   h.rows = [];
 });
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — render isolado por linha (F87)', () => {
   it('re-render da tela sem mudar as linhas nao re-renderiza nenhuma linha', async () => {
