@@ -118,7 +118,7 @@ resumidas). Estados por item seguem a tabela de Pendências e a de Fechados abai
 | LGPD-2 / L-37 | Exportação ao titular e exclusão a pedido | NÃO IMPLEMENTADO | N | `src/components/compliance/LGPDComplianceView.tsx:22-24` (exportação bloqueada), `:35-49` (pedido vira só `log_audit_event`); `gdpr_deletion_request` não é lido em nenhum outro lugar (rg) | Fila de pedidos + tela admin + execução da exclusão/anonimização + exportação do titular | P1 |
 | LGPD-3 | DPO, RIPD, registro de atividades | NÃO IMPLEMENTADO | N | Checklist todo `[ ]` em `docs/LGPD-RETENTION-POLICY.md:359-376` | Nomear DPO, canal, RIPD (dono) | P1 |
 | BKP-1 | PITR, backup semanal, drill, widget | BLOQUEADO (dono: plano Supabase) | N/B | `docs/BACKUP-RECOVERY-STRATEGY.md:315-321` todo `[ ]`; `check-runtime-config.mjs:88` | Ver M-E21 | P1 |
-| OBS-2 | View `slo_inbound_latency_daily` | NÃO IMPLEMENTADO | N | Nenhuma view `slo*` em `supabase/schema-catalog.json` | Criar view + leitura no monitoramento | P3 |
+| OBS-2 | View `slo_inbound_latency_daily` | IMPLEMENTADO | S | `supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql` (security_invoker, RLS herdado de `conversation_sla`); leitura em `src/hooks/sla/useSLOLatency.ts` + `src/components/dashboard/sla/SLOLatencyCard.tsx` no painel de SLA | — | P3 |
 | OBS-3 | Notificação de deploy automático com falha | PARCIAL | N | `notifica-falha-main.yml:15` abre issue para "Deploy Edge Functions"; nada sai do GitHub | Mesmo canal de E90 | P1 |
 | OBS-1 (execução) | Alerta de desconexão do WhatsApp — cron rodando | NÃO VERIFICÁVEL | P | Código em `connection-health-check/index.ts:200-229`; `docs/contexto/supabase/cron.md` vem vazio no snapshot | Ler `cron.job` em produção | P2 |
 

@@ -57,8 +57,37 @@ Estabelecer as diretrizes de retenção, arquivamento e exclusão de dados pesso
 | `contact_tags` | Metadata | 2 anos* | Legítimo interesse | Excluir |
 | `csat_surveys` | Feedback | 2 anos | Legítimo interesse | Anonimizar |
 | `conversation_analyses` | Analítico | 2 anos | Legítimo interesse | Anonimizar |
+| `copilot_sessions` | Copiloto RADAR (sessão do atendente) | **Sem prazo próprio** — ver 4.1.1 | Legítimo interesse | Excluir (hard delete) junto com o contato |
+| `copilot_insights` | Copiloto RADAR (insight gerado) | **Sem prazo próprio** — ver 4.1.1 | Legítimo interesse | Excluído em cascata via `copilot_sessions` |
+| `copilot_feedback` | Copiloto RADAR (feedback do atendente) | **Sem prazo próprio** — ver 4.1.1 | Legítimo interesse | Excluir (hard delete) junto com o contato |
+| `copilot_help_requests` | Copiloto RADAR (pedido de ajuda) | **Sem prazo próprio** — ver 4.1.1 | Legítimo interesse | Excluir (hard delete) junto com o contato |
+| `copilot_outcomes` | Copiloto RADAR (resultado/venda) | **Sem prazo próprio** — ver 4.1.1 | Legítimo interesse | Excluir (hard delete) junto com o contato |
 
 *Contado a partir do último contato ativo
+
+### 4.1.1 Dados do Copiloto RADAR — sem retenção separada (fecha CV-115 / CV-019)
+
+O Copiloto RADAR (`copilot_sessions`, `copilot_feedback`, `copilot_help_requests`, `copilot_outcomes`
+e, em cascata, `copilot_insights`) **não tem prazo de retenção próprio**: esses dados são apagados
+(hard delete, não anonimização) no mesmo ato em que o contato é excluído, dentro das funções
+`public.delete_contact(uuid)`/`public.delete_contacts(uuid[])` (`SECURITY DEFINER`), na mesma
+chamada/transação que marca `contacts.deleted_at`.
+
+- Até 29/11/2026 (item CV-115 do audit `funcionalidades-pendentes-2026-11-28/12-planos-novos-produto.md`,
+  P0): `contact_id` dessas 4 tabelas **não tinha FK** para `contacts`, e como a exclusão de contato é
+  *sempre* soft-delete (`UPDATE contacts SET deleted_at = now()`, nunca um `DELETE` real), um
+  `ON DELETE CASCADE` nunca dispararia de qualquer forma — a lacuna só podia ser fechada dentro das
+  próprias RPCs de exclusão.
+- Corrigido pela migration `supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql`:
+  `delete_contact`/`delete_contacts` passaram a `DELETE FROM` as 4 tabelas pelo(s) `contact_id`
+  efetivamente excluído(s), logo após o `UPDATE` que marca `deleted_at`. `copilot_sessions` já leva
+  `copilot_insights` pela FK `ON DELETE CASCADE` existente (`copilot_insights.session_id →
+  copilot_sessions.id`). A lógica de permissão (quem pode excluir) e o contrato de retorno das duas
+  funções não mudaram.
+- CV-019 (plano `docs/plans/PLANO_COPILOTO_VENDAS_AO_VIVO_150_ETAPAS_2026-10-16.md`) pedia "job que
+  apaga insights e textos de feedback acima do prazo D5": como a exclusão do contato já apaga tudo do
+  RADAR daquele contato, não existe janela separada D5 a vencer — o prazo é o mesmo da exclusão do
+  contato, não um cron próprio.
 
 ### 4.2 Dados de Usuários Internos
 
@@ -117,6 +146,11 @@ SET
   status = 'deleted'
 WHERE id = '<contact_id>';
 ```
+
+**Copiloto RADAR:** o soft delete acima não é feito via SQL direto em produção — é feito pelas RPCs
+`public.delete_contact`/`public.delete_contacts`, que, na mesma chamada, já fazem o hard delete dos
+dados do RADAR daquele contato (`copilot_sessions`, `copilot_feedback`, `copilot_help_requests`,
+`copilot_outcomes`, e `copilot_insights` em cascata). Ver 4.1.1.
 
 ### 5.2 Anonimização
 
@@ -391,6 +425,7 @@ Deno.serve(async () => {
 | Versão | Data | Autor | Alterações |
 |--------|------|-------|------------|
 | 1.0 | 2026-04-11 | Claude AI | Versão inicial |
+| 1.1 | 2026-11-30 | Claude AI | CV-115/CV-019: dados do Copiloto RADAR (`copilot_sessions`, `copilot_feedback`, `copilot_help_requests`, `copilot_outcomes`, `copilot_insights`) documentados sem retenção própria — apagados junto com o contato (seção 4.1.1) |
 
 ---
 

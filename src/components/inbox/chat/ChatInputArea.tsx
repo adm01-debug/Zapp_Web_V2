@@ -141,6 +141,24 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     const ts = ultima?.timestamp ? new Date(ultima.timestamp).getTime() : NaN;
     return Number.isFinite(ts) ? Math.max(0, Math.floor((Date.now() - ts) / 86_400_000)) : 0; // eslint-disable-line react-hooks/purity
   }, [messages]);
+  // CV-077 / CV-093 — sinais de tempo: estagnação (minutos parado) e
+  // speed-to-lead (relógio desde a primeira mensagem sem resposta do atendente).
+  const ultimaMensagemEm = useMemo(() => {
+    const ts = messages[messages.length - 1]?.timestamp;
+    return ts ? new Date(ts).getTime() : NaN;
+  }, [messages]);
+  const primeiraDoClienteEm = useMemo(() => {
+    const primeira = messages.find((m) => m.sender === 'contact');
+    return primeira?.timestamp ? new Date(primeira.timestamp) : null;
+  }, [messages]);
+  const ultimaDoAtendenteEm = useMemo(() => {
+    const ultima = [...messages].reverse().find((m) => m.sender !== 'contact');
+    return ultima?.timestamp ? new Date(ultima.timestamp) : null;
+  }, [messages]);
+  const minutesSinceLastMessage = useMemo(() => {
+    if (!Number.isFinite(ultimaMensagemEm)) return undefined;
+    return Math.max(0, Math.floor((Date.now() - ultimaMensagemEm) / 60_000)); // eslint-disable-line react-hooks/purity
+  }, [ultimaMensagemEm]);
 
   const connectionBanner = useConnectionHealthBanner(instanceName);
 
@@ -235,6 +253,9 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           lastClientMessage={lastClientMessage ?? ''}
           draftText={inputValue}
           daysSinceLastContact={daysSinceLastContact}
+          minutesSinceLastMessage={minutesSinceLastMessage}
+          firstClientMessageAt={primeiraDoClienteEm}
+          lastAgentMessageAt={ultimaDoAtendenteEm}
           clientName={contactName}
           onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
         />

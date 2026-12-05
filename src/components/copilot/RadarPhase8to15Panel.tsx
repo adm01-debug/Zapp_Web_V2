@@ -12,6 +12,11 @@ import { useQuoteDraft } from '@/hooks/copilot/useQuoteDraft';
 import { useUpsellSuggestion } from '@/hooks/copilot/useUpsellSuggestion';
 import { useLeadThermometer } from '@/hooks/copilot/useLeadThermometer';
 import { usePurchaseSignals } from '@/hooks/copilot/usePurchaseSignals';
+// CV-073 / CV-077 / CV-093 — cards que viviam só nos paineis Phase8/Phase10,
+// nunca montados. Trazidos para cá para não ficarem fora da tela.
+import { useBattleCard } from '@/hooks/copilot/useBattleCard';
+import { useStallDetector } from '@/hooks/copilot/useStallDetector';
+import { useSpeedToLead } from '@/hooks/copilot/useSpeedToLead';
 import { useCoachingTip } from '@/hooks/copilot/useCoachingTip';
 import { useGuardrails } from '@/hooks/copilot/useGuardrails';
 import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendation';
@@ -27,7 +32,7 @@ import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
 
 import { useCallback, useState } from 'react';
-import { ShieldAlert } from 'lucide-react';
+import { ShieldAlert, Shield, Zap, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface RadarPhase8to15PanelProps {
@@ -39,6 +44,12 @@ interface RadarPhase8to15PanelProps {
   productType?: string;
   quoteDraftItems?: Array<{ description: string; quantity: number; unitPrice: number }>;
   clientName?: string;
+  /** Minutos desde a última mensagem da conversa (CV-077: estagnação). */
+  minutesSinceLastMessage?: number;
+  /** Data/hora da primeira mensagem do cliente (CV-093: speed-to-lead). */
+  firstClientMessageAt?: Date | string | null;
+  /** Data/hora da última mensagem do atendente (CV-093: speed-to-lead). */
+  lastAgentMessageAt?: Date | string | null;
   className?: string;
 }
 
@@ -51,11 +62,15 @@ export function RadarPhase8to15Panel({
   productType = '',
   quoteDraftItems = [],
   clientName = '',
+  minutesSinceLastMessage,
+  firstClientMessageAt,
+  lastAgentMessageAt,
   className,
 }: RadarPhase8to15PanelProps) {
   const [objectionDismissed, setObjectionDismissed] = useState(false);
   const [guardrailDismissed, setGuardrailDismissed] = useState(false);
   const [coachingDismissed, setCoachingDismissed] = useState(false);
+  const [stallDismissed, setStallDismissed] = useState(false);
 
   const objection = useObjectionHandler({ clientText: lastClientMessage });
   const discountGuard = useDiscountGuardrail({ draftText });
@@ -78,6 +93,9 @@ export function RadarPhase8to15Panel({
   const purchaseSignals = usePurchaseSignals({ clientText: lastClientMessage });
   const coachingTips = useCoachingTip({ draftText });
   const guardrailViolations = useGuardrails({ draftText });
+  const battleCard = useBattleCard({ clientText: lastClientMessage });
+  const stall = useStallDetector({ lastClientMessage, minutesSinceLastMessage });
+  const speedToLead = useSpeedToLead({ firstClientMessageAt, lastAgentMessageAt });
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
@@ -112,6 +130,72 @@ export function RadarPhase8to15Panel({
 
   return (
     <div className={cn('space-y-2', className)}>
+      {/* Speed-to-lead (CV-093) — o relógio corre contra o atendente, então vem
+          antes de tudo: é o único card que perde valor se lido tarde. */}
+      {speedToLead && speedToLead.urgency !== 'ok' && (
+        <div
+          className={cn(
+            'rounded-lg border p-2.5',
+            speedToLead.urgency === 'critical'
+              ? 'border-red-500/30 bg-red-50/50 dark:bg-red-900/10'
+              : 'border-amber-500/30 bg-amber-50/50 dark:bg-amber-900/10',
+          )}
+        >
+          <div className="flex items-center gap-1.5">
+            <Zap className={cn('w-3.5 h-3.5 shrink-0',
+              speedToLead.urgency === 'critical' ? 'text-red-500' : 'text-amber-500')} />
+            <span className="text-xs font-medium text-foreground/80">{speedToLead.alertMessage}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{speedToLead.actionHint}</p>
+        </div>
+      )}
+
+      {/* Battlecard de concorrente (CV-073) */}
+      {battleCard.detected && (
+        <div className="rounded-lg border border-purple-500/30 bg-purple-50/50 dark:bg-purple-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Shield className="w-3.5 h-3.5 shrink-0 text-purple-500" />
+            <span className="text-xs font-medium text-foreground/80">
+              Concorrente mencionado{battleCard.competitorMentioned ? `: ${battleCard.competitorMentioned}` : ''}
+            </span>
+          </div>
+          <ul className="mt-1 space-y-0.5">
+            {battleCard.points.slice(0, 3).map((pt) => (
+              <li key={pt.category} className="text-xs text-muted-foreground" title={pt.proof}>
+                ✓ {pt.advantage}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Estagnação (CV-077) */}
+      {stall && !stallDismissed && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-50/50 dark:bg-amber-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+            <span className="text-xs font-medium text-foreground/80">{stall.label}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{stall.recoveryAction}</p>
+          <div className="mt-1 flex gap-3">
+            <button
+              type="button"
+              className="text-xs text-primary hover:underline"
+              onClick={() => onInsertText(stall.draftLine)}
+            >
+              Usar rascunho
+            </button>
+            <button
+              type="button"
+              className="text-xs text-muted-foreground hover:underline"
+              onClick={() => setStallDismissed(true)}
+            >
+              Ignorar
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Termômetro de lead */}
       {lastClientMessage && (
         <LeadThermometerBadge result={thermometer} />
