@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5a8168ff1d8af11958c2101271cdc15db6e45fe",
+  "commit": "35c3b98f07866e82bc7604c35eade33a5e60ad0e",
   "branch": "main",
-  "data_commit": "2026-12-04T20:26:39Z",
+  "data_commit": "2026-12-05T12:02:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "35c3b98f",
+    "data": "2026-12-05",
+    "assunto": "fix(db): cron de rebalanceamento recebe EXECUTE na guarda de contatos (PAR-078, parte 2) (#3554)"
+   },
+   {
+    "sha": "8eae0a78",
+    "data": "2026-12-05",
+    "assunto": "docs(audits): backlog reverificado contra código e banco (05/12) (#3635)"
+   },
    {
     "sha": "f5a8168f",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "0a91a469",
     "data": "2026-12-03",
     "assunto": "fix(ia): rate limit e cota de IA falham fechado quando a fonte de verdade cai (REV-RL) (#3555)"
-   },
-   {
-    "sha": "e6df5de2",
-    "data": "2026-12-03",
-    "assunto": "docs(pendencias): medir o estado real do backlog e marcar 9 itens já entregues (#3550)"
-   },
-   {
-    "sha": "4a53e71d",
-    "data": "2026-12-03",
-    "assunto": "docs(pendencias): corrigir 5 itens marcados prontos sem estar prontos (#3543)"
    }
   ],
-  "arquivos_mudados_7d": 964,
+  "arquivos_mudados_7d": 966,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -230,15 +230,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15137,
+  "arquivos_total": 15139,
   "arquivos_codigo": 5415,
   "linhas_codigo": 1000383,
   "rotas": 21,
@@ -326,12 +326,12 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1193,
+  "migrations": 1194,
   "cron_jobs": 31,
   "testes": 2982,
   "workflows": 26,
   "scripts": 459,
-  "docs_md": 4013
+  "docs_md": 4014
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

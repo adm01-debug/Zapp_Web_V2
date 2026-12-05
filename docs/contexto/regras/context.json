@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5a8168ff1d8af11958c2101271cdc15db6e45fe",
+  "sha": "35c3b98f07866e82bc7604c35eade33a5e60ad0e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-04 20:37 UTC",
-  "files_total": 14985,
-  "code_files": 8488,
-  "code_lines": 1282828
+  "generated_at": "2026-12-05 12:04 UTC",
+  "files_total": 14987,
+  "code_files": 8489,
+  "code_lines": 1282846
  },
  "version": "1.3.2",
- "facts_hash": "e227d5f323f7f247",
+ "facts_hash": "c7596c7f944c4aa8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3100,
+   ".sql": 3101,
    ".tsx": 2616,
    ".ts": 2146,
    ".mjs": 499,
@@ -49686,6 +49686,7 @@
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+   "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
    "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
    "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
@@ -65468,6 +65469,14 @@
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_contact_guard_actor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "talkx_current_profile_id",
@@ -80392,8 +80401,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1193,
-   "lines": 121254,
+   "files": 1194,
+   "lines": 121272,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -274399,6 +274408,7 @@
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+   "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
    "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
    "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
    "supabase/tests/admin_inbox_silence.sql",
@@ -290407,6 +290417,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_contact_guard_actor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql"
    },
    {
     "kind": "revoke",
@@ -441586,6 +441604,11 @@
    "lines": 147,
    "uses_service_role": true
   },
+  "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql": {
+   "path": "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
+   "lines": 18,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql": {
    "path": "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
    "lines": 110
@@ -445657,10 +445680,29 @@
   }
  },
  "git": {
-  "sha": "f5a8168ff1d8af11958c2101271cdc15db6e45fe",
+  "sha": "35c3b98f07866e82bc7604c35eade33a5e60ad0e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "35c3b98",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(db): cron de rebalanceamento recebe EXECUTE na guarda de contatos (PAR-078, parte 2) (#3554)",
+    "files": [
+     "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
+     "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql"
+    ]
+   },
+   {
+    "sha": "8eae0a7",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(audits): backlog reverificado contra código e banco (05/12) (#3635)",
+    "files": [
+     "docs/audits/backlog-reverificado-2026-12-05.md"
+    ]
+   },
    {
     "sha": "f5a8168",
     "date": "2026-12-04",
@@ -446057,35 +446099,6 @@
      "supabase/schema-catalog.json",
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "f3ffcb9",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ia): mascara CPF/CNPJ/cartão no servidor antes de sair para o provedor (L-40) (#3556)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/10-legado-fachadas.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/ai-generate.ts",
-     "supabase/functions/_shared/redact-pii.test.ts",
-     "supabase/functions/_shared/redact-pii.ts",
-     "supabase/functions/ai-proxy/index.ts"
-    ]
-   },
-   {
-    "sha": "b26c959",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): capacidade do card vem da presença ao vivo, sem o 35 fixo (DASH-CONTROLS-001) (#3540)",
-    "files": [
-     "docs/pendencias/previsa-o-heura-stica-95-35-dashcontrols001.md",
-     "src/components/dashboard/DemandPrediction.tsx",
-     "src/components/dashboard/__tests__/DemandPrediction.capacidade.test.tsx",
-     "src/hooks/business/__tests__/useDemandPrediction.test.tsx",
-     "src/hooks/business/__tests__/useOnlineCapacity.test.tsx",
-     "src/hooks/business/useDemandPrediction.ts",
-     "src/hooks/business/useOnlineCapacity.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -446099,10 +446112,6 @@
    ],
    [
     "docs/DB-INVENTORY.md",
-    3
-   ],
-   [
-    "supabase/deployment-manifest.json",
     3
    ],
    [
@@ -446134,8 +446143,24 @@
     2
    ],
    [
+    "supabase/deployment-manifest.json",
+    2
+   ],
+   [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
+    1
+   ],
+   [
+    "docs/audits/backlog-reverificado-2026-12-05.md",
+    1
    ],
    [
     "src/components/dashboard/__tests__/useSentimentData.test.tsx",
@@ -446155,18 +446180,6 @@
    ],
    [
     "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
     1
    ]
   ]
