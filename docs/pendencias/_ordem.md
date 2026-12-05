@@ -298,7 +298,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 292. [X067](<envio-de-teste-com-trilha-e-limite-x067.md>) — Envio de teste com trilha e limite · **P2** · PARCIAL · depende: X019
 293. [X069](<escala-realtime-eco-no-chat-auditoria-x069.md>) — Escala, realtime, eco no Chat, auditoria · **P2** · PARCIAL
 294. [X071](<trilha-da-supressa-o-e-fim-do-delete-fa-sico-x071.md>) — Trilha da supressão e fim do DELETE físico · **P2** · IMPLEMENTADO (01/12/2026) · depende: X070
-295. [X073](<lidas-conversa-es-receita-no-talkx-overview-stat-x073.md>) — Lidas/conversões/receita no talkx_overview_stats · **P2** · PARCIAL · depende: X041
+295. [X073](<lidas-conversa-es-receita-no-talkx-overview-stat-x073.md>) — Lidas/conversões/receita no talkx_overview_stats · **P2** · ✅ IMPLEMENTADO (05/12/2026)
 296. [X075](<benchmarks-e-insights-no-servidor-x075.md>) — Benchmarks e insights no servidor · **P2** · PARCIAL · depende: X074
 297. [X077](<kpis-da-visa-o-geral-vindos-da-rpc-x077.md>) — KPIs da Visão geral vindos da RPC · **P2** · PARCIAL
 298. [X078](<listagem-paginada-no-servidor-x078.md>) — Listagem paginada no servidor · **P2** · PARCIAL

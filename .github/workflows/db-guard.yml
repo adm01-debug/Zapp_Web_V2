@@ -652,6 +652,15 @@ jobs:
           X100_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
 
+      # X073 (2026-12-05): talkx_overview_stats passa a devolver lidas, conversoes e
+      # receita (current/previous e a serie diaria). O passo sobe PostgreSQL 17
+      # descartavel, aplica as migrations reais e prova os numeros contra os dados
+      # gravados, alem de conferir que os campos da X072 continuam identicos.
+      - name: Conferir lidas/conversoes/receita na visao geral (X073)
+        env:
+          X073_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x073-overview-lidas-receita.test.sh
+
       - name: Simular troca atomica da conexao WhatsApp padrao (#174)
         env:
           WHATSAPP_DEFAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
