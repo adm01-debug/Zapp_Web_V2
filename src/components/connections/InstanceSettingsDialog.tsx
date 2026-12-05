@@ -10,7 +10,7 @@ import { AlertTriangle, Loader2, Radio, Settings, Shield, User } from 'lucide-re
 import { getLogger } from '@/lib/logger';
 import { SettingsTabContent, PrivacyTabContent } from './InstanceSettingsTabContent';
 import { PresenceTabContent } from './InstancePresenceTab';
-import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
+import { markUnsupported, useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 const log = getLogger('InstanceSettingsDialog');
 
@@ -82,6 +82,9 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
   // A Evolution GO não troca presença: depois do primeiro aviso a aba some
   // (o conteúdo vira uma nota se a aba ainda estiver aberta).
   const presencaIndisponivel = useIsUnsupported('set-presence');
+  // A Evolution GO não tem `/settings`: a Edge responde `notSupported` e a aba
+  // Config some — antes o operador via "erro" num recurso que não existe (GO-01).
+  const configIndisponivel = useIsUnsupported('get-settings');
 
   const loadSettings = useCallback(async () => {
     setErroConfig('');
@@ -102,6 +105,14 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
         syncFullHistory: recebido.syncFullHistory === true,
       });
     } catch (err) {
+      // Provedor sem a rota: não é falha de conexão, é recurso inexistente.
+      if ((err as { notSupported?: boolean } | null)?.notSupported) {
+        markUnsupported('get-settings');
+        setErroConfig('');
+        setCamposIndisponiveis([]);
+        setCarregandoConfig(false);
+        return;
+      }
       log.error('Error loading settings:', err);
       setErroConfig(ERRO_CONFIG);
       setCamposIndisponiveis([]);
@@ -200,14 +211,16 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
         </DialogHeader>
         <Tabs defaultValue="settings">
           <TabsList className="flex w-full justify-start overflow-x-auto">
-            <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>
+            {!configIndisponivel && <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>}
             <TabsTrigger value="profile" className="shrink-0"><User className="w-4 h-4 mr-1" /> Perfil</TabsTrigger>
             <TabsTrigger value="privacy" className="shrink-0"><Shield className="w-4 h-4 mr-1" /> Privacidade</TabsTrigger>
             {!presencaIndisponivel && <TabsTrigger value="presence" className="shrink-0"><Radio className="w-4 h-4 mr-1" /> Presença</TabsTrigger>}
           </TabsList>
 
           <TabsContent value="settings">
-            {carregandoConfig ? carregando('Carregando configurações da instância')
+            {configIndisponivel ? (
+              <p className="mt-4 text-sm text-muted-foreground">Este provedor de WhatsApp não expõe as configurações da instância.</p>
+            ) : carregandoConfig ? carregando('Carregando configurações da instância')
               : erroConfig ? erroLeitura(erroConfig, () => { void loadSettings(); })
               : <SettingsTabContent settingsData={settingsData} settingsItems={SETTINGS_ITEMS} camposIndisponiveis={camposIndisponiveis}
                 onChange={(k, v) => setSettingsData(p => ({ ...p, [k]: v }))} onSave={() => { void salvarConfiguracoes(); }} isLoading={isLoading} />}
