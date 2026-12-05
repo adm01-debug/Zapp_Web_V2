@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, useMemo, useRef, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useMemo, useCallback, useRef, useSyncExternalStore } from 'react';
 import {
   X, Check, Copy, ChevronLeft, ChevronRight, FileText, BarChart3, Image, Video, Music, Send, History, RotateCcw,
 } from 'lucide-react';
@@ -22,6 +22,10 @@ import {
 } from '@/hooks/integrations/useTalkXTemplateStats';
 import { TalkXMessageEditor, type TalkXMessageEditorHandle } from './TalkXMessageEditor';
 import { TalkXMessagePreview } from './TalkXMessagePreview';
+// X095 — envio de arquivo no lugar do campo de URL. Mesmo componente e mesmo
+// modulo de upload que o wizard (X129) ja usa em TalkXCampaignWizard.tsx:726.
+import { TalkXMediaDropzone } from './TalkXMediaDropzone';
+import { talkxMediaObjectPathFromUrl, type TalkxMediaValue } from './useTalkXMediaUpload';
 import { useTalkX } from '@/hooks/integrations/useTalkX';
 import { KpiCard } from './kit/kpi';
 import { PRESETS_DO_PRODUTO } from './kit/dialogPresets';
@@ -30,8 +34,6 @@ import {
   IconTile, RailCard, TalkXSkeletonRows, TEMPLATE_CATEGORIES, TEMPLATE_STATUS,
   VARIABLE_KEYS, personalizePreview, fmtInt,
 } from './talkxShared';
-import { TalkXMediaDropzone } from './TalkXMediaDropzone';
-import type { TalkxMediaValue } from './useTalkXMediaUpload';
 
 /**
  * X193 — o corte de largura do painel do editor é o mesmo `xl` do Tailwind
@@ -91,19 +93,18 @@ export function TalkXTemplateEditor({
   // Inicializa campos do template sendo editado
   const [eName, setEName] = useState(editing?.name ?? '');
   const [eDesc, setEDesc] = useState(editing?.description ?? '');
-  // X084 — nota do salvamento: vai para `talkx_template_versions.note` pela RPC
-  // `save_talkx_template`, como o autor da mudança a leu no histórico.
-  const [eNote, setENote] = useState('');
   const [eCat, setECat] = useState(editing?.category ?? 'geral');
   const [eContent, setEContent] = useState(editing?.content ?? '');
   const [eMediaUrl, setEMediaUrl] = useState(editing?.media_url ?? '');
   const [eMediaType, setEMediaType] = useState(editing?.media_type ?? '');
   const [eHasMedia, setEHasMedia] = useState(!!editing?.media_url);
-
-  // X095 — o template passa a enviar arquivo para `talkx-media` pelo MESMO componente
-  // do wizard (TalkXMediaDropzone): validação da regra do bucket (X061), upload e o
-  // caminho secundário "Usar link" para templates antigos. O formulário continua
-  // gravando `media_url`/`media_type`; só a entrada muda.
+  // X095 — o dropzone e CONTROLADO pelos mesmos `eMediaUrl`/`eMediaType` que o
+  // editor ja persistia. Os outros 4 campos de `TalkxMediaValue`
+  // (`media_file_name`, `media_size_bytes`, `media_width`, `media_height`) ficam
+  // nulos aqui porque a camada de persistencia do template nao os carrega: nem
+  // `TemplateInput` nem a RPC de versao (`p_media_*`) tem esses parametros. As
+  // colunas existem em `talkx_templates`, entao gravar tambem os 4 e uma melhoria
+  // separada, que exige mudar a assinatura da RPC de snapshot (DDL).
   const mediaValue = useMemo<TalkxMediaValue | null>(() => {
     if (!eHasMedia || !eMediaUrl) return null;
     return {
@@ -118,8 +119,7 @@ export function TalkXTemplateEditor({
 
   const handleMediaChange = useCallback((next: TalkxMediaValue | null) => {
     setEMediaUrl(next?.media_url ?? '');
-    if (next?.media_type) setEMediaType(next.media_type);
-    if (!next) { setEHasMedia(false); setEMediaType(''); }
+    setEMediaType(next?.media_type ?? '');
   }, []);
   const [eStatus, setEStatus] = useState<'draft' | 'review' | 'approved'>(editing?.status ?? 'approved');
   const [eTags, setETags] = useState<string[]>(editing?.tags ?? []);
@@ -135,7 +135,7 @@ export function TalkXTemplateEditor({
   const [versions, setVersions] = useState<Array<{
     id: string; template_id: string; version_number: number; name: string; description: string | null; content: string;
     category: string; status: string; media_url: string|null; media_type: string|null;
-    tags: string[]; custom_variables: string[]; created_at: string; note?: string | null;
+    tags: string[]; custom_variables: string[]; created_at: string;
   }>>([]);
   const [loadingVersions, setLoadingVersions] = useState(false);
   // Sub-aba que o ENDEREÇO pediu: ela segue aberta quando a biblioteca lateral troca de
@@ -227,8 +227,12 @@ export function TalkXTemplateEditor({
   const save = async () => {
     if (saving) return;
     if (!eName.trim() || !eContent.trim()) return;
-    if (eHasMedia && !/^https:\/\//i.test(eMediaUrl)) {
-      toast.error('Informe uma URL de mídia HTTPS válida.');
+    // X095: a midia pode vir de upload (referencia nua `talkx-media/<caminho>`,
+    // que o envio assina em X062/process-recipient.ts:90-110) ou do caminho
+    // secundario "Usar link" (`https://`). Antes so `https://` passava, o que
+    // recusaria todo arquivo enviado pelo dropzone.
+    if (eHasMedia && !/^https:\/\//i.test(eMediaUrl) && talkxMediaObjectPathFromUrl(eMediaUrl) === null) {
+      toast.error('Envie um arquivo ou informe uma URL de mídia HTTPS válida.');
       return;
     }
     setSaving(true);
@@ -242,7 +246,7 @@ export function TalkXTemplateEditor({
     try {
       if (activeTemplateId) {
         if (!expectedUpdatedAt) throw new Error('Versão do template indisponível; reabra o editor');
-        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload, note: eNote });
+        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload });
       }
       else await createTemplate.mutateAsync(payload);
       onClose();
@@ -478,11 +482,8 @@ export function TalkXTemplateEditor({
                 <div className="min-w-0">
                   <p className="text-2xs font-semibold text-foreground">v{v.version_number} · {v.name.slice(0, 20)}</p>
                   <p className="text-3xs text-muted-foreground">{new Date(v.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</p>
-                  {v.note && v.note.trim() && (
-                    <p className="text-3xs text-foreground-secondary mt-0.5 break-words" title={v.note}>{v.note}</p>
-                  )}
                 </div>
-                <button type="button" aria-label={`Restaurar versão ${v.version_number}`} title={`Restaurar versão ${v.version_number}`} onClick={() => { void restoreVersion(v); }} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
+                <button type="button" onClick={() => { void restoreVersion(v); }} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
               </div>
             ))}
           </div>
@@ -653,19 +654,6 @@ export function TalkXTemplateEditor({
             </div>
           </div>
 
-          {/* X084 — nota do salvamento: entra no histórico junto com a versão que já
-              foi substituída, para o operador lembrar por que mudou. */}
-          {activeTemplateId && (
-            <div>
-              <Label htmlFor="talkx-template-nota" className="text-xs text-foreground-secondary">Nota desta alteração (vai para o histórico)</Label>
-              <Input
-                id="talkx-template-nota" value={eNote} onChange={(e) => setENote(e.target.value)}
-                placeholder="Ex.: ajuste do cupom depois do retorno da Promo (opcional)"
-                maxLength={280} className="mt-1.5 h-10 bg-input/40 border-border/70"
-              />
-            </div>
-          )}
-
           <div>
             <Label htmlFor="talkx-template-descricao" className="text-xs text-foreground-secondary">Descrição</Label>
             <Input
@@ -722,9 +710,7 @@ export function TalkXTemplateEditor({
                 })}
               </div>
             </div>
-            {eHasMedia && (
-              <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange} className="max-w-sm" />
-            )}
+            {eHasMedia && <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange} disabled={saving} />}
           </div>
 
 
