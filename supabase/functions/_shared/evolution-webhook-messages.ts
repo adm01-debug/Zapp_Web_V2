@@ -865,87 +865,6 @@ async function enviarRespostaDoBot(
 }
 
 /**
- * IA-107 — transferência REAL para humano quando o bot desiste.
- *
- * Antes: o bot devolvia `transfer_to_human = true` e o webhook simplesmente não
- * respondia — a conversa continuava sem dono, em `open`, invisível na fila de
- * ninguém, enquanto o cliente ouvia "vou te transferir". Agora a recusa do bot
- * EXECUTA a transferência pelo caminho oficial (`transfer_conversation`, que já
- * carimba o evento e ajusta o status pelo dono):
- *
- *   1. `channel_routing_rules` define uma fila para a conexão (ou uma regra
- *      genérica do canal `whatsapp`) → a conversa vai para essa fila e fica
- *      `waiting` (sem dono = aguardando);
- *   2. sem fila padrão → fica sem dono e volta para `open`, que é o estado que a
- *      tela usa para fila de espera do time; o evento `transfer` é gravado do
- *      mesmo jeito para o histórico mostrar por que o bot parou.
- *
- * Se a conversa já ganhou dono nesse meio-tempo (alguém assumiu), NADA é feito:
- * transferir por cima seria tirar a conversa de quem já está atendendo.
- *
- * NUNCA lança — falha aqui é registrada e o webhook segue.
- */
-export async function transferirParaHumanoSePreciso(
-  supabase: EvolutionDbClient,
-  params: { contactId: string; connectionId: string; motivo: string | null },
-): Promise<boolean> {
-  try {
-    const { data: conversa, error: conversaErr } = await supabase
-      .from("contacts")
-      .select("assigned_to, conversation_status")
-      .eq("id", params.contactId)
-      .maybeSingle();
-    if (conversaErr) {
-      console.warn("[CHATBOT-L1] transferencia: leitura da conversa falhou:", conversaErr.message);
-      return false;
-    }
-    const linha = conversa as { assigned_to?: string | null; conversation_status?: string | null } | null;
-    // Já tem dono: alguém assumiu — não puxa a conversa de volta.
-    if (linha?.assigned_to) return false;
-
-    // Destino: a fila que a regra de roteamento do canal já define. `channel_routing_rules`
-    // existia no banco e NADA a lia — é o lugar certo para dizer "esta conexão cai
-    // nesta fila". Sem regra da conexão, vale a regra genérica do canal `whatsapp`.
-    const { data: regras, error: regrasErr } = await supabase
-      .from("channel_routing_rules")
-      .select("queue_id, channel_connection_id")
-      .eq("channel_type", "whatsapp")
-      .eq("is_active", true)
-      .order("priority", { ascending: true })
-      .limit(20);
-    if (regrasErr) {
-      // Sem saber a fila, o destino seguro é a espera sem dono (abaixo).
-      console.warn("[CHATBOT-L1] transferencia: leitura das regras falhou:", regrasErr.message);
-    }
-    const lista = (regras ?? []) as { queue_id?: string | null; channel_connection_id?: string | null }[];
-    const filaId = lista.find((r) => r.channel_connection_id === params.connectionId && r.queue_id)?.queue_id
-      ?? lista.find((r) => !r.channel_connection_id && r.queue_id)?.queue_id
-      ?? null;
-
-    // Ninguém assumiu e o bot desistiu: a conversa volta para a espera do time.
-    const { error: rpcErr } = filaId
-      ? await supabase.rpc("transfer_conversation", {
-        p_contact_id: params.contactId,
-        p_to_queue_id: filaId,
-        p_note: params.motivo ?? "Transferencia automatica: bot L1 sem base para responder",
-      })
-      : await supabase.from("contacts")
-        .update({ conversation_status: "open" })
-        .eq("id", params.contactId)
-        .is("assigned_to", null);
-
-    if (rpcErr) {
-      console.warn("[CHATBOT-L1] transferencia para humano falhou:", rpcErr.message);
-      return false;
-    }
-    return true;
-  } catch (err) {
-    console.error("[CHATBOT-L1] erro inesperado na transferencia:", err instanceof Error ? err.message : String(err));
-    return false;
-  }
-}
-
-/**
  * Portão da resposta automática. Decide se a mensagem recebida aciona a edge
  * `chatbot-l1` e, quando aciona, entrega a resposta pelo pipeline oficial.
  * NUNCA lança — falha aqui é registrada e o webhook segue.
@@ -1024,23 +943,9 @@ export async function triggerChatbotL1IfNeeded(
       console.warn("[CHATBOT-L1] edge recusou o gatilho:", resp.status);
       return;
     }
-    const payload = await resp.json().catch(() => null) as
-      { handled?: unknown; response?: unknown; transfer_to_human?: unknown; transfer_reason?: unknown } | null;
+    const payload = await resp.json().catch(() => null) as { handled?: unknown; response?: unknown } | null;
     const resposta = typeof payload?.response === "string" ? payload.response.trim() : "";
-    // Transferência para humano (IA-107): o bot desistiu — a conversa precisa cair
-    // de verdade na espera do time antes de qualquer outra coisa (e o cliente recebe
-    // a resposta do bot, quando houver, logo abaixo).
-    if (payload?.transfer_to_human === true) {
-      await transferirParaHumanoSePreciso(supabase, {
-        contactId: params.contactId,
-        connectionId: params.connectionId,
-        motivo: typeof payload.transfer_reason === "string" && payload.transfer_reason.trim()
-          ? payload.transfer_reason.trim().slice(0, 500)
-          : null,
-      });
-      if (resposta.length === 0) return;
-    }
-    // Nada a responder: o atendente assume.
+    // Transferência para humano / nada a responder: o atendente assume.
     if (payload?.handled !== true || resposta.length === 0) return;
 
     await enviarRespostaDoBot(supabase, {
@@ -1619,6 +1524,31 @@ export async function handleStickerMedia(
 }
 
 // deno-lint-ignore no-explicit-any
+/**
+ * Grava `failed` SOMENTE se a linha ainda estiver em `processing`.
+ *
+ * Antes isto era um `update` cru: a Edge ja tinha gravado o estado real (por
+ * exemplo `unavailable`, quando nenhum provedor tem credencial utilizavel) e o
+ * webhook o sobrescrevia com `failed` — que a trava do IA-124 considera
+ * reivindicavel. Resultado em producao (14/11 -> 02/12): a mesma mensagem era
+ * reivindicada em cada evento seguinte e a chamada recusada era paga de novo,
+ * ~600 vezes por dia, 5.331 no total, com zero transcricoes.
+ *
+ * O `eq('transcription_status', 'processing')` preserva qualquer estado terminal
+ * que a Edge tenha escrito e mantem o `failed` para o caso em que a Edge nao
+ * chegou a gravar nada (erro de rede, 5xx sem corpo, timeout do fetch).
+ */
+async function marcarFalhaSemApagarTerminal(
+  supabase: EvolutionDbClient,
+  messageId: string,
+): Promise<void> {
+  await supabase
+    .from('messages')
+    .update({ transcription_status: 'failed' })
+    .eq('id', messageId)
+    .eq('transcription_status', 'processing');
+}
+
 export async function handleAudioTranscription(supabase: EvolutionDbClient, _contactId: string, messageId: string, mediaUrl: string, supabaseUrl: string, supabaseServiceKey: string) {
   const { data: globalSetting } = await supabase.from('global_settings')
     .select('value').eq('key', 'auto_transcription_enabled').maybeSingle();
@@ -1659,12 +1589,12 @@ export async function handleAudioTranscription(supabase: EvolutionDbClient, _con
       if (text) {
         await supabase.from('messages').update({ transcription: text, transcription_status: 'completed' }).eq('id', messageId);
       } else {
-        await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+        await marcarFalhaSemApagarTerminal(supabase, messageId);
       }
     } else {
-      await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+      await marcarFalhaSemApagarTerminal(supabase, messageId);
     }
   } catch {
-    await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+    await marcarFalhaSemApagarTerminal(supabase, messageId);
   }
 }

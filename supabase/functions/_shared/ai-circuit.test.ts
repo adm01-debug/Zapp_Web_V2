@@ -651,3 +651,71 @@ Deno.test("SL-010: sem linha em feature_flags o provedor continua liberado (zero
     restaurarEnv();
   }
 });
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// IA-044 × IA-050 — negação de ORÇAMENTO não é falha de provedor.
+//
+// O defeito medido em produção (7 dias até 02/12/2026, `ai_usage_logs`): o
+// `copilot-live` teve 3.574 negações de orçamento, 3.009 bloqueios de circuito e
+// apenas 4 erros REAIS de provedor. A negação era gravada como `'error'`, o circuito
+// conta `'error'` como desfecho de provedor, e 5 negações seguidas abriam o circuito
+// do DeepSeek. Como `circuit_open` é ignorado na derivação, só um `success` fechava —
+// e o orçamento negava quase todas as chamadas, então o circuito ficava preso aberto.
+// ──────────────────────────────────────────────────────────────────────────────────
+
+Deno.test("IA-044: negação de orçamento (budget_denied) NÃO abre o circuito", async () => {
+  const { deriveCircuitVerdict } = await import("./ai-circuit.ts");
+  const { AI_BUDGET_DENIED_STATUS } = await import("./ai-generate.ts");
+  const agora = Date.now();
+  const iso = (idadeMs: number) => new Date(agora - idadeMs).toISOString();
+  const cfg = { failureThreshold: 5, windowMs: 300_000, cooldownMs: 60_000 };
+
+  assertEquals(AI_BUDGET_DENIED_STATUS, "budget_denied");
+
+  // 10 negações seguidas: mais que o dobro do limiar, e o circuito segue FECHADO.
+  const soNegacoes = Array.from({ length: 10 }, (_, i) => ({
+    status: AI_BUDGET_DENIED_STATUS,
+    created_at: iso(1_000 * (i + 1)),
+  }));
+  const veredito = deriveCircuitVerdict(soNegacoes, agora, cfg);
+  assertEquals(veredito.state, "closed", "orçamento negado não é desfecho de provedor");
+  assertEquals(veredito.consecutiveFailures, 0);
+
+  // Controle negativo: as MESMAS 10 linhas como 'error' (o comportamento de antes)
+  // abrem o circuito. É a prova de que o teste mede a mudança de status.
+  assertEquals(
+    deriveCircuitVerdict(
+      soNegacoes.map((l) => ({ ...l, status: "error" })),
+      agora,
+      cfg,
+    ).state,
+    "open",
+  );
+
+  // E a negação no topo não ESCONDE a falha real de provedor logo abaixo: ela é
+  // ignorada, não encerra a sequência (diferente de `success`).
+  const comFalhaReal = [
+    { status: AI_BUDGET_DENIED_STATUS, created_at: iso(500) },
+    ...Array.from({ length: 5 }, (_, i) => ({ status: "error", created_at: iso(1_000 * (i + 1)) })),
+  ];
+  const aindaAbre = deriveCircuitVerdict(comFalhaReal, agora, cfg);
+  assertEquals(aindaAbre.state, "open", "falha real de provedor continua abrindo o circuito");
+  assertEquals(aindaAbre.consecutiveFailures, 5);
+});
+
+Deno.test("IA-044: budget_denied não consome quota nem entra como chamada paga", async () => {
+  const { contaParaQuota, linhaConsomeQuota } = await import("./ai-usage.ts");
+  const { AI_BUDGET_DENIED_STATUS } = await import("./ai-generate.ts");
+
+  // `linhaConsomeQuota` recebe `Pick<LinhaDeConsumo, "status" | "attempt">`: literal com
+  // campo a mais nao compila (TS2353). `contaParaQuota` recebe a linha inteira.
+  const paraQuota = { status: AI_BUDGET_DENIED_STATUS, attempt: 1 };
+  const linha = { id: "l1", ...paraQuota };
+  assertEquals(linhaConsomeQuota(paraQuota), false, "chamada que não aconteceu não gasta cota diária");
+  assertEquals(contaParaQuota(linha).cobra, false);
+  assertEquals(contaParaQuota(linha).motivo, "sem_chamada_ao_provedor");
+
+  // Controle negativo: com 'error' (o comportamento de antes) a negação consumia a
+  // cota diária do vendedor por uma chamada que nunca saiu.
+  assertEquals(linhaConsomeQuota({ status: "error", attempt: 1 }), true);
+});

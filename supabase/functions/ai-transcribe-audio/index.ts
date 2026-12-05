@@ -183,7 +183,15 @@ export interface TranscriptionState {
 /** Gravação do estado da transcrição (`processing` → `completed`/`failed`). */
 export type TranscriptionWrite = {
   transcription?: string | null;
-  status: "processing" | "completed" | "failed";
+  /**
+   * `unavailable` e TERMINAL: nenhum provedor tem credencial utilizavel, entao
+   * repetir nao muda o resultado ate alguem trocar a chave. A trava do webhook
+   * (`evolution-webhook-messages.ts`) so reivindica `null`/`pending`/`failed`,
+   * entao este status para o laco de reentrega em vez de pagar a mesma chamada
+   * recusada a cada evento. `failed` continua sendo o estado de falha que VALE
+   * repetir (429, 400, timeout, resposta vazia).
+   */
+  status: "processing" | "completed" | "failed" | "unavailable";
 };
 
 /**
@@ -505,7 +513,15 @@ async function responderComOpenRouter(args: FallbackOpenRouterArgs): Promise<Res
       input_bytes: args.audioBytes.byteLength,
     },
   });
-  await args.persistState({ status: "failed" });
+  // Producao 14/11 -> 02/12: 5.331 chamadas, 100% HTTP 401 nos DOIS provedores e
+  // zero transcricoes. Cada evento do webhook reivindicava a mesma mensagem de
+  // novo porque `failed` e reivindicavel, somando ~600 chamadas por dia contra
+  // uma chave que ninguem ia aceitar. Credencial recusada/ausente nas duas
+  // pontas e estado TERMINAL; o resto continua `failed` e volta a ser tentado.
+  const credencialRecusada = (http: number | null | undefined) => http === 401 || http === 403;
+  const semCredencialUtilizavel = credencialRecusada(resultado.httpStatus)
+    && (args.motivoEntrada === "ausente" || /_(401|403)$/.test(args.motivoEntrada));
+  await args.persistState({ status: semCredencialUtilizavel ? "unavailable" : "failed" });
   log.error("OpenRouter STT falhou", {
     motivo: resultado.motivo,
     httpStatus: resultado.httpStatus,
@@ -695,6 +711,9 @@ export async function handleTranscribeAudio(
     // pode estar sem credencial válida (é o caso de produção desde 14/11).
     const OPENROUTER_API_KEY = readEnv("OPENROUTER_API_KEY");
     if (!ELEVENLABS_API_KEY && !OPENROUTER_API_KEY) {
+      // Sem nenhuma credencial o retry automatico nunca da certo: estado
+      // terminal para o webhook nao reivindicar a mesma mensagem de novo.
+      await persistState({ status: "unavailable" });
       return errorResponse("Transcription provider is unavailable", 500, req);
     }
 
@@ -850,7 +869,8 @@ export async function handleTranscribeAudio(
           });
           return await transcreverPeloFallback(`elevenlabs_http_${response.status}`);
         }
-        await persistState({ status: "failed" });
+        // Credencial recusada e sem fallback: terminal, nao reivindicavel.
+        await persistState({ status: "unavailable" });
         return errorResponse("Invalid ElevenLabs API key.", 401, req);
       }
 
