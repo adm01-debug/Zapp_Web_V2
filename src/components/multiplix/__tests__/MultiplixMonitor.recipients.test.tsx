@@ -52,6 +52,12 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
   useMultiplixEstimate: () => ({ data: undefined, isError: false }),
 }));
 
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 
 function recipientRow(id: string) {
