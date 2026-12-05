@@ -1,6 +1,6 @@
 # X142 — Progresso por segmento e pré-checagem de retomada
 
-- **Estado**: PARCIAL
+- **Estado**: CONCLUÍDO (06/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 
@@ -9,6 +9,16 @@
 Progresso por segmento e pré-checagem de retomada.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md` (3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)).
+
+## Entrega (06/12/2026)
+
+- RPC `talkx_campaign_segment_progress` consumida por
+  `useTalkXSegmentProgress.ts:27` e exibida em `report/TalkXCampaignReport.tsx:378`
+  (`TalkXSegmentProgressTable`).
+- Pré-checagem de retomada: `useTalkXServerResumePrecheck.ts` (RPC no servidor, sem
+  checar só no cliente) + `tracking/TalkXServerResumePrecheck.tsx`, montados em
+  `TalkXLiveMonitor.tsx:153`; o checklist X026 continua valendo
+  (`useTalkXResumeChecklist.ts:240` usa `talkx_engine_window_open`).
 
 ## Estado real conferido
 

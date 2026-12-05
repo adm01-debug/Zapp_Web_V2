@@ -317,9 +317,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 311. [X131](<resumo-da-campanha-calculado-no-servidor-x131.md>) — Resumo da campanha calculado no servidor · **P2** · IMPLEMENTADO (01/12/2026) · depende: X068
 312. [X133](<passo-entrega-completo-x133.md>) — Passo Entrega completo · **P2** · IMPLEMENTADO (01/12/2026) · depende: X060
 313. [X136](<modal-confirmar-disparo-com-3-confirmaa-a-es-x136.md>) — Modal "Confirmar disparo" com 3 confirmações · **P2** · ✅ JÁ PRONTO (conferido 04/12/2026, N-099) · depende: X121
-314. [X142](<progresso-por-segmento-e-pra-checagem-de-retomad-x142.md>) — Progresso por segmento e pré-checagem de retomada · **P2** · PARCIAL · depende: X057
+314. [X142](<progresso-por-segmento-e-pra-checagem-de-retomad-x142.md>) — Progresso por segmento e pré-checagem de retomada · **P2** · ✅ CONCLUÍDO
 315. [X144](<hooks-das-rpcs-com-realtime-degradado-x144.md>) — Hooks das RPCs com realtime/degradado · **P2** · ✅ JÁ PRONTO · depende: X140, X142
-316. [X146](<kpis-ao-vivo-com-comparativos-x146.md>) — KPIs ao vivo com comparativos · **P2** · PARCIAL · depende: X140
+316. [X146](<kpis-ao-vivo-com-comparativos-x146.md>) — KPIs ao vivo com comparativos · **P2** · ✅ CONCLUÍDO
 317. [X147](<ritmo-previsto-e-ta-rmino-x147.md>) — Ritmo, previsto e término · **P2** · PARCIAL · depende: X068
 318. [X148](<saa-de-da-campanha-x148.md>) — "Saúde da campanha" · **P2** · ✅ IMPLEMENTADO
 319. [X150](<tabela-unificada-de-destinata-rios-x150.md>) — Tabela unificada de destinatários · **P2** · IMPLEMENTADO (01/12/2026) · depende: X141
