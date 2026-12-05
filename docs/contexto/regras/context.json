@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d16423103f0616ea64aaf1186309f6820615a511",
+  "sha": "6696d69052059d79b8fe0df22ef7766e7991e2be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 15:26 UTC",
-  "files_total": 14990,
-  "code_files": 8492,
-  "code_lines": 1283257
+  "generated_at": "2026-12-05 15:54 UTC",
+  "files_total": 14991,
+  "code_files": 8493,
+  "code_lines": 1283397
  },
  "version": "1.3.2",
- "facts_hash": "79ff1ea8de56646d",
+ "facts_hash": "3add625b7ae1e51b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3104,
-   ".tsx": 2616,
+   ".tsx": 2617,
    ".ts": 2146,
    ".mjs": 499,
    ".py": 125,
@@ -75250,7 +75250,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2437,
+  "components_count": 2438,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78816,8 +78816,8 @@
   },
   {
    "module": "src/components",
-   "files": 2435,
-   "lines": 413958,
+   "files": 2436,
+   "lines": 414098,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -167146,6 +167146,22 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
     "name": "trocar entre dois textos nao acumula registros: esvaziar depois libera tudo"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx",
+    "name": "ChatMessageInput — E02 trava de envio durante a janela de manutencao"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx",
+    "name": "com a janela ativa, mostra o motivo na tela e mantem o botao de enviar travado"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx",
+    "name": "nao envia pelo Enter enquanto a janela estiver ativa"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx",
+    "name": "sem janela, o envio continua normal e nao ha faixa de motivo"
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatMessagesArea.agrupar-envio.test.tsx",
@@ -337792,7 +337808,7 @@
   },
   "src/components/inbox/chat/ChatMessageInput.tsx": {
    "path": "src/components/inbox/chat/ChatMessageInput.tsx",
-   "lines": 194,
+   "lines": 231,
    "exports": [
     "interface ChatMessageInputRef",
     "const ChatMessageInput"
@@ -338878,7 +338894,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
-   "lines": 132,
+   "lines": 140,
    "is_test": true,
    "tests": [
     "ChatMessageInput — bloqueio de recarga enquanto ha mensagem em edicao",
@@ -338888,6 +338904,17 @@
     "nao bloqueia com espacos em branco isolados",
     "libera o bloqueio ao desmontar com texto ainda no campo",
     "trocar entre dois textos nao acumula registros: esvaziar depois libera tudo"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "tests": [
+    "ChatMessageInput — E02 trava de envio durante a janela de manutencao",
+    "com a janela ativa, mostra o motivo na tela e mantem o botao de enviar travado",
+    "nao envia pelo Enter enquanto a janela estiver ativa",
+    "sem janela, o envio continua normal e nao ha faixa de motivo"
    ]
   },
   "src/components/inbox/chat/__tests__/ChatMessagesArea.agrupar-envio.test.tsx": {
@@ -445847,10 +445874,21 @@
   }
  },
  "git": {
-  "sha": "d16423103f0616ea64aaf1186309f6820615a511",
+  "sha": "6696d69052059d79b8fe0df22ef7766e7991e2be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6696d69",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)",
+    "files": [
+     "src/components/inbox/chat/ChatMessageInput.tsx",
+     "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx"
+    ]
+   },
    {
     "sha": "d164231",
     "date": "2026-12-05",
@@ -446212,16 +446250,6 @@
     "files": [
      "docs/PRONTO_PRODUCAO.md"
     ]
-   },
-   {
-    "sha": "96de6f2",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "supabase/schema-catalog.json"
-    ]
    }
   ],
   "hot_files": [
@@ -446258,16 +446286,24 @@
     2
    ],
    [
-    "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
     2
    ],
    [
     "src/hooks/dashboard/useScheduledReportConfigs.ts",
     2
+   ],
+   [
+    "src/components/inbox/chat/ChatMessageInput.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx",
+    1
    ],
    [
     ".github/workflows/auto-update-pr-branch.yml",
@@ -446295,14 +446331,6 @@
    ],
    [
     ".github/workflows/db-migrate.yml",
-    1
-   ],
-   [
-    ".github/workflows/deploy-functions.yml",
-    1
-   ],
-   [
-    ".github/workflows/front-release-targets.yml",
     1
    ]
   ]

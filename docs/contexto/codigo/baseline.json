@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d16423103f0616ea64aaf1186309f6820615a511",
+  "commit": "6696d69052059d79b8fe0df22ef7766e7991e2be",
   "branch": "main",
-  "data_commit": "2026-12-05T15:15:17Z",
+  "data_commit": "2026-12-05T15:46:31Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6696d690",
+    "data": "2026-12-05",
+    "assunto": "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)"
+   },
    {
     "sha": "d1642310",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "2be52d87",
     "data": "2026-12-04",
     "assunto": "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)"
-   },
-   {
-    "sha": "bb6eda6d",
-    "data": "2026-12-04",
-    "assunto": "fix(contratos): suíte de contratos verde sobre a main atual (REV-RL e IA-017) (#3571)"
    }
   ],
-  "arquivos_mudados_7d": 985,
+  "arquivos_mudados_7d": 988,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 750
+    "mudancas": 753
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15142,
-  "arquivos_codigo": 5415,
-  "linhas_codigo": 1000383,
+  "arquivos_total": 15143,
+  "arquivos_codigo": 5416,
+  "linhas_codigo": 1000523,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 228,
   "migrations": 1197,
   "cron_jobs": 34,
-  "testes": 2982,
+  "testes": 2983,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2435,
-   "linhas": 413958
+   "arquivos": 2436,
+   "linhas": 414098
   },
   "src/config": {
    "arquivos": 3,

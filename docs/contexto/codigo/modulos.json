@@ -2854,8 +2854,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 276,
-   "testes": 356,
-   "linhas": 48078,
+   "testes": 357,
+   "linhas": 48115,
    "itens_menu": [
     "Chat"
    ],
@@ -3123,6 +3123,7 @@
     "useVoiceDictation",
     "useVolumeRocker",
     "useVouPensarDetector",
+    "useWhatsAppMaintenanceWindow",
     "useWhatsAppStatus",
     "useWhisperChannel",
     "useWhisperCount",

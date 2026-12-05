@@ -3815,6 +3815,7 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/textarea.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
    "src/hooks/ui/use-mobile.tsx",
    "src/hooks/ui/use-toast.ts",
    "src/lib/reload-blockers.ts",

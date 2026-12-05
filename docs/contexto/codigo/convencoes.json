@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2237)",
+   "co-localizado (__tests__) (2238)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)",
    "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)",
    "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)",
    "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)",
-   "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)",
-   "fix(lgpd): delete_contact/delete_contacts apagam dados do Copiloto RADAR (CV-115) (#3459)"
+   "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

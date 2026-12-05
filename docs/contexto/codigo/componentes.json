@@ -5349,10 +5349,11 @@
     "ChatMessageInputRef"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 231,
    "dominio": "components/inbox",
    "hooks_locais": [
-    "useIsMobile"
+    "useIsMobile",
+    "useWhatsAppMaintenanceWindow"
    ],
    "tabelas": [],
    "edges": [],

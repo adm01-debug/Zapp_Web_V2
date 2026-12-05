@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2982,
+ "total": 2983,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2678
+  "unit": 2679
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2237
+   "arquivos": 2238
   },
   {
    "padrao": "outro",
@@ -8869,13 +8869,23 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
    "tipo": "unit",
-   "linhas": 132,
+   "linhas": 140,
    "testa": [
     "src/components/inbox/chat/ChatMessageInput.tsx",
     "src/components/ui/tooltip.tsx",
     "src/lib/reload-blockers.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "src/components/inbox/chat/ChatMessageInput.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatMessagesArea.agrupar-envio.test.tsx",
@@ -27710,7 +27720,7 @@
   "src/components/inbox/chat/ChatDialogs.tsx": 2,
   "src/components/inbox/chat/ChatInputArea.tsx": 2,
   "src/components/inbox/chat/ChatInputToolbars.tsx": 1,
-  "src/components/inbox/chat/ChatMessageInput.tsx": 1,
+  "src/components/inbox/chat/ChatMessageInput.tsx": 2,
   "src/components/inbox/chat/ChatMessagesArea.tsx": 5,
   "src/components/inbox/chat/ChatPanelHeader.tsx": 5,
   "src/components/inbox/chat/ChatQuickRepliesPopover.tsx": 1,
@@ -28220,7 +28230,7 @@
   "src/components/ui/tabs.tsx": 2,
   "src/components/ui/toast.tsx": 1,
   "src/components/ui/toggle-group.tsx": 1,
-  "src/components/ui/tooltip.tsx": 106,
+  "src/components/ui/tooltip.tsx": 107,
   "src/components/ui/visually-hidden.tsx": 1,
   "src/components/voice/ElevenLabsDialogue.tsx": 1,
   "src/components/voice/ElevenLabsVoiceDesign.tsx": 1,
