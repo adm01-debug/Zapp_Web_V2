@@ -284,6 +284,14 @@ beforeEach(() => {
  * As regras
  * ------------------------------------------------------------------ */
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('TL-038 (F70) — fundação visual: tokens reais e zero px arbitrário', () => {
   it('os tokens que a tela usa existem na folha que o app carrega (claro e escuro)', () => {
     // `--card` e `--border` são o alvo da troca: `--zapp-surface-1`/`--zapp-border`

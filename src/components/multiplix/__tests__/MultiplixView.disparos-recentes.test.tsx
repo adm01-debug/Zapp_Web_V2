@@ -67,6 +67,14 @@ vi.mock('@/components/multiplix/MultiplixMonitor', () => ({
 
 import MultiplixView from '@/components/multiplix/MultiplixView';
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — lista "Disparos recentes" (#398)', () => {
   it('mostra TODOS os disparos recebidos da edge, nao so os oito primeiros', () => {
     render(<MultiplixView />);

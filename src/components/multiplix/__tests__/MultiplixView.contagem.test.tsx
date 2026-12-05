@@ -101,6 +101,14 @@ beforeEach(() => {
   h.createDispatch.mockResolvedValue({ id: 'd1', recipientCount: 1 });
 });
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — conta N×M e título opcional na região 02 (F78/TL-010)', () => {
   it('mostra a conta sempre visível e acompanha seleção + composição', async () => {
     render(<MultiplixView />);

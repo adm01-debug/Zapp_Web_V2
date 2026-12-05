@@ -102,6 +102,14 @@ beforeEach(() => {
   });
 });
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — histórico parcial ("Disparos recentes", TL-043/F81)', () => {
   it('mostra o total do servidor (caso parcial visível) em vez de lista que parece completa', async () => {
     renderView();

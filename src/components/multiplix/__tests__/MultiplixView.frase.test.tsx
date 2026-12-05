@@ -43,10 +43,11 @@ const estado = vi.hoisted(() => ({
 
 // F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
 // teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
-vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
 vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
-  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false }),
 }));
+
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
 
 vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
@@ -129,6 +130,15 @@ function descrever(frase: string) {
   fireEvent.change(campo, { target: { value: frase } });
   fireEvent.click(screen.getByRole('button', { name: 'Interpretar a frase em filtros' }));
 }
+
+// EVO-2: a pressão de contato consulta o servidor (React Query). Estes casos
+// montam a view sem provider; a empresa não está acionada, então a lista vazia
+// é a resposta — e o alerta não aparece.
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
 
 describe('MultiplixView · EVO-1 (frase -> filtros, com conferência)', () => {
   it('interpretar não consulta nem dispara nada', () => {

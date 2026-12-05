@@ -98,6 +98,14 @@ async function selecionarEmpresaA() {
   fireEvent.click(await screen.findByLabelText('Selecionar Empresa A'));
 }
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — 3 regiões simultâneas + rodapé (TL-006)', () => {
   beforeEach(() => {
     h.createDispatch.mockReset();

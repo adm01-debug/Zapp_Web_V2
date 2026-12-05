@@ -8084,10 +8084,10 @@ export type Database = {
           frequency: string
           id: string
           is_active: boolean
-          last_sent_at: string | null
           last_delivery_at: string | null
           last_delivery_error: string | null
           last_delivery_status: string | null
+          last_sent_at: string | null
           name: string
           next_send_at: string | null
           recipients: string[]
@@ -8101,10 +8101,10 @@ export type Database = {
           frequency?: string
           id?: string
           is_active?: boolean
-          last_sent_at?: string | null
           last_delivery_at?: string | null
           last_delivery_error?: string | null
           last_delivery_status?: string | null
+          last_sent_at?: string | null
           name: string
           next_send_at?: string | null
           recipients?: string[]
@@ -8150,10 +8150,10 @@ export type Database = {
           frequency: string
           id: string
           is_active: boolean | null
-          last_sent_at: string | null
           last_delivery_at: string | null
           last_delivery_error: string | null
           last_delivery_status: string | null
+          last_sent_at: string | null
           name: string
           next_send_at: string | null
           recipients: string[]
@@ -8167,10 +8167,10 @@ export type Database = {
           frequency?: string
           id?: string
           is_active?: boolean | null
-          last_sent_at?: string | null
           last_delivery_at?: string | null
           last_delivery_error?: string | null
           last_delivery_status?: string | null
+          last_sent_at?: string | null
           name: string
           next_send_at?: string | null
           recipients?: string[]
@@ -13414,6 +13414,19 @@ export type Database = {
       dashboard_active_conversations: {
         Args: { p_since: string; p_agent_id?: string | null }
         Returns: Json
+      }
+      multiplix_pressao_de_contato: {
+        Args: { p_company_ids: string[]; p_dias?: number }
+        Returns: {
+          acionamentos: number
+          canal_marketing: number
+          canal_operacional: number
+          company_id: string
+          em_conversa: boolean
+          empresa: string
+          origens: string[]
+          ultimo_acionamento: string
+        }[]
       }
       decide_talkx_ab_winner: {
         Args: { p_campaign_id: string; p_variant_id?: string }

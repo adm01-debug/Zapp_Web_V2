@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2 } from 'lucide-react';
+import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2, TriangleAlert } from 'lucide-react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talkx/talkxShared';
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,7 @@ import {
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
+import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
 
@@ -538,6 +539,7 @@ export default function MultiplixView() {
   // nunca travar com o contador dentro do limite (nem o contrário).
   const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
 
+
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
     if (!canSubmit) return;
@@ -584,6 +586,10 @@ export default function MultiplixView() {
   // Regiao 03: previa derivada da selecao (sem efeito de sincronizacao).
   const selectedRows = useMemo(() => rows.filter((r) => selected.has(r.company_id)), [rows, selected]);
   const previewRow = selectedRows.find((r) => r.company_id === previewCompanyId) ?? selectedRows[0] ?? null;
+  // EVO-2: a empresa que já recebeu mensagem nos últimos dias é anunciada
+  // ANTES do disparo. O cálculo é do servidor; aqui só se filtra as acionadas.
+  const pressao = useMultiplixPressao(selectedRows.map((r) => r.company_id));
+  const jaAcionadas = useMemo(() => acionadasNaJanela(pressao.data ?? []), [pressao.data]);
   const previewText = messageTemplate.replace(/\{\{\s*empresa\s*\}\}/gi, previewRow?.company_name ?? '{{empresa}}');
 
   if (monitorId) {
@@ -1144,6 +1150,27 @@ export default function MultiplixView() {
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
+        {jaAcionadas.length > 0 && (
+          <div
+            data-testid="multiplix-pressao-aviso"
+            className="rounded-md border border-warning/40 bg-warning/10 p-2 text-xs text-foreground"
+          >
+            <p className="flex items-center gap-1.5 font-semibold">
+              <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+              {jaAcionadas.length} empresa(s) já foram acionadas recentemente
+            </p>
+            <ul className="mt-1 list-disc pl-5">
+              {jaAcionadas.slice(0, 5).map((r) => (
+                <li key={r.company_id}>
+                  <strong>{r.empresa ?? 'Empresa'}</strong> — {descreverPressao(r)}
+                </li>
+              ))}
+            </ul>
+            {jaAcionadas.length > 5 && (
+              <p className="mt-1 text-muted-foreground">+{jaAcionadas.length - 5} outra(s) empresa(s).</p>
+            )}
+          </div>
+        )}
       </AlertDialog>
 
       <AlertDialog open={overLimit !== null} onOpenChange={(next) => { if (!next) setOverLimit(null); }}>

@@ -109,6 +109,14 @@ function escrever(valor: string) {
   fireEvent.change(screen.getByRole('textbox', { name: 'Mensagem' }), { target: { value: valor } });
 }
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — contador e validação da mensagem (F76)', () => {
   beforeEach(() => {
     h.createDispatch.mockReset();
