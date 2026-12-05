@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7de935cf82` · branch `main` · 2026-12-05 12:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `462e1497bd` · branch `main` · 2026-12-05 14:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1207,7 +1207,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_department_whatsapp_credentials` | access_denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `get_team_inbox` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +758 linhas — lista completa em `context.json` | | |
+| … +760 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4317,7 +4317,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `-- create or replace function public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text default 'B …` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| … +100 linhas — lista completa em `context.json` | |
+| … +101 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

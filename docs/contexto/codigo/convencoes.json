@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)",
    "fix(lgpd): delete_contact/delete_contacts apagam dados do Copiloto RADAR (CV-115) (#3459)",
    "feat(db): dashboard_sentiment_alerts projeta só os campos que a tela usa (DASH-020) (#3548)",
    "fix(db): cron de rebalanceamento recebe EXECUTE na guarda de contatos (PAR-078, parte 2) (#3554)",
-   "docs(audits): backlog reverificado contra código e banco (05/12) (#3635)",
-   "fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)"
+   "docs(audits): backlog reverificado contra código e banco (05/12) (#3635)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

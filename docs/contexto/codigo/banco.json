@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1196,
+ "migrations": 1197,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -368,6 +368,7 @@
   "is_within_business_hours",
   "kick_talkx_campaign",
   "leave_team_group",
+  "lgpd_purge_por_prazo",
   "link_email_crm_contact_guarded",
   "list_message_attempts",
   "list_message_attempts_admin",
@@ -1942,6 +1943,21 @@
    "agenda": "*/5 * * * *",
    "migration": "20260829110000_gmail_incremental_sync_cron.sql",
    "chama_edge": "gmail-cron-sync"
+  },
+  {
+   "nome": "lgpd-anonimiza-contatos",
+   "agenda": "27 4 * * *",
+   "migration": "20261128190000_lgpd1_expurgo_por_prazo.sql"
+  },
+  {
+   "nome": "lgpd-purge-logs-90d",
+   "agenda": "37 4 * * *",
+   "migration": "20261128190000_lgpd1_expurgo_por_prazo.sql"
+  },
+  {
+   "nome": "lgpd-purge-mensagens",
+   "agenda": "17 4 * * *",
+   "migration": "20261128190000_lgpd1_expurgo_por_prazo.sql"
   },
   {
    "nome": "login-attempts-retention-90d",
@@ -8203,6 +8219,13 @@
      "default": "null",
      "ref": null
     },
+    "anonymized_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "assigned_to": {
      "tipo": "uuid",
      "nn": false,
@@ -8517,6 +8540,11 @@
      "unico": false
     },
     {
+     "nome": "idx_contacts_anonymization_due",
+     "colunas": "created_at",
+     "unico": false
+    },
+    {
      "nome": "idx_contacts_assigned_queue",
      "colunas": "assigned_to, queue_id",
      "unico": false
@@ -8665,7 +8693,9 @@
     "whatsapp_connection_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "anonymized_at"
+    ],
     "so_no_types": [
      "consent_status"
     ]
@@ -16475,6 +16505,13 @@
      "default": null,
      "ref": "profiles"
     },
+    "anonymized_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "audio_meme_id": {
      "tipo": "uuid",
      "nn": false,
@@ -16798,6 +16835,11 @@
      "unico": false
     },
     {
+     "nome": "idx_messages_anonymization_due",
+     "colunas": "created_at",
+     "unico": false
+    },
+    {
      "nome": "idx_messages_audio_meme_id",
      "colunas": "audio_meme_id",
      "unico": false
@@ -16964,7 +17006,9 @@
     "whatsapp_group_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "anonymized_at"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 44,

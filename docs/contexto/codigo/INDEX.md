@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7de935cf827f7e39b6e2c19d4dc3956c0c9d9b08` (2026-12-05T12:44:38Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `462e1497bde3967b66e046299683db028c398334` (2026-12-05T14:13:16Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4767), Markdown (4014), SQL (3103), JSON (1939), JavaScript (527), Shell (257), Python (125), YAML (43)
+- linguagens: TypeScript (4767), Markdown (4014), SQL (3104), JSON (1939), JavaScript (527), Shell (257), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15141 |
+| arquivos_total | 15142 |
 | arquivos_codigo | 5415 |
 | linhas_codigo | 1000383 |
 | rotas | 21 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 557 |
 | edge_functions | 94 |
 | tabelas | 228 |
-| migrations | 1196 |
-| cron_jobs | 31 |
+| migrations | 1197 |
+| cron_jobs | 34 |
 | testes | 2982 |
 | workflows | 26 |
 | scripts | 459 |
@@ -360,6 +360,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `expire-orphan-user-sessions` 23 3 * * * (20261013230007_my_active_sessions.sql)
 - `expire-stale-agent-presence` */2 * * * * (20260925100542_agent_presence_server_ttl.sql)
 - `gmail-incremental-sync` */5 * * * * → edge gmail-cron-sync (20260829110000_gmail_incremental_sync_cron.sql)
+- `lgpd-anonimiza-contatos` 27 4 * * * (20261128190000_lgpd1_expurgo_por_prazo.sql)
+- `lgpd-purge-logs-90d` 37 4 * * * (20261128190000_lgpd1_expurgo_por_prazo.sql)
+- `lgpd-purge-mensagens` 17 4 * * * (20261128190000_lgpd1_expurgo_por_prazo.sql)
 - `login-attempts-retention-90d` 41 4 * * * (20261102012400_login_attempts_retencao_90d.sql)
 - `multiplix-send-trigger` */2 * * * * (20260927320000_multiplix_cron_scheduler.sql)
 - `outbound-sending-sweeper` * * * * * (20261113171400_varredura_mensagens_presas_em_enviando.sql)
@@ -396,7 +399,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 10 — ex.: avatars, carriers, categories
-- tabelas_com_drift_migration_vs_types: 9 — ex.: app_settings, contacts, edge_rate_limits
+- tabelas_com_drift_migration_vs_types: 10 — ex.: app_settings, contacts, edge_rate_limits
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 36 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx
 - componentes_com_nome_duplicado: 42 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
@@ -406,8 +409,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99288 nós · 167587 arestas · 9041 comunidades · grafo do commit `7de935cf`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1365), lucide-react (1192), react (1176), client.ts (1025), vitest (800), ExternalProductManagement.tsx (613), DashboardView.tsx (587), validation.ts (586), ref_node_assert (520), e2e-isolated-runtime.unit.mjs (459), ref_node_fs (436)
+- 99297 nós · 167597 arestas · 9104 comunidades · grafo do commit `462e1497`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1269), cn (1257), TalkXSuppression.tsx (1242), lucide-react (995), button.tsx (865), vitest (841), ref_node_fs (704), TalkXCampaignWizard.tsx (562), ExternalProductManagement.tsx (502), DashboardView.tsx (483), validation.ts (473)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -416,8 +419,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ESTADO.md (31)
 - docs/DB-INVENTORY.md (30)
 - docs/talkx/ESTADOS.md (24)
+- docs/pendencias/_ordem.md (18)
 - src/integrations/supabase/types.ts (18)
-- docs/pendencias/_ordem.md (17)
 - supabase/schema-catalog.json (16)
 - supabase/schema-manifest.json (16)
 - scripts/db-audit/grants-baseline.json (10)
@@ -549,6 +552,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `462e1497` feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)
 - 2026-12-05 `7de935cf` fix(lgpd): delete_contact/delete_contacts apagam dados do Copiloto RADAR (CV-115) (#3459)
 - 2026-12-05 `3a74d1ca` feat(db): dashboard_sentiment_alerts projeta só os campos que a tela usa (DASH-020) (#3548)
 - 2026-12-05 `35c3b98f` fix(db): cron de rebalanceamento recebe EXECUTE na guarda de contatos (PAR-078, parte 2) (#3554)
@@ -563,7 +567,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `9ff034f9` docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)
 - 2026-12-04 `19c2189a` docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)
 - 2026-12-04 `ec408f2a` fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)
-- 2026-12-04 `6c13139f` fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

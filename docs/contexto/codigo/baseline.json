@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7de935cf827f7e39b6e2c19d4dc3956c0c9d9b08",
+  "commit": "462e1497bde3967b66e046299683db028c398334",
   "branch": "main",
-  "data_commit": "2026-12-05T12:44:38Z",
+  "data_commit": "2026-12-05T14:13:16Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "462e1497",
+    "data": "2026-12-05",
+    "assunto": "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)"
+   },
    {
     "sha": "7de935cf",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "f05d1f4b",
     "data": "2026-12-04",
     "assunto": "fix: histórico por minuto do dashboard usa a contagem do próprio minuto (DASH-043) (#3585)"
-   },
-   {
-    "sha": "0ef2489e",
-    "data": "2026-12-04",
-    "assunto": "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)"
    }
   ],
-  "arquivos_mudados_7d": 969,
+  "arquivos_mudados_7d": 971,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -214,12 +214,12 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 18
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/schema-catalog.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15141,
+  "arquivos_total": 15142,
   "arquivos_codigo": 5415,
   "linhas_codigo": 1000383,
   "rotas": 21,
@@ -326,8 +326,8 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1196,
-  "cron_jobs": 31,
+  "migrations": 1197,
+  "cron_jobs": 34,
   "testes": 2982,
   "workflows": 26,
   "scripts": 459,
@@ -1360,6 +1360,7 @@
    "edge_rate_limits",
    "feature_flags",
    "global_settings",
+   "messages",
    "scheduled_report_configs",
    "talkx_campaigns",
    "talkx_contact_attributes",

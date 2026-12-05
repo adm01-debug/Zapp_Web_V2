@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7de935cf827f7e39b6e2c19d4dc3956c0c9d9b08",
+  "sha": "462e1497bde3967b66e046299683db028c398334",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 12:53 UTC",
-  "files_total": 14989,
-  "code_files": 8491,
-  "code_lines": 1283041
+  "generated_at": "2026-12-05 14:26 UTC",
+  "files_total": 14990,
+  "code_files": 8492,
+  "code_lines": 1283257
  },
  "version": "1.3.2",
- "facts_hash": "d2ac81ae2edf5d23",
+ "facts_hash": "79ff1ea8de56646d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3103,
+   ".sql": 3104,
    ".tsx": 2616,
    ".ts": 2146,
    ".mjs": 499,
@@ -36052,6 +36052,32 @@
      "webhook_failures"
     ]
    },
+   "lgpd_purge_por_prazo": {
+    "args": "p_limit integer DEFAULT 500",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now timestamptz := statement_timestamp(); v_days_contacts integer; v_days_messages integer; v_contacts integer := 0; v_messages integer := 0; v_notes integer := 0; v_media integer := 0; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 50000 THEN RAISE EXCEPTION 'invalid_lgpd_purge_limit' USING ERRCODE = '22023'; END IF; SELECT (settings.value #>> '{}')::integer INTO v_days_contacts FROM public.talkx_settings AS settings WHERE settings.key = 'retention_days_contacts'; SELECT (settings.value #>> '{}')::integer INTO v_days_messages FROM public.talkx_setting …",
+    "raises": [
+     "service_role_required",
+     "invalid_lgpd_purge_limit"
+    ],
+    "tables": [
+     "OF",
+     "SKIP",
+     "contact_notes",
+     "contacts",
+     "messages",
+     "midias",
+     "talkx_settings",
+     "v_days_contacts",
+     "v_days_messages",
+     "vencidas",
+     "vencidos"
+    ]
+   },
    "resolve_applicable_resolution_minutes": {
     "args": "p_contact_id uuid",
     "returns": "integer",
@@ -46910,6 +46936,22 @@
     "src": "supabase/migrations/20261126221500_remind_me_about_message.sql"
    },
    {
+    "name": "idx_contacts_anonymization_due",
+    "table": "contacts",
+    "columns": "created_at",
+    "unique": false,
+    "where": "WHERE anonymized_at IS NULL",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+   },
+   {
+    "name": "idx_messages_anonymization_due",
+    "table": "messages",
+    "columns": "created_at",
+    "unique": false,
+    "where": "WHERE anonymized_at IS NULL",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+   },
+   {
     "name": "sla_violations_ativos_uidx",
     "table": "sla_violations",
     "columns": "contact_id, violation_type",
@@ -49681,6 +49723,7 @@
    "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql",
    "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql",
    "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
+   "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
    "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
    "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
    "supabase/migrations/20261129140000_dash034_nps_agregado_no_banco.sql",
@@ -65083,6 +65126,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "insert, update, delete",
     "object": "sla_violations",
     "objkind": "table",
@@ -70785,6 +70844,16 @@
     "function": "claim_outbound_message",
     "msg": "invalid_delivery_claim",
     "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "invalid_lgpd_purge_limit",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
    },
    {
     "function": "register_conversation_ownership",
@@ -80414,8 +80483,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1196,
-   "lines": 121467,
+   "files": 1197,
+   "lines": 121683,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -143441,6 +143510,10 @@
    {
     "file": "supabase/migrations/20261127150000_recover_talkx_send_budget_internal.sql",
     "line": "v_next_day_at := v_day_start + interval '1 day';"
+   },
+   {
+    "file": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
+    "line": "AND message.created_at < v_now - interval '90 days'"
    },
    {
     "file": "supabase/migrations/20261129161000_ia108_transfer_registra_posse.sql",
@@ -259167,6 +259240,32 @@
      "webhook_failures"
     ]
    },
+   "lgpd_purge_por_prazo": {
+    "args": "p_limit integer DEFAULT 500",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now timestamptz := statement_timestamp(); v_days_contacts integer; v_days_messages integer; v_contacts integer := 0; v_messages integer := 0; v_notes integer := 0; v_media integer := 0; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 50000 THEN RAISE EXCEPTION 'invalid_lgpd_purge_limit' USING ERRCODE = '22023'; END IF; SELECT (settings.value #>> '{}')::integer INTO v_days_contacts FROM public.talkx_settings AS settings WHERE settings.key = 'retention_days_contacts'; SELECT (settings.value #>> '{}')::integer INTO v_days_messages FROM public.talkx_setting …",
+    "raises": [
+     "service_role_required",
+     "invalid_lgpd_purge_limit"
+    ],
+    "tables": [
+     "OF",
+     "SKIP",
+     "contact_notes",
+     "contacts",
+     "messages",
+     "midias",
+     "talkx_settings",
+     "v_days_contacts",
+     "v_days_messages",
+     "vencidas",
+     "vencidos"
+    ]
+   },
    "resolve_applicable_resolution_minutes": {
     "args": "p_contact_id uuid",
     "returns": "integer",
@@ -265110,6 +265209,16 @@
     "function": "claim_outbound_message",
     "msg": "invalid_delivery_claim",
     "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "invalid_lgpd_purge_limit",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
    },
    {
     "function": "register_conversation_ownership",
@@ -274422,6 +274531,7 @@
    "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql",
    "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql",
    "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
+   "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
    "supabase/migrations/20261129160000_ia108_lease_de_posse_bot_atendente.sql",
    "supabase/migrations/20261129161000_ia108_transfer_registra_posse.sql",
    "supabase/migrations/20261129162000_ia108_assumir_e_devolver_registram_posse.sql",
@@ -274718,6 +274828,7 @@
    "is_within_business_hours",
    "kick_talkx_campaign",
    "leave_team_group",
+   "lgpd_purge_por_prazo",
    "link_email_crm_contact_guarded",
    "list_message_attempts",
    "list_message_attempts_admin",
@@ -290041,6 +290152,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
    },
    {
     "kind": "revoke",
@@ -441545,6 +441672,14 @@
    "lines": 329,
    "uses_service_role": true
   },
+  "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql": {
+   "path": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
+   "lines": 216,
+   "temporal": [
+    "AND message.created_at < v_now - interval '90 days'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql": {
    "path": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
    "lines": 333
@@ -445712,10 +445847,21 @@
   }
  },
  "git": {
-  "sha": "7de935cf827f7e39b6e2c19d4dc3956c0c9d9b08",
+  "sha": "462e1497bde3967b66e046299683db028c398334",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "462e149",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
+     "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
+    ]
+   },
    {
     "sha": "7de935c",
     "date": "2026-12-05",
@@ -446113,27 +446259,16 @@
      "docs/pendencias/restringir-destinos-de-rede-ia016.md",
      "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-182.md"
     ]
-   },
-   {
-    "sha": "9a4f020",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ui): usar o par de texto dos selos pela variável CSS (Y17-04) (#3539)",
-    "files": [
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/pendencias/contraste-de-selos-60-na-s-y1704.md",
-     "scripts/automation.config.json",
-     "scripts/ci/tailwind-classes-de-token.unit.mjs",
-     "src/components/inbox/AgentReassignmentPanel.tsx",
-     "src/components/queues/QueuesComparisonDashboard.tsx",
-     "src/components/sla/SLAEscalationPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     8
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
    ],
    [
     "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
@@ -446176,6 +446311,14 @@
     2
    ],
    [
+    "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
+    1
+   ],
+   [
     "docs/LGPD-RETENTION-POLICY.md",
     1
    ],
@@ -446197,18 +446340,6 @@
    ],
    [
     "docs/audits/backlog-reverificado-2026-12-05.md",
-    1
-   ],
-   [
-    "src/components/dashboard/__tests__/useSentimentData.test.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/useSentimentData.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
     1
    ]
   ]
