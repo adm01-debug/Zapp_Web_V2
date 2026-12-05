@@ -207,7 +207,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 201. [IA-084](<melhorar-busca-textual-ia084.md>) — Melhorar busca textual · **P2** · NAO_INICIADO
 202. [IA-087](<validar-citaa-a-es-ia087.md>) — Validar citações · **P2** · NAO_INICIADO · depende: IA-082
 203. [IA-092](<extrair-fatos-como-propostas-ia092.md>) — Extrair fatos como propostas · **P2** · NAO_INICIADO
-204. [IA-094](<compromisso-aprovado-a-tarefa-ia094.md>) — Compromisso aprovado → tarefa · **P2** · NAO_INICIADO · depende: IA-093
+204. [IA-094](<compromisso-aprovado-a-tarefa-ia094.md>) — Compromisso aprovado → tarefa · **P2** · ✅ IMPLEMENTADO · depende: IA-093
 205. [IA-096](<mema-ria-por-atendimento-assunto-ia096.md>) — Memória por atendimento/assunto · **P2** · NAO_INICIADO
 206. [IA-103](<escalonamento-e-retorno-ia103.md>) — Escalonamento e retorno · **P2** · NAO_INICIADO
 207. [IA-113](<score-a-probabilidade-ia113.md>) — Score × probabilidade · **P2** · IMPLEMENTADO (01/12/2026)

@@ -19,6 +19,7 @@ import { useContactSummaryNote } from '@/hooks/crm/useContactSummaryNote';
 import { SectionCard } from './SectionCard';
 import type { KpiTone } from './KpiStrip';
 import { QuickAdd } from '@/components/tasks/shared/QuickAdd';
+import { PromessaTarefaRascunho } from '../contact-details/PromessaTarefaRascunho';
 import type { ConversationTab } from '../chat/ConversationTabs';
 
 interface NotesTabProps {
@@ -206,7 +207,7 @@ const PROMISE_STATUS_TONE: Record<PromiseStatus, string> = {
 };
 
 function PromiseItem({
-  note, onToggle, onDelete, canDelete, deleteLabel, onStatusChange, onDetailsChange,
+  note, onToggle, onDelete, canDelete, deleteLabel, onStatusChange, onDetailsChange, onCreateTask,
 }: {
   note: ContactNote;
   onToggle: (note: ContactNote) => void;
@@ -215,6 +216,8 @@ function PromiseItem({
   deleteLabel: string;
   onStatusChange?: (id: string, status: PromiseStatus) => void;
   onDetailsChange?: (id: string, details: { promise_condition?: string | null; promise_owner_id?: string | null }) => void;
+  /** IA-094 — abre o rascunho "promessa → tarefa" (deduplicado por contato+texto). */
+  onCreateTask?: (note: ContactNote) => void;
 }) {
   const status = promiseStatusOf(note);
   const cancelada = status === 'cancelada';
@@ -283,6 +286,11 @@ function PromiseItem({
                 {PROMISE_STATUS_FLOW.map((st) => <option key={st} value={st}>{PROMISE_STATUS_LABEL[st]}</option>)}
               </select>
             )}
+            {onCreateTask && (
+              <button type="button" aria-label="Criar tarefa desta promessa" onClick={() => onCreateTask(note)} className={`${HOVER_REVEAL_TAP} text-muted-foreground`}>
+                <CheckSquare className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
             {onDetailsChange && (
               <button type="button" aria-label="Definir condição do compromisso" onClick={() => setEditando((v) => !v)} className={`${HOVER_REVEAL_TAP} text-muted-foreground`}>
                 <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
@@ -309,6 +317,7 @@ export function NotesTab({ contactId, onTabChange }: NotesTabProps) {
   const { byDue, create: createTask } = useMyWorkItems({ contactId });
   const openTasks = [...byDue.overdue, ...byDue.today, ...byDue.tomorrow, ...byDue.upcoming, ...byDue.noDue];
   const summaryNote = useContactSummaryNote(contactId);
+  const [rascunhoTarefa, setRascunhoTarefa] = useState<ContactNote | null>(null);
   const [editingSummary, setEditingSummary] = useState(false);
   const [summaryDraft, setSummaryDraft] = useState('');
 
@@ -366,15 +375,25 @@ export function NotesTab({ contactId, onTabChange }: NotesTabProps) {
           notes={byCategory('promise')} currentProfileId={currentProfileId} deleteLabel="Remover promessa" isLoading={isLoading} hasError={!!error}
           onAdd={(content, category, dueDate) => addNote(content, category, dueDate)} onDelete={deleteNote}
           renderItem={(note) => (
-            <PromiseItem
-              note={note}
-              onToggle={toggleNoteDone}
-              onDelete={deleteNote}
-              canDelete={note.author_id === currentProfileId}
-              deleteLabel="Remover promessa"
-              onStatusChange={setPromiseStatus}
-              onDetailsChange={setPromiseDetails}
-            />
+            <>
+              <PromiseItem
+                note={note}
+                onToggle={toggleNoteDone}
+                onDelete={deleteNote}
+                canDelete={note.author_id === currentProfileId}
+                deleteLabel="Remover promessa"
+                onStatusChange={setPromiseStatus}
+                onDetailsChange={setPromiseDetails}
+                onCreateTask={setRascunhoTarefa}
+              />
+              {rascunhoTarefa?.id === note.id && (
+                <PromessaTarefaRascunho
+                  contactId={contactId}
+                  promessa={note.content}
+                  onClose={() => setRascunhoTarefa(null)}
+                />
+              )}
+            </>
           )}
         />
 
