@@ -140,7 +140,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 134. [CRM-R2](<worker-de-sincronizaa-a-o-outbox-a-crm-crmr2.md>) — Worker de sincronização (outbox → CRM) · **P1** · IMPLEMENTADO (migration de segredos)
 135. [A11Y-CRM-01](<nome-acessa-vel-nos-bota-es-sa-de-a-cone-a11ycrm01.md>) — Nome acessível nos botões só de ícone · **P1** · ENTREGUE (02/12/2026)
 136. [SLA-MON](<monitor-de-violaa-a-o-de-sla-no-servidor-slamon.md>) — Monitor de violação de SLA no servidor · **P1** · ✅ IMPLEMENTADO
-137. [E02](<banner-whatsapp-indispona-vel-e-bloqueio-honesto-e02.md>) — Banner "WhatsApp indisponível" e bloqueio honesto no compositor · **P1** · PARCIAL
+137. [E02](<banner-whatsapp-indispona-vel-e-bloqueio-honesto-e02.md>) — Banner "WhatsApp indisponível" e bloqueio honesto no compositor · **P1** · IMPLEMENTADO
 138. [E37](<departamento-a-conexa-o-e37.md>) — Departamento → conexão · **P1** · PARCIAL
 139. [E43](<remover-aa-a-es-que-a-go-na-o-tem-e43.md>) — Remover ações que a GO não tem · **P1** · IMPLEMENTADO (01/12/2026)
 140. [GO-01](<integraa-a-es-por-insta-ncia-typebot-openai-dify-go01.md>) — Integrações por instância (Typebot, OpenAI, Dify, Flowise, Chatwoot, EvolutionBot) · **P1** · PARCIAL
