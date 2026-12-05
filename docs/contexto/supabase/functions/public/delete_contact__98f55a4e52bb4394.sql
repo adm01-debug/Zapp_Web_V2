@@ -23,6 +23,13 @@ AS $function$ DECLARE v_id uuid; BEGIN
       USING ERRCODE = 'insufficient_privilege';
   END IF;
 
+  -- CV-115: dados do Copiloto RADAR do contato excluido saem na mesma chamada.
+  -- copilot_sessions leva copilot_insights pela FK ON DELETE CASCADE ja existente.
+  DELETE FROM public.copilot_sessions WHERE contact_id = v_id;
+  DELETE FROM public.copilot_feedback WHERE contact_id = v_id;
+  DELETE FROM public.copilot_help_requests WHERE contact_id = v_id;
+  DELETE FROM public.copilot_outcomes WHERE contact_id = v_id;
+
   RETURN v_id;
 END;
 $function$

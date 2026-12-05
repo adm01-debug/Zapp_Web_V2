@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e956086044ef11d0917838b7c94cd020832b9862",
+  "commit": "7555ff94c49a2d1d51e9cc1b5bc31a2b055167bd",
   "branch": "main",
-  "data_commit": "2026-12-05T17:44:56Z",
+  "data_commit": "2026-12-05T18:32:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7555ff94",
+    "data": "2026-12-05",
+    "assunto": "docs(pendencias): veredicto dos dois itens A2 (#3631)"
+   },
    {
     "sha": "e9560860",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "6c4adf16",
     "data": "2026-12-04",
     "assunto": "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)"
-   },
-   {
-    "sha": "7dcb9578",
-    "data": "2026-12-04",
-    "assunto": "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)"
    }
   ],
-  "arquivos_mudados_7d": 986,
+  "arquivos_mudados_7d": 980,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",

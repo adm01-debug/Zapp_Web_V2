@@ -136,6 +136,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | 45 | `blocked_at` | `timestamp with time zone` | sim |  |  | Instante do bloqueio do contato. NULL = não bloqueado. Substitui a etiqueta textual `Bloqueado` em tags como estado de verdade. |
 | 46 | `blocked_by` | `uuid` | sim |  |  | auth.uid() (claim `sub`) de quem bloqueou. NULL quando não bloqueado (ou no backfill da etiqueta legada, que não tem autor). |
 | 47 | `phone_search_digits` | `text` | sim | `regexp_replace(COALESCE(phone, ''::text), '[^0-9]'::text, ''::text, 'g'::text)` | s | Somente dígitos de phone, gerados para busca consistente sem alterar o formato exibido. |
+| 48 | `anonymized_at` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints
@@ -213,6 +214,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | contacts_phone_key | btree | phone | sim | sim |  | `CREATE UNIQUE INDEX contacts_phone_key ON public.contacts USING btree (phone)` |
 | contacts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contacts_pkey ON public.contacts USING btree (id)` |
 | idx_contacts_ai_projection_analysis_id | btree | ai_projection_analysis_id | não | sim |  | `CREATE INDEX idx_contacts_ai_projection_analysis_id ON public.contacts USING btree (ai_projection_analysis_id)` |
+| idx_contacts_anonymization_due | btree | created_at | não | sim | `(anonymized_at IS NULL)` | `CREATE INDEX idx_contacts_anonymization_due ON public.contacts USING btree (created_at) WHERE (anonymized_at IS NULL)` |
 | idx_contacts_assigned_queue | btree | assigned_to, queue_id | não | sim |  | `CREATE INDEX idx_contacts_assigned_queue ON public.contacts USING btree (assigned_to, queue_id)` |
 | idx_contacts_assigned_to | btree | assigned_to | não | sim |  | `CREATE INDEX idx_contacts_assigned_to ON public.contacts USING btree (assigned_to)` |
 | idx_contacts_assigned_to_gamif | btree | assigned_to | não | sim | `(assigned_to IS NOT NULL)` | `CREATE INDEX idx_contacts_assigned_to_gamif ON public.contacts USING btree (assigned_to) WHERE (assigned_to IS NOT NULL)` |

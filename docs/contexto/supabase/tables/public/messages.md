@@ -126,6 +126,7 @@ messages_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | 41 | `whatsapp_group_id` | `uuid` | sim |  |  | Destino de grupo da fila de envio (whatsapp_groups.id). Mutuamente exclusivo com contact_id em mensagens novas; NULL nas mensagens de contato e no historico. |
 | 42 | `delivery_post_started_at` | `timestamp with time zone` | sim |  |  | PD-79: instante em que a Edge marcou o POST ao provedor (mark_outbound_post_started). Com lease vencido, torna o resultado ambiguo e o claim recusa reivindicar de novo (sem reenvio cego). NULL quando o POST nunca comecou. |
 | 43 | `manually_resolved_at` | `timestamp with time zone` | sim |  |  | C110: timestamp da resolução manual por admin/supervisor via resolve_unconfirmed_message. Quando preenchido, o reconciliador e o webhook de recibos ignoram atualizações de status desta mensagem. |
+| 44 | `anonymized_at` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints
@@ -167,6 +168,7 @@ messages_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_messages_agent_id | btree | agent_id | não | sim |  | `CREATE INDEX idx_messages_agent_id ON public.messages USING btree (agent_id)` |
+| idx_messages_anonymization_due | btree | created_at | não | sim | `(anonymized_at IS NULL)` | `CREATE INDEX idx_messages_anonymization_due ON public.messages USING btree (created_at) WHERE (anonymized_at IS NULL)` |
 | idx_messages_audio_meme_id | btree | audio_meme_id | não | sim | `(audio_meme_id IS NOT NULL)` | `CREATE INDEX idx_messages_audio_meme_id ON public.messages USING btree (audio_meme_id) WHERE (audio_meme_id IS NOT NULL)` |
 | idx_messages_channel_connection_id | btree | channel_connection_id | não | sim | `(channel_connection_id IS NOT NULL)` | `CREATE INDEX idx_messages_channel_connection_id ON public.messages USING btree (channel_connection_id) WHERE (channel_connection_id IS NOT NULL)` |
 | idx_messages_contact_created | btree | contact_id, created_at | não | sim |  | `CREATE INDEX idx_messages_contact_created ON public.messages USING btree (contact_id, created_at DESC)` |

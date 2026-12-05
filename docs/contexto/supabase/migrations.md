@@ -1174,6 +1174,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261127170000 | [rpc_resumo_orcamento_ia](migrations/20261127170000_rpc_resumo_orcamento_ia.sql) | 4 |
 | 20261127180000 | [dead_letter_fila_rpc](migrations/20261127180000_dead_letter_fila_rpc.sql) | 4 |
 | 20261127200000 | [pd79_outbound_post_started](migrations/20261127200000_pd79_outbound_post_started.sql) | 15 |
+| 20261128190000 | [lgpd1_expurgo_por_prazo](migrations/20261128190000_lgpd1_expurgo_por_prazo.sql) | 15 |
 | 20261129120000 | [slaesc_escalonamento_automatico](migrations/20261129120000_slaesc_escalonamento_automatico.sql) | 17 |
 | 20261129130000 | [par078_rebalanceamento_automatico](migrations/20261129130000_par078_rebalanceamento_automatico.sql) | 7 |
 | 20261129140000 | [dash034_nps_agregado_no_banco](migrations/20261129140000_dash034_nps_agregado_no_banco.sql) | 5 |
@@ -1189,7 +1190,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261129181000 | [x038_atributos_em_lotes](migrations/20261129181000_x038_atributos_em_lotes.sql) | 5 |
 | 20261129190000 | [x119_x130_campanha_interativa](migrations/20261129190000_x119_x130_campanha_interativa.sql) | 17 |
 | 20261129190100 | [x119_rpc_rascunho_interativo](migrations/20261129190100_x119_rpc_rascunho_interativo.sql) | 8 |
+| 20261129200100 | [cv115_delete_contact_apaga_radar](migrations/20261129200100_cv115_delete_contact_apaga_radar.sql) | 2 |
 | 20261130160000 | [profiles_is_active_so_admin](migrations/20261130160000_profiles_is_active_so_admin.sql) | 2 |
+| 20261130170000 | [par078_grant_guard_exec_para_cron](migrations/20261130170000_par078_grant_guard_exec_para_cron.sql) | 1 |
+| 20261202150000 | [dash020_sentiment_alerts_sem_dado_sensivel](migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql) | 1 |
 | 20261204080000 | [dash013_pendentes_fila_agente](migrations/20261204080000_dash013_pendentes_fila_agente.sql) | 2 |
 | 20261204090000 | [x061_bucket_talkx_media](migrations/20261204090000_x061_bucket_talkx_media.sql) | 13 |
 | 20261204100000 | [dash036_contagem_ativas](migrations/20261204100000_dash036_contagem_ativas.sql) | 3 |

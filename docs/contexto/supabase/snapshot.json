@@ -9705,6 +9705,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "anonymized_at",
+        "nullable": true,
+        "position": 48,
+        "schema": "public",
+        "table": "contacts",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -18071,6 +18084,19 @@
         "name": "manually_resolved_at",
         "nullable": true,
         "position": 43,
+        "schema": "public",
+        "table": "messages",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "anonymized_at",
+        "nullable": true,
+        "position": 44,
         "schema": "public",
         "table": "messages",
         "type": "timestamp with time zone"
@@ -53214,9 +53240,13 @@
             {
               "file": "supabase/migrations/20261129161000_ia108_transfer_registra_posse.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -53318,9 +53348,13 @@
             {
               "file": "supabase/migrations/20261129161000_ia108_transfer_registra_posse.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -55860,7 +55894,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "4cebfc170d707af8",
+        "definition_sha": "6b8fcd2ff14ed321",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55965,9 +55999,13 @@
             {
               "file": "supabase/migrations/20260930690000_cleanup_seed_contacts_auditoria.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55978,7 +56016,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "1023fa9efdfb1d26",
+        "definition_sha": "e2184155c7a38608",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56008,9 +56046,13 @@
             {
               "file": "supabase/migrations/20260930170000_contacts_deleted_at_audit.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56021,7 +56063,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "848490821ccd65da",
+        "definition_sha": "92fe60ecb919afc2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58789,7 +58831,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 79,
+          "code_total_files": 80,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -59444,7 +59486,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 35,
+          "code_total_files": 36,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -61343,7 +61385,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 436,
+          "code_total_files": 438,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -62325,6 +62367,41 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "leave_team_group",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "LGPD-1: anonimiza contatos e esvazia mensagens vencidas por prazo (padrao 730 dias). Lotes de p_limit com SKIP LOCKED. So service_role.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "d8ac3f421e405899",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lgpd_purge_por_prazo",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -64617,9 +64694,13 @@
             {
               "file": "supabase/migrations/20260924203300_prevent_contact_assignee_hijack.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -67178,7 +67259,7 @@
         ],
         "definition": null,
         "definition_sha": "96ab7a69f9e7091a",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -77295,6 +77376,20 @@
       },
       {
         "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_contacts_anonymization_due ON public.contacts USING btree (created_at) WHERE (anonymized_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contacts_anonymization_due",
+        "predicate": "(anonymized_at IS NULL)",
+        "schema": "public",
+        "table": "contacts"
+      },
+      {
+        "columns": [
           "assigned_to",
           "queue_id"
         ],
@@ -80649,6 +80744,20 @@
         "method": "btree",
         "name": "idx_messages_agent_id",
         "predicate": null,
+        "schema": "public",
+        "table": "messages"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_messages_anonymization_due ON public.messages USING btree (created_at) WHERE (anonymized_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_messages_anonymization_due",
+        "predicate": "(anonymized_at IS NULL)",
         "schema": "public",
         "table": "messages"
       },
@@ -93957,6 +94066,12 @@
         "version": "20261127200000"
       },
       {
+        "name": "lgpd1_expurgo_por_prazo",
+        "statements": 15,
+        "statements_sha": "5d7f8147550a7a67",
+        "version": "20261128190000"
+      },
+      {
         "name": "slaesc_escalonamento_automatico",
         "statements": 17,
         "statements_sha": "7bb309e9ea0b0d89",
@@ -94047,10 +94162,28 @@
         "version": "20261129190100"
       },
       {
+        "name": "cv115_delete_contact_apaga_radar",
+        "statements": 2,
+        "statements_sha": "03efec1e85b7033d",
+        "version": "20261129200100"
+      },
+      {
         "name": "profiles_is_active_so_admin",
         "statements": 2,
         "statements_sha": "3a46e6d5009cd594",
         "version": "20261130160000"
+      },
+      {
+        "name": "par078_grant_guard_exec_para_cron",
+        "statements": 1,
+        "statements_sha": "a9878e221eb50b72",
+        "version": "20261130170000"
+      },
+      {
+        "name": "dash020_sentiment_alerts_sem_dado_sensivel",
+        "statements": 1,
+        "statements_sha": "ae9da42651164b32",
+        "version": "20261202150000"
       },
       {
         "name": "dash013_pendentes_fila_agente",

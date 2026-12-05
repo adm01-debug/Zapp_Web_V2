@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 20:24 UTC
+
+- **colunas** adicionado (2): `public.contacts.anonymized_at`, `public.messages.anonymized_at`
+- **functions** adicionado (1): `public.lgpd_purge_por_prazo(p_limit integer)`
+- **functions** alterado (10): `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid)`, `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid, p_visible_agent_ids uuid[], p_profile_id uuid, p_is_admin boolean)`, `public.dashboard_sentiment_alerts(p_since timestamp with time zone)`, `public.delete_contact(p_id uuid)`, `public.delete_contacts(p_ids uuid[])`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.prevent_contact_assignee_hijack()`, `public.resolve_contact_guard_actor()`
+- **indexes** adicionado (2): `public.idx_contacts_anonymization_due`, `public.idx_messages_anonymization_due`
+- **migrations** adicionado (4): `20261128190000_lgpd1_expurgo_por_prazo`, `20261129200100_cv115_delete_contact_apaga_radar`, `20261130170000_par078_grant_guard_exec_para_cron`, `20261202150000_dash020_sentiment_alerts_sem_dado_sensivel`
+
 ## 2026-12-05 02:17 UTC
 
 - **functions** alterado (3): `public.dashboard_contact_counts(p_since timestamp with time zone, p_until timestamp with time zone, p_queue uuid, p_agent uuid)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`

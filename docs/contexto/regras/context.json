@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e956086044ef11d0917838b7c94cd020832b9862",
+  "sha": "7555ff94c49a2d1d51e9cc1b5bc31a2b055167bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 18:02 UTC",
+  "generated_at": "2026-12-05 20:25 UTC",
   "files_total": 14992,
   "code_files": 8494,
   "code_lines": 1283633
@@ -445945,10 +445945,21 @@
   }
  },
  "git": {
-  "sha": "e956086044ef11d0917838b7c94cd020832b9862",
+  "sha": "7555ff94c49a2d1d51e9cc1b5bc31a2b055167bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7555ff9",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): veredicto dos dois itens A2 (#3631)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/normalizaa-a-o-de-sentimento-a2.md",
+     "docs/pendencias/quem-pode-inscrever-terceiros-em-grupo-a2.md"
+    ]
+   },
    {
     "sha": "e956086",
     "date": "2026-12-05",
@@ -446314,25 +446325,16 @@
      "tests/contracts/axe-contatos.contract.test.ts",
      "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts"
     ]
-   },
-   {
-    "sha": "9f2d258",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): DASH-040 orçamento de latência por widget (#3584)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "src/components/dashboard/overview/DashboardKpiCard.tsx",
-     "src/components/dashboard/overview/__tests__/DashboardKpiCard.latencia.test.tsx",
-     "src/lib/__tests__/widgetLatency.test.ts",
-     "src/lib/widgetLatency.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    8
+    7
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    3
    ],
    [
     "src/components/multiplix/MultiplixView.tsx",
@@ -446344,10 +446346,6 @@
    ],
    [
     ".github/workflows/scorecard.yml",
-    2
-   ],
-   [
-    "docs/pendencias/_ordem.md",
     2
    ],
    [
@@ -446369,6 +446367,14 @@
    [
     "src/hooks/dashboard/useScheduledReportConfigs.ts",
     2
+   ],
+   [
+    "docs/pendencias/normalizaa-a-o-de-sentimento-a2.md",
+    1
+   ],
+   [
+    "docs/pendencias/quem-pode-inscrever-terceiros-em-grupo-a2.md",
+    1
    ],
    [
     "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
@@ -446400,14 +446406,6 @@
    ],
    [
     "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
-    1
-   ],
-   [
-    "src/components/ai/churnRisk.ts",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatMessageInput.tsx",
     1
    ]
   ]

@@ -169,6 +169,7 @@ Uso e tamanho em `stats.md`.
 | public.contacts | contacts_phone_key | btree | phone | sim | sim |  |
 | public.contacts | contacts_pkey | btree | id | sim | sim |  |
 | public.contacts | idx_contacts_ai_projection_analysis_id | btree | ai_projection_analysis_id | não | sim |  |
+| public.contacts | idx_contacts_anonymization_due | btree | created_at | não | sim | `(anonymized_at IS NULL)` |
 | public.contacts | idx_contacts_assigned_queue | btree | assigned_to, queue_id | não | sim |  |
 | public.contacts | idx_contacts_assigned_to | btree | assigned_to | não | sim |  |
 | public.contacts | idx_contacts_assigned_to_gamif | btree | assigned_to | não | sim | `(assigned_to IS NOT NULL)` |
@@ -405,6 +406,7 @@ Uso e tamanho em `stats.md`.
 | public.message_templates | idx_message_templates_user_id | btree | user_id | não | sim |  |
 | public.message_templates | message_templates_pkey | btree | id | sim | sim |  |
 | public.messages | idx_messages_agent_id | btree | agent_id | não | sim |  |
+| public.messages | idx_messages_anonymization_due | btree | created_at | não | sim | `(anonymized_at IS NULL)` |
 | public.messages | idx_messages_audio_meme_id | btree | audio_meme_id | não | sim | `(audio_meme_id IS NOT NULL)` |
 | public.messages | idx_messages_channel_connection_id | btree | channel_connection_id | não | sim | `(channel_connection_id IS NOT NULL)` |
 | public.messages | idx_messages_contact_created | btree | contact_id, created_at | não | sim |  |
