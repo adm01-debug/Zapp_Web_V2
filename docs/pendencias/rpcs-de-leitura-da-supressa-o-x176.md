@@ -1,6 +1,6 @@
 # X176 — RPCs de leitura da supressão
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.15 Talk X — Fase 14 · Supressão e Analytics (X176–X188: 0 concluídos)
 
@@ -38,3 +38,27 @@ X070
 
 - Lista/KPIs/atividade
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## ✅ Entregue (X176/X077 fechados em 05/12/2026)
+
+As três RPCs existem na migration `supabase/migrations/20261009071216_talkx_suppression_read_rpcs.sql`
+(`talkx_suppression_list` L.55, `talkx_suppression_stats` L.~250, `talkx_suppression_activity` L.402,
+ACL fechada + `is_admin_or_supervisor`) e a tela passou a consumi-las:
+
+- **Lista** — `useTalkXSuppressionList` (`src/hooks/integrations/useTalkXSuppression.ts:247`) chamada em
+  `src/components/talkx/TalkXSuppression.tsx:345` com busca/origem/motivo/status/ordem/página no servidor.
+  `listRowToEntry` (L.119) monta o contato e o nome da campanha das colunas da RPC; `paged = blacklist`
+  porque a página já vem recortada, e o `total` do servidor alimenta `TalkXPagination` (L.686).
+  Sem a RPC no banco, a tela mostra erro — a coluna "Nenhum resultado" (`filteredOrSearched`) evita misturar
+  "lista vazia" com "filtro sem resultado".
+- **KPIs** — `useTalkXSuppressionStats` alimenta os quatro cards e o medidor do Centro de proteção.
+- **Trilha** — `fetchTalkXSuppressionActivity` usa `talkx_suppression_activity` para `eventType='all'` e cai
+  no caminho antigo (`talkx_campaign_events`) quando a função ainda não existe no banco (erro de função
+  inexistente não vira erro de tela) ou quando o filtro é por tipo.
+
+Prova: `npx vitest run src/components/talkx/__tests__/TalkXSuppression src/hooks/integrations/__tests__/useTalkXSuppression`
+— **102/102 verdes**, incluindo `TalkXSuppression.listaRpc.test.tsx` (contrato da RPC na primeira renderização e
+na busca), `.paginacao.test.tsx` (total 1500 do servidor e offset na página 2), `.atividade.test.tsx` (limite/offset
+do rail e do histórico), `.phoneOnly.test.tsx` e `.search.test.tsx`. `tsc --noEmit` sem erros.
+
+Pendente: a migration entra em produção pela PR #3632 (regra 8).
