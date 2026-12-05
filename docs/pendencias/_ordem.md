@@ -121,7 +121,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 115. [IA-059](<retirar-dado-sensa-vel-dos-logs-ia059.md>) — Retirar dado sensível dos logs · **P1** · ✅ IMPLEMENTADO
 116. [IA-083](<ingesta-o-rastrea-vel-ia083.md>) — Ingestão rastreável · **P1** · ✅ IMPLEMENTADO
 117. [IA-089](<abster-se-sem-fundamento-ia089.md>) — Abster-se sem fundamento · **P1** · IMPLEMENTADO (01/12/2026)
-118. [IA-093](<registro-de-compromissos-ia093.md>) — Registro de compromissos · **P1** · PARCIAL
+118. [IA-093](<registro-de-compromissos-ia093.md>) — Registro de compromissos · **P1** · ✅ IMPLEMENTADO
 119. [IA-107](<transfera-ncia-real-para-humano-ia107.md>) — Transferência real para humano · **P1** · PARCIAL
 120. [IA-117](<supervisor-com-ma-tricas-reais-ia117.md>) — Supervisor com métricas reais · **P1** · IMPLEMENTADO (01/12/2026)
 121. [IA-127](<governana-a-de-vozes-ia127.md>) — Governança de vozes · **P1** · ENTREGUE

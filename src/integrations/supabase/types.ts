@@ -2405,6 +2405,9 @@ export type Database = {
           id: string
           is_done: boolean
           is_pinned: boolean
+          promise_condition: string | null
+          promise_owner_id: string | null
+          promise_status: string
           updated_at: string
         }
         Insert: {
@@ -2417,6 +2420,9 @@ export type Database = {
           id?: string
           is_done?: boolean
           is_pinned?: boolean
+          promise_condition?: string | null
+          promise_owner_id?: string | null
+          promise_status?: string
           updated_at?: string
         }
         Update: {
@@ -2429,6 +2435,9 @@ export type Database = {
           id?: string
           is_done?: boolean
           is_pinned?: boolean
+          promise_condition?: string | null
+          promise_owner_id?: string | null
+          promise_status?: string
           updated_at?: string
         }
         Relationships: [

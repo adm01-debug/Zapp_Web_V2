@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { format, startOfDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
-  Sparkles, FileText, Lightbulb, XCircle, Handshake, Clock, BarChart3, Trash2, CheckSquare, AlertTriangle, RefreshCw, type LucideIcon,
+  Sparkles, FileText, Lightbulb, XCircle, Handshake, Clock, BarChart3, Trash2, CheckSquare, AlertTriangle, RefreshCw, Pencil, type LucideIcon,
 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,10 @@ import { cn } from '@/lib/utils';
 import { HOVER_REVEAL_TAP } from '../hoverActions';
 import { calendarDayKey, parseDayKey } from '@/lib/localDay';
 import { toast } from '@/hooks/ui/use-toast';
-import { useContactNotes, type ContactNote, type ContactNoteCategory } from '@/hooks/crm/useContactNotes';
+import {
+  useContactNotes, promiseStatusOf, PROMISE_STATUS_LABEL, PROMISE_STATUS_FLOW,
+  type ContactNote, type ContactNoteCategory, type PromiseStatus,
+} from '@/hooks/crm/useContactNotes';
 import { useMyWorkItems } from '@/hooks/tasks/useMyWorkItems';
 import { useContactSummaryNote } from '@/hooks/crm/useContactSummaryNote';
 import { SectionCard } from './SectionCard';
@@ -193,25 +196,104 @@ function isPromiseOverdue(note: Pick<ContactNote, 'is_done' | 'due_date'>, now: 
   return !!due && due < startOfDay(now);
 }
 
-function PromiseItem({ note, onToggle, onDelete, canDelete, deleteLabel }: { note: ContactNote; onToggle: (note: ContactNote) => void; onDelete: (id: string) => void; canDelete: boolean; deleteLabel: string }) {
+/** Cor do selo por estado (IA-093). Cancelada fica apagada, cumprida fica verde. */
+const PROMISE_STATUS_TONE: Record<PromiseStatus, string> = {
+  proposta: 'bg-muted text-muted-foreground border-border',
+  confirmada: 'bg-primary/15 text-primary border-primary/30',
+  alterada: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30',
+  cancelada: 'bg-muted text-muted-foreground border-border line-through',
+  cumprida: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
+};
+
+function PromiseItem({
+  note, onToggle, onDelete, canDelete, deleteLabel, onStatusChange, onDetailsChange,
+}: {
+  note: ContactNote;
+  onToggle: (note: ContactNote) => void;
+  onDelete: (id: string) => void;
+  canDelete: boolean;
+  deleteLabel: string;
+  onStatusChange?: (id: string, status: PromiseStatus) => void;
+  onDetailsChange?: (id: string, details: { promise_condition?: string | null; promise_owner_id?: string | null }) => void;
+}) {
+  const status = promiseStatusOf(note);
+  const cancelada = status === 'cancelada';
+  const [editando, setEditando] = useState(false);
+  const [condicao, setCondicao] = useState(note.promise_condition ?? '');
+
+  const salvarCondicao = () => {
+    onDetailsChange?.(note.id, { promise_condition: condicao });
+    setEditando(false);
+  };
+
   return (
     <div className="flex items-start gap-2">
-      <input type="checkbox" checked={note.is_done} onChange={() => onToggle(note)} aria-label={note.is_done ? 'Desmarcar promessa como concluída' : 'Marcar promessa como concluída'} className="mt-0.5 shrink-0" />
+      <input
+        type="checkbox"
+        checked={note.is_done}
+        disabled={cancelada || !onStatusChange}
+        onChange={() => onToggle(note)}
+        aria-label={note.is_done ? 'Desmarcar promessa como concluída' : 'Marcar promessa como concluída'}
+        className="mt-0.5 shrink-0"
+      />
       <div className="min-w-0 flex-1">
-        <p className={cn('text-sm text-foreground', note.is_done && 'line-through text-muted-foreground')}>{note.content}</p>
+        <p className={cn('text-sm text-foreground', (note.is_done || cancelada) && 'line-through text-muted-foreground')}>{note.content}</p>
+        {note.promise_condition && !editando && (
+          <p className="text-xs text-muted-foreground mt-0.5" data-testid="promise-condition">Se: {note.promise_condition}</p>
+        )}
+        {editando && (
+          <div className="flex items-center gap-1 mt-1">
+            <input
+              autoFocus
+              value={condicao}
+              onChange={(e) => setCondicao(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') salvarCondicao(); if (e.key === 'Escape') setEditando(false); }}
+              placeholder="Condição (ex.: se fechar acima de 50 peças)"
+              aria-label="Condição do compromisso"
+              className="h-7 flex-1 min-w-0 rounded border border-border bg-background px-2 text-xs"
+            />
+            <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={salvarCondicao}>Salvar</Button>
+          </div>
+        )}
         <div className="flex items-center justify-between gap-2 mt-1">
           <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
+            <span
+              className={cn('h-5 px-2 inline-flex items-center rounded-full border text-2xs font-semibold', PROMISE_STATUS_TONE[status])}
+              data-testid="promise-status"
+            >
+              {PROMISE_STATUS_LABEL[status]}
+            </span>
             {note.due_date && <><span>{noteDueLabel(note.due_date)}</span><span aria-hidden="true">·</span></>}
             <span>Por: {note.author?.name ?? 'Você'}</span>
+            {note.owner && note.owner.id !== note.author_id && (
+              <><span aria-hidden="true">·</span><span data-testid="promise-owner">Resp.: {note.owner.name ?? 'Sem nome'}</span></>
+            )}
             {isPromiseOverdue(note) && (
               <span className="h-5 px-2 inline-flex items-center rounded-full bg-destructive/15 text-destructive border border-destructive/30 text-2xs font-semibold">Vencida</span>
             )}
           </div>
-          {canDelete && (
-            <button type="button" aria-label={deleteLabel} onClick={() => onDelete(note.id)} className={`${HOVER_REVEAL_TAP} text-destructive shrink-0`}>
-              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          )}
+          <div className="flex shrink-0 items-center gap-1">
+            {onStatusChange && (
+              <select
+                value={status === 'cumprida' ? 'confirmada' : status}
+                onChange={(e) => onStatusChange(note.id, e.target.value as PromiseStatus)}
+                aria-label="Estado do compromisso"
+                className="h-6 rounded border border-border bg-background px-1 text-2xs text-muted-foreground"
+              >
+                {PROMISE_STATUS_FLOW.map((st) => <option key={st} value={st}>{PROMISE_STATUS_LABEL[st]}</option>)}
+              </select>
+            )}
+            {onDetailsChange && (
+              <button type="button" aria-label="Definir condição do compromisso" onClick={() => setEditando((v) => !v)} className={`${HOVER_REVEAL_TAP} text-muted-foreground`}>
+                <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+            {canDelete && (
+              <button type="button" aria-label={deleteLabel} onClick={() => onDelete(note.id)} className={`${HOVER_REVEAL_TAP} text-destructive`}>
+                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -220,7 +302,10 @@ function PromiseItem({ note, onToggle, onDelete, canDelete, deleteLabel }: { not
 
 /** Aba Notas (2.8) — 6 cards de CRUD por categoria + pendências (tarefas) + resumo comercial (contacts.notes). */
 export function NotesTab({ contactId, onTabChange }: NotesTabProps) {
-  const { allNotes, addNote, deleteNote, toggleNoteDone, currentProfileId, isLoading, error, refetch } = useContactNotes(contactId);
+  const {
+    allNotes, addNote, deleteNote, toggleNoteDone, currentProfileId, isLoading, error, refetch,
+    setPromiseStatus, setPromiseDetails,
+  } = useContactNotes(contactId);
   const { byDue, create: createTask } = useMyWorkItems({ contactId });
   const openTasks = [...byDue.overdue, ...byDue.today, ...byDue.tomorrow, ...byDue.upcoming, ...byDue.noDue];
   const summaryNote = useContactSummaryNote(contactId);
@@ -280,7 +365,17 @@ export function NotesTab({ contactId, onTabChange }: NotesTabProps) {
           icon={Handshake} title="Promessas feitas" tone="green" category="promise" placeholder="Ex.: Enviar catálogo atualizado" withDueDate
           notes={byCategory('promise')} currentProfileId={currentProfileId} deleteLabel="Remover promessa" isLoading={isLoading} hasError={!!error}
           onAdd={(content, category, dueDate) => addNote(content, category, dueDate)} onDelete={deleteNote}
-          renderItem={(note) => <PromiseItem note={note} onToggle={toggleNoteDone} onDelete={deleteNote} canDelete={note.author_id === currentProfileId} deleteLabel="Remover promessa" />}
+          renderItem={(note) => (
+            <PromiseItem
+              note={note}
+              onToggle={toggleNoteDone}
+              onDelete={deleteNote}
+              canDelete={note.author_id === currentProfileId}
+              deleteLabel="Remover promessa"
+              onStatusChange={setPromiseStatus}
+              onDetailsChange={setPromiseDetails}
+            />
+          )}
         />
 
         <SectionCard icon={Clock} title="Pendências" tone="blue" count={openTasks.length}>
