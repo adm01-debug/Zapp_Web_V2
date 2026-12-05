@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a74d1ca14f049a752e177fa2d5ef74ef7934e10",
+  "commit": "7de935cf827f7e39b6e2c19d4dc3956c0c9d9b08",
   "branch": "main",
-  "data_commit": "2026-12-05T12:16:01Z",
+  "data_commit": "2026-12-05T12:44:38Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7de935cf",
+    "data": "2026-12-05",
+    "assunto": "fix(lgpd): delete_contact/delete_contacts apagam dados do Copiloto RADAR (CV-115) (#3459)"
+   },
    {
     "sha": "3a74d1ca",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "0ef2489e",
     "data": "2026-12-04",
     "assunto": "Pronto para produção: medir o uso real do app e corrigir o veredito do fluxo 9 (#3552)"
-   },
-   {
-    "sha": "96de6f21",
-    "data": "2026-12-04",
-    "assunto": "chore(db): sincroniza o schema-catalog com o banco (destrava o guard de acoplamento no CI) (#3563)"
    }
   ],
-  "arquivos_mudados_7d": 967,
+  "arquivos_mudados_7d": 969,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15140,
+  "arquivos_total": 15141,
   "arquivos_codigo": 5415,
   "linhas_codigo": 1000383,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1195,
+  "migrations": 1196,
   "cron_jobs": 31,
   "testes": 2982,
   "workflows": 26,

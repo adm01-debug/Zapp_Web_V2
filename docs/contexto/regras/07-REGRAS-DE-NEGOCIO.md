@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a74d1ca14` · branch `main` · 2026-12-05 12:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7de935cf82` · branch `main` · 2026-12-05 12:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -998,10 +998,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `claim_multiplix_recipient` | invalid_multiplix_delivery_claim | `supabase/migrations/20260929600000_multiplix_send_engine_fixes.sql` |
 | `sweep_multiplix_stuck_recipients` | service_role_required | `supabase/migrations/20260929600000_multiplix_send_engine_fixes.sql` |
 | `sweep_multiplix_stuck_recipients` | invalid_multiplix_sweep_limit | `supabase/migrations/20260929600000_multiplix_send_engine_fixes.sql` |
-| `delete_contact` | Sem sessao autenticada. | `supabase/migrations/20260929810000_contacts_can_edit_contact_hoisted_params.sql` |
-| `delete_contact` | Contato nao encontrado ou sem permissao para excluir. | `supabase/migrations/20260929810000_contacts_can_edit_contact_hoisted_params.sql` |
-| `delete_contacts` | Sem sessao autenticada. | `supabase/migrations/20260929810000_contacts_can_edit_contact_hoisted_params.sql` |
-| `delete_contacts` | Nenhum contato excluido: sem permissao ou ja excluido. | `supabase/migrations/20260929810000_contacts_can_edit_contact_hoisted_params.sql` |
 | `require_contact_global_admin` | authentication_required | `supabase/migrations/20260930090000_harden_status_and_wa_tag_rpc_authorization.sql` |
 | `require_contact_global_admin` | admin_required | `supabase/migrations/20260930090000_harden_status_and_wa_tag_rpc_authorization.sql` |
 | `add_wa_tag_if_not_exists` | permission denied | `supabase/migrations/20260930090000_harden_status_and_wa_tag_rpc_authorization.sql` |
@@ -1207,6 +1203,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cleanup_expired_challenges` | cleanup_expired_challenges: operacao restrita a service_role | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `cleanup_link_preview_cache` | cleanup_link_preview_cache: operacao restrita a service_role | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `clear_login_attempts` | clear_login_attempts: operacao nao autorizada para role=% email=% | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `get_department_whatsapp_api_key` | access_denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `get_department_whatsapp_credentials` | access_denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `get_team_inbox` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `increment_agent_messages` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | … +758 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições

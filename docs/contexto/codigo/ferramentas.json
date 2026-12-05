@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (4767)",
    "Markdown (4014)",
-   "SQL (3102)",
+   "SQL (3103)",
    "JSON (1939)",
    "JavaScript (527)",
    "Shell (257)",
@@ -1407,7 +1407,7 @@
   {
    "arquivo": "docs/LGPD-RETENTION-POLICY.md",
    "titulo": "🛡️ ZAPP-WEB — Política de Retenção de Dados (LGPD)",
-   "linhas": 398
+   "linhas": 433
   },
   {
    "arquivo": "docs/MIGRATIONS.md",
