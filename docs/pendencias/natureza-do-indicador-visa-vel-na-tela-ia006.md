@@ -1,9 +1,9 @@
 # IA-006 — Natureza do indicador visível na tela
 
-- **Estado**: PARCIAL (01/12/2026) — PR #3507. Falta renomear o botão "Análise IA" e os toasts "Análise de IA aplicada", que chamam de IA um cálculo por regra (decisão de produto).
-  - Churn (`src/components/ai/ChurnPredictionDashboard.tsx`): selo "Cálculo por regra" no card, subtítulo sem "preditiva" e, em cada linha, a origem do número: "Estimativa local" (navegador) ou "Servidor (mensagens)" (edge `ai-churn-analysis`, que não chama modelo). Nenhuma linha é rotulada "IA".
+- **Estado**: ✅ CONCLUÍDO (05/12/2026) — o que faltava era renomear o botão e os toasts que chamavam de "IA" um cálculo por regra.
+  - Churn (`src/components/ai/ChurnPredictionDashboard.tsx`): selo "Cálculo por regra" no card, subtítulo "Índice de risco calculado por regra — não é previsão validada" e, em cada linha, a origem do número: "Estimativa local" (navegador) ou "Servidor (mensagens)" (edge `ai-churn-analysis`, que não chama modelo). Nenhuma linha é rotulada "IA".
+  - O botão passou a se chamar **"Recalcular por regras"** (linha 195) e o toast de sucesso diz **"Recálculo por regras aplicado a N contato(s)"** (linha 147). Nenhum texto da tela chama o cálculo de IA.
   - DemandPrediction já tinha selo "Heurística" e não foi mexido. Os tipos "manual" e "importado" não ganharam componente porque não há consumidor hoje.
-  - Fica de fora: o botão "Análise IA" e os toasts "Análise de IA aplicada" mantêm o texto (só o botão ganhou `title` dizendo que não usa modelo); renomear é decisão de produto.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

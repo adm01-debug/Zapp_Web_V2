@@ -10,6 +10,7 @@ import {
   pickBestTemplate,
   countLowClickCampaigns,
   buildInsights,
+  mapServerInsights,
   estimateLiftPct,
   fetchInsightData,
   CLICK_SAMPLE_LIMIT,
@@ -407,5 +408,39 @@ describe('fetchInsightData — janela da tela (TL-173)', () => {
     expect(sents.length).toBeGreaterThan(0);
     expect(sents.every((iso) => iso.startsWith(seteDiasAtras))).toBe(true);
     expect(sents.some((iso) => iso.startsWith(noventaDiasAtras))).toBe(false);
+  });
+});
+
+// X075 — a tela 07 consome `talkx_insights` (servidor). O tradutor tem de
+// preservar o que a RPC concluiu, com a amostra, e descartar regra sem ação.
+describe('mapServerInsights (X075)', () => {
+  it('traduz as regras do servidor com ação, amostra e ganho estimado', () => {
+    const rel = mapServerInsights(
+      {
+        insights: [
+          { id: 'best-window', type: 'timing', priority: 'high', action: 'prefill_send_window', sample: 320, params: { hour: 9, rate: 0.081, lift_pct: 22.5 } },
+          { id: 'segment-lift', type: 'segment', priority: 'medium', action: 'open_segments', sample: 7, params: { with_segment_campaigns: 4, without_segment_campaigns: 3, lift_pct: 18 } },
+          { id: 'low-clicks', type: 'links', priority: 'low', action: 'review_clicks', sample: 12, params: { low_click_campaigns: 3, completed_campaigns: 12, avg_click_rate_pct: 2.4, max_rate_pct: 5 } },
+        ],
+        summary: { rule_count: 3, estimated_lift_pct: 22.5 },
+      },
+      90,
+    );
+
+    expect(rel).not.toBeNull();
+    expect(rel!.estimatedLiftPct).toBe(22.5);
+    expect(rel!.insights.map((i) => i.action)).toEqual(['new-campaign', 'new-campaign', 'campaigns']);
+    expect(rel!.insights.map((i) => i.type)).toEqual(['timing', 'segment', 'links']);
+    expect(rel!.insights[0].description).toContain('09h');
+    expect(rel!.insights[0].description).toContain('320 envios');
+    expect(rel!.insights[2].description).toContain('3 de 12');
+    expect(rel!.insights[0].meta).toMatchObject({ origem: 'servidor', hour: 9 });
+  });
+
+  it('descarta regra sem ação conhecida e devolve null quando não é o formato da RPC', () => {
+    const rel = mapServerInsights({ insights: [{ id: 'x', type: 'timing', priority: 'high', action: 'nada' }], summary: { estimated_lift_pct: null } });
+    expect(rel).toEqual({ insights: [], estimatedLiftPct: null });
+    expect(mapServerInsights(null)).toBeNull();
+    expect(mapServerInsights({ sem: 'insights' })).toBeNull();
   });
 });

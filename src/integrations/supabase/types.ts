@@ -15650,6 +15650,12 @@ export type Database = {
         Args: { p_campaign_id: string }
         Returns: undefined
       }
+      // X075: dicas da tela 07 calculadas no servidor (migration
+      // 20261011003014_talkx_v4_insights_rules.sql).
+      talkx_insights: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       talkx_match_optout: { Args: { p_text: string }; Returns: string }
       talkx_monitor_panel: {
         Args: {
