@@ -431,7 +431,7 @@ describe('mapServerInsights (X075)', () => {
     expect(rel!.estimatedLiftPct).toBe(22.5);
     expect(rel!.insights.map((i) => i.action)).toEqual(['new-campaign', 'new-campaign', 'campaigns']);
     expect(rel!.insights.map((i) => i.type)).toEqual(['timing', 'segment', 'links']);
-    expect(rel!.insights[0].description).toContain('09h');
+    expect(rel!.insights[0].description).toContain('09:00');
     expect(rel!.insights[0].description).toContain('320 envios');
     expect(rel!.insights[2].description).toContain('3 de 12');
     expect(rel!.insights[0].meta).toMatchObject({ origem: 'servidor', hour: 9 });

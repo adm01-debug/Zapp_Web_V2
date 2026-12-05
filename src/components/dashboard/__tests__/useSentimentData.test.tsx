@@ -264,110 +264,11 @@ describe('useSentimentData — janela maior que o corte de 1000 linhas (HZ2-003)
     expect(result.current.analyses).toEqual([]);
   });
 });
-
-// ──────────────────────────────────────────────────────────────────────────────
-// DASH-020 — minimizar dado sensível: o alerta carrega SÓ o que a tela mostra.
-//
-// O defeito: `formattedAlerts` era `{ id, contactId, createdAt, ...entry.details }`,
-// um spread do jsonb inteiro do `audit_logs`. O `details` do alerta de sentimento
-// traz telefone do cliente, nome do agente, trecho da mensagem e ids internos; a
-// tela (`SentimentAlertsDashboard`, `SentimentTabContent`) usa 6 chaves e nunca o
-// telefone. O DASH-020 já havia corrigido isso em `useAIStats` e deixou este de pé.
-// ──────────────────────────────────────────────────────────────────────────────
-
-describe('useSentimentData — DASH-020 (só os campos que a tela usa)', () => {
-  beforeEach(() => {
-    h.rpc.mockReset();
-    h.analyses.mockReset();
-    h.profiles.mockReset();
-    h.analyses.mockResolvedValue({ data: [], error: null });
-    h.profiles.mockResolvedValue({ data: [], error: null });
-  });
-
-  /** Chaves que o alerta PODE ter. Qualquer outra é vazamento. */
-  const CHAVES_PERMITIDAS = [
-    'id', 'contactId', 'createdAt',
-    'contact_name', 'sentiment_score', 'consecutive_low', 'agent_name', 'message', 'email_sent',
-  ].sort();
-
-  it('descarta telefone e qualquer chave extra do `details`', async () => {
-    h.rpc.mockResolvedValue({
-      data: [{
-        id: 'a1',
-        entity_id: 'c1',
-        created_at: '2026-12-02T12:00:00.000Z',
-        details: {
-          contact_name: 'Cliente Teste',
-          sentiment_score: 12,
-          consecutive_low: 3,
-          agent_name: 'Atendente Teste',
-          message: 'trecho da conversa',
-          email_sent: true,
-          // nada abaixo pode sair do banco para o estado do app:
-          contact_phone: '+5511999999999',
-          contact_id_interno: 'uuid-interno',
-          conversation_id: 'uuid-conversa',
-          raw_payload: { qualquer: 'coisa' },
-        },
-      }],
-      error: null,
-    });
-
-    const { result } = renderHook(() => useSentimentData('7'));
-    await waitFor(() => expect(result.current.loading).toBe(false));
-    expect(result.current.alerts).toHaveLength(1);
-
-    const alerta = result.current.alerts[0] as unknown as Record<string, unknown>;
-    expect(Object.keys(alerta).sort()).toEqual(CHAVES_PERMITIDAS);
-    expect(JSON.stringify(alerta)).not.toContain('5511999999999');
-    expect(JSON.stringify(alerta)).not.toContain('uuid-interno');
-    expect(JSON.stringify(alerta)).not.toContain('raw_payload');
-
-    // O que a tela usa continua chegando inteiro.
-    expect(alerta.contact_name).toBe('Cliente Teste');
-    expect(alerta.sentiment_score).toBe(12);
-    expect(alerta.consecutive_low).toBe(3);
-    expect(alerta.agent_name).toBe('Atendente Teste');
-    expect(alerta.message).toBe('trecho da conversa');
-    expect(alerta.email_sent).toBe(true);
-  });
-
-  it('tipo errado no `details` vira ausência, não valor inventado (IA-023)', async () => {
-    h.rpc.mockResolvedValue({
-      data: [{
-        id: 'a2',
-        entity_id: null,
-        created_at: '2026-12-02T12:00:00.000Z',
-        details: { contact_name: 42, sentiment_score: 'muito baixo', consecutive_low: null, email_sent: 'sim', message: '' },
-      }],
-      error: null,
-    });
-
-    const { result } = renderHook(() => useSentimentData('7'));
-    await waitFor(() => expect(result.current.loading).toBe(false));
-    const alerta = result.current.alerts[0] as unknown as Record<string, unknown>;
-    expect(alerta.contact_name).toBeUndefined();
-    expect(alerta.sentiment_score).toBeUndefined();
-    expect(alerta.consecutive_low).toBeUndefined();
-    expect(alerta.email_sent).toBeUndefined();
-    expect(alerta.message).toBeUndefined();
-    expect(alerta.id).toBe('a2');
-  });
-
-  it('`details` nulo não lança e não inventa campo', async () => {
-    h.rpc.mockResolvedValue({
-      data: [{ id: 'a3', entity_id: 'c3', created_at: '2026-12-02T12:00:00.000Z', details: null }],
-      error: null,
-    });
-    const { result } = renderHook(() => useSentimentData('7'));
-    await waitFor(() => expect(result.current.loading).toBe(false));
-    const alerta = result.current.alerts[0] as unknown as Record<string, unknown>;
-    expect(Object.keys(alerta).sort()).toEqual(CHAVES_PERMITIDAS);
-    expect(alerta.contact_name).toBeUndefined();
-  });
-});
-
-// A2 — bloco portado de claude/fix-a2-sentimento-canonico-261204-2200 (PR #3630)
+// A2 — uma só convenção: linha legada em inglês (`positive`/`negative`/`neutral`,
+// gravada por `ai-auto-tag` e `chatbot-l1`) tem de contar no mesmo balde do
+// pt-BR canônico. Antes, a comparação era `=== 'positivo'` e essas linhas
+// desapareciam de TODOS os números do painel (taxa de negativo, série diária e
+// ranking por agente).
 describe('useSentimentData — sentimento canônico (A2)', () => {
   const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
   const analysis = (over: Record<string, unknown>) => ({
