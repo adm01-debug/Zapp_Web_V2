@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6696d69052059d79b8fe0df22ef7766e7991e2be` (2026-12-05T15:46:31Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ead14f18be8a3d8d44982e331d8d8454778f8912` (2026-12-05T16:15:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -409,13 +409,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99303 nós · 167613 arestas · 8984 comunidades · grafo do commit `6696d690`
+- 99303 nós · 167613 arestas · 8984 comunidades · grafo do commit `ead14f18`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), TalkXSuppression.tsx (1558), react (1386), lucide-react (1259), cn (1201), vitest (736), DashboardView.tsx (712), ref_node_fs (611), dialog.tsx (487), useRealtimeMessages.ts (430), useContactMedia.ts (422), validation.ts (371)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (37)
+- supabase/deployment-manifest.json (36)
 - ESTADO.md (31)
 - docs/DB-INVENTORY.md (30)
 - docs/talkx/ESTADOS.md (24)
@@ -552,6 +552,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `ead14f18` fix(ai): churn deixa de chamar de "IA" um cálculo por regra (IA-006) (#3622)
 - 2026-12-05 `6696d690` fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)
 - 2026-12-05 `d1642310` ⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)
 - 2026-12-05 `e826eb79` ⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)
@@ -566,7 +567,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `5d94f57d` fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)
 - 2026-12-04 `ffb31854` feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)
 - 2026-12-04 `16c6dcf0` feat(dashboard): DASH-056 metas com vigência histórica (#3583)
-- 2026-12-04 `fd2b2655` feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

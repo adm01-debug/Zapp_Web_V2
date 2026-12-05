@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6696d69052059d79b8fe0df22ef7766e7991e2be",
+  "commit": "ead14f18be8a3d8d44982e331d8d8454778f8912",
   "branch": "main",
-  "data_commit": "2026-12-05T15:46:31Z",
+  "data_commit": "2026-12-05T16:15:51Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ead14f18",
+    "data": "2026-12-05",
+    "assunto": "fix(ai): churn deixa de chamar de \"IA\" um cálculo por regra (IA-006) (#3622)"
+   },
    {
     "sha": "6696d690",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "fd9867a1",
     "data": "2026-12-04",
     "assunto": "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)"
-   },
-   {
-    "sha": "2be52d87",
-    "data": "2026-12-04",
-    "assunto": "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)"
    }
   ],
   "arquivos_mudados_7d": 988,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",

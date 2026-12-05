@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ai): churn deixa de chamar de \"IA\" um cálculo por regra (IA-006) (#3622)",
    "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)",
    "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)",
    "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)",
-   "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)",
-   "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)"
+   "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
