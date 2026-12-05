@@ -13428,6 +13428,10 @@ export type Database = {
           ultimo_acionamento: string
         }[]
       }
+      sla_first_response_metrics: {
+        Args: { p_since?: string | null }
+        Returns: Json
+      }
       decide_talkx_ab_winner: {
         Args: { p_campaign_id: string; p_variant_id?: string }
         Returns: Json

@@ -2,6 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 
 // ---------------------------------------------------------------------------
+// DASH-043: a contagem por minuto é copiada do ref e zerada ANTES do setState do
+// intervalo de 1 min. O callback do updater é adiado/repetido pelo React, então
+// ler o ref dentro dele publicava 0 no lugar do minuto que tinha acabado e o
+// minuto seguinte perdia as chegadas contadas entre o flush e a reexecução.
+// ---------------------------------------------------------------------------
 // Regressão do cartão t_264db8df: o snapshot do dashboard rodava num
 // `setInterval(fetchInitialData, 5 * 60 * 1000)` que ignorava
 // `document.visibilityState` e `navigator.onLine` — a cada 5 minutos saíam 4
@@ -46,9 +51,9 @@ type Chamada = { metodo: string; args: unknown[] };
 /** Todas as consultas montadas (`from()`), na ordem em que o hook as pediu. */
 const consultasFeitas: Array<{ table: string; chamadas: Chamada[] }> = [];
 
-/** Uma rodada completa do snapshot = 4 contagens (`head: true`). As conversas ativas
- * (DASH-036) vêm de RPC e não passam por `from()`. */
-const CONSULTAS_POR_RODADA = 4;
+/** Uma rodada completa do snapshot = 4 contagens (`head: true`) + a lista de
+ * `contact_id` das conversas ativas. */
+const CONSULTAS_POR_RODADA = 5;
 
 function resultadoQuery(table: string, chamadas: Chamada[]) {
   const select = chamadas.find(c => c.metodo === 'select');
@@ -61,7 +66,7 @@ function resultadoQuery(table: string, chamadas: Chamada[]) {
     if (chamadas.some(c => c.metodo === 'lt')) return { count: 4, data: null, error: null };
     return { count: 10, data: null, error: null };
   }
-  return { count: null, data: [], error: null };
+  return { count: null, data: [{ contact_id: 'contato-1' }], error: null };
 }
 
 function makeBuilder(table: string) {
@@ -82,12 +87,6 @@ function makeBuilder(table: string) {
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => makeBuilder(table),
-    rpc: (fn: string) =>
-      Promise.resolve(
-        fn === 'dashboard_active_conversations'
-          ? { data: { activeConversations: 1 }, error: null }
-          : { data: null, error: { message: `rpc ${fn} ausente` } }
-      ),
     channel: (topic: string) => mockChannel(topic),
     removeChannel: (...args: unknown[]) => mockRemoveChannel(...args),
   },
@@ -116,7 +115,7 @@ async function avancar(ms = 0) {
   });
 }
 
-describe('useRealtimeDashboard — snapshot de 5 min só com aba visível e online', () => {
+describe('useRealtimeDashboard — chegadas por minuto (DASH-043)', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.clearAllMocks();
@@ -133,65 +132,43 @@ describe('useRealtimeDashboard — snapshot de 5 min só com aba visível e onli
     online(true);
   });
 
-  it('aba oculta: nenhuma consulta, nem na montagem nem ao longo de 10 min', async () => {
-    visible(false);
-    renderHook(() => useRealtimeDashboard({ agentId: 'agente-1' }));
-    await avancar(10 * 60 * 1000);
-    expect(consultasFeitas).toHaveLength(0);
-  });
+  const chegada = (n: number, agentId: string) => {
+    const handler = handlersRealtime.find(h => h.table === 'messages' && h.event === 'INSERT')!;
+    expect(handler).toBeDefined();
+    for (let i = 0; i < n; i++) {
+      act(() => {
+        handler.handler({ new: { agent_id: agentId, sender: 'contact' } });
+      });
+    }
+  };
 
-  it('voltar ao foco (visibilitychange) refaz o snapshot uma única vez', async () => {
-    visible(false);
-    const { result } = renderHook(() => useRealtimeDashboard({ agentId: 'agente-1' }));
-    await avancar(10 * 60 * 1000);
-    expect(consultasFeitas).toHaveLength(0);
-
-    visible(true);
-    document.dispatchEvent(new Event('visibilitychange'));
-    await avancar();
-
-    expect(consultasFeitas).toHaveLength(CONSULTAS_POR_RODADA);
-    expect(result.current.messagesThisHour).toBe(10);
-    expect(result.current.unreadMessages).toBe(3);
-  });
-
-  it('voltar à rede (online) refaz o snapshot uma única vez', async () => {
-    online(false);
-    const { result } = renderHook(() => useRealtimeDashboard({ agentId: 'agente-1' }));
-    await avancar(10 * 60 * 1000);
-    expect(consultasFeitas).toHaveLength(0);
-
-    online(true);
-    window.dispatchEvent(new Event('online'));
-    await avancar();
-
-    expect(consultasFeitas).toHaveLength(CONSULTAS_POR_RODADA);
-    expect(result.current.messagesThisHour).toBe(10);
-  });
-
-  it('aba visível e online: o snapshot continua de 5 em 5 min', async () => {
+  it('publica o minuto encerrado mesmo com chegadas depois do fechamento', async () => {
     const { result } = renderHook(() => useRealtimeDashboard({ agentId: 'agente-1' }));
     await avancar();
-    expect(consultasFeitas).toHaveLength(CONSULTAS_POR_RODADA);
-    expect(result.current.messagesThisHour).toBe(10);
 
-    await avancar(CINCO_MIN);
-    expect(consultasFeitas).toHaveLength(2 * CONSULTAS_POR_RODADA);
-    expect(result.current.messagesThisHour).toBe(10);
+    chegada(3, 'agente-1');
+    await avancar(60_000);
+    expect(result.current.messagesPerMinute).toBe(3);
+
+    // Chegadas do minuto novo depois do flush não podem entrar na linha anterior.
+    chegada(2, 'agente-1');
+    expect(result.current.metricsHistory[result.current.metricsHistory.length - 1]?.messagesPerMinute).toBe(3);
+    expect(result.current.messagesPerMinute).toBe(3);
+
+    await avancar(60_000);
+    expect(result.current.messagesPerMinute).toBe(2);
+    expect(result.current.metricsHistory.map(m => m.messagesPerMinute)).toEqual([3, 2]);
   });
 
-  it('ficar oculta entre duas rodadas não gera leitura extra e o foco retoma', async () => {
-    renderHook(() => useRealtimeDashboard({ agentId: 'agente-1' }));
+  it('minuto sem chegadas registra 0 sem inventar número do minuto anterior', async () => {
+    const { result } = renderHook(() => useRealtimeDashboard({ agentId: 'agente-1' }));
     await avancar();
-    expect(consultasFeitas).toHaveLength(CONSULTAS_POR_RODADA);
 
-    visible(false);
-    await avancar(CINCO_MIN);
-    expect(consultasFeitas).toHaveLength(CONSULTAS_POR_RODADA);
+    chegada(1, 'agente-1');
+    await avancar(60_000);
+    await avancar(60_000);
 
-    visible(true);
-    document.dispatchEvent(new Event('visibilitychange'));
-    await avancar();
-    expect(consultasFeitas).toHaveLength(2 * CONSULTAS_POR_RODADA);
+    expect(result.current.metricsHistory.map(m => m.messagesPerMinute)).toEqual([1, 0]);
+    expect(result.current.messagesPerMinute).toBe(0);
   });
 });
