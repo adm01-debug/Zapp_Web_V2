@@ -1,6 +1,6 @@
 # F84 — Sala de retornos
 
-- **Estado**: PARCIAL
+- **Estado**: CONCLUÍDO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 
@@ -12,11 +12,17 @@ Sala de retornos.
 
 ## Estado real conferido
 
-- **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Respostas filtradas no Chat
-- **Existe hoje** (evidência da auditoria): useMultiplixReplies.ts (263 l.) sem consumidor
-- **Falta**: Tela
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Estado atual (12/2026, conferido no código)**: CONCLUÍDO.
+- `useMultiplixReplies` tem consumidor: `MultiplixMonitor.tsx:103` (hook) e o bloco
+  `role="region" aria-label="Lista de retornos"` (`:154`) lista **só** quem respondeu,
+  com atribuição (`REPLY_ATTRIBUTION_TEXT`), data e dois caminhos por linha:
+  "Criar tarefa" (EVO-3, `multiplix-retorno-vira-tarefa`) e "Abrir conversa" (`openContactChat`).
+- Estados vazio (`:151`), carregando (`:139`) e erro com `retry` (`:144`) decididos pelo
+  `status` do hook, não por `replies.length`.
+- Testes: `src/components/multiplix/__tests__/MultiplixMonitor.replies.test.tsx` (hook real)
+  e `useMultiplixReplies.test.tsx`.
+- **O que a auditoria via como faltante**: a tela. Ela chegou na aba "Retornos" do monitor
+  do disparo, que é o lugar onde o operador revisa o disparo.
 
 ## Camadas afetadas
 
