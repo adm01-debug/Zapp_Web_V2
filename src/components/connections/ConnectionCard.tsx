@@ -9,7 +9,7 @@ import {
 import {
   Smartphone, MoreVertical, Trash2, Copy, QrCode, Wifi, WifiOff,
   Star, Clock, Loader2, RefreshCw, History, Link2, Settings,
-  BatteryCharging, BatteryLow, BatteryMedium, BatteryFull, FileClock, HeartPulse, KeyRound, SlidersHorizontal,
+  BatteryCharging, BatteryLow, BatteryMedium, BatteryFull, FileClock, HeartPulse, KeyRound,
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -22,7 +22,6 @@ import { BusinessHoursIndicator } from './BusinessHoursIndicator';
 import { ConnectionDisconnectDialog } from './ConnectionDisconnectDialog';
 import { ConnectionDeleteDialog } from './ConnectionDeleteDialog';
 import { ConnectionAuditDialog } from './ConnectionAuditDialog';
-import { ConnectionCapabilitiesDialog } from './ConnectionCapabilitiesDialog';
 import type { WhatsAppConnection } from '@/hooks/inbox/useConnectionsManager';
 
 const statusConfig: Record<string, { label: string; color: string; icon: typeof Wifi }> = {
@@ -72,7 +71,6 @@ export function ConnectionCard({
   const [disconnectError, setDisconnectError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [auditOpen, setAuditOpen] = useState(false);
-  const [capabilitiesOpen, setCapabilitiesOpen] = useState(false);
 
   // Enquanto o desconectar está em voo (estado `disconnecting` vindo da view),
   // o diálogo fica aberto com o spinner; só fecha quando onDisconnect resolve.
@@ -254,8 +252,6 @@ export function ConnectionCard({
                       {connection.instance_id && (
                         <DropdownMenuItem onClick={() => setAuditOpen(true)}><FileClock className="w-4 h-4 mr-2" />Auditoria da conexão</DropdownMenuItem>
                       )}
-                      {/* F60: capacidades declaradas (lidas pelo worker do Multiplix). */}
-                      <DropdownMenuItem onClick={() => setCapabilitiesOpen(true)}><SlidersHorizontal className="w-4 h-4 mr-2" />Capacidades de envio</DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem className="text-destructive" onClick={() => setConfirmDelete(true)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
                     </>
@@ -290,15 +286,6 @@ export function ConnectionCard({
           onOpenChange={setAuditOpen}
           connectionName={connection.name}
           instanceId={connection.instance_id ?? null}
-        />
-      )}
-      {/* Monta só aberto: cada abertura relê o jsonb atual antes do merge. */}
-      {isAdmin && capabilitiesOpen && (
-        <ConnectionCapabilitiesDialog
-          open={capabilitiesOpen}
-          onOpenChange={setCapabilitiesOpen}
-          connectionId={connection.id}
-          connectionName={connection.name}
         />
       )}
     </motion.div>
