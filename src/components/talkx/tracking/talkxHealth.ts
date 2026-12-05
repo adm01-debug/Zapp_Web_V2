@@ -18,8 +18,9 @@
 
 import { CAMPAIGN_STATUS, fmtAgo, type PillTone } from '../talkxShared';
 
-/** Estados do worker — o mesmo conjunto que a regra do motor classifica no banco. */
-export type TalkXWorkerState = 'sending' | 'stalled' | 'paused_manual' | 'paused_auto' | 'done';
+/** Estados do worker — o mesmo conjunto que a regra do motor classifica no banco
+ *  (`talkx_monitor_panel`), incluindo `idle` para campanha fora do ciclo de envio. */
+export type TalkXWorkerState = 'sending' | 'stalled' | 'paused_manual' | 'paused_auto' | 'done' | 'idle';
 
 /** Piso do "sem envio": o motor considera parada a partir do maior entre 3 min e
  *  3× o ritmo configurado (`send_interval_max` + `typing_delay_max`, ambos em ms). */
@@ -54,9 +55,36 @@ export interface TalkXHealth {
   needsHelp: boolean;
 }
 
+/**
+ * O que a RPC `talkx_monitor_panel` já decidiu sobre a campanha (`health`).
+ *
+ * X148 — a coluna `worker_state`/`recommendation_code` do banco é a regra canônica
+ * (linhas 258-273 de `20261011003003_talkx_monitor_panel_engine_health.sql`). Quando o
+ * painel chega, ela vence a derivação local: o banco enxerga `updated_at` do motor e o
+ * status da conexão, coisa que a lista de destinatários não mostra.
+ */
+export interface TalkXHealthServerInput {
+  worker_state?: string | null;
+  pause_reason?: string | null;
+  recommendation_code?: string | null;
+}
+
+/** Recomendações do servidor (`recommendation_code`) — o que o operador faz a seguir.
+ *  `ok` não entra: sem alerta, o card fica só com as medições. Só `stalled` exige ação
+ *  de verdade; as demais são avisos de qualidade que o operador acompanha. */
+const RECOMMENDATION_TEXT: Record<string, { label: string; needsHelp: boolean }> = {
+  connection_down: { label: 'A conexão do WhatsApp caiu — reconecte', needsHelp: true },
+  stalled: { label: 'O envio parou — ver o que fazer', needsHelp: true },
+  high_failure: { label: 'Muitas falhas nos envios — revise a base', needsHelp: false },
+  optout_spike: { label: 'Muitos pedidos de descadastro — revise a mensagem', needsHelp: false },
+  low_delivery: { label: 'Entrega abaixo do esperado — confira os números', needsHelp: false },
+};
+
 export interface TalkXHealthInput {
   /** `talkx_campaigns.status`. */
   status: string;
+  /** X148: `health` da RPC `talkx_monitor_panel` — quando presente, decide o estado. */
+  server?: TalkXHealthServerInput | null;
   /** `talkx_campaigns.pause_reason` (cru, como está no banco). */
   pauseReason?: string | null;
   /** `talkx_recipients.sent_at` do último envio (ISO) — ou o início da campanha. */
@@ -72,6 +100,26 @@ export interface TalkXHealthInput {
 export function deriveTalkXHealth(input: TalkXHealthInput): TalkXHealth {
   const reason = normalizePauseReason(input.pauseReason);
   const status = input.status;
+  const server = input.server ?? null;
+  const recommendation = recommendText(server?.recommendation_code);
+
+  // X148 — o banco já classificou este worker: usa a palavra dele. O selo e o texto
+  // saem da mesma tabela da derivação local, para as duas origens nunca divergirem.
+  if (server?.worker_state) {
+    const fromServer = healthFromWorkerState(server.worker_state, server.pause_reason ?? input.pauseReason, input);
+    if (fromServer) return withRecommendation(fromServer, recommendation);
+  }
+
+  return deriveTalkXHealthLocally(input, status, reason, recommendation);
+}
+
+/** Classificação local (sem painel) + a recomendação medida sobre os mesmos números. */
+function deriveTalkXHealthLocally(
+  input: TalkXHealthInput,
+  status: string,
+  reason: string | null,
+  recommendation: { label: string; needsHelp: boolean } | null,
+): TalkXHealth {
 
   if (status === 'paused') {
     if (reason && reason in AUTO_PAUSE_TEXT) {
@@ -102,16 +150,11 @@ export function deriveTalkXHealth(input: TalkXHealthInput): TalkXHealth {
     const now = input.nowMs ?? Date.now();
     // Só é "parada" com fila por esvaziar e envio atrasado: campanha no fim (0 pendentes)
     // ou que acabou de enviar continua "Enviando normalmente".
-    if (pending > 0 && last !== null && now - last > stalledAfter) {
-      return {
-        workerState: 'stalled',
-        label: `Envio parado ${fmtAgo(input.lastActivityAt)}`,
-        pillLabel: 'Parada',
-        tone: 'warning',
-        needsHelp: true,
-      };
-    }
-    return { workerState: 'sending', label: 'Enviando normalmente', pillLabel: 'Enviando', tone: 'info', needsHelp: false };
+    const stalled = pending > 0 && last !== null && now - last > stalledAfter;
+    const base: TalkXHealth = stalled
+      ? { workerState: 'stalled', label: `Envio parado ${fmtAgo(input.lastActivityAt)}`, pillLabel: 'Parada', tone: 'warning', needsHelp: true }
+      : { workerState: 'sending', label: 'Enviando normalmente', pillLabel: 'Enviando', tone: 'info', needsHelp: false };
+    return withRecommendation(base, recommendation);
   }
 
   // Concluída/cancelada — e qualquer status fora do ciclo de envio (rascunho/agendada):
@@ -122,6 +165,79 @@ export function deriveTalkXHealth(input: TalkXHealthInput): TalkXHealth {
     pillLabel: CAMPAIGN_STATUS[status]?.label ?? status,
     tone: CAMPAIGN_STATUS[status]?.tone ?? 'muted',
     needsHelp: false,
+  };
+}
+
+/**
+ * X148 — `health` da RPC → mesmo objeto que a derivação local produz. Status fora do
+ * vocabulário do servidor (`idle` ou um valor novo) é ignorado: devolve null e a regra
+ * local decide, em vez de inventar rótulo.
+ */
+function healthFromWorkerState(
+  workerState: string,
+  pauseReason: string | null | undefined,
+  input: TalkXHealthInput,
+): TalkXHealth | null {
+  const reason = normalizePauseReason(pauseReason);
+  switch (workerState) {
+    case 'paused_auto':
+      if (reason && reason in AUTO_PAUSE_TEXT) {
+        return {
+          workerState: 'paused_auto',
+          label: `Pausada automaticamente: ${AUTO_PAUSE_TEXT[reason]} — volta sozinha`,
+          pillLabel: 'Pausada',
+          tone: 'warning',
+          needsHelp: false,
+        };
+      }
+      return { workerState: 'paused_auto', label: 'Pausada automaticamente — volta sozinha', pillLabel: 'Pausada', tone: 'warning', needsHelp: false };
+    case 'paused_manual':
+      return {
+        workerState: 'paused_manual',
+        label: reason ? `Pausada pelo sistema: ${reason} — precisa de ação` : 'Pausada por você',
+        pillLabel: 'Pausada',
+        tone: 'warning',
+        needsHelp: !!reason,
+      };
+    case 'stalled':
+      return {
+        workerState: 'stalled',
+        label: input.lastActivityAt ? `Envio parado ${fmtAgo(input.lastActivityAt)}` : 'Envio parado',
+        pillLabel: 'Parada',
+        tone: 'warning',
+        needsHelp: true,
+      };
+    case 'sending':
+      return { workerState: 'sending', label: 'Enviando normalmente', pillLabel: 'Enviando', tone: 'info', needsHelp: false };
+    case 'done': {
+      const known = CAMPAIGN_STATUS[input.status];
+      return {
+        workerState: 'done',
+        label: known?.label ?? input.status,
+        pillLabel: known?.label ?? input.status,
+        tone: known?.tone ?? 'muted',
+        needsHelp: false,
+      };
+    }
+    default:
+      return null;
+  }
+}
+
+/** Recomendação do servidor → texto do card. `ok`/desconhecido não vira alerta. */
+function recommendText(code: string | null | undefined): { label: string; needsHelp: boolean } | null {
+  if (!code) return null;
+  return RECOMMENDATION_TEXT[code.trim()] ?? null;
+}
+
+/** Troca o texto pelo alerta do servidor; o selo continua descrevendo o ritmo. */
+function withRecommendation(base: TalkXHealth, recommendation: { label: string; needsHelp: boolean } | null): TalkXHealth {
+  if (!recommendation) return base;
+  return {
+    ...base,
+    label: recommendation.label,
+    tone: recommendation.needsHelp ? 'warning' : base.tone,
+    needsHelp: recommendation.needsHelp || base.needsHelp,
   };
 }
 

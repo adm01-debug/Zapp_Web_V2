@@ -321,7 +321,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 315. [X144](<hooks-das-rpcs-com-realtime-degradado-x144.md>) — Hooks das RPCs com realtime/degradado · **P2** · ✅ JÁ PRONTO · depende: X140, X142
 316. [X146](<kpis-ao-vivo-com-comparativos-x146.md>) — KPIs ao vivo com comparativos · **P2** · PARCIAL · depende: X140
 317. [X147](<ritmo-previsto-e-ta-rmino-x147.md>) — Ritmo, previsto e término · **P2** · PARCIAL · depende: X068
-318. [X148](<saa-de-da-campanha-x148.md>) — "Saúde da campanha" · **P2** · PARCIAL
+318. [X148](<saa-de-da-campanha-x148.md>) — "Saúde da campanha" · **P2** · ✅ IMPLEMENTADO
 319. [X150](<tabela-unificada-de-destinata-rios-x150.md>) — Tabela unificada de destinatários · **P2** · IMPLEMENTADO (01/12/2026) · depende: X141
 320. [X159](<checklist-para-retomar-x159.md>) — "Checklist para retomar" · **P2** · ENTREGUE (02/12/2026) · depende: X156
 321. [X168](<exportar-pdf-csv-x168.md>) — Exportar PDF/CSV · **P2** · PARCIAL

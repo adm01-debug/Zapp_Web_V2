@@ -301,6 +301,10 @@ export function TalkXLiveMonitor({
           </section>
           <TalkXHealthCard
             status={campaign.status}
+            // X148: o estado do worker e a recomendação vêm do bloco `health` da RPC
+            // (`worker_state` + `recommendation_code`); sem o painel, a regra local
+            // classifica os mesmos dados da campanha.
+            server={monitorPanel?.health ?? null}
             pauseReason={campaignPauseReason(campaign)}
             // Sem nenhum envio ainda, a atividade de referência é o próprio início da
             // campanha: parada é não enviar desde que começou.
