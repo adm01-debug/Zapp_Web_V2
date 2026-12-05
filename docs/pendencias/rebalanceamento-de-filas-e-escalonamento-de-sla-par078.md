@@ -1,6 +1,6 @@
 # PAR-078 — Rebalanceamento de filas e escalonamento de SLA
 
-- **Estado**: ✅ IMPLEMENTADO (29/11/2026) — aguarda aplicação da migration em produção
+- **Estado**: PARCIAL (01/12/2026) — migration aplicada em produção, mas o cron falhava 100%; correção em `20261129210100_par078_cron_rebalance_como_service_role.sql` aguarda apply
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -70,6 +70,7 @@ Nenhuma registrada.
 
 ### O que falta para considerar 100%
 
-- Aplicar a migration em produção (`supabase db push`) e confirmar `cron.job` com `jobname = 'run_queue_rebalance'`.
+- ~~Aplicar a migration em produção~~ — aplicada (ledger `20261129130000`, `cron.job` `run_queue_rebalance` ativo, conferido em 01/12/2026).
+- **Defeito achado em 01/12/2026:** o job falhou em 288/288 execuções das 24h anteriores com `authentication_required` (`resolve_contact_guard_actor()` ← gatilho `prevent_contact_assignee_hijack` ← `UPDATE contacts` em `reassign_overloaded_agents()`). No Supabase Cloud o `postgres` não é superusuário, então o cron não passa na guarda de contatos. Correção: `supabase/migrations/20261129210100_par078_cron_rebalance_como_service_role.sql` (o comando do job entra como `service_role`). Depois do apply, conferir `cron.job_run_details` com `status = 'succeeded'`.
 - Não foi criada a **edge `queue-rebalance`** citada na auditoria: a automação ficou no banco, que é onde as RPCs de reatribuição já vivem. Edge function só se for necessário acionar de fora do banco.
 - `sla_history` do critério de aceite: o histórico de reatribuição já está em `conversation_events`; o histórico de SLA está em `sla_alert_events` + `sla_violations` (SLA-ESC). Não há tabela `sla_history` no repositório — decidir se vale criar antes de duplicar dado.
