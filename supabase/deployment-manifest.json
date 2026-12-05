@@ -601,8 +601,8 @@
     },
     {
       "path": "supabase/functions/bitrix-api/index.ts",
-      "bytes": 15720,
-      "sha256": "d25110dde542b34ca304b00ca271075ca5f10c0449f7eb80524a38bacb6e2c2f"
+      "bytes": 15965,
+      "sha256": "e71bddb44023faa4b5a1f14c829485aae3a5563dcb56cae5db2b424fec7f27c7"
     },
     {
       "path": "supabase/functions/chatbot-l1/index.ts",
@@ -906,8 +906,8 @@
     },
     {
       "path": "supabase/functions/sync-call-records/index.ts",
-      "bytes": 11072,
-      "sha256": "f77298e70f396807366a86317b47dceff9542dd3d655a8cb19c7b8d43a4cb11d"
+      "bytes": 11317,
+      "sha256": "29fe81cb669352e8ea3b54a1efce2d98f1c5d18d68754c106cf92e6402028df4"
     },
     {
       "path": "supabase/functions/talkx-ai/index.ts",
@@ -1671,7 +1671,7 @@
       "name": "bitrix-api",
       "entrypoint": "supabase/functions/bitrix-api/index.ts",
       "verify_jwt": true,
-      "source_sha256": "2d88f5ff42182763cda91794c66aca59a11462dc03bd5cb7aff91daf63974ffa",
+      "source_sha256": "37d38c65af3478277ff054bd170c203a9d4ab8d4d49193f597ff6fe9fe6b1e84",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2799,7 +2799,7 @@
       "name": "sync-call-records",
       "entrypoint": "supabase/functions/sync-call-records/index.ts",
       "verify_jwt": false,
-      "source_sha256": "f1d6cd868a52d6d7b5d20fffc2887648fd7997d2493a2a35cbc8612089b25a96",
+      "source_sha256": "7218b24fb01fba2661e9f5b253029792486bdd36252c9373537b90f3f783332f",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3083,5 +3083,5 @@
       ]
     }
   ],
-  "manifest_sha256": "c3071aa7248ec3e3e42703df8b23cc0414cd3da658c30c3df22fab6f620ec878"
+  "manifest_sha256": "66169ff95cc59f9d8d40d34bab49baf816de2cf8610717817b8ee83decf1957b"
 }
