@@ -117,7 +117,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · PARCIAL
 112. [IA-049](<registro-de-consumo-nunca-perdido-ia049.md>) — Registro de consumo nunca perdido · **P1** · PARCIAL
 113. [IA-054](<quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md>) — Quota por ação (não por linha de log) · **P1** · IMPLEMENTADO (01/12/2026)
-114. [IA-058](<alerta-de-consumo-ana-malo-ia058.md>) — Alerta de consumo anômalo · **P1** · PARCIAL
+114. [IA-058](<alerta-de-consumo-ana-malo-ia058.md>) — Alerta de consumo anômalo · **P1** · ✅ IMPLEMENTADO
 115. [IA-059](<retirar-dado-sensa-vel-dos-logs-ia059.md>) — Retirar dado sensível dos logs · **P1** · PARCIAL
 116. [IA-083](<ingesta-o-rastrea-vel-ia083.md>) — Ingestão rastreável · **P1** · PARCIAL
 117. [IA-089](<abster-se-sem-fundamento-ia089.md>) — Abster-se sem fundamento · **P1** · IMPLEMENTADO (01/12/2026)

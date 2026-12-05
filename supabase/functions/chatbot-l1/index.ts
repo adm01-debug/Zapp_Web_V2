@@ -84,7 +84,7 @@ export async function handleChatbotL1Request(req: Request): Promise<Response> {
     const authCheck = await requireAuth(req);
     if (authCheck instanceof Response) return authCheck;
     userId = extractUserIdFromRequest(req);
-    const guard = await enforceAiGuards({ functionName: "chatbot-l1", userId, req, perUserPerMinute: 30, dailyQuota: 1000 });
+    const guard = await enforceAiGuards({ functionName: "chatbot-l1", userId, req, perUserPerMinute: 30, dailyQuota: 1000, aiPurpose: "auto_reply" });
     if (guard) return guard;
   }
 
