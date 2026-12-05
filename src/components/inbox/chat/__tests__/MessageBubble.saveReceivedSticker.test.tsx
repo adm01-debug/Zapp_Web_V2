@@ -358,4 +358,42 @@ describe('MessageBubble — salvar figurinha recebida na biblioteca (Y29 P0-03)'
       expect.objectContaining({ title: expect.stringContaining('✅') })
     );
   });
+
+  // IA-025 — toda saída de modelo é validada. O classificador devolve `state`; fora de 'ok'
+  // não há categoria concluída. Antes, `provider_error` + `category: 'outros'` gravava
+  // 'outros' como se fosse classificação real.
+  it.each(['provider_error', 'input_error', 'low_confidence', 'unexpected_error', 'unknown'])(
+    'estado %s: não grava a categoria devolvida e avisa que a IA não concluiu',
+    async (state) => {
+      mocks.invoke.mockResolvedValue({
+        data: { category: 'outros', state, error_code: 'X' },
+        error: null,
+      });
+      renderBubble(makeMessage());
+
+      fireEvent.click(saveButton());
+      await waitFor(() => expect(mocks.insert).toHaveBeenCalledTimes(1));
+
+      const inserted = mocks.insert.mock.calls[0][0] as { category: string };
+      expect(inserted.category).toBe('recebidas');
+      expect(mocks.toast).toHaveBeenCalledWith({
+        title: 'Figurinha salva, mas a classificacao com IA nao foi concluida.',
+      });
+      expect(mocks.copy).toHaveBeenCalledTimes(1);
+    }
+  );
+
+  it('estado ok: grava a categoria classificada e não avisa falha', async () => {
+    mocks.invoke.mockResolvedValue({ data: { category: 'amor', state: 'ok' }, error: null });
+    renderBubble(makeMessage());
+
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(mocks.insert).toHaveBeenCalledTimes(1));
+
+    const inserted = mocks.insert.mock.calls[0][0] as { category: string };
+    expect(inserted.category).toBe('amor');
+    expect(mocks.toast).not.toHaveBeenCalledWith(
+      expect.objectContaining({ title: expect.stringContaining('nao foi concluida') })
+    );
+  });
 });
