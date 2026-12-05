@@ -232,6 +232,9 @@ vi.stubGlobal('Deno', {
   serve: (handler: (req: Request) => Promise<Response>): void => {
     H.servers.push(handler);
   },
+  // IA-016: com o egress validado o adaptador resolve o DNS do host do provedor
+  // antes de enviar; rede dublada, então o resolver devolve um IP público.
+  resolveDns: async () => ['93.184.216.34'],
 });
 
 /** Resposta do Storage espião para o GET de download, conforme `H.imageMode`. */

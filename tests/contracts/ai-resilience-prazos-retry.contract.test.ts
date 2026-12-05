@@ -47,6 +47,13 @@ interface AiProvidersModule {
 }
 
 const ROOT = resolve(__dirname, '../..');
+/**
+ * IA-016: `validatedAiFetch` resolve o DNS do host antes de enviar. Os endpoints
+ * deste arquivo são fictícios (`*.invalid`), então os adaptadores recebem este
+ * resolver público — o mesmo padrão de `_shared/ai-providers.test.ts`.
+ */
+const DNS_PUBLICO = async () => ['93.184.216.34'];
+
 const CAMINHO_PROVIDERS = '../../supabase/functions/_shared/ai-providers.ts';
 const CAMINHO_GENERATE = '../../supabase/functions/_shared/ai-generate.ts';
 const CAMINHO_USAGE = '../../supabase/functions/_shared/ai-usage.ts';
@@ -335,7 +342,7 @@ describe('(3) callCustomWebhook: prazo opcional, sem quebrar o comportamento ant
       const executada = callCustomWebhook({
         endpoint: 'https://exemplo.invalid/webhook',
         messages: [{ role: 'user', content: 'oi' }],
-        options: { timeoutMs: 25 },
+        options: { timeoutMs: 25, dns: DNS_PUBLICO },
       }).then(
         () => ({ tipo: 'resolveu' as const, valor: null as unknown }),
         (erro: unknown) => ({ tipo: 'estourou' as const, valor: erro }),
@@ -370,6 +377,7 @@ describe('(3) callCustomWebhook: prazo opcional, sem quebrar o comportamento ant
       const res = await callCustomWebhook({
         endpoint: 'https://exemplo.invalid/webhook',
         messages: [{ role: 'user', content: 'oi' }],
+        options: { dns: DNS_PUBLICO },
       });
       expect(res.status).toBe(200);
       expect(vi.getTimerCount(), 'sem timeoutMs nenhum timer pode ser criado').toBe(0);
@@ -389,7 +397,7 @@ describe('(3) callCustomWebhook: prazo opcional, sem quebrar o comportamento ant
       await callCustomWebhook({
         endpoint: 'https://exemplo.invalid/webhook',
         messages: [{ role: 'user', content: 'oi' }],
-        options: { timeoutMs: 0 },
+        options: { timeoutMs: 0, dns: DNS_PUBLICO },
       });
       expect(vi.getTimerCount()).toBe(0);
     } finally {
@@ -417,7 +425,7 @@ describe('(3) callCustomWebhook: prazo opcional, sem quebrar o comportamento ant
         endpoint: 'https://exemplo.invalid/v1/chat/completions',
         apiKey: 'sk-teste',
         messages: [{ role: 'user', content: 'oi' }],
-        options: { timeoutMs: 25 },
+        options: { timeoutMs: 25, dns: DNS_PUBLICO },
       }).then(
         () => ({ tipo: 'resolveu' as const, valor: null as unknown }),
         (erro: unknown) => ({ tipo: 'estourou' as const, valor: erro }),
@@ -475,7 +483,13 @@ async function carregarDespacho(rows: unknown[]): Promise<{
   vi.resetModules();
   const capturado: DespachoCapturado[] = [];
 
-  vi.stubGlobal('Deno', { env: { get: () => 'x' } });
+  vi.stubGlobal('Deno', {
+    env: { get: () => 'x' },
+    // IA-016: o egress validado resolve o DNS do host antes de enviar. Sem
+    // resolver de produção (Deno.resolveDns) aqui dentro, todo provedor cairia
+    // como "endpoint inválido" antes de chegar ao fetch dublado.
+    resolveDns: async () => ['93.184.216.34'],
+  });
   vi.doMock(ESM_SUPABASE, () => ({
     createClient: () => ({
       from: () => ({

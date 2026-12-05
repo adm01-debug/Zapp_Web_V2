@@ -155,9 +155,17 @@ const EDGE = resolve(ROOT, 'supabase/functions');
 const stripComments = (src: string) =>
   src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
 
+/**
+ * Diretórios de dependências baixadas: `deno test`/`deno cache` cria
+ * `supabase/functions/node_modules`, que não é código das edge functions e não
+ * pode entrar na varredura (nem na contagem).
+ */
+const IGNORAR = new Set(['node_modules']);
+
 function tsFiles(dir: string): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir)) {
+    if (IGNORAR.has(entry)) continue;
     const full = resolve(dir, entry);
     if (statSync(full).isDirectory()) out.push(...tsFiles(full));
     else if (full.endsWith('.ts')) out.push(full);
