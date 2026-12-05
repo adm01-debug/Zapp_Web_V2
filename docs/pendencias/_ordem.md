@@ -100,7 +100,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 100. 94. [X036](<va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md>) — Vínculo em lote ZAPP↔CRM 360 com trilha · **P1** · ✅ IMPLEMENTADO
 95. [X041](<nega-cio-ganho-vira-conversa-o-receita-e-roi-x041.md>) — Negócio ganho vira conversão; receita e ROI · **P1** · ✅ IMPLEMENTADO
 96. [X056](<cidade-uf-origem-preenchidas-em-contacts-x056.md>) — Cidade/UF/origem preenchidas em contacts · **P1** · IMPLEMENTADO · depende: X037, X040
-97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · PARCIAL
+97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · ? IMPLEMENTADO
 98. [X062](<assinar-ma-dia-do-bucket-no-envio-x062.md>) — Assinar mídia do bucket no envio · **P1** · IMPLEMENTADO · depende: X061
 99. [X095](<envio-de-arquivo-no-lugar-da-url-x095.md>) — Envio de arquivo no lugar da URL · **P1** · IMPLEMENTADO · depende: X061
 100. [X100](<compilador-de-regras-v2-no-servidor-x100.md>) — Compilador de regras v2 no servidor · **P1** · PARCIAL · depende: X037, X040
@@ -114,7 +114,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 108. [X156](<tela-13-campanha-pausada-x156.md>) — Tela 13 "Campanha pausada" · **P1** · ENTREGUE (02/12/2026) · depende: X143
 109. [F89](<integraa-a-o-da-fila-contra-banco-f89.md>) — Integração da fila contra banco · **P1** · ENTREGUE (02/12/2026)
 110. [IA-009](<kill-switch-desligar-ia-no-servidor-ia009.md>) — Kill switch (desligar IA no servidor) · **P1** · IMPLEMENTADO (01/12/2026)
-111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · PARCIAL
+111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · ? IMPLEMENTADO
 112. [IA-049](<registro-de-consumo-nunca-perdido-ia049.md>) — Registro de consumo nunca perdido · **P1** · ✅ IMPLEMENTADO
 113. [IA-054](<quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md>) — Quota por ação (não por linha de log) · **P1** · IMPLEMENTADO (01/12/2026)
 114. [IA-058](<alerta-de-consumo-ana-malo-ia058.md>) — Alerta de consumo anômalo · **P1** · ✅ IMPLEMENTADO
