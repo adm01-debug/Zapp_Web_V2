@@ -150,4 +150,18 @@ describe('MultiplixView — conta N×M e título opcional na região 02 (F78/TL-
     expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeDisabled();
     expect(screen.getByRole('button', { name: /^salvar e iniciar agora$/i })).toBeDisabled();
   });
+
+  it('a confirmação de "iniciar agora" mostra o número de MENSAGENS, não o de empresas', async () => {
+    // Antes dizia só "para N empresa(s)": com N empresas × M blocos o número
+    // exibido era menor que o enviado, e quem confirmava aprovava às cegas.
+    render(<MultiplixView />);
+    await selecionarEmpresaA();
+    escreverMensagem('Convite feira 2026');
+
+    fireEvent.click(screen.getByRole('button', { name: /^salvar e iniciar agora$/i }));
+
+    const dialogo = await screen.findByRole('alertdialog');
+    expect(dialogo).toHaveTextContent('1 mensagem');
+    expect(dialogo).toHaveTextContent('1 empresa');
+  });
 });
