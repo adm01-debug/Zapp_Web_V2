@@ -14,7 +14,6 @@
 -- No banco atual o conjunto avaliado é `first_response_at IS NOT NULL` (não há
 -- linha violada sem carimbo); a forma explícita cobre a linha violada sem
 -- resposta que existir. O resto da função (DASH-024, estoque x fluxo) fica igual.
--- O card "Fila" segue a DASH-013 (CTE `fila`), não o recorte de `estoque`.
 --
 -- Assinatura, retorno, SECURITY/STABLE, `search_path` e ACLs preservados
 -- (CREATE OR REPLACE).
@@ -45,17 +44,6 @@ AS $function$
     WHERE (p_queue IS NULL OR c.queue_id = p_queue)
       AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent)
       AND c.deleted_at IS NULL
-  ),
-  -- FILA (DASH-013): o que está sem responsável e ainda não foi encerrado, nas
-  -- filas do recorte — sem o filtro de agente, que é o que zerava o card.
-  fila AS MATERIALIZED (
-    SELECT c.queue_id
-    FROM contacts c
-    WHERE c.deleted_at IS NULL
-      AND c.assigned_to IS NULL
-      AND c.queue_id IS NOT NULL
-      AND c.conversation_status NOT IN ('resolved', 'archived')
-      AND (p_queue IS NULL OR c.queue_id = p_queue)
   ),
   -- FLUXO: registros de SLA do período (o fato é a entrada da conversa).
   sla_periodo AS (
@@ -96,7 +84,7 @@ AS $function$
                  AND (p_until IS NULL OR c.updated_at <= p_until)
                  AND c.deleted_at IS NULL),
     'open', (SELECT count(*) FROM estoque WHERE assigned_to IS NOT NULL AND conversation_status = 'open'),
-    'pending', (SELECT count(*) FROM fila),
+    'pending', (SELECT count(*) FROM estoque WHERE assigned_to IS NULL AND queue_id IS NOT NULL AND conversation_status NOT IN ('resolved', 'archived')),
     'myActive', (SELECT count(*) FROM estoque
                   WHERE assigned_to = public.get_profile_id_for_user(auth.uid())
                     AND conversation_status NOT IN ('resolved', 'archived')),
