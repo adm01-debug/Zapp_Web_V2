@@ -11,7 +11,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 // pode sobrescrever passando `onOpenContact`.
 import { openContactChat } from '@/components/catalog/useSendProduct';
 import { toast } from 'sonner';
-import { ShieldBan, Plus, Trash2, Search, UserX, ShieldCheck, Settings, ListChecks, X, AlertTriangle, UserPlus, UserMinus, PencilLine, FileInput, FileOutput, Activity, Pencil, Eye, Megaphone, RotateCcw, Save } from 'lucide-react';
+import { ShieldBan, Plus, Trash2, Search, UserX, ShieldCheck, Settings, ListChecks, X, AlertTriangle, UserPlus, UserMinus, PencilLine, FileInput, FileOutput, Activity, Pencil, Eye, Megaphone, RotateCcw, Save, History } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { TalkXDialogShell } from './kit/dialogs';
 import { Input } from '@/components/ui/input';
@@ -33,6 +33,7 @@ import {
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
+import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
 import { useTalkXSuppressionReasons } from '@/hooks/integrations/useTalkXSuppressionReasons';
 import { PRESETS_DO_MOCK } from './kit/dialogPresets';
 
@@ -305,6 +306,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // O filtro e a página entram na chave da consulta, então cada recorte tem o
   // seu próprio resultado (a resposta de uma página antiga não sobrescreve a nova).
   const [showHistory, setShowHistory] = useState(false);
+  const [showLedger, setShowLedger] = useState(false);
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
@@ -694,6 +696,10 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
           <div className="flex flex-col gap-2">
             <RailAction icon={Plus} color="blue" title="Adicionar contato" subtitle="Inserir manualmente" onClick={() => setShowAdd(true)} />
             <RailAction icon={Settings} color="violet" title="Gerenciar motivos" subtitle="Personalizar categorias" onClick={() => setShowReasons(true)} />
+            {/* X176 — a lista acima mostra só quem ESTÁ suprimido (`removed_at IS NULL`).
+                A RPC `talkx_suppression_list` separa no banco os expirados e os
+                removidos, com busca e paginação no servidor. */}
+            <RailAction icon={History} color="blue" title="Histórico da supressão" subtitle="Expirados e quem saiu da lista" onClick={() => setShowLedger(true)} />
           </div>
         </RailCard>
 
@@ -907,6 +913,9 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
           )}
         </div>
       </TalkXDialogShell>
+
+      {/* X176 — histórico da supressão pelo servidor (RPC `talkx_suppression_list`) */}
+      {showLedger && <TalkXSuppressionLedgerDialog open onClose={() => setShowLedger(false)} />}
 
       {/* Modal gerenciar motivos (X070: catálogo `talkx_suppression_reasons`) */}
       {showReasons && (
