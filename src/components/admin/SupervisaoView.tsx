@@ -8,8 +8,9 @@ import { SupervisorCopilot } from './SupervisorCopilot';
 import { CrisisRoom } from './CrisisRoom';
 import { PlaybooksManager } from './PlaybooksManager';
 import { TrainingMode } from './TrainingMode';
+import { AcessosTab } from './AcessosTab';
 
-type SupervisorTab = 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training';
+type SupervisorTab = 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos';
 
 /**
  * SupervisaoView — ferramentas do supervisor (supervisor e admin).
@@ -21,9 +22,14 @@ type SupervisorTab = 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training';
  *
  * A Fila usa a visao de filas que o produto ja tem (`QueuesView`) — o mesmo
  * item `queues` do menu, sem rota nem entrada nova.
+ *
+ * Acessos (`AcessosTab`) entra aqui porque e a RLS que define o publico: a leitura de
+ * `public.login_attempts` e de admin E supervisor ("Admins and supervisors can view login
+ * attempts"), e so admin passa pela RPC `admin_unlock_login` — por isso a aba aparece para
+ * os dois e o botao de desbloquear, so para admin.
  */
 export function SupervisaoView() {
-  const { isSupervisor, loading: roleLoading } = useUserRole();
+  const { isSupervisor, isAdmin, loading: roleLoading } = useUserRole();
   const [activeTab, setActiveTab] = useState<SupervisorTab>('queue');
 
   if (roleLoading) {
@@ -49,7 +55,7 @@ export function SupervisaoView() {
           <Shield className="w-6 h-6 text-whatsapp" /> Supervisão
         </h1>
         <p className="text-muted-foreground">
-          Fila de atendimento, copiloto, playbooks, treinamento e sala de crise
+          Fila de atendimento, copiloto, playbooks, treinamento, sala de crise e acessos
         </p>
       </div>
 
@@ -60,6 +66,7 @@ export function SupervisaoView() {
           <TabsTrigger value="crisis">Sala de Crise</TabsTrigger>
           <TabsTrigger value="playbooks">Playbooks</TabsTrigger>
           <TabsTrigger value="training">Treinamento</TabsTrigger>
+          <TabsTrigger value="acessos">Acessos</TabsTrigger>
         </TabsList>
 
         <TabsContent value="queue" className="mt-4">
@@ -89,6 +96,12 @@ export function SupervisaoView() {
         <TabsContent value="training" className="mt-4">
           <SectionErrorBoundary key="training" sectionName="Modo Treinamento">
             <TrainingMode />
+          </SectionErrorBoundary>
+        </TabsContent>
+
+        <TabsContent value="acessos" className="mt-4">
+          <SectionErrorBoundary key="acessos" sectionName="Acessos">
+            <AcessosTab isAdmin={isAdmin} />
           </SectionErrorBoundary>
         </TabsContent>
       </Tabs>
