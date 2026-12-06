@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, useRef, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useMemo, useCallback, useRef, useSyncExternalStore } from 'react';
 import {
   X, Check, Copy, ChevronLeft, ChevronRight, FileText, BarChart3, Image, Video, Music, Send, History, RotateCcw,
 } from 'lucide-react';
@@ -22,6 +22,10 @@ import {
 } from '@/hooks/integrations/useTalkXTemplateStats';
 import { TalkXMessageEditor, type TalkXMessageEditorHandle } from './TalkXMessageEditor';
 import { TalkXMessagePreview } from './TalkXMessagePreview';
+// X095 — envio de arquivo no lugar do campo de URL. Mesmo componente e mesmo
+// modulo de upload que o wizard (X129) ja usa em TalkXCampaignWizard.tsx:726.
+import { TalkXMediaDropzone } from './TalkXMediaDropzone';
+import { talkxMediaObjectPathFromUrl, type TalkxMediaValue } from './useTalkXMediaUpload';
 import { useTalkX } from '@/hooks/integrations/useTalkX';
 import { KpiCard } from './kit/kpi';
 import { PRESETS_DO_PRODUTO } from './kit/dialogPresets';
@@ -94,6 +98,29 @@ export function TalkXTemplateEditor({
   const [eMediaUrl, setEMediaUrl] = useState(editing?.media_url ?? '');
   const [eMediaType, setEMediaType] = useState(editing?.media_type ?? '');
   const [eHasMedia, setEHasMedia] = useState(!!editing?.media_url);
+  // X095 — o dropzone e CONTROLADO pelos mesmos `eMediaUrl`/`eMediaType` que o
+  // editor ja persistia. Os outros 4 campos de `TalkxMediaValue`
+  // (`media_file_name`, `media_size_bytes`, `media_width`, `media_height`) ficam
+  // nulos aqui porque a camada de persistencia do template nao os carrega: nem
+  // `TemplateInput` nem a RPC de versao (`p_media_*`) tem esses parametros. As
+  // colunas existem em `talkx_templates`, entao gravar tambem os 4 e uma melhoria
+  // separada, que exige mudar a assinatura da RPC de snapshot (DDL).
+  const mediaValue = useMemo<TalkxMediaValue | null>(() => {
+    if (!eHasMedia || !eMediaUrl) return null;
+    return {
+      media_url: eMediaUrl,
+      media_type: eMediaType ? (eMediaType as TalkxMediaValue['media_type']) : null,
+      media_file_name: null,
+      media_size_bytes: null,
+      media_width: null,
+      media_height: null,
+    };
+  }, [eHasMedia, eMediaUrl, eMediaType]);
+
+  const handleMediaChange = useCallback((next: TalkxMediaValue | null) => {
+    setEMediaUrl(next?.media_url ?? '');
+    setEMediaType(next?.media_type ?? '');
+  }, []);
   const [eStatus, setEStatus] = useState<'draft' | 'review' | 'approved'>(editing?.status ?? 'approved');
   const [eTags, setETags] = useState<string[]>(editing?.tags ?? []);
   const [eTagInput, setETagInput] = useState('');
@@ -200,8 +227,12 @@ export function TalkXTemplateEditor({
   const save = async () => {
     if (saving) return;
     if (!eName.trim() || !eContent.trim()) return;
-    if (eHasMedia && !/^https:\/\//i.test(eMediaUrl)) {
-      toast.error('Informe uma URL de mídia HTTPS válida.');
+    // X095: a midia pode vir de upload (referencia nua `talkx-media/<caminho>`,
+    // que o envio assina em X062/process-recipient.ts:90-110) ou do caminho
+    // secundario "Usar link" (`https://`). Antes so `https://` passava, o que
+    // recusaria todo arquivo enviado pelo dropzone.
+    if (eHasMedia && !/^https:\/\//i.test(eMediaUrl) && talkxMediaObjectPathFromUrl(eMediaUrl) === null) {
+      toast.error('Envie um arquivo ou informe uma URL de mídia HTTPS válida.');
       return;
     }
     setSaving(true);
@@ -679,7 +710,7 @@ export function TalkXTemplateEditor({
                 })}
               </div>
             </div>
-            {eHasMedia && <Input value={eMediaUrl} onChange={(e) => setEMediaUrl(e.target.value)} placeholder="URL da mídia (ex: https://…/imagem.jpg)" className="h-9 bg-input/40 border-border/70 text-xs" />}
+            {eHasMedia && <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange} disabled={saving} />}
           </div>
 
 
