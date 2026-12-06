@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d57bbfdf48504348ee9f2681b8153cbc96634ba` (2026-12-06T17:24:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5c98993e0bd0930272fa3201ad4390d229660297` (2026-12-06T17:54:42Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4832), Markdown (4014), SQL (3106), JSON (1939), JavaScript (527), Shell (257), Python (125), YAML (43)
+- linguagens: TypeScript (4832), Markdown (4014), SQL (3107), JSON (1939), JavaScript (528), Shell (257), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15209 |
-| arquivos_codigo | 5480 |
-| linhas_codigo | 1008785 |
+| arquivos_total | 15211 |
+| arquivos_codigo | 5481 |
+| linhas_codigo | 1009132 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 571 |
 | edge_functions | 94 |
 | tabelas | 228 |
-| migrations | 1199 |
+| migrations | 1200 |
 | cron_jobs | 35 |
-| testes | 3019 |
+| testes | 3020 |
 | workflows | 26 |
 | scripts | 459 |
 | docs_md | 4014 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (943), src/pages (32), src/features (2)
 - hooks: src/hooks (484), src/components (75), src/contexts (2)
 - servicos_logica: src/lib (165), src/services (21), src/utils (8)
-- testes: co-localizado (__tests__) (2274), outro (262), co-localizado (*.test) (211)
+- testes: co-localizado (__tests__) (2274), outro (262), co-localizado (*.test) (212)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (310), scripts/ci (43), scripts/e2e-isolated (41)
@@ -412,8 +412,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99642 nós · 168561 arestas · 9026 comunidades · grafo do commit `1d57bbfd`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), lucide-react (1397), react (1290), TalkXSuppression.tsx (1251), vitest (970), chat.ts (777), cn (756), ref_node_fs (683), validation.ts (630), DashboardView.tsx (559), ExternalProductManagement.tsx (523), ai-generate.ts (490)
+- 99660 nós · 168595 arestas · 9061 comunidades · grafo do commit `5c98993e`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), TalkXSuppression.tsx (1942), react (1609), vitest (1438), lucide-react (1422), cn (1264), DashboardView.tsx (643), ref_node_fs (640), RealtimeInboxView.tsx (537), validation.ts (472), ref_https (469), e2e-isolated-runtime.unit.mjs (424)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -427,8 +427,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/schema-catalog.json (15)
 - supabase/schema-manifest.json (15)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (10)
+- scripts/automation.config.json (10)
 - .github/workflows/db-guard.yml (9)
-- scripts/automation.config.json (9)
 - scripts/db-audit/grants-baseline.json (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - .github/workflows/ci.yml (8)
@@ -555,6 +555,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `5c98993e` LGPD: o expurgo por prazo nunca rodou — a guarda recusava o próprio pg_cron (#3702)
 - 2026-12-06 `1d57bbfd` A tela da fila do CRM passa a dizer por que nada é enviado (#3708)
 - 2026-12-06 `e50e1ccc` Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)
 - 2026-12-06 `0512e772` feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)
@@ -569,7 +570,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `b9630b04` Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)
 - 2026-12-06 `7a398903` Talk X Analytics: painel "Medido no servidor" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#369
 - 2026-12-06 `1392eeb5` Contatos: painel "Base completa" com os números do servidor (RPC contacts_stats_series) (#3693)
-- 2026-12-06 `835fa2d6` Telemetria ganha a aba "Sincronização CRM" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

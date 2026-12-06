@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d57bbfdf48504348ee9f2681b8153cbc96634ba",
+  "commit": "5c98993e0bd0930272fa3201ad4390d229660297",
   "branch": "main",
-  "data_commit": "2026-12-06T17:24:19Z",
+  "data_commit": "2026-12-06T17:54:42Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5c98993e",
+    "data": "2026-12-06",
+    "assunto": "LGPD: o expurgo por prazo nunca rodou — a guarda recusava o próprio pg_cron (#3702)"
+   },
    {
     "sha": "1d57bbfd",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "4821c4dc",
     "data": "2026-12-06",
     "assunto": "Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)"
-   },
-   {
-    "sha": "45d3c217",
-    "data": "2026-12-06",
-    "assunto": "feat(relatorios): gestão de relatórios agendados ligada como aba da tela de Relatórios (RES-limpeza) (#3582)"
    }
   ],
-  "arquivos_mudados_7d": 952,
+  "arquivos_mudados_7d": 954,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -234,11 +234,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15209,
-  "arquivos_codigo": 5480,
-  "linhas_codigo": 1008785,
+  "arquivos_total": 15211,
+  "arquivos_codigo": 5481,
+  "linhas_codigo": 1009132,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -326,9 +326,9 @@
   "hooks": 571,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1199,
+  "migrations": 1200,
   "cron_jobs": 35,
-  "testes": 3019,
+  "testes": 3020,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -651,8 +651,8 @@
    "linhas": 148
   },
   "scripts/db-audit": {
-   "arquivos": 96,
-   "linhas": 17991
+   "arquivos": 97,
+   "linhas": 18338
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -955,7 +955,7 @@
  ],
  "qualidade": {
   "any": 406,
-  "console_log": 506,
+  "console_log": 509,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 54,

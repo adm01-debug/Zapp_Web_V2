@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (2274)",
    "outro (262)",
-   "co-localizado (*.test) (211)"
+   "co-localizado (*.test) (212)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -64,13 +64,13 @@
   }
  },
  "commits": {
-  "convencao": "conventional commits (observado)",
+  "convencao": "livre",
   "exemplos": [
+   "LGPD: o expurgo por prazo nunca rodou — a guarda recusava o próprio pg_cron (#3702)",
    "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)",
    "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)",
    "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)",
-   "Histórico de alteração das metas aparece no diálogo de configuração (#3701)",
-   "Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)"
+   "Histórico de alteração das metas aparece no diálogo de configuração (#3701)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

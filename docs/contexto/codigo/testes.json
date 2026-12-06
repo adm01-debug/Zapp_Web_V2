@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3019,
+ "total": 3020,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2715
+  "unit": 2716
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 211
+   "arquivos": 212
   },
   {
    "padrao": "tests/",
@@ -2497,6 +2497,13 @@
    "linhas": 109,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "scripts/db-audit/lgpd-cron-guard.test.mjs",
+   "tipo": "unit",
+   "linhas": 347,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "scripts/db-audit/local-pg-proxy.test.mjs",
