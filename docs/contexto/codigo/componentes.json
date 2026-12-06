@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 977,
+ "total": 978,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -2237,6 +2237,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contacts/ContactBaseSeriesPanel.tsx",
+   "exports": [
+    "ContactBaseSeriesPanel"
+   ],
+   "export_default": null,
+   "linhas": 179,
+   "dominio": "components/contacts",
+   "hooks_locais": [
+    "useContactsStatsSeries"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contacts/ContactBulkTagDialog.tsx",
    "exports": [
     "ContactBulkTagDialog"
@@ -2305,7 +2321,7 @@
     "ContactContentArea"
    ],
    "export_default": null,
-   "linhas": 231,
+   "linhas": 239,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useContainerColumns"
@@ -14207,7 +14223,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 234,
+   "usado_por": 235,
    "orfao": false
   },
   {
@@ -14244,7 +14260,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 431,
+   "usado_por": 432,
    "orfao": false
   },
   {
@@ -14724,7 +14740,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "orfao": false
   },
   {
@@ -15231,7 +15247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {

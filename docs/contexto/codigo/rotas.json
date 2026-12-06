@@ -154,6 +154,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContagemAnimada",
@@ -770,6 +771,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -1360,6 +1362,7 @@
     "close_conversation_atomic",
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
@@ -1609,7 +1612,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1706
+   "arquivos_puxados": 1709
   },
   {
    "protegida": false,
@@ -4639,6 +4642,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -4728,6 +4732,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -4796,6 +4801,7 @@
     "app_bootstrap",
     "can_delete_contacts",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_searchbox_sessions_this_month",
     "delete_contact",
     "delete_contacts",
@@ -4853,7 +4859,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 251
   },
   {
    "id": "copilot-retention",

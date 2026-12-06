@@ -33301,6 +33301,11 @@
    "usada_em": 1
   },
   {
+   "nome": "contacts_stats_series",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "conversation_owner",
    "definida": true,
    "usada_em": 1

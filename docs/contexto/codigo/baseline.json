@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "835fa2d6b613c2f8371fcd23801a54886659962d",
+  "commit": "1392eeb5ef809ad8569740167f808af1359a40b7",
   "branch": "main",
-  "data_commit": "2026-12-06T10:37:17Z",
+  "data_commit": "2026-12-06T10:50:26Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1392eeb5",
+    "data": "2026-12-06",
+    "assunto": "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)"
+   },
    {
     "sha": "835fa2d6",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "7de935cf",
     "data": "2026-12-05",
     "assunto": "fix(lgpd): delete_contact/delete_contacts apagam dados do Copiloto RADAR (CV-115) (#3459)"
-   },
-   {
-    "sha": "3a74d1ca",
-    "data": "2026-12-05",
-    "assunto": "feat(db): dashboard_sentiment_alerts projeta só os campos que a tela usa (DASH-020) (#3548)"
    }
   ],
-  "arquivos_mudados_7d": 884,
+  "arquivos_mudados_7d": 891,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 755
+    "mudancas": 754
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 158
+    "mudancas": 163
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15162,
-  "arquivos_codigo": 5434,
-  "linhas_codigo": 1003038,
+  "arquivos_total": 15168,
+  "arquivos_codigo": 5440,
+  "linhas_codigo": 1003630,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 977,
-  "hooks": 561,
+  "componentes": 978,
+  "hooks": 562,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2993,
+  "testes": 2996,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2445,
-   "linhas": 415451
+   "arquivos": 2449,
+   "linhas": 415852
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1127,
-   "linhas": 182892
+   "arquivos": 1129,
+   "linhas": 183083
   },
   "src/i18n": {
    "arquivos": 2,

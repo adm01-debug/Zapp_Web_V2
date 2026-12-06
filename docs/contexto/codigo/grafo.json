@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2533,
- "arestas": 8789,
+ "nos": 2536,
+ "arestas": 8798,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,15 +10,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 466
+   "importado_por": 467
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 435
+   "importado_por": 436
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 236
+   "importado_por": 237
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 121
+   "importado_por": 122
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -81,11 +81,11 @@
    "importado_por": 66
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 61
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 62
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 61
   },
   {
@@ -557,7 +557,7 @@
   {
    "modulo": "lib",
    "depende_de": 12,
-   "importado_por": 105
+   "importado_por": 106
   },
   {
    "modulo": "components/ui",
@@ -567,7 +567,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "modulo": "pages",

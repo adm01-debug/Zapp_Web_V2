@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 421,
+   "usado_por": 422,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -909,6 +909,7 @@
     "hooks/chat",
     "hooks/communication",
     "hooks/connections",
+    "hooks/contacts",
     "hooks/copilot",
     "hooks/crm",
     "hooks/dashboard",
@@ -4863,16 +4864,17 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
     "components/security",
     "hooks/admin",
+    "hooks/contacts",
     "hooks/security",
     "hooks/system"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

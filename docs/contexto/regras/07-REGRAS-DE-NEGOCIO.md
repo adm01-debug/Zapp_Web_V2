@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `835fa2d6b6` · branch `main` · 2026-12-06 10:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1392eeb5ef` · branch `main` · 2026-12-06 10:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2621,6 +2621,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return canDeleteSelectedContacts(selectedIds, contacts);
   ```
+- **totalNaBase(totalAcumulado12s: number[])** — `src/components/contacts/contactsBaseSeries.ts`
+  ```
+  return totalAcumulado12s.length > 0 ? totalAcumulado12s[totalAcumulado12s.length - 1] : null;
+  ```
 - **validateEmail(email: string)** — `src/components/contacts/useContactFormValidation.ts`
   ```
   if (!email) return true; return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -4138,6 +4142,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/chat/journey/useJourneyActors.ts` |
 | `setTimeout(resolve, 3000);` | `src/hooks/communication/useAudioMemes.ts` |
 | `const SIGNED_URL_REFRESH_AFTER_MS = 50 * 60 * 1000;` | `src/hooks/communication/useAudioPlayer.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/contacts/useContactsStatsSeries.ts` |
 | `update({ dndConversationId: null, dndUntil: now + 30 * 60 * 1000 });` | `src/hooks/copilot/useRadarPanel.ts` |
 | `const cutoff = Date.now() - 5 * 60 * 1000;` | `src/hooks/copilot/useWhisperChannel.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/crm/useAgentsLite.ts` |
@@ -4316,8 +4321,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `-- create or replace function public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text default 'B …` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| `IF p_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| … +100 linhas — lista completa em `context.json` | |
+| … +101 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4842,7 +4846,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24452 testes em 2597 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24476 testes em 2600 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5146,7 +5150,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
-| … +2297 linhas — lista completa em `context.json` | | |
+| … +2300 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

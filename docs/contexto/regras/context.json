@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "835fa2d6b613c2f8371fcd23801a54886659962d",
+  "sha": "1392eeb5ef809ad8569740167f808af1359a40b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 10:39 UTC",
-  "files_total": 15010,
-  "code_files": 8512,
-  "code_lines": 1286007
+  "generated_at": "2026-12-06 10:51 UTC",
+  "files_total": 15016,
+  "code_files": 8518,
+  "code_lines": 1286599
  },
  "version": "1.3.2",
- "facts_hash": "99da930064817bd8",
+ "facts_hash": "f27213ff33a214b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2631,
-   ".ts": 2150,
+   ".tsx": 2634,
+   ".ts": 2153,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2447,
+  "components_count": 2451,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76229,6 +76229,10 @@
    {
     "name": "useContactSource",
     "file": "src/hooks/contacts/useContactSource.ts"
+   },
+   {
+    "name": "useContactsStatsSeries",
+    "file": "src/hooks/contacts/useContactsStatsSeries.ts"
    },
    {
     "name": "useContactsV2Flags",
@@ -78910,8 +78914,8 @@
   },
   {
    "module": "src/components",
-   "files": 2445,
-   "lines": 415451,
+   "files": 2449,
+   "lines": 415852,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79258,8 +79262,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1127,
-   "lines": 182892,
+   "files": 1129,
+   "lines": 183083,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86039,6 +86043,9 @@
    ],
    "contacts_count_by_type": [
     "src/services/contact.service.ts"
+   ],
+   "contacts_stats_series": [
+    "src/hooks/contacts/useContactsStatsSeries.ts"
    ],
    "conversation_owner": [
     "supabase/functions/chatbot-l1/index.ts"
@@ -140717,6 +140724,12 @@
     "body": "return canDeleteSelectedContacts(selectedIds, contacts);"
    },
    {
+    "file": "src/components/contacts/contactsBaseSeries.ts",
+    "name": "totalNaBase",
+    "params": "totalAcumulado12s: number[]",
+    "body": "return totalAcumulado12s.length > 0 ? totalAcumulado12s[totalAcumulado12s.length - 1] : null;"
+   },
+   {
     "file": "src/components/contacts/useContactFormValidation.ts",
     "name": "validateEmail",
     "params": "email: string",
@@ -142551,6 +142564,10 @@
    {
     "file": "src/hooks/communication/useAudioPlayer.ts",
     "line": "const SIGNED_URL_REFRESH_AFTER_MS = 50 * 60 * 1000;"
+   },
+   {
+    "file": "src/hooks/contacts/useContactsStatsSeries.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/copilot/useRadarPanel.ts",
@@ -155625,6 +155642,30 @@
     "name": "com contatos esconde o aviso de vazio e mantém os cartões"
    },
    {
+    "file": "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+    "name": "ContactBaseSeriesPanel"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+    "name": "enquanto mede, não mostra número nenhum"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+    "name": "falha de leitura aparece como falha, não como base vazia"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+    "name": "mostra o total da base, as empresas, os novos de 30 dias e o crescimento"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+    "name": "o interruptor de legados muda o recorte pedido ao banco"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+    "name": "série vazia não afirma que a base está vazia"
+   },
+   {
     "file": "src/components/contacts/__tests__/ContactBulkTagDialog.test.tsx",
     "name": "ContactBulkTagDialog — feedback fiel (R2-AUTH-013)"
    },
@@ -157199,6 +157240,46 @@
    {
     "file": "src/components/contacts/__tests__/contactTypeConfig.test.ts",
     "name": "badge de cada tipo tem cor de texto para os dois temas"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "rotuloBloco30d"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "o índice 0 é o bloco mais antigo e o 6 é o mais recente"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "rotuloSemana12"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "o índice 11 é a semana atual"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "totalNaBase"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "o total de hoje é o último valor do acumulado"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "série vazia não vira zero — vira "
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "crescimento é o último menos o primeiro, e exige os dois extremos"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "novos30d"
+   },
+   {
+    "file": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    "name": "soma os 7 blocos"
    },
    {
     "file": "src/components/contacts/__tests__/contactsMotion.test.ts",
@@ -204703,6 +204784,38 @@
    {
     "file": "src/hooks/contacts/__tests__/useContactSearchV2.test.tsx",
     "name": "sem termo ou sem trecho, devolve o texto inteiro sem destaque (e vazio para campo ausente)"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "useContactsStatsSeries"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "chama a RPC com o recorte pedido pela tela"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "incluir legados muda o argumento da RPC"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "entrega as séries de produção no formato da tela"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "falha de leitura não entrega base vazia"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "mapContactsStatsSeries"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "jsonb_agg nulo vira série vazia, nunca [0]"
+   },
+   {
+    "file": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    "name": "número em texto vira número e valor sujo não vira NaN"
    },
    {
     "file": "src/hooks/contacts/__tests__/useContactsV2Flags.test.tsx",
@@ -326340,6 +326453,14 @@
     "transition={{ delay: i * 0.04 }}"
    ]
   },
+  "src/components/contacts/ContactBaseSeriesPanel.tsx": {
+   "path": "src/components/contacts/ContactBaseSeriesPanel.tsx",
+   "lines": 179,
+   "exports": [
+    "function ContactBaseSeriesPanel"
+   ],
+   "doc": "ContactBaseSeriesPanel.tsx — \"Base completa\" na visão Analytics de Contatos. O painel de Analytics calcula tudo no navegador, sobre os contatos da PÁGINA, e avisa isso em nota. A RPC `contacts_stats_series` faz as mesmas contas no servidor, sobre a base visível inteira, e não tinha nenhum chamador: …"
+  },
   "src/components/contacts/ContactBulkTagDialog.tsx": {
    "path": "src/components/contacts/ContactBulkTagDialog.tsx",
    "lines": 238,
@@ -326413,7 +326534,7 @@
   },
   "src/components/contacts/ContactContentArea.tsx": {
    "path": "src/components/contacts/ContactContentArea.tsx",
-   "lines": 231,
+   "lines": 239,
    "exports": [
     "function ContactContentArea"
    ],
@@ -327003,6 +327124,25 @@
     "const VALID_TAB_TYPES"
    ]
   },
+  "src/components/contacts/contactsBaseSeries.ts": {
+   "path": "src/components/contacts/contactsBaseSeries.ts",
+   "lines": 48,
+   "exports": [
+    "function rotuloBloco30d",
+    "function rotuloSemana12",
+    "function totalNaBase",
+    "function crescimento12s",
+    "function novos30d"
+   ],
+   "doc": "contactsBaseSeries.ts — rótulos e leituras das séries de `contacts_stats_series`. Fica fora do .tsx porque o lint (react-refresh/only-export-components) só admite componente exportado em arquivo de componente.",
+   "calc_fns": [
+    {
+     "name": "totalNaBase",
+     "params": "totalAcumulado12s: number[]",
+     "body": "return totalAcumulado12s.length > 0 ? totalAcumulado12s[totalAcumulado12s.length - 1] : null;"
+    }
+   ]
+  },
   "src/components/contacts/contactsMotion.ts": {
    "path": "src/components/contacts/contactsMotion.ts",
    "lines": 117,
@@ -327294,6 +327434,19 @@
     "acompanha o tamanho real da página quando ela é menor",
     "sem contatos mostra ",
     "com contatos esconde o aviso de vazio e mantém os cartões"
+   ]
+  },
+  "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx": {
+   "path": "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "ContactBaseSeriesPanel",
+    "enquanto mede, não mostra número nenhum",
+    "falha de leitura aparece como falha, não como base vazia",
+    "mostra o total da base, as empresas, os novos de 30 dias e o crescimento",
+    "o interruptor de legados muda o recorte pedido ao banco",
+    "série vazia não afirma que a base está vazia"
    ]
   },
   "src/components/contacts/__tests__/ContactBulkTagDialog.test.tsx": {
@@ -328148,6 +328301,23 @@
     "ORDERED_CONTACT_TYPE_CONFIGS segue a ordem de CONTACT_TYPES",
     "VALID_TAB_TYPES = all + canônicos, sem tipos extintos",
     "badge de cada tipo tem cor de texto para os dois temas"
+   ]
+  },
+  "src/components/contacts/__tests__/contactsBaseSeries.test.ts": {
+   "path": "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "rotuloBloco30d",
+    "o índice 0 é o bloco mais antigo e o 6 é o mais recente",
+    "rotuloSemana12",
+    "o índice 11 é a semana atual",
+    "totalNaBase",
+    "o total de hoje é o último valor do acumulado",
+    "série vazia não vira zero — vira ",
+    "crescimento é o último menos o primeiro, e exige os dois extremos",
+    "novos30d",
+    "soma os 7 blocos"
    ]
   },
   "src/components/contacts/__tests__/contactsMotion.test.ts": {
@@ -379824,6 +379994,24 @@
     "useContactSource"
    ]
   },
+  "src/hooks/contacts/useContactsStatsSeries.ts": {
+   "path": "src/hooks/contacts/useContactsStatsSeries.ts",
+   "lines": 77,
+   "exports": [
+    "interface ContactsStatsSeries",
+    "function mapContactsStatsSeries",
+    "function useContactsStatsSeries"
+   ],
+   "rpc": [
+    "contacts_stats_series"
+   ],
+   "hooks": [
+    "useContactsStatsSeries"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/contacts/useContactsV2Flags.ts": {
    "path": "src/hooks/contacts/useContactsV2Flags.ts",
    "lines": 85,
@@ -379934,6 +380122,24 @@
     "destaca o trecho no meio do texto e todas as repetições",
     "trata caractere especial do termo como texto (não como expressão regular)",
     "sem termo ou sem trecho, devolve o texto inteiro sem destaque (e vazio para campo ausente)"
+   ]
+  },
+  "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx": {
+   "path": "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+   "lines": 114,
+   "is_test": true,
+   "rule_comments": [
+    "* Resposta real de produção em 06/12/2026, somente leitura, sem legados. */"
+   ],
+   "tests": [
+    "useContactsStatsSeries",
+    "chama a RPC com o recorte pedido pela tela",
+    "incluir legados muda o argumento da RPC",
+    "entrega as séries de produção no formato da tela",
+    "falha de leitura não entrega base vazia",
+    "mapContactsStatsSeries",
+    "jsonb_agg nulo vira série vazia, nunca [0]",
+    "número em texto vira número e valor sujo não vira NaN"
    ]
   },
   "src/hooks/contacts/__tests__/useContactsV2Flags.test.tsx": {
@@ -446658,10 +446864,25 @@
   }
  },
  "git": {
-  "sha": "835fa2d6b613c2f8371fcd23801a54886659962d",
+  "sha": "1392eeb5ef809ad8569740167f808af1359a40b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1392eeb",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)",
+    "files": [
+     "src/components/contacts/ContactBaseSeriesPanel.tsx",
+     "src/components/contacts/ContactContentArea.tsx",
+     "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+     "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+     "src/components/contacts/contactsBaseSeries.ts",
+     "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+     "src/hooks/contacts/useContactsStatsSeries.ts"
+    ]
+   },
    {
     "sha": "835fa2d",
     "date": "2026-12-06",
@@ -447007,22 +447228,12 @@
      "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
      "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql"
     ]
-   },
-   {
-    "sha": "5d94f57",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    3
+    2
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -447031,6 +447242,34 @@
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/components/contacts/ContactBaseSeriesPanel.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/ContactContentArea.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
+    1
+   ],
+   [
+    "src/components/contacts/contactsBaseSeries.ts",
+    1
+   ],
+   [
+    "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/contacts/useContactsStatsSeries.ts",
+    1
    ],
    [
     "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
@@ -447070,34 +447309,6 @@
    ],
    [
     "src/components/inbox/chat/MessageSendHistorySheet.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/MessageHoverToolbar.historico-envio.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/MessageSendHistorySheet.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/messageSendTimeline.ts",
-    1
-   ],
-   [
-    "src/hooks/inbox/useMessageSendAttempts.ts",
-    1
-   ],
-   [
-    "src/hooks/admin/useAiKillSwitch.ts",
-    1
-   ],
-   [
-    "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
     1
    ]
   ]

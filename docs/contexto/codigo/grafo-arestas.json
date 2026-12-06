@@ -1536,6 +1536,14 @@
    "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/contacts/ContactBaseSeriesPanel.tsx": [
+   "src/components/contacts/contactsBaseSeries.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/contacts/useContactsStatsSeries.ts"
+  ],
   "src/components/contacts/ContactBulkTagDialog.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1586,6 +1594,7 @@
   ],
   "src/components/contacts/ContactContentArea.tsx": [
    "src/components/contacts/ContactAnalyticsDashboard.tsx",
+   "src/components/contacts/ContactBaseSeriesPanel.tsx",
    "src/components/contacts/ContactCard.tsx",
    "src/components/contacts/ContactEmptyState.tsx",
    "src/components/contacts/ContactGroupedList.tsx",
@@ -9246,6 +9255,10 @@
   ],
   "src/hooks/contacts/useContactSource.ts": [
    "src/hooks/system/useCRMIntegrationEnabled.ts"
+  ],
+  "src/hooks/contacts/useContactsStatsSeries.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/contacts/useContactsV2Flags.ts": [
    "src/hooks/system/useFeatureFlag.ts"

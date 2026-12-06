@@ -1545,9 +1545,9 @@
   },
   {
    "modulo": "components/contacts",
-   "arquivos": 55,
-   "testes": 65,
-   "linhas": 10665,
+   "arquivos": 57,
+   "testes": 67,
+   "linhas": 10900,
    "itens_menu": [
     "Contatos"
    ],
@@ -1555,7 +1555,7 @@
     "contacts"
    ],
    "rotas_http": [],
-   "componentes": 44,
+   "componentes": 45,
    "hooks_locais": [
     "useActionFeedback",
     "useAddressAutocomplete",
@@ -1585,6 +1585,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -1668,6 +1669,7 @@
     "app_bootstrap",
     "can_delete_contacts",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_searchbox_sessions_this_month",
     "delete_contact",
     "delete_contacts",
@@ -3899,6 +3901,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -4527,6 +4530,7 @@
     "close_conversation_atomic",
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
@@ -6110,6 +6114,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -6576,6 +6581,7 @@
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
@@ -10493,9 +10499,9 @@
   },
   {
    "modulo": "hooks/contacts",
-   "arquivos": 4,
-   "testes": 4,
-   "linhas": 428,
+   "arquivos": 5,
+   "testes": 5,
+   "linhas": 505,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10505,6 +10511,7 @@
     "useCRMIntegrationEnabled",
     "useContactSearchV2",
     "useContactSource",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContainerColumns",
     "useEvaluatedFeatureFlags",
@@ -10524,6 +10531,7 @@
    "hooks_definidos": [
     "useContactSearchV2",
     "useContactSource",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContainerColumns"
    ],
@@ -10546,6 +10554,7 @@
    "rpcs": [
     "can_delete_contacts",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
@@ -10569,16 +10578,22 @@
    "diretos": {
     "edges": [],
     "tabelas": [],
-    "rpcs": []
+    "rpcs": [
+     "contacts_stats_series"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/contacts"
    ],
    "depende_de_modulos": [
     "hooks/system",
+    "integrations/supabase",
+    "lib",
     "services"
    ],
-   "pacotes_externos": []
+   "pacotes_externos": [
+    "@tanstack/react-query"
+   ]
   },
   {
    "modulo": "hooks/copilot",
@@ -13124,6 +13139,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -13853,6 +13869,7 @@
     "close_conversation_atomic",
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
@@ -14912,6 +14929,7 @@
     "hooks/chat",
     "hooks/communication",
     "hooks/connections",
+    "hooks/contacts",
     "hooks/copilot",
     "hooks/crm",
     "hooks/dashboard",
@@ -15128,6 +15146,7 @@
     "hooks/chat",
     "hooks/communication",
     "hooks/connections",
+    "hooks/contacts",
     "hooks/copilot",
     "hooks/crm",
     "hooks/dashboard",
@@ -15827,6 +15846,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -16482,6 +16502,7 @@
     "close_conversation_atomic",
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
@@ -17307,6 +17328,7 @@
     "useContactsKpi",
     "useContactsMotion",
     "useContactsSearch",
+    "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -17976,6 +17998,7 @@
     "close_conversation_atomic",
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
+    "contacts_stats_series",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
