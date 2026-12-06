@@ -13,6 +13,11 @@ import type { TeamConversation } from '@/hooks/chat/useTeamChat';
  * C-03 — o bloqueio oferece "Entrar via Código" (EnterDepartmentByCode): só o
  * não-membro vê o campo do código; o resgate chama a RPC pelo hook e recarrega
  * o perfil, para o gate `isChannelMember` abrir sem reload.
+ *
+ * Pedido de acesso — quem não tem código também precisa de caminho: o bloqueio
+ * oferece "Pedir acesso", que chama `request_department_access` com o id do
+ * departamento do canal e confirma apenas que o PEDIDO foi registrado (a RPC não
+ * diz quantos responsáveis foram avisados).
  */
 const h = vi.hoisted(() => {
   const headerProps: { current: Record<string, unknown> | null } = { current: null };
@@ -50,7 +55,13 @@ const h = vi.hoisted(() => {
     error: null as Error | null,
     mutateAsync: vi.fn(() => Promise.resolve({ departmentId: 'dep-suporte' })),
   };
-  return { headerProps, panel, redeem, refreshProfile: vi.fn(() => Promise.resolve()) };
+  const request = {
+    isPending: false,
+    isSuccess: false,
+    error: null as Error | null,
+    mutate: vi.fn(),
+  };
+  return { headerProps, panel, redeem, request, refreshProfile: vi.fn(() => Promise.resolve()) };
 });
 
 vi.mock('../useTeamChatPanel', () => ({ useTeamChatPanel: () => h.panel }));
@@ -69,6 +80,9 @@ vi.mock('../AddMembersDialog', () => ({ AddMembersDialog: () => null }));
 vi.mock('@/hooks/team-chat/useRedeemDepartmentInvite', () => ({
   useRedeemDepartmentInvite: () => h.redeem,
 }));
+vi.mock('@/hooks/team-chat/useRequestDepartmentAccess', () => ({
+  useRequestDepartmentAccess: () => h.request,
+}));
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ refreshProfile: h.refreshProfile }) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn(), storage: { from: vi.fn() } },
@@ -84,7 +98,13 @@ function renderPanel(departmentId: string) {
 }
 
 describe('TeamChatPanel — cabeçalho na visão bloqueada (B7)', () => {
-  beforeEach(() => { h.headerProps.current = null; vi.clearAllMocks(); });
+  beforeEach(() => {
+    h.headerProps.current = null;
+    h.request.isPending = false;
+    h.request.isSuccess = false;
+    h.request.error = null;
+    vi.clearAllMocks();
+  });
 
   it('não-membro não vê busca nem adicionar membros, e não recebe silenciar', () => {
     renderPanel('dep-suporte');
@@ -116,5 +136,30 @@ describe('TeamChatPanel — cabeçalho na visão bloqueada (B7)', () => {
   it('C-03: membro não vê o campo do código', () => {
     renderPanel('dep-vendas');
     expect(screen.queryByRole('textbox', { name: 'Código do convite' })).toBeNull();
+  });
+
+  it('não-membro pede acesso e a RPC recebe o departamento DO CANAL', () => {
+    renderPanel('dep-suporte');
+    fireEvent.click(screen.getByRole('button', { name: 'Pedir acesso' }));
+    // O id tem de ser o do canal bloqueado, não o departamento do próprio perfil.
+    expect(h.request.mutate).toHaveBeenCalledWith({ departmentId: 'dep-suporte' });
+  });
+
+  it('depois do pedido confirma apenas que foi REGISTRADO e não repete o envio', () => {
+    h.request.isSuccess = true;
+    renderPanel('dep-suporte');
+
+    expect(screen.getByRole('status')).toHaveTextContent('Pedido de acesso registrado.');
+    // A RPC não informa quantos responsáveis existem: a tela não pode afirmar que
+    // alguém foi notificado (departamento sem admin/supervisor avisa ninguém).
+    expect(screen.queryByText(/notificad/i)).toBeNull();
+    expect(screen.queryByText(/avisad/i)).toBeNull();
+    // Segundo clique criaria outra rodada de notificações e outra auditoria.
+    expect(screen.getByRole('button', { name: 'Pedir acesso' })).toBeDisabled();
+  });
+
+  it('membro não vê o botão de pedir acesso', () => {
+    renderPanel('dep-vendas');
+    expect(screen.queryByRole('button', { name: 'Pedir acesso' })).toBeNull();
   });
 });
