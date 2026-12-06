@@ -20,7 +20,7 @@ vi.mock('@/hooks/crm/useContactNotes', async () => {
   const actual = await vi.importActual<typeof import('@/hooks/crm/useContactNotes')>('@/hooks/crm/useContactNotes');
   return { ...actual, useContactNotes: (...args: unknown[]) => mockUseContactNotes(...args) };
 });
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: (...args: unknown[]) => mockUseMyWorkItems(...args),
 }));
 vi.mock('@/hooks/crm/useContactSummaryNote', () => ({

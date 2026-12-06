@@ -705,8 +705,8 @@
       "sha256": "fad7e22cb3b9404838fb7458c2952187004a8cb155c9aa9b96bdf1df30e74dd5"
     },
     {
-      "path": "src/components/tasks/TasksModule.tsx",
-      "sha256": "cffcdae5df1d1386e4524b51bf6ded7614b63b87006ea4dfe8fa1a5d19a00494"
+      "path": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
+      "sha256": "6f6eee5047c32865b3e8e7fbe8e3caaed295046749501529783aac70842915ed"
     },
     {
       "path": "src/components/team-chat/DepartmentManagementDialog.tsx",
@@ -1151,6 +1151,10 @@
     {
       "path": "src/types/chat.ts",
       "sha256": "1169412a0fa30ef18aed892f26133a491bed97a3a78c4612925dc690a06c2122"
+    },
+    {
+      "path": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
+      "sha256": "deec09d02b1bd513b43bd835c633f2bdcbaf6d0f6b0c395fe2c21a426aa67a0d"
     },
     {
       "path": "supabase/functions/_shared/ai-feature-flags.ts",
@@ -5461,7 +5465,7 @@
       "contextHash": "fe1831044ca01bb6938ab6881bdb09e3cfba0cde0ac9adeec94a1c9ed87988b7"
     },
     {
-      "file": "src/components/tasks/TasksModule.tsx",
+      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
       "line": 272,
       "column": 15,
       "endLine": 272,
@@ -5475,7 +5479,7 @@
       "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
     },
     {
-      "file": "src/components/tasks/TasksModule.tsx",
+      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
       "line": 272,
       "column": 39,
       "endLine": 272,
@@ -7895,6 +7899,34 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "de742c888a174b7aa9f913090029252993b8a1ebbb3743787e1bb05b15eb3684",
       "contextHash": "1a4178b5e26e59395602d695cec3276350618ccad10fd725467c45857ef3f061"
+    },
+    {
+      "file": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
+      "line": 12,
+      "column": 18,
+      "endLine": 12,
+      "endColumn": 21,
+      "severity": 2,
+      "ruleId": "@typescript-eslint/no-explicit-any",
+      "messageId": "unexpectedAny",
+      "message": "Unexpected any. Specify a different type.",
+      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
+      "lineHash": "7f12dbec42f7f1ccf05c6ade9f604bec1310c4c8338652a8461cc0457b6ad869",
+      "contextHash": "0af577c09ddbf7022ee4844d3942e1bc2230be930a63ef2c2cd0d07845235503"
+    },
+    {
+      "file": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
+      "line": 43,
+      "column": 62,
+      "endLine": 43,
+      "endColumn": 65,
+      "severity": 2,
+      "ruleId": "@typescript-eslint/no-explicit-any",
+      "messageId": "unexpectedAny",
+      "message": "Unexpected any. Specify a different type.",
+      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
+      "lineHash": "771575065c9cfda8b845422aeaa3dbd144ac26cac6e5faa0fe06b6afb23fa209",
+      "contextHash": "796d0d7457ae271cfaabdb94642cab73df4e9f366540c8aebb0f63c125cfaa5f"
     },
     {
       "file": "supabase/functions/_shared/ai-feature-flags.ts",

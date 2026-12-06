@@ -1,5 +1,9 @@
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import React from 'react';
+// Tarefas = cópia vendor do promo-tarefas: a ponte registra o adaptador do Zapp antes de
+// qualquer tela do módulo montar (o import dinâmico abaixo aponta o componente real,
+// que é o que o layout-guard audita).
+import '@/integrations/promo-tarefas';
 
 // Lazy-loaded views with automatic retry (3 attempts with backoff)
 export const RealtimeInboxView = lazyWithRetry(() => import('@/components/inbox/RealtimeInboxView').then(m => ({ default: m.RealtimeInboxView })));
@@ -19,7 +23,7 @@ export const GroupsView = lazyWithRetry(() => import('@/components/groups/Groups
 export const TranscriptionsHistoryView = lazyWithRetry(() => import('@/components/transcriptions/TranscriptionsHistoryView').then(m => ({ default: m.TranscriptionsHistoryView })));
 export const AdvancedReportsView = lazyWithRetry(() => import('@/components/reports/AdvancedReportsView').then(m => ({ default: m.AdvancedReportsView })));
 export const SecurityView = lazyWithRetry(() => import('@/components/security/SecurityView').then(m => ({ default: m.SecurityView })));
-export const TasksModule = lazyWithRetry(() => import('@/components/tasks/TasksModule').then(m => ({ default: m.TasksModule })));
+export const TasksModule = lazyWithRetry(() => import('@/vendor/promo-tarefas/components/tasks/TasksModule').then(m => ({ default: m.TasksModule })));
 export const SystemFeaturesView = lazyWithRetry(() => import('@/components/docs/SystemFeaturesView').then(m => ({ default: m.SystemFeaturesView })));
 export const ChatbotFlowsView = lazyWithRetry(() => import('@/components/chatbot/ChatbotFlowsView').then(m => ({ default: m.ChatbotFlowsView })));
 export const AutomationsManager = lazyWithRetry(() => import('@/components/automations/AutomationsManager').then(m => ({ default: m.AutomationsManager })));

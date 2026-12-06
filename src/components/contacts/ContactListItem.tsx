@@ -11,7 +11,7 @@ import {
   Building2, ArrowUpRight,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { usePointerCoarse } from '@/components/tasks/shared/pointerMedia';
+import { usePointerCoarse } from '@/integrations/promo-tarefas';
 import { HighlightText } from './HighlightText';
 import { ContactPortrait } from './ContactPortrait';
 import { toContactDisplay } from './contactDisplay';
