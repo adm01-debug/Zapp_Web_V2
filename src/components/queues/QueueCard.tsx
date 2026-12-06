@@ -4,12 +4,19 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Plus, MoreVertical, Edit, Trash2, Users, Clock, MessageSquare, UserMinus, Eye, Target } from 'lucide-react';
+import { Plus, MoreVertical, Edit, Trash2, Users, Clock, MessageSquare, UserMinus, Eye, Target, Timer } from 'lucide-react';
 import type { QueueWithMembers } from '@/hooks/business/useQueues';
+import type { QueueWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
+import { formatSegundos } from '@/lib/formatDuration';
 
 interface QueueCardProps {
   queue: QueueWithMembers;
   alertCount: number;
+  /** Medição do servidor (`inbox_wait_summary`); ausente = a fila não tem conversa aberta. */
+  espera?: QueueWaitSummary;
+  esperaCarregando?: boolean;
+  /** Texto do erro quando a medição não pôde ser lida — nunca exibir 0 nesse caso. */
+  esperaErro?: string | null;
   onAddMember: (queue: QueueWithMembers) => void;
   onRemoveMember: (queueId: string, profileId: string) => void;
   onSetGoals: (queue: QueueWithMembers) => void;
@@ -17,7 +24,7 @@ interface QueueCardProps {
   onDelete: (queue: QueueWithMembers) => void;
 }
 
-export function QueueCard({ queue, alertCount, onAddMember, onRemoveMember, onSetGoals, onEdit, onDelete }: QueueCardProps) {
+export function QueueCard({ queue, alertCount, espera, esperaCarregando = false, esperaErro = null, onAddMember, onRemoveMember, onSetGoals, onEdit, onDelete }: QueueCardProps) {
   const navigate = useNavigate();
   const activeMembers = queue.members.filter(m => m.is_active && m.profile?.is_active);
 
@@ -88,6 +95,29 @@ export function QueueCard({ queue, alertCount, onAddMember, onRemoveMember, onSe
         <div className="flex items-center justify-between pt-2 border-t border-border/20">
           <span className="text-sm text-muted-foreground">Tempo máximo de espera</span>
           <Badge variant="secondary" className="bg-muted/30 text-foreground">{queue.max_wait_time_minutes} min</Badge>
+        </div>
+        {/* Medição real do servidor (RPC `inbox_wait_summary`): a linha acima é o LIMITE
+            configurado da fila, não o que está acontecendo agora. */}
+        <div className="pt-2 border-t border-border/20" data-testid={`queue-espera-${queue.id}`}>
+          <div className="flex items-center gap-2 text-muted-foreground mb-1"><Timer className="w-4 h-4" /><span className="text-xs uppercase tracking-wide">Espera agora (medida)</span></div>
+          {esperaErro ? (
+            <p className="text-sm text-destructive">{esperaErro}</p>
+          ) : esperaCarregando ? (
+            <p className="text-sm text-muted-foreground">Medindo…</p>
+          ) : !espera ? (
+            <p className="text-sm text-muted-foreground">Sem conversa aberta nesta fila</p>
+          ) : (
+            <>
+              <p className="text-sm text-foreground">
+                {espera.waitingCount > 0 && espera.maxWaitSeconds !== null
+                  ? `${espera.waitingCount} em espera · a mais antiga há ${formatSegundos(espera.maxWaitSeconds)}`
+                  : 'Ninguém em espera agora'}
+              </p>
+              {espera.avgOpenSeconds !== null && (
+                <p className="text-xs text-muted-foreground">Idade média das conversas abertas: {formatSegundos(espera.avgOpenSeconds)}</p>
+              )}
+            </>
+          )}
         </div>
       </CardContent>
     </Card>
