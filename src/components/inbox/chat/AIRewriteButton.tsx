@@ -69,6 +69,12 @@ export function AIRewriteButton({ inputValue, onRewrite, contactName }: AIRewrit
         onRewrite(data.enhanced);
         setDesfazer({ original: textoDoClique, aplicado: data.enhanced });
         setIsOpen(false);
+        // IA-073: quando a IA troca um valor, a edge devolve o original com o
+        // motivo. Dizer "reescrita com sucesso" esconderia o cancelamento.
+        if (data?.reverteuPorNumeros) {
+          toast.warning(data.aviso ?? 'A reescrita foi cancelada para não alterar valores como preço, prazo ou data.');
+          return;
+        }
         toast.success('Mensagem reescrita com IA!');
       } else if (data?.error) {
         toast.error(data.error);
