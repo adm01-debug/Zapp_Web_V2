@@ -66,6 +66,45 @@ test('403/429/5xx e falha de rede contam como transitórias; repositório ou tag
   assert.equal(falhaTransitoria('fatal: couldn\'t find remote ref refs/tags/v9.9.9'), false);
 });
 
+// O timeout do `execFileSync` nao produz texto do git: a mensagem e o codigo do
+// Node. Sem estes casos o retry acima nunca era acionado na falha mais comum do
+// runner, e o job reprovava na 1a tentativa (PR #3541, 02/12/2026).
+test('timeout e queda do processo do git (codigos do Node) contam como transitorias', () => {
+  for (const mensagem of [
+    'spawnSync /usr/bin/git ETIMEDOUT',
+    'spawnSync /usr/bin/git ECONNRESET',
+    'connect ECONNREFUSED 140.82.121.3:443',
+    'getaddrinfo EAI_AGAIN github.com',
+    'connect ENETUNREACH 140.82.121.3:443',
+  ]) assert.equal(falhaTransitoria(mensagem), true, mensagem);
+
+  // Nao pode virar vale-tudo: erro de pin continua definitivo.
+  assert.equal(falhaTransitoria('ENOENT: no such file or directory'), false);
+  assert.equal(falhaTransitoria('fatal: bad object HEAD'), false);
+});
+
+// A regressao que importa e de COMPORTAMENTO, nao de classificacao: com o
+// ETIMEDOUT fora da lista, `lsRemoteComRetry` devolvia o erro na 1a tentativa.
+test('ETIMEDOUT do execFileSync repete e devolve a saida quando a rede volta', async () => {
+  const esperas = [];
+  let chamadas = 0;
+  const saida = await lsRemoteComRetry('actions/checkout', 'v5.0.0', {
+    executar: () => {
+      chamadas += 1;
+      if (chamadas === 1) {
+        const erro = new Error('spawnSync /usr/bin/git ETIMEDOUT');
+        erro.code = 'ETIMEDOUT';
+        throw erro;
+      }
+      return 'sha123\trefs/tags/v5.0.0\n';
+    },
+    dormir: (ms) => { esperas.push(ms); return Promise.resolve(); },
+  });
+  assert.equal(chamadas, 2, 'antes da correcao parava em 1 chamada');
+  assert.deepEqual(esperas, [ESPERA_MS[0]], 'esperou o 1o backoff');
+  assert.match(saida, /refs\/tags\/v5\.0\.0/);
+});
+
 test('transitória repete com backoff e devolve a saída quando a rede volta', async () => {
   let execucoes = 0;
   const esperas = [];

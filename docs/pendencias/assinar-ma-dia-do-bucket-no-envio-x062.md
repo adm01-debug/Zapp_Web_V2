@@ -1,6 +1,6 @@
 # X062 — Assinar mídia do bucket no envio
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
@@ -38,3 +38,22 @@ X061
 
 - Referência talkx-media/… + nome do arquivo
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Implementado (2026-12-05)
+
+O upload sobe para `talkx-media`, e o envio (`supabase/functions/talkx-send`) assina o objeto
+antes de chamar o provedor. O que faltava não era código, era o bucket ? criado em X061
+(`20261204090000_x061_bucket_talkx_media.sql`, mergeado).
+
+- `parseTalkxMediaReference` (process-recipient.ts:74-86): aceita a referência nua
+  `talkx-media/<caminho>` e recusa `..`, `\`, `\0` e segmento vazio ? caminho inseguro nunca vira
+  objeto assinado.
+- `resolveTalkxMediaUrl` (process-recipient.ts:97-113): URL completa de bucket privado também
+  é assinada (300 s); a falha de assinatura **sobe** ? nunca se envia a URL crua de um objeto privado.
+- `mediaFileNameFromReference` (process-recipient.ts:126-147): para `document`, o provedor recebe o
+  nome do último segmento, sem query/fragmento (decodeURIComponent), sem inventar nome fixo.
+- Mesmo resolvedor serve o envio de campanha, o envio por destinatário e o `action=test`.
+
+**Verificado**: `deno test` em `supabase/functions/talkx-send/index.test.ts` ? 69 passaram, 0 falharam,
+com 9 casos X062 (travessia, `\`, segmento vazio, URL completa, falha do Storage elevando 502 sem POST
+ao provedor, e o documento chegando com URL assinada + nome).

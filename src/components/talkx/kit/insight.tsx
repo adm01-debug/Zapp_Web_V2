@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { Clock, MessageSquare, RefreshCw, MousePointerClick, Sparkles } from 'lucide-react';
+import { Clock, MessageSquare, RefreshCw, MousePointerClick, Sparkles, Users } from 'lucide-react';
 
 import { useTalkxAi } from '@/hooks/talkx/useTalkxAi';
 import { regraParaExplicar } from '@/hooks/talkx/talkxAiSuggestions';
 
 // ─── E92: InsightCard ──────────────────────────────────────────────────────────────────────
-export type InsightType = 'timing' | 'template' | 'reactivation' | 'links';
+export type InsightType = 'timing' | 'template' | 'reactivation' | 'links' | 'segment';
 export type InsightPriority = 'high' | 'medium' | 'low';
 
 const INSIGHT_ICON: Record<InsightType, LucideIcon> = {
@@ -14,6 +14,8 @@ const INSIGHT_ICON: Record<InsightType, LucideIcon> = {
   template: MessageSquare,
   reactivation: RefreshCw,
   links: MousePointerClick,
+  // X075: regra "campanha com segmento responde mais" (servidor).
+  segment: Users,
 };
 
 const INSIGHT_COLOR: Record<InsightPriority, string> = {

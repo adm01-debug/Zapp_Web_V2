@@ -12,6 +12,8 @@ import { PrimaryButton, GhostButton, Pill } from '@/components/dashboard/overvie
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useTalkXTemplates, type TalkXTemplate, type TemplateInput, type TemplateVariant } from '@/hooks/integrations/useTalkXTemplates';
+import { TalkXInteractiveEditor } from './TalkXInteractiveEditor';
+import { hydrateTalkxInteractive, validateTalkxInteractive, type TalkxInteractive } from './talkxInteractive';
 import { TalkXQueryBoundary } from './kit/states';
 import {
   useTalkXTemplateLibraryStats,
@@ -175,6 +177,8 @@ export function TalkXTemplateEditor({
   const { stats: libStats } = useTalkXTemplateLibraryStats(30, 3);
   const [statsDias, setStatsDias] = useState(30);
   const { stats: templateStats } = useTalkXTemplateStats(activeTemplateId, statsDias);
+  // X096: botoes/enquete do template (coluna `interactive` de talkx_templates).
+  const [eInteractive, setEInteractive] = useState<TalkxInteractive | null>(() => hydrateTalkxInteractive(editing?.interactive));
 
   // X091 — widget "Em andamento" do cabeçalho: a campanha em envio MAIS RECENTE
   // (`status='sending'`, por `started_at`). Sem campanha em envio ele não aparece.
@@ -222,6 +226,7 @@ export function TalkXTemplateEditor({
       || eMediaUrl !== (activeTemplate.media_url ?? '')
       || eMediaType !== (activeTemplate.media_type ?? '')
       || JSON.stringify(eCustomVars) !== JSON.stringify(activeTemplate.custom_variables ?? [])
+      || JSON.stringify(eInteractive) !== JSON.stringify(hydrateTalkxInteractive(activeTemplate.interactive))
     : eName.trim().length > 0 || eContent.trim().length > 0;
 
   const save = async () => {
@@ -235,6 +240,11 @@ export function TalkXTemplateEditor({
       toast.error('Envie um arquivo ou informe uma URL de mídia HTTPS válida.');
       return;
     }
+    const interactiveValidation = validateTalkxInteractive(eInteractive);
+    if (!interactiveValidation.ok) {
+      toast.error(interactiveValidation.errors[0] ?? 'Revise os botoes/enquete do template.');
+      return;
+    }
     setSaving(true);
     const payload: TemplateInput = {
       name: eName, description: eDesc || null, category: eCat, content: eContent,
@@ -242,6 +252,7 @@ export function TalkXTemplateEditor({
       media_type: eHasMedia && eMediaType ? eMediaType : null,
       tags: eTags, status: eStatus,
       custom_variables: eCustomVars,
+      interactive: (eInteractive ?? null) as TemplateInput['interactive'],
     };
     try {
       if (activeTemplateId) {
@@ -275,6 +286,7 @@ export function TalkXTemplateEditor({
     setEName(t.name); setEDesc(t.description ?? ''); setECat(t.category);
     setEContent(t.content); setEMediaUrl(t.media_url ?? ''); setEMediaType(t.media_type ?? '');
     setEHasMedia(!!t.media_url); setEStatus(t.status); setETags(t.tags ?? []); setECustomVars(t.custom_variables ?? []);
+    setEInteractive(hydrateTalkxInteractive(t.interactive));
     if (manterVariacoes) void loadVariants(t.id);
     if (manterHistorico) void fetchVersions(t.id);
   };
@@ -419,6 +431,7 @@ export function TalkXTemplateEditor({
     setEStatus(v.status as 'draft'|'review'|'approved');
     setEMediaUrl(v.media_url ?? ''); setEMediaType(v.media_type ?? ''); setEHasMedia(!!v.media_url);
     setETags(v.tags ?? []); setECustomVars(v.custom_variables ?? []);
+    setEInteractive(hydrateTalkxInteractive(activeTemplate?.interactive));
     setShowVersions(false);
   };
 
@@ -713,6 +726,14 @@ export function TalkXTemplateEditor({
             {eHasMedia && <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange} disabled={saving} />}
           </div>
 
+
+          {/* X096: botões/enquete do template — gravados na coluna `interactive`
+              e levados automaticamente para a campanha ao usar o template. */}
+          <div>
+            <p className="text-xs text-foreground-secondary mb-1.5">Botões e enquete</p>
+            <p className="text-2xs text-muted-foreground mb-2">Anexe até 3 botões ou uma enquete a esta mensagem. Ao escolher o template na campanha, eles vêm junto.</p>
+            <TalkXInteractiveEditor value={eInteractive} onChange={setEInteractive} messageBody={eContent} disabled={saving} />
+          </div>
 
           {/* E45: Variaveis customizadas */}
           <div>

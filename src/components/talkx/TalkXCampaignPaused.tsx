@@ -161,7 +161,7 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
   return (
     <TalkXQueryBoundary
       query={{ isLoading, isFetching, isError, error }}
-      entity="campanhas"
+      entity="as campanhas"
       onRetry={() => { void refetchCampaigns(); }}
       skeleton={<TalkXSkeletonRows rows={3} variant="cards" />}
       isEmpty={!campaign}

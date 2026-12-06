@@ -33,6 +33,23 @@ const h = vi.hoisted(() => ({
   role: { isAdmin: true, isSupervisor: true },
 }));
 
+/** Linha da RPC `talkx_suppression_list` — o contrato do servidor. */
+type RawRow = Record<string, unknown> & {
+  contacts?: { name?: string; phone?: string; company?: string | null; avatar_url?: string | null } | null;
+};
+
+const toRpcRow = (r: RawRow): Record<string, unknown> => ({
+  ...r,
+  contact_name: r.contacts?.name ?? null,
+  contact_email: null,
+  contact_avatar: r.contacts?.avatar_url ?? null,
+  phone: r.phone ?? r.contacts?.phone ?? null,
+  reason_label: null,
+  reason_tone: null,
+  campaign_name: null,
+  status: 'suprimido',
+});
+
 const BL = [
   { id: 'bl-1', contact_id: 'c1', phone: null, reason: 'Opt-out solicitado', reason_code: 'opt_out', blocked_by: 'p', created_at: '2026-09-01T10:00:00.000Z', origin: 'optout', campaign_id: null, expires_at: null, removed_by: null, removed_at: null, contacts: { name: 'Ana Souza', phone: '+5511999990001', company: 'ACME', avatar_url: null } },
   // Linha antiga sem reason_code: o uso cai no motivo de mesmo rótulo.
@@ -83,6 +100,17 @@ vi.mock('@/lib/supabaseHelpers', () => ({
     }),
   }),
 }));
+
+// X176 — a lista vem da RPC `talkx_suppression_list`.
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (importOriginal) => {
+  const orig = await importOriginal<Record<string, unknown>>();
+  return {
+    ...orig,
+    useTalkXSuppressionList: () => ({ rows: BL.map(toRpcRow), total: BL.length, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
+    useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: vi.fn() }),
+    useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
+  };
+});
 
 vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => h.role }));
 

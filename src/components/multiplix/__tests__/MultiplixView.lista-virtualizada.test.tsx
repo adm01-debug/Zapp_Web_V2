@@ -27,7 +27,19 @@ const state = vi.hoisted(() => ({
 
 // F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
 // teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+// EVO-2: a pressão de contato consulta o servidor (React Query). Estes casos
+// montam a view sem provider; a empresa não está acionada, então a lista vazia
+// é a resposta — e o alerta não aparece.
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
 
 vi.mock('@tanstack/react-virtual', () => ({
@@ -132,6 +144,14 @@ beforeEach(() => {
   );
   searchMock.mutateAsync.mockImplementation(async (filters: { page?: number; page_size?: number }) => slicePage(filters));
 });
+
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
 
 describe('MultiplixView — F74 lista virtualizada e "Selecionar todos os N resultados"', () => {
   it('renderiza só a janela do virtualizador e reserva a altura total com 5.000 linhas', async () => {

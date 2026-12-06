@@ -169,6 +169,9 @@ function destinatario(i: number) {
 // F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
 // teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
 vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -198,6 +201,10 @@ vi.mock('@tanstack/react-virtual', () => ({
 }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 vi.mock('@/hooks/integrations/useMultiplixAudience', () => ({
   useMultiplixRamos: () => ({ data: [], isLoading: false }),
@@ -276,6 +283,14 @@ beforeEach(() => {
 /* ------------------------------------------------------------------ *
  * As regras
  * ------------------------------------------------------------------ */
+
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
 
 describe('TL-038 (F70) — fundação visual: tokens reais e zero px arbitrário', () => {
   it('os tokens que a tela usa existem na folha que o app carrega (claro e escuro)', () => {

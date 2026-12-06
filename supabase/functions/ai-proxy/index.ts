@@ -585,6 +585,31 @@ async function isTestRequest(req: Request): Promise<boolean> {
  *
  * Falha FECHADA: erro na RPC nunca libera — 503, e nenhum fetch ao provedor.
  */
+/**
+ * IA-058 — finalidade (`use_for`) e modalidade da chamada, lidas do corpo por CLONE (a
+ * requisição original segue intacta para o parse do handler). São o que dizem ao guard
+ * QUAL capacidade checar no bloqueio por anomalia de consumo: sem elas o guard não
+ * sabe qual `(modality, purpose)` está pausada. Corpo ilegível devolve `null` — o
+ * handler responde 400 logo abaixo, antes de qualquer chamada ao provedor.
+ */
+const AI_PROXY_PURPOSES = new Set(['copilot', 'analysis', 'summary', 'tagging', 'auto_reply']);
+
+async function espiarPedidoDeIA(req: Request): Promise<{ purpose: string | null; modality: string }> {
+  try {
+    const raw = (await req.clone().json()) as Record<string, unknown> | null;
+    if (raw === null || typeof raw !== 'object') return { purpose: null, modality: 'text' };
+    const useFor = raw['use_for'];
+    const purpose = typeof useFor === 'string' && AI_PROXY_PURPOSES.has(useFor) ? useFor : 'copilot';
+    // Mesmo critério do handler: conteúdo em PARTES (não texto puro) é vision.
+    const messages = Array.isArray(raw['messages']) ? (raw['messages'] as unknown[]) : [];
+    const temParte = messages.some((m) =>
+      m !== null && typeof m === 'object' && Array.isArray((m as Record<string, unknown>)['content']));
+    return { purpose, modality: temParte ? 'vision' : 'text' };
+  } catch {
+    return { purpose: null, modality: 'text' };
+  }
+}
+
 async function exigirDiagnosticoAutorizado(req: Request, userId: string): Promise<Response | null> {
   try {
     const chamador = await createAuthedClient(req);
@@ -609,9 +634,23 @@ export async function handleAiProxy(req: Request): Promise<Response> {
   // de admin/supervisor via RPC, com falha FECHADA. Para requisições comuns o
   // guard roda exatamente como antes (mesma ordem/status).
   const pedidoDeDiagnostico = await isTestRequest(req);
+  // Uma só leitura do corpo (clone) alimenta o bloqueio de capacidade (IA-058).
+  const pedidoDeIA = espiarPedidoDeIA(req);
+  // Resolvida UMA vez: o log do stream é assíncrono e não pode depender de nova leitura.
+  const modalidadeDoPedido = (await pedidoDeIA).modality;
   const guarda = pedidoDeDiagnostico
     ? await exigirDiagnosticoAutorizado(req, __uid)
-    : await enforceAiGuards({ functionName: "ai-proxy", userId: __uid, req });
+    // IA-058: a finalidade (`use_for`) e a modalidade do pedido vão para o guard, que
+    // recusa SÓ a capacidade bloqueada por anomalia de consumo. `test` é diagnóstico
+    // de admin e não chama a IA em produção; a leitura do corpo é feita sem consumir o
+    // stream porque o handler já clona a requisição adiante.
+    : await enforceAiGuards({
+      functionName: "ai-proxy",
+      userId: __uid,
+      req,
+      aiPurpose: (await pedidoDeIA).purpose,
+      aiModality: (await pedidoDeIA).modality,
+    });
   if (guarda) return guarda;
 
   const log = new Logger("ai-proxy");
@@ -900,7 +939,10 @@ export async function handleAiProxy(req: Request): Promise<Response> {
         providerType: usedFallback ? null : providerType,
         providerName: usedFallback && fallbackTo !== null ? fallbackTo.name : providerName,
         purpose,
-        modality: 'text',
+        // IA-058 — a modalidade REAL vai ao log: é por (modality, purpose) que o
+      // bloqueio por anomalia pausa exatamente a capacidade afetada. 'text' fixo faria
+      // uma visão bloqueada recusar chamada de texto.
+      modality: modalidadeDoPedido,
         modelRequested: routing.model,
         fallbackUsed: usedFallback,
         model: modelUsed,
@@ -930,7 +972,10 @@ export async function handleAiProxy(req: Request): Promise<Response> {
           providerType: usedFallback ? null : providerType,
           providerName: usedFallback && fallbackTo !== null ? fallbackTo.name : providerName,
           purpose,
-          modality: 'text',
+          // IA-058 — a modalidade REAL vai ao log: é por (modality, purpose) que o
+      // bloqueio por anomalia pausa exatamente a capacidade afetada. 'text' fixo faria
+      // uma visão bloqueada recusar chamada de texto.
+      modality: modalidadeDoPedido,
           modelRequested: routing.model,
           fallbackUsed: usedFallback,
           model: modelUsed,
@@ -976,7 +1021,10 @@ export async function handleAiProxy(req: Request): Promise<Response> {
       providerType: usedFallback ? null : providerType,
       providerName: usedFallback && fallbackTo !== null ? fallbackTo.name : providerName,
       purpose,
-      modality: 'text',
+      // IA-058 — a modalidade REAL vai ao log: é por (modality, purpose) que o
+      // bloqueio por anomalia pausa exatamente a capacidade afetada. 'text' fixo faria
+      // uma visão bloqueada recusar chamada de texto.
+      modality: modalidadeDoPedido,
       modelRequested: routing.model,
       fallbackUsed: usedFallback,
       model: model || modelUsed || null,

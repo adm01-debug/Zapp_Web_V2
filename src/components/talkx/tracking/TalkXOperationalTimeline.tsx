@@ -83,7 +83,7 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
 
       <TalkXQueryBoundary
         query={{ isLoading: card.isLoading, isFetching: card.isFetching, isError: card.isError, error: card.error }}
-        entity="atividades da campanha"
+        entity="as atividades da campanha"
         onRetry={() => { void card.refetch(); }}
         skeleton={<TalkXSkeletonRows rows={3} />}
         isEmpty={card.items.length === 0}
@@ -118,7 +118,7 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
           <div className="flex-1 overflow-y-auto px-4 py-3">
             <TalkXQueryBoundary
               query={{ isLoading: panel.isLoading, isFetching: panel.isFetching, isError: panel.isError, error: panel.error }}
-              entity="atividades da campanha"
+              entity="as atividades da campanha"
               onRetry={() => { void panel.refetch(); }}
               skeleton={<TalkXSkeletonRows rows={5} />}
               isEmpty={panel.items.length === 0}

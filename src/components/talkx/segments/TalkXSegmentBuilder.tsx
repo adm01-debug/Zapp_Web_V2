@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowLeft, BarChart3, Bookmark, Check, ChevronDown, ChevronUp, Copy, MoreVertical, Plus, RefreshCw, Redo2, Sparkles, Trash2, Undo2, X,
+  ArrowLeft, BarChart3, Bookmark, Check, ChevronDown, ChevronUp, Copy, MoreVertical, Plus, RefreshCw, Redo2, Sparkles, Trash2, Undo2, Users, X,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -45,10 +45,15 @@ export interface TalkXSegmentBuilderProps {
    * edição não salva, ou libera direto (`proceed`) quando está limpo.
    */
   onGuardChange?: (guard: (proceed: () => void) => void) => void;
+  /**
+   * X109: sub-abas "Prévia e Contatos"/"Sobreposição" abaixo do Resumo. Só o
+   * proprietário monta (o pai decide); passa o segmento salvo e os demais.
+   */
+  audienceTabs?: React.ReactNode;
 }
 
 export function TalkXSegmentBuilder({
-  initial, isNew, saving, existingNames = [], onSave, onCancel, sideList, sideListButton, onGuardChange,
+  initial, isNew, saving, existingNames = [], onSave, onCancel, sideList, sideListButton, onGuardChange, audienceTabs,
 }: TalkXSegmentBuilderProps) {
   const [state, dispatch] = React.useReducer(segmentBuilderReducer, initial, createBuilderState);
   const { name, description, rules } = state;
@@ -400,7 +405,7 @@ export function TalkXSegmentBuilder({
           {incompleteCount > 0 && (
             <p className="text-2xs text-dash-amber mt-2">{incompleteCount} condição(ões) incompleta(s) fora da estimativa</p>
           )}
-          {est?.sample && est.sample.length > 0 && (
+          {est?.sample && est.sample.length > 0 && !audienceTabs && (
             <div className="mt-3">
               <p className="text-2xs text-foreground-secondary mb-1.5">Amostra de contatos (5)</p>
               {est.sample.map((c) => (
@@ -412,6 +417,10 @@ export function TalkXSegmentBuilder({
             </div>
           )}
         </RailCard>
+
+        {/* X109: a lista completa do público substitui a amostra de 5 quando o
+            segmento já existe (a Prévia pagina pela RPC e a Sobreposição compara). */}
+        {audienceTabs && <RailCard icon={Users} title="Público do segmento">{audienceTabs}</RailCard>}
       </div>
 
       <AlertDialog open={confirmExit} onOpenChange={(v) => { if (!v) { setConfirmExit(false); setPendingProceed(null); } }}>

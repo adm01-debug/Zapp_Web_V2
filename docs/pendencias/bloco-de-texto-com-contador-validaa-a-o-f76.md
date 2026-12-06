@@ -1,19 +1,24 @@
 # F76 — Bloco de texto com contador/validação
 
-- **Estado**: PARCIAL (01/12/2026) — PR #3482. Falta o contador × `max_chars` da conexão (F60).
+- **Estado**: ✅ IMPLEMENTADO (05/12/2026) — PR #3632.
   - A mensagem do Multiplix (`src/components/multiplix/MultiplixView.tsx`, região 02) trocou o `<Textarea>` cru pelo
-    `TalkXMessageEditor`: contador `usados/65536`, aviso "N acima do limite" e aviso de variável desconhecida ao digitar
+    `TalkXMessageEditor`: contador `usados/limite`, aviso "N acima do limite" e aviso de variável desconhecida ao digitar
     (conhecidas: `{{empresa}}`, `{{saudacao}}`, `{{data}}`, `{{data_atual}}`).
-  - Teto = `MULTIPLIX_MESSAGE_MAX_CHARS = 65_536`, o que o backend do Multiplix aceita de verdade:
+  - Teto base = `MULTIPLIX_MESSAGE_MAX_CHARS = 65_536`, o que o backend do Multiplix aceita de verdade:
     `message_template` `.max(65_536)` em `supabase/functions/multiplix-dispatch/index.ts`, `length(p_template) > 65536`
     na RPC `multiplix_create_draft` e `MAX_TEXT_CHARS = 65_536` em `supabase/functions/_shared/messaging/evolution-go.ts`.
     O 4096 é do Talk X (`MESSAGE_LIMIT`) e continua só lá.
-  - Acima de 65.536 os dois botões do rodapé travam. Botão e contador contam o mesmo texto (sem trim), então nunca
-    divergem.
-  - Variável desconhecida só AVISA, não bloqueia: `variables_snapshot` pode trazer chaves válidas. Chips continuam iguais.
-  - Falta (F60): contador × `max_chars` da conexão. O compositor não escolhe conexão (o worker usa a primeira conectada,
-    `supabase/functions/multiplix-send/index.ts:331-339`); conexão com teto menor que 65.536 continua recusada só no
-    envio. Depende de um seletor de conexão no compositor (decisão de produto).
+  - Acima do limite os dois botões do rodapé travam. Botão e contador contam o mesmo texto (sem trim), então nunca
+    divergem. Variável desconhecida só AVISA, não bloqueia: `variables_snapshot` pode trazer chaves válidas.
+  - **Fechamento do F60 × F76**: quando o operador escolhe a conexão no `MultiplixConnectionPicker` e ela informa
+    `capabilities.max_chars`, o limite passa a ser `min(max_chars_da_conexao, 65_536)` — contador e `canSubmit` usam o
+    mesmo `messageMaxChars`. Sem escolha (envio automático, worker usa a primeira conexão conectada,
+    `supabase/functions/multiplix-send/index.ts:331-339`) o teto continua 65.536, porque o compositor não sabe qual
+    conexão será usada.
+  - Testes: `src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx` — "usa o max_chars da
+    conexão escolhida como teto..." (100/100 habilita, 101/100 mostra "1 acima do limite" e desabilita os dois botões)
+    e "conexão automática (sem escolha) continua usando o teto do Multiplix". Suíte `src/components/multiplix`: 21
+    arquivos / 110 testes verdes; `tsc --noEmit` e `eslint` sem erro.
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 

@@ -7,9 +7,11 @@
 import { Activity, HelpCircle } from 'lucide-react';
 import { Pill } from '@/components/dashboard/overview/DashboardCard';
 import { RailCard, MetaRow, fmtDateTime } from '../talkxShared';
-import { deriveTalkXHealth, fmtRatePerMinute, type TalkXHealthInput } from './talkxHealth';
+import { deriveTalkXHealth, fmtRatePerMinute, type TalkXHealthInput, type TalkXHealthServerInput } from './talkxHealth';
 
 export interface TalkXHealthCardProps extends TalkXHealthInput {
+  /** X148: `health` da RPC `talkx_monitor_panel` — o motor classifica, o card só lê. */
+  server?: TalkXHealthServerInput | null;
   /** Rótulo do status da conexão WhatsApp da campanha (hook `useTalkXConnectionStatus`). */
   connectionLabel?: string | null;
   /** Taxa medida (msgs/min); null = sem envio para medir. */

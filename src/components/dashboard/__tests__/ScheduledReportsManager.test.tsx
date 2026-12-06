@@ -36,8 +36,8 @@ describe('ScheduledReportsManager — frequência "Personalizada"', () => {
     fireEvent.change(screen.getByPlaceholderText('Ex: Relatório semanal de performance'), {
       target: { value: 'Fechamento do mês' },
     });
-    fireEvent.change(screen.getByPlaceholderText('email1@empresa.com, email2@empresa.com'), {
-      target: { value: 'gestor@empresa.com' },
+    fireEvent.change(screen.getByPlaceholderText('email1@promobrindes.com.br, email2@promobrindes.com.br'), {
+      target: { value: 'gestor@promobrindes.com.br' },
     });
     fireEvent.click(screen.getByText('Criar relatório'));
 
@@ -45,7 +45,7 @@ describe('ScheduledReportsManager — frequência "Personalizada"', () => {
     expect(mocks.mutate.mock.calls[0][0]).toMatchObject({
       name: 'Fechamento do mês',
       frequency: 'custom',
-      recipients: ['gestor@empresa.com'],
+      recipients: ['gestor@promobrindes.com.br'],
     });
   });
 
@@ -55,7 +55,7 @@ describe('ScheduledReportsManager — frequência "Personalizada"', () => {
       name: 'Fechamento do mês',
       report_type: 'performance',
       frequency: 'custom',
-      recipients: ['gestor@empresa.com'],
+      recipients: ['gestor@promobrindes.com.br'],
       is_active: true,
       created_at: '2026-10-08T12:00:00.000Z',
     });
@@ -77,7 +77,7 @@ describe('ScheduledReportsManager — exclusão pede confirmação', () => {
       name: 'Fechamento do mês',
       report_type: 'performance',
       frequency: 'weekly',
-      recipients: ['gestor@empresa.com'],
+      recipients: ['gestor@promobrindes.com.br'],
       is_active: true,
       created_at: '2026-10-08T12:00:00.000Z',
     });

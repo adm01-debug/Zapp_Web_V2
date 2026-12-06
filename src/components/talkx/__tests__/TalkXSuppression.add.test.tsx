@@ -23,6 +23,23 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
  * Este arquivo prova o que o usuário vê e o que vai para o banco.
  */
 
+/** Linha da RPC `talkx_suppression_list` — o contrato do servidor. */
+type RawRow = Record<string, unknown> & {
+  contacts?: { name?: string; phone?: string; company?: string | null; avatar_url?: string | null } | null;
+};
+
+const toRpcRow = (r: RawRow): Record<string, unknown> => ({
+  ...r,
+  contact_name: r.contacts?.name ?? null,
+  contact_email: null,
+  contact_avatar: r.contacts?.avatar_url ?? null,
+  phone: r.phone ?? r.contacts?.phone ?? null,
+  reason_label: null,
+  reason_tone: null,
+  campaign_name: null,
+  status: 'suprimido',
+});
+
 const BL = [
   {
     id: 'bl-1',
@@ -56,6 +73,17 @@ const h = vi.hoisted(() => ({
   inserts: [] as Record<string, unknown>[],
   insertError: null as { code?: string; message: string } | null,
 }));
+
+// X176 — a lista vem da RPC `talkx_suppression_list`.
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (importOriginal) => {
+  const orig = await importOriginal<Record<string, unknown>>();
+  return {
+    ...orig,
+    useTalkXSuppressionList: () => ({ rows: BL.map(toRpcRow), total: BL.length, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
+    useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: vi.fn() }),
+    useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
+  };
+});
 
 vi.mock('@/integrations/supabase/client', () => {
   const contactsChain = () => {

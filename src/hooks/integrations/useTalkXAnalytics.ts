@@ -44,8 +44,9 @@ export interface TalkXAnalyticsTotals {
   reply_rate_pct: number;
   active?: number;
   /**
-   * Campos que a etapa X073 (banco) ainda acrescenta à RPC. Enquanto não vierem,
-   * o valor é nulo e a tela mostra "sem dados ainda" — nunca zero fabricado.
+   * Campos acrescentados pela X073 (`20261205230000_x073_overview_lidas_receita.sql`).
+   * Sem a migration aplicada eles não vêm: o valor é nulo e a tela mostra
+   * "sem dados ainda" — nunca zero fabricado.
    */
   read?: number | null;
   conversions?: number | null;
@@ -59,6 +60,9 @@ export interface TalkXAnalyticsDay {
   sent: number;
   delivered: number;
   replied: number;
+  /** Acrescentados pela X073; ausentes enquanto o banco não tiver a migration. */
+  read?: number;
+  conversions?: number;
 }
 
 export interface TalkXAnalyticsStats {

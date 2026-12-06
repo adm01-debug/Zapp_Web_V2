@@ -53,7 +53,6 @@ const PONTOS: Array<[string, number]> = [
   ['TextToSpeechButton.tsx', 1],
   ['chat/MessageHoverToolbar.tsx', 1],
   ['quick-replies/QuickReplyCardList.tsx', 1],
-  ['tabs/NotesTab.tsx', 3],
 ];
 
 function ler(arquivo: string): string {
@@ -80,7 +79,7 @@ describe('hoverActions — o padrão único', () => {
   });
 });
 
-describe('os 20 pontos do U1 passam pela constante', () => {
+describe('os pontos do U1 passam pela constante', () => {
   it.each(PONTOS)('%s usa hoverActions nas %i camada(s)', (arquivo, camadas) => {
     // Sem a linha de import: o que sobra são os usos reais na tela.
     const corpo = ler(arquivo).replace(/^import .*HOVER_REVEAL.*$/gm, '');
@@ -89,8 +88,9 @@ describe('os 20 pontos do U1 passam pela constante', () => {
     expect(corpo).not.toContain(CLASSE_ANTIGA);
   });
 
-  it('cobre os 20 pontos do levantamento, sem sobra', () => {
-    expect(PONTOS.reduce((soma, [, camadas]) => soma + camadas, 0)).toBe(20);
+  it('cobre os pontos do levantamento, sem sobra (NotesTab tem teste próprio)', () => {
+    // 17 pontos do U1 aqui + as 3 camadas do NotesTab, que hoje tem 5 (IA-094/IA-093).
+    expect(PONTOS.reduce((soma, [, camadas]) => soma + camadas, 0)).toBe(17);
   });
 });
 

@@ -101,6 +101,11 @@ beforeEach(() => {
   h.dispatch = disparo();
   h.recipients = { rows: [], total: 0, truncated: false };
 });
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — acessibilidade (TL-045/F86)', () => {
   it('não tem violação no axe', async () => {

@@ -30,8 +30,30 @@ export const COPILOT_CAPABILITY_KEY = "ai.capability.copilot_live";
 export const MAX_NEW_MESSAGES = 20;
 /** Mensagens anteriores ao cursor, só para ancorar o modelo. */
 export const MAX_CONTEXT_MESSAGES = 5;
-/** Teto de tokens de cada chamada (orçamento do generateWithRouting). */
-const BUDGET_TOKENS = 1_200;
+/*
+ * NÃO existe mais teto próprio de orçamento aqui.
+ *
+ * Havia `const BUDGET_TOKENS = 1_200` com o comentário "teto de tokens de cada
+ * chamada", mas `budgetTokens` não é teto por chamada: `ai_budget_reserve` soma as
+ * reservas VIVAS do dono (`status='reserved' AND expires_at > now()`), em TODAS as
+ * funções, e nega quando `somaViva + estimado > limite`. Dois efeitos tornavam 1.200
+ * impossível:
+ *
+ *  1. `estimateAiTokens` reserva 1.024 tokens de SAÍDA quando o chamador não passa
+ *     `need.outputTokens` — e este tick não passa. Sobravam 176 tokens para toda a
+ *     entrada (~704 caracteres de JSON), menos que o prompt do andar 1. Medido em
+ *     produção (7 dias, 02/12/2026): das 3.575 negações, 3.574 diziam `(0/1200)`,
+ *     ou seja a soma viva era ZERO e o ESTIMADO sozinho já estourava — negação
+ *     determinística, não excesso de uso.
+ *  2. o teto vale para a soma do dono em TODAS as funções, então qualquer outra
+ *     função do mesmo usuário (que usa o padrão de 200.000) deixava o copiloto sem
+ *     espaço. A única negação com soma viva diferente de zero registrou `(1143/1200)`.
+ *
+ * Sem a chave, o despacho cai no `DEFAULT_AI_BUDGET_TOKENS` de `ai-generate.ts`,
+ * igual às outras funções. O controle de CUSTO não é este: é o `enforceAiGuards` do
+ * `copilot-live` (kill switch de capacidade IA-009, rate limit por usuário IA-043 e
+ * cota diária por usuário × função IA-054). A reserva é guarda de CONCORRÊNCIA.
+ */
 
 /** Falha do TRABALHO (vira `failed` com este código no worker). */
 export class CopilotTickError extends Error {
@@ -408,7 +430,8 @@ export type CopilotGenerate = (params: {
   jobId: string;
   attempt: number;
   idempotencyKey: string;
-  budgetTokens: number;
+  /** Ausente = `DEFAULT_AI_BUDGET_TOKENS` do despacho. Ver o bloco do topo. */
+  budgetTokens?: number;
   system: string;
   messages: Array<{ role: "user"; content: string }>;
 }) => Promise<{ ok: boolean; data: Record<string, unknown> | null; model: string | null; errorCode?: string | null }>;
@@ -500,7 +523,6 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
     jobId: input.job.id,
     attempt: input.job.attemptCount,
     idempotencyKey: `${idem}:t1`,
-    budgetTokens: BUDGET_TOKENS,
     system: buildTier1System(s),
     messages: [{ role: "user", content: userContent }],
   });
@@ -533,7 +555,6 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
       jobId: input.job.id,
       attempt: input.job.attemptCount,
       idempotencyKey: `${idem}:t2`,
-      budgetTokens: BUDGET_TOKENS,
       system: buildTier2System(s, out1, allMoments),
       messages: [{ role: "user", content: userContent }],
     });

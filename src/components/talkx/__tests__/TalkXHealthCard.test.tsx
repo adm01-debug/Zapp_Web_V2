@@ -365,3 +365,62 @@ describe('TalkXLiveMonitor — o card de saúde usa o que a tela carrega (X148)'
     expect(screen.getByText('Taxa de envio (por minuto)')).toBeTruthy();
   });
 });
+
+// X148 — a coluna do servidor. A RPC `talkx_monitor_panel` já classifica o worker
+// (`health.worker_state`) e já emite a recomendação (`health.recommendation_code`);
+// antes disso esses dois campos morriam na borda do hook e o card recalculava tudo
+// no cliente. Estes casos cobrem a ponte.
+describe('TalkXHealthCard — estado do servidor (X148)', () => {
+  it('worker_state do servidor vence a derivação local', () => {
+    const now = Date.now();
+    // Localmente seria "stalled" (sem envio há 40 min, 40 pendentes); o servidor diz
+    // que está pausada automaticamente por janela de envio — e é ele quem manda.
+    renderCard({
+      status: 'paused',
+      lastActivityAt: new Date(now - 40 * MINUTE).toISOString(),
+      pending: 40,
+      nowMs: now,
+      server: { worker_state: 'paused_auto', pause_reason: 'send_window', recommendation_code: 'ok' },
+    });
+
+    expect(screen.getByText(/fora da janela de envio — volta sozinha/)).toBeTruthy();
+    expect(screen.queryByText(/Envio parado/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /Ver o que fazer/ })).toBeNull();
+  });
+
+  it('recommendation_code do servidor vira o alerta e o caminho de ajuda', () => {
+    renderCard({
+      status: 'sending',
+      lastActivityAt: new Date().toISOString(),
+      pending: 10,
+      server: { worker_state: 'stalled', recommendation_code: 'stalled' },
+      onOpenHelp: vi.fn(),
+    });
+
+    expect(screen.getByText(/O envio parou — ver o que fazer/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Ver o que fazer/ })).toBeTruthy();
+  });
+
+  it('recomendação de qualidade aparece sem trocar o selo do ritmo', () => {
+    renderCard({
+      status: 'sending',
+      lastActivityAt: new Date().toISOString(),
+      pending: 10,
+      server: { worker_state: 'sending', recommendation_code: 'high_failure' },
+    });
+
+    expect(screen.getByText(/Muitas falhas nos envios/)).toBeTruthy();
+    expect(screen.getByText('Enviando')).toBeTruthy();
+  });
+
+  it('worker_state fora do vocabulário do servidor cai na regra local', () => {
+    renderCard({
+      status: 'sending',
+      lastActivityAt: new Date().toISOString(),
+      pending: 10,
+      server: { worker_state: 'idle', recommendation_code: null },
+    });
+
+    expect(screen.getByText('Enviando normalmente')).toBeTruthy();
+  });
+});

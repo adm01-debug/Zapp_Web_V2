@@ -202,12 +202,14 @@ async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
 }
 
 export const useSLAHistory = (period: HistoryPeriod = '30d') => {
-  const { data = null, isLoading: loading } = useQuery({
+  // DASH-088: isError/error/refetch expostos para a tela separar falha de falta de amostra
+  // (mesmo contrato do useSLAMetrics). A forma de data/loading não muda.
+  const { data = null, isLoading: loading, isError, error, refetch } = useQuery({
     queryKey: ['sla-history', period],
     queryFn: () => fetchSLAHistory(period),
     staleTime: 60_000,
     refetchInterval: 120_000,
   });
 
-  return { data, loading };
+  return { data, loading, isError, error, refetch };
 };

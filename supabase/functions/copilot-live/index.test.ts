@@ -188,6 +188,8 @@ async function cenario<T>(rotas: Rotas, fn: (calls: Chamada[]) => Promise<T>): P
       return Promise.resolve(json([{ assigned_to: rotas.responsavelDoContato ?? PERFIL_ID }]));
     }
     if (url.includes("/rest/v1/copilot_insights")) return Promise.resolve(new Response(null, { status: 201 }));
+    // IA-058: guard pergunta se a capacidade está pausada — liberada neste cenário.
+    if (url.includes("/rpc/ai_capability_blocked")) return Promise.resolve(json(false, 200));
     if (url.includes("/rest/v1/rpc/")) return Promise.resolve(json({ code: "PGRST000", message: "rpc indisponivel no stub" }, 400));
     if (url.includes("/rest/v1/feature_flags")) {
       // enforceAiGuards (ai-feature-flags.ts): .maybeSingle() — ausência da

@@ -26,7 +26,8 @@ export type RuleField =
   | 'consent_status' | 'lead_score' | 'risk_score' | 'ai_priority' | 'ai_sentiment'
   | 'lead_origin' | 'updated_at' | 'created_at' | 'email'
   | 'city' | 'state' | 'assigned_to' | 'group_category'
-  | 'real_sector' | 'real_uf';
+  | 'real_sector' | 'real_uf'
+  | 'relationship_stage' | 'rfm_segment';
 export type RuleOp =
   | 'eq' | 'neq' | 'contains' | 'not_contains' | 'gt' | 'gte' | 'lt' | 'lte'
   | 'in_last_days' | 'not_in_last_days' | 'is_set' | 'is_empty';
@@ -84,11 +85,17 @@ export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'arr
   { value: 'group_category', label: 'Grupo', kind: 'enum', category: 'basico', options: GROUP_CATEGORIES.map((c) => c.value) },
   { value: 'email', label: 'E-mail', kind: 'text', category: 'basico' },
   { value: 'channel_type', label: 'Canal de origem', kind: 'text', category: 'basico' },
-  // Origem do lead: nada preenche contacts.lead_origin de forma padronizada no
-  // momento — filtrar por ela retornaria sempre vazio. Fica "em breve" até
-  // existir pipeline de atribuição de origem no banco.
-  { value: 'lead_origin', label: 'Origem do lead', kind: 'text', category: 'basico', comingSoon: true },
+  // X056 — a origem do lead passa a ser preenchida: `talkx_apply_contact_attributes_batch`
+  // reflete o `lead_source` do CRM 360 em `contacts.lead_origin` (lote de atributos),
+  // então filtrar por ela deixa de retornar sempre vazio.
+  { value: 'lead_origin', label: 'Origem do lead', kind: 'text', category: 'basico' },
   { value: 'assigned_to', label: 'Responsável', kind: 'uuid', category: 'comercial' },
+  // X126 ? estágio do funil e segmento RFM vivem na projeção comercial
+  // (`talkx_contact_attributes.relationship_stage` desde X037 e `rfm_segment`
+  // desde X040). O motor de audiência passou a ler os dois por LEFT JOIN
+  // (migration 20261205182000), então filtrar por eles deixa de ser inerte.
+  { value: 'relationship_stage', label: 'Estágio no funil', kind: 'enum', category: 'comercial' },
+  { value: 'rfm_segment', label: 'Segmento RFM', kind: 'enum', category: 'comercial' },
   // Tipos de contato e status de conversa vem das fontes canonicas: uma regra de segmento
   // nunca pode oferecer valor que o banco rejeita (a lista local tinha 'lead'/'sicoob_gifts',
   // extintos, e omitia 3 dos 6 tipos reais).
@@ -464,7 +471,13 @@ export async function fetchAudiencePage(rules: SegmentRules | null | undefined, 
 }
 
 /** Paginação Anterior/Próxima sobre fetchAudiencePage; a pilha de cursores zera quando as regras mudam. */
-export function useAudiencePage(rules: SegmentRules | null | undefined, pageSize = 25, enabled = true) {
+export function useAudiencePage(
+  rules: SegmentRules | null | undefined,
+  pageSize = 25,
+  enabled = true,
+  /** X109 — filtro por nome/telefone/e-mail aplicado sobre a página (o telefone chega mascarado). */
+  search: string = '',
+) {
   const rulesSig = JSON.stringify(rules ?? null);
   const [cursor, setCursor] = useState<{ forRules: string; stack: (string | null)[] }>({ forRules: rulesSig, stack: [null] });
   const stack = cursor.forRules === rulesSig ? cursor.stack : [null];
@@ -476,8 +489,18 @@ export function useAudiencePage(rules: SegmentRules | null | undefined, pageSize
     staleTime: 15_000,
   });
   const data = query.data;
+  // A busca não pode ir para a RPC (o keyset é do servidor, a paginação ficaria
+  // furada): filtra a página já carregada, o que basta para achar um contato na prévia.
+  const term = search.trim().toLowerCase();
+  const filtered = term && data
+    ? {
+        ...data,
+        rows: data.rows.filter((c) =>
+          [c.name, c.nickname, c.phone, c.company].some((v) => (v ?? '').toLowerCase().includes(term))),
+      }
+    : data;
   return {
-    data,
+    data: filtered,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     isError: query.isError,

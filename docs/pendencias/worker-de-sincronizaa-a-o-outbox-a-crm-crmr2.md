@@ -1,6 +1,6 @@
 # CRM-R2 — Worker de sincronização (outbox → CRM)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.6 CRM externo (Singu) — integração, sincronização e segurança
 
@@ -38,3 +38,30 @@ Joaquim + secrets EXTERNAL_
 
 - Fase 2 do runbook: lote manual, depois CRM_SYNC_WORKER_ENABLED=true
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Veredicto (05/12/2026) — causa raiz encontrada, fila estava parada
+
+**Medido em produção:** `feature_flags['crm.integration'] = true`, `crm_sync_outbox` com
+**474 pending / 6 failed / 1 dead_letter**, e `crm_sync_outbox_cron_enabled() = **FALSE**`.
+
+**Causa.** A migration `20261016011302_crm_sync_outbox_cron.sql` (HZ5-25) agenda os jobs
+`crm-sync-outbox` (2 min) e `crm-sync-outbox-cleanup` (diário), mas o próprio comentário dela
+diz que os dois segredos são criados **manualmente** no Vault — `crm_sync_outbox_url` e
+`crm_sync_outbox_cron_secret`. Esse passo manual não aconteceu. Sem eles
+`crm_sync_outbox_cron_enabled()` é FALSE e `trigger_crm_sync_outbox()` faz `RETURN 0` na primeira
+linha: nenhum item sai da fila, nada é apagado. É o "Lote 1 manual + ligar variável" que o estado
+conferido listava como pendente.
+
+**Entregue.** `supabase/migrations/20261205140000_crm_outbox_semear_segredos.sql`:
+- semeia `crm_sync_outbox_url` com a URL da Edge `crm-integration` (confirmada como alvo do job);
+- semeia `crm_sync_outbox_cron_secret` com 32 bytes aleatórios, apenas se ausente;
+- não toca na agenda (os jobs já existem), então o gate passa a TRUE no próximo tick.
+
+**Verificado** (Postgres 16 descartável, `crmchk`, com `vault` simulado): 1ª execução cria os
+2 segredos com os valores esperados; 2ª execução mantém `total=2` (idempotente).
+
+**Ação do dono (uma vez).** O valor de `crm_sync_outbox_cron_secret` tem de ser igual ao
+`CRON_SECRET` da Edge `crm-integration` (é o que `index.ts:451` compara). Sem isso o job leva 401
+e os 474 itens continuam na fila — nada é perdido, o claim só marca `em_processamento` com lease
+de 5 min.
+
+**NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
