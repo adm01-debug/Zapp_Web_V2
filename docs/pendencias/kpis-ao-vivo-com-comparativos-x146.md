@@ -1,6 +1,6 @@
 # X146 — KPIs ao vivo com comparativos
 
-- **Estado**: CONCLUÍDO (06/12/2026)
+- **Estado**: ✅ ENTREGUE (X146, 06/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 
@@ -9,14 +9,6 @@
 KPIs ao vivo com comparativos.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md` (3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)).
-
-## Entrega (06/12/2026)
-
-- `TalkXLiveKpiRow.tsx`: aceita `forecast?: { vs_pct }` e desenha o delta
-  "vs. previsto" (linha 48/113/124); mini-gráficos de sparkline por KPI.
-- Montado em `TalkXLiveMonitor.tsx:265` e `TalkXCampaignRunning.tsx:140` — comparação
-  com o previsto chega de `forecast` calculado no servidor; sem previsão o delta não
-  é inventado (aparece vazio).
 
 ## Estado real conferido
 
@@ -46,3 +38,19 @@ X140
 
 - Mini-gráficos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Prova de hoje (06/12/2026)
+
+- **Banco** — `supabase/migrations/20261206200000_x146_forecast_estimativa.sql`: `talkx_monitor_panel`
+  passa a devolver `forecast` com `per_minute` (ritmo de envio medido no recorte mais confiável entre
+  5/15/60 min), `pct_vs_forecast` (ritmo medido contra o teto `talkx_campaigns.max_per_minute`) e
+  `estimated_end` (`now + restantes / per_minute`, só com o motor enviando). Sem base, tudo `NULL`
+  (regra A9 — nada de 0 inventado).
+- **UI** — `TalkXLiveKpiRow.tsx`: o cartão "Destinatários Restantes" (tela 12) mostra "termina ~HH:MM"
+  quando há hora prevista e fila; data inválida/ausente cai no "de N contatos". O cartão "Enviadas"
+  já lia `forecast.vs_pct` — agora recebe o número de verdade em vez de `null` fixo.
+- **Ligação** — `TalkXLiveMonitor.tsx` passa `estimated_end` junto do `vs_pct` no `TalkXLiveKpiPanel`.
+- **Testes** — `TalkXLiveKpiRow.test.tsx`: 2 casos novos (hora prevista de hoje; data inválida não
+  inventa hora). `npx vitest run src/components/talkx` → 189 arquivos, 1.646 testes verdes;
+  `npx tsc --noEmit` limpo; `npx eslint` nos 3 arquivos limpo.
+- **Observação**: a coluna `max_per_minute` existia desde `20261002551230_talkx_limits_ritmo.sql`, mas
+  nenhuma conta da RPC a usava — era exatamente o "forecast fixo em null" da auditoria.
