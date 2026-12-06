@@ -37,13 +37,21 @@ function fakeDb(
   autoTranscription = "true",
   claim: ClaimResult | (() => ClaimResult) = "ok",
   orFilters: string[] = [],
+  // Filtros `.eq` de cada chamada, na ordem: a guarda de estado terminal do
+  // `failed` e um `.eq('transcription_status','processing')`, e sem registrar o
+  // `eq` nao ha como provar que ela esta la.
+  eqFilters: [string, unknown][] = [],
 ): EvolutionDbClient {
   const builder = (table: string) => {
     const chain: Record<string, unknown> = {};
     const same = () => chain;
-    for (const metodo of ["select", "eq", "is", "in", "not", "gte", "order", "limit", "insert", "upsert", "delete"]) {
+    for (const metodo of ["select", "is", "in", "not", "gte", "order", "limit", "insert", "upsert", "delete"]) {
       chain[metodo] = same;
     }
+    chain.eq = (coluna: string, valor: unknown) => {
+      eqFilters.push([coluna, valor]);
+      return chain;
+    };
     chain.or = (filtro: string) => {
       orFilters.push(filtro);
       return chain;
@@ -76,9 +84,16 @@ async function runTranscription(opts: {
   response: () => Response;
   autoTranscription?: string;
   claim?: ClaimResult;
-}): Promise<{ updates: UpdateCall[]; messages: UpdateCall[]; calls: string[]; orFilters: string[] }> {
+}): Promise<{
+  updates: UpdateCall[];
+  messages: UpdateCall[];
+  calls: string[];
+  orFilters: string[];
+  eqFilters: [string, unknown][];
+}> {
   const updates: UpdateCall[] = [];
   const orFilters: string[] = [];
+  const eqFilters: [string, unknown][] = [];
   const calls: string[] = [];
   const originalFetch = globalThis.fetch;
   globalThis.fetch = ((input: RequestInfo | URL) => {
@@ -87,7 +102,7 @@ async function runTranscription(opts: {
   }) as typeof fetch;
   try {
     await handleAudioTranscription(
-      fakeDb(updates, opts.autoTranscription, opts.claim ?? "ok", orFilters),
+      fakeDb(updates, opts.autoTranscription, opts.claim ?? "ok", orFilters, eqFilters),
       "contact-1",
       "msg-1",
       "https://local.test/storage/v1/object/public/whatsapp-media/audio.ogg",
@@ -97,7 +112,13 @@ async function runTranscription(opts: {
   } finally {
     globalThis.fetch = originalFetch;
   }
-  return { updates, messages: updates.filter((u) => u.table === "messages"), calls, orFilters };
+  return {
+    updates,
+    messages: updates.filter((u) => u.table === "messages"),
+    calls,
+    orFilters,
+    eqFilters,
+  };
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -238,4 +259,64 @@ Deno.test("IA-124: dois eventos concorrentes do mesmo áudio pagam o provedor UM
   assertEquals(calls.length, 1, "só quem ganhou a trava chama a Edge");
   const concluidas = updates.filter((u) => u.values.transcription_status === "completed");
   assertEquals(concluidas.length, 1);
+});
+
+// ─── O `failed` do webhook nao pode apagar o estado terminal da Edge ─────────
+// Producao 14/11 -> 02/12: 5.331 chamadas de transcricao, 100% HTTP 401 nos dois
+// provedores, ~600 por dia, zero transcricoes. A Edge gravava o estado real, o
+// webhook o sobrescrevia com `failed` e a trava do IA-124 (que reivindica
+// `null`/`pending`/`failed`) pegava a MESMA mensagem no evento seguinte, pagando
+// a chamada recusada de novo. A gravacao de falha agora so vale enquanto a linha
+// estiver em `processing`.
+Deno.test("falha da Edge: o `failed` do webhook e condicionado a `processing`", async () => {
+  const { messages, eqFilters } = await runTranscription({
+    response: () => new Response("erro do provedor", { status: 502 }),
+  });
+
+  const falha = messages.filter((m) => m.values.transcription_status === "failed");
+  assertEquals(falha.length, 1, "uma gravacao de falha");
+
+  // A guarda: depois do UPDATE de falha, a cadeia filtra por id E por
+  // `transcription_status = 'processing'`. Antes so havia o filtro de id.
+  const guarda = eqFilters.filter(
+    ([coluna, valor]) => coluna === "transcription_status" && valor === "processing",
+  );
+  assertEquals(
+    guarda.length,
+    1,
+    "sem este .eq o webhook sobrescreve o estado terminal da Edge e o laco volta",
+  );
+});
+
+Deno.test("resposta vazia da Edge tambem respeita o estado terminal", async () => {
+  const { messages, eqFilters } = await runTranscription({
+    // 200 sem `transcription`: falha de formato, nao de credencial.
+    response: () => jsonResponse({}),
+  });
+
+  assertEquals(
+    messages.filter((m) => m.values.transcription_status === "failed").length,
+    1,
+    "resposta vazia continua `failed` (vale repetir)",
+  );
+  assertEquals(
+    eqFilters.filter(([c, v]) => c === "transcription_status" && v === "processing").length,
+    1,
+    "a mesma guarda vale no caminho da resposta vazia",
+  );
+});
+
+Deno.test("sucesso NAO leva a guarda: o texto tem de ser gravado de qualquer forma", async () => {
+  const { messages, eqFilters } = await runTranscription({
+    response: () => jsonResponse({ transcription: "bom dia" }),
+  });
+
+  const ok = messages.filter((m) => m.values.transcription_status === "completed");
+  assertEquals(ok.length, 1, "o sucesso grava `completed`");
+  assertEquals(ok[0].values.transcription, "bom dia", "com o texto");
+  assertEquals(
+    eqFilters.filter(([c, v]) => c === "transcription_status" && v === "processing").length,
+    0,
+    "a guarda e so do caminho de falha; no sucesso ela atrasaria a transcricao paga",
+  );
 });
