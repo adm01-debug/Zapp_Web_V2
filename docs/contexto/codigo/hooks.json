@@ -1664,7 +1664,7 @@
    "hooks_exportados": [
     "useTeamChatPanel"
    ],
-   "linhas": 612,
+   "linhas": 614,
    "dominio": "components/team-chat",
    "tabelas": [
     "team_messages",
@@ -1689,6 +1689,7 @@
     "useRenameConversation",
     "useSendTeamMessage",
     "useSetTeamMemberFlags",
+    "useSetTeamMemberRole",
     "useState",
     "useTeamMessageReactions",
     "useTeamMessages",
@@ -13131,11 +13132,12 @@
     "useRenameConversation",
     "useSendTeamMessage",
     "useSetTeamMemberFlags",
+    "useSetTeamMemberRole",
     "useToggleMuteConversation",
     "useTransferConversation",
     "useTransferConversationDepartment"
    ],
-   "linhas": 385,
+   "linhas": 432,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "team_conversation_members",
@@ -13148,6 +13150,7 @@
     "leave_team_group",
     "remove_team_member",
     "set_team_member_pref",
+    "set_team_member_role",
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership"
    ],
@@ -13166,7 +13169,7 @@
     "src/hooks/chat/useTeamChat.ts",
     "src/hooks/team-chat/index.ts"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamConversations.ts",

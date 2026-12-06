@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4822)",
+   "TypeScript (4824)",
    "Markdown (4014)",
    "SQL (3105)",
    "JSON (1939)",
@@ -2991,7 +2991,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 75
+    "ocorrencias": 76
    },
    {
     "papel": "agent",
@@ -3186,6 +3186,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "owner",
+    "ocorrencias": 2
+   },
+   {
     "papel": "string",
     "ocorrencias": 2
    },
@@ -3255,10 +3259,6 @@
    },
    {
     "papel": "member",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "owner",
     "ocorrencias": 1
    },
    {
@@ -3344,6 +3344,7 @@
    "is_within_business_hours",
    "list_message_attempts_admin",
    "revoke_auth_sessions",
+   "set_team_member_role",
    "talkx_recipient_is_suppressed",
    "user_has_permission"
   ],

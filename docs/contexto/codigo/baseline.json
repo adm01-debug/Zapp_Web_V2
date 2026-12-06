@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3bf4d2125754b37f4ba6b07a6ba3ac8dd339894d",
+  "commit": "d327551e1d8efcd9928ff109cd5fb967a6ad4b03",
   "branch": "main",
-  "data_commit": "2026-12-06T12:52:31Z",
+  "data_commit": "2026-12-06T14:08:34Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d327551e",
+    "data": "2026-12-06",
+    "assunto": "Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)"
+   },
    {
     "sha": "3bf4d212",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "7555ff94",
     "data": "2026-12-05",
     "assunto": "docs(pendencias): veredicto dos dois itens A2 (#3631)"
-   },
-   {
-    "sha": "e9560860",
-    "data": "2026-12-05",
-    "assunto": "fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)"
    }
   ],
-  "arquivos_mudados_7d": 938,
+  "arquivos_mudados_7d": 940,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/copilot-live/index.test.ts",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15198,
-  "arquivos_codigo": 5470,
-  "linhas_codigo": 1007087,
+  "arquivos_total": 15200,
+  "arquivos_codigo": 5472,
+  "linhas_codigo": 1007392,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3013,
+  "testes": 3015,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2466,
-   "linhas": 417892
+   "arquivos": 2467,
+   "linhas": 418051
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1142,
-   "linhas": 184500
+   "arquivos": 1143,
+   "linhas": 184646
   },
   "src/i18n": {
    "arquivos": 2,

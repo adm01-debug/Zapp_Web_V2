@@ -10719,6 +10719,7 @@
   "src/hooks/team-chat/useTeamChatMutations.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/team-chat/queryKeys.ts",
+   "src/hooks/team-chat/teamChatTypes.ts",
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts"
   ],

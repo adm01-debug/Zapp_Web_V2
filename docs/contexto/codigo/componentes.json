@@ -13786,7 +13786,7 @@
     "GroupManagementDialog"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 328,
    "dominio": "components/team-chat",
    "hooks_locais": [],
    "tabelas": [],
@@ -13919,7 +13919,7 @@
     "TeamChatPanel"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 240,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useTeamChatPanel"

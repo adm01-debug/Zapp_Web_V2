@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3bf4d2125754b37f4ba6b07a6ba3ac8dd339894d",
+  "sha": "d327551e1d8efcd9928ff109cd5fb967a6ad4b03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 12:55 UTC",
-  "files_total": 15046,
-  "code_files": 8548,
-  "code_lines": 1290056
+  "generated_at": "2026-12-06 14:11 UTC",
+  "files_total": 15048,
+  "code_files": 8550,
+  "code_lines": 1290361
  },
  "version": "1.3.2",
- "facts_hash": "293ecd8b920f3571",
+ "facts_hash": "755d0a1c84f9b4ee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2652,
+   ".tsx": 2654,
    ".ts": 2165,
    ".mjs": 499,
    ".py": 125,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2468,
+  "components_count": 2469,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77771,6 +77771,10 @@
     "file": "src/hooks/team-chat/useTeamChatMutations.ts"
    },
    {
+    "name": "useSetTeamMemberRole",
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts"
+   },
+   {
     "name": "useLeaveConversation",
     "file": "src/hooks/team-chat/useTeamChatMutations.ts"
    },
@@ -78942,8 +78946,8 @@
   },
   {
    "module": "src/components",
-   "files": 2466,
-   "lines": 417892,
+   "files": 2467,
+   "lines": 418051,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79290,8 +79294,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1142,
-   "lines": 184500,
+   "files": 1143,
+   "lines": 184646,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86696,6 +86700,9 @@
     "supabase/functions/evolution-api/index.ts"
    ],
    "set_team_member_pref": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
+   ],
+   "set_team_member_role": [
     "src/hooks/team-chat/useTeamChatMutations.ts"
    ],
    "should_send_away_message": [
@@ -103495,6 +103502,10 @@
     "text": "interna, nenhum dado de cliente saiu do sistema (regra 08/10/2026)."
    },
    {
+    "file": "src/components/team-chat/GroupManagementDialog.tsx",
+    "text": "O papel já existia no banco (`member_role`) e na regra das RPCs,"
+   },
+   {
     "file": "src/components/team-chat/TeamChatNotificationsListener.tsx",
     "text": "em foco — que deve ser silenciada enquanto está na tela — chega pelo store compartilhado,"
    },
@@ -105969,6 +105980,10 @@
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
     "text": "aplica a regra de dono/criador e levanta exceção nomeada em cada recusa."
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+    "text": "SECURITY DEFINER aplica a regra (dono do grupo ou admin/supervisor) e"
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
@@ -191056,6 +191071,26 @@
     "name": "exibe a mensagem de erro tipada devolvida pelo resgate"
    },
    {
+    "file": "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
+    "name": "GroupManagementDialog — papel do membro"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
+    "name": "quem gerencia vê o papel atual e promover chama set_team_member_role pelo handler"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
+    "name": "o seletor fica bloqueado enquanto o banco responde"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
+    "name": "sem permissão de gerenciar o papel aparece como selo, sem seletor"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
+    "name": "sem o handler de papel o bloco não oferece troca (nada que o banco recusaria)"
+   },
+   {
     "file": "src/components/team-chat/__tests__/MoveDepartmentDialog.test.tsx",
     "name": "MoveDepartmentDialog"
    },
@@ -215934,6 +215969,30 @@
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.mute.test.ts",
     "name": "propaga o erro da RPC quando a membership não existe (not_member)"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+    "name": "useSetTeamMemberRole — RPC set_team_member_role"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+    "name": "chama a RPC com conversa, perfil e papel novo"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+    "name": "erro da RPC sobe (não devolve sucesso silencioso)"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+    "name": "sucesso avisa que o papel mudou"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+    "name": "último dono rebaixado vira recado que diz o que fazer"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+    "name": "mapeia as exceções da RPC, inclusive o papel inválido"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
@@ -365644,12 +365703,15 @@
   },
   "src/components/team-chat/GroupManagementDialog.tsx": {
    "path": "src/components/team-chat/GroupManagementDialog.tsx",
-   "lines": 286,
+   "lines": 328,
    "exports": [
     "function GroupManagementDialog"
    ],
    "role_checks": [
     "owner"
+   ],
+   "rule_comments": [
+    "O papel já existia no banco (`member_role`) e na regra das RPCs,"
    ]
   },
   "src/components/team-chat/MoveDepartmentDialog.tsx": {
@@ -365751,7 +365813,7 @@
   },
   "src/components/team-chat/TeamChatPanel.tsx": {
    "path": "src/components/team-chat/TeamChatPanel.tsx",
-   "lines": 238,
+   "lines": 240,
    "exports": [
     "function TeamChatPanel"
    ],
@@ -365986,7 +366048,7 @@
   },
   "src/components/team-chat/useTeamChatPanel.ts": {
    "path": "src/components/team-chat/useTeamChatPanel.ts",
-   "lines": 612,
+   "lines": 614,
    "exports": [
     "function resolveAudioUploadFormat",
     "function useTeamChatPanel"
@@ -366084,6 +366146,22 @@
     "exibe a mensagem de erro tipada devolvida pelo resgate"
    ]
   },
+  "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx": {
+   "path": "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "rule_comments": [
+    "trocá-lo; quem não pode vê o papel como selo, sem controle que o banco recusaria."
+   ],
+   "doc": "Papel do membro no grupo — a gestão do grupo agora MUDA o papel, não só mostra. A coluna `member_role` e a RPC `set_team_member_role` (dono/admin/membro, com recusa de rebaixar o último dono) já existiam no banco e nenhuma tela chamava: `GroupManagementDialog` lia `member_role` só para o aviso de sa …",
+   "tests": [
+    "GroupManagementDialog — papel do membro",
+    "quem gerencia vê o papel atual e promover chama set_team_member_role pelo handler",
+    "o seletor fica bloqueado enquanto o banco responde",
+    "sem permissão de gerenciar o papel aparece como selo, sem seletor",
+    "sem o handler de papel o bloco não oferece troca (nada que o banco recusaria)"
+   ]
+  },
   "src/components/team-chat/__tests__/MoveDepartmentDialog.test.tsx": {
    "path": "src/components/team-chat/__tests__/MoveDepartmentDialog.test.tsx",
    "lines": 196,
@@ -366161,7 +366239,7 @@
   },
   "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx": {
    "path": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
-   "lines": 123,
+   "lines": 124,
    "is_test": true,
    "doc": "F66 — o Panel liga as ações do cabeçalho: fixar/arquivar chamam a mutation da membership com o valor invertido, renomear/sair abrem o GroupManagementDialog e transferir abre o TransferConversationDialog. Sair com sucesso fecha o diálogo e volta para a lista (a conversa deixa de existir para o usuári …",
    "tests": [
@@ -366512,7 +366590,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
-   "lines": 209,
+   "lines": 210,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — handleAudioSend sinaliza o resultado do envio (#350-B)",
@@ -366527,7 +366605,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
-   "lines": 98,
+   "lines": 99,
    "is_test": true,
    "tests": [
     "TC-007 — mute do Team Chat lê a membership (fonte única)",
@@ -366537,7 +366615,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
-   "lines": 108,
+   "lines": 109,
    "is_test": true,
    "rule_comments": [
     "O posto de PostgREST é \"thenable\": o hook faz `await supabase...limit(60)`.",
@@ -366553,7 +366631,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
-   "lines": 274,
+   "lines": 275,
    "is_test": true,
    "tables": [
     {
@@ -366582,7 +366660,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
-   "lines": 246,
+   "lines": 247,
    "is_test": true,
    "rule_comments": [
     "conversa nova está EM VOO, o aviso de falha da conversa anterior não pode"
@@ -366600,7 +366678,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
-   "lines": 109,
+   "lines": 110,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — rascunho sobrevive ao erro de envio (TC-010)",
@@ -366611,7 +366689,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
-   "lines": 117,
+   "lines": 118,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — estado por conversa (R2-AUTH-010)",
@@ -366625,7 +366703,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
-   "lines": 102,
+   "lines": 103,
    "is_test": true,
    "tests": [
     "useTeamChatPanel — canTransferDepartment",
@@ -399724,7 +399802,7 @@
   },
   "src/hooks/team-chat/useTeamChatMutations.ts": {
    "path": "src/hooks/team-chat/useTeamChatMutations.ts",
-   "lines": 385,
+   "lines": 432,
    "exports": [
     "function useSendTeamMessage",
     "function useDeleteTeamMessage",
@@ -399735,6 +399813,9 @@
     "const REMOVE_MEMBER_ERROR_MESSAGES",
     "function removeMemberErrorMessage",
     "function useRemoveConversationMember",
+    "const SET_MEMBER_ROLE_ERROR_MESSAGES",
+    "function setMemberRoleErrorMessage",
+    "function useSetTeamMemberRole",
     "const LEAVE_GROUP_ERROR_MESSAGES",
     "function leaveGroupErrorMessage",
     "interface LeaveGroupResult",
@@ -399801,6 +399882,7 @@
     "leave_team_group",
     "remove_team_member",
     "set_team_member_pref",
+    "set_team_member_role",
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership"
    ],
@@ -399842,6 +399924,7 @@
    ],
    "rule_comments": [
     "aplica a regra de dono/criador e levanta exceção nomeada em cada recusa.",
+    "SECURITY DEFINER aplica a regra (dono do grupo ou admin/supervisor) e",
     "Cada um tem a SUA mensagem: erro de permissão e erro de tipo de conversa são"
    ],
    "hooks": [
@@ -399852,6 +399935,7 @@
     "useToggleMuteConversation",
     "useRenameConversation",
     "useRemoveConversationMember",
+    "useSetTeamMemberRole",
     "useLeaveConversation",
     "useSetTeamMemberFlags",
     "useTransferConversation",
@@ -400403,7 +400487,7 @@
   },
   "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
-   "lines": 259,
+   "lines": 260,
    "is_test": true,
    "params": [
     {
@@ -400597,6 +400681,22 @@
     "TC-007/SL-016 — escrita do mute usa a mesma membership lida pelo painel",
     "grava a preferência pela RPC set_team_member_pref e invalida team-conversations",
     "propaga o erro da RPC quando a membership não existe (not_member)"
+   ]
+  },
+  "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx": {
+   "path": "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "rule_comments": [
+    "outro, e porque a regra de negócio (\"não rebaixar o último dono\") vive no banco."
+   ],
+   "tests": [
+    "useSetTeamMemberRole — RPC set_team_member_role",
+    "chama a RPC com conversa, perfil e papel novo",
+    "erro da RPC sobe (não devolve sucesso silencioso)",
+    "sucesso avisa que o papel mudou",
+    "último dono rebaixado vira recado que diz o que fazer",
+    "mapeia as exceções da RPC, inclusive o papel inválido"
    ]
   },
   "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx": {
@@ -448237,10 +448337,34 @@
   }
  },
  "git": {
-  "sha": "3bf4d2125754b37f4ba6b07a6ba3ac8dd339894d",
+  "sha": "d327551e1d8efcd9928ff109cd5fb967a6ad4b03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d327551",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)",
+    "files": [
+     "src/components/team-chat/GroupManagementDialog.tsx",
+     "src/components/team-chat/TeamChatPanel.tsx",
+     "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
+     "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
+     "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
+     "src/components/team-chat/useTeamChatPanel.ts",
+     "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
+     "src/hooks/team-chat/__tests__/useTeamChatMutations.papel.test.tsx",
+     "src/hooks/team-chat/useTeamChatMutations.ts"
+    ]
+   },
    {
     "sha": "3bf4d21",
     "date": "2026-12-06",
@@ -448636,21 +448760,16 @@
      ".github/workflows/targeted-ledger-evidence.yml",
      ".github/workflows/vercel-env-cleanup.yml"
     ]
-   },
-   {
-    "sha": "e826eb7",
-    "date": "2026-12-05",
-    "author": "dependabot[bot]",
-    "subject": "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)",
-    "files": [
-     ".github/workflows/scorecard.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
     3
+   ],
+   [
+    "src/components/team-chat/TeamChatPanel.tsx",
+    2
    ],
    [
     "ESTADO.md",
@@ -448673,59 +448792,55 @@
     2
    ],
    [
-    "src/components/contacts/ContactDetailPanel.tsx",
+    "src/components/team-chat/GroupManagementDialog.tsx",
     1
    ],
    [
-    "src/components/contacts/ContactTagsEditor.tsx",
+    "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
     1
    ],
    [
-    "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
     1
    ],
    [
-    "src/hooks/contacts/useContactTags.ts",
+    "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
     1
    ],
    [
-    "src/components/security/DevicesPanel.tsx",
+    "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
     1
    ],
    [
-    "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
+    "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useDeviceDetection.test.tsx",
+    "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
     1
    ],
    [
-    "src/hooks/ui/useDeviceDetection.ts",
+    "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
     1
    ],
    [
-    "src/components/admin/DepartamentosTab.tsx",
+    "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
     1
    ],
    [
-    "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
+    "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
     1
    ],
    [
-    "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
     1
    ],
    [
-    "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "src/components/team-chat/useTeamChatPanel.ts",
     1
    ],
    [
-    "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
-    1
-   ],
-   [
-    "src/components/inbox/ContactDetails.tsx",
+    "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
     1
    ]
   ]
