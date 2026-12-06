@@ -26,6 +26,8 @@ interface ContactActionButtonsProps {
   onCollapseAll?: () => void;
   onQuickAction?: (action: string) => void;
   onStartCall: (type: 'whatsapp' | 'voip') => void;
+  /** Estado de bloqueio do banco (`contacts.blocked_at`), vindo do painel. */
+  isContactBlocked?: boolean;
 }
 
 function CrmSyncMenuItem({ conversation }: { conversation: Conversation }) {
@@ -134,6 +136,7 @@ const Tile = React.forwardRef<HTMLButtonElement, TileProps>(function Tile(
 
 export function ContactActionButtons({
   contact, conversation, hasExpandedSections, onCollapseAll, onQuickAction, onStartCall,
+  isContactBlocked = false,
 }: ContactActionButtonsProps) {
   const videoCallEnabled = useFeatureFlag('video_call', false);
   // U04 — e-mails recebidos e ainda não lidos do contato (hook U02, D02/D03). O
@@ -228,8 +231,14 @@ export function ContactActionButtons({
                 <Archive className="w-3.5 h-3.5 text-muted-foreground" />Arquivar
               </DropdownMenuItem>
             )}
-            <DropdownMenuItem onClick={() => onQuickAction?.('block')} className="gap-2 text-xs text-destructive">
-              <Ban className="w-3.5 h-3.5" />Bloquear
+            {/* Um item só: o rótulo vem do estado de bloqueio no banco
+                (contacts.blocked_at, via RPC set_contact_blocked), então o
+                contato já bloqueado oferece Desbloquear em vez de repetir a ação. */}
+            <DropdownMenuItem
+              onClick={() => onQuickAction?.('block')}
+              className={cn('gap-2 text-xs', isContactBlocked ? 'text-foreground' : 'text-destructive')}
+            >
+              <Ban className="w-3.5 h-3.5" />{isContactBlocked ? 'Desbloquear' : 'Bloquear'}
             </DropdownMenuItem>
             {conversation && <CrmSyncMenuItem conversation={conversation} />}
             {hasExpandedSections && onCollapseAll && (

@@ -17,7 +17,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   MoreVertical, Archive, ArchiveRestore, RotateCcw, CheckCircle, Clock, ArrowRight, ArrowLeft, ExternalLink, XCircle,
-  Star, Search, Radar, GraduationCap, FileText, Info, Loader2, UserPlus, Undo2,
+  Star, Search, Radar, GraduationCap, FileText, Info, Loader2, UserPlus, Undo2, Bot, BotOff,
 } from 'lucide-react';
 import { ConversationReopenDialog } from '../conversation-list/ConversationReopenDialog';
 import { SpeedSelector } from '../SpeedSelector';
@@ -27,12 +27,17 @@ import { PinnedConversationsStack, PinnedChatItem } from './PinnedConversationsS
 import { CrmBadges } from './CrmBadges';
 import { useExternalContact360 } from '@/hooks/crm/useExternalContact360';
 import { canArchiveConversation } from '@/hooks/inbox/conversationArchive';
+import { useConversationHold } from '@/hooks/inbox/useConversationHold';
+import { describeAccessError } from '@/lib/rlsError';
 
 interface ChatMessage { id: string; content: string; sender: string; timestamp: string; }
 type ActiveTool = 'chatSearch' | 'objections' | 'university' | 'aiAssistant' | 'summary' | null;
 
 /** Prazo seguro de 1ª resposta enquanto o prazo aplicável ainda não chegou do hook. */
 const DEFAULT_FIRST_RESPONSE_MINUTES = 5;
+
+/** Pausa do robô: o mesmo padrão da RPC `hold_conversation` (1..720 min). */
+const MINUTOS_DE_PAUSA_DO_ROBO = 30;
 
 interface ChatPanelHeaderProps {
   conversation: Conversation;
@@ -106,6 +111,11 @@ function ChatPanelHeaderBase({
   // cabecalho direto e precisam de uma linha de mock — o mesmo padrao que
   // ContactHeaderSection.test.tsx:8-10 ja usa na main.
   const { data: crm360 } = useExternalContact360(conversation.contact.id);
+  // Posse da conversa (IA-108): com a posse do atendente de pé, o chatbot-l1
+  // não responde. Hook aqui pelo mesmo motivo do useExternalContact360 acima.
+  const {
+    isHeld: roboPausado, temConexao: posseDisponivel, pausarRobo, liberarRobo, isSaving: salvandoRobo,
+  } = useConversationHold(conversation.contact.id);
   const typeConfig = conversation.contact.contact_type ? CONTACT_TYPE_CONFIG[conversation.contact.contact_type] : null;
   const isHighPriority = conversation.priority === 'high';
   const showPinnedStack = !showDetails && !isMobile
@@ -146,6 +156,25 @@ function ChatPanelHeaderBase({
         : 'Não foi possível devolver à fila. Tente novamente.');
     } finally {
       setAcaoDono(null);
+    }
+  };
+
+  // Pausar/Liberar o robô são RPCs que podem recusar por escopo do contato; o
+  // erro fica no menu, como em Assumir/Devolver.
+  const [erroRobo, setErroRobo] = useState<string | null>(null);
+  const alternarRobo = async () => {
+    if (salvandoRobo) return;
+    setErroRobo(null);
+    try {
+      if (roboPausado) {
+        const liberou = await liberarRobo();
+        if (!liberou) setErroRobo('Não havia pausa registrada para esta conversa.');
+        return;
+      }
+      const prazo = await pausarRobo(MINUTOS_DE_PAUSA_DO_ROBO);
+      if (!prazo) setErroRobo('Contato sem conexão de WhatsApp: não há conversa para pausar.');
+    } catch (erro) {
+      setErroRobo(describeAccessError(erro));
     }
   };
 
@@ -292,6 +321,27 @@ function ChatPanelHeaderBase({
             {erroDono && (
               <DropdownMenuItem disabled className="text-destructive text-xs whitespace-normal">
                 {erroDono}
+              </DropdownMenuItem>
+            )}
+            {/* Pausar o robô = gravar a posse do atendente (RPC hold_conversation).
+                Enquanto ela vale, o chatbot-l1 devolve `human_took_over` e não
+                responde por cima do atendente. Sem conexão de WhatsApp não há
+                posse a registrar, então a ação não aparece. */}
+            {conversaAtiva && posseDisponivel && (
+              <DropdownMenuItem
+                onClick={() => { void alternarRobo(); }}
+                disabled={salvandoRobo}
+                data-testid="chat-header-pausar-robo"
+              >
+                {salvandoRobo
+                  ? <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  : roboPausado ? <Bot className="w-4 h-4 mr-2" /> : <BotOff className="w-4 h-4 mr-2" />}
+                {roboPausado ? 'Liberar o robô' : `Pausar o robô (${MINUTOS_DE_PAUSA_DO_ROBO} min)`}
+              </DropdownMenuItem>
+            )}
+            {erroRobo && (
+              <DropdownMenuItem disabled className="text-destructive text-xs whitespace-normal">
+                {erroRobo}
               </DropdownMenuItem>
             )}
             <DropdownMenuItem onClick={onOpenTransfer}><ArrowRight className="w-4 h-4 mr-2" />Transferir</DropdownMenuItem>

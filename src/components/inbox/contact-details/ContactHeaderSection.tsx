@@ -71,9 +71,11 @@ interface ContactHeaderSectionProps {
    *  função de tags de contato saiu do app em 12/10); quando ausente, o selo
    *  VIP cai em `contact.tags` (legado) — ponto do cartão TG-A. */
   tags?: string[] | null;
+  /** Estado de bloqueio do banco (`contacts.blocked_at`): muda o rótulo da ação. */
+  isContactBlocked?: boolean;
 }
 
-export function ContactHeaderSection({ contact, enrichedData, conversation, onQuickAction, isCompact = false, hasExpandedSections = false, onCollapseAll, tags }: ContactHeaderSectionProps) {
+export function ContactHeaderSection({ contact, enrichedData, conversation, onQuickAction, isCompact = false, hasExpandedSections = false, onCollapseAll, tags, isContactBlocked = false }: ContactHeaderSectionProps) {
   const [showAvatarPreview, setShowAvatarPreview] = useState(false);
   const crmIntegrationEnabled = useCRMIntegrationEnabled();
   const reduzido = useReducedMotion() ?? false;
@@ -258,6 +260,7 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
           hasExpandedSections={hasExpandedSections} onCollapseAll={onCollapseAll}
           onQuickAction={onQuickAction}
           onStartCall={() => {}}
+          isContactBlocked={isContactBlocked}
         />
       </motion.div>
 
