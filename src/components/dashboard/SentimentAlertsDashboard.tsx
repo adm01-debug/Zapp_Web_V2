@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useSentimentData, getSentimentColor, getSentimentBg } from './useSentimentData';
 import { OverviewTab, AgentsTab, AlertsTab, DistributionTab } from './SentimentTabContent';
+import { SentimentSummaryCard } from './SentimentSummaryCard';
 
 export function SentimentAlertsDashboard() {
   const [period, setPeriod] = useState('7');
@@ -74,6 +75,8 @@ export function SentimentAlertsDashboard() {
           </motion.div>
         ))}
       </div>
+
+      <SentimentSummaryCard days={Number(period)} />
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
