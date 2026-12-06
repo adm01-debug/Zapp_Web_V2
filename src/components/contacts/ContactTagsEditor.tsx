@@ -3,7 +3,7 @@
  *
  * Antes era só desenho: `ContactDetailPanel` mapeava `contact.tags` em selos e o bloco
  * inteiro desaparecia quando o contato não tinha nenhuma tag, então não havia onde criar a
- * primeira. A escrita vai pelas RPCs `add_contact_tag`/`remove_contact_tag` (ver
+ * primei�a. A escrita vai pelas RPCs `add_contact_tag`/`remove_contact_tag` (ver
  * `@/hooks/contacts/useContactTags`), que já existiam no banco e nenhuma tela chamava.
  *
  * `podeEditar={false}` (o `can_delete` do contato, o mesmo predicado `can_edit_contact` da
@@ -31,7 +31,7 @@ export function ContactTagsEditor({ contactId, tags, podeEditar = true }: Contac
   const incluir = async () => {
     const texto = nova;
     await addTag(texto);
-    // Só limpa o campo quando havia texto; o erro do hook continua visível.
+    // Só limpa o campo quando havia texto; o erro do hook continua visível.
     if (texto.trim() !== '') setNova('');
   };
 
