@@ -102,6 +102,8 @@ vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
 // X144 — o ritmo/KPIs do Monitor saem do painel do servidor; o teste registra os
 // argumentos (dia/segmento) que a tela manda e o recorte da lista paginada.
 vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
+  // X148: só o tradutor do bloco `motor` é usado pela tela; aqui o painel é fixture.
+  parseTalkXMotorHealth: () => null,
   useTalkXMonitorPanel: (...args: unknown[]) => {
     h.panelArgs.push(args);
     return {

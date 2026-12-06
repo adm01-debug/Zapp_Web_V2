@@ -231,6 +231,21 @@ describe('TalkXHealthCard — medições (X148)', () => {
     expect(deriveTalkXHealth({ status: 'paused', pauseReason: 'pausado_pelo_cliente' }).workerState).toBe('paused_manual');
     expect(deriveTalkXHealth({ status: 'sending', lastActivityAt: null, pending: 10 }).workerState).toBe('sending');
   });
+
+  it('o veredito do motor vence a dedução pelas datas (X148/X033)', () => {
+    const recent = new Date().toISOString();
+    // Envio recente, mas o motor diz que a campanha está parada.
+    const stalled = deriveTalkXHealth({ status: 'sending', lastActivityAt: recent, pending: 10, motor: { state: 'stalled' } });
+    expect(stalled.workerState).toBe('stalled');
+    expect(stalled.needsHelp).toBe(true);
+    // Rodada do motor falhou: também é parada, com texto próprio.
+    const failed = deriveTalkXHealth({ status: 'sending', lastActivityAt: recent, pending: 10, motor: { state: 'error' } });
+    expect(failed.workerState).toBe('stalled');
+    expect(failed.label).toContain('rodada do motor falhou');
+    // Motor rodando não inventa parada: a dedução pelas datas continua valendo.
+    const sending = deriveTalkXHealth({ status: 'sending', lastActivityAt: recent, pending: 10, motor: { state: 'running' } });
+    expect(sending.workerState).toBe('sending');
+  });
 });
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -304,6 +319,12 @@ vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
 
 // X144: a saúde que a tela mostra vem do painel do servidor (`health.last_activity_at`).
 vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
+  // X148/X033: o veredito do motor é lido do bloco `motor` do painel — aqui só o
+  // tradutor é reaproveitado; o painel é o fixture do teste.
+  parseTalkXMotorHealth: (motor: { stalled_campaign?: boolean } | null | undefined) =>
+    motor && typeof motor.stalled_campaign === 'boolean'
+      ? { state: motor.stalled_campaign ? 'stalled' : 'running', motor }
+      : null,
   useTalkXMonitorPanel: () => ({
     panel: h.rateError
       ? null

@@ -93,6 +93,13 @@ export interface TalkXHealthInput {
   pending?: number;
   stalledAfterMs?: number;
   nowMs?: number;
+  /**
+   * X148 — leitura do bloco `motor` (espelho de `talkx_engine_health`, X033, via
+   * `parseTalkXMotorHealth`). Quando o motor acusa a campanha parada ou a rodada dele
+   * falhou, essa é a evidência mais forte: o card diz isso mesmo que as datas dos
+   * destinatários ainda pareçam normais.
+   */
+  motor?: { state: 'running' | 'stalled' | 'paused' | 'error' } | null;
 }
 
 /** "Pausada por você" é o texto do plano para a pausa do operador; a do motor tem
@@ -148,6 +155,26 @@ function deriveTalkXHealthLocally(
     const pending = input.pending ?? 0;
     const stalledAfter = input.stalledAfterMs ?? TALKX_STALL_MIN_MS;
     const now = input.nowMs ?? Date.now();
+    // X148: o veredito do motor (`talkx_engine_health`) tem precedência — é ele quem
+    // de fato envia. Rodada dele com erro é "parada" mesmo que o último envio seja recente.
+    if (input.motor?.state === 'stalled') {
+      return {
+        workerState: 'stalled',
+        label: 'Envio parado — o motor não está processando esta campanha',
+        pillLabel: 'Parada',
+        tone: 'warning',
+        needsHelp: true,
+      };
+    }
+    if (input.motor?.state === 'error') {
+      return {
+        workerState: 'stalled',
+        label: 'Envio parado — a última rodada do motor falhou',
+        pillLabel: 'Parada',
+        tone: 'warning',
+        needsHelp: true,
+      };
+    }
     // Só é "parada" com fila por esvaziar e envio atrasado: campanha no fim (0 pendentes)
     // ou que acabou de enviar continua "Enviando normalmente".
     const stalled = pending > 0 && last !== null && now - last > stalledAfter;
