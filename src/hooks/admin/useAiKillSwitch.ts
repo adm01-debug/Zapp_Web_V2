@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { FEATURE_FLAGS_QUERY_KEY } from '@/hooks/system/useFeatureFlag';
+import { EVALUATED_FEATURE_FLAGS_QUERY_KEY, FEATURE_FLAGS_QUERY_KEY } from '@/hooks/system/useFeatureFlag';
 import { describeAccessError, isAccessDeniedError } from '@/lib/rlsError';
 import { logAudit } from '@/lib/audit';
 
@@ -123,10 +123,13 @@ export function useAiKillSwitch() {
         details: { key, enabled, origem: 'ia009_kill_switch' },
       });
       toast.success(enabled ? 'IA religada.' : 'IA desligada.');
-      // A lista desta aba e o cache do `useFeatureFlag` (5 min) do resto da tela.
+      // A lista desta aba e os dois caches do `useFeatureFlag` (5 min) do resto da
+      // tela: a tabela e a avaliação do banco (`evaluate_feature_flags`), senão a
+      // chave recém-alternada só valeria no próximo ciclo.
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: CHAVE_KILL_SWITCH_IA }),
         queryClient.invalidateQueries({ queryKey: FEATURE_FLAGS_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: EVALUATED_FEATURE_FLAGS_QUERY_KEY }),
       ]);
       return true;
     },
