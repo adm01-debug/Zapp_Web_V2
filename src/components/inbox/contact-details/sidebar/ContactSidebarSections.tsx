@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { ContactService } from '@/services/contact.service';
 import { phonesMatchExact } from '@/lib/calls/phone';
 import { ContactCRMDialog } from '@/components/contacts/ContactCRMDialog';
+import { ContactCrmAttributesCard } from '@/components/contacts/ContactCrmAttributesCard';
 import { useContactSidebar } from '@/hooks/crm/useContactSidebar';
 import { ProfessionalSection } from './ProfessionalSection';
 import { PersonalSection } from './PersonalSection';
@@ -64,6 +65,7 @@ export function ContactSidebarSections({ contact, enrichedData, onQuickAction }:
       />
       <WhatsAppStatusSection phone={contact.phone} />
       <WhatsAppCatalogSection phone={contact.phone} />
+      <ContactCrmAttributesCard contactId={contact.id} />
       {sidebar.status !== 'disabled' && (
         <ContactCRMDialog
           open={crmDialogOpen}
