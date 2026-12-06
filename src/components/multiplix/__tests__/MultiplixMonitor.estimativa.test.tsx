@@ -31,6 +31,12 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 
 const DISPATCH = {
