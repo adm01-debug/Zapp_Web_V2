@@ -5,6 +5,7 @@ import { format, isWithinInterval } from 'date-fns';
 import { appDayEndOfKey, appDayKey, appDayKeyLabel, appDayStart, appDayStartOfKey, appShiftDayKey } from '@/lib/localDay';
 import { ptBR } from 'date-fns/locale';
 import { normalizeScore, aggregateScores } from '@/lib/ai-values';
+import { normalizeSentiment } from '@/lib/ai-vocabulary';
 
 /**
  * Score de sentimento (0-100) ou `null` quando ausente/inválido (IA-023).
@@ -15,20 +16,21 @@ function sentimentScoreValue(raw: unknown): number | null {
 }
 
 /**
- * DASH-020 — só o que a tela mostra.
- *
- * `contact_phone` SAIU: `SentimentAlertsDashboard` e `SentimentTabContent` nunca o
- * renderizam, e o `details` do `audit_logs` traz telefone do cliente. Antes este
- * tipo era preenchido por `...entry.details` (spread do jsonb inteiro), então
- * telefone e qualquer outra chave que o alerta carregasse entravam no estado do app
- * — o mesmo defeito que o DASH-020 já havia corrigido em `useAIStats`, e que tinha
- * ficado de pé aqui.
+ * A2 — as contagens do painel comparavam o token CRU com o pt-BR canônico
+ * (`=== 'positivo'`), então linha legada em inglês (`positive`, gravada por
+ * `ai-auto-tag`/`chatbot-l1`) sumia de TODOS os números do painel. Aqui todo
+ * valor passa pelo vocabulário canônico antes de ser contado.
  */
+function sentimentOf(raw: unknown) {
+  return normalizeSentiment(raw).value;
+}
+
 export interface SentimentAlert {
   id: string;
   contactId: string | null;
   createdAt: string;
   contact_name?: string;
+  contact_phone?: string;
   sentiment_score?: number;
   consecutive_low?: number;
   agent_name?: string;
@@ -123,26 +125,12 @@ export function useSentimentData(period: string) {
 
       if (alertError) throw alertError;
 
-      // DASH-020: campo por campo, nunca `...entry.details`. O spread trazia o
-      // jsonb inteiro do `audit_logs` (telefone, ids internos, o que mais o alerta
-      // tivesse) para o estado do app, mesmo com a tela usando 6 chaves.
-      const texto = (v: unknown): string | undefined => (typeof v === 'string' && v !== '' ? v : undefined);
-      const numero = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
-      const booleano = (v: unknown): boolean | undefined => (typeof v === 'boolean' ? v : undefined);
-      const formattedAlerts: SentimentAlert[] = ((alertData ?? []) as Array<{ id: string; entity_id: string | null; created_at: string; details: Record<string, unknown> | null }>).map(entry => {
-        const d = (entry.details ?? {}) as Record<string, unknown>;
-        return {
-          id: entry.id,
-          contactId: entry.entity_id,
-          createdAt: entry.created_at,
-          contact_name: texto(d.contact_name),
-          sentiment_score: numero(d.sentiment_score),
-          consecutive_low: numero(d.consecutive_low),
-          agent_name: texto(d.agent_name),
-          message: texto(d.message),
-          email_sent: booleano(d.email_sent),
-        };
-      });
+      const formattedAlerts = ((alertData ?? []) as Array<{ id: string; entity_id: string | null; created_at: string; details: Record<string, unknown> | null }>).map(entry => ({
+        id: entry.id,
+        contactId: entry.entity_id,
+        createdAt: entry.created_at,
+        ...((entry.details || {}) as Record<string, unknown>),
+      })) as SentimentAlert[];
 
       setAlerts(formattedAlerts);
 
@@ -179,9 +167,9 @@ export function useSentimentData(period: string) {
 
   const stats = useMemo(() => {
     const totalAnalyses = analyses.length;
-    const negativeAnalyses = analyses.filter(a => a.sentiment === 'negativo').length;
-    const positiveAnalyses = analyses.filter(a => a.sentiment === 'positivo').length;
-    const neutralAnalyses = analyses.filter(a => a.sentiment === 'neutro').length;
+    const negativeAnalyses = analyses.filter(a => sentimentOf(a.sentiment) === 'negativo').length;
+    const positiveAnalyses = analyses.filter(a => sentimentOf(a.sentiment) === 'positivo').length;
+    const neutralAnalyses = analyses.filter(a => sentimentOf(a.sentiment) === 'neutro').length;
     // Média que EXCLUI ausente/inválido (IA-023): sem amostra válida é `null`,
     // nunca 50; nota 0 continua 0.
     const avgSentiment = aggregateScores(analyses.map(a => a.sentiment_score)).average;
@@ -212,9 +200,9 @@ export function useSentimentData(period: string) {
 
       data.push({
         date: appDayKeyLabel(key),
-        positive: dayAnalyses.filter(a => a.sentiment === 'positivo').length,
-        neutral: dayAnalyses.filter(a => a.sentiment === 'neutro').length,
-        negative: dayAnalyses.filter(a => a.sentiment === 'negativo').length,
+        positive: dayAnalyses.filter(a => sentimentOf(a.sentiment) === 'positivo').length,
+        neutral: dayAnalyses.filter(a => sentimentOf(a.sentiment) === 'neutro').length,
+        negative: dayAnalyses.filter(a => sentimentOf(a.sentiment) === 'negativo').length,
         // Dia sem amostra válida é `null` (não 0 nem 50) — não entra no histograma.
         avgScore: aggregateScores(dayAnalyses.map(a => a.sentiment_score)).average,
       });
@@ -229,9 +217,9 @@ export function useSentimentData(period: string) {
     return agents.map(agent => {
       const agentAnalyses = analyses.filter(a => a.analyzed_by === agent.id);
       const totalAnalyses = agentAnalyses.length;
-      const positive = agentAnalyses.filter(a => a.sentiment === 'positivo').length;
-      const neutral = agentAnalyses.filter(a => a.sentiment === 'neutro').length;
-      const negative = agentAnalyses.filter(a => a.sentiment === 'negativo').length;
+      const positive = agentAnalyses.filter(a => sentimentOf(a.sentiment) === 'positivo').length;
+      const neutral = agentAnalyses.filter(a => sentimentOf(a.sentiment) === 'neutro').length;
+      const negative = agentAnalyses.filter(a => sentimentOf(a.sentiment) === 'negativo').length;
       // Média do agente que exclui ausente/inválido; `null` sem amostra válida.
       const avgScore = aggregateScores(agentAnalyses.map(a => a.sentiment_score)).average;
 
@@ -272,10 +260,11 @@ export function getSentimentBg(score: number | null) {
 }
 
 export function getSentimentLabel(sentiment: string) {
-  switch (sentiment) {
+  switch (sentimentOf(sentiment)) {
     case 'positivo': return 'Positivo';
     case 'negativo': return 'Negativo';
     case 'neutro': return 'Neutro';
+    case 'critico': return 'Crítico';
     default: return sentiment;
   }
 }

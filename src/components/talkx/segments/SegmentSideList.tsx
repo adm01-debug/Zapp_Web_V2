@@ -206,7 +206,7 @@ function SideListBody({
 
       <TalkXQueryBoundary
         query={{ isLoading: !!isLoading, isError: !!isError, error: error ?? null }}
-        entity="segmentos"
+        entity="os segmentos"
         onRetry={onRetry}
         skeleton={<TalkXSkeletonRows rows={3} variant="cards" />}
         isEmpty={segments.length === 0}

@@ -127,6 +127,10 @@ function stubDeno(comEnv = true): void {
             }[key])
           : undefined,
     },
+      // IA-016: o egress validado resolve o DNS do host antes de enviar. Sem
+      // resolver de produção (Deno.resolveDns) aqui dentro, todo provedor cairia
+      // como "endpoint inválido" antes de chegar ao fetch dublado.
+      resolveDns: async () => ['93.184.216.34'],
   });
 }
 

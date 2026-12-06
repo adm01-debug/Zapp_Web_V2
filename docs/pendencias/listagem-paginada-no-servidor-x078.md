@@ -1,6 +1,6 @@
 # X078 — Listagem paginada no servidor
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (05/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.8 Talk X — Fase 7 · Visão geral (X077–X082: 0 concluídos)
 
@@ -17,6 +17,31 @@ Listagem paginada no servidor.
 - **Existe hoje** (evidência da auditoria): useTalkXCampaignList.ts (487 l., testado) órfão; tela filtra/pagina em memória (TalkXOverview.tsx:149-171)
 - **Falta**: Ligar o hook
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Veredicto (05/12/2026)
+
+O hook `useTalkXCampaignList` deixou de ser órfão: a Visão geral do Talk X passou a
+recortar no servidor (filtros → `search`/`status`/`from`/`to`, ordem e página) via
+`paginateOnServer`, com paginação por `totalCount` e "refinar" que reconcilia a
+lista. O modo em memória continua existindo para o consumidor legado, então nada
+regrediu.
+
+Evidência:
+
+- `src/hooks/integrations/useTalkXCampaignList.ts` — `refinar`, `page` controlada,
+  `onPageChange`/`onPageSizeChange`, `paginaPedida = paginaControlada ?? requestedPage`
+  e retorno com `rows`/`campaigns`.
+- `src/components/talkx/TalkXOverview.tsx` — prop `paginateOnServer`, `serverList`
+  (~L231), derivados `usarServidor`/`filtered`/`totalDaLista`/`paginaDaLista`/
+  `opcoesDePagina` (~L248-254), esqueleto na 1ª carga e bloco de erro com
+  `TalkXQueryBoundary` + `retryLista`.
+- `src/components/talkx/TalkXView.tsx` — passa `paginateOnServer` ao `<TalkXOverview>`.
+- `src/components/talkx/__tests__/TalkXOverview.serverList.test.tsx` (novo, 6 casos) —
+  página do servidor, filtros → parâmetros, `sortBy`, paginação por `totalCount`,
+  `refinar` e fallback em memória.
+
+O *realtime* citado no critério de aceite segue no canal da tela (não regressão
+deste item): a lista do servidor se atualiza pelo mesmo `refetch`.
 
 ## Camadas afetadas
 

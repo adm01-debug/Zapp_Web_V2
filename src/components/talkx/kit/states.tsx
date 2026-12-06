@@ -120,7 +120,7 @@ export function TalkXErrorState({
   code?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const title = entity ? `Não foi possível carregar as ${entity}` : 'Não foi possível carregar';
+  const title = entity ? `Não foi possível carregar ${entity}` : 'Não foi possível carregar';
   const detail = message
     || (error instanceof Error ? error.message : typeof error === 'string' ? error : undefined)
     || 'Ocorreu um erro inesperado. Tente novamente em alguns instantes.';
@@ -326,7 +326,7 @@ export interface TalkXQueryLike {
 export interface TalkXQueryBoundaryProps {
   /** Estado da consulta que alimenta o conteúdo. */
   query: TalkXQueryLike;
-  /** Entidade no plural, ex.: 'campanhas' -> "Não foi possível carregar as campanhas". */
+  /** Sintagma completo, com artigo: 'as campanhas' -> "Não foi possível carregar as campanhas". */
   entity: string;
   /** Dispara o refetch da consulta (botão "Tentar novamente" no erro). */
   onRetry?: () => void;

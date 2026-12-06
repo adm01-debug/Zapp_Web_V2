@@ -76,6 +76,11 @@ function renderMonitor(pauseReason: string) {
 beforeEach(() => {
   h.dispatchQuery = { data: dispatchPausado('instance_paused'), isError: false, error: null, isFetching: false };
 });
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — pausa por instancia pausada (C121)', () => {
   it('explica em portugues que a instancia foi pausada e que a retomada e automatica', () => {

@@ -56,6 +56,15 @@ function withFetch(routes: Route[]) {
         headers: { "content-type": "application/json" },
       }));
     }
+    // IA-058: o guard pergunta à RPC `ai_capability_blocked` se a capacidade está pausada.
+    // Nenhuma capacidade pausada aqui: `false` mantém os cenários existentes intactos.
+    if (alvo.pathname.endsWith("/rest/v1/rpc/ai_capability_blocked")) {
+      chamadas.push({ metodo, url, corpo });
+      return Promise.resolve(new Response(JSON.stringify(false), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }));
+    }
     if (!route) {
       chamadas.push({ metodo, url: `SEM_STUB ${url}`, corpo });
       return Promise.resolve(new Response("nao stubado", { status: 599 }));
@@ -430,4 +439,32 @@ Deno.test("IA-016/IA-017: endpoint inválido ou host alheio à chave → MISSING
       });
     }
   }
+});
+
+Deno.test("IA-058: modalidade e finalidade REAIS vao ao log de consumo", async () => {
+  await withEnv(ENV_OK, async () => {
+    const stub = withFetch(ROTAS_BASE);
+    try {
+      const res = await handleAiProxy(makeRequest({
+        messages: [{ role: "user", content: [{ type: "text", text: "o que ? isso?" }] }],
+      }));
+      assert(res.status === 200, `esperado 200, veio ${res.status}`);
+      const linha = linhaDeUso(stub.chamadas);
+      assert(
+        linha.status === "success",
+        `o caminho de vis?o grava consumo com sucesso, veio ${JSON.stringify(linha.status)}`,
+      );
+      const metadata = (linha.metadata ?? {}) as Record<string, unknown>;
+      assert(
+        metadata.modality === "vision",
+        `a modalidade REAL vai ao log (vision), veio ${JSON.stringify(metadata.modality)}`,
+      );
+      assert(
+        metadata.purpose === "copilot",
+        `a finalidade do pedido vai ao log (copilot, o padr?o do schema), veio ${JSON.stringify(metadata.purpose)}`,
+      );
+    } finally {
+      stub.restore();
+    }
+  });
 });

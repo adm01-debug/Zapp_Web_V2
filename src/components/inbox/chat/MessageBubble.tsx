@@ -327,7 +327,19 @@ export const MessageBubble = memo(function MessageBubble({
                             let category = 'recebidas';
                             try {
                               const { data: classifyData, error: classifyErr } = await supabase.functions.invoke('classify-sticker', { body: { image_url: message.mediaUrl } });
-                              if (!classifyErr && classifyData?.category) category = classifyData.category;
+                              // IA-025: o classificador devolve, alem de `category`, o ESTADO.
+                              // Fora de 'ok' (`provider_error`, `input_error`, `low_confidence`...)
+                              // nao ha conclusao — gravar `category` ali seria tomar falha tecnica
+                              // por categoria real. A figurinha entra como 'recebidas' e o toast
+                              // diz que a classificacao nao veio. Resposta SEM `state` mantem o
+                              // comportamento anterior.
+                              const estado = (classifyData as { state?: string } | null)?.state;
+                              const classificacaoOk = classifyErr ? false : estado === undefined || estado === 'ok';
+                              if (classificacaoOk && classifyData?.category) category = classifyData.category;
+                              else if (!classificacaoOk) {
+                                log.warn('Classificacao da figurinha nao concluida; salva como recebidas');
+                                toast({ title: 'Figurinha salva, mas a classificacao com IA nao foi concluida.' });
+                              }
                             } catch (err) { log.error('Unexpected error in MessageBubble:', err); }
                             // Y29 P0-03: a cópia nasce e fica no bucket privado; a biblioteca
                             // guarda SÓ o locator durável dela.

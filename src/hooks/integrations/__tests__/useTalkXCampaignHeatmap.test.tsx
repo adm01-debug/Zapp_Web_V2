@@ -59,6 +59,37 @@ describe('talkxHeatmapCellsToGrid', () => {
     expect(out?.grid.flat().reduce((a, b) => a + b, 0)).toBe(4);
     expect(out?.grid[1][3]).toBe(4);
   });
+
+  // X074 — a RPC devolve, na mesma célula, o balde de envio e o de resposta.
+  const cells = [
+    { dow: 1, hour: 9, sent: 5, delivered: 4, replied: 2, responded_dow: 1, responded_hour: 9, responded: 1 },
+    { dow: 1, hour: 9, sent: 5, delivered: 4, replied: 2, responded_dow: 1, responded_hour: 18, responded: 1 },
+    { dow: 2, hour: 10, sent: 1, delivered: 1, replied: 1, responded_dow: 2, responded_hour: 10, responded: 1 },
+  ];
+
+  it('métrica responded agrupa pela hora da RESPOSTA, não pela do envio', () => {
+    const out = talkxHeatmapCellsToGrid({ tz: 'America/Sao_Paulo', cells }, 'responded');
+    // linha 0 = segunda: 09h (resposta imediata) e 18h (resposta à tarde)
+    expect(out?.grid[0][9]).toBe(1);
+    expect(out?.grid[0][18]).toBe(1);
+    expect(out?.grid[1][10]).toBe(1);
+    expect(out?.grid.flat().reduce((a, b) => a + b, 0)).toBe(3);
+  });
+
+  it('métrica sent continua pela hora do envio e ignora responded_*', () => {
+    const out = talkxHeatmapCellsToGrid({ tz: 'America/Sao_Paulo', cells }, 'sent');
+    expect(out?.grid[0][9]).toBe(10);
+    expect(out?.grid[0][18]).toBe(0);
+    expect(out?.grid[1][10]).toBe(1);
+  });
+
+  it('responded ignora célula sem responded_dow/responded_hour (payload da RPC antiga)', () => {
+    const out = talkxHeatmapCellsToGrid({
+      tz: 'America/Sao_Paulo',
+      cells: [{ dow: 1, hour: 9, sent: 5, replied: 2 }],
+    }, 'responded');
+    expect(out?.grid.flat().reduce((a, b) => a + b, 0)).toBe(0);
+  });
 });
 
 describe('useTalkXCampaignHeatmap', () => {

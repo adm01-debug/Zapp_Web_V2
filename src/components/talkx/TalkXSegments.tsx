@@ -16,6 +16,7 @@ import { useTalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatu
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
 import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
 import { SegmentAudienceTabs } from './segments/SegmentAudienceTabs';
+import { openContactChat } from '@/lib/openContactChat';
 import { SegmentSideList } from './segments/SegmentSideList';
 import type { SegmentBuilderContent } from './segments/segmentBuilderReducer';
 import { validateSegmentRules } from './segments/segmentValidation';
@@ -422,6 +423,23 @@ export function TalkXSegments({ onUseCampaign }: Props) {
           onSave={(draft) => void save(draft)}
           onCancel={closeBuilder}
           onGuardChange={(g) => { builderGuardRef.current = g; }}
+          audienceTabs={activeEditing.id ? (
+            <SegmentAudienceTabs
+              segment={segments.find((s) => s.id === activeEditing.id) ?? selectedSegment ?? {
+                id: activeEditing.id, name: activeEditing.name, description: null, origin: 'zapp', status: 'active',
+                is_favorite: false, rules: activeEditing.rules, estimated_count: 0, last_used_at: null, created_by: null,
+                created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+              }}
+              others={segments.filter((s) => s.id !== activeEditing.id)}
+              onOpenContact={(contact) => openContactChat(contact.id)}
+              activeTab={route?.subtab === 'overlap' ? 'overlap' : 'preview'}
+              onTabChange={(next) => {
+                const nextRoute = { ...(route ?? { segmentId: activeEditing.id, mode: 'edit' as const }), subtab: next === 'overlap' ? 'overlap' as const : null };
+                setRoute(nextRoute);
+                replaceTalkXSegmentsRoute(nextRoute);
+              }}
+            />
+          ) : null}
           sideList={<SegmentSideList {...sideListProps} />}
           sideListButton={(
             <button
@@ -844,8 +862,13 @@ function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite 
             ))}
           </div>
         )}
-        {/* X109 — público paginado e sobreposição com os outros segmentos. */}
-        <SegmentAudienceTabs segment={s} others={others} />
+        {/* X109 — público paginado e sobreposição com os outros segmentos.
+            O clique no contato abre a conversa no inbox (mesmo caminho do CRM). */}
+        <SegmentAudienceTabs
+          segment={s}
+          others={others}
+          onOpenContact={(contact) => openContactChat(contact.id)}
+        />
         {/* X157 — tags mais usadas por quem já recebeu campanha deste segmento.
             A RPC `talkx_segment_tags` existia sem nenhuma tela lendo (C-11). */}
         <SegmentTagsBlock segmentId={s.id} />

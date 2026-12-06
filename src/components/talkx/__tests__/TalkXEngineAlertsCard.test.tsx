@@ -87,7 +87,7 @@ describe('TalkXEngineAlertsCard', () => {
     setState({ alerts: [], isError: true, error: new Error('talkx-engine-alerts: falha ao consultar talkx_alerts'), refetch });
     render(<TalkXEngineAlertsCard campaignId={CAMPANHA} />);
 
-    expect(screen.getByText('Não foi possível carregar as alertas do motor')).toBeTruthy();
+    expect(screen.getByText('Não foi possível carregar os alertas do motor')).toBeTruthy();
     expect(screen.queryByText('Nenhum alerta aberto')).toBeNull();
     fireEvent.click(screen.getByText('Tentar novamente'));
     expect(refetch).toHaveBeenCalledTimes(1);

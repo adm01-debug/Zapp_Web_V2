@@ -10,7 +10,7 @@ import { useSyncExternalStore } from 'react';
  * A chave é só a ação: o provedor vale para o deploy inteiro, não por conexão.
  * Fica guardado na sessão da aba (sessionStorage); fechar a aba zera.
  */
-const ACOES = ['toggle-ephemeral', 'invite-info', 'send-template', 'set-presence'] as const;
+const ACOES = ['toggle-ephemeral', 'invite-info', 'send-template', 'set-presence', 'get-settings'] as const;
 export type AcaoEvolutionGo = typeof ACOES[number];
 
 const CHAVE = 'zapp:evolution-acoes-nao-suportadas';

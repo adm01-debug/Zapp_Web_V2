@@ -38,3 +38,37 @@ X083
 
 - RPC única
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Veredicto (05/12/2026) — ✅ IMPLEMENTADO
+
+**O que já existia**: a RPC `save_talkx_template` estava escrita
+(`supabase/migrations/20261011000012_talkx_template_save_rpc.sql`, coluna
+`talkx_template_versions.note`, `SECURITY DEFINER`, `REVOKE` de `anon`, `GRANT` para
+`authenticated`) **e em produção**
+(`docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql`).
+
+**A lacuna real**: **ninguém chamava a RPC**. O editor gravava por
+`update_talkx_template_with_snapshot`, que não tem `p_note`; e o histórico nem pedia a
+coluna `note` no `select`. Resultado: a nota existia no banco, sem caminho para entrar
+nem para ser lida — exatamente o "versões sem nota" do plano.
+
+**O que passou a existir**:
+
+- `src/hooks/integrations/useTalkXTemplates.ts`
+  - `TemplateUpdateInput.note` (L38).
+  - `updateTemplate`: nota preenchida → `supabase.rpc('save_talkx_template', …)` com
+    `p_note` e o `updated_at` relido da lista; nota vazia/só espaço → caminho canônico de
+    sempre (zero regressão para quem não usa nota).
+  - `fetchVersionHistory` passou a trazer `note`.
+- `src/components/talkx/TalkXTemplateEditor.tsx`
+  - campo "Nota desta alteração (vai para o histórico)" (só na edição, `maxLength` 280)
+    enviado junto do salvamento;
+  - a nota aparece embaixo de cada versão no histórico, e o botão de restaurar ganhou
+    `aria-label`/`title` "Restaurar versão N" (antes era só um ícone mudo).
+- `src/hooks/integrations/__tests__/useTalkXTemplates.test.ts` — 2 casos novos: com nota
+  chama `save_talkx_template` com `p_note` aparado e sem `p_description`; nota em branco
+  não desvia do caminho canônico.
+
+**Verificado**: `npx vitest run src/components/talkx src/hooks/integrations` →
+**262 arquivos / 2370 testes verdes**; `npx tsc --noEmit -p tsconfig.app.json` → **0 erros**.
+
+**Estado**: ✅ IMPLEMENTADO.

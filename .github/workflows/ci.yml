@@ -192,6 +192,17 @@ jobs:
       - name: 📊 Verificar placar V4 (--check)
         run: node scripts/talkx/v4-status.mjs --check --ref HEAD
 
+      # A suite tests/contracts (101 arquivos, ~1.690 testes) nao tinha job nenhum:
+      # o `unit-tests` usa o config padrao do vitest, que nao a cobre, e o
+      # `edge-contracts` roda `deno test` so em supabase/functions. Resultado: testes
+      # ficaram vermelhos na main sem ninguem ver. Entra como PASSO deste job porque
+      # `node-scripts` ja e dependencia do `CI Gate (required check)` — vira
+      # bloqueante sem mexer em branch protection.
+      - name: 🧾 Suíte de contratos (tests/contracts)
+        run: bun run test:contracts
+        env:
+          CI: true
+
       - name: 🧪 Test Vercel ignore-build guard
         run: node scripts/vercel/ignore-build.unit.mjs
 

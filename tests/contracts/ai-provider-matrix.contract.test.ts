@@ -52,6 +52,13 @@ const CORPOS = {
   naoJson: '<html>502 Bad Gateway</html>',
 };
 
+/**
+ * IA-016: `validatedAiFetch` resolve o DNS do host antes de enviar. Os endpoints
+ * deste arquivo são fictícios (`*.teste`), então os adaptadores recebem este
+ * resolver público — o mesmo padrão de `_shared/ai-providers.test.ts`.
+ */
+const DNS_PUBLICO = async () => ['93.184.216.34'];
+
 const CLASSE_ESPERADA: Record<number, string> = {
   200: 'permanent', // não é falha: `withRetry` só retenta `transient`
   400: 'permanent',
@@ -84,7 +91,10 @@ describe('(A) adaptadores de provedor: repasse fiel + classe de falha (IA-182)',
           const fetchSpy = vi.fn(async () => new Response(CORPOS[corpo], { status }));
           vi.stubGlobal('fetch', fetchSpy);
 
-          const params = { ...PARAMS_ADAPTADOR[nome], ...(comPrazo ? { options: { timeoutMs: 5_000 } } : {}) };
+          const params = {
+            ...PARAMS_ADAPTADOR[nome],
+            options: { timeoutMs: comPrazo ? 5_000 : undefined, dns: DNS_PUBLICO },
+          };
           const resposta = await mod[nome](params);
 
           expect(fetchSpy).toHaveBeenCalledTimes(1);
@@ -100,7 +110,7 @@ describe('(A) adaptadores de provedor: repasse fiel + classe de falha (IA-182)',
       const erro = new TypeError('fetch failed');
       vi.stubGlobal('fetch', vi.fn(async () => { throw erro; }));
 
-      await expect(mod[nome]({ ...PARAMS_ADAPTADOR[nome], options: { timeoutMs: 5_000 } })).rejects.toBe(erro);
+      await expect(mod[nome]({ ...PARAMS_ADAPTADOR[nome], options: { timeoutMs: 5_000, dns: DNS_PUBLICO } })).rejects.toBe(erro);
       expect(mod.classifyFailure(null, erro)).toBe('transient');
     });
   }
@@ -172,6 +182,10 @@ async function carregarDespacho(): Promise<(p: Record<string, unknown>) => Promi
           OPENAI_API_KEY: 'chave-ficticia',
         })[k],
     },
+      // IA-016: o egress validado resolve o DNS do host antes de enviar. Sem
+      // resolver de produção (Deno.resolveDns) aqui dentro, todo provedor cairia
+      // como "endpoint inválido" antes de chegar ao fetch dublado.
+      resolveDns: async () => ['93.184.216.34'],
   });
   vi.doMock('npm:@supabase/supabase-js@2.87.1', () => ({
     createClient: () => ({ from: () => ({ select: async () => ({ data: [PROVEDOR], error: null }) }) }),

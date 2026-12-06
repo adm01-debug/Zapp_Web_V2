@@ -34,7 +34,7 @@ const TrendIndicator = ({ trend, inverse = false, label }: { trend: { direction:
 
 export const SLAHistoryDashboard = () => {
   const [period, setPeriod] = useState<HistoryPeriod>('30d');
-  const { data, loading } = useSLAHistory(period);
+  const { data, loading, isError } = useSLAHistory(period);
   const queryClient = useQueryClient();
 
   if (loading) {
@@ -47,8 +47,10 @@ export const SLAHistoryDashboard = () => {
     );
   }
 
-  // Erro de consulta: `data` só é null depois do carregamento; o hook devolve sempre um objeto.
-  if (!data) {
+  // Erro de consulta: DASH-088 — o sinal é o `isError` do hook (não a ausência de `data`,
+  // que também acontece antes do primeiro carregamento). Sem dado e sem erro = vazio.
+  // `!data` estreita `data` para não-nulo no restante do componente (tsc).
+  if (isError || !data) {
     return (
       <Card data-testid="sla-history-erro" className="p-8 text-center">
         <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-destructive" />

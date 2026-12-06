@@ -71,3 +71,18 @@ X061
 
 - Dropzone 16 MB
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Implementado (2026-12-05)
+
+`src/components/talkx/TalkXTemplateEditor.tsx`.
+
+- **Causa raiz**: o `TalkXMediaDropzone` (dropzone de 16 MB + upload para o bucket
+  `talkx-media`) foi escrito em X095, mas só o wizard de campanha o montava. O editor de
+  template continuava com um `<Input>` de URL colada (`TalkXTemplateEditor.tsx:682`), então
+  o usuário ainda precisava hospedar a mídia fora.
+- **Correção**: o editor monta o MESMO dropzone quando o template tem mídia. O formulário
+  continua gravando `media_url`/`media_type`; só a entrada mudou, e o caminho secundário
+  "Usar link" preserva os templates antigos que já usam URL.
+- **Verificado**: suíte completa 2120 arquivos / 17.877 testes verdes; `tsc --noEmit` limpo.
+  Teste novo em `__tests__/TalkXTemplateEditor.campos.test.tsx` prova que o dropzone só
+  aparece depois de escolher o tipo de mídia.

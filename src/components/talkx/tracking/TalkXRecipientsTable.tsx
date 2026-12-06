@@ -155,7 +155,7 @@ export function TalkXRecipientsTable({
 
       <TalkXQueryBoundary
         query={{ isLoading, isFetching, isError, error }}
-        entity="informações dos destinatários"
+        entity="as informações dos destinatários"
         onRetry={() => page.refetch()}
         skeleton={<div className="p-4"><TalkXSkeletonRows rows={5} /></div>}
         isEmpty={rows.length === 0}

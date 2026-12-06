@@ -29,6 +29,7 @@ import { Send, Mic, Check, Camera, Loader2, Plus } from 'lucide-react';
 import { toast } from '@/hooks/ui/use-toast';
 import { InputPreviewBars } from './InputPreviewBars';
 import { useChatInputLogic, setNativeValue } from './useChatInputLogic';
+import { useMensagemBloqueadaPorManutencao } from '@/hooks/inbox/useMensagemBloqueadaPorManutencao';
 import { ConnectionHealthBanner } from './ConnectionHealthBanner';
 import { useConnectionHealthBanner } from '@/hooks/inbox/useConnectionHealthBanner';
 import { RadarBoundary } from '@/components/inbox/copilot/RadarBoundary';
@@ -114,6 +115,10 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     ghostSuffix = '', onGhostKeyDown,
     conversationId = '',
   } = props;
+
+  // E02 — janela de manutenção do WhatsApp: trava o envio com o motivo em vez de
+  // deixar o agente apertar Enter e a mensagem sumir sem explicação.
+  const manutencao = useMensagemBloqueadaPorManutencao(true);
 
   // CV-063..070 — entradas do painel RADAR Fase 7
   const radarMessages = useMemo(
@@ -303,6 +308,16 @@ export function ChatInputArea(props: ChatInputAreaProps) {
                 )}
               </AnimatePresence>
 
+              {/* E02 — aviso da janela de manutenção, com o fim no fuso do app */}
+              {manutencao.bloqueada && manutencao.motivo && (
+                <div
+                  data-testid="manutencao-composer-banner"
+                  role="status"
+                  className="mb-1 px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300"
+                >
+                  {manutencao.motivo}
+                </div>
+              )}
               {/* CV-061 — ghost text overlay posicionado atrás do textarea */}
               <GhostTextOverlay
                 inputValue={inputValue}
@@ -314,6 +329,8 @@ export function ChatInputArea(props: ChatInputAreaProps) {
                 onKeyDown={(e) => {
                   // CV-061 — intercepta Tab/Esc para o ghost text antes de repassar
                   if (onGhostKeyDown?.(e as React.KeyboardEvent<HTMLTextAreaElement>)) return;
+                  // E02 — dentro da janela de manutenção o Enter não envia; o rascunho fica.
+                  if (manutencao.bloqueada && e.key === 'Enter' && !e.shiftKey) return;
                   onKeyDown(e);
                 }}
                 onBlur={onBlur} onPaste={logic.handlePaste}
@@ -387,7 +404,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button onClick={logic.handleSendWithAnimation}
-                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending}
+                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending || manutencao.bloqueada}
                 size="icon"
                 className={cn("w-11 h-11 rounded-[10px] shrink-0 disabled:opacity-40 touch-manipulation active:scale-95 transition-all",
                   "bg-primary hover:bg-primary/90 text-primary-foreground",

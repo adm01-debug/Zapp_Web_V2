@@ -161,6 +161,14 @@ async function composeDraftInline() {
   fireEvent.click(screen.getByRole('button', { name: /Salvar rascunho/ }));
 }
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — selecao e composicao inline (TL-027/F46)', () => {
   it('manda para a criacao SO a empresa marcada; a nao marcada fica fora do disparo', async () => {
     await searchAudience();

@@ -562,7 +562,9 @@ test.describe('Multiplix — E2E do módulo (F90, tela de 3 regiões)', () => {
     await iniciarAgora.click();
     const confirmacao = page.getByRole('alertdialog');
     await expect(confirmacao.getByText('Iniciar disparo agora?')).toBeVisible();
-    await expect(confirmacao.getByText(/Isso envia mensagens reais no WhatsApp para 2 empresa\(s\)/)).toBeVisible();
+    // F78: a confirmação diz quantas MENSAGENS vão sair (contatos × blocos) antes
+    // de quantas empresas — quem confirma vê o mesmo número do card da composição.
+    await expect(confirmacao.getByText(/Isso envia 2 mensagens no WhatsApp para 2 empresas/)).toBeVisible();
     expect(criacoes(backend)).toHaveLength(0);
     expect(confirmacoes(backend)).toHaveLength(0);
     expect(backend.envios).toHaveLength(0);

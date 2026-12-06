@@ -49,11 +49,12 @@ export interface AudienceFilterSpec {
 const AUDIENCE_FILTERS: AudienceFilterSpec[] = [
   { key: 'contact_status', label: 'Status do contato', field: 'conversation_status' },
   { key: 'company', label: 'Empresa', field: 'company' },
-  // `dados:estagio_funil` e `dados:segmento_rfm` são colunas da projeção que o
-  // motor de audiência ainda não aceita (nem existem no catálogo dos segmentos).
-  { key: 'funnel_stage', label: 'Estágio no funil', field: null },
+  // X126 ? estágio do funil e RFM são colunas da projeção (X037/X040) e o motor
+  // passou a lê-las por LEFT JOIN (migration 20261205182000), então os dois
+  // controles deixam de ficar "sem dados ainda".
+  { key: 'funnel_stage', label: 'Estágio no funil', field: 'relationship_stage' },
   { key: 'seller', label: 'Vendedor', field: 'assigned_to' },
-  { key: 'rfm', label: 'RFM', field: null },
+  { key: 'rfm', label: 'RFM', field: 'rfm_segment' },
   { key: 'location', label: 'Localização', field: 'state' },
 ];
 
@@ -80,7 +81,7 @@ const freshId = () => globalThis.crypto.randomUUID();
 // `tags` segue na lista por dado legado: uma regra de tag que ainda exista no
 // rascunho (a hidratação já descarta) não vira "Outra regra" com texto de tag
 // na tela — nenhum controle escreve esse campo desde 12/10/2026.
-const CONTROLLED_FIELDS: RuleField[] = ['tags', 'conversation_status', 'company', 'assigned_to', 'state', 'city'];
+const CONTROLLED_FIELDS: RuleField[] = ['tags', 'conversation_status', 'company', 'assigned_to', 'state', 'city', 'relationship_stage', 'rfm_segment'];
 
 function firstGroup(rules: SegmentRules) {
   return rules.groups.length > 0

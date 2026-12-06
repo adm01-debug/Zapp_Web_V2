@@ -13,13 +13,40 @@ function maskLastDigits(m: string, keepLast: number): string {
   return m.replace(/\d/g, (d) => (replaced++ < maskCount ? "*" : d));
 }
 
-/** Mascara CPF, CNPJ e cartão numa string. Texto sem esses dados volta igual. */
-export function redactDocumentos(text: string): string {
+// IA-059 — credencial em log é vazamento com prazo de validade: quem lê o log
+// usa a chave até ela rodar. Estes padrões cobrem o que de fato circula nas
+// edges: bearer do cliente, chave de provedor de IA, JWT do Supabase, segredo de
+// webhook e `api_key=` em query/body. A ordem importa: `Bearer <token>` antes
+// dos padrões genéricos, senão o token vira "***" e o prefixo sobra.
+const BEARER_RE = /\b[Bb]earer\s+[A-Za-z0-9._~+/=-]{8,}/g;
+const PROVIDER_KEY_RE = /\b(?:sk|rk|pk|sk-ant|sk-proj)-[A-Za-z0-9_-]{12,}\b/g;
+const JWT_RE = /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g;
+// JSON (`"token":"x"`) e query (`token=x`) caem na mesma regra.
+const SECRET_KEY_VALUE_RE =
+  /\b((?:api[_-]?key|apikey|access[_-]?token|refresh[_-]?token|client[_-]?secret|password|senha|secret|token)"?\s*[=:]\s*)("?[^\s"',;&]{6,}"?)/gi;
+const AUTH_HEADER_RE = /\bAuthorization\s*:\s*(?!Bearer)([^\s"',;&]{6,})/gi;
+
+/** Mascara credencial (bearer, chave de provedor, JWT e `chave=valor`) numa string. */
+export function redactSegredos(text: string): string {
   if (typeof text !== "string" || text.length === 0) return text;
   return text
-    .replace(CARD_RE, "**** **** **** ****")
-    .replace(CNPJ_RE, (m) => maskLastDigits(m, 4))
-    .replace(CPF_RE, (m) => maskLastDigits(m, 2));
+    .replace(BEARER_RE, "Bearer ***")
+    .replace(PROVIDER_KEY_RE, "***")
+    .replace(JWT_RE, "***")
+    .replace(AUTH_HEADER_RE, "Authorization: ***")
+    .replace(SECRET_KEY_VALUE_RE, (_m, prefixo: string, valor: string) =>
+      `${prefixo}${valor.startsWith('"') ? '"***"' : "***"}`);
+}
+
+/** Mascara CPF, CNPJ, cartão e credenciais numa string. Texto sem esses dados volta igual. */
+export function redactDocumentos(text: string): string {
+  if (typeof text !== "string" || text.length === 0) return text;
+  return redactSegredos(
+    text
+      .replace(CARD_RE, "**** **** **** ****")
+      .replace(CNPJ_RE, (m) => maskLastDigits(m, 4))
+      .replace(CPF_RE, (m) => maskLastDigits(m, 2)),
+  );
 }
 
 /** Aplica `redactDocumentos` em toda string de um valor; números e chaves ficam intactos. */

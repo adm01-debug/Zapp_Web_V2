@@ -29,7 +29,12 @@ const PIN = /uses:\s*([\w.-]+\/[\w.-]+)(?:\/[^@\s]+)?@([0-9a-f]{40})(?:\s*#\s*(\
 
 // Falha de ambiente (limite de IP do runner, DNS, timeout, conexão cortada) não é pin errado:
 // vale insistir. Erro definitivo (repositório ou tag inexistente) reprova na primeira tentativa.
-const TRANSITORIA = /\b(403|408|429|5\d\d)\b|unable to access|could not resolve host|connection (reset|refused|timed out)|operation timed out|early eof|rpc failed|the remote end hung up|network is unreachable|temporary failure/i;
+// Os codigos E* sao do proprio Node, nao do git: quando o `timeout` do
+// `execFileSync` abaixo dispara, a mensagem e `spawnSync /usr/bin/git ETIMEDOUT`,
+// que nao casa com nenhum texto do git. Sem eles aqui o retry desta funcao nunca
+// era acionado justamente na falha mais comum do runner — foi o que reprovou o
+// job 'Workflow lint' da PR #3541 em 02/12/2026 (13 pins, 1a tentativa, sem espera).
+const TRANSITORIA = /\b(403|408|429|5\d\d)\b|\b(ETIMEDOUT|ECONNRESET|ECONNREFUSED|ENETUNREACH|EAI_AGAIN)\b|unable to access|could not resolve host|connection (reset|refused|timed out)|operation timed out|early eof|rpc failed|the remote end hung up|network is unreachable|temporary failure/i;
 
 // Backoff entre tentativas (ms): 4 tentativas no total (a primeira mais três esperas).
 export const ESPERA_MS = [2000, 6000, 14000];

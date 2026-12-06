@@ -41,3 +41,20 @@ IA-093
 
 - Rascunho de tarefa deduplicado
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Complemento (2026-12-05) — ✅ IMPLEMENTADO também a partir da aba Notas
+
+O fluxo da PR 3504 existia só na **Memória da conversa** (`ConversationMemorySection`).
+A promessa registrada manualmente em **Notas → Promessas feitas** (que é onde a maior parte
+das promessas nasce) não tinha o botão — a mesma promessa tinha dois comportamentos.
+
+- `PromiseItem` ganhou a ação "Criar tarefa desta promessa" (ícone `CheckSquare`).
+- Reusa o mesmo `PromessaTarefaRascunho` da PR 3504 — mesma chave idempotente
+  `promiseTaskKey(contato, texto da promessa)`, mesmo aviso de duplicidade, mesma tarefa em
+  Meu trabalho. Nenhum caminho novo de escrita de tarefa foi criado.
+- O rascunho só monta depois do clique e para a nota clicada (um por vez).
+
+**Evidência**: `tsc -b --noEmit` e `eslint` limpos; testes de aba Notas, painel do contato,
+`promiseTaskKey` e rascunho: 293/293.
+
+**Continua fora**: ligar o responsável/vencimento estruturados do IA-093 ao dono/prazo da
+tarefa criada (hoje a tarefa nasce sem responsável, como na PR 3504).

@@ -24,8 +24,10 @@ type Row = Record<string, unknown>;
 
 const h = vi.hoisted(() => ({
   blacklist: [] as Record<string, unknown>[],
+  atividade: [] as Array<Record<string, unknown>>,
   events: [] as Record<string, unknown>[],
   blacklistCalls: [] as { method: string; args: unknown[] }[],
+  listCalls: [] as Array<Record<string, unknown>>,
 }));
 
 function sortBy(rows: Row[], orders: { col: string; asc: boolean }[]): Row[] {
@@ -117,6 +119,66 @@ vi.mock('@/hooks/auth/useAuth', () => ({
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 
+// X176 — a lista vem de `talkx_suppression_list`; aqui a RPC é emulada sobre as
+// mesmas linhas e registra os parâmetros que a tela mandou (busca, origens,
+// motivos, ordenação, direção, fatia).
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (importOriginal) => {
+  const orig = await importOriginal<Record<string, unknown>>();
+  return {
+    ...orig,
+    useTalkXSuppressionList: (opts: Record<string, unknown> = {}) => {
+      h.listCalls.push(opts);
+      // O `useMemo` da tela só recalcula com a referência nova: o hook real nunca
+      // devolve o mesmo array entre renders (o react-query recria o resultado).
+      const chave = JSON.stringify(opts);
+      const busca = String(opts.busca ?? '').trim().toLowerCase();
+      // `origens: null` significa "sem filtro" — `[]` filtraria tudo fora (igual à RPC).
+      const origens = (opts.origens as string[] | null | undefined)?.length ? (opts.origens as string[]) : null;
+      const motivos = (opts.motivos as string[] | null | undefined)?.length ? (opts.motivos as string[]) : null;
+      const rows: Row[] = h.blacklist
+        .filter((r: Row) => r.removed_at == null)
+        .filter((r: Row) => !origens || origens.includes(String(r.origin)))
+        .filter((r: Row) => !motivos || motivos.includes(String(r.reason_code)))
+        .filter((r) => {
+          if (!busca) return true;
+          const c = r.contacts as { name?: string | null; phone?: string | null } | null;
+          const soDigitos = (v: string) => v.replace(/\D/g, '');
+          const alvo = [c?.name ?? '', c?.phone ?? '', String(r.phone ?? ''), String(r.reason ?? '')].join(' ').toLowerCase();
+          // A RPC casa por dígitos (telefone com ou sem máscara) e por texto.
+          return alvo.includes(busca) || (soDigitos(busca).length > 0 && soDigitos(alvo).includes(soDigitos(busca)));
+        })
+        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      const convertidas = rows.map((r: Row) => ({
+        ...r,
+        contact_name: (r.contacts as { name?: string } | null)?.name ?? null,
+        contact_email: null,
+        contact_avatar: null,
+        phone: r.phone ?? (r.contacts as { phone?: string } | null)?.phone ?? null,
+        reason_label: null,
+        reason_tone: null,
+        campaign_name: null,
+        status: 'suprimido',
+      }));
+      return { rows: convertidas, total: convertidas.length, isLoading: false, isError: false, error: null, refetch: vi.fn() };
+    },
+    useTalkXSuppressionActivity: () => ({
+      isLoading: false,
+      isError: false,
+      items: h.atividade.map((e) => ({
+        id: e.id,
+        action: 'add',
+        title: String(e.titulo),
+        contactLabel: null,
+        actorName: null,
+        createdAt: e.created_at,
+      })),
+      total: h.atividade.length,
+      refetch: vi.fn(),
+    }),
+    useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
+  };
+});
+
 import { TalkXSuppression } from '../TalkXSuppression';
 
 const row = (id: string, name: string, phone: string, origin: string, reason: string, created_at: string, over: Row = {}): Row => ({
@@ -142,7 +204,7 @@ const names = () => screen.queryAllByRole('row').slice(1).map((tr) => tr.querySe
 
 async function loaded() {
   await screen.findByPlaceholderText(SEARCH);
-  await waitFor(() => expect(names().length).toBeGreaterThan(0));
+  await waitFor(() => expect(h.listCalls.length).toBeGreaterThan(0));
 }
 
 function seedFilters(values: { origin?: string; motivo?: string }) {
@@ -153,21 +215,30 @@ describe('TalkXSuppression · busca, filtros e ordenação (TL-165)', () => {
   beforeEach(() => {
     sessionStorage.clear();
     h.blacklistCalls.length = 0;
+    h.listCalls.length = 0;
     h.events = [];
-    h.blacklist = [
+    h.atividade = [];
+    const rows: Row[] = [
       row('bl-a', 'Ana Souza', '+5511999990001', 'manual', 'Bloqueio manual', '2026-09-01T10:00:00.000Z'),
       row('bl-b', 'Bruno Lima', '+5511999990002', 'optout', 'Opt-out solicitado', '2026-09-03T10:00:00.000Z'),
       row('bl-c', 'Carla Dias', '+5521988880003', 'lgpd', 'LGPD / revogação de consentimento', '2026-09-02T10:00:00.000Z'),
       row('bl-d', 'Davi Removido', '+5511900000004', 'manual', 'Bloqueio manual', '2026-09-04T10:00:00.000Z', { removed_at: '2026-09-05T00:00:00.000Z' }),
       row('bl-e', 'Elisa Telefone', '+5531977770005', 'manual', 'Outro', '2026-09-02T10:00:00.000Z'),
     ];
+    const código: Record<string, string> = { 'Opt-out solicitado': 'opt_out', 'LGPD / revogação de consentimento': 'lgpd' };
+    h.blacklist = rows.map((r) => ({
+      ...r,
+      reason_code: (r as { reason_code?: string }).reason_code ?? código[String(r.reason)] ?? 'manual',
+    }));
   });
 
-  it('só traz entradas ativas: a consulta aplica removed_at is null', async () => {
+  it('só traz entradas ativas: a leitura pede o status `suprimido`', async () => {
     renderView();
     await loaded();
 
-    expect(h.blacklistCalls).toContainEqual({ method: 'is', args: ['removed_at', null] });
+    for (const c of h.listCalls) expect(c.status).toBe('suprimido');
+    await waitFor(() => expect(screen.queryAllByRole('row').length).toBeGreaterThan(1));
+    expect(names()).toHaveLength(4);
     expect(screen.queryByText('Davi Removido')).toBeNull();
   });
 
@@ -175,18 +246,18 @@ describe('TalkXSuppression · busca, filtros e ordenação (TL-165)', () => {
     renderView();
     await loaded();
 
-    const orders = h.blacklistCalls.filter((c) => c.method === 'order');
-    expect(orders[0].args).toEqual(['created_at', { ascending: false }]);
-    const shown = names();
-    expect(shown).toHaveLength(4);
-    expect(shown[0]).toBe('Bruno Lima');
-    expect(shown[3]).toBe('Ana Souza');
+    expect(h.listCalls[0].ordenacao).toBe('data');
+    expect(h.listCalls[0].direcao).toBe('desc');
+    await waitFor(() => expect(names().length).toBe(4));
+    // A tela NÃO reordena: exibe na ordem em que o servidor devolveu.
+    expect(names()).toEqual(['Bruno Lima', 'Carla Dias', 'Elisa Telefone', 'Ana Souza']);
   });
 
   it('busca por nome, ignorando caixa', async () => {
     renderView();
     await loaded();
     fireEvent.change(screen.getByPlaceholderText(SEARCH), { target: { value: 'BRUNO' } });
+    await waitFor(() => expect(h.listCalls.some((c) => c.busca === 'BRUNO')).toBe(true));
     await waitFor(() => expect(names()).toEqual(['Bruno Lima']));
   });
 
@@ -194,19 +265,30 @@ describe('TalkXSuppression · busca, filtros e ordenação (TL-165)', () => {
     renderView();
     await loaded();
     fireEvent.change(screen.getByPlaceholderText(SEARCH), { target: { value: '+5521988880003' } });
+    await waitFor(() => expect(h.listCalls.some((c) => c.busca === '+5521988880003')).toBe(true));
     await waitFor(() => expect(names()).toEqual(['Carla Dias']));
   });
 
-  it('busca por telefone avulso: o termo mascarado casa com os dígitos gravados', async () => {
+  it('busca por telefone avulso: o termo mascarado vai ao servidor e acha a linha', async () => {
+    // A linha antiga guardava o número avulso em `contacts.phone`; o termo digitado
+    // com máscara só casa no servidor se ele normalizar os dígitos.
     h.blacklist = [
       ...h.blacklist,
-      row('bl-f', '', '', 'manual', 'Bloqueio manual', '2026-09-06T10:00:00.000Z', { contact_id: null, contacts: null, phone: '5531977770099' }),
+      row('bl-f', 'Elisa Telefone', '5531977770099', 'manual', 'Outro', '2026-09-06T10:00:00.000Z', {
+        contact_id: null,
+        contacts: null,
+        phone: '5531977770099',
+        reason_code: 'manual',
+      }),
     ];
     renderView();
+    await loaded();
     await screen.findByText('+5531977770099');
 
     fireEvent.change(screen.getByPlaceholderText(SEARCH), { target: { value: '(31) 97777-0099' } });
-    await waitFor(() => expect(screen.getAllByRole('row').slice(1)).toHaveLength(1));
+    await waitFor(() => expect(h.listCalls.some((c) => c.busca === '(31) 97777-0099')).toBe(true));
+    // A RPC casa o termo por dígitos: a tela recebe só essa linha.
+    await waitFor(() => expect(screen.queryByText('Ana Souza')).toBeNull());
     expect(screen.getByText('+5531977770099')).toBeTruthy();
   });
 
@@ -214,6 +296,7 @@ describe('TalkXSuppression · busca, filtros e ordenação (TL-165)', () => {
     renderView();
     await loaded();
     fireEvent.change(screen.getByPlaceholderText(SEARCH), { target: { value: 'lgpd' } });
+    await waitFor(() => expect(h.listCalls.some((c) => c.busca === 'lgpd')).toBe(true));
     await waitFor(() => expect(names()).toEqual(['Carla Dias']));
   });
 
@@ -224,49 +307,57 @@ describe('TalkXSuppression · busca, filtros e ordenação (TL-165)', () => {
     expect(await screen.findByText('Nenhum resultado')).toBeTruthy();
   });
 
-  it('filtro de origem mostra só a origem escolhida', async () => {
+  it('filtro de origem viaja como array para o servidor', async () => {
     seedFilters({ origin: 'manual' });
     renderView();
     await loaded();
+    await waitFor(() => expect(h.listCalls.some((c) => JSON.stringify(c.origens) === JSON.stringify(['manual']))).toBe(true));
     expect(names().sort()).toEqual(['Ana Souza', 'Elisa Telefone']);
   });
 
-  it('filtro de motivo casa por trecho, sem diferenciar caixa', async () => {
-    seedFilters({ motivo: 'OPT-OUT' });
+  it('filtro de motivo viaja como array (pelo code) para o servidor', async () => {
+    seedFilters({ motivo: 'opt_out' });
     renderView();
     await loaded();
+    await waitFor(() => expect(h.listCalls.some((c) => JSON.stringify(c.motivos) === JSON.stringify(['opt_out']))).toBe(true));
     expect(names()).toEqual(['Bruno Lima']);
   });
 
   it('origem e motivo combinam (E)', async () => {
-    seedFilters({ origin: 'manual', motivo: 'bloqueio' });
+    seedFilters({ origin: 'manual', motivo: 'opt_out' });
     renderView();
     await loaded();
-    expect(names()).toEqual(['Ana Souza']);
+    await waitFor(() => expect(h.listCalls.some((c) => c.origens && c.motivos)).toBe(true));
+    // Manual ∩ opt-out não existe nesta base: a combinação é E, não OU.
+    await waitFor(() => expect(screen.getByText('Nenhum resultado')).toBeTruthy());
   });
 
-  it('origem e motivo se combinam com a busca', async () => {
+  it('origem, motivo e busca se combinam na mesma leitura', async () => {
     seedFilters({ origin: 'manual' });
     renderView();
     await loaded();
     fireEvent.change(screen.getByPlaceholderText(SEARCH), { target: { value: 'elisa' } });
+    await waitFor(() =>
+      expect(h.listCalls.some((c) => c.busca === 'elisa' && JSON.stringify(c.origens) === JSON.stringify(['manual']))).toBe(true),
+    );
     await waitFor(() => expect(names()).toEqual(['Elisa Telefone']));
   });
 
   it('origem + motivo sem interseção mostram "Nenhum resultado"', async () => {
-    seedFilters({ origin: 'optout', motivo: 'bloqueio' });
+    seedFilters({ origin: 'optout', motivo: 'manual' });
     renderView();
     expect(await screen.findByText('Nenhum resultado')).toBeTruthy();
   });
 
-  it('trilha de atividade: eventos no mesmo instante saem por id decrescente', async () => {
+  it('trilha de atividade: o rail lê `talkx_suppression_activity` (RPC do servidor)', async () => {
     const at = '2026-09-02T12:00:00.000Z';
-    const ev = (id: string, event_type: string, created_at: string) => ({ id, event_type, message: null, entity_id: null, created_at, actor: null });
-    h.events = [
-      ev('ev-1', 'suppression_add', at),
-      ev('ev-3', 'suppression_remove', at),
-      ev('ev-2', 'suppression_update', at),
-      ev('ev-0', 'suppression_export', '2026-09-03T12:00:00.000Z'),
+    const ev = (id: string, titulo: string, created_at: string) => ({ id, titulo, created_at });
+    // A ordem vem do servidor (created_at desc, id desc) — a tela não reordena.
+    h.atividade = [
+      ev('ev-0', 'Lista exportada', '2026-09-03T12:00:00.000Z'),
+      ev('ev-3', 'Contato removido da lista', at),
+      ev('ev-2', 'Motivo atualizado', at),
+      ev('ev-1', 'Contato adicionado à lista', at),
     ];
     renderView();
     await loaded();
