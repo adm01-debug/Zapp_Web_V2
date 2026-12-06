@@ -4,7 +4,10 @@
  *  2) as chaves em snake_case do `jsonb` viram o formato da tela;
  *  3) recusa do servidor (42501) vira o texto único de acesso negado — e NUNCA "fila vazia";
  *  4) o veredito "precisa de atenção" cobre falha, carta morta, sucesso sem vínculo e
- *     espera de uma hora ou mais.
+ *     espera de uma hora ou mais;
+ *  5) o bloco `motor` (migration 20261204170000) chega à tela e o diagnóstico aponta a CAUSA:
+ *     com a integração ligada e segredo faltando no cofre, a frase é "falta credencial", não
+ *     "a fila está parada". Esse é o estado medido em produção em 06/12/2026.
  */
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -25,7 +28,15 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-import { useCrmSyncHealth, mapCrmSyncHealth, crmSyncPrecisaDeAtencao } from '../useCrmSyncHealth';
+import {
+  useCrmSyncHealth,
+  mapCrmSyncHealth,
+  mapCrmSyncMotor,
+  crmSyncPrecisaDeAtencao,
+  diagnosticoCrmSync,
+  motorDesconhecido,
+} from '../useCrmSyncHealth';
+import type { CrmSyncHealth } from '../useCrmSyncHealth';
 import { ACCESS_DENIED_MESSAGE } from '@/lib/rlsError';
 
 function wrapper({ children }: { children: ReactNode }) {
@@ -42,7 +53,28 @@ const PRODUCAO = {
   succeeded_24h: 0,
   succeeded_without_link: 0,
   oldest_ready_age_seconds: 6101544,
+  never_attempted: 474,
+  motor: {
+    can_drain: false,
+    flag_enabled: true,
+    has_url_secret: false,
+    has_cron_secret: false,
+    cron_job_active: true,
+    cron_last_run_at: '2026-12-06T14:25:00.111534+00:00',
+    cron_last_status: 'succeeded',
+  },
   generated_at: '2026-12-06T07:55:55.854343+00:00',
+};
+
+/** Motor saudável: integração ligada, os dois segredos no cofre e a tarefa automática ativa. */
+const MOTOR_OK = {
+  canDrain: true,
+  flagEnabled: true,
+  hasUrlSecret: true,
+  hasCronSecret: true,
+  cronJobActive: true,
+  cronLastRunAt: '2026-12-06T14:25:00.111534+00:00',
+  cronLastStatus: 'succeeded',
 };
 
 beforeEach(() => {
@@ -75,6 +107,16 @@ describe('useCrmSyncHealth', () => {
       succeeded24h: 0,
       succeededWithoutLink: 0,
       oldestReadyAgeSeconds: 6101544,
+      neverAttempted: 474,
+      motor: {
+        canDrain: false,
+        flagEnabled: true,
+        hasUrlSecret: false,
+        hasCronSecret: false,
+        cronJobActive: true,
+        cronLastRunAt: '2026-12-06T14:25:00.111534+00:00',
+        cronLastStatus: 'succeeded',
+      },
       generatedAt: '2026-12-06T07:55:55.854343+00:00',
     });
     expect(result.current.isError).toBe(false);
@@ -109,6 +151,16 @@ describe('mapCrmSyncHealth', () => {
       succeeded24h: 0,
       succeededWithoutLink: 0,
       oldestReadyAgeSeconds: 0,
+      neverAttempted: 0,
+      motor: {
+        canDrain: false,
+        flagEnabled: false,
+        hasUrlSecret: false,
+        hasCronSecret: false,
+        cronJobActive: false,
+        cronLastRunAt: null,
+        cronLastStatus: null,
+      },
       generatedAt: null,
     });
     expect(mapCrmSyncHealth({ pending: 'abc', generated_at: 42 })).toMatchObject({
@@ -119,7 +171,7 @@ describe('mapCrmSyncHealth', () => {
 });
 
 describe('crmSyncPrecisaDeAtencao', () => {
-  const base = {
+  const base: CrmSyncHealth = {
     pending: 0,
     processing: 0,
     failed: 0,
@@ -127,6 +179,8 @@ describe('crmSyncPrecisaDeAtencao', () => {
     succeeded24h: 0,
     succeededWithoutLink: 0,
     oldestReadyAgeSeconds: 0,
+    neverAttempted: 0,
+    motor: MOTOR_OK,
     generatedAt: null,
   };
 
@@ -139,5 +193,92 @@ describe('crmSyncPrecisaDeAtencao', () => {
     expect(crmSyncPrecisaDeAtencao({ ...base, deadLetter: 1 })).toBe(true);
     expect(crmSyncPrecisaDeAtencao({ ...base, succeededWithoutLink: 1 })).toBe(true);
     expect(crmSyncPrecisaDeAtencao({ ...base, oldestReadyAgeSeconds: 3600 })).toBe(true);
+  });
+});
+
+describe('mapCrmSyncMotor', () => {
+  it('só o booleano verdadeiro vira sim; ausente ou lixo vira não', () => {
+    expect(mapCrmSyncMotor({ can_drain: 'true', flag_enabled: 1, has_url_secret: true })).toEqual({
+      canDrain: false,
+      flagEnabled: false,
+      hasUrlSecret: true,
+      hasCronSecret: false,
+      cronJobActive: false,
+      cronLastRunAt: null,
+      cronLastStatus: null,
+    });
+  });
+
+  it('data e status vazios não viram texto vazio na tela', () => {
+    expect(mapCrmSyncMotor({ cron_last_run_at: '', cron_last_status: '' })).toMatchObject({
+      cronLastRunAt: null,
+      cronLastStatus: null,
+    });
+  });
+});
+
+describe('motorDesconhecido', () => {
+  it('banco antes da 20261204170000 não manda motor', () => {
+    expect(motorDesconhecido({ pending: 3 })).toBe(true);
+    expect(motorDesconhecido({ pending: 3, motor: null })).toBe(true);
+    expect(motorDesconhecido(PRODUCAO)).toBe(false);
+  });
+});
+
+describe('diagnosticoCrmSync', () => {
+  const base: CrmSyncHealth = {
+    pending: 0,
+    processing: 0,
+    failed: 0,
+    deadLetter: 0,
+    succeeded24h: 0,
+    succeededWithoutLink: 0,
+    oldestReadyAgeSeconds: 0,
+    neverAttempted: 0,
+    motor: MOTOR_OK,
+    generatedAt: null,
+  };
+
+  it('estado REAL de produção: ligada sem os dois segredos = parado, e a frase diz a causa', () => {
+    const d = diagnosticoCrmSync(mapCrmSyncHealth(PRODUCAO));
+    expect(d.gravidade).toBe('parado');
+    expect(d.titulo).toContain('o endereço do CRM e a senha do envio automático');
+    expect(d.titulo).toContain('nada sai da fila');
+    // O sintoma (70 dias parados) NÃO pode ser a manchete quando a causa é credencial.
+    expect(d.titulo).not.toContain('preso');
+  });
+
+  it('falta só um segredo: a frase nomeia apenas o que falta', () => {
+    const d = diagnosticoCrmSync({
+      ...base,
+      motor: { ...MOTOR_OK, canDrain: false, hasCronSecret: false },
+    });
+    expect(d.gravidade).toBe('parado');
+    expect(d.titulo).toContain('a senha do envio automático');
+    expect(d.titulo).not.toContain('o endereço do CRM');
+  });
+
+  it('integração desligada é estado, não defeito — e conta o que ficou guardado', () => {
+    const d = diagnosticoCrmSync({
+      ...base,
+      pending: 12,
+      motor: { ...MOTOR_OK, canDrain: false, flagEnabled: false, hasUrlSecret: false, hasCronSecret: false },
+    });
+    expect(d.gravidade).toBe('desligado');
+    expect(d.acao).toContain('12');
+  });
+
+  it('tarefa automática desativada aparece como parado', () => {
+    const d = diagnosticoCrmSync({
+      ...base,
+      motor: { ...MOTOR_OK, canDrain: false, cronJobActive: false },
+    });
+    expect(d.gravidade).toBe('parado');
+    expect(d.titulo).toContain('tarefa automática');
+  });
+
+  it('motor pronto e fila com falha = atenção; fila limpa = ok', () => {
+    expect(diagnosticoCrmSync({ ...base, failed: 2 }).gravidade).toBe('atencao');
+    expect(diagnosticoCrmSync(base).gravidade).toBe('ok');
   });
 });
