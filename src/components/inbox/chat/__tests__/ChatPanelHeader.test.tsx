@@ -139,7 +139,7 @@ describe('ChatPanelHeader', () => {
     expect(screen.getByText('MS')).toBeInTheDocument();
   });
 
-  // ── R2-INB-030 ────────────────────────────────────────────────
+  // ── R2-INB-030 ─────────────────────────────────────────────────────────────
   // Antes: o header mostrava o rótulo verde "Online" sempre que o contato NÃO
   // estava digitando, e o selo verde sobre o avatar era incondicional — nenhum
   // sinal de presença participava da decisão. Agora, sem sinal de presença do
@@ -343,7 +343,7 @@ describe('ChatPanelHeader', () => {
     expect(onToggleFavorite).toHaveBeenCalledTimes(1);
   });
 
-  // ── R2-SLA-003 ────────────────────────────────────────────────
+  // ── R2-SLA-003 ─────────────────────────────────────────────────────────────
 
   it('R2-SLA-003: repassa ao SLAIndicator o prazo aplicável granular (2 min), não o literal 5', () => {
     render(
