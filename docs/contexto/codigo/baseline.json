@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d327551e1d8efcd9928ff109cd5fb967a6ad4b03",
+  "commit": "9ef7d369220b583ddab144bd04b12b6a84e3fcf1",
   "branch": "main",
-  "data_commit": "2026-12-06T14:08:34Z",
+  "data_commit": "2026-12-06T14:43:23Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ef7d369",
+    "data": "2026-12-06",
+    "assunto": "Histórico de alteração das metas aparece no diálogo de configuração (#3701)"
+   },
    {
     "sha": "d327551e",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "c59d5f15",
     "data": "2026-12-05",
     "assunto": "fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)"
-   },
-   {
-    "sha": "7555ff94",
-    "data": "2026-12-05",
-    "assunto": "docs(pendencias): veredicto dos dois itens A2 (#3631)"
    }
   ],
-  "arquivos_mudados_7d": 940,
+  "arquivos_mudados_7d": 944,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 197
+    "mudancas": 200
    },
    {
     "pasta": "src/hooks/integrations",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15200,
-  "arquivos_codigo": 5472,
-  "linhas_codigo": 1007392,
+  "arquivos_total": 15204,
+  "arquivos_codigo": 5476,
+  "linhas_codigo": 1007841,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 982,
-  "hooks": 569,
+  "componentes": 983,
+  "hooks": 570,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3015,
+  "testes": 3017,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2467,
-   "linhas": 418051
+   "arquivos": 2469,
+   "linhas": 418264
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1143,
-   "linhas": 184646
+   "arquivos": 1145,
+   "linhas": 184882
   },
   "src/i18n": {
    "arquivos": 2,

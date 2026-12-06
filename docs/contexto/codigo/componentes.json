@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 982,
+ "total": 983,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -3626,7 +3626,7 @@
     "GoalsConfigDialog"
    ],
    "export_default": null,
-   "linhas": 339,
+   "linhas": 348,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth"
@@ -3649,6 +3649,22 @@
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useGoalsDashboard"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/dashboard/GoalsHistoryCard.tsx",
+   "exports": [
+    "GoalsHistoryCard"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useGoalsHistory"
    ],
    "tabelas": [],
    "edges": [],
@@ -14295,7 +14311,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 237,
+   "usado_por": 238,
    "orfao": false
   },
   {
@@ -14367,7 +14383,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 210,
+   "usado_por": 211,
    "orfao": false
   },
   {
@@ -15198,7 +15214,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "orfao": false
   },
   {

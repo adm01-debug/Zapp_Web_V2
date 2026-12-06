@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d327551e1d8efcd9928ff109cd5fb967a6ad4b03",
+  "sha": "9ef7d369220b583ddab144bd04b12b6a84e3fcf1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 14:11 UTC",
-  "files_total": 15048,
-  "code_files": 8550,
-  "code_lines": 1290361
+  "generated_at": "2026-12-06 14:45 UTC",
+  "files_total": 15052,
+  "code_files": 8554,
+  "code_lines": 1290810
  },
  "version": "1.3.2",
- "facts_hash": "755d0a1c84f9b4ee",
+ "facts_hash": "26baf2f19fa06b39",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2654,
-   ".ts": 2165,
+   ".tsx": 2657,
+   ".ts": 2166,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2469,
+  "components_count": 2471,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75733,6 +75733,10 @@
    {
     "name": "useGoalsDashboard",
     "file": "src/hooks/analytics/useGoalsDashboard.ts"
+   },
+   {
+    "name": "useGoalsHistory",
+    "file": "src/hooks/analytics/useGoalsHistory.ts"
    },
    {
     "name": "usePerformanceMetrics",
@@ -78946,8 +78950,8 @@
   },
   {
    "module": "src/components",
-   "files": 2467,
-   "lines": 418051,
+   "files": 2469,
+   "lines": 418264,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79294,8 +79298,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1143,
-   "lines": 184646,
+   "files": 1145,
+   "lines": 184882,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79345,6 +79349,7 @@
     "feature_flags",
     "geo_blocking_settings",
     "global_settings",
+    "goals_configuration_history",
     "goals_configurations",
     "knowledge_base_articles",
     "knowledge_base_files",
@@ -79429,6 +79434,7 @@
     "useDashboardWidgets.ts: DashboardWidget, WidgetSize, DisclosureLevel, useDashboardWidgets",
     "useGoalNotifications.ts: GOAL_CHECK_INTERVAL_MS, useGoalNotifications",
     "useGoalsDashboard.ts: Goal, PERIOD_OPTIONS, GoalConfigurationRow, GoalTargetAtPeriod, getGoalTarget, getProgressColor",
+    "useGoalsHistory.ts: GoalHistoryEntry, GOALS_HISTORY_LIMIT, useGoalsHistory",
     "usePerformanceOptimizations.ts: usePerformanceMetrics, useThrottledCallback, useIdleCallback, useIntersectionObserver, useMemoryPressure, useNetworkStatus",
     "usePerformanceSnapshots.ts: PerformanceSnapshot, usePerformanceSnapshots",
     "useQueueGoalAlerts.ts: QUEUE_GOAL_ALERTS_INTERVAL_MS, QUEUE_GOAL_ALERTS_STORAGE_KEY, useQueueGoalAlerts",
@@ -79448,8 +79454,7 @@
     "useSecureProfile.ts: useSecureProfileUpdate",
     "useWebAuthn.ts: useWebAuthn",
     "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate",
-    "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours",
-    "useBusinessHoursCheck.ts: getSaoPauloDayOfWeek, useBusinessHoursCheck"
+    "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -82014,6 +82019,11 @@
      "supabase/functions/gmail-oauth/index.ts"
     ]
    },
+   "goals_configuration_history": {
+    "select": [
+     "src/hooks/analytics/useGoalsHistory.ts"
+    ]
+   },
    "goals_configurations": {
     "select": [
      "src/components/dashboard/GoalsConfigDialog.tsx",
@@ -83992,6 +84002,9 @@
     "token_expires_at",
     "updated_at",
     "user_id"
+   ],
+   "goals_configuration_history": [
+    "profile_id"
    ],
    "goals_configurations": [
     "id",
@@ -87781,7 +87794,6 @@
    "edge_rate_limits",
    "email_signatures",
    "entity_versions",
-   "goals_configuration_history",
    "hermes_change_log",
    "link_preview_cache_metrics",
    "message_attempts",
@@ -95028,6 +95040,10 @@
    {
     "file": "src/components/dashboard/GoalsConfigDialog.tsx",
     "msg": "Profile not found"
+   },
+   {
+    "file": "src/components/dashboard/GoalsHistoryCard.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/dashboard/SentimentAlertsDashboard.tsx",
@@ -120391,6 +120407,11 @@
     "file": "src/hooks/analytics/useGoalNotifications.ts",
     "name": "GOAL_CHECK_INTERVAL_MS",
     "value": "600"
+   },
+   {
+    "file": "src/hooks/analytics/useGoalsHistory.ts",
+    "name": "GOALS_HISTORY_LIMIT",
+    "value": "20"
    },
    {
     "file": "src/hooks/analytics/useQueueGoalAlerts.ts",
@@ -158973,6 +158994,34 @@
    {
     "file": "src/components/dashboard/__tests__/GoalsDashboard.test.tsx",
     "name": "trocar para "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    "name": "GoalsHistoryCard"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    "name": "lista cada versão com alvos, vigência e autor"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    "name": "erro aparece como alerta, sem lista vazia disfarçada de "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    "name": "histórico vazio explica que começa na primeira meta salva"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    "name": "carregando não mostra lista nem erro"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    "name": "repassa perfil e o enabled do diálogo para o hook"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    "name": "tipo de meta desconhecido aparece como veio do banco, sem sumir da lista"
    },
    {
     "file": "src/components/dashboard/__tests__/GreetingBanner.test.tsx",
@@ -201165,6 +201214,30 @@
    {
     "file": "src/hooks/analytics/__tests__/useGoalsDashboard.vigencia.test.tsx",
     "name": "meta desativada no histórico não é aplicada (is_active da versão manda)"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+    "name": "useGoalsHistory"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+    "name": "lê o histórico do perfil, com o autor pela FK, mais novo primeiro e com teto"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+    "name": "aceita o autor vindo como array (forma do embed nos tipos gerados)"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+    "name": "autor escondido pela RLS vira nulo, nunca um nome inventado"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+    "name": "erro da leitura sobe em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+    "name": "sem perfil não consulta o banco"
    },
    {
     "file": "src/hooks/analytics/__tests__/usePerformanceSnapshots.limpeza.test.tsx",
@@ -330233,7 +330306,7 @@
   },
   "src/components/dashboard/GoalsConfigDialog.tsx": {
    "path": "src/components/dashboard/GoalsConfigDialog.tsx",
-   "lines": 339,
+   "lines": 348,
    "exports": [
     "function GoalsConfigDialog"
    ],
@@ -330293,6 +330366,16 @@
    "lines": 167,
    "exports": [
     "function GoalsDashboard"
+   ]
+  },
+  "src/components/dashboard/GoalsHistoryCard.tsx": {
+   "path": "src/components/dashboard/GoalsHistoryCard.tsx",
+   "lines": 93,
+   "exports": [
+    "function GoalsHistoryCard"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/dashboard/MetricComponents.tsx": {
@@ -331019,6 +331102,24 @@
     "não pisca ",
     "trocar para ",
     "trocar para "
+   ]
+  },
+  "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx": {
+   "path": "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+   "lines": 111,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it(",
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "GoalsHistoryCard",
+    "lista cada versão com alvos, vigência e autor",
+    "erro aparece como alerta, sem lista vazia disfarçada de ",
+    "histórico vazio explica que começa na primeira meta salva",
+    "carregando não mostra lista nem erro",
+    "repassa perfil e o enabled do diálogo para o hook",
+    "tipo de meta desconhecido aparece como veio do banco, sem sumir da lista"
    ]
   },
   "src/components/dashboard/__tests__/GreetingBanner.test.tsx": {
@@ -373834,6 +373935,35 @@
     "// Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados."
    ]
   },
+  "src/hooks/analytics/useGoalsHistory.ts": {
+   "path": "src/hooks/analytics/useGoalsHistory.ts",
+   "lines": 104,
+   "exports": [
+    "interface GoalHistoryEntry",
+    "const GOALS_HISTORY_LIMIT",
+    "function useGoalsHistory"
+   ],
+   "tables": [
+    {
+     "table": "goals_configuration_history",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "goals_configuration_history": [
+     "profile_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "GOALS_HISTORY_LIMIT",
+     "value": "20"
+    }
+   ],
+   "hooks": [
+    "useGoalsHistory"
+   ]
+  },
   "src/hooks/analytics/usePerformance.ts": {
    "path": "src/hooks/analytics/usePerformance.ts",
    "lines": 6,
@@ -374473,6 +374603,22 @@
     "usa o alvo do histórico quando ele existe (o passado não é reescrito pela meta de hoje)",
     "histórico indisponível não zera a meta: cai no alvo atual",
     "meta desativada no histórico não é aplicada (is_active da versão manda)"
+   ]
+  },
+  "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx": {
+   "path": "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+   "lines": 132,
+   "is_test": true,
+   "rule_comments": [
+    "* O stub registra o que o hook pediu — select, filtros, ordem e limite — então"
+   ],
+   "tests": [
+    "useGoalsHistory",
+    "lê o histórico do perfil, com o autor pela FK, mais novo primeiro e com teto",
+    "aceita o autor vindo como array (forma do embed nos tipos gerados)",
+    "autor escondido pela RLS vira nulo, nunca um nome inventado",
+    "erro da leitura sobe em vez de devolver lista vazia",
+    "sem perfil não consulta o banco"
    ]
   },
   "src/hooks/analytics/__tests__/usePerformanceSnapshots.limpeza.test.tsx": {
@@ -448337,10 +448483,23 @@
   }
  },
  "git": {
-  "sha": "d327551e1d8efcd9928ff109cd5fb967a6ad4b03",
+  "sha": "9ef7d369220b583ddab144bd04b12b6a84e3fcf1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9ef7d36",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Histórico de alteração das metas aparece no diálogo de configuração (#3701)",
+    "files": [
+     "src/components/dashboard/GoalsConfigDialog.tsx",
+     "src/components/dashboard/GoalsHistoryCard.tsx",
+     "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+     "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+     "src/hooks/analytics/useGoalsHistory.ts"
+    ]
+   },
    {
     "sha": "d327551",
     "date": "2026-12-06",
@@ -448738,28 +448897,6 @@
      "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
      "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx"
     ]
-   },
-   {
-    "sha": "d164231",
-    "date": "2026-12-05",
-    "author": "dependabot[bot]",
-    "subject": "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)",
-    "files": [
-     ".github/workflows/auto-update-pr-branch.yml",
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/check-talkx-pr-body.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/db-guard.yml",
-     ".github/workflows/db-live-guard.yml",
-     ".github/workflows/db-migrate.yml",
-     ".github/workflows/deploy-functions.yml",
-     ".github/workflows/front-release-targets.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/settings-guard.yml",
-     ".github/workflows/targeted-ledger-evidence.yml",
-     ".github/workflows/vercel-env-cleanup.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -448792,6 +448929,26 @@
     2
    ],
    [
+    "src/components/dashboard/GoalsConfigDialog.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/GoalsHistoryCard.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/analytics/useGoalsHistory.ts",
+    1
+   ],
+   [
     "src/components/team-chat/GroupManagementDialog.tsx",
     1
    ],
@@ -448821,26 +448978,6 @@
    ],
    [
     "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/useTeamChatPanel.ts",
-    1
-   ],
-   [
-    "src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx",
     1
    ]
   ]

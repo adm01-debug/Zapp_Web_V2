@@ -14963,11 +14963,11 @@
     "queue_id->queues"
    ],
    "criada_em": "20261204120000_dash056_vigencia_metas.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "goals_configurations": {
    "colunas": {

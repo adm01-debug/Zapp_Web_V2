@@ -2295,6 +2295,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/GoalsConfigDialog.tsx": [
+   "src/components/dashboard/GoalsHistoryCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2318,6 +2319,12 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/toggle-group.tsx",
    "src/hooks/analytics/useGoalsDashboard.ts"
+  ],
+  "src/components/dashboard/GoalsHistoryCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/analytics/useGoalsHistory.ts"
   ],
   "src/components/dashboard/MetricComponents.tsx": [
    "src/components/dashboard/metrics/index.ts"
@@ -8652,6 +8659,9 @@
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/localDay.ts"
+  ],
+  "src/hooks/analytics/useGoalsHistory.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/analytics/usePerformance.ts": [
    "src/hooks/performance/useDataOptimization.ts",

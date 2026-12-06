@@ -274,6 +274,7 @@
     "useGmailStoredDataCounts",
     "useGoalNotifications",
     "useGoalsDashboard",
+    "useGoalsHistory",
     "useGroupActions",
     "useGroupsManager",
     "useGuardrails",
@@ -891,6 +892,7 @@
     "useGmailStoredDataCounts",
     "useGoalNotifications",
     "useGoalsDashboard",
+    "useGoalsHistory",
     "useGroupActions",
     "useGroupsManager",
     "useGuardrails",
@@ -1294,6 +1296,7 @@
     "followup_steps",
     "geo_blocking_settings",
     "global_settings",
+    "goals_configuration_history",
     "goals_configurations",
     "instance_pauses",
     "ip_whitelist",
@@ -1637,7 +1640,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1722
+   "arquivos_puxados": 1724
   },
   {
    "protegida": false,
@@ -5110,6 +5113,7 @@
     "useFocusManagement",
     "useFocusVisible",
     "useGoalsDashboard",
+    "useGoalsHistory",
     "useHeatmapData",
     "useId",
     "useInfiniteQuery",
@@ -5192,6 +5196,7 @@
     "useFocusManagement",
     "useFocusVisible",
     "useGoalsDashboard",
+    "useGoalsHistory",
     "useLeaderboard",
     "useMessageUpdateBatcher",
     "useMyPresenceStatus",
@@ -5244,6 +5249,7 @@
     "conversation_sla",
     "conversation_tasks",
     "csat_surveys",
+    "goals_configuration_history",
     "goals_configurations",
     "messages",
     "nps_surveys",
@@ -5303,7 +5309,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 213
+   "arquivos_puxados": 215
   },
   {
    "id": "diagnostics",
