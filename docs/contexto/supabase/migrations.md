@@ -1191,6 +1191,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261129190000 | [x119_x130_campanha_interativa](migrations/20261129190000_x119_x130_campanha_interativa.sql) | 17 |
 | 20261129190100 | [x119_rpc_rascunho_interativo](migrations/20261129190100_x119_rpc_rascunho_interativo.sql) | 8 |
 | 20261129200100 | [cv115_delete_contact_apaga_radar](migrations/20261129200100_cv115_delete_contact_apaga_radar.sql) | 2 |
+| 20261130150000 | [auto_close_conversations_cron](migrations/20261130150000_auto_close_conversations_cron.sql) | 9 |
 | 20261130160000 | [profiles_is_active_so_admin](migrations/20261130160000_profiles_is_active_so_admin.sql) | 2 |
 | 20261130170000 | [par078_grant_guard_exec_para_cron](migrations/20261130170000_par078_grant_guard_exec_para_cron.sql) | 1 |
 | 20261202150000 | [dash020_sentiment_alerts_sem_dado_sensivel](migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql) | 1 |

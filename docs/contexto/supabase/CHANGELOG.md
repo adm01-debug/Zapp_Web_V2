@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 04:11 UTC
+
+- **functions** adicionado (2): `public.get_auto_close_conversations_cron_secret()`, `public.trigger_auto_close_conversations()`
+- **functions** alterado (1): `public.close_conversation_atomic(p_contact_id uuid, p_client_request_id uuid, p_close_reason text, p_outcome text, p_classification text, p_notes text)`
+- **migrations** adicionado (1): `20261130150000_auto_close_conversations_cron`
+- **vault secrets (nomes)** adicionado (1): `auto_close_conversations_cron_secret`
+
 ## 2026-12-05 20:24 UTC
 
 - **colunas** adicionado (2): `public.contacts.anonymized_at`, `public.messages.anonymized_at`
