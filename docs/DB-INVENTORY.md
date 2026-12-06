@@ -40,13 +40,13 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 
 | Objeto | Quantidade |
 |---|---|
-| Tabelas (`tables`) | 219 |
-| Views (`views`) | 13 |
-| Colunas (`columns`) | 2457 |
-| Funções (`functions`) | 436 |
-| Assinaturas de função (`function_signatures`) | 438 |
-| Funções de gatilho (`trigger_functions`) | 106 |
-| Restrições de verificação (`check_constraints`) | 273 |
+| Tabelas (`tables`) | 221 |
+| Views (`views`) | 14 |
+| Colunas (`columns`) | 2488 |
+| Funções (`functions`) | 444 |
+| Assinaturas de função (`function_signatures`) | 446 |
+| Funções de gatilho (`trigger_functions`) | 107 |
+| Restrições de verificação (`check_constraints`) | 278 |
 
 As tabelas estão inventariadas uma a uma na seção seguinte. Views, funções, colunas e restrições
 têm o inventário completo no catálogo (`supabase/schema-catalog.json`) e o manifesto com hash de
