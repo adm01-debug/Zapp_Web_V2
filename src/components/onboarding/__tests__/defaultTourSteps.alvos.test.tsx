@@ -55,7 +55,7 @@ vi.mock('@/hooks/system/useUserRole', () => ({
   }),
 }));
 
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItemsBadge: () => 0,
   useMyWorkItemsBadgeInfo: () => ({ count: 0, hasOverdue: false }),
 }));

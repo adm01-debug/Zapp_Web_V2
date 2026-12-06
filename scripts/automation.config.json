@@ -1295,6 +1295,37 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-promo-tarefas-check",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Checagem da cópia vendor do promo-tarefas (RB-007), copiada pelo vendor-sync do repositório-fonte; alias check:promo-tarefas no package.json e chamada por scripts/ci/promo-tarefas-vendor.unit.mjs no ci.yml."
+    },
+    {
+      "id": "legacy-promo-tarefas-vendor-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/promo-tarefas-vendor.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/promo-tarefas-vendor.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml (glob scripts/ci/*.unit.mjs). Guard da cópia vendor do promo-tarefas (RB-007)."
+    },
+    {
       "id": "legacy-a9d53ce2bd5fc368",
       "kind": "legacy",
       "files": [

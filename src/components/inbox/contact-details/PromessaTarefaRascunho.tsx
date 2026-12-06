@@ -19,9 +19,8 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useMyWorkItems, TAREFA_CRIADA_TOAST_ID } from '@/hooks/tasks/useMyWorkItems';
+import { useMyWorkItems, TAREFA_CRIADA_TOAST_ID, PrazoField } from '@/integrations/promo-tarefas';
 import { promiseTaskKey } from '@/lib/tasks/promiseTaskKey';
-import { PrazoField } from '@/components/tasks/shared/new-task/PrazoField';
 
 interface PromessaTarefaRascunhoProps {
   contactId: string;

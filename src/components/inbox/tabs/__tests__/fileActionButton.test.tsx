@@ -11,7 +11,7 @@ import { FILE_ACTION_BUTTON } from '../fileActionButton';
  *
  * Este teste guarda três coisas da classe compartilhada: (1) o botão VISÍVEL
  * continua de 28 px; (2) a área clicável só cresce sob ponteiro de toque —
- * `(pointer: coarse)`, o mesmo critério de `src/components/tasks/shared/pointerMedia.ts`
+ * `(pointer: coarse)`, o mesmo critério de `src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts`
  * —, então no mouse nada muda; e (3) ela chega a 44 px de altura sem invadir o
  * vizinho (o vão entre os botões é de 4 px). A geometria é conferida na classe;
  * a prova na tela, com toque emulado, é a etapa A07b.
@@ -111,7 +111,7 @@ describe('FILE_ACTION_BUTTON (A07a)', () => {
   });
 
   it('usa o mesmo critério de ponteiro de toque do projeto', () => {
-    const criterioDoProjeto = ler('../../tasks/shared/pointerMedia.ts');
+    const criterioDoProjeto = ler('../../../vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts');
     expect(semEspaco(criterioDoProjeto)).toContain(semEspaco('(pointer: coarse)'));
     expect(semEspaco(FILE_ACTION_BUTTON)).toContain(semEspaco('(pointer: coarse)'));
   });

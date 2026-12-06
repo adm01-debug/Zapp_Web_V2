@@ -11,7 +11,7 @@ import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { useContactCrm360, useContactLeadScore, useAdvanceDealStage } from '@/hooks/crm/useContactCrm360';
 import { useContactEnrichedQuery } from '@/hooks/crm/useContactEnrichedData';
 import { useNextBestAction } from '@/hooks/chat/useNextBestAction';
-import { useMyWorkItems } from '@/hooks/tasks/useMyWorkItems';
+import { useMyWorkItems } from '@/integrations/promo-tarefas';
 import type { Conversation, Message } from '@/types/chat';
 import type { ConversationTab } from '../chat/ConversationTabs';
 import { KpiStrip } from './KpiStrip';
