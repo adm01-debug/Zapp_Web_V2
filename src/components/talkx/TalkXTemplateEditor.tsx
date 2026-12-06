@@ -30,6 +30,7 @@ import { useTalkX } from '@/hooks/integrations/useTalkX';
 import { KpiCard } from './kit/kpi';
 import { PRESETS_DO_PRODUTO } from './kit/dialogPresets';
 import { useTalkXConfirm } from './kit/useTalkXConfirm';
+import { TalkXTemplateApprovalControl } from './TalkXTemplateApprovalControl';
 import {
   IconTile, RailCard, TalkXSkeletonRows, TEMPLATE_CATEGORIES, TEMPLATE_STATUS,
   VARIABLE_KEYS, personalizePreview, fmtInt,
@@ -77,11 +78,13 @@ interface Props {
   onClose: () => void;
   /** X091 — clique do widget "Em andamento" abre o monitor da campanha. */
   onOpenMonitor?: (campaignId: string) => void;
+  /** X090 — troca de status pela RPC (aprovador guardado no banco). */
+  onApprovalStatus?: (templateId: string, status: 'draft' | 'review' | 'approved', reason: string | null) => void;
 }
 
 export function TalkXTemplateEditor({
   templates, isLoading, isError = false, error = null, onRetry, editing, initialTtab = 'conteudo',
-  onActiveTemplateChange, onClose, onOpenMonitor,
+  onActiveTemplateChange, onClose, onOpenMonitor, onApprovalStatus,
 }: Props) {
   const {
     createTemplate, updateTemplate, duplicateTemplate, fetchVersionHistory, fetchVariants,
@@ -645,12 +648,17 @@ export function TalkXTemplateEditor({
                 <SelectContent>{TEMPLATE_CATEGORIES.map((c) => <SelectItem key={c} value={c} className="capitalize">{c}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div>
-              <Label htmlFor="talkx-template-status" className="text-xs text-foreground-secondary">Status</Label>
-              <Select value={eStatus} onValueChange={(v) => setEStatus(v as 'draft' | 'review' | 'approved')}>
-                <SelectTrigger id="talkx-template-status" className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
-                <SelectContent>{Object.entries(TEMPLATE_STATUS).map(([v, m]) => <SelectItem key={v} value={v}>{m.label}</SelectItem>)}</SelectContent>
-              </Select>
+            <div className="space-y-1.5">
+              <span className="text-xs text-foreground-secondary">Status</span>
+              {/* X090 — o select livre saiu: aprovar exige papel e rastro. */}
+              {activeTemplate ? (
+                <TalkXTemplateApprovalControl
+                  template={activeTemplate}
+                  onStatus={({ id, status, reason }) => onApprovalStatus?.(id, status, reason ?? null)}
+                />
+              ) : (
+                <p className="text-xs text-muted-foreground">Salve o template primeiro para enviar para revisão.</p>
+              )}
             </div>
           </div>
 
