@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2525,
- "arestas": 8765,
+ "nos": 2526,
+ "arestas": 8768,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
-   "importado_por": 125
+   "importado_por": 126
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -489,7 +489,6 @@
   "src/components/payments/PaymentLinksView.tsx",
   "src/components/performance/index.ts",
   "src/components/performance/metricThresholds.ts",
-  "src/components/reports/ScheduledReportsManager.tsx",
   "src/components/settings/ConnectionAlertPreferences.tsx",
   "src/components/talkx/TalkXHelp.tsx",
   "src/components/tasks/list/taskRowCells.tsx",

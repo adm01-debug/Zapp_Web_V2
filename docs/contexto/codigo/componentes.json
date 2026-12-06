@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 973,
- "orfaos": 36,
+ "orfaos": 35,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -10266,7 +10266,7 @@
     "AdvancedReportsView"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 205,
    "dominio": "components/reports",
    "hooks_locais": [
     "useReportsData"
@@ -10364,12 +10364,12 @@
     "ScheduledReportConfigs"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 118,
    "dominio": "components/reports",
-   "hooks_locais": [],
-   "tabelas": [
-    "scheduled_report_configs"
+   "hooks_locais": [
+    "useScheduledReportConfigsAdmin"
    ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -10387,8 +10387,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/schedule/ScheduleCalendarView.tsx",
@@ -15627,7 +15627,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "orfao": false
   },
   {

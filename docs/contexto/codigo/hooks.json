@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 557,
+ "total": 558,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2668,7 +2668,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -7657,6 +7657,31 @@
     "src/components/dashboard/ScheduledReportsManager.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
+   "hooks_exportados": [
+    "useScheduledReportConfigsAdmin"
+   ],
+   "linhas": 78,
+   "dominio": "hooks/dashboard",
+   "tabelas": [
+    "scheduled_report_configs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/reports/ScheduledReportConfigs.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/dashboard/useSentimentTrend.ts",

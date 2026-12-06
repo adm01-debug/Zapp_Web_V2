@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b23dc02cd0c02c54112b6c0180eb0136f250f569",
+  "commit": "45d3c217fc5abf41e7a846063b87adfca35720db",
   "branch": "main",
-  "data_commit": "2026-12-06T03:31:16Z",
+  "data_commit": "2026-12-06T06:06:51Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "45d3c217",
+    "data": "2026-12-06",
+    "assunto": "feat(relatorios): gestão de relatórios agendados ligada como aba da tela de Relatórios (RES-limpeza) (#3582)"
+   },
    {
     "sha": "b23dc02c",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "9ff034f9",
     "data": "2026-12-04",
     "assunto": "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)"
-   },
-   {
-    "sha": "19c2189a",
-    "data": "2026-12-04",
-    "assunto": "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)"
    }
   ],
-  "arquivos_mudados_7d": 866,
+  "arquivos_mudados_7d": 871,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15146,
-  "arquivos_codigo": 5418,
-  "linhas_codigo": 1001094,
+  "arquivos_total": 15148,
+  "arquivos_codigo": 5420,
+  "linhas_codigo": 1001243,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 150,
   "componentes": 973,
-  "hooks": 557,
+  "hooks": 558,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2985,
+  "testes": 2986,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2438,
-   "linhas": 414524
+   "arquivos": 2439,
+   "linhas": 414595
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1120,
-   "linhas": 182101
+   "arquivos": 1121,
+   "linhas": 182179
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1407,7 +1407,6 @@
    "src/components/inbox/TemplatesWithVariables.tsx",
    "src/components/mfa/MFABackupCodes.tsx",
    "src/components/payments/PaymentLinksView.tsx",
-   "src/components/reports/ScheduledReportsManager.tsx",
    "src/components/SearchInput.tsx",
    "src/components/settings/ConnectionAlertPreferences.tsx",
    "src/components/talkx/TalkXHelp.tsx",

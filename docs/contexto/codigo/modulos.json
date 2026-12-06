@@ -4165,6 +4165,8 @@
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
     "useSecurityPushNotifications",
@@ -4454,6 +4456,7 @@
     "saved_filters",
     "scheduled_messages",
     "scheduled_report_configs",
+    "scheduled_reports",
     "security_alerts",
     "sla_configurations",
     "sla_rules",
@@ -6351,6 +6354,8 @@
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useSearchHistory",
     "useSecurityPushNotifications",
     "useSegmentLibraryStats",
@@ -6548,6 +6553,7 @@
     "saved_filters",
     "scheduled_messages",
     "scheduled_report_configs",
+    "scheduled_reports",
     "security_alerts",
     "sla_configurations",
     "sla_rules",
@@ -6938,8 +6944,8 @@
   {
    "modulo": "components/reports",
    "arquivos": 10,
-   "testes": 10,
-   "linhas": 1767,
+   "testes": 11,
+   "linhas": 1735,
    "itens_menu": [
     "Relatórios"
    ],
@@ -6964,6 +6970,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReportsData",
+    "useScheduledReportConfigsAdmin",
     "useScheduledReports",
     "useTeamAlertsPreference",
     "useToast"
@@ -7010,8 +7017,7 @@
     "tabelas": [
      "contacts",
      "conversation_closures",
-     "messages",
-     "scheduled_report_configs"
+     "messages"
     ],
     "rpcs": []
    },
@@ -7024,6 +7030,7 @@
     "hooks/business",
     "hooks/chat",
     "hooks/crm",
+    "hooks/dashboard",
     "integrations/supabase",
     "lib",
     "utils"
@@ -7033,8 +7040,7 @@
     "date-fns",
     "framer-motion",
     "lucide-react",
-    "recharts",
-    "sonner"
+    "recharts"
    ]
   },
   {
@@ -11054,9 +11060,9 @@
   },
   {
    "modulo": "hooks/dashboard",
-   "arquivos": 10,
+   "arquivos": 11,
    "testes": 11,
-   "linhas": 1030,
+   "linhas": 1108,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11083,6 +11089,7 @@
     "useRealtimeStatus",
     "useRecentConversationEvents",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
     "useSentimentTrend",
     "useTeamAlertsPreference",
     "useToast",
@@ -11096,6 +11103,7 @@
     "useQueueHealth",
     "useRecentConversationEvents",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
     "useRealSentimentData",
     "useSentimentTrend",
     "useTodayHourlyVolume"
@@ -11152,6 +11160,7 @@
    },
    "importado_por_outros_modulos": [
     "components/dashboard",
+    "components/reports",
     "hooks/analytics",
     "hooks/business"
    ],
@@ -13436,6 +13445,8 @@
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
     "useSecurityPushNotifications",
@@ -13796,6 +13807,7 @@
     "saved_filters",
     "scheduled_messages",
     "scheduled_report_configs",
+    "scheduled_reports",
     "security_alerts",
     "sla_alert_events",
     "sla_alert_preferences",
@@ -16109,6 +16121,8 @@
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
     "useSecurityPushNotifications",
@@ -16407,6 +16421,7 @@
     "saved_filters",
     "scheduled_messages",
     "scheduled_report_configs",
+    "scheduled_reports",
     "security_alerts",
     "sla_alert_events",
     "sla_alert_preferences",
@@ -17576,6 +17591,8 @@
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
     "useSecurityPushNotifications",
@@ -17880,6 +17897,7 @@
     "saved_filters",
     "scheduled_messages",
     "scheduled_report_configs",
+    "scheduled_reports",
     "security_alerts",
     "sla_alert_events",
     "sla_alert_preferences",

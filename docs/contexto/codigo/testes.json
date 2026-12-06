@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2985,
+ "total": 2986,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2681
+  "unit": 2682
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2240
+   "arquivos": 2241
   },
   {
    "padrao": "outro",
@@ -12022,6 +12022,15 @@
     "src/components/reports/ReportsIntegrityNotice.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/components/reports/AdvancedReportsView.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/reports/__tests__/useReportsData.integrity.test.tsx",
@@ -27966,7 +27975,7 @@
   "src/components/queues/SLAMetricCards.tsx": 3,
   "src/components/queues/queueColors.ts": 1,
   "src/components/reports/AbandonmentRate.tsx": 2,
-  "src/components/reports/AdvancedReportsView.tsx": 2,
+  "src/components/reports/AdvancedReportsView.tsx": 3,
   "src/components/reports/ConversationHeatmap.tsx": 3,
   "src/components/reports/DemandForecast.tsx": 1,
   "src/components/reports/PeriodComparison.tsx": 2,
@@ -29171,6 +29180,7 @@
    "src/hooks/crm/useSalvarConversationMemory.ts",
    "src/hooks/crm/useTeamProfiles.ts",
    "src/hooks/dashboard/useQueueHealth.ts",
+   "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
    "src/hooks/evolution/useEvolutionInstance.ts",
    "src/hooks/inbox/useConnectionAuditLogs.ts",
    "src/hooks/inbox/useContactDeliveryStats.ts",

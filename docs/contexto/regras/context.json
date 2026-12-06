@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b23dc02cd0c02c54112b6c0180eb0136f250f569",
+  "sha": "45d3c217fc5abf41e7a846063b87adfca35720db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 06:27 UTC",
-  "files_total": 14994,
-  "code_files": 8496,
-  "code_lines": 1284063
+  "generated_at": "2026-12-06 07:57 UTC",
+  "files_total": 14996,
+  "code_files": 8498,
+  "code_lines": 1284212
  },
  "version": "1.3.2",
- "facts_hash": "6d2f27c9358b23d2",
+ "facts_hash": "e8021a7ad736a33e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2619,
-   ".ts": 2146,
+   ".tsx": 2620,
+   ".ts": 2147,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75322,7 +75322,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2440,
+  "components_count": 2441,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76635,6 +76635,10 @@
    {
     "name": "useScheduledReportConfigs",
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts"
+   },
+   {
+    "name": "useScheduledReportConfigsAdmin",
+    "file": "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
    },
    {
     "name": "useSentimentTrend",
@@ -78888,8 +78892,8 @@
   },
   {
    "module": "src/components",
-   "files": 2438,
-   "lines": 414524,
+   "files": 2439,
+   "lines": 414595,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78932,7 +78936,6 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
-    "scheduled_report_configs",
     "security_alerts",
     "stickers",
     "talkx_blacklist",
@@ -79236,8 +79239,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1120,
-   "lines": 182101,
+   "files": 1121,
+   "lines": 182179,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -82733,19 +82736,19 @@
    },
    "scheduled_report_configs": {
     "select": [
-     "src/components/reports/ScheduledReportConfigs.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts"
-    ],
-    "update": [
-     "src/components/reports/ScheduledReportConfigs.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts"
-    ],
-    "delete": [
-     "src/components/reports/ScheduledReportConfigs.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts"
+     "src/hooks/dashboard/useScheduledReportConfigs.ts",
+     "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
     ],
     "insert": [
      "src/hooks/dashboard/useScheduledReportConfigs.ts"
+    ],
+    "update": [
+     "src/hooks/dashboard/useScheduledReportConfigs.ts",
+     "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
+    ],
+    "delete": [
+     "src/hooks/dashboard/useScheduledReportConfigs.ts",
+     "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
     ]
    },
    "scheduled_reports": {
@@ -104275,6 +104278,10 @@
    {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
     "text": "forbidden). Fora de 2xx o corpo só é lido por `error.context`."
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
+    "text": "client do Supabase direto, regra `no-restricted-imports`)."
    },
    {
     "file": "src/hooks/dashboard/useSentimentTrend.ts",
@@ -178225,6 +178232,18 @@
    {
     "file": "src/components/reports/__tests__/ReportsIntegrityNotice.test.tsx",
     "name": "leitura completa e sem erro não mostra nada"
+   },
+   {
+    "file": "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
+    "name": "Relatórios → aba Agendados (RES-limpeza)"
+   },
+   {
+    "file": "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
+    "name": "a aba existe na tela de Relatórios e mostra os relatórios agendados do usuário"
+   },
+   {
+    "file": "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
+    "name": "a aba antiga continua funcionando (não é uma troca, é uma aba a mais)"
    },
    {
     "file": "src/components/reports/__tests__/filtros-nome-acessivel.test.tsx",
@@ -350512,7 +350531,7 @@
   },
   "src/components/reports/AdvancedReportsView.tsx": {
    "path": "src/components/reports/AdvancedReportsView.tsx",
-   "lines": 196,
+   "lines": 205,
    "exports": [
     "function AdvancedReportsView"
    ],
@@ -350642,29 +350661,10 @@
   },
   "src/components/reports/ScheduledReportConfigs.tsx": {
    "path": "src/components/reports/ScheduledReportConfigs.tsx",
-   "lines": 159,
+   "lines": 118,
    "exports": [
     "function ScheduledReportConfigs"
-   ],
-   "tables": [
-    {
-     "table": "scheduled_report_configs",
-     "op": "select"
-    },
-    {
-     "table": "scheduled_report_configs",
-     "op": "update"
-    },
-    {
-     "table": "scheduled_report_configs",
-     "op": "delete"
-    }
-   ],
-   "table_cols": {
-    "scheduled_report_configs": [
-     "id"
-    ]
-   }
+   ]
   },
   "src/components/reports/ScheduledReportsManager.tsx": {
    "path": "src/components/reports/ScheduledReportsManager.tsx",
@@ -350857,6 +350857,17 @@
     "falha de leitura vira alerta: os números não são totais confirmados",
     "leitura parcial vira aviso de totais parciais",
     "leitura completa e sem erro não mostra nada"
+   ]
+  },
+  "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx": {
+   "path": "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "doc": "RES-limpeza — a tela de Relatórios tinha o gerenciador de relatórios agendados pronto (CRUD completo + \"enviar agora\") e nenhuma rota o montava: só existia o card do Dashboard. Aqui a aba é exercitada pela view real, com o hook de dados mockado.",
+   "tests": [
+    "Relatórios → aba Agendados (RES-limpeza)",
+    "a aba existe na tela de Relatórios e mostra os relatórios agendados do usuário",
+    "a aba antiga continua funcionando (não é uma troca, é uma aba a mais)"
    ]
   },
   "src/components/reports/__tests__/filtros-nome-acessivel.test.tsx": {
@@ -382850,6 +382861,40 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts": {
+   "path": "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
+   "lines": 78,
+   "exports": [
+    "interface ReportConfigRow",
+    "const reportConfigsAdminQueryKey",
+    "function useScheduledReportConfigsAdmin"
+   ],
+   "tables": [
+    {
+     "table": "scheduled_report_configs",
+     "op": "select"
+    },
+    {
+     "table": "scheduled_report_configs",
+     "op": "update"
+    },
+    {
+     "table": "scheduled_report_configs",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "scheduled_report_configs": [
+     "id"
+    ]
+   },
+   "rule_comments": [
+    "client do Supabase direto, regra `no-restricted-imports`)."
+   ],
+   "hooks": [
+    "useScheduledReportConfigsAdmin"
    ]
   },
   "src/hooks/dashboard/useSentimentTrend.ts": {
@@ -446176,10 +446221,25 @@
   }
  },
  "git": {
-  "sha": "b23dc02cd0c02c54112b6c0180eb0136f250f569",
+  "sha": "45d3c217fc5abf41e7a846063b87adfca35720db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "45d3c21",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(relatorios): gestão de relatórios agendados ligada como aba da tela de Relatórios (RES-limpeza) (#3582)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "src/__tests__/a11y/icon-buttons-baseline.json",
+     "src/components/reports/AdvancedReportsView.tsx",
+     "src/components/reports/ScheduledReportConfigs.tsx",
+     "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
+     "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
+    ]
+   },
    {
     "sha": "b23dc02",
     "date": "2026-12-06",
@@ -446526,22 +446586,6 @@
      "src/lib/journey/mappers.ts",
      "src/lib/journey/stats.ts"
     ]
-   },
-   {
-    "sha": "d2245ff",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): metas com alvo 0, virada do dia e tendência sem base (DASH-055/057/074) (#3575)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "src/components/dashboard/AIQuickAccess.tsx",
-     "src/components/dashboard/AIStatsWidget.tsx",
-     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-     "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
-     "src/hooks/analytics/useAIStats.ts",
-     "src/hooks/analytics/useGoalsDashboard.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -446552,6 +446596,10 @@
    [
     "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    2
    ],
    [
     "src/components/multiplix/MultiplixView.tsx",
@@ -446566,12 +446614,24 @@
     2
    ],
    [
-    "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
-    2
+    "src/__tests__/a11y/icon-buttons-baseline.json",
+    1
    ],
    [
-    "src/hooks/analytics/useGoalsDashboard.ts",
-    2
+    "src/components/reports/AdvancedReportsView.tsx",
+    1
+   ],
+   [
+    "src/components/reports/ScheduledReportConfigs.tsx",
+    1
+   ],
+   [
+    "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
+    1
    ],
    [
     "docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md",
@@ -446607,22 +446667,6 @@
    ],
    [
     "supabase/functions/auto-close-conversations/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/auto-close-conversations/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
-    1
-   ],
-   [
-    "src/adapters/evolutionAdapter.ts",
-    1
-   ],
-   [
-    "docs/pendencias/normalizaa-a-o-de-sentimento-a2.md",
     1
    ]
   ]

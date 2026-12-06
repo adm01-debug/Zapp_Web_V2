@@ -5937,6 +5937,7 @@
    "src/components/reports/PeriodComparison.tsx",
    "src/components/reports/ReportCharts.tsx",
    "src/components/reports/ReportsIntegrityNotice.tsx",
+   "src/components/reports/ScheduledReportsManager.tsx",
    "src/components/reports/useReportsData.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -5981,7 +5982,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
   ],
   "src/components/reports/ScheduledReportsManager.tsx": [
    "src/components/reports/ScheduledReportConfigs.tsx",
@@ -9502,6 +9503,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/invokeEdge.ts",
    "src/lib/scheduledReportSchedule.ts"
+  ],
+  "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/dashboard/useSentimentTrend.ts": [
    "src/integrations/supabase/client.ts"

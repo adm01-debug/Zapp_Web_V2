@@ -484,6 +484,8 @@
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useScribe",
     "useSearchHistory",
     "useSearchInsights",
@@ -1056,6 +1058,8 @@
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
     "useSecurityPushNotifications",
@@ -1297,6 +1301,7 @@
     "saved_filters",
     "scheduled_messages",
     "scheduled_report_configs",
+    "scheduled_reports",
     "security_alerts",
     "sla_alert_preferences",
     "sla_configurations",
@@ -1585,7 +1590,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1693
+   "arquivos_puxados": 1697
   },
   {
    "protegida": false,
@@ -7659,22 +7664,53 @@
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgents",
+    "useAuth",
     "useCallback",
+    "useContext",
     "useEffect",
     "useMemo",
+    "useMessageUpdateBatcher",
+    "useMutation",
     "useMyPresenceStatus",
+    "useNotificationLeader",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
     "useQuery",
+    "useQueryClient",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useRef",
     "useReportsData",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
     "useState",
-    "useSyncExternalStore"
+    "useSyncExternalStore",
+    "useTeamAlertsPreference",
+    "useToast"
    ],
    "hooks_locais": [
     "useAbandonmentRate",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgents",
+    "useAuth",
+    "useMessageUpdateBatcher",
     "useMyPresenceStatus",
-    "useReportsData"
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useReportsData",
+    "useScheduledReportConfigsAdmin",
+    "useScheduledReports",
+    "useTeamAlertsPreference",
+    "useToast"
    ],
    "tabelas": [
     "contacts",
@@ -7682,19 +7718,31 @@
     "messages",
     "profiles",
     "queue_members",
-    "queues"
+    "queues",
+    "scheduled_report_configs",
+    "scheduled_reports",
+    "user_settings"
    ],
-   "rpcs": [],
-   "edges": [],
+   "rpcs": [
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries"
+   ],
+   "edges": [
+    "auth-login",
+    "detect-new-device",
+    "send-scheduled-report"
+   ],
    "canais_realtime": [
-    "agent-presence-changes"
+    "agent-presence-changes",
+    "chat-reactions:${messageId}"
    ],
    "flags": [],
    "papeis": [
     "alert",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 78
   },
   {
    "id": "schedule",
