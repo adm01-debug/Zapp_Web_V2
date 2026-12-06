@@ -10158,7 +10158,7 @@
     "QueueCard"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 126,
    "dominio": "components/queues",
    "hooks_locais": [],
    "tabelas": [],
@@ -10234,9 +10234,10 @@
     "QueuesView"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 181,
    "dominio": "components/queues",
    "hooks_locais": [
+    "useInboxWaitSummary",
     "useQueueGoalMetrics",
     "useQueueGoals",
     "useQueues",

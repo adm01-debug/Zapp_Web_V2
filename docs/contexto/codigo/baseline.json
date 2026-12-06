@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a39890339a331877b46b8652db2369b4b520264",
+  "commit": "b9630b0423a89ddfb26d78075010b492adbeef88",
   "branch": "main",
-  "data_commit": "2026-12-06T11:11:36Z",
+  "data_commit": "2026-12-06T11:27:32Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b9630b04",
+    "data": "2026-12-06",
+    "assunto": "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)"
+   },
    {
     "sha": "7a398903",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "282212d9",
     "data": "2026-12-05",
     "assunto": "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)"
-   },
-   {
-    "sha": "462e1497",
-    "data": "2026-12-05",
-    "assunto": "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)"
    }
   ],
-  "arquivos_mudados_7d": 899,
+  "arquivos_mudados_7d": 905,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15174,
-  "arquivos_codigo": 5446,
-  "linhas_codigo": 1004241,
+  "arquivos_total": 15177,
+  "arquivos_codigo": 5449,
+  "linhas_codigo": 1004596,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
   "componentes": 979,
-  "hooks": 563,
+  "hooks": 564,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2999,
+  "testes": 3001,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2453,
-   "linhas": 416312
+   "arquivos": 2454,
+   "linhas": 416445
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1131,
-   "linhas": 183234
+   "arquivos": 1133,
+   "linhas": 183456
   },
   "src/i18n": {
    "arquivos": 2,

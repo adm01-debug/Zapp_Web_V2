@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7a39890339a331877b46b8652db2369b4b520264",
+  "sha": "b9630b0423a89ddfb26d78075010b492adbeef88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 11:15 UTC",
-  "files_total": 15022,
-  "code_files": 8524,
-  "code_lines": 1287210
+  "generated_at": "2026-12-06 11:28 UTC",
+  "files_total": 15025,
+  "code_files": 8527,
+  "code_lines": 1287565
  },
  "version": "1.3.2",
- "facts_hash": "004e376ee8c020b0",
+ "facts_hash": "3eded3ca82b9ca98",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2637,
-   ".ts": 2156,
+   ".tsx": 2639,
+   ".ts": 2157,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2455,
+  "components_count": 2456,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77267,6 +77267,10 @@
     "file": "src/hooks/performance/useTimingHooks.ts"
    },
    {
+    "name": "useInboxWaitSummary",
+    "file": "src/hooks/queues/useInboxWaitSummary.ts"
+   },
+   {
     "name": "useQueueDetails",
     "file": "src/hooks/queues/useQueueDetails.ts"
    },
@@ -78918,8 +78922,8 @@
   },
   {
    "module": "src/components",
-   "files": 2453,
-   "lines": 416312,
+   "files": 2454,
+   "lines": 416445,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79266,8 +79270,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1131,
-   "lines": 183234,
+   "files": 1133,
+   "lines": 183456,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86275,6 +86279,9 @@
    ],
    "inbox_unread_total": [
     "src/hooks/inbox/useInboxUnreadTotal.ts"
+   ],
+   "inbox_wait_summary": [
+    "src/hooks/queues/useInboxWaitSummary.ts"
    ],
    "increment_custom_emoji_use": [
     "src/hooks/integrations/useCustomEmojis.ts"
@@ -102285,6 +102292,10 @@
     "text": "fica no denominador do score e não pode virar 0 MB / 0 ms / '4g'."
    },
    {
+    "file": "src/components/queues/QueueCard.tsx",
+    "text": "Medição real do servidor (RPC `inbox_wait_summary`): a linha acima é o LIMITE"
+   },
+   {
     "file": "src/components/queues/QueuesComparisonDashboard.tsx",
     "text": "R2-QUE-008: mesma regra do QueuesComparisonCharts — a série do radar é"
    },
@@ -105023,6 +105034,14 @@
    {
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts",
     "text": "\"Aprovado\" como selo oficial do WhatsApp Business API."
+   },
+   {
+    "file": "src/hooks/queues/useInboxWaitSummary.ts",
+    "text": "* Número finito ou `null`: o que não é medida não pode virar 0 na tela. */"
+   },
+   {
+    "file": "src/hooks/queues/useInboxWaitSummary.ts",
+    "text": "Recusa do servidor não pode virar \"0 em espera\": a tela diz que não mediu."
    },
    {
     "file": "src/hooks/reactions/useBatchReactions.ts",
@@ -178180,6 +178199,34 @@
     "name": "o botão X anuncia a fila E o tipo: "
    },
    {
+    "file": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    "name": "QueueCard — espera medida pelo servidor"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    "name": "enquanto mede, não afirma nada sobre a fila"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    "name": "erro de leitura aparece como erro, nunca como "
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    "name": "fila sem conversa aberta diz isso, em vez de mostrar zero medido"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    "name": "com espera real mostra quantos e há quanto tempo a mais antiga"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    "name": "medido com ninguém em espera não inventa tempo"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    "name": "o limite configurado da fila continua visível e separado da medição"
+   },
+   {
     "file": "src/components/queues/__tests__/QueueGoalsDialog.salvarMetas.test.tsx",
     "name": "QueueGoalsDialog — salvar metas nao fecha o formulario quando a gravacao falha (R2-QUE-005)"
    },
@@ -211794,6 +211841,42 @@
    {
     "file": "src/hooks/integrations/__tests__/useWhatsAppTemplates.aprovacaoLocal.test.ts",
     "name": "o feedback do salvamento descreve que gravou localmente, sem afirmar submissão à aprovação"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "useInboxWaitSummary"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "chama a RPC inbox_wait_summary sem argumento"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "indexa por fila e guarda o balde sem fila separado"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "recusa do servidor vira mensagem de acesso e nenhum resumo"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "mapWaitSummaryRows"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "bigint em texto vira número"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "medida ausente fica null (não vira 0) e a contagem ausente conta zero"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "valor não numérico não contamina a tela"
+   },
+   {
+    "file": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    "name": "lista vazia não inventa fila nem balde"
    },
    {
     "file": "src/hooks/queues/__tests__/useQueueDetails.test.tsx",
@@ -318707,7 +318790,7 @@
   },
   "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx": {
    "path": "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
-   "lines": 200,
+   "lines": 203,
    "is_test": true,
    "tests": [
     "InboxEmptyChat — sem movimento contínuo",
@@ -350805,12 +350888,15 @@
   },
   "src/components/queues/QueueCard.tsx": {
    "path": "src/components/queues/QueueCard.tsx",
-   "lines": 96,
+   "lines": 126,
    "exports": [
     "function QueueCard"
    ],
    "navigates": [
     "/queue/"
+   ],
+   "rule_comments": [
+    "Medição real do servidor (RPC `inbox_wait_summary`): a linha acima é o LIMITE"
    ]
   },
   "src/components/queues/QueueCharts.tsx": {
@@ -350873,7 +350959,7 @@
   },
   "src/components/queues/QueuesView.tsx": {
    "path": "src/components/queues/QueuesView.tsx",
-   "lines": 177,
+   "lines": 181,
    "exports": [
     "function QueuesView"
    ],
@@ -351043,6 +351129,24 @@
     "o botão X anuncia a fila E o tipo: "
    ]
   },
+  "src/components/queues/__tests__/QueueCard.espera.test.tsx": {
+   "path": "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "rule_comments": [
+    "* O cartão de fila mostrava só `queues.max_wait_time_minutes` — o LIMITE configurado —"
+   ],
+   "doc": "O cartão de fila mostrava só `queues.max_wait_time_minutes` — o LIMITE configurado — e nenhuma medição real de espera: a métrica `avg_wait_minutes` de `rpc_queue_goal_metrics` vem de `queue_positions`, tabela vazia em produção, e a RPC `inbox_wait_summary` (que mede sem depender dela) não era chamad …",
+   "tests": [
+    "QueueCard — espera medida pelo servidor",
+    "enquanto mede, não afirma nada sobre a fila",
+    "erro de leitura aparece como erro, nunca como ",
+    "fila sem conversa aberta diz isso, em vez de mostrar zero medido",
+    "com espera real mostra quantos e há quanto tempo a mais antiga",
+    "medido com ninguém em espera não inventa tempo",
+    "o limite configurado da fila continua visível e separado da medição"
+   ]
+  },
   "src/components/queues/__tests__/QueueGoalsDialog.salvarMetas.test.tsx": {
    "path": "src/components/queues/__tests__/QueueGoalsDialog.salvarMetas.test.tsx",
    "lines": 162,
@@ -351077,7 +351181,7 @@
   },
   "src/components/queues/__tests__/QueuesView.editar.test.tsx": {
    "path": "src/components/queues/__tests__/QueuesView.editar.test.tsx",
-   "lines": 169,
+   "lines": 171,
    "is_test": true,
    "errors": [
     "Menu de ações do card não encontrado"
@@ -392339,6 +392443,25 @@
     "useIdleCallback"
    ]
   },
+  "src/hooks/queues/useInboxWaitSummary.ts": {
+   "path": "src/hooks/queues/useInboxWaitSummary.ts",
+   "lines": 112,
+   "exports": [
+    "interface QueueWaitSummary",
+    "function mapWaitSummaryRows",
+    "function useInboxWaitSummary"
+   ],
+   "rpc": [
+    "inbox_wait_summary"
+   ],
+   "rule_comments": [
+    "* Número finito ou `null`: o que não é medida não pode virar 0 na tela. */",
+    "Recusa do servidor não pode virar \"0 em espera\": a tela diz que não mediu."
+   ],
+   "hooks": [
+    "useInboxWaitSummary"
+   ]
+  },
   "src/hooks/queues/useQueueDetails.ts": {
    "path": "src/hooks/queues/useQueueDetails.ts",
    "lines": 241,
@@ -392411,6 +392534,26 @@
    ],
    "pagination": [
     "50"
+   ]
+  },
+  "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx": {
+   "path": "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+   "lines": 110,
+   "is_test": true,
+   "rule_comments": [
+    "4) recusa do servidor devolve mensagem de acesso e zera os resumos — a tela não pode"
+   ],
+   "doc": "`inbox_wait_summary` existia no banco sem nenhuma tela chamando. Este teste trava o contrato do hook que a tela de Filas usa: 1) chama a RPC pelo nome, sem argumento (a função já filtra por visibilidade); 2) separa o balde \"sem fila\" (queue_id nulo) das filas; 3) `bigint` que chega como texto vira n …",
+   "tests": [
+    "useInboxWaitSummary",
+    "chama a RPC inbox_wait_summary sem argumento",
+    "indexa por fila e guarda o balde sem fila separado",
+    "recusa do servidor vira mensagem de acesso e nenhum resumo",
+    "mapWaitSummaryRows",
+    "bigint em texto vira número",
+    "medida ausente fica null (não vira 0) e a contagem ausente conta zero",
+    "valor não numérico não contamina a tela",
+    "lista vazia não inventa fila nem balde"
    ]
   },
   "src/hooks/queues/__tests__/useQueueDetails.test.tsx": {
@@ -447139,10 +447282,25 @@
   }
  },
  "git": {
-  "sha": "7a39890339a331877b46b8652db2369b4b520264",
+  "sha": "b9630b0423a89ddfb26d78075010b492adbeef88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b9630b0",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)",
+    "files": [
+     "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
+     "src/components/queues/QueueCard.tsx",
+     "src/components/queues/QueuesView.tsx",
+     "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+     "src/components/queues/__tests__/QueuesView.editar.test.tsx",
+     "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+     "src/hooks/queues/useInboxWaitSummary.ts"
+    ]
+   },
    {
     "sha": "7a39890",
     "date": "2026-12-06",
@@ -447499,17 +447657,6 @@
     "files": [
      "docs/audits/backlog-reverificado-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "f5a8168",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)",
-    "files": [
-     "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
-     "src/components/dashboard/__tests__/useSentimentData.test.tsx",
-     "src/components/dashboard/useSentimentData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -447524,6 +447671,34 @@
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
+    1
+   ],
+   [
+    "src/components/queues/QueueCard.tsx",
+    1
+   ],
+   [
+    "src/components/queues/QueuesView.tsx",
+    1
+   ],
+   [
+    "src/components/queues/__tests__/QueueCard.espera.test.tsx",
+    1
+   ],
+   [
+    "src/components/queues/__tests__/QueuesView.editar.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/queues/useInboxWaitSummary.ts",
+    1
    ],
    [
     "src/components/talkx/TalkXAnalytics.tsx",
@@ -447563,34 +447738,6 @@
    ],
    [
     "src/components/contacts/ContactContentArea.tsx",
-    1
-   ],
-   [
-    "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
-    1
-   ],
-   [
-    "src/components/contacts/contactsBaseSeries.ts",
-    1
-   ],
-   [
-    "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/contacts/useContactsStatsSeries.ts",
-    1
-   ],
-   [
-    "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/admin/useCrmSyncHealth.ts",
     1
    ]
   ]

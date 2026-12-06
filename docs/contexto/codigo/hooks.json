@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 563,
+ "total": 564,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -3209,7 +3209,7 @@
     "src/components/queues/QueuesView.tsx",
     "src/hooks/business/index.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/business/useQueuesComparison.ts",
@@ -10624,6 +10624,32 @@
     "src/hooks/performance/useMonitoring.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/queues/useInboxWaitSummary.ts",
+   "hooks_exportados": [
+    "useInboxWaitSummary"
+   ],
+   "linhas": 112,
+   "dominio": "hooks/queues",
+   "tabelas": [],
+   "rpcs": [
+    "inbox_wait_summary"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/queues/QueueCard.tsx",
+    "src/components/queues/QueuesView.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/queues/useQueueDetails.ts",

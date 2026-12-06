@@ -5866,7 +5866,9 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/business/useQueues.ts"
+   "src/hooks/business/useQueues.ts",
+   "src/hooks/queues/useInboxWaitSummary.ts",
+   "src/lib/formatDuration.ts"
   ],
   "src/components/queues/QueueCharts.tsx": [
    "src/components/queues/PeriodSelector.tsx",
@@ -5915,7 +5917,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/business/useQueueGoals.ts",
-   "src/hooks/business/useQueues.ts"
+   "src/hooks/business/useQueues.ts",
+   "src/hooks/queues/useInboxWaitSummary.ts"
   ],
   "src/components/queues/SLAAgentTable.tsx": [
    "src/components/ui/avatar.tsx",
@@ -10143,6 +10146,11 @@
   "src/hooks/performance/useMonitoring.ts": [
    "src/hooks/performance/useTimingHooks.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/queues/useInboxWaitSummary.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/queues/useQueueDetails.ts": [
    "src/integrations/supabase/client.ts",

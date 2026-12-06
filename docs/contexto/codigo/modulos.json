@@ -331,6 +331,7 @@
     "useExternalSelect",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useInboxWaitSummary",
     "useLayoutContext",
     "useLinkPreviewCacheMetrics",
     "useMatrizDeIdentidades",
@@ -403,6 +404,7 @@
     "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_own_gmail_accounts",
+    "inbox_wait_summary",
     "list_multiplix_dead_letters",
     "log_audit_event",
     "search_insights",
@@ -4020,6 +4022,7 @@
     "useInboxFilters",
     "useInboxSilence",
     "useInboxUIState",
+    "useInboxWaitSummary",
     "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
@@ -4567,6 +4570,7 @@
     "get_team_messages_page",
     "get_team_profiles",
     "goal_target_at_period",
+    "inbox_wait_summary",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
@@ -6217,6 +6221,7 @@
     "useInboxFilterPresets",
     "useInboxFilters",
     "useInboxUIState",
+    "useInboxWaitSummary",
     "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
@@ -6615,6 +6620,7 @@
     "get_team_messages_page",
     "get_team_profiles",
     "goal_target_at_period",
+    "inbox_wait_summary",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
@@ -6855,8 +6861,8 @@
   {
    "modulo": "components/queues",
    "arquivos": 17,
-   "testes": 16,
-   "linhas": 2458,
+   "testes": 17,
+   "linhas": 2492,
    "itens_menu": [
     "Filas",
     "SLA"
@@ -6868,6 +6874,7 @@
    "rotas_http": [],
    "componentes": 14,
    "hooks_locais": [
+    "useInboxWaitSummary",
     "useLayoutContext",
     "useQueueAnalytics",
     "useQueueGoalMetrics",
@@ -6900,6 +6907,7 @@
     "sla_rules"
    ],
    "rpcs": [
+    "inbox_wait_summary",
     "sla_first_response_by_actor"
    ],
    "buckets": [],
@@ -6935,6 +6943,7 @@
     "components/settings",
     "components/ui",
     "hooks/business",
+    "hooks/queues",
     "hooks/sla",
     "integrations/supabase",
     "lib"
@@ -12377,17 +12386,19 @@
   },
   {
    "modulo": "hooks/queues",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 241,
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 353,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
+    "useInboxWaitSummary",
     "useQueueDetails"
    ],
    "hooks_definidos": [
+    "useInboxWaitSummary",
     "useQueueDetails"
    ],
    "edges": [],
@@ -12399,7 +12410,9 @@
     "queue_members",
     "queues"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "inbox_wait_summary"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -12416,9 +12429,12 @@
      "queue_members",
      "queues"
     ],
-    "rpcs": []
+    "rpcs": [
+     "inbox_wait_summary"
+    ]
    },
    "importado_por_outros_modulos": [
+    "components/queues",
     "pages"
    ],
    "depende_de_modulos": [
@@ -13270,6 +13286,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInboxWaitSummary",
     "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
@@ -13912,6 +13929,7 @@
     "get_team_profiles",
     "goal_target_at_period",
     "inbox_unread_total",
+    "inbox_wait_summary",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
@@ -15974,6 +15992,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInboxWaitSummary",
     "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
@@ -16545,6 +16564,7 @@
     "get_team_profiles",
     "goal_target_at_period",
     "inbox_unread_total",
+    "inbox_wait_summary",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
@@ -17458,6 +17478,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInboxWaitSummary",
     "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
@@ -18043,6 +18064,7 @@
     "get_team_profiles",
     "goal_target_at_period",
     "inbox_unread_total",
+    "inbox_wait_summary",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",

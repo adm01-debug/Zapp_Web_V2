@@ -290,6 +290,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInboxWaitSummary",
     "useInfiniteQuery",
     "useInstancePauseControls",
     "useInstancePauses",
@@ -895,6 +896,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInboxWaitSummary",
     "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
@@ -1401,6 +1403,7 @@
     "get_team_profiles",
     "goal_target_at_period",
     "inbox_unread_total",
+    "inbox_wait_summary",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
@@ -1614,7 +1617,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1712
+   "arquivos_puxados": 1713
   },
   {
    "protegida": false,
@@ -7667,6 +7670,7 @@
     "useCallback",
     "useContext",
     "useEffect",
+    "useInboxWaitSummary",
     "useLayoutContext",
     "useLocation",
     "useNavigate",
@@ -7683,6 +7687,7 @@
     "useToast"
    ],
    "hooks_locais": [
+    "useInboxWaitSummary",
     "useLayoutContext",
     "useQueueGoalMetrics",
     "useQueueGoals",
@@ -7700,7 +7705,9 @@
     "queue_members",
     "queues"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "inbox_wait_summary"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -7710,7 +7717,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 51
   },
   {
    "id": "reports",
@@ -8324,6 +8331,7 @@
     "useCrisisRoomMetrics",
     "useDocumentVisible",
     "useEffect",
+    "useInboxWaitSummary",
     "useLayoutContext",
     "useLocation",
     "useMemo",
@@ -8362,6 +8370,7 @@
     "useBloqueiosDeLogin",
     "useConnectionsHealth",
     "useCrisisRoomMetrics",
+    "useInboxWaitSummary",
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useMyPresenceStatus",
@@ -8403,6 +8412,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "inbox_wait_summary",
     "log_audit_event",
     "user_has_permission",
     "warroom_agent_today",
@@ -8431,7 +8441,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 105
   },
   {
    "id": "talkx",
