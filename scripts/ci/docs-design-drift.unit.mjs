@@ -34,7 +34,7 @@ const DOCS_DE_ABAS = [
   'docs/design/PLANO_INBOX_360_CONVERSA.md',
   'docs/design/PLANO_INBOX_FIDELIDADE_CARVAO.md',
 ];
-const LISTA_DE_TAREFAS = 'src/components/tasks/list/TasksListMode.tsx';
+const LISTA_DE_TAREFAS = 'src/vendor/promo-tarefas/components/tasks/list/TasksListMode.tsx';
 const DOC_DE_TIPOGRAFIA = 'docs/design/TAREFAS_QUADRO_STATUS.md';
 
 // ===========================================================================

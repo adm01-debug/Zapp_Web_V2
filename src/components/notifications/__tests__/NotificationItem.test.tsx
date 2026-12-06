@@ -9,7 +9,7 @@ const mockOpenTask = vi.fn();
 const mockSnooze = vi.fn();
 const mockComplete = vi.fn();
 
-vi.mock('@/hooks/tasks/useWorkItemNotifications', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useWorkItemNotifications', () => ({
   useWorkItemNotifications: () => ({
     taskId: 'task-1',
     contactId: 'contact-1',

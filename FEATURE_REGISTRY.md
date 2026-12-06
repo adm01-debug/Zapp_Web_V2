@@ -52,7 +52,7 @@ ou rota vazia derrubam o teste até este arquivo ser atualizado.
 | `automations` | `AutomationsManager` | `src/components/automations/AutomationsManager.tsx` | Partial | `src/components/automations/AutomationsManager.tsx` |
 | `integrations` | `IntegrationsHub` | `src/components/integrations/IntegrationsHub.tsx` | Partial | `src/components/integrations/IntegrationsHub.tsx` |
 | `privacy` | `LGPDComplianceView` | `src/components/compliance/LGPDComplianceView.tsx` | Full | `src/components/compliance/LGPDComplianceView.tsx` |
-| `tasks` | `TasksModule` | `src/components/tasks/TasksModule.tsx` | Full | `src/components/tasks/TasksModule.tsx` |
+| `tasks` | `TasksModule` | `src/vendor/promo-tarefas/components/tasks/TasksModule.tsx` | Full | `src/vendor/promo-tarefas/components/tasks/TasksModule.tsx` |
 | `knowledge` | `KnowledgeBaseView` | `src/components/knowledge/KnowledgeBaseView.tsx` | Full | `src/hooks/integrations/useKnowledgeBase.ts` |
 | `wa-flows` | `WhatsAppFlowsBuilder` | `src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx` | Full | `src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx` |
 | `meta-capi` | `MetaCAPIView` | `src/components/meta-capi/MetaCAPIView.tsx` | Full | `src/hooks/integrations/useMetaCAPIData.ts` |

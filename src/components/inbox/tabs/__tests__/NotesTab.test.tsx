@@ -20,7 +20,7 @@ vi.mock('@/hooks/crm/useContactNotes', async () => {
 // A aba Notas lê tarefas de useMyWorkItems (hook unificado). Mockar o hook antigo
 // (@/hooks/chat/useConversationTasks) não tem efeito: o hook real rodava e estourava
 // "useAuth must be used within an AuthProvider" nos 6 testes.
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: (...args: unknown[]) => mockUseMyWorkItems(...args),
 }));
 vi.mock('@/hooks/crm/useContactSummaryNote', () => ({

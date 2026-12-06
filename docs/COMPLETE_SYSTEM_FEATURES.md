@@ -833,7 +833,7 @@
 | Item | Valor |
 |------|-------|
 | Rota | `?view=pipeline` → `TasksModule` em modo Quadro (`TASKS_ROUTE_PROPS.pipeline`, `forceMode`) |
-| Componentes | `src/components/tasks/TasksModule.tsx`; negócios lidos por `src/hooks/crm/useContactCrm360.ts` e `src/components/inbox/tabs/OpenDealsList.tsx` |
+| Componentes | `src/vendor/promo-tarefas/components/tasks/TasksModule.tsx`; negócios lidos por `src/hooks/crm/useContactCrm360.ts` e `src/components/inbox/tabs/OpenDealsList.tsx` |
 | Tabelas | `sales_deals`, `deal_activities`, `sales_pipeline_stages` |
 
 **Funcionalidades:** quadro Kanban de negócios (reusa o módulo de Tarefas na rota `pipeline`), estágios configuráveis, valores monetários, prioridades e atividades de negócio vinculadas ao contato. **Atualização (2026-10-08):** a tela dedicada `SalesPipelineView` não existe mais; o menu "Quadro" aponta para o módulo de Tarefas.

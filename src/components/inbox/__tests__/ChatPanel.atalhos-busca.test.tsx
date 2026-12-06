@@ -87,7 +87,7 @@ vi.mock('@/hooks/chat/useConversationActions', () => ({
   useConversationActions: () => ({ isFavorite: () => false, favoriteContact: vi.fn(), unfavoriteContact: vi.fn(), snoozeConversation: vi.fn() }),
 }));
 
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ createAndGetId: async () => null }),
   tomorrowAtNine: () => new Date(),
 }));

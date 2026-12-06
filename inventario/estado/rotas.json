@@ -5113,7 +5113,7 @@
       "id": "tasks",
       "url": "/?view=tasks",
       "componente": "TasksModule",
-      "arquivo": "src/components/tasks/TasksModule.tsx",
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
       "especial": false,
       "menu": {
         "rotulo": "Tarefas",
