@@ -19,6 +19,7 @@ import { AnalyticsFunnel } from './analytics/AnalyticsFunnel';
 import { TalkXCampaignRevenuePanel } from './analytics/TalkXCampaignRevenueCard';
 import { TalkXCampaignLogsPanel } from './analytics/TalkXCampaignLogsCard';
 import { TalkXCampaignPacePanel } from './analytics/TalkXCampaignPaceCard';
+import { TalkXServerInsightsCard } from './tracking/TalkXServerInsightsCard';
 import type { FunnelStep } from './analytics/AnalyticsFunnel';
 import { goTab, pushTalkXWizardRoute } from './talkxRoute';
 import { CHART_TICK_FONT_SIZE, CHART_TICK_FONT_SIZE_SM, CHART_TOOLTIP_FONT_SIZE, CHART_LABEL_FONT_SIZE } from '@/lib/chart-theme';
@@ -706,6 +707,11 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
           </div>
         </section>
       )}
+
+          {/* As recomendações acima são contadas NO NAVEGADOR, por amostra de campanhas.
+              Este painel traz as mesmas regras medidas no banco (RPC talkx_insights)
+              sobre o período inteiro, com a amostra de cada uma. */}
+          <TalkXServerInsightsCard from={range.from} to={range.to} />
 
           {/* X185: comparativo de PERÍODOS no rail, com seletor próprio. Três linhas
               (campanhas enviadas, taxa de resposta, receita) em 2 colunas e variação. */}
