@@ -19,6 +19,9 @@
 //             DEFINER e search_path identicos).
 //   BLOCO C — corpo da 20261128190000 reaplicado (rollback): a guarda volta a recusar o cron,
 //             provando que o verde do BLOCO B vem da correcao e nao do ambiente.
+//   BLOCO D — 20261204190000 aplicada (decisao do dono 06/12: historico para sempre): os 3
+//             jobs saem do pg_cron, outro job `lgpd-*` fica, prazos vao a 36500 e a funcao
+//             (preservada) nao expurga mais nada.
 //
 // Roda com `node --test scripts/db-audit/lgpd-cron-guard.test.mjs`
 // (o db-guard.yml ja cobre `node --test scripts/db-audit/*.test.mjs`).
@@ -37,6 +40,7 @@ const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '../..');
 const MIGRATION_HELPER = join(ROOT, 'supabase/migrations/20260930090000_harden_status_and_wa_tag_rpc_authorization.sql');
 const MIGRATION_DEFEITO = join(ROOT, 'supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql');
 const MIGRATION_FIX = join(ROOT, 'supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql');
+const MIGRATION_DESLIGA = join(ROOT, 'supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql');
 const CONTAINER = `zapp-v2-lgpd-cron-guard-${process.pid}`;
 const DOCKER = resolverExecutavel('docker');
 const PSQL = ['exec', CONTAINER, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'];
@@ -195,7 +199,8 @@ CREATE TABLE public.contact_notes (
 CREATE TABLE public.talkx_settings (
   key text PRIMARY KEY,
   value jsonb NOT NULL,
-  description text
+  description text,
+  updated_at timestamptz NOT NULL DEFAULT now()
 );
 
 -- Contato antigo com uma mensagem vencida (3 anos) e uma recente: o expurgo tem de pegar a
@@ -338,6 +343,36 @@ test('LGPD-1: a guarda do expurgo por prazo aceita o pg_cron (Postgres descartav
       'C: e o caminho service_role continua intacto apos o rollback',
       '730',
       `${CHAMADA_SERVICE_ROLE} ->> 'retention_days_contacts'`,
+    );
+
+    // ─── BLOCO D: decisao do dono 06/12 — expurgo desligado ─────────────────
+    console.log('── BLOCO D: 20261204190000 (expurgo de 730 dias desligado) ──');
+    psql(`UPDATE public.messages SET content='dado pessoal de 3 anos atras', media_url=NULL, anonymized_at=NULL WHERE id='${MSG_VENCIDA}'`);
+    psql(`SELECT cron.schedule('lgpd-purge-talkx-dados', '17 3 * * *', 'SELECT 1')`);
+    psqlFile(MIGRATION_DESLIGA);
+    psqlFile(MIGRATION_DESLIGA);
+    pass('20261204190000 aplicada duas vezes (idempotente)');
+    expectValue(
+      'D: os 3 jobs do expurgo sairam do pg_cron',
+      '0',
+      `SELECT count(*) FROM cron.job WHERE jobname IN ('lgpd-purge-mensagens','lgpd-anonimiza-contatos','lgpd-purge-logs-90d')`,
+    );
+    expectValue('D: outro job lgpd-* nao foi tocado', '1', `SELECT count(*) FROM cron.job WHERE jobname='lgpd-purge-talkx-dados'`);
+    expectValue(
+      'D: prazos em 36500 (para sempre)',
+      '36500|36500',
+      `SELECT string_agg(value #>> '{}', '|' ORDER BY key) FROM public.talkx_settings WHERE key IN ('retention_days_contacts','retention_days_messages')`,
+    );
+    expectValue('D: chamada manual fica inerte', '0', `${CHAMADA_SERVICE_ROLE} ->> 'messages_anonymized'`);
+    expectValue(
+      'D: a mensagem de 3 anos ficou intacta',
+      'dado pessoal de 3 anos atras',
+      `SELECT content FROM public.messages WHERE id='${MSG_VENCIDA}'`,
+    );
+    expectValue(
+      'D: a funcao foi preservada (nao houve DROP)',
+      '1',
+      `SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='lgpd_purge_por_prazo'`,
     );
   } finally {
     spawnSync(DOCKER, ['rm', '-f', CONTAINER], { encoding: 'utf8' });
