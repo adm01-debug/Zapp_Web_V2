@@ -9409,12 +9409,12 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
    "tipo": "unit",
-   "linhas": 225,
+   "linhas": 245,
    "testa": [
     "src/components/inbox/chat/useChatPanelHandlers.ts",
     "src/types/chat.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/useChatPanelHandlers.fila-serial.test.tsx",
@@ -9448,7 +9448,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
    "tipo": "unit",
-   "linhas": 335,
+   "linhas": 346,
    "testa": [
     "src/components/inbox/chat/useChatPanelHandlers.ts",
     "src/types/chat.ts"

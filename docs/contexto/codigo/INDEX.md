@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10f89d79a1643ce1dc17ded9e1e958ff58e62d45` (2026-12-06T10:05:30Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5c094928f4e8829f5f1b0163b74791b04ea09020` (2026-12-06T10:19:26Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15158 |
 | arquivos_codigo | 5430 |
-| linhas_codigo | 1002512 |
+| linhas_codigo | 1002566 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -410,8 +410,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99389 nós · 167854 arestas · 8968 comunidades · grafo do commit `10f89d79`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5504), lucide-react (1138), react (1094), utils.ts (986), TalkXSuppression.tsx (892), vitest (823), cn (602), @tanstack/react-query (590), ExternalProductManagement.tsx (581), validation.ts (557), useMyWorkItems.ts (477), ref_node_fs (470)
+- 99391 nós · 167857 arestas · 8929 comunidades · grafo do commit `5c094928`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), vitest (1305), cn (1278), @tanstack/react-query (1182), react (893), chat.ts (813), card.tsx (690), ExternalProductManagement.tsx (673), NotesTab.tsx (543), ref_node_fs (540), useTalkXSegments.ts (511), useGmail.ts (504)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -553,6 +553,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `5c094928` Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)
 - 2026-12-06 `10f89d79` feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)
 - 2026-12-06 `bf103a4a` Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)
 - 2026-12-06 `904611e4` Team Chat: "Pedir acesso" no canal de departamento bloqueado (RPC request_department_access) (#3679)
@@ -567,7 +568,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `c59d5f15` fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)
 - 2026-12-05 `7555ff94` docs(pendencias): veredicto dos dois itens A2 (#3631)
 - 2026-12-05 `e9560860` fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)
-- 2026-12-05 `45d21bd6` feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -690,13 +690,14 @@
    "hooks_exportados": [
     "useChatPanelHandlers"
    ],
-   "linhas": 777,
+   "linhas": 800,
    "dominio": "components/inbox",
    "tabelas": [
-    "contacts",
-    "messages"
+    "contacts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "edit_message"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",

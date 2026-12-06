@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "10f89d79a1643ce1dc17ded9e1e958ff58e62d45",
+  "sha": "5c094928f4e8829f5f1b0163b74791b04ea09020",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 10:10 UTC",
+  "generated_at": "2026-12-06 10:21 UTC",
   "files_total": 15006,
   "code_files": 8508,
-  "code_lines": 1285481
+  "code_lines": 1285535
  },
  "version": "1.3.2",
- "facts_hash": "9472b6d53d57d4ff",
+ "facts_hash": "dfbacd5858cba5f6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78905,7 +78905,7 @@
   {
    "module": "src/components",
    "files": 2445,
-   "lines": 415397,
+   "lines": 415451,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -82116,7 +82116,6 @@
      "src/components/admin/SupervisorCopilot.tsx",
      "src/components/contacts/ContactActivityTimeline.tsx",
      "src/components/dashboard/ConversationHeatmap.tsx",
-     "src/components/inbox/chat/useChatPanelHandlers.ts",
      "src/components/inbox/useFileUploadLogic.ts",
      "src/components/inbox/useGlobalSearchData.ts",
      "src/components/monitoring/MonitoringEventTimeline.tsx",
@@ -82186,7 +82185,6 @@
     "update": [
      "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
      "src/components/inbox/chat/MessageHoverToolbar.tsx",
-     "src/components/inbox/chat/useChatPanelHandlers.ts",
      "src/hooks/chat/useFilesActions.ts",
      "src/hooks/inbox/useInboxBulkActions.ts",
      "src/services/chat.service.ts",
@@ -86090,6 +86088,9 @@
    ],
    "duplicate_talkx_template": [
     "src/hooks/integrations/useTalkXTemplates.ts"
+   ],
+   "edit_message": [
+    "src/components/inbox/chat/useChatPanelHandlers.ts"
    ],
    "effective_role": [
     "supabase/functions/revoke-auth-sessions/index.ts"
@@ -101757,6 +101758,14 @@
    {
     "file": "src/components/inbox/chat/useChatPanelHandlers.ts",
     "text": "ENVIO — com o editor aberto, o prazo pode vencer antes de o usuário salvar, e o"
+   },
+   {
+    "file": "src/components/inbox/chat/useChatPanelHandlers.ts",
+    "text": "não editável, sem permissão). Sem este mapa o atendente via só \"Não foi possível"
+   },
+   {
+    "file": "src/components/inbox/chat/useChatPanelHandlers.ts",
+    "text": "editar\" e não sabia se era prazo, permissão ou mensagem apagada."
    },
    {
     "file": "src/components/inbox/chat/useChatPanelHandlers.ts",
@@ -168929,7 +168938,7 @@
    },
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
-    "name": "persiste conteúdo novo e updated_at junto do id da mensagem editada"
+    "name": "envia o id da mensagem e o texto novo para a RPC (updated_at é do servidor)"
    },
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
@@ -168942,6 +168951,14 @@
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
     "name": "chama a Evolution API com o alvo canônico antes de gravar localmente"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
+    "name": "RPC sem linha devolvida não anuncia edição"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
+    "name": "código de recusa do servidor vira motivo legível para o atendente"
    },
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
@@ -169017,11 +169034,11 @@
    },
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
-    "name": "UPDATE local com 0 linhas avisa e não anuncia edição"
+    "name": "RPC sem linha gravada avisa e não anuncia edição"
    },
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
-    "name": "caminho feliz continua funcionando (≥1 linha afetada)"
+    "name": "caminho feliz continua funcionando (RPC devolve a linha gravada)"
    },
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
@@ -339229,15 +339246,11 @@
   },
   "src/components/inbox/chat/useChatPanelHandlers.ts": {
    "path": "src/components/inbox/chat/useChatPanelHandlers.ts",
-   "lines": 777,
+   "lines": 800,
    "exports": [
     "function useChatPanelHandlers"
    ],
    "tables": [
-    {
-     "table": "messages",
-     "op": "select,update"
-    },
     {
      "table": "contacts",
      "op": "update"
@@ -339248,14 +339261,14 @@
     }
    ],
    "table_cols": {
-    "messages": [
-     "id"
-    ],
     "contacts": [
      "id",
      "name"
     ]
    },
+   "rpc": [
+    "edit_message"
+   ],
    "errors": [
     "Edição indisponível",
     "Edição não registrada",
@@ -339328,6 +339341,8 @@
    ],
    "rule_comments": [
     "ENVIO — com o editor aberto, o prazo pode vencer antes de o usuário salvar, e o",
+    "não editável, sem permissão). Sem este mapa o atendente via só \"Não foi possível",
+    "editar\" e não sabia se era prazo, permissão ou mensagem apagada.",
     "* R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era",
     "payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem",
     "R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do",
@@ -340382,7 +340397,7 @@
   },
   "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
-   "lines": 225,
+   "lines": 245,
    "is_test": true,
    "params": [
     {
@@ -340397,17 +340412,20 @@
    "rule_comments": [
     "* R2-INB-014 (item 90) — o ramo de EDIÇÃO do `useChatPanelHandlers.handleSend` não pode",
     "como êxito mesmo com a gravação recusada (ex.: RLS/permission denied).",
-    "A atualização local foi tentada (id certo), mas o `{ error }` não pode ser lido como êxito."
+    "`data` = a linha gravada (`edit_message` RETURNS messages); sem linha o hook não pode",
+    "A gravação foi tentada pela RPC certa, mas o `{ error }` não pode ser lido como êxito."
    ],
    "tests": [
     "useChatPanelHandlers — edição rejeitada pelo banco",
     "não anuncia sucesso quando o banco rejeita a edição",
     "mostra apenas feedback destrutivo na rejeição",
     "não encerra o fluxo como êxito: texto e modo de edição permanecem",
-    "persiste conteúdo novo e updated_at junto do id da mensagem editada",
+    "envia o id da mensagem e o texto novo para a RPC (updated_at é do servidor)",
     "useChatPanelHandlers — edição aceita e contrato preservado",
     "com { error: null } mantém o sucesso normal (toast de êxito e editor limpo)",
     "chama a Evolution API com o alvo canônico antes de gravar localmente",
+    "RPC sem linha devolvida não anuncia edição",
+    "código de recusa do servidor vira motivo legível para o atendente",
     "falha da Evolution API preserva o tratamento destrutivo já existente (sem êxito)"
    ]
   },
@@ -340453,7 +340471,7 @@
   },
   "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
-   "lines": 335,
+   "lines": 346,
    "is_test": true,
    "params": [
     {
@@ -340480,8 +340498,8 @@
     "edição — só anuncia êxito quando a edição realmente aconteceu",
     "sem external_id não grava nada e avisa ",
     "revalida a janela de edição no envio (prazo venceu com o editor aberto)",
-    "UPDATE local com 0 linhas avisa e não anuncia edição",
-    "caminho feliz continua funcionando (≥1 linha afetada)",
+    "RPC sem linha gravada avisa e não anuncia edição",
+    "caminho feliz continua funcionando (RPC devolve a linha gravada)",
     "cópia — o aviso segue o resultado real do clipboard",
     "não anuncia ",
     "anuncia ",
@@ -446503,10 +446521,21 @@
   }
  },
  "git": {
-  "sha": "10f89d79a1643ce1dc17ded9e1e958ff58e62d45",
+  "sha": "5c094928f4e8829f5f1b0163b74791b04ea09020",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5c09492",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)",
+    "files": [
+     "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
+     "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
+     "src/components/inbox/chat/useChatPanelHandlers.ts"
+    ]
+   },
    {
     "sha": "10f89d7",
     "date": "2026-12-06",
@@ -446853,26 +446882,12 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261204100000_dash036_contagem_ativas.sql"
     ]
-   },
-   {
-    "sha": "16c6dcf",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): DASH-056 metas com vigência histórica (#3583)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
-     "src/hooks/analytics/__tests__/useGoalsDashboard.vigencia.test.tsx",
-     "src/hooks/analytics/useGoalsDashboard.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261204120000_dash056_vigencia_metas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    5
+    4
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -446883,8 +446898,16 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
+    "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/useChatPanelHandlers.ts",
+    1
    ],
    [
     "src/components/inbox/chat/MessageSendAttemptsList.tsx",
@@ -446940,14 +446963,6 @@
    ],
    [
     "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/team-chat/useRequestDepartmentAccess.ts",
-    1
-   ],
-   [
-    "src/components/agents/AgentsView.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10f89d79a1643ce1dc17ded9e1e958ff58e62d45",
+  "commit": "5c094928f4e8829f5f1b0163b74791b04ea09020",
   "branch": "main",
-  "data_commit": "2026-12-06T10:05:30Z",
+  "data_commit": "2026-12-06T10:19:26Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5c094928",
+    "data": "2026-12-06",
+    "assunto": "Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)"
+   },
    {
     "sha": "10f89d79",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "35c3b98f",
     "data": "2026-12-05",
     "assunto": "fix(db): cron de rebalanceamento recebe EXECUTE na guarda de contatos (PAR-078, parte 2) (#3554)"
-   },
-   {
-    "sha": "8eae0a78",
-    "data": "2026-12-05",
-    "assunto": "docs(audits): backlog reverificado contra código e banco (05/12) (#3635)"
    }
   ],
-  "arquivos_mudados_7d": 877,
+  "arquivos_mudados_7d": 879,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 752
+    "mudancas": 755
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15158,
   "arquivos_codigo": 5430,
-  "linhas_codigo": 1002512,
+  "linhas_codigo": 1002566,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2445,
-   "linhas": 415397
+   "linhas": 415451
   },
   "src/config": {
    "arquivos": 3,
