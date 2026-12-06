@@ -22,6 +22,12 @@ const crm360 = {
 };
 
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: () => ({ data: null }) }));
+vi.mock('@/hooks/inbox/useConversationHold', () => ({
+  useConversationHold: () => ({
+    isHeld: false, temConexao: false, isLoading: false,
+    pausarRobo: vi.fn(), liberarRobo: vi.fn(), isSaving: false,
+  }),
+}));
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/lib/popupManager', () => ({ openChatPopup: vi.fn() }));
 vi.mock('@/components/inbox/SLAIndicator', () => ({ SLAIndicator: () => null }));
