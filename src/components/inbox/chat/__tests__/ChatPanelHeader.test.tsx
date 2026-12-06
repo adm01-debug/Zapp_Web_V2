@@ -18,6 +18,12 @@ vi.mock('@/hooks/crm/useExternalContact360', () => ({
   useExternalContact360: () => ({ data: null }),
 }));
 
+vi.mock('@/hooks/inbox/useConversationHold', () => ({
+  useConversationHold: () => ({
+    isHeld: false, temConexao: false, isLoading: false,
+    pausarRobo: vi.fn(), liberarRobo: vi.fn(), isSaving: false,
+  }),
+}));
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/lib/popupManager', () => ({ openChatPopup: vi.fn() }));
 vi.mock('@/components/inbox/SLAIndicator', () => ({
@@ -133,7 +139,7 @@ describe('ChatPanelHeader', () => {
     expect(screen.getByText('MS')).toBeInTheDocument();
   });
 
-  // ── R2-INB-030 ────────────────────────────────────────────────────────────
+  // ── R2-INB-030 ────────────────────────────────────────────────
   // Antes: o header mostrava o rótulo verde "Online" sempre que o contato NÃO
   // estava digitando, e o selo verde sobre o avatar era incondicional — nenhum
   // sinal de presença participava da decisão. Agora, sem sinal de presença do
@@ -337,7 +343,7 @@ describe('ChatPanelHeader', () => {
     expect(onToggleFavorite).toHaveBeenCalledTimes(1);
   });
 
-  // ── R2-SLA-003 ────────────────────────────────────────────────────────────
+  // ── R2-SLA-003 ────────────────────────────────────────────────
 
   it('R2-SLA-003: repassa ao SLAIndicator o prazo aplicável granular (2 min), não o literal 5', () => {
     render(
