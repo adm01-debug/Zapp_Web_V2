@@ -7,8 +7,8 @@
  *     avisa "Edição indisponível" (o editor permanece aberto).
  *  2. EDIÇÃO fora da janela revalidada NO ENVIO: com o editor aberto o prazo pode vencer; o
  *     HEAD só checava na abertura.
- *  3. UPDATE local que afeta 0 linhas: o builder resolve em `{ error: null, data: [] }`;
- *     o HEAD só olhava `error` e anunciava êxito.
+ *  3. Gravação da edição sem linha devolvida pela RPC `edit_message`: o HEAD só olhava
+ *     `error` e anunciava êxito (e gravava por UPDATE direto, que o gatilho recusa).
  *  4. CÓPIA: `writeText` rejeitado (permissão/contexto) mas o HEAD dizia "Copiado!".
  *  5. Comandos de barra sem argumento (`/snooze`, `/priority`) terminavam em silêncio.
  *  6. `/archive` gravava `assigned_to = null` (devolvia à fila) e dizia "Conversa Arquivada".
@@ -27,7 +27,8 @@ const db = vi.hoisted(() => ({
     payload: Record<string, unknown>;
     filter: { column: string; value: unknown };
   }[],
-  messagesResult: { error: null as unknown, data: [{ id: 'msg-1' }] as unknown[] | null },
+  // `edit_message` RETURNS messages: a resposta é a linha gravada (ou nada).
+  messagesResult: { error: null as unknown, data: { id: 'msg-1' } as unknown },
   contactsResult: { error: null as unknown, data: [{ id: 'contact-1' }] as unknown[] | null },
   contactsSelectResult: {
     error: null as unknown,
@@ -40,6 +41,16 @@ vi.mock('@/integrations/supabase/client', () => ({
     // P1-2: o arquivamento vai pela RPC de lote `set_conversations_status`; o dublê a
     // registra como escrita em `contacts` (payload + ids), o mesmo formato do UPDATE antigo.
     rpc: async (name: string, args: Record<string, unknown>) => {
+      // A edição de texto só pode ir pela RPC `edit_message` (o gatilho
+      // `trg_guard_message_immutable_columns` recusa UPDATE direto em `messages.content`).
+      if (name === 'edit_message') {
+        db.updates.push({
+          table: 'messages',
+          payload: { content: args.p_new_content },
+          filter: { column: 'id', value: args.p_message_id },
+        });
+        return db.messagesResult as { error: unknown; data: unknown };
+      }
       if (name !== 'set_conversations_status') return { data: null, error: null };
       db.updates.push({
         table: 'contacts',
@@ -179,7 +190,7 @@ function definirClipboard(writeText: ReturnType<typeof vi.fn>) {
 beforeEach(() => {
   vi.clearAllMocks();
   db.updates = [];
-  db.messagesResult = { error: null, data: [{ id: MESSAGE_ID }] };
+  db.messagesResult = { error: null, data: { id: MESSAGE_ID } };
   db.contactsResult = { error: null, data: [{ id: 'contact-1' }] };
 });
 
@@ -232,8 +243,8 @@ describe('edição — só anuncia êxito quando a edição realmente aconteceu'
     expect(utils.result.current.editingMessage?.id).toBe(MESSAGE_ID);
   });
 
-  it('UPDATE local com 0 linhas avisa e não anuncia edição', async () => {
-    db.messagesResult = { error: null, data: [] };
+  it('RPC sem linha gravada avisa e não anuncia edição', async () => {
+    db.messagesResult = { error: null, data: null };
     const editMessageApi = vi.fn().mockResolvedValue({});
     const utils = montar(editMessageApi);
 
@@ -246,7 +257,7 @@ describe('edição — só anuncia êxito quando a edição realmente aconteceu'
     expect(utils.result.current.editingMessage?.id).toBe(MESSAGE_ID);
   });
 
-  it('caminho feliz continua funcionando (≥1 linha afetada)', async () => {
+  it('caminho feliz continua funcionando (RPC devolve a linha gravada)', async () => {
     const editMessageApi = vi.fn().mockResolvedValue({});
     const utils = montar(editMessageApi);
 

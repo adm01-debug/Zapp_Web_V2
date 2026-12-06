@@ -62,6 +62,7 @@ vi.mock('@/components/settings/MessagesSettings', () => ({ MessagesSettings: () 
 vi.mock('@/components/settings/AutomationSettings', () => ({ AutomationSettings: () => <div data-testid="stub-automation" /> }));
 vi.mock('@/components/settings/AppearanceSettings', () => ({ AppearanceSettings: () => <div data-testid="stub-appearance" /> }));
 vi.mock('@/components/settings/AssistantProfileSettings', () => ({ AssistantProfileSettings: () => <div data-testid="stub-assistant-profile" /> }));
+vi.mock('@/components/security/DevicesPanel', () => ({ DevicesPanel: () => <div data-testid="stub-devices" /> }));
 
 import { SettingsView } from '../SettingsView';
 
@@ -139,8 +140,8 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     roleState.isSupervisor = false;
   });
 
-  const GRUPOS = ['Atendimento', 'Inteligência artificial', 'Qualidade', 'Aparência', 'Sistema'];
-  // As 15 abas que o staff ve (11 restritas + 4 pessoais). Se uma ficar fora de
+  const GRUPOS = ['Atendimento', 'Inteligência artificial', 'Qualidade', 'Aparência', 'Sistema', 'Conta e segurança'];
+  // As 17 abas que o staff ve (11 restritas + 6 pessoais). Se uma ficar fora de
   // qualquer grupo, o teste abaixo nao a encontra ao percorrer os grupos.
   const TODAS_ABAS_STAFF = [
     'Horário', 'Mensagens', 'Automação', 'Roteamento', 'Follow-up',
@@ -148,9 +149,10 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     'CSAT', 'NPS',
     'Global', 'Mídia',
     'Notificações', 'Aparência', 'Atalhos', 'Sons',
+    'Dispositivos',
   ];
 
-  it('staff: barra de categorias mostra os 5 grupos logicos', () => {
+  it('staff: barra de categorias mostra os 6 grupos logicos', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     for (const label of GRUPOS) {
@@ -158,7 +160,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     }
   });
 
-  it('staff: percorrer os grupos expoe as 15 abas, sem aba orfa e sem duplicata', () => {
+  it('staff: percorrer os grupos expoe as 17 abas, sem aba orfa e sem duplicata', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     const vistas: string[] = [];
@@ -215,5 +217,34 @@ describe('SettingsView — agrupamento em dois niveis', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Sistema' }));
     expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Global', 'Mídia']);
+  });
+});
+
+// `DevicesPanel` (sessoes Auth do proprio usuario + encerrar) so era alcancavel
+// pela view `security`, que e STAFF_ROLES: um agente nao via os proprios logins.
+// Os testes abaixo travam o alcance pessoal da aba.
+describe('SettingsView — aba Dispositivos (pessoal)', () => {
+  beforeEach(() => {
+    roleState.isAdmin = false;
+    roleState.isSupervisor = false;
+  });
+
+  it('agente alcanca o grupo Conta e seguranca e a aba Dispositivos', () => {
+    render(<SettingsView />);
+    fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos']);
+  });
+
+  it('o painel monta sem guard de staff (agente ve o proprio DevicesPanel)', () => {
+    render(<SettingsView />);
+    expect(screen.getByTestId('stub-devices')).toBeInTheDocument();
+  });
+
+  it('staff tambem ve a aba (a aba e pessoal, nao staff-only)', () => {
+    roleState.isAdmin = true;
+    render(<SettingsView />);
+    fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos']);
+    expect(screen.getByTestId('stub-devices')).toBeInTheDocument();
   });
 });
