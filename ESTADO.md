@@ -105,7 +105,7 @@ partir do código e falha quando:
 | `public-api` | D | `supabase/config.toml:35` |
 | `recover-corrupted-audios` | E | — sem chamador no repositório — |
 | `recover-message-media` | E | — sem chamador no repositório — |
-| `revoke-auth-sessions` | A | `src/components/admin/ForceLogoutButton.tsx:40` · `src/hooks/ui/useDeviceDetection.ts:131` · `src/hooks/ui/useDeviceDetection.ts:162` · `src/hooks/ui/useDeviceDetection.ts:173` · `src/pages/ResetPassword.tsx:168` |
+| `revoke-auth-sessions` | A | `src/components/admin/ForceLogoutButton.tsx:40` · `src/hooks/ui/useDeviceDetection.ts:134` · `src/hooks/ui/useDeviceDetection.ts:165` · `src/hooks/ui/useDeviceDetection.ts:176` · `src/pages/ResetPassword.tsx:168` |
 | `searchbox-budget-alert` | C | `supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:70` · `supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql:82` · `supabase/config.toml:68` |
 | `send-email` | E | — sem chamador no repositório — |
 | `send-rate-limit-alert` | E | — sem chamador no repositório — |
