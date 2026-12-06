@@ -16,9 +16,9 @@ import {
 import { fmtInt } from '../talkxShared';
 
 /** Tamanhos de página oferecidos na Prévia (X109). */
-export const PREVIEW_PAGE_SIZES = [25, 50, 100] as const;
+const PREVIEW_PAGE_SIZES = [25, 50, 100] as const;
 /** Quantos segmentos a Sobreposição compara por vez (X109). */
-export const OVERLAP_PICK_MAX = 3;
+const OVERLAP_PICK_MAX = 3;
 
 interface Props {
   segment: TalkXSegment;

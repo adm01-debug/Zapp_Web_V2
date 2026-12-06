@@ -245,9 +245,12 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
     onPageChange: setPage,
   });
   const usarServidor = paginateOnServer;
-  const filtered = usarServidor
-    ? (canalForaDoMotor ? [] : serverList.rows)
-    : (canalForaDoMotor ? [] : filteredMemoria);
+  const filtered = useMemo(
+    () => (usarServidor
+      ? (canalForaDoMotor ? [] : serverList.rows)
+      : (canalForaDoMotor ? [] : filteredMemoria)),
+    [usarServidor, canalForaDoMotor, serverList.rows, filteredMemoria],
+  );
   const totalDaLista = usarServidor ? (canalForaDoMotor ? 0 : serverList.totalCount) : filteredMemoria.length;
   const paginaDaLista = usarServidor ? serverList.page : page;
   const opcoesDePagina: number[] = usarServidor ? [...TALKX_CAMPAIGN_PAGE_SIZES] : [8, 20, 50];

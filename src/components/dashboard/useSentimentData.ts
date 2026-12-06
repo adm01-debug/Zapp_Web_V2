@@ -125,12 +125,26 @@ export function useSentimentData(period: string) {
 
       if (alertError) throw alertError;
 
-      const formattedAlerts = ((alertData ?? []) as Array<{ id: string; entity_id: string | null; created_at: string; details: Record<string, unknown> | null }>).map(entry => ({
-        id: entry.id,
-        contactId: entry.entity_id,
-        createdAt: entry.created_at,
-        ...((entry.details || {}) as Record<string, unknown>),
-      })) as SentimentAlert[];
+      // DASH-020: campo por campo, nunca `...entry.details`. O spread trazia o
+      // jsonb inteiro do `audit_logs` (telefone, ids internos, o que mais o alerta
+      // tivesse) para o estado do app, mesmo com a tela usando 6 chaves.
+      const texto = (v: unknown): string | undefined => (typeof v === 'string' && v !== '' ? v : undefined);
+      const numero = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
+      const booleano = (v: unknown): boolean | undefined => (typeof v === 'boolean' ? v : undefined);
+      const formattedAlerts: SentimentAlert[] = ((alertData ?? []) as Array<{ id: string; entity_id: string | null; created_at: string; details: Record<string, unknown> | null }>).map(entry => {
+        const d = (entry.details ?? {}) as Record<string, unknown>;
+        return {
+          id: entry.id,
+          contactId: entry.entity_id,
+          createdAt: entry.created_at,
+          contact_name: texto(d.contact_name),
+          sentiment_score: numero(d.sentiment_score),
+          consecutive_low: numero(d.consecutive_low),
+          agent_name: texto(d.agent_name),
+          message: texto(d.message),
+          email_sent: booleano(d.email_sent),
+        };
+      });
 
       setAlerts(formattedAlerts);
 

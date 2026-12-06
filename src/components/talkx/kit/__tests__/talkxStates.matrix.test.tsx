@@ -329,7 +329,7 @@ vi.mock('@/lib/supabaseHelpers', () => {
 vi.mock('@/hooks/integrations/useTalkXCampaignList', () => ({
   TALKX_CAMPAIGN_DEFAULT_PAGE_SIZE: 10,
   TALKX_CAMPAIGN_PAGE_SIZES: [10, 20, 50],
-  useTalkXCampaignList: (o: any) => {
+  useTalkXCampaignList: (o: Record<string, unknown>) => {
     // Modo memória da Visão geral: o hook só existe para satisfazer o
     // `paginateOnServer` desligado, então devolve o mesmo conjunto da tela.
     const rows = H.campaigns;
