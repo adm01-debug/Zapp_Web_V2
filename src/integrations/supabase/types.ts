@@ -13392,6 +13392,9 @@ export type Database = {
       }
       dashboard_active_conversations: {
         Args: { p_since: string; p_agent_id?: string | null }
+      }
+      sla_first_response_metrics: {
+        Args: { p_since?: string | null }
         Returns: Json
       }
       decide_talkx_ab_winner: {
