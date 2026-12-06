@@ -17,6 +17,8 @@ import { AlertCircle, Check, Clock, Loader2, type LucideIcon } from 'lucide-reac
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { useMessageSendAttempts } from '@/hooks/inbox/useMessageSendAttempts';
+import { MessageSendAttemptsList } from './MessageSendAttemptsList';
 import {
   buildMessageSendTimeline,
   type MessageSendFields,
@@ -97,6 +99,9 @@ export interface MessageSendHistorySheetProps {
  */
 export function MessageSendHistorySheet({ message, open, onOpenChange, className }: MessageSendHistorySheetProps) {
   const steps = buildMessageSendTimeline(message);
+  // Só busca com o sheet aberto E quando há envio a acompanhar (mensagem do contato não tem):
+  // a toolbar monta um destes por balão da conversa.
+  const { attempts, isLoading, isError } = useMessageSendAttempts(message.id, open && steps.length > 0);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -112,8 +117,13 @@ export function MessageSendHistorySheet({ message, open, onOpenChange, className
             <p className="text-sm text-muted-foreground">Esta mensagem não tem envio para acompanhar.</p>
           )}
         </div>
+        {steps.length > 0 && (
+          <div className="mt-6 border-t border-border pt-4">
+            <h3 className="mb-3 text-sm font-medium text-foreground">Tentativas de entrega</h3>
+            <MessageSendAttemptsList attempts={attempts} isLoading={isLoading} isError={isError} />
+          </div>
+        )}
       </SheetContent>
     </Sheet>
   );
 }
-
