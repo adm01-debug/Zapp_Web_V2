@@ -55,6 +55,14 @@ vi.mock('@/components/inbox/TextToSpeechButton', () => ({
   TextToSpeechButton: () => null,
 }));
 
+// O sheet agora lê as tentativas de entrega (`message_attempts`, item 029) por react-query.
+// O alvo deste teste é a timeline derivada de `public.messages`: o hook entra inerte para o
+// teste seguir hermético, sem QueryClientProvider. A cadeia real está em
+// `MessageSendHistorySheet.tentativas.test.tsx`.
+vi.mock('@/hooks/inbox/useMessageSendAttempts', () => ({
+  useMessageSendAttempts: () => ({ attempts: [], isLoading: false, isError: false, refetch: vi.fn() }),
+}));
+
 // As quatro ações por mensagem (MessageActionMenuItems) usam react-query e RPCs
 // reais. O alvo aqui é o "Histórico de envio", não a operação: os hooks entram
 // inertes para o teste seguir hermético, sem QueryClientProvider.

@@ -124,10 +124,10 @@ describe('AdminView — abas acessíveis e busca no lugar certo (N-064)', () => 
     fetchDataSpy.mockClear();
   });
 
-  it('expõe tablist nomeado, 5 abas (Usuários, Auditoria, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa', () => {
+  it('expõe tablist nomeado, 6 abas (Usuários, Auditoria, Identidades, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa', () => {
     render(<AdminView />);
     expect(screen.getByRole('tablist', { name: 'Seções da administração' })).toBeInTheDocument();
-    expect(screen.getAllByRole('tab')).toHaveLength(5);
+    expect(screen.getAllByRole('tab')).toHaveLength(6);
     expect(screen.getByRole('tab', { name: /Usuários/ })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'tab-users');
   });

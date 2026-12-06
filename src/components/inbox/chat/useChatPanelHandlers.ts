@@ -112,6 +112,26 @@ function dentroDaJanelaDeEdicao(message: Message, agora: number = Date.now()): b
 }
 
 /**
+ * A RPC `edit_message` recusa com código próprio (janela vencida no servidor, mensagem
+ * não editável, sem permissão). Sem este mapa o atendente via só "Não foi possível
+ * editar" e não sabia se era prazo, permissão ou mensagem apagada.
+ */
+const MOTIVOS_DE_RECUSA_DA_EDICAO: Array<[string, string]> = [
+  ['message_edit_window_expired', `O WhatsApp aceitou, mas o prazo de ${EDIT_WINDOW_MINUTES} minutos venceu antes de salvar.`],
+  ['message_not_editable', 'Esta mensagem não pode mais ser editada (apagada ou ainda sem confirmação do WhatsApp).'],
+  ['message_not_found_or_not_authorized', 'Você não tem acesso a esta mensagem para editá-la.'],
+  ['send_messages_permission_required', 'Seu perfil não tem permissão para enviar/editar mensagens.'],
+  ['message_edit_content_too_long', 'O texto passou do limite aceito pelo servidor.'],
+  ['invalid_message_content', 'O texto da mensagem não pode ficar vazio.'],
+];
+
+function descreverRecusaDaEdicao(err: unknown): string {
+  const texto = err instanceof Error ? err.message : String((err as { message?: string } | null)?.message ?? '');
+  const achado = MOTIVOS_DE_RECUSA_DA_EDICAO.find(([codigo]) => texto.includes(codigo));
+  return achado ? achado[1] : 'Não foi possível editar a mensagem.';
+}
+
+/**
  * Avisos do sussurro recusado. O envio nunca chama o canal; quando não há a quem
  * endereçar (ou o contato/perfil ainda não está pronto) o texto é preservado e a
  * causa é dita ao usuário.
@@ -315,16 +335,19 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
       try {
         // WhatsApp primeiro: só depois do aceite do transporte o espelho local é atualizado.
         await editMessageApi(instanceName, { number: contactJid, messageId: externalId, text: currentInput.trim() });
-        // R2-INB-014: o PostgREST não lança exceção — o builder resolve em `{ error }`. O
-        // `.select('id')` devolve as linhas afetadas: `{ error }` OU 0 linhas (RLS/registro
-        // removido) NÃO são sucesso e não podem virar "Mensagem editada".
-        const { data, error } = await supabase
-          .from('messages')
-          .update({ content: currentInput.trim(), updated_at: new Date().toISOString() })
-          .eq('id', currentEditing.id)
-          .select('id');
+        // R2-INB-014: o PostgREST não lança exceção — o builder resolve em `{ error }`, e
+        // `{ error }` OU registro nenhum NÃO são sucesso e não podem virar "Mensagem editada".
+        // A gravação vai pela RPC `edit_message`, não por UPDATE direto: o gatilho
+        // `trg_guard_message_immutable_columns` recusa qualquer troca de `messages.content`
+        // fora dela (`message_content_edit_requires_rpc`, 42501) — o UPDATE antigo falhava
+        // sempre, deixando o WhatsApp com o texto novo e o Zapp com o antigo. A RPC também
+        // marca `is_edited`, revalida a janela no servidor e registra em `audit_logs`.
+        const { data, error } = await supabase.rpc('edit_message', {
+          p_message_id: currentEditing.id,
+          p_new_content: currentInput.trim(),
+        });
         if (error) throw error;
-        if (!data || data.length === 0) {
+        if (!data) {
           toast({
             title: 'Edição não registrada',
             description: 'A mensagem foi alterada no WhatsApp, mas o registro local não pôde ser atualizado.',
@@ -337,7 +360,7 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
         setEditingMessage(null); setInputValue('');
       } catch (err) {
         log.error('Failed to edit message:', err);
-        toast({ title: 'Erro ao editar', description: 'Não foi possível editar a mensagem.', variant: 'destructive' });
+        toast({ title: 'Erro ao editar', description: descreverRecusaDaEdicao(err), variant: 'destructive' });
       } finally { setIsSending(false); }
       return;
     }
