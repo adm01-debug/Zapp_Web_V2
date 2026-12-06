@@ -82,6 +82,15 @@ export function AIEnhanceButton({ inputValue, onInputChange, contactName }: AIEn
         }
         onInputChange(data.enhanced);
         setDesfazer({ original: textoDoClique, aplicado: data.enhanced });
+        // IA-073: quando a IA troca um valor, a edge devolve o original com o
+        // motivo. Dizer "aprimorada" esconderia o cancelamento.
+        if (data?.reverteuPorNumeros) {
+          toast({
+            title: 'Aprimoramento cancelado para proteger valores',
+            description: data.aviso ?? 'A IA tentou alterar preço, prazo ou data. Seu texto original foi mantido.',
+          });
+          return;
+        }
         toast({
           title: '✨ Mensagem aprimorada!',
           description: 'Clique em ↩ para desfazer',
