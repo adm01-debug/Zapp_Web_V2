@@ -56,6 +56,7 @@ const VIEW_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<Rec
   'transcriptions': Views.TranscriptionsHistoryView,
   'admin': Views.AdminView,
   'supervisao': Views.SupervisaoView,
+  'operacao': Views.OperacaoView,
 'sentiment': Views.SentimentAlertsDashboard,
   'reports': Views.AdvancedReportsView,
   'security': Views.SecurityView,
