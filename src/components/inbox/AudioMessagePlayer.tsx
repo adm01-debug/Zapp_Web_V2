@@ -119,6 +119,16 @@ export function AudioMessagePlayer({ audioUrl, messageId, isSent, existingTransc
             </button>
           </motion.div>
         );
+      case 'unavailable':
+        // Estado terminal da Edge: nenhum provedor de transcrição tem credencial
+        // utilizável. Sem este caso o `default` devolvia `null` e o operador via
+        // um áudio SEM nenhum selo — pior que "Falhou", porque não dizia nada.
+        // Não é botão: tentar de novo não muda nada até a chave ser trocada.
+        return (
+          <motion.div role="status" aria-live="polite" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className={cn('flex items-center gap-1 px-2 py-1 rounded-full text-3xs font-medium', isSent ? 'bg-muted text-muted-foreground' : 'bg-muted/60 text-muted-foreground')}>
+            <AlertCircle className="w-3 h-3" /><span>Transcrição indisponível</span>
+          </motion.div>
+        );
       default: return null;
     }
   };
@@ -174,7 +184,7 @@ export function AudioMessagePlayer({ audioUrl, messageId, isSent, existingTransc
       </div>
 
       <AnimatePresence>
-        {(transcriptionStatus === 'processing' || transcriptionStatus === 'failed' || transcriptionStatus === 'completed') && (
+        {(transcriptionStatus === 'processing' || transcriptionStatus === 'failed' || transcriptionStatus === 'completed' || transcriptionStatus === 'unavailable') && (
           <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }}>{getStatusIndicator()}</motion.div>
         )}
       </AnimatePresence>
