@@ -222,6 +222,24 @@ export function consumidoresEsperados(tabela, corpus) {
   };
 }
 
+/** Divide as células de uma linha da tabela respeitando crases (caminho com "|" não quebra). */
+function celulasDaLinha(miolo) {
+  const celulas = [];
+  let buffer = '';
+  let dentroDeCrase = false;
+  for (const ch of miolo) {
+    if (ch === '`') dentroDeCrase = !dentroDeCrase;
+    if (ch === '|' && !dentroDeCrase) {
+      celulas.push(buffer.trim());
+      buffer = '';
+      continue;
+    }
+    buffer += ch;
+  }
+  celulas.push(buffer.trim());
+  return celulas;
+}
+
 /**
  * Linhas da seção `## Tabelas` (até o próximo `##`), ou `null` se a seção não existe.
  * Devolve os objetos crus da tabela: `{ tabela, proposito, status, consumidores }`.
@@ -238,10 +256,8 @@ export function linhasDoInventario(doc) {
     const t = linha.trim();
     if (!t.startsWith('|')) continue;
     if (/^\|[\s|:-]+\|$/u.test(t)) continue; // separador do cabeçalho
-    const celulas = t
-      .slice(1, -1)
-      .split('|')
-      .map((c) => c.trim());
+    // Célula pode citar caminho com "|" dentro de crase (`a|b.ts`): só separa fora da crase.
+    const celulas = celulasDaLinha(t.slice(1, -1));
     if (celulas[0] === 'Tabela') continue; // cabeçalho
     if (celulas.length !== 4) continue;
     out.push({
@@ -270,6 +286,10 @@ export function contagensDoDocumento(doc) {
     out.set(m[1], Number(m[2]));
   }
   return out;
+}
+
+function existeNoCatalogo(tabela, corpus) {
+  return (corpus.tabelas ?? []).includes(tabela);
 }
 
 function caminhosCitados(celula) {
@@ -360,8 +380,12 @@ export function violacoesDoInventario(doc, corpus) {
         `"${tabela}" é "ativo", mas nenhum consumidor listado é código de produto (src/ ou supabase/functions/)`,
       );
     }
+    if (existeNoCatalogo(tabela, corpus)) vistos.add(tabela);
   }
 
+  // Só conta como "aparece no inventário" a linha que passou pela conferência inteira: antes,
+  // uma linha recusada (consumidor inexistente, status fora do repositório) continuava
+  // contando como cobertura e o mesmo objeto escapava sem nenhuma violação apontando o fato.
   for (const tabela of corpus.tabelas) {
     if (!vistos.has(tabela)) violacoes.push(`"${tabela}" está no banco e não aparece no inventário`);
   }
