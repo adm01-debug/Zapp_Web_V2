@@ -6,7 +6,7 @@
  *    status com nome ("Filtrar status").
  * 2. TalkXCampaignScheduled: data/horário com label (sem datetime-local sem
  *    nome) e os dois Switch com nome.
- * 3. TalkXTemplateEditor: selects de Categoria e Status com label (id+htmlFor).
+ * 3. TalkXTemplateEditor: select de Categoria com label e controle de Aprovação (X090).
  * 4. RuleRow (segmentos): os 3 selects com nome (Campo, Operador, Valor).
  * 5. TalkXHelp: a região rolável da tela de ajuda é alcançável por teclado
  *    (o scroller é do shell — ViewContainer —, não dos arquivos da ajuda).
@@ -152,6 +152,9 @@ vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
 
 vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
   useTalkXTemplates: () => h.templatesMut(),
+}));
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: true, isSupervisor: false }),
 }));
 
 import { TalkXLiveMonitor } from '../TalkXLiveMonitor';
@@ -326,7 +329,8 @@ describe('TX-A11Y-1 — nome acessível e papel (TalkX)', () => {
     );
 
     expect(screen.getByRole('combobox', { name: 'Categoria' })).toBeTruthy();
-    expect(screen.getByRole('combobox', { name: 'Status' })).toBeTruthy();
+    // O controle de aprovação (X090) substituiu o select livre de Status.
+    expect(screen.getByRole('group', { name: 'Aprovação do template' })).toBeTruthy();
   });
 
   it('linha de regra do segmento: os 3 selects têm nome (Campo da condição, Operador da condição, Valor da condição)', () => {
