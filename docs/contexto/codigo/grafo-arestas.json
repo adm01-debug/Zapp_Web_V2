@@ -2374,6 +2374,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/SentimentAlertsDashboard.tsx": [
+   "src/components/dashboard/SentimentSummaryCard.tsx",
    "src/components/dashboard/SentimentTabContent.tsx",
    "src/components/dashboard/useSentimentData.ts",
    "src/components/ui/button.tsx",
@@ -2384,6 +2385,13 @@
   "src/components/dashboard/SentimentHelpers.tsx": [
    "src/hooks/dashboard/useSentimentTrend.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/dashboard/SentimentSummaryCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/analytics/useSentimentSummary.ts"
   ],
   "src/components/dashboard/SentimentTabContent.tsx": [
    "src/components/dashboard/useSentimentData.ts",
@@ -8706,6 +8714,10 @@
    "src/lib/ai-vocabulary.ts",
    "src/lib/fetchAllRows.ts",
    "src/lib/localDay.ts"
+  ],
+  "src/hooks/analytics/useSentimentSummary.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/analytics/useSentimentTrend.ts": [
    "src/integrations/supabase/client.ts",

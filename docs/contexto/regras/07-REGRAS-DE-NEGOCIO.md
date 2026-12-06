@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ef7d36922` · branch `main` · 2026-12-06 14:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0512e7728a` · branch `main` · 2026-12-06 15:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3666,6 +3666,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `// Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.` | `src/hooks/analytics/useGoalsDashboard.ts` |
 | `* (50/75/100 % do limite para "quanto menor melhor"; 25/50/75 % do mínimo para a taxa de` | `src/hooks/analytics/useQueueGoalAlerts.ts` |
 | `// Marca TODAS as faixas já cruzadas: um salto de 40 % para 100 % anuncia só a faixa mais` | `src/hooks/analytics/useQueueGoalAlerts.ts` |
+| `* 100%".` | `src/hooks/analytics/useSentimentSummary.ts` |
 | `/** % do dia sobre o total real do dia (pode somar menos de 100% por causa dos unknowns). */` | `src/hooks/analytics/useSentimentTrend.ts` |
 | `* e a faixa era ±20% fixa; agora o observado é o de hoje e a faixa sai dos dados.` | `src/hooks/business/useDemandPrediction.ts` |
 | `* SUBIR para 50/75/100 % do limite. `min` = quanto MAIOR melhor (taxa de atribuição): a faixa é` | `src/hooks/business/useQueueGoals.ts` |
@@ -4015,7 +4016,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `FONTE_BASE` | `24` | `src/components/ui/VolumeDial.tsx` |
 | `RAIO_MINIMO_ARRASTE` | `0.6` | `src/components/ui/VolumeDial.tsx` |
 | `FOCAVEIS` | `'button:not([disabled]), [role="` | `src/components/ui/VolumeSliderPopoverContent.tsx` |
-| … +787 linhas — lista completa em `context.json` | | |
+| … +789 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4769,7 +4770,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1937 linhas — lista completa em `context.json` | |
+| … +1938 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4846,7 +4847,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24628 testes em 2621 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24647 testes em 2623 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5150,7 +5151,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useAudioRecorder.test.ts` | 17 | useAudioRecorder · initializes with isRecording false · initializes with duration 0 · initializes with audioUrl null … |
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
-| … +2321 linhas — lista completa em `context.json` | | |
+| … +2323 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

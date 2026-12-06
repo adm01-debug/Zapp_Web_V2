@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 570,
+ "total": 571,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2607,6 +2607,30 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/dashboard/SentimentTrendChart.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/analytics/useSentimentSummary.ts",
+   "hooks_exportados": [
+    "useSentimentSummary"
+   ],
+   "linhas": 124,
+   "dominio": "hooks/analytics",
+   "tabelas": [],
+   "rpcs": [
+    "ai_sentiment_summary"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/dashboard/SentimentSummaryCard.tsx"
    ],
    "coberto_por_testes": 1
   },

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ef7d369220b583ddab144bd04b12b6a84e3fcf1",
+  "commit": "0512e7728a8b4e57c80676497ec9e859e5224055",
   "branch": "main",
-  "data_commit": "2026-12-06T14:43:23Z",
+  "data_commit": "2026-12-06T12:05:04-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0512e772",
+    "data": "2026-12-06",
+    "assunto": "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)"
+   },
    {
     "sha": "9ef7d369",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "435a7fac",
     "data": "2026-12-06",
     "assunto": "fix(functions): auto-close-conversations roda por cron (resolve o conflito da #3458) (#3570)"
-   },
-   {
-    "sha": "c59d5f15",
-    "data": "2026-12-05",
-    "assunto": "fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)"
    }
   ],
-  "arquivos_mudados_7d": 944,
+  "arquivos_mudados_7d": 949,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 445
+    "mudancas": 444
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 200
+    "mudancas": 203
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "pasta": "src/components/contacts",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -230,15 +230,15 @@
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15204,
-  "arquivos_codigo": 5476,
-  "linhas_codigo": 1007841,
+  "arquivos_total": 15208,
+  "arquivos_codigo": 5480,
+  "linhas_codigo": 1008297,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 983,
-  "hooks": 570,
+  "componentes": 984,
+  "hooks": 571,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3017,
+  "testes": 3019,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2469,
-   "linhas": 418264
+   "arquivos": 2471,
+   "linhas": 418490
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1145,
-   "linhas": 184882
+   "arquivos": 1147,
+   "linhas": 185112
   },
   "src/i18n": {
    "arquivos": 2,

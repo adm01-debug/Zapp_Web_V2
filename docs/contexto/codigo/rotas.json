@@ -508,6 +508,7 @@
     "useSendToContact",
     "useSentimentAlerts",
     "useSentimentData",
+    "useSentimentSummary",
     "useSentimentTrend",
     "useSetContactConsent",
     "useSetTeamMemberFlags",
@@ -1095,6 +1096,7 @@
     "useSendToContact",
     "useSentimentAlerts",
     "useSentimentData",
+    "useSentimentSummary",
     "useSentimentTrend",
     "useSetContactConsent",
     "useSetTeamMemberFlags",
@@ -1374,6 +1376,7 @@
     "admin_set_role",
     "admin_unlock_login",
     "agent_workload",
+    "ai_sentiment_summary",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -1640,7 +1643,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1724
+   "arquivos_puxados": 1726
   },
   {
    "protegida": false,
@@ -8105,25 +8108,29 @@
     "useEffect",
     "useMemo",
     "useSentimentData",
+    "useSentimentSummary",
     "useState"
    ],
    "hooks_locais": [
-    "useSentimentData"
+    "useSentimentData",
+    "useSentimentSummary"
    ],
    "tabelas": [
     "conversation_analyses",
     "profiles"
    ],
    "rpcs": [
+    "ai_sentiment_summary",
     "dashboard_sentiment_alerts"
    ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "status"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 21
   },
   {
    "id": "settings",

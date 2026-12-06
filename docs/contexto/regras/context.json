@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9ef7d369220b583ddab144bd04b12b6a84e3fcf1",
+  "sha": "0512e7728a8b4e57c80676497ec9e859e5224055",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 14:45 UTC",
-  "files_total": 15052,
-  "code_files": 8554,
-  "code_lines": 1290810
+  "generated_at": "2026-12-06 15:10 UTC",
+  "files_total": 15056,
+  "code_files": 8558,
+  "code_lines": 1291266
  },
  "version": "1.3.2",
- "facts_hash": "26baf2f19fa06b39",
+ "facts_hash": "ce56076dd0b405f4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2657,
-   ".ts": 2166,
+   ".tsx": 2660,
+   ".ts": 2167,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2471,
+  "components_count": 2473,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75789,6 +75789,10 @@
    {
     "name": "useRecentSentimentAlerts",
     "file": "src/hooks/analytics/useRecentSentimentAlerts.ts"
+   },
+   {
+    "name": "useSentimentSummary",
+    "file": "src/hooks/analytics/useSentimentSummary.ts"
    },
    {
     "name": "useSentimentTrend",
@@ -78950,8 +78954,8 @@
   },
   {
    "module": "src/components",
-   "files": 2469,
-   "lines": 418264,
+   "files": 2471,
+   "lines": 418490,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79298,8 +79302,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1145,
-   "lines": 184882,
+   "files": 1147,
+   "lines": 185112,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79441,6 +79445,7 @@
     "useRealtimeDashboard.ts: RealtimeMetric, RealtimeDashboardState, RealtimeDashboardScope, useRealtimeDashboard",
     "useRecentAnalyses.ts: RecentAnalysis, useRecentAnalyses, InsightPeriod, AIInsights, useAIInsights",
     "useRecentSentimentAlerts.ts: AlertSentiment, RecentSentimentAlert, DepartmentNegativeShare, useRecentSentimentAlerts",
+    "useSentimentSummary.ts: SENTIMENT_SUMMARY_MIN_DAYS, SENTIMENT_SUMMARY_MAX_DAYS, SentimentSummaryBucket, SentimentSummary, mapSentimentSummary, useSentimentSummary",
     "useSentimentTrend.ts: SentimentTrendDay, SentimentTrendWindow, SentimentTrendResult, useSentimentTrend",
     "useAssistantGateway.ts: useAssistantGateway",
     "useAssistantProfile.ts: Atividade, AjudaPreferida, TomPreferido, AssistantProfile, DEFAULT_ASSISTANT_PROFILE, useAssistantProfile",
@@ -79453,8 +79458,7 @@
     "useReauthentication.ts: ReauthMotivo, ReauthResult, ReauthOutcome, useReauthentication",
     "useSecureProfile.ts: useSecureProfileUpdate",
     "useWebAuthn.ts: useWebAuthn",
-    "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate",
-    "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours"
+    "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -85970,6 +85974,9 @@
    ],
    "ai_rate_limit_hit": [
     "supabase/functions/_shared/ai-guards.ts"
+   ],
+   "ai_sentiment_summary": [
+    "src/hooks/analytics/useSentimentSummary.ts"
    ],
    "anon": [
     "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -95048,6 +95055,10 @@
    {
     "file": "src/components/dashboard/SentimentAlertsDashboard.tsx",
     "msg": "\n          data-testid="
+   },
+   {
+    "file": "src/components/dashboard/SentimentSummaryCard.tsx",
+    "msg": " data-testid="
    },
    {
     "file": "src/components/dashboard/WarRoomDashboard.tsx",
@@ -120439,6 +120450,16 @@
     "value": "4000"
    },
    {
+    "file": "src/hooks/analytics/useSentimentSummary.ts",
+    "name": "SENTIMENT_SUMMARY_MIN_DAYS",
+    "value": "1"
+   },
+   {
+    "file": "src/hooks/analytics/useSentimentSummary.ts",
+    "name": "SENTIMENT_SUMMARY_MAX_DAYS",
+    "value": "366"
+   },
+   {
     "file": "src/hooks/auth/useAuthForm.ts",
     "name": "MAX_LOGIN_ATTEMPTS",
     "value": "5"
@@ -144494,6 +144515,10 @@
     "line": "// Marca TODAS as faixas já cruzadas: um salto de 40 % para 100 % anuncia só a faixa mais"
    },
    {
+    "file": "src/hooks/analytics/useSentimentSummary.ts",
+    "line": "* 100%\"."
+   },
+   {
     "file": "src/hooks/analytics/useSentimentTrend.ts",
     "line": "/** % do dia sobre o total real do dia (pode somar menos de 100% por causa dos unknowns). */"
    },
@@ -159330,6 +159355,42 @@
    {
     "file": "src/components/dashboard/__tests__/SentimentHelpers.vocabulario.test.tsx",
     "name": "o hook devolve o período anterior separado da série exibida"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "SentimentSummaryCard"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "mostra total, média, distribuição e transcrições do período"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "compara com o período anterior em porcentagem"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "sem período anterior não inventa variação"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "média ausente mostra traço, não 0%"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "carregando mostra esqueleto"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "erro aparece como alerta com a mensagem da RPC"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "período sem análise mostra vazio, não zeros"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    "name": "repassa a janela em dias para o hook"
    },
    {
     "file": "src/components/dashboard/__tests__/SentimentTabContent.test.tsx",
@@ -201406,6 +201467,46 @@
    {
     "file": "src/hooks/analytics/__tests__/useRecentAnalyses.test.tsx",
     "name": "erro numa página vira erro da consulta, não um total parcial"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "useSentimentSummary"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "chama a RPC ai_sentiment_summary com a janela em dias"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "normaliza a janela para 1..366 dias antes de chamar a RPC"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "erro da RPC vira estado, não tela vazia"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "resposta sem objeto não derruba o hook"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "mapSentimentSummary"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "período anterior nulo fica nulo, não bloco zerado"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "média ausente continua ausente (nunca 0)"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "campos numéricos em texto são lidos como número"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    "name": "periodo_dias ausente cai na janela pedida"
    },
    {
     "file": "src/hooks/analytics/__tests__/useSentimentTrend.test.tsx",
@@ -330435,7 +330536,7 @@
   },
   "src/components/dashboard/SentimentAlertsDashboard.tsx": {
    "path": "src/components/dashboard/SentimentAlertsDashboard.tsx",
-   "lines": 93,
+   "lines": 96,
    "exports": [
     "function SentimentAlertsDashboard"
    ],
@@ -330452,6 +330553,16 @@
     "function SentimentStatsCards",
     "interface CustomTooltipProps",
     "const SentimentCustomTooltip"
+   ]
+  },
+  "src/components/dashboard/SentimentSummaryCard.tsx": {
+   "path": "src/components/dashboard/SentimentSummaryCard.tsx",
+   "lines": 117,
+   "exports": [
+    "function SentimentSummaryCard"
+   ],
+   "errors": [
+    " data-testid="
    ]
   },
   "src/components/dashboard/SentimentTabContent.tsx": {
@@ -331338,6 +331449,25 @@
     "percentual e score da janela pesam pelo total real de cada dia",
     "variação compara com o período anterior e é null sem base",
     "o hook devolve o período anterior separado da série exibida"
+   ]
+  },
+  "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx": {
+   "path": "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta).toHaveTextContent("
+   ],
+   "tests": [
+    "SentimentSummaryCard",
+    "mostra total, média, distribuição e transcrições do período",
+    "compara com o período anterior em porcentagem",
+    "sem período anterior não inventa variação",
+    "média ausente mostra traço, não 0%",
+    "carregando mostra esqueleto",
+    "erro aparece como alerta com a mensagem da RPC",
+    "período sem análise mostra vazio, não zeros",
+    "repassa a janela em dias para o hook"
    ]
   },
   "src/components/dashboard/__tests__/SentimentTabContent.test.tsx": {
@@ -374261,6 +374391,37 @@
     "400"
    ]
   },
+  "src/hooks/analytics/useSentimentSummary.ts": {
+   "path": "src/hooks/analytics/useSentimentSummary.ts",
+   "lines": 124,
+   "exports": [
+    "const SENTIMENT_SUMMARY_MIN_DAYS",
+    "const SENTIMENT_SUMMARY_MAX_DAYS",
+    "interface SentimentSummaryBucket",
+    "interface SentimentSummary",
+    "function mapSentimentSummary",
+    "function useSentimentSummary"
+   ],
+   "rpc": [
+    "ai_sentiment_summary"
+   ],
+   "params": [
+    {
+     "name": "SENTIMENT_SUMMARY_MIN_DAYS",
+     "value": "1"
+    },
+    {
+     "name": "SENTIMENT_SUMMARY_MAX_DAYS",
+     "value": "366"
+    }
+   ],
+   "hooks": [
+    "useSentimentSummary"
+   ],
+   "percents": [
+    "* 100%\"."
+   ]
+  },
   "src/hooks/analytics/useSentimentTrend.ts": {
    "path": "src/hooks/analytics/useSentimentTrend.ts",
    "lines": 202,
@@ -374776,6 +374937,23 @@
     "useAIInsights — leitura paginada (DASH-033)",
     "com 1.300 análises no período o total e o percentual usam as 1.300",
     "erro numa página vira erro da consulta, não um total parcial"
+   ]
+  },
+  "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx": {
+   "path": "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "tests": [
+    "useSentimentSummary",
+    "chama a RPC ai_sentiment_summary com a janela em dias",
+    "normaliza a janela para 1..366 dias antes de chamar a RPC",
+    "erro da RPC vira estado, não tela vazia",
+    "resposta sem objeto não derruba o hook",
+    "mapSentimentSummary",
+    "período anterior nulo fica nulo, não bloco zerado",
+    "média ausente continua ausente (nunca 0)",
+    "campos numéricos em texto são lidos como número",
+    "periodo_dias ausente cai na janela pedida"
    ]
   },
   "src/hooks/analytics/__tests__/useSentimentTrend.test.tsx": {
@@ -448483,10 +448661,23 @@
   }
  },
  "git": {
-  "sha": "9ef7d369220b583ddab144bd04b12b6a84e3fcf1",
+  "sha": "0512e7728a8b4e57c80676497ec9e859e5224055",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0512e77",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)",
+    "files": [
+     "src/components/dashboard/SentimentAlertsDashboard.tsx",
+     "src/components/dashboard/SentimentSummaryCard.tsx",
+     "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+     "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+     "src/hooks/analytics/useSentimentSummary.ts"
+    ]
+   },
    {
     "sha": "9ef7d36",
     "date": "2026-12-06",
@@ -448886,17 +449077,6 @@
      "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
      "src/components/ai/churnRisk.ts"
     ]
-   },
-   {
-    "sha": "6696d69",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)",
-    "files": [
-     "src/components/inbox/chat/ChatMessageInput.tsx",
-     "src/components/inbox/chat/__tests__/ChatMessageInput.reload-blocker.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatMessageInput.trava-manutencao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -448929,6 +449109,26 @@
     2
    ],
    [
+    "src/components/dashboard/SentimentAlertsDashboard.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/SentimentSummaryCard.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/analytics/useSentimentSummary.ts",
+    1
+   ],
+   [
     "src/components/dashboard/GoalsConfigDialog.tsx",
     1
    ],
@@ -448958,26 +449158,6 @@
    ],
    [
     "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.pagination.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
     1
    ]
   ]

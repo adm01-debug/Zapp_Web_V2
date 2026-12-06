@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2551,
- "arestas": 8852,
+ "nos": 2553,
+ "arestas": 8860,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,23 +10,23 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 475
+   "importado_por": 476
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 438
+   "importado_por": 439
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 240
+   "importado_por": 241
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 235
+   "importado_por": 236
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 213
+   "importado_por": 214
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 90
+   "importado_por": 91
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",

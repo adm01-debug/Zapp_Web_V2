@@ -33131,6 +33131,11 @@
    "usada_em": 1
   },
   {
+   "nome": "ai_sentiment_summary",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "app_bootstrap",
    "definida": true,
    "usada_em": 1

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 983,
+ "total": 984,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -4150,7 +4150,7 @@
     "SentimentAlertsDashboard"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 96,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useSentimentData"
@@ -4177,6 +4177,22 @@
    "edges": [],
    "usado_por": 0,
    "orfao": true
+  },
+  {
+   "arquivo": "src/components/dashboard/SentimentSummaryCard.tsx",
+   "exports": [
+    "SentimentSummaryCard"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useSentimentSummary"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/dashboard/SentimentTabContent.tsx",
@@ -14311,7 +14327,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 238,
+   "usado_por": 239,
    "orfao": false
   },
   {
@@ -14348,7 +14364,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 434,
+   "usado_por": 435,
    "orfao": false
   },
   {
@@ -14383,7 +14399,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 211,
+   "usado_por": 212,
    "orfao": false
   },
   {
@@ -15214,7 +15230,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 90,
    "orfao": false
   },
   {
