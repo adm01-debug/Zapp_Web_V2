@@ -3,11 +3,11 @@
  *
  * Antes era só desenho: `ContactDetailPanel` mapeava `contact.tags` em selos e o bloco
  * inteiro desaparecia quando o contato não tinha nenhuma tag, então não havia onde criar a
- * primei�a. A escrita vai pelas RPCs `add_contact_tag`/`remove_contact_tag` (ver
+ * primeira. A escrita vai pelas RPCs `add_contact_tag`/`remove_contact_tag` (ver
  * `@/hooks/contacts/useContactTags`), que já existiam no banco e nenhuma tela chamava.
  *
  * `podeEditar={false}` (o `can_delete` do contato, o mesmo predicado `can_edit_contact` da
- * policy de UPDATE) mantém o bloco em leitura: sem formulário e sem botão de remover —
+ * policy de UPDATE) mantém o bloco em leitura: sem formulário e sem botgvo de remover —
  * botão que o banco recusaria seria pior que a ausência dele.
  */
 import { useState } from 'react';
