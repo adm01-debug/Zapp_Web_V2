@@ -168,10 +168,11 @@ describe('TalkXSuppression · Ações da lista no rail (X182/T06-053)', () => {
     const card = (await screen.findByText('Ações da lista')).closest('section');
     expect(card).toBeTruthy();
 
-    // O card fica só com as duas ações vivas: nenhum botão e nenhum texto do
-    // card pode prometer importar/exportar/baixar arquivo (CSV, XLSX, TXT).
+    // O card fica só com as três ações vivas (adicionar, motivos e histórico):
+    // nenhum botão e nenhum texto do card pode prometer importar/exportar/baixar
+    // arquivo (CSV, XLSX, TXT).
     const botoes = Array.from(card!.querySelectorAll('button')).map((b) => b.textContent ?? '');
-    expect(botoes).toHaveLength(2);
+    expect(botoes).toHaveLength(3);
     expect(botoes.join(' ')).not.toMatch(/importar|exportar|csv|xlsx|txt|arquivo|baixar|planilha/i);
     expect(card!.textContent ?? '').not.toMatch(/importar|exportar|csv|xlsx|txt|arquivo|baixar|planilha/i);
   });
