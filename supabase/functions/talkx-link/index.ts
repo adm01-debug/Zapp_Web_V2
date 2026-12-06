@@ -23,6 +23,10 @@ const CONVERT_WINDOW_MS = 5 * 60 * 1000; // x-talkx-timestamp tolera ±5 min
 // Origem desta melhoria: branch `claude/fix-talkx-conversao-source-261128-2333`
 // (commit 109060eaa, sem PR aberta).
 const CONVERSION_SOURCES = ["whatsapp", "manual", "import", "api", "checkout", "deal"] as const;
+// Sem `source`, o webhook é venda fechada informada por sistema externo: 'deal'.
+// Gravar 'api' aqui dizia que a venda nasceu de uma chamada de integração, o que
+// jogava toda conversão sem origem declarada no mesmo balde das automáticas.
+const DEFAULT_CONVERSION_SOURCE = "deal";
 const MAX_BODY_BYTES = 4096;             // corpo do POST até 4 KB
 
 // R2-API-035: versão do esquema de assinatura. O HMAC-SHA256 (hex minúsculo)
@@ -297,7 +301,7 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
       p_campaign_id:  rec.campaign_id,
       p_external_ref: externalRefForRpc,
       p_value:        (typeof value === "number" ? value : null),
-      p_source:       source ?? "api",
+      p_source:       source ?? DEFAULT_CONVERSION_SOURCE,
       p_currency:     currency ?? null,
       p_link_id:      link_id ?? null,
       p_recipient_id: recipient_id,
