@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2244)",
+   "co-localizado (__tests__) (2245)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)",
    "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)",
    "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)",
    "Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)",
-   "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)",
-   "chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)"
+   "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

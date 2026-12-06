@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "904611e45bf07ad284ec1157c5f18de4947f24b3",
+  "commit": "bf103a4a2e3ea11067de77581938b29630518ccb",
   "branch": "main",
-  "data_commit": "2026-12-06T09:17:36Z",
+  "data_commit": "2026-12-06T09:39:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bf103a4a",
+    "data": "2026-12-06",
+    "assunto": "Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)"
+   },
    {
     "sha": "904611e4",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "f5a8168f",
     "data": "2026-12-04",
     "assunto": "fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)"
-   },
-   {
-    "sha": "9cc9eef2",
-    "data": "2026-12-04",
-    "assunto": "fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)"
    }
   ],
-  "arquivos_mudados_7d": 868,
+  "arquivos_mudados_7d": 870,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 748
+    "mudancas": 746
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15154,
-  "arquivos_codigo": 5426,
-  "linhas_codigo": 1001969,
+  "arquivos_total": 15155,
+  "arquivos_codigo": 5427,
+  "linhas_codigo": 1002164,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2989,
+  "testes": 2990,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1123,
-   "linhas": 182393
+   "arquivos": 1124,
+   "linhas": 182588
   },
   "src/i18n": {
    "arquivos": 2,

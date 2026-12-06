@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "904611e45bf07ad284ec1157c5f18de4947f24b3",
+  "sha": "bf103a4a2e3ea11067de77581938b29630518ccb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 09:21 UTC",
-  "files_total": 15002,
-  "code_files": 8504,
-  "code_lines": 1284938
+  "generated_at": "2026-12-06 09:41 UTC",
+  "files_total": 15003,
+  "code_files": 8505,
+  "code_lines": 1285133
  },
  "version": "1.3.2",
- "facts_hash": "0e64ee0e3e3b476e",
+ "facts_hash": "f45c68acad8452c0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2625,
+   ".tsx": 2626,
    ".ts": 2148,
    ".mjs": 499,
    ".py": 125,
@@ -77457,6 +77457,10 @@
     "file": "src/hooks/system/useFeatureFlag.ts"
    },
    {
+    "name": "useEvaluatedFeatureFlags",
+    "file": "src/hooks/system/useFeatureFlag.ts"
+   },
+   {
     "name": "useFeatureFlag",
     "file": "src/hooks/system/useFeatureFlag.ts"
    },
@@ -79244,8 +79248,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1123,
-   "lines": 182393,
+   "files": 1124,
+   "lines": 182588,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -90371,6 +90375,11 @@
     "file": "src/hooks/system/useFeatureFlag.ts",
     "name": "FEATURE_FLAGS_QUERY_KEY",
     "values": "'feature-flags'"
+   },
+   {
+    "file": "src/hooks/system/useFeatureFlag.ts",
+    "name": "EVALUATED_FEATURE_FLAGS_QUERY_KEY",
+    "values": "'feature-flags-evaluated'"
    },
    {
     "file": "src/hooks/system/useGeoBlocking.ts",
@@ -105334,6 +105343,10 @@
    {
     "file": "src/hooks/system/useDiagnosticsData.ts",
     "text": "Latência só vale para coleta bem-sucedida; erro rápido não pode virar \"healthy\"."
+   },
+   {
+    "file": "src/hooks/system/useFeatureFlag.ts",
+    "text": "propósito (ou fora do rollout / expirada). Não pode virar `fallback`, senão"
    },
    {
     "file": "src/hooks/system/useGeoBlocking.ts",
@@ -213023,6 +213036,30 @@
    {
     "file": "src/hooks/system/__tests__/useDocumentBadge.test.tsx",
     "name": "remove o prefixo ao desmontar, preservando o sufixo do produto"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+    "name": "useFeatureFlag — avaliação no servidor"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+    "name": "atendente (tabela barrada pelo RLS) recebe a flag LIGADA que a RPC devolve"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+    "name": "chave visível na tabela e fora da avaliação fica DESLIGADA, não vira fallback"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+    "name": "chave sem linha visível mantém o padrão de quem chama"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+    "name": "RPC indisponível volta ao caminho da tabela (admin segue vendo "
+   },
+   {
+    "file": "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+    "name": "N chaves na mesma tela custam UMA chamada da RPC"
    },
    {
     "file": "src/hooks/system/__tests__/useGeoBlocking.test.ts",
@@ -371465,7 +371502,7 @@
   },
   "src/hooks/admin/useAiKillSwitch.ts": {
    "path": "src/hooks/admin/useAiKillSwitch.ts",
-   "lines": 147,
+   "lines": 150,
    "exports": [
     "const PREFIXO_CAPACIDADE",
     "const PREFIXO_PROVEDOR",
@@ -394633,11 +394670,13 @@
   },
   "src/hooks/system/useFeatureFlag.ts": {
    "path": "src/hooks/system/useFeatureFlag.ts",
-   "lines": 44,
+   "lines": 99,
    "exports": [
     "interface FeatureFlag",
     "const FEATURE_FLAGS_QUERY_KEY",
+    "const EVALUATED_FEATURE_FLAGS_QUERY_KEY",
     "function useFeatureFlags",
+    "function useEvaluatedFeatureFlags",
     "function useFeatureFlag"
    ],
    "tables": [
@@ -394658,10 +394697,18 @@
     {
      "name": "FEATURE_FLAGS_QUERY_KEY",
      "values": "'feature-flags'"
+    },
+    {
+     "name": "EVALUATED_FEATURE_FLAGS_QUERY_KEY",
+     "values": "'feature-flags-evaluated'"
     }
+   ],
+   "rule_comments": [
+    "propósito (ou fora do rollout / expirada). Não pode virar `fallback`, senão"
    ],
    "hooks": [
     "useFeatureFlags",
+    "useEvaluatedFeatureFlags",
     "useFeatureFlag"
    ],
    "temporal": [
@@ -395998,6 +396045,19 @@
     "prefixa ",
     "não prefixa quando não há pendência e não empilha contagens",
     "remove o prefixo ao desmontar, preservando o sufixo do produto"
+   ]
+  },
+  "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx": {
+   "path": "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "tests": [
+    "useFeatureFlag — avaliação no servidor",
+    "atendente (tabela barrada pelo RLS) recebe a flag LIGADA que a RPC devolve",
+    "chave visível na tabela e fora da avaliação fica DESLIGADA, não vira fallback",
+    "chave sem linha visível mantém o padrão de quem chama",
+    "RPC indisponível volta ao caminho da tabela (admin segue vendo ",
+    "N chaves na mesma tela custam UMA chamada da RPC"
    ]
   },
   "src/hooks/system/__tests__/useGeoBlocking.test.ts": {
@@ -446358,10 +446418,21 @@
   }
  },
  "git": {
-  "sha": "904611e45bf07ad284ec1157c5f18de4947f24b3",
+  "sha": "bf103a4a2e3ea11067de77581938b29630518ccb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bf103a4",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)",
+    "files": [
+     "src/hooks/admin/useAiKillSwitch.ts",
+     "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+     "src/hooks/system/useFeatureFlag.ts"
+    ]
+   },
    {
     "sha": "904611e",
     "date": "2026-12-06",
@@ -446719,19 +446790,6 @@
      "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
      "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
     ]
-   },
-   {
-    "sha": "3be1ea5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/02-multiplix.md",
-     "src/components/multiplix/MultiplixView.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.frase.test.tsx",
-     "src/lib/__tests__/multiplix-frase.test.ts",
-     "src/lib/multiplix-frase.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -446748,16 +446806,24 @@
     2
    ],
    [
-    "src/components/multiplix/MultiplixView.tsx",
-    2
-   ],
-   [
     ".github/workflows/scorecard.yml",
     2
    ],
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/hooks/admin/useAiKillSwitch.ts",
+    1
+   ],
+   [
+    "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/system/useFeatureFlag.ts",
+    1
    ],
    [
     "src/components/team-chat/RequestDepartmentAccess.tsx",
@@ -446805,14 +446871,6 @@
    ],
    [
     "src/hooks/agents/useAgentRecentSends.ts",
-    1
-   ],
-   [
-    "src/hooks/agents/useAgentWorkload.ts",
-    1
-   ],
-   [
-    "src/components/settings/SettingsView.tsx",
     1
    ]
   ]

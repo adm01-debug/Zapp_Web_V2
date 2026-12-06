@@ -2024,7 +2024,7 @@
    "hooks_exportados": [
     "useAiKillSwitch"
    ],
-   "linhas": 147,
+   "linhas": 150,
    "dominio": "hooks/admin",
    "tabelas": [
     "feature_flags",
@@ -11712,10 +11712,11 @@
   {
    "arquivo": "src/hooks/system/useFeatureFlag.ts",
    "hooks_exportados": [
+    "useEvaluatedFeatureFlags",
     "useFeatureFlag",
     "useFeatureFlags"
    ],
-   "linhas": 44,
+   "linhas": 99,
    "dominio": "hooks/system",
    "tabelas": [
     "feature_flags"
@@ -11736,7 +11737,7 @@
     "src/hooks/system/index.ts",
     "src/hooks/system/useCRMIntegrationEnabled.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/system/useGeoBlocking.ts",
