@@ -13,6 +13,7 @@ import { ContactActivityTimeline } from './ContactActivityTimeline';
 import { ContactNotes } from './ContactNotes';
 import { ContactPortrait } from './ContactPortrait';
 import { ContactTypeBadge } from './ContactTypeBadge';
+import { ContactTagsEditor } from './ContactTagsEditor';
 import { TrocarResponsavelDialog } from './TrocarResponsavelDialog';
 import { canDeleteContact } from './contactPermissions';
 import { toContactDisplay } from './contactDisplay';
@@ -824,15 +825,19 @@ export function ContactDetailPanel<T extends ContactDetail>({
                         />
                       </DetailGroup>
 
-                      {contact.tags && contact.tags.length > 0 && (
-                        <DetailGroup icon={<Tag className="h-[15px] w-[15px]" />} title="Tags">
-                          <div className="flex flex-wrap gap-[6px]">
-                            {contact.tags.map((tag) => (
-                              <Badge key={tag} variant="outline" className="text-2xs">{tag}</Badge>
-                            ))}
-                          </div>
-                        </DetailGroup>
-                      )}
+                      {/*
+                        O bloco aparece SEMPRE (antes só com tag já existente, então não havia
+                        onde criar a primeira). Incluir/remover vai pelas RPCs
+                        `add_contact_tag`/`remove_contact_tag`; `can_delete === false` deixa em
+                        leitura, como as demais ações da ficha.
+                      */}
+                      <DetailGroup icon={<Tag className="h-[15px] w-[15px]" />} title="Tags">
+                        <ContactTagsEditor
+                          contactId={contact.id}
+                          tags={contact.tags}
+                          podeEditar={contact.can_delete !== false}
+                        />
+                      </DetailGroup>
 
                       <DetailGroup icon={<Gauge className="h-[15px] w-[15px]" />} title="Completude do cadastro">
                         <ContactHealthIndicator input={contact} size="md" />
