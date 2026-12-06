@@ -6,10 +6,16 @@
  * ignorado, então a UI mostrava "✏️ Mensagem editada", limpava o editor e encerrava o fluxo
  * como êxito mesmo com a gravação recusada (ex.: RLS/permission denied).
  *
+ * A gravação passa pela RPC `edit_message`, não por UPDATE direto: o gatilho
+ * `trg_guard_message_immutable_columns` recusa qualquer troca de `messages.content` fora da
+ * RPC (`message_content_edit_requires_rpc`, 42501), então o UPDATE direto falhava sempre.
+ *
  * Prova (vermelho antes, verde depois):
- *  - banco devolve `{ error }`  → nenhum toast de sucesso, toast destrutivo presente e o texto
+ *  - a RPC chamada é `edit_message`, com o id e o texto novo;
+ *  - RPC devolve `{ error }`  → nenhum toast de sucesso, toast destrutivo presente e o texto
  *    permanece no editor (o fluxo não é encerrado como êxito);
- *  - banco devolve `{ error: null }` → sucesso normal (toast de êxito, editor limpo);
+ *  - RPC devolve a linha gravada → sucesso normal (toast de êxito, editor limpo);
+ *  - código de recusa do servidor vira mensagem honesta, não "Não foi possível editar";
  *  - falha da Evolution API mantém o tratamento já existente (toast destrutivo, sem êxito).
  */
 import { act, renderHook } from '@testing-library/react';
@@ -18,27 +24,21 @@ import type { Message } from '@/types/chat';
 
 const mocks = vi.hoisted(() => ({
   toast: vi.fn(),
-  updateArgs: null as null | Record<string, unknown>,
-  updateFilter: null as null | { column: string; value: unknown },
-  // Resposta do builder aguardado: devolvida sem lançar exceção, como o PostgREST faz.
-  // `data` = linhas afetadas pelo UPDATE (`.select('id')`); ≥1 linha é o que o hook exige
-  // para considerar a edição registrada.
-  editResult: { error: null, data: [{ id: 'msg-1' }] } as { error: unknown; data?: unknown[] | null },
+  rpcName: null as null | string,
+  rpcArgs: null as null | Record<string, unknown>,
+  // Resposta da RPC aguardada: devolvida sem lançar exceção, como o PostgREST faz.
+  // `data` = a linha gravada (`edit_message` RETURNS messages); sem linha o hook não pode
+  // considerar a edição registrada.
+  editResult: { error: null, data: { id: 'msg-1' } } as { error: unknown; data?: unknown },
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: () => ({
-      update: (payload: Record<string, unknown>) => {
-        mocks.updateArgs = payload;
-        return {
-          eq: (column: string, value: unknown) => {
-            mocks.updateFilter = { column, value };
-            return { select: () => mocks.editResult };
-          },
-        };
-      },
-    }),
+    rpc: (name: string, args: Record<string, unknown>) => {
+      mocks.rpcName = name;
+      mocks.rpcArgs = args;
+      return mocks.editResult;
+    },
   },
 }));
 
@@ -140,9 +140,9 @@ async function editarEEnviar(utils: ReturnType<typeof montar>) {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.updateArgs = null;
-  mocks.updateFilter = null;
-  mocks.editResult = { error: null, data: [{ id: MESSAGE_ID }] };
+  mocks.rpcName = null;
+  mocks.rpcArgs = null;
+  mocks.editResult = { error: null, data: { id: MESSAGE_ID } };
 });
 
 describe('useChatPanelHandlers — edição rejeitada pelo banco', () => {
@@ -154,8 +154,8 @@ describe('useChatPanelHandlers — edição rejeitada pelo banco', () => {
     const utils = montar();
     await editarEEnviar(utils);
 
-    // A atualização local foi tentada (id certo), mas o `{ error }` não pode ser lido como êxito.
-    expect(mocks.updateFilter).toEqual({ column: 'id', value: MESSAGE_ID });
+    // A gravação foi tentada pela RPC certa, mas o `{ error }` não pode ser lido como êxito.
+    expect(mocks.rpcName).toBe('edit_message');
     expect(toastsDeSucesso()).toHaveLength(0);
   });
 
@@ -175,19 +175,18 @@ describe('useChatPanelHandlers — edição rejeitada pelo banco', () => {
     expect(utils.result.current.editingMessage?.id).toBe(MESSAGE_ID);
   });
 
-  it('persiste conteúdo novo e updated_at junto do id da mensagem editada', async () => {
+  it('envia o id da mensagem e o texto novo para a RPC (updated_at é do servidor)', async () => {
     const utils = montar();
     await editarEEnviar(utils);
 
-    expect(mocks.updateArgs).toMatchObject({ content: TEXTO });
-    expect(typeof mocks.updateArgs?.updated_at).toBe('string');
-    expect(Number.isNaN(Date.parse(String(mocks.updateArgs?.updated_at)))).toBe(false);
+    expect(mocks.rpcName).toBe('edit_message');
+    expect(mocks.rpcArgs).toEqual({ p_message_id: MESSAGE_ID, p_new_content: TEXTO });
   });
 });
 
 describe('useChatPanelHandlers — edição aceita e contrato preservado', () => {
   it('com { error: null } mantém o sucesso normal (toast de êxito e editor limpo)', async () => {
-    mocks.editResult = { error: null, data: [{ id: MESSAGE_ID }] };
+    mocks.editResult = { error: null, data: { id: MESSAGE_ID } };
 
     const utils = montar();
     await editarEEnviar(utils);
@@ -199,7 +198,7 @@ describe('useChatPanelHandlers — edição aceita e contrato preservado', () =>
   });
 
   it('chama a Evolution API com o alvo canônico antes de gravar localmente', async () => {
-    mocks.editResult = { error: null, data: [{ id: MESSAGE_ID }] };
+    mocks.editResult = { error: null, data: { id: MESSAGE_ID } };
 
     const utils = montar();
     await editarEEnviar(utils);
@@ -209,6 +208,27 @@ describe('useChatPanelHandlers — edição aceita e contrato preservado', () =>
       messageId: EXTERNAL_ID,
       text: TEXTO,
     });
+  });
+
+  it('RPC sem linha devolvida não anuncia edição', async () => {
+    mocks.editResult = { error: null, data: null };
+
+    const utils = montar();
+    await editarEEnviar(utils);
+
+    expect(toastsDeSucesso()).toHaveLength(0);
+    expect(toastsDestrutivos()).toHaveLength(1);
+    expect(utils.result.current.inputValue).toBe(TEXTO);
+  });
+
+  it('código de recusa do servidor vira motivo legível para o atendente', async () => {
+    mocks.editResult = { error: { message: 'message_edit_window_expired' } };
+
+    const utils = montar();
+    await editarEEnviar(utils);
+
+    const destrutivo = toastsDestrutivos()[0] as { description?: string };
+    expect(destrutivo.description).toMatch(/prazo de 15 minutos/i);
   });
 
   it('falha da Evolution API preserva o tratamento destrutivo já existente (sem êxito)', async () => {
