@@ -586,8 +586,8 @@
     },
     {
       "path": "supabase/functions/auto-close-conversations/index.ts",
-      "bytes": 11364,
-      "sha256": "04b716556f9bb84dc3fb18507f2e9e8d80305a6249ac71bb6cbd795a84d52e48"
+      "bytes": 8781,
+      "sha256": "bfc6a12f3e5f4a4f95e4749b2f5d32f6337014bc75d67a79c8e8ce14b9e4e5b5"
     },
     {
       "path": "supabase/functions/automation-suggest-reply/index.ts",
@@ -891,8 +891,8 @@
     },
     {
       "path": "supabase/functions/send-scheduled-report/index.ts",
-      "bytes": 35438,
-      "sha256": "83bb850330719769863c370ff1d96c17dd5c671f2909b6afb3dd30cc1d0108c4"
+      "bytes": 38441,
+      "sha256": "39a76b6a29d1f633cac02483084372b2b401531441ac3be1531e1ff8e77f3d62"
     },
     {
       "path": "supabase/functions/sentiment-alert/index.ts",
@@ -1605,7 +1605,7 @@
       "name": "auto-close-conversations",
       "entrypoint": "supabase/functions/auto-close-conversations/index.ts",
       "verify_jwt": true,
-      "source_sha256": "0db6d443cba8e08e18b994f7611121e082dc6c559e32810eeb3a62bb9e355558",
+      "source_sha256": "06bd02b23a9a143e7771c0dd6287d89a09f8ce7114fcc3b3b9d0fdcde92e7f0d",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2746,7 +2746,7 @@
       "name": "send-scheduled-report",
       "entrypoint": "supabase/functions/send-scheduled-report/index.ts",
       "verify_jwt": false,
-      "source_sha256": "f7991145a41eb84643e8a8acbc97fac525433ed2cd6e5179a77e9ef87c6109f1",
+      "source_sha256": "3cd7d2704aa958c3fb084bc38eace372c6f83bc0d6e1ab1ab9eb95a0dce4874b",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/email-font-stack.ts",
@@ -3083,5 +3083,5 @@
       ]
     }
   ],
-  "manifest_sha256": "415c9eb9db16ddfe6a054b68da0e5efe3146e29f5942c963e310286efda85927"
+  "manifest_sha256": "d159f4ce4e039c95be17c80f15a67615c45f047607a99741222aecce9609b71f"
 }

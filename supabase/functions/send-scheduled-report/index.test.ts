@@ -1048,8 +1048,11 @@ Deno.test("dash085: cron com dono ainda admin → revalida o dono e envia", asyn
 Deno.test("dash085: dono rebaixado (sem papel) → 403 e o cron pula o ciclo sem marcar envio", async () => {
   const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
   await runOwnerDenied(mock);
-  assert(mock.updates.length === 1, `um único UPDATE (pular ciclo) esperado: ${JSON.stringify(mock.updates)}`);
-  const payload = mock.updates[0].payload;
+  // DASH-085 acrescentou o UPDATE do desfecho (`last_delivery_status`), separado
+  // do "pular ciclo" para o pulo continuar idêntico ao de antes.
+  const deCiclo = mock.updates.filter((u) => !("last_delivery_status" in u.payload));
+  assert(deCiclo.length === 1, `um UPDATE de ciclo esperado: ${JSON.stringify(mock.updates)}`);
+  const payload = deCiclo[0].payload;
   assert(typeof payload.next_send_at === "string", `next_send_at deve avançar: ${JSON.stringify(payload)}`);
   assert(!("last_sent_at" in payload), "last_sent_at não pode ser gravado sem envio");
   assert(!("last_occurrence_key" in payload), "a ocorrência não pode ser marcada sem envio");
@@ -1076,13 +1079,17 @@ Deno.test("dash085: 'Enviar agora' de admin com dono rebaixado → 403 e NÃO me
   const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
   const req = makePost({ headers: { Authorization: "Bearer jwt-admin" }, body: { configId: crypto.randomUUID() } });
   await runOwnerDenied(mock, req, { authClient: authClientMock({ user: { id: "user-admin" }, privileged: true }) });
-  assert(mock.updates.length === 0, `manual não pula ciclo: ${JSON.stringify(mock.updates)}`);
+  // Só o UPDATE do desfecho (DASH-085); nada mexe no agendamento.
+  assert(mock.updates.every((u) => !("next_send_at" in u.payload) && !("last_sent_at" in u.payload)),
+    `manual não pula ciclo: ${JSON.stringify(mock.updates)}`);
+  assert(mock.updates.some((u) => u.payload.last_delivery_status === "forbidden"), "o bloqueio fica registrado");
 });
 
 Deno.test("dash085: cron com config custom negada → 403 sem gravar next_send_at", async () => {
   const mock = serviceMock({ config: fullConfig("custom"), ownerRoles: [] });
   await runOwnerDenied(mock);
-  assert(mock.updates.length === 0, `custom é sob demanda, nada a pular: ${JSON.stringify(mock.updates)}`);
+  assert(mock.updates.every((u) => !("next_send_at" in u.payload)),
+    `custom é sob demanda, nada a pular: ${JSON.stringify(mock.updates)}`);
 });
 
 Deno.test("dash085: tabela legada scheduled_reports não revalida dono (sem regressão)", async () => {
@@ -1205,5 +1212,122 @@ Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () 
     assert(!resend.htmls[0].includes("Satisfação Média<"), "rótulo antigo sem marca de estimativa no e-mail");
   } finally {
     resend.restore();
+  }
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// DASH-085 — o desfecho do envio fica GRAVADO na config
+//
+// Antes a edge só respondia ao chamador: a lista do dashboard mostrava a
+// quantidade de destinatários e quem agenda não sabia se o relatório saiu, saiu
+// pela metade, falhou ou foi bloqueado por permissão do dono. Aceite: todo
+// desfecho real grava `last_delivery_status/at/error` na config, sem endereço de
+// destinatário no motivo; a tabela legada `scheduled_reports` não é tocada.
+// ──────────────────────────────────────────────────────────────────────────────────
+
+Deno.test("dash085: envio integral grava status sent no MESMO update do ciclo", async () => {
+  const mock = serviceMock({ config: fullConfig("daily") });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  const update = mock.updates.find((u) => u.table === "scheduled_report_configs");
+  assert(update, "a config precisa ser atualizada");
+  assert(update.payload.last_delivery_status === "sent",
+    `status esperado sent, recebido ${JSON.stringify(update.payload.last_delivery_status)}`);
+  assert(typeof update.payload.last_delivery_at === "string", "a data do desfecho deve ser gravada");
+  assert(update.payload.last_delivery_error === null, "sucesso não guarda motivo");
+});
+
+Deno.test("dash085: envio parcial grava status partial com motivo, sem endereços", async () => {
+  const mock = serviceMock({
+    config: { ...fullConfig("daily"), recipients: ["ti@promobrindes.com.br", "gestor@promobrindes.com.br"] },
+  });
+  const resend = withResendStub([200, 500]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 207, `esperado 207, recebido ${res.status}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  const update = mock.updates.find((u) => u.table === "scheduled_report_configs");
+  assert(update?.payload.last_delivery_status === "partial",
+    `status esperado partial, recebido ${JSON.stringify(update?.payload)}`);
+  const motivo = String(update?.payload.last_delivery_error ?? "");
+  assert(motivo.length > 0, "parcial precisa de motivo legível");
+  assert(!motivo.includes("@"), `motivo não pode conter endereço: ${motivo}`);
+});
+
+Deno.test("dash085: falha total grava status failed e o ciclo NÃO avança", async () => {
+  const mock = serviceMock({ config: fullConfig("daily") });
+  const resend = withResendStub([500]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 502, `esperado 502, recebido ${res.status}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  const registro = mock.updates.find((u) => u.table === "scheduled_report_configs");
+  assert(registro?.payload.last_delivery_status === "failed",
+    `status esperado failed, recebido ${JSON.stringify(registro?.payload)}`);
+  assert(registro?.payload.next_send_at === undefined, "falha total não avança o ciclo");
+  assert(registro?.payload.last_sent_at === undefined, "falha total não marca last_sent_at");
+});
+
+Deno.test("dash085: provedor não configurado grava failed com motivo", async () => {
+  const mock = serviceMock({ config: fullConfig("daily") });
+  const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  assert(res.status === 503, `esperado 503, recebido ${res.status}`);
+  const registro = mock.updates.find((u) => u.table === "scheduled_report_configs");
+  assert(registro?.payload.last_delivery_status === "failed",
+    `status esperado failed, recebido ${JSON.stringify(registro?.payload)}`);
+  assert(registro?.payload.last_delivery_error === "Provedor de e-mail não configurado",
+    `motivo inesperado: ${JSON.stringify(registro?.payload.last_delivery_error)}`);
+});
+
+Deno.test("dash085: dono sem permissão grava forbidden na config", async () => {
+  const mock = serviceMock({ config: fullConfig("weekly"), ownerRoles: [] });
+  const resend = withResendStub([200]);
+  try {
+    const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+    assert(res.status === 403, `esperado 403, recebido ${res.status}`);
+    assert(resend.calls.length === 0, "nada pode ser enviado");
+  } finally {
+    resend.restore();
+  }
+  const registro = mock.updates.find(
+    (u) => u.table === "scheduled_report_configs" && u.payload.last_delivery_status === "forbidden",
+  );
+  assert(registro, `forbidden deve ser gravado: ${JSON.stringify(mock.updates)}`);
+  assert(typeof registro.payload.last_delivery_error === "string", "o bloqueio precisa de motivo na tela");
+});
+
+Deno.test("dash085: tabela legada scheduled_reports não recebe as colunas novas", async () => {
+  const mock = serviceMock({
+    report: { id: "legado-1", name: "Legado", report_type: "dashboard_summary", frequency: "weekly", recipients: ["ti@promobrindes.com.br"] },
+  });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(
+        makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } }),
+        { supabase: mock.supabase, cronSecret: "segredo" },
+      );
+      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  for (const update of mock.updates) {
+    assert(!("last_delivery_status" in update.payload), `coluna nova vazou para ${update.table}: ${JSON.stringify(update.payload)}`);
   }
 });
