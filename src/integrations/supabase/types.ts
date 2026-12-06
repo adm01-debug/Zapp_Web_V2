@@ -2405,6 +2405,9 @@ export type Database = {
           id: string
           is_done: boolean
           is_pinned: boolean
+          promise_condition: string | null
+          promise_owner_id: string | null
+          promise_status: string
           updated_at: string
         }
         Insert: {
@@ -2417,6 +2420,9 @@ export type Database = {
           id?: string
           is_done?: boolean
           is_pinned?: boolean
+          promise_condition?: string | null
+          promise_owner_id?: string | null
+          promise_status?: string
           updated_at?: string
         }
         Update: {
@@ -2429,6 +2435,9 @@ export type Database = {
           id?: string
           is_done?: boolean
           is_pinned?: boolean
+          promise_condition?: string | null
+          promise_owner_id?: string | null
+          promise_status?: string
           updated_at?: string
         }
         Relationships: [
@@ -8075,6 +8084,9 @@ export type Database = {
           frequency: string
           id: string
           is_active: boolean
+          last_delivery_at: string | null
+          last_delivery_error: string | null
+          last_delivery_status: string | null
           last_sent_at: string | null
           name: string
           next_send_at: string | null
@@ -8089,6 +8101,9 @@ export type Database = {
           frequency?: string
           id?: string
           is_active?: boolean
+          last_delivery_at?: string | null
+          last_delivery_error?: string | null
+          last_delivery_status?: string | null
           last_sent_at?: string | null
           name: string
           next_send_at?: string | null
@@ -8135,6 +8150,9 @@ export type Database = {
           frequency: string
           id: string
           is_active: boolean | null
+          last_delivery_at: string | null
+          last_delivery_error: string | null
+          last_delivery_status: string | null
           last_sent_at: string | null
           name: string
           next_send_at: string | null
@@ -8149,6 +8167,9 @@ export type Database = {
           frequency?: string
           id?: string
           is_active?: boolean | null
+          last_delivery_at?: string | null
+          last_delivery_error?: string | null
+          last_delivery_status?: string | null
           last_sent_at?: string | null
           name: string
           next_send_at?: string | null
@@ -13394,6 +13415,23 @@ export type Database = {
         Args: { p_since: string; p_agent_id?: string | null }
         Returns: Json
       }
+      multiplix_pressao_de_contato: {
+        Args: { p_company_ids: string[]; p_dias?: number }
+        Returns: {
+          acionamentos: number
+          canal_marketing: number
+          canal_operacional: number
+          company_id: string
+          em_conversa: boolean
+          empresa: string
+          origens: string[]
+          ultimo_acionamento: string
+        }[]
+      }
+      sla_first_response_metrics: {
+        Args: { p_since?: string | null }
+        Returns: Json
+      }
       decide_talkx_ab_winner: {
         Args: { p_campaign_id: string; p_variant_id?: string }
         Returns: Json
@@ -15082,6 +15120,7 @@ export type Database = {
           p_content: string
           p_custom_variables: string[]
           p_expected_updated_at: string
+          p_interactive?: Json | null
           p_media_type: string
           p_media_url: string
           p_name: string
@@ -15616,6 +15655,12 @@ export type Database = {
         Args: { p_campaign_id: string }
         Returns: undefined
       }
+      // X075: dicas da tela 07 calculadas no servidor (migration
+      // 20261011003014_talkx_v4_insights_rules.sql).
+      talkx_insights: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       talkx_match_optout: { Args: { p_text: string }; Returns: string }
       talkx_monitor_panel: {
         Args: {
@@ -15878,6 +15923,7 @@ export type Database = {
           p_custom_variables: string[]
           p_description: string
           p_expected_updated_at: string
+          p_interactive?: Json | null
           p_media_type: string
           p_media_url: string
           p_name: string
