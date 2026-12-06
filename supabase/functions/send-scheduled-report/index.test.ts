@@ -4,7 +4,7 @@
 // rejeitado; admin/supervisor e cron válido admitidos; zero lookup de
 // relatório / Resend / efeito service-role após rejeição; usuário comum não
 // recebe reportData.
-import { handleScheduledReport, isTrustedRecipient, nextScheduledSend, occurrenceKeyFor, resolveTrustedDomains } from "./index.ts";
+import { handleScheduledReport, isTrustedRecipient, nextScheduledSend, occurrenceKeyFor, reportWindow, resolveTrustedDomains } from "./index.ts";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -58,6 +58,11 @@ function serviceMock(opts: {
   updateError?: unknown;
   updateRows?: unknown[];
   slaRows?: unknown[];
+  /**
+   * DASH-086/IA-068: linhas de `conversation_analyses` usadas na média da
+   * satisfação ESTIMADA (a série de sentimento vem de `sentiment_trend`).
+   */
+  analysesRows?: unknown[];
   /** DASH-084: resposta de `claim_scheduled_report`. Default = reivindicado. */
   claim?: unknown;
   claimError?: unknown;
@@ -80,7 +85,14 @@ function serviceMock(opts: {
     select: () => qb,
     // `.gte()` é o terminal da consulta de SLA; roteia para as linhas semeadas
     // quando o teste as fornece (senão mantém o encadeamento antigo).
-    gte: () => (opts.slaRows === undefined ? qb : Promise.resolve({ data: opts.slaRows, error: null })),
+    // DASH-086: o terminal roteia pela tabela — `conversation_sla` (SLA),
+    // `conversation_analyses` (satisfação estimada) — ou segue o encadeamento.
+    gte: () => {
+      if (currentTable === "conversation_analyses" && opts.analysesRows !== undefined) {
+        return Promise.resolve({ data: opts.analysesRows, error: null });
+      }
+      return opts.slaRows === undefined ? qb : Promise.resolve({ data: opts.slaRows, error: null });
+    },
     eq: () => qb,
     order: () => qb,
     in: () => qb,
@@ -1146,9 +1158,13 @@ function analyticsReport(recipients: string[] = []) {
 Deno.test("ia068: nota ausente não entra na média da satisfação estimada (antes virava 3)", async () => {
   const mock = serviceMock({
     report: analyticsReport(),
-    slaRows: [{ customer_satisfaction: 5 }, { customer_satisfaction: null }, { customer_satisfaction: 4 }],
+    analysesRows: [{ customer_satisfaction: 5 }, { customer_satisfaction: null }, { customer_satisfaction: 4 }],
   });
-  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+  // DASH-086: o total de análises vem da série de sentimento (RPC).
+  const rpc = rpcClientMock({
+    sentiment_trend: [{ dia: "2026-03-10", total: 3, positivos: 2, neutros: 0, negativos: 1, media: 0.6, indice: 0.33 }],
+  });
+  const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo", rpcClient: rpc.client });
   const body = await res.json();
   assert(res.status === 200, `esperado 200, recebido ${res.status}`);
   assert(body.reportData.avgSatisfaction === "4.5", `média deve ser 4.5 (não 4.0): ${JSON.stringify(body.reportData)}`);
@@ -1158,7 +1174,7 @@ Deno.test("ia068: nota ausente não entra na média da satisfação estimada (an
 Deno.test("ia068: nenhuma nota estimada → 'N/A' (nunca 3.0)", async () => {
   const mock = serviceMock({
     report: analyticsReport(),
-    slaRows: [{ customer_satisfaction: null }, {}],
+    analysesRows: [{ customer_satisfaction: null }, {}],
   });
   const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
   const body = await res.json();
@@ -1192,7 +1208,7 @@ Deno.test("ia023: nenhuma nota de sentimento → 'N/A' (nunca 50 nem 0)", async 
 Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () => {
   const mock = serviceMock({
     report: analyticsReport(["a@promobrindes.com.br"]),
-    slaRows: [{ customer_satisfaction: 4 }],
+    analysesRows: [{ customer_satisfaction: 4 }],
   });
   const resend = withResendStub([200]);
   try {
@@ -1206,4 +1222,146 @@ Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () 
   } finally {
     resend.restore();
   }
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// DASH-086 — o relatório usa as MESMAS RPCs do Dashboard (nunca recalculando por
+// conta própria) e a janela segue a FREQUÊNCIA (antes era sempre 7 dias, até no
+// "diário"), sem leitura sem paginação e sem os defaults `|| 50`/`|| 3`.
+// ──────────────────────────────────────────────────────────────────────────────────
+
+/** Dublê das RPCs do dashboard: responde por nome e guarda os argumentos. */
+function rpcClientMock(answers: Record<string, unknown | { error: string }> = {}) {
+  const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
+  const client = {
+    rpc: (name: string, args: Record<string, unknown>) => {
+      calls.push({ name, args });
+      const answer = answers[name];
+      if (answer && typeof answer === "object" && "error" in (answer as Record<string, unknown>)) {
+        return Promise.resolve({ data: null, error: { message: String((answer as { error: string }).error) } });
+      }
+      return Promise.resolve({ data: answer ?? null, error: null });
+    },
+  };
+  return { client, calls };
+}
+
+Deno.test("dash086: janela segue a frequência (diário = 1 dia, semanal = 7, mensal = 1 mês)", () => {
+  const now = new Date("2026-03-10T15:00:00Z");
+  assert(reportWindow("daily", now).days === 1, "diário = 1 dia");
+  assert(reportWindow("weekly", now).days === 7, "semanal = 7 dias");
+  assert(reportWindow("biweekly", now).days === 14, "quinzenal = 14 dias");
+  assert(reportWindow("monthly", now).days >= 28 && reportWindow("monthly", now).days <= 31, "mensal = 1 mês");
+  assert(reportWindow("a_cada_minuto", now).days === 7, "desconhecida mantém 7 dias");
+});
+
+Deno.test("dash086: resumo usa dashboard_kpi/dashboard_contact_counts na janela da frequência", async () => {
+  const rpc = rpcClientMock({
+    dashboard_kpi: { resolvedToday: 12, resolvedYesterday: 9, avgResponseToday: 45, slaBreachedToday: 2, answeredTodayCount: 30, answeredYesterdayCount: 25 },
+    dashboard_contact_counts: { total: 300, open: 40, pending: 7 },
+  });
+  const mock = serviceMock({ config: configWith({ report_type: "full", frequency: "daily" }) });
+  const resend = withResendStub([200]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let body: any = {};
+  try {
+    await withResendKey("chave-de-teste", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), {
+        supabase: mock.supabase, cronSecret: "segredo", rpcClient: rpc.client,
+      });
+      body = await res.json();
+      assert(res.status === 200, `esperado 200, recebido ${res.status}: ${JSON.stringify(body)}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(body.reportData.newContacts === 12, `resolvidas deve vir da RPC: ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.waitingInQueue === 7, `fila deve vir da RPC: ${JSON.stringify(body.reportData)}`);
+  assert(!("totalMessages" in body.reportData), "não deve mais contar mensagens por conta própria");
+  const names = rpc.calls.map((c) => c.name);
+  assert(names.includes("dashboard_kpi") && names.includes("dashboard_contact_counts"),
+    `RPCs do dashboard esperadas: ${JSON.stringify(names)}`);
+  const kpiArgs = rpc.calls.find((c) => c.name === "dashboard_kpi")!.args;
+  const lenDays = (new Date(String(kpiArgs.p_until)).getTime() - new Date(String(kpiArgs.p_from)).getTime()) / 86_400_000;
+  assert(Math.round(lenDays) === 1, `janela do diário deve ter 1 dia: ${String(kpiArgs.p_from)} → ${String(kpiArgs.p_until)}`);
+});
+
+Deno.test("dash086: RPC com erro não vira número — a seção fica 'N/A'", async () => {
+  const rpc = rpcClientMock({
+    dashboard_kpi: { error: "boom" },
+    dashboard_contact_counts: { error: "boom" },
+  });
+  const mock = serviceMock({ config: configWith({ report_type: "full", frequency: "weekly" }) });
+  const resend = withResendStub([200]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let body: any = {};
+  try {
+    await withResendKey("chave-de-teste", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), {
+        supabase: mock.supabase, cronSecret: "segredo", rpcClient: rpc.client,
+      });
+      body = await res.json();
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(body.reportData.newContacts === "N/A", `sem RPC o número é 'N/A': ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.totalContacts === "N/A", `sem RPC o total é 'N/A': ${JSON.stringify(body.reportData)}`);
+});
+
+Deno.test("dash086: performance usa dashboard_leaderboard e respeita o período", async () => {
+  const rpc = rpcClientMock({
+    dashboard_leaderboard: [
+      { name: "Ana", messages_handled: 42, conversations_resolved: 7, avg_response_time: 60, satisfaction: 95, level: 3, xp: 910 },
+    ],
+  });
+  const mock = serviceMock({ config: configWith({ report_type: "performance", frequency: "daily" }) });
+  const resend = withResendStub([200]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let body: any = {};
+  try {
+    await withResendKey("chave-de-teste", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), {
+        supabase: mock.supabase, cronSecret: "segredo", rpcClient: rpc.client,
+      });
+      body = await res.json();
+      assert(res.status === 200, `esperado 200, recebido ${res.status}: ${JSON.stringify(body)}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  const agents = body.reportData.agents;
+  assert(Array.isArray(agents) && agents.length === 1 && agents[0].name === "Ana", `ranking da RPC: ${JSON.stringify(agents)}`);
+  const call = rpc.calls.find((c) => c.name === "dashboard_leaderboard");
+  assert(call?.args.p_period === "today", `diário → período 'today': ${JSON.stringify(call?.args)}`);
+});
+
+Deno.test("dash086: conversas usam sentiment_trend (sem default 50 quando a nota não existe)", async () => {
+  const rpc = rpcClientMock({
+    sentiment_trend: [
+      { dia: "2026-03-09", total: 4, positivos: 3, neutros: 0, negativos: 1, media: 0.7, indice: 0.5 },
+      { dia: "2026-03-10", total: 2, positivos: 0, neutros: 2, negativos: 0, media: 0.1, indice: 0 },
+    ],
+  });
+  const mock = serviceMock({ config: configWith({ report_type: "conversations", frequency: "daily" }) });
+  const resend = withResendStub([200]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let body: any = {};
+  try {
+    await withResendKey("chave-de-teste", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), {
+        supabase: mock.supabase, cronSecret: "segredo", rpcClient: rpc.client,
+      });
+      body = await res.json();
+      assert(res.status === 200, `esperado 200, recebido ${res.status}: ${JSON.stringify(body)}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(body.reportData.totalAnalyses === 6, `análises somadas da série: ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.negativeAnalyses === 1, `negativos da série: ${JSON.stringify(body.reportData)}`);
+  assert(body.reportData.sentimentIndex === 33, `índice = (3-1)/6 = 33%: ${JSON.stringify(body.reportData)}`);
+  // A série do Dashboard manda na contagem/índice (DASH-086), mas a média de
+  // sentimento continua vindo das análises reais (IA-023): sem nota → "N/A", nunca 50.
+  assert(body.reportData.avgSentiment === "N/A", `sem nota de sentimento deve ser N/A: ${JSON.stringify(body.reportData)}`);
 });
