@@ -3920,6 +3920,7 @@
     "useCreateMultiplixDispatch",
     "useCreateTeamConversation",
     "useCrisisRoomMetrics",
+    "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -4550,6 +4551,7 @@
     "fn_send_audio_meme",
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
+    "get_crm_sync_health",
     "get_department_whatsapp_mode",
     "get_identity_matrix",
     "get_inbox_contact_summaries",
@@ -9090,9 +9092,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 4,
-   "testes": 2,
-   "linhas": 648,
+   "arquivos": 5,
+   "testes": 3,
+   "linhas": 750,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9100,6 +9102,7 @@
    "hooks_locais": [
     "useAiKillSwitch",
     "useAuth",
+    "useCrmSyncHealth",
     "useEvaluatedFeatureFlags",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -9119,6 +9122,7 @@
    ],
    "hooks_definidos": [
     "useAiKillSwitch",
+    "useCrmSyncHealth",
     "useMatrizDeIdentidades",
     "useSearchInsights",
     "useSupervisorQueue"
@@ -9139,6 +9143,7 @@
    "rpcs": [
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
+    "get_crm_sync_health",
     "get_identity_matrix",
     "get_inbox_contact_summaries",
     "log_audit_event",
@@ -9165,12 +9170,14 @@
      "whatsapp_connections"
     ],
     "rpcs": [
+     "get_crm_sync_health",
      "get_identity_matrix",
      "search_insights"
     ]
    },
    "importado_por_outros_modulos": [
-    "components/admin"
+    "components/admin",
+    "pages/admin-telemetria"
    ],
    "depende_de_modulos": [
     "hooks/auth",
@@ -13139,6 +13146,7 @@
     "useCreateTeamConversation",
     "useCrisisRoomMetrics",
     "useCriticalDataPrefetch",
+    "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -13869,6 +13877,7 @@
     "fn_send_audio_meme",
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
+    "get_crm_sync_health",
     "get_department_whatsapp_mode",
     "get_identity_matrix",
     "get_inbox_contact_summaries",
@@ -15666,7 +15675,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3214,
+   "linhas": 3220,
    "itens_menu": [
     "Telemetria BD"
    ],
@@ -15839,6 +15848,7 @@
     "useCreateMultiplixDispatch",
     "useCreateTeamConversation",
     "useCrisisRoomMetrics",
+    "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -16496,6 +16506,7 @@
     "fn_send_audio_meme",
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
+    "get_crm_sync_health",
     "get_department_whatsapp_mode",
     "get_identity_matrix",
     "get_inbox_contact_summaries",
@@ -16936,22 +16947,25 @@
   },
   {
    "modulo": "pages/admin-telemetria",
-   "arquivos": 6,
-   "testes": 2,
-   "linhas": 534,
+   "arquivos": 7,
+   "testes": 3,
+   "linhas": 654,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 6,
    "hooks_locais": [
-    "useClientErrors"
+    "useClientErrors",
+    "useCrmSyncHealth"
    ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
     "audit_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_crm_sync_health"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [],
@@ -16970,6 +16984,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "hooks/admin",
     "hooks/system",
     "lib"
    ],
@@ -17313,6 +17328,7 @@
     "useCreateMultiplixDispatch",
     "useCreateTeamConversation",
     "useCrisisRoomMetrics",
+    "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -17984,6 +18000,7 @@
     "fn_send_audio_meme",
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
+    "get_crm_sync_health",
     "get_department_whatsapp_mode",
     "get_identity_matrix",
     "get_inbox_contact_summaries",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2991,
+ "total": 2993,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2687
+  "unit": 2689
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2246
+   "arquivos": 2248
   },
   {
    "padrao": "outro",
@@ -17615,6 +17615,16 @@
    "casos": 14
   },
   {
+   "arquivo": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/hooks/admin/useCrmSyncHealth.ts",
+    "src/lib/rlsError.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -23390,6 +23400,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/hooks/admin/useCrmSyncHealth.ts",
+    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
    "tipo": "unit",
    "linhas": 78,
@@ -28320,6 +28340,7 @@
   "src/features/talk-me/TalkMeView.tsx": 1,
   "src/features/talk-me/types.ts": 2,
   "src/features/talk-me/useTalkMeQueue.ts": 2,
+  "src/hooks/admin/useCrmSyncHealth.ts": 2,
   "src/hooks/admin/useSearchInsights.ts": 1,
   "src/hooks/admin/useSupervisorQueue.ts": 1,
   "src/hooks/agents/useAgentWorkload.ts": 1,
@@ -28849,7 +28870,7 @@
   "src/lib/redactPII.ts": 1,
   "src/lib/reload-blockers.ts": 4,
   "src/lib/retry.ts": 1,
-  "src/lib/rlsError.ts": 3,
+  "src/lib/rlsError.ts": 4,
   "src/lib/runGuard.ts": 1,
   "src/lib/scheduledReportSchedule.ts": 1,
   "src/lib/secureRandom.ts": 5,
@@ -28899,6 +28920,7 @@
   "src/pages/VerifyEmail.tsx": 2,
   "src/pages/ViewRouter.tsx": 6,
   "src/pages/admin-telemetria/ClientErrorsPanel.tsx": 1,
+  "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": 1,
   "src/pages/admin-telemetria/TelemetryTable.tsx": 1,
   "src/pages/admin-telemetria/telemetryUtils.tsx": 2,
   "src/pages/admin/RateLimitDashboard.tsx": 2,

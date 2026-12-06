@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5c094928f4e8829f5f1b0163b74791b04ea09020",
+  "sha": "835fa2d6b613c2f8371fcd23801a54886659962d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 10:21 UTC",
-  "files_total": 15006,
-  "code_files": 8508,
-  "code_lines": 1285535
+  "generated_at": "2026-12-06 10:39 UTC",
+  "files_total": 15010,
+  "code_files": 8512,
+  "code_lines": 1286007
  },
  "version": "1.3.2",
- "facts_hash": "dfbacd5858cba5f6",
+ "facts_hash": "99da930064817bd8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2628,
-   ".ts": 2149,
+   ".tsx": 2631,
+   ".ts": 2150,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -71752,8 +71752,10 @@
      "audit_logs"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 23
+    "rpc_transitive": [
+     "get_crm_sync_health"
+    ],
+    "deps_count": 27
    },
    {
     "path": "",
@@ -75677,6 +75679,10 @@
     "file": "src/hooks/admin/useAiKillSwitch.ts"
    },
    {
+    "name": "useCrmSyncHealth",
+    "file": "src/hooks/admin/useCrmSyncHealth.ts"
+   },
+   {
     "name": "useMatrizDeIdentidades",
     "file": "src/hooks/admin/useMatrizDeIdentidades.ts"
    },
@@ -79252,8 +79258,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1125,
-   "lines": 182646,
+   "files": 1127,
+   "lines": 182892,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79372,6 +79378,7 @@
     "slaAlertPreferencesMock.ts: slaAlertPreferencesCfg, resetSlaAlertPreferences, slaAlertPreferencesMock",
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
+    "useCrmSyncHealth.ts: CrmSyncHealth, mapCrmSyncHealth, crmSyncPrecisaDeAtencao, useCrmSyncHealth",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
@@ -79406,8 +79413,7 @@
     "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate",
     "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours",
     "useBusinessHoursCheck.ts: getSaoPauloDayOfWeek, useBusinessHoursCheck",
-    "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint",
-    "useClientWallet.ts: useClientWallet"
+    "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -79764,8 +79770,8 @@
   },
   {
    "module": "src/pages",
-   "files": 84,
-   "lines": 12230,
+   "files": 86,
+   "lines": 12456,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -79806,6 +79812,7 @@
     "useRolesPageState.ts: UserWithRole, useRolesPageState",
     "useTrustedDomains.ts: TRUSTED_DOMAINS_QUERY_KEY, PROVISIONAMENTO_QUERY_KEY, ProvisionEvent, useTrustedDomains, useProvisionamentoRecente",
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
+    "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
     "TelemetryTable.tsx: TelemetryTable",
     "TelemetryTopOffenders.tsx: TelemetryTopOffenders",
@@ -79916,17 +79923,17 @@
     "src/pages/admin/__tests__/trustedDomains.test.ts",
     "src/pages/admin/__tests__/useRolesPageState.adminSetRole.test.ts",
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
+    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
     "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
     "src/pages/admin-telemetria/TelemetryTable.tsx",
     "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
     "src/pages/admin-telemetria/telemetryTypes.ts",
     "src/pages/admin-telemetria/telemetryUtils.tsx",
     "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
+    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
     "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
     "src/pages/queue-details/QueueContactsTable.tsx",
-    "src/pages/queue-details/QueueMetricsCards.tsx",
-    "src/pages/queue-details/queueMetrics.ts",
-    "src/pages/queue-details/__tests__/QueueDetails.configurar.test.tsx"
+    "src/pages/queue-details/QueueMetricsCards.tsx"
    ]
   },
   {
@@ -86173,6 +86180,7 @@
     "src/hooks/chat/useConversationTabCounts.ts"
    ],
    "get_crm_sync_health": [
+    "src/hooks/admin/useCrmSyncHealth.ts",
     "supabase/functions/crm-integration/index.ts"
    ],
    "get_department_whatsapp_mode": [
@@ -103486,6 +103494,14 @@
    {
     "file": "src/hooks/admin/useAiKillSwitch.ts",
     "text": "APENAS as linhas que existem: a ausência de `ai.capability.chatbot_l1` vale"
+   },
+   {
+    "file": "src/hooks/admin/useCrmSyncHealth.ts",
+    "text": "produção (somente leitura): 474 pendentes, 6 falhas, 1 em carta morta, 0 concluídos nas"
+   },
+   {
+    "file": "src/hooks/admin/useCrmSyncHealth.ts",
+    "text": "A recusa não pode virar \"fila vazia\": vira erro com o texto único de acesso negado."
    },
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
@@ -199785,6 +199801,46 @@
     "name": "falha passageira (500) não trava: a próxima abertura tenta de novo"
    },
    {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "useCrmSyncHealth"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "chama a RPC get_crm_sync_health sem argumento"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "entrega as contagens da fila no formato da tela"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "recusa do servidor vira acesso negado, sem resumo nenhum"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "mapCrmSyncHealth"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "contagem em texto vira número"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "resposta vazia ou suja não inventa número nem data"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "crmSyncPrecisaDeAtencao"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "fila limpa não exige atenção"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "falha, carta morta, sucesso sem vínculo ou espera de 1h exigem atenção"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
     "name": "parseSearchInsights"
    },
@@ -224859,6 +224915,26 @@
    {
     "file": "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
     "name": "a tabela sozinha também não anuncia bom desempenho com leitura em erro"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "CrmSyncHealthPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "enquanto mede, não afirma que a fila está em dia"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "recusa aparece como recusa, não como fila vazia"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "mostra a medida real e avisa que a fila exige atenção"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "fila limpa diz que está em dia e não inventa espera"
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
@@ -371637,6 +371713,26 @@
     "useAiKillSwitch"
    ]
   },
+  "src/hooks/admin/useCrmSyncHealth.ts": {
+   "path": "src/hooks/admin/useCrmSyncHealth.ts",
+   "lines": 102,
+   "exports": [
+    "interface CrmSyncHealth",
+    "function mapCrmSyncHealth",
+    "function crmSyncPrecisaDeAtencao",
+    "function useCrmSyncHealth"
+   ],
+   "rpc": [
+    "get_crm_sync_health"
+   ],
+   "rule_comments": [
+    "produção (somente leitura): 474 pendentes, 6 falhas, 1 em carta morta, 0 concluídos nas",
+    "A recusa não pode virar \"fila vazia\": vira erro com o texto único de acesso negado."
+   ],
+   "hooks": [
+    "useCrmSyncHealth"
+   ]
+  },
   "src/hooks/admin/useMatrizDeIdentidades.ts": {
    "path": "src/hooks/admin/useMatrizDeIdentidades.ts",
    "lines": 121,
@@ -371774,6 +371870,27 @@
    "pagination": [
     "1000",
     "500"
+   ]
+  },
+  "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx": {
+   "path": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+   "lines": 144,
+   "is_test": true,
+   "rule_comments": [
+    "* Medida real de produção em 06/12/2026 (consulta somente leitura). */"
+   ],
+   "doc": "`get_crm_sync_health` existia no banco sem nenhuma tela chamando. Este teste trava: 1) a RPC é chamada pelo nome, sem argumento; 2) as chaves em snake_case do `jsonb` viram o formato da tela; 3) recusa do servidor (42501) vira o texto único de acesso negado — e NUNCA \"fila vazia\"; 4) o veredito \"pre …",
+   "tests": [
+    "useCrmSyncHealth",
+    "chama a RPC get_crm_sync_health sem argumento",
+    "entrega as contagens da fila no formato da tela",
+    "recusa do servidor vira acesso negado, sem resumo nenhum",
+    "mapCrmSyncHealth",
+    "contagem em texto vira número",
+    "resposta vazia ou suja não inventa número nem data",
+    "crmSyncPrecisaDeAtencao",
+    "fila limpa não exige atenção",
+    "falha, carta morta, sucesso sem vínculo ou espera de 1h exigem atenção"
    ]
   },
   "src/hooks/admin/__tests__/useSearchInsights.test.ts": {
@@ -408826,7 +408943,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 207,
+   "lines": 213,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -410386,6 +410503,13 @@
     "regra do dono proíbe tirar informação do sistema; a tela só lê e mostra."
    ]
   },
+  "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": {
+   "path": "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+   "lines": 120,
+   "exports": [
+    "function CrmSyncHealthPanel"
+   ]
+  },
   "src/pages/admin-telemetria/TelemetryStatsCards.tsx": {
    "path": "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "lines": 61,
@@ -410477,6 +410601,19 @@
     "sucesso com registros: tabela aparece, sem erro e sem vazio",
     "refetch que falha com dados em cache: avisa defasagem e não finge bom desempenho",
     "a tabela sozinha também não anuncia bom desempenho com leitura em erro"
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "doc": "A aba \"Sincronização CRM\" é a primeira tela a mostrar `get_crm_sync_health`. Esta prova trava os três estados que importam: medindo, recusa (nunca \"fila em dia\") e a medida real de produção — 474 esperando, 6 falhas, 1 em carta morta e o item mais antigo há ~70 dias.",
+   "tests": [
+    "CrmSyncHealthPanel",
+    "enquanto mede, não afirma que a fila está em dia",
+    "recusa aparece como recusa, não como fila vazia",
+    "mostra a medida real e avisa que a fila exige atenção",
+    "fila limpa diz que está em dia e não inventa espera"
    ]
   },
   "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts": {
@@ -446521,10 +446658,23 @@
   }
  },
  "git": {
-  "sha": "5c094928f4e8829f5f1b0163b74791b04ea09020",
+  "sha": "835fa2d6b613c2f8371fcd23801a54886659962d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "835fa2d",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)",
+    "files": [
+     "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+     "src/hooks/admin/useCrmSyncHealth.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx"
+    ]
+   },
    {
     "sha": "5c09492",
     "date": "2026-12-06",
@@ -446867,27 +447017,12 @@
      "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
      "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql"
     ]
-   },
-   {
-    "sha": "ffb3185",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx",
-     "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
-     "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
-     "src/hooks/analytics/useRealtimeDashboard.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261204100000_dash036_contagem_ativas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    4
+    3
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -446896,6 +447031,26 @@
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/admin/useCrmSyncHealth.ts",
+    1
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    1
    ],
    [
     "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
@@ -446943,26 +447098,6 @@
    ],
    [
     "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/system/useFeatureFlag.ts",
-    1
-   ],
-   [
-    "src/components/team-chat/RequestDepartmentAccess.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/TeamChatPanel.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
     1
    ]
   ]

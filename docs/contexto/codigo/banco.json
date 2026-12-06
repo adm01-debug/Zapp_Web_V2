@@ -33483,7 +33483,7 @@
   {
    "nome": "get_crm_sync_health",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "get_department_whatsapp_mode",

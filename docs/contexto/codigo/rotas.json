@@ -178,6 +178,7 @@
     "useCreateMultiplixDispatch",
     "useCreateTeamConversation",
     "useCrisisRoomMetrics",
+    "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -790,6 +791,7 @@
     "useCreateMultiplixDispatch",
     "useCreateTeamConversation",
     "useCrisisRoomMetrics",
+    "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -1382,6 +1384,7 @@
     "fn_send_audio_meme",
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
+    "get_crm_sync_health",
     "get_department_whatsapp_mode",
     "get_identity_matrix",
     "get_inbox_contact_summaries",
@@ -1606,7 +1609,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1704
+   "arquivos_puxados": 1706
   },
   {
    "protegida": false,
@@ -9236,17 +9239,21 @@
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
     "useClientErrors",
+    "useCrmSyncHealth",
     "useMemo",
     "useQuery"
    ],
    "hooks_locais": [
-    "useClientErrors"
+    "useClientErrors",
+    "useCrmSyncHealth"
    ],
    "tabelas": [
     "audit_logs",
     "query_telemetry"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_crm_sync_health"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -9254,7 +9261,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 27
   },
   {
    "id": "themes",

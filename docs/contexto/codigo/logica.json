@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 420,
+   "usado_por": 421,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -3214,9 +3214,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/dashboard"
+    "components/dashboard",
+    "pages/admin-telemetria"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -4862,7 +4863,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -4871,7 +4872,7 @@
     "hooks/security",
     "hooks/system"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

@@ -8,11 +8,11 @@
   ],
   "componentes": [
    "src/components (936)",
-   "src/pages (31)",
+   "src/pages (32)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (473)",
+   "src/hooks (474)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2246)",
+   "co-localizado (__tests__) (2248)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (976)"
+  ".tsx (977)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)",
    "Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)",
    "feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)",
    "Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)",
-   "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)",
-   "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)"
+   "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
