@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useTextToSpeech } from '@/hooks/communication/useTextToSpeech';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useSendTeamMessage, useDeleteTeamMessage, useEditTeamMessage, useToggleMuteConversation, TeamMessage, TeamConversation } from '@/hooks/chat/useTeamChat';
-import { useRenameConversation, useRemoveConversationMember, useLeaveConversation, useDeleteConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
+import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRole, useLeaveConversation, useDeleteConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 // eslint-disable-next-line no-restricted-imports
@@ -112,6 +112,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const muteMutation = useToggleMuteConversation();
   const renameConvMutation = useRenameConversation();
   const removeMemberMutation = useRemoveConversationMember();
+  const setMemberRoleMutation = useSetTeamMemberRole();
   const leaveMutation = useLeaveConversation();
   const deleteConvMutation = useDeleteConversation();
   const flagsMutation = useSetTeamMemberFlags();
@@ -602,6 +603,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     muteMutation,
     renameConvMutation,
     removeMemberMutation,
+    setMemberRoleMutation,
     leaveMutation,
     deleteConvMutation,
     flagsMutation,
