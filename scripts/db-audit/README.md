@@ -29,6 +29,7 @@ container. Etapa 98 do plano: publicar aqui para nao perder de novo.
 | `gen-types.test.sh` | Shell local | Simula a CLI e prova que o gerador preserva linhas internas e deixa exatamente uma quebra de linha no EOF |
 | `supabase-snapshot-stats.test.sh` | Docker local | Extrai por AST o filtro real de `top_queries`, verifica 48 entradas no PostgreSQL 17 e prova que a fronteira antiga reprova 24 |
 | `gmail-cas-postgrest.test.sh` | Docker + Deno locais | Executa 7 casos de cursor e 1 de reset Gmail por HTTP real no PostgREST descartavel, com migrations reais e respostas Gmail sinteticas |
+| `sla-mon-servidor.test.sh` | Docker local | Prova o SLA-MON no PostgreSQL 17: conversa estourada vira alerta (warning/breached), rodar de novo nao duplica, conversa ja respondida nao alerta, a resposta fecha o alerta e anon/authenticated nao executam |
 | `talkx-engine-provider.test.sh` | Docker + Deno locais | Executa os 8 casos X034 do motor real contra PostgreSQL/PostgREST e o Evolution falso versionado |
 
 ## Uso
