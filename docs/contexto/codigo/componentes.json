@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 975,
+ "total": 976,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -5784,6 +5784,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/inbox/chat/MessageSendAttemptsList.tsx",
+   "exports": [
+    "MessageSendAttemptsList",
+    "MessageSendAttemptsListProps"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "dominio": "components/inbox",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/inbox/chat/MessageSendHistorySheet.tsx",
    "exports": [
     "MessageAttemptsTimeline",
@@ -5792,9 +5807,11 @@
     "MessageSendHistorySheetProps"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 142,
    "dominio": "components/inbox",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useMessageSendAttempts"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

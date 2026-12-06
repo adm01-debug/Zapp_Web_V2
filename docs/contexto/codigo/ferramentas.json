@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4779)",
+   "TypeScript (4782)",
    "Markdown (4014)",
    "SQL (3105)",
    "JSON (1939)",
@@ -3342,6 +3342,7 @@
    "is_contact_visible_to_user",
    "is_instance_paused",
    "is_within_business_hours",
+   "list_message_attempts_admin",
    "revoke_auth_sessions",
    "talkx_recipient_is_suppressed",
    "user_has_permission"

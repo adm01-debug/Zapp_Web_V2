@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf103a4a2e3ea11067de77581938b29630518ccb",
+  "commit": "10f89d79a1643ce1dc17ded9e1e958ff58e62d45",
   "branch": "main",
-  "data_commit": "2026-12-06T09:39:06Z",
+  "data_commit": "2026-12-06T10:05:30Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "10f89d79",
+    "data": "2026-12-06",
+    "assunto": "feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)"
+   },
    {
     "sha": "bf103a4a",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "8eae0a78",
     "data": "2026-12-05",
     "assunto": "docs(audits): backlog reverificado contra código e banco (05/12) (#3635)"
-   },
-   {
-    "sha": "f5a8168f",
-    "data": "2026-12-04",
-    "assunto": "fix(dashboard): alerta de sentimento carrega só os campos que a tela usa (DASH-020) (#3569)"
    }
   ],
-  "arquivos_mudados_7d": 870,
+  "arquivos_mudados_7d": 877,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 746
+    "mudancas": 752
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15155,
-  "arquivos_codigo": 5427,
-  "linhas_codigo": 1002164,
+  "arquivos_total": 15158,
+  "arquivos_codigo": 5430,
+  "linhas_codigo": 1002512,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 975,
-  "hooks": 559,
+  "componentes": 976,
+  "hooks": 560,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2990,
+  "testes": 2991,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2443,
-   "linhas": 415107
+   "arquivos": 2445,
+   "linhas": 415397
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1124,
-   "linhas": 182588
+   "arquivos": 1125,
+   "linhas": 182646
   },
   "src/i18n": {
    "arquivos": 2,

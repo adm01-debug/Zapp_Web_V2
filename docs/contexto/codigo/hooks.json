@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 559,
+ "total": 560,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -8455,6 +8455,31 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/inbox/useMessageSendAttempts.ts",
+   "hooks_exportados": [
+    "useMessageSendAttempts"
+   ],
+   "linhas": 58,
+   "dominio": "hooks/inbox",
+   "tabelas": [],
+   "rpcs": [
+    "list_message_attempts",
+    "list_message_attempts_admin"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery",
+    "useUserRole"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/inbox/chat/MessageSendAttemptsList.tsx",
+    "src/components/inbox/chat/MessageSendHistorySheet.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/inbox/useObjectionDetector.ts",
    "hooks_exportados": [
     "useObjectionDetector"
@@ -12508,7 +12533,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 49,
+   "usado_por": 50,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",

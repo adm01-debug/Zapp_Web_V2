@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bf103a4a2e3ea11067de77581938b29630518ccb",
+  "sha": "10f89d79a1643ce1dc17ded9e1e958ff58e62d45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 09:41 UTC",
-  "files_total": 15003,
-  "code_files": 8505,
-  "code_lines": 1285133
+  "generated_at": "2026-12-06 10:10 UTC",
+  "files_total": 15006,
+  "code_files": 8508,
+  "code_lines": 1285481
  },
  "version": "1.3.2",
- "facts_hash": "f45c68acad8452c0",
+ "facts_hash": "9472b6d53d57d4ff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2626,
-   ".ts": 2148,
+   ".tsx": 2628,
+   ".ts": 2149,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75322,7 +75322,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2445,
+  "components_count": 2447,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76771,6 +76771,10 @@
    {
     "name": "useMentionableProfileNames",
     "file": "src/hooks/inbox/useMentionableProfiles.ts"
+   },
+   {
+    "name": "useMessageSendAttempts",
+    "file": "src/hooks/inbox/useMessageSendAttempts.ts"
    },
    {
     "name": "useObjectionDetector",
@@ -78900,8 +78904,8 @@
   },
   {
    "module": "src/components",
-   "files": 2443,
-   "lines": 415107,
+   "files": 2445,
+   "lines": 415397,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79248,8 +79252,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1124,
-   "lines": 182588,
+   "files": 1125,
+   "lines": 182646,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86322,6 +86326,12 @@
    ],
    "link_email_crm_contact_guarded": [
     "supabase/functions/crm-integration/index.ts"
+   ],
+   "list_message_attempts": [
+    "src/hooks/inbox/useMessageSendAttempts.ts"
+   ],
+   "list_message_attempts_admin": [
+    "src/hooks/inbox/useMessageSendAttempts.ts"
    ],
    "list_multiplix_claimable_items": [
     "supabase/functions/multiplix-send/index.ts"
@@ -101685,6 +101695,10 @@
     "text": "* O balão não pode ficar vazio: sem ramo para `type === 'unsupported'` o `MessageBubble`"
    },
    {
+    "file": "src/components/inbox/chat/MessageSendAttemptsList.tsx",
+    "text": "de primeira (a Edge de envio só grava tentativa quando há claim) e também de quem não pode"
+   },
+   {
     "file": "src/components/inbox/chat/MessageSendHistorySheet.tsx",
     "text": "coluna/migration/Edge nova. O corte é a regra da casa `react-refresh/only-export-components`"
    },
@@ -104439,6 +104453,10 @@
    {
     "file": "src/hooks/inbox/useMentionableProfiles.ts",
     "text": "* Antes a lista vinha de um `select(...).eq('is_active', true).limit(20)` sem"
+   },
+   {
+    "file": "src/hooks/inbox/useMessageSendAttempts.ts",
+    "text": "o chamador não pode ver o contato da mensagem;"
    },
    {
     "file": "src/hooks/inbox/useObjectionDetector.ts",
@@ -168488,6 +168506,30 @@
    {
     "file": "src/components/inbox/chat/__tests__/MessageHoverToolbar.nao-lida.test.tsx",
     "name": "conversa sem mensagem do cliente avisa em vez de dizer sucesso"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+    "name": "029 — tentativas de entrega com o erro do provedor no Histórico de envio"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+    "name": "atendente: lê list_message_attempts e mostra desfecho, código e mensagem de cada tentativa"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+    "name": "admin: lê list_message_attempts_admin e expõe a resposta do provedor"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+    "name": "erro da RPC vira aviso na tela, não lista vazia"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+    "name": "mensagem que saiu de primeira: lista vazia é estado próprio"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+    "name": "mensagem do contato não tem envio: não chama RPC nem mostra a seção"
    },
    {
     "file": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.test.tsx",
@@ -338797,9 +338839,20 @@
     }
    ]
   },
+  "src/components/inbox/chat/MessageSendAttemptsList.tsx": {
+   "path": "src/components/inbox/chat/MessageSendAttemptsList.tsx",
+   "lines": 101,
+   "exports": [
+    "interface MessageSendAttemptsListProps",
+    "function MessageSendAttemptsList"
+   ],
+   "rule_comments": [
+    "de primeira (a Edge de envio só grava tentativa quando há claim) e também de quem não pode"
+   ]
+  },
   "src/components/inbox/chat/MessageSendHistorySheet.tsx": {
    "path": "src/components/inbox/chat/MessageSendHistorySheet.tsx",
-   "lines": 120,
+   "lines": 142,
    "exports": [
     "interface MessageAttemptsTimelineProps",
     "function MessageAttemptsTimeline",
@@ -339024,7 +339077,7 @@
   },
   "src/components/inbox/chat/messageSendTimeline.ts": {
    "path": "src/components/inbox/chat/messageSendTimeline.ts",
-   "lines": 208,
+   "lines": 211,
    "exports": [
     "interface MessageSendFields",
     "type SendTimelineState",
@@ -340040,7 +340093,7 @@
   },
   "src/components/inbox/chat/__tests__/MessageHoverToolbar.historico-envio.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/MessageHoverToolbar.historico-envio.test.tsx",
-   "lines": 183,
+   "lines": 191,
    "is_test": true,
    "tests": [
     "MessageHoverToolbar — Histórico de envio no menu da mensagem (SL-198/061)",
@@ -340061,9 +340114,22 @@
     "conversa sem mensagem do cliente avisa em vez de dizer sucesso"
    ]
   },
+  "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+   "lines": 148,
+   "is_test": true,
+   "tests": [
+    "029 — tentativas de entrega com o erro do provedor no Histórico de envio",
+    "atendente: lê list_message_attempts e mostra desfecho, código e mensagem de cada tentativa",
+    "admin: lê list_message_attempts_admin e expõe a resposta do provedor",
+    "erro da RPC vira aviso na tela, não lista vazia",
+    "mensagem que saiu de primeira: lista vazia é estado próprio",
+    "mensagem do contato não tem envio: não chama RPC nem mostra a seção"
+   ]
+  },
   "src/components/inbox/chat/__tests__/MessageSendHistorySheet.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/MessageSendHistorySheet.test.tsx",
-   "lines": 184,
+   "lines": 192,
    "is_test": true,
    "rule_comments": [
     "O cálculo está em `../messageSendTimeline` (a regra da casa `react-refresh/only-export-components`"
@@ -385294,6 +385360,25 @@
    ],
    "pagination": [
     "20"
+   ]
+  },
+  "src/hooks/inbox/useMessageSendAttempts.ts": {
+   "path": "src/hooks/inbox/useMessageSendAttempts.ts",
+   "lines": 58,
+   "exports": [
+    "interface MessageSendAttempt",
+    "const messageSendAttemptsKey",
+    "function useMessageSendAttempts"
+   ],
+   "rpc": [
+    "list_message_attempts",
+    "list_message_attempts_admin"
+   ],
+   "rule_comments": [
+    "o chamador não pode ver o contato da mensagem;"
+   ],
+   "hooks": [
+    "useMessageSendAttempts"
    ]
   },
   "src/hooks/inbox/useObjectionDetector.ts": {
@@ -446418,10 +446503,25 @@
   }
  },
  "git": {
-  "sha": "bf103a4a2e3ea11067de77581938b29630518ccb",
+  "sha": "10f89d79a1643ce1dc17ded9e1e958ff58e62d45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "10f89d7",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)",
+    "files": [
+     "src/components/inbox/chat/MessageSendAttemptsList.tsx",
+     "src/components/inbox/chat/MessageSendHistorySheet.tsx",
+     "src/components/inbox/chat/__tests__/MessageHoverToolbar.historico-envio.test.tsx",
+     "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+     "src/components/inbox/chat/__tests__/MessageSendHistorySheet.test.tsx",
+     "src/components/inbox/chat/messageSendTimeline.ts",
+     "src/hooks/inbox/useMessageSendAttempts.ts"
+    ]
+   },
    {
     "sha": "bf103a4",
     "date": "2026-12-06",
@@ -446767,39 +446867,12 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261204120000_dash056_vigencia_metas.sql"
     ]
-   },
-   {
-    "sha": "fd2b265",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/11-paridade-v3.md",
-     "src/components/contacts/ContactConsentPanel.tsx",
-     "src/components/contacts/ContactDetailPanel.tsx",
-     "src/components/contacts/__tests__/ContactConsentPanel.test.tsx",
-     "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
-     "src/components/dashboard/SLAMetricsDashboard.tsx",
-     "src/components/dashboard/sla/SLOLatencyCard.tsx",
-     "src/components/dashboard/sla/__tests__/SLOLatencyCard.test.tsx",
-     "src/hooks/crm/useContactConsentHistory.ts",
-     "src/hooks/sla/useSLOLatency.ts",
-     "src/lib/formatDuration.ts",
-     "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
-     "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     5
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    2
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -446812,6 +446885,34 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/inbox/chat/MessageSendAttemptsList.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/MessageSendHistorySheet.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/MessageHoverToolbar.historico-envio.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/MessageSendHistorySheet.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/messageSendTimeline.ts",
+    1
+   ],
+   [
+    "src/hooks/inbox/useMessageSendAttempts.ts",
+    1
    ],
    [
     "src/hooks/admin/useAiKillSwitch.ts",
@@ -446847,30 +446948,6 @@
    ],
    [
     "src/components/agents/AgentsView.tsx",
-    1
-   ],
-   [
-    "src/components/agents/__tests__/AgentsView.actions.test.tsx",
-    1
-   ],
-   [
-    "src/components/agents/__tests__/AgentsView.conexoes.test.tsx",
-    1
-   ],
-   [
-    "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/agents/useAgentPendingCounts.ts",
-    1
-   ],
-   [
-    "src/hooks/agents/useAgentRecentSends.ts",
     1
    ]
   ]

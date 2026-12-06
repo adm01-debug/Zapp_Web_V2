@@ -7,12 +7,12 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (935)",
+   "src/components (936)",
    "src/pages (31)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (472)",
+   "src/hooks (473)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2245)",
+   "co-localizado (__tests__) (2246)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (975)"
+  ".tsx (976)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)",
    "Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)",
    "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)",
    "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)",
-   "Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)",
-   "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)"
+   "Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

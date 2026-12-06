@@ -338,6 +338,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -931,6 +932,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -1393,6 +1395,8 @@
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "leave_team_group",
+    "list_message_attempts",
+    "list_message_attempts_admin",
     "list_multiplix_dead_letters",
     "log_audit_event",
     "log_search_event",
@@ -1601,7 +1605,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1702
+   "arquivos_puxados": 1704
   },
   {
    "protegida": false,
@@ -2428,6 +2432,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -2633,6 +2638,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -2786,6 +2792,8 @@
     "get_last_message_dates",
     "get_team_profiles",
     "increment_custom_emoji_use",
+    "list_message_attempts",
+    "list_message_attempts_admin",
     "log_audit_event",
     "log_search_event",
     "pin_message",
@@ -2872,7 +2880,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 496
+   "arquivos_puxados": 498
   },
   {
    "protegida": false,
@@ -5913,6 +5921,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -6193,6 +6202,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -6372,6 +6382,8 @@
     "get_team_profiles",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
+    "list_message_attempts",
+    "list_message_attempts_admin",
     "log_audit_event",
     "log_search_event",
     "pin_message",
@@ -6472,7 +6484,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 739
+   "arquivos_puxados": 741
   },
   {
    "id": "integrations",
@@ -6990,6 +7002,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -7201,6 +7214,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
     "useMessageUpdateBatcher",
@@ -7360,6 +7374,8 @@
     "get_own_gmail_accounts",
     "get_team_profiles",
     "increment_custom_emoji_use",
+    "list_message_attempts",
+    "list_message_attempts_admin",
     "log_audit_event",
     "log_search_event",
     "pin_message",
@@ -7449,7 +7465,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 530
+   "arquivos_puxados": 532
   },
   {
    "id": "omnichannel",

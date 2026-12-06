@@ -4042,9 +4042,15 @@
    "src/services/message-unread.service.ts",
    "src/types/chat.ts"
   ],
+  "src/components/inbox/chat/MessageSendAttemptsList.tsx": [
+   "src/hooks/inbox/useMessageSendAttempts.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/inbox/chat/MessageSendHistorySheet.tsx": [
+   "src/components/inbox/chat/MessageSendAttemptsList.tsx",
    "src/components/inbox/chat/messageSendTimeline.ts",
    "src/components/ui/sheet.tsx",
+   "src/hooks/inbox/useMessageSendAttempts.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/PinnedConversationsStack.tsx": [
@@ -9705,6 +9711,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/emailThreadQuery.ts",
    "src/lib/fetchAllRows.ts"
+  ],
+  "src/hooks/inbox/useMessageSendAttempts.ts": [
+   "src/hooks/system/useUserRole.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/inbox/useObjectionDetector.ts": [
    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
