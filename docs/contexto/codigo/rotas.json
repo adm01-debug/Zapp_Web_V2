@@ -322,6 +322,7 @@
     "useLogoAnalysis",
     "useLossRiskDetector",
     "useMFA",
+    "useMatrizDeIdentidades",
     "useMedia",
     "useMediaElementVolume",
     "useMediaLibrary",
@@ -915,6 +916,7 @@
     "useLogoAnalysis",
     "useLossRiskDetector",
     "useMFA",
+    "useMatrizDeIdentidades",
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
@@ -1375,6 +1377,7 @@
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
     "get_department_whatsapp_mode",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_own_gmail_accounts",
@@ -1594,7 +1597,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1699
+   "arquivos_puxados": 1701
   },
   {
    "protegida": false,
@@ -3904,6 +3907,7 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useLayoutEffect",
+    "useMatrizDeIdentidades",
     "useMemo",
     "useMessageUpdateBatcher",
     "useMultiplixDeadLetterCount",
@@ -3939,6 +3943,7 @@
     "useExternalSelect",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useMatrizDeIdentidades",
     "useMessageUpdateBatcher",
     "useMultiplixDeadLetterCount",
     "useMultiplixDeadLetters",
@@ -3973,6 +3978,7 @@
     "count_multiplix_dead_letters",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "list_multiplix_dead_letters",
     "log_audit_event",
@@ -4003,7 +4009,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 102
   },
   {
    "id": "agents",

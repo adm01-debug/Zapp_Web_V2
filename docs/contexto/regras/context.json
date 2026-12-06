@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c1853a362103e1872af14affb2740b1dc16034c3",
+  "sha": "e4ca1b6d7b7e063b45783eacba1cdbc286fe17aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 08:27 UTC",
-  "files_total": 14996,
-  "code_files": 8498,
-  "code_lines": 1284174
+  "generated_at": "2026-12-06 08:40 UTC",
+  "files_total": 14999,
+  "code_files": 8501,
+  "code_lines": 1284655
  },
  "version": "1.3.2",
- "facts_hash": "9f9834a7c792bdb9",
+ "facts_hash": "3cd0f779ca5b5c25",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2620,
-   ".ts": 2147,
+   ".tsx": 2622,
+   ".ts": 2148,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75322,7 +75322,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2442,
+  "components_count": 2444,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75675,6 +75675,10 @@
    {
     "name": "useAiKillSwitch",
     "file": "src/hooks/admin/useAiKillSwitch.ts"
+   },
+   {
+    "name": "useMatrizDeIdentidades",
+    "file": "src/hooks/admin/useMatrizDeIdentidades.ts"
    },
    {
     "name": "useSearchInsights",
@@ -78892,8 +78896,8 @@
   },
   {
    "module": "src/components",
-   "files": 2440,
-   "lines": 414612,
+   "files": 2442,
+   "lines": 414972,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78972,6 +78976,7 @@
     "CrossTabDedupePanel.tsx: CrossTabDedupePanel",
     "ForceLogoutButton.tsx: ForceLogoutButton",
     "GmailWebhookMonitor.tsx: GmailWebhookMonitor",
+    "IdentidadesTab.tsx: IdentidadesTab",
     "LinkPreviewCachePanel.tsx: LinkPreviewCachePanel",
     "MediaMigrationTool.tsx: MediaMigrationTool",
     "PlaybooksManager.tsx: PlaybooksManager",
@@ -78990,8 +78995,7 @@
     "AgentsView.tsx: AgentsView",
     "ConfigurePermissionsDialog.tsx: ConfigurePermissionsDialog",
     "ConnectionsHeader.tsx: ConnectionsHeaderProps, ConnectionsHeader",
-    "InviteAgentDialog.tsx: InviteAgentDialog",
-    "inviteErrors.ts: readInviteFailure, describeInviteError"
+    "InviteAgentDialog.tsx: InviteAgentDialog"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -79080,6 +79084,7 @@
     "src/components/admin/CrossTabDedupePanel.tsx",
     "src/components/admin/ForceLogoutButton.tsx",
     "src/components/admin/GmailWebhookMonitor.tsx",
+    "src/components/admin/IdentidadesTab.tsx",
     "src/components/admin/LinkPreviewCachePanel.tsx",
     "src/components/admin/MediaMigrationTool.tsx",
     "src/components/admin/PlaybooksManager.tsx",
@@ -79118,6 +79123,7 @@
     "src/components/admin/__tests__/CrossTabDedupePanel.test.tsx",
     "src/components/admin/__tests__/ForceLogoutButton.test.tsx",
     "src/components/admin/__tests__/GmailWebhookMonitor.falha-consulta.test.tsx",
+    "src/components/admin/__tests__/IdentidadesTab.test.tsx",
     "src/components/admin/__tests__/LinkPreviewCachePanel.test.tsx",
     "src/components/admin/__tests__/MediaMigrationTool.progresso.test.tsx",
     "src/components/admin/__tests__/MediaMigrationTool.test.tsx",
@@ -79126,9 +79132,7 @@
     "src/components/admin/__tests__/SupervisaoView.test.tsx",
     "src/components/admin/__tests__/SupervisorCopilot.errors.test.tsx",
     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-    "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx",
-    "src/components/admin/__tests__/VisibilityGrantsManager.a11y.test.tsx",
-    "src/components/admin/__tests__/VoipRamalField.test.tsx"
+    "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx"
    ]
   },
   {
@@ -79240,8 +79244,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1120,
-   "lines": 182124,
+   "files": 1121,
+   "lines": 182245,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79360,6 +79364,7 @@
     "slaAlertPreferencesMock.ts: slaAlertPreferencesCfg, resetSlaAlertPreferences, slaAlertPreferencesMock",
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
+    "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useAgentPendingCounts.ts: AgentPendingCounts, AGENT_PENDING_COUNTS_KEY, useAgentPendingCounts",
@@ -79394,8 +79399,7 @@
     "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate",
     "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours",
     "useBusinessHoursCheck.ts: getSaoPauloDayOfWeek, useBusinessHoursCheck",
-    "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint",
-    "useClientWallet.ts: useClientWallet"
+    "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -86168,6 +86172,9 @@
     "supabase/functions/_shared/gmail-helpers.ts",
     "supabase/functions/gmail-oauth/index.ts"
    ],
+   "get_identity_matrix": [
+    "src/hooks/admin/useMatrizDeIdentidades.ts"
+   ],
    "get_inbox_contact_summaries": [
     "src/services/realtime.service.ts"
    ],
@@ -89585,6 +89592,11 @@
     "file": "src/hooks/admin/useAiKillSwitch.ts",
     "name": "CHAVE_KILL_SWITCH_IA",
     "values": "'admin-ai-kill-switch'"
+   },
+   {
+    "file": "src/hooks/admin/useMatrizDeIdentidades.ts",
+    "name": "CHAVE_MATRIZ_DE_IDENTIDADES",
+    "values": "'admin-identity-matrix'"
    },
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
@@ -94358,6 +94370,10 @@
    },
    {
     "file": "src/components/admin/GmailWebhookMonitor.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/IdentidadesTab.tsx",
     "msg": " className="
    },
    {
@@ -148577,7 +148593,7 @@
    },
    {
     "file": "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-    "name": "expõe tablist nomeado, 5 abas (Usuários, Auditoria, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa"
+    "name": "expõe tablist nomeado, 6 abas (Usuários, Auditoria, Identidades, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa"
    },
    {
     "file": "src/components/admin/__tests__/AdminView.a11y.test.tsx",
@@ -148982,6 +148998,38 @@
    {
     "file": "src/components/admin/__tests__/GmailWebhookMonitor.falha-consulta.test.tsx",
     "name": "zero real da consulta bem-sucedida continua sendo zero (não vira "
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "IdentidadesTab — quem tem acesso a quê"
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "chama get_identity_matrix e resume banidos, sem papel e nunca entraram"
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "mostra papel real, contagem de permissões, banimento e quem nunca entrou"
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "avisa quando o papel das telas antigas não é o que as policies aplicam"
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "o filtro de pendências esconde quem está em ordem"
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "a busca filtra por e-mail e mostra estado vazio em vez de tabela em branco"
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "acesso negado pela RPC não vaza a mensagem do banco"
+   },
+   {
+    "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    "name": "ambiente sem ninguém mostra estado vazio próprio"
    },
    {
     "file": "src/components/admin/__tests__/LinkPreviewCachePanel.test.tsx",
@@ -318380,7 +318428,7 @@
   },
   "src/components/admin/AdminView.tsx": {
    "path": "src/components/admin/AdminView.tsx",
-   "lines": 518,
+   "lines": 527,
    "exports": [
     "function AdminView"
    ],
@@ -318567,6 +318615,17 @@
    "rule_comments": [
     "qualquer uma delas nao pode sobrescrever o ultimo dado bom com zero."
    ]
+  },
+  "src/components/admin/IdentidadesTab.tsx": {
+   "path": "src/components/admin/IdentidadesTab.tsx",
+   "lines": 194,
+   "exports": [
+    "function IdentidadesTab"
+   ],
+   "errors": [
+    " className="
+   ],
+   "doc": "Aba Identidades — quem tem acesso a quê, pela `get_identity_matrix()`. A aba Usuários lê `profiles` e o papel em cache. Esta lê a matriz do banco, que junta o lado Auth (e-mail confirmado, último login, banimento) com os papéis reais de `user_roles` e as permissões efetivas. Era o único lugar onde \" …"
   },
   "src/components/admin/LinkPreviewCachePanel.tsx": {
    "path": "src/components/admin/LinkPreviewCachePanel.tsx",
@@ -319470,7 +319529,7 @@
   },
   "src/components/admin/__tests__/AdminView.a11y.test.tsx": {
    "path": "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-   "lines": 183,
+   "lines": 184,
    "is_test": true,
    "tests": [
     "AdminView — acessibilidade dos seletores (N-063)",
@@ -319480,7 +319539,7 @@
     "axe não acusa controle sem nome no diálogo de adição",
     "interruptores dos serviços Google têm nome acessível",
     "AdminView — abas acessíveis e busca no lugar certo (N-064)",
-    "expõe tablist nomeado, 5 abas (Usuários, Auditoria, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa",
+    "expõe tablist nomeado, 6 abas (Usuários, Auditoria, Identidades, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa",
     "só a aba ativa fica alcançável pelo Tab (tabIndex móvel)",
     "seta para a direita foca e seleciona a aba seguinte",
     "seta para a esquerda na auditoria volta para Usuários (Home vai para a primeira)",
@@ -319743,6 +319802,25 @@
     "primeira carga falhando: campos aparecem como desconhecidos (—), sem contagem zero falsa",
     "falha só na contagem não publica as contas: o resultado das três consultas é atômico",
     "zero real da consulta bem-sucedida continua sendo zero (não vira "
+   ]
+  },
+  "src/components/admin/__tests__/IdentidadesTab.test.tsx": {
+   "path": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+   "lines": 156,
+   "is_test": true,
+   "rule_comments": [
+    "* Mock só no limite (cliente Supabase): a tela e o hook reais rodam. As linhas usam"
+   ],
+   "doc": "Aba Identidades — `public.get_identity_matrix()`. O defeito: a RPC existia no banco oficial e NENHUMA tela a chamava. Antes da correção (vermelho): `IdentidadesTab` não existia, e nada no app mostrava papel real, permissões efetivas, banimento nem último acesso no mesmo lugar. Mock só no limite (cli …",
+   "tests": [
+    "IdentidadesTab — quem tem acesso a quê",
+    "chama get_identity_matrix e resume banidos, sem papel e nunca entraram",
+    "mostra papel real, contagem de permissões, banimento e quem nunca entrou",
+    "avisa quando o papel das telas antigas não é o que as policies aplicam",
+    "o filtro de pendências esconde quem está em ordem",
+    "a busca filtra por e-mail e mostra estado vazio em vez de tabela em branco",
+    "acesso negado pela RPC não vaza a mensagem do banco",
+    "ambiente sem ninguém mostra estado vazio próprio"
    ]
   },
   "src/components/admin/__tests__/LinkPreviewCachePanel.test.tsx": {
@@ -371376,6 +371454,34 @@
    ],
    "hooks": [
     "useAiKillSwitch"
+   ]
+  },
+  "src/hooks/admin/useMatrizDeIdentidades.ts": {
+   "path": "src/hooks/admin/useMatrizDeIdentidades.ts",
+   "lines": 121,
+   "exports": [
+    "interface Identidade",
+    "interface ResumoDeIdentidades",
+    "const CHAVE_MATRIZ_DE_IDENTIDADES",
+    "function separarLista",
+    "function precisaDeAtencao",
+    "function papelEstaDivergente",
+    "function resumirIdentidades",
+    "function formatarDataHora",
+    "function useMatrizDeIdentidades"
+   ],
+   "rpc": [
+    "get_identity_matrix"
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_MATRIZ_DE_IDENTIDADES",
+     "values": "'admin-identity-matrix'"
+    }
+   ],
+   "doc": "Matriz de identidades — `public.get_identity_matrix()`. A RPC existia no banco oficial e NENHUMA tela a chamava: a única resposta para \"quem tem acesso a quê, quem está banido, quem nunca entrou\" era SQL manual. Ela cruza `auth.users` (e-mail, último login, banimento) com `profiles`, `user_roles`, ` …",
+   "hooks": [
+    "useMatrizDeIdentidades"
    ]
   },
   "src/hooks/admin/useSearchInsights.ts": {
@@ -446217,10 +446323,24 @@
   }
  },
  "git": {
-  "sha": "c1853a362103e1872af14affb2740b1dc16034c3",
+  "sha": "e4ca1b6d7b7e063b45783eacba1cdbc286fe17aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e4ca1b6",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)",
+    "files": [
+     "src/components/admin/AdminView.tsx",
+     "src/components/admin/IdentidadesTab.tsx",
+     "src/components/admin/__tests__/AdminView.a11y.test.tsx",
+     "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+     "src/components/admin/useAdminData.ts",
+     "src/hooks/admin/useMatrizDeIdentidades.ts"
+    ]
+   },
    {
     "sha": "c1853a3",
     "date": "2026-12-06",
@@ -446571,17 +446691,6 @@
      "src/components/team-chat/TeamChatPanel.tsx",
      "src/components/team-chat/__tests__/TeamChatPanel.skip-link.test.tsx"
     ]
-   },
-   {
-    "sha": "6c13139",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)",
-    "files": [
-     "src/components/dashboard/ScheduledReportsManager.tsx",
-     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -446608,6 +446717,30 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/admin/AdminView.tsx",
+    1
+   ],
+   [
+    "src/components/admin/IdentidadesTab.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/AdminView.a11y.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/IdentidadesTab.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/useAdminData.ts",
+    1
+   ],
+   [
+    "src/hooks/admin/useMatrizDeIdentidades.ts",
+    1
    ],
    [
     "src/components/payments/PaymentLinksView.tsx",
@@ -446639,30 +446772,6 @@
    ],
    [
     "src/components/admin/useBloqueiosDeLogin.ts",
-    1
-   ],
-   [
-    "src/__tests__/a11y/icon-buttons-baseline.json",
-    1
-   ],
-   [
-    "src/components/reports/AdvancedReportsView.tsx",
-    1
-   ],
-   [
-    "src/components/reports/ScheduledReportConfigs.tsx",
-    1
-   ],
-   [
-    "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
-    1
-   ],
-   [
-    "docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md",
     1
    ]
   ]

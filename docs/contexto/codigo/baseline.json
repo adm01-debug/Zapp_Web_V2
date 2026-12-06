@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c1853a362103e1872af14affb2740b1dc16034c3",
+  "commit": "e4ca1b6d7b7e063b45783eacba1cdbc286fe17aa",
   "branch": "main",
-  "data_commit": "2026-12-06T08:25:39Z",
+  "data_commit": "2026-12-06T08:39:13Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e4ca1b6d",
+    "data": "2026-12-06",
+    "assunto": "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)"
+   },
    {
     "sha": "c1853a36",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "16c6dcf0",
     "data": "2026-12-04",
     "assunto": "feat(dashboard): DASH-056 metas com vigência histórica (#3583)"
-   },
-   {
-    "sha": "fd2b2655",
-    "data": "2026-12-04",
-    "assunto": "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)"
    }
   ],
-  "arquivos_mudados_7d": 879,
+  "arquivos_mudados_7d": 855,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15148,
-  "arquivos_codigo": 5420,
-  "linhas_codigo": 1001205,
+  "arquivos_total": 15151,
+  "arquivos_codigo": 5423,
+  "linhas_codigo": 1001686,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 973,
-  "hooks": 558,
+  "componentes": 974,
+  "hooks": 559,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2986,
+  "testes": 2987,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2440,
-   "linhas": 414612
+   "arquivos": 2442,
+   "linhas": 414972
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1120,
-   "linhas": 182124
+   "arquivos": 1121,
+   "linhas": 182245
   },
   "src/i18n": {
    "arquivos": 2,

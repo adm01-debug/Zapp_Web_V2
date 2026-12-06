@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 973,
+ "total": 974,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -305,7 +305,7 @@
     "AdminView"
    ],
    "export_default": null,
-   "linhas": 518,
+   "linhas": 527,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAdminData",
@@ -486,6 +486,22 @@
    "edges": [
     "gmail-webhook"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/IdentidadesTab.tsx",
+   "exports": [
+    "IdentidadesTab"
+   ],
+   "export_default": null,
+   "linhas": 194,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useMatrizDeIdentidades"
+   ],
+   "tabelas": [],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -14159,7 +14175,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 233,
+   "usado_por": 234,
    "orfao": false
   },
   {
@@ -14196,7 +14212,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 428,
+   "usado_por": 429,
    "orfao": false
   },
   {
@@ -14231,7 +14247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 207,
+   "usado_por": 208,
    "orfao": false
   },
   {
@@ -14662,7 +14678,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 182,
+   "usado_por": 183,
    "orfao": false
   },
   {
@@ -15204,7 +15220,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {

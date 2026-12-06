@@ -472,6 +472,7 @@
    "src/components/admin/AdminUsersTable.tsx",
    "src/components/admin/AiKillSwitchTab.tsx",
    "src/components/admin/CronJobsTab.tsx",
+   "src/components/admin/IdentidadesTab.tsx",
    "src/components/admin/VoipRamalField.tsx",
    "src/components/admin/useAdminData.ts",
    "src/components/auth/PasswordStrengthMeter.tsx",
@@ -540,6 +541,14 @@
    "src/components/ui/card.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/components/admin/IdentidadesTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/admin/useMatrizDeIdentidades.ts"
   ],
   "src/components/admin/LinkPreviewCachePanel.tsx": [
    "src/components/ui/alert.tsx",
@@ -8501,6 +8510,10 @@
    "src/hooks/system/useFeatureFlag.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/audit.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useMatrizDeIdentidades.ts": [
+   "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
   ],
   "src/hooks/admin/useSearchInsights.ts": [

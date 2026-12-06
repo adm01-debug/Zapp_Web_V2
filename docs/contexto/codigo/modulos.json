@@ -290,9 +290,9 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 31,
-   "testes": 44,
-   "linhas": 6542,
+   "arquivos": 32,
+   "testes": 45,
+   "linhas": 6745,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -311,7 +311,7 @@
     "supervisao"
    ],
    "rotas_http": [],
-   "componentes": 27,
+   "componentes": 28,
    "hooks_locais": [
     "useAIBudgetSummary",
     "useAIUsageDashboard",
@@ -332,6 +332,7 @@
     "useFeatureFlags",
     "useLayoutContext",
     "useLinkPreviewCacheMetrics",
+    "useMatrizDeIdentidades",
     "useMessageUpdateBatcher",
     "useMultiplixDeadLetterCount",
     "useMultiplixDeadLetters",
@@ -398,6 +399,7 @@
     "count_multiplix_dead_letters",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_own_gmail_accounts",
     "list_multiplix_dead_letters",
@@ -4031,6 +4033,7 @@
     "useLogoAnalysis",
     "useLossRiskDetector",
     "useMFA",
+    "useMatrizDeIdentidades",
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
@@ -4534,6 +4537,7 @@
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
     "get_department_whatsapp_mode",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_own_gmail_accounts",
@@ -6208,6 +6212,7 @@
     "useLogoAnalysis",
     "useLossRiskDetector",
     "useMFA",
+    "useMatrizDeIdentidades",
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
@@ -6566,6 +6571,7 @@
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
     "get_department_whatsapp_mode",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_own_gmail_accounts",
@@ -9047,9 +9053,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 2,
-   "linhas": 524,
+   "linhas": 645,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9059,6 +9065,7 @@
     "useAuth",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useMatrizDeIdentidades",
     "useMessageUpdateBatcher",
     "useNotificationSettings",
     "useOfflineCache",
@@ -9074,6 +9081,7 @@
    ],
    "hooks_definidos": [
     "useAiKillSwitch",
+    "useMatrizDeIdentidades",
     "useSearchInsights",
     "useSupervisorQueue"
    ],
@@ -9093,6 +9101,7 @@
    "rpcs": [
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "log_audit_event",
     "search_insights"
@@ -9118,6 +9127,7 @@
      "whatsapp_connections"
     ],
     "rpcs": [
+     "get_identity_matrix",
      "search_insights"
     ]
    },
@@ -13219,6 +13229,7 @@
     "useLogoAnalysis",
     "useLossRiskDetector",
     "useMFA",
+    "useMatrizDeIdentidades",
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
@@ -13812,6 +13823,7 @@
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
     "get_department_whatsapp_mode",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_my_protection_policy",
@@ -15902,6 +15914,7 @@
     "useLogoAnalysis",
     "useLossRiskDetector",
     "useMFA",
+    "useMatrizDeIdentidades",
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
@@ -16427,6 +16440,7 @@
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
     "get_department_whatsapp_mode",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_own_gmail_accounts",
@@ -17369,6 +17383,7 @@
     "useLogoAnalysis",
     "useLossRiskDetector",
     "useMFA",
+    "useMatrizDeIdentidades",
     "useMediaElementVolume",
     "useMediaLibrary",
     "useMediaPrivacy",
@@ -17906,6 +17921,7 @@
     "fn_toggle_user_meme_favorite",
     "get_conversation_tab_counts",
     "get_department_whatsapp_mode",
+    "get_identity_matrix",
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_my_protection_policy",
