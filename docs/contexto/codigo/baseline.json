@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef352442a4344702d0215b991ec8a596b0e819f0",
+  "commit": "ac49fc1e564080662735413cd9311c5c4b96077d",
   "branch": "main",
-  "data_commit": "2026-12-06T11:51:45Z",
+  "data_commit": "2026-12-06T12:03:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ac49fc1e",
+    "data": "2026-12-06",
+    "assunto": "Bloquear contato passa a gravar o estado no banco e o menu alterna para Desbloquear (#3687)"
+   },
    {
     "sha": "ef352442",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "6696d690",
     "data": "2026-12-05",
     "assunto": "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)"
-   },
-   {
-    "sha": "d1642310",
-    "data": "2026-12-05",
-    "assunto": "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)"
    }
   ],
-  "arquivos_mudados_7d": 920,
+  "arquivos_mudados_7d": 926,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 761
+    "mudancas": 762
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15186,
-  "arquivos_codigo": 5458,
-  "linhas_codigo": 1005675,
+  "arquivos_total": 15189,
+  "arquivos_codigo": 5461,
+  "linhas_codigo": 1006042,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
   "componentes": 980,
-  "hooks": 566,
+  "hooks": 567,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3006,
+  "testes": 3008,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2459,
-   "linhas": 417107
+   "arquivos": 2460,
+   "linhas": 417193
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1137,
-   "linhas": 183873
+   "arquivos": 1139,
+   "linhas": 184154
   },
   "src/i18n": {
    "arquivos": 2,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ef352442a4344702d0215b991ec8a596b0e819f0",
+  "sha": "ac49fc1e564080662735413cd9311c5c4b96077d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 11:54 UTC",
-  "files_total": 15034,
-  "code_files": 8536,
-  "code_lines": 1288644
+  "generated_at": "2026-12-06 12:05 UTC",
+  "files_total": 15037,
+  "code_files": 8539,
+  "code_lines": 1289011
  },
  "version": "1.3.2",
- "facts_hash": "6e3adfe22ad2af01",
+ "facts_hash": "b73571465cba8282",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2644,
-   ".ts": 2161,
+   ".tsx": 2646,
+   ".ts": 2162,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2461,
+  "components_count": 2462,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76741,6 +76741,10 @@
    {
     "name": "useConnectionsRealtime",
     "file": "src/hooks/inbox/useConnectionsRealtime.ts"
+   },
+   {
+    "name": "useContactBlock",
+    "file": "src/hooks/inbox/useContactBlock.ts"
    },
    {
     "name": "useContactDeliveryStats",
@@ -78930,8 +78934,8 @@
   },
   {
    "module": "src/components",
-   "files": 2459,
-   "lines": 417107,
+   "files": 2460,
+   "lines": 417193,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79278,8 +79282,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1137,
-   "lines": 183873,
+   "files": 1139,
+   "lines": 184154,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -81447,6 +81451,7 @@
      "src/hooks/crm/useContactsKpi.ts",
      "src/hooks/dashboard/useRecentConversationEvents.ts",
      "src/hooks/inbox/conversationArchive.ts",
+     "src/hooks/inbox/useContactBlock.ts",
      "src/hooks/inbox/useConversationHold.ts",
      "src/hooks/inbox/useInboxBulkActions.ts",
      "src/hooks/inbox/useRealtimeInbox.ts",
@@ -86657,6 +86662,9 @@
    ],
    "sentiment_trend": [
     "src/hooks/dashboard/useSentimentTrend.ts"
+   ],
+   "set_contact_blocked": [
+    "src/hooks/inbox/useContactBlock.ts"
    ],
    "set_conversation_status": [
     "src/components/inbox/CloseConversationDialog.tsx"
@@ -104554,6 +104562,10 @@
    {
     "file": "src/hooks/inbox/useConnectionsManager.ts",
     "text": "TRA-005: excluir conexão NÃO pode esconder falha na Evolution GO nem"
+   },
+   {
+    "file": "src/hooks/inbox/useContactBlock.ts",
+    "text": "`public.set_contact_blocked(contato, bloqueado)` com a MESMA permissão de"
    },
    {
     "file": "src/hooks/inbox/useContactDeliveryStats.ts",
@@ -169996,6 +170008,22 @@
     "name": "rede social com url https legítima continua virando link"
    },
    {
+    "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
+    "name": "ContactActionButtons — rótulo da ação de bloqueio"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
+    "name": "contato não bloqueado: o menu oferece Bloquear"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
+    "name": "contato bloqueado no banco: o menu oferece Desbloquear"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
+    "name": "o clique continua indo pelo onQuickAction("
+   },
+   {
     "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx",
     "name": "ContactActionButtons — acessibilidade do ícone de e-mail"
    },
@@ -208020,6 +208048,34 @@
     "name": "dois consumidores (gerente + faixa) anunciam a transição uma vez só"
    },
    {
+    "file": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    "name": "useContactBlock"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    "name": "lê blocked_at do contato e diz que está bloqueado"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    "name": "contato sem carimbo não aparece como bloqueado"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    "name": "sem contactId não consulta o banco"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    "name": "bloquear chama a RPC com os argumentos do contrato e guarda o instante do servidor"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    "name": "desbloquear volta o estado para não bloqueado"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    "name": "erro de permissão na RPC sobe para o chamador (não vira sucesso silencioso)"
+   },
+   {
     "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
     "name": "useContactQuickActions (ordem de 12/10: tags de contato não existem)"
    },
@@ -208029,7 +208085,7 @@
    },
    {
     "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
-    "name": "block bloqueia de verdade na Evolution (update-block-status) e NÃO escreve em contacts"
+    "name": "block bloqueia na Evolution (update-block-status) e NÃO escreve coluna de contacts direto"
    },
    {
     "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
@@ -208038,6 +208094,22 @@
    {
     "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
     "name": "block sem conexão resolvível: toast.error e nenhuma chamada nem escrita"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
+    "name": "block também registra o estado no banco pela RPC set_contact_blocked"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
+    "name": "o Desfazer desfaz nos dois lados: unblock na Evolution e RPC com false"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
+    "name": "contato já bloqueado no banco: o alternar desbloqueia em vez de bloquear de novo"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
+    "name": "RPC recusada (42501): o bloqueio no WhatsApp fica de pé e o aviso diz que o registro falhou"
    },
    {
     "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
@@ -333683,7 +333755,7 @@
   },
   "src/components/inbox/ContactDetails.tsx": {
    "path": "src/components/inbox/ContactDetails.tsx",
-   "lines": 176,
+   "lines": 179,
    "exports": [
     "function ContactDetails"
    ],
@@ -341935,7 +342007,7 @@
   },
   "src/components/inbox/contact-details/ContactActionButtons.tsx": {
    "path": "src/components/inbox/contact-details/ContactActionButtons.tsx",
-   "lines": 245,
+   "lines": 254,
    "exports": [
     "function ContactActionButtons"
    ],
@@ -342002,7 +342074,7 @@
   },
   "src/components/inbox/contact-details/ContactHeaderSection.tsx": {
    "path": "src/components/inbox/contact-details/ContactHeaderSection.tsx",
-   "lines": 270,
+   "lines": 273,
    "exports": [
     "function ContactHeaderSection"
    ],
@@ -342322,6 +342394,17 @@
     "SocialLinks — url vinda do CRM externo (SEC-FRONTEND-02)",
     "rede social com url javascript: não vira link, mas continua identificada",
     "rede social com url https legítima continua virando link"
+   ]
+  },
+  "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx": {
+   "path": "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "ContactActionButtons — rótulo da ação de bloqueio",
+    "contato não bloqueado: o menu oferece Bloquear",
+    "contato bloqueado no banco: o menu oferece Desbloquear",
+    "o clique continua indo pelo onQuickAction("
    ]
   },
   "src/components/inbox/contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx": {
@@ -386155,6 +386238,35 @@
     "useConnectionsRealtime"
    ]
   },
+  "src/hooks/inbox/useContactBlock.ts": {
+   "path": "src/hooks/inbox/useContactBlock.ts",
+   "lines": 66,
+   "exports": [
+    "const contactBlockKey",
+    "function useContactBlock"
+   ],
+   "tables": [
+    {
+     "table": "contacts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contacts": [
+     "blocked_at",
+     "id"
+    ]
+   },
+   "rpc": [
+    "set_contact_blocked"
+   ],
+   "rule_comments": [
+    "`public.set_contact_blocked(contato, bloqueado)` com a MESMA permissão de"
+   ],
+   "hooks": [
+    "useContactBlock"
+   ]
+  },
   "src/hooks/inbox/useContactDeliveryStats.ts": {
    "path": "src/hooks/inbox/useContactDeliveryStats.ts",
    "lines": 74,
@@ -386184,7 +386296,7 @@
   },
   "src/hooks/inbox/useContactQuickActions.ts": {
    "path": "src/hooks/inbox/useContactQuickActions.ts",
-   "lines": 80,
+   "lines": 123,
    "exports": [
     "function useContactQuickActions"
    ],
@@ -386945,9 +387057,26 @@
     "dois consumidores (gerente + faixa) anunciam a transição uma vez só"
    ]
   },
+  "src/hooks/inbox/__tests__/useContactBlock.test.tsx": {
+   "path": "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "rule_comments": [
+    "e erro de permissão subindo em vez de virar \"não bloqueado\"."
+   ],
+   "tests": [
+    "useContactBlock",
+    "lê blocked_at do contato e diz que está bloqueado",
+    "contato sem carimbo não aparece como bloqueado",
+    "sem contactId não consulta o banco",
+    "bloquear chama a RPC com os argumentos do contrato e guarda o instante do servidor",
+    "desbloquear volta o estado para não bloqueado",
+    "erro de permissão na RPC sobe para o chamador (não vira sucesso silencioso)"
+   ]
+  },
   "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx": {
    "path": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
-   "lines": 158,
+   "lines": 227,
    "is_test": true,
    "rule_comments": [
     "select(...) → eq(...) → { maybeSingle | single | limit → maybeSingle }",
@@ -386956,9 +387085,13 @@
    "tests": [
     "useContactQuickActions (ordem de 12/10: tags de contato não existem)",
     "o hook não expõe tags nem as ações de tag/VIP (a função de tags não existe)",
-    "block bloqueia de verdade na Evolution (update-block-status) e NÃO escreve em contacts",
+    "block bloqueia na Evolution (update-block-status) e NÃO escreve coluna de contacts direto",
     "o Desfazer do bloqueio chama unblock real na Evolution",
     "block sem conexão resolvível: toast.error e nenhuma chamada nem escrita",
+    "block também registra o estado no banco pela RPC set_contact_blocked",
+    "o Desfazer desfaz nos dois lados: unblock na Evolution e RPC com false",
+    "contato já bloqueado no banco: o alternar desbloqueia em vez de bloquear de novo",
+    "RPC recusada (42501): o bloqueio no WhatsApp fica de pé e o aviso diz que o registro falhou",
     "erro na chamada de bloqueio: toast.error e nenhum Desfazer oferecido",
     "dois cliques de Bloquear concorrentes disparam uma única chamada de bloqueio"
    ]
@@ -447796,10 +447929,26 @@
   }
  },
  "git": {
-  "sha": "ef352442a4344702d0215b991ec8a596b0e819f0",
+  "sha": "ac49fc1e564080662735413cd9311c5c4b96077d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ac49fc1",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Bloquear contato passa a gravar o estado no banco e o menu alterna para Desbloquear (#3687)",
+    "files": [
+     "src/components/inbox/ContactDetails.tsx",
+     "src/components/inbox/contact-details/ContactActionButtons.tsx",
+     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
+     "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
+     "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+     "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
+     "src/hooks/inbox/useContactBlock.ts",
+     "src/hooks/inbox/useContactQuickActions.ts"
+    ]
+   },
    {
     "sha": "ef35244",
     "date": "2026-12-06",
@@ -448178,15 +448327,6 @@
      "docs/LGPD-RETENTION-POLICY.md",
      "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
     ]
-   },
-   {
-    "sha": "3a74d1c",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(db): dashboard_sentiment_alerts projeta só os campos que a tela usa (DASH-020) (#3548)",
-    "files": [
-     "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -448205,6 +448345,38 @@
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/components/inbox/ContactDetails.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/ContactActionButtons.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/inbox/useContactBlock.ts",
+    1
+   ],
+   [
+    "src/hooks/inbox/useContactQuickActions.ts",
+    1
    ],
    [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
@@ -448236,38 +448408,6 @@
    ],
    [
     "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/inbox/useConversationHold.ts",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXSettings.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/talkxCronRuns.test.ts",
-    1
-   ],
-   [
-    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/tracking/talkxCronRuns.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
     1
    ]
   ]

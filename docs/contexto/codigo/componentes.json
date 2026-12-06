@@ -6268,7 +6268,7 @@
     "ContactActionButtons"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 254,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactUnreadEmails",
@@ -6335,7 +6335,7 @@
     "ContactHeaderSection"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 273,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useCRMIntegrationEnabled",
@@ -6674,7 +6674,7 @@
     "ContactDetails"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 179,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactEnrichedData",

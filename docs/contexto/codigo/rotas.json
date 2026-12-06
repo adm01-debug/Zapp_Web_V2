@@ -127,6 +127,7 @@
     "useConnectionsRealtime",
     "useContactActivity",
     "useContactAgenda",
+    "useContactBlock",
     "useContactConsentHistory",
     "useContactCrm360",
     "useContactCustomFields",
@@ -748,6 +749,7 @@
     "useConnectionsManager",
     "useConnectionsRealtime",
     "useContactAgenda",
+    "useContactBlock",
     "useContactConsentHistory",
     "useContactCrm360",
     "useContactCustomFields",
@@ -1448,6 +1450,7 @@
     "search_my_calls",
     "search_team_messages",
     "sentiment_trend",
+    "set_contact_blocked",
     "set_conversation_status",
     "set_conversations_status",
     "set_default_whatsapp_connection",
@@ -1625,7 +1628,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1717
+   "arquivos_puxados": 1718
   },
   {
    "protegida": false,
@@ -5828,6 +5831,7 @@
     "useConnectionHealthBanner",
     "useConnectionOptions",
     "useContactAgenda",
+    "useContactBlock",
     "useContactCrm360",
     "useContactCustomFields",
     "useContactDeliveryStats",
@@ -6124,6 +6128,7 @@
     "useConnectionHealthBanner",
     "useConnectionOptions",
     "useContactAgenda",
+    "useContactBlock",
     "useContactCrm360",
     "useContactCustomFields",
     "useContactDeliveryStats",
@@ -6428,6 +6433,7 @@
     "return_conversation_to_queue",
     "search_contacts",
     "search_knowledge_base",
+    "set_contact_blocked",
     "set_conversation_status",
     "set_conversations_status",
     "talk_me_claim",
@@ -6519,7 +6525,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 743
+   "arquivos_puxados": 744
   },
   {
    "id": "integrations",

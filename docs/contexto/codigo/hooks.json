@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 566,
+ "total": 567,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -8296,6 +8296,32 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/inbox/useContactBlock.ts",
+   "hooks_exportados": [
+    "useContactBlock"
+   ],
+   "linhas": 66,
+   "dominio": "hooks/inbox",
+   "tabelas": [
+    "contacts"
+   ],
+   "rpcs": [
+    "set_contact_blocked"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/inbox/useContactQuickActions.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/inbox/useContactDeliveryStats.ts",
    "hooks_exportados": [
     "useContactDeliveryStats"
@@ -8322,13 +8348,14 @@
    "hooks_exportados": [
     "useContactQuickActions"
    ],
-   "linhas": 80,
+   "linhas": 123,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useChatMediaSending",
+    "useContactBlock",
     "useEvolutionApi",
     "useRef"
    ],

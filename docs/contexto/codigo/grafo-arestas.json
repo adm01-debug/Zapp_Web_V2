@@ -9712,12 +9712,17 @@
    "src/lib/logger.ts",
    "src/lib/realtimeTopic.ts"
   ],
+  "src/hooks/inbox/useContactBlock.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/inbox/useContactDeliveryStats.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/inbox/useContactQuickActions.ts": [
    "src/components/inbox/useChatMediaSending.ts",
+   "src/hooks/inbox/useContactBlock.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
+   "src/lib/rlsError.ts",
    "src/lib/undoToast.ts",
    "src/types/chat.ts"
   ],
