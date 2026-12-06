@@ -1,28 +1,13 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useScheduledReportConfigsAdmin } from '@/hooks/dashboard/useScheduledReportConfigsAdmin';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
-import { toast } from 'sonner';
 import { Settings2, Trash2, Clock, Mail, AlertTriangle } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-
-interface ReportConfig {
-  id: string;
-  name: string;
-  report_type: string;
-  frequency: string;
-  recipients: string[];
-  is_active: boolean;
-  last_sent_at: string | null;
-  next_send_at: string | null;
-  config: Record<string, unknown>;
-  created_at: string;
-}
 
 const FREQ_LABELS: Record<string, string> = {
   daily: 'Diário',
@@ -40,48 +25,21 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 export function ScheduledReportConfigs() {
-  const queryClient = useQueryClient();
-
-  const { data: configs = [], isLoading } = useQuery({
-    queryKey: ['scheduled-report-configs'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('scheduled_report_configs')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (error) throw error;
-      return (data || []) as ReportConfig[];
-    },
-  });
-
-  const toggleConfig = useMutation({
-    mutationFn: async ({ id, is_active }: { id: string; is_active: boolean }) => {
-      const { error } = await supabase
-        .from('scheduled_report_configs')
-        .update({ is_active })
-        .eq('id', id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['scheduled-report-configs'] });
-    },
-  });
-
-  const deleteConfig = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('scheduled_report_configs')
-        .delete()
-        .eq('id', id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['scheduled-report-configs'] });
-      toast.success('Configuração removida');
-    },
-  });
+  const { configs, isLoading, isError, error, toggleConfig, deleteConfig } = useScheduledReportConfigsAdmin();
 
   if (isLoading) return <Skeleton className="h-48 w-full" />;
+
+  if (isError) {
+    return (
+      <Card className="bg-card/50 border-destructive/40">
+        <CardContent className="p-6 text-sm">
+          <p className="font-medium text-destructive">Não foi possível carregar as configurações</p>
+          <p className="text-muted-foreground mt-1">{error?.message || 'Tente novamente em alguns instantes.'}</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
 
   return (
     <Card className="bg-card/50 border-border/50">
@@ -107,7 +65,7 @@ export function ScheduledReportConfigs() {
                 <div key={cfg.id} className="flex items-center gap-3 px-4 py-3 hover:bg-muted/30 transition-colors">
                   <Switch
                     checked={cfg.is_active}
-                    onCheckedChange={(checked) => toggleConfig.mutate({ id: cfg.id, is_active: checked })}
+                    onCheckedChange={(checked) => toggleConfig(cfg.id, checked)}
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
@@ -142,8 +100,9 @@ export function ScheduledReportConfigs() {
                   <Button
                     size="icon"
                     variant="ghost"
+                    aria-label={`Remover configuração ${cfg.name}`}
                     className="h-7 w-7 text-muted-foreground hover:text-destructive"
-                    onClick={() => deleteConfig.mutate(cfg.id)}
+                    onClick={() => deleteConfig(cfg.id)}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </Button>
