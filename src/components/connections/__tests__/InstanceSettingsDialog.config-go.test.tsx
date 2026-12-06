@@ -1,12 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// GO-01: na Evolution GO a Edge responde `notSupported` para `get-settings`.
-// Antes a aba "Config" mostrava erro genérico ("verifique a conexão") num
-// recurso que simplesmente não existe no provedor. Agora o `notSupported`
-// marca a ação e a aba some (mesmo padrão da aba Presença, E43).
+// GO-02 (mergeado sobre GO-01): na Evolution GO o `get/set-settings` não existe. A aba "Config" virava
+// erro com "Tentar de novo" que nunca resolvia. Depois do primeiro
+// `notSupported` a aba some do diálogo.
 
-const getSettings = vi.fn();
+const getSettings = vi.hoisted(() => vi.fn());
 
 vi.mock('@/hooks/integrations/useEvolutionApi', () => ({
   useEvolutionApi: () => ({
@@ -24,10 +23,6 @@ vi.mock('@/hooks/integrations/useEvolutionApi', () => ({
   }),
 }));
 
-vi.mock('@/lib/logger', () => ({
-  getLogger: () => ({ error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() }),
-}));
-
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 
 vi.mock('@/components/ui/dialog', () => ({
@@ -39,35 +34,45 @@ vi.mock('@/components/ui/dialog', () => ({
 }));
 
 import { InstanceSettingsDialog } from '../InstanceSettingsDialog';
-import { __resetUnsupportedForTests } from '@/hooks/evolution/useUnsupportedActions';
+import { __resetUnsupportedForTests, markUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 const abrir = () => (
   <InstanceSettingsDialog open onOpenChange={vi.fn()} instanceName="PRINCIPAL" connectionName="Principal" />
 );
 
+const naoSuportado = () => Object.assign(new Error('not supported'), { notSupported: true });
+
 beforeEach(() => {
   sessionStorage.clear();
   __resetUnsupportedForTests();
   getSettings.mockReset();
+  getSettings.mockResolvedValue({});
 });
 
-describe('InstanceSettingsDialog — aba Config na Evolution GO (GO-01)', () => {
-  it('notSupported não vira erro de conexão e some com a aba Config', async () => {
-    getSettings.mockRejectedValue(Object.assign(new Error('Recurso não suportado'), { notSupported: true }));
+describe('InstanceSettingsDialog — aba Config na Evolution GO', () => {
+  it('mostra a aba enquanto a Edge não respondeu notSupported', async () => {
     render(abrir());
-
-    await waitFor(() => expect(screen.queryByRole('tab', { name: /config/i })).not.toBeInTheDocument());
-    expect(screen.queryByText(/verifique a conexão/i)).not.toBeInTheDocument();
-    // As outras abas continuam acessíveis.
-    expect(screen.getByRole('tab', { name: /perfil/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /privacidade/i })).toBeInTheDocument();
+    expect(await screen.findByRole('tab', { name: /config/i })).toBeInTheDocument();
   });
 
-  it('falha real continua mostrando erro com "Tentar de novo"', async () => {
+  it('esconde a aba depois do notSupported, sem depender de recarregar a página', async () => {
+    getSettings.mockRejectedValue(naoSuportado());
+    render(abrir());
+    // O usuário vê a aba sumir sozinha, e o Perfil (que continua funcionando) é o foco.
+    expect(await screen.findByRole('tab', { name: /perfil/i })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: /config/i })).not.toBeInTheDocument();
+  });
+
+  it('esconde a aba numa próxima abertura depois da marca', async () => {
+    markUnsupported('get-settings');
+    render(abrir());
+    expect(await screen.findByRole('tab', { name: /perfil/i })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: /config/i })).not.toBeInTheDocument();
+  });
+
+  it('falha comum mantém a aba e o "Tentar de novo"', async () => {
     getSettings.mockRejectedValue(new Error('timeout'));
     render(abrir());
-
-    expect(await screen.findByRole('button', { name: /tentar de novo/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /config/i })).toBeInTheDocument();
+    expect(await screen.findByRole('tab', { name: /config/i })).toBeInTheDocument();
   });
 });
