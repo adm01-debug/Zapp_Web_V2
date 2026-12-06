@@ -33,6 +33,9 @@ export interface TalkXTemplate {
   interactive?: unknown;
   /** Arquivamento (N-127): sai da lista ativa sem apagar histórico/variantes. */
   archived_at?: string | null;
+  approved_by?: string | null;
+  approved_at?: string | null;
+  rejection_reason?: string | null;
   creator?: { name: string | null } | null;
 }
 
@@ -240,6 +243,28 @@ export function useTalkXTemplates() {
     onError: (e: Error) => toast.error(`Erro ao arquivar: ${errorText(e)}`),
   });
 
+  // X090 — aprovar/devolver/enviar para revisão: só pela RPC, que guarda o papel.
+  const setTemplateStatus = useMutation({
+    mutationFn: async ({ id, status, reason }: { id: string; status: 'draft' | 'review' | 'approved'; reason?: string | null }) => {
+      const { data, error } = await supabase.rpc('talkx_set_template_status', {
+        p_template_id: id,
+        p_status: status,
+        p_reason: reason ?? null,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: (_payload, { status }) => {
+      invalidate();
+      toast.success(
+        status === 'review' ? 'Enviado para revisão'
+          : status === 'approved' ? 'Template aprovado'
+            : 'Devolvido ao autor',
+      );
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
   const duplicateTemplate = useMutation({
     mutationFn: async (t: TalkXTemplate) => {
       // N-127: a RPC copia content/variáveis E as variantes A/B na mesma transação.
@@ -332,7 +357,7 @@ export function useTalkXTemplates() {
     isError: query.isError,
     error: query.error as Error | null,
     refetch: query.refetch,
-    createTemplate, updateTemplate, deleteTemplate, duplicateTemplate, archiveTemplate,
+    createTemplate, updateTemplate, deleteTemplate, duplicateTemplate, archiveTemplate, setTemplateStatus,
     testTemplate,
     conversion,
     fetchVersionHistory,

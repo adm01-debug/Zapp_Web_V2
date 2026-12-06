@@ -72,6 +72,9 @@ vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
 vi.mock('@/hooks/connections/useConnectionOptions', () => ({
   useConnectionOptions: () => ({ data: [{ id: 'conn-1', name: 'WhatsApp 1', instance_id: 'i1' }], isLoading: false }),
 }));
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: true, isSupervisor: false }),
+}));
 
 import { TalkXTemplateEditor } from '../TalkXTemplateEditor';
 

@@ -37,6 +37,10 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.f
 vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({ campaigns: [], isLoading: false, isError: false, error: null, refetchCampaigns: vi.fn() }),
 }));
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: false, isSupervisor: false, isLoading: false }),
+}));
+
 vi.mock('@/hooks/integrations/useTalkXTemplateStats', () => ({
   useTalkXTemplateLibraryStats: () => ({ stats: null }),
   useTalkXTemplateStats: () => ({ stats: null }),

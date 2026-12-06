@@ -138,7 +138,13 @@ vi.mock('@tanstack/react-query', () => ({
     };
   },
   useMutation: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
-  useQueryClient: () => ({ invalidateQueries: vi.fn(), setQueryData: vi.fn(), getQueryData: vi.fn() }),
+  QueryClient: class {
+    removeQueries = vi.fn();
+    invalidateQueries = vi.fn();
+    setQueryData = vi.fn();
+    getQueryData = vi.fn();
+  },
+  useQueryClient: () => ({ invalidateQueries: vi.fn(), setQueryData: vi.fn(), getQueryData: vi.fn(), removeQueries: vi.fn() }),
 }));
 
 import { AUDIENCE_PREVIEW_LIMIT, localToUTCInTimezone, useCampaignEditor } from '@/components/talkx/useCampaignEditor';
