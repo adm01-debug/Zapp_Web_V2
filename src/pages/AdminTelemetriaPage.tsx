@@ -118,8 +118,6 @@ export default function AdminTelemetriaPage() {
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
-
-      {/* R2-INF-040: aviso de atualização falha — os números continuam visíveis, mas rotulados. */}
       {atualizacaoFalhou && (
         <div
           data-telemetria-leitura="stale"
