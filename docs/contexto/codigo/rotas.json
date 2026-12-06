@@ -150,6 +150,7 @@
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
+    "useContactTags",
     "useContactUnreadEmails",
     "useContactsCRUD",
     "useContactsKpi",
@@ -773,6 +774,7 @@
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
+    "useContactTags",
     "useContactUnreadEmails",
     "useContactsCRUD",
     "useContactsKpi",
@@ -1632,7 +1634,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1720
+   "arquivos_puxados": 1722
   },
   {
    "protegida": false,
@@ -4666,6 +4668,7 @@
     "useContactSearchV2",
     "useContactSidebar",
     "useContactSource",
+    "useContactTags",
     "useContactsCRUD",
     "useContactsKpi",
     "useContactsMotion",
@@ -4756,6 +4759,7 @@
     "useContactSearchV2",
     "useContactSidebar",
     "useContactSource",
+    "useContactTags",
     "useContactsCRUD",
     "useContactsKpi",
     "useContactsMotion",
@@ -4887,7 +4891,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 251
+   "arquivos_puxados": 253
   },
   {
    "id": "copilot-retention",

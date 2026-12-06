@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 428,
+   "usado_por": 429,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -3868,7 +3868,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -3903,6 +3903,7 @@
     "hooks/chat",
     "hooks/communication",
     "hooks/connections",
+    "hooks/contacts",
     "hooks/copilot",
     "hooks/crm",
     "hooks/evolution",

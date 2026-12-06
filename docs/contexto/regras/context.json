@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2cfacb732998f0fe18fee6c475edbea20f75508f",
+  "sha": "3bf4d2125754b37f4ba6b07a6ba3ac8dd339894d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 12:42 UTC",
-  "files_total": 15043,
-  "code_files": 8545,
-  "code_lines": 1289730
+  "generated_at": "2026-12-06 12:55 UTC",
+  "files_total": 15046,
+  "code_files": 8548,
+  "code_lines": 1290056
  },
  "version": "1.3.2",
- "facts_hash": "5e274d760a85ecaf",
+ "facts_hash": "293ecd8b920f3571",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2650,
-   ".ts": 2164,
+   ".tsx": 2652,
+   ".ts": 2165,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2466,
+  "components_count": 2468,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76233,6 +76233,10 @@
    {
     "name": "useContactSource",
     "file": "src/hooks/contacts/useContactSource.ts"
+   },
+   {
+    "name": "useContactTags",
+    "file": "src/hooks/contacts/useContactTags.ts"
    },
    {
     "name": "useContactsStatsSeries",
@@ -78938,8 +78942,8 @@
   },
   {
    "module": "src/components",
-   "files": 2464,
-   "lines": 417680,
+   "files": 2466,
+   "lines": 417892,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79286,8 +79290,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1141,
-   "lines": 184386,
+   "files": 1142,
+   "lines": 184500,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94935,6 +94939,10 @@
     "msg": "Perfil não encontrado"
    },
    {
+    "file": "src/components/contacts/ContactTagsEditor.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/contacts/TrocarResponsavelDialog.tsx",
     "msg": ">\n        <p className="
    },
@@ -104305,6 +104313,14 @@
    {
     "file": "src/hooks/contacts/useContactSearchV2.ts",
     "text": "contado antes do LIMIT) — não é o tamanho da amostra devolvida."
+   },
+   {
+    "file": "src/hooks/contacts/useContactTags.ts",
+    "text": "`add_contact_tag(p_contact_id, p_tag)` ..... SECURITY DEFINER; recusa anon e quem não pode"
+   },
+   {
+    "file": "src/hooks/contacts/useContactTags.ts",
+    "text": "* Limite do banco (as duas RPCs levantam 22023 acima disso). */"
    },
    {
     "file": "src/hooks/contacts/useContainerColumns.ts",
@@ -120670,6 +120686,11 @@
     "file": "src/hooks/contacts/useContactSearchV2.ts",
     "name": "CONTACT_SEARCH_RESULT_LIMIT",
     "value": "5"
+   },
+   {
+    "file": "src/hooks/contacts/useContactTags.ts",
+    "name": "CONTACT_TAG_MAX_LENGTH",
+    "value": "40"
    },
    {
     "file": "src/hooks/contacts/useContainerColumns.ts",
@@ -157037,6 +157058,34 @@
    {
     "file": "src/components/contacts/__tests__/ContactStatsCards.test.tsx",
     "name": "repassa o toggle "
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "name": "ContactTagsEditor"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "name": "incluir chama add_contact_tag e passa a exibir o array devolvido pelo banco"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "name": "remover chama remove_contact_tag com a tag do selo"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "name": "tag vazia não chega ao banco"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "name": "42501 do banco vira recado de permissão e a lista não muda"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "name": "trocar de contato reinicia a lista pelas tags da nova linha"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    "name": "sem permissão de edição o bloco fica só de leitura"
    },
    {
     "file": "src/components/contacts/__tests__/ContactToolbar.test.tsx",
@@ -327294,7 +327343,7 @@
   },
   "src/components/contacts/ContactDetailPanel.tsx": {
    "path": "src/components/contacts/ContactDetailPanel.tsx",
-   "lines": 951,
+   "lines": 956,
    "exports": [
     "interface ContactActivity",
     "function ContactCatalogSendHistory",
@@ -327659,6 +327708,17 @@
    "lines": 84,
    "exports": [
     "function ContactStatsCards"
+   ]
+  },
+  "src/components/contacts/ContactTagsEditor.tsx": {
+   "path": "src/components/contacts/ContactTagsEditor.tsx",
+   "lines": 100,
+   "exports": [
+    "interface ContactTagsEditorProps",
+    "function ContactTagsEditor"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/contacts/ContactToolbar.tsx": {
@@ -328804,6 +328864,25 @@
     "KPI Empresas não tem delta calculado (null) e não renderiza sparkline quando a série é zerada",
     "trava a geometria do redesign no KPI (card 86px, placa 42×43px, valor Outfit 29px)",
     "repassa o toggle "
+   ]
+  },
+  "src/components/contacts/__tests__/ContactTagsEditor.test.tsx": {
+   "path": "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "errors": [
+    ").textContent).toBe(",
+    ").textContent).toBe(\n        "
+   ],
+   "doc": "Tags do contato — a ficha agora ESCREVE, não só desenha. Antes: `ContactDetailPanel` mapeava `contact.tags` em selos; não havia campo para incluir nem botão para remover, e o bloco só existia quando já havia tag (sem caminho para a primeira). As RPCs `add_contact_tag`/`remove_contact_tag` existiam n …",
+   "tests": [
+    "ContactTagsEditor",
+    "incluir chama add_contact_tag e passa a exibir o array devolvido pelo banco",
+    "remover chama remove_contact_tag com a tag do selo",
+    "tag vazia não chega ao banco",
+    "42501 do banco vira recado de permissão e a lista não muda",
+    "trocar de contato reinicia a lista pelas tags da nova linha",
+    "sem permissão de edição o bloco fica só de leitura"
    ]
   },
   "src/components/contacts/__tests__/ContactToolbar.test.tsx": {
@@ -381043,6 +381122,28 @@
    ],
    "hooks": [
     "useContactSource"
+   ]
+  },
+  "src/hooks/contacts/useContactTags.ts": {
+   "path": "src/hooks/contacts/useContactTags.ts",
+   "lines": 114,
+   "exports": [
+    "const CONTACT_TAG_MAX_LENGTH",
+    "interface UseContactTagsResult",
+    "function useContactTags"
+   ],
+   "params": [
+    {
+     "name": "CONTACT_TAG_MAX_LENGTH",
+     "value": "40"
+    }
+   ],
+   "rule_comments": [
+    "`add_contact_tag(p_contact_id, p_tag)` ..... SECURITY DEFINER; recusa anon e quem não pode",
+    "* Limite do banco (as duas RPCs levantam 22023 acima disso). */"
+   ],
+   "hooks": [
+    "useContactTags"
    ]
   },
   "src/hooks/contacts/useContactsStatsSeries.ts": {
@@ -448136,10 +448237,22 @@
   }
  },
  "git": {
-  "sha": "2cfacb732998f0fe18fee6c475edbea20f75508f",
+  "sha": "3bf4d2125754b37f4ba6b07a6ba3ac8dd339894d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3bf4d21",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Tags do contato: incluir e remover na ficha (RPCs add_contact_tag/remove_contact_tag) (#3699)",
+    "files": [
+     "src/components/contacts/ContactDetailPanel.tsx",
+     "src/components/contacts/ContactTagsEditor.tsx",
+     "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+     "src/hooks/contacts/useContactTags.ts"
+    ]
+   },
    {
     "sha": "2cfacb7",
     "date": "2026-12-06",
@@ -448532,16 +448645,6 @@
     "files": [
      ".github/workflows/scorecard.yml"
     ]
-   },
-   {
-    "sha": "282212d",
-    "date": "2026-12-05",
-    "author": "dependabot[bot]",
-    "subject": "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)",
-    "files": [
-     ".github/workflows/codeql.yml",
-     ".github/workflows/scorecard.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -448570,8 +448673,20 @@
     2
    ],
    [
-    ".github/workflows/scorecard.yml",
-    2
+    "src/components/contacts/ContactDetailPanel.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/ContactTagsEditor.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/__tests__/ContactTagsEditor.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/contacts/useContactTags.ts",
+    1
    ],
    [
     "src/components/security/DevicesPanel.tsx",
@@ -448611,18 +448726,6 @@
    ],
    [
     "src/components/inbox/ContactDetails.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/contact-details/ContactActionButtons.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
     1
    ]
   ]

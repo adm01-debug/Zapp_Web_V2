@@ -1549,9 +1549,9 @@
   },
   {
    "modulo": "components/contacts",
-   "arquivos": 57,
-   "testes": 67,
-   "linhas": 10900,
+   "arquivos": 58,
+   "testes": 68,
+   "linhas": 11005,
    "itens_menu": [
     "Contatos"
    ],
@@ -1559,7 +1559,7 @@
     "contacts"
    ],
    "rotas_http": [],
-   "componentes": 45,
+   "componentes": 46,
    "hooks_locais": [
     "useActionFeedback",
     "useAddressAutocomplete",
@@ -1585,6 +1585,7 @@
     "useContactSearchV2",
     "useContactSidebar",
     "useContactSource",
+    "useContactTags",
     "useContactsCRUD",
     "useContactsKpi",
     "useContactsMotion",
@@ -3907,6 +3908,7 @@
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
+    "useContactTags",
     "useContactUnreadEmails",
     "useContactsCRUD",
     "useContactsKpi",
@@ -6138,6 +6140,7 @@
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
+    "useContactTags",
     "useContactUnreadEmails",
     "useContactsCRUD",
     "useContactsKpi",
@@ -10550,9 +10553,9 @@
   },
   {
    "modulo": "hooks/contacts",
-   "arquivos": 5,
+   "arquivos": 6,
    "testes": 5,
-   "linhas": 505,
+   "linhas": 619,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10562,6 +10565,7 @@
     "useCRMIntegrationEnabled",
     "useContactSearchV2",
     "useContactSource",
+    "useContactTags",
     "useContactsStatsSeries",
     "useContactsV2Flags",
     "useContainerColumns",
@@ -10584,6 +10588,7 @@
     "useContactSource",
     "useContactsStatsSeries",
     "useContactsV2Flags",
+    "useContactTags",
     "useContainerColumns"
    ],
    "edges": [
@@ -13211,6 +13216,7 @@
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
+    "useContactTags",
     "useContactUnreadEmails",
     "useContactsCRUD",
     "useContactsKpi",
@@ -15935,6 +15941,7 @@
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
+    "useContactTags",
     "useContactUnreadEmails",
     "useContactsCRUD",
     "useContactsKpi",
@@ -17431,6 +17438,7 @@
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
+    "useContactTags",
     "useContactUnreadEmails",
     "useContactsCRUD",
     "useContactsKpi",

@@ -1626,6 +1626,7 @@
    "src/components/contacts/ContactEngagementScore.tsx",
    "src/components/contacts/ContactNotes.tsx",
    "src/components/contacts/ContactPortrait.tsx",
+   "src/components/contacts/ContactTagsEditor.tsx",
    "src/components/contacts/ContactTypeBadge.tsx",
    "src/components/contacts/TrocarResponsavelDialog.tsx",
    "src/components/contacts/contactDisplay.ts",
@@ -1769,6 +1770,12 @@
   "src/components/contacts/ContactStatsCards.tsx": [
    "src/components/contacts/ContactKpiCard.tsx",
    "src/hooks/crm/useContactsKpi.ts"
+  ],
+  "src/components/contacts/ContactTagsEditor.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/contacts/useContactTags.ts"
   ],
   "src/components/contacts/ContactToolbar.tsx": [
    "src/components/contacts/ContactAdvancedFilters.tsx",
@@ -9297,6 +9304,10 @@
   ],
   "src/hooks/contacts/useContactSource.ts": [
    "src/hooks/system/useCRMIntegrationEnabled.ts"
+  ],
+  "src/hooks/contacts/useContactTags.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/contacts/useContactsStatsSeries.ts": [
    "src/integrations/supabase/client.ts",

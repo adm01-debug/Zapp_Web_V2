@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2cfacb732998f0fe18fee6c475edbea20f75508f",
+  "commit": "3bf4d2125754b37f4ba6b07a6ba3ac8dd339894d",
   "branch": "main",
-  "data_commit": "2026-12-06T12:40:37Z",
+  "data_commit": "2026-12-06T12:52:31Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3bf4d212",
+    "data": "2026-12-06",
+    "assunto": "Tags do contato: incluir e remover na ficha (RPCs add_contact_tag/remove_contact_tag) (#3699)"
+   },
    {
     "sha": "2cfacb73",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "e9560860",
     "data": "2026-12-05",
     "assunto": "fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)"
-   },
-   {
-    "sha": "45d21bd6",
-    "data": "2026-12-05",
-    "assunto": "feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)"
    }
   ],
-  "arquivos_mudados_7d": 935,
+  "arquivos_mudados_7d": 938,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 163
+    "mudancas": 166
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15195,
-  "arquivos_codigo": 5467,
-  "linhas_codigo": 1006761,
+  "arquivos_total": 15198,
+  "arquivos_codigo": 5470,
+  "linhas_codigo": 1007087,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 981,
-  "hooks": 568,
+  "componentes": 982,
+  "hooks": 569,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3012,
+  "testes": 3013,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2464,
-   "linhas": 417680
+   "arquivos": 2466,
+   "linhas": 417892
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1141,
-   "linhas": 184386
+   "arquivos": 1142,
+   "linhas": 184500
   },
   "src/i18n": {
    "arquivos": 2,
