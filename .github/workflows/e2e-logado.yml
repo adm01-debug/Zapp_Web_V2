@@ -215,7 +215,7 @@ jobs:
               return;
             }
 
-            // Mesma regra da E44: so comenta de novo quando a causa muda (o conjunto cresce
+                        // Mesma regra da E44: so comenta de novo quando a causa muda (o conjunto cresce
             // ou troca). Conjunto igual -- inclusive um a menos -- nao gera comentario novo.
             const { data: comentarios } = await github.rest.issues.listComments({
               owner, repo, issue_number: issue.number, per_page: 100,

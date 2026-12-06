@@ -82,13 +82,15 @@ for (const scenario of scenarios) test(`E83: ${scenario.name}`, async () => {
     assert.ok(issue, 'numero desconhecido na API fake');
     return issue;
   };
-  const github = { rest: { issues: {
-    async listForRepo({ state }) { assert.equal(state, 'open'); return { data: issues.filter((issue) => issue.state === 'open') }; },
-    async create(args) {
-      assert.equal(args.title, title);
-      issues.push({ ...args, number: issues.length + 1, state: 'open', comments: [] });
-    },
-    async listComments({ issue_number }) { return { data: find(issue_number).comments }; },
+  const github = {
+      async paginate(_, params) { return (await github.rest.issues.listComments(params)).data; },
+      rest: { issues: {
+        async listForRepo({ state }) { assert.equal(state, 'open'); return { data: issues.filter((issue) => issue.state === 'open') }; },
+        async create(args) {
+          assert.equal(args.title, title);
+          issues.push({ ...args, number: issues.length + 1, state: 'open', comments: [] });
+        },
+        async listComments({ issue_number }) { return { data: find(issue_number).comments }; },
     async createComment({ issue_number, body: comment }) { find(issue_number).comments.push({ body: comment }); },
     async update({ issue_number, state }) {
       assert.equal(completed, groups.length, 'fechamento antes de todos os grupos terminarem');
@@ -137,3 +139,69 @@ for (const scenario of scenarios) test(`E83: ${scenario.name}`, async () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+  // Regressao dos 33 comentarios da #2913: com duas causas que se alternam
+  // (A: os 2 casos do 409; B: falha sem casos), comparar so o ultimo comentario
+  // faz toda retomada da causa A virar "causa mudou" e spammar a issue. O dedupe
+  // deve olhar TODO o historico: uma causa ja registrada em qualquer momento nao
+  // gera comentario novo.
+  test('E83: causa ja registrada no historico nao gera comentario novo (dedupe de alternancia)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'e2e-recovery-alt-'));
+    const originalCwd = process.cwd();
+    try {
+      const fixture = join(dir, 'authenticated-2-of-3');
+      const published = join(fixture, 'public');
+      mkdirSync(published, { recursive: true });
+      const build = (grupo) => ({
+        project: GROUPS[grupo]?.[0] ?? 'setup',
+        key: createHash('sha256').update(grupo).digest('hex'),
+        outcome: 'failed',
+      });
+      const summary = JSON.stringify({ schema: 1, cases: [build('authenticated-2-of-3')] });
+      writeFileSync(join(published, 'results-summary.json'), summary);
+
+      // Historico: a causa B foi a ultima, mas a causa A (a atual) ja apareceu antes.
+      const issues = [{ number: 1, title, state: 'open', body: 'Falha anterior', comments: [] }];
+      const github = {
+        async paginate(_, params) { return (await github.rest.issues.listComments(params)).data; },
+        rest: { issues: {
+          async listForRepo() { return { data: issues.filter((issue) => issue.state === 'open') }; },
+          async listComments({ issue_number }) { return { data: findA(issue_number).comments }; },
+          async createComment({ issue_number, body }) { findA(issue_number).comments.push({ body }); },
+        } },
+      };
+      function findA(number) {
+        const issue = issues.find((item) => item.number === number);
+        assert.ok(issue, 'numero desconhecido na API fake');
+        return issue;
+      }
+
+      const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+      const fn = new AsyncFunction('github', 'context', 'core', 'process', 'fetch', scriptOf(alert));
+      const { marcadorDe } = await import(
+        new URL('../ci/marcador-specs.mjs', import.meta.url)
+      );
+      // O corpo do workflow deriva `nomes` como `project:key` do case rejeitado.
+      const caseKey = build('authenticated-2-of-3').key;
+      const nomes = [`${GROUPS['authenticated-2-of-3'][0]}:${caseKey}`];
+      const marcador = marcadorDe(nomes);
+
+      // Primeira execucao: causa A registrada.
+      process.chdir(fixture);
+      await fn(github, { repo: { owner: 'offline', repo: 'fixture' } }, { info() {} },
+        { env: { GITHUB_WORKSPACE: ROOT, TITULO: title, PUBLIC_REPORT: published, REPORT_READY: 'true', E2E_GROUP: 'authenticated-2-of-3' } },
+        () => { throw new Error('rede proibida neste teste'); });
+      assert.equal(issues[0].comments.length, 1, 'primeira ocorrencia da causa gera um comentario');
+
+      // Retomada da causa A (intercalando um comentario de outra causa) nao repete.
+      issues[0].comments.unshift({ body: '<!-- outra causa -->' });
+      await fn(github, { repo: { owner: 'offline', repo: 'fixture' } }, { info() {} },
+        { env: { GITHUB_WORKSPACE: ROOT, TITULO: title, PUBLIC_REPORT: published, REPORT_READY: 'true', E2E_GROUP: 'authenticated-2-of-3' } },
+        () => { throw new Error('rede proibida neste teste'); });
+      assert.equal(issues[0].comments.length, 2, 'causa ja registrada nao gera comentario novo');
+      assert.ok(marcador.length > 0);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });

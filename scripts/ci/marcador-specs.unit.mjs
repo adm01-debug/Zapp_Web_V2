@@ -67,6 +67,9 @@ test('E83: o workflow alerta em falha, fecha ao recuperar, e as permissoes ficam
     assert.equal(nestedValue(step, 'env', 'TITULO'), '[e2e-logado] Suíte logada quebrada na main');
   }
   assert.match(scriptOf(alerta), /await import\(\s*`[^`]*\/scripts\/ci\/marcador-specs\.mjs`\s*\)/, 'o corpo executado importa o marcador testado');
+    assert.match(scriptOf(alerta), /github\.paginate\(/, 'lista todo o historico de comentarios');
+    assert.doesNotMatch(scriptOf(alerta), /comentarios\.at\(-1\)/, 'dedupe nao compara so o ultimo comentario');
+    assert.match(scriptOf(alerta), /historico\.some\(\(corpo\) => corpo\.includes\(marcador\)\)/, 'causa ja registrada no historico nao gera comentario');
   assert.ok(steps.indexOf(alerta) > steps.indexOf(playwright), 'o alerta le os resultados depois do Playwright');
   assert.equal(conditionOf(alerta), "failure() && steps.checkout.outcome == 'success'");
   assert.equal(conditionOf(fecha.step), 'success()');
