@@ -7,7 +7,7 @@
  * `@/hooks/contacts/useContactTags`), que já existiam no banco e nenhuma tela chamava.
  *
  * `podeEditar={false}` (o `can_delete` do contato, o mesmo predicado `can_edit_contact` da
- * policy de UPDATE) mantém o bloco em leitura: sem formulário e sem botgvo de remover —
+ * policy de UPDATE) mantém o bloco em leitura: sem formulário e sem botão de remover —
  * botão que o banco recusaria seria pior que a ausência dele.
  */
 import { useState } from 'react';
