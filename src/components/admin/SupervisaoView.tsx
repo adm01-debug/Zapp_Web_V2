@@ -9,8 +9,9 @@ import { CrisisRoom } from './CrisisRoom';
 import { PlaybooksManager } from './PlaybooksManager';
 import { TrainingMode } from './TrainingMode';
 import { AcessosTab } from './AcessosTab';
+import { SendHealthPanel } from './SendHealthPanel';
 
-type SupervisorTab = 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos';
+type SupervisorTab = 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos' | 'envio';
 
 /**
  * SupervisaoView — ferramentas do supervisor (supervisor e admin).
@@ -67,6 +68,7 @@ export function SupervisaoView() {
           <TabsTrigger value="playbooks">Playbooks</TabsTrigger>
           <TabsTrigger value="training">Treinamento</TabsTrigger>
           <TabsTrigger value="acessos">Acessos</TabsTrigger>
+          <TabsTrigger value="envio">Envio</TabsTrigger>
         </TabsList>
 
         <TabsContent value="queue" className="mt-4">
@@ -102,6 +104,12 @@ export function SupervisaoView() {
         <TabsContent value="acessos" className="mt-4">
           <SectionErrorBoundary key="acessos" sectionName="Acessos">
             <AcessosTab isAdmin={isAdmin} />
+          </SectionErrorBoundary>
+        </TabsContent>
+
+        <TabsContent value="envio" className="mt-4">
+          <SectionErrorBoundary key="envio" sectionName="Saúde de Envio">
+            <SendHealthPanel />
           </SectionErrorBoundary>
         </TabsContent>
       </Tabs>
