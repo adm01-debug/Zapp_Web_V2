@@ -29,6 +29,71 @@ import { timingSafeEqual } from "../_shared/hmac-validation.ts";
 /** DASH-084: validade da reivindicação. Generosa: cobre montagem + envio. */
 export const CLAIM_LEASE_SECONDS = 300;
 
+/** DASH-084: desfecho registrado por tentativa (nunca endereço de e-mail). */
+export type ReportAttemptStatus = "sent" | "partial" | "failed" | "duplicate";
+
+export interface ReportAttempt {
+  status: ReportAttemptStatus;
+  error?: string | null;
+  delivered?: number;
+  failed?: number;
+  rejected?: number;
+}
+
+/**
+ * DASH-084 (parte 2) — registra o desfecho de cada tentativa que passou pelo
+ * claim: grava o histórico em `scheduled_report_attempts`, atualiza o estado da
+ * config e, quando a tentativa falhou, libera o lease (o cron pode tentar de
+ * novo no próximo backoff). Best-effort: uma falha aqui não muda a resposta do
+ * envio, só fica no log.
+ */
+async function recordReportAttempt(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  configId: string,
+  occurrenceKey: string,
+  attempt: ReportAttempt,
+): Promise<void> {
+  const { error } = await supabase.rpc("record_scheduled_report_attempt", {
+    p_config_id: configId,
+    p_occurrence_key: occurrenceKey,
+    p_status: attempt.status,
+    p_error: attempt.error ? String(attempt.error).slice(0, 500) : null,
+    p_delivered: attempt.delivered ?? 0,
+    p_failed: attempt.failed ?? 0,
+    p_rejected: attempt.rejected ?? 0,
+  });
+  if (error) {
+    console.error("[send-scheduled-report] falha ao registrar a tentativa", { error: (error as Error).message });
+  }
+}
+
+/**
+ * DASH-084 (parte 2) — backoff: falha não pode ser repetida a cada 2 minutos.
+ * A função `backoff_scheduled_report` grava `next_send_at` = agora + atraso
+ * crescente (2, 4, 8, 16, no máximo 30 min, conforme falhas consecutivas).
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function applyFailureBackoff(supabase: any, configId: string): Promise<void> {
+  const { error } = await supabase.rpc("backoff_scheduled_report", { p_config_id: configId });
+  if (error) {
+    console.error("[send-scheduled-report] falha ao aplicar o backoff", { error: (error as Error).message });
+  }
+}
+
+/** DASH-084 (parte 2): caminho de falha com claim em mãos — registra e recua. */
+async function releaseFailedAttempt(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  configId: string | null,
+  occurrenceKey: string | null,
+  attempt: ReportAttempt,
+): Promise<void> {
+  if (!configId || !occurrenceKey) return;
+  await recordReportAttempt(supabase, configId, occurrenceKey, attempt);
+  await applyFailureBackoff(supabase, configId);
+}
+
 export interface ScheduledReportDeps {
   /**
    * Cliente de escopo usuário (anon key) usado SÓ no gate manual de autorização:
@@ -138,12 +203,20 @@ export async function handleScheduledReport(
 
   const log = new Logger("send-scheduled-report");
 
+  // DASH-084: estado do ciclo em curso, visível ao catch. Só há ocorrência
+  // reivindicada quando `occurrenceKey` e `recordId` estão preenchidos.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let supabase: any = null;
+  let usingConfig = false;
+  let recordId: string | undefined;
+  let occurrenceKey: string | null = null;
+
   try {
     // ── Cliente service-role: criado ANTES do gate SÓ para a leitura do cron
     // secret do Vault (não faz lookup nem efeito — os testes de rejeição contam
     // `fromCalls.length === 0`). A autorização decide o que esse cliente poderá
     // acessar logo abaixo.
-    const supabase = deps.supabase ?? createClient(
+    supabase = deps.supabase ?? createClient(
       requireEnv("SUPABASE_URL"),
       requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
     );
@@ -214,9 +287,9 @@ export async function handleScheduledReport(
 
     // DASH-083: a UI do dashboard grava em scheduled_report_configs; a tabela
     // legada scheduled_reports segue suportada (reportId) sem regressão.
-    const usingConfig = configId !== undefined;
+    usingConfig = configId !== undefined;
     const lookupTable = usingConfig ? "scheduled_report_configs" : "scheduled_reports";
-    const recordId = usingConfig ? configId : reportId;
+    recordId = usingConfig ? configId : reportId;
 
     const { data: report, error: reportError } = await supabase
       .from(lookupTable)
@@ -249,15 +322,6 @@ export async function handleScheduledReport(
             log.error("Falha ao pular o ciclo da config negada", { error: (skipError as Error).message });
           }
         }
-        // DASH-085: a recusa fica visível na lista — a config parece ativa, mas
-        // nunca enviaria, e sem isso o motivo não aparecia em lugar nenhum.
-        await recordDeliveryOutcome(supabase, {
-          usingConfig,
-          recordId,
-          status: "forbidden",
-          error: "O criador deste relatório não tem mais permissão de envio",
-          at: new Date(),
-        }, log);
         log.done(403, { status: "forbidden", reason: ownerCheck.reason });
         return jsonResponse({
           success: false,
@@ -276,7 +340,6 @@ export async function handleScheduledReport(
     // chave de ciclo e só a execução que a reivindica envia. A tabela legada
     // `scheduled_reports` não tem as colunas e mantém o comportamento anterior.
     const now = new Date();
-    let occurrenceKey: string | null = null;
     if (usingConfig) {
       occurrenceKey = occurrenceKeyFor(String(report.frequency ?? ""), now);
       const { data: claim, error: claimError } = await supabase.rpc("claim_scheduled_report", {
@@ -416,6 +479,12 @@ export async function handleScheduledReport(
     // falha fechada; nunca monta e-mail vazio como "sucesso", nem avança ciclo.
     if (!matchedReportType) {
       log.error("Tipo de relatório não suportado", { refId: recordId, reportType });
+      // DASH-084: a ocorrência existiu, mas não saiu — registra e libera o
+      // lease para a config corrigida poder enviar no próximo ciclo.
+      await releaseFailedAttempt(supabase, usingConfig ? (recordId ?? null) : null, occurrenceKey, {
+        status: "failed",
+        error: "Tipo de relatório não suportado",
+      });
       return errorResponse("Unsupported report type", 404, req);
     }
 
@@ -440,13 +509,10 @@ export async function handleScheduledReport(
         limit: MAX_RECIPIENTS_PER_REPORT,
       });
       log.done(422, { total: declaredRecipients.length, limit: MAX_RECIPIENTS_PER_REPORT });
-      await recordDeliveryOutcome(supabase, {
-        usingConfig,
-        recordId,
+      await releaseFailedAttempt(supabase, usingConfig ? (recordId ?? null) : null, occurrenceKey, {
         status: "failed",
         error: "Relatório acima do limite de destinatários",
-        at: now,
-      }, log);
+      });
       return jsonResponse({
         success: false,
         status: "failed",
@@ -473,13 +539,11 @@ export async function handleScheduledReport(
     // avança o ciclo (nada saiu) para que a configuração seja corrigida.
     if (declaredRecipients.length > 0 && recipients.length === 0) {
       log.done(422, { rejected, total: declaredRecipients.length });
-      await recordDeliveryOutcome(supabase, {
-        usingConfig,
-        recordId,
+      await releaseFailedAttempt(supabase, usingConfig ? (recordId ?? null) : null, occurrenceKey, {
         status: "failed",
         error: "Nenhum destinatário permitido (domínio não confiável)",
-        at: now,
-      }, log);
+        rejected,
+      });
       return jsonResponse({
         success: false,
         status: "failed",
@@ -523,15 +587,17 @@ export async function handleScheduledReport(
     if (deliveryStatus === "failed") {
       const httpStatus = missingApiKey ? 503 : 502;
       log.done(httpStatus, { deliveryStatus, delivered: delivered.length, failed: failed.length, total });
-      await recordDeliveryOutcome(supabase, {
-        usingConfig,
-        recordId,
+      // DASH-084: nada saiu — a ocorrência fica registrada como falha e o lease
+      // é liberado; `next_send_at` recua pelo backoff (2→30 min).
+      await releaseFailedAttempt(supabase, usingConfig ? (recordId ?? null) : null, occurrenceKey, {
         status: "failed",
         error: missingApiKey
           ? "Provedor de e-mail não configurado"
           : "Falha no envio para todos os destinatários",
-        at: now,
-      }, log);
+        delivered: delivered.length,
+        failed: failed.length,
+        rejected,
+      });
       return jsonResponse({
         success: false,
         status: deliveryStatus,
@@ -558,17 +624,6 @@ export async function handleScheduledReport(
         // DASH-084: marca a ocorrência como CONCLUÍDA; a próxima tentativa com
         // a mesma chave devolve `already_sent` no claim.
         ...(occurrenceKey ? { last_occurrence_key: occurrenceKey, claimed_until: null } : {}),
-        // DASH-085: o desfecho vai no MESMO update do ciclo — status e avanço
-        // do agendamento não podem divergir (um gravado, o outro não).
-        ...(usingConfig
-          ? {
-            last_delivery_status: deliveryStatus,
-            last_delivery_at: now.toISOString(),
-            last_delivery_error: deliveryStatus === "partial"
-              ? "Falha no envio para um ou mais destinatários"
-              : null,
-          }
-          : {}),
       })
       .eq("id", recordId)
       .select("id");
@@ -596,6 +651,12 @@ export async function handleScheduledReport(
 
     if (deliveryStatus === "partial") {
       log.done(207, { deliveryStatus, delivered: delivered.length, failed: failed.length, total });
+      if (occurrenceKey) await recordReportAttempt(supabase, recordId ?? "", occurrenceKey, {
+        status: "partial",
+        delivered: delivered.length,
+        failed: failed.length,
+        rejected,
+      });
       return jsonResponse({
         success: false,
         status: "partial",
@@ -610,6 +671,14 @@ export async function handleScheduledReport(
     }
 
     log.done(200, { delivered: delivered.length, total });
+    // DASH-084: envio confirmado — registra o desfecho e zera as falhas
+    // consecutivas (o `last_occurrence_key` já foi gravado no UPDATE acima).
+    if (occurrenceKey) await recordReportAttempt(supabase, recordId ?? "", occurrenceKey, {
+      status: "sent",
+      delivered: delivered.length,
+      failed: 0,
+      rejected,
+    });
     return jsonResponse({
       success: true,
       status: "sent",
@@ -620,8 +689,17 @@ export async function handleScheduledReport(
       last_sent_advanced: true,
       reportData,
     }, 200, req);
+    // DASH-084: mesmo se a montagem falhar antes do claim, o registro da
+    // tentativa precisa saber se havia ocorrência em curso — por isso o estado
+    // fica um nível acima do try.
   } catch (error) {
     log.error("Error sending report", { error: (error as Error).message });
+    // DASH-084: exceção depois do claim (montagem/consulta/Resend) também é
+    // tentativa falha — sem isso o lease ficava preso e o motivo sumia.
+    await releaseFailedAttempt(supabase, usingConfig ? (recordId ?? null) : null, occurrenceKey, {
+      status: "failed",
+      error: (error as Error).message,
+    });
     return internalErrorResponse(error, req);
   }
 }
@@ -727,38 +805,6 @@ export async function ownerStillPrivileged(
   if (rolesError) return { ok: false, reason: "role_error" };
   if (!Array.isArray(roles) || roles.length === 0) return { ok: false, reason: "not_privileged" };
   return { ok: true };
-}
-
-/**
- * DASH-085 — grava o desfecho do envio na própria config, para a lista do
- * dashboard mostrar o que aconteceu no último ciclo (antes a tela só mostrava a
- * quantidade de destinatários: quem agenda não sabia se o relatório saiu).
- *
- * Nunca grava endereço nem dado pessoal: `error` é motivo legível, a contagem de
- * recusados/entregues fica no log da edge. Falha do próprio registro é logada e
- * ignorada — registrar o status não pode transformar um envio feito em erro.
- * A tabela legada `scheduled_reports` não tem as colunas e não é tocada.
- */
-export type DeliveryStatus = "sent" | "partial" | "failed" | "forbidden";
-
-export async function recordDeliveryOutcome(
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  supabase: any,
-  args: { usingConfig: boolean; recordId?: string | null; status: DeliveryStatus; error?: string | null; at: Date },
-  log: { error: (msg: string, meta?: Record<string, unknown>) => void },
-): Promise<void> {
-  if (!args.usingConfig || !args.recordId) return;
-  const { error } = await supabase
-    .from("scheduled_report_configs")
-    .update({
-      last_delivery_status: args.status,
-      last_delivery_at: args.at.toISOString(),
-      last_delivery_error: args.error ?? null,
-    })
-    .eq("id", args.recordId);
-  if (error) {
-    log.error("Falha ao registrar o desfecho do relatório", { error: (error as Error).message });
-  }
 }
 
 /** Fuso do calendário dos relatórios: a UI promete "às 8h" de Brasília (DASH-082). */
