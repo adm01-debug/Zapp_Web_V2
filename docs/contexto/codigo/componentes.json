@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 979,
+ "total": 980,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -3781,7 +3781,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "orfao": false
   },
   {
@@ -11957,7 +11957,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -12506,7 +12506,7 @@
     "TalkXSettings"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 143,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXSettingUpdate",
@@ -12715,6 +12715,24 @@
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXEngineAlerts"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+   "exports": [
+    "TalkXEngineCronCard",
+    "TalkXEngineCronSummary",
+    "TalkXEngineCronSummaryProps"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkXEngineCronRuns"
    ],
    "tabelas": [],
    "edges": [],

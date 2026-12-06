@@ -546,6 +546,7 @@
     "useTalkXConnectionStatus",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
+    "useTalkXEngineCronRuns",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -1123,6 +1124,7 @@
     "useTalkXConnectionStatus",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
+    "useTalkXEngineCronRuns",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -1463,6 +1465,7 @@
     "talkx_campaign_resume_precheck",
     "talkx_campaign_segment_progress",
     "talkx_delete_link",
+    "talkx_engine_cron_runs",
     "talkx_engine_window_open",
     "talkx_monitor_panel",
     "talkx_overview_stats",
@@ -1617,7 +1620,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1713
+   "arquivos_puxados": 1716
   },
   {
    "protegida": false,
@@ -8528,6 +8531,7 @@
     "useTalkXConnectionStatus",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
+    "useTalkXEngineCronRuns",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -8628,6 +8632,7 @@
     "useTalkXConnectionStatus",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
+    "useTalkXEngineCronRuns",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -8723,6 +8728,7 @@
     "talkx_campaign_resume_precheck",
     "talkx_campaign_segment_progress",
     "talkx_delete_link",
+    "talkx_engine_cron_runs",
     "talkx_engine_window_open",
     "talkx_monitor_panel",
     "talkx_overview_stats",
@@ -8770,7 +8776,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 298
+   "arquivos_puxados": 302
   },
   {
    "id": "talkx-kit",

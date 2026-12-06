@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9630b0423a89ddfb26d78075010b492adbeef88",
+  "commit": "b8f4288ce624d6650a5f4c399a457a6c2d877e69",
   "branch": "main",
-  "data_commit": "2026-12-06T11:27:32Z",
+  "data_commit": "2026-12-06T11:37:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b8f4288c",
+    "data": "2026-12-06",
+    "assunto": "Configurações do Talk X mostram o motor: se o agendador parou, agora aparece na tela (#3692)"
+   },
    {
     "sha": "b9630b04",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "e826eb79",
     "data": "2026-12-05",
     "assunto": "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)"
-   },
-   {
-    "sha": "282212d9",
-    "data": "2026-12-05",
-    "assunto": "⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)"
    }
   ],
-  "arquivos_mudados_7d": 905,
+  "arquivos_mudados_7d": 913,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 439
+    "mudancas": 445
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 175
+    "mudancas": 177
    },
    {
     "pasta": "src/components/contacts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15177,
-  "arquivos_codigo": 5449,
-  "linhas_codigo": 1004596,
+  "arquivos_total": 15183,
+  "arquivos_codigo": 5455,
+  "linhas_codigo": 1005205,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 979,
-  "hooks": 564,
+  "componentes": 980,
+  "hooks": 565,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3001,
+  "testes": 3004,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2454,
-   "linhas": 416445
+   "arquivos": 2458,
+   "linhas": 416870
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1133,
-   "linhas": 183456
+   "arquivos": 1135,
+   "linhas": 183640
   },
   "src/i18n": {
    "arquivos": 2,

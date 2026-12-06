@@ -34201,6 +34201,11 @@
    "usada_em": 1
   },
   {
+   "nome": "talkx_engine_cron_runs",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "talkx_engine_window_open",
    "definida": true,
    "usada_em": 1

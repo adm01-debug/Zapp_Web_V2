@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b9630b0423a89ddfb26d78075010b492adbeef88",
+  "sha": "b8f4288ce624d6650a5f4c399a457a6c2d877e69",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 11:28 UTC",
-  "files_total": 15025,
-  "code_files": 8527,
-  "code_lines": 1287565
+  "generated_at": "2026-12-06 11:38 UTC",
+  "files_total": 15031,
+  "code_files": 8533,
+  "code_lines": 1288174
  },
  "version": "1.3.2",
- "facts_hash": "3eded3ca82b9ca98",
+ "facts_hash": "9b0b0236b371b6bc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2639,
-   ".ts": 2157,
+   ".tsx": 2642,
+   ".ts": 2160,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2456,
+  "components_count": 2460,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77073,6 +77073,10 @@
    {
     "name": "useTalkXEngineAlerts",
     "file": "src/hooks/integrations/useTalkXEngineAlerts.ts"
+   },
+   {
+    "name": "useTalkXEngineCronRuns",
+    "file": "src/hooks/integrations/useTalkXEngineCronRuns.ts"
    },
    {
     "name": "useTalkXEvents",
@@ -78922,8 +78926,8 @@
   },
   {
    "module": "src/components",
-   "files": 2454,
-   "lines": 416445,
+   "files": 2458,
+   "lines": 416870,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79270,8 +79274,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1133,
-   "lines": 183456,
+   "files": 1135,
+   "lines": 183640,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86735,6 +86739,9 @@
    "talkx_delete_link": [
     "src/hooks/integrations/useTalkXLinks.ts"
    ],
+   "talkx_engine_cron_runs": [
+    "src/hooks/integrations/useTalkXEngineCronRuns.ts"
+   ],
    "talkx_engine_window_open": [
     "src/hooks/integrations/useTalkXResumeChecklist.ts"
    ],
@@ -89537,6 +89544,11 @@
     "file": "src/components/talkx/report/talkxReportCharts.ts",
     "name": "TalkXReportHeatmapMetric",
     "values": "replied | sent | clicked"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "name": "TalkXCronState",
+    "values": "sem_agendamento | parado | falhando | em_dia"
    },
    {
     "file": "src/components/talkx/tracking/talkxDataJobs.ts",
@@ -102948,6 +102960,14 @@
     "text": "// Apresentação apenas: leitura e tradução dos `kind`/`payload` estão em"
    },
    {
+    "file": "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+    "text": "lido pela RPC `talkx_engine_cron_runs`. Somente leitura: quem agenda o job é o banco, com"
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+    "text": "`service_role`. A regra dos estados está em ./talkxCronRuns.ts (o lint só admite"
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXHealthCard.tsx",
     "text": "// Apresentação apenas: a regra (estado do worker, pausa automática × manual, taxa medida)"
    },
@@ -103006,6 +103026,14 @@
    {
     "file": "src/components/talkx/tracking/talkxCampaignRules.ts",
     "text": "sem avisar (bug da varredura de QA: antes o máximo era ajustado em silêncio"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "text": "talkxCronRuns.ts — regra pura do painel \"Motor do Talk X\" (Configurações do Talk X)."
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "text": "// A regra vive fora do .tsx porque o lint (react-refresh/only-export-components) só"
    },
    {
     "file": "src/components/talkx/tracking/talkxDataJobs.ts",
@@ -120007,6 +120035,11 @@
     "value": "31"
    },
    {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "name": "TALKX_CRON_INTERVALO_SEGUNDOS",
+    "value": "60"
+   },
+   {
     "file": "src/components/talkx/tracking/talkxDataJobs.ts",
     "name": "DATA_JOB_GRACE_CYCLES",
     "value": "2"
@@ -120999,6 +121032,11 @@
    {
     "file": "src/hooks/integrations/useTalkXEngineAlerts.ts",
     "name": "ENGINE_ALERTS_REFETCH_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXEngineCronRuns.ts",
+    "name": "TALKX_CRON_RUNS_LIMIT",
     "value": "60"
    },
    {
@@ -131264,6 +131302,36 @@
     "file": "src/components/talkx/tracking/TalkXResumeChecklist.tsx",
     "field": "status",
     "value": "ok",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "field": "state",
+    "value": "sem_agendamento",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "field": "state",
+    "value": "parado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "field": "state",
+    "value": "falhando",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "field": "state",
+    "value": "em_dia",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxCronRuns.ts",
+    "field": "status",
+    "value": "succeeded",
     "kind": "compara"
    },
    {
@@ -182859,6 +182927,26 @@
     "name": "erro tem precedência sobre o vazio e oferece nova tentativa"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+    "name": "TalkXEngineCronSummary"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+    "name": "lista vazia aparece como "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+    "name": "motor rodando mostra idade, duração e contagem da janela"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+    "name": "motor parado é danger e não diz que está em dia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+    "name": "falha recente aparece com a mensagem do banco"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXHealthCard.test.tsx",
     "name": "TalkXHealthCard — status atual (X148)"
    },
@@ -186249,6 +186337,46 @@
    {
     "file": "src/components/talkx/__tests__/segmentValidation.test.ts",
     "name": "segmento válido não deixa erro nenhum"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "resumirCronRuns"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "sem nenhuma execução, acusa que o job não está agendado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "última execução antiga além da tolerância = motor parado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "parado tem precedência sobre falha antiga"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "rodando no ciclo mas com erro recente = com falhas"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "medida real de produção: 200 execuções seguidas sem erro = em dia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "a execução mais recente é a de maior runid, não a primeira da lista"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "execução em andamento (sem fim) não inventa duração"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "cronRunFalhou"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    "name": "só "
    },
    {
     "file": "src/components/talkx/__tests__/talkxDataJobs.test.ts",
@@ -210677,6 +210805,38 @@
    {
     "file": "src/hooks/integrations/__tests__/useTalkXEngineAlerts.test.ts",
     "name": "expõe o erro quando o banco recusa a consulta"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "useTalkXEngineCronRuns"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "chama a RPC pelo nome, com o limite da janela"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "entrega a execução no formato da tela"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "recusa do servidor sobe com o código, sem virar lista vazia"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "mapCronRuns"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "resposta vazia ou não-lista vira lista vazia"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "linha sem runid numérico é descartada, nunca vira execução zero"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    "name": "status e mensagem ausentes não inventam texto"
    },
    {
     "file": "src/hooks/integrations/__tests__/useTalkXInsights.defeito-223.test.tsx",
@@ -269373,6 +269533,18 @@
       "escreve:supabase/functions/classify-sticker/index.ts",
       "escreve:supabase/functions/voice-agent/index.ts"
      ],
+     "sem_agendamento": [
+      "escreve:src/components/talkx/tracking/talkxCronRuns.ts"
+     ],
+     "parado": [
+      "escreve:src/components/talkx/tracking/talkxCronRuns.ts"
+     ],
+     "falhando": [
+      "escreve:src/components/talkx/tracking/talkxCronRuns.ts"
+     ],
+     "em_dia": [
+      "escreve:src/components/talkx/tracking/talkxCronRuns.ts"
+     ],
      "leaving": [
       "compara:src/hooks/chat/useTypingPresence.ts"
      ],
@@ -270504,6 +270676,13 @@
       "compara:src/hooks/integrations/useTalkXResumeChecklist.ts",
       "escreve:src/hooks/integrations/useTalkXResumeChecklist.ts"
      ],
+     "succeeded": [
+      "compara:src/components/talkx/tracking/talkxCronRuns.ts",
+      "compara:supabase/functions/crm-integration/index.ts",
+      "escreve:supabase/functions/_shared/copilot-tick.ts",
+      "escreve:supabase/functions/_shared/effect-reconcile.ts",
+      "escreve:supabase/functions/ai-jobs-worker/index.ts"
+     ],
      "published": [
       "compara:src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx"
      ],
@@ -270634,12 +270813,6 @@
      ],
      "request_error": [
       "compara:supabase/functions/_shared/ai-usage.ts"
-     ],
-     "succeeded": [
-      "compara:supabase/functions/crm-integration/index.ts",
-      "escreve:supabase/functions/_shared/copilot-tick.ts",
-      "escreve:supabase/functions/_shared/effect-reconcile.ts",
-      "escreve:supabase/functions/ai-jobs-worker/index.ts"
      ],
      "unblock": [
       "compara:supabase/functions/_shared/evolution-go-routes.ts"
@@ -274736,6 +274909,7 @@
    "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
    "src/components/monitoring/DeadLetterReplayPanel.tsx",
    "src/components/talkx/tracking/TalkXDataJobsCard.tsx",
+   "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
    "src/components/talkx/tracking/talkxDataJobs.ts",
    "src/hooks/gamification/__tests__/gamificacaoSemEscritaNoCliente.test.ts",
    "src/hooks/gamification/useAgentGamification.ts",
@@ -355889,7 +356063,7 @@
   },
   "src/components/talkx/TalkXSettings.tsx": {
    "path": "src/components/talkx/TalkXSettings.tsx",
-   "lines": 141,
+   "lines": 143,
    "exports": [
     "function TalkXSettings"
    ],
@@ -357242,7 +357416,7 @@
   },
   "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-   "lines": 184,
+   "lines": 191,
    "is_test": true,
    "rule_comments": [
     "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON"
@@ -357928,6 +358102,18 @@
     "distingue alerta de outra campanha pelo começo do id",
     "sem crítico, o resumo fica em atenção",
     "erro tem precedência sobre o vazio e oferece nova tentativa"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "TalkXEngineCronSummary",
+    "lista vazia aparece como ",
+    "motor rodando mostra idade, duração e contagem da janela",
+    "motor parado é danger e não diz que está em dia",
+    "falha recente aparece com a mensagem do banco"
    ]
   },
   "src/components/talkx/__tests__/TalkXHealthCard.test.tsx": {
@@ -359912,6 +360098,26 @@
     "junta todos os motivos de recusa",
     "nome repetido entra na validação de conjunto",
     "segmento válido não deixa erro nenhum"
+   ]
+  },
+  "src/components/talkx/__tests__/talkxCronRuns.test.ts": {
+   "path": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "rule_comments": [
+    "* Regra do painel \"Motor do Talk X\" (`talkx_engine_cron_runs`)."
+   ],
+   "tests": [
+    "resumirCronRuns",
+    "sem nenhuma execução, acusa que o job não está agendado",
+    "última execução antiga além da tolerância = motor parado",
+    "parado tem precedência sobre falha antiga",
+    "rodando no ciclo mas com erro recente = com falhas",
+    "medida real de produção: 200 execuções seguidas sem erro = em dia",
+    "a execução mais recente é a de maior runid, não a primeira da lista",
+    "execução em andamento (sem fim) não inventa duração",
+    "cronRunFalhou",
+    "só "
    ]
   },
   "src/components/talkx/__tests__/talkxDataJobs.test.ts": {
@@ -362245,6 +362451,21 @@
    ],
    "doc": "X158 — C-11: card \"Alertas do motor\" (acompanhamento da campanha). `talkx_alerts` é escrita pelo tick do motor e não tinha nenhuma tela lendo: o operador só percebia a falha quando a campanha parava de sair. Aqui os alertas abertos aparecem junto da saúde da campanha, com o motivo que o motor gravou …"
   },
+  "src/components/talkx/tracking/TalkXEngineCronCard.tsx": {
+   "path": "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+   "lines": 99,
+   "exports": [
+    "interface TalkXEngineCronSummaryProps",
+    "function TalkXEngineCronSummary",
+    "function TalkXEngineCronCard"
+   ],
+   "rule_comments": [
+    "lido pela RPC `talkx_engine_cron_runs`. Somente leitura: quem agenda o job é o banco, com",
+    "`service_role`. A regra dos estados está em ./talkxCronRuns.ts (o lint só admite"
+   ],
+   "doc": "TalkXEngineCronCard.tsx — painel \"Motor do Talk X\" das Configurações do Talk X. Mostra o histórico do job do pg_cron que dispara o tick do motor (`talkx-scheduler-1min`), lido pela RPC `talkx_engine_cron_runs`. Somente leitura: quem agenda o job é o banco, com `service_role`. A regra dos estados est …",
+   "uses_service_role": true
+  },
   "src/components/talkx/tracking/TalkXHealthCard.tsx": {
    "path": "src/components/talkx/tracking/TalkXHealthCard.tsx",
    "lines": 66,
@@ -362538,6 +362759,62 @@
     "mínimo não pode passar do máximo — nunca salvar um valor diferente do digitado",
     "sem avisar (bug da varredura de QA: antes o máximo era ajustado em silêncio"
    ]
+  },
+  "src/components/talkx/tracking/talkxCronRuns.ts": {
+   "path": "src/components/talkx/tracking/talkxCronRuns.ts",
+   "lines": 131,
+   "exports": [
+    "type TalkXCronState",
+    "const TALKX_CRON_INTERVALO_SEGUNDOS",
+    "const TALKX_CRON_TOLERANCIA_SEGUNDOS",
+    "function cronRunFalhou",
+    "interface TalkXCronSummary",
+    "function resumirCronRuns"
+   ],
+   "enums": [
+    {
+     "name": "TalkXCronState",
+     "values": "sem_agendamento | parado | falhando | em_dia"
+    }
+   ],
+   "params": [
+    {
+     "name": "TALKX_CRON_INTERVALO_SEGUNDOS",
+     "value": "60"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "sem_agendamento",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "parado",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "falhando",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "em_dia",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "succeeded",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "talkxCronRuns.ts — regra pura do painel \"Motor do Talk X\" (Configurações do Talk X).",
+    "// A regra vive fora do .tsx porque o lint (react-refresh/only-export-components) só"
+   ],
+   "doc": "talkxCronRuns.ts — regra pura do painel \"Motor do Talk X\" (Configurações do Talk X). O motor do Talk X depende de um job do pg_cron (`talkx-scheduler-1min`) que dispara o tick a cada minuto. Se esse job parar, nada mais sai: campanha agendada não anda e nenhuma tela dizia por quê. A RPC `talkx_engin …"
   },
   "src/components/talkx/tracking/talkxDataJobs.ts": {
    "path": "src/components/talkx/tracking/talkxDataJobs.ts",
@@ -389101,6 +389378,28 @@
     "useTalkXEngineAlerts"
    ]
   },
+  "src/hooks/integrations/useTalkXEngineCronRuns.ts": {
+   "path": "src/hooks/integrations/useTalkXEngineCronRuns.ts",
+   "lines": 74,
+   "exports": [
+    "interface TalkXCronRun",
+    "const TALKX_CRON_RUNS_LIMIT",
+    "function mapCronRuns",
+    "function useTalkXEngineCronRuns"
+   ],
+   "rpc": [
+    "talkx_engine_cron_runs"
+   ],
+   "params": [
+    {
+     "name": "TALKX_CRON_RUNS_LIMIT",
+     "value": "60"
+    }
+   ],
+   "hooks": [
+    "useTalkXEngineCronRuns"
+   ]
+  },
   "src/hooks/integrations/useTalkXEvents.ts": {
    "path": "src/hooks/integrations/useTalkXEvents.ts",
    "lines": 82,
@@ -391754,6 +392053,25 @@
     "escopa para a campanha e mantém os alertas globais do motor",
     "sem campanha válida traz todos os alertas abertos (painel global)",
     "expõe o erro quando o banco recusa a consulta"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx": {
+   "path": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+   "lines": 110,
+   "is_test": true,
+   "rule_comments": [
+    "1) a RPC é chamada pelo nome, com o limite da janela;",
+    "distinguir \"sem permissão\" de \"falha de leitura\";"
+   ],
+   "tests": [
+    "useTalkXEngineCronRuns",
+    "chama a RPC pelo nome, com o limite da janela",
+    "entrega a execução no formato da tela",
+    "recusa do servidor sobe com o código, sem virar lista vazia",
+    "mapCronRuns",
+    "resposta vazia ou não-lista vira lista vazia",
+    "linha sem runid numérico é descartada, nunca vira execução zero",
+    "status e mensagem ausentes não inventam texto"
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXInsights.defeito-223.test.tsx": {
@@ -447282,10 +447600,27 @@
   }
  },
  "git": {
-  "sha": "b9630b0423a89ddfb26d78075010b492adbeef88",
+  "sha": "b8f4288ce624d6650a5f4c399a457a6c2d877e69",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b8f4288",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Configurações do Talk X mostram o motor: se o agendador parou, agora aparece na tela (#3692)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXSettings.tsx",
+     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
+     "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+     "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+     "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+     "src/components/talkx/tracking/talkxCronRuns.ts",
+     "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+     "src/hooks/integrations/useTalkXEngineCronRuns.ts"
+    ]
+   },
    {
     "sha": "b9630b0",
     "date": "2026-12-06",
@@ -447648,21 +447983,12 @@
      "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
      "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql"
     ]
-   },
-   {
-    "sha": "8eae0a7",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(audits): backlog reverificado contra código e banco (05/12) (#3635)",
-    "files": [
-     "docs/audits/backlog-reverificado-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
-    2
+    3
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -447671,6 +447997,38 @@
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/components/talkx/TalkXSettings.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+    1
+   ],
+   [
+    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/tracking/talkxCronRuns.ts",
+    1
+   ],
+   [
+    "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/integrations/useTalkXEngineCronRuns.ts",
+    1
    ],
    [
     "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
@@ -447706,38 +448064,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXAnalytics.kpis.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/talkxServerInsights.test.ts",
-    1
-   ],
-   [
-    "src/components/talkx/tracking/TalkXServerInsightsCard.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/tracking/talkxServerInsights.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXServerInsights.ts",
-    1
-   ],
-   [
-    "src/components/contacts/ContactBaseSeriesPanel.tsx",
-    1
-   ],
-   [
-    "src/components/contacts/ContactContentArea.tsx",
     1
    ]
   ]

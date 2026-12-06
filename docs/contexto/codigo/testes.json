@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3001,
+ "total": 3004,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2697
+  "unit": 2700
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2256
+   "arquivos": 2259
   },
   {
    "padrao": "outro",
@@ -13010,7 +13010,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
    "tipo": "unit",
-   "linhas": 184,
+   "linhas": 191,
    "testa": [
     "src/components/talkx/TalkXSettings.tsx",
     "src/components/talkx/TalkXTemplates.tsx"
@@ -13350,6 +13350,16 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "src/components/talkx/tracking/talkxCronRuns.ts",
+    "src/hooks/integrations/useTalkXEngineCronRuns.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/talkxDataJobs.test.ts",
    "tipo": "unit",
    "linhas": 89,
@@ -13375,6 +13385,16 @@
     "src/components/talkx/tracking/TalkXEngineAlertsCard.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/TalkXEngineCronSummary.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+    "src/hooks/integrations/useTalkXEngineCronRuns.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXHealthCard.test.tsx",
@@ -20378,6 +20398,15 @@
     "src/hooks/integrations/useTalkXEngineAlerts.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
+   "tipo": "unit",
+   "linhas": 110,
+   "testa": [
+    "src/hooks/integrations/useTalkXEngineCronRuns.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useTalkXInsights.defeito-223.test.tsx",
@@ -28270,6 +28299,7 @@
   "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx": 1,
   "src/components/talkx/tracking/TalkXDataJobsCard.tsx": 1,
   "src/components/talkx/tracking/TalkXEngineAlertsCard.tsx": 1,
+  "src/components/talkx/tracking/TalkXEngineCronCard.tsx": 1,
   "src/components/talkx/tracking/TalkXHealthCard.tsx": 1,
   "src/components/talkx/tracking/TalkXKeyMetricsCard.tsx": 1,
   "src/components/talkx/tracking/TalkXLimitsDialog.tsx": 1,
@@ -28285,6 +28315,7 @@
   "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx": 1,
   "src/components/talkx/tracking/TalkXTestSendCard.tsx": 1,
   "src/components/talkx/tracking/talkxCampaignRules.ts": 2,
+  "src/components/talkx/tracking/talkxCronRuns.ts": 1,
   "src/components/talkx/tracking/talkxDataJobs.ts": 1,
   "src/components/talkx/tracking/talkxHealth.ts": 1,
   "src/components/talkx/tracking/talkxKeyMetrics.ts": 2,
@@ -28665,6 +28696,7 @@
   "src/hooks/integrations/useTalkXCampaignTimeline.ts": 1,
   "src/hooks/integrations/useTalkXCommandItems.ts": 1,
   "src/hooks/integrations/useTalkXEngineAlerts.ts": 1,
+  "src/hooks/integrations/useTalkXEngineCronRuns.ts": 3,
   "src/hooks/integrations/useTalkXEvents.ts": 1,
   "src/hooks/integrations/useTalkXInsights.ts": 4,
   "src/hooks/integrations/useTalkXLaunchChecks.ts": 1,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 564,
+ "total": 565,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -9869,6 +9869,27 @@
     "src/components/talkx/tracking/TalkXEngineAlertsCard.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/integrations/useTalkXEngineCronRuns.ts",
+   "hooks_exportados": [
+    "useTalkXEngineCronRuns"
+   ],
+   "linhas": 74,
+   "dominio": "hooks/integrations",
+   "tabelas": [],
+   "rpcs": [
+    "talkx_engine_cron_runs"
+   ],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+    "src/components/talkx/tracking/talkxCronRuns.ts"
+   ],
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXEvents.ts",

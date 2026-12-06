@@ -7,12 +7,12 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (938)",
+   "src/components (939)",
    "src/pages (32)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (477)",
+   "src/hooks (478)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2256)",
+   "co-localizado (__tests__) (2259)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (979)"
+  ".tsx (980)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Configurações do Talk X mostram o motor: se o agendador parou, agora aparece na tela (#3692)",
    "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)",
    "Talk X Analytics: painel \"Medido no servidor\" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#3694)",
    "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)",
-   "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)",
-   "Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)"
+   "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
