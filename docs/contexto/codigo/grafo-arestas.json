@@ -3888,9 +3888,11 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/crm/useExternalContact360.ts",
    "src/hooks/inbox/conversationArchive.ts",
+   "src/hooks/inbox/useConversationHold.ts",
    "src/hooks/sla/useApplicableSLA.ts",
    "src/hooks/ui/use-mobile.tsx",
    "src/lib/popupManager.ts",
+   "src/lib/rlsError.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
@@ -9718,6 +9720,9 @@
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/lib/undoToast.ts",
    "src/types/chat.ts"
+  ],
+  "src/hooks/inbox/useConversationHold.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/inbox/useInboxBulkActions.ts": [
    "src/hooks/chat/useRealtimeMessages.ts",

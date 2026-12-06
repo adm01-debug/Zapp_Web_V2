@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (478)",
+   "src/hooks (479)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2259)",
+   "co-localizado (__tests__) (2261)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Pausar e liberar o robô pelo cabeçalho da conversa (IA-108) (#3688)",
    "Configurações do Talk X mostram o motor: se o agendador parou, agora aparece na tela (#3692)",
    "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)",
    "Talk X Analytics: painel \"Medido no servidor\" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#3694)",
-   "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)",
-   "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)"
+   "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

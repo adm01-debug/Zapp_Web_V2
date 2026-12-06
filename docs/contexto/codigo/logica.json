@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 425,
+   "usado_por": 426,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -4866,10 +4866,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
+    "components/inbox",
     "components/security",
     "hooks/admin",
     "hooks/contacts",

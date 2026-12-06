@@ -163,6 +163,7 @@
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -780,6 +781,7 @@
     "useContainerColumns",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -1369,6 +1371,7 @@
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
     "contacts_stats_series",
+    "conversation_owner",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
@@ -1404,6 +1407,7 @@
     "get_team_messages_page",
     "get_team_profiles",
     "goal_target_at_period",
+    "hold_conversation",
     "inbox_unread_total",
     "inbox_wait_summary",
     "increment_custom_emoji_use",
@@ -1428,6 +1432,7 @@
     "reassign_absent_agents",
     "reassign_overloaded_agents",
     "record_sla_alert",
+    "release_conversation_ownership",
     "remind_me_about_message",
     "remove_team_member",
     "reopen_conversation",
@@ -1620,7 +1625,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1716
+   "arquivos_puxados": 1717
   },
   {
    "protegida": false,
@@ -2383,6 +2388,7 @@
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -2599,6 +2605,7 @@
     "useContactStats",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -2796,6 +2803,7 @@
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
+    "conversation_owner",
     "count_searchbox_sessions_this_month",
     "edit_message",
     "enqueue_outbound_message",
@@ -2807,12 +2815,14 @@
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_team_profiles",
+    "hold_conversation",
     "increment_custom_emoji_use",
     "list_message_attempts",
     "list_message_attempts_admin",
     "log_audit_event",
     "log_search_event",
     "pin_message",
+    "release_conversation_ownership",
     "remind_me_about_message",
     "reopen_conversation",
     "report_message",
@@ -2896,7 +2906,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 498
+   "arquivos_puxados": 500
   },
   {
    "protegida": false,
@@ -5843,6 +5853,7 @@
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -6136,6 +6147,7 @@
     "useContactsSearch",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -6387,6 +6399,7 @@
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
+    "conversation_owner",
     "count_searchbox_sessions_this_month",
     "current_profile_id",
     "delivery_stats",
@@ -6400,6 +6413,7 @@
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_team_profiles",
+    "hold_conversation",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
     "list_message_attempts",
@@ -6407,6 +6421,7 @@
     "log_audit_event",
     "log_search_event",
     "pin_message",
+    "release_conversation_ownership",
     "remind_me_about_message",
     "reopen_conversation",
     "report_message",
@@ -6504,7 +6519,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 741
+   "arquivos_puxados": 743
   },
   {
    "id": "integrations",
@@ -6952,6 +6967,7 @@
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -7175,6 +7191,7 @@
     "useContactStats",
     "useConversationActions",
     "useConversationAnalyses",
+    "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -7382,6 +7399,7 @@
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
+    "conversation_owner",
     "count_searchbox_sessions_this_month",
     "edit_message",
     "enqueue_outbound_message",
@@ -7394,12 +7412,14 @@
     "get_last_message_dates",
     "get_own_gmail_accounts",
     "get_team_profiles",
+    "hold_conversation",
     "increment_custom_emoji_use",
     "list_message_attempts",
     "list_message_attempts_admin",
     "log_audit_event",
     "log_search_event",
     "pin_message",
+    "release_conversation_ownership",
     "remind_me_about_message",
     "reopen_conversation",
     "report_message",
@@ -7486,7 +7506,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 532
+   "arquivos_puxados": 534
   },
   {
    "id": "omnichannel",

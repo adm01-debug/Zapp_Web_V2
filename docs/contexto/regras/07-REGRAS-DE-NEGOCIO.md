@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8f4288ce6` · branch `main` · 2026-12-06 11:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef352442a4` · branch `main` · 2026-12-06 11:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3816,6 +3816,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BOTTOM_FOLLOW_THRESHOLD_PX` | `100` | `src/components/inbox/chat/ChatMessagesArea.tsx` |
 | `SELO_ENVIADA_MS` | `1000` | `src/components/inbox/chat/ChatMessagesArea.tsx` |
 | `DEFAULT_FIRST_RESPONSE_MINUTES` | `5` | `src/components/inbox/chat/ChatPanelHeader.tsx` |
+| `MINUTOS_DE_PAUSA_DO_ROBO` | `30` | `src/components/inbox/chat/ChatPanelHeader.tsx` |
 | `PREVIEW_LIMIT` | `5` | `src/components/inbox/chat/ChatSearchResultsList.tsx` |
 | `STAGGER_MS` | `0.03` | `src/components/inbox/chat/ChatSearchResultsList.tsx` |
 | `PRESENCE_ONLINE_WINDOW_MS` | `2` | `src/components/inbox/chat/contactPresence.ts` |
@@ -4014,8 +4015,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `FONTE_BASE` | `24` | `src/components/ui/VolumeDial.tsx` |
 | `RAIO_MINIMO_ARRASTE` | `0.6` | `src/components/ui/VolumeDial.tsx` |
 | `FOCAVEIS` | `'button:not([disabled]), [role="` | `src/components/ui/VolumeSliderPopoverContent.tsx` |
-| `DURACAO_SAIDA_MS` | `300` | `src/components/ui/accessible-toast.tsx` |
-| … +784 linhas — lista completa em `context.json` | | |
+| … +785 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4846,7 +4846,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24542 testes em 2608 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24561 testes em 2610 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5150,7 +5150,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useAudioRecorder.test.ts` | 17 | useAudioRecorder · initializes with isRecording false · initializes with duration 0 · initializes with audioUrl null … |
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
-| … +2308 linhas — lista completa em `context.json` | | |
+| … +2310 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5673,4 +5673,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | abaixo do mínimo WCAG 1.4.11 (3:1) para ícones. L reduzido pra | `src/components/inbox/contact-details/ContactActionButtons.tsx` |
 | mais etiquetas); o selo por etiqueta deve sumir quando a coluna dedicada | `src/components/inbox/contact-details/ContactHeaderSection.tsx` |
 | * Cada grupo é renderizado em no máximo 5 linhas (o resto é contado). */ | `src/components/inbox/contact-details/ConversationMemorySection.tsx` |
-| … +2007 linhas — lista completa em `context.json` | |
+| … +2013 linhas — lista completa em `context.json` | |

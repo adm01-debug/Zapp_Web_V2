@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b8f4288ce624d6650a5f4c399a457a6c2d877e69",
+  "sha": "ef352442a4344702d0215b991ec8a596b0e819f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 11:38 UTC",
-  "files_total": 15031,
-  "code_files": 8533,
-  "code_lines": 1288174
+  "generated_at": "2026-12-06 11:54 UTC",
+  "files_total": 15034,
+  "code_files": 8536,
+  "code_lines": 1288644
  },
  "version": "1.3.2",
- "facts_hash": "9b0b0236b371b6bc",
+ "facts_hash": "6e3adfe22ad2af01",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2642,
-   ".ts": 2160,
+   ".tsx": 2644,
+   ".ts": 2161,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2460,
+  "components_count": 2461,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76749,6 +76749,10 @@
    {
     "name": "useContactQuickActions",
     "file": "src/hooks/inbox/useContactQuickActions.ts"
+   },
+   {
+    "name": "useConversationHold",
+    "file": "src/hooks/inbox/useConversationHold.ts"
    },
    {
     "name": "useInboxBulkActions",
@@ -78926,8 +78930,8 @@
   },
   {
    "module": "src/components",
-   "files": 2458,
-   "lines": 416870,
+   "files": 2459,
+   "lines": 417107,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79274,8 +79278,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1135,
-   "lines": 183640,
+   "files": 1137,
+   "lines": 183873,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -81443,6 +81447,7 @@
      "src/hooks/crm/useContactsKpi.ts",
      "src/hooks/dashboard/useRecentConversationEvents.ts",
      "src/hooks/inbox/conversationArchive.ts",
+     "src/hooks/inbox/useConversationHold.ts",
      "src/hooks/inbox/useInboxBulkActions.ts",
      "src/hooks/inbox/useRealtimeInbox.ts",
      "src/hooks/integrations/useCatalogContactPreset.ts",
@@ -86060,6 +86065,7 @@
     "src/hooks/contacts/useContactsStatsSeries.ts"
    ],
    "conversation_owner": [
+    "src/hooks/inbox/useConversationHold.ts",
     "supabase/functions/chatbot-l1/index.ts"
    ],
    "count_multiplix_dead_letters": [
@@ -86280,6 +86286,9 @@
    ],
    "heartbeat_multiplix_item": [
     "supabase/functions/multiplix-send/index.ts"
+   ],
+   "hold_conversation": [
+    "src/hooks/inbox/useConversationHold.ts"
    ],
    "inbox_unread_total": [
     "src/hooks/inbox/useInboxUnreadTotal.ts"
@@ -86541,6 +86550,9 @@
    "register_multiplix_connection_failure": [
     "supabase/functions/_shared/evolution-webhook-handlers.ts",
     "supabase/functions/multiplix-send/index.ts"
+   ],
+   "release_conversation_ownership": [
+    "src/hooks/inbox/useConversationHold.ts"
    ],
    "release_multiplix_item_claim": [
     "supabase/functions/multiplix-send/index.ts"
@@ -104548,6 +104560,30 @@
     "text": "* A RPC devolve NULL quando o chamador não pode ver o contato (ou ele não existe):"
    },
    {
+    "file": "src/hooks/inbox/useConversationHold.ts",
+    "text": "grava esse prazo (1..720 min, com escopo conferido por"
+   },
+   {
+    "file": "src/hooks/inbox/useConversationHold.ts",
+    "text": "'agent' enquanto o prazo não vence. O `chatbot-l1` consulta exatamente essa"
+   },
+   {
+    "file": "src/hooks/inbox/useConversationHold.ts",
+    "text": "* A leitura do prazo exato não entra aqui: `conversation_ownership` só é"
+   },
+   {
+    "file": "src/hooks/inbox/useConversationHold.ts",
+    "text": "e `conversation_owner` devolve apenas quem é o dono. A tela diz \"pausado\","
+   },
+   {
+    "file": "src/hooks/inbox/useConversationHold.ts",
+    "text": "não um horário que o atendente comum não pode confirmar."
+   },
+   {
+    "file": "src/hooks/inbox/useConversationHold.ts",
+    "text": "* Grava a posse por N minutos; devolve o prazo (null = sem conexão). Lança em erro. */"
+   },
+   {
     "file": "src/hooks/inbox/useInboxFilterPresets.ts",
     "text": "quando o hook é montado sem o provider (teste, Storybook) e torna a regra"
    },
@@ -119198,6 +119234,11 @@
     "file": "src/components/inbox/chat/ChatPanelHeader.tsx",
     "name": "DEFAULT_FIRST_RESPONSE_MINUTES",
     "value": "5"
+   },
+   {
+    "file": "src/components/inbox/chat/ChatPanelHeader.tsx",
+    "name": "MINUTOS_DE_PAUSA_DO_ROBO",
+    "value": "30"
    },
    {
     "file": "src/components/inbox/chat/ChatSearchResultsList.tsx",
@@ -167807,6 +167848,42 @@
     "name": "%s não mostra "
    },
    {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "ChatPanelHeader — pausar e liberar o robô (IA-108)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "conversa ativa com conexão oferece "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "com a posse do atendente de pé, oferece "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "contato sem conexão de WhatsApp não oferece a ação"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "conversa resolvida não oferece a ação"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "o clique grava a posse por 30 minutos"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "o clique em "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "sem posse registrada, o "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    "name": "recusa por permissão aparece no menu em vez de sumir em silêncio"
+   },
+   {
     "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
     "name": "ChatPanelHeader"
    },
@@ -207969,6 +208046,46 @@
    {
     "file": "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
     "name": "dois cliques de Bloquear concorrentes disparam uma única chamada de bloqueio"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "useConversationHold"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "lê a conexão do contato e pergunta ao banco quem é o dono"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "dono "
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "contato sem conexão não consulta a posse"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "sem contactId não consulta nada"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "pausar grava a posse pelos minutos pedidos e devolve o prazo do servidor"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "pausar sem conexão devolve null em vez de fingir que gravou"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "liberar encerra a posse pelo contato (sem precisar da conexão)"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "liberar sem posse registrada devolve false"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    "name": "erro de permissão na RPC sobe para o chamador"
    },
    {
     "file": "src/hooks/inbox/__tests__/useInboxBulkActions.test.ts",
@@ -339051,7 +339168,7 @@
   },
   "src/components/inbox/chat/ChatPanelHeader.tsx": {
    "path": "src/components/inbox/chat/ChatPanelHeader.tsx",
-   "lines": 349,
+   "lines": 399,
    "exports": [
     "const ChatPanelHeader"
    ],
@@ -339059,6 +339176,10 @@
     {
      "name": "DEFAULT_FIRST_RESPONSE_MINUTES",
      "value": "5"
+    },
+    {
+     "name": "MINUTOS_DE_PAUSA_DO_ROBO",
+     "value": "30"
     }
    ],
    "status_values": [
@@ -340255,7 +340376,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
-   "lines": 154,
+   "lines": 160,
    "is_test": true,
    "params": [
     {
@@ -340276,7 +340397,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
-   "lines": 114,
+   "lines": 120,
    "is_test": true,
    "tests": [
     "ChatPanelHeader: selos do CRM",
@@ -340287,7 +340408,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
-   "lines": 182,
+   "lines": 188,
    "is_test": true,
    "errors": [
     ")).toBeInTheDocument());\n    expect(screen.getByRole("
@@ -340305,9 +340426,28 @@
     "%s não mostra "
    ]
   },
+  "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+   "lines": 157,
+   "is_test": true,
+   "rule_comments": [
+    "6) recusa por permissão aparece no menu em vez de sumir em silêncio."
+   ],
+   "tests": [
+    "ChatPanelHeader — pausar e liberar o robô (IA-108)",
+    "conversa ativa com conexão oferece ",
+    "com a posse do atendente de pé, oferece ",
+    "contato sem conexão de WhatsApp não oferece a ação",
+    "conversa resolvida não oferece a ação",
+    "o clique grava a posse por 30 minutos",
+    "o clique em ",
+    "sem posse registrada, o ",
+    "recusa por permissão aparece no menu em vez de sumir em silêncio"
+   ]
+  },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
-   "lines": 418,
+   "lines": 424,
    "is_test": true,
    "rule_comments": [
     "R2-SLA-003: o cabeçalho deve resolver o prazo granular de primeira resposta",
@@ -340966,7 +341106,7 @@
   },
   "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
-   "lines": 345,
+   "lines": 351,
    "is_test": true,
    "rule_comments": [
     "Reportar no balão; \"Adicionar tag\" no header). No header a regra segue de pé:"
@@ -386055,6 +386195,42 @@
     "useContactQuickActions"
    ]
   },
+  "src/hooks/inbox/useConversationHold.ts": {
+   "path": "src/hooks/inbox/useConversationHold.ts",
+   "lines": 100,
+   "exports": [
+    "const conversationHoldKey",
+    "function useConversationHold"
+   ],
+   "tables": [
+    {
+     "table": "contacts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contacts": [
+     "id",
+     "whatsapp_connection_id"
+    ]
+   },
+   "rpc": [
+    "conversation_owner",
+    "hold_conversation",
+    "release_conversation_ownership"
+   ],
+   "rule_comments": [
+    "grava esse prazo (1..720 min, com escopo conferido por",
+    "'agent' enquanto o prazo não vence. O `chatbot-l1` consulta exatamente essa",
+    "* A leitura do prazo exato não entra aqui: `conversation_ownership` só é",
+    "e `conversation_owner` devolve apenas quem é o dono. A tela diz \"pausado\",",
+    "não um horário que o atendente comum não pode confirmar.",
+    "* Grava a posse por N minutos; devolve o prazo (null = sem conexão). Lança em erro. */"
+   ],
+   "hooks": [
+    "useConversationHold"
+   ]
+  },
   "src/hooks/inbox/useInboxBulkActions.ts": {
    "path": "src/hooks/inbox/useInboxBulkActions.ts",
    "lines": 350,
@@ -386785,6 +386961,26 @@
     "block sem conexão resolvível: toast.error e nenhuma chamada nem escrita",
     "erro na chamada de bloqueio: toast.error e nenhum Desfazer oferecido",
     "dois cliques de Bloquear concorrentes disparam uma única chamada de bloqueio"
+   ]
+  },
+  "src/hooks/inbox/__tests__/useConversationHold.test.tsx": {
+   "path": "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+   "lines": 133,
+   "is_test": true,
+   "rule_comments": [
+    "contato, a posse é lida pela RPC e o erro de permissão sobe em vez de virar"
+   ],
+   "tests": [
+    "useConversationHold",
+    "lê a conexão do contato e pergunta ao banco quem é o dono",
+    "dono ",
+    "contato sem conexão não consulta a posse",
+    "sem contactId não consulta nada",
+    "pausar grava a posse pelos minutos pedidos e devolve o prazo do servidor",
+    "pausar sem conexão devolve null em vez de fingir que gravou",
+    "liberar encerra a posse pelo contato (sem precisar da conexão)",
+    "liberar sem posse registrada devolve false",
+    "erro de permissão na RPC sobe para o chamador"
    ]
   },
   "src/hooks/inbox/__tests__/useInboxBulkActions.test.ts": {
@@ -447600,10 +447796,28 @@
   }
  },
  "git": {
-  "sha": "b8f4288ce624d6650a5f4c399a457a6c2d877e69",
+  "sha": "ef352442a4344702d0215b991ec8a596b0e819f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ef35244",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Pausar e liberar o robô pelo cabeçalho da conversa (IA-108) (#3688)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "src/components/inbox/chat/ChatPanelHeader.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+     "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
+     "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+     "src/hooks/inbox/useConversationHold.ts"
+    ]
+   },
    {
     "sha": "b8f4288",
     "date": "2026-12-06",
@@ -447973,16 +448187,6 @@
     "files": [
      "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql"
     ]
-   },
-   {
-    "sha": "35c3b98",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(db): cron de rebalanceamento recebe EXECUTE na guarda de contatos (PAR-078, parte 2) (#3554)",
-    "files": [
-     "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
-     "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -447991,12 +448195,52 @@
     3
    ],
    [
+    "docs/DB-INVENTORY.md",
+    2
+   ],
+   [
     "docs/pendencias/_ordem.md",
     2
    ],
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/components/inbox/chat/ChatPanelHeader.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/inbox/useConversationHold.ts",
+    1
    ],
    [
     "src/components/talkx/TalkXSettings.tsx",
@@ -448024,46 +448268,6 @@
    ],
    [
     "src/hooks/integrations/__tests__/useTalkXEngineCronRuns.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXEngineCronRuns.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
-    1
-   ],
-   [
-    "src/components/queues/QueueCard.tsx",
-    1
-   ],
-   [
-    "src/components/queues/QueuesView.tsx",
-    1
-   ],
-   [
-    "src/components/queues/__tests__/QueueCard.espera.test.tsx",
-    1
-   ],
-   [
-    "src/components/queues/__tests__/QueuesView.editar.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/queues/__tests__/useInboxWaitSummary.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/queues/useInboxWaitSummary.ts",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXAnalytics.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXAnalytics.kpis.test.tsx",
     1
    ]
   ]

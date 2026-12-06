@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8f4288ce624d6650a5f4c399a457a6c2d877e69",
+  "commit": "ef352442a4344702d0215b991ec8a596b0e819f0",
   "branch": "main",
-  "data_commit": "2026-12-06T11:37:39Z",
+  "data_commit": "2026-12-06T11:51:45Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ef352442",
+    "data": "2026-12-06",
+    "assunto": "Pausar e liberar o robô pelo cabeçalho da conversa (IA-108) (#3688)"
+   },
    {
     "sha": "b8f4288c",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "d1642310",
     "data": "2026-12-05",
     "assunto": "⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)"
-   },
-   {
-    "sha": "e826eb79",
-    "data": "2026-12-05",
-    "assunto": "⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)"
    }
   ],
-  "arquivos_mudados_7d": 913,
+  "arquivos_mudados_7d": 920,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 754
+    "mudancas": 761
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -238,15 +238,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15183,
-  "arquivos_codigo": 5455,
-  "linhas_codigo": 1005205,
+  "arquivos_total": 15186,
+  "arquivos_codigo": 5458,
+  "linhas_codigo": 1005675,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
   "componentes": 980,
-  "hooks": 565,
+  "hooks": 566,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3004,
+  "testes": 3006,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2458,
-   "linhas": 416870
+   "arquivos": 2459,
+   "linhas": 417107
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1135,
-   "linhas": 183640
+   "arquivos": 1137,
+   "linhas": 183873
   },
   "src/i18n": {
    "arquivos": 2,

@@ -5434,10 +5434,11 @@
     "ChatPanelHeader"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 399,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useApplicableSLA",
+    "useConversationHold",
     "useExternalContact360",
     "useIsMobile"
    ],
