@@ -7849,6 +7849,10 @@
    "src/components/ui/card.tsx",
    "src/hooks/team-chat/useParticipantStats.ts"
   ],
+  "src/components/team-chat/RequestDepartmentAccess.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/team-chat/useRequestDepartmentAccess.ts"
+  ],
   "src/components/team-chat/TeamChatHeader.tsx": [
    "src/components/team-chat/MoveDepartmentDialog.tsx",
    "src/components/ui/avatar.tsx",
@@ -7886,6 +7890,7 @@
    "src/components/team-chat/AddMembersDialog.tsx",
    "src/components/team-chat/EnterDepartmentByCode.tsx",
    "src/components/team-chat/GroupManagementDialog.tsx",
+   "src/components/team-chat/RequestDepartmentAccess.tsx",
    "src/components/team-chat/TeamChatA11y.tsx",
    "src/components/team-chat/TeamChatHeader.tsx",
    "src/components/team-chat/TeamChatInputArea.tsx",
@@ -10601,6 +10606,9 @@
   ],
   "src/hooks/team-chat/useRedeemDepartmentInvite.ts": [
    "src/hooks/team-chat/queryKeys.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/team-chat/useRequestDepartmentAccess.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/team-chat/useTeamChatMembers.ts": [

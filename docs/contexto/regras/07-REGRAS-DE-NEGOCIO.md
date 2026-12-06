@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa0382e5d0` · branch `main` · 2026-12-06 09:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `904611e45b` · branch `main` · 2026-12-06 09:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4765,7 +4765,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1933 linhas — lista completa em `context.json` | |
+| … +1934 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4842,7 +4842,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24415 testes em 2592 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24423 testes em 2593 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5146,7 +5146,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
-| … +2292 linhas — lista completa em `context.json` | | |
+| … +2293 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5669,4 +5669,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | E-mail e sites aparecem como texto, sem link (regra: nenhuma informação sai | `src/components/inbox/contact-details/EvolutionContactProfileSection.tsx` |
 | - o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a | `src/components/inbox/contact-details/LeadRiskScorePanel.tsx` |
 | O rascunho abre com o texto da promessa como título (editável) e prazo | `src/components/inbox/contact-details/PromessaTarefaRascunho.tsx` |
-| … +1985 linhas — lista completa em `context.json` | |
+| … +1986 linhas — lista completa em `context.json` | |

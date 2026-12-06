@@ -7,12 +7,12 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (934)",
+   "src/components (935)",
    "src/pages (31)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (471)",
+   "src/hooks (472)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2243)",
+   "co-localizado (__tests__) (2244)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (974)"
+  ".tsx (975)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)",
    "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)",
    "Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)",
    "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)",
-   "chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)",
-   "Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)"
+   "chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

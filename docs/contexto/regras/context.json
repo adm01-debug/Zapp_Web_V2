@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fa0382e5d0b1d1f4285fb9756dc5bb2053d2db55",
+  "sha": "904611e45bf07ad284ec1157c5f18de4947f24b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 09:07 UTC",
-  "files_total": 14999,
-  "code_files": 8501,
-  "code_lines": 1284694
+  "generated_at": "2026-12-06 09:21 UTC",
+  "files_total": 15002,
+  "code_files": 8504,
+  "code_lines": 1284938
  },
  "version": "1.3.2",
- "facts_hash": "59a4d078443d03d6",
+ "facts_hash": "0e64ee0e3e3b476e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2623,
-   ".ts": 2147,
+   ".tsx": 2625,
+   ".ts": 2148,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75322,7 +75322,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2444,
+  "components_count": 2445,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77685,6 +77685,10 @@
     "file": "src/hooks/team-chat/useRedeemDepartmentInvite.ts"
    },
    {
+    "name": "useRequestDepartmentAccess",
+    "file": "src/hooks/team-chat/useRequestDepartmentAccess.ts"
+   },
+   {
     "name": "useActiveTeamProfiles",
     "file": "src/hooks/team-chat/useTeamChatMembers.ts"
    },
@@ -78892,8 +78896,8 @@
   },
   {
    "module": "src/components",
-   "files": 2442,
-   "lines": 415007,
+   "files": 2443,
+   "lines": 415107,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79240,8 +79244,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1121,
-   "lines": 182249,
+   "files": 1123,
+   "lines": 182393,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86530,6 +86534,9 @@
    ],
    "report_message": [
     "src/hooks/chat/useReportMessage.ts"
+   ],
+   "request_department_access": [
+    "src/hooks/team-chat/useRequestDepartmentAccess.ts"
    ],
    "reschedule_multiplix_item": [
     "supabase/functions/multiplix-send/index.ts"
@@ -96521,6 +96528,10 @@
     "msg": "\n              variants={zappSubviewVariants}\n              initial={reduzirMovimento ? false : "
    },
    {
+    "file": "src/components/team-chat/RequestDepartmentAccess.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/team-chat/TeamChatPanel.tsx",
     "msg": " className="
    },
@@ -105715,6 +105726,10 @@
    {
     "file": "src/hooks/team-chat/useDepartmentManagement.ts",
     "text": "a permissao por `public.is_admin_or_supervisor(auth.uid())` e registra a auditoria"
+   },
+   {
+    "file": "src/hooks/team-chat/useRequestDepartmentAccess.ts",
+    "text": "chama este hook confirma apenas que o PEDIDO foi registrado — nunca afirma que"
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
@@ -190554,6 +190569,18 @@
     "name": "C-03: membro não vê o campo do código"
    },
    {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
+    "name": "não-membro pede acesso e a RPC recebe o departamento DO CANAL"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
+    "name": "depois do pedido confirma apenas que foi REGISTRADO e não repete o envio"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
+    "name": "membro não vê o botão de pedir acesso"
+   },
+   {
     "file": "src/components/team-chat/__tests__/TeamChatPanel.settings-wiring.test.tsx",
     "name": "TeamChatPanel — estados visuais da busca (SL-082)"
    },
@@ -214784,6 +214811,26 @@
    {
     "file": "src/hooks/team-chat/__tests__/useRedeemDepartmentInvite.test.tsx",
     "name": "erro de transporte do Supabase é propagado"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+    "name": "useRequestDepartmentAccess"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+    "name": "chama a RPC com p_department_id e resolve quando o banco responde ok"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+    "name": "recusa com HTTP 200 NÃO passa como sucesso — vira erro com texto da tela"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+    "name": "código de erro desconhecido cai na mensagem genérica, sem vazar o código do banco"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+    "name": "erro de transporte do PostgREST também falha (não dá pedido por registrado)"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
@@ -364173,6 +364220,16 @@
     "function ParticipantStatsGraph"
    ]
   },
+  "src/components/team-chat/RequestDepartmentAccess.tsx": {
+   "path": "src/components/team-chat/RequestDepartmentAccess.tsx",
+   "lines": 53,
+   "exports": [
+    "function RequestDepartmentAccess"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/team-chat/TeamChatA11y.tsx": {
    "path": "src/components/team-chat/TeamChatA11y.tsx",
    "lines": 79,
@@ -364238,7 +364295,7 @@
   },
   "src/components/team-chat/TeamChatPanel.tsx": {
    "path": "src/components/team-chat/TeamChatPanel.tsx",
-   "lines": 236,
+   "lines": 238,
    "exports": [
     "function TeamChatPanel"
    ],
@@ -364661,14 +364718,21 @@
   },
   "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx": {
    "path": "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
-   "lines": 121,
+   "lines": 166,
    "is_test": true,
+   "rule_comments": [
+    "departamento do canal e confirma apenas que o PEDIDO foi registrado (a RPC não",
+    "A RPC não informa quantos responsáveis existem: a tela não pode afirmar que"
+   ],
    "tests": [
     "TeamChatPanel — cabeçalho na visão bloqueada (B7)",
     "não-membro não vê busca nem adicionar membros, e não recebe silenciar",
     "membro continua com busca, adicionar membros e silenciar ligados",
     "C-03: não-membro vê o campo do código e o resgate chama a RPC e recarrega o perfil",
-    "C-03: membro não vê o campo do código"
+    "C-03: membro não vê o campo do código",
+    "não-membro pede acesso e a RPC recebe o departamento DO CANAL",
+    "depois do pedido confirma apenas que foi REGISTRADO e não repete o envio",
+    "membro não vê o botão de pedir acesso"
    ]
   },
   "src/components/team-chat/__tests__/TeamChatPanel.settings-wiring.test.tsx": {
@@ -397764,6 +397828,23 @@
     "useRedeemDepartmentInvite"
    ]
   },
+  "src/hooks/team-chat/useRequestDepartmentAccess.ts": {
+   "path": "src/hooks/team-chat/useRequestDepartmentAccess.ts",
+   "lines": 54,
+   "exports": [
+    "const REQUEST_DEPARTMENT_ACCESS_ERROR_MESSAGES",
+    "function useRequestDepartmentAccess"
+   ],
+   "rpc": [
+    "request_department_access"
+   ],
+   "rule_comments": [
+    "chama este hook confirma apenas que o PEDIDO foi registrado — nunca afirma que"
+   ],
+   "hooks": [
+    "useRequestDepartmentAccess"
+   ]
+  },
   "src/hooks/team-chat/useTeamChatMembers.ts": {
    "path": "src/hooks/team-chat/useTeamChatMembers.ts",
    "lines": 54,
@@ -398583,6 +398664,19 @@
     "traduz o erro tipado %s para a mensagem da tela",
     "erro desconhecido cai na mensagem genérica, não em sucesso nem undefined",
     "erro de transporte do Supabase é propagado"
+   ]
+  },
+  "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx": {
+   "path": "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "doc": "Contrato do pedido de acesso a departamento. A RPC `request_department_access` responde `{ok:false, error}` com HTTP 200: se o hook olhasse só o `error` do PostgREST, uma recusa passaria como sucesso e a tela diria \"pedido registrado\" sem nada ter sido registrado.",
+   "tests": [
+    "useRequestDepartmentAccess",
+    "chama a RPC com p_department_id e resolve quando o banco responde ok",
+    "recusa com HTTP 200 NÃO passa como sucesso — vira erro com texto da tela",
+    "código de erro desconhecido cai na mensagem genérica, sem vazar o código do banco",
+    "erro de transporte do PostgREST também falha (não dá pedido por registrado)"
    ]
   },
   "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx": {
@@ -446264,10 +446358,23 @@
   }
  },
  "git": {
-  "sha": "fa0382e5d0b1d1f4285fb9756dc5bb2053d2db55",
+  "sha": "904611e45bf07ad284ec1157c5f18de4947f24b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "904611e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)",
+    "files": [
+     "src/components/team-chat/RequestDepartmentAccess.tsx",
+     "src/components/team-chat/TeamChatPanel.tsx",
+     "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
+     "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+     "src/hooks/team-chat/useRequestDepartmentAccess.ts"
+    ]
+   },
    {
     "sha": "fa0382e",
     "date": "2026-12-06",
@@ -446625,16 +446732,6 @@
      "src/lib/__tests__/multiplix-frase.test.ts",
      "src/lib/multiplix-frase.ts"
     ]
-   },
-   {
-    "sha": "9ff034f",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)",
-    "files": [
-     "docs/pendencias/eliminar-componentes-duplicados-e10.md",
-     "src/components/__tests__/componentesDuplicados.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -446661,6 +446758,26 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/team-chat/RequestDepartmentAccess.tsx",
+    1
+   ],
+   [
+    "src/components/team-chat/TeamChatPanel.tsx",
+    1
+   ],
+   [
+    "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/useRequestDepartmentAccess.ts",
+    1
    ],
    [
     "src/components/agents/AgentsView.tsx",
@@ -446696,26 +446813,6 @@
    ],
    [
     "src/components/settings/SettingsView.tsx",
-    1
-   ],
-   [
-    "src/components/settings/__tests__/SettingsView.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/AdminView.tsx",
-    1
-   ],
-   [
-    "src/components/admin/IdentidadesTab.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/IdentidadesTab.test.tsx",
     1
    ]
   ]

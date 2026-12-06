@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fa0382e5d0b1d1f4285fb9756dc5bb2053d2db55",
+  "commit": "904611e45bf07ad284ec1157c5f18de4947f24b3",
   "branch": "main",
-  "data_commit": "2026-12-06T09:05:49Z",
+  "data_commit": "2026-12-06T09:17:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "904611e4",
+    "data": "2026-12-06",
+    "assunto": "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)"
+   },
    {
     "sha": "fa0382e5",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "9cc9eef2",
     "data": "2026-12-04",
     "assunto": "fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)"
-   },
-   {
-    "sha": "5d94f57d",
-    "data": "2026-12-04",
-    "assunto": "fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)"
    }
   ],
-  "arquivos_mudados_7d": 865,
+  "arquivos_mudados_7d": 868,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 749
+    "mudancas": 748
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15151,
-  "arquivos_codigo": 5423,
-  "linhas_codigo": 1001725,
+  "arquivos_total": 15154,
+  "arquivos_codigo": 5426,
+  "linhas_codigo": 1001969,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 974,
-  "hooks": 558,
+  "componentes": 975,
+  "hooks": 559,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2988,
+  "testes": 2989,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2442,
-   "linhas": 415007
+   "arquivos": 2443,
+   "linhas": 415107
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1121,
-   "linhas": 182249
+   "arquivos": 1123,
+   "linhas": 182393
   },
   "src/i18n": {
    "arquivos": 2,

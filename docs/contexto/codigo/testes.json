@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2988,
+ "total": 2989,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2684
+  "unit": 2685
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2243
+   "arquivos": 2244
   },
   {
    "padrao": "outro",
@@ -15440,14 +15440,14 @@
   {
    "arquivo": "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 166,
    "testa": [
     "src/components/team-chat/TeamChatHeader.tsx",
     "src/components/team-chat/TeamChatPanel.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/chat/useTeamChat.ts"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/components/team-chat/__tests__/TeamChatPanel.settings-wiring.test.tsx",
@@ -21277,6 +21277,15 @@
     "src/hooks/team-chat/useRedeemDepartmentInvite.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/hooks/team-chat/useRequestDepartmentAccess.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
@@ -28649,6 +28658,7 @@
   "src/hooks/team-chat/useActiveDepartments.ts": 1,
   "src/hooks/team-chat/useDepartmentManagement.ts": 5,
   "src/hooks/team-chat/useRedeemDepartmentInvite.ts": 1,
+  "src/hooks/team-chat/useRequestDepartmentAccess.ts": 1,
   "src/hooks/team-chat/useTeamChatMembers.ts": 1,
   "src/hooks/team-chat/useTeamChatMutations.ts": 5,
   "src/hooks/team-chat/useTeamConversations.ts": 3,

@@ -468,6 +468,7 @@
     "useRenameConversation",
     "useReportMessage",
     "useReportsData",
+    "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRovingTabindex",
@@ -1043,6 +1044,7 @@
     "useRenameConversation",
     "useReportMessage",
     "useReportsData",
+    "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRovingTabindex",
@@ -1410,6 +1412,7 @@
     "remove_team_member",
     "reopen_conversation",
     "report_message",
+    "request_department_access",
     "resume_instance",
     "retry_talkx_recipients",
     "return_conversation_to_queue",
@@ -1596,7 +1599,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1700
+   "arquivos_puxados": 1702
   },
   {
    "protegida": false,
@@ -8997,6 +9000,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useRequestDepartmentAccess",
     "useResolvedStorageUrl",
     "useSaveDepartmentWhatsApp",
     "useSendTeamMessage",
@@ -9072,6 +9076,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useRequestDepartmentAccess",
     "useResolvedStorageUrl",
     "useSaveDepartmentWhatsApp",
     "useSendTeamMessage",
@@ -9134,6 +9139,7 @@
     "leave_team_group",
     "mark_team_conversation_read",
     "remove_team_member",
+    "request_department_access",
     "search_team_messages",
     "set_department_whatsapp_config",
     "set_team_member_pref",
@@ -9183,7 +9189,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 169
+   "arquivos_puxados": 171
   },
   {
    "id": "telemetry",

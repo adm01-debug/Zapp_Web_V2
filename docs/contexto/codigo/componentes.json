@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 974,
+ "total": 975,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -13743,6 +13743,22 @@
    "orfao": true
   },
   {
+   "arquivo": "src/components/team-chat/RequestDepartmentAccess.tsx",
+   "exports": [
+    "RequestDepartmentAccess"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "dominio": "components/team-chat",
+   "hooks_locais": [
+    "useRequestDepartmentAccess"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/team-chat/TeamChatA11y.tsx",
    "exports": [
     "TeamChatAnnouncer",
@@ -13798,7 +13814,7 @@
     "TeamChatPanel"
    ],
    "export_default": null,
-   "linhas": 236,
+   "linhas": 238,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useTeamChatPanel"
@@ -14211,7 +14227,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 429,
+   "usado_por": 430,
    "orfao": false
   },
   {
