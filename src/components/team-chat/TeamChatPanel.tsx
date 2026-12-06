@@ -16,6 +16,7 @@ import { TeamMessageItem } from './TeamMessageItem';
 import { TeamPerformancePanel } from './TeamPerformancePanel';
 import { useTeamChatPanel } from './useTeamChatPanel';
 import { EnterDepartmentByCode } from './EnterDepartmentByCode';
+import { RequestDepartmentAccess } from './RequestDepartmentAccess';
 import { TeamChatSkipLink } from './TeamChatA11y';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
@@ -92,9 +93,10 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           <div className="text-center">
             <h3 className="text-base font-semibold text-foreground">Conteúdo Protegido</h3>
             <p className="text-sm text-muted-foreground mt-1 max-w-xs">
-              Este canal é exclusivo para membros do departamento. Peça um código de convite ao administrador e digite abaixo.
+              Este canal é exclusivo para membros do departamento. Peça acesso aos responsáveis ou, se já tiver um código de convite, digite abaixo.
             </p>
           </div>
+          <RequestDepartmentAccess departmentId={String(convAny.department_id)} />
           <EnterDepartmentByCode />
         </div>
       </div>

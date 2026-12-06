@@ -25,15 +25,18 @@
  *   Uma falha RECUPERÁVEL (`fail_outbound_message(p_retryable => true)`) devolve a mensagem para
  *   'sending' com o token da tentativa fechada — é isso que a timeline chama de "reposta na fila".
  *
- * O que este cálculo NÃO mostra, porque NÃO existe no schema atual: o erro do provedor por
- * tentativa. Isso é a lista por tentativa do item 029 — tabela `message_attempts` gravada pela
- * Edge de envio (`docs/plans/PLANO_100_ETAPAS_PARIDADE_V1_V3_2026-09-01.md`, linha 533) —
- * dependência externa a este cartão (aqui não entra DDL nem Edge Function), registrada no relato.
+ * O que este cálculo NÃO mostra: o erro do provedor por tentativa. Isso é a lista por tentativa
+ * do item 029 — tabela `public.message_attempts`, que HOJE existe e é gravada pela Edge de envio.
+ * Quem a lê é `MessageSendAttemptsList` (RPCs `list_message_attempts` /
+ * `list_message_attempts_admin`), desenhada pelo `MessageSendHistorySheet` logo abaixo desta
+ * timeline. Aqui continua só o que sai de `public.messages`.
  */
 import { format } from 'date-fns';
 
 /** Só as colunas que a timeline lê — aceita `Message` inteiro ou um recorte vindo do banco. */
 export interface MessageSendFields {
+  /** Usado pelo sheet para ler `message_attempts` (o erro do provedor por tentativa). */
+  id?: string | null;
   sender?: string | null;
   created_at?: string | null;
   status?: string | null;

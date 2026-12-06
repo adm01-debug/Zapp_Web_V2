@@ -10,6 +10,7 @@ import { Activity, RefreshCw, Trash2, CalendarIcon, AlertTriangle } from "lucide
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClientErrorsPanel } from "./admin-telemetria/ClientErrorsPanel";
+import { CrmSyncHealthPanel } from "./admin-telemetria/CrmSyncHealthPanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -113,6 +114,7 @@ export default function AdminTelemetriaPage() {
         <TabsList aria-label="Seção da telemetria">
           <TabsTrigger value="consultas">Consultas</TabsTrigger>
           <TabsTrigger value="navegador">Navegador</TabsTrigger>
+          <TabsTrigger value="crm-sync">Sincronização CRM</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
@@ -199,6 +201,10 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="navegador" className="space-y-6 mt-4">
           <ClientErrorsPanel />
+        </TabsContent>
+
+        <TabsContent value="crm-sync" className="space-y-6 mt-4">
+          <CrmSyncHealthPanel />
         </TabsContent>
       </Tabs>
     </div>
