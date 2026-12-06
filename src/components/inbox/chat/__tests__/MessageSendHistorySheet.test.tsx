@@ -23,6 +23,14 @@ import { Message } from '@/types/chat';
 import { MessageAttemptsTimeline, MessageSendHistorySheet } from '../MessageSendHistorySheet';
 import { buildMessageSendTimeline, summarizeDeliveryProgress } from '../messageSendTimeline';
 
+// O sheet agora lê as tentativas de entrega (`message_attempts`, item 029) por react-query.
+// O alvo deste teste é a timeline derivada de `public.messages`: o hook entra inerte para o
+// teste seguir hermético, sem QueryClientProvider. A cadeia real está em
+// `MessageSendHistorySheet.tentativas.test.tsx`.
+vi.mock('@/hooks/inbox/useMessageSendAttempts', () => ({
+  useMessageSendAttempts: () => ({ attempts: [], isLoading: false, isError: false, refetch: vi.fn() }),
+}));
+
 /** Linha de `public.messages` como as RPCs de entrega a deixam (só as colunas que importam aqui). */
 function linha(over: Partial<Message>): Message {
   return {

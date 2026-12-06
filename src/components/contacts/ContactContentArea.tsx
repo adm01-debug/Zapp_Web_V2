@@ -10,6 +10,7 @@ import { ContactsTable } from './ContactsTable';
 import { ContactKanbanView } from './ContactKanbanView';
 import { ContactMapView } from './ContactMapView';
 import { ContactAnalyticsDashboard } from './ContactAnalyticsDashboard';
+import { ContactBaseSeriesPanel } from './ContactBaseSeriesPanel';
 import { ContactsSkeleton } from './ContactsSkeleton';
 import type { ContactViewMode } from './ContactViewSwitcher';
 
@@ -197,7 +198,14 @@ export function ContactContentArea({
   } else if (viewMode === 'map') {
     content = <ContactMapView contacts={contacts} onContactClick={onContactClick} totalCount={totalCount} />;
   } else if (viewMode === 'analytics') {
-    content = <ContactAnalyticsDashboard contacts={contacts} />;
+    // A base inteira vem do servidor (ContactBaseSeriesPanel) e os agregados da página
+    // seguem logo abaixo: o painel antigo fala só da página e diz isso em nota.
+    content = (
+      <div className="space-y-4">
+        <ContactBaseSeriesPanel />
+        <ContactAnalyticsDashboard contacts={contacts} />
+      </div>
+    );
   } else {
     // ZD-067 — a tabela traz o próprio `.zc-table-wrap` (borda/raio/fundo); o `Card`
     // por fora duplicava a moldura do design.
