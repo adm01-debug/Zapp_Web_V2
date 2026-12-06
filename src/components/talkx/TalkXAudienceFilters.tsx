@@ -22,11 +22,11 @@ import {
  *
  * Campo cuja coluna da projeção ainda não entra no motor continua na ordem do
  * mock, DESABILITADO com "sem dados ainda" (A9) — em vez de sumir quando não há
- * dado. A lista de campos aceitos pelo motor é a
- * whitelist da migration `20261002391230_talkx_audience_rpc.sql` (linhas
- * 140-163): mandar um campo fora dela derruba a consulta com
+ * dado. A lista de campos aceitos pelo motor é a whitelist de
+ * `talkx_audience_query`: mandar um campo fora dela derruba a consulta com
  * `invalid_talkx_audience_field`, então um controle sem coluna nunca emite
- * regra.
+ * regra. X126 (06/12/2026): estágio no funil e RFM entraram no motor pela
+ * `20261206210000`, lendo `relationship_stage` e `rfm_segment` da projeção.
  */
 
 /** Rótulo único do estado "a coluna ainda não tem dado" (A9). */
@@ -310,6 +310,21 @@ function FilterControl({ spec, rules, onChange, options }: {
         field={field}
         value={savedValues[0] ?? ''}
         optionList={sellerList}
+        rules={rules}
+        onChange={onChange}
+      />
+    );
+  }
+
+  // X126 — estágio no funil e segmento RFM: o select mostra o que já está gravado
+  // (valor do CRM, texto livre) e aceita valor novo. Sem a lista canônica, um select
+  // fixo mostraria "sem dados ainda" mesmo com a base preenchida.
+  if (field === 'relationship_stage' || field === 'rfm_segment') {
+    return (
+      <TextFilter
+        field={field}
+        label={spec.label}
+        placeholder={spec.label}
         rules={rules}
         onChange={onChange}
       />

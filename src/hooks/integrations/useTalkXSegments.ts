@@ -83,6 +83,11 @@ export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'arr
   // Valores canônicos dos grupos (mesma lista que classifica public.contacts.group_category),
   // para a regra nunca oferecer categoria que o banco não guarda.
   { value: 'group_category', label: 'Grupo', kind: 'enum', category: 'basico', options: GROUP_CATEGORIES.map((c) => c.value) },
+  // X126 — estágio no funil e segmento RFM vêm da projeção do CRM 360
+  // (`relationship_stage` / `rfm_segment`), preenchida pela X037/X038. Texto livre de
+  // igualdade porque só o valor gravado faz sentido; o motor aceita os dois campos.
+  { value: 'relationship_stage', label: 'Estágio no funil', kind: 'text', category: 'comercial' },
+  { value: 'rfm_segment', label: 'Segmento RFM', kind: 'text', category: 'comercial' },
   { value: 'email', label: 'E-mail', kind: 'text', category: 'basico' },
   { value: 'channel_type', label: 'Canal de origem', kind: 'text', category: 'basico' },
   // X056 — a origem do lead passa a ser preenchida: `talkx_apply_contact_attributes_batch`
