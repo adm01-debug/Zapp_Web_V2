@@ -15,7 +15,7 @@ import { describeAccessError, isAccessDeniedError } from '@/lib/rlsError';
  *  - `ops_metrics` aceita APENAS 24, 168 ou 720 horas (`invalid_window_hours`, 22023);
  *  - `get_send_metrics` recusa `p_since` com mais de 30 dias (`period_too_wide`, 22023) —
  *    por isso a janela de 720h manda um minuto de folga, senão o próprio relógio da
- *    requisicão já estouraria o piso.
+ *    requisição já estouraria o piso.
  *
  * Nenhuma coluna, migration ou Edge Function nova.
  */
@@ -87,7 +87,7 @@ export interface SendMetrics {
 export const chaveOpsMetrics = (horas: JanelaHoras) => ['ops-metrics', horas] as const;
 export const chaveSendMetrics = (horas: JanelaHoras) => ['send-metrics', horas] as const;
 
-// Erro�cru (nome de tabela, policy ou função) nunca vai para a tela.
+// Erro cru (nome de tabela, policy ou função) nunca vai para a tela.
 function mensagemDeErro(error: unknown, assunto: string): string {
   if (isAccessDeniedError(error)) return describeAccessError(error);
   return `Não foi possível carregar ${assunto}. Tente novamente.`;
@@ -171,7 +171,7 @@ export function useOperacaoMetricas(habilitado: boolean) {
     setJanela,
     ops: ops.data ?? null,
     opsCarregando: ops.isLoading,
-    opsErro: ops.error ? mensagemDeErrlops.error, 'os números de operação') : null,
+    opsErro: ops.error ? mensagemDeErro(ops.error, 'os números de operação') : null,
     envio: envio.data ?? null,
     envioCarregando: envio.isLoading,
     envioErro: envio.error ? mensagemDeErro(envio.error, 'a saúde do envio') : null,
