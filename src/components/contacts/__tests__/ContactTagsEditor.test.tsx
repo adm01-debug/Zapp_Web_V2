@@ -96,7 +96,7 @@ describe('ContactTagsEditor', () => {
     expect(screen.queryByText('vip')).toBeNull();
   });
 
-  it('sem permissão de edicção o bloco fica só de leitura', () => {
+  it('sem permissão de edição o bloco fica só de leitura', () => {
     render(<ContactTagsEditor contactId="c1" tags={['vip']} podeEditar={false} />);
 
     expect(screen.getByText('vip')).toBeTruthy();
