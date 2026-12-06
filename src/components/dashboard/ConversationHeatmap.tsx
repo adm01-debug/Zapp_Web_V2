@@ -56,20 +56,23 @@ function useHeatmapData() {
   return useQuery({
     queryKey: ['conversation-heatmap'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('messages')
-        .select('created_at')
-        .gte('created_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString());
-      
+      // DASH-035: a contagem por dia x hora é feita no banco. Ler as linhas
+      // cruas parava no teto de 1.000 do PostgREST e subnotificava o mapa.
+      const p_to = new Date();
+      const p_from = new Date(p_to.getTime() - 30 * 24 * 60 * 60 * 1000);
+      const { data, error } = await supabase.rpc('messages_heatmap_day_hour', {
+        p_from: p_from.toISOString(),
+        p_to: p_to.toISOString(),
+      });
+
       if (error) throw error;
-      
+
       const heatmap: HeatmapData[] = [];
       const counts = new Map<string, number>();
-      
-      (data || []).forEach(m => {
-        const d = new Date(m.created_at);
-        const key = `${d.getDay()}-${d.getHours()}`;
-        counts.set(key, (counts.get(key) || 0) + 1);
+
+      ((data || []) as Array<{ dia_semana: number; hora: number; total: number }>).forEach((r) => {
+        const key = `${r.dia_semana}-${r.hora}`;
+        counts.set(key, (counts.get(key) || 0) + Number(r.total ?? 0));
       });
       
       for (let day = 0; day < 7; day++) {
