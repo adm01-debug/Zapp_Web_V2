@@ -93,12 +93,8 @@ vi.mock('@/hooks/crm/useAgents', () => ({
   }),
 }));
 
-vi.mock('@/hooks/agents/useAgentPendingCounts', () => ({
-  useAgentPendingCounts: () => ({ pendingCounts: {}, isLoading: false, error: null, refetch: vi.fn() }),
-}));
-
-vi.mock('@/hooks/agents/useAgentRecentSends', () => ({
-  useAgentRecentSends: () => ({ recentSends: {}, isLoading: false, error: null, refetch: vi.fn() }),
+vi.mock('@/hooks/agents/useAgentWorkload', () => ({
+  useAgentWorkload: () => ({ workload: {}, isLoading: false, error: null, refetch: vi.fn() }),
 }));
 
 vi.mock('@/hooks/crm/useAgentPresence', () => ({
