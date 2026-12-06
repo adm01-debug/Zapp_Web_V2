@@ -7,13 +7,13 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (933)",
+   "src/components (934)",
    "src/pages (31)",
    "src/features (2)"
   ],
   "hooks": [
    "src/hooks (472)",
-   "src/components (74)",
+   "src/components (75)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2241)",
+   "co-localizado (__tests__) (2242)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (973)"
+  ".tsx (974)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)",
    "feat(relatorios): gestão de relatórios agendados ligada como aba da tela de Relatórios (RES-limpeza) (#3582)",
    "feat(talkx): editor de template envia arquivo, não só URL (X095) (#3549)",
    "fix(functions): auto-close-conversations roda por cron (resolve o conflito da #3458) (#3570)",
-   "fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)",
-   "docs(pendencias): veredicto dos dois itens A2 (#3631)"
+   "fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

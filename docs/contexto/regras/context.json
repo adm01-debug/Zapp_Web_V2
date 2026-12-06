@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "45d3c217fc5abf41e7a846063b87adfca35720db",
+  "sha": "4821c4dcd9fdc63f30f62be5df54808eba636551",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 07:57 UTC",
-  "files_total": 14996,
-  "code_files": 8498,
-  "code_lines": 1284212
+  "generated_at": "2026-12-06 08:11 UTC",
+  "files_total": 14999,
+  "code_files": 8501,
+  "code_lines": 1284645
  },
  "version": "1.3.2",
- "facts_hash": "e8021a7ad736a33e",
+ "facts_hash": "9689e44b8405479e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2620,
-   ".ts": 2147,
+   ".tsx": 2622,
+   ".ts": 2148,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75322,7 +75322,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2441,
+  "components_count": 2444,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75363,6 +75363,10 @@
    {
     "name": "useAdminData",
     "file": "src/components/admin/useAdminData.ts"
+   },
+   {
+    "name": "useBloqueiosDeLogin",
+    "file": "src/components/admin/useBloqueiosDeLogin.ts"
    },
    {
     "name": "useTarefasAgendadas",
@@ -78892,8 +78896,8 @@
   },
   {
    "module": "src/components",
-   "files": 2439,
-   "lines": 414595,
+   "files": 2442,
+   "lines": 415028,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78927,6 +78931,7 @@
     "goals_configurations",
     "ip_whitelist",
     "knowledge_base_articles",
+    "login_attempts",
     "message_templates",
     "messages",
     "number_reputation",
@@ -78959,6 +78964,7 @@
     "AIUsageDashboard.tsx: AIUsageDashboard",
     "AIUsageLogsTab.tsx: AIUsageLogsTab",
     "AIUsageUsersTab.tsx: AIUsageUsersTab",
+    "AcessosTab.tsx: AcessosTabProps, AcessosTab",
     "AdminAuditTable.tsx: AdminAuditTable",
     "AdminCRMDashboard.tsx: AdminCRMDashboard",
     "AdminUsersTable.tsx: AdminUsersTable",
@@ -78982,15 +78988,14 @@
     "VoipRamalField.tsx: VoipRamalField",
     "dedupeEntreAbas.ts: MAX_ACOES_DISPUTADAS, MAX_ROTULOS, AcaoDisputada, ehReivindicacaoRival, rotular",
     "useAdminData.ts: UserWithRole, AuditLog, roleConfig, roleChangeErrorMessage, accessLevelConfig, MIN_PASSWORD_LENGTH",
+    "useBloqueiosDeLogin.ts: TentativaDeLogin, LIMITE_TENTATIVAS, CHAVE_BLOQUEIOS_DE_LOGIN, estaBloqueado, useBloqueiosDeLogin",
     "useTarefasAgendadas.ts: TarefaAgendada, CHAVE_TAREFAS_AGENDADAS, useTarefasAgendadas",
     "TelemetryCharts.tsx: TelemetryCharts",
     "AgentsView.tsx: AgentsView",
     "ConfigurePermissionsDialog.tsx: ConfigurePermissionsDialog",
     "ConnectionsHeader.tsx: ConnectionsHeaderProps, ConnectionsHeader",
     "InviteAgentDialog.tsx: InviteAgentDialog",
-    "inviteErrors.ts: readInviteFailure, describeInviteError",
-    "AutoTicketClassifier.tsx: AutoTicketClassifier",
-    "ChurnPredictionDashboard.tsx: ChurnPredictionDashboard"
+    "inviteErrors.ts: readInviteFailure, describeInviteError"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -78998,7 +79003,7 @@
     "CT70_reduzirMovimentoAutomacaoIa.test.tsx: CT-70 — reduzir movimento nos módulos de Automação/IA. Mesma violação corrigida no catálogo (CT-70 do WhatsAppTemplatesManager), replicada nos 6 pontos de entrada de lista dos módulos de Automação/IA. Duas provas: 1. contrato de fonte — cada arquivo com `framer-motion` importa e chama `useReducedMot …",
     "Y29_gateDownloadOutros.test.tsx: Y29 / SEC-SAIDAS_DE_INFORMACAO-01 — gate de download nos caminhos fora do catálogo, chamando o HELPER REAL por dentro de cada componente/hook: - anexo de e-mail (`useGmail.downloadAttachment`); - exceção declarada: códigos de backup MFA do PRÓPRIO usuário continuam baixando (`MFABackupCodes`). O `Te …",
     "KeyboardNavigation.tsx: Barrel re-exports for backward compatibility",
-    "AdminCRMDashboard.tsx: AdminCRMDashboard — Aggregated CRM metrics for admin area Shows summary cards and quick data previews from the external CRM database"
+    "AcessosTab.tsx: Aba \"Acessos\" do Admin — tentativas de login e desbloqueio. Fecha a lacuna de UI de `public.login_attempts` + `public.admin_unlock_login`: existiam no banco e nenhuma tela as usava, então liberar um atendente travado dependia de SQL. O botão só aparece para admin, porque só admin passa pela RPC (`ad …"
    ],
    "deps": [
     "@elevenlabs/react",
@@ -79067,6 +79072,7 @@
     "src/components/admin/AIUsageDashboard.tsx",
     "src/components/admin/AIUsageLogsTab.tsx",
     "src/components/admin/AIUsageUsersTab.tsx",
+    "src/components/admin/AcessosTab.tsx",
     "src/components/admin/AdminAuditTable.tsx",
     "src/components/admin/AdminCRMDashboard.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -79090,8 +79096,10 @@
     "src/components/admin/VoipRamalField.tsx",
     "src/components/admin/dedupeEntreAbas.ts",
     "src/components/admin/useAdminData.ts",
+    "src/components/admin/useBloqueiosDeLogin.ts",
     "src/components/admin/useTarefasAgendadas.ts",
     "src/components/admin/__tests__/AIUsageDashboard.estado-a11y.test.tsx",
+    "src/components/admin/__tests__/AcessosTab.test.tsx",
     "src/components/admin/__tests__/AdminCRMDashboard.explorer-crm360.test.tsx",
     "src/components/admin/__tests__/AdminCRMDashboard.multiplix-dlq.test.tsx",
     "src/components/admin/__tests__/AdminUsersTable.a11y.test.tsx",
@@ -79124,10 +79132,7 @@
     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
     "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx",
     "src/components/admin/__tests__/VisibilityGrantsManager.a11y.test.tsx",
-    "src/components/admin/__tests__/VoipRamalField.test.tsx",
-    "src/components/admin/__tests__/adminDownloadPermission.test.ts",
-    "src/components/admin/__tests__/useAdminData.erros-auditoria.test.ts",
-    "src/components/admin/__tests__/useAdminData.select.test.ts"
+    "src/components/admin/__tests__/VoipRamalField.test.tsx"
    ]
   },
   {
@@ -82043,6 +82048,11 @@
      "supabase/functions/fetch-link-preview/index.ts"
     ]
    },
+   "login_attempts": {
+    "select": [
+     "src/components/admin/useBloqueiosDeLogin.ts"
+    ]
+   },
    "message_favorites": {
     "select": [
      "src/hooks/chat/useMessageFavorites.ts"
@@ -83968,6 +83978,14 @@
     "preview",
     "url_hash"
    ],
+   "login_attempts": [
+    "attempt_count",
+    "email",
+    "id",
+    "ip_address",
+    "last_attempt_at",
+    "locked_until"
+   ],
    "message_favorites": [
     "message_id"
    ],
@@ -85870,6 +85888,9 @@
     "src/components/admin/useAdminData.ts",
     "src/pages/admin/useRolesPageState.ts"
    ],
+   "admin_unlock_login": [
+    "src/components/admin/useBloqueiosDeLogin.ts"
+   ],
    "ai_budget_reconcile": [
     "supabase/functions/_shared/ai-budget.ts"
    ],
@@ -87667,7 +87688,6 @@
    "goals_configuration_history",
    "hermes_change_log",
    "link_preview_cache_metrics",
-   "login_attempts",
    "message_attempts",
    "mfa_sessions",
    "objects",
@@ -88965,6 +88985,11 @@
    }
   ],
   "enums": [
+   {
+    "file": "src/components/admin/useBloqueiosDeLogin.ts",
+    "name": "CHAVE_BLOQUEIOS_DE_LOGIN",
+    "values": "'admin-login-attempts'"
+   },
    {
     "file": "src/components/admin/useTarefasAgendadas.ts",
     "name": "CHAVE_TAREFAS_AGENDADAS",
@@ -94302,6 +94327,10 @@
    {
     "file": "src/components/admin/AIUsageDashboard.tsx",
     "msg": ">\n          <CardContent className="
+   },
+   {
+    "file": "src/components/admin/AcessosTab.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/AdminCRMDashboard.tsx",
@@ -118607,6 +118636,11 @@
    {
     "file": "src/components/admin/useAdminData.ts",
     "name": "AUDIT_PAGE_SIZE",
+    "value": "50"
+   },
+   {
+    "file": "src/components/admin/useBloqueiosDeLogin.ts",
+    "name": "LIMITE_TENTATIVAS",
     "value": "50"
    },
    {
@@ -148414,6 +148448,34 @@
     "name": "axe não acusa violação no estado de erro"
    },
    {
+    "file": "src/components/admin/__tests__/AcessosTab.test.tsx",
+    "name": "AcessosTab — tentativas de login e desbloqueio"
+   },
+   {
+    "file": "src/components/admin/__tests__/AcessosTab.test.tsx",
+    "name": "mostra quem está bloqueado agora, com e-mail, tentativas e origem"
+   },
+   {
+    "file": "src/components/admin/__tests__/AcessosTab.test.tsx",
+    "name": "desbloquear chama admin_unlock_login com o e-mail da linha, depois de confirmar"
+   },
+   {
+    "file": "src/components/admin/__tests__/AcessosTab.test.tsx",
+    "name": "erro da RPC não vira sucesso silencioso"
+   },
+   {
+    "file": "src/components/admin/__tests__/AcessosTab.test.tsx",
+    "name": "supervisor (não admin) vê a lista e NÃO vê o botão — a RPC recusaria"
+   },
+   {
+    "file": "src/components/admin/__tests__/AcessosTab.test.tsx",
+    "name": "erro de leitura fica na tela em vez de lista vazia"
+   },
+   {
+    "file": "src/components/admin/__tests__/AcessosTab.test.tsx",
+    "name": "nenhuma tentativa registrada é estado próprio"
+   },
+   {
     "file": "src/components/admin/__tests__/AdminCRMDashboard.explorer-crm360.test.tsx",
     "name": "AdminCRMDashboard — Painel CRM Externo"
    },
@@ -149091,11 +149153,15 @@
    },
    {
     "file": "src/components/admin/__tests__/SupervisaoView.test.tsx",
-    "name": "mostra as cinco abas para o supervisor e abre na Fila"
+    "name": "mostra as seis abas para o supervisor e abre na Fila"
    },
    {
     "file": "src/components/admin/__tests__/SupervisaoView.test.tsx",
     "name": "cada aba entrega a ferramenta correspondente (supervisor alcanca todas)"
+   },
+   {
+    "file": "src/components/admin/__tests__/SupervisaoView.test.tsx",
+    "name": "Acessos recebe isAdmin: supervisor sem desbloqueio, admin com desbloqueio"
    },
    {
     "file": "src/components/admin/__tests__/SupervisaoView.test.tsx",
@@ -318351,6 +318417,18 @@
     "function AIUsageUsersTab"
    ]
   },
+  "src/components/admin/AcessosTab.tsx": {
+   "path": "src/components/admin/AcessosTab.tsx",
+   "lines": 171,
+   "exports": [
+    "interface AcessosTabProps",
+    "function AcessosTab"
+   ],
+   "errors": [
+    " className="
+   ],
+   "doc": "Aba \"Acessos\" do Admin — tentativas de login e desbloqueio. Fecha a lacuna de UI de `public.login_attempts` + `public.admin_unlock_login`: existiam no banco e nenhuma tela as usava, então liberar um atendente travado dependia de SQL. O botão só aparece para admin, porque só admin passa pela RPC (`ad …"
+  },
   "src/components/admin/AdminAuditTable.tsx": {
    "path": "src/components/admin/AdminAuditTable.tsx",
    "lines": 60,
@@ -318766,7 +318844,7 @@
   },
   "src/components/admin/SupervisaoView.tsx": {
    "path": "src/components/admin/SupervisaoView.tsx",
-   "lines": 98,
+   "lines": 111,
    "exports": [
     "function SupervisaoView"
    ]
@@ -319275,6 +319353,51 @@
     "useAdminData"
    ]
   },
+  "src/components/admin/useBloqueiosDeLogin.ts": {
+   "path": "src/components/admin/useBloqueiosDeLogin.ts",
+   "lines": 102,
+   "exports": [
+    "interface TentativaDeLogin",
+    "const LIMITE_TENTATIVAS",
+    "const CHAVE_BLOQUEIOS_DE_LOGIN",
+    "function estaBloqueado",
+    "function useBloqueiosDeLogin"
+   ],
+   "tables": [
+    {
+     "table": "login_attempts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "login_attempts": [
+     "attempt_count",
+     "email",
+     "id",
+     "ip_address",
+     "last_attempt_at",
+     "locked_until"
+    ]
+   },
+   "rpc": [
+    "admin_unlock_login"
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_BLOQUEIOS_DE_LOGIN",
+     "values": "'admin-login-attempts'"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_TENTATIVAS",
+     "value": "50"
+    }
+   ],
+   "hooks": [
+    "useBloqueiosDeLogin"
+   ]
+  },
   "src/components/admin/useTarefasAgendadas.ts": {
    "path": "src/components/admin/useTarefasAgendadas.ts",
    "lines": 110,
@@ -319314,6 +319437,27 @@
     "o status do log não depende do símbolo: tem texto acessível",
     "os gráficos têm resumo textual para quem não vê a área/barra",
     "axe não acusa violação no estado de erro"
+   ]
+  },
+  "src/components/admin/__tests__/AcessosTab.test.tsx": {
+   "path": "src/components/admin/__tests__/AcessosTab.test.tsx",
+   "lines": 128,
+   "is_test": true,
+   "errors": [
+    ")).toBeTruthy();\n  });\n\n  it("
+   ],
+   "rule_comments": [
+    "* Mock só no limite (cliente Supabase): a tela e o hook reais rodam; o teste controla o"
+   ],
+   "doc": "Aba \"Acessos\" — `public.login_attempts` + RPC `public.admin_unlock_login`. O defeito: as duas coisas existiam no banco oficial (17 linhas em `login_attempts` em 06/12/2026; a RPC apaga o contador, exige admin e grava `login_unlock` em `audit_logs`) e NENHUMA tela as usava — liberar um atendente trav …",
+   "tests": [
+    "AcessosTab — tentativas de login e desbloqueio",
+    "mostra quem está bloqueado agora, com e-mail, tentativas e origem",
+    "desbloquear chama admin_unlock_login com o e-mail da linha, depois de confirmar",
+    "erro da RPC não vira sucesso silencioso",
+    "supervisor (não admin) vê a lista e NÃO vê o botão — a RPC recusaria",
+    "erro de leitura fica na tela em vez de lista vazia",
+    "nenhuma tentativa registrada é estado próprio"
    ]
   },
   "src/components/admin/__tests__/AdminCRMDashboard.explorer-crm360.test.tsx": {
@@ -319757,12 +319901,13 @@
   },
   "src/components/admin/__tests__/SupervisaoView.test.tsx": {
    "path": "src/components/admin/__tests__/SupervisaoView.test.tsx",
-   "lines": 103,
+   "lines": 122,
    "is_test": true,
    "tests": [
     "SupervisaoView — ferramentas do supervisor",
-    "mostra as cinco abas para o supervisor e abre na Fila",
+    "mostra as seis abas para o supervisor e abre na Fila",
     "cada aba entrega a ferramenta correspondente (supervisor alcanca todas)",
+    "Acessos recebe isAdmin: supervisor sem desbloqueio, admin com desbloqueio",
     "nao mostra a tela de CRM do admin: a visao e so das ferramentas de supervisao",
     "fecha a porta para quem nao tem papel de supervisao (atendente)",
     "espera o papel carregar antes de decidir (nao libera nem bloqueia com papel desconhecido)"
@@ -446221,10 +446366,23 @@
   }
  },
  "git": {
-  "sha": "45d3c217fc5abf41e7a846063b87adfca35720db",
+  "sha": "4821c4dcd9fdc63f30f62be5df54808eba636551",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4821c4d",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)",
+    "files": [
+     "src/components/admin/AcessosTab.tsx",
+     "src/components/admin/SupervisaoView.tsx",
+     "src/components/admin/__tests__/AcessosTab.test.tsx",
+     "src/components/admin/__tests__/SupervisaoView.test.tsx",
+     "src/components/admin/useBloqueiosDeLogin.ts"
+    ]
+   },
    {
     "sha": "45d3c21",
     "date": "2026-12-06",
@@ -446572,20 +446730,6 @@
      "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
      "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
     ]
-   },
-   {
-    "sha": "7dcb957",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(telefonia): historico do contato usa o mesmo resultado da Telefonia (TEL-049) (#3590)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/05-telefonia-teamchat.md",
-     "src/hooks/chat/journey/useJourneyTimeline.ts",
-     "src/lib/journey/__tests__/mappers.test.ts",
-     "src/lib/journey/__tests__/stats.test.ts",
-     "src/lib/journey/mappers.ts",
-     "src/lib/journey/stats.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -446612,6 +446756,26 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/admin/AcessosTab.tsx",
+    1
+   ],
+   [
+    "src/components/admin/SupervisaoView.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/AcessosTab.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/SupervisaoView.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/useBloqueiosDeLogin.ts",
+    1
    ],
    [
     "src/__tests__/a11y/icon-buttons-baseline.json",
@@ -446647,26 +446811,6 @@
    ],
    [
     "src/components/talkx/TalkXTemplateEditor.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx",
-    1
-   ],
-   [
-    "ESTADO.md",
-    1
-   ],
-   [
-    "scripts/db-audit/known-violations.json",
-    1
-   ],
-   [
-    "supabase/deployment-manifest.json",
-    1
-   ],
-   [
-    "supabase/functions/auto-close-conversations/index.test.ts",
     1
    ]
   ]

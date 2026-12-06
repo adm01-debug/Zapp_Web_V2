@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 973,
+ "total": 974,
  "orfaos": 35,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -233,6 +233,23 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/AcessosTab.tsx",
+   "exports": [
+    "AcessosTab",
+    "AcessosTabProps"
+   ],
+   "export_default": null,
+   "linhas": 171,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useBloqueiosDeLogin"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -554,7 +571,7 @@
     "SupervisaoView"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 111,
    "dominio": "components/admin",
    "hooks_locais": [
     "useUserRole"
@@ -14108,7 +14125,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -14158,7 +14175,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 233,
+   "usado_por": 234,
    "orfao": false
   },
   {
@@ -14195,7 +14212,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 428,
+   "usado_por": 429,
    "orfao": false
   },
   {
@@ -14230,7 +14247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 207,
+   "usado_por": 208,
    "orfao": false
   },
   {
@@ -15203,7 +15220,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {

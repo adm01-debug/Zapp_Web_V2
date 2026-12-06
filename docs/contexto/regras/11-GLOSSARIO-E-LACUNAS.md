@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45d3c217fc` · branch `main` · 2026-12-06 07:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4821c4dcd9` · branch `main` · 2026-12-06 08:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -250,6 +250,7 @@
 | `multiplix_block_type` (enum) | text, voice_ai, audio_recorded, file |  | banco |
 | `multiplix_eligibility` (enum) | eligible, no_destination, suppressed, out_of_scope, media_pending, connection_unavailable, requires_template |  | banco |
 | `talkx_blacklist_reason` (enum) | opt_out, bounce, spam, manual, other |  | banco |
+| `CHAVE_BLOQUEIOS_DE_LOGIN` (TS) | 'admin-login-attempts' |  | `src/components/admin/useBloqueiosDeLogin.ts` |
 | `CHAVE_TAREFAS_AGENDADAS` (TS) | 'admin-cron-jobs' |  | `src/components/admin/useTarefasAgendadas.ts` |
 | `TriggerConfigInput` (TS) | keywords \| number \| text |  | `src/components/automations/automationConstants.ts` |
 | `CanalDeSaida` (TS) | voip \| whatsapp |  | `src/components/calls/NewCallPanel.tsx` |
@@ -306,8 +307,7 @@
 | `KpiTone` (TS) | blue \| green \| purple \| yellow \| red |  | `src/components/inbox/tabs/KpiStrip.tsx` |
 | `SenderAvatarSize` (TS) | sm \| md |  | `src/components/inbox/tabs/SenderAvatar.tsx` |
 | `DocumentFamily` (TS) | pdf \| sheet \| doc \| ppt \| archive \| generic |  | `src/components/inbox/tabs/fileDisplay.ts` |
-| `GlowToken` (TS) | primary \| success \| warning \| info \| muted |  | `src/components/inbox/tabs/journey/motion/presets.ts` |
-| … +423 linhas — lista completa em `context.json` | | | |
+| … +424 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

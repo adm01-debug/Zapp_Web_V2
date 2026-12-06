@@ -78,6 +78,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBitrixApi",
+    "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
     "useCRMAdminAccess",
@@ -693,6 +694,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBitrixApi",
+    "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
     "useCRMAdminAccess",
@@ -1271,6 +1273,7 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "login_attempts",
     "message_favorites",
     "message_pins",
     "message_reactions",
@@ -1340,6 +1343,7 @@
    "rpcs": [
     "accept_department_invite",
     "admin_set_role",
+    "admin_unlock_login",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -1590,7 +1594,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1697
+   "arquivos_puxados": 1699
   },
   {
    "protegida": false,
@@ -8255,6 +8259,7 @@
     "useAgentPresenceMap",
     "useAppBootstrap",
     "useAuth",
+    "useBloqueiosDeLogin",
     "useCallback",
     "useConnectionsHealth",
     "useContext",
@@ -8296,6 +8301,7 @@
     "useAgentPresenceMap",
     "useAppBootstrap",
     "useAuth",
+    "useBloqueiosDeLogin",
     "useConnectionsHealth",
     "useCrisisRoomMetrics",
     "useLayoutContext",
@@ -8321,6 +8327,7 @@
    ],
    "tabelas": [
     "contacts",
+    "login_attempts",
     "messages",
     "playbooks",
     "profiles",
@@ -8333,6 +8340,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "admin_unlock_login",
     "app_bootstrap",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -8365,7 +8373,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 103
   },
   {
    "id": "talkx",

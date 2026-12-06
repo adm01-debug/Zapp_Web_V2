@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2526,
- "arestas": 8768,
+ "nos": 2528,
+ "arestas": 8777,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 432
+   "importado_por": 433
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 235
+   "importado_por": 236
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 209
+   "importado_por": 210
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -81,12 +81,12 @@
    "importado_por": 66
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 61
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 60
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
@@ -145,11 +145,11 @@
    "importado_por": 41
   },
   {
-   "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
-   "importado_por": 40
+   "arquivo": "src/lib/supabaseHelpers.ts",
+   "importado_por": 41
   },
   {
-   "arquivo": "src/lib/supabaseHelpers.ts",
+   "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
    "importado_por": 40
   },
   {

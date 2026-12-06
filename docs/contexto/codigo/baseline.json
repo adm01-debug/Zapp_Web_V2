@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "45d3c217fc5abf41e7a846063b87adfca35720db",
+  "commit": "4821c4dcd9fdc63f30f62be5df54808eba636551",
   "branch": "main",
-  "data_commit": "2026-12-06T06:06:51Z",
+  "data_commit": "2026-12-06T08:04:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4821c4dc",
+    "data": "2026-12-06",
+    "assunto": "Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)"
+   },
    {
     "sha": "45d3c217",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "3be1ea55",
     "data": "2026-12-04",
     "assunto": "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)"
-   },
-   {
-    "sha": "9ff034f9",
-    "data": "2026-12-04",
-    "assunto": "docs(e10): registra o veredicto dos componentes duplicados e trava os 3 pares intencionais (#3625)"
    }
   ],
-  "arquivos_mudados_7d": 871,
+  "arquivos_mudados_7d": 876,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15148,
-  "arquivos_codigo": 5420,
-  "linhas_codigo": 1001243,
+  "arquivos_total": 15151,
+  "arquivos_codigo": 5423,
+  "linhas_codigo": 1001676,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 150,
-  "componentes": 973,
-  "hooks": 558,
+  "componentes": 974,
+  "hooks": 559,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2986,
+  "testes": 2987,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2439,
-   "linhas": 414595
+   "arquivos": 2442,
+   "linhas": 415028
   },
   "src/config": {
    "arquivos": 3,

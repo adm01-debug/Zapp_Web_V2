@@ -290,9 +290,9 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 29,
-   "testes": 43,
-   "linhas": 6256,
+   "arquivos": 31,
+   "testes": 44,
+   "linhas": 6542,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -311,7 +311,7 @@
     "supervisao"
    ],
    "rotas_http": [],
-   "componentes": 26,
+   "componentes": 27,
    "hooks_locais": [
     "useAIBudgetSummary",
     "useAIUsageDashboard",
@@ -321,6 +321,7 @@
     "useAiKillSwitch",
     "useAppBootstrap",
     "useAuth",
+    "useBloqueiosDeLogin",
     "useCRMIntegrationEnabled",
     "useConnectionsHealth",
     "useCopilotRetention",
@@ -358,6 +359,7 @@
    ],
    "hooks_definidos": [
     "useAdminData",
+    "useBloqueiosDeLogin",
     "useTarefasAgendadas"
    ],
    "edges": [
@@ -377,6 +379,7 @@
     "contacts",
     "email_threads",
     "feature_flags",
+    "login_attempts",
     "messages",
     "playbooks",
     "profiles",
@@ -390,6 +393,7 @@
    ],
    "rpcs": [
     "admin_set_role",
+    "admin_unlock_login",
     "app_bootstrap",
     "count_multiplix_dead_letters",
     "enqueue_outbound_message",
@@ -445,6 +449,7 @@
      "audit_logs",
      "avatars",
      "email_threads",
+     "login_attempts",
      "messages",
      "playbooks",
      "profiles",
@@ -454,6 +459,7 @@
     ],
     "rpcs": [
      "admin_set_role",
+     "admin_unlock_login",
      "get_own_gmail_accounts",
      "warroom_agent_today",
      "warroom_queue_stats"
@@ -3809,6 +3815,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBitrixApi",
+    "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
     "useCRMAdminAccess",
@@ -4426,6 +4433,7 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "login_attempts",
     "message_favorites",
     "message_pins",
     "message_reactions",
@@ -4494,6 +4502,7 @@
    "rpcs": [
     "accept_department_invite",
     "admin_set_role",
+    "admin_unlock_login",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -13063,6 +13072,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBitrixApi",
+    "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
     "useCRMAdminAccess",
@@ -13775,6 +13785,7 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "login_attempts",
     "message_favorites",
     "message_pins",
     "message_reactions",
@@ -13848,6 +13859,7 @@
    "rpcs": [
     "accept_department_invite",
     "admin_set_role",
+    "admin_unlock_login",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -15752,6 +15764,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBitrixApi",
+    "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
     "useCRMAdminAccess",
@@ -16391,6 +16404,7 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "login_attempts",
     "message_favorites",
     "message_pins",
     "message_reactions",
@@ -16462,6 +16476,7 @@
    "rpcs": [
     "accept_department_invite",
     "admin_set_role",
+    "admin_unlock_login",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -17212,6 +17227,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBitrixApi",
+    "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
     "useCRMAdminAccess",
@@ -17865,6 +17881,7 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "login_attempts",
     "message_favorites",
     "message_pins",
     "message_reactions",
@@ -17938,6 +17955,7 @@
    "rpcs": [
     "accept_department_invite",
     "admin_set_role",
+    "admin_unlock_login",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
