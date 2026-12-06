@@ -51528,11 +51528,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/admin/useBloqueiosDeLogin.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261016005650_admin_unlock_login.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51563,11 +51567,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/agents/useAgentWorkload.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261014133908_agent_workload.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58396,11 +58404,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/admin/useMatrizDeIdentidades.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20260903260000_revoke_unnecessary_anon_grants.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66951,8 +66963,13 @@
       {
         "args": "p_department_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/team-chat/useRequestDepartmentAccess.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

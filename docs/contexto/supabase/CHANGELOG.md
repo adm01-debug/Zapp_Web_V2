@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 09:57 UTC
+
+- **functions** alterado (4): `public.admin_unlock_login(p_email text)`, `public.agent_workload()`, `public.get_identity_matrix()`, `public.request_department_access(p_department_id uuid)`
+
 ## 2026-12-06 04:11 UTC
 
 - **functions** adicionado (2): `public.get_auto_close_conversations_cron_secret()`, `public.trigger_auto_close_conversations()`
