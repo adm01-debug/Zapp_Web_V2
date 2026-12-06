@@ -22,8 +22,7 @@ import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, fmtInt, pct, 
 import { TalkXLiveKpiRow, type TalkXLiveKpiPanel } from './tracking/TalkXLiveKpiRow';
 import { TalkXServerResumePrecheck } from './tracking/TalkXServerResumePrecheck';
 import { useTalkXServerResumePrecheck } from '@/hooks/integrations/useTalkXServerResumePrecheck';
-import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
-import { TalkXQueryBoundary, TalkXEmptyState, TalkXSkeletonRows } from './kit/states';
+import { useTalkXMonitorPanel, parseTalkXMotorHealth } from '@/hooks/integrations/useTalkXMonitorPanel';import { TalkXQueryBoundary, TalkXEmptyState, TalkXSkeletonRows } from './kit/states';
 import { TalkXHealthCard } from './tracking/TalkXHealthCard';
 import { TalkXEngineAlertsCard } from './tracking/TalkXEngineAlertsCard';
 import { campaignPauseReason, talkxStallWindowMs } from './tracking/talkxHealth';
@@ -148,6 +147,12 @@ export function TalkXLiveMonitor({
   // mostraria "Envio parado" para uma campanha que está enviando normalmente.
   const health = monitorPanel?.health ?? null;
   const healthMeasured = !!monitorPanel;
+  // X148/X033: o veredito do motor (`talkx_engine_health`) vem no bloco `motor` do
+  // mesmo painel. Sem ele, o card continua deduzindo pelas datas dos destinatários.
+  const motorHealth = useMemo(
+    () => parseTalkXMotorHealth(monitorPanel?.health?.motor),
+    [monitorPanel?.health?.motor],
+  );
 
   // N-097: pré-checagem de retomada no servidor, só com a campanha pausada (antes do return antecipado).
   const { precheck: serverPrecheck } = useTalkXServerResumePrecheck(campaign ?? null);
@@ -311,6 +316,7 @@ export function TalkXLiveMonitor({
             ratePerMinute={healthMeasured ? (health?.rate_per_minute ?? null) : null}
             startedAt={campaign.started_at}
             onOpenHelp={onOpenHelp}
+            motor={motorHealth}
           />
           {/* C-11/X158: `talkx_alerts` era escrita pelo motor e não tinha tela. */}
           <TalkXEngineAlertsCard campaignId={campaignId} />
