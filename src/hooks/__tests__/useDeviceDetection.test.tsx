@@ -3,12 +3,14 @@ import type { ReactNode } from 'react';
 import { renderHook, waitFor, act } from '@testing-library/react';
 
 const mockFrom = vi.fn();
+const mockRpc = vi.fn();
 const mockFunctionsInvoke = vi.fn();
 const selectCalls: string[][] = [];
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...args),
+    rpc: (...args: unknown[]) => mockRpc(...args),
     auth: {
       getSession: vi.fn().mockResolvedValue({ data: { session: { access_token: 'token' } } }),
       onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
@@ -93,6 +95,7 @@ function mockInvokeRevokeReject() {
 
 function setupDefaultMocks() {
   mockUseAuth.mockReturnValue({ user: { id: 'u1' } });
+  mockRpc.mockResolvedValue({ data: [], error: null });
   mockNotificarDispositivo.mockResolvedValue('dev-atual');
   mockFunctionsInvoke.mockResolvedValue({ data: { revoked: 1 }, error: null });
   mockFrom.mockImplementation((table: string) => {
@@ -175,7 +178,7 @@ describe('useDeviceDetection', () => {
     const { result } = renderHook(() => useDeviceDetection());
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(mockFrom).toHaveBeenCalledWith('user_devices');
-    expect(mockFrom).toHaveBeenCalledWith('user_sessions');
+    expect(mockRpc).toHaveBeenCalledWith('my_active_sessions');
   });
 
   it('não usa select("*") — traz só as colunas necessárias de user_devices', async () => {
@@ -184,10 +187,23 @@ describe('useDeviceDetection', () => {
     expect(selectCalls.some((cols) => cols.includes('*'))).toBe(false);
   });
 
-  it('não usa select("*") — traz só as colunas necessárias de user_sessions', async () => {
-    renderHook(() => useDeviceDetection());
-    await waitFor(() => expect(mockFrom).toHaveBeenCalledWith('user_sessions'));
-    expect(selectCalls.some((cols) => cols.includes('*'))).toBe(false);
+  // A lista de sessoes vem da RPC: ela junta com `auth.sessions` (descarta a que o
+  // Auth ja expirou) e traz `is_current` do claim do JWT. Um select em
+  // `user_sessions` nao tem nenhuma das duas coisas.
+  it('lista as sessões pela RPC my_active_sessions, sem select em user_sessions no carregamento', async () => {
+    mockRpc.mockResolvedValue({
+      data: [
+        { id: 's1', device_id: 'dev-atual', ip_address: '1.1.1.1', user_agent: 'ua', started_at: '2026-12-06T10:00:00Z', last_activity_at: '2026-12-06T10:30:00Z', auth_session_id: 'auth-1', is_current: true },
+      ],
+      error: null,
+    });
+    const { result } = renderHook(() => useDeviceDetection());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(mockRpc).toHaveBeenCalledWith('my_active_sessions');
+    expect(mockFrom).not.toHaveBeenCalledWith('user_sessions');
+    expect(result.current.sessions).toHaveLength(1);
+    expect(result.current.sessions[0].is_current).toBe(true);
   });
 
   // ─── Critério 3: encerrar uma revoga só a alvo (scope local) ───
