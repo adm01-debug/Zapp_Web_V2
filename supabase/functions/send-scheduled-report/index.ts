@@ -108,6 +108,14 @@ export interface ScheduledReportDeps {
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase?: any;
+  /**
+   * DASH-086: cliente usado SÓ nas RPCs do Dashboard (`dashboard_kpi`,
+   * `sentiment_trend`, `dashboard_leaderboard`), que decidem pelo `auth.uid()`.
+   * Sem ele a edge monta um cliente com escopo do dono da config. Injetado nos
+   * testes para não depender de rede nem de env.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  rpcClient?: any;
   /** Override do CRON_SECRET (facilita o teste sem tocar no env do processo). */
   cronSecret?: string;
   /**
@@ -192,6 +200,65 @@ export function isTrustedRecipient(recipient: unknown, trustedDomains: readonly 
   if (!EMAIL_PATTERN.test(value)) return false;
   const domain = value.split("@")[1] ?? "";
   return trustedDomains.includes(domain);
+}
+
+/**
+ * DASH-086 — janela do relatório segue a FREQUÊNCIA da config (antes era sempre
+ * 7 dias, inclusive no "diário"): daily = 1 dia, weekly = 7, biweekly = 14,
+ * monthly = 1 mês corrido, custom = 7 dias (disparo sob demanda, sem ciclo).
+ */
+export function reportWindow(frequency: unknown, now: Date): { from: Date; to: Date; days: number } {
+  const days: Record<string, number> = { daily: 1, weekly: 7, biweekly: 14, custom: 7 };
+  const freq = String(frequency ?? "");
+  const from = new Date(now.getTime());
+  if (freq === "monthly") {
+    from.setUTCMonth(from.getUTCMonth() - 1);
+  } else {
+    from.setUTCDate(from.getUTCDate() - (days[freq] ?? 7));
+  }
+  return { from, to: now, days: Math.round((now.getTime() - from.getTime()) / 86_400_000) };
+}
+
+/**
+ * DASH-086 — o relatório passa a usar as MESMAS RPCs do Dashboard, para o
+ * e-mail e a tela nunca divergirem (e para acabar com as leituras sem
+ * paginação e os defaults `|| 50`/`|| 3` do cálculo próprio). As RPCs são
+ * liberadas ao `service_role`, mas decidem "quem vê o quê" pelo `auth.uid()`:
+ * sem claim não há usuário e o KPI voltaria zerado. Por isso um cliente com
+ * escopo do dono da config (JWT dele, ou o id de usuário na config) é usado
+ * SÓ para essas chamadas; a leitura da config e as gravações seguem no
+ * service-role. Falha da RPC nunca vira número: a seção fica "N/A".
+ */
+function dashboardRpcClient(
+  report: Record<string, unknown>,
+  deps: ScheduledReportDeps,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  serviceClient: any,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+): any {
+  if (deps.rpcClient) return deps.rpcClient;
+  const ownerUserId = typeof report.owner_user_id === "string" ? report.owner_user_id : "";
+  if (!ownerUserId) return serviceClient;
+  return createClient(
+    requireEnv("SUPABASE_URL"),
+    Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || "",
+    {
+      auth: { persistSession: false },
+      global: {
+        headers: {
+          // Formato de claims do GoTrue: é o que o PostgREST lê em
+          // `request.jwt.claims` → `auth.uid()`.
+          Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""}`,
+          "x-supabase-auth-claims": JSON.stringify({
+            sub: ownerUserId,
+            role: "authenticated",
+            aud: "authenticated",
+            exp: Math.floor(Date.now() / 1000) + 60,
+          }),
+        },
+      },
+    },
+  );
 }
 
 export async function handleScheduledReport(
@@ -385,7 +452,16 @@ export async function handleScheduledReport(
 
     let reportData: Record<string, unknown> = {};
     let matchedReportType = false;
-    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    // DASH-086: a janela acompanha a frequência do relatório.
+    const window = reportWindow(report.frequency, now);
+    const periodLabel = `${window.from.toLocaleDateString("pt-BR")} - ${window.to.toLocaleDateString("pt-BR")}`;
+    const dashboardRpc = dashboardRpcClient(report as Record<string, unknown>, deps, supabase);
+    const rpcError = (name: string, error: unknown) => {
+      log.error("RPC do dashboard falhou ao montar o relatório", {
+        rpc: name,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    };
 
     // Configs do dashboard usam tipos próprios; resolve para o tipo que esta
     // Edge monta. Desconhecido → nada é enviado (falha fechada, 404).
@@ -396,45 +472,111 @@ export async function handleScheduledReport(
     switch (reportType) {
       case "dashboard_summary": {
         matchedReportType = true;
-        const { data: messages } = await supabase.from("messages").select("id, sender, created_at, is_read").gte("created_at", weekAgo.toISOString());
-        const { data: contacts } = await supabase.from("contacts").select("id").gte("created_at", weekAgo.toISOString());
+        // DASH-086 — mesmos números da tela (dashboard_kpi/dashboard_contact_counts),
+        // na janela da frequência. Sem RPC não há número inventado: "N/A".
+        const [kpiRes, contactsRes] = await Promise.all([
+          dashboardRpc.rpc("dashboard_kpi", {
+            p_from: window.from.toISOString(),
+            p_until: window.to.toISOString(),
+            p_queue: null,
+            p_agent: null,
+          }),
+          dashboardRpc.rpc("dashboard_contact_counts", {
+            p_since: window.from.toISOString(),
+            p_until: window.to.toISOString(),
+            p_queue: null,
+            p_agent: null,
+          }),
+        ]);
+        if (kpiRes.error) rpcError("dashboard_kpi", kpiRes.error);
+        if (contactsRes.error) rpcError("dashboard_contact_counts", contactsRes.error);
+        const kpi = (kpiRes.error || !kpiRes.data) ? null : kpiRes.data as Record<string, unknown>;
+        const contacts = (contactsRes.error || !contactsRes.data) ? null : contactsRes.data as Record<string, unknown>;
+        const num = (source: Record<string, unknown> | null, key: string) => {
+          const value = source?.[key];
+          return typeof value === "number" && Number.isFinite(value) ? value : "N/A";
+        };
         reportData = {
           title: "Resumo do Dashboard",
-          period: `${weekAgo.toLocaleDateString("pt-BR")} - ${now.toLocaleDateString("pt-BR")}`,
-          totalMessages: messages?.length || 0,
-          messagesReceived: messages?.filter((m: { sender: string }) => m.sender === "contact").length || 0,
-          messagesSent: messages?.filter((m: { sender: string }) => m.sender === "agent").length || 0,
-          newContacts: contacts?.length || 0,
+          period: periodLabel,
+          newContacts: num(kpi, "resolvedToday"),
+          newContactsPrevious: num(kpi, "resolvedYesterday"),
+          totalContacts: num(contacts, "total"),
+          openConversations: num(contacts, "open"),
+          waitingInQueue: num(contacts, "pending"),
+          avgResponseToday: num(kpi, "avgResponseToday"),
+          avgResponsePrevious: num(kpi, "avgResponseYesterday"),
+          slaBreachedToday: num(kpi, "slaBreachedToday"),
+          answeredTodayCount: num(kpi, "answeredTodayCount"),
+          answeredPreviousCount: num(kpi, "answeredYesterdayCount"),
         };
         break;
       }
       case "agent_performance": {
         matchedReportType = true;
-        const { data: agents } = await supabase.from("agent_stats").select("*, profiles(name, email)").order("xp", { ascending: false });
+        // DASH-086 — ranking da RPC do Dashboard (mesmo período da tela).
+        const period = window.days === 1 ? "today" : window.days >= 28 ? "month" : "week";
+        const { data: agents, error: agentsError } = await dashboardRpc.rpc("dashboard_leaderboard", {
+          p_period: period,
+          p_limit: 10,
+        });
+        if (agentsError) rpcError("dashboard_leaderboard", agentsError);
         reportData = {
           title: "Performance de Agentes",
-          period: `${weekAgo.toLocaleDateString("pt-BR")} - ${now.toLocaleDateString("pt-BR")}`,
-          agents: (agents || []).map((a: Record<string, unknown>) => ({
-            name: (a.profiles as Record<string, unknown>)?.name || "N/A",
-            messagesHandled: (a.messages_sent as number) + (a.messages_received as number),
-            resolved: a.conversations_resolved, avgResponseTime: a.avg_response_time_seconds,
-            satisfaction: a.customer_satisfaction_score, level: a.level, xp: a.xp,
-          })),
+          period: periodLabel,
+          agents: !agentsError && Array.isArray(agents)
+            ? agents.map((a: Record<string, unknown>) => ({
+              name: a.name || "N/A",
+              messagesHandled: a.messages_handled ?? 0,
+              resolved: a.conversations_resolved ?? 0,
+              avgResponseTime: a.avg_response_time ?? 0,
+              satisfaction: a.satisfaction ?? 0,
+              level: a.level ?? 0,
+              xp: a.xp ?? 0,
+            }))
+            : "N/A",
         };
         break;
       }
       case "conversation_analytics": {
         matchedReportType = true;
-        const { data: analyses } = await supabase.from("conversation_analyses").select("*").gte("created_at", weekAgo.toISOString());
+        // DASH-086 — `sentiment_trend` (mesma série da tela) agrega por dia em
+        // São Paulo, sem leitura sem paginação e sem o default `|| 50` que
+        // virava "sentimento 50" quando a análise não tinha nota. A satisfação
+        // estimada segue a regra IA-068 (média só das notas que existem).
+        const windowDays = Math.max(1, Math.min(366, window.days));
+        const [trendRes, analysesRes] = await Promise.all([
+          dashboardRpc.rpc("sentiment_trend", { p_days: windowDays }),
+          supabase.from("conversation_analyses").select("customer_satisfaction").gte("created_at", window.from.toISOString()),
+        ]);
+        if (trendRes.error) rpcError("sentiment_trend", trendRes.error);
+        const trend: Array<Record<string, unknown>> = !trendRes.error && Array.isArray(trendRes.data) ? trendRes.data : [];
+        const totalAnalyses = trend.reduce((sum, row) => sum + (Number(row.total) || 0), 0);
+        const analysesRows = Array.isArray(analysesRes.data) ? analysesRes.data : [];
         reportData = {
           title: "Análise de Conversas",
-          period: `${weekAgo.toLocaleDateString("pt-BR")} - ${now.toLocaleDateString("pt-BR")}`,
-          totalAnalyses: analyses?.length || 0,
+          period: periodLabel,
+          totalAnalyses: trend.length ? totalAnalyses : analysesRows.length,
+          // DASH-086 — a série do Dashboard (`sentiment_trend`) já agrega por dia; o
+          // recorte positivo/negativo e o índice vêm dela, não da leitura crua.
+          negativeAnalyses: trend.length
+            ? trend.reduce((sum, row) => sum + (Number(row.negativos) || 0), 0)
+            : "N/A",
+          positiveAnalyses: trend.length
+            ? trend.reduce((sum, row) => sum + (Number(row.positivos) || 0), 0)
+            : "N/A",
+          // Índice = (positivos − negativos) / total do período; sem avaliadas → "N/A".
+          sentimentIndex: (() => {
+            const positivos = trend.reduce((sum, row) => sum + (Number(row.positivos) || 0), 0);
+            const negativos = trend.reduce((sum, row) => sum + (Number(row.negativos) || 0), 0);
+            const total = trend.reduce((sum, row) => sum + (Number(row.total) || 0), 0);
+            return !trend.length || total === 0 ? "N/A" : Math.round(((positivos - negativos) / total) * 100);
+          })(),
           // IA-023 (gêmeo do IA-068, abaixo): ausência de nota NÃO vira número. Antes
           // a análise sem `sentiment_score` entrava como 50 e puxava a média para o
           // neutro — inventando sentimento que o modelo não deu.
           avgSentiment: (() => {
-            const notas = (analyses || [])
+            const notas = analysesRows
               .map((a: Record<string, unknown>) => a.sentiment_score)
               .filter((n: unknown): n is number => typeof n === "number" && Number.isFinite(n));
             return notas.length ? Math.round(notas.reduce((sum: number, n: number) => sum + n, 0) / notas.length) : "N/A";
@@ -443,7 +585,7 @@ export async function handleScheduledReport(
           // respondido). Só entra na média a nota que existe: antes a ausência virava 3
           // e inventava valor (regra IA-023: ausência não vira número).
           avgSatisfaction: (() => {
-            const notas = (analyses || [])
+            const notas = analysesRows
               .map((a: Record<string, unknown>) => a.customer_satisfaction)
               .filter((n: unknown): n is number => typeof n === "number" && Number.isFinite(n));
             return notas.length ? (notas.reduce((sum: number, n: number) => sum + n, 0) / notas.length).toFixed(1) : "N/A";
@@ -453,7 +595,7 @@ export async function handleScheduledReport(
       }
       case "sla_compliance": {
         matchedReportType = true;
-        const { data: sla } = await supabase.from("conversation_sla").select("*").gte("created_at", weekAgo.toISOString());
+        const { data: sla } = await supabase.from("conversation_sla").select("first_response_breached, first_response_at").gte("created_at", window.from.toISOString());
         // Mesma regra de elegibilidade do SLA de 1ª resposta do painel
         // (src/hooks/sla/slaFirstResponse.ts): AVALIADA = conversa com desfecho
         // (violada ou respondida no prazo); PENDENTE = sem desfecho, fora do
@@ -462,7 +604,7 @@ export async function handleScheduledReport(
         const tally = tallyFirstResponse(sla || []);
         reportData = {
           title: "Cumprimento de SLA",
-          period: `${weekAgo.toLocaleDateString("pt-BR")} - ${now.toLocaleDateString("pt-BR")}`,
+          period: periodLabel,
           evaluatedConversations: tally.evaluated,
           onTimeResponses: tally.onTime,
           responseBreaches: tally.breached,
@@ -900,7 +1042,13 @@ function buildReportEmail(data: Record<string, unknown>): string {
 function formatKey(key: string): string {
   const map: Record<string, string> = {
     totalMessages: "Total de Mensagens", messagesReceived: "Mensagens Recebidas", messagesSent: "Mensagens Enviadas",
-    newContacts: "Novos Contatos", totalAnalyses: "Análises Realizadas", avgSentiment: "Sentimento Médio",
+    newContacts: "Conversas Resolvidas no Período", newContactsPrevious: "Conversas Resolvidas no Período Anterior",
+    totalContacts: "Contatos com Conversa", openConversations: "Conversas Abertas", waitingInQueue: "Aguardando na Fila",
+    avgResponseToday: "1ª Resposta (mediana, s)", avgResponsePrevious: "1ª Resposta Período Anterior (mediana, s)",
+    slaBreachedToday: "Violações de 1ª Resposta", answeredTodayCount: "Conversas Respondidas",
+    answeredPreviousCount: "Conversas Respondidas Período Anterior",
+    totalAnalyses: "Análises Realizadas", avgSentiment: "Sentimento Médio", sentimentIndex: "Índice de Sentimento (pos − neg, %)",
+    positiveAnalyses: "Análises Positivas", negativeAnalyses: "Análises Negativas",
     avgSatisfaction: "Satisfação Estimada (IA) — média", evaluatedConversations: "Conversas Avaliadas",
     onTimeResponses: "Respostas no Prazo", pendingResponses: "Sem 1ª Resposta (pendentes)",
     responseComplianceRate: "Taxa de Resposta no Prazo",
