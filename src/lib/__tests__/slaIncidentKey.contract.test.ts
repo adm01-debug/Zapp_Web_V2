@@ -4,7 +4,7 @@
 // um incidente que o navegador já registrou — ou pior, deixa de deduplicar.
 //
 // Os vetores abaixo sao os mesmos medidos em Postgres 17 aplicando a migration
-// 20261204170000_slamon_monitor_no_servidor.sql e lendo `public.sla_incident_key(...)`
+// 20261203190000_slamon_monitor_no_servidor.sql e lendo `public.sla_incident_key(...)`
 // (a saida foi conferida vetor a vetor contra a funcao TS na sessao de 2026-12-05).
 // Qualquer mudanca de algoritmo em um dos lados quebra aqui.
 import { describe, it, expect } from 'vitest';
