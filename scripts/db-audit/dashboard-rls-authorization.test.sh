@@ -183,7 +183,7 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 # os filtros de data do fluxo e o myActive pela resolucao de perfil.
 # DASH-051 (20261204180000_dash051_sla_rate_elegibilidade.sql) redefine a mesma RPC
 # para corrigir o denominador do slaRate por fila, mas levou junto o card "Fila"
-# para o recorte de `estoque` (zerava para o agente). 20261204160000 restaura a
+# para o recorte de `estoque` (zerava para o agente). 20261206170000 restaura a
 # CTE `fila` da DASH-013 por cima da DASH-051 e passa a ser a definicao vigente.
 assert_last_definer 'RPC dashboard_contact_counts' \
   '20261206170000_dash013_card_fila_preservado_na_dash051.sql' \
