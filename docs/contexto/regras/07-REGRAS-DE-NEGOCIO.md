@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1392eeb5ef` · branch `main` · 2026-12-06 10:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a39890339` · branch `main` · 2026-12-06 11:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1749,6 +1749,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TalkXDataJobState | desativado \| em_execucao \| nunca_executou \| atrasado \| em_dia | `src/components/talkx/tracking/talkxDataJobs.ts` |
 | TalkXWorkerState | sending \| stalled \| paused_manual \| paused_auto \| done | `src/components/talkx/tracking/talkxHealth.ts` |
 | SUMMARY_WINDOWS | { id: '24h', label: 'Últimas 24 horas', minutes: 1440 }, { id: '12h', label: 'Últimas 12 horas', minutes: 720 }, { id: '6h', label: 'Últimas 6 horas', minutes: 360 }, | `src/components/talkx/tracking/talkxSentSummary.ts` |
+| TalkXServerInsightId | best-window \| segment-lift \| best-template \| low-clicks | `src/components/talkx/tracking/talkxServerInsights.ts` |
+| TalkXServerInsightPriority | high \| medium \| low | `src/components/talkx/tracking/talkxServerInsights.ts` |
 | TaskMode | list \| board \| agenda | `src/components/tasks/shared/ModeSwitcher.tsx` |
 | TasksDensity | comfortable \| compact | `src/components/tasks/shared/TasksKpiStrip.tsx` |
 | KpiDueRecorte | overdue \| today | `src/components/tasks/shared/TasksKpiStrip.tsx` |
@@ -1933,9 +1935,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Priority | low \| medium \| high \| urgent | `src/hooks/tasks/workItem.types.ts` |
 | TransitionBlockReason | wip_full \| waiting_reason_required \| invalid_transition | `src/hooks/tasks/workItem.types.ts` |
 | BoardDueColumnKey | atrasadas \| paraHoje \| fazendo \| concluidas | `src/hooks/tasks/workItemBoardGroups.ts` |
-| DueFilter | all \| overdue \| today \| week \| none | `src/hooks/tasks/workItemFilters.ts` |
-| WorkItemDateFormat | datetime \| day | `src/hooks/tasks/workItemFormat.ts` |
-| … +192 linhas — lista completa em `context.json` | | |
+| … +194 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4169,6 +4169,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/integrations/useMultiplixAudience.ts` |
 | `gcTime: 60 * 60 * 1000,` | `src/hooks/integrations/useTalkXInsights.ts` |
 | `staleTime: 60 * 60 * 1000,` | `src/hooks/integrations/useTalkXInsights.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/integrations/useTalkXServerInsights.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/integrations/useTalkXSettings.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
 | `const HORA = 60 * 60 * 1000;` | `src/hooks/security/useAuditLogDashboard.ts` |
@@ -4320,8 +4321,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_window := interval '60 seconds';` | `supabase/migrations/20261007000311_catalogo_rate_limit_politica_confiavel.sql` |
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
-| `-- create or replace function public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text default 'B …` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| … +101 linhas — lista completa em `context.json` | |
+| … +102 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4846,7 +4846,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24476 testes em 2600 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24503 testes em 2603 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5143,14 +5143,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/onboarding/__tests__/TourOverlay.a11y.test.tsx` | 17 | SHELL-05 — sem alvo de tour no DOM (casco do celular) o tour não abre · não abre cartão nenhum e não avança sozinho pelos passos vazios · o WelcomeModal esconde  · o WelcomeModal mostra o botão quando os alvos existem e ele dispara o tour … |
 | `src/components/settings/__tests__/SettingsView.test.tsx` | 17 | SettingsView — guard das abas staff-only (RBAC) · agente: nenhum dos 11 paineis staff-only monta no DOM · agente: nenhuma das 11 abas staff-only aparece na barra · não existe mais o salvar global no cabeçalho (a aba Aparência é dona do salvar) … |
 | `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
+| `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
 | `src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx` | 17 | TeamChatHeader — fixar/arquivar · sem callback não há item (nem placeholder desabilitado) · itens habilitados disparam o callback e o rótulo segue o estado · TeamChatHeader — renomear, sair, transferir … |
 | `src/components/ui/__tests__/timers-unmount.test.tsx` | 17 | skip-link · não abre varredura por intervalo e limpa o aviso de Tab no unmount · não renderiza <nav> vazio quando nenhum alvo existe na tela · a detecção de alvo é por mutação do documento, não por intervalo … |
 | `src/hooks/__tests__/useAudioRecorder.test.ts` | 17 | useAudioRecorder · initializes with isRecording false · initializes with duration 0 · initializes with audioUrl null … |
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
-| `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
-| … +2300 linhas — lista completa em `context.json` | | |
+| … +2303 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5673,4 +5673,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | abaixo do mínimo WCAG 1.4.11 (3:1) para ícones. L reduzido pra | `src/components/inbox/contact-details/ContactActionButtons.tsx` |
 | mais etiquetas); o selo por etiqueta deve sumir quando a coluna dedicada | `src/components/inbox/contact-details/ContactHeaderSection.tsx` |
 | * Cada grupo é renderizado em no máximo 5 linhas (o resto é contado). */ | `src/components/inbox/contact-details/ConversationMemorySection.tsx` |
-| … +1993 linhas — lista completa em `context.json` | |
+| … +2000 linhas — lista completa em `context.json` | |

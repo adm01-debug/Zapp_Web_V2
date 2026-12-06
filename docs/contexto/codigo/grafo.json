@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2536,
- "arestas": 8798,
+ "nos": 2539,
+ "arestas": 8807,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 467
+   "importado_por": 468
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "arquivo": "src/hooks/tasks/workItem.types.ts",
@@ -114,7 +114,7 @@
   },
   {
    "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
-   "importado_por": 49
+   "importado_por": 50
   },
   {
    "arquivo": "src/hooks/integrations/useTalkX.ts",

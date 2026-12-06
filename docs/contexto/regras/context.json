@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1392eeb5ef809ad8569740167f808af1359a40b7",
+  "sha": "7a39890339a331877b46b8652db2369b4b520264",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 10:51 UTC",
-  "files_total": 15016,
-  "code_files": 8518,
-  "code_lines": 1286599
+  "generated_at": "2026-12-06 11:15 UTC",
+  "files_total": 15022,
+  "code_files": 8524,
+  "code_lines": 1287210
  },
  "version": "1.3.2",
- "facts_hash": "f27213ff33a214b4",
+ "facts_hash": "004e376ee8c020b0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2634,
-   ".ts": 2153,
+   ".tsx": 2637,
+   ".ts": 2156,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2451,
+  "components_count": 2455,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77151,6 +77151,10 @@
     "file": "src/hooks/integrations/useTalkXSegments.ts"
    },
    {
+    "name": "useTalkXServerInsights",
+    "file": "src/hooks/integrations/useTalkXServerInsights.ts"
+   },
+   {
     "name": "useTalkXServerResumePrecheck",
     "file": "src/hooks/integrations/useTalkXServerResumePrecheck.ts"
    },
@@ -78914,8 +78918,8 @@
   },
   {
    "module": "src/components",
-   "files": 2449,
-   "lines": 415852,
+   "files": 2453,
+   "lines": 416312,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79262,8 +79266,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1129,
-   "lines": 183083,
+   "files": 1131,
+   "lines": 183234,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -89541,6 +89545,16 @@
     "file": "src/components/talkx/tracking/talkxSentSummary.ts",
     "name": "SUMMARY_WINDOWS",
     "values": "{ id: '24h', label: 'Últimas 24 horas', minutes: 1440 }, { id: '12h', label: 'Últimas 12 horas', minutes: 720 }, { id: '6h', label: 'Últimas 6 horas', minutes: 360 },"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "name": "TalkXServerInsightId",
+    "values": "best-window | segment-lift | best-template | low-clicks"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "name": "TalkXServerInsightPriority",
+    "values": "high | medium | low"
    },
    {
     "file": "src/components/tasks/shared/ModeSwitcher.tsx",
@@ -103027,6 +103041,30 @@
     "text": "mas a lista não pode aparecer fora de ordem se o servidor mudar de plano."
    },
    {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "text": "(useTalkXInsights): ela baixa linhas de campanha com limite de amostra e conta no"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "text": "* Quantos envios/campanhas sustentam a regra (vem da RPC, não é estimado). */"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "text": "\"nenhuma regra alcançou amostra suficiente no período\", e não falha de leitura —"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "text": "* Faixa de 2h que a regra `best-window` devolve, no formato \"14h–16h\". */"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "text": "* Texto de cada regra em PT-BR, montado só com números que vieram da RPC."
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxServerInsights.ts",
+    "text": "* Regra ausente do mapa (uma nova no banco antes desta tela) não é escondida: cai no"
+   },
+   {
     "file": "src/components/talkx/tracking/talkxTestSend.ts",
     "text": "talkxTestSend.ts — E47/X067: regra pura do envio de teste da campanha."
    },
@@ -104937,6 +104975,10 @@
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
     "text": "* O estado é PRESERVADO e apenas marcado com `seglib`: passar `null` (ou um"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXServerInsights.ts",
+    "text": "navegador, com limite de amostra. Aqui o período da tela vai inteiro para o banco,"
    },
    {
     "file": "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
@@ -142672,6 +142714,10 @@
    {
     "file": "src/hooks/integrations/useTalkXInsights.ts",
     "line": "staleTime: 60 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXServerInsights.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/integrations/useTalkXSettings.ts",
@@ -184426,6 +184472,22 @@
     "name": "helpers puros: janela, soma e marcador"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
+    "name": "TalkXServerInsightsList"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
+    "name": "mostra a faixa de horário, a prova da amostra e a prioridade"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
+    "name": "a lista tem nome acessível"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
+    "name": "período sem regra nenhuma diz que faltou amostra, e não que o ganho é zero"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXServerResumePrecheck.test.tsx",
     "name": "parseServerResumePrecheck"
    },
@@ -186516,6 +186578,74 @@
    {
     "file": "src/components/talkx/__tests__/talkxSegmentsRoute.test.ts",
     "name": "cleans the segment state without deleting the segment tab"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "mapServerInsights"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "período sem regra nenhuma vira lista vazia, sem inventar ganho"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "lê as regras com prioridade, amostra e parâmetros"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "resposta nula não vira erro"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "faixaDeHorario"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "monta a faixa de 2h e fecha a volta da meia-noite"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "textoDoInsight"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "melhor horário diz a faixa, as duas taxas e a amostra"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "cliques baixos dizem quantas campanhas ficaram abaixo do mínimo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "regra nova no banco aparece com o id, em vez de desaparecer da tela"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "resumoDoServidor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "sem regra, diz que faltou amostra — não diz que o ganho é zero"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "com ganho medido, mostra o número e avisa que é estimativa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "com regras mas sem ganho medido, não cita porcentagem"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "TOM_POR_PRIORIDADE"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    "name": "prioridade alta é a mais forte na pílula"
    },
    {
     "file": "src/components/talkx/__tests__/talkxSharedPersonalizePreview.test.ts",
@@ -211344,6 +211474,30 @@
    {
     "file": "src/hooks/integrations/__tests__/useTalkXSegments.viewMode.test.tsx",
     "name": "trocar o modo não mexe na seleção em massa"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+    "name": "useTalkXServerInsights"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+    "name": "manda o período da tela para a RPC, em ISO"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+    "name": "entrega as regras medidas no formato da tela"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+    "name": "recusa do banco sobe crua, com o code 42501 preservado"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+    "name": "período inválido recusado pelo banco não vira lista vazia"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+    "name": "cada período é uma consulta própria no cache"
    },
    {
     "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
@@ -354979,7 +355133,7 @@
   },
   "src/components/talkx/TalkXAnalytics.tsx": {
    "path": "src/components/talkx/TalkXAnalytics.tsx",
-   "lines": 748,
+   "lines": 754,
    "exports": [
     "function TalkXAnalytics"
    ],
@@ -357087,7 +357241,7 @@
   },
   "src/components/talkx/__tests__/TalkXAnalytics.kpis.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXAnalytics.kpis.test.tsx",
-   "lines": 285,
+   "lines": 289,
    "is_test": true,
    "tests": [
     "TalkXAnalytics — filtros e KPIs da RPC (X185)",
@@ -358598,6 +358752,20 @@
     "helpers puros: janela, soma e marcador"
    ]
   },
+  "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "rule_comments": [
+    "taxas, amostra e prioridade) e, sem regra nenhuma, não afirma ganho."
+   ],
+   "tests": [
+    "TalkXServerInsightsList",
+    "mostra a faixa de horário, a prova da amostra e a prioridade",
+    "a lista tem nome acessível",
+    "período sem regra nenhuma diz que faltou amostra, e não que o ganho é zero"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXServerResumePrecheck.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXServerResumePrecheck.test.tsx",
    "lines": 82,
@@ -359800,6 +359968,34 @@
     "falls back to the library for every invalid parameter",
     "keeps the library as the untouched default state",
     "cleans the segment state without deleting the segment tab"
+   ]
+  },
+  "src/components/talkx/__tests__/talkxServerInsights.test.ts": {
+   "path": "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+   "lines": 140,
+   "is_test": true,
+   "rule_comments": [
+    "* O que este arquivo prova: resposta sem regra é \"nenhuma regra com amostra\", não erro",
+    "nem \"0% de ganho\"; cada regra vira texto com os números que o banco mandou; e a"
+   ],
+   "tests": [
+    "mapServerInsights",
+    "período sem regra nenhuma vira lista vazia, sem inventar ganho",
+    "lê as regras com prioridade, amostra e parâmetros",
+    "resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai",
+    "resposta nula não vira erro",
+    "faixaDeHorario",
+    "monta a faixa de 2h e fecha a volta da meia-noite",
+    "textoDoInsight",
+    "melhor horário diz a faixa, as duas taxas e a amostra",
+    "cliques baixos dizem quantas campanhas ficaram abaixo do mínimo",
+    "regra nova no banco aparece com o id, em vez de desaparecer da tela",
+    "resumoDoServidor",
+    "sem regra, diz que faltou amostra — não diz que o ganho é zero",
+    "com ganho medido, mostra o número e avisa que é estimativa",
+    "com regras mas sem ganho medido, não cita porcentagem",
+    "TOM_POR_PRIORIDADE",
+    "prioridade alta é a mais forte na pílula"
    ]
   },
   "src/components/talkx/__tests__/talkxSharedPersonalizePreview.test.ts": {
@@ -362181,6 +362377,17 @@
    ],
    "doc": "TalkXSentSummaryChart.tsx — X160 (T13-050…T13-057): card \"Resumo de Enviados\" da tela 13. Recebe a série PRONTA do painel da campanha (baldes de HORA, janela de 6/12/24 h) e não calcula métrica a partir de linhas nem faz chamada própria: quem monta a tela entrega `points` com `p_bucket='hour'` e `p_ …"
   },
+  "src/components/talkx/tracking/TalkXServerInsightsCard.tsx": {
+   "path": "src/components/talkx/tracking/TalkXServerInsightsCard.tsx",
+   "lines": 86,
+   "exports": [
+    "interface TalkXServerInsightsListProps",
+    "function TalkXServerInsightsList",
+    "interface TalkXServerInsightsCardProps",
+    "function TalkXServerInsightsCard"
+   ],
+   "doc": "TalkXServerInsightsCard.tsx — painel \"Medido no servidor\" da aba Analytics do Talk X. Ao lado das recomendações calculadas no navegador (useTalkXInsights, por amostra de campanhas), este painel mostra as MESMAS regras aplicadas pelo banco sobre o período inteiro (RPC `talkx_insights`), com a amostra …"
+  },
   "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx": {
    "path": "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx",
    "lines": 61,
@@ -362412,6 +362619,42 @@
      "body": "return points.reduce( (acc, p) => ({ sent: acc.sent + (p.sent ?? 0), delivered: acc.delivered + (p.delivered ?? 0), replied: acc.replied + (p.replied ?? 0), }), { sent: 0, delivered: 0, replied: 0 }, );"
     }
    ]
+  },
+  "src/components/talkx/tracking/talkxServerInsights.ts": {
+   "path": "src/components/talkx/tracking/talkxServerInsights.ts",
+   "lines": 173,
+   "exports": [
+    "type TalkXServerInsightId",
+    "type TalkXServerInsightPriority",
+    "interface TalkXServerInsight",
+    "interface TalkXServerInsightsPayload",
+    "function mapServerInsights",
+    "const TOM_POR_PRIORIDADE",
+    "const ROTULO_PRIORIDADE",
+    "function faixaDeHorario",
+    "interface TalkXServerInsightTexto",
+    "function textoDoInsight",
+    "function resumoDoServidor"
+   ],
+   "enums": [
+    {
+     "name": "TalkXServerInsightId",
+     "values": "best-window | segment-lift | best-template | low-clicks"
+    },
+    {
+     "name": "TalkXServerInsightPriority",
+     "values": "high | medium | low"
+    }
+   ],
+   "rule_comments": [
+    "(useTalkXInsights): ela baixa linhas de campanha com limite de amostra e conta no",
+    "* Quantos envios/campanhas sustentam a regra (vem da RPC, não é estimado). */",
+    "\"nenhuma regra alcançou amostra suficiente no período\", e não falha de leitura —",
+    "* Faixa de 2h que a regra `best-window` devolve, no formato \"14h–16h\". */",
+    "* Texto de cada regra em PT-BR, montado só com números que vieram da RPC.",
+    "* Regra ausente do mapa (uma nova no banco antes desta tela) não é escondida: cai no"
+   ],
+   "doc": "talkxServerInsights.ts — leitura das recomendações MEDIDAS NO SERVIDOR (RPC talkx_insights). A tela de Analytics já trazia recomendações calculadas no navegador (useTalkXInsights): ela baixa linhas de campanha com limite de amostra e conta no cliente. A RPC `talkx_insights(p_from, p_to)` aplica as m …"
   },
   "src/components/talkx/tracking/talkxTestSend.ts": {
    "path": "src/components/talkx/tracking/talkxTestSend.ts",
@@ -389743,6 +389986,22 @@
     }
    ]
   },
+  "src/hooks/integrations/useTalkXServerInsights.ts": {
+   "path": "src/hooks/integrations/useTalkXServerInsights.ts",
+   "lines": 46,
+   "exports": [
+    "function useTalkXServerInsights"
+   ],
+   "rule_comments": [
+    "navegador, com limite de amostra. Aqui o período da tela vai inteiro para o banco,"
+   ],
+   "hooks": [
+    "useTalkXServerInsights"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": {
    "path": "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
    "lines": 76,
@@ -391826,6 +392085,22 @@
     "X114/TL-135 — alternância lista/grade no hook",
     "começa em lista e alterna para grade e de volta",
     "trocar o modo não mexe na seleção em massa"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx": {
+   "path": "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "rule_comments": [
+    "\"sem permissão\" de \"falhou\" — traduzir aqui apagaria a diferença."
+   ],
+   "tests": [
+    "useTalkXServerInsights",
+    "manda o período da tela para a RPC, em ISO",
+    "entrega as regras medidas no formato da tela",
+    "recusa do banco sobe crua, com o code 42501 preservado",
+    "período inválido recusado pelo banco não vira lista vazia",
+    "cada período é uma consulta própria no cache"
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts": {
@@ -446864,10 +447139,27 @@
   }
  },
  "git": {
-  "sha": "1392eeb5ef809ad8569740167f808af1359a40b7",
+  "sha": "7a39890339a331877b46b8652db2369b4b520264",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7a39890",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Talk X Analytics: painel \"Medido no servidor\" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#3694)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXAnalytics.tsx",
+     "src/components/talkx/__tests__/TalkXAnalytics.kpis.test.tsx",
+     "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
+     "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+     "src/components/talkx/tracking/TalkXServerInsightsCard.tsx",
+     "src/components/talkx/tracking/talkxServerInsights.ts",
+     "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+     "src/hooks/integrations/useTalkXServerInsights.ts"
+    ]
+   },
    {
     "sha": "1392eeb",
     "date": "2026-12-06",
@@ -447218,21 +447510,11 @@
      "src/components/dashboard/__tests__/useSentimentData.test.tsx",
      "src/components/dashboard/useSentimentData.ts"
     ]
-   },
-   {
-    "sha": "9cc9eef",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): pendentes da fila do agente deixa de ser sempre zero (DASH-013) (#3576)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "docs/talkx/ESTADOS.md",
     2
    ],
    [
@@ -447242,6 +447524,38 @@
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/components/talkx/TalkXAnalytics.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXAnalytics.kpis.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXServerInsightsList.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/talkxServerInsights.test.ts",
+    1
+   ],
+   [
+    "src/components/talkx/tracking/TalkXServerInsightsCard.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/tracking/talkxServerInsights.ts",
+    1
+   ],
+   [
+    "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/integrations/useTalkXServerInsights.ts",
+    1
    ],
    [
     "src/components/contacts/ContactBaseSeriesPanel.tsx",
@@ -447277,38 +447591,6 @@
    ],
    [
     "src/hooks/admin/useCrmSyncHealth.ts",
-    1
-   ],
-   [
-    "src/pages/AdminTelemetriaPage.tsx",
-    1
-   ],
-   [
-    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
-    1
-   ],
-   [
-    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/useChatPanelHandlers.ts",
-    1
-   ],
-   [
-    "src/components/inbox/chat/MessageSendAttemptsList.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/MessageSendHistorySheet.tsx",
     1
    ]
   ]

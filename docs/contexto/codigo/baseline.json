@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1392eeb5ef809ad8569740167f808af1359a40b7",
+  "commit": "7a39890339a331877b46b8652db2369b4b520264",
   "branch": "main",
-  "data_commit": "2026-12-06T10:50:26Z",
+  "data_commit": "2026-12-06T11:11:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a398903",
+    "data": "2026-12-06",
+    "assunto": "Talk X Analytics: painel \"Medido no servidor\" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#369"
+   },
    {
     "sha": "1392eeb5",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "462e1497",
     "data": "2026-12-05",
     "assunto": "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)"
-   },
-   {
-    "sha": "7de935cf",
-    "data": "2026-12-05",
-    "assunto": "fix(lgpd): delete_contact/delete_contacts apagam dados do Copiloto RADAR (CV-115) (#3459)"
    }
   ],
-  "arquivos_mudados_7d": 891,
+  "arquivos_mudados_7d": 899,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 433
+    "mudancas": 439
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 173
+    "mudancas": 175
    },
    {
     "pasta": "src/components/contacts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15168,
-  "arquivos_codigo": 5440,
-  "linhas_codigo": 1003630,
+  "arquivos_total": 15174,
+  "arquivos_codigo": 5446,
+  "linhas_codigo": 1004241,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 978,
-  "hooks": 562,
+  "componentes": 979,
+  "hooks": 563,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2996,
+  "testes": 2999,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2449,
-   "linhas": 415852
+   "arquivos": 2453,
+   "linhas": 416312
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1129,
-   "linhas": 183083
+   "arquivos": 1131,
+   "linhas": 183234
   },
   "src/i18n": {
    "arquivos": 2,

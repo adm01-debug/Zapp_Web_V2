@@ -6745,6 +6745,7 @@
    "src/components/talkx/talkxAnalyticsFilters.ts",
    "src/components/talkx/talkxRoute.ts",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXServerInsightsCard.tsx",
    "src/hooks/crm/useCRMAdminAccess.ts",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXAnalytics.ts",
@@ -7459,6 +7460,13 @@
    "src/components/ui/select.tsx",
    "src/lib/chart-theme.ts"
   ],
+  "src/components/talkx/tracking/TalkXServerInsightsCard.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxServerInsights.ts",
+   "src/hooks/integrations/useTalkXServerInsights.ts"
+  ],
   "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx": [
    "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
    "src/lib/utils.ts"
@@ -7482,6 +7490,9 @@
   ],
   "src/components/talkx/tracking/talkxKeyMetrics.ts": [
    "src/components/talkx/talkxShared.ts"
+  ],
+  "src/components/talkx/tracking/talkxServerInsights.ts": [
+   "src/components/talkx/kit/constants.ts"
   ],
   "src/components/talkx/tracking/talkxTimelineCopy.ts": [
    "src/hooks/integrations/useTalkXCampaignTimeline.ts",
@@ -10070,6 +10081,10 @@
    "src/lib/supabaseHelpers.ts",
    "src/types/chat.ts",
    "src/utils/whatsappFileTypes.ts"
+  ],
+  "src/hooks/integrations/useTalkXServerInsights.ts": [
+   "src/components/talkx/tracking/talkxServerInsights.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": [
    "src/lib/supabaseHelpers.ts"
