@@ -1989,3 +1989,18 @@ jobs:
 
       - name: Provar talkx_n102_window_acl
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-n102-window-acl.test.sh
+
+      - name: Provar ce35_alertas_operacionais
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ce35-ops-alertas.test.sh
+
+      - name: Provar sl062_department_whatsapp_vault
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sl062-department-whatsapp-vault.test.sh
+
+      - name: Provar x073_overview_lidas_receita
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x073-overview-lidas-receita.test.sh
+
+      - name: Provar x074_heatmap_hora_da_resposta
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x074-heatmap-hora-resposta.test.sh
+
+      - name: Provar x100_motor_whitelist
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
