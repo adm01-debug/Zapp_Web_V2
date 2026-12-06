@@ -22,6 +22,12 @@ import { BrowserRouter } from 'react-router-dom';
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({
   useApplicableSLA: () => ({ data: { firstResponseMinutes: 5, resolutionMinutes: 60, ruleName: 'Padrão', ruleId: null } }),
 }));
+vi.mock('@/hooks/inbox/useConversationHold', () => ({
+  useConversationHold: () => ({
+    isHeld: false, temConexao: false, isLoading: false,
+    pausarRobo: vi.fn(), liberarRobo: vi.fn(), isSaving: false,
+  }),
+}));
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/hooks/crm/useExternalContact360', () => ({ useExternalContact360: () => ({ data: null }) }));
 vi.mock('@/lib/popupManager', () => ({ openChatPopup: vi.fn() }));

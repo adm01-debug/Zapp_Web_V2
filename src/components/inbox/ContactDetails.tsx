@@ -70,7 +70,9 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
 
   const quickActions = useContactQuickActions(contact);
 
-  // Bloquear grava via useContactQuickActions (bloqueio real na Evolution);
+  // Bloquear/Desbloquear grava via useContactQuickActions: bloqueio real na
+  // Evolution + estado no banco (RPC set_contact_blocked, com autor e instante
+  // na trilha contact_block_audit). O item do menu alterna pelo estado do banco.
   // Arquivar delega ao archiveContact, que grava `conversation_status: 'archived'`
   // pelo helper canônico (semântica única: NÃO mexe em assigned_to) e cujo
   // Desfazer devolve o status anterior. VIP não existe mais: a função de tags de
@@ -79,7 +81,7 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
     switch (action) {
       case 'edit': setEditDialogOpen(true); break;
       case 'archive': void archiveContact(contact.id); break;
-      case 'block': void quickActions.block(); break;
+      case 'block': void quickActions.alternarBloqueio(); break;
     }
   };
 
@@ -110,13 +112,14 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
       <div className="flex-1 min-h-0 flex flex-col">
         <AnimatePresence>
           {showCompactHeader && (
-            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isCompact />
+            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isContactBlocked={quickActions.isBlocked} isCompact />
           )}
         </AnimatePresence>
 
         <ContactHeaderSection
           contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation}
           onQuickAction={handleQuickAction} hasExpandedSections={accordionValue.length > 0}
+          isContactBlocked={quickActions.isBlocked}
           onCollapseAll={() => { setAccordionValue([]); saveSidebarState([]); }}
         />
 
