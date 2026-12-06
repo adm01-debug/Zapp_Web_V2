@@ -87,11 +87,15 @@ function bitrixProviderErrorResponse(result: { status: number; message: string }
   return jsonResponse({ success: false, portal, error: message }, result.status, req);
 }
 
+// Bitrix24 desligado (onda 0): flag em vez de return direto mantém o resto do handler alcançável e tipado.
+const INTEGRACAO_DESATIVADA = true;
+
 // Handler exportado (padrao das edges do repo): o teste chama ESTE handler com
 // um Request real; o servidor so sobe quando o arquivo roda como entrypoint.
 export async function handleBitrixApi(req: Request): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
+  if (INTEGRACAO_DESATIVADA) return errorResponse('Integração Bitrix24 desativada', 410, req);
 
   const log = new Logger("bitrix-api");
 
