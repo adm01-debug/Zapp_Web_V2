@@ -8,7 +8,7 @@
  *  - recipients como texto livre separado por vírgula (não chips)
  */
 import { useState } from 'react';
-import { FileText, Plus, Trash2, RefreshCw, Calendar, LayoutTemplate, Lightbulb, BarChart3, Users, Heart, MessageSquare, X, Search, ArrowUpDown, ChevronRight, Clock, Sparkles, Loader2 } from 'lucide-react';
+import { FileText, Plus, Trash2, RefreshCw, Calendar, LayoutTemplate, Lightbulb, BarChart3, Users, Heart, MessageSquare, X, Search, ArrowUpDown, ChevronRight, Clock, Sparkles, Loader2, CheckCircle2, AlertTriangle, ShieldAlert, Circle } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -46,6 +46,41 @@ const TEMPLATES = [
   { key: 'conversations', label: 'Volume de Atendimentos', desc: 'Total de conversas, por canal e por período.' },
   { key: 'satisfaction', label: 'Satisfação do Cliente', desc: 'NPS, CSAT e análise de sentimentos.' },
 ];
+
+/**
+ * DASH-085 — o resultado do último envio, na lista.
+ *
+ * Antes o cartão só mostrava a quantidade de destinatários: um relatório ativo
+ * que falhava no Resend (ou cujo dono perdeu permissão) parecia saudável. O
+ * status vem das colunas `last_delivery_*` que a edge grava a cada ciclo.
+ */
+const DELIVERY_VIEW: Record<string, { label: string; tone: 'success' | 'warning' | 'danger' | 'muted'; Icon: React.ElementType }> = {
+  sent: { label: 'Último envio OK', tone: 'success', Icon: CheckCircle2 },
+  partial: { label: 'Envio parcial', tone: 'warning', Icon: AlertTriangle },
+  failed: { label: 'Falhou', tone: 'danger', Icon: AlertTriangle },
+  forbidden: { label: 'Bloqueado', tone: 'danger', Icon: ShieldAlert },
+};
+
+function formatDeliveryAt(value: string | null | undefined): string {
+  if (!value) return '';
+  const data = new Date(value);
+  if (Number.isNaN(data.getTime())) return '';
+  return data.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+
+function DeliveryBadge({ status, at, error }: { status: string | null; at: string | null; error: string | null }) {
+  const view = status ? DELIVERY_VIEW[status] : undefined;
+  const quando = formatDeliveryAt(at);
+  if (!view) {
+    return <Pill label="Ainda não enviado" tone="muted" dot />;
+  }
+  return (
+    <span className="inline-flex items-center gap-1" title={[view.label, quando && `em ${quando}`, error].filter(Boolean).join(' — ')}>
+      <Pill label={quando ? `${view.label} · ${quando.split(' ')[0]}` : view.label} tone={view.tone} dot />
+    </span>
+  );
+}
+
 const FREQ_TILES = [
   { value: 'daily', label: 'Diário', sub: 'Todo dia' },
   { value: 'weekly', label: 'Semanal', sub: 'Toda semana' },
@@ -161,6 +196,17 @@ export function ScheduledReportsManager() {
                         <span>{REPORT_TYPE_LABELS[cfg.report_type] ?? cfg.report_type}</span>
                         <span>·</span><span className="flex items-center gap-1"><Clock className="w-3 h-3" />{FREQUENCY_LABELS[cfg.frequency] ?? cfg.frequency}</span>
                         <span>·</span><span>{cfg.recipients?.length ?? 0} destinatário(s)</span>
+                      </div>
+                      <div className="flex items-center gap-2 mt-1 flex-wrap" data-testid={`report-delivery-${cfg.id}`}>
+                        <DeliveryBadge status={cfg.last_delivery_status} at={cfg.last_delivery_at} error={cfg.last_delivery_error} />
+                        {cfg.last_delivery_error && (
+                          <span className="text-[11px] text-destructive truncate max-w-[320px]">{cfg.last_delivery_error}</span>
+                        )}
+                        {cfg.next_send_at && (
+                          <span className="text-[11px] text-muted-foreground flex items-center gap-1">
+                            <Circle className="w-2 h-2" />Próximo: {formatDeliveryAt(cfg.next_send_at)}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <Switch aria-label={`Ativar relatório ${cfg.name}`} checked={cfg.is_active} onCheckedChange={() => toggleActive.mutate({ id: cfg.id, isActive: cfg.is_active, frequency: cfg.frequency })} />
