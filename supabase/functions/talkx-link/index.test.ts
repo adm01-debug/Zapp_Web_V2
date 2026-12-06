@@ -512,7 +512,7 @@ Deno.test("POST com value acima do teto (erro da RPC) devolve 422 sem vazar text
 // esta lista não, o teste do default abaixo acusa.
 const SOURCES_ACEITAS_NO_BANCO = ["whatsapp", "manual", "import", "api", "checkout", "deal"];
 
-Deno.test("POST sem source grava com 'api' (origem aceita pelo banco)", async () => {
+Deno.test("POST sem source grava com 'deal' (venda fechada informada por sistema externo)", async () => {
   const supabase = makeFakeSupabase({
     recipientRow: { campaign_id: "camp-1" },
     conversionResult: { status: "recorded", id: "conv-1" },
@@ -522,7 +522,7 @@ Deno.test("POST sem source grava com 'api' (origem aceita pelo banco)", async ()
   assert(res.status === 200, `status ${res.status} != 200`);
   const call = supabase.rpcCalls.find((c) => c.fn === "record_talkx_conversion");
   assert(call !== undefined, "record_talkx_conversion não chamada");
-  assert(call!.args.p_source === "api", `p_source ${String(call!.args.p_source)} != api`);
+  assert(call!.args.p_source === "deal", `p_source ${String(call!.args.p_source)} != deal`);
   assert(SOURCES_ACEITAS_NO_BANCO.includes(call!.args.p_source as string), "default fora da lista do banco");
 });
 
