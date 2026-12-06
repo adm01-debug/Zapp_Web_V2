@@ -10,7 +10,8 @@ import { AlertTriangle, Loader2, Radio, Settings, Shield, User } from 'lucide-re
 import { getLogger } from '@/lib/logger';
 import { SettingsTabContent, PrivacyTabContent } from './InstanceSettingsTabContent';
 import { PresenceTabContent } from './InstancePresenceTab';
-import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
+import { useIsUnsupported, markUnsupported } from '@/hooks/evolution/useUnsupportedActions';
+import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNotSupported';
 
 const log = getLogger('InstanceSettingsDialog');
 
@@ -82,6 +83,9 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
   // A Evolution GO não troca presença: depois do primeiro aviso a aba some
   // (o conteúdo vira uma nota se a aba ainda estiver aberta).
   const presencaIndisponivel = useIsUnsupported('set-presence');
+  // GO-02: na Evolution GO a aba Config virava erro com "Tentar de novo" que
+  // nunca resolvia. Depois da primeira recusa da Edge, a aba sai da tela.
+  const configIndisponivel = useIsUnsupported('settings');
 
   const loadSettings = useCallback(async () => {
     setErroConfig('');
@@ -103,7 +107,12 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
       });
     } catch (err) {
       log.error('Error loading settings:', err);
-      setErroConfig(ERRO_CONFIG);
+      if (isEvolutionNotSupported(err)) {
+        markUnsupported('settings');
+        setErroConfig(mensagemNaoSuportado('A edição de configurações da instância'));
+      } else {
+        setErroConfig(ERRO_CONFIG);
+      }
       setCamposIndisponiveis([]);
     }
     setCarregandoConfig(false);
@@ -151,7 +160,14 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
     const dados = { ...settingsData };
     for (const campo of camposIndisponiveis) delete dados[campo];
     try { await setSettings({ instanceName, ...dados }); toast.success('Configurações salvas!'); }
-    catch { toast.error('Erro ao salvar'); }
+    catch (err) {
+      if (isEvolutionNotSupported(err)) {
+        markUnsupported('settings');
+        toast.warning(mensagemNaoSuportado('A troca de configurações da instância'));
+        return;
+      }
+      toast.error('Erro ao salvar');
+    }
   };
 
   const salvarPerfil = async () => {
@@ -198,9 +214,9 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
           <DialogTitle className="flex items-center gap-2"><Settings className="w-5 h-5 text-primary" />Configurações — {connectionName}</DialogTitle>
           <DialogDescription>Gerencie configurações, perfil, privacidade e presença da instância</DialogDescription>
         </DialogHeader>
-        <Tabs defaultValue="settings">
+        <Tabs defaultValue={configIndisponivel ? 'profile' : 'settings'}>
           <TabsList className="flex w-full justify-start overflow-x-auto">
-            <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>
+            {!configIndisponivel && <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>}
             <TabsTrigger value="profile" className="shrink-0"><User className="w-4 h-4 mr-1" /> Perfil</TabsTrigger>
             <TabsTrigger value="privacy" className="shrink-0"><Shield className="w-4 h-4 mr-1" /> Privacidade</TabsTrigger>
             {!presencaIndisponivel && <TabsTrigger value="presence" className="shrink-0"><Radio className="w-4 h-4 mr-1" /> Presença</TabsTrigger>}
