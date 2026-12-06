@@ -13,7 +13,7 @@ DECLARE
   v_notes            integer := 0;
   v_media            integer := 0;
 BEGIN
-  IF COALESCE(auth.role(), '') <> 'service_role' THEN
+  IF NOT public.is_privileged_contact_caller() THEN
     RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501';
   END IF;
   IF p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 50000 THEN

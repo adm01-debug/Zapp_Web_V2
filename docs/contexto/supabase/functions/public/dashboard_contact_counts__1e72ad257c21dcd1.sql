@@ -20,17 +20,6 @@ AS $function$
       AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent)
       AND c.deleted_at IS NULL
   ),
-  -- FILA (DASH-013): o que está sem responsável e ainda não foi encerrado, nas
-  -- filas do recorte — sem o filtro de agente, que é o que zerava o card.
-  fila AS MATERIALIZED (
-    SELECT c.queue_id
-    FROM contacts c
-    WHERE c.deleted_at IS NULL
-      AND c.assigned_to IS NULL
-      AND c.queue_id IS NOT NULL
-      AND c.conversation_status NOT IN ('resolved', 'archived')
-      AND (p_queue IS NULL OR c.queue_id = p_queue)
-  ),
   -- FLUXO: registros de SLA do período (o fato é a entrada da conversa).
   sla_periodo AS (
     SELECT DISTINCT ON (s.contact_id)
@@ -49,8 +38,13 @@ AS $function$
                          AND f.conversation_status NOT IN ('resolved', 'archived')) AS in_service,
       round((avg(EXTRACT(EPOCH FROM (st.first_response_at - st.first_message_at)))
              FILTER (WHERE st.first_response_at IS NOT NULL))::numeric) AS avg_response,
+      -- DASH-051: mesmo denominador do painel de SLA (slaFirstResponse.ts / R2-SLA-001):
+      -- só as conversas com desfecho de 1ª resposta (no prazo ou violadas). Pendente
+      -- não entra — antes o divisor era `st.contact_id IS NOT NULL` (todas as que
+      -- tinham linha de SLA), penalizando a taxa com conversa ainda sem resposta.
       round((100.0 * count(*) FILTER (WHERE st.first_response_breached IS FALSE)
-             / NULLIF(count(*) FILTER (WHERE st.contact_id IS NOT NULL), 0))::numeric) AS sla_rate
+             / NULLIF(count(*) FILTER (WHERE st.first_response_at IS NOT NULL
+                                         OR st.first_response_breached IS TRUE), 0))::numeric) AS sla_rate
     FROM estoque f
     LEFT JOIN sla_periodo st ON st.contact_id = f.id
     WHERE f.queue_id IS NOT NULL
@@ -65,7 +59,7 @@ AS $function$
                  AND (p_until IS NULL OR c.updated_at <= p_until)
                  AND c.deleted_at IS NULL),
     'open', (SELECT count(*) FROM estoque WHERE assigned_to IS NOT NULL AND conversation_status = 'open'),
-    'pending', (SELECT count(*) FROM fila),
+    'pending', (SELECT count(*) FROM estoque WHERE assigned_to IS NULL AND queue_id IS NOT NULL AND conversation_status NOT IN ('resolved', 'archived')),
     'myActive', (SELECT count(*) FROM estoque
                   WHERE assigned_to = public.get_profile_id_for_user(auth.uid())
                     AND conversation_status NOT IN ('resolved', 'archived')),

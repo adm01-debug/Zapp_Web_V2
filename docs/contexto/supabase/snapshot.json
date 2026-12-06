@@ -52087,8 +52087,13 @@
       {
         "args": "p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/analytics/useSentimentSummary.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54792,8 +54797,13 @@
       {
         "args": "p_include_legacy boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/contacts/useContactsStatsSeries.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54937,11 +54947,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/inbox/useConversationHold.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/functions/chatbot-l1/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55363,11 +55377,16 @@
             {
               "file": "supabase/migrations/20261016011302_crm_sync_outbox_cron.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.get_crm_sync_health",
             "public.run_crm_sync_outbox_cleanup",
             "public.trigger_crm_sync_outbox"
           ],
@@ -55628,7 +55647,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4c2912bf244abea2",
+        "definition_sha": "2da4c777bd2e8b25",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56292,11 +56311,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261011191021_departments_admin.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56440,11 +56463,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/inbox/chat/useChatPanelHandlers.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011151650_edit_message_rpc.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.guard_message_immutable_columns"
@@ -58182,22 +58209,26 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/admin/useCrmSyncHealth.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/crm-integration/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Saude da fila crm_sync_outbox para a aba Telemetria > Sincronizacao CRM. Alem das contagens, devolve `motor` (flag crm.integration, presenca dos dois segredos no cofre, job crm-sync-outbox e ultima execucao, can_drain) e `never_attempted`, para a tela dizer POR QUE a fila nao drena. Nenhum valor de segredo e lido: so EXISTS sobre vault.secrets.name. Admin/supervisor ou service_role.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "e58caea84c8a26ca",
+        "definition_sha": "1968b927fa0c8c33",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60768,11 +60799,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/inbox/useConversationHold.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261129162000_ia108_assumir_e_devolver_registram_posse.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.assume_conversation"
@@ -60842,8 +60877,13 @@
       {
         "args": "p_queue_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/queues/useInboxWaitSummary.ts",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61436,7 +61476,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 438,
+          "code_total_files": 439,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -62002,11 +62042,16 @@
             {
               "file": "supabase/migrations/20261009061939_messages_insert_update_sender_origin.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
+            "public.lgpd_purge_por_prazo",
             "public.notify_due_tasks",
             "public.require_contact_edit_permission",
             "public.require_contact_global_admin"
@@ -62432,20 +62477,24 @@
             {
               "file": "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "LGPD-1: anonimiza contatos e esvazia mensagens vencidas por prazo (padrao 730 dias). Lotes de p_limit com SKIP LOCKED. So service_role.",
+        "comment": "LGPD-1: anonimiza contatos e esvazia mensagens vencidas por prazo (padrao 730 dias). Lotes de p_limit com SKIP LOCKED. Guarda: public.is_privileged_contact_caller() — service_role pela API ou conexao local do pg_cron (session_user postgres/supabase_admin). EXECUTE segue so para service_role (anon/authenticated revogados na 20261128190000).",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d8ac3f421e405899",
+        "definition_sha": "2f05bf0b897b5180",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62498,8 +62547,13 @@
       {
         "args": "p_message_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/inbox/useMessageSendAttempts.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62528,8 +62582,13 @@
       {
         "args": "p_message_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/inbox/useMessageSendAttempts.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63939,11 +63998,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/ui/useDeviceDetection.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261013230007_my_active_sessions.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64183,9 +64246,13 @@
             {
               "file": "supabase/migrations/20261126221500_remind_me_about_message.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66305,11 +66372,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/inbox/useConversationHold.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261129162000_ia108_assumir_e_devolver_registram_posse.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.return_conversation_to_queue"
@@ -68597,11 +68668,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/inbox/useContactBlock.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261012213900_contacts_blocked_at.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -69029,11 +69104,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -71140,6 +71219,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/integrations/useTalkXEngineCronRuns.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261003242707_talkx_log_saude_alertas.sql",
               "hits": 3
             },
@@ -71164,7 +71247,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.talkx_engine_alerts"
@@ -73583,9 +73666,13 @@
             {
               "file": "supabase/migrations/20261016011302_crm_sync_outbox_cron.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -94317,6 +94404,24 @@
         "statements": 14,
         "statements_sha": "fe2c9e3a243edb92",
         "version": "20261204140000"
+      },
+      {
+        "name": "lgpd1_guarda_aceita_cron",
+        "statements": 2,
+        "statements_sha": "fba86563f65a8851",
+        "version": "20261204160000"
+      },
+      {
+        "name": "crm_sync_health_motor",
+        "statements": 2,
+        "statements_sha": "f0bb897311a00d1b",
+        "version": "20261204170000"
+      },
+      {
+        "name": "dash051_sla_rate_elegibilidade",
+        "statements": 1,
+        "statements_sha": "3a5553fe066bf7cf",
+        "version": "20261204180000"
       }
     ],
     "policies": [

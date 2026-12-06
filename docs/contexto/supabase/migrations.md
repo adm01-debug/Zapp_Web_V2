@@ -1201,3 +1201,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204120000 | [dash056_vigencia_metas](migrations/20261204120000_dash056_vigencia_metas.sql) | 22 |
 | 20261204130000 | [obs2_slo_inbound_latency_daily](migrations/20261204130000_obs2_slo_inbound_latency_daily.sql) | 4 |
 | 20261204140000 | [cs1_consentimento_historico](migrations/20261204140000_cs1_consentimento_historico.sql) | 14 |
+| 20261204160000 | [lgpd1_guarda_aceita_cron](migrations/20261204160000_lgpd1_guarda_aceita_cron.sql) | 2 |
+| 20261204170000 | [crm_sync_health_motor](migrations/20261204170000_crm_sync_health_motor.sql) | 2 |
+| 20261204180000 | [dash051_sla_rate_elegibilidade](migrations/20261204180000_dash051_sla_rate_elegibilidade.sql) | 1 |

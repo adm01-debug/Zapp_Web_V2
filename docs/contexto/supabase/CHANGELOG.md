@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 18:34 UTC
+
+- **functions** alterado (22): `public.ai_sentiment_summary(p_days integer)`, `public.contacts_stats_series(p_include_legacy boolean)`, `public.conversation_owner(p_contact_id uuid, p_connection_id uuid)`, `public.crm_sync_outbox_cron_enabled()`, `public.dashboard_contact_counts(p_since timestamp with time zone, p_until timestamp with time zone, p_queue uuid, p_agent uuid)`, `public.departments_overview()`, `public.edit_message(p_message_id uuid, p_new_content text)`, `public.get_crm_sync_health()`, `public.hold_conversation(p_contact_id uuid, p_minutes integer)`, `public.inbox_wait_summary(p_queue_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_privileged_contact_caller()`, `public.lgpd_purge_por_prazo(p_limit integer)`, `public.list_message_attempts(p_message_id uuid)`, `public.list_message_attempts_admin(p_message_id uuid)`, `public.my_active_sessions()`, `public.notify_due_tasks()`, `public.release_conversation_ownership(p_contact_id uuid)`, `public.set_contact_blocked(p_contact_id uuid, p_blocked boolean)`, `public.set_team_member_role(p_conversation_id uuid, p_profile_id uuid, p_new_role text)`, `public.talkx_engine_cron_runs(p_limit integer)`, `public.trigger_crm_sync_outbox()`
+- **migrations** adicionado (3): `20261204160000_lgpd1_guarda_aceita_cron`, `20261204170000_crm_sync_health_motor`, `20261204180000_dash051_sla_rate_elegibilidade`
+
 ## 2026-12-06 09:57 UTC
 
 - **functions** alterado (4): `public.admin_unlock_login(p_email text)`, `public.agent_workload()`, `public.get_identity_matrix()`, `public.request_department_access(p_department_id uuid)`
