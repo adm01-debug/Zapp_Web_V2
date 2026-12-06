@@ -424,7 +424,8 @@ vi.mock('@/hooks/integrations/useTalkXEvents', () => ({
 
 // O painel do Monitor (X140) é consultado pelo componente via TanStack Query;
 // sem o mock a tela exige QueryClientProvider só para montar.
-vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
+vi.mock('@/hooks/integrations/useTalkXMonitorPanel', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/integrations/useTalkXMonitorPanel')>()),
   useTalkXMonitorPanel: () => ({ panel: undefined, isLoading: false, isFetching: false, isError: H.panelError !== null, error: H.panelError, refetch: H.refetchPanel }),
 }));
 
