@@ -186,7 +186,7 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 # para o recorte de `estoque` (zerava para o agente). 20261204160000 restaura a
 # CTE `fila` da DASH-013 por cima da DASH-051 e passa a ser a definicao vigente.
 assert_last_definer 'RPC dashboard_contact_counts' \
-  '20261204160000_dash013_card_fila_preservado_na_dash051.sql' \
+  '20261206170000_dash013_card_fila_preservado_na_dash051.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
 
 # DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de
