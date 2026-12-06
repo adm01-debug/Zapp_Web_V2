@@ -33,6 +33,21 @@
   },
   "registrations": [
     {
+      "id": "legacy-5cac766e1d7cf9be",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sla-mon-servidor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sla-mon-servidor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "x051-guarda-kit",
       "kind": "test",
       "files": [
