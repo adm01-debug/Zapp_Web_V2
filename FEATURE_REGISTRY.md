@@ -23,10 +23,10 @@ ou rota vazia derrubam o teste até este arquivo ser atualizado.
 
 | Estado | Views |
 |---|---|
-| Full | 45 |
+| Full | 46 |
 | Partial | 11 |
 | Suggested | 0 |
-| **total** | **56** |
+| **total** | **57** |
 
 ## Tabela
 
@@ -82,6 +82,7 @@ ou rota vazia derrubam o teste até este arquivo ser atualizado.
 | `copilot-retention` | `CopilotRetentionPage` | `src/pages/admin/CopilotRetentionPage.tsx` | Full | `src/hooks/system/useUserRole.ts` |
 | `search-insights` | `SearchInsightsView` | `src/components/admin/SearchInsightsView.tsx` | Full | `src/hooks/admin/useSearchInsights.ts` |
 | `supervisao` | `SupervisaoView` | `src/components/admin/SupervisaoView.tsx` | Full | `src/hooks/system/useUserRole.ts` |
+| `operacao` | `OperacaoView` | `src/components/operacao/OperacaoView.tsx` | Full | `src/hooks/system/useUserRole.ts` |
 | `sla` | `SLADashboardView` | `src/components/queues/SLADashboard.tsx` | Full | `src/hooks/sla/useSLAMetrics.ts` |
 | `talkx` | `TalkXView` | `src/components/talkx/TalkXView.tsx` | Full | `src/hooks/integrations/useTalkX.ts` |
 | `talkx-kit` | `TalkXKitView` | `src/components/talkx/__dev__/TalkXKit.tsx` | Full | `src/hooks/integrations/useTalkXOverviewStats.ts` |
