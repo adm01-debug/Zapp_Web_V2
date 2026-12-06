@@ -35,7 +35,7 @@
   ],
   "docs": [
    "docs (34)",
-   "(raiz) (15)",
+   "(raiz) (16)",
    ".github (1)"
   ]
  },
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Desliga a limpeza de 730 dias do Zapp: histórico de interações guardado para sempre (#3714)",
+   "Auditoria de UX de navegação: 329 achados verificados com evidência arquivo:linha (#3710)",
    "LGPD: o expurgo por prazo nunca rodou — a guarda recusava o próprio pg_cron (#3702)",
    "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)",
-   "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)",
-   "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)",
-   "Histórico de alteração das metas aparece no diálogo de configuração (#3701)"
+   "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

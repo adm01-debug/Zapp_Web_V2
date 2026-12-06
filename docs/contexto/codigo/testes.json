@@ -2501,7 +2501,7 @@
   {
    "arquivo": "scripts/db-audit/lgpd-cron-guard.test.mjs",
    "tipo": "unit",
-   "linhas": 347,
+   "linhas": 382,
    "testa": [],
    "casos": 1
   },

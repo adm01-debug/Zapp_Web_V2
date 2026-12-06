@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (4832)",
-   "Markdown (4014)",
-   "SQL (3107)",
+   "Markdown (4015)",
+   "SQL (3108)",
    "JSON (1939)",
    "JavaScript (528)",
    "Shell (257)",
@@ -1323,6 +1323,11 @@
    "arquivo": "TRIAGEM-PRS-GITHUB-261031.md",
    "titulo": "TRIAGEM DE PRs - adm01-debug/Zapp_Web_V2",
    "linhas": 210
+  },
+  {
+   "arquivo": "UX-NAVEGACAO-AUDITORIA-261206.md",
+   "titulo": "Auditoria de UX de Navegação — Zapp Web V2",
+   "linhas": 6992
   },
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",

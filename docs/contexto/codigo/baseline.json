@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c98993e0bd0930272fa3201ad4390d229660297",
+  "commit": "57724297b4f9e20ce08d57381d2cd1a5a72f50c8",
   "branch": "main",
-  "data_commit": "2026-12-06T17:54:42Z",
+  "data_commit": "2026-12-06T19:09:30-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "57724297",
+    "data": "2026-12-06",
+    "assunto": "Desliga a limpeza de 730 dias do Zapp: histórico de interações guardado para sempre (#3714)"
+   },
+   {
+    "sha": "5c03edc4",
+    "data": "2026-12-06",
+    "assunto": "Auditoria de UX de navegação: 329 achados verificados com evidência arquivo:linha (#3710)"
+   },
    {
     "sha": "5c98993e",
     "data": "2026-12-06",
@@ -121,19 +131,9 @@
     "sha": "e4ca1b6d",
     "data": "2026-12-06",
     "assunto": "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)"
-   },
-   {
-    "sha": "c1853a36",
-    "data": "2026-12-06",
-    "assunto": "chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)"
-   },
-   {
-    "sha": "4821c4dc",
-    "data": "2026-12-06",
-    "assunto": "Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)"
    }
   ],
-  "arquivos_mudados_7d": 954,
+  "arquivos_mudados_7d": 956,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
     "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 8
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 278
+    "commits": 279
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 14
+    "commits": 13
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15211,
+  "arquivos_total": 15213,
   "arquivos_codigo": 5481,
-  "linhas_codigo": 1009132,
+  "linhas_codigo": 1009167,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -326,12 +326,12 @@
   "hooks": 571,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1200,
+  "migrations": 1201,
   "cron_jobs": 35,
   "testes": 3020,
   "workflows": 26,
   "scripts": 459,
-  "docs_md": 4014
+  "docs_md": 4015
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -652,7 +652,7 @@
   },
   "scripts/db-audit": {
    "arquivos": 97,
-   "linhas": 18338
+   "linhas": 18373
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -955,7 +955,7 @@
  ],
  "qualidade": {
   "any": 406,
-  "console_log": 509,
+  "console_log": 510,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 54,
