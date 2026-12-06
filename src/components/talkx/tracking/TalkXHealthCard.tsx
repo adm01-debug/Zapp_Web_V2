@@ -8,6 +8,7 @@ import { Activity, HelpCircle } from 'lucide-react';
 import { Pill } from '@/components/dashboard/overview/DashboardCard';
 import { RailCard, MetaRow, fmtDateTime } from '../talkxShared';
 import { deriveTalkXHealth, fmtRatePerMinute, type TalkXHealthInput } from './talkxHealth';
+import type { TalkXMotorHealthSignal } from '@/hooks/integrations/useTalkXMonitorPanel';
 
 export interface TalkXHealthCardProps extends TalkXHealthInput {
   /** Rótulo do status da conexão WhatsApp da campanha (hook `useTalkXConnectionStatus`). */
@@ -18,6 +19,8 @@ export interface TalkXHealthCardProps extends TalkXHealthInput {
   startedAt?: string | null;
   /** Abre a ajuda do módulo. */
   onOpenHelp?: () => void;
+  /** X148 — último veredito do motor (`talkx_engine_health`); null = sem sinal. */
+  motor?: TalkXMotorHealthSignal | null;
 }
 
 /**
@@ -29,9 +32,10 @@ export function TalkXHealthCard({
   ratePerMinute,
   startedAt,
   onOpenHelp,
+  motor,
   ...healthInput
 }: TalkXHealthCardProps) {
-  const health = deriveTalkXHealth(healthInput);
+  const health = deriveTalkXHealth({ ...healthInput, motor });
 
   return (
     <RailCard
@@ -58,6 +62,18 @@ export function TalkXHealthCard({
         )}
         <MetaRow label="Conexão WhatsApp" value={connectionLabel ?? '—'} />
         <MetaRow label="Taxa de envio (por minuto)" value={fmtRatePerMinute(ratePerMinute)} />
+        {/* X148: o veredito do motor, quando ele existe. Sem sinal (null) a linha não
+            aparece — nunca "—" fingindo medição. */}
+        {motor && (
+          <MetaRow
+            label="Motor de envio"
+            value={
+              motor.state === 'stalled' ? 'Relatou a campanha parada'
+                : motor.state === 'error' ? 'Última rodada falhou'
+                  : 'Rodando'
+            }
+          />
+        )}
         <MetaRow label="Iniciado em" value={startedAt ? fmtDateTime(startedAt) : '—'} />
       </div>
     </RailCard>
