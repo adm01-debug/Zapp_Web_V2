@@ -23,7 +23,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXLiveMonitor.tsx` | `219` | `217`, `285`, `362` | `213`, `281`, `358` | — | — | — |
+| `src/components/talkx/TalkXLiveMonitor.tsx` | `224` | `222`, `290`, `368` | `218`, `286`, `364` | — | — | — |
 | `src/components/talkx/TalkXMediaDropzone.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessageEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessagePreview.tsx` | — | — | — | — | — | — |
@@ -31,22 +31,23 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXSegments.tsx` | `553`, `555` | `466`, `551`, `661` | `476`, `547` | `491` | — | — |
 | `src/components/talkx/TalkXSettings.tsx` | — | `34` | `30` | — | — | — |
-| `src/components/talkx/TalkXSuppression.tsx` | `653`, `655` | `651`, `731`, `895` | `647` | — | — | — |
-| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `544` | `540` | — | — | — |
+| `src/components/talkx/TalkXSuppression.tsx` | `655`, `657` | `653`, `737`, `901` | `649` | — | — | — |
+| `src/components/talkx/TalkXTemplateApprovalControl.tsx` | — | — | — | — | — | — |
+| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `547` | `543` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXTemplates.tsx` | `432`, `436`, `443` | `384`, `430`, `472`, `506` | `426` | — | — | — |
+| `src/components/talkx/TalkXTemplates.tsx` | `435`, `439`, `446` | `387`, `433`, `475`, `509` | `429` | — | — | — |
 | `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
 | `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `105` | — |
 
 ## Resumo
 
-- **Vazio**: 9 de 24 telas
-- **Carregando (esqueleto)**: 12 de 24 telas
-- **Erro de consulta**: 12 de 24 telas
-- **CRM 360 indisponível**: 1 de 24 telas
-- **WhatsApp desconectado**: 3 de 24 telas
-- **Sem permissão**: 0 de 24 telas
+- **Vazio**: 9 de 25 telas
+- **Carregando (esqueleto)**: 12 de 25 telas
+- **Erro de consulta**: 12 de 25 telas
+- **CRM 360 indisponível**: 1 de 25 telas
+- **WhatsApp desconectado**: 3 de 25 telas
+- **Sem permissão**: 0 de 25 telas
 
 ## Como usar
 
