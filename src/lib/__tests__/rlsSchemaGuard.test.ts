@@ -191,8 +191,17 @@ describe('Guarda: o resolvedor aplica CREATE/DROP/ALTER/drop dinamico', () => {
     ]) {
       expect(antigo.has(`public.${tabela}`), `scan nao achou ${tabela}`).toBe(true);
     }
-    // Snapshot no futuro: nada em transito, o guarda compara tudo.
-    expect(tabelasComPolicyPosterior('2100-01-01T00:00:00Z').size).toBe(0);
+    // Snapshot no futuro: nada em transito pelo calendario — so sobram tabelas que existem
+    // apenas no banco vivo (fora de qualquer migration), e essas o guarda nunca compara.
+    const doBancoVivo = tabelasComPolicyPosterior('2100-01-01T00:00:00Z');
+    for (const tabela of doBancoVivo) {
+      const nome = tabela.replace(/^public\./, '');
+      expect(readdirSync(join(process.cwd(), 'supabase', 'migrations')).filter((arquivo) =>
+        arquivo.endsWith('.sql') &&
+        readFileSync(join(process.cwd(), 'supabase', 'migrations', arquivo), 'utf8').includes(nome),
+      ), `"${nome}" esta em transito sem ser tabela de banco vivo`).toEqual([]);
+    }
+    expect(doBancoVivo.has('public.scheduled_report_attempts')).toBe(true);
   });
 
   it('uma migration que enfraquece o predicado muda o estado resolvido (prova do vermelho)', () => {
