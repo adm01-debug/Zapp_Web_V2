@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac49fc1e564080662735413cd9311c5c4b96077d",
+  "sha": "9413b13ccfa8c95bf870a9c56f1347aaa7031c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 12:05 UTC",
-  "files_total": 15037,
-  "code_files": 8539,
-  "code_lines": 1289011
+  "generated_at": "2026-12-06 12:23 UTC",
+  "files_total": 15042,
+  "code_files": 8544,
+  "code_lines": 1289610
  },
  "version": "1.3.2",
- "facts_hash": "b73571465cba8282",
+ "facts_hash": "db9a22da991c313e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2646,
-   ".ts": 2162,
+   ".tsx": 2649,
+   ".ts": 2164,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2462,
+  "components_count": 2465,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75693,6 +75693,10 @@
    {
     "name": "useSupervisorQueue",
     "file": "src/hooks/admin/useSupervisorQueue.ts"
+   },
+   {
+    "name": "useVisaoGeralDeDepartamentos",
+    "file": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
    },
    {
     "name": "useAgentWorkload",
@@ -78934,8 +78938,8 @@
   },
   {
    "module": "src/components",
-   "files": 2460,
-   "lines": 417193,
+   "files": 2463,
+   "lines": 417579,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79012,6 +79016,7 @@
     "CrisisRoom.tsx: CrisisRoom",
     "CronJobsTab.tsx: CronJobsTab",
     "CrossTabDedupePanel.tsx: CrossTabDedupePanel",
+    "DepartamentosTab.tsx: DepartamentosTab",
     "ForceLogoutButton.tsx: ForceLogoutButton",
     "GmailWebhookMonitor.tsx: GmailWebhookMonitor",
     "IdentidadesTab.tsx: IdentidadesTab",
@@ -79032,8 +79037,7 @@
     "TelemetryCharts.tsx: TelemetryCharts",
     "AgentsView.tsx: AgentsView",
     "ConfigurePermissionsDialog.tsx: ConfigurePermissionsDialog",
-    "ConnectionsHeader.tsx: ConnectionsHeaderProps, ConnectionsHeader",
-    "InviteAgentDialog.tsx: InviteAgentDialog"
+    "ConnectionsHeader.tsx: ConnectionsHeaderProps, ConnectionsHeader"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -79120,6 +79124,7 @@
     "src/components/admin/CrisisRoom.tsx",
     "src/components/admin/CronJobsTab.tsx",
     "src/components/admin/CrossTabDedupePanel.tsx",
+    "src/components/admin/DepartamentosTab.tsx",
     "src/components/admin/ForceLogoutButton.tsx",
     "src/components/admin/GmailWebhookMonitor.tsx",
     "src/components/admin/IdentidadesTab.tsx",
@@ -79148,6 +79153,7 @@
     "src/components/admin/__tests__/AdminUsersTable.roles.test.tsx",
     "src/components/admin/__tests__/AdminView.a11y.test.tsx",
     "src/components/admin/__tests__/AdminView.avatarRevogaUrl.test.tsx",
+    "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
     "src/components/admin/__tests__/AdminView.estados-tabelas.test.tsx",
     "src/components/admin/__tests__/AdminView.limiteChats.test.tsx",
     "src/components/admin/__tests__/AdminView.ramalAdmin.test.tsx",
@@ -79159,6 +79165,7 @@
     "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
     "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
     "src/components/admin/__tests__/CrossTabDedupePanel.test.tsx",
+    "src/components/admin/__tests__/DepartamentosTab.test.tsx",
     "src/components/admin/__tests__/ForceLogoutButton.test.tsx",
     "src/components/admin/__tests__/GmailWebhookMonitor.falha-consulta.test.tsx",
     "src/components/admin/__tests__/IdentidadesTab.test.tsx",
@@ -79167,10 +79174,7 @@
     "src/components/admin/__tests__/MediaMigrationTool.test.tsx",
     "src/components/admin/__tests__/PublicApiDashboard.disabled.test.tsx",
     "src/components/admin/__tests__/SearchInsightsView.test.tsx",
-    "src/components/admin/__tests__/SupervisaoView.test.tsx",
-    "src/components/admin/__tests__/SupervisorCopilot.errors.test.tsx",
-    "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-    "src/components/admin/__tests__/TrainingMode.avaliacao.test.tsx"
+    "src/components/admin/__tests__/SupervisaoView.test.tsx"
    ]
   },
   {
@@ -79282,8 +79286,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1139,
-   "lines": 184154,
+   "files": 1141,
+   "lines": 184367,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79406,6 +79410,7 @@
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
+    "useVisaoGeralDeDepartamentos.ts: DepartamentoVisaoGeral, ResumoDeDepartamentos, CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS, mapDepartamentos, departamentoPrecisaDeAtencao, resumirDepartamentos",
     "useAgentWorkload.ts: AgentWorkloadRow, AgentWorkloadMap, AGENT_WORKLOAD_KEY, useAgentWorkload",
     "goalCounts.ts: contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao",
     "useAIBudgetSummary.ts: OrcamentoJanela, OrcamentoPorStatus, OrcamentoPorFuncao, OrcamentoPorDia, ResumoOrcamentoIA, JANELAS_ORCAMENTO",
@@ -79436,8 +79441,7 @@
     "useWebAuthn.ts: useWebAuthn",
     "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate",
     "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours",
-    "useBusinessHoursCheck.ts: getSaoPauloDayOfWeek, useBusinessHoursCheck",
-    "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint"
+    "useBusinessHoursCheck.ts: getSaoPauloDayOfWeek, useBusinessHoursCheck"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -86123,6 +86127,9 @@
    "demo": [
     "scripts/supabase_snapshot/test_snapshot.py"
    ],
+   "departments_overview": [
+    "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
+   ],
    "duplicate_talkx_template": [
     "src/hooks/integrations/useTalkXTemplates.ts"
    ],
@@ -89689,6 +89696,11 @@
     "file": "src/hooks/admin/useSupervisorQueue.ts",
     "name": "OPEN_CONVERSATION_STATUSES",
     "values": "'open', 'waiting', 'pending'"
+   },
+   {
+    "file": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
+    "name": "CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS",
+    "values": "'admin-departments-overview'"
    },
    {
     "file": "src/hooks/agents/useAgentWorkload.ts",
@@ -94449,6 +94461,10 @@
    },
    {
     "file": "src/components/admin/CronJobsTab.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/DepartamentosTab.tsx",
     "msg": " className="
    },
    {
@@ -148829,7 +148845,7 @@
    },
    {
     "file": "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-    "name": "expõe tablist nomeado, 6 abas (Usuários, Auditoria, Identidades, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa"
+    "name": "expõe tablist nomeado, 7 abas (Usuários, Auditoria, Identidades, CRM 360° e, só para admin, Departamentos, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa"
    },
    {
     "file": "src/components/admin/__tests__/AdminView.a11y.test.tsx",
@@ -148866,6 +148882,18 @@
    {
     "file": "src/components/admin/__tests__/AdminView.avatarRevogaUrl.test.tsx",
     "name": "sem foto escolhida nenhuma URL de objeto é criada"
+   },
+   {
+    "file": "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
+    "name": "AdminView — aba "
+   },
+   {
+    "file": "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
+    "name": "admin abre a aba e a tela mostra os números da RPC"
+   },
+   {
+    "file": "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
+    "name": "supervisor não vê a aba (a RPC exige admin)"
    },
    {
     "file": "src/components/admin/__tests__/AdminView.estados-tabelas.test.tsx",
@@ -149190,6 +149218,30 @@
    {
     "file": "src/components/admin/__tests__/CrossTabDedupePanel.test.tsx",
     "name": "descarta o rótulo mais antigo quando o mapa passa de MAX_ROTULOS"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "DepartamentosTab — o que cada departamento tem"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "chama a RPC pelo nome e mostra os números do banco"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "aponta o ativo sem ninguém e o ativo sem fila"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "busca filtra por nome e avisa quando o filtro não acha nada"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "ambiente sem departamento mostra o vazio próprio, não o do filtro"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "recusa do banco (42501) vira acesso negado com "
    },
    {
     "file": "src/components/admin/__tests__/ForceLogoutButton.test.tsx",
@@ -200434,6 +200486,42 @@
    {
     "file": "src/hooks/admin/__tests__/useSupervisorQueue.test.tsx",
     "name": "com o polling desligado (refreshMs 0) voltar para a aba ainda recarrega uma vez"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "mapDepartamentos"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "aceita os counts como bigint em texto"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "descarta linha sem id e resposta fora do formato"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "count ausente ou inválido vira 0, nunca NaN"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "departamentoPrecisaDeAtencao"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "ativo sem ninguém e ativo sem fila pedem ação; desativado não"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "resumirDepartamentos"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "conta ativos, pendências e soma pessoas e conversas"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    "name": "lista vazia não inventa número"
    },
    {
     "file": "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
@@ -319348,7 +319436,7 @@
   },
   "src/components/admin/AdminView.tsx": {
    "path": "src/components/admin/AdminView.tsx",
-   "lines": 527,
+   "lines": 536,
    "exports": [
     "function AdminView"
    ],
@@ -319463,6 +319551,17 @@
    "exports": [
     "function CrossTabDedupePanel"
    ]
+  },
+  "src/components/admin/DepartamentosTab.tsx": {
+   "path": "src/components/admin/DepartamentosTab.tsx",
+   "lines": 158,
+   "exports": [
+    "function DepartamentosTab"
+   ],
+   "errors": [
+    " className="
+   ],
+   "doc": "Aba Departamentos — o que cada departamento tem, pela `departments_overview()`. A gestão de departamentos do app abre um departamento por vez e mostra membros, convites, WhatsApp e auditoria DAQUELE departamento. Nenhuma tela respondia \"quantas pessoas, filas e conversas cada um tem\" nem apontava o …"
   },
   "src/components/admin/ForceLogoutButton.tsx": {
    "path": "src/components/admin/ForceLogoutButton.tsx",
@@ -320459,7 +320558,7 @@
     "axe não acusa controle sem nome no diálogo de adição",
     "interruptores dos serviços Google têm nome acessível",
     "AdminView — abas acessíveis e busca no lugar certo (N-064)",
-    "expõe tablist nomeado, 6 abas (Usuários, Auditoria, Identidades, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa",
+    "expõe tablist nomeado, 7 abas (Usuários, Auditoria, Identidades, CRM 360° e, só para admin, Departamentos, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa",
     "só a aba ativa fica alcançável pelo Tab (tabIndex móvel)",
     "seta para a direita foca e seleciona a aba seguinte",
     "seta para a esquerda na auditoria volta para Usuários (Home vai para a primeira)",
@@ -320476,6 +320575,19 @@
     "desmontar a tela com foto escolhida revoga a URL criada",
     "fechar o diálogo de edição revoga a URL criada",
     "sem foto escolhida nenhuma URL de objeto é criada"
+   ]
+  },
+  "src/components/admin/__tests__/AdminView.departamentos.test.tsx": {
+   "path": "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "rule_comments": [
+    "supervisor não deve nem ver a aba."
+   ],
+   "tests": [
+    "AdminView — aba ",
+    "admin abre a aba e a tela mostra os números da RPC",
+    "supervisor não vê a aba (a RPC exige admin)"
    ]
   },
   "src/components/admin/__tests__/AdminView.estados-tabelas.test.tsx": {
@@ -320678,6 +320790,26 @@
     "rotular",
     "rotula a mesma chave com o mesmo rótulo e nunca repete rótulo",
     "descarta o rótulo mais antigo quando o mapa passa de MAX_ROTULOS"
+   ]
+  },
+  "src/components/admin/__tests__/DepartamentosTab.test.tsx": {
+   "path": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+   "lines": 135,
+   "is_test": true,
+   "errors": [
+    ").textContent ?? "
+   ],
+   "rule_comments": [
+    "* Mock só no limite (cliente Supabase): a tela e o hook reais rodam. As linhas usam"
+   ],
+   "doc": "Aba Departamentos — `public.departments_overview()`. O defeito: a RPC existia no banco oficial e NENHUMA tela a chamava. Antes da correção (vermelho): `DepartamentosTab` não existia, e o app só mostrava um departamento por vez — nada apontava o departamento ativo sem ninguém dentro nem contava filas …",
+   "tests": [
+    "DepartamentosTab — o que cada departamento tem",
+    "chama a RPC pelo nome e mostra os números do banco",
+    "aponta o ativo sem ninguém e o ativo sem fila",
+    "busca filtra por nome e avisa quando o filtro não acha nada",
+    "ambiente sem departamento mostra o vazio próprio, não o do filtro",
+    "recusa do banco (42501) vira acesso negado com "
    ]
   },
   "src/components/admin/__tests__/ForceLogoutButton.test.tsx": {
@@ -372889,6 +373021,31 @@
     "500"
    ]
   },
+  "src/hooks/admin/useVisaoGeralDeDepartamentos.ts": {
+   "path": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
+   "lines": 128,
+   "exports": [
+    "interface DepartamentoVisaoGeral",
+    "interface ResumoDeDepartamentos",
+    "const CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS",
+    "function mapDepartamentos",
+    "function departamentoPrecisaDeAtencao",
+    "function resumirDepartamentos",
+    "function useVisaoGeralDeDepartamentos"
+   ],
+   "rpc": [
+    "departments_overview"
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS",
+     "values": "'admin-departments-overview'"
+    }
+   ],
+   "hooks": [
+    "useVisaoGeralDeDepartamentos"
+   ]
+  },
   "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx": {
    "path": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
    "lines": 144,
@@ -372964,6 +373121,22 @@
     "useSupervisorQueue — visibilidade da aba",
     "aba oculta não consulta; ao voltar recarrega uma vez e retoma o polling",
     "com o polling desligado (refreshMs 0) voltar para a aba ainda recarrega uma vez"
+   ]
+  },
+  "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts": {
+   "path": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "mapDepartamentos",
+    "aceita os counts como bigint em texto",
+    "descarta linha sem id e resposta fora do formato",
+    "count ausente ou inválido vira 0, nunca NaN",
+    "departamentoPrecisaDeAtencao",
+    "ativo sem ninguém e ativo sem fila pedem ação; desativado não",
+    "resumirDepartamentos",
+    "conta ativos, pendências e soma pessoas e conversas",
+    "lista vazia não inventa número"
    ]
   },
   "src/hooks/agents/useAgentWorkload.ts": {
@@ -447929,10 +448102,26 @@
   }
  },
  "git": {
-  "sha": "ac49fc1e564080662735413cd9311c5c4b96077d",
+  "sha": "9413b13ccfa8c95bf870a9c56f1347aaa7031c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9413b13",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Administração ganha a aba \"Departamentos\": quem está ativo sem ninguém dentro (RPC departments_overview) (#3696)",
+    "files": [
+     "src/components/admin/AdminView.tsx",
+     "src/components/admin/DepartamentosTab.tsx",
+     "src/components/admin/__tests__/AdminView.a11y.test.tsx",
+     "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
+     "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+     "src/components/admin/useAdminData.ts",
+     "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+     "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
+    ]
+   },
    {
     "sha": "ac49fc1",
     "date": "2026-12-06",
@@ -448317,22 +448506,24 @@
      "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
      "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
     ]
-   },
-   {
-    "sha": "7de935c",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(lgpd): delete_contact/delete_contacts apagam dados do Copiloto RADAR (CV-115) (#3459)",
-    "files": [
-     "docs/LGPD-RETENTION-POLICY.md",
-     "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
     3
+   ],
+   [
+    "src/components/admin/AdminView.tsx",
+    2
+   ],
+   [
+    "src/components/admin/__tests__/AdminView.a11y.test.tsx",
+    2
+   ],
+   [
+    "src/components/admin/useAdminData.ts",
+    2
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -448345,6 +448536,26 @@
    [
     ".github/workflows/scorecard.yml",
     2
+   ],
+   [
+    "src/components/admin/DepartamentosTab.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
+    1
+   ],
+   [
+    "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
+    1
    ],
    [
     "src/components/inbox/ContactDetails.tsx",
@@ -448376,38 +448587,6 @@
    ],
    [
     "src/hooks/inbox/useContactQuickActions.ts",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatPanelHeader.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/inbox/__tests__/useConversationHold.test.tsx",
     1
    ]
   ]

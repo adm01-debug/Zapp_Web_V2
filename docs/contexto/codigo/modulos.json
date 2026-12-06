@@ -290,9 +290,9 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 32,
-   "testes": 45,
-   "linhas": 6745,
+   "arquivos": 33,
+   "testes": 47,
+   "linhas": 6912,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -311,7 +311,7 @@
     "supervisao"
    ],
    "rotas_http": [],
-   "componentes": 28,
+   "componentes": 29,
    "hooks_locais": [
     "useAIBudgetSummary",
     "useAIUsageDashboard",
@@ -357,6 +357,7 @@
     "useTeamAlertsPreference",
     "useToast",
     "useUserRole",
+    "useVisaoGeralDeDepartamentos",
     "useWarRoomData",
     "useWarRoomMetrics"
    ],
@@ -399,6 +400,7 @@
     "admin_unlock_login",
     "app_bootstrap",
     "count_multiplix_dead_letters",
+    "departments_overview",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_identity_matrix",
@@ -4323,6 +4325,7 @@
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
+    "useVisaoGeralDeDepartamentos",
     "useVisiblePolling",
     "useVoiceAgent",
     "useVoiceDictation",
@@ -4559,6 +4562,7 @@
     "delete_contacts",
     "delete_talkx_template",
     "delivery_stats",
+    "departments_overview",
     "duplicate_talkx_template",
     "edit_message",
     "enqueue_group_outbound_message",
@@ -6444,6 +6448,7 @@
     "useUserSettings",
     "useVendorAuthorization",
     "useVimNavigation",
+    "useVisaoGeralDeDepartamentos",
     "useVisiblePolling",
     "useVoiceDictation",
     "useVolumeRocker",
@@ -6622,6 +6627,7 @@
     "delete_contact",
     "delete_contacts",
     "delivery_stats",
+    "departments_overview",
     "edit_message",
     "enqueue_group_outbound_message",
     "enqueue_outbound_message",
@@ -9135,9 +9141,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 5,
-   "testes": 3,
-   "linhas": 750,
+   "arquivos": 6,
+   "testes": 4,
+   "linhas": 878,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9161,14 +9167,16 @@
     "useSearchInsights",
     "useSupervisorQueue",
     "useTeamAlertsPreference",
-    "useToast"
+    "useToast",
+    "useVisaoGeralDeDepartamentos"
    ],
    "hooks_definidos": [
     "useAiKillSwitch",
     "useCrmSyncHealth",
     "useMatrizDeIdentidades",
     "useSearchInsights",
-    "useSupervisorQueue"
+    "useSupervisorQueue",
+    "useVisaoGeralDeDepartamentos"
    ],
    "edges": [
     "auth-login",
@@ -9184,6 +9192,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "departments_overview",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_crm_sync_health",
@@ -9213,6 +9222,7 @@
      "whatsapp_connections"
     ],
     "rpcs": [
+     "departments_overview",
      "get_crm_sync_health",
      "get_identity_matrix",
      "search_insights"
@@ -13649,6 +13659,7 @@
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
+    "useVisaoGeralDeDepartamentos",
     "useVisiblePolling",
     "useVoiceAgent",
     "useVoiceDictation",
@@ -13952,6 +13963,7 @@
     "delete_contacts",
     "delete_talkx_template",
     "delivery_stats",
+    "departments_overview",
     "duplicate_talkx_template",
     "edit_message",
     "enqueue_group_outbound_message",
@@ -16353,6 +16365,7 @@
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
+    "useVisaoGeralDeDepartamentos",
     "useVisiblePolling",
     "useVoiceAgent",
     "useVoiceDictation",
@@ -16596,6 +16609,7 @@
     "delete_contacts",
     "delete_talkx_template",
     "delivery_stats",
+    "departments_overview",
     "duplicate_talkx_template",
     "edit_message",
     "enqueue_group_outbound_message",
@@ -17856,6 +17870,7 @@
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
+    "useVisaoGeralDeDepartamentos",
     "useVisiblePolling",
     "useVoiceAgent",
     "useVoiceDictation",
@@ -18103,6 +18118,7 @@
     "delete_contacts",
     "delete_talkx_template",
     "delivery_stats",
+    "departments_overview",
     "duplicate_talkx_template",
     "edit_message",
     "enqueue_group_outbound_message",

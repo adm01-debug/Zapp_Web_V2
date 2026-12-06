@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 980,
+ "total": 981,
  "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -305,7 +305,7 @@
     "AdminView"
    ],
    "export_default": null,
-   "linhas": 527,
+   "linhas": 536,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAdminData",
@@ -450,6 +450,22 @@
    "linhas": 173,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/DepartamentosTab.tsx",
+   "exports": [
+    "DepartamentosTab"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useVisaoGeralDeDepartamentos"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -14262,7 +14278,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 235,
+   "usado_por": 236,
    "orfao": false
   },
   {
@@ -14299,7 +14315,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 432,
+   "usado_por": 433,
    "orfao": false
   },
   {
@@ -14334,7 +14350,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 209,
+   "usado_por": 210,
    "orfao": false
   },
   {
@@ -14765,7 +14781,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -15307,7 +15323,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {

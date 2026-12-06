@@ -7,12 +7,12 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (939)",
+   "src/components (940)",
    "src/pages (32)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (480)",
+   "src/hooks (481)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2263)",
+   "co-localizado (__tests__) (2266)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (980)"
+  ".tsx (981)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Administração ganha a aba \"Departamentos\": quem está ativo sem ninguém dentro (RPC departments_overview) (#3696)",
    "Bloquear contato passa a gravar o estado no banco e o menu alterna para Desbloquear (#3687)",
    "Pausar e liberar o robô pelo cabeçalho da conversa (IA-108) (#3688)",
    "Configurações do Talk X mostram o motor: se o agendador parou, agora aparece na tela (#3692)",
-   "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)",
-   "Talk X Analytics: painel \"Medido no servidor\" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#3694)"
+   "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

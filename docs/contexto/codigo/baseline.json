@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac49fc1e564080662735413cd9311c5c4b96077d",
+  "commit": "9413b13ccfa8c95bf870a9c56f1347aaa7031c89",
   "branch": "main",
-  "data_commit": "2026-12-06T12:03:55Z",
+  "data_commit": "2026-12-06T12:20:25Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9413b13c",
+    "data": "2026-12-06",
+    "assunto": "Administração ganha a aba \"Departamentos\": quem está ativo sem ninguém dentro (RPC departments_overview) (#3696)"
+   },
    {
     "sha": "ac49fc1e",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ead14f18",
     "data": "2026-12-05",
     "assunto": "fix(ai): churn deixa de chamar de \"IA\" um cálculo por regra (IA-006) (#3622)"
-   },
-   {
-    "sha": "6696d690",
-    "data": "2026-12-05",
-    "assunto": "fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)"
    }
   ],
-  "arquivos_mudados_7d": 926,
+  "arquivos_mudados_7d": 931,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15189,
-  "arquivos_codigo": 5461,
-  "linhas_codigo": 1006042,
+  "arquivos_total": 15194,
+  "arquivos_codigo": 5466,
+  "linhas_codigo": 1006641,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
-  "componentes": 980,
-  "hooks": 567,
+  "componentes": 981,
+  "hooks": 568,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3008,
+  "testes": 3011,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2460,
-   "linhas": 417193
+   "arquivos": 2463,
+   "linhas": 417579
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1139,
-   "linhas": 184154
+   "arquivos": 1141,
+   "linhas": 184367
   },
   "src/i18n": {
    "arquivos": 2,

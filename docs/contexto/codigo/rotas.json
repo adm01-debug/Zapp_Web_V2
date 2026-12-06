@@ -629,6 +629,7 @@
     "useViewTransition",
     "useVimNavigation",
     "useVirtualizer",
+    "useVisaoGeralDeDepartamentos",
     "useVisiblePolling",
     "useVoiceAgent",
     "useVoiceDictation",
@@ -1204,6 +1205,7 @@
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
+    "useVisaoGeralDeDepartamentos",
     "useVisiblePolling",
     "useVoiceAgent",
     "useVoiceDictation",
@@ -1388,6 +1390,7 @@
     "delete_contacts",
     "delete_talkx_template",
     "delivery_stats",
+    "departments_overview",
     "duplicate_talkx_template",
     "edit_message",
     "enqueue_group_outbound_message",
@@ -1628,7 +1631,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1718
+   "arquivos_puxados": 1720
   },
   {
    "protegida": false,
@@ -3975,7 +3978,8 @@
     "useTarefasAgendadas",
     "useTeamAlertsPreference",
     "useToast",
-    "useUserRole"
+    "useUserRole",
+    "useVisaoGeralDeDepartamentos"
    ],
    "hooks_locais": [
     "useAdminData",
@@ -4004,7 +4008,8 @@
     "useTarefasAgendadas",
     "useTeamAlertsPreference",
     "useToast",
-    "useUserRole"
+    "useUserRole",
+    "useVisaoGeralDeDepartamentos"
    ],
    "tabelas": [
     "audit_logs",
@@ -4021,6 +4026,7 @@
     "admin_set_role",
     "app_bootstrap",
     "count_multiplix_dead_letters",
+    "departments_overview",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_identity_matrix",
@@ -4054,7 +4060,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 104
   },
   {
    "id": "agents",
