@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e50e1cccc0` · branch `main` · 2026-12-06 15:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d57bbfdf4` · branch `main` · 2026-12-06 17:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `KpiTone` (TS) | blue \| green \| purple \| yellow \| red |  | `src/components/inbox/tabs/KpiStrip.tsx` |
 | `SenderAvatarSize` (TS) | sm \| md |  | `src/components/inbox/tabs/SenderAvatar.tsx` |
 | `DocumentFamily` (TS) | pdf \| sheet \| doc \| ppt \| archive \| generic |  | `src/components/inbox/tabs/fileDisplay.ts` |
-| … +429 linhas — lista completa em `context.json` | | | |
+| … +430 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -393,6 +393,7 @@
 | status | valor `bad_shape` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/ai-budget.ts` |
 | status | valor `exception` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/ai-budget.ts` |
 | status | valor `no_credentials` para `health_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/connections/ConnectionCard.tsx` |
+| status | valor `string` para `cron_last_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/admin/useCrmSyncHealth.ts` |
 | status | valor `string` para `call_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useIncomingCallListener.ts` |
 | status | valor `string` para `transcription_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/ai-transcribe-audio/index.ts` |
 | status | valor `string` para `connection_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/integrations/useTalkXServerResumePrecheck.ts` |

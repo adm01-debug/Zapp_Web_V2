@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e50e1cccc01df1771fcfd8477de9e0627a0c25af",
+  "sha": "1d57bbfdf48504348ee9f2681b8153cbc96634ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 15:30 UTC",
-  "files_total": 15056,
-  "code_files": 8558,
-  "code_lines": 1291266
+  "generated_at": "2026-12-06 17:30 UTC",
+  "files_total": 15057,
+  "code_files": 8559,
+  "code_lines": 1291887
  },
  "version": "1.3.2",
- "facts_hash": "02bc7c7162f52409",
+ "facts_hash": "64d8c92965c8c348",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3105,
+   ".sql": 3106,
    ".tsx": 2660,
    ".ts": 2167,
    ".mjs": 499,
@@ -29850,18 +29850,22 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql",
+    "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_result jsonb; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' AND COALESCE(public.is_admin_or_supervisor(auth.uid()), false) IS NOT TRUE THEN RAISE EXCEPTION 'insufficient_privilege' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'pending', count(*) FILTER (WHERE status = 'pending'), 'processing', count(*) FILTER (WHERE status = 'processing'), 'failed', count(*) FILTER (WHERE status = 'failed'), 'dead_letter', count(*) FILTER (WHERE status = 'dead_letter'), 'succeeded_24h', count(*) FILTER ( WHERE status = 'succeeded' AND completed_at >= now() - interval '24 hours' ), 'succeeded_without_link', count(*) FILTER ( WHERE status = 'succeeded' AND (external_contact_id I …",
+    "body": "DECLARE v_result jsonb; v_motor jsonb; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' AND COALESCE(public.is_admin_or_supervisor(auth.uid()), false) IS NOT TRUE THEN RAISE EXCEPTION 'insufficient_privilege' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'can_drain', COALESCE(public.crm_sync_outbox_cron_enabled(), false), 'flag_enabled', COALESCE( (SELECT flag.enabled FROM public.feature_flags AS flag WHERE flag.key = 'crm.integration'), false ), 'has_url_secret', EXISTS ( SELECT 1 FROM vault.secrets AS secret WHERE secret.name = 'crm_sync_outbox_url' ), 'has_cron_secret', EXISTS ( SELECT 1 FROM vault.secrets AS secret WHERE secret.name = 'crm_sync_outbox_cron_secret' ), 'c …",
     "raises": [
      "insufficient_privilege"
     ],
     "tables": [
      "crm_contact_links",
      "crm_sync_outbox",
+     "cron",
+     "feature_flags",
      "now",
-     "v_result"
+     "v_motor",
+     "v_result",
+     "vault"
     ]
    },
    "upsert_crm_contact_link_guarded": {
@@ -49785,6 +49789,7 @@
    "supabase/migrations/20261204120000_dash056_vigencia_metas.sql",
    "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
    "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
+   "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
    "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
@@ -66194,11 +66199,6 @@
     "src": "supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql"
    },
    {
-    "function": "get_crm_sync_health",
-    "msg": "insufficient_privilege",
-    "src": "supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql"
-   },
-   {
     "function": "upsert_crm_contact_link_guarded",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql"
@@ -71312,6 +71312,11 @@
     "function": "prevent_profile_privilege_escalation",
     "msg": "Only administrators or supervisors can modify can_download, max_chats, session_invalidated_at, department, or department_id",
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
+   },
+   {
+    "function": "get_crm_sync_health",
+    "msg": "insufficient_privilege",
+    "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
    },
    {
     "function": "espera_contem",
@@ -78617,7 +78622,7 @@
   {
    "module": "scripts",
    "files": 509,
-   "lines": 107301,
+   "lines": 107343,
    "tables": [
     "a",
     "alem_do_limite",
@@ -79303,7 +79308,7 @@
   {
    "module": "src/hooks",
    "files": 1147,
-   "lines": 185112,
+   "lines": 185396,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79423,7 +79428,7 @@
     "slaAlertPreferencesMock.ts: slaAlertPreferencesCfg, resetSlaAlertPreferences, slaAlertPreferencesMock",
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
-    "useCrmSyncHealth.ts: CrmSyncHealth, mapCrmSyncHealth, crmSyncPrecisaDeAtencao, useCrmSyncHealth",
+    "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
@@ -79816,7 +79821,7 @@
   {
    "module": "src/pages",
    "files": 86,
-   "lines": 12456,
+   "lines": 12618,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -80623,8 +80628,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1198,
-   "lines": 121778,
+   "files": 1199,
+   "lines": 121911,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -89719,6 +89724,11 @@
     "file": "src/hooks/admin/useAiKillSwitch.ts",
     "name": "CHAVE_KILL_SWITCH_IA",
     "values": "'admin-ai-kill-switch'"
+   },
+   {
+    "file": "src/hooks/admin/useCrmSyncHealth.ts",
+    "name": "CrmSyncGravidade",
+    "values": "parado | desligado | atencao | ok"
    },
    {
     "file": "src/hooks/admin/useMatrizDeIdentidades.ts",
@@ -106991,6 +107001,10 @@
    {
     "file": "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "text": "regra do dono proíbe tirar informação do sistema; a tela só lê e mostra."
+   },
+   {
+    "file": "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+    "text": "Mostra apenas se o segredo EXISTE — nenhum valor de credencial chega ao navegador."
    },
    {
     "file": "src/pages/admin-telemetria/TelemetryTable.tsx",
@@ -132601,6 +132615,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/admin/useCrmSyncHealth.ts",
+    "field": "cron_last_status",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/analytics/useAIBudgetSummary.ts",
     "field": "status",
     "value": "settled",
@@ -143953,6 +143973,18 @@
     "line": "now() + interval '30 minutes', now()"
    },
    {
+    "file": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
+    "line": "AND run.start_time >= now() - interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
+    "line": "OR (status = 'processing' AND locked_at < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
+    "line": "WHERE status = 'succeeded' AND completed_at >= now() - interval '24 hours'"
+   },
+   {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
     "line": "AND created_at > now() - interval '1 hour';"
    },
@@ -146863,6 +146895,10 @@
    {
     "file": "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
     "name": "CRM links follow least privilege and contact merge is atomic"
+   },
+   {
+    "file": "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
+    "name": "motor da saude do CRM expoe a causa sem tocar em valor de segredo"
    },
    {
     "file": "scripts/db-audit/database-identity.test.mjs",
@@ -200593,6 +200629,50 @@
     "name": "falha, carta morta, sucesso sem vínculo ou espera de 1h exigem atenção"
    },
    {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "mapCrmSyncMotor"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "só o booleano verdadeiro vira sim; ausente ou lixo vira não"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "data e status vazios não viram texto vazio na tela"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "motorDesconhecido"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "banco antes da 20261204170000 não manda motor"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "diagnosticoCrmSync"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "estado REAL de produção: ligada sem os dois segredos = parado, e a frase diz a causa"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "falta só um segredo: a frase nomeia apenas o que falta"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "integração desligada é estado, não defeito — e conta o que ficou guardado"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "tarefa automática desativada aparece como parado"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    "name": "motor pronto e fila com falha = atenção; fila limpa = ok"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
     "name": "parseSearchInsights"
    },
@@ -226014,11 +226094,23 @@
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-    "name": "mostra a medida real e avisa que a fila exige atenção"
+    "name": "mostra a medida real e a manchete diz a CAUSA, não o sintoma"
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-    "name": "fila limpa diz que está em dia e não inventa espera"
+    "name": "o bloco Motor do envio diz item por item o que falta, sem vazar valor de segredo"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "integração desligada aparece como estado, não como falha"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "motor pronto e fila com item preso: volta a ser atenção, com a espera"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    "name": "fila limpa com motor pronto diz que está em dia e não inventa espera"
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
@@ -254575,18 +254667,22 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql",
+    "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_result jsonb; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' AND COALESCE(public.is_admin_or_supervisor(auth.uid()), false) IS NOT TRUE THEN RAISE EXCEPTION 'insufficient_privilege' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'pending', count(*) FILTER (WHERE status = 'pending'), 'processing', count(*) FILTER (WHERE status = 'processing'), 'failed', count(*) FILTER (WHERE status = 'failed'), 'dead_letter', count(*) FILTER (WHERE status = 'dead_letter'), 'succeeded_24h', count(*) FILTER ( WHERE status = 'succeeded' AND completed_at >= now() - interval '24 hours' ), 'succeeded_without_link', count(*) FILTER ( WHERE status = 'succeeded' AND (external_contact_id I …",
+    "body": "DECLARE v_result jsonb; v_motor jsonb; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' AND COALESCE(public.is_admin_or_supervisor(auth.uid()), false) IS NOT TRUE THEN RAISE EXCEPTION 'insufficient_privilege' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'can_drain', COALESCE(public.crm_sync_outbox_cron_enabled(), false), 'flag_enabled', COALESCE( (SELECT flag.enabled FROM public.feature_flags AS flag WHERE flag.key = 'crm.integration'), false ), 'has_url_secret', EXISTS ( SELECT 1 FROM vault.secrets AS secret WHERE secret.name = 'crm_sync_outbox_url' ), 'has_cron_secret', EXISTS ( SELECT 1 FROM vault.secrets AS secret WHERE secret.name = 'crm_sync_outbox_cron_secret' ), 'c …",
     "raises": [
      "insufficient_privilege"
     ],
     "tables": [
      "crm_contact_links",
      "crm_sync_outbox",
+     "cron",
+     "feature_flags",
      "now",
-     "v_result"
+     "v_motor",
+     "v_result",
+     "vault"
     ]
    },
    "upsert_crm_contact_link_guarded": {
@@ -262057,11 +262153,6 @@
     "src": "supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql"
    },
    {
-    "function": "get_crm_sync_health",
-    "msg": "insufficient_privilege",
-    "src": "supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql"
-   },
-   {
     "function": "upsert_crm_contact_link_guarded",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql"
@@ -267177,6 +267268,11 @@
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
    },
    {
+    "function": "get_crm_sync_health",
+    "msg": "insufficient_privilege",
+    "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
+   },
+   {
     "function": "espera_contem",
     "msg": "LA FALHOU [%]: \"%\" nao contem \"%\"",
     "src": "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -271667,6 +271763,11 @@
       "escreve:src/data/copilot/sale-stages.ts"
      ]
     },
+    "cron_last_status": {
+     "string": [
+      "compara:src/hooks/admin/useCrmSyncHealth.ts"
+     ]
+    },
     "call_status": {
      "string": [
       "compara:src/hooks/communication/useIncomingCallListener.ts"
@@ -276128,6 +276229,7 @@
    "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
    "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
    "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
+   "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -294533,6 +294635,13 @@
     "msg": "valor `no_credentials` para `health_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/connections/ConnectionCard.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `string` para `cron_last_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/admin/useCrmSyncHealth.ts"
     ]
    },
    {
@@ -314190,9 +314299,10 @@
   },
   "scripts/db-audit/crm-sync-outbox-contract.test.mjs": {
    "path": "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
-   "lines": 105,
+   "lines": 147,
    "is_test": true,
    "temporal": [
+    "assert.equal((motor.match(/run\\.start_time >= now\\(\\) - interval '1 day'/g) || []).length, 2);",
     "assert.match(migration, /locked_at < now\\(\\) - interval '5 minutes'/i);",
     "assert.match(migration, /status = 'processing' AND locked_at < now\\(\\) - interval '5 minutes'/i);"
    ],
@@ -314206,7 +314316,8 @@
     "closure trigger stores no full message transcript",
     "hardening preserves audit rows and fails closed on missing claims",
     "legacy rows are remediated before every outbox constraint is validated",
-    "CRM links follow least privilege and contact merge is atomic"
+    "CRM links follow least privilege and contact merge is atomic",
+    "motor da saude do CRM expoe a causa sem tocar em valor de segredo"
    ],
    "uses_service_role": true
   },
@@ -373283,15 +373394,34 @@
   },
   "src/hooks/admin/useCrmSyncHealth.ts": {
    "path": "src/hooks/admin/useCrmSyncHealth.ts",
-   "lines": 102,
+   "lines": 245,
    "exports": [
     "interface CrmSyncHealth",
+    "interface CrmSyncMotor",
+    "function mapCrmSyncMotor",
     "function mapCrmSyncHealth",
+    "function motorDesconhecido",
+    "type CrmSyncGravidade",
+    "interface CrmSyncDiagnostico",
+    "function diagnosticoCrmSync",
     "function crmSyncPrecisaDeAtencao",
     "function useCrmSyncHealth"
    ],
    "rpc": [
     "get_crm_sync_health"
+   ],
+   "enums": [
+    {
+     "name": "CrmSyncGravidade",
+     "values": "parado | desligado | atencao | ok"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "cron_last_status",
+     "value": "string",
+     "kind": "compara"
+    }
    ],
    "rule_comments": [
     "produção (somente leitura): 474 pendentes, 6 falhas, 1 em carta morta, 0 concluídos nas",
@@ -373467,12 +373597,12 @@
   },
   "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx": {
    "path": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
-   "lines": 144,
+   "lines": 285,
    "is_test": true,
    "rule_comments": [
-    "* Medida real de produção em 06/12/2026 (consulta somente leitura). */"
+    "* Medida real de produção em 06/12/2026 (consulta somente leitura). */",
+    "O sintoma (70 dias parados) NÃO pode ser a manchete quando a causa é credencial."
    ],
-   "doc": "`get_crm_sync_health` existia no banco sem nenhuma tela chamando. Este teste trava: 1) a RPC é chamada pelo nome, sem argumento; 2) as chaves em snake_case do `jsonb` viram o formato da tela; 3) recusa do servidor (42501) vira o texto único de acesso negado — e NUNCA \"fila vazia\"; 4) o veredito \"pre …",
    "tests": [
     "useCrmSyncHealth",
     "chama a RPC get_crm_sync_health sem argumento",
@@ -373483,7 +373613,18 @@
     "resposta vazia ou suja não inventa número nem data",
     "crmSyncPrecisaDeAtencao",
     "fila limpa não exige atenção",
-    "falha, carta morta, sucesso sem vínculo ou espera de 1h exigem atenção"
+    "falha, carta morta, sucesso sem vínculo ou espera de 1h exigem atenção",
+    "mapCrmSyncMotor",
+    "só o booleano verdadeiro vira sim; ausente ou lixo vira não",
+    "data e status vazios não viram texto vazio na tela",
+    "motorDesconhecido",
+    "banco antes da 20261204170000 não manda motor",
+    "diagnosticoCrmSync",
+    "estado REAL de produção: ligada sem os dois segredos = parado, e a frase diz a causa",
+    "falta só um segredo: a frase nomeia apenas o que falta",
+    "integração desligada é estado, não defeito — e conta o que ficou guardado",
+    "tarefa automática desativada aparece como parado",
+    "motor pronto e fila com falha = atenção; fila limpa = ok"
    ]
   },
   "src/hooks/admin/__tests__/useSearchInsights.test.ts": {
@@ -412508,9 +412649,12 @@
   },
   "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": {
    "path": "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
-   "lines": 120,
+   "lines": 191,
    "exports": [
     "function CrmSyncHealthPanel"
+   ],
+   "rule_comments": [
+    "Mostra apenas se o segredo EXISTE — nenhum valor de credencial chega ao navegador."
    ]
   },
   "src/pages/admin-telemetria/TelemetryStatsCards.tsx": {
@@ -412608,15 +412752,21 @@
   },
   "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx": {
    "path": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-   "lines": 100,
+   "lines": 191,
    "is_test": true,
-   "doc": "A aba \"Sincronização CRM\" é a primeira tela a mostrar `get_crm_sync_health`. Esta prova trava os três estados que importam: medindo, recusa (nunca \"fila em dia\") e a medida real de produção — 474 esperando, 6 falhas, 1 em carta morta e o item mais antigo há ~70 dias.",
+   "rule_comments": [
+    "Antes desta mudança a manchete era a espera; agora ela não pode roubar o lugar da causa."
+   ],
+   "doc": "A aba \"Sincronização CRM\" é a primeira tela a mostrar `get_crm_sync_health`. Esta prova trava os estados que importam: medindo, recusa (nunca \"fila em dia\"), a medida real de produção — 474 esperando, 6 falhas, 1 em carta morta e o item mais antigo há ~70 dias — e, desde a migration 20261204170000, …",
    "tests": [
     "CrmSyncHealthPanel",
     "enquanto mede, não afirma que a fila está em dia",
     "recusa aparece como recusa, não como fila vazia",
-    "mostra a medida real e avisa que a fila exige atenção",
-    "fila limpa diz que está em dia e não inventa espera"
+    "mostra a medida real e a manchete diz a CAUSA, não o sintoma",
+    "o bloco Motor do envio diz item por item o que falta, sem vazar valor de segredo",
+    "integração desligada aparece como estado, não como falha",
+    "motor pronto e fila com item preso: volta a ser atenção, com a espera",
+    "fila limpa com motor pronto diz que está em dia e não inventa espera"
    ]
   },
   "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts": {
@@ -444619,6 +444769,16 @@
    "lines": 125,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204170000_crm_sync_health_motor.sql": {
+   "path": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
+   "lines": 133,
+   "temporal": [
+    "AND run.start_time >= now() - interval '1 day'",
+    "OR (status = 'processing' AND locked_at < now() - interval '5 minutes')",
+    "WHERE status = 'succeeded' AND completed_at >= now() - interval '24 hours'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql": {
    "path": "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
    "lines": 103
@@ -448661,10 +448821,24 @@
   }
  },
  "git": {
-  "sha": "e50e1cccc01df1771fcfd8477de9e0627a0c25af",
+  "sha": "1d57bbfdf48504348ee9f2681b8153cbc96634ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1d57bbf",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)",
+    "files": [
+     "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
+     "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+     "src/hooks/admin/useCrmSyncHealth.ts",
+     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+     "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
+    ]
+   },
    {
     "sha": "e50e1cc",
     "date": "2026-12-06",
@@ -449061,25 +449235,28 @@
      "src/components/multiplix/MultiplixView.tsx",
      "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx"
     ]
-   },
-   {
-    "sha": "45d21bd",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)",
-    "files": [
-     "src/components/copilot/RadarPhase10Panel.tsx",
-     "src/components/copilot/RadarPhase8Panel.tsx",
-     "src/components/copilot/RadarPhase8to15Panel.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
-     "src/components/inbox/chat/ChatInputArea.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
     3
+   ],
+   [
+    "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/admin/useCrmSyncHealth.ts",
+    2
+   ],
+   [
+    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+    2
+   ],
+   [
+    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
+    2
    ],
    [
     "src/components/team-chat/TeamChatPanel.tsx",
@@ -449104,6 +449281,14 @@
    [
     "docs/DB-INVENTORY.md",
     2
+   ],
+   [
+    "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
+    1
+   ],
+   [
+    "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
+    1
    ],
    [
     "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
@@ -449131,30 +449316,6 @@
    ],
    [
     "src/components/dashboard/GoalsConfigDialog.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/GoalsHistoryCard.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/analytics/useGoalsHistory.ts",
-    1
-   ],
-   [
-    "src/components/team-chat/GroupManagementDialog.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
     1
    ]
   ]

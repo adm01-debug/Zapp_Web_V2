@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)",
    "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)",
    "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)",
    "Histórico de alteração das metas aparece no diálogo de configuração (#3701)",
-   "Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)",
-   "Tags do contato: incluir e remover na ficha (RPCs add_contact_tag/remove_contact_tag) (#3699)"
+   "Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

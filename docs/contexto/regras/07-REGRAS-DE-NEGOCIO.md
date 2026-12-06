@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e50e1cccc0` · branch `main` · 2026-12-06 15:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d57bbfdf4` · branch `main` · 2026-12-06 17:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -918,7 +918,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mark_first_response` | nao autorizado para o contato % | `supabase/migrations/20260903225000_sla_first_response_v2.sql` |
 | `get_identity_matrix` | Access denied: admin or supervisor role required | `supabase/migrations/20260904320000_fix_critical_security_functions.sql` |
 | `complete_crm_sync_outbox` | crm_sync_outbox_lease_lost | `supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql` |
-| `get_crm_sync_health` | insufficient_privilege | `supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql` |
 | `upsert_crm_contact_link_guarded` | insufficient_privilege | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
 | `upsert_crm_contact_link_guarded` | invalid_crm_link | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
 | `upsert_crm_contact_link_guarded` | contact_not_found | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
@@ -1207,6 +1206,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_department_whatsapp_credentials` | access_denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `get_team_inbox` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `increment_agent_messages` | p_type must be ''sent'' or ''received'', got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | … +761 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -1629,7 +1629,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `Unregistered` | compara | `src/hooks/sip/useSipConnection.ts` |
 | `state` | `active` | compara | `src/components/inbox/contact-details/StoryViewer.tsx` |
 | `state` | `after_due` | escreve | `src/hooks/tasks/useWorkItemDraft.ts`<br>`src/hooks/tasks/workItemPresets.ts` |
-| … +290 linhas — lista completa em `context.json` | | | |
+| … +291 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1769,6 +1769,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SaleStage | E1 \| E2 \| E3 \| E4 \| E5 \| E6 | `src/data/copilot/winning-plays.ts` |
 | BrindeLetter | B \| R \| I \| N \| D \| E | `src/data/copilot/winning-plays.ts` |
 | CHAVE_KILL_SWITCH_IA | 'admin-ai-kill-switch' | `src/hooks/admin/useAiKillSwitch.ts` |
+| CrmSyncGravidade | parado \| desligado \| atencao \| ok | `src/hooks/admin/useCrmSyncHealth.ts` |
 | CHAVE_MATRIZ_DE_IDENTIDADES | 'admin-identity-matrix' | `src/hooks/admin/useMatrizDeIdentidades.ts` |
 | OPEN_CONVERSATION_STATUSES | 'open', 'waiting', 'pending' | `src/hooks/admin/useSupervisorQueue.ts` |
 | CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS | 'admin-departments-overview' | `src/hooks/admin/useVisaoGeralDeDepartamentos.ts` |
@@ -1934,8 +1935,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SupabaseConnectivityStatus | checking \| online \| degraded \| offline | `src/hooks/system/useSupabaseConnectivity.ts` |
 | TALKX_AI_KINDS | 'insight_text', 'message_variation', 'segment_suggestion' | `src/hooks/talkx/useTalkxAi.ts` |
 | WorkItemStatus | backlog \| todo \| doing \| waiting \| done \| cancelled | `src/hooks/tasks/workItem.types.ts` |
-| Priority | low \| medium \| high \| urgent | `src/hooks/tasks/workItem.types.ts` |
-| … +196 linhas — lista completa em `context.json` | | |
+| … +197 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4322,7 +4322,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_window := interval '60 seconds';` | `supabase/migrations/20261007000311_catalogo_rate_limit_politica_confiavel.sql` |
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
-| … +102 linhas — lista completa em `context.json` | |
+| … +105 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4847,7 +4847,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24647 testes em 2623 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24662 testes em 2623 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5048,6 +5048,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/tabs/__tests__/fileDisplay.card.test.ts` | 21 | formatCardDate (S22) — data curta do cartão · mesmo dia local vira  · dia anterior vira  · virada de dia 23:59 → 00:01: a mensagem das 23:59 vira  … |
 | `src/components/ui/__tests__/command-palette.a11y.test.tsx` | 21 | CommandPalette — campo e lista anunciados (combobox/listbox) · não duplica option/id quando um acesso rápido também está nos recentes · o campo é combobox nomeado que aponta para a lista e para o item ativo · as setas mudam o aria-activedescendant e o aria-selected para o item seguinte … |
 | `src/hooks/__tests__/useApplicableSLA.test.ts` | 21 | SLA Resolution Hierarchy · returns system default when no rules or configs exist · returns global config fallback when no granular rules match · prioritizes contact-level rule over company-level … |
+| `src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx` | 21 | useCrmSyncHealth · chama a RPC get_crm_sync_health sem argumento · entrega as contagens da fila no formato da tela · recusa do servidor vira acesso negado, sem resumo nenhum … |
 | `src/hooks/business/__tests__/useClientWallet.test.tsx` | 21 | useClientWallet — carga das regras · ordena por prioridade decrescente e resolve agente e conexão por id · regra sem conexão não consulta a tabela de conexões para o join · erro de RLS na primeira leitura não derruba a tela: lista vazia e o resto carrega … |
 | `src/hooks/crm/__tests__/useContactsKpi.test.ts` | 21 | aggregateKpi · conta novos30 e novosPrev30 corretamente e calcula o delta · deltaNovosPct = null quando prev < MIN_PREV 50 · deltaNovosPct = null quando não há registros em nenhuma janela e prev < 50 … |
 | `src/hooks/integrations/__tests__/useTalkXCampaignLogs.test.ts` | 21 | logRowFromServer · mapeia a linha da RPC para o contrato da tela · descarta linha sem id ou sem created_at em vez de renderizar lixo · normaliza campos opcionais vazios e negativos … |
@@ -5150,7 +5151,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/ui/__tests__/timers-unmount.test.tsx` | 17 | skip-link · não abre varredura por intervalo e limpa o aviso de Tab no unmount · não renderiza <nav> vazio quando nenhum alvo existe na tela · a detecção de alvo é por mutação do documento, não por intervalo … |
 | `src/hooks/__tests__/useAudioRecorder.test.ts` | 17 | useAudioRecorder · initializes with isRecording false · initializes with duration 0 · initializes with audioUrl null … |
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
-| `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
 | … +2323 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -5674,4 +5674,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | abaixo do mínimo WCAG 1.4.11 (3:1) para ícones. L reduzido pra | `src/components/inbox/contact-details/ContactActionButtons.tsx` |
 | mais etiquetas); o selo por etiqueta deve sumir quando a coluna dedicada | `src/components/inbox/contact-details/ContactHeaderSection.tsx` |
 | * Cada grupo é renderizado em no máximo 5 linhas (o resto é contado). */ | `src/components/inbox/contact-details/ConversationMemorySection.tsx` |
-| … +2018 linhas — lista completa em `context.json` | |
+| … +2019 linhas — lista completa em `context.json` | |

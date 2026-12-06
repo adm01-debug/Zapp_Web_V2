@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e50e1cccc01df1771fcfd8477de9e0627a0c25af",
+  "commit": "1d57bbfdf48504348ee9f2681b8153cbc96634ba",
   "branch": "main",
-  "data_commit": "2026-12-06T15:28:39Z",
+  "data_commit": "2026-12-06T17:24:19Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d57bbfd",
+    "data": "2026-12-06",
+    "assunto": "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)"
+   },
    {
     "sha": "e50e1ccc",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "45d3c217",
     "data": "2026-12-06",
     "assunto": "feat(relatorios): gestão de relatórios agendados ligada como aba da tela de Relatórios (RES-limpeza) (#3582)"
-   },
-   {
-    "sha": "b23dc02c",
-    "data": "2026-12-06",
-    "assunto": "feat(talkx): editor de template envia arquivo, não só URL (X095) (#3549)"
    }
   ],
-  "arquivos_mudados_7d": 950,
+  "arquivos_mudados_7d": 952,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -234,10 +234,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
@@ -252,6 +248,10 @@
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15208,
+  "arquivos_total": 15209,
   "arquivos_codigo": 5480,
-  "linhas_codigo": 1008297,
+  "linhas_codigo": 1008785,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -326,7 +326,7 @@
   "hooks": 571,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1198,
+  "migrations": 1199,
   "cron_jobs": 35,
   "testes": 3019,
   "workflows": 26,
@@ -652,7 +652,7 @@
   },
   "scripts/db-audit": {
    "arquivos": 96,
-   "linhas": 17949
+   "linhas": 17991
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1147,
-   "linhas": 185112
+   "linhas": 185396
   },
   "src/i18n": {
    "arquivos": 2,
@@ -792,7 +792,7 @@
   },
   "src/pages": {
    "arquivos": 86,
-   "linhas": 12456
+   "linhas": 12618
   },
   "src/providers": {
    "arquivos": 10,

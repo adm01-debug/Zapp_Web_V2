@@ -2430,9 +2430,9 @@
   {
    "arquivo": "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
    "tipo": "contrato",
-   "linhas": 105,
+   "linhas": 147,
    "testa": [],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "scripts/db-audit/database-identity.test.mjs",
@@ -17769,12 +17769,12 @@
   {
    "arquivo": "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 285,
    "testa": [
     "src/hooks/admin/useCrmSyncHealth.ts",
     "src/lib/rlsError.ts"
    ],
-   "casos": 7
+   "casos": 15
   },
   {
    "arquivo": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
@@ -23646,12 +23646,12 @@
   {
    "arquivo": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 191,
    "testa": [
     "src/hooks/admin/useCrmSyncHealth.ts",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",

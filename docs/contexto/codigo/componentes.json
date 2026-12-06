@@ -15856,7 +15856,7 @@
     "CrmSyncHealthPanel"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 191,
    "dominio": "pages/admin-telemetria",
    "hooks_locais": [
     "useCrmSyncHealth"
