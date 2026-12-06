@@ -8,7 +8,7 @@
 -- (overload nao e criado: CREATE OR REPLACE preserva a assinatura posicional).
 --
 -- Rollback (SQL executavel, na ordem):
---   drop function if exists public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[], text, jsonb);
+--   drop function if exists public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[], jsonb);
 --   drop function if exists public.save_talkx_template(uuid, timestamptz, text, text, text, text, text, text, text[], text[], text, jsonb);
 --   drop function if exists public.talkx_template_interactive_valid(jsonb);
 --   (re)aplicar 20261011000017_talkx_template_snapshot_second_update.sql
@@ -376,8 +376,8 @@ GRANT EXECUTE ON FUNCTION
   TO authenticated, service_role;
 
 REVOKE ALL ON FUNCTION
-  public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[], text, jsonb)
+  public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[], jsonb)
   FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION
-  public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[], text, jsonb)
+  public.update_talkx_template_with_snapshot(uuid, timestamptz, text, text, text, text, text, text, text[], text, text[], jsonb)
   TO authenticated, service_role;
