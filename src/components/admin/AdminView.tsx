@@ -14,7 +14,7 @@ import { PasswordStrengthMeter } from '@/components/auth/PasswordStrengthMeter';
 import {
   Shield, Users, Search, Crown, UserCog, User, History, RefreshCw,
   UserPlus, Building, Loader2,
-  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power,
+  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint,
   type LucideIcon,
 } from 'lucide-react';
 import { useUserRole, AppRole } from '@/hooks/system/useUserRole';
@@ -26,6 +26,7 @@ import { VoipRamalField } from './VoipRamalField';
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
 import { CronJobsTab } from './CronJobsTab';
 import { AiKillSwitchTab } from './AiKillSwitchTab';
+import { IdentidadesTab } from './IdentidadesTab';
 
 const roleIconMap = { admin: Crown, supervisor: UserCog, agent: User } as const;
 const roleLabelMap = { admin: 'Administrador', supervisor: 'Supervisor', agent: 'Atendente' } as const;
@@ -45,7 +46,7 @@ function normalizarLimiteChats(valor: number): number {
 
 type GoogleServiceKey = 'google_sheets' | 'google_docs' | 'google_calendar' | 'google_drive';
 
-type AdminTab = 'users' | 'audit' | 'crm' | 'cron' | 'ia';
+type AdminTab = 'users' | 'audit' | 'identidades' | 'crm' | 'cron' | 'ia';
 
 // SL-160/P2-3.4: a integração com Google Calendar não existe no produto (não há OAuth
 // nem sincronização em src/ ou supabase/functions — só a tela de demonstração, fora dos
@@ -192,6 +193,10 @@ export function AdminView() {
   const abas: ReadonlyArray<readonly [AdminTab, LucideIcon, string]> = [
     ['users', Users, `Usuários (${users.length})`],
     ['audit', History, 'Auditoria'],
+    // `get_identity_matrix` cruza auth.users com user_roles/permissions e nao tinha tela:
+    // a aba Usuarios mostra o papel em cache de `profiles`, nunca o que as policies aplicam.
+    // A RPC aceita admin e supervisor (42501 para os demais) — mesma faixa desta tela.
+    ['identidades', Fingerprint, 'Identidades'],
     ['crm', Building, 'CRM 360°'],
     ...(isAdmin ? ([['cron', CalendarClock, 'Tarefas agendadas']] as const) : []),
     // IA-009: só admin grava em `feature_flags` (RLS); supervisor nem vê a aba.
@@ -498,6 +503,10 @@ export function AdminView() {
             </div>
           )}
         </div>
+      ) : activeTab === 'identidades' ? (
+        <SectionErrorBoundary key="identidades" sectionName="Identidades">
+          <IdentidadesTab />
+        </SectionErrorBoundary>
       ) : activeTab === 'crm' ? (
         <SectionErrorBoundary key="crm" sectionName="CRM Admin">
           <AdminCRMDashboard />
