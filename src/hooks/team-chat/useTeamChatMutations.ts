@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { toast } from '@/hooks/ui/use-toast';
 import { queryKeys } from './queryKeys';
+import type { TeamMemberRole } from './teamChatTypes';
 
 export function useSendTeamMessage() {
   const { profile } = useAuth();
@@ -206,6 +207,52 @@ export function useRemoveConversationMember() {
     },
     onError: (error: unknown) => {
       toast({ title: removeMemberErrorMessage(error), variant: 'destructive' });
+    },
+  });
+}
+
+/**
+ * Exceções da RPC `set_team_member_role` → toast PT-BR. A RPC levanta mensagem
+ * crua (sem ERRCODE próprio), então a chave é o texto que ela lança.
+ */
+export const SET_MEMBER_ROLE_ERROR_MESSAGES: Record<string, string> = {
+  'permission denied': 'Só o dono do grupo (ou um supervisor) pode mudar o papel de um membro.',
+  last_owner_must_transfer_ownership:
+    'Este é o último dono do grupo. Promova outro dono antes de rebaixá-lo.',
+};
+
+export function setMemberRoleErrorMessage(error: unknown): string {
+  const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+  if (code && SET_MEMBER_ROLE_ERROR_MESSAGES[code]) return SET_MEMBER_ROLE_ERROR_MESSAGES[code];
+  if (code?.startsWith('invalid role')) return 'Papel inválido.';
+  return 'Erro ao mudar o papel do membro';
+}
+
+export function useSetTeamMemberRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId, profileId, role }: {
+      conversationId: string;
+      profileId: string;
+      role: TeamMemberRole;
+    }) => {
+      // UPDATE direto esbarra na policy de `team_conversation_members`. A RPC
+      // SECURITY DEFINER aplica a regra (dono do grupo ou admin/supervisor) e
+      // recusa rebaixar o último dono, em vez de deixar o grupo sem dono.
+      const { error } = await supabase.rpc('set_team_member_role', {
+        p_conversation_id: conversationId,
+        p_profile_id: profileId,
+        p_new_role: role,
+      });
+      if (error) throw error;
+      return { conversationId };
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Papel do membro atualizado' });
+    },
+    onError: (error: unknown) => {
+      toast({ title: setMemberRoleErrorMessage(error), variant: 'destructive' });
     },
   });
 }
