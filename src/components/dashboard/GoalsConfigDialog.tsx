@@ -26,6 +26,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { GoalsHistoryCard } from './GoalsHistoryCard';
 
 interface GoalsConfigDialogProps {
   open: boolean;
@@ -320,6 +321,13 @@ export function GoalsConfigDialog({ open, onOpenChange }: GoalsConfigDialogProps
                 </Card>
               );
             })}
+
+            {/*
+              O trigger `goals_configurations_historico` já grava cada versão da meta em
+              `goals_configuration_history`; sem esta lista o valor anterior saía da tela
+              junto com o Salvar.
+            */}
+            <GoalsHistoryCard profileId={profile?.id} enabled={open} />
 
             <div className="flex items-center justify-between pt-4 border-t">
               <Button variant="outline" onClick={handleReset} className="gap-2">
