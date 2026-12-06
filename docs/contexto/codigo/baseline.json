@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "435a7fac043dd5402c15e116335ede13122fdc8b",
+  "commit": "b23dc02cd0c02c54112b6c0180eb0136f250f569",
   "branch": "main",
-  "data_commit": "2026-12-06T00:48:16Z",
+  "data_commit": "2026-12-06T03:31:16Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b23dc02c",
+    "data": "2026-12-06",
+    "assunto": "feat(talkx): editor de template envia arquivo, não só URL (X095) (#3549)"
+   },
    {
     "sha": "435a7fac",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "19c2189a",
     "data": "2026-12-04",
     "assunto": "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)"
-   },
-   {
-    "sha": "ec408f2a",
-    "data": "2026-12-04",
-    "assunto": "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)"
    }
   ],
-  "arquivos_mudados_7d": 863,
+  "arquivos_mudados_7d": 866,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 430
+    "mudancas": 433
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15145,
-  "arquivos_codigo": 5417,
-  "linhas_codigo": 1000904,
+  "arquivos_total": 15146,
+  "arquivos_codigo": 5418,
+  "linhas_codigo": 1001094,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2984,
+  "testes": 2985,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2437,
-   "linhas": 414334
+   "arquivos": 2438,
+   "linhas": 414524
   },
   "src/config": {
    "arquivos": 3,

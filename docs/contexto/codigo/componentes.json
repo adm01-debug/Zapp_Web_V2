@@ -12351,14 +12351,14 @@
     "TalkXMediaDropzoneProps"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 286,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXMediaUpload"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -12497,7 +12497,7 @@
     "TalkXTemplateEditor"
    ],
    "export_default": null,
-   "linhas": 833,
+   "linhas": 864,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkX",

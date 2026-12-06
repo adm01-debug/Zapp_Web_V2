@@ -6958,6 +6958,7 @@
   ],
   "src/components/talkx/TalkXTemplateEditor.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/TalkXMediaDropzone.tsx",
    "src/components/talkx/TalkXMessageEditor.tsx",
    "src/components/talkx/TalkXMessagePreview.tsx",
    "src/components/talkx/TalkXTemplateTestDialog.tsx",
@@ -6966,6 +6967,7 @@
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/kit/useTalkXConfirm.tsx",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/useTalkXMediaUpload.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",

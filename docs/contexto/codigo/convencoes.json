@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2239)",
+   "co-localizado (__tests__) (2240)",
    "outro (262)",
    "co-localizado (*.test) (211)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(talkx): editor de template envia arquivo, não só URL (X095) (#3549)",
    "fix(functions): auto-close-conversations roda por cron (resolve o conflito da #3458) (#3570)",
    "fix(types-sync): adaptador do banco externo compila com a coluna anonymized_at (LGPD-1) (#3642)",
    "docs(pendencias): veredicto dos dois itens A2 (#3631)",
-   "fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)",
-   "feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)"
+   "fix(multiplix): confirmação de disparo mostra o nº de mensagens, não só o de empresas (#3627)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

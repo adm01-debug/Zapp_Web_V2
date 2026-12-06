@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "435a7fac043dd5402c15e116335ede13122fdc8b",
+  "sha": "b23dc02cd0c02c54112b6c0180eb0136f250f569",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 01:46 UTC",
-  "files_total": 14993,
-  "code_files": 8495,
-  "code_lines": 1283873
+  "generated_at": "2026-12-06 06:27 UTC",
+  "files_total": 14994,
+  "code_files": 8496,
+  "code_lines": 1284063
  },
  "version": "1.3.2",
- "facts_hash": "d984a1f5d1f78bd5",
+ "facts_hash": "6d2f27c9358b23d2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2618,
+   ".tsx": 2619,
    ".ts": 2146,
    ".mjs": 499,
    ".py": 125,
@@ -75322,7 +75322,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2439,
+  "components_count": 2440,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78888,8 +78888,8 @@
   },
   {
    "module": "src/components",
-   "files": 2437,
-   "lines": 414334,
+   "files": 2438,
+   "lines": 414524,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -96266,7 +96266,7 @@
    },
    {
     "file": "src/components/talkx/TalkXTemplateEditor.tsx",
-    "msg": "Informe uma URL de mídia HTTPS válida."
+    "msg": "Envie um arquivo ou informe uma URL de mídia HTTPS válida."
    },
    {
     "file": "src/components/talkx/TalkXTemplateEditor.tsx",
@@ -184777,6 +184777,22 @@
    {
     "file": "src/components/talkx/__tests__/TalkXTemplateEditor.states.test.tsx",
     "name": "usa o estado da consulta do pai: erro da chamada interna do hook não derruba biblioteca já carregada"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx",
+    "name": "X095 — editor de template envia arquivo (não só URL)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx",
+    "name": "com mídia ligada, o editor mostra o dropzone de upload, não um campo de URL solto"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx",
+    "name": "arquivo enviado vira a referência do bucket e o save a persiste"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx",
+    "name": "template antigo com URL https continua salvando pelo caminho "
    },
    {
     "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
@@ -354858,7 +354874,7 @@
   },
   "src/components/talkx/TalkXMediaDropzone.tsx": {
    "path": "src/components/talkx/TalkXMediaDropzone.tsx",
-   "lines": 279,
+   "lines": 286,
    "exports": [
     "interface TalkXMediaDropzoneProps",
     "function TalkXMediaDropzone"
@@ -355189,12 +355205,12 @@
   },
   "src/components/talkx/TalkXTemplateEditor.tsx": {
    "path": "src/components/talkx/TalkXTemplateEditor.tsx",
-   "lines": 833,
+   "lines": 864,
    "exports": [
     "function TalkXTemplateEditor"
    ],
    "errors": [
-    "Informe uma URL de mídia HTTPS válida.",
+    "Envie um arquivo ou informe uma URL de mídia HTTPS válida.",
     "Versão do template indisponível; reabra o editor"
    ],
    "params": [
@@ -358421,6 +358437,20 @@
     "sem erro e biblioteca vazia de verdade: aí sim o vazio",
     "com templates: a biblioteca mostra a lista, não o vazio",
     "usa o estado da consulta do pai: erro da chamada interna do hook não derruba biblioteca já carregada"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx",
+   "lines": 152,
+   "is_test": true,
+   "rule_comments": [
+    "escritos (validação de 16 MB, tipos do CAP-059, upload para o bucket privado"
+   ],
+   "tests": [
+    "X095 — editor de template envia arquivo (não só URL)",
+    "com mídia ligada, o editor mostra o dropzone de upload, não um campo de URL solto",
+    "arquivo enviado vira a referência do bucket e o save a persiste",
+    "template antigo com URL https continua salvando pelo caminho "
    ]
   },
   "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx": {
@@ -446146,10 +446176,23 @@
   }
  },
  "git": {
-  "sha": "435a7fac043dd5402c15e116335ede13122fdc8b",
+  "sha": "b23dc02cd0c02c54112b6c0180eb0136f250f569",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b23dc02",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): editor de template envia arquivo, não só URL (X095) (#3549)",
+    "files": [
+     "docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXMediaDropzone.tsx",
+     "src/components/talkx/TalkXTemplateEditor.tsx",
+     "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx"
+    ]
+   },
    {
     "sha": "435a7fa",
     "date": "2026-12-05",
@@ -446499,27 +446542,12 @@
      "src/hooks/analytics/useAIStats.ts",
      "src/hooks/analytics/useGoalsDashboard.ts"
     ]
-   },
-   {
-    "sha": "fd9867a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): aba validada ao perder papel, cache por usuário e dicionário de indicadores (DASH-016/017/006) (#3581)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "docs/dashboard/DICIONARIO-INDICADORES.md",
-     "docs/dashboard/README.md",
-     "src/components/dashboard/DashboardView.tsx",
-     "src/components/dashboard/__tests__/DashboardView.test.tsx",
-     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    6
+    5
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -446546,12 +446574,24 @@
     2
    ],
    [
-    "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-    2
+    "docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md",
+    1
    ],
    [
-    "src/hooks/dashboard/useScheduledReportConfigs.ts",
-    2
+    "docs/talkx/ESTADOS.md",
+    1
+   ],
+   [
+    "src/components/talkx/TalkXMediaDropzone.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/TalkXTemplateEditor.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx",
+    1
    ],
    [
     "ESTADO.md",
@@ -446583,18 +446623,6 @@
    ],
    [
     "docs/pendencias/normalizaa-a-o-de-sentimento-a2.md",
-    1
-   ],
-   [
-    "docs/pendencias/quem-pode-inscrever-terceiros-em-grupo-a2.md",
-    1
-   ],
-   [
-    "src/components/multiplix/__tests__/MultiplixView.contagem.test.tsx",
-    1
-   ],
-   [
-    "src/components/copilot/RadarPhase10Panel.tsx",
     1
    ]
   ]
