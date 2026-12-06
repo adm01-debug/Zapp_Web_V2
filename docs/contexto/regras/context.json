@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0512e7728a8b4e57c80676497ec9e859e5224055",
+  "sha": "e50e1cccc01df1771fcfd8477de9e0627a0c25af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 15:10 UTC",
+  "generated_at": "2026-12-06 15:30 UTC",
   "files_total": 15056,
   "code_files": 8558,
   "code_lines": 1291266
  },
  "version": "1.3.2",
- "facts_hash": "ce56076dd0b405f4",
+ "facts_hash": "02bc7c7162f52409",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -28165,7 +28165,7 @@
     "args": "p_since timestamptz DEFAULT NULL, p_until timestamptz DEFAULT NULL, p_queue uuid DEFAULT NULL, p_agent uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
+    "src": "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH effective AS MATERIALIZED ( SELECT public.is_admin_or_supervisor(auth.uid()) AS is_staff, CASE WHEN public.is_admin_or_supervisor(auth.uid()) THEN p_agent ELSE public.get_profile_id_for_user(auth.uid()) END AS agent ), estoque AS MATERIALIZED ( SELECT c.id, c.queue_id, c.assigned_to, c.conversation_status FROM contacts c, effective e WHERE (p_queue IS NULL OR c.queue_id = p_queue) AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent) AND c.deleted_at IS NULL ), sla_periodo AS ( SELECT DISTINCT ON (s.contact_id) s.contact_id, s.first_message_at, s.first_response_at, s.first_response_breached FROM conversation_sla s WHERE (p_since IS NULL OR s.first_message_at >= p_since) AND …",
@@ -49780,12 +49780,12 @@
    "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
    "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
    "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
-   "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "supabase/migrations/20261204100000_dash036_contagem_ativas.sql",
    "supabase/migrations/20261204120000_dash056_vigencia_metas.sql",
    "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
    "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
+   "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -252890,7 +252890,7 @@
     "args": "p_since timestamptz DEFAULT NULL, p_until timestamptz DEFAULT NULL, p_queue uuid DEFAULT NULL, p_agent uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
+    "src": "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH effective AS MATERIALIZED ( SELECT public.is_admin_or_supervisor(auth.uid()) AS is_staff, CASE WHEN public.is_admin_or_supervisor(auth.uid()) THEN p_agent ELSE public.get_profile_id_for_user(auth.uid()) END AS agent ), estoque AS MATERIALIZED ( SELECT c.id, c.queue_id, c.assigned_to, c.conversation_status FROM contacts c, effective e WHERE (p_queue IS NULL OR c.queue_id = p_queue) AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent) AND c.deleted_at IS NULL ), sla_periodo AS ( SELECT DISTINCT ON (s.contact_id) s.contact_id, s.first_message_at, s.first_response_at, s.first_response_breached FROM conversation_sla s WHERE (p_since IS NULL OR s.first_message_at >= p_since) AND …",
@@ -444594,10 +444594,6 @@
    "path": "supabase/migrations/20261204080000_dash013_pendentes_fila_agente.sql",
    "lines": 110
   },
-  "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql": {
-   "path": "supabase/migrations/20261204090000_dash051_sla_rate_elegibilidade.sql",
-   "lines": 103
-  },
   "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql": {
    "path": "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql",
    "lines": 86
@@ -444622,6 +444618,10 @@
    "path": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql",
    "lines": 125,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql": {
+   "path": "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
+   "lines": 103
   },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
@@ -448661,10 +448661,19 @@
   }
  },
  "git": {
-  "sha": "0512e7728a8b4e57c80676497ec9e859e5224055",
+  "sha": "e50e1cccc01df1771fcfd8477de9e0627a0c25af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e50e1cc",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)",
+    "files": [
+     "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql"
+    ]
+   },
    {
     "sha": "0512e77",
     "date": "2026-12-06",
@@ -449065,18 +449074,6 @@
      "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
      "src/components/inbox/chat/ChatInputArea.tsx"
     ]
-   },
-   {
-    "sha": "ead14f1",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(ai): churn deixa de chamar de \"IA\" um cálculo por regra (IA-006) (#3622)",
-    "files": [
-     "src/components/ai/ChurnPredictionDashboard.tsx",
-     "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
-     "src/components/ai/__tests__/ChurnPredictionDashboard.test.tsx",
-     "src/components/ai/churnRisk.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -449107,6 +449104,10 @@
    [
     "docs/DB-INVENTORY.md",
     2
+   ],
+   [
+    "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
+    1
    ],
    [
     "src/components/dashboard/SentimentAlertsDashboard.tsx",
@@ -449154,10 +449155,6 @@
    ],
    [
     "src/components/team-chat/__tests__/GroupManagementDialog.papel.test.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
     1
    ]
   ]

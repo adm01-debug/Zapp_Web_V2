@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0512e7728a8b4e57c80676497ec9e859e5224055` (2026-12-06T12:05:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e50e1cccc01df1771fcfd8477de9e0627a0c25af` (2026-12-06T15:28:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -412,7 +412,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99621 nós · 168528 arestas · 9048 comunidades · grafo do commit `0512e772`
+- 99621 nós · 168528 arestas · 9048 comunidades · grafo do commit `e50e1ccc`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), @tanstack/react-query (1245), lucide-react (1207), react (1173), TalkXSuppression.tsx (1096), validation.ts (683), vitest (668), ExternalProductManagement.tsx (643), ref_node_fs (623), DashboardView.tsx (616), ref_https (541), e2e-isolated-runtime.unit.mjs (444)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -555,6 +555,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `e50e1ccc` Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)
 - 2026-12-06 `0512e772` feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)
 - 2026-12-06 `9ef7d369` Histórico de alteração das metas aparece no diálogo de configuração (#3701)
 - 2026-12-06 `d327551e` Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)
@@ -569,7 +570,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `1392eeb5` Contatos: painel "Base completa" com os números do servidor (RPC contacts_stats_series) (#3693)
 - 2026-12-06 `835fa2d6` Telemetria ganha a aba "Sincronização CRM" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)
 - 2026-12-06 `5c094928` Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)
-- 2026-12-06 `10f89d79` feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

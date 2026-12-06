@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0512e7728a8b4e57c80676497ec9e859e5224055",
+  "commit": "e50e1cccc01df1771fcfd8477de9e0627a0c25af",
   "branch": "main",
-  "data_commit": "2026-12-06T12:05:04-03:00",
+  "data_commit": "2026-12-06T15:28:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e50e1ccc",
+    "data": "2026-12-06",
+    "assunto": "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)"
+   },
    {
     "sha": "0512e772",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "b23dc02c",
     "data": "2026-12-06",
     "assunto": "feat(talkx): editor de template envia arquivo, não só URL (X095) (#3549)"
-   },
-   {
-    "sha": "435a7fac",
-    "data": "2026-12-06",
-    "assunto": "fix(functions): auto-close-conversations roda por cron (resolve o conflito da #3458) (#3570)"
    }
   ],
-  "arquivos_mudados_7d": 949,
+  "arquivos_mudados_7d": 950,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
