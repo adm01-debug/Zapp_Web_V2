@@ -14694,6 +14694,14 @@ export type Database = {
         Returns: number
       }
       reassign_overloaded_agents: { Args: never; Returns: number }
+      messages_heatmap_day_hour: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          dia_semana: number
+          hora: number
+          total: number
+        }[]
+      }
       messages_daily_counts: {
         Args: { p_from: string; p_to: string }
         Returns: { dia: string; total: number }[]

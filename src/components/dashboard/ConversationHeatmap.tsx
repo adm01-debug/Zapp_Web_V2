@@ -51,25 +51,28 @@ const DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const DAYS_FULL = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 
-// Generate heatmap data from real messages
+// DASH-035 — a contagem vem pronta do banco (`messages_heatmap_day_hour`).
+// Antes, o componente lia `messages.created_at` dos 30 dias crus e contava aqui:
+// o PostgREST devolve no máximo 1.000 linhas, então o mapa parava de contar
+// justamente nas contas com mais tráfego, sem aviso.
 function useHeatmapData() {
   return useQuery({
     queryKey: ['conversation-heatmap'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('messages')
-        .select('created_at')
-        .gte('created_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString());
-      
+      const agora = new Date();
+      const { data, error } = await supabase.rpc('messages_heatmap_day_hour', {
+        p_from: new Date(agora.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString(),
+        p_to: agora.toISOString(),
+      });
+
       if (error) throw error;
-      
+
       const heatmap: HeatmapData[] = [];
       const counts = new Map<string, number>();
-      
-      (data || []).forEach(m => {
-        const d = new Date(m.created_at);
-        const key = `${d.getDay()}-${d.getHours()}`;
-        counts.set(key, (counts.get(key) || 0) + 1);
+
+      (data || []).forEach((row) => {
+        const key = `${row.dia_semana}-${row.hora}`;
+        counts.set(key, Number(row.total) || 0);
       });
       
       for (let day = 0; day < 7; day++) {
