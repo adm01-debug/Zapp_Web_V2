@@ -963,16 +963,17 @@
    "nome": "auto-close-conversations",
    "entrada": "supabase/functions/auto-close-conversations/index.ts",
    "arquivos": 1,
-   "linhas": 217,
+   "linhas": 259,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
     "auto_close_config",
     "contacts",
-    "conversation_closures",
     "messages"
    ],
    "rpcs": [
+    "close_conversation_atomic",
+    "get_auto_close_conversations_cron_secret",
     "is_admin_or_supervisor"
    ],
    "env": [],
@@ -985,8 +986,8 @@
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
    "testes": 1
   },
   {

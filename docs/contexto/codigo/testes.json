@@ -25315,11 +25315,11 @@
   {
    "arquivo": "supabase/functions/auto-close-conversations/index.test.ts",
    "tipo": "unit",
-   "linhas": 342,
+   "linhas": 439,
    "testa": [
     "supabase/functions/auto-close-conversations/index.ts"
    ],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "supabase/functions/automation-suggest-reply/index.test.ts",

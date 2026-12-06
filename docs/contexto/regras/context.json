@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c59d5f155c518f9efd5d562c706a8dc54d9a297a",
+  "sha": "435a7fac043dd5402c15e116335ede13122fdc8b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-05 20:44 UTC",
-  "files_total": 14992,
-  "code_files": 8494,
-  "code_lines": 1283639
+  "generated_at": "2026-12-06 01:46 UTC",
+  "files_total": 14993,
+  "code_files": 8495,
+  "code_lines": 1283873
  },
  "version": "1.3.2",
- "facts_hash": "3a6abbea76702bb9",
+ "facts_hash": "d984a1f5d1f78bd5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3104,
+   ".sql": 3105,
    ".tsx": 2618,
    ".ts": 2146,
    ".mjs": 499,
@@ -36423,6 +36423,35 @@
      "v_personalized"
     ]
    },
+   "get_auto_close_conversations_cron_secret": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
+   "trigger_auto_close_conversations": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cron_secret text; BEGIN SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: segredo dedicado ausente no Vault'; END IF; PERFORM net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/auto-close-conversations', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', v_cron_secret ), body := '{}'::jsonb, timeout_milliseconds := 30000 ); END;",
+    "raises": [
+     "auto_close_conversations: segredo dedicado ausente no Vault"
+    ],
+    "tables": [
+     "v_cron_secret",
+     "vault"
+    ]
+   },
    "talkx_current_profile_id": {
     "args": "",
     "returns": "uuid",
@@ -47310,6 +47339,12 @@
     "schedule": "*/2 * * * *",
     "body": "SELECT public.trigger_due_scheduled_report_configs()",
     "src": "supabase/migrations/20261120080000_scheduled_report_cron.sql"
+   },
+   {
+    "job": "auto-close-conversations-trigger",
+    "schedule": "*/15 * * * *",
+    "body": "SELECT public.trigger_auto_close_conversations()",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
    }
   ],
   "views": {
@@ -49740,6 +49775,7 @@
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
    "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+   "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
    "supabase/migrations/20261202150000_dash020_sentiment_alerts_sem_dado_sensivel.sql",
@@ -65541,6 +65577,38 @@
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_auto_close_conversations_cron_secret",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_auto_close_conversations_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "resolve_contact_guard_actor",
@@ -71226,6 +71294,11 @@
     "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
    },
    {
+    "function": "trigger_auto_close_conversations",
+    "msg": "auto_close_conversations: segredo dedicado ausente no Vault",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
     "function": "prevent_profile_privilege_escalation",
     "msg": "Only administrators can modify role, permissions, or access_level",
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
@@ -72559,7 +72632,6 @@
     "tables": [
      "auto_close_config",
      "contacts",
-     "conversation_closures",
      "messages",
      "profiles"
     ],
@@ -80244,7 +80316,7 @@
   {
    "module": "supabase/functions",
    "files": 460,
-   "lines": 138710,
+   "lines": 138849,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -80483,8 +80555,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1197,
-   "lines": 121683,
+   "files": 1198,
+   "lines": 121778,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -81457,9 +81529,6 @@
      "src/hooks/analytics/goalCounts.ts",
      "src/hooks/chat/useConversationHistoryTimeline.ts",
      "supabase/functions/crm-integration/index.ts"
-    ],
-    "insert": [
-     "supabase/functions/auto-close-conversations/index.ts"
     ]
    },
    "conversation_events": {
@@ -85893,7 +85962,8 @@
     "supabase/migrations/20260827180000_guard_clear_login_attempts.sql"
    ],
    "close_conversation_atomic": [
-    "src/components/inbox/CloseConversationDialog.tsx"
+    "src/components/inbox/CloseConversationDialog.tsx",
+    "supabase/functions/auto-close-conversations/index.ts"
    ],
    "commit_copilot_tick": [
     "supabase/functions/_shared/copilot-tick.ts"
@@ -86044,6 +86114,9 @@
    ],
    "get_ai_jobs_cron_secret": [
     "supabase/functions/ai-jobs-worker/index.ts"
+   ],
+   "get_auto_close_conversations_cron_secret": [
+    "supabase/functions/auto-close-conversations/index.ts"
    ],
    "get_avatars_refresh_cron_secret": [
     "supabase/functions/batch-fetch-avatars/index.ts"
@@ -108286,6 +108359,10 @@
    {
     "file": "supabase/functions/auth-login/index.ts",
     "text": "(possivelmente AAL2) e não pode receber nem trocar por estes tokens."
+   },
+   {
+    "file": "supabase/functions/auto-close-conversations/index.ts",
+    "text": "apenas na ausência do env deixaria o cron 401 para sempre caso `CRON_SECRET`"
    },
    {
     "file": "supabase/functions/automation-suggest-reply/index.ts",
@@ -138612,6 +138689,12 @@
     "field": "status",
     "value": "number",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/auto-close-conversations/index.ts",
+    "field": "conversation_status",
+    "value": "open",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/automation-suggest-reply/index.ts",
@@ -231545,6 +231628,14 @@
    },
    {
     "file": "supabase/functions/auto-close-conversations/index.test.ts",
+    "name": "PK-22: sem CRON_SECRET (env), cron secret dedicado do Vault autoriza (200)"
+   },
+   {
+    "file": "supabase/functions/auto-close-conversations/index.test.ts",
+    "name": "PK-22: Vault sem o segredo (RPC com erro) não autoriza o cron → 401"
+   },
+   {
+    "file": "supabase/functions/auto-close-conversations/index.test.ts",
     "name": "R2-API-022: usuário comum (JWT válido, papel ausente) → 403 e nenhum scan/efeito"
    },
    {
@@ -231565,11 +231656,15 @@
    },
    {
     "file": "supabase/functions/auto-close-conversations/index.test.ts",
+    "name": "PK-01: a busca de conversas stale filtra status open/waiting, exclui deletados e limita o lote"
+   },
+   {
+    "file": "supabase/functions/auto-close-conversations/index.test.ts",
     "name": "R2-API-028: mensagem de fechamento falha → NÃO conta encerramento"
    },
    {
     "file": "supabase/functions/auto-close-conversations/index.test.ts",
-    "name": "R2-API-028: insert do fechamento falha (ex.: já fechado no dia) → NÃO conta encerramento"
+    "name": "R2-API-028/PK-02: RPC close_conversation_atomic falha (ex.: já fechado) → NÃO conta encerramento e não manda despedida nem desatribui"
    },
    {
     "file": "supabase/functions/auto-close-conversations/index.test.ts",
@@ -259679,6 +259774,35 @@
      "v_personalized"
     ]
    },
+   "get_auto_close_conversations_cron_secret": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
+   "trigger_auto_close_conversations": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cron_secret text; BEGIN SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: segredo dedicado ausente no Vault'; END IF; PERFORM net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/auto-close-conversations', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', v_cron_secret ), body := '{}'::jsonb, timeout_milliseconds := 30000 ); END;",
+    "raises": [
+     "auto_close_conversations: segredo dedicado ausente no Vault"
+    ],
+    "tables": [
+     "v_cron_secret",
+     "vault"
+    ]
+   },
    "talkx_current_profile_id": {
     "args": "",
     "returns": "uuid",
@@ -265659,6 +265783,11 @@
     "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
    },
    {
+    "function": "trigger_auto_close_conversations",
+    "msg": "auto_close_conversations: segredo dedicado ausente no Vault",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
     "function": "prevent_profile_privilege_escalation",
     "msg": "Only administrators can modify role, permissions, or access_level",
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
@@ -266318,6 +266447,10 @@
    {
     "file": "supabase/functions/assistant-gateway/index.ts",
     "limit": "5"
+   },
+   {
+    "file": "supabase/functions/auto-close-conversations/index.ts",
+    "limit": "200"
    },
    {
     "file": "supabase/functions/batch-fetch-avatars/index.ts",
@@ -268835,6 +268968,7 @@
       "compara:src/hooks/inbox/chipCounts.ts",
       "escreve:src/adapters/evolutionAdapter.ts",
       "filtra:src/hooks/crm/useAgents.ts",
+      "filtra:supabase/functions/auto-close-conversations/index.ts",
       "filtra:supabase/functions/voice-copilot-action/index.ts"
      ],
      "resolved": [
@@ -274609,6 +274743,7 @@
    "supabase/migrations/20261129181000_x038_atributos_em_lotes.sql",
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
+   "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
    "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
    "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql",
@@ -274831,6 +274966,7 @@
    "force_conversation_closure_author",
    "get_ai_jobs_cron_secret",
    "get_ai_usage_outbox_drain_cron_secret",
+   "get_auto_close_conversations_cron_secret",
    "get_avatars_refresh_cron_secret",
    "get_channel_credentials",
    "get_channel_credentials_safe",
@@ -275130,6 +275266,7 @@
    "trg_talkx_increment_template_use_count",
    "trg_user_sessions_auth_session_guard",
    "trigger_ai_jobs_tick",
+   "trigger_auto_close_conversations",
    "trigger_crm_sync_outbox",
    "trigger_due_scheduled_report_configs",
    "trigger_pending_multiplix_dispatches",
@@ -290636,6 +290773,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_auto_close_conversations_cron_secret",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_auto_close_conversations_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
    },
    {
     "kind": "grant",
@@ -424043,27 +424212,36 @@
   },
   "supabase/functions/auto-close-conversations/index.test.ts": {
    "path": "supabase/functions/auto-close-conversations/index.test.ts",
-   "lines": 342,
+   "lines": 439,
    "is_test": true,
+   "rule_comments": [
+    "* Toda chamada de builder (eq/lt/not/in/is/limit/order) por tabela, com os argumentos — prova do filtro aplicado. */"
+   ],
    "tests": [
     "R2-API-022: sem identidade → 401 e nenhum scan/efeito",
     "R2-API-022: x-cron-secret inválido → 401 e nenhum scan/efeito",
     "R2-API-022: ${CRON_SECRET_ENV} vazio não habilita cron → 401 (fail-closed)",
+    "PK-22: sem CRON_SECRET (env), cron secret dedicado do Vault autoriza (200)",
+    "PK-22: Vault sem o segredo (RPC com erro) não autoriza o cron → 401",
     "R2-API-022: usuário comum (JWT válido, papel ausente) → 403 e nenhum scan/efeito",
     "R2-API-022: JWT inválido/vencido → 401 e nenhum scan/efeito",
     "R2-API-022: admin/supervisor → autorizado e o scan roda (200)",
     "R2-API-022: x-cron-secret válido → autorizado e o scan roda (200)",
     "R2-API-022: fluxo autorizado encerra conversas stale (mensagem + fechamento + desatribuição)",
+    "PK-01: a busca de conversas stale filtra status open/waiting, exclui deletados e limita o lote",
     "R2-API-028: mensagem de fechamento falha → NÃO conta encerramento",
-    "R2-API-028: insert do fechamento falha (ex.: já fechado no dia) → NÃO conta encerramento",
+    "R2-API-028/PK-02: RPC close_conversation_atomic falha (ex.: já fechado) → NÃO conta encerramento e não manda despedida nem desatribui",
     "R2-API-028: desatribuição falha → NÃO conta encerramento",
     "R2-API-028: contagem é por conversa — 1 fecha, 1 falha",
     "R2-API-028: conversa sem falha continua contando (guarda de regressão)"
+   ],
+   "pagination": [
+    "200"
    ]
   },
   "supabase/functions/auto-close-conversations/index.ts": {
    "path": "supabase/functions/auto-close-conversations/index.ts",
-   "lines": 217,
+   "lines": 259,
    "exports": [
     "const CRON_SECRET_HEADER",
     "const CRON_SECRET_ENV",
@@ -424084,10 +424262,6 @@
      "op": "insert"
     },
     {
-     "table": "conversation_closures",
-     "op": "insert"
-    },
-    {
      "table": "contacts",
      "op": "update"
     }
@@ -424098,6 +424272,8 @@
     ],
     "contacts": [
      "assigned_to",
+     "conversation_status",
+     "deleted_at",
      "id",
      "name",
      "phone",
@@ -424105,7 +424281,22 @@
     ]
    },
    "rpc": [
+    "close_conversation_atomic",
+    "get_auto_close_conversations_cron_secret",
     "is_admin_or_supervisor"
+   ],
+   "status_values": [
+    {
+     "field": "conversation_status",
+     "value": "open",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "apenas na ausência do env deixaria o cron 401 para sempre caso `CRON_SECRET`"
+   ],
+   "pagination": [
+    "200"
    ],
    "uses_service_role": true
   },
@@ -441865,6 +442056,11 @@
    "path": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
    "lines": 116
   },
+  "supabase/migrations/20261130150000_auto_close_conversations_cron.sql": {
+   "path": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+   "lines": 95,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql": {
    "path": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "lines": 147,
@@ -445950,10 +446146,24 @@
   }
  },
  "git": {
-  "sha": "c59d5f155c518f9efd5d562c706a8dc54d9a297a",
+  "sha": "435a7fac043dd5402c15e116335ede13122fdc8b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "435a7fa",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(functions): auto-close-conversations roda por cron (resolve o conflito da #3458) (#3570)",
+    "files": [
+     "ESTADO.md",
+     "scripts/db-audit/known-violations.json",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/auto-close-conversations/index.test.ts",
+     "supabase/functions/auto-close-conversations/index.ts",
+     "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
+    ]
+   },
    {
     "sha": "c59d5f1",
     "date": "2026-12-05",
@@ -446304,21 +446514,12 @@
      "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
      "src/hooks/dashboard/useScheduledReportConfigs.ts"
     ]
-   },
-   {
-    "sha": "2be52d8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(dashboard): registra DASH-060 e DASH-079 como implementados (#3580)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    7
+    6
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -446353,6 +446554,30 @@
     2
    ],
    [
+    "ESTADO.md",
+    1
+   ],
+   [
+    "scripts/db-audit/known-violations.json",
+    1
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    1
+   ],
+   [
+    "supabase/functions/auto-close-conversations/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/auto-close-conversations/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+    1
+   ],
+   [
     "src/adapters/evolutionAdapter.ts",
     1
    ],
@@ -446370,30 +446595,6 @@
    ],
    [
     "src/components/copilot/RadarPhase10Panel.tsx",
-    1
-   ],
-   [
-    "src/components/copilot/RadarPhase8Panel.tsx",
-    1
-   ],
-   [
-    "src/components/copilot/RadarPhase8to15Panel.tsx",
-    1
-   ],
-   [
-    "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatInputArea.tsx",
-    1
-   ],
-   [
-    "src/components/ai/ChurnPredictionDashboard.tsx",
-    1
-   ],
-   [
-    "src/components/ai/__tests__/ChurnPredictionDashboard.natureza.test.tsx",
     1
    ]
   ]

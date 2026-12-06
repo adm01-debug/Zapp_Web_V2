@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1197,
+ "migrations": 1198,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -283,6 +283,7 @@
   "force_conversation_closure_author",
   "get_ai_jobs_cron_secret",
   "get_ai_usage_outbox_drain_cron_secret",
+  "get_auto_close_conversations_cron_secret",
   "get_avatars_refresh_cron_secret",
   "get_channel_credentials",
   "get_channel_credentials_safe",
@@ -650,6 +651,7 @@
   "trg_talkx_recipients_failed_at",
   "trg_user_sessions_auth_session_guard",
   "trigger_ai_jobs_tick",
+  "trigger_auto_close_conversations",
   "trigger_crm_sync_outbox",
   "trigger_due_scheduled_report_configs",
   "trigger_pending_multiplix_dispatches",
@@ -1870,6 +1872,11 @@
    "agenda": "3-53/10 * * * *",
    "migration": "20261103223000_ai_usage_outbox_drain_cron.sql",
    "chama_edge": "ai-usage-outbox-drain"
+  },
+  {
+   "nome": "auto-close-conversations-trigger",
+   "agenda": "*/15 * * * *",
+   "migration": "20261130150000_auto_close_conversations_cron.sql"
   },
   {
    "nome": "avatars-refresh",
@@ -9148,7 +9155,6 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
-    "auto-close-conversations",
     "crm-integration"
    ],
    "triggers": [
@@ -33222,7 +33228,7 @@
   {
    "nome": "close_conversation_atomic",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "commit_copilot_tick",
@@ -33426,6 +33432,11 @@
   },
   {
    "nome": "get_ai_jobs_cron_secret",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_auto_close_conversations_cron_secret",
    "definida": true,
    "usada_em": 1
   },

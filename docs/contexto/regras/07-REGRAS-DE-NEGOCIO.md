@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c59d5f155c` · branch `main` · 2026-12-05 20:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `435a7fac04` · branch `main` · 2026-12-06 01:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1207,7 +1207,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_department_whatsapp_credentials` | access_denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `get_team_inbox` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +760 linhas — lista completa em `context.json` | | |
+| … +761 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4433,6 +4433,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 5 | `supabase/functions/ai-suggest-reply/index.ts` |
 | 1 | `supabase/functions/assistant-gateway/index.ts` |
 | 5 | `supabase/functions/assistant-gateway/index.ts` |
+| 200 | `supabase/functions/auto-close-conversations/index.ts` |
 | 500 | `supabase/functions/batch-fetch-avatars/index.ts` |
 | 1 | `supabase/functions/chatbot-l1/index.ts` |
 | 15 | `supabase/functions/chatbot-l1/index.ts` |
@@ -4841,7 +4842,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24389 testes em 2588 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24392 testes em 2588 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5667,4 +5668,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | E-mail e sites aparecem como texto, sem link (regra: nenhuma informação sai | `src/components/inbox/contact-details/EvolutionContactProfileSection.tsx` |
 | - o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a | `src/components/inbox/contact-details/LeadRiskScorePanel.tsx` |
 | O rascunho abre com o texto da promessa como título (editável) e prazo | `src/components/inbox/contact-details/PromessaTarefaRascunho.tsx` |
-| … +1986 linhas — lista completa em `context.json` | |
+| … +1987 linhas — lista completa em `context.json` | |

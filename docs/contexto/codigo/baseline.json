@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c59d5f155c518f9efd5d562c706a8dc54d9a297a",
+  "commit": "435a7fac043dd5402c15e116335ede13122fdc8b",
   "branch": "main",
-  "data_commit": "2026-12-05T17:28:26-03:00",
+  "data_commit": "2026-12-06T00:48:16Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "435a7fac",
+    "data": "2026-12-06",
+    "assunto": "fix(functions): auto-close-conversations roda por cron (resolve o conflito da #3458) (#3570)"
+   },
    {
     "sha": "c59d5f15",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "ec408f2a",
     "data": "2026-12-04",
     "assunto": "fix(team-chat): monta o skip link E86 e dá alvo real a ele (#3624)"
-   },
-   {
-    "sha": "6c13139f",
-    "data": "2026-12-04",
-    "assunto": "fix(dashboard): reativar relatório recalcula o envio e excluir confirma a remoção (DASH-087) (#3564)"
    }
   ],
-  "arquivos_mudados_7d": 981,
+  "arquivos_mudados_7d": 863,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 754
+    "mudancas": 750
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15144,
+  "arquivos_total": 15145,
   "arquivos_codigo": 5417,
-  "linhas_codigo": 1000765,
+  "linhas_codigo": 1000904,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -326,8 +326,8 @@
   "hooks": 557,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1197,
-  "cron_jobs": 34,
+  "migrations": 1198,
+  "cron_jobs": 35,
   "testes": 2984,
   "workflows": 26,
   "scripts": 459,
@@ -828,7 +828,7 @@
   },
   "supabase/functions": {
    "arquivos": 460,
-   "linhas": 138710
+   "linhas": 138849
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -954,7 +954,7 @@
   }
  ],
  "qualidade": {
-  "any": 405,
+  "any": 406,
   "console_log": 506,
   "ts_ignore": 0,
   "eslint_disable": 1,
@@ -1180,9 +1180,9 @@
   },
   {
    "arquivo": "supabase/functions/auto-close-conversations/index.test.ts",
-   "linha": 48,
+   "linha": 56,
    "tipo": "TODO",
-   "texto": "acesso de tabela, insert e update — é"
+   "texto": "acesso de tabela, insert, update e"
   },
   {
    "arquivo": "supabase/functions/classify-emoji/index.ts",
@@ -1315,7 +1315,6 @@
    "ai-objection-handler",
    "ai-price-anchor",
    "ai-product-recommendation",
-   "auto-close-conversations",
    "cleanup-rate-limit-logs",
    "copilot-live",
    "create-user",
