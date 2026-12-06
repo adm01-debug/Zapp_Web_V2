@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4ca1b6d7b` · branch `main` · 2026-12-06 08:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d3c3023d9` · branch `main` · 2026-12-06 08:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4842,7 +4842,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24409 testes em 2591 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24413 testes em 2591 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5137,6 +5137,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/tabs/__tests__/NotesTab.test.tsx` | 17 | NotesTab · mostra a nota na categoria correta · extrai a tag entre colchetes de uma objeção · adicionar um  … |
 | `src/components/monitoring/__tests__/useConnectionIncidents.test.ts` | 17 | derivação — uptime 24 h por conexão · calcula o percentual saudável por conexão e ignora check fora da janela · sem nenhum check na janela, o percentual é null (nunca 100%) · derivação — incidentes … |
 | `src/components/onboarding/__tests__/TourOverlay.a11y.test.tsx` | 17 | SHELL-05 — sem alvo de tour no DOM (casco do celular) o tour não abre · não abre cartão nenhum e não avança sozinho pelos passos vazios · o WelcomeModal esconde  · o WelcomeModal mostra o botão quando os alvos existem e ele dispara o tour … |
+| `src/components/settings/__tests__/SettingsView.test.tsx` | 17 | SettingsView — guard das abas staff-only (RBAC) · agente: nenhum dos 11 paineis staff-only monta no DOM · agente: nenhuma das 11 abas staff-only aparece na barra · não existe mais o salvar global no cabeçalho (a aba Aparência é dona do salvar) … |
 | `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
 | `src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx` | 17 | TeamChatHeader — fixar/arquivar · sem callback não há item (nem placeholder desabilitado) · itens habilitados disparam o callback e o rótulo segue o estado · TeamChatHeader — renomear, sair, transferir … |
@@ -5145,7 +5146,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
-| `src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts` | 17 | normalizarResumo · devolve estrutura vazia quando a RPC não retorna nada · converte números em texto e ignora itens inválidos · ordena funções por reservado e dias por data … |
 | … +2291 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

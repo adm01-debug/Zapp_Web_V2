@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e4ca1b6d7b7e063b45783eacba1cdbc286fe17aa` (2026-12-06T08:39:13Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d3c3023d94d1c252aca891385fd437b6f4ed145` (2026-12-06T08:52:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15151 |
 | arquivos_codigo | 5423 |
-| linhas_codigo | 1001686 |
+| linhas_codigo | 1001727 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -107,7 +107,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/reports | 1 | 1 | 10 | 19 | 3 | 9 |
 | components/schedule | 1 | 1 | 1 | 17 | 2 | 7 |
 | components/security | 2 | 2 | 27 | 35 | 6 | 18 |
-| components/settings | 2 | 2 | 45 | 49 | 8 | 30 |
+| components/settings | 2 | 2 | 45 | 50 | 9 | 31 |
 | components/sla | 0 | 0 | 6 | 18 | 2 | 10 |
 | components/talkx | 1 | 2 | 117 | 94 | 7 | 25 |
 | components/tasks | 1 | 1 | 52 | 27 | 2 | 11 |
@@ -410,8 +410,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99362 nós · 167776 arestas · 8877 comunidades · grafo do commit `e4ca1b6d`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1512), cn (1350), react (1304), vitest (1084), ExternalProductManagement.tsx (701), validation.ts (694), client.ts (623), ref_node_fs (616), ref_https (562), react-router-dom (508), chat.ts (442)
+- 99362 nós · 167778 arestas · 8844 comunidades · grafo do commit `6d3c3023`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1416), lucide-react (1204), react (1004), vitest (947), ExternalProductManagement.tsx (671), ref_node_fs (643), client.ts (635), cn (612), validation.ts (575), @tanstack/react-query (540), ref_https (530)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -553,6 +553,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `6d3c3023` Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)
 - 2026-12-06 `e4ca1b6d` Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)
 - 2026-12-06 `c1853a36` chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)
 - 2026-12-06 `4821c4dc` Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)
@@ -567,7 +568,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `6696d690` fix(inbox): compositor trava o envio na janela de manutenção e diz o motivo (E02) (#3621)
 - 2026-12-05 `d1642310` ⬆️ ci: Bump the actions-misc group across 1 directory with 2 updates (#3464)
 - 2026-12-05 `e826eb79` ⬆️ ci: Bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#3465)
-- 2026-12-05 `282212d9` ⬆️ ci: Bump the codeql-action group across 1 directory with 3 updates (#3463)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

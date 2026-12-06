@@ -7217,6 +7217,7 @@
    "importado_por_outros_modulos": [
     "components/inbox",
     "components/performance",
+    "components/settings",
     "pages",
     "pages/admin"
    ],
@@ -7246,7 +7247,7 @@
    "modulo": "components/settings",
    "arquivos": 45,
    "testes": 47,
-   "linhas": 8004,
+   "linhas": 8014,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -7271,6 +7272,7 @@
     "useConnectionsRealtime",
     "useCustomShortcuts",
     "useDensity",
+    "useDeviceDetection",
     "useEvolutionApi",
     "useEvolutionApiCore",
     "useEvolutionGroups",
@@ -7323,7 +7325,8 @@
     "detect-new-device",
     "elevenlabs-dialogue",
     "elevenlabs-sfx",
-    "elevenlabs-voice-design"
+    "elevenlabs-voice-design",
+    "revoke-auth-sessions"
    ],
    "tabelas": [
     "agent_skills",
@@ -7353,6 +7356,7 @@
     "sla_configurations",
     "sla_rules",
     "stickers",
+    "user_devices",
     "user_roles",
     "user_settings",
     "whatsapp_connections"
@@ -7441,6 +7445,7 @@
     "components/layout",
     "components/notifications",
     "components/nps",
+    "components/security",
     "components/theme",
     "components/ui",
     "components/voice",

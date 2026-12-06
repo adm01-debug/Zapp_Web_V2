@@ -12551,11 +12551,11 @@
   {
    "arquivo": "src/components/settings/__tests__/SettingsView.test.tsx",
    "tipo": "unit",
-   "linhas": 220,
+   "linhas": 251,
    "testa": [
     "src/components/settings/SettingsView.tsx"
    ],
-   "casos": 12
+   "casos": 15
   },
   {
    "arquivo": "src/components/settings/__tests__/SkillBasedRoutingSettings.skills-assign.test.tsx",

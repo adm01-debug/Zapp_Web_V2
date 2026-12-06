@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e4ca1b6d7b7e063b45783eacba1cdbc286fe17aa",
+  "commit": "6d3c3023d94d1c252aca891385fd437b6f4ed145",
   "branch": "main",
-  "data_commit": "2026-12-06T08:39:13Z",
+  "data_commit": "2026-12-06T08:52:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d3c3023",
+    "data": "2026-12-06",
+    "assunto": "Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)"
+   },
    {
     "sha": "e4ca1b6d",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ffb31854",
     "data": "2026-12-04",
     "assunto": "feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)"
-   },
-   {
-    "sha": "16c6dcf0",
-    "data": "2026-12-04",
-    "assunto": "feat(dashboard): DASH-056 metas com vigência histórica (#3583)"
    }
   ],
-  "arquivos_mudados_7d": 855,
+  "arquivos_mudados_7d": 857,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15151,
   "arquivos_codigo": 5423,
-  "linhas_codigo": 1001686,
+  "linhas_codigo": 1001727,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2442,
-   "linhas": 414972
+   "linhas": 415013
   },
   "src/config": {
    "arquivos": 3,

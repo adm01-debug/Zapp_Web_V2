@@ -10591,7 +10591,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -11273,7 +11273,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 314,
    "dominio": "components/settings",
    "hooks_locais": [
     "useOnboarding",

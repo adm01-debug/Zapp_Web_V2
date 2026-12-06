@@ -8041,6 +8041,7 @@
     "useContext",
     "useCustomShortcuts",
     "useDensity",
+    "useDeviceDetection",
     "useEffect",
     "useEvolutionApi",
     "useEvolutionApiCore",
@@ -8098,6 +8099,7 @@
     "useConnectionsRealtime",
     "useCustomShortcuts",
     "useDensity",
+    "useDeviceDetection",
     "useEvolutionApi",
     "useEvolutionApiCore",
     "useEvolutionGroups",
@@ -8156,6 +8158,7 @@
     "queue_skill_requirements",
     "queues",
     "stickers",
+    "user_devices",
     "user_roles",
     "user_settings",
     "whatsapp_connections"
@@ -8178,7 +8181,8 @@
     "detect-new-device",
     "elevenlabs-dialogue",
     "elevenlabs-sfx",
-    "elevenlabs-voice-design"
+    "elevenlabs-voice-design",
+    "revoke-auth-sessions"
    ],
    "canais_realtime": [
     "chat-reactions:${messageId}"
@@ -8200,7 +8204,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 172
   },
   {
    "id": "sla",

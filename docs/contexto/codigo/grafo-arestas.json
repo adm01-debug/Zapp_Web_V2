@@ -6480,6 +6480,7 @@
    "src/components/layout/PageTemplate.tsx",
    "src/components/notifications/NotificationSettingsPanel.tsx",
    "src/components/nps/NPSDashboard.tsx",
+   "src/components/security/DevicesPanel.tsx",
    "src/components/settings/AIProvidersManager.tsx",
    "src/components/settings/AppearanceSettings.tsx",
    "src/components/settings/AssistantProfileSettings.tsx",
