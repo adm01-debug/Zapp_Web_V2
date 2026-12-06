@@ -26,7 +26,10 @@ export type RuleField =
   | 'consent_status' | 'lead_score' | 'risk_score' | 'ai_priority' | 'ai_sentiment'
   | 'lead_origin' | 'updated_at' | 'created_at' | 'email'
   | 'city' | 'state' | 'assigned_to' | 'group_category'
-  | 'real_sector' | 'real_uf';
+  | 'real_sector' | 'real_uf'
+  // X126: colunas da projeção talkx_contact_attributes (X037/X040), aceitas pelo
+  // motor de audiência desde a migration 20261206210000.
+  | 'relationship_stage' | 'rfm_segment';
 export type RuleOp =
   | 'eq' | 'neq' | 'contains' | 'not_contains' | 'gt' | 'gte' | 'lt' | 'lte'
   | 'in_last_days' | 'not_in_last_days' | 'is_set' | 'is_empty';
@@ -82,6 +85,11 @@ export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'arr
   // Valores canônicos dos grupos (mesma lista que classifica public.contacts.group_category),
   // para a regra nunca oferecer categoria que o banco não guarda.
   { value: 'group_category', label: 'Grupo', kind: 'enum', category: 'basico', options: GROUP_CATEGORIES.map((c) => c.value) },
+  // X126 — estágio no funil e segmento RFM vêm da projeção do CRM 360
+  // (`relationship_stage` / `rfm_segment`), preenchida pela X037/X038. Texto livre de
+  // igualdade porque só o valor gravado faz sentido; o motor aceita os dois campos.
+  { value: 'relationship_stage', label: 'Estágio no funil', kind: 'text', category: 'comercial' },
+  { value: 'rfm_segment', label: 'Segmento RFM', kind: 'text', category: 'comercial' },
   { value: 'email', label: 'E-mail', kind: 'text', category: 'basico' },
   { value: 'channel_type', label: 'Canal de origem', kind: 'text', category: 'basico' },
   // Origem do lead: nada preenche contacts.lead_origin de forma padronizada no

@@ -22,11 +22,11 @@ import {
  *
  * Campo cuja coluna da projeção ainda não entra no motor continua na ordem do
  * mock, DESABILITADO com "sem dados ainda" (A9) — em vez de sumir quando não há
- * dado. A lista de campos aceitos pelo motor é a
- * whitelist da migration `20261002391230_talkx_audience_rpc.sql` (linhas
- * 140-163): mandar um campo fora dela derruba a consulta com
+ * dado. A lista de campos aceitos pelo motor é a whitelist de
+ * `talkx_audience_query`: mandar um campo fora dela derruba a consulta com
  * `invalid_talkx_audience_field`, então um controle sem coluna nunca emite
- * regra.
+ * regra. X126 (06/12/2026): estágio no funil e RFM entraram no motor pela
+ * `20261206210000`, lendo `relationship_stage` e `rfm_segment` da projeção.
  */
 
 /** Rótulo único do estado "a coluna ainda não tem dado" (A9). */
@@ -49,11 +49,11 @@ export interface AudienceFilterSpec {
 const AUDIENCE_FILTERS: AudienceFilterSpec[] = [
   { key: 'contact_status', label: 'Status do contato', field: 'conversation_status' },
   { key: 'company', label: 'Empresa', field: 'company' },
-  // `dados:estagio_funil` e `dados:segmento_rfm` são colunas da projeção que o
-  // motor de audiência ainda não aceita (nem existem no catálogo dos segmentos).
-  { key: 'funnel_stage', label: 'Estágio no funil', field: null },
+  // X126 — `relationship_stage` e `rfm_segment` são colunas da projeção
+  // (X037/X040) aceitas pelo motor desde `20261206210000`.
+  { key: 'funnel_stage', label: 'Estágio no funil', field: 'relationship_stage' },
   { key: 'seller', label: 'Vendedor', field: 'assigned_to' },
-  { key: 'rfm', label: 'RFM', field: null },
+  { key: 'rfm', label: 'RFM', field: 'rfm_segment' },
   { key: 'location', label: 'Localização', field: 'state' },
 ];
 
@@ -80,7 +80,7 @@ const freshId = () => globalThis.crypto.randomUUID();
 // `tags` segue na lista por dado legado: uma regra de tag que ainda exista no
 // rascunho (a hidratação já descarta) não vira "Outra regra" com texto de tag
 // na tela — nenhum controle escreve esse campo desde 12/10/2026.
-const CONTROLLED_FIELDS: RuleField[] = ['tags', 'conversation_status', 'company', 'assigned_to', 'state', 'city'];
+const CONTROLLED_FIELDS: RuleField[] = ['tags', 'conversation_status', 'company', 'assigned_to', 'state', 'city', 'relationship_stage', 'rfm_segment'];
 
 function firstGroup(rules: SegmentRules) {
   return rules.groups.length > 0
@@ -309,6 +309,21 @@ function FilterControl({ spec, rules, onChange, options }: {
         field={field}
         value={savedValues[0] ?? ''}
         optionList={sellerList}
+        rules={rules}
+        onChange={onChange}
+      />
+    );
+  }
+
+  // X126 — estágio no funil e segmento RFM: o select mostra o que já está gravado
+  // (valor do CRM, texto livre) e aceita valor novo. Sem a lista canônica, um select
+  // fixo mostraria "sem dados ainda" mesmo com a base preenchida.
+  if (field === 'relationship_stage' || field === 'rfm_segment') {
+    return (
+      <TextFilter
+        field={field}
+        label={spec.label}
+        placeholder={spec.label}
         rules={rules}
         onChange={onChange}
       />
