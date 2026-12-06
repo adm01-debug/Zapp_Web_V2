@@ -14,7 +14,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 
 | Tela | Vazio | Carregando (esqueleto) | Erro de consulta | CRM 360 indisponível | WhatsApp desconectado | Sem permissão |
 |---|---|---|---|---|---|---|
-| `src/components/talkx/TalkXAnalytics.tsx` | `330` | `328`, `413` | `325` | — | — | — |
+| `src/components/talkx/TalkXAnalytics.tsx` | `331` | `329`, `414` | `326` | — | — | — |
 | `src/components/talkx/TalkXAudienceFilters.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `169` | `166` | `162` | — | — | — |
 | `src/components/talkx/TalkXCampaignRunning.tsx` | — | `182`, `476`, `589`, `873` | `176`, `309`, `472`, `583`, `869` | — | — | — |
