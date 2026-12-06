@@ -68,7 +68,7 @@ describe('useGoalsHistory', () => {
   });
 
   it('lê o histórico do perfil, com o autor pela FK, mais novo primeiro e com teto', async () => {
-    h.rows = [{ ...LINHA, autor: { name: 'Ana' } }];
+    h.rows = [{ ...LINHA, profiles: { name: 'Ana' } }];
 
     const { result } = renderHook(() => useGoalsHistory('p-1'), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -96,7 +96,7 @@ describe('useGoalsHistory', () => {
   });
 
   it('aceita o autor vindo como array (forma do embed nos tipos gerados)', async () => {
-    h.rows = [{ ...LINHA, autor: [{ name: 'Bruno' }] }];
+    h.rows = [{ ...LINHA, profiles: [{ name: 'Bruno' }] }];
 
     const { result } = renderHook(() => useGoalsHistory('p-1'), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -105,7 +105,7 @@ describe('useGoalsHistory', () => {
   });
 
   it('autor escondido pela RLS vira nulo, nunca um nome inventado', async () => {
-    h.rows = [{ ...LINHA, autor: null }];
+    h.rows = [{ ...LINHA, profiles: null }];
 
     const { result } = renderHook(() => useGoalsHistory('p-1'), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
