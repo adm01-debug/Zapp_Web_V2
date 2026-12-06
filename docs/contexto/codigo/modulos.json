@@ -4729,7 +4729,6 @@
     "components/knowledge",
     "components/meta-capi",
     "components/mobile",
-    "components/payments",
     "components/queues",
     "components/schedule",
     "components/settings",
@@ -5961,51 +5960,6 @@
    ],
    "pacotes_externos": [
     "@radix-ui/react-dialog",
-    "framer-motion",
-    "lucide-react"
-   ]
-  },
-  {
-   "modulo": "components/payments",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 251,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 1,
-   "hooks_locais": [
-    "useLayoutContext",
-    "usePaymentLinks",
-    "useToast"
-   ],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [],
-   "flags": [],
-   "papeis": [
-    "alert",
-    "link",
-    "presentation"
-   ],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [],
-   "depende_de_modulos": [
-    "components/layout",
-    "components/ui",
-    "hooks/payments",
-    "hooks/ui",
-    "lib"
-   ],
-   "pacotes_externos": [
     "framer-motion",
     "lucide-react"
    ]
@@ -8575,7 +8529,6 @@
     "components/nps",
     "components/omnichannel",
     "components/onboarding",
-    "components/payments",
     "components/performance",
     "components/permissions",
     "components/queues",
@@ -12282,40 +12235,6 @@
    ]
   },
   {
-   "modulo": "hooks/payments",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 55,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 0,
-   "hooks_locais": [
-    "usePaymentLinks"
-   ],
-   "hooks_definidos": [
-    "usePaymentLinks"
-   ],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "components/payments"
-   ],
-   "depende_de_modulos": [],
-   "pacotes_externos": []
-  },
-  {
    "modulo": "hooks/performance",
    "arquivos": 5,
    "testes": 0,
@@ -14727,7 +14646,6 @@
     "components/layout",
     "components/mobile",
     "components/notifications",
-    "components/payments",
     "components/security",
     "components/settings",
     "components/team-chat",
@@ -15108,7 +15026,6 @@
     "components/notifications",
     "components/omnichannel",
     "components/onboarding",
-    "components/payments",
     "components/performance",
     "components/queues",
     "components/reports",

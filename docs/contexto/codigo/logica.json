@@ -5728,7 +5728,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 489,
+   "usado_por": 488,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -5760,7 +5760,6 @@
     "components/notifications",
     "components/omnichannel",
     "components/onboarding",
-    "components/payments",
     "components/performance",
     "components/queues",
     "components/reports",

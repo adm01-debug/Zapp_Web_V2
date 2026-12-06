@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4821c4dcd9` · branch `main` · 2026-12-06 08:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1853a3621` · branch `main` · 2026-12-06 08:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -358,7 +358,6 @@
 | status | valor `testing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/monitoring/MonitoringConnectionsList.tsx`<br>`compara:src/components/monitoring/MonitoringWebhookPanel.tsx`<br>`escreve:src/components/monitoring/hooks/useMonitoringActions.ts` |
 | status | valor `pending_setup` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/omnichannel/OmnichannelInbox.tsx`<br>`compara:src/components/omnichannel/OmnichannelManager.tsx`<br>`escreve:src/components/omnichannel/OmnichannelManager.tsx` |
 | status | valor `qr_pending` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/omnichannel/OmnichannelInbox.tsx`<br>`compara:supabase/functions/_shared/evolution-webhook-handlers.ts`<br>`compara:supabase/functions/connection-health-check/index.ts`<br>`escreve:supabase/functions/_shared/evolution-webhook-handlers.ts` |
-| status | valor `paid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/payments/PaymentLinksView.tsx` |
 | status | valor `unmeasured` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/security/SecurityOverview.tsx` |
 | status | valor `on` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecurityOverview.tsx` |
 | status | valor `off` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecurityOverview.tsx` |

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 974,
- "orfaos": 35,
+ "total": 973,
+ "orfaos": 34,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -8868,7 +8868,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -9935,22 +9935,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/payments/PaymentLinksView.tsx",
-   "exports": [
-    "PaymentLinksView"
-   ],
-   "export_default": null,
-   "linhas": 251,
-   "dominio": "components/payments",
-   "hooks_locais": [
-    "usePaymentLinks"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/performance/LazyRoutes.tsx",
@@ -14141,7 +14125,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -14175,7 +14159,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 234,
+   "usado_por": 233,
    "orfao": false
   },
   {
@@ -14212,7 +14196,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 429,
+   "usado_por": 428,
    "orfao": false
   },
   {
@@ -14247,7 +14231,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 208,
+   "usado_por": 207,
    "orfao": false
   },
   {
@@ -14387,7 +14371,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 101,
    "orfao": false
   },
   {
@@ -14678,7 +14662,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 182,
    "orfao": false
   },
   {
@@ -14692,7 +14676,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 121,
+   "usado_por": 120,
    "orfao": false
   },
   {
@@ -15021,7 +15005,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 119,
+   "usado_por": 118,
    "orfao": false
   },
   {
@@ -15252,7 +15236,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 48,
+   "usado_por": 47,
    "orfao": false
   },
   {

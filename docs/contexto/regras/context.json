@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4821c4dcd9fdc63f30f62be5df54808eba636551",
+  "sha": "c1853a362103e1872af14affb2740b1dc16034c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 08:11 UTC",
-  "files_total": 14999,
-  "code_files": 8501,
-  "code_lines": 1284645
+  "generated_at": "2026-12-06 08:27 UTC",
+  "files_total": 14996,
+  "code_files": 8498,
+  "code_lines": 1284174
  },
  "version": "1.3.2",
- "facts_hash": "9689e44b8405479e",
+ "facts_hash": "9f9834a7c792bdb9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2622,
-   ".ts": 2148,
+   ".tsx": 2620,
+   ".ts": 2147,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75322,7 +75322,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2444,
+  "components_count": 2442,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77189,10 +77189,6 @@
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts"
    },
    {
-    "name": "usePaymentLinks",
-    "file": "src/hooks/payments/usePaymentLinks.ts"
-   },
-   {
     "name": "useOptimizedList",
     "file": "src/hooks/performance/useDataOptimization.ts"
    },
@@ -78896,8 +78892,8 @@
   },
   {
    "module": "src/components",
-   "files": 2442,
-   "lines": 415028,
+   "files": 2440,
+   "lines": 414612,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79244,8 +79240,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1121,
-   "lines": 182179,
+   "files": 1120,
+   "lines": 182124,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -95929,10 +95925,6 @@
     "msg": "useTour must be used within a TourProvider"
    },
    {
-    "file": "src/components/payments/PaymentLinksView.tsx",
-    "msg": ";\nimport {\n  Plus, DollarSign, Link2, Trash2, CheckCircle, Clock, XCircle,\n  CreditCard, QrCode, ExternalLink, Send, FlaskConical\n} from "
-   },
-   {
     "file": "src/components/permissions/PermissionMatrix.tsx",
     "msg": "Erro ao atualizar permissão"
    },
@@ -97875,10 +97867,6 @@
    {
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts",
     "msg": "Nome e conteúdo são obrigatórios"
-   },
-   {
-    "file": "src/hooks/payments/usePaymentLinks.ts",
-    "msg": "usePaymentLinks: não implementado"
    },
    {
     "file": "src/hooks/reactions/useReactionMutations.ts",
@@ -104919,14 +104907,6 @@
    {
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts",
     "text": "\"Aprovado\" como selo oficial do WhatsApp Business API."
-   },
-   {
-    "file": "src/hooks/payments/usePaymentLinks.ts",
-    "text": "* Este arquivo é um stub mínimo criado para que `PaymentLinksView` e seus"
-   },
-   {
-    "file": "src/hooks/payments/usePaymentLinks.ts",
-    "text": "testes compilem. A implementação real deve integrar com o provider de"
    },
    {
     "file": "src/hooks/reactions/useBatchReactions.ts",
@@ -129450,24 +129430,6 @@
     "kind": "filtra"
    },
    {
-    "file": "src/components/payments/PaymentLinksView.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/payments/PaymentLinksView.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/payments/PaymentLinksView.tsx",
-    "field": "status",
-    "value": "paid",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/performance/LazyRoutes.tsx",
     "field": "type",
     "value": "dashboard",
@@ -134223,12 +134185,6 @@
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts",
     "field": "status",
     "value": "draft",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/payments/usePaymentLinks.ts",
-    "field": "status",
-    "value": "active",
     "kind": "escreve"
    },
    {
@@ -177598,30 +177554,6 @@
    {
     "file": "src/components/onboarding/__tests__/defaultTourSteps.alvos.test.tsx",
     "name": "o tour mostra os dois passos e não avança sozinho até a conclusão"
-   },
-   {
-    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-    "name": "PaymentLinksView"
-   },
-   {
-    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-    "name": "não renderiza o botão copiar link (rota /pay inexistente)"
-   },
-   {
-    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-    "name": "nenhuma ação do componente chama navigator.clipboard"
-   },
-   {
-    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-    "name": "botão excluir tem nome acessível (aria-label)"
-   },
-   {
-    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-    "name": "seletor de método tem nome acessível (Label associada ao Select real)"
-   },
-   {
-    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-    "name": "axe zerado — sem violações graves de acessibilidade"
    },
    {
     "file": "src/components/performance/__tests__/HotRoutePrefetcher.test.tsx",
@@ -269412,7 +269344,6 @@
      "active": [
       "compara:src/components/calls/CallDialog.tsx",
       "compara:src/components/calls/NewCallPanel.tsx",
-      "compara:src/components/payments/PaymentLinksView.tsx",
       "compara:src/components/talkx/TalkXCampaignWizard.tsx",
       "compara:src/components/talkx/TalkXSegments.tsx",
       "compara:src/components/talkx/segments/SegmentSideList.tsx",
@@ -269420,9 +269351,7 @@
       "compara:src/lib/calls/adapters/CallEngine.ts",
       "compara:src/lib/calls/session.ts",
       "compara:src/providers/CallSessionProvider.tsx",
-      "escreve:src/components/payments/PaymentLinksView.tsx",
       "escreve:src/hooks/integrations/useTalkXSegments.ts",
-      "escreve:src/hooks/payments/usePaymentLinks.ts",
       "escreve:src/lib/calls/session.ts"
      ],
      "ending": [
@@ -269884,9 +269813,6 @@
       "escreve:supabase/functions/evolution-api/index.ts",
       "escreve:supabase/functions/evolution-webhook/index.ts",
       "filtra:supabase/functions/evolution-api/index.ts"
-     ],
-     "paid": [
-      "compara:src/components/payments/PaymentLinksView.tsx"
      ],
      "good": [
       "compara:src/components/performance/PerformanceMonitor.tsx",
@@ -292983,13 +292909,6 @@
      "compara:supabase/functions/_shared/evolution-webhook-handlers.ts",
      "compara:supabase/functions/connection-health-check/index.ts",
      "escreve:supabase/functions/_shared/evolution-webhook-handlers.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `paid` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/payments/PaymentLinksView.tsx"
     ]
    },
    {
@@ -349829,46 +349748,6 @@
     "o tour mostra os dois passos e não avança sozinho até a conclusão"
    ]
   },
-  "src/components/payments/PaymentLinksView.tsx": {
-   "path": "src/components/payments/PaymentLinksView.tsx",
-   "lines": 251,
-   "exports": [
-    "function PaymentLinksView"
-   ],
-   "errors": [
-    ";\nimport {\n  Plus, DollarSign, Link2, Trash2, CheckCircle, Clock, XCircle,\n  CreditCard, QrCode, ExternalLink, Send, FlaskConical\n} from "
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "paid",
-     "kind": "compara"
-    }
-   ]
-  },
-  "src/components/payments/__tests__/PaymentLinksView.test.tsx": {
-   "path": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-   "lines": 165,
-   "is_test": true,
-   "tests": [
-    "PaymentLinksView",
-    "não renderiza o botão copiar link (rota /pay inexistente)",
-    "nenhuma ação do componente chama navigator.clipboard",
-    "botão excluir tem nome acessível (aria-label)",
-    "seletor de método tem nome acessível (Label associada ao Select real)",
-    "axe zerado — sem violações graves de acessibilidade"
-   ]
-  },
   "src/components/performance/HotRoutePrefetcher.tsx": {
    "path": "src/components/performance/HotRoutePrefetcher.tsx",
    "lines": 60,
@@ -391516,34 +391395,6 @@
     "não sobrescreve o status de aprovação guardado ao editar um template existente",
     "template aprovado vindo da tabela é exibido como estado local, não como selo oficial do provedor",
     "o feedback do salvamento descreve que gravou localmente, sem afirmar submissão à aprovação"
-   ]
-  },
-  "src/hooks/payments/usePaymentLinks.ts": {
-   "path": "src/hooks/payments/usePaymentLinks.ts",
-   "lines": 55,
-   "exports": [
-    "interface PaymentLink",
-    "interface CreatePaymentLinkInput",
-    "interface UsePaymentLinksResult",
-    "function usePaymentLinks"
-   ],
-   "errors": [
-    "usePaymentLinks: não implementado"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    }
-   ],
-   "rule_comments": [
-    "* Este arquivo é um stub mínimo criado para que `PaymentLinksView` e seus",
-    "testes compilem. A implementação real deve integrar com o provider de"
-   ],
-   "doc": "TODO: hook de links de pagamento — não implementado. Este arquivo é um stub mínimo criado para que `PaymentLinksView` e seus testes compilem. A implementação real deve integrar com o provider de pagamentos escolhido (Stripe, Asaas, etc.) e acessar a tabela correspondente no Supabase.",
-   "hooks": [
-    "usePaymentLinks"
    ]
   },
   "src/hooks/performance/index.ts": {
@@ -446366,10 +446217,21 @@
   }
  },
  "git": {
-  "sha": "4821c4dcd9fdc63f30f62be5df54808eba636551",
+  "sha": "c1853a362103e1872af14affb2740b1dc16034c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c1853a3",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)",
+    "files": [
+     "src/components/payments/PaymentLinksView.tsx",
+     "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+     "src/hooks/payments/usePaymentLinks.ts"
+    ]
+   },
    {
     "sha": "4821c4d",
     "date": "2026-12-06",
@@ -446720,16 +446582,6 @@
      "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
      "src/hooks/dashboard/useScheduledReportConfigs.ts"
     ]
-   },
-   {
-    "sha": "6c4adf1",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): cria o bucket privado talkx-media com policies por dono (X061) (#3596)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
-     "supabase/migrations/20261204090000_x061_bucket_talkx_media.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -446756,6 +446608,18 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/payments/PaymentLinksView.tsx",
+    1
+   ],
+   [
+    "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/payments/usePaymentLinks.ts",
+    1
    ],
    [
     "src/components/admin/AcessosTab.tsx",
@@ -446799,18 +446663,6 @@
    ],
    [
     "docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md",
-    1
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXMediaDropzone.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXTemplateEditor.tsx",
     1
    ]
   ]

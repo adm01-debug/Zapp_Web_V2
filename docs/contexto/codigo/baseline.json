@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4821c4dcd9fdc63f30f62be5df54808eba636551",
+  "commit": "c1853a362103e1872af14affb2740b1dc16034c3",
   "branch": "main",
-  "data_commit": "2026-12-06T08:04:18Z",
+  "data_commit": "2026-12-06T08:25:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c1853a36",
+    "data": "2026-12-06",
+    "assunto": "chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)"
+   },
    {
     "sha": "4821c4dc",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "fd2b2655",
     "data": "2026-12-04",
     "assunto": "feat(lgpd): CS1/CS2 — histórico de consentimento do contato + aba na ficha (#3587)"
-   },
-   {
-    "sha": "3be1ea55",
-    "data": "2026-12-04",
-    "assunto": "feat(multiplix): frase do operador vira filtros, com conferência (EVO-1) (#3591)"
    }
   ],
-  "arquivos_mudados_7d": 876,
+  "arquivos_mudados_7d": 879,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 750
+    "mudancas": 749
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15151,
-  "arquivos_codigo": 5423,
-  "linhas_codigo": 1001676,
+  "arquivos_total": 15148,
+  "arquivos_codigo": 5420,
+  "linhas_codigo": 1001205,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
-  "modulos": 150,
-  "componentes": 974,
-  "hooks": 559,
+  "modulos": 148,
+  "componentes": 973,
+  "hooks": 558,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2987,
+  "testes": 2986,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2442,
-   "linhas": 415028
+   "arquivos": 2440,
+   "linhas": 414612
   },
   "src/config": {
    "arquivos": 3,
@@ -771,8 +771,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1121,
-   "linhas": 182179
+   "arquivos": 1120,
+   "linhas": 182124
   },
   "src/i18n": {
    "arquivos": 2,
@@ -958,7 +958,7 @@
   "console_log": 506,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 55,
+  "todos": 54,
   "arquivos_acima_500_linhas": 118
  },
  "todos": [
@@ -1111,12 +1111,6 @@
    "linha": 9,
    "tipo": "TODO",
    "texto": "fetch. Um `delivered`/conteúdo antigo (evento ocorrido antes da consulta) voltava"
-  },
-  {
-   "arquivo": "src/hooks/payments/usePaymentLinks.ts",
-   "linha": 2,
-   "tipo": "TODO",
-   "texto": "hook de links de pagamento — não implementado."
   },
   {
    "arquivo": "src/hooks/tasks/__tests__/useMyWorkItems.test.tsx",
@@ -1406,7 +1400,6 @@
    "src/components/inbox/tabs/ContactStatsStrip.tsx",
    "src/components/inbox/TemplatesWithVariables.tsx",
    "src/components/mfa/MFABackupCodes.tsx",
-   "src/components/payments/PaymentLinksView.tsx",
    "src/components/SearchInput.tsx",
    "src/components/settings/ConnectionAlertPreferences.tsx",
    "src/components/talkx/TalkXHelp.tsx",

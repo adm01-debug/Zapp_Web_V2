@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 559,
+ "total": 558,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -10431,24 +10431,6 @@
    "coberto_por_testes": 4
   },
   {
-   "arquivo": "src/hooks/payments/usePaymentLinks.ts",
-   "hooks_exportados": [
-    "usePaymentLinks"
-   ],
-   "linhas": 55,
-   "dominio": "hooks/payments",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/payments/PaymentLinksView.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
    "arquivo": "src/hooks/performance/useDataOptimization.ts",
    "hooks_exportados": [
     "useOptimizedList",
@@ -13258,7 +13240,7 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 61,
+   "usado_por": 60,
    "usado_por_arquivos": [
     "src/components/connections/ConnectionCapabilitiesDialog.tsx",
     "src/components/connections/ConnectionCard.tsx",
@@ -13280,7 +13262,6 @@
     "src/components/inbox/tabs/NotesTab.tsx",
     "src/components/inbox/useChatMediaSending.ts",
     "src/components/notifications/NotificationSettingsPanel.tsx",
-    "src/components/payments/PaymentLinksView.tsx",
     "src/components/settings/AssistantProfileSettings.tsx",
     "src/components/settings/CSATAutoConfig.tsx",
     "src/components/settings/ChatbotL1Config.tsx",
@@ -13289,7 +13270,8 @@
     "src/components/settings/ai-providers/useAIProviders.ts",
     "src/components/ui/toaster.tsx",
     "src/components/ui/use-toast.ts",
-    "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx"
+    "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx",
+    "src/hooks/auth/useAuthForm.ts"
    ],
    "coberto_por_testes": 13
   },

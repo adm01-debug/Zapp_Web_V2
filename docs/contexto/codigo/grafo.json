@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2528,
- "arestas": 8777,
+ "nos": 2526,
+ "arestas": 8764,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 491
+   "importado_por": 490
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 433
+   "importado_por": 432
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 236
+   "importado_por": 235
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 210
+   "importado_por": 209
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 183
+   "importado_por": 182
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -50,15 +50,15 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 122
+   "importado_por": 121
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 120
+   "importado_por": 119
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 107
+   "importado_por": 106
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/hooks/ui/use-toast.ts",
-   "importado_por": 74
+   "importado_por": 73
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
@@ -117,15 +117,15 @@
    "importado_por": 49
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 48
-  },
-  {
    "arquivo": "src/hooks/integrations/useTalkX.ts",
    "importado_por": 48
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
+   "importado_por": 47
+  },
+  {
+   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 47
   },
   {
@@ -486,7 +486,6 @@
   "src/components/inbox/copilot/StageIndicator.tsx",
   "src/components/inbox/tabs/ContactStatsStrip.tsx",
   "src/components/mfa/MFABackupCodes.tsx",
-  "src/components/payments/PaymentLinksView.tsx",
   "src/components/performance/index.ts",
   "src/components/performance/metricThresholds.ts",
   "src/components/settings/ConnectionAlertPreferences.tsx",
@@ -558,12 +557,12 @@
   {
    "modulo": "lib",
    "depende_de": 12,
-   "importado_por": 107
+   "importado_por": 106
   },
   {
    "modulo": "components/ui",
    "depende_de": 7,
-   "importado_por": 68
+   "importado_por": 67
   },
   {
    "modulo": "integrations/supabase",
@@ -593,7 +592,7 @@
   {
    "modulo": "hooks/ui",
    "depende_de": 10,
-   "importado_por": 34
+   "importado_por": 33
   },
   {
    "modulo": "hooks/chat",
@@ -608,7 +607,7 @@
   {
    "modulo": "components/layout",
    "depende_de": 18,
-   "importado_por": 19
+   "importado_por": 18
   },
   {
    "modulo": "services",
