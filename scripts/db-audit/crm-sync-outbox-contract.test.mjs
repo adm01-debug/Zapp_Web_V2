@@ -14,6 +14,10 @@ const rollout = await readFile(
   new URL('../../supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql', import.meta.url),
   'utf8',
 );
+const motor = await readFile(
+  new URL('../../supabase/migrations/20261204170000_crm_sync_health_motor.sql', import.meta.url),
+  'utf8',
+);
 const migration = `${foundation}\n${hardening}\n${rollout}`;
 
 test('outbox is idempotent per closure and uses stable external identity links', () => {
@@ -101,4 +105,42 @@ test('CRM links follow least privilege and contact merge is atomic', () => {
   assert.match(rollout, /GET DIAGNOSTICS v_rows = ROW_COUNT;[\s\S]*v_rows <> 1[\s\S]*crm_contact_link_conflict/i);
   assert.match(rollout, /FUNCTION public\.redact_crm_sync_on_contact_delete/i);
   assert.match(rollout, /last_error_code = 'CONTACT_DELETED'/i);
+});
+
+/**
+ * CRM-MOTOR (20261204170000). A fila de producao tem 474 itens em `pending` com
+ * attempt_count = 0: o cron `crm-sync-outbox` roda a cada 2 min, grava `succeeded` e sai no
+ * primeiro IF porque `crm_sync_outbox_cron_enabled()` e false — flag `crm.integration` ligada
+ * e os dois segredos do cofre ausentes. A RPC de saude passa a devolver esse estado para a
+ * tela poder dizer a CAUSA. O risco a travar aqui e vazamento de credencial: a funcao pode
+ * olhar o NOME do segredo, nunca o valor.
+ */
+test('motor da saude do CRM expoe a causa sem tocar em valor de segredo', () => {
+  assert.match(motor, /CREATE OR REPLACE FUNCTION public\.get_crm_sync_health\(\)/i);
+  assert.match(motor, /'motor', v_motor/);
+  assert.match(motor, /'never_attempted'/);
+  assert.match(motor, /'can_drain', COALESCE\(public\.crm_sync_outbox_cron_enabled\(\), false\)/i);
+  assert.match(motor, /flag\.key = 'crm\.integration'/i);
+
+  // Presenca do segredo, nunca o conteudo: EXISTS sobre vault.secrets.name.
+  assert.match(motor, /EXISTS \(\s*SELECT 1 FROM vault\.secrets AS secret WHERE secret\.name = 'crm_sync_outbox_url'/is);
+  assert.match(motor, /EXISTS \(\s*SELECT 1 FROM vault\.secrets AS secret WHERE secret\.name = 'crm_sync_outbox_cron_secret'/is);
+  assert.doesNotMatch(motor, /decrypted_secret/i);
+  assert.doesNotMatch(motor, /vault\.decrypted_secrets/i);
+
+  // Leitura do historico do cron limitada a 1 dia (usa o indice de start_time).
+  assert.equal((motor.match(/run\.start_time >= now\(\) - interval '1 day'/g) || []).length, 2);
+
+  // Guarda e contrato da funcao preservados.
+  assert.match(motor, /COALESCE\(auth\.role\(\), ''\) <> 'service_role'/);
+  assert.match(motor, /COALESCE\(public\.is_admin_or_supervisor\(auth\.uid\(\)\), false\) IS NOT TRUE/);
+  assert.match(motor, /RETURNS jsonb\s*LANGUAGE plpgsql\s*STABLE\s*SECURITY DEFINER\s*SET search_path = public, pg_temp/i);
+
+  // Contadores que a tela ja usava continuam no retorno.
+  for (const chave of ['pending', 'processing', 'failed', 'dead_letter', 'succeeded_24h', 'succeeded_without_link', 'oldest_ready_age_seconds', 'generated_at']) {
+    assert.match(motor, new RegExp(`'${chave}'`), `chave ${chave} saiu do retorno`);
+  }
+
+  // Nenhum GRANT/REVOKE: a ACL e a da 20260908220000.
+  assert.doesNotMatch(motor, /^\s*(GRANT|REVOKE)\b/im);
 });
