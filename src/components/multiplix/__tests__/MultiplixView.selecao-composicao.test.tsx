@@ -42,6 +42,10 @@ vi.mock('@tanstack/react-virtual', () => ({
 // F60/F75: os blocos com dados proprios tem teste proprio; aqui viram stubs que
 // so devolvem a escolha para a View (conexao 'conn-1' / publico com c2 e c3).
 const savedAudienceProps = vi.hoisted(() => ({ excludedIds: [] as string[] }));
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
+
 vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({
   MultiplixConnectionPicker: ({ onChange }: { onChange: (id: string | null) => void }) => (
     <button type="button" onClick={() => onChange('conn-1')}>stub escolher conexao</button>

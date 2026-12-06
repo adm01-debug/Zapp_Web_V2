@@ -8,6 +8,10 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
 // F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
 // teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
+
 vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
 

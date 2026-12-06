@@ -26,6 +26,7 @@ import {
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
+import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
 
 const DISPATCH_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'warning' | 'info' | 'violet' | 'muted' }> = {
@@ -518,10 +519,22 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
+  // F76 (TL-010): o teto da conexão escolhida também trava o disparo. Antes só
+  // travava o limite global; acima do `max_chars` da conexão o texto passava e
+  // os destinatários caíam como 'skipped' no envio — o erro só aparecia depois.
+  const { data: conexoesEnvio } = useMultiplixSendConnections();
+  const tetoDaConexao = useMemo(() => {
+    if (!whatsappConnectionId) return null;
+    const max = conexoesEnvio?.find((c) => c.id === whatsappConnectionId)?.capabilities?.max_chars;
+    return typeof max === 'number' && Number.isFinite(max) ? max : null;
+  }, [whatsappConnectionId, conexoesEnvio]);
+  const limiteEfetivo = tetoDaConexao === null
+    ? MULTIPLIX_MESSAGE_MAX_CHARS
+    : Math.min(MULTIPLIX_MESSAGE_MAX_CHARS, tetoDaConexao);
   // F76: acima de MULTIPLIX_MESSAGE_MAX_CHARS o disparo não sai. Conta o texto
   // SEM trim — a mesma base do contador do editor (`value.length`), para o botão
   // nunca travar com o contador dentro do limite (nem o contrário).
-  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= MULTIPLIX_MESSAGE_MAX_CHARS && selected.size > 0 && tituloEfetivo.length > 0;
+  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= limiteEfetivo && selected.size > 0 && tituloEfetivo.length > 0;
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
@@ -1010,7 +1023,7 @@ export default function MultiplixView() {
               onChange={setMessageTemplate}
               placeholder="Olá {{empresa}}, {{saudacao}}!"
               rows={7}
-              limit={MULTIPLIX_MESSAGE_MAX_CHARS}
+              limit={limiteEfetivo}
               knownVariables={MULTIPLIX_KNOWN_VARIABLES}
             />
             <div className="flex flex-wrap gap-2 pt-1">
