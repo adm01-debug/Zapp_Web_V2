@@ -10,6 +10,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  * Antes de QA5-09 o alvo era `get_department_whatsapp_credentials`; essa RPC e
  * service_role-only no banco (o usuario logado levava 42501) e devolve a chave da
  * API, entao o alvo passou a ser `get_department_whatsapp_mode` (texto puro).
+ *
+ * E37: o texto puro nao carregava a conexao ligada ao departamento (o seletor nao
+ * tinha como mostrar a escolha salva). `get_department_whatsapp_config` devolve
+ * `{ ok, mode, instance_id, connection_name }` e e o alvo atual.
  */
 const f = vi.hoisted(() => {
   const builder = {
@@ -17,9 +21,9 @@ const f = vi.hoisted(() => {
     insert: vi.fn(() => Promise.resolve({ data: null, error: null })),
   };
   return {
-    // get_department_whatsapp_mode devolve TEXTO puro (QA5-09); o default fica no formato real.
+    // get_department_whatsapp_config devolve TABLE(mode, instance_id, has_api_key) (F10).
     rpc: vi.fn((_name: string, _args?: Record<string, unknown>) =>
-      Promise.resolve({ data: 'none' as unknown, error: null as unknown })),
+      Promise.resolve({ data: [{ mode: 'none', instance_id: null, has_api_key: false }] as unknown, error: null as unknown })),
     from: vi.fn(() => builder),
     builder,
     auth: { getUser: vi.fn(() => Promise.resolve({ data: { user: { id: 'auth-uid' } }, error: null })) },
@@ -49,7 +53,7 @@ import {
   useSaveDepartmentWhatsApp,
 } from '@/hooks/team-chat/useDepartmentManagement';
 
-describe('useDepartmentWhatsAppCredentials — nome do parâmetro da RPC', () => {
+describe('useDepartmentWhatsAppCredentials — RPC da configuração do WhatsApp', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     f.captured = undefined;
@@ -63,7 +67,7 @@ describe('useDepartmentWhatsAppCredentials — nome do parâmetro da RPC', () =>
     });
 
     expect(f.rpc).toHaveBeenCalledTimes(1);
-    expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_mode', {
+    expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_config', {
       p_department_id: 'dep-1',
     });
   });

@@ -11,6 +11,11 @@ vi.mock('@/hooks/team-chat/useDepartmentManagement', () => ({
   useSaveDepartmentWhatsApp: () => ({ mutate: h.salvar, isPending: false }),
 }));
 
+// E37 — o seletor de conexao do departamento consulta as conexoes de envio.
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
+
 import { DepartmentWhatsAppView } from '@/components/team-chat/department-management/DepartmentWhatsAppView';
 
 // Falha de leitura NAO pode virar formulario no padrao "Nenhum".

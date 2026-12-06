@@ -13962,6 +13962,10 @@ export type Database = {
         Args: { p_department_id: string }
         Returns: string
       }
+      get_department_whatsapp_connection_name: {
+        Args: { p_instance_id: string }
+        Returns: string
+      }
       get_gmail_tokens: {
         Args: { p_account_id: string }
         Returns: {
