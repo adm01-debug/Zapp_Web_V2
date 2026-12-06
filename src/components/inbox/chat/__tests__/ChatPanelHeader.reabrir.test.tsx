@@ -21,6 +21,12 @@ import { BrowserRouter } from 'react-router-dom';
 const mocks = vi.hoisted(() => ({ useApplicableSLA: vi.fn() }));
 
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: mocks.useApplicableSLA }));
+vi.mock('@/hooks/inbox/useConversationHold', () => ({
+  useConversationHold: () => ({
+    isHeld: false, temConexao: false, isLoading: false,
+    pausarRobo: vi.fn(), liberarRobo: vi.fn(), isSaving: false,
+  }),
+}));
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/hooks/crm/useExternalContact360', () => ({
   // Mesmo padrao de ContactHeaderSection.test.tsx:8-10: o hook real desce ate

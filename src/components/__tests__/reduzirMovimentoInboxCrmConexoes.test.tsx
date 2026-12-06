@@ -102,6 +102,9 @@ vi.mock('@/integrations/supabase/client', () => ({
       return chain;
     },
     functions: { invoke: vi.fn(async () => ({ data: null, error: null })) },
+    // A tela de Filas le `inbox_wait_summary` por RPC no primeiro render; sem
+    // `rpc` no mock o efeito rejeita e o vitest sai 1 mesmo com tudo passando.
+    rpc: vi.fn(async () => ({ data: [], error: null })),
   },
 }));
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn(), useToast: () => ({ toast: vi.fn() }) }));

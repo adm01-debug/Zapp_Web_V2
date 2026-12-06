@@ -53,6 +53,13 @@ vi.mock('@/hooks/integrations/useTalkXDataJobs', () => ({
   useTalkXDataJobs: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
 }));
 
+// Mesma razão: o painel "Motor do Talk X" (talkx_engine_cron_runs) também consulta por
+// conta própria.
+vi.mock('@/hooks/integrations/useTalkXEngineCronRuns', () => ({
+  useTalkXEngineCronRuns: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
+  TALKX_CRON_RUNS_LIMIT: 60,
+}));
+
 vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
   useTalkXTemplates: () => ({
     templates: [
