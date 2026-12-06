@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d3c3023d9` · branch `main` · 2026-12-06 08:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa0382e5d0` · branch `main` · 2026-12-06 09:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1768,8 +1768,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CHAVE_KILL_SWITCH_IA | 'admin-ai-kill-switch' | `src/hooks/admin/useAiKillSwitch.ts` |
 | CHAVE_MATRIZ_DE_IDENTIDADES | 'admin-identity-matrix' | `src/hooks/admin/useMatrizDeIdentidades.ts` |
 | OPEN_CONVERSATION_STATUSES | 'open', 'waiting', 'pending' | `src/hooks/admin/useSupervisorQueue.ts` |
-| AGENT_PENDING_COUNTS_KEY | 'agents-pending-counts' | `src/hooks/agents/useAgentPendingCounts.ts` |
-| AGENT_RECENT_SENDS_KEY | 'agents-recent-sends' | `src/hooks/agents/useAgentRecentSends.ts` |
+| AGENT_WORKLOAD_KEY | 'agents-workload' | `src/hooks/agents/useAgentWorkload.ts` |
 | JANELAS_ORCAMENTO | 7, 30, 90 | `src/hooks/analytics/useAIBudgetSummary.ts` |
 | TimeFilter | 1h \| 6h \| 24h \| 7d \| 30d | `src/hooks/analytics/useAIUsageDashboard.ts` |
 | WidgetSize | small \| medium \| large \| full | `src/hooks/analytics/useDashboardWidgets.ts` |
@@ -1935,7 +1934,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BoardDueColumnKey | atrasadas \| paraHoje \| fazendo \| concluidas | `src/hooks/tasks/workItemBoardGroups.ts` |
 | DueFilter | all \| overdue \| today \| week \| none | `src/hooks/tasks/workItemFilters.ts` |
 | WorkItemDateFormat | datetime \| day | `src/hooks/tasks/workItemFormat.ts` |
-| … +192 linhas — lista completa em `context.json` | | |
+| MES_CURTO_PT_BR | 'jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.', | `src/hooks/tasks/workItemFormat.ts` |
+| … +191 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4011,7 +4011,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `FOCAVEIS` | `'button:not([disabled]), [role="` | `src/components/ui/VolumeSliderPopoverContent.tsx` |
 | `DURACAO_SAIDA_MS` | `300` | `src/components/ui/accessible-toast.tsx` |
 | `BALLOON_GAP` | `8` | `src/components/ui/quick-peek.tsx` |
-| … +784 linhas — lista completa em `context.json` | | |
+| … +782 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4100,7 +4100,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const t4 = setTimeout(() => setProgress(90), 1500);` | `src/components/ui/route-loading-bar.tsx` |
 | `indicatorTimerRef.current = window.setTimeout(() => { indicatorTimerRef.current = null; setShowIndicator(false); }, 3000);` | `src/components/ui/skip-link.tsx` |
 | `const timer = setTimeout(() => setRestored(false), 4000);` | `src/components/ui/supabase-connectivity-banner.tsx` |
-| `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/hooks/agents/useAgentRecentSends.ts` |
 | `const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/analytics/useAIStats.ts` |
 | `case '1h': return subHours(agora, 1);` | `src/hooks/analytics/useAIUsageDashboard.ts` |
 | `case '24h': return subDays(agora, 1);` | `src/hooks/analytics/useAIUsageDashboard.ts` |
@@ -4317,7 +4316,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `-- create or replace function public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text default 'B …` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| … +101 linhas — lista completa em `context.json` | |
+| `IF p_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
+| … +100 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4842,7 +4842,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24413 testes em 2591 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24415 testes em 2592 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5146,7 +5146,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
-| … +2291 linhas — lista completa em `context.json` | | |
+| … +2292 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5225,6 +5225,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `.add('high-contrast'` | `src/components/theme/HighContrastProvider.tsx` |
 | `.add('large-text'` | `src/components/theme/HighContrastProvider.tsx` |
 | `.add('reduced-motion'` | `src/components/theme/HighContrastProvider.tsx` |
+| `messages.create` | `src/hooks/agents/useAgentWorkload.ts` |
 | `invoke(` | `src/hooks/auth/useWebAuthn.ts` |
 | `invoke(` | `src/hooks/chat/useAutomationSuggestions.ts` |
 | `notify` | `src/hooks/chat/useExclusiveAudio.ts` |
@@ -5668,4 +5669,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | E-mail e sites aparecem como texto, sem link (regra: nenhuma informação sai | `src/components/inbox/contact-details/EvolutionContactProfileSection.tsx` |
 | - o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a | `src/components/inbox/contact-details/LeadRiskScorePanel.tsx` |
 | O rascunho abre com o texto da promessa como título (editável) e prazo | `src/components/inbox/contact-details/PromessaTarefaRascunho.tsx` |
-| … +1986 linhas — lista completa em `context.json` | |
+| … +1985 linhas — lista completa em `context.json` | |

@@ -669,11 +669,11 @@
    "src/components/ui/motion.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/agents/useAgentPendingCounts.ts",
-   "src/hooks/agents/useAgentRecentSends.ts",
+   "src/hooks/agents/useAgentWorkload.ts",
    "src/hooks/connections/useConnectionsHealth.ts",
    "src/hooks/crm/useAgents.ts",
    "src/lib/avatar-colors.ts",
+   "src/lib/rlsError.ts",
    "src/lib/utils.ts"
   ],
   "src/components/agents/ConfigurePermissionsDialog.tsx": [
@@ -8525,13 +8525,8 @@
    "src/lib/logger.ts",
    "src/lib/supervisorPriority.ts"
   ],
-  "src/hooks/agents/useAgentPendingCounts.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
-  ],
-  "src/hooks/agents/useAgentRecentSends.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+  "src/hooks/agents/useAgentWorkload.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/analytics/goalCounts.ts": [
    "src/integrations/supabase/client.ts"

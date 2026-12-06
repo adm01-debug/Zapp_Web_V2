@@ -686,11 +686,10 @@
     "AgentsView"
    ],
    "export_default": null,
-   "linhas": 340,
+   "linhas": 339,
    "dominio": "components/agents",
    "hooks_locais": [
-    "useAgentPendingCounts",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useConnectionsHealth"
    ],

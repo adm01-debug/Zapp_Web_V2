@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 419,
+   "usado_por": 418,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -3111,13 +3111,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 29,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/reports",
     "components/settings",
     "components/talkx",
     "components/transcriptions",
-    "hooks/agents",
     "hooks/analytics",
     "hooks/business",
     "hooks/chat",
@@ -4863,15 +4862,16 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/admin",
+    "components/agents",
     "components/security",
     "hooks/admin",
     "hooks/security",
     "hooks/system"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

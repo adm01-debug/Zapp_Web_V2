@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d3c3023d94d1c252aca891385fd437b6f4ed145",
+  "commit": "fa0382e5d0b1d1f4285fb9756dc5bb2053d2db55",
   "branch": "main",
-  "data_commit": "2026-12-06T08:52:06Z",
+  "data_commit": "2026-12-06T09:05:49Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fa0382e5",
+    "data": "2026-12-06",
+    "assunto": "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)"
+   },
    {
     "sha": "6d3c3023",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "5d94f57d",
     "data": "2026-12-04",
     "assunto": "fix(dashboard): taxa de SLA por fila com a mesma elegibilidade do painel (DASH-051) (#3577)"
-   },
-   {
-    "sha": "ffb31854",
-    "data": "2026-12-04",
-    "assunto": "feat(dashboard): DASH-036 conta as conversas ativas no banco (DISTINCT) (#3579)"
    }
   ],
-  "arquivos_mudados_7d": 857,
+  "arquivos_mudados_7d": 865,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,19 +316,19 @@
  "contagens": {
   "arquivos_total": 15151,
   "arquivos_codigo": 5423,
-  "linhas_codigo": 1001727,
+  "linhas_codigo": 1001725,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 148,
   "componentes": 974,
-  "hooks": 559,
+  "hooks": 558,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 2987,
+  "testes": 2988,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -752,7 +752,7 @@
   },
   "src/components": {
    "arquivos": 2442,
-   "linhas": 415013
+   "linhas": 415007
   },
   "src/config": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1121,
-   "linhas": 182245
+   "linhas": 182249
   },
   "src/i18n": {
    "arquivos": 2,

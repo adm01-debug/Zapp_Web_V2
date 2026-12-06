@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 559,
+ "total": 558,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2116,38 +2116,16 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/agents/useAgentPendingCounts.ts",
+   "arquivo": "src/hooks/agents/useAgentWorkload.ts",
    "hooks_exportados": [
-    "useAgentPendingCounts"
+    "useAgentWorkload"
    ],
-   "linhas": 61,
+   "linhas": 70,
    "dominio": "hooks/agents",
-   "tabelas": [
-    "contacts"
+   "tabelas": [],
+   "rpcs": [
+    "agent_workload"
    ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useQuery"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/agents/AgentsView.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/agents/useAgentRecentSends.ts",
-   "hooks_exportados": [
-    "useAgentRecentSends"
-   ],
-   "linhas": 73,
-   "dominio": "hooks/agents",
-   "tabelas": [
-    "messages"
-   ],
-   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useQuery"

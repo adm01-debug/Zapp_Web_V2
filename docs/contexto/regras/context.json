@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6d3c3023d94d1c252aca891385fd437b6f4ed145",
+  "sha": "fa0382e5d0b1d1f4285fb9756dc5bb2053d2db55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 08:53 UTC",
+  "generated_at": "2026-12-06 09:07 UTC",
   "files_total": 14999,
   "code_files": 8501,
-  "code_lines": 1284696
+  "code_lines": 1284694
  },
  "version": "1.3.2",
- "facts_hash": "bec172df40e9a856",
+ "facts_hash": "59a4d078443d03d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2622,
-   ".ts": 2148,
+   ".tsx": 2623,
+   ".ts": 2147,
    ".mjs": 499,
    ".py": 125,
    ".cjs": 19,
@@ -75689,12 +75689,8 @@
     "file": "src/hooks/admin/useSupervisorQueue.ts"
    },
    {
-    "name": "useAgentPendingCounts",
-    "file": "src/hooks/agents/useAgentPendingCounts.ts"
-   },
-   {
-    "name": "useAgentRecentSends",
-    "file": "src/hooks/agents/useAgentRecentSends.ts"
+    "name": "useAgentWorkload",
+    "file": "src/hooks/agents/useAgentWorkload.ts"
    },
    {
     "name": "useAIBudgetSummary",
@@ -78897,7 +78893,7 @@
   {
    "module": "src/components",
    "files": 2442,
-   "lines": 415013,
+   "lines": 415007,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79245,7 +79241,7 @@
   {
    "module": "src/hooks",
    "files": 1121,
-   "lines": 182245,
+   "lines": 182249,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79367,8 +79363,7 @@
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
-    "useAgentPendingCounts.ts: AgentPendingCounts, AGENT_PENDING_COUNTS_KEY, useAgentPendingCounts",
-    "useAgentRecentSends.ts: RECENT_SENDS_WINDOW_DAYS, AgentRecentSends, AGENT_RECENT_SENDS_KEY, useAgentRecentSends",
+    "useAgentWorkload.ts: AgentWorkloadRow, AgentWorkloadMap, AGENT_WORKLOAD_KEY, useAgentWorkload",
     "goalCounts.ts: contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao",
     "useAIBudgetSummary.ts: OrcamentoJanela, OrcamentoPorStatus, OrcamentoPorFuncao, OrcamentoPorDia, ResumoOrcamentoIA, JANELAS_ORCAMENTO",
     "useAIStats.ts: PeriodOption, TrendData, SentimentAlert, AIStats, calculateTrend, useAIStats",
@@ -79399,7 +79394,8 @@
     "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate",
     "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours",
     "useBusinessHoursCheck.ts: getSaoPauloDayOfWeek, useBusinessHoursCheck",
-    "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint"
+    "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint",
+    "useClientWallet.ts: useClientWallet"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -81395,7 +81391,6 @@
      "src/components/settings/sla/SLARuleFormDialog.tsx",
      "src/components/talkx/TalkXSuppression.tsx",
      "src/hooks/admin/useSupervisorQueue.ts",
-     "src/hooks/agents/useAgentPendingCounts.ts",
      "src/hooks/analytics/useRealtimeDashboard.ts",
      "src/hooks/business/useQueueAnalytics.ts",
      "src/hooks/business/useQueuesComparison.ts",
@@ -82121,7 +82116,6 @@
      "src/components/reports/PeriodComparison.tsx",
      "src/components/reports/useReportsData.ts",
      "src/components/transcriptions/TranscriptionsHistoryView.tsx",
-     "src/hooks/agents/useAgentRecentSends.ts",
      "src/hooks/analytics/useAIStats.ts",
      "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/analytics/useGoalsDashboard.ts",
@@ -85891,6 +85885,9 @@
    "admin_unlock_login": [
     "src/components/admin/useBloqueiosDeLogin.ts"
    ],
+   "agent_workload": [
+    "src/hooks/agents/useAgentWorkload.ts"
+   ],
    "ai_budget_reconcile": [
     "supabase/functions/_shared/ai-budget.ts"
    ],
@@ -89604,14 +89601,9 @@
     "values": "'open', 'waiting', 'pending'"
    },
    {
-    "file": "src/hooks/agents/useAgentPendingCounts.ts",
-    "name": "AGENT_PENDING_COUNTS_KEY",
-    "values": "'agents-pending-counts'"
-   },
-   {
-    "file": "src/hooks/agents/useAgentRecentSends.ts",
-    "name": "AGENT_RECENT_SENDS_KEY",
-    "values": "'agents-recent-sends'"
+    "file": "src/hooks/agents/useAgentWorkload.ts",
+    "name": "AGENT_WORKLOAD_KEY",
+    "values": "'agents-workload'"
    },
    {
     "file": "src/hooks/analytics/useAIBudgetSummary.ts",
@@ -103455,10 +103447,6 @@
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
     "text": "`contacts` é a fonte da fila: erro aqui não pode virar fila vazia na tela."
-   },
-   {
-    "file": "src/hooks/agents/useAgentRecentSends.ts",
-    "text": "agora — não é um relatório histórico. Lemos apenas os envios dos últimos"
    },
    {
     "file": "src/hooks/analytics/useAIStats.ts",
@@ -120115,16 +120103,6 @@
     "value": "60"
    },
    {
-    "file": "src/hooks/agents/useAgentRecentSends.ts",
-    "name": "RECENT_SENDS_WINDOW_DAYS",
-    "value": "30"
-   },
-   {
-    "file": "src/hooks/agents/useAgentRecentSends.ts",
-    "name": "DAY_MS",
-    "value": "24"
-   },
-   {
     "file": "src/hooks/analytics/useAIUsageDashboard.ts",
     "name": "LOGS_PER_PAGE",
     "value": "50"
@@ -132266,18 +132244,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/agents/useAgentPendingCounts.ts",
-    "field": "conversation_status",
-    "value": "waiting",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/agents/useAgentPendingCounts.ts",
-    "field": "conversation_status",
-    "value": "waiting",
-    "kind": "filtra"
-   },
-   {
     "file": "src/hooks/analytics/useAIBudgetSummary.ts",
     "field": "status",
     "value": "settled",
@@ -142364,10 +142330,6 @@
     "line": "const timer = setTimeout(() => setRestored(false), 4000);"
    },
    {
-    "file": "src/hooks/agents/useAgentRecentSends.ts",
-    "line": "const DAY_MS = 24 * 60 * 60 * 1000;"
-   },
-   {
     "file": "src/hooks/analytics/useAIStats.ts",
     "line": "const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
    },
@@ -149629,19 +149591,15 @@
    },
    {
     "file": "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
-    "name": "lê a carga da equipe numa consulta agregada por tabela, não uma por atendente"
+    "name": "lê a carga da equipe numa única chamada agregada, sem baixar mensagens no navegador"
    },
    {
     "file": "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
-    "name": "limita a leitura de envios à janela de envios recentes"
+    "name": "não mostra 0 quando a leitura da carga falha — mostra indisponível"
    },
    {
     "file": "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
-    "name": "não mostra 0 quando a leitura das pendências falha — mostra indisponível"
-   },
-   {
-    "file": "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
-    "name": "não diz "
+    "name": "quem não é admin nem supervisor recebe o texto único de acesso negado, não o erro do banco"
    },
    {
     "file": "src/components/agents/__tests__/ConfigurePermissionsDialog.staleTime.test.tsx",
@@ -199832,6 +199790,18 @@
     "name": "com o polling desligado (refreshMs 0) voltar para a aba ainda recarrega uma vez"
    },
    {
+    "file": "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
+    "name": "useAgentWorkload"
+   },
+   {
+    "file": "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
+    "name": "chama a RPC agent_workload uma vez, sem argumentos, e indexa por profile_id"
+   },
+   {
+    "file": "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
+    "name": "repassa o erro do banco e deixa o mapa vazio (a tela mostra indisponível)"
+   },
+   {
     "file": "src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx",
     "name": "useAIStats — agregado do Dashboard no vocabulário canônico (IA-SENTIMENT-001)"
    },
@@ -242280,6 +242250,10 @@
     "call": ".add('reduced-motion'"
    },
    {
+    "file": "src/hooks/agents/useAgentWorkload.ts",
+    "call": "messages.create"
+   },
+   {
     "file": "src/hooks/auth/useWebAuthn.ts",
     "call": "invoke("
    },
@@ -269083,9 +269057,7 @@
      ],
      "waiting": [
       "compara:src/features/talk-me/useTalkMeQueue.ts",
-      "compara:src/hooks/agents/useAgentPendingCounts.ts",
-      "compara:src/hooks/inbox/chipCounts.ts",
-      "filtra:src/hooks/agents/useAgentPendingCounts.ts"
+      "compara:src/hooks/inbox/chipCounts.ts"
      ]
     },
     "status": {
@@ -320159,7 +320131,7 @@
   },
   "src/components/agents/AgentsView.tsx": {
    "path": "src/components/agents/AgentsView.tsx",
-   "lines": 340,
+   "lines": 339,
    "exports": [
     "function AgentsView"
    ],
@@ -320305,7 +320277,7 @@
   },
   "src/components/agents/__tests__/AgentsView.actions.test.tsx": {
    "path": "src/components/agents/__tests__/AgentsView.actions.test.tsx",
-   "lines": 131,
+   "lines": 127,
    "is_test": true,
    "rule_comments": [
     "`Configurações`, `Desativar`) existiam apenas para ficar `disabled` com tooltip"
@@ -320331,7 +320303,7 @@
   },
   "src/components/agents/__tests__/AgentsView.conexoes.test.tsx": {
    "path": "src/components/agents/__tests__/AgentsView.conexoes.test.tsx",
-   "lines": 215,
+   "lines": 211,
    "is_test": true,
    "tests": [
     "AgentsView — cabeçalho de conexões do WhatsApp (t_b35c23b0)",
@@ -320346,7 +320318,7 @@
   },
   "src/components/agents/__tests__/AgentsView.pendencias.test.tsx": {
    "path": "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
-   "lines": 292,
+   "lines": 295,
    "is_test": true,
    "errors": [
     "card de ${nome} não encontrado"
@@ -320359,26 +320331,30 @@
     {
      "name": "DIA",
      "value": "24"
+    },
+    {
+     "name": "JANELA_DIAS",
+     "value": "30"
     }
    ],
    "rule_comments": [
-    "dentro da janela de envios recentes (LIMITE explicito, não o último lido).",
-    "inteiro): o corte pedido é de, no mínimo, RECENT_SENDS_WINDOW_DAYS atrás."
+    "`messages.agent_id`, dentro da janela de 30 dias (LIMITE explícito no banco)."
    ],
    "temporal": [
-    "const HORA = 60 * 60 * 1000;",
-    "const limite = Date.now() - RECENT_SENDS_WINDOW_DAYS * 24 * 60 * 60 * 1000;",
-    "expect(corte).toBeGreaterThanOrEqual(limite - 5 * 60 * 1000);"
+    "/** Mesma janela da função `agent_workload()`: `now() - interval '30 days'`. */",
+    "const HORA = 60 * 60 * 1000;"
    ],
    "tests": [
     "AgentsView — pendências e últimos envios por atendente (t_2939f5e5)",
     "mostra as conversas aguardando de cada atendente pela régua ",
     "mostra o ÚLTIMO envio de cada atendente, não o primeiro lido nem um envio de outro",
     "ordena os atendentes por pendências (maior carga primeiro)",
-    "lê a carga da equipe numa consulta agregada por tabela, não uma por atendente",
-    "limita a leitura de envios à janela de envios recentes",
-    "não mostra 0 quando a leitura das pendências falha — mostra indisponível",
-    "não diz "
+    "lê a carga da equipe numa única chamada agregada, sem baixar mensagens no navegador",
+    "não mostra 0 quando a leitura da carga falha — mostra indisponível",
+    "quem não é admin nem supervisor recebe o texto único de acesso negado, não o erro do banco"
+   ],
+   "side_effects": [
+    "messages.create"
    ]
   },
   "src/components/agents/__tests__/ConfigurePermissionsDialog.staleTime.test.tsx": {
@@ -371671,95 +371647,40 @@
     "com o polling desligado (refreshMs 0) voltar para a aba ainda recarrega uma vez"
    ]
   },
-  "src/hooks/agents/useAgentPendingCounts.ts": {
-   "path": "src/hooks/agents/useAgentPendingCounts.ts",
-   "lines": 61,
+  "src/hooks/agents/useAgentWorkload.ts": {
+   "path": "src/hooks/agents/useAgentWorkload.ts",
+   "lines": 70,
    "exports": [
-    "type AgentPendingCounts",
-    "const AGENT_PENDING_COUNTS_KEY",
-    "function useAgentPendingCounts"
+    "interface AgentWorkloadRow",
+    "type AgentWorkloadMap",
+    "const AGENT_WORKLOAD_KEY",
+    "function useAgentWorkload"
    ],
-   "tables": [
-    {
-     "table": "contacts",
-     "op": "select"
-    }
+   "rpc": [
+    "agent_workload"
    ],
-   "table_cols": {
-    "contacts": [
-     "assigned_to",
-     "conversation_status",
-     "deleted_at"
-    ]
-   },
    "enums": [
     {
-     "name": "AGENT_PENDING_COUNTS_KEY",
-     "values": "'agents-pending-counts'"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "conversation_status",
-     "value": "waiting",
-     "kind": "compara"
-    },
-    {
-     "field": "conversation_status",
-     "value": "waiting",
-     "kind": "filtra"
+     "name": "AGENT_WORKLOAD_KEY",
+     "values": "'agents-workload'"
     }
    ],
    "hooks": [
-    "useAgentPendingCounts"
+    "useAgentWorkload"
+   ],
+   "side_effects": [
+    "messages.create"
    ]
   },
-  "src/hooks/agents/useAgentRecentSends.ts": {
-   "path": "src/hooks/agents/useAgentRecentSends.ts",
-   "lines": 73,
-   "exports": [
-    "const RECENT_SENDS_WINDOW_DAYS",
-    "type AgentRecentSends",
-    "const AGENT_RECENT_SENDS_KEY",
-    "function useAgentRecentSends"
-   ],
-   "tables": [
-    {
-     "table": "messages",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "messages": [
-     "agent_id",
-     "created_at",
-     "sender"
-    ]
-   },
-   "enums": [
-    {
-     "name": "AGENT_RECENT_SENDS_KEY",
-     "values": "'agents-recent-sends'"
-    }
-   ],
-   "params": [
-    {
-     "name": "RECENT_SENDS_WINDOW_DAYS",
-     "value": "30"
-    },
-    {
-     "name": "DAY_MS",
-     "value": "24"
-    }
-   ],
-   "rule_comments": [
-    "agora — não é um relatório histórico. Lemos apenas os envios dos últimos"
-   ],
-   "hooks": [
-    "useAgentRecentSends"
-   ],
-   "temporal": [
-    "const DAY_MS = 24 * 60 * 60 * 1000;"
+  "src/hooks/agents/__tests__/useAgentWorkload.test.tsx": {
+   "path": "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "doc": "Contrato do hook da carga da equipe: UMA chamada à RPC `agent_workload()` (sem argumentos), o mapa indexado por `profile_id`, `last_send_at` nulo preservado como nulo (nunca uma data inventada) e o erro do banco repassado para a tela decidir o rótulo.",
+   "tests": [
+    "useAgentWorkload",
+    "chama a RPC agent_workload uma vez, sem argumentos, e indexa por profile_id",
+    "repassa o erro do banco e deixa o mapa vazio (a tela mostra indisponível)"
    ]
   },
   "src/hooks/analytics/goalCounts.ts": {
@@ -446343,10 +446264,26 @@
   }
  },
  "git": {
-  "sha": "6d3c3023d94d1c252aca891385fd437b6f4ed145",
+  "sha": "fa0382e5d0b1d1f4285fb9756dc5bb2053d2db55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "fa0382e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)",
+    "files": [
+     "src/components/agents/AgentsView.tsx",
+     "src/components/agents/__tests__/AgentsView.actions.test.tsx",
+     "src/components/agents/__tests__/AgentsView.conexoes.test.tsx",
+     "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
+     "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
+     "src/hooks/agents/useAgentPendingCounts.ts",
+     "src/hooks/agents/useAgentRecentSends.ts",
+     "src/hooks/agents/useAgentWorkload.ts"
+    ]
+   },
    {
     "sha": "6d3c302",
     "date": "2026-12-06",
@@ -446698,19 +446635,6 @@
      "docs/pendencias/eliminar-componentes-duplicados-e10.md",
      "src/components/__tests__/componentesDuplicados.test.ts"
     ]
-   },
-   {
-    "sha": "19c2189",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): veredicto de 4 itens que ja estavam entregues (X136, B6, B14, IA-111) (#3629)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/cota-realmente-ata-mica-e-fechada-b14.md",
-     "docs/pendencias/inatividade-real-ia111.md",
-     "docs/pendencias/modal-confirmar-disparo-com-3-confirmaa-a-es-x136.md",
-     "docs/pendencias/toda-chamada-paga-no-ledger-b6.md"
-    ]
    }
   ],
   "hot_files": [
@@ -446719,11 +446643,11 @@
     5
    ],
    [
-    "docs/pendencias/_ordem.md",
-    3
+    "docs/DB-INVENTORY.md",
+    2
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "docs/pendencias/_ordem.md",
     2
    ],
    [
@@ -446737,6 +446661,38 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/agents/AgentsView.tsx",
+    1
+   ],
+   [
+    "src/components/agents/__tests__/AgentsView.actions.test.tsx",
+    1
+   ],
+   [
+    "src/components/agents/__tests__/AgentsView.conexoes.test.tsx",
+    1
+   ],
+   [
+    "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/agents/useAgentPendingCounts.ts",
+    1
+   ],
+   [
+    "src/hooks/agents/useAgentRecentSends.ts",
+    1
+   ],
+   [
+    "src/hooks/agents/useAgentWorkload.ts",
+    1
    ],
    [
     "src/components/settings/SettingsView.tsx",
@@ -446760,38 +446716,6 @@
    ],
    [
     "src/components/admin/__tests__/IdentidadesTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/useAdminData.ts",
-    1
-   ],
-   [
-    "src/hooks/admin/useMatrizDeIdentidades.ts",
-    1
-   ],
-   [
-    "src/components/payments/PaymentLinksView.tsx",
-    1
-   ],
-   [
-    "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/payments/usePaymentLinks.ts",
-    1
-   ],
-   [
-    "src/components/admin/AcessosTab.tsx",
-    1
-   ],
-   [
-    "src/components/admin/SupervisaoView.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/AcessosTab.test.tsx",
     1
    ]
   ]

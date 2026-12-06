@@ -44,11 +44,10 @@
     "useAdvanceDealStage",
     "useAdvancedContactSearch",
     "useAgentGamification",
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgentReassignment",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
@@ -661,11 +660,10 @@
     "useAdvanceDealStage",
     "useAdvancedContactSearch",
     "useAgentGamification",
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgentReassignment",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
@@ -1346,6 +1344,7 @@
     "accept_department_invite",
     "admin_set_role",
     "admin_unlock_login",
+    "agent_workload",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -1597,7 +1596,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1701
+   "arquivos_puxados": 1700
   },
   {
    "protegida": false,
@@ -4017,10 +4016,9 @@
    "arquivo": "src/components/agents/AgentsView.tsx",
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAppBootstrap",
     "useAuth",
@@ -4055,10 +4053,9 @@
     "useUserRole"
    ],
    "hooks_locais": [
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAppBootstrap",
     "useAuth",
@@ -4091,6 +4088,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "agent_workload",
     "app_bootstrap",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",

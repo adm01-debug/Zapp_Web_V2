@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2987,
+ "total": 2988,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2683
+  "unit": 2684
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2242
+   "arquivos": 2243
   },
   {
    "padrao": "outro",
@@ -3748,7 +3748,7 @@
   {
    "arquivo": "src/components/agents/__tests__/AgentsView.actions.test.tsx",
    "tipo": "unit",
-   "linhas": 131,
+   "linhas": 127,
    "testa": [
     "src/components/agents/AgentsView.tsx"
    ],
@@ -3766,7 +3766,7 @@
   {
    "arquivo": "src/components/agents/__tests__/AgentsView.conexoes.test.tsx",
    "tipo": "unit",
-   "linhas": 215,
+   "linhas": 211,
    "testa": [
     "src/components/agents/AgentsView.tsx"
    ],
@@ -3775,12 +3775,12 @@
   {
    "arquivo": "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
    "tipo": "unit",
-   "linhas": 292,
+   "linhas": 295,
    "testa": [
     "src/components/agents/AgentsView.tsx",
-    "src/hooks/agents/useAgentRecentSends.ts"
+    "src/lib/rlsError.ts"
    ],
-   "casos": 7
+   "casos": 6
   },
   {
    "arquivo": "src/components/agents/__tests__/ConfigurePermissionsDialog.staleTime.test.tsx",
@@ -17623,6 +17623,15 @@
    "casos": 14
   },
   {
+   "arquivo": "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/hooks/agents/useAgentWorkload.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/analytics/__tests__/sentiment-vocabulario.test.tsx",
    "tipo": "unit",
    "linhas": 180,
@@ -28285,7 +28294,7 @@
   "src/features/talk-me/useTalkMeQueue.ts": 2,
   "src/hooks/admin/useSearchInsights.ts": 1,
   "src/hooks/admin/useSupervisorQueue.ts": 1,
-  "src/hooks/agents/useAgentRecentSends.ts": 1,
+  "src/hooks/agents/useAgentWorkload.ts": 1,
   "src/hooks/analytics/useAIBudgetSummary.ts": 1,
   "src/hooks/analytics/useAIStats.ts": 4,
   "src/hooks/analytics/useAIUsageDashboard.ts": 3,
@@ -28810,7 +28819,7 @@
   "src/lib/redactPII.ts": 1,
   "src/lib/reload-blockers.ts": 4,
   "src/lib/retry.ts": 1,
-  "src/lib/rlsError.ts": 2,
+  "src/lib/rlsError.ts": 3,
   "src/lib/runGuard.ts": 1,
   "src/lib/scheduledReportSchedule.ts": 1,
   "src/lib/secureRandom.ts": 5,
@@ -29124,7 +29133,6 @@
    "src/components/voice/usePhaseColors.ts",
    "src/hooks/admin/useAiKillSwitch.ts",
    "src/hooks/admin/useMatrizDeIdentidades.ts",
-   "src/hooks/agents/useAgentPendingCounts.ts",
    "src/hooks/analytics/useActiveAIProvider.ts",
    "src/hooks/assistant/useAssistantGateway.ts",
    "src/hooks/assistant/useAssistantProfile.ts",

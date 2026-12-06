@@ -504,7 +504,7 @@
    "modulo": "components/agents",
    "arquivos": 5,
    "testes": 6,
-   "linhas": 799,
+   "linhas": 798,
    "itens_menu": [
     "Equipe"
    ],
@@ -514,10 +514,9 @@
    "rotas_http": [],
    "componentes": 4,
    "hooks_locais": [
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAppBootstrap",
     "useAuth",
@@ -556,6 +555,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "agent_workload",
     "app_bootstrap",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -3783,11 +3783,10 @@
     "useAdvanceDealStage",
     "useAdvancedContactSearch",
     "useAgentGamification",
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgentReassignment",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
@@ -4506,6 +4505,7 @@
     "accept_department_invite",
     "admin_set_role",
     "admin_unlock_login",
+    "agent_workload",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -6000,10 +6000,9 @@
     "useAdvanceDealStage",
     "useAdvancedContactSearch",
     "useAgentGamification",
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
@@ -6544,6 +6543,7 @@
    "rpcs": [
     "accept_department_invite",
     "admin_set_role",
+    "agent_workload",
     "app_bootstrap",
     "assume_conversation",
     "can_delete_contacts",
@@ -9152,27 +9152,24 @@
   },
   {
    "modulo": "hooks/agents",
-   "arquivos": 2,
-   "testes": 0,
-   "linhas": 134,
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 70,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
-    "useAgentPendingCounts",
-    "useAgentRecentSends"
+    "useAgentWorkload"
    ],
    "hooks_definidos": [
-    "useAgentPendingCounts",
-    "useAgentRecentSends"
+    "useAgentWorkload"
    ],
    "edges": [],
-   "tabelas": [
-    "contacts",
-    "messages"
+   "tabelas": [],
+   "rpcs": [
+    "agent_workload"
    ],
-   "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
    "env": [],
@@ -9180,18 +9177,16 @@
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [
-     "contacts",
-     "messages"
-    ],
-    "rpcs": []
+    "tabelas": [],
+    "rpcs": [
+     "agent_workload"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/agents"
    ],
    "depende_de_modulos": [
-    "integrations/supabase",
-    "lib"
+    "integrations/supabase"
    ],
    "pacotes_externos": [
     "@tanstack/react-query"
@@ -12971,11 +12966,10 @@
     "useAdvanceDealStage",
     "useAdvancedContactSearch",
     "useAgentGamification",
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgentReassignment",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
@@ -13795,6 +13789,7 @@
     "accept_department_invite",
     "admin_set_role",
     "admin_unlock_login",
+    "agent_workload",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -15062,7 +15057,6 @@
     "components/whatsapp-flows",
     "features/talk-me",
     "hooks/admin",
-    "hooks/agents",
     "hooks/analytics",
     "hooks/assistant",
     "hooks/auth",
@@ -15663,11 +15657,10 @@
     "useAdvanceDealStage",
     "useAdvancedContactSearch",
     "useAgentGamification",
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgentReassignment",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
@@ -16412,6 +16405,7 @@
     "accept_department_invite",
     "admin_set_role",
     "admin_unlock_login",
+    "agent_workload",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -17128,11 +17122,10 @@
     "useAdvanceDealStage",
     "useAdvancedContactSearch",
     "useAgentGamification",
-    "useAgentPendingCounts",
     "useAgentPresenceJoin",
     "useAgentPresenceMap",
     "useAgentReassignment",
-    "useAgentRecentSends",
+    "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
@@ -17893,6 +17886,7 @@
     "accept_department_invite",
     "admin_set_role",
     "admin_unlock_login",
+    "agent_workload",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
