@@ -92,17 +92,41 @@ export interface MessageSendHistorySheetProps {
 }
 
 /**
+ * O conteúdo do sheet. Fica num componente separado porque a toolbar monta um
+ * `MessageSendHistorySheet` por balão da conversa: com o hook aqui dentro, a consulta
+ * (e o `useUserRole` que ela usa para escolher a RPC) só existe com o sheet aberto.
+ */
+function MessageSendHistoryBody({ message }: { message: MessageSendFields }) {
+  const steps = buildMessageSendTimeline(message);
+  // Só busca quando há envio a acompanhar (mensagem do contato não tem).
+  const { attempts, isLoading, isError } = useMessageSendAttempts(message.id, steps.length > 0);
+
+  return (
+    <>
+      <div className="mt-6">
+        {steps.length > 0 ? (
+          <MessageAttemptsTimeline steps={steps} />
+        ) : (
+          <p className="text-sm text-muted-foreground">Esta mensagem não tem envio para acompanhar.</p>
+        )}
+      </div>
+      {steps.length > 0 && (
+        <div className="mt-6 border-t border-border pt-4">
+          <h3 className="mb-3 text-sm font-medium text-foreground">Tentativas de entrega</h3>
+          <MessageSendAttemptsList attempts={attempts} isLoading={isLoading} isError={isError} />
+        </div>
+      )}
+    </>
+  );
+}
+
+/**
  * O "Histórico de envio" do menu da mensagem (o `MessageSendHistorySheet` do V3).
  * Sem botão "tentar agora": o reenvio manual de uma mensagem falha é o item 021 (DLQ operável,
  * `rpc_dlq_*`; plano, linha 473), que não existe no V2 — botão que não faz nada seria pior que
  * a ausência dele.
  */
 export function MessageSendHistorySheet({ message, open, onOpenChange, className }: MessageSendHistorySheetProps) {
-  const steps = buildMessageSendTimeline(message);
-  // Só busca com o sheet aberto E quando há envio a acompanhar (mensagem do contato não tem):
-  // a toolbar monta um destes por balão da conversa.
-  const { attempts, isLoading, isError } = useMessageSendAttempts(message.id, open && steps.length > 0);
-
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className={cn('w-full overflow-y-auto sm:max-w-md', className)}>
@@ -110,19 +134,7 @@ export function MessageSendHistorySheet({ message, open, onOpenChange, className
           <SheetTitle>Histórico de envio</SheetTitle>
           <SheetDescription>Tentativas de entrega registradas para esta mensagem.</SheetDescription>
         </SheetHeader>
-        <div className="mt-6">
-          {steps.length > 0 ? (
-            <MessageAttemptsTimeline steps={steps} />
-          ) : (
-            <p className="text-sm text-muted-foreground">Esta mensagem não tem envio para acompanhar.</p>
-          )}
-        </div>
-        {steps.length > 0 && (
-          <div className="mt-6 border-t border-border pt-4">
-            <h3 className="mb-3 text-sm font-medium text-foreground">Tentativas de entrega</h3>
-            <MessageSendAttemptsList attempts={attempts} isLoading={isLoading} isError={isError} />
-          </div>
-        )}
+        {open && <MessageSendHistoryBody message={message} />}
       </SheetContent>
     </Sheet>
   );
