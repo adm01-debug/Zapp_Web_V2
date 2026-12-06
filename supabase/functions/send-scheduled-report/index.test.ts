@@ -1207,3 +1207,72 @@ Deno.test("ia068: e-mail rotula a satisfação como estimada pela IA", async () 
     resend.restore();
   }
 });
+
+// ── DASH-084 (parte 2) — desfecho por tentativa e backoff ────────────────────
+
+function attemptCalls(mock: { rpcCalls: string[] }) {
+  return mock.rpcCalls.filter((name) => name === "record_scheduled_report_attempt");
+}
+
+Deno.test("dash084b: envio confirmado → tentativa 'sent' registrada e sem backoff", async () => {
+  const mock = serviceMock({ config: fullConfig("daily") });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
+  assert(!mock.rpcCalls.includes("backoff_scheduled_report"), "envio que saiu não recua o agendamento");
+});
+
+Deno.test("dash084b: envio recusado por todos → tentativa 'failed' + backoff + 502", async () => {
+  const mock = serviceMock({ config: fullConfig("daily") });
+  const resend = withResendStub([500]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 502, `esperado 502, recebido ${res.status}`);
+      const body = await res.json();
+      assert(body.last_sent_advanced === false, "falha total não marca o ciclo como enviado");
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
+  assert(mock.rpcCalls.includes("backoff_scheduled_report"), "falha precisa recuar o próximo envio");
+  const update = mock.updates.find((u) => u.table === "scheduled_report_configs");
+  assert(!update || !("last_occurrence_key" in update.payload), "falha não conclui a ocorrência");
+});
+
+Deno.test("dash084b: nenhum destinatário permitido → tentativa 'failed' e backoff", async () => {
+  const config = { ...fullConfig("daily"), recipients: ["fora@exemplo.com"] };
+  const mock = serviceMock({ config });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 422, `esperado 422, recebido ${res.status}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
+  assert(mock.rpcCalls.includes("backoff_scheduled_report"), "falha precisa recuar o próximo envio");
+});
+
+Deno.test("dash084b: tabela legada envia e NÃO registra tentativa (sem colunas novas)", async () => {
+  const mock = serviceMock({
+    report: { id: "rel-1", report_type: "dashboard_summary", recipients: [], frequency: "daily" },
+  });
+  const res = await handleScheduledReport(
+    makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } }),
+    { supabase: mock.supabase, cronSecret: "segredo" },
+  );
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(attemptCalls(mock).length === 0, "sem ocorrência não há tentativa a registrar");
+  assert(!mock.rpcCalls.includes("backoff_scheduled_report"), "legado não tem backoff");
+});
