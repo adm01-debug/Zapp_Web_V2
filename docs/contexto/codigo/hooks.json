@@ -13652,12 +13652,14 @@
    "hooks_exportados": [
     "useDeviceDetection"
    ],
-   "linhas": 205,
+   "linhas": 208,
    "dominio": "hooks/ui",
    "tabelas": [
     "user_devices"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "my_active_sessions"
+   ],
    "edges": [
     "revoke-auth-sessions"
    ],

@@ -1428,6 +1428,7 @@
     "mark_team_conversation_read",
     "merge_contacts_atomic",
     "messages_daily_counts",
+    "my_active_sessions",
     "my_calls_kpi",
     "my_network_status",
     "nps_metrics",
@@ -8057,6 +8058,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "my_active_sessions",
     "my_network_status",
     "user_has_permission"
    ],
@@ -8258,6 +8260,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "my_active_sessions",
     "nps_metrics",
     "set_default_whatsapp_connection",
     "skill_based_assign",

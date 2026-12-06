@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9413b13ccfa8c95bf870a9c56f1347aaa7031c89` (2026-12-06T12:20:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2cfacb732998f0fe18fee6c475edbea20f75508f` (2026-12-06T12:40:37Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4818), Markdown (4014), SQL (3105), JSON (1939), JavaScript (527), Shell (257), Python (125), YAML (43)
+- linguagens: TypeScript (4819), Markdown (4014), SQL (3105), JSON (1939), JavaScript (527), Shell (257), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15194 |
-| arquivos_codigo | 5466 |
-| linhas_codigo | 1006641 |
+| arquivos_total | 15195 |
+| arquivos_codigo | 5467 |
+| linhas_codigo | 1006761 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 228 |
 | migrations | 1198 |
 | cron_jobs | 35 |
-| testes | 3011 |
+| testes | 3012 |
 | workflows | 26 |
 | scripts | 459 |
 | docs_md | 4014 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (940), src/pages (32), src/features (2)
 - hooks: src/hooks (481), src/components (75), src/contexts (2)
 - servicos_logica: src/lib (165), src/services (21), src/utils (8)
-- testes: co-localizado (__tests__) (2266), outro (262), co-localizado (*.test) (211)
+- testes: co-localizado (__tests__) (2267), outro (262), co-localizado (*.test) (211)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (310), scripts/ci (43), scripts/e2e-isolated (41)
@@ -412,14 +412,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 99551 nós · 168346 arestas · 8988 comunidades · grafo do commit `9413b13c`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1253), TalkXSuppression.tsx (1185), vitest (901), input.tsx (793), cn (741), ref_node_fs (622), ExternalProductManagement.tsx (606), useTeamChatPanel.ts (599), DashboardView.tsx (598), client.ts (561), validation.ts (516)
+- 99557 nós · 168355 arestas · 9168 comunidades · grafo do commit `2cfacb73`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), react (1346), lucide-react (1033), TalkXSuppression.tsx (959), vitest (834), button.tsx (763), ExternalProductManagement.tsx (692), cn (687), utils.ts (684), schemas.ts (617), chat.ts (579), DashboardView.tsx (513)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (37)
-- ESTADO.md (32)
+- ESTADO.md (33)
 - docs/DB-INVENTORY.md (31)
 - docs/talkx/ESTADOS.md (27)
 - docs/pendencias/_ordem.md (19)
@@ -432,7 +432,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (9)
 - scripts/db-audit/grants-baseline.json (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
-- docs/agentes/github-ci.md (8)
+- src/components/talkx/TalkXWizardDelivery.tsx (8)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
@@ -555,6 +555,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `2cfacb73` Segurança › Dispositivos: "Sessão atual" vem do JWT (RPC my_active_sessions), não do aparelho (#3698)
 - 2026-12-06 `9413b13c` Administração ganha a aba "Departamentos": quem está ativo sem ninguém dentro (RPC departments_overview) (#3696)
 - 2026-12-06 `ac49fc1e` Bloquear contato passa a gravar o estado no banco e o menu alterna para Desbloquear (#3687)
 - 2026-12-06 `ef352442` Pausar e liberar o robô pelo cabeçalho da conversa (IA-108) (#3688)
@@ -569,7 +570,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `904611e4` Team Chat: "Pedir acesso" no canal de departamento bloqueado (RPC request_department_access) (#3679)
 - 2026-12-06 `fa0382e5` Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)
 - 2026-12-06 `6d3c3023` Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)
-- 2026-12-06 `e4ca1b6d` Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

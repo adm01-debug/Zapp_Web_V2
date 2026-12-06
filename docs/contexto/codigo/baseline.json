@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9413b13ccfa8c95bf870a9c56f1347aaa7031c89",
+  "commit": "2cfacb732998f0fe18fee6c475edbea20f75508f",
   "branch": "main",
-  "data_commit": "2026-12-06T12:20:25Z",
+  "data_commit": "2026-12-06T12:40:37Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2cfacb73",
+    "data": "2026-12-06",
+    "assunto": "Segurança › Dispositivos: \"Sessão atual\" vem do JWT (RPC my_active_sessions), não do aparelho (#3698)"
+   },
    {
     "sha": "9413b13c",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "45d21bd6",
     "data": "2026-12-05",
     "assunto": "feat(radar): battlecard, estagnação e speed-to-lead chegam à tela (CV-073/077/093) (#3623)"
-   },
-   {
-    "sha": "ead14f18",
-    "data": "2026-12-05",
-    "assunto": "fix(ai): churn deixa de chamar de \"IA\" um cálculo por regra (IA-006) (#3622)"
    }
   ],
-  "arquivos_mudados_7d": 931,
+  "arquivos_mudados_7d": 935,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 158
+    "mudancas": 159
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -254,10 +254,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 8
    },
@@ -266,7 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 7
    },
    {
@@ -286,15 +282,19 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
+    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15194,
-  "arquivos_codigo": 5466,
-  "linhas_codigo": 1006641,
+  "arquivos_total": 15195,
+  "arquivos_codigo": 5467,
+  "linhas_codigo": 1006761,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 228,
   "migrations": 1198,
   "cron_jobs": 35,
-  "testes": 3011,
+  "testes": 3012,
   "workflows": 26,
   "scripts": 459,
   "docs_md": 4014
@@ -751,8 +751,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2463,
-   "linhas": 417579
+   "arquivos": 2464,
+   "linhas": 417680
   },
   "src/config": {
    "arquivos": 3,
@@ -772,7 +772,7 @@
   },
   "src/hooks": {
    "arquivos": 1141,
-   "linhas": 184367
+   "linhas": 184386
   },
   "src/i18n": {
    "arquivos": 2,

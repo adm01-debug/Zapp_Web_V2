@@ -33796,6 +33796,11 @@
    "usada_em": 2
   },
   {
+   "nome": "my_active_sessions",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "my_calls_kpi",
    "definida": true,
    "usada_em": 1

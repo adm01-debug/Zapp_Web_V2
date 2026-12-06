@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9413b13ccfa8c95bf870a9c56f1347aaa7031c89",
+  "sha": "2cfacb732998f0fe18fee6c475edbea20f75508f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-06 12:23 UTC",
-  "files_total": 15042,
-  "code_files": 8544,
-  "code_lines": 1289610
+  "generated_at": "2026-12-06 12:42 UTC",
+  "files_total": 15043,
+  "code_files": 8545,
+  "code_lines": 1289730
  },
  "version": "1.3.2",
- "facts_hash": "db9a22da991c313e",
+ "facts_hash": "5e274d760a85ecaf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3105,
-   ".tsx": 2649,
+   ".tsx": 2650,
    ".ts": 2164,
    ".mjs": 499,
    ".py": 125,
@@ -75324,7 +75324,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2465,
+  "components_count": 2466,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78938,8 +78938,8 @@
   },
   {
    "module": "src/components",
-   "files": 2463,
-   "lines": 417579,
+   "files": 2464,
+   "lines": 417680,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79287,7 +79287,7 @@
   {
    "module": "src/hooks",
    "files": 1141,
-   "lines": 184367,
+   "lines": 184386,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86472,6 +86472,9 @@
     "supabase/functions/multiplix-audience/index.ts",
     "supabase/functions/multiplix-dispatch/actions/audience.ts",
     "tests/contracts/multiplix-audience.contract.test.ts"
+   ],
+   "my_active_sessions": [
+    "src/hooks/ui/useDeviceDetection.ts"
    ],
    "my_calls_kpi": [
     "src/hooks/calls/useCallsKpi.ts"
@@ -179168,6 +179171,18 @@
     "name": "remove a exceção do papel pelo id da regra"
    },
    {
+    "file": "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
+    "name": "DevicesPanel — sessão atual vem do servidor"
+   },
+   {
+    "file": "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
+    "name": "só a sessão do JWT recebe o selo "
+   },
+   {
+    "file": "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
+    "name": "a outra sessão do mesmo aparelho pode ser encerrada"
+   },
+   {
     "file": "src/components/security/__tests__/GeoBlockingPanel.a11y.test.tsx",
     "name": "a11y: botão de remover país com nome acessível"
    },
@@ -195889,7 +195904,7 @@
    },
    {
     "file": "src/hooks/__tests__/useDeviceDetection.test.tsx",
-    "name": "não usa select("
+    "name": "lista as sessões pela RPC my_active_sessions, sem select em user_sessions no carregamento"
    },
    {
     "file": "src/hooks/__tests__/useDeviceDetection.test.tsx",
@@ -353068,6 +353083,22 @@
     "remove a exceção do papel pelo id da regra"
    ]
   },
+  "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx": {
+   "path": "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
+   "lines": 101,
+   "is_test": true,
+   "errors": [
+    "cartão da sessão ${ip} não encontrado"
+   ],
+   "rule_comments": [
+    "claim `session_id` do JWT — a mesma regra que a Edge `revoke-auth-sessions` usa no"
+   ],
+   "tests": [
+    "DevicesPanel — sessão atual vem do servidor",
+    "só a sessão do JWT recebe o selo ",
+    "a outra sessão do mesmo aparelho pode ser encerrada"
+   ]
+  },
   "src/components/security/__tests__/GeoBlockingPanel.a11y.test.tsx": {
    "path": "src/components/security/__tests__/GeoBlockingPanel.a11y.test.tsx",
    "lines": 93,
@@ -370597,7 +370628,7 @@
   },
   "src/hooks/__tests__/useDeviceDetection.test.tsx": {
    "path": "src/hooks/__tests__/useDeviceDetection.test.tsx",
-   "lines": 329,
+   "lines": 345,
    "is_test": true,
    "rule_comments": [
     "apenas reaproveita o device_id já obtido naquela chamada.",
@@ -370615,7 +370646,7 @@
     "does not fetch when no user",
     "fetches devices and sessions when user present",
     "não usa select(",
-    "não usa select(",
+    "lista as sessões pela RPC my_active_sessions, sem select em user_sessions no carregamento",
     "endSession envia target_session_id Auth com scope local",
     "endAllOtherSessions usa scope others (preserva a corrente no servidor)",
     "removeDevice revoga cada sessão Auth vinculada e só então exclui (delete por último)",
@@ -400907,7 +400938,7 @@
   },
   "src/hooks/ui/useDeviceDetection.ts": {
    "path": "src/hooks/ui/useDeviceDetection.ts",
-   "lines": 205,
+   "lines": 208,
    "exports": [
     "function useDeviceDetection"
    ],
@@ -400936,6 +400967,9 @@
      "os"
     ]
    },
+   "rpc": [
+    "my_active_sessions"
+   ],
    "invokes": [
     "revoke-auth-sessions"
    ],
@@ -448102,10 +448136,23 @@
   }
  },
  "git": {
-  "sha": "9413b13ccfa8c95bf870a9c56f1347aaa7031c89",
+  "sha": "2cfacb732998f0fe18fee6c475edbea20f75508f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2cfacb7",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Segurança › Dispositivos: \"Sessão atual\" vem do JWT (RPC my_active_sessions), não do aparelho (#3698)",
+    "files": [
+     "ESTADO.md",
+     "src/components/security/DevicesPanel.tsx",
+     "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
+     "src/hooks/__tests__/useDeviceDetection.test.tsx",
+     "src/hooks/ui/useDeviceDetection.ts"
+    ]
+   },
    {
     "sha": "9413b13",
     "date": "2026-12-06",
@@ -448495,23 +448542,16 @@
      ".github/workflows/codeql.yml",
      ".github/workflows/scorecard.yml"
     ]
-   },
-   {
-    "sha": "462e149",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): expurgo e anonimizacao por prazo (LGPD-1) (#3440)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
-     "supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
     3
+   ],
+   [
+    "ESTADO.md",
+    2
    ],
    [
     "src/components/admin/AdminView.tsx",
@@ -448530,12 +448570,24 @@
     2
    ],
    [
-    "docs/pendencias/_ordem.md",
+    ".github/workflows/scorecard.yml",
     2
    ],
    [
-    ".github/workflows/scorecard.yml",
-    2
+    "src/components/security/DevicesPanel.tsx",
+    1
+   ],
+   [
+    "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useDeviceDetection.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/ui/useDeviceDetection.ts",
+    1
    ],
    [
     "src/components/admin/DepartamentosTab.tsx",
@@ -448571,22 +448623,6 @@
    ],
    [
     "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/inbox/useContactBlock.ts",
-    1
-   ],
-   [
-    "src/hooks/inbox/useContactQuickActions.ts",
     1
    ]
   ]

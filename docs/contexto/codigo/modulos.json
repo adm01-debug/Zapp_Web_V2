@@ -4599,6 +4599,7 @@
     "mark_team_conversation_read",
     "merge_contacts_atomic",
     "messages_daily_counts",
+    "my_active_sessions",
     "my_calls_kpi",
     "my_network_status",
     "nps_metrics",
@@ -6661,6 +6662,7 @@
     "mark_team_conversation_read",
     "merge_contacts_atomic",
     "messages_daily_counts",
+    "my_active_sessions",
     "my_network_status",
     "nps_metrics",
     "pause_instance",
@@ -7178,7 +7180,7 @@
   {
    "modulo": "components/security",
    "arquivos": 27,
-   "testes": 32,
+   "testes": 33,
    "linhas": 5274,
    "itens_menu": [
     "Auditoria",
@@ -7262,6 +7264,7 @@
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
     "get_my_protection_policy",
+    "my_active_sessions",
     "my_network_status",
     "user_has_permission"
    ],
@@ -7443,6 +7446,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "my_active_sessions",
     "nps_metrics",
     "set_default_whatsapp_connection",
     "skill_based_assign",
@@ -14002,6 +14006,7 @@
     "mark_team_conversation_read",
     "merge_contacts_atomic",
     "messages_daily_counts",
+    "my_active_sessions",
     "my_calls_kpi",
     "my_network_status",
     "nps_metrics",
@@ -14664,7 +14669,7 @@
    "modulo": "hooks/ui",
    "arquivos": 35,
    "testes": 15,
-   "linhas": 3631,
+   "linhas": 3634,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14779,7 +14784,8 @@
    "rpcs": [
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
+    "get_inbox_contact_summaries",
+    "my_active_sessions"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -14808,7 +14814,9 @@
      "user_settings",
      "whatsapp_connections"
     ],
-    "rpcs": []
+    "rpcs": [
+     "my_active_sessions"
+    ]
    },
    "importado_por_outros_modulos": [
     "components",
@@ -16647,6 +16655,7 @@
     "mark_team_conversation_read",
     "merge_contacts_atomic",
     "messages_daily_counts",
+    "my_active_sessions",
     "my_calls_kpi",
     "my_network_status",
     "nps_metrics",
@@ -18157,6 +18166,7 @@
     "mark_team_conversation_read",
     "merge_contacts_atomic",
     "messages_daily_counts",
+    "my_active_sessions",
     "my_calls_kpi",
     "my_network_status",
     "nps_metrics",
