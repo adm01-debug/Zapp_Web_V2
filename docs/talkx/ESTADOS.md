@@ -30,13 +30,13 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXOverview.tsx` | `457`, `526` | `450`, `452`, `509` | `442`, `514` | — | — | — |
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXSegments.tsx` | `553`, `555` | `466`, `551`, `661` | `476`, `547` | `491` | — | — |
-| `src/components/talkx/TalkXSettings.tsx` | — | `34` | `30` | — | — | — |
+| `src/components/talkx/TalkXSettings.tsx` | — | `35` | `31` | — | — | — |
 | `src/components/talkx/TalkXSuppression.tsx` | `655`, `657` | `653`, `737`, `901` | `649` | — | — | — |
 | `src/components/talkx/TalkXTemplateApprovalControl.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateEditor.tsx` | — | `547` | `543` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXTemplates.tsx` | `435`, `439`, `446` | `387`, `433`, `475`, `509` | `429` | — | — | — |
+| `src/components/talkx/TalkXTemplates.tsx` | `436`, `440`, `447` | `388`, `434`, `476`, `510` | `430` | — | — | — |
 | `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
 | `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `105` | — |
 

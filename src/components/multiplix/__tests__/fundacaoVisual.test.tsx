@@ -202,6 +202,11 @@ vi.mock('@tanstack/react-virtual', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 // EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// RB-007: a tarefa entra pela ponte `@/integrations/promo-tarefas` (que chama
+// `useAuth`); o mock do caminho antigo nao intercepta mais.
+vi.mock('@/integrations/promo-tarefas', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
@@ -262,6 +267,11 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
 import MultiplixView from '@/components/multiplix/MultiplixView';
 // EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
 // O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+// RB-007: a tarefa entra pela ponte `@/integrations/promo-tarefas` (que chama
+// `useAuth`); o mock do caminho antigo nao intercepta mais.
+vi.mock('@/integrations/promo-tarefas', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
