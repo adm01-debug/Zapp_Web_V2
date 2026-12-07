@@ -18,6 +18,10 @@ const REVIEWED_VAULT = {
   // DASH-083: cron de relatorios agendados cria secret dedicado para a edge
   // send-scheduled-report (mesmo padrao de 20260927320000/20260930240000).
   '20261120080000_scheduled_report_cron.sql': '9300a16ab7b394de8872c9da1c015ad499e096e5',
+  // PK-22: cron de auto-close-conversations cria secret dedicado gerado in-db
+  // (mesmo padrao). Revisado: segredo nunca hardcoded, RPC restrita a
+  // service_role e funcao de trigger sem EXECUTE para anon/authenticated.
+  '20261130150000_auto_close_conversations_cron.sql': 'c0d2da51ad6d9be2863e1c2f210ca116daa2eff1',
 };
 const LOCAL_URL_CONFIGURATION = new Set([
   '20261001391230_talkx_engine_tick.sql',
