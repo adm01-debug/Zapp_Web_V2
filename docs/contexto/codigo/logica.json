@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 225,
+ "total": 226,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
-  "integrations": 3,
+  "integrations": 4,
   "lib": 165,
   "providers": 1,
   "python": 15,
@@ -849,6 +849,47 @@
    "orfao": false
   },
   {
+   "arquivo": "src/integrations/promo-tarefas/index.ts",
+   "camada": "integrations",
+   "exports": [
+    "ModeSwitcher",
+    "PrazoField",
+    "QuickAdd",
+    "TAREFA_CRIADA_TOAST_ID",
+    "TasksModule",
+    "WorkItemCard",
+    "WorkItemCardSkeleton",
+    "assertRemindNotInPast",
+    "tomorrowAtNine",
+    "useMyWorkItems",
+    "useMyWorkItemsBadgeInfo",
+    "usePointerCoarse",
+    "useWorkItemNotifications"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 13,
+   "usado_por_modulos": [
+    "components/contacts",
+    "components/inbox",
+    "components/layout",
+    "components/notifications",
+    "hooks/assistant",
+    "hooks/chat",
+    "pages"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
    "arquivo": "src/integrations/supabase/client.ts",
    "camada": "integrations",
    "exports": [
@@ -870,7 +911,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 431,
+   "usado_por": 430,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -928,10 +969,10 @@
     "hooks/sticker-picker",
     "hooks/storage",
     "hooks/system",
-    "hooks/tasks",
     "hooks/team-chat",
     "hooks/ui",
     "hooks/voice",
+    "integrations/promo-tarefas",
     "lib",
     "lib/assistant",
     "lib/calls",
@@ -992,7 +1033,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 34,
+   "usado_por": 33,
    "usado_por_modulos": [
     "components/admin",
     "components/automations",
@@ -1008,7 +1049,6 @@
     "hooks/integrations",
     "hooks/sla",
     "hooks/system",
-    "hooks/tasks",
     "hooks/team-chat",
     "integrations/supabase",
     "pages",
@@ -1479,18 +1519,17 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/agents",
     "components/calls",
     "components/contacts",
     "components/dashboard",
     "components/inbox",
-    "components/tasks",
     "features/talk-me",
     "lib"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1977,13 +2016,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/calls",
     "components/catalog",
     "components/contacts",
     "components/inbox",
-    "components/tasks",
     "hooks/communication",
     "hooks/integrations",
     "lib/calls"
@@ -3112,7 +3150,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 27,
+   "usado_por": 26,
    "usado_por_modulos": [
     "components/reports",
     "components/settings",
@@ -3129,7 +3167,6 @@
     "hooks/sla",
     "hooks/sticker-picker",
     "hooks/system",
-    "hooks/tasks",
     "pages/queue-details",
     "services"
    ],
@@ -3821,7 +3858,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 41,
+   "usado_por": 39,
    "usado_por_modulos": [
     "components/alerts",
     "components/contacts",
@@ -3835,12 +3872,11 @@
     "hooks/inbox",
     "hooks/integrations",
     "hooks/sla",
-    "hooks/tasks",
     "lib",
     "lib/journey",
     "pages/admin-telemetria"
    ],
-   "coberto_por_testes": 18,
+   "coberto_por_testes": 17,
    "orfao": false
   },
   {
@@ -3921,10 +3957,10 @@
     "hooks/sticker-picker",
     "hooks/storage",
     "hooks/system",
-    "hooks/tasks",
     "hooks/team-chat",
     "hooks/ui",
     "hooks/voice",
+    "integrations/promo-tarefas",
     "lib",
     "lib/talkme",
     "pages",
@@ -4278,11 +4314,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 21,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/contacts",
     "components/inbox",
-    "components/tasks",
     "components/team-chat",
     "pages"
    ],
@@ -4460,10 +4495,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/catalog",
     "components/talkx",
+    "integrations/promo-tarefas",
     "lib"
    ],
    "coberto_por_testes": 0,
@@ -5011,7 +5047,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components/contacts",
     "components/dashboard",
@@ -5023,7 +5059,6 @@
     "components/reports",
     "components/ui",
     "components/voice",
-    "hooks/tasks",
     "lib",
     "lib/calls"
    ],
@@ -5682,13 +5717,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/inbox",
-    "components/tasks",
     "hooks/chat",
-    "hooks/inbox",
-    "hooks/tasks"
+    "hooks/inbox"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -5737,7 +5770,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 489,
+   "usado_por": 487,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -5778,7 +5811,6 @@
     "components/shared",
     "components/sla",
     "components/talkx",
-    "components/tasks",
     "components/team-chat",
     "components/theme",
     "components/transitions",
@@ -6282,10 +6314,10 @@
     "components/calls",
     "components/contacts",
     "components/inbox",
-    "components/tasks",
     "hooks/contacts",
     "hooks/crm",
     "hooks/sla",
+    "integrations/promo-tarefas",
     "lib",
     "services"
    ],

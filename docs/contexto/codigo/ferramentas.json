@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4832)",
+   "TypeScript (4707)",
    "Markdown (4015)",
    "SQL (3108)",
    "JSON (1939)",
-   "JavaScript (528)",
+   "JavaScript (530)",
    "Shell (257)",
    "Python (125)",
    "YAML (43)"
@@ -57,6 +57,7 @@
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
    "build": "vite build",
    "build:dev": "vite build --mode development",
+   "check:promo-tarefas": "node scripts/check-promo-tarefas.mjs",
    "ci:local": "node scripts/ci/ci-local.mjs",
    "ci:local:rapido": "node scripts/ci/ci-local.mjs --rapido",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
@@ -2980,19 +2981,18 @@
    "team-typing-${conversationId}",
    "termino-remoto-${callIdEmCurso}",
    "typing:${contact.id}",
-   "warroom-alerts-realtime",
-   "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+   "warroom-alerts-realtime"
   ]
  },
  "permissoes": {
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 151
+    "ocorrencias": 148
    },
    {
     "papel": "status",
-    "ocorrencias": 132
+    "ocorrencias": 129
    },
    {
     "papel": "admin",
@@ -3016,50 +3016,42 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 24
-   },
-   {
-    "papel": "img",
-    "ocorrencias": 21
+    "ocorrencias": 22
    },
    {
     "papel": "region",
-    "ocorrencias": 21
+    "ocorrencias": 20
    },
    {
     "papel": "button",
-    "ocorrencias": 20
+    "ocorrencias": 19
+   },
+   {
+    "papel": "img",
+    "ocorrencias": 19
    },
    {
     "papel": "authenticated",
     "ocorrencias": 18
    },
    {
-    "papel": "tab",
-    "ocorrencias": 16
-   },
-   {
     "papel": "service_role",
     "ocorrencias": 15
    },
    {
-    "papel": "tablist",
+    "papel": "tab",
     "ocorrencias": 15
    },
    {
-    "papel": "listbox",
+    "papel": "tablist",
     "ocorrencias": 14
+   },
+   {
+    "papel": "listbox",
+    "ocorrencias": 13
    },
    {
     "papel": "radiogroup",
-    "ocorrencias": 14
-   },
-   {
-    "papel": "menuitem",
-    "ocorrencias": 12
-   },
-   {
-    "papel": "progressbar",
     "ocorrencias": 12
    },
    {
@@ -3067,7 +3059,7 @@
     "ocorrencias": 11
    },
    {
-    "papel": "radio",
+    "papel": "progressbar",
     "ocorrencias": 11
    },
    {
@@ -3075,20 +3067,28 @@
     "ocorrencias": 10
    },
    {
-    "papel": "system",
+    "papel": "menuitem",
     "ocorrencias": 10
    },
    {
-    "papel": "combobox",
-    "ocorrencias": 9
+    "papel": "radio",
+    "ocorrencias": 10
+   },
+   {
+    "papel": "system",
+    "ocorrencias": 10
    },
    {
     "papel": "note",
     "ocorrencias": 9
    },
    {
-    "papel": "alertdialog",
+    "papel": "combobox",
     "ocorrencias": 8
+   },
+   {
+    "papel": "alertdialog",
+    "ocorrencias": 7
    },
    {
     "papel": "list",
@@ -3103,20 +3103,12 @@
     "ocorrencias": 6
    },
    {
-    "papel": "tabpanel",
-    "ocorrencias": 6
-   },
-   {
     "papel": "log",
     "ocorrencias": 5
    },
    {
-    "papel": "menu",
+    "papel": "tabpanel",
     "ocorrencias": 5
-   },
-   {
-    "papel": "article",
-    "ocorrencias": 4
    },
    {
     "papel": "assistant",
@@ -3129,6 +3121,14 @@
    {
     "papel": "complementary",
     "ocorrencias": 4
+   },
+   {
+    "papel": "menu",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "article",
+    "ocorrencias": 3
    },
    {
     "papel": "grid",
@@ -3224,10 +3224,6 @@
    },
    {
     "papel": "body",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "checkbox",
     "ocorrencias": 1
    },
    {

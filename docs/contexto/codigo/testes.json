@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 3020,
+ "total": 2960,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2716
+  "unit": 2656
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2274
+   "arquivos": 2213
   },
   {
    "padrao": "outro",
-   "arquivos": 262
+   "arquivos": 263
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1901,6 +1901,15 @@
    "tipo": "unit",
    "linhas": 121,
    "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/promo-tarefas-vendor.unit.mjs",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "scripts/check-promo-tarefas.mjs"
+   ],
    "casos": 5
   },
   {
@@ -9869,7 +9878,7 @@
    "linhas": 92,
    "testa": [
     "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
-    "src/hooks/tasks/useMyWorkItems.ts",
+    "src/integrations/promo-tarefas/index.ts",
     "src/lib/tasks/promiseTaskKey.ts"
    ],
    "casos": 4
@@ -10660,7 +10669,7 @@
    "testa": [
     "src/components/inbox/tabs/TasksTab.tsx",
     "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
+    "src/integrations/promo-tarefas/index.ts"
    ],
    "casos": 10
   },
@@ -11816,7 +11825,7 @@
    "linhas": 113,
    "testa": [
     "src/components/onboarding/OnboardingChecklist.tsx",
-    "src/components/tasks/shared/ModeSwitcher.tsx"
+    "src/integrations/promo-tarefas/index.ts"
    ],
    "casos": 3
   },
@@ -14890,598 +14899,6 @@
    "testa": [
     "src/components/talkx/TalkXHelp.tsx",
     "src/components/talkx/help/recordTalkXHelpView.ts"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/agendaGroups.test.tsx",
-   "tipo": "unit",
-   "linhas": 225,
-   "testa": [
-    "src/components/tasks/agenda/TasksAgendaMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 11
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/barraCapturaDisposicao.test.tsx",
-   "tipo": "unit",
-   "linhas": 170,
-   "testa": [
-    "src/components/tasks/TasksEmptyState.tsx",
-    "src/components/tasks/shared/QuickAdd.tsx"
-   ],
-   "casos": 9
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/cabecalhoNovaTarefa.test.tsx",
-   "tipo": "unit",
-   "linhas": 133,
-   "testa": [
-    "src/components/tasks/shared/TasksHeaderMenu.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/cardAcoes.test.tsx",
-   "tipo": "unit",
-   "linhas": 385,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/tasks/board/MoveToMenu.tsx",
-    "src/components/tasks/shared/RemindChip.tsx",
-    "src/components/tasks/shared/WorkItemCard.tsx",
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/components/tasks/shared/cardActions.ts",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemMachine.ts"
-   ],
-   "casos": 17
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/contagensReaisVsFiltradas.test.tsx",
-   "tipo": "unit",
-   "linhas": 134,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/ui/tooltip.tsx"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/contratosVisiveis.test.tsx",
-   "tipo": "unit",
-   "linhas": 134,
-   "testa": [
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/tasks/shared/ModeSwitcher.tsx",
-    "src/components/tasks/shared/WorkItemCard.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/etapa100FaixaCompactaAbasD3.test.tsx",
-   "tipo": "unit",
-   "linhas": 237,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/tasks/shared/ModeSwitcher.tsx",
-    "src/components/ui/tooltip.tsx"
-   ],
-   "casos": 6
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/kpiDependencias.test.tsx",
-   "tipo": "unit",
-   "linhas": 171,
-   "testa": [
-    "src/components/tasks/shared/TasksKpiStrip.tsx",
-    "src/hooks/tasks/useTasksFilters.ts",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemAggregates.ts",
-    "src/hooks/tasks/workItemFilters.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/kpiStripTarefas.test.tsx",
-   "tipo": "unit",
-   "linhas": 371,
-   "testa": [
-    "src/components/tasks/shared/TasksKpiStrip.tsx",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemAggregates.ts"
-   ],
-   "casos": 23
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/movimentoEContraste.test.tsx",
-   "tipo": "unit",
-   "linhas": 222,
-   "testa": [
-    "src/components/tasks/shared/DueChip.tsx",
-    "src/components/tasks/shared/PriorityChip.tsx"
-   ],
-   "casos": 9
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.coerencia.test.tsx",
-   "tipo": "unit",
-   "linhas": 172,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.criacao.test.tsx",
-   "tipo": "unit",
-   "linhas": 190,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/new-task/rascunhoDaCaptura.ts",
-    "src/components/tasks/shared/tasksUi.ts",
-    "src/hooks/tasks/workItemPresets.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.descarte.test.tsx",
-   "tipo": "unit",
-   "linhas": 192,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/PriorityChip.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/new-task/PrioritySegment.tsx",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 6
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.destino.test.tsx",
-   "tipo": "unit",
-   "linhas": 104,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.integracao.test.tsx",
-   "tipo": "unit",
-   "linhas": 272,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/localDateTime.ts",
-    "src/components/tasks/shared/tasksUi.ts",
-    "src/hooks/tasks/workItemPresets.ts"
-   ],
-   "casos": 11
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.lembrete.test.tsx",
-   "tipo": "unit",
-   "linhas": 138,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/localDateTime.ts",
-    "src/hooks/tasks/workItemPresets.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.otimista.test.tsx",
-   "tipo": "unit",
-   "linhas": 120,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.prazo.test.tsx",
-   "tipo": "unit",
-   "linhas": 135,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/localDateTime.ts",
-    "src/hooks/tasks/workItemPresets.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.previa.test.tsx",
-   "tipo": "unit",
-   "linhas": 176,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.responsivo.test.tsx",
-   "tipo": "unit",
-   "linhas": 364,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 9
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.responsivoEQuickAdd.test.tsx",
-   "tipo": "unit",
-   "linhas": 160,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/QuickAdd.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/new-task/rascunhoDaCaptura.ts",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/NewTaskDialog.rodape.test.tsx",
-   "tipo": "unit",
-   "linhas": 165,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/newTaskDialog.test.tsx",
-   "tipo": "unit",
-   "linhas": 197,
-   "testa": [
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts",
-    "src/lib/avatar-colors.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/prazoCompleto.test.ts",
-   "tipo": "unit",
-   "linhas": 24,
-   "testa": [
-    "src/components/tasks/list/prazoCompleto.ts"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/primitivosCompartilhados.test.tsx",
-   "tipo": "unit",
-   "linhas": 383,
-   "testa": [
-    "src/components/tasks/shared/ContactAvatar.tsx",
-    "src/components/tasks/shared/DateLabel.tsx",
-    "src/components/tasks/shared/PriorityPill.tsx",
-    "src/components/tasks/shared/StatusPill.tsx",
-    "src/components/tasks/shared/TaskCheckbox.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx",
-    "src/components/tasks/shared/tasksUi.ts",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemFormat.ts",
-    "src/hooks/tasks/workItemLabels.ts",
-    "src/lib/avatar-colors.ts"
-   ],
-   "casos": 29
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/quadroArrastarTecladoRolagem.test.tsx",
-   "tipo": "unit",
-   "linhas": 406,
-   "testa": [
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 12
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/quadroCapturaConcluidoToggleVazios.test.tsx",
-   "tipo": "unit",
-   "linhas": 236,
-   "testa": [
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 11
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
-   "tipo": "unit",
-   "linhas": 413,
-   "testa": [
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 17
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/quadroResponsivoAbas.test.tsx",
-   "tipo": "unit",
-   "linhas": 312,
-   "testa": [
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/QuickAdd.test.tsx",
-   "tipo": "unit",
-   "linhas": 176,
-   "testa": [
-    "src/components/tasks/shared/QuickAdd.tsx",
-    "src/hooks/tasks/useMyWorkItems.ts"
-   ],
-   "casos": 11
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/QuickAddCompacto.test.tsx",
-   "tipo": "unit",
-   "linhas": 72,
-   "testa": [
-    "src/components/tasks/shared/QuickAdd.tsx"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/taskComponents.test.tsx",
-   "tipo": "unit",
-   "linhas": 639,
-   "testa": [
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/tasks/list/TasksListMode.tsx",
-    "src/components/tasks/shared/PriorityChip.tsx",
-    "src/components/tasks/shared/TasksFilterBar.tsx",
-    "src/components/tasks/shared/WorkItemCard.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemAggregates.ts"
-   ],
-   "casos": 21
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksAgendaMode.test.tsx",
-   "tipo": "unit",
-   "linhas": 235,
-   "testa": [
-    "src/components/tasks/agenda/TasksAgendaMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/useMyWorkItems.ts",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksBoardMode.a11y.test.tsx",
-   "tipo": "unit",
-   "linhas": 245,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/ui/tooltip.tsx"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksBoardMode.test.tsx",
-   "tipo": "unit",
-   "linhas": 310,
-   "testa": [
-    "src/components/tasks/board/resolveDragEnd.ts",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemAggregates.ts",
-    "src/hooks/tasks/workItemFilters.ts"
-   ],
-   "casos": 13
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksListMode.test.tsx",
-   "tipo": "unit",
-   "linhas": 219,
-   "testa": [
-    "src/components/tasks/list/TasksListMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemAggregates.ts"
-   ],
-   "casos": 9
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksModule.atalhosDeModo.test.tsx",
-   "tipo": "unit",
-   "linhas": 150,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/ui/useGlobalKeyboardShortcuts.ts"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksModule.entrada.test.tsx",
-   "tipo": "unit",
-   "linhas": 101,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/ui/tooltip.tsx"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksModule.gutter.test.tsx",
-   "tipo": "unit",
-   "linhas": 84,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/ui/tooltip.tsx"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/TasksModule.test.tsx",
-   "tipo": "unit",
-   "linhas": 899,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/ui/tooltip.tsx"
-   ],
-   "casos": 42
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemCard.test.tsx",
-   "tipo": "unit",
-   "linhas": 286,
-   "testa": [
-    "src/components/tasks/shared/WorkItemCard.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 13
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemSheet.fuso.test.tsx",
-   "tipo": "unit",
-   "linhas": 175,
-   "testa": [
-    "src/components/tasks/shared/QuickAdd.tsx",
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemSheet.integracao.test.tsx",
-   "tipo": "unit",
-   "linhas": 200,
-   "testa": [
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 6
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
-   "tipo": "unit",
-   "linhas": 217,
-   "testa": [
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemSheet.painel.test.tsx",
-   "tipo": "unit",
-   "linhas": 169,
-   "testa": [
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemSheet.planejamento.test.tsx",
-   "tipo": "unit",
-   "linhas": 215,
-   "testa": [
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/components/tasks/shared/sheet/planejamento.ts",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 14
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemSheet.rodape.test.tsx",
-   "tipo": "unit",
-   "linhas": 382,
-   "testa": [
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 18
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/WorkItemSheet.test.tsx",
-   "tipo": "unit",
-   "linhas": 623,
-   "testa": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 25
-  },
-  {
-   "arquivo": "src/components/tasks/__tests__/zen.tarefas.test.tsx",
-   "tipo": "unit",
-   "linhas": 197,
-   "testa": [
-    "src/components/layout/AppShell.tsx",
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/ui/tooltip.tsx"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/components/tasks/board/__tests__/BoardColumn.politica-coluna.test.tsx",
-   "tipo": "unit",
-   "linhas": 83,
-   "testa": [
-    "src/components/tasks/board/BoardColumn.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/components/tasks/board/__tests__/BoardColumn.subtitulo-limite.test.tsx",
-   "tipo": "unit",
-   "linhas": 271,
-   "testa": [
-    "src/components/tasks/board/BoardColumn.tsx",
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/tasks/board/__tests__/resolveDragEnd.limites.test.ts",
-   "tipo": "unit",
-   "linhas": 168,
-   "testa": [
-    "src/components/tasks/board/resolveDragEnd.ts",
-    "src/hooks/tasks/workItem.types.ts"
    ],
    "casos": 3
   },
@@ -21177,6 +20594,15 @@
    "casos": 40
   },
   {
+   "arquivo": "src/hooks/system/__tests__/useDocumentBadge.formato.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/hooks/system/useDocumentBadge.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/system/__tests__/useDocumentBadge.test.tsx",
    "tipo": "unit",
    "linhas": 68,
@@ -21333,123 +20759,6 @@
     "src/lib/invokeEdge.ts"
    ],
    "casos": 9
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/useMyWorkItems.idempotencia.test.tsx",
-   "tipo": "unit",
-   "linhas": 107,
-   "testa": [
-    "src/hooks/tasks/useMyWorkItems.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/useMyWorkItems.paginacao.test.tsx",
-   "tipo": "unit",
-   "linhas": 128,
-   "testa": [
-    "src/hooks/tasks/useMyWorkItems.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/useMyWorkItems.test.tsx",
-   "tipo": "unit",
-   "linhas": 501,
-   "testa": [
-    "src/hooks/tasks/useMyWorkItems.ts",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 23
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/useTasksFilters.test.tsx",
-   "tipo": "unit",
-   "linhas": 166,
-   "testa": [
-    "src/hooks/tasks/useTasksFilters.ts"
-   ],
-   "casos": 10
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/useWorkItemDraft.test.tsx",
-   "tipo": "unit",
-   "linhas": 412,
-   "testa": [
-    "src/hooks/tasks/useWorkItemDraft.ts",
-    "src/hooks/tasks/workItem.types.ts"
-   ],
-   "casos": 25
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/useWorkItemNotifications.test.ts",
-   "tipo": "unit",
-   "linhas": 79,
-   "testa": [
-    "src/hooks/system/useDocumentBadge.ts",
-    "src/hooks/tasks/useWorkItemNotifications.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/workItemAggregates.test.ts",
-   "tipo": "unit",
-   "linhas": 714,
-   "testa": [
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemAggregates.ts",
-    "src/hooks/tasks/workItemFilters.ts",
-    "src/lib/localDay.ts"
-   ],
-   "casos": 66
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/workItemBoardGroups.test.ts",
-   "tipo": "unit",
-   "linhas": 176,
-   "testa": [
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemBoardGroups.ts"
-   ],
-   "casos": 14
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/workItemFilters.test.ts",
-   "tipo": "unit",
-   "linhas": 70,
-   "testa": [
-    "src/hooks/tasks/workItemFilters.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/workItemFormat.test.ts",
-   "tipo": "unit",
-   "linhas": 135,
-   "testa": [
-    "src/hooks/tasks/workItemFormat.ts"
-   ],
-   "casos": 13
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/workItemMachine.test.ts",
-   "tipo": "unit",
-   "linhas": 135,
-   "testa": [
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemMachine.ts"
-   ],
-   "casos": 16
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/workItemPresets.test.ts",
-   "tipo": "unit",
-   "linhas": 181,
-   "testa": [
-    "src/hooks/tasks/useMyWorkItems.ts",
-    "src/hooks/tasks/workItemPresets.ts"
-   ],
-   "casos": 19
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/contratosModulo.test.ts",
@@ -21933,6 +21242,28 @@
     "src/hooks/voice/voiceActionPlan.ts"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "src/integrations/promo-tarefas/__tests__/TasksModule.atalhosDeModo.test.tsx",
+   "tipo": "unit",
+   "linhas": 150,
+   "testa": [
+    "src/components/ui/tooltip.tsx",
+    "src/hooks/ui/useGlobalKeyboardShortcuts.ts",
+    "src/integrations/promo-tarefas/index.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/integrations/promo-tarefas/__tests__/zen.tarefas.test.tsx",
+   "tipo": "unit",
+   "linhas": 197,
+   "testa": [
+    "src/components/layout/AppShell.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/integrations/promo-tarefas/index.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/integrations/supabase/__tests__/externalClient.test.ts",
@@ -27450,11 +26781,7 @@
    "arquivo": "tests/contracts/tarefas-modos-e-wip.contract.test.ts",
    "tipo": "contrato",
    "linhas": 104,
-   "testa": [
-    "src/components/tasks/shared/ModeSwitcher.tsx",
-    "src/hooks/tasks/workItem.types.ts",
-    "src/hooks/tasks/workItemMachine.ts"
-   ],
+   "testa": [],
    "casos": 5
   },
   {
@@ -27623,6 +26950,7 @@
   "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts": 1,
   "performance-budget.json": 2,
   "scripts/automation.mjs": 1,
+  "scripts/check-promo-tarefas.mjs": 1,
   "scripts/ci/actions-kpi.mjs": 1,
   "scripts/ci/aplicar-perimetro.mjs": 1,
   "scripts/ci/audit-prod.mjs": 1,
@@ -28479,38 +27807,6 @@
   "src/components/talkx/useTalkXLifecycle.tsx": 2,
   "src/components/talkx/useTalkXMediaUpload.ts": 2,
   "src/components/talkx/useWizardAudienceSummary.ts": 2,
-  "src/components/tasks/TasksEmptyState.tsx": 1,
-  "src/components/tasks/TasksModule.tsx": 10,
-  "src/components/tasks/agenda/TasksAgendaMode.tsx": 2,
-  "src/components/tasks/board/BoardColumn.tsx": 2,
-  "src/components/tasks/board/MoveToMenu.tsx": 1,
-  "src/components/tasks/board/TasksBoardMode.tsx": 7,
-  "src/components/tasks/board/resolveDragEnd.ts": 2,
-  "src/components/tasks/list/TasksListMode.tsx": 2,
-  "src/components/tasks/list/prazoCompleto.ts": 1,
-  "src/components/tasks/shared/ContactAvatar.tsx": 1,
-  "src/components/tasks/shared/DateLabel.tsx": 1,
-  "src/components/tasks/shared/DueChip.tsx": 1,
-  "src/components/tasks/shared/ModeSwitcher.tsx": 4,
-  "src/components/tasks/shared/NewTaskDialog.tsx": 13,
-  "src/components/tasks/shared/PriorityChip.tsx": 3,
-  "src/components/tasks/shared/PriorityPill.tsx": 1,
-  "src/components/tasks/shared/QuickAdd.tsx": 5,
-  "src/components/tasks/shared/RemindChip.tsx": 1,
-  "src/components/tasks/shared/StatusPill.tsx": 1,
-  "src/components/tasks/shared/TaskCheckbox.tsx": 1,
-  "src/components/tasks/shared/TasksFilterBar.tsx": 1,
-  "src/components/tasks/shared/TasksHeaderMenu.tsx": 1,
-  "src/components/tasks/shared/TasksKpiStrip.tsx": 2,
-  "src/components/tasks/shared/TasksUiContext.tsx": 15,
-  "src/components/tasks/shared/WorkItemCard.tsx": 4,
-  "src/components/tasks/shared/WorkItemSheet.tsx": 8,
-  "src/components/tasks/shared/cardActions.ts": 1,
-  "src/components/tasks/shared/localDateTime.ts": 3,
-  "src/components/tasks/shared/new-task/PrioritySegment.tsx": 1,
-  "src/components/tasks/shared/new-task/rascunhoDaCaptura.ts": 2,
-  "src/components/tasks/shared/sheet/planejamento.ts": 1,
-  "src/components/tasks/shared/tasksUi.ts": 12,
   "src/components/team-chat/EnterDepartmentByCode.tsx": 1,
   "src/components/team-chat/GroupManagementDialog.tsx": 2,
   "src/components/team-chat/MoveDepartmentDialog.tsx": 1,
@@ -28586,7 +27882,7 @@
   "src/components/ui/tabs.tsx": 2,
   "src/components/ui/toast.tsx": 1,
   "src/components/ui/toggle-group.tsx": 1,
-  "src/components/ui/tooltip.tsx": 108,
+  "src/components/ui/tooltip.tsx": 89,
   "src/components/ui/visually-hidden.tsx": 1,
   "src/components/voice/ElevenLabsDialogue.tsx": 1,
   "src/components/voice/ElevenLabsVoiceDesign.tsx": 1,
@@ -28952,18 +28248,6 @@
   "src/hooks/talkx/paginacao.ts": 1,
   "src/hooks/talkx/talkxAiSuggestions.ts": 1,
   "src/hooks/talkx/useTalkxAi.ts": 1,
-  "src/hooks/tasks/useMyWorkItems.ts": 7,
-  "src/hooks/tasks/useTasksFilters.ts": 2,
-  "src/hooks/tasks/useWorkItemDraft.ts": 1,
-  "src/hooks/tasks/useWorkItemNotifications.ts": 1,
-  "src/hooks/tasks/workItem.types.ts": 32,
-  "src/hooks/tasks/workItemAggregates.ts": 6,
-  "src/hooks/tasks/workItemBoardGroups.ts": 1,
-  "src/hooks/tasks/workItemFilters.ts": 4,
-  "src/hooks/tasks/workItemFormat.ts": 2,
-  "src/hooks/tasks/workItemLabels.ts": 1,
-  "src/hooks/tasks/workItemMachine.ts": 3,
-  "src/hooks/tasks/workItemPresets.ts": 5,
   "src/hooks/team-chat/queryKeys.ts": 8,
   "src/hooks/team-chat/teamChatTypes.ts": 13,
   "src/hooks/team-chat/uploadTeamMedia.ts": 1,
@@ -29017,6 +28301,7 @@
   "src/hooks/voice/types.ts": 2,
   "src/hooks/voice/voiceActionPlan.ts": 1,
   "src/i18n/index.ts": 1,
+  "src/integrations/promo-tarefas/index.ts": 5,
   "src/integrations/supabase/client.ts": 45,
   "src/integrations/supabase/externalClient.ts": 1,
   "src/integrations/supabase/types.ts": 2,
@@ -29041,7 +28326,7 @@
   "src/lib/audioPlayerState.ts": 2,
   "src/lib/audit.ts": 6,
   "src/lib/authenticatedUserId.ts": 1,
-  "src/lib/avatar-colors.ts": 3,
+  "src/lib/avatar-colors.ts": 1,
   "src/lib/avisoDispositivo.ts": 1,
   "src/lib/calls/MediaTransport.ts": 1,
   "src/lib/calls/WhatsAppCallAdapter.ts": 2,
@@ -29110,7 +28395,7 @@
   "src/lib/journey/stats.ts": 2,
   "src/lib/lazyToast.ts": 4,
   "src/lib/lazyWithRetry.ts": 1,
-  "src/lib/localDay.ts": 18,
+  "src/lib/localDay.ts": 17,
   "src/lib/logger.ts": 15,
   "src/lib/loginAttempts.ts": 1,
   "src/lib/managerialPeriods.ts": 1,
@@ -29448,7 +28733,6 @@
    "src/components/monitoring/hooks/useMonitoringActions.ts",
    "src/components/settings/ai-providers/useAIProviders.ts",
    "src/components/talkx/kit/useTalkXConfirm.tsx",
-   "src/components/tasks/shared/pointerMedia.ts",
    "src/components/team-chat/TeamChatA11y.tsx",
    "src/components/transitions/index.ts",
    "src/components/transitions/useTransitionPreferences.ts",
@@ -29555,7 +28839,6 @@
    "src/hooks/system/usePrefetch.ts",
    "src/hooks/system/useSkillBasedAssign.ts",
    "src/hooks/system/useSupabaseMutation.ts",
-   "src/hooks/tasks/useMyTasks.ts",
    "src/hooks/team-chat/useParticipantStats.ts",
    "src/hooks/team-chat/useTeamMessageSearch.ts",
    "src/hooks/team-chat/useTeamPresence.ts",

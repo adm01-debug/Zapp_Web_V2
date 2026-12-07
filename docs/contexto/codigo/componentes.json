@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 984,
- "orfaos": 34,
+ "total": 943,
+ "orfaos": 32,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -136,10 +136,6 @@
   "StaggerList": [
    "src/components/inbox/chat/motion/StaggerList.tsx",
    "src/components/ui/SkeletonList.tsx"
-  ],
-  "StatusPill": [
-   "src/components/talkx/kit/primitives.tsx",
-   "src/components/tasks/shared/StatusPill.tsx"
   ],
   "TalkXNoData": [
    "src/components/talkx/kit/kpi.tsx",
@@ -6521,7 +6517,7 @@
     "PromessaTarefaRascunho"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 85,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useMyWorkItems"
@@ -8407,7 +8403,7 @@
     "NotesTab"
    ],
    "export_default": null,
-   "linhas": 344,
+   "linhas": 343,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactNotes",
@@ -8499,7 +8495,7 @@
     "TasksTab"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 167,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useMyWorkItems"
@@ -13076,625 +13072,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/tasks/agenda/TasksAgendaMode.tsx",
-   "exports": [
-    "TasksAgendaMode"
-   ],
-   "export_default": null,
-   "linhas": 184,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/board/BoardColumn.tsx",
-   "exports": [
-    "BoardColumn"
-   ],
-   "export_default": null,
-   "linhas": 310,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "usePressaoLonga"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/board/MoveToMenu.tsx",
-   "exports": [
-    "MoveTargets",
-    "MoveToMenu"
-   ],
-   "export_default": null,
-   "linhas": 106,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useNarrowViewport",
-    "usePointerCoarse"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/board/TasksBoardMode.tsx",
-   "exports": [
-    "TasksBoardMode"
-   ],
-   "export_default": null,
-   "linhas": 366,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useNarrowViewport",
-    "usePointerCoarse",
-    "usePressaoLonga"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/list/taskRowCells.tsx",
-   "exports": [
-    "DueCell",
-    "PriorityCell",
-    "RemindCell",
-    "StatusCell"
-   ],
-   "export_default": null,
-   "linhas": 249,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/tasks/list/TasksListMode.tsx",
-   "exports": [
-    "TasksListMode"
-   ],
-   "export_default": null,
-   "linhas": 211,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useReducedMotion"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/AgingDot.tsx",
-   "exports": [
-    "AgingDot"
-   ],
-   "export_default": null,
-   "linhas": 15,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/BoardColumnSkeleton.tsx",
-   "exports": [
-    "BoardColumnSkeleton"
-   ],
-   "export_default": null,
-   "linhas": 14,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/ContactAvatar.tsx",
-   "exports": [
-    "ContactAvatar"
-   ],
-   "export_default": null,
-   "linhas": 58,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/ContactChip.tsx",
-   "exports": [
-    "ContactChip"
-   ],
-   "export_default": null,
-   "linhas": 41,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/ContactCombobox.tsx",
-   "exports": [
-    "ContactCombobox",
-    "ContactOption"
-   ],
-   "export_default": null,
-   "linhas": 198,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useContactsSearch"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 4,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/DateLabel.tsx",
-   "exports": [
-    "DateLabel"
-   ],
-   "export_default": null,
-   "linhas": 67,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/DueChip.tsx",
-   "exports": [
-    "DueChip"
-   ],
-   "export_default": null,
-   "linhas": 22,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/ModeSwitcher.tsx",
-   "exports": [
-    "ModeSwitcher",
-    "TaskMode"
-   ],
-   "export_default": null,
-   "linhas": 55,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useReducedMotion"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/CoerenciaLembrete.tsx",
-   "exports": [
-    "CoerenciaLembrete",
-    "CoerenciaLembreteProps"
-   ],
-   "export_default": null,
-   "linhas": 142,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/DestinationBlock.tsx",
-   "exports": [
-    "DestinationBlock"
-   ],
-   "export_default": null,
-   "linhas": 27,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/InfoBox.tsx",
-   "exports": [
-    "InfoBox"
-   ],
-   "export_default": null,
-   "linhas": 27,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/NewTaskFooter.tsx",
-   "exports": [
-    "NewTaskFooter"
-   ],
-   "export_default": null,
-   "linhas": 47,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/PrazoField.tsx",
-   "exports": [
-    "PrazoField",
-    "PrazoFieldProps"
-   ],
-   "export_default": null,
-   "linhas": 118,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/PrioritySegment.tsx",
-   "exports": [
-    "PrioritySegment"
-   ],
-   "export_default": null,
-   "linhas": 78,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/RemindField.tsx",
-   "exports": [
-    "RemindField",
-    "RemindFieldProps"
-   ],
-   "export_default": null,
-   "linhas": 124,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/TaskPreview.tsx",
-   "exports": [
-    "TaskPreview"
-   ],
-   "export_default": null,
-   "linhas": 77,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/new-task/TaskTitleField.tsx",
-   "exports": [
-    "TaskTitleField"
-   ],
-   "export_default": null,
-   "linhas": 61,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/NewTaskDialog.tsx",
-   "exports": [
-    "NewTaskDialog"
-   ],
-   "export_default": null,
-   "linhas": 382,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useMyWorkItems",
-    "useTasksUiOptional"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/PriorityChip.tsx",
-   "exports": [
-    "PriorityChip"
-   ],
-   "export_default": null,
-   "linhas": 31,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/PriorityPill.tsx",
-   "exports": [
-    "PriorityPill"
-   ],
-   "export_default": null,
-   "linhas": 54,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/QuickAdd.tsx",
-   "exports": [
-    "QuickAdd"
-   ],
-   "export_default": null,
-   "linhas": 413,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useTasksUiOptional"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 5,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/RemindChip.tsx",
-   "exports": [
-    "RemindChip"
-   ],
-   "export_default": null,
-   "linhas": 84,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/sheet/PainelRodape.tsx",
-   "exports": [
-    "PainelRodape"
-   ],
-   "export_default": null,
-   "linhas": 138,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/sheet/PlanejamentoSection.tsx",
-   "exports": [
-    "PlanejamentoSection",
-    "PlanejamentoSectionProps"
-   ],
-   "export_default": null,
-   "linhas": 224,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/StatusPill.tsx",
-   "exports": [
-    "StatusPill"
-   ],
-   "export_default": null,
-   "linhas": 43,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/TaskCheckbox.tsx",
-   "exports": [
-    "TaskCheckbox"
-   ],
-   "export_default": null,
-   "linhas": 70,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/tasks/shared/TasksFilterBar.tsx",
-   "exports": [
-    "TasksFilterBar"
-   ],
-   "export_default": null,
-   "linhas": 192,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/TasksHeaderMenu.tsx",
-   "exports": [
-    "TasksHeaderMenu"
-   ],
-   "export_default": null,
-   "linhas": 99,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useTasksUi"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/TasksKpiStrip.tsx",
-   "exports": [
-    "KpiDueRecorte",
-    "TasksDensity",
-    "TasksKpiStrip",
-    "TasksKpiStripProps",
-    "TasksKpiStripSkeleton"
-   ],
-   "export_default": null,
-   "linhas": 499,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useReducedMotion"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/TasksUiContext.tsx",
-   "exports": [
-    "TasksUiProvider"
-   ],
-   "export_default": null,
-   "linhas": 43,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/WorkItemCard.tsx",
-   "exports": [
-    "WorkItemCard"
-   ],
-   "export_default": null,
-   "linhas": 286,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 5,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/WorkItemCardSkeleton.tsx",
-   "exports": [
-    "WorkItemCardSkeleton"
-   ],
-   "export_default": null,
-   "linhas": 6,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 4,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/shared/WorkItemSheet.tsx",
-   "exports": [
-    "WorkItemSheet"
-   ],
-   "export_default": null,
-   "linhas": 725,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useNarrowViewport"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/TasksEmptyState.tsx",
-   "exports": [
-    "TasksEmptyState"
-   ],
-   "export_default": null,
-   "linhas": 51,
-   "dominio": "components/tasks",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/tasks/TasksModule.tsx",
-   "exports": [
-    "TasksModule"
-   ],
-   "export_default": null,
-   "linhas": 500,
-   "dominio": "components/tasks",
-   "hooks_locais": [
-    "useMyWorkItems",
-    "useReducedMotion",
-    "useTasksFilters",
-    "useTasksUi"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/team-chat/AddMembersDialog.tsx",
    "exports": [
     "AddMembersDialog"
@@ -14277,7 +13654,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -14364,7 +13741,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 435,
+   "usado_por": 428,
    "orfao": false
   },
   {
@@ -14379,7 +13756,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -14488,7 +13865,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -14539,7 +13916,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -14590,7 +13967,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -14830,7 +14207,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 185,
+   "usado_por": 178,
    "orfao": false
   },
   {
@@ -14844,7 +14221,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 121,
+   "usado_por": 115,
    "orfao": false
   },
   {
@@ -15048,7 +14425,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 41,
    "orfao": false
   },
   {
@@ -15173,7 +14550,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 118,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -15210,7 +14587,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -15351,7 +14728,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -15404,7 +14781,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -15488,7 +14865,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 98,
    "orfao": false
   },
   {

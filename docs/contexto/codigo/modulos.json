@@ -1201,13 +1201,11 @@
     "components/inbox",
     "components/multiplix",
     "components/talkx",
-    "components/tasks",
     "hooks/calls",
     "hooks/inbox",
     "hooks/integrations",
     "hooks/realtime",
     "hooks/sla",
-    "hooks/tasks",
     "pages"
    ],
    "depende_de_modulos": [
@@ -1605,15 +1603,14 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useIsMobile",
+    "useLayoutContext",
     "useLayoutScroll",
     "useMessageUpdateBatcher",
     "useMyPresenceStatus",
-    "useNarrowViewport",
     "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
     "usePointerCoarse",
-    "usePressaoLonga",
     "usePublishIncomingAlertIdentity",
     "useRateLimitCooldown",
     "useRealtimeMessages",
@@ -1715,11 +1712,13 @@
     "grid",
     "group",
     "img",
+    "link",
     "listbox",
     "menu",
     "menuitem",
     "note",
     "option",
+    "presentation",
     "progressbar",
     "radio",
     "radiogroup",
@@ -1754,7 +1753,6 @@
    "depende_de_modulos": [
     "components/catalog",
     "components/inbox",
-    "components/tasks",
     "components/ui",
     "contexts",
     "hooks/auth",
@@ -1763,6 +1761,7 @@
     "hooks/integrations",
     "hooks/system",
     "hooks/ui",
+    "integrations/promo-tarefas",
     "integrations/supabase",
     "lib",
     "lib/calls",
@@ -2878,7 +2877,7 @@
    "modulo": "components/inbox",
    "arquivos": 277,
    "testes": 360,
-   "linhas": 48350,
+   "linhas": 48345,
    "itens_menu": [
     "Chat"
    ],
@@ -3054,9 +3053,6 @@
     "useMockupTrigger",
     "useMyPresenceStatus",
     "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
-    "useNarrowViewport",
     "useNavigationHistory",
     "useNegotiationGuard",
     "useNetworkStatus",
@@ -3073,10 +3069,8 @@
     "usePdfThumbnail",
     "usePeriodFilter",
     "usePersonalStickers",
-    "usePointerCoarse",
     "usePostRejection",
     "usePrefersReducedMotion",
-    "usePressaoLonga",
     "usePriceAnchoring",
     "useProductRecommendation",
     "usePromptVersioning",
@@ -3128,8 +3122,6 @@
     "useTalkXSegments",
     "useTalkXServiceStatus",
     "useTalkxAi",
-    "useTasksUi",
-    "useTasksUiOptional",
     "useTeamAlertsPreference",
     "useTextToSpeech",
     "useTheme",
@@ -3313,8 +3305,7 @@
     "agent-presence-changes",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "copilot_insights:${sessionId}"
    ],
    "env": [
     "DEV",
@@ -3331,7 +3322,6 @@
     "admin",
     "alert",
     "alertdialog",
-    "article",
     "button",
     "combobox",
     "complementary",
@@ -3342,12 +3332,14 @@
     "group",
     "img",
     "intermediary",
+    "link",
     "listbox",
     "log",
     "menu",
     "menuitem",
     "note",
     "option",
+    "presentation",
     "primary",
     "progressbar",
     "radio",
@@ -3427,7 +3419,6 @@
     "components/security",
     "components/shared",
     "components/talkx",
-    "components/tasks",
     "components/ui",
     "config",
     "contexts",
@@ -3452,9 +3443,9 @@
     "hooks/sticker-picker",
     "hooks/storage",
     "hooks/system",
-    "hooks/tasks",
     "hooks/ui",
     "hooks/voice",
+    "integrations/promo-tarefas",
     "integrations/supabase",
     "lib",
     "lib/aiRequest",
@@ -4119,11 +4110,9 @@
     "useMyNetworkStatus",
     "useMyPresenceStatus",
     "useMyWorkItems",
-    "useMyWorkItemsBadge",
     "useMyWorkItemsBadgeInfo",
     "useNPSMetrics",
     "useNPSSurveys",
-    "useNarrowViewport",
     "useNavShortcuts",
     "useNavigationHistory",
     "useNegotiationGuard",
@@ -4151,7 +4140,6 @@
     "usePointerCoarse",
     "usePostRejection",
     "usePrefersReducedMotion",
-    "usePressaoLonga",
     "usePriceAnchoring",
     "useProductRecommendation",
     "usePromptVersioning",
@@ -4295,9 +4283,6 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
-    "useTasksFilters",
-    "useTasksUi",
-    "useTasksUiOptional",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -4700,8 +4685,7 @@
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "warroom-alerts-realtime",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "warroom-alerts-realtime"
    ],
    "env": [
     "DEV",
@@ -4795,10 +4779,10 @@
     "components/queues",
     "components/schedule",
     "components/settings",
-    "components/tasks",
     "components/wallet",
     "components/whatsapp-flows",
     "hooks/system",
+    "integrations/promo-tarefas",
     "pages"
    ],
    "depende_de_modulos": [
@@ -4814,9 +4798,9 @@
     "hooks/crm",
     "hooks/gmail",
     "hooks/system",
-    "hooks/tasks",
     "hooks/ui",
     "hooks/voice",
+    "integrations/promo-tarefas",
     "lib",
     "pages",
     "services"
@@ -4993,14 +4977,11 @@
    "hooks_locais": [
     "useAppBootstrap",
     "useAuth",
-    "useCatalogRecentSends",
-    "useContactSearch",
+    "useContactsSearch",
     "useIsMobile",
     "useKeyboardHeight",
+    "useLayoutContext",
     "useMessageUpdateBatcher",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
     "useNavigationHistory",
     "useNotificationSettings",
     "useNotifications",
@@ -5010,7 +4991,6 @@
     "useRealtimeNotifications",
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
-    "useSendToContact",
     "useSpeechToText",
     "useTeamAlertsPreference",
     "useTheme",
@@ -5024,9 +5004,12 @@
     "detect-new-device"
    ],
    "tabelas": [
-    "catalog_send_events",
+    "ai_conversation_tags",
+    "contact_custom_fields",
+    "contact_notes",
     "contacts",
-    "conversation_tasks",
+    "conversation_sla",
+    "csat_surveys",
     "messages",
     "notifications",
     "profiles",
@@ -5035,16 +5018,19 @@
    ],
    "rpcs": [
     "app_bootstrap",
+    "can_delete_contacts",
+    "contacts_count_by_type",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "get_last_message_dates",
+    "search_contacts",
     "user_has_permission"
    ],
    "buckets": [],
    "canais_realtime": [
     "chat-reactions:${messageId}",
-    "notifications-changes",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "notifications-changes"
    ],
    "env": [
     "DEV"
@@ -5053,7 +5039,9 @@
    "papeis": [
     "admin",
     "dialog",
+    "link",
     "navigation",
+    "presentation",
     "status",
     "supervisor"
    ],
@@ -5367,11 +5355,10 @@
     "useCatalogRecentSends",
     "useConnectionAlertPreferences",
     "useContactSearch",
+    "useContactsSearch",
     "useGoalNotifications",
+    "useLayoutContext",
     "useMessageUpdateBatcher",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
     "useNavigationHistory",
     "useNotificationSettings",
     "useNotifications",
@@ -5404,12 +5391,15 @@
    ],
    "tabelas": [
     "agent_stats",
+    "ai_conversation_tags",
     "catalog_send_events",
     "connection_alert_preferences",
+    "contact_custom_fields",
+    "contact_notes",
     "contacts",
     "conversation_closures",
     "conversation_sla",
-    "conversation_tasks",
+    "csat_surveys",
     "goals_configurations",
     "messages",
     "notifications",
@@ -5422,17 +5412,20 @@
     "user_settings"
    ],
    "rpcs": [
+    "can_delete_contacts",
+    "contacts_count_by_type",
     "dashboard_kpi",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
-    "record_sla_alert"
+    "get_last_message_dates",
+    "record_sla_alert",
+    "search_contacts"
    ],
    "buckets": [],
    "canais_realtime": [
     "chat-reactions:${messageId}",
-    "notifications-changes",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "notifications-changes"
    ],
    "env": [
     "DEV"
@@ -5441,6 +5434,8 @@
    "papeis": [
     "alert",
     "dialog",
+    "link",
+    "presentation",
     "slider",
     "status"
    ],
@@ -5462,8 +5457,8 @@
     "hooks/inbox",
     "hooks/sla",
     "hooks/system",
-    "hooks/tasks",
     "hooks/ui",
+    "integrations/promo-tarefas",
     "lib",
     "utils"
    ],
@@ -5586,6 +5581,7 @@
     "useContactNotes",
     "useContactSearch",
     "useContactStats",
+    "useContactsSearch",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -5633,6 +5629,7 @@
     "useImageAnalysis",
     "useInteractiveMessage",
     "useIsMobile",
+    "useLayoutContext",
     "useLeadThermometer",
     "useLearningMoment",
     "useLgpdFilter",
@@ -5659,8 +5656,6 @@
     "useMockupTrigger",
     "useMyPresenceStatus",
     "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
     "useNavigationHistory",
     "useNegotiationGuard",
     "useNextBestAction",
@@ -5868,8 +5863,7 @@
     "agent-presence-changes",
     "chat-reactions:${messageId}",
     "copilot_insights:${sessionId}",
-    "gmail-threads-realtime",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "gmail-threads-realtime"
    ],
    "env": [
     "DEV",
@@ -5894,12 +5888,14 @@
     "group",
     "img",
     "intermediary",
+    "link",
     "listbox",
     "log",
     "menu",
     "menuitem",
     "note",
     "option",
+    "presentation",
     "primary",
     "progressbar",
     "radio",
@@ -6314,11 +6310,8 @@
     "useMyNetworkStatus",
     "useMyPresenceStatus",
     "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
     "useNPSMetrics",
     "useNPSSurveys",
-    "useNarrowViewport",
     "useNavigationHistory",
     "useNegotiationGuard",
     "useNetworkStatus",
@@ -6342,7 +6335,6 @@
     "usePointerCoarse",
     "usePostRejection",
     "usePrefersReducedMotion",
-    "usePressaoLonga",
     "usePriceAnchoring",
     "useProductRecommendation",
     "usePromptVersioning",
@@ -6431,8 +6423,6 @@
     "useTalkXServiceStatus",
     "useTalkxAi",
     "useTarefasAgendadas",
-    "useTasksUi",
-    "useTasksUiOptional",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -6736,8 +6726,7 @@
     "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
-    "team-read-state-${conversationId}",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "team-read-state-${conversationId}"
    ],
    "env": [
     "DEV",
@@ -8002,135 +7991,6 @@
    ]
   },
   {
-   "modulo": "components/tasks",
-   "arquivos": 52,
-   "testes": 52,
-   "linhas": 7117,
-   "itens_menu": [
-    "Tarefas"
-   ],
-   "telas": [
-    "tasks"
-   ],
-   "rotas_http": [],
-   "componentes": 41,
-   "hooks_locais": [
-    "useAuth",
-    "useCatalogRecentSends",
-    "useContactSearch",
-    "useContactsSearch",
-    "useLayoutContext",
-    "useMessageUpdateBatcher",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
-    "useNarrowViewport",
-    "useNavigationHistory",
-    "useNotificationSettings",
-    "useOfflineCache",
-    "usePointerCoarse",
-    "usePressaoLonga",
-    "usePublishIncomingAlertIdentity",
-    "useRealtimeMessages",
-    "useRealtimeNotifications",
-    "useRealtimeReconnectingNotice",
-    "useRealtimeStatus",
-    "useReducedMotion",
-    "useSendToContact",
-    "useTasksFilters",
-    "useTasksUi",
-    "useTasksUiOptional",
-    "useTeamAlertsPreference",
-    "useToast"
-   ],
-   "hooks_definidos": [
-    "useNarrowViewport",
-    "usePointerCoarse",
-    "usePressaoLonga",
-    "useTasksUi",
-    "useTasksUiOptional"
-   ],
-   "edges": [
-    "auth-login",
-    "detect-new-device"
-   ],
-   "tabelas": [
-    "ai_conversation_tags",
-    "catalog_send_events",
-    "contact_custom_fields",
-    "contact_notes",
-    "contacts",
-    "conversation_sla",
-    "conversation_tasks",
-    "csat_surveys",
-    "messages",
-    "profiles",
-    "user_settings"
-   ],
-   "rpcs": [
-    "can_delete_contacts",
-    "contacts_count_by_type",
-    "enqueue_outbound_message",
-    "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries",
-    "get_last_message_dates",
-    "search_contacts"
-   ],
-   "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
-   ],
-   "env": [
-    "DEV"
-   ],
-   "flags": [],
-   "papeis": [
-    "alert",
-    "alertdialog",
-    "article",
-    "checkbox",
-    "group",
-    "img",
-    "link",
-    "presentation",
-    "progressbar",
-    "radio",
-    "radiogroup",
-    "status",
-    "tab",
-    "tablist"
-   ],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "components/contacts",
-    "components/inbox",
-    "pages"
-   ],
-   "depende_de_modulos": [
-    "components/catalog",
-    "components/layout",
-    "components/ui",
-    "hooks/crm",
-    "hooks/tasks",
-    "lib",
-    "lib/calls",
-    "services"
-   ],
-   "pacotes_externos": [
-    "@hello-pangea/dnd",
-    "@tanstack/react-query",
-    "date-fns",
-    "framer-motion",
-    "lucide-react",
-    "sonner"
-   ]
-  },
-  {
    "modulo": "components/team-chat",
    "arquivos": 29,
    "testes": 33,
@@ -8657,7 +8517,6 @@
     "components/settings",
     "components/sla",
     "components/talkx",
-    "components/tasks",
     "components/team-chat",
     "components/theme",
     "components/transcriptions",
@@ -9520,11 +9379,11 @@
     "useAssistantProfile",
     "useAuth",
     "useContactAgenda",
+    "useContactsSearch",
     "useDailyBrief",
+    "useLayoutContext",
     "useMessageUpdateBatcher",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
+    "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
     "usePublishIncomingAlertIdentity",
@@ -9549,29 +9408,40 @@
     "detect-new-device"
    ],
    "tabelas": [
+    "ai_conversation_tags",
     "assistant_profiles",
+    "contact_custom_fields",
+    "contact_notes",
     "contacts",
+    "conversation_sla",
     "conversation_tasks",
+    "csat_surveys",
     "messages",
     "profiles",
     "sales_deals",
     "user_settings"
    ],
    "rpcs": [
+    "can_delete_contacts",
+    "contacts_count_by_type",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
+    "get_inbox_contact_summaries",
+    "get_last_message_dates",
+    "search_contacts"
    ],
    "buckets": [],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "chat-reactions:${messageId}"
    ],
    "env": [
     "DEV"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "link",
+    "presentation"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -9587,7 +9457,7 @@
    ],
    "depende_de_modulos": [
     "hooks/auth",
-    "hooks/tasks",
+    "integrations/promo-tarefas",
     "integrations/supabase",
     "lib",
     "lib/assistant"
@@ -9702,9 +9572,9 @@
     "hooks/integrations",
     "hooks/sla",
     "hooks/system",
-    "hooks/tasks",
     "hooks/team-chat",
     "hooks/ui",
+    "integrations/promo-tarefas",
     "pages",
     "providers"
    ],
@@ -10031,6 +9901,7 @@
     "useContactMedia",
     "useContactMediaCounts",
     "useContactStats",
+    "useContactsSearch",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHistoryTimeline",
@@ -10060,6 +9931,7 @@
     "useJourneyEmails",
     "useJourneyTimeline",
     "useLatestAnalysis",
+    "useLayoutContext",
     "useLeaveConversation",
     "useMediaSenderProfiles",
     "useMessageFavorites",
@@ -10264,7 +10136,10 @@
     "DEV"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "link",
+    "presentation"
+   ],
    "diretos": {
     "edges": [
      "automation-suggest-reply",
@@ -10348,9 +10223,9 @@
     "hooks/realtime",
     "hooks/storage",
     "hooks/system",
-    "hooks/tasks",
     "hooks/team-chat",
     "hooks/ui",
+    "integrations/promo-tarefas",
     "integrations/supabase",
     "lib",
     "lib/calls",
@@ -11143,7 +11018,6 @@
     "components/schedule",
     "components/settings",
     "components/talkx",
-    "components/tasks",
     "components/team-chat",
     "hooks/analytics",
     "hooks/business",
@@ -11151,6 +11025,7 @@
     "hooks/dashboard",
     "hooks/gamification",
     "hooks/team-chat",
+    "integrations/promo-tarefas",
     "lib"
    ],
    "depende_de_modulos": [
@@ -11687,6 +11562,7 @@
     "useContactQuickActions",
     "useContactSearch",
     "useContactStats",
+    "useContactsSearch",
     "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
@@ -11707,6 +11583,7 @@
     "useInboxUIState",
     "useInboxUnreadTotal",
     "useIsMobile",
+    "useLayoutContext",
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMessageSendAttempts",
@@ -11837,6 +11714,8 @@
     "admin",
     "alert",
     "group",
+    "link",
+    "presentation",
     "radio",
     "radiogroup",
     "status",
@@ -13112,7 +12991,7 @@
   {
    "modulo": "hooks/system",
    "arquivos": 44,
-   "testes": 21,
+   "testes": 22,
    "linhas": 6327,
    "itens_menu": [],
    "telas": [],
@@ -13462,11 +13341,9 @@
     "useMyNetworkStatus",
     "useMyPresenceStatus",
     "useMyWorkItems",
-    "useMyWorkItemsBadge",
     "useMyWorkItemsBadgeInfo",
     "useNPSMetrics",
     "useNPSSurveys",
-    "useNarrowViewport",
     "useNavShortcuts",
     "useNavigationHistory",
     "useNegotiationGuard",
@@ -13499,7 +13376,6 @@
     "usePostRejection",
     "usePrefersReducedMotion",
     "usePrefetch",
-    "usePressaoLonga",
     "usePriceAnchoring",
     "useProductRecommendation",
     "usePromptVersioning",
@@ -13657,9 +13533,6 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
-    "useTasksFilters",
-    "useTasksUi",
-    "useTasksUiOptional",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -14137,8 +14010,7 @@
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "warroom-alerts-realtime",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "warroom-alerts-realtime"
    ],
    "env": [
     "DEV",
@@ -14284,8 +14156,8 @@
     "hooks/integrations",
     "hooks/realtime",
     "hooks/sla",
-    "hooks/tasks",
     "hooks/ui",
+    "integrations/promo-tarefas",
     "lib",
     "pages",
     "pages/admin",
@@ -14382,109 +14254,6 @@
    ],
    "pacotes_externos": [
     "@tanstack/react-query"
-   ]
-  },
-  {
-   "modulo": "hooks/tasks",
-   "arquivos": 13,
-   "testes": 12,
-   "linhas": 2660,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 0,
-   "hooks_locais": [
-    "useAuth",
-    "useCatalogRecentSends",
-    "useContactSearch",
-    "useMessageUpdateBatcher",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
-    "useNavigationHistory",
-    "useNotificationSettings",
-    "useNotifications",
-    "useOfflineCache",
-    "usePublishIncomingAlertIdentity",
-    "useRealtimeMessages",
-    "useRealtimeNotifications",
-    "useRealtimeReconnectingNotice",
-    "useRealtimeStatus",
-    "useSendToContact",
-    "useTasksFilters",
-    "useTeamAlertsPreference",
-    "useToast",
-    "useWorkItemDraft",
-    "useWorkItemNotifications"
-   ],
-   "hooks_definidos": [
-    "useMyTasks",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo",
-    "useTasksFilters",
-    "useWorkItemDraft",
-    "useWorkItemNotifications"
-   ],
-   "edges": [
-    "auth-login",
-    "detect-new-device"
-   ],
-   "tabelas": [
-    "catalog_send_events",
-    "contacts",
-    "conversation_tasks",
-    "messages",
-    "notifications",
-    "profiles",
-    "user_settings"
-   ],
-   "rpcs": [
-    "enqueue_outbound_message",
-    "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
-   ],
-   "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "notifications-changes",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
-   ],
-   "env": [
-    "DEV"
-   ],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [
-     "conversation_tasks",
-     "notifications"
-    ],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "components/inbox",
-    "components/layout",
-    "components/notifications",
-    "components/tasks",
-    "hooks/assistant",
-    "hooks/chat"
-   ],
-   "depende_de_modulos": [
-    "components/catalog",
-    "hooks/auth",
-    "hooks/system",
-    "integrations/supabase",
-    "lib"
-   ],
-   "pacotes_externos": [
-    "@tanstack/react-query",
-    "date-fns",
-    "react-router-dom",
-    "sonner"
    ]
   },
   {
@@ -15003,6 +14772,98 @@
    ]
   },
   {
+   "modulo": "integrations/promo-tarefas",
+   "arquivos": 1,
+   "testes": 2,
+   "linhas": 70,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAuth",
+    "useContactsSearch",
+    "useLayoutContext",
+    "useMessageUpdateBatcher",
+    "useNavigationHistory",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useTeamAlertsPreference",
+    "useToast"
+   ],
+   "hooks_definidos": [
+    "useMyWorkItems",
+    "useMyWorkItemsBadgeInfo",
+    "usePointerCoarse",
+    "useWorkItemNotifications"
+   ],
+   "edges": [
+    "auth-login",
+    "detect-new-device"
+   ],
+   "tabelas": [
+    "ai_conversation_tags",
+    "contact_custom_fields",
+    "contact_notes",
+    "contacts",
+    "conversation_sla",
+    "csat_surveys",
+    "messages",
+    "profiles",
+    "user_settings"
+   ],
+   "rpcs": [
+    "can_delete_contacts",
+    "contacts_count_by_type",
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "get_last_message_dates",
+    "search_contacts"
+   ],
+   "buckets": [],
+   "canais_realtime": [
+    "chat-reactions:${messageId}"
+   ],
+   "env": [
+    "DEV"
+   ],
+   "flags": [],
+   "papeis": [
+    "link",
+    "presentation"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/contacts",
+    "components/inbox",
+    "components/layout",
+    "components/notifications",
+    "hooks/assistant",
+    "hooks/chat",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/layout",
+    "hooks/auth",
+    "hooks/crm",
+    "hooks/system",
+    "integrations/supabase",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 1,
@@ -15085,10 +14946,10 @@
     "hooks/sticker-picker",
     "hooks/storage",
     "hooks/system",
-    "hooks/tasks",
     "hooks/team-chat",
     "hooks/ui",
     "hooks/voice",
+    "integrations/promo-tarefas",
     "lib",
     "lib/assistant",
     "lib/calls",
@@ -15265,7 +15126,6 @@
     "components/shared",
     "components/sla",
     "components/talkx",
-    "components/tasks",
     "components/team-chat",
     "components/theme",
     "components/transcriptions",
@@ -15305,10 +15165,10 @@
     "hooks/storage",
     "hooks/system",
     "hooks/talkx",
-    "hooks/tasks",
     "hooks/team-chat",
     "hooks/ui",
     "hooks/voice",
+    "integrations/promo-tarefas",
     "lib/assistant",
     "lib/calls",
     "lib/journey",
@@ -15568,7 +15428,6 @@
     "components/catalog",
     "components/contacts",
     "components/inbox",
-    "components/tasks",
     "hooks/calls",
     "hooks/chat",
     "hooks/communication",
@@ -15831,8 +15690,9 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3220,
+   "linhas": 3224,
    "itens_menu": [
+    "Tarefas",
     "Telemetria BD"
    ],
    "telas": [
@@ -15851,6 +15711,7 @@
     "/sla",
     "/sla/history",
     "/verify-email",
+    "tasks",
     "telemetry"
    ],
    "rotas_http": [],
@@ -16191,11 +16052,9 @@
     "useMyNetworkStatus",
     "useMyPresenceStatus",
     "useMyWorkItems",
-    "useMyWorkItemsBadge",
     "useMyWorkItemsBadgeInfo",
     "useNPSMetrics",
     "useNPSSurveys",
-    "useNarrowViewport",
     "useNavShortcuts",
     "useNavigationHistory",
     "useNegotiationGuard",
@@ -16225,7 +16084,6 @@
     "usePointerCoarse",
     "usePostRejection",
     "usePrefersReducedMotion",
-    "usePressaoLonga",
     "usePriceAnchoring",
     "useProductRecommendation",
     "usePromptVersioning",
@@ -16379,9 +16237,6 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
-    "useTasksFilters",
-    "useTasksUi",
-    "useTasksUiOptional",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -16797,8 +16652,7 @@
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "warroom-alerts-realtime",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "warroom-alerts-realtime"
    ],
    "env": [
     "DEV",
@@ -16932,7 +16786,6 @@
     "components/settings",
     "components/sla",
     "components/talkx",
-    "components/tasks",
     "components/team-chat",
     "components/transcriptions",
     "components/ui",
@@ -16947,6 +16800,7 @@
     "hooks/realtime",
     "hooks/system",
     "hooks/ui",
+    "integrations/promo-tarefas",
     "integrations/supabase",
     "lib",
     "pages/admin",
@@ -17697,11 +17551,9 @@
     "useMyNetworkStatus",
     "useMyPresenceStatus",
     "useMyWorkItems",
-    "useMyWorkItemsBadge",
     "useMyWorkItemsBadgeInfo",
     "useNPSMetrics",
     "useNPSSurveys",
-    "useNarrowViewport",
     "useNavShortcuts",
     "useNavigationHistory",
     "useNegotiationGuard",
@@ -17732,7 +17584,6 @@
     "usePointerCoarse",
     "usePostRejection",
     "usePrefersReducedMotion",
-    "usePressaoLonga",
     "usePriceAnchoring",
     "useProductRecommendation",
     "usePromptVersioning",
@@ -17890,9 +17741,6 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
-    "useTasksFilters",
-    "useTasksUi",
-    "useTasksUiOptional",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -18315,8 +18163,7 @@
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "warroom-alerts-realtime",
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+    "warroom-alerts-realtime"
    ],
    "env": [
     "DEV",
@@ -18616,7 +18463,6 @@
     "components/mobile",
     "components/monitoring",
     "components/omnichannel",
-    "components/tasks",
     "hooks/auth",
     "hooks/business",
     "hooks/chat",
@@ -18628,6 +18474,7 @@
     "hooks/realtime",
     "hooks/sla",
     "hooks/system",
+    "integrations/promo-tarefas",
     "lib",
     "pages",
     "providers"

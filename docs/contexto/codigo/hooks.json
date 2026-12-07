@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 571,
+ "total": 565,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -275,7 +275,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 20,
+   "usado_por": 17,
    "usado_por_arquivos": [
     "src/components/catalog/CatalogBulkSendDialog.tsx",
     "src/components/catalog/ContactSelectionStep.tsx",
@@ -287,16 +287,13 @@
     "src/components/inbox/chat/InputExtraTools.tsx",
     "src/components/multiplix/MultiplixMonitor.tsx",
     "src/components/talkx/TalkXSuppression.tsx",
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/tasks/shared/WorkItemSheet.tsx",
     "src/hooks/calls/useAcoesDoAlerta.ts",
     "src/hooks/inbox/useRealtimeSentimentAlerts.ts",
     "src/hooks/inbox/useSentimentAlerts.ts",
     "src/hooks/integrations/useCatalogContactPreset.ts",
     "src/hooks/integrations/useCatalogContactSearch.ts",
     "src/hooks/realtime/useGlobalIncomingMessageAlerts.tsx",
-    "src/hooks/sla/useSLANotifications.ts",
-    "src/hooks/tasks/useWorkItemNotifications.ts"
+    "src/hooks/sla/useSLANotifications.ts"
    ],
    "coberto_por_testes": 7
   },
@@ -1579,64 +1576,6 @@
     "src/components/talkx/TalkXWizardDelivery.tsx"
    ],
    "coberto_por_testes": 2
-  },
-  {
-   "arquivo": "src/components/tasks/shared/pointerMedia.ts",
-   "hooks_exportados": [
-    "useNarrowViewport",
-    "usePointerCoarse",
-    "usePressaoLonga"
-   ],
-   "linhas": 92,
-   "dominio": "components/tasks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useMedia",
-    "useRef",
-    "useState",
-    "useSyncExternalStore"
-   ],
-   "canais_realtime": [],
-   "usado_por": 7,
-   "usado_por_arquivos": [
-    "src/components/contacts/ContactCard.tsx",
-    "src/components/contacts/ContactListItem.tsx",
-    "src/components/contacts/ContactsTable.tsx",
-    "src/components/tasks/board/BoardColumn.tsx",
-    "src/components/tasks/board/MoveToMenu.tsx",
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/tasks/shared/WorkItemSheet.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/tasks/shared/tasksUi.ts",
-   "hooks_exportados": [
-    "useTasksUi",
-    "useTasksUiOptional"
-   ],
-   "linhas": 41,
-   "dominio": "components/tasks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useContext"
-   ],
-   "canais_realtime": [],
-   "usado_por": 5,
-   "usado_por_arquivos": [
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/QuickAdd.tsx",
-    "src/components/tasks/shared/TasksHeaderMenu.tsx",
-    "src/components/tasks/shared/TasksUiContext.tsx"
-   ],
-   "coberto_por_testes": 12
   },
   {
    "arquivo": "src/components/team-chat/TeamChatA11y.tsx",
@@ -7327,8 +7266,8 @@
    "usado_por_arquivos": [
     "src/components/contacts/ContactsView.tsx",
     "src/components/contacts/useContactsCRUD.ts",
-    "src/components/tasks/shared/ContactCombobox.tsx",
-    "src/hooks/crm/index.ts"
+    "src/hooks/crm/index.ts",
+    "src/integrations/promo-tarefas/index.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -12249,8 +12188,8 @@
     "src/hooks/chat/useTeamChatNotifications.ts",
     "src/hooks/integrations/useGmail.ts",
     "src/hooks/system/index.ts",
-    "src/hooks/tasks/useWorkItemNotifications.ts",
     "src/hooks/ui/useGlobalKeyboardShortcuts.ts",
+    "src/integrations/promo-tarefas/index.ts",
     "src/lib/openContactChat.ts",
     "src/pages/Index.tsx"
    ],
@@ -12302,15 +12241,14 @@
    "canais_realtime": [
     "notifications-changes"
    ],
-   "usado_por": 7,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/mobile/MobileShell.tsx",
     "src/components/mobile/NotificationsPanel.tsx",
     "src/components/notifications/NotificationItem.tsx",
     "src/components/notifications/NotificationsPopover.tsx",
     "src/components/notifications/ReminderNotification.tsx",
-    "src/hooks/system/index.ts",
-    "src/hooks/tasks/useWorkItemNotifications.ts"
+    "src/hooks/system/index.ts"
    ],
    "coberto_por_testes": 7
   },
@@ -12870,143 +12808,6 @@
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/kit/insight.tsx",
     "src/components/talkx/segments/TalkXSegmentBuilder.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/hooks/tasks/useMyTasks.ts",
-   "hooks_exportados": [
-    "useMyTasks",
-    "useMyWorkItems",
-    "useMyWorkItemsBadge"
-   ],
-   "linhas": 3,
-   "dominio": "hooks/tasks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/tasks/useMyWorkItems.ts",
-   "hooks_exportados": [
-    "useMyWorkItems",
-    "useMyWorkItemsBadge",
-    "useMyWorkItemsBadgeInfo"
-   ],
-   "linhas": 721,
-   "dominio": "hooks/tasks",
-   "tabelas": [
-    "conversation_tasks"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useAuth",
-    "useCallback",
-    "useEffect",
-    "useMemo",
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
-   ],
-   "canais_realtime": [
-    "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
-   ],
-   "usado_por": 18,
-   "usado_por_arquivos": [
-    "src/components/inbox/chat/useChatPanelHandlers.ts",
-    "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
-    "src/components/inbox/tabs/Crm360Tab.tsx",
-    "src/components/inbox/tabs/NotesTab.tsx",
-    "src/components/inbox/tabs/TasksTab.tsx",
-    "src/components/layout/Sidebar.tsx",
-    "src/components/tasks/TasksModule.tsx",
-    "src/components/tasks/agenda/TasksAgendaMode.tsx",
-    "src/components/tasks/board/BoardColumn.tsx",
-    "src/components/tasks/board/TasksBoardMode.tsx",
-    "src/components/tasks/shared/NewTaskDialog.tsx",
-    "src/components/tasks/shared/QuickAdd.tsx",
-    "src/components/tasks/shared/WorkItemSheet.tsx",
-    "src/hooks/assistant/useContactAgenda.ts",
-    "src/hooks/tasks/useMyTasks.ts",
-    "src/hooks/tasks/useWorkItemDraft.ts",
-    "src/hooks/tasks/useWorkItemNotifications.ts",
-    "src/hooks/tasks/workItemPresets.ts"
-   ],
-   "coberto_por_testes": 7
-  },
-  {
-   "arquivo": "src/hooks/tasks/useTasksFilters.ts",
-   "hooks_exportados": [
-    "useTasksFilters"
-   ],
-   "linhas": 134,
-   "dominio": "hooks/tasks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useLocation",
-    "useReducer",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/tasks/TasksModule.tsx"
-   ],
-   "coberto_por_testes": 2
-  },
-  {
-   "arquivo": "src/hooks/tasks/useWorkItemDraft.ts",
-   "hooks_exportados": [
-    "useWorkItemDraft"
-   ],
-   "linhas": 431,
-   "dominio": "hooks/tasks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useMemo",
-    "useRef",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/hooks/tasks/useWorkItemNotifications.ts",
-   "hooks_exportados": [
-    "useWorkItemNotifications"
-   ],
-   "linhas": 219,
-   "dominio": "hooks/tasks",
-   "tabelas": [
-    "conversation_tasks",
-    "notifications"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useMutation",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/notifications/ReminderNotification.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -14354,6 +14155,41 @@
     "src/main.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/integrations/promo-tarefas/index.ts",
+   "hooks_exportados": [
+    "useMyWorkItems",
+    "useMyWorkItemsBadgeInfo",
+    "usePointerCoarse",
+    "useWorkItemNotifications"
+   ],
+   "linhas": 70,
+   "dominio": "integrations/promo-tarefas",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth"
+   ],
+   "canais_realtime": [],
+   "usado_por": 13,
+   "usado_por_arquivos": [
+    "src/components/contacts/ContactCard.tsx",
+    "src/components/contacts/ContactListItem.tsx",
+    "src/components/contacts/ContactsTable.tsx",
+    "src/components/inbox/chat/useChatPanelHandlers.ts",
+    "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
+    "src/components/inbox/tabs/Crm360Tab.tsx",
+    "src/components/inbox/tabs/NotesTab.tsx",
+    "src/components/inbox/tabs/TasksTab.tsx",
+    "src/components/layout/Sidebar.tsx",
+    "src/components/notifications/ReminderNotification.tsx",
+    "src/hooks/assistant/useContactAgenda.ts",
+    "src/hooks/chat/useNextBestAction.ts",
+    "src/pages/lazyViews.ts"
+   ],
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/lib/aiRequest/context.ts",

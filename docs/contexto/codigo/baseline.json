@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57724297b4f9e20ce08d57381d2cd1a5a72f50c8",
+  "commit": "8e05fae2db4caa772296a5c862fa3d4f00d947c0",
   "branch": "main",
-  "data_commit": "2026-12-06T19:09:30-03:00",
+  "data_commit": "2026-12-06T22:37:22-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8e05fae2",
+    "data": "2026-12-06",
+    "assunto": "Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)"
+   },
    {
     "sha": "57724297",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "6d3c3023",
     "data": "2026-12-06",
     "assunto": "Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)"
-   },
-   {
-    "sha": "e4ca1b6d",
-    "data": "2026-12-06",
-    "assunto": "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)"
    }
   ],
-  "arquivos_mudados_7d": 956,
+  "arquivos_mudados_7d": 1074,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 762
+    "mudancas": 789
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 166
+    "mudancas": 169
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -230,11 +230,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 10
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 10
    },
    {
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/inbox/AIConversationAssistant.tsx",
     "mudancas": 7
    },
@@ -282,7 +278,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 6
    },
    {
@@ -290,11 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    "arquivo": "scripts/ci/eslint-baseline.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
     "mudancas": 6
    }
   ],
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15213,
-  "arquivos_codigo": 5481,
-  "linhas_codigo": 1009167,
+  "arquivos_total": 15090,
+  "arquivos_codigo": 5358,
+  "linhas_codigo": 984715,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
-  "modulos": 148,
-  "componentes": 984,
-  "hooks": 571,
+  "modulos": 147,
+  "componentes": 943,
+  "hooks": 565,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1201,
   "cron_jobs": 35,
-  "testes": 3020,
+  "testes": 2960,
   "workflows": 26,
-  "scripts": 459,
+  "scripts": 460,
   "docs_md": 4015
  },
  "por_pasta": {
@@ -642,9 +642,13 @@
    "arquivos": 2,
    "linhas": 337
   },
+  "scripts/check-promo-tarefas.mjs": {
+   "arquivos": 1,
+   "linhas": 89
+  },
   "scripts/ci": {
-   "arquivos": 232,
-   "linhas": 50726
+   "arquivos": 233,
+   "linhas": 50781
   },
   "scripts/db": {
    "arquivos": 2,
@@ -751,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2471,
-   "linhas": 418490
+   "arquivos": 2367,
+   "linhas": 398911
   },
   "src/config": {
    "arquivos": 3,
@@ -771,16 +775,16 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1147,
-   "linhas": 185396
+   "arquivos": 1123,
+   "linhas": 179958
   },
   "src/i18n": {
    "arquivos": 2,
    "linhas": 424
   },
   "src/integrations": {
-   "arquivos": 4,
-   "linhas": 16273
+   "arquivos": 7,
+   "linhas": 16690
   },
   "src/lib": {
    "arquivos": 317,
@@ -792,7 +796,7 @@
   },
   "src/pages": {
    "arquivos": 86,
-   "linhas": 12618
+   "linhas": 12622
   },
   "src/providers": {
    "arquivos": 10,
@@ -955,11 +959,11 @@
  ],
  "qualidade": {
   "any": 406,
-  "console_log": 510,
+  "console_log": 511,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 54,
-  "arquivos_acima_500_linhas": 118
+  "todos": 52,
+  "arquivos_acima_500_linhas": 115
  },
  "todos": [
   {
@@ -1095,12 +1099,6 @@
    "texto": "o recorte na URL (não é o recorte que se perde na página)."
   },
   {
-   "arquivo": "src/components/tasks/__tests__/quadroCapturaConcluidoToggleVazios.test.tsx",
-   "linha": 193,
-   "tipo": "TODO",
-   "texto": "controle novo do cartão tem alvo de >= 40 px nas"
-  },
-  {
    "arquivo": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
    "linha": 656,
    "tipo": "TODO",
@@ -1111,12 +1109,6 @@
    "linha": 9,
    "tipo": "TODO",
    "texto": "fetch. Um `delivered`/conteúdo antigo (evento ocorrido antes da consulta) voltava"
-  },
-  {
-   "arquivo": "src/hooks/tasks/__tests__/useMyWorkItems.test.tsx",
-   "linha": 405,
-   "tipo": "TODO",
-   "texto": "o estado ------------"
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamFiles.ts",
@@ -1403,8 +1395,6 @@
    "src/components/SearchInput.tsx",
    "src/components/settings/ConnectionAlertPreferences.tsx",
    "src/components/talkx/TalkXHelp.tsx",
-   "src/components/tasks/list/taskRowCells.tsx",
-   "src/components/tasks/shared/TaskCheckbox.tsx",
    "src/components/team-chat/ParticipantStatsGraph.tsx",
    "src/components/ui/empty-states.tsx",
    "src/components/ui/form.tsx",
@@ -1444,7 +1434,6 @@
    "SkeletonList",
    "SkipLinks",
    "StaggerList",
-   "StatusPill",
    "TalkXNoData",
    "TemplatePreview",
    "Toaster",

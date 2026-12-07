@@ -3,17 +3,17 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/components (54)",
-   "src/pages (22)"
+   "src/components (53)",
+   "src/pages (23)"
   ],
   "componentes": [
-   "src/components (943)",
+   "src/components (902)",
    "src/pages (32)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (484)",
-   "src/components (75)",
+   "src/hooks (479)",
+   "src/components (73)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
@@ -22,8 +22,8 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2274)",
-   "outro (262)",
+   "co-localizado (__tests__) (2213)",
+   "outro (263)",
    "co-localizado (*.test) (212)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,9 +46,9 @@
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 74,
+ "barrels_index": 75,
  "extensao_componentes": [
-  ".tsx (984)"
+  ".tsx (943)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)",
    "Desliga a limpeza de 730 dias do Zapp: histórico de interações guardado para sempre (#3714)",
    "Auditoria de UX de navegação: 329 achados verificados com evidência arquivo:linha (#3710)",
    "LGPD: o expurgo por prazo nunca rodou — a guarda recusava o próprio pg_cron (#3702)",
-   "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)",
-   "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)"
+   "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

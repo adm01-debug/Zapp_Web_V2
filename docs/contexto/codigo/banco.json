@@ -10085,7 +10085,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "assistant-gateway",
     "copilot-live",
@@ -19072,7 +19072,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "ai-auto-tag",
     "connection-health-check",

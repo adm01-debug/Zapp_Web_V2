@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 459,
+ "total": 460,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -69,6 +69,17 @@
    "linhas": 77,
    "env": [],
    "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 89,
+   "env": [],
+   "npm_scripts": [
+    "check:promo-tarefas"
+   ],
    "workflows": [],
    "orfao": false
   },
