@@ -69,3 +69,47 @@ sem transferência); suíte `_shared` **1115 passed, 0 failed**; manifesto de de
 
 **Permanece de negócio**: cadastrar a(s) `channel_routing_rules` por conexão (sem regra, a
 conversa cai na espera sem fila definida) e ligar a flag `ai.capability.chatbot_l1`.
+
+
+---
+
+## Correcao do fechamento (07/12/2026) — o codigo nao existia
+
+
+O fechamento anterior dizia "entregue" citando `transferirParaHumanoSeObrigatorio`, mas esse
+simbolo **nao existia no repositorio** (`grep` retornava so o campo do schema Zod). O que estava
+pronto era o **contrato**: o teste `evolution-webhook-messages.chatbot-l1.test.ts` (18 casos,
+vindo do resgate da #3632) e o campo `transfer_to_human` na resposta da edge `chatbot-l1`.
+
+
+O ponto exato da lacuna era `supabase/functions/_shared/evolution-webhook-messages.ts:948`:
+
+
+```ts
+// antes
+if (payload?.handled !== true || resposta.length === 0) return;   // transferencia descartada
+```
+
+
+**Implementado agora** (`890374150b9`):
+
+
+| Situacao | O que o webhook faz |
+|---|---|
+
+| Bot respondeu | envia o texto pelo caminho oficial (`enviarRespostaDoBot`) |
+
+| Bot recusou (`transfer_to_human`) | envia a fala de despedida (se houver) e executa a transferencia |
+
+| Conversa ja com atendente | nao mexe — nao puxa de volta |
+
+| Conexao com fila na regra de roteamento | `transfer_conversation(p_contact_id, p_to_queue_id, p_note)` com o `transfer_reason` do bot |
+
+| Conexao sem regra de fila | devolve para a espera sem dono (`conversation_status = 'open'`) |
+
+
+**Verificado:** `deno test` do contrato **18/18**; suite `_shared` de 865 para **868 passando**
+(restam 4 herdadas da main: IA-017 e 3 do `sync-call-records`).
+
+
+Falta so o ajuste de negocio: qual fila cada conexao usa (tela `ChannelRoutingRules`).
