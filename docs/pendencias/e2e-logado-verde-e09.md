@@ -1,6 +1,18 @@
 # E09 — E2E logado verde
 
 - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
+
+- **Atualização 07/12/2026**: a correção já está na `main` — PR #3535 **mergeada** em 02/12
+  07:18 UTC, e `scripts/e2e-isolated/routine-ownership.mjs:11-17` documenta a causa
+  (`20261127200000_pd79_outbound_post_started.sql` redefiniu `claim_outbound_message` e
+  `mark_outbound_post_started` sem atualizar os hashes cravados). Os 8 hashes das linhas 28-35
+  foram recalculados.
+- **O que ainda falta para fechar**: um run `success` do `e2e-logado.yml` na `main` **depois** de
+  02/12. Não consegui medir agora — a API do GitHub devolveu `HTTP 403 rate limit exceeded`
+  nesta sessão (`2026-12-07 05:39 UTC`). A verificação de ownership exige sessão
+  `supabase_admin` (`routine-ownership.mjs:186-198`), que a chave de serviço não tem, então
+  **não é conferível pela REST**. Sem esse run registrado, o item continua aberto por falta de
+  prova, não por defeito conhecido.
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
