@@ -443,7 +443,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 434. [CT-69](<contraste-dos-badges-novo-top-promo-a-4-5-1-ct69.md>) — Contraste dos badges Novo/Top/Promo ≥ 4,5:1 · **P2** · IMPLEMENTADO (01/12/2026)
 435. [CT-73](<payload-de-list-products-30-kb-por-pa-gina-ct73.md>) — Payload de list_products < 30 KB por página · **P2** · PARCIAL
 436. [CT-74](<lighthouse-a-90-e-cls-0-05-ct74.md>) — Lighthouse ≥ 90 e CLS < 0,05 · **P2** · PARCIAL
-437. [PAR-077](<roteador-sticky-round-robin-skills-par077.md>) — Roteador sticky + round-robin + skills · **P2** · IMPLEMENTADO (01/12/2026)
+437. [PAR-077](<roteador-sticky-round-robin-skills-par077.md>) — Roteador sticky + round-robin + skills · **P2** · ENTREGUE (06/12/2026)
 438. [SLA-RES](<sla-de-resolua-a-o-slares.md>) — SLA de resolução · **P2** · PARCIAL
 439. [FILA-AL](<alertas-de-fila-tempo-de-espera-e-mensagens-pend-filaal.md>) — Alertas de fila "tempo de espera" e "mensagens pendentes" · **P2** · ENTREGUE (02/12/2026)
 440. [E98-B](<contraste-no-inbox-7-achados-serious-e98b.md>) — Contraste no inbox (7 achados SERIOUS) · **P2** · PARCIAL

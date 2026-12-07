@@ -3,7 +3,8 @@
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3522
   - O diálogo Editar fila (card da fila e botão Configurar) agora grava distribuição, "manter o último atendente" (sticky), limite de conversas por atendente, fila de transbordo (sem a própria fila) e pausa, com estados de carregando/erro da lista de filas.
   - Só os campos de roteamento alterados vão no update (fila carregada sem eles não é sobrescrita); ciclo de transbordo (erro 23514 do trigger) vira o aviso "Transbordo em ciclo".
-  - Fora: badge de distribuição/pausa no card da fila e cadastro de requisitos de habilidade por fila (sem eles, "Por habilidade" funciona como menos ocupado, e a tela diz isso). Sem ensaio real em produção.
+  - Cadastro de requisitos de habilidade por fila **já existe** (`queue_skill_requirements` + `SkillBasedRoutingSettings.tsx`), então não era resíduo.
+  - Resíduo fechado em 06/12/2026: o card da fila agora mostra o roteamento (seção "Como distribui") e a pausa. Sem ensaio real em produção.
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -20,6 +21,21 @@ Roteador sticky + round-robin + skills.
 - **Existe hoje** (evidência da auditoria): Só skill_based_assign manual (src/components/settings/SkillBasedRoutingSettings.tsx:129)
 - **Falta**: Roteador automático
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Resíduo fechado (06/12/2026) — roteamento visível no card
+
+O card da fila exibia só nome, cor, membros e espera: fila em "menos ocupado" parecia rodízio, fila pausada parecia no ar e transbordo era invisível.
+
+| Peça | Onde |
+|---|---|
+| Seção "Como distribui" com rótulo de `distribution` | `src/components/queues/QueueCard.tsx` (`data-testid="queue-roteamento-{id}"`) |
+| Badge "Pausada" no cabeçalho + "Não recebe novas conversas" na seção | `QueueCard.tsx` |
+| Badges condicionais: "Mantém o último atendente", "Até N conversas por atendente", "Transborda para {nome}" | `QueueCard.tsx` |
+| Nota de regra para `distribution = 'skill'` (sem habilidades cadastradas funciona como menos ocupado) | `QueueCard.tsx` |
+| Nome da fila de destino resolvido na lista | `src/components/queues/QueuesView.tsx` (`overflowQueueName`) |
+| Prova | `src/components/queues/__tests__/QueueCard.roteamento.test.tsx` — 3/3 (padrão sem badges, tudo ligado, pausada + skill) |
+
+Os campos já vinham do banco: `QueueService.fetchQueues()` usa `select('*')` sobre `queues`, que tem `distribution`, `sticky_enabled`, `max_per_agent`, `overflow_queue_id` e `paused` (`supabase/migrations/20261011193310_queues_distribution_overflow.sql:29-40`).
 
 ## Camadas afetadas
 
