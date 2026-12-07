@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 947,
+ "total": 948,
  "orfaos": 32,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -12035,7 +12035,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -12584,7 +12584,7 @@
     "TalkXSettings"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 145,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXSettingUpdate",
@@ -12905,6 +12905,23 @@
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXCampaignTimeline"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+   "exports": [
+    "TalkXOptoutKeywordsCard"
+   ],
+   "export_default": null,
+   "linhas": 231,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords"
    ],
    "tabelas": [],
    "edges": [],
@@ -13670,7 +13687,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -13757,7 +13774,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 432,
+   "usado_por": 433,
    "orfao": false
   },
   {
@@ -14223,7 +14240,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 178,
+   "usado_por": 179,
    "orfao": false
   },
   {
@@ -14566,7 +14583,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "orfao": false
   },
   {
@@ -14744,7 +14761,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {

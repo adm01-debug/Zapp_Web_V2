@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2498,
- "arestas": 8657,
+ "nos": 2501,
+ "arestas": 8670,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 479
+   "importado_por": 480
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 436
+   "importado_por": 437
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 178
+   "importado_por": 179
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 117
+   "importado_por": 118
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -74,15 +74,15 @@
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 60
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 60
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",

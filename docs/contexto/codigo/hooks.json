@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 569,
+ "total": 570,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -10231,6 +10231,31 @@
     "src/components/talkx/TalkXCampaignRunning.tsx",
     "src/components/talkx/TalkXLiveMonitor.tsx",
     "src/hooks/integrations/useTalkXMonitor.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+   "hooks_exportados": [
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords"
+   ],
+   "linhas": 131,
+   "dominio": "hooks/integrations",
+   "tabelas": [
+    "talkx_optout_keywords"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+    "src/components/talkx/tracking/talkxOptoutKeywords.ts"
    ],
    "coberto_por_testes": 1
   },

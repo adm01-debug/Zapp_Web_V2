@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (903)",
+   "src/components (904)",
    "src/pages (35)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (483)",
+   "src/hooks (484)",
    "src/components (73)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2221)",
+   "co-localizado (__tests__) (2223)",
    "outro (263)",
    "co-localizado (*.test) (212)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 75,
  "extensao_componentes": [
-  ".tsx (947)"
+  ".tsx (948)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)",
    "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)",
    "feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)",
    "Guard do dashboard volta a provar a definição vigente de dashboard_contact_counts (#3728)",
-   "feat(security): painel para limpar os registros antigos de segurança (#3722)",
-   "Reparo de áudios recebidos ganha tela: aba \"Áudios recebidos\" em /admin/telemetria (#3719)"
+   "feat(security): painel para limpar os registros antigos de segurança (#3722)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

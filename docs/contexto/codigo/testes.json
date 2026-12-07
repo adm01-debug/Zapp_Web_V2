@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2968,
+ "total": 2970,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2664
+  "unit": 2666
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2221
+   "arquivos": 2223
   },
   {
    "padrao": "outro",
@@ -13109,7 +13109,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
    "tipo": "unit",
-   "linhas": 191,
+   "linhas": 203,
    "testa": [
     "src/components/talkx/TalkXSettings.tsx",
     "src/components/talkx/TalkXTemplates.tsx"
@@ -13705,6 +13705,26 @@
     "src/components/talkx/tracking/TalkXOperationalTimeline.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/talkx/tracking/talkxOptoutKeywords.ts",
+    "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 196,
+   "testa": [
+    "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+    "src/lib/rlsError.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
@@ -27857,6 +27877,7 @@
   "src/components/talkx/tracking/TalkXLiveKpiRow.tsx": 1,
   "src/components/talkx/tracking/TalkXMonitorHeader.tsx": 1,
   "src/components/talkx/tracking/TalkXOperationalTimeline.tsx": 1,
+  "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx": 1,
   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx": 1,
   "src/components/talkx/tracking/TalkXRecipientsTable.tsx": 1,
   "src/components/talkx/tracking/TalkXResumeChecklist.tsx": 2,
@@ -27870,6 +27891,7 @@
   "src/components/talkx/tracking/talkxDataJobs.ts": 1,
   "src/components/talkx/tracking/talkxHealth.ts": 1,
   "src/components/talkx/tracking/talkxKeyMetrics.ts": 2,
+  "src/components/talkx/tracking/talkxOptoutKeywords.ts": 1,
   "src/components/talkx/tracking/talkxSegmentProgress.ts": 1,
   "src/components/talkx/tracking/talkxSentSummary.ts": 2,
   "src/components/talkx/tracking/talkxServerInsights.ts": 2,
@@ -28230,6 +28252,7 @@
   "src/hooks/integrations/useTalkXLinks.ts": 4,
   "src/hooks/integrations/useTalkXLiveChannel.ts": 1,
   "src/hooks/integrations/useTalkXMonitorPanel.ts": 1,
+  "src/hooks/integrations/useTalkXOptoutKeywords.ts": 1,
   "src/hooks/integrations/useTalkXOverviewStats.ts": 1,
   "src/hooks/integrations/useTalkXRecipientsPage.ts": 1,
   "src/hooks/integrations/useTalkXResumeChecklist.ts": 2,
@@ -28503,7 +28526,7 @@
   "src/lib/redactPII.ts": 1,
   "src/lib/reload-blockers.ts": 4,
   "src/lib/retry.ts": 1,
-  "src/lib/rlsError.ts": 6,
+  "src/lib/rlsError.ts": 7,
   "src/lib/runGuard.ts": 1,
   "src/lib/scheduledReportSchedule.ts": 1,
   "src/lib/secureRandom.ts": 5,

@@ -911,7 +911,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 434,
+   "usado_por": 435,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -4903,12 +4903,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
     "components/inbox",
     "components/security",
+    "components/talkx",
     "hooks/admin",
     "hooks/contacts",
     "hooks/inbox",
@@ -4916,7 +4917,7 @@
     "hooks/security",
     "hooks/system"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

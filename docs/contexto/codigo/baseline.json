@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a1b779066af93f27c065444602e2a61b3ac3171c",
+  "commit": "7b86c92d124a467243d108128c7451d6efa16cc5",
   "branch": "main",
-  "data_commit": "2026-12-07T07:29:39Z",
+  "data_commit": "2026-12-07T07:51:57Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7b86c92d",
+    "data": "2026-12-07",
+    "assunto": "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)"
+   },
    {
     "sha": "a1b77906",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "835fa2d6",
     "data": "2026-12-06",
     "assunto": "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)"
-   },
-   {
-    "sha": "5c094928",
-    "data": "2026-12-06",
-    "assunto": "Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)"
    }
   ],
-  "arquivos_mudados_7d": 1089,
+  "arquivos_mudados_7d": 1094,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 438
+    "mudancas": 441
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -254,15 +254,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 8
    },
    {
     "arquivo": "src/components/inbox/AIConversationAssistant.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15106,
-  "arquivos_codigo": 5374,
-  "linhas_codigo": 987038,
+  "arquivos_total": 15111,
+  "arquivos_codigo": 5379,
+  "linhas_codigo": 987717,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 147,
-  "componentes": 947,
-  "hooks": 569,
+  "componentes": 948,
+  "hooks": 570,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1201,
   "cron_jobs": 35,
-  "testes": 2968,
+  "testes": 2970,
   "workflows": 26,
   "scripts": 460,
   "docs_md": 4015
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2369,
-   "linhas": 399122
+   "arquivos": 2373,
+   "linhas": 399670
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1131,
-   "linhas": 181014
+   "arquivos": 1132,
+   "linhas": 181145
   },
   "src/i18n": {
    "arquivos": 2,
@@ -958,7 +958,7 @@
   }
  ],
  "qualidade": {
-  "any": 406,
+  "any": 407,
   "console_log": 511,
   "ts_ignore": 0,
   "eslint_disable": 1,

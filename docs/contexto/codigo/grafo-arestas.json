@@ -6986,6 +6986,7 @@
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/TalkXDataJobsCard.tsx",
    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+   "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7473,6 +7474,18 @@
    "src/hooks/integrations/useTalkXCampaignTimeline.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx": [
+   "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxOptoutKeywords.ts",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+   "src/lib/rlsError.ts"
+  ],
   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/hooks/system/useUserRole.ts",
@@ -7539,6 +7552,9 @@
   ],
   "src/components/talkx/tracking/talkxKeyMetrics.ts": [
    "src/components/talkx/talkxShared.ts"
+  ],
+  "src/components/talkx/tracking/talkxOptoutKeywords.ts": [
+   "src/hooks/integrations/useTalkXOptoutKeywords.ts"
   ],
   "src/components/talkx/tracking/talkxServerInsights.ts": [
    "src/components/talkx/kit/constants.ts"
@@ -9860,6 +9876,9 @@
   ],
   "src/hooks/integrations/useTalkXMonitorPanel.ts": [
    "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXOptoutKeywords.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXOverviewStats.ts": [
    "src/components/talkx/kit/periods.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a1b779066af93f27c065444602e2a61b3ac3171c",
+  "sha": "7b86c92d124a467243d108128c7451d6efa16cc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 07:40 UTC",
-  "files_total": 14954,
-  "code_files": 8455,
-  "code_lines": 1270368
+  "generated_at": "2026-12-07 07:53 UTC",
+  "files_total": 14959,
+  "code_files": 8460,
+  "code_lines": 1271047
  },
  "version": "1.3.2",
- "facts_hash": "fe0625aa226eca36",
+ "facts_hash": "58ffa033b1d2b9c9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3108,
-   ".tsx": 2574,
-   ".ts": 2144,
+   ".tsx": 2576,
+   ".ts": 2147,
    ".mjs": 502,
    ".py": 125,
    ".cjs": 19,
@@ -75379,7 +75379,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2371,
+  "components_count": 2375,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77186,6 +77186,14 @@
     "file": "src/hooks/integrations/useTalkXMonitorPanel.ts"
    },
    {
+    "name": "useTalkXOptoutKeywords",
+    "file": "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+   },
+   {
+    "name": "useTalkXOptoutKeywordMutations",
+    "file": "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+   },
+   {
     "name": "useTalkXOverviewStats",
     "file": "src/hooks/integrations/useTalkXOverviewStats.ts"
    },
@@ -78981,8 +78989,8 @@
   },
   {
    "module": "src/components",
-   "files": 2369,
-   "lines": 399122,
+   "files": 2373,
+   "lines": 399670,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79329,8 +79337,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1131,
-   "lines": 181014,
+   "files": 1132,
+   "lines": 181145,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79424,6 +79432,7 @@
     "talkx_campaigns",
     "talkx_data_jobs",
     "talkx_link_clicks",
+    "talkx_optout_keywords",
     "talkx_recipients",
     "talkx_segments",
     "talkx_settings",
@@ -83096,7 +83105,17 @@
    },
    "talkx_optout_keywords": {
     "select": [
+     "src/hooks/integrations/useTalkXOptoutKeywords.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts"
+    ],
+    "insert": [
+     "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+    ],
+    "update": [
+     "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+    ],
+    "delete": [
+     "src/hooks/integrations/useTalkXOptoutKeywords.ts"
     ]
    },
    "talkx_recipients": {
@@ -84493,6 +84512,7 @@
    ],
    "talkx_optout_keywords": [
     "active",
+    "created_at",
     "keyword",
     "match_mode"
    ],
@@ -90336,6 +90356,16 @@
     "file": "src/hooks/integrations/useTalkXLiveChannel.ts",
     "name": "TalkXLiveStatus",
     "values": "connecting | live | degraded | offline"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+    "name": "TalkXOptoutMatchMode",
+    "values": "exact | contains"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+    "name": "CHAVE_PALAVRAS_SAIDA",
+    "values": "'talkx-optout-keywords'"
    },
    {
     "file": "src/hooks/integrations/useTalkXResumeChecklist.ts",
@@ -96605,6 +96635,10 @@
     "msg": "Intervalos devem ser inteiros entre ${LIMITS_MIN_S}s e ${LIMITS_MAX_S}s."
    },
    {
+    "file": "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+    "msg": "Escreva a palavra antes de adicionar."
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
     "msg": "Contato já estava bloqueado."
    },
@@ -97875,6 +97909,10 @@
    {
     "file": "src/hooks/integrations/useTalkXLinks.ts",
     "msg": "Salve o rascunho da campanha antes de criar o link."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+    "msg": "palavra_vazia"
    },
    {
     "file": "src/hooks/integrations/useTalkXResumeChecklist.ts",
@@ -102977,6 +103015,14 @@
     "text": "`tecla`, não `key`: a regra local/no-secret-compare confunde `.key` (filtro) com credencial."
    },
    {
+    "file": "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+    "text": "(regra autoritativa em `public.talkx_match_optout`)."
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+    "text": "A regra dos estados fica em ./talkxOptoutKeywords.ts (o lint só admite componente em .tsx)."
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
     "text": "* A query de destinatários não traz coluna `can_retry` da RPC: esta regra"
    },
@@ -104635,6 +104681,10 @@
    {
     "file": "src/hooks/integrations/useTalkXMonitorPanel.ts",
     "text": "Shape inesperado (ex.: jsonb nulo) não pode derrubar a tela."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+    "text": "descartada, porque mostrar o modo errado faria o dono acreditar numa regra de"
    },
    {
     "file": "src/hooks/integrations/useTalkXOverviewStats.ts",
@@ -140545,6 +140595,12 @@
     "name": "invalidate",
     "params": "",
     "body": "qc.invalidateQueries({ queryKey });"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "void qc.invalidateQueries({ queryKey: CHAVE_PALAVRAS_SAIDA });"
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
@@ -182903,6 +182959,46 @@
     "name": "erro no bloco: mostra o erro (nunca o vazio) e o retry refaz só esta consulta"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "TalkXOptoutKeywordsCard"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "mostra cada palavra com o modo de comparação que o banco usa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "todas as ativas em "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "lista vazia avisa que ninguém sai escrevendo, em vez de mostrar "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "desligar uma palavra manda o UPDATE para aquela linha"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "adicionar normaliza o texto digitado e envia o modo escolhido"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "palavra em branco não vai ao banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "recusa de leitura (42501) cai no estado sem permissão, nunca em lista vazia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "recusa na escrita mostra a mensagem fixa de acesso negado, sem citar tabela nem policy"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+    "name": "excluir só vai ao banco depois da confirmação"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
     "name": "X081 · seleção em massa"
    },
@@ -185761,6 +185857,34 @@
    {
     "file": "src/components/talkx/__tests__/talkxMessageSnapshot.test.ts",
     "name": "does not substitute the mutable campaign template for legacy history"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "name": "resumirPalavrasSaida"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "name": "lista vazia é diagnóstico de "
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "name": "palavras existentes mas todas desligadas contam como nenhuma ativa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "name": "todas as ativas em "
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "name": "uma única palavra em "
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "name": "palavra desligada não entra na conta dos modos"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "name": "os rótulos descrevem a comparação do banco, não o valor cru"
    },
    {
     "file": "src/components/talkx/__tests__/talkxPausedPanels.test.ts",
@@ -352956,7 +353080,7 @@
   },
   "src/components/talkx/TalkXSettings.tsx": {
    "path": "src/components/talkx/TalkXSettings.tsx",
-   "lines": 143,
+   "lines": 145,
    "exports": [
     "function TalkXSettings"
    ],
@@ -354309,7 +354433,7 @@
   },
   "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-   "lines": 191,
+   "lines": 203,
    "is_test": true,
    "rule_comments": [
     "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON"
@@ -355388,6 +355512,29 @@
     "o card mostra 5 itens com o horário HH:mm e ",
     "cursor compound desempata por id: o evento empatado na borda da página não se perde",
     "erro no bloco: mostra o erro (nunca o vazio) e o retry refaz só esta consulta"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+   "lines": 196,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada: ${tabela}"
+   ],
+   "rule_comments": [
+    "6. recusa do banco (`42501`) cai no estado \"sem permissão\" e nunca vira lista vazia;"
+   ],
+   "tests": [
+    "TalkXOptoutKeywordsCard",
+    "mostra cada palavra com o modo de comparação que o banco usa",
+    "todas as ativas em ",
+    "lista vazia avisa que ninguém sai escrevendo, em vez de mostrar ",
+    "desligar uma palavra manda o UPDATE para aquela linha",
+    "adicionar normaliza o texto digitado e envia o modo escolhido",
+    "palavra em branco não vai ao banco",
+    "recusa de leitura (42501) cai no estado sem permissão, nunca em lista vazia",
+    "recusa na escrita mostra a mensagem fixa de acesso negado, sem citar tabela nem policy",
+    "excluir só vai ao banco depois da confirmação"
    ]
   },
   "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx": {
@@ -357081,6 +357228,20 @@
     "renders the immutable personalized text when the worker persisted it",
     "does not invent content while a %s recipient has no snapshot",
     "does not substitute the mutable campaign template for legacy history"
+   ]
+  },
+  "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts": {
+   "path": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "resumirPalavrasSaida",
+    "lista vazia é diagnóstico de ",
+    "palavras existentes mas todas desligadas contam como nenhuma ativa",
+    "todas as ativas em ",
+    "uma única palavra em ",
+    "palavra desligada não entra na conta dos modos",
+    "os rótulos descrevem a comparação do banco, não o valor cru"
    ]
   },
   "src/components/talkx/__tests__/talkxPausedPanels.test.ts": {
@@ -359467,6 +359628,21 @@
     "function TalkXOperationalTimeline"
    ]
   },
+  "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx": {
+   "path": "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+   "lines": 231,
+   "exports": [
+    "function TalkXOptoutKeywordsCard"
+   ],
+   "errors": [
+    "Escreva a palavra antes de adicionar."
+   ],
+   "rule_comments": [
+    "(regra autoritativa em `public.talkx_match_optout`).",
+    "A regra dos estados fica em ./talkxOptoutKeywords.ts (o lint só admite componente em .tsx)."
+   ],
+   "doc": "TalkXOptoutKeywordsCard.tsx — painel \"Palavras de saída\" das Configurações do Talk X. Liga a tabela `talkx_optout_keywords` à tela: antes dela o dono só via a CONTAGEM no checklist do Talk X (\"10 palavras-chave\") e não tinha como saber quais eram, corrigir uma errada nem desligar outra. Quem compara …"
+  },
   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx": {
    "path": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
    "lines": 273,
@@ -359810,6 +359986,15 @@
     "function benchmarkDelta"
    ],
    "doc": "Contas do card \"Principais Métricas\" da tela 13 (X160 · T13-058…T13-066). Módulo `.ts` (não exporta componente): taxa, duração e comparativo contra a média histórica ficam aqui, testáveis sem React. O comparativo só existe com base mínima da CAP-083 — sem base, a linha mostra o valor e nada mais."
+  },
+  "src/components/talkx/tracking/talkxOptoutKeywords.ts": {
+   "path": "src/components/talkx/tracking/talkxOptoutKeywords.ts",
+   "lines": 41,
+   "exports": [
+    "interface ResumoPalavrasSaida",
+    "function resumirPalavrasSaida",
+    "const ROTULO_MODO"
+   ]
   },
   "src/components/talkx/tracking/talkxSegmentProgress.ts": {
    "path": "src/components/talkx/tracking/talkxSegmentProgress.ts",
@@ -385235,6 +385420,72 @@
    "doc": "X140/X144 — painel do monitor numa consulta só. Antes: a tela lia 2.000 destinatários a cada 5 s e somava no navegador (`useTalkXMonitor.buildRateByMinute`), o que não escala e deixa a conta exposta ao que coube na página. A RPC `talkx_monitor_panel` (20261011003003) já devolve KPIs, comparativos, s …",
    "hooks": [
     "useTalkXMonitorPanel"
+   ]
+  },
+  "src/hooks/integrations/useTalkXOptoutKeywords.ts": {
+   "path": "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+   "lines": 131,
+   "exports": [
+    "type TalkXOptoutMatchMode",
+    "interface TalkXOptoutKeyword",
+    "function mapOptoutKeywords",
+    "const CHAVE_PALAVRAS_SAIDA",
+    "function useTalkXOptoutKeywords",
+    "function normalizarPalavra",
+    "function useTalkXOptoutKeywordMutations"
+   ],
+   "tables": [
+    {
+     "table": "talkx_optout_keywords",
+     "op": "select"
+    },
+    {
+     "table": "talkx_optout_keywords",
+     "op": "insert"
+    },
+    {
+     "table": "talkx_optout_keywords",
+     "op": "update"
+    },
+    {
+     "table": "talkx_optout_keywords",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "talkx_optout_keywords": [
+     "active",
+     "created_at",
+     "keyword",
+     "match_mode"
+    ]
+   },
+   "errors": [
+    "palavra_vazia"
+   ],
+   "enums": [
+    {
+     "name": "TalkXOptoutMatchMode",
+     "values": "exact | contains"
+    },
+    {
+     "name": "CHAVE_PALAVRAS_SAIDA",
+     "values": "'talkx-optout-keywords'"
+    }
+   ],
+   "rule_comments": [
+    "descartada, porque mostrar o modo errado faria o dono acreditar numa regra de"
+   ],
+   "hooks": [
+    "useTalkXOptoutKeywords",
+    "useTalkXOptoutKeywordMutations"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void qc.invalidateQueries({ queryKey: CHAVE_PALAVRAS_SAIDA });"
+    }
    ]
   },
   "src/hooks/integrations/useTalkXOverviewStats.ts": {
@@ -442054,10 +442305,26 @@
   }
  },
  "git": {
-  "sha": "a1b779066af93f27c065444602e2a61b3ac3171c",
+  "sha": "7b86c92d124a467243d108128c7451d6efa16cc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7b86c92",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXSettings.tsx",
+     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
+     "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
+     "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+     "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
+     "src/components/talkx/tracking/talkxOptoutKeywords.ts",
+     "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+    ]
+   },
    {
     "sha": "a1b7790",
     "date": "2026-12-07",
@@ -442654,16 +442921,6 @@
      "src/hooks/agents/useAgentRecentSends.ts",
      "src/hooks/agents/useAgentWorkload.ts"
     ]
-   },
-   {
-    "sha": "6d3c302",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Atendente passa a ver e encerrar os próprios logins (aba Dispositivos em Configurações) (#3676)",
-    "files": [
-     "src/components/settings/SettingsView.tsx",
-     "src/components/settings/__tests__/SettingsView.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -442674,6 +442931,18 @@
    [
     "src/pages/AdminTelemetriaPage.tsx",
     4
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    3
+   ],
+   [
+    "src/components/talkx/TalkXSettings.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -442716,35 +442985,23 @@
     2
    ],
    [
-    "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
-    "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
     1
    ],
    [
-    "src/hooks/admin/useSaudeSistema.ts",
+    "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
     1
    ],
    [
-    "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+    "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
     1
    ],
    [
-    "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    "src/components/talkx/tracking/talkxOptoutKeywords.ts",
     1
    ],
    [
-    "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
-    1
-   ],
-   [
-    "src/hooks/admin/useMetricasOperacao.ts",
-    1
-   ],
-   [
-    "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+    "src/hooks/integrations/useTalkXOptoutKeywords.ts",
     1
    ]
   ]

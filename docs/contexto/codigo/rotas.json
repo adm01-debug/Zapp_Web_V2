@@ -567,6 +567,8 @@
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
@@ -1149,6 +1151,8 @@
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
@@ -1341,6 +1345,7 @@
     "talkx_campaigns",
     "talkx_data_jobs",
     "talkx_link_clicks",
+    "talkx_optout_keywords",
     "talkx_recipients",
     "talkx_segments",
     "talkx_settings",
@@ -1644,7 +1649,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1677
+   "arquivos_puxados": 1680
   },
   {
    "protegida": false,
@@ -8604,6 +8609,8 @@
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
@@ -8704,6 +8711,8 @@
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
@@ -8746,6 +8755,7 @@
     "talkx_campaigns",
     "talkx_data_jobs",
     "talkx_link_clicks",
+    "talkx_optout_keywords",
     "talkx_recipients",
     "talkx_segments",
     "talkx_settings",
@@ -8833,7 +8843,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 302
+   "arquivos_puxados": 306
   },
   {
    "id": "talkx-kit",
@@ -9459,6 +9469,8 @@
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
@@ -10008,6 +10020,8 @@
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
+    "useTalkXOptoutKeywordMutations",
+    "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
@@ -10189,6 +10203,7 @@
     "talkx_campaigns",
     "talkx_data_jobs",
     "talkx_link_clicks",
+    "talkx_optout_keywords",
     "talkx_recipients",
     "talkx_segments",
     "talkx_settings",
@@ -10486,7 +10501,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1583
+   "arquivos_puxados": 1586
   },
   {
    "id": "team-chat",
