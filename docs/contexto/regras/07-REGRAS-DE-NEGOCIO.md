@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e05fae2db` · branch `main` · 2026-12-07 01:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a13706fe2f` · branch `main` · 2026-12-07 03:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3986,7 +3986,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BAR_WIDTH` | `3` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `BAR_GAP` | `2` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `TARGET_UPDATE_INTERVAL_MS` | `120` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| … +776 linhas — lista completa em `context.json` | | |
+| … +777 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4740,7 +4740,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1914 linhas — lista completa em `context.json` | |
+| … +1915 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4817,7 +4817,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23878 testes em 2563 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23899 testes em 2565 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5121,7 +5121,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
 | `src/lib/audio/__tests__/gravacaoFormato.test.ts` | 17 | escolherMimeGravacao · escolhe webm/opus quando o navegador suporta (Chrome/Edge/Firefox) · escolhe audio/mp4 no Safari, que recusa webm · devolve null quando nenhum formato da lista é suportado (navegador decide o padrão) … |
 | `supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts` | 17 | requestId válido é aceito nos quatro schemas · requestId malformado é rejeitado (não é ecoado como lixo) · cliente ANTIGO (sem requestId/contextVersion) continua aceito — compatibilidade · periodKey (nome canônico do frontend) é aceito como apelido da versão de contexto … |
-| … +2263 linhas — lista completa em `context.json` | | |
+| … +2265 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5198,6 +5198,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `.add('high-contrast'` | `src/components/theme/HighContrastProvider.tsx` |
 | `.add('large-text'` | `src/components/theme/HighContrastProvider.tsx` |
 | `.add('reduced-motion'` | `src/components/theme/HighContrastProvider.tsx` |
+| `invoke(` | `src/hooks/admin/useReparoAudios.ts` |
 | `messages.create` | `src/hooks/agents/useAgentWorkload.ts` |
 | `invoke(` | `src/hooks/auth/useWebAuthn.ts` |
 | `invoke(` | `src/hooks/chat/useAutomationSuggestions.ts` |

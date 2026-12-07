@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8e05fae2db4caa772296a5c862fa3d4f00d947c0",
+  "sha": "a13706fe2fadb80ae312987c5e6320b3d3ae8cb4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 01:54 UTC",
-  "files_total": 14938,
-  "code_files": 8439,
-  "code_lines": 1268045
+  "generated_at": "2026-12-07 03:51 UTC",
+  "files_total": 14942,
+  "code_files": 8443,
+  "code_lines": 1268707
  },
  "version": "1.3.2",
- "facts_hash": "b227538f0ef2d7e8",
+ "facts_hash": "314c1e3ca4feac5c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3108,
-   ".tsx": 2566,
-   ".ts": 2136,
+   ".tsx": 2568,
+   ".ts": 2138,
    ".mjs": 502,
    ".py": 125,
    ".cjs": 19,
@@ -71759,11 +71759,13 @@
     "tables_transitive": [
      "audit_logs"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "recover-corrupted-audios"
+    ],
     "rpc_transitive": [
      "get_crm_sync_health"
     ],
-    "deps_count": 27
+    "deps_count": 31
    },
    {
     "path": "",
@@ -75714,6 +75716,10 @@
     "file": "src/hooks/admin/useMatrizDeIdentidades.ts"
    },
    {
+    "name": "useReparoAudios",
+    "file": "src/hooks/admin/useReparoAudios.ts"
+   },
+   {
     "name": "useSearchInsights",
     "file": "src/hooks/admin/useSearchInsights.ts"
    },
@@ -79305,8 +79311,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1123,
-   "lines": 179958,
+   "files": 1125,
+   "lines": 180293,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79428,6 +79434,7 @@
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
+    "useReparoAudios.ts: ReparoAudiosConferencia, ReparoAudiosExecucao, ReparoAudiosFim, ReparoAudiosResultado, mapReparoAudios, mensagemDeRecusa",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useVisaoGeralDeDepartamentos.ts: DepartamentoVisaoGeral, ResumoDeDepartamentos, CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS, mapDepartamentos, departamentoPrecisaDeAtencao, resumirDepartamentos",
@@ -79460,8 +79467,7 @@
     "useMFA.ts: mapMfaError, useMFA, MFA_TOTP_QUERY_KEY, useMfaFactors, useHasVerifiedTotp",
     "useReauthentication.ts: ReauthMotivo, ReauthResult, ReauthOutcome, useReauthentication",
     "useSecureProfile.ts: useSecureProfileUpdate",
-    "useWebAuthn.ts: useWebAuthn",
-    "useAbandonmentRate.ts: SESSION_SILENCE_MS, RESPONSE_DEADLINE_MS, AbandonmentMessage, AbandonmentMetric, AbandonmentRateState, computeAbandonmentRate"
+    "useWebAuthn.ts: useWebAuthn"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -79830,8 +79836,8 @@
   },
   {
    "module": "src/pages",
-   "files": 86,
-   "lines": 12622,
+   "files": 88,
+   "lines": 12949,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -79871,6 +79877,7 @@
     "trustedDomains.ts: TRUSTED_DOMAINS_KEY, TRUSTED_DOMAINS_FALLBACK, normalizarDominio, parseTrustedDomains, serializeTrustedDomains, validarDominio",
     "useRolesPageState.ts: UserWithRole, useRolesPageState",
     "useTrustedDomains.ts: TRUSTED_DOMAINS_QUERY_KEY, PROVISIONAMENTO_QUERY_KEY, ProvisionEvent, useTrustedDomains, useProvisionamentoRecente",
+    "AudioRepairPanel.tsx: AudioRepairPanel",
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
     "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
@@ -79982,6 +79989,7 @@
     "src/pages/admin/__tests__/loadRolesWithProfiles.test.ts",
     "src/pages/admin/__tests__/trustedDomains.test.ts",
     "src/pages/admin/__tests__/useRolesPageState.adminSetRole.test.ts",
+    "src/pages/admin-telemetria/AudioRepairPanel.tsx",
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
     "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
@@ -79990,10 +79998,9 @@
     "src/pages/admin-telemetria/telemetryTypes.ts",
     "src/pages/admin-telemetria/telemetryUtils.tsx",
     "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
+    "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
     "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-    "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
-    "src/pages/queue-details/QueueContactsTable.tsx",
-    "src/pages/queue-details/QueueMetricsCards.tsx"
+    "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts"
    ]
   },
   {
@@ -87050,6 +87057,9 @@
    "promogifts-catalog": [
     "src/hooks/integrations/useCatalogQuickSearch.ts",
     "src/hooks/integrations/useExternalCatalog.ts"
+   ],
+   "recover-corrupted-audios": [
+    "src/hooks/admin/useReparoAudios.ts"
    ],
    "revoke-auth-sessions": [
     "src/components/admin/ForceLogoutButton.tsx",
@@ -98440,6 +98450,10 @@
    {
     "file": "src/pages/admin/useTrustedDomains.ts",
     "msg": "O banco não confirmou a gravação dos domínios (nenhuma linha retornada)."
+   },
+   {
+    "file": "src/pages/admin-telemetria/AudioRepairPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
@@ -119587,6 +119601,11 @@
     "value": "'Este atendimento já foi resolvido'"
    },
    {
+    "file": "src/hooks/admin/useReparoAudios.ts",
+    "name": "LOTE_PADRAO",
+    "value": "20"
+   },
+   {
     "file": "src/hooks/admin/useSearchInsights.ts",
     "name": "DEFAULT_SEARCH_INSIGHTS_PERIOD",
     "value": "30"
@@ -131626,6 +131645,12 @@
     "file": "src/hooks/admin/useCrmSyncHealth.ts",
     "field": "cron_last_status",
     "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/admin/useReparoAudios.ts",
+    "field": "status",
+    "value": "number",
     "kind": "compara"
    },
    {
@@ -197035,6 +197060,62 @@
     "name": "motor pronto e fila com falha = atenção; fila limpa = ok"
    },
    {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "mapReparoAudios"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "fila terminada vira modo fim"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "conferência traz o tamanho do lote, as instâncias sem repetir e a amostra"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "lote de uma só conexão usa o campo instance"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "execução separa recuperado, intacto e falha, e guarda os motivos"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "corpo fora do contrato não vira sucesso"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "mensagemDeRecusa"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "403 fala de permissão e 401 de sessão"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "useReparoAudios"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "conferir manda dry_run true e não repara nada"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "reparar manda dry_run false"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "403 da edge vira recusa na tela e nenhum resultado"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "falha de rede não deixa resultado antigo na tela"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "name": "resposta fora do contrato avisa que nada foi alterado pela tela"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
     "name": "parseSearchInsights"
    },
@@ -221543,6 +221624,34 @@
     "name": "a tabela sozinha também não anuncia bom desempenho com leitura em erro"
    },
    {
+    "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+    "name": "AudioRepairPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+    "name": "abre sem ter feito nada e sem ter chamado o servidor"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+    "name": "cancelar a confirmação não chama o servidor"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+    "name": "confirmado, repara de verdade e mostra recuperado, intacto e falha com motivo"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+    "name": "recusa 403 aparece como recusa, sem número nenhum na tela"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+    "name": "fim da fila é dito com o ponto onde parou"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+    "name": "o próximo lote avança o ponto de partida enviado ao servidor"
+   },
+   {
     "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
     "name": "CrmSyncHealthPanel"
    },
@@ -239097,6 +239206,10 @@
    {
     "file": "src/components/theme/HighContrastProvider.tsx",
     "call": ".add('reduced-motion'"
+   },
+   {
+    "file": "src/hooks/admin/useReparoAudios.ts",
+    "call": "invoke("
    },
    {
     "file": "src/hooks/agents/useAgentWorkload.ts",
@@ -266136,6 +266249,7 @@
      ],
      "number": [
       "compara:src/components/agents/inviteErrors.ts",
+      "compara:src/hooks/admin/useReparoAudios.ts",
       "compara:src/hooks/integrations/useWhatsAppStatus.ts",
       "compara:src/hooks/talkx/useTalkxAi.ts",
       "compara:src/lib/emailErrorState.ts",
@@ -366814,6 +366928,42 @@
     "useMatrizDeIdentidades"
    ]
   },
+  "src/hooks/admin/useReparoAudios.ts": {
+   "path": "src/hooks/admin/useReparoAudios.ts",
+   "lines": 187,
+   "exports": [
+    "interface ReparoAudiosConferencia",
+    "interface ReparoAudiosExecucao",
+    "interface ReparoAudiosFim",
+    "type ReparoAudiosResultado",
+    "function mapReparoAudios",
+    "function mensagemDeRecusa",
+    "const LOTE_PADRAO",
+    "function useReparoAudios"
+   ],
+   "invokes": [
+    "recover-corrupted-audios"
+   ],
+   "params": [
+    {
+     "name": "LOTE_PADRAO",
+     "value": "20"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "number",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useReparoAudios"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/admin/useSearchInsights.ts": {
    "path": "src/hooks/admin/useSearchInsights.ts",
    "lines": 112,
@@ -366980,6 +367130,30 @@
     "integração desligada é estado, não defeito — e conta o que ficou guardado",
     "tarefa automática desativada aparece como parado",
     "motor pronto e fila com falha = atenção; fila limpa = ok"
+   ]
+  },
+  "src/hooks/admin/__tests__/useReparoAudios.test.ts": {
+   "path": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+   "lines": 148,
+   "is_test": true,
+   "tests": [
+    "mapReparoAudios",
+    "fila terminada vira modo fim",
+    "conferência traz o tamanho do lote, as instâncias sem repetir e a amostra",
+    "lote de uma só conexão usa o campo instance",
+    "execução separa recuperado, intacto e falha, e guarda os motivos",
+    "corpo fora do contrato não vira sucesso",
+    "mensagemDeRecusa",
+    "403 fala de permissão e 401 de sessão",
+    "useReparoAudios",
+    "conferir manda dry_run true e não repara nada",
+    "reparar manda dry_run false",
+    "403 da edge vira recusa na tela e nenhum resultado",
+    "falha de rede não deixa resultado antigo na tela",
+    "resposta fora do contrato avisa que nada foi alterado pela tela"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/admin/__tests__/useSearchInsights.test.ts": {
@@ -403296,7 +403470,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 213,
+   "lines": 219,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -404843,6 +405017,16 @@
     "handleRemoveRole propaga o piso de "
    ]
   },
+  "src/pages/admin-telemetria/AudioRepairPanel.tsx": {
+   "path": "src/pages/admin-telemetria/AudioRepairPanel.tsx",
+   "lines": 188,
+   "exports": [
+    "function AudioRepairPanel"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/pages/admin-telemetria/ClientErrorsPanel.tsx": {
    "path": "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
    "lines": 190,
@@ -404957,6 +405141,26 @@
     "sucesso com registros: tabela aparece, sem erro e sem vazio",
     "refetch que falha com dados em cache: avisa defasagem e não finge bom desempenho",
     "a tabela sozinha também não anuncia bom desempenho com leitura em erro"
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+   "lines": 133,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "AudioRepairPanel",
+    "abre sem ter feito nada e sem ter chamado o servidor",
+    "cancelar a confirmação não chama o servidor",
+    "confirmado, repara de verdade e mostra recuperado, intacto e falha com motivo",
+    "recusa 403 aparece como recusa, sem número nenhum na tela",
+    "fim da fila é dito com o ponto onde parou",
+    "o próximo lote avança o ponto de partida enviado ao servidor"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx": {
@@ -441046,10 +441250,24 @@
   }
  },
  "git": {
-  "sha": "8e05fae2db4caa772296a5c862fa3d4f00d947c0",
+  "sha": "a13706fe2fadb80ae312987c5e6320b3d3ae8cb4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a13706f",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Reparo de áudios recebidos ganha tela: aba \"Áudios recebidos\" em /admin/telemetria (#3719)",
+    "files": [
+     "ESTADO.md",
+     "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+     "src/hooks/admin/useReparoAudios.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/AudioRepairPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx"
+    ]
+   },
    {
     "sha": "8e05fae",
     "date": "2026-12-06",
@@ -441645,25 +441863,16 @@
      "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
      "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
     ]
-   },
-   {
-    "sha": "b23dc02",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): editor de template envia arquivo, não só URL (X095) (#3549)",
-    "files": [
-     "docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXMediaDropzone.tsx",
-     "src/components/talkx/TalkXTemplateEditor.tsx",
-     "src/components/talkx/__tests__/TalkXTemplateEditor.uploadMidia.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/talkx/ESTADOS.md",
-    3
+    "ESTADO.md",
+    2
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -441722,23 +441931,19 @@
     2
    ],
    [
-    ".promo-tarefas.lock",
+    "docs/talkx/ESTADOS.md",
+    2
+   ],
+   [
+    "src/hooks/admin/__tests__/useReparoAudios.test.ts",
     1
    ],
    [
-    "FEATURE_REGISTRY.md",
+    "src/hooks/admin/useReparoAudios.ts",
     1
    ],
    [
-    "bun.lock",
-    1
-   ],
-   [
-    "docs/COMPLETE_SYSTEM_FEATURES.md",
-    1
-   ],
-   [
-    "inventario/estado/rotas.json",
+    "src/pages/admin-telemetria/AudioRepairPanel.tsx",
     1
    ]
   ]

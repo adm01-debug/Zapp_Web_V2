@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 943,
+ "total": 944,
  "orfaos": 32,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -13741,7 +13741,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 428,
+   "usado_por": 429,
    "orfao": false
   },
   {
@@ -13776,7 +13776,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 213,
    "orfao": false
   },
   {
@@ -15212,6 +15212,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin-telemetria/AudioRepairPanel.tsx",
+   "exports": [
+    "AudioRepairPanel"
+   ],
+   "export_default": null,
+   "linhas": 188,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useReparoAudios"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
    "exports": [
     "ClientErrorsPanel"
@@ -15420,7 +15436,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 213,
+   "linhas": 219,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

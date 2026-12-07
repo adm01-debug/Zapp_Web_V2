@@ -4180,6 +4180,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -4381,6 +4382,7 @@
     "multiplix-dispatch",
     "multiplix-send",
     "promogifts-catalog",
+    "recover-corrupted-audios",
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
@@ -9025,9 +9027,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 6,
-   "testes": 4,
-   "linhas": 1021,
+   "arquivos": 7,
+   "testes": 5,
+   "linhas": 1208,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9048,6 +9050,7 @@
     "useRealtimeNotifications",
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
+    "useReparoAudios",
     "useSearchInsights",
     "useSupervisorQueue",
     "useTeamAlertsPreference",
@@ -9058,13 +9061,15 @@
     "useAiKillSwitch",
     "useCrmSyncHealth",
     "useMatrizDeIdentidades",
+    "useReparoAudios",
     "useSearchInsights",
     "useSupervisorQueue",
     "useVisaoGeralDeDepartamentos"
    ],
    "edges": [
     "auth-login",
-    "detect-new-device"
+    "detect-new-device",
+    "recover-corrupted-audios"
    ],
    "tabelas": [
     "contacts",
@@ -9097,7 +9102,9 @@
    ],
    "papeis": [],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "recover-corrupted-audios"
+    ],
     "tabelas": [
      "contacts",
      "feature_flags",
@@ -13419,6 +13426,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -13693,6 +13701,7 @@
     "multiplix-dispatch",
     "multiplix-send",
     "promogifts-catalog",
+    "recover-corrupted-audios",
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
@@ -15690,7 +15699,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3224,
+   "linhas": 3230,
    "itens_menu": [
     "Tarefas",
     "Telemetria BD"
@@ -16128,6 +16137,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -16340,6 +16350,7 @@
     "multiplix-dispatch",
     "multiplix-send",
     "promogifts-catalog",
+    "recover-corrupted-audios",
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
@@ -16980,19 +16991,22 @@
   },
   {
    "modulo": "pages/admin-telemetria",
-   "arquivos": 7,
-   "testes": 3,
-   "linhas": 725,
+   "arquivos": 8,
+   "testes": 4,
+   "linhas": 913,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 7,
    "hooks_locais": [
     "useClientErrors",
-    "useCrmSyncHealth"
+    "useCrmSyncHealth",
+    "useReparoAudios"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "recover-corrupted-audios"
+   ],
    "tabelas": [
     "audit_logs"
    ],
@@ -17001,7 +17015,9 @@
    ],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "DEV"
+   ],
    "flags": [],
    "papeis": [
     "alert",
@@ -17630,6 +17646,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -17846,6 +17863,7 @@
     "multiplix-dispatch",
     "multiplix-send",
     "promogifts-catalog",
+    "recover-corrupted-audios",
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",

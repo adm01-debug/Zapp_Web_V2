@@ -470,6 +470,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -1054,6 +1055,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -1534,6 +1536,7 @@
     "multiplix-dispatch",
     "multiplix-send",
     "promogifts-catalog",
+    "recover-corrupted-audios",
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
@@ -1628,7 +1631,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1669
+   "arquivos_puxados": 1671
   },
   {
    "protegida": false,
@@ -9349,6 +9352,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -9900,6 +9904,7 @@
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReparoAudios",
     "useReportMessage",
     "useReportsData",
     "useRequestDepartmentAccess",
@@ -10360,6 +10365,7 @@
     "multiplix-dispatch",
     "multiplix-send",
     "promogifts-catalog",
+    "recover-corrupted-audios",
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
@@ -10451,7 +10457,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1575
+   "arquivos_puxados": 1577
   },
   {
    "id": "team-chat",
@@ -10716,14 +10722,18 @@
    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
+    "useCallback",
     "useClientErrors",
     "useCrmSyncHealth",
     "useMemo",
-    "useQuery"
+    "useQuery",
+    "useReparoAudios",
+    "useState"
    ],
    "hooks_locais": [
     "useClientErrors",
-    "useCrmSyncHealth"
+    "useCrmSyncHealth",
+    "useReparoAudios"
    ],
    "tabelas": [
     "audit_logs",
@@ -10732,14 +10742,16 @@
    "rpcs": [
     "get_crm_sync_health"
    ],
-   "edges": [],
+   "edges": [
+    "recover-corrupted-audios"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 31
   },
   {
    "id": "themes",

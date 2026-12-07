@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2960,
+ "total": 2962,
  "por_tipo": {
   "contrato": 120,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2656
+  "unit": 2658
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2213
+   "arquivos": 2215
   },
   {
    "padrao": "outro",
@@ -17201,6 +17201,15 @@
    "casos": 15
   },
   {
+   "arquivo": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "src/hooks/admin/useReparoAudios.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -22982,6 +22991,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "src/pages/admin-telemetria/AudioRepairPanel.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
    "tipo": "unit",
    "linhas": 191,
@@ -27899,6 +27917,7 @@
   "src/features/talk-me/types.ts": 2,
   "src/features/talk-me/useTalkMeQueue.ts": 2,
   "src/hooks/admin/useCrmSyncHealth.ts": 2,
+  "src/hooks/admin/useReparoAudios.ts": 1,
   "src/hooks/admin/useSearchInsights.ts": 1,
   "src/hooks/admin/useSupervisorQueue.ts": 1,
   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts": 1,
@@ -28475,6 +28494,7 @@
   "src/pages/TwoFactorAuth.tsx": 3,
   "src/pages/VerifyEmail.tsx": 2,
   "src/pages/ViewRouter.tsx": 6,
+  "src/pages/admin-telemetria/AudioRepairPanel.tsx": 1,
   "src/pages/admin-telemetria/ClientErrorsPanel.tsx": 1,
   "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": 1,
   "src/pages/admin-telemetria/TelemetryTable.tsx": 1,
