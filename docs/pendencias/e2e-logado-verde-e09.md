@@ -78,3 +78,30 @@ Nenhuma registrada.
 
 - 3 specs vermelhos corrigidos ou em fixme com issue; 5 verdes seguidos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+
+### Tentativa de confirmacao em CI: bloqueada pelo gate (07/12/2026)
+
+
+Disparei `e2e-logado.yml --ref claude/feat-resgate-completo-...` (run `47759649077`). Os 5 shards
+`failure` **sem executar nenhum teste**: o job `preparar` recusa disparo que nao seja da `main`
+(`.github/workflows/e2e-logado.yml:94`: `Este workflow so pode ser disparado a partir da main`).
+Nao existe artefato nem `status.json` para ler — **este run nao mede nada**.
+
+
+**O que esta provado e o que nao esta:**
+
+
+| Item | Evidencia |
+|---|---|
+
+| Causa raiz (migration de Vault nao revisada) | `status.json` do run `47748732831`, erro `unreviewed-vault-configuration` em `20261130150000_auto_close_conversations_cron.sql` |
+
+| Correcao aplicada | `c0d2da51ad...` presente em `REVIEWED_VAULT` (13 entradas) |
+
+| Registro da revisao | `node --test scripts/ci/e2e-isolated-migrations.unit.mjs` -> **52/52 pass** |
+
+| Suite completa verde em CI | **NAO VERIFICADO** — so sera medida num run a partir da `main` |
+
+
+Conclusao: a causa foi removida; o verde da suite so aparece no primeiro run pos-merge da `main`.
