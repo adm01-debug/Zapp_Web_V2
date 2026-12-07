@@ -1,6 +1,10 @@
 # F85 — "Digitando…"
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (06/12/2026) — PR #3713
+  - `useTeamTyping` (transmissão por broadcast, throttle de 2 s, parada em 3 s, esconder em 4 s) existia e era testado desde F88, mas **nenhuma tela o usava**: ninguém no grupo jamais via "fulano está digitando...".
+  - Agora `useTeamChatPanel` abre o canal por conversa e chama `sendTyping` só quando o campo cruza vazio ↔ com texto (o throttle cuida das teclas seguintes; apagar tudo ou enviar avisa que parou). `typingLabel` vai para a tela.
+  - `TeamChatPanel` mostra o aviso acima do campo numa região viva (`role="status"`, `aria-live="polite"`), vazia quando ninguém digita (não ocupa espaço).
+  - Verificado: `useTeamChatPanel.digitando-f85.test.tsx` 3/3 (não anuncia na montagem, anuncia na primeira letra, para ao esvaziar, ignora só espaços, repassa o rótulo) e `TeamChatPanel.digitando-f85.test.tsx` 2/2 (região viva com o nome; vazia sem ninguém); suíte `src/components/team-chat src/hooks/team-chat` **68 arquivos / 560 testes verdes**; `npx tsc --noEmit` limpo.
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 

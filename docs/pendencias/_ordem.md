@@ -493,7 +493,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 484. [L-39](<ca-digos-de-backup-do-2fa-l39.md>) — Códigos de backup do 2FA · **P2** · PARCIAL
 485. [L-42](<rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md>) — Rotação de credenciais Evolution GO + runbook · **P2** · PARCIAL
 486. [E-04](<slo-sli-e-alertas-aciona-veis-e04.md>) — SLO/SLI e alertas acionáveis · **P2** · PARCIAL
-487. [C-01](<team-chat-sair-renomear-grupo-e-transferir-depar-c01.md>) — Team Chat: sair/renomear grupo e transferir departamento · **P2** · PARCIAL
+487. [C-01](<team-chat-sair-renomear-grupo-e-transferir-depar-c01.md>) — Team Chat: sair/renomear grupo e transferir departamento · **P2** · ENTREGUE (01/12/2026) — fechado por F-66 (#3496), reconferido 06/12/2026
 488. [C-03](<convite-de-departamento-aceite-c03.md>) — Convite de departamento (aceite) · **P2** · IMPLEMENTADO (01/12/2026)
 489. [C-07](<hista-rico-journey-ligaa-a-es-e-e-mails-c07.md>) — Histórico (Journey): ligações e e-mails · **P2** · CONCLUÍDO
 490. [C-11](<talk-x-pea-as-prontas-na-o-ligadas-c11.md>) — Talk X: peças prontas não ligadas · **P2** · IMPLEMENTADO (01/12/2026)
@@ -869,8 +869,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 860. [F58](<mutaa-a-es-f58.md>) — Mutações · **P3** · PARCIAL
 861. [TC-52](<mutaa-a-es-tc52.md>) — Mutações · **P3** · PARCIAL
 862. [F61](<rascunho-com-colar-imagem-f61.md>) — Rascunho com colar imagem · **P3** · PARCIAL
-863. [F85](<digitandoa-f85.md>) — "Digitando…" · **P3** · PARCIAL
-864. [TC-78](<digitandoa-tc78.md>) — "Digitando…" · **P3** · PARCIAL
+863. [F85](<digitandoa-f85.md>) — "Digitando…" · **P3** · ENTREGUE (06/12/2026) — aviso no painel do Team Chat
+864. [TC-78](<digitandoa-tc78.md>) — "Digitando…" · **P3** · ENTREGUE (06/12/2026) — aviso no painel do Team Chat
 865. [F88](<realtime-robusto-f88.md>) — Realtime robusto · **P3** · PARCIAL
 866. [TC-81](<realtime-robusto-tc81.md>) — Realtime robusto · **P3** · PARCIAL
 867. [SL-084](<testes-do-ma-dulo-sl084.md>) — Testes do módulo · **P3** · PARCIAL

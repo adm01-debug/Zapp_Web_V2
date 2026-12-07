@@ -7,6 +7,7 @@ import { useSendTeamMessage, useDeleteTeamMessage, useEditTeamMessage, useToggle
 import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRole, useLeaveConversation, useDeleteConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
+import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
 // eslint-disable-next-line no-restricted-imports
 import { supabase } from '@/integrations/supabase/client';
 import { uploadTeamMedia, TEAM_CHAT_FILES_BUCKET } from '@/hooks/team-chat/uploadTeamMedia';
@@ -54,6 +55,22 @@ export function resolveAudioUploadFormat(blob: Blob): { extension: string; conte
 export function useTeamChatPanel(conversation: TeamConversation) {
   const { profile } = useAuth();
   const [text, setText] = useState('');
+  // F85: o hook do "digitando" existia e era testado, mas ninguém o usava — o
+  // grupo nunca mostrava quem estava escrevendo. Aqui ele passa a transmitir de
+  // verdade: `sendTyping` é chamado só quando o campo cruza a fronteira
+  // vazio ↔ com texto (o throttle de 2 s do hook cuida das teclas seguintes).
+  const { typingLabel, sendTyping } = useTeamTyping(
+    conversation.id,
+    profile?.id ?? null,
+    profile?.name ?? '',
+  );
+  const estavaDigitandoRef = useRef(false);
+  useEffect(() => {
+    const digitando = text.trim().length > 0;
+    if (digitando === estavaDigitandoRef.current) return;
+    estavaDigitandoRef.current = digitando;
+    sendTyping(digitando);
+  }, [text, sendTyping]);
   const [replyTo, setReplyTo] = useState<TeamMessage | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
@@ -567,6 +584,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     setShowGroupManagement,
     text,
     setText,
+    typingLabel,
     replyTo,
     setReplyTo,
     editingId,

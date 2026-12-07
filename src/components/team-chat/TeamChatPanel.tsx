@@ -208,6 +208,12 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
 
       {s.showScrollDown && <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10"><Button size="icon" variant="secondary" className="rounded-full shadow-lg h-8 w-8" onClick={s.scrollToBottom} aria-label="Voltar ao final"><ArrowDown className="w-4 h-4" /></Button></div>}
 
+      {/* F85: quem está digitando aparece acima do campo, como no WhatsApp. */}
+      <p role="status" aria-live="polite" data-testid="team-typing-indicator"
+        className="px-4 pb-1 text-xs italic text-muted-foreground min-h-[1rem] empty:hidden">
+        {s.typingLabel ?? ''}
+      </p>
+
       <TeamChatInputArea conversationId={conversation.id} text={s.text} setText={s.setText} replyTo={s.replyTo}
         isRecordingAudio={s.isRecordingAudio} isPending={s.sendMutation.isPending} onSend={s.handleSend}
         onCancelReply={() => s.setReplyTo(null)} onRecordToggle={() => s.setIsRecordingAudio(!s.isRecordingAudio)}

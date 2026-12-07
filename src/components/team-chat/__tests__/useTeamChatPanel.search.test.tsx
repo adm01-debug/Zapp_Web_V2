@@ -67,9 +67,16 @@ vi.mock('@/hooks/team-chat/useTeamMessageReactions', () => ({
   useTeamMessageReactions: () => ({ aggregate: () => [], toggle: vi.fn() }),
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: h.rpc, from: vi.fn(), storage: { from: vi.fn() } },
-}));
+vi.mock('@/integrations/supabase/client', () => {
+  // F85: o painel passou a abrir o canal de "digitando" (useTeamTyping).
+  const canal: Record<string, unknown> = {};
+  canal.on = () => canal;
+  canal.subscribe = () => canal;
+  canal.send = vi.fn(() => Promise.resolve('ok'));
+  return {
+    supabase: { rpc: h.rpc, from: vi.fn(), storage: { from: vi.fn() }, channel: () => canal, removeChannel: () => Promise.resolve('ok') },
+  };
+});
 
 const convA = { id: 'conv-a', type: 'group' } as TeamConversation;
 const convB = { id: 'conv-b', type: 'group' } as TeamConversation;
