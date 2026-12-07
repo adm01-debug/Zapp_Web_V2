@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6b545087a9755fa999ff2c974b7879e891df6f5",
+  "commit": "73994d12376aabfc4d1d37be72e8d9b70b662481",
   "branch": "main",
-  "data_commit": "2026-12-07T06:23:25-03:00",
+  "data_commit": "2026-12-07T07:51:50-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "73994d12",
+    "data": "2026-12-07",
+    "assunto": "Fila de IA ganha tela: aba \"Fila de IA\" em /admin/telemetria + RPC de saúde staff-only (#3723)"
+   },
    {
     "sha": "f6b54508",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "b8f4288c",
     "data": "2026-12-06",
     "assunto": "Configurações do Talk X mostram o motor: se o agendador parou, agora aparece na tela (#3692)"
-   },
-   {
-    "sha": "b9630b04",
-    "data": "2026-12-06",
-    "assunto": "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)"
    }
   ],
-  "arquivos_mudados_7d": 1100,
+  "arquivos_mudados_7d": 1105,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15114,
-  "arquivos_codigo": 5379,
-  "linhas_codigo": 987838,
+  "arquivos_total": 15119,
+  "arquivos_codigo": 5383,
+  "linhas_codigo": 988420,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 147,
-  "componentes": 948,
-  "hooks": 570,
+  "componentes": 949,
+  "hooks": 571,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1204,
+  "migrations": 1205,
   "cron_jobs": 35,
-  "testes": 2970,
+  "testes": 2972,
   "workflows": 26,
   "scripts": 460,
   "docs_md": 4015
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1132,
-   "linhas": 181145
+   "arquivos": 1134,
+   "linhas": 181408
   },
   "src/i18n": {
    "arquivos": 2,
@@ -784,7 +784,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 16695
+   "linhas": 16699
   },
   "src/lib": {
    "arquivos": 317,
@@ -795,8 +795,8 @@
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 92,
-   "linhas": 13678
+   "arquivos": 94,
+   "linhas": 13993
   },
   "src/providers": {
    "arquivos": 10,
@@ -858,7 +858,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16205
+   "linhas": 16209
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

@@ -8,11 +8,11 @@
   ],
   "componentes": [
    "src/components (904)",
-   "src/pages (35)",
+   "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (484)",
+   "src/hooks (485)",
    "src/components (73)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2223)",
+   "co-localizado (__tests__) (2225)",
    "outro (263)",
    "co-localizado (*.test) (212)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 75,
  "extensao_componentes": [
-  ".tsx (948)"
+  ".tsx (949)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Fila de IA ganha tela: aba \"Fila de IA\" em /admin/telemetria + RPC de saúde staff-only (#3723)",
    "Tarefas agendadas: a aba mostrava \"Sucesso\" para uma rotina que falhou 1.534 vezes na semana (#3725)",
    "Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)",
    "Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia \"sucesso\" (#3724)",
-   "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)",
-   "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)"
+   "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

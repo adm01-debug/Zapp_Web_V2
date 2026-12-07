@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6b545087a` · branch `main` · 2026-12-07 09:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73994d1237` · branch `main` · 2026-12-07 11:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1207,7 +1207,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_team_inbox` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | p_type must be ''sent'' or ''received'', got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +762 linhas — lista completa em `context.json` | | |
+| … +765 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1765,6 +1765,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BrindeLetter | B \| R \| I \| N \| D \| E | `src/data/copilot/winning-plays.ts` |
 | CHAVE_KILL_SWITCH_IA | 'admin-ai-kill-switch' | `src/hooks/admin/useAiKillSwitch.ts` |
 | CrmSyncGravidade | parado \| desligado \| atencao \| ok | `src/hooks/admin/useCrmSyncHealth.ts` |
+| JanelaFilaIa | 24h \| 7d \| 30d | `src/hooks/admin/useFilaIa.ts` |
 | CHAVE_MATRIZ_DE_IDENTIDADES | 'admin-identity-matrix' | `src/hooks/admin/useMatrizDeIdentidades.ts` |
 | JanelaMetricas | 24h \| 7d \| 30d | `src/hooks/admin/useMetricasOperacao.ts` |
 | EstadoEdge | ok \| fora \| negado \| erro | `src/hooks/admin/useSaudeSistema.ts` |
@@ -1934,8 +1935,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SupabaseConnectivityStatus | checking \| online \| degraded \| offline | `src/hooks/system/useSupabaseConnectivity.ts` |
 | TALKX_AI_KINDS | 'insight_text', 'message_variation', 'segment_suggestion' | `src/hooks/talkx/useTalkxAi.ts` |
 | TeamConversationType | direct \| group \| department | `src/hooks/team-chat/teamChatTypes.ts` |
-| TeamMemberRole | owner \| admin \| member | `src/hooks/team-chat/teamChatTypes.ts` |
-| … +186 linhas — lista completa em `context.json` | | |
+| … +187 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3679,6 +3679,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `// `toBlob` (e não `toDataURL`, que devolveria uma string base64 ~33% maior): qualquer` | `src/lib/pdfThumbnail.ts` |
 | `// contatos medidos) guarda 44% em `55`+DDD+**sem** o nono dígito (12 dígitos)` | `src/lib/calls/phone.ts` |
 | ``55${withoutNine}`, // 55DDDXXXXXXXX ← 44% da base real` | `src/lib/calls/phone.ts` |
+| `* para service_role: 18.541 execuções falhadas (76% da janela de 7 dias) sem` | `src/pages/admin-telemetria/AiJobsPanel.tsx` |
 | `* da resposta eram byte a byte iguais. O SonarCloud mediu 4,6% de duplicação em` | `supabase/functions/_shared/ai-conversation-pipeline.ts` |
 | `else if (avgMonthly > 0 && recentMessageCount < avgMonthly * 0.5) riskScore += 20;` | `supabase/functions/ai-churn-analysis/churn-risk.ts` |
 | `else if (avgMonthly > 0 && recentMessageCount < avgMonthly * 0.7) riskScore += 10;` | `supabase/functions/ai-churn-analysis/churn-risk.ts` |
@@ -4748,7 +4749,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1922 linhas — lista completa em `context.json` | |
+| … +1924 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4825,7 +4826,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23970 testes em 2573 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23987 testes em 2575 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5129,7 +5130,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
 | `src/lib/audio/__tests__/gravacaoFormato.test.ts` | 17 | escolherMimeGravacao · escolhe webm/opus quando o navegador suporta (Chrome/Edge/Firefox) · escolhe audio/mp4 no Safari, que recusa webm · devolve null quando nenhum formato da lista é suportado (navegador decide o padrão) … |
-| … +2273 linhas — lista completa em `context.json` | | |
+| … +2275 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5654,4 +5655,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | abaixo do mínimo WCAG 1.4.11 (3:1) para ícones. L reduzido pra | `src/components/inbox/contact-details/ContactActionButtons.tsx` |
 | mais etiquetas); o selo por etiqueta deve sumir quando a coluna dedicada | `src/components/inbox/contact-details/ContactHeaderSection.tsx` |
 | * Cada grupo é renderizado em no máximo 5 linhas (o resto é contado). */ | `src/components/inbox/contact-details/ConversationMemorySection.tsx` |
-| … +1880 linhas — lista completa em `context.json` | |
+| … +1881 linhas — lista completa em `context.json` | |

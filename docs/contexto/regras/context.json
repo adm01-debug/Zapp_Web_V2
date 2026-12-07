@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f6b545087a9755fa999ff2c974b7879e891df6f5",
+  "sha": "73994d12376aabfc4d1d37be72e8d9b70b662481",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 09:38 UTC",
-  "files_total": 14962,
-  "code_files": 8463,
-  "code_lines": 1271447
+  "generated_at": "2026-12-07 11:08 UTC",
+  "files_total": 14967,
+  "code_files": 8468,
+  "code_lines": 1272180
  },
  "version": "1.3.2",
- "facts_hash": "0a26922c89f28e45",
+ "facts_hash": "6371264a0a4e6795",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3111,
-   ".tsx": 2576,
-   ".ts": 2147,
+   ".sql": 3112,
+   ".tsx": 2578,
+   ".ts": 2149,
    ".mjs": 502,
    ".py": 125,
    ".cjs": 19,
@@ -36511,6 +36511,27 @@
      "goals_configuration_history"
     ]
    },
+   "ai_jobs_health": {
+    "args": "p_window_hours integer DEFAULT 24",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_since timestamptz; v_totais jsonb; v_por_erro jsonb; v_fila jsonb; v_recentes jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RAISE EXCEPTION 'staff_required' USING ERRCODE = '42501'; END IF; IF p_window_hours IS NULL OR p_window_hours NOT IN (24, 168, 720) THEN RAISE EXCEPTION 'invalid_window_hours' USING ERRCODE = '22023'; END IF; v_since := statement_timestamp() - make_interval(hours => p_window_hours); SELECT jsonb_build_object( 'queued', count(*) FILTER (WHERE j.status = 'queued'), 'running', count(*) FILTER (WHERE j.status = 'running'), 'partial', count(*) FILTER …",
+    "raises": [
+     "not_authenticated",
+     "staff_required",
+     "invalid_window_hours"
+    ],
+    "tables": [
+     "ai_jobs",
+     "v_fila",
+     "v_por_erro",
+     "v_recentes",
+     "v_totais"
+    ]
+   },
    "admin_list_cron_jobs": {
     "args": "",
     "returns": "TABLE(\n  jobname text,\n  schedule text,\n  active boolean,\n  last_status text,\n  last_run_at timestamptz,\n  last_return_message text,\n  permitido boolean,\n  runs_24h integer,\n  failures_24h integer,\n  failures_7d integer,\n  last_failure_at timestamptz,\n  last_failure_message text\n)",
@@ -49807,6 +49828,7 @@
    "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
    "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
+   "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
    "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
    "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
@@ -65747,6 +65769,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ai_jobs_health",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ai_jobs_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "trigger_auto_close_conversations",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -71376,6 +71414,21 @@
     "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
    },
    {
+    "function": "ai_jobs_health",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
+    "function": "ai_jobs_health",
+    "msg": "staff_required",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
+    "function": "ai_jobs_health",
+    "msg": "invalid_window_hours",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
     "function": "trigger_auto_close_conversations",
     "msg": "auto_close_conversations: segredo dedicado ausente no Vault",
     "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
@@ -71835,12 +71888,13 @@
      "status"
     ],
     "rpc_transitive": [
+     "ai_jobs_health",
      "get_crm_sync_health",
      "get_send_metrics",
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 35
+    "deps_count": 37
    },
    {
     "path": "",
@@ -75792,6 +75846,10 @@
     "file": "src/hooks/admin/useCrmSyncHealth.ts"
    },
    {
+    "name": "useFilaIa",
+    "file": "src/hooks/admin/useFilaIa.ts"
+   },
+   {
     "name": "useMatrizDeIdentidades",
     "file": "src/hooks/admin/useMatrizDeIdentidades.ts"
    },
@@ -79411,8 +79469,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1132,
-   "lines": 181145,
+   "files": 1134,
+   "lines": 181408,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79534,6 +79592,7 @@
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
+    "useFilaIa.ts: JanelaFilaIa, JANELAS_FILA_IA, TotaisFilaIa, FalhaAgrupada, EstadoDaFila, FalhaRecente",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useMetricasOperacao.ts: JanelaMetricas, JANELAS, EnvioPorStatus, EnvioPorConexao, MetricasEnvio, OperacaoConexao",
     "useReparoAudios.ts: ReparoAudiosConferencia, ReparoAudiosExecucao, ReparoAudiosFim, ReparoAudiosResultado, mapReparoAudios, mensagemDeRecusa",
@@ -79567,8 +79626,7 @@
     "useReminderOffer.ts: ReminderOffer, useReminderOffer",
     "useAuth.tsx: useAuth",
     "useAuthForm.ts: LockStatus, MAX_LOGIN_ATTEMPTS, tentativasRestantesAteBloqueio, useAuthForm",
-    "useMFA.ts: mapMfaError, useMFA, MFA_TOTP_QUERY_KEY, useMfaFactors, useHasVerifiedTotp",
-    "useReauthentication.ts: ReauthMotivo, ReauthResult, ReauthOutcome, useReauthentication"
+    "useMFA.ts: mapMfaError, useMFA, MFA_TOTP_QUERY_KEY, useMfaFactors, useHasVerifiedTotp"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -79717,7 +79775,7 @@
   {
    "module": "src/integrations",
    "files": 7,
-   "lines": 16695,
+   "lines": 16699,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -79937,8 +79995,8 @@
   },
   {
    "module": "src/pages",
-   "files": 92,
-   "lines": 13678,
+   "files": 94,
+   "lines": 13993,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -79978,6 +80036,7 @@
     "trustedDomains.ts: TRUSTED_DOMAINS_KEY, TRUSTED_DOMAINS_FALLBACK, normalizarDominio, parseTrustedDomains, serializeTrustedDomains, validarDominio",
     "useRolesPageState.ts: UserWithRole, useRolesPageState",
     "useTrustedDomains.ts: TRUSTED_DOMAINS_QUERY_KEY, PROVISIONAMENTO_QUERY_KEY, ProvisionEvent, useTrustedDomains, useProvisionamentoRecente",
+    "AiJobsPanel.tsx: AiJobsPanel",
     "AudioRepairPanel.tsx: AudioRepairPanel",
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
     "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
@@ -79987,8 +80046,7 @@
     "TelemetryTable.tsx: TelemetryTable",
     "TelemetryTopOffenders.tsx: TelemetryTopOffenders",
     "telemetryTypes.ts: TelemetryRow, SeverityFilter, TimeFilter",
-    "telemetryUtils.tsx: formatDuration, formatTime, getSeverityBadge, TelemetryViewState, telemetryViewState, telemetryReadFailureDetail",
-    "QueueContactsTable.tsx: QueueContactsTable"
+    "telemetryUtils.tsx: formatDuration, formatTime, getSeverityBadge, TelemetryViewState, telemetryViewState, telemetryReadFailureDetail"
    ],
    "docs": [
     "AccessDenied.test.tsx: Tela de acesso negado: explica e dá saída. O ponto de controle de \"reduzir movimento\" é o `useReducedMotion` do framer-motion (é ele que lê `prefers-reduced-motion` no app), por isso o mock está no hook. A rota atual é lida de verdade pelo router (`useLocation`) — o teste prova o destino de cada bot …",
@@ -80090,6 +80148,7 @@
     "src/pages/admin/__tests__/loadRolesWithProfiles.test.ts",
     "src/pages/admin/__tests__/trustedDomains.test.ts",
     "src/pages/admin/__tests__/useRolesPageState.adminSetRole.test.ts",
+    "src/pages/admin-telemetria/AiJobsPanel.tsx",
     "src/pages/admin-telemetria/AudioRepairPanel.tsx",
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
@@ -80100,8 +80159,7 @@
     "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
     "src/pages/admin-telemetria/telemetryTypes.ts",
     "src/pages/admin-telemetria/telemetryUtils.tsx",
-    "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
-    "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx"
+    "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx"
    ]
   },
   {
@@ -80746,8 +80804,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1204,
-   "lines": 122418,
+   "files": 1205,
+   "lines": 122569,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -86092,6 +86150,9 @@
    "ai_budget_settle": [
     "supabase/functions/_shared/ai-budget.ts"
    ],
+   "ai_jobs_health": [
+    "src/hooks/admin/useFilaIa.ts"
+   ],
    "ai_rate_limit_hit": [
     "supabase/functions/_shared/ai-guards.ts"
    ],
@@ -89825,6 +89886,11 @@
     "file": "src/hooks/admin/useCrmSyncHealth.ts",
     "name": "CrmSyncGravidade",
     "values": "parado | desligado | atencao | ok"
+   },
+   {
+    "file": "src/hooks/admin/useFilaIa.ts",
+    "name": "JanelaFilaIa",
+    "values": "24h | 7d | 30d"
    },
    {
     "file": "src/hooks/admin/useMatrizDeIdentidades.ts",
@@ -96849,6 +96915,10 @@
     "msg": "Não foi possível assumir o atendimento. Tente novamente."
    },
    {
+    "file": "src/hooks/admin/useFilaIa.ts",
+    "msg": "A fila de IA respondeu fora do formato esperado."
+   },
+   {
     "file": "src/hooks/admin/useMetricasOperacao.ts",
     "msg": "As falhas de autenticação vieram fora do formato esperado."
    },
@@ -98627,6 +98697,10 @@
    {
     "file": "src/pages/admin/useTrustedDomains.ts",
     "msg": "O banco não confirmou a gravação dos domínios (nenhuma linha retornada)."
+   },
+   {
+    "file": "src/pages/admin-telemetria/AiJobsPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/admin-telemetria/AudioRepairPanel.tsx",
@@ -103371,6 +103445,10 @@
    {
     "file": "src/hooks/admin/useCrmSyncHealth.ts",
     "text": "A recusa não pode virar \"fila vazia\": vira erro com o texto único de acesso negado."
+   },
+   {
+    "file": "src/hooks/admin/useFilaIa.ts",
+    "text": "mesma: recusa de permissão, função ainda não aplicada no banco (a migration"
    },
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
@@ -143665,6 +143743,10 @@
    {
     "file": "src/lib/calls/phone.ts",
     "line": "`55${withoutNine}`, // 55DDDXXXXXXXX ← 44% da base real"
+   },
+   {
+    "file": "src/pages/admin-telemetria/AiJobsPanel.tsx",
+    "line": "* para service_role: 18.541 execuções falhadas (76% da janela de 7 dias) sem"
    },
    {
     "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
@@ -197533,6 +197615,42 @@
     "name": "motor pronto e fila com falha = atenção; fila limpa = ok"
    },
    {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "mapSaudeFilaIa"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "rejeita corpo sem totals ou sem queue (não finge fila saudável)"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "lê os totais, as falhas e o estado da fila"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "a taxa de falha soma falhas e sem-desfecho e é null quando não houve execução"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "listas ausentes viram vazias, não quebram"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "mensagemDeFalha"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "42501 é acesso negado, sem ecoar a mensagem crua do banco"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "função ainda não aplicada no banco é dita como tal, não como erro genérico"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+    "name": "período recusado e erro genérico têm textos próprios"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
     "name": "mapMetricasEnvio"
    },
@@ -222203,6 +222321,38 @@
    {
     "file": "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
     "name": "a tabela sozinha também não anuncia bom desempenho com leitura em erro"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "AiJobsPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "abre em 7 dias e mostra tentativas, falhas com percentual, motivos e o que travou"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "o período muda o que é pedido ao banco"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "acesso negado aparece como recusa e nenhum número é mostrado"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "função ainda não aplicada no banco é dita em palavras, não como fila vazia"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "período sem execução diz que não houve, e não mostra 0%"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "corpo fora do contrato é erro, não fila saudável"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+    "name": "não mostra o conteúdo que a IA processava e avisa disso"
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
@@ -257547,6 +257697,27 @@
      "goals_configuration_history"
     ]
    },
+   "ai_jobs_health": {
+    "args": "p_window_hours integer DEFAULT 24",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_since timestamptz; v_totais jsonb; v_por_erro jsonb; v_fila jsonb; v_recentes jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RAISE EXCEPTION 'staff_required' USING ERRCODE = '42501'; END IF; IF p_window_hours IS NULL OR p_window_hours NOT IN (24, 168, 720) THEN RAISE EXCEPTION 'invalid_window_hours' USING ERRCODE = '22023'; END IF; v_since := statement_timestamp() - make_interval(hours => p_window_hours); SELECT jsonb_build_object( 'queued', count(*) FILTER (WHERE j.status = 'queued'), 'running', count(*) FILTER (WHERE j.status = 'running'), 'partial', count(*) FILTER …",
+    "raises": [
+     "not_authenticated",
+     "staff_required",
+     "invalid_window_hours"
+    ],
+    "tables": [
+     "ai_jobs",
+     "v_fila",
+     "v_por_erro",
+     "v_recentes",
+     "v_totais"
+    ]
+   },
    "admin_list_cron_jobs": {
     "args": "",
     "returns": "TABLE(\n  jobname text,\n  schedule text,\n  active boolean,\n  last_status text,\n  last_run_at timestamptz,\n  last_return_message text,\n  permitido boolean,\n  runs_24h integer,\n  failures_24h integer,\n  failures_7d integer,\n  last_failure_at timestamptz,\n  last_failure_message text\n)",
@@ -263494,6 +263665,21 @@
     "function": "get_crm_sync_health",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
+   },
+   {
+    "function": "ai_jobs_health",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
+    "function": "ai_jobs_health",
+    "msg": "staff_required",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
+    "function": "ai_jobs_health",
+    "msg": "invalid_window_hours",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
    },
    {
     "function": "trigger_auto_close_conversations",
@@ -271766,6 +271952,7 @@
    "src/components/talkx/tracking/TalkXDataJobsCard.tsx",
    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
    "src/components/talkx/tracking/talkxDataJobs.ts",
+   "src/hooks/admin/useFilaIa.ts",
    "src/hooks/gamification/__tests__/gamificacaoSemEscritaNoCliente.test.ts",
    "src/hooks/gamification/useAgentGamification.ts",
    "src/hooks/integrations/__tests__/useTalkXCampaignPace.test.ts",
@@ -271776,6 +271963,8 @@
    "src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx",
    "src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx",
    "src/hooks/team-chat/useDepartmentManagement.ts",
+   "src/pages/admin-telemetria/AiJobsPanel.tsx",
+   "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
    "supabase-export/BLOCO_01_schema_completo.sql",
    "supabase-export/BLOCO_03_rls_policies.sql",
    "supabase-export/BLOCO_04_functions.sql",
@@ -272412,6 +272601,7 @@
    "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
    "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
    "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
+   "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
    "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
    "supabase/tests/admin_inbox_silence.sql",
@@ -272524,6 +272714,7 @@
    "ai_budget_release",
    "ai_budget_reserve",
    "ai_budget_settle",
+   "ai_jobs_health",
    "ai_rate_limit_hit",
    "ai_rate_limit_purge",
    "ai_sentiment_summary",
@@ -288583,6 +288774,22 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ai_jobs_health",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ai_jobs_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql"
    },
    {
     "kind": "revoke",
@@ -367745,6 +367952,41 @@
     "useCrmSyncHealth"
    ]
   },
+  "src/hooks/admin/useFilaIa.ts": {
+   "path": "src/hooks/admin/useFilaIa.ts",
+   "lines": 194,
+   "exports": [
+    "type JanelaFilaIa",
+    "const JANELAS_FILA_IA",
+    "interface TotaisFilaIa",
+    "interface FalhaAgrupada",
+    "interface EstadoDaFila",
+    "interface FalhaRecente",
+    "interface SaudeFilaIa",
+    "function mapSaudeFilaIa",
+    "function mensagemDeFalha",
+    "function useFilaIa"
+   ],
+   "rpc": [
+    "ai_jobs_health"
+   ],
+   "errors": [
+    "A fila de IA respondeu fora do formato esperado."
+   ],
+   "enums": [
+    {
+     "name": "JanelaFilaIa",
+     "values": "24h | 7d | 30d"
+    }
+   ],
+   "rule_comments": [
+    "mesma: recusa de permissão, função ainda não aplicada no banco (a migration"
+   ],
+   "hooks": [
+    "useFilaIa"
+   ],
+   "uses_service_role": true
+  },
   "src/hooks/admin/useMatrizDeIdentidades.ts": {
    "path": "src/hooks/admin/useMatrizDeIdentidades.ts",
    "lines": 121,
@@ -368126,6 +368368,22 @@
     "integração desligada é estado, não defeito — e conta o que ficou guardado",
     "tarefa automática desativada aparece como parado",
     "motor pronto e fila com falha = atenção; fila limpa = ok"
+   ]
+  },
+  "src/hooks/admin/__tests__/useFilaIa.test.ts": {
+   "path": "src/hooks/admin/__tests__/useFilaIa.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "mapSaudeFilaIa",
+    "rejeita corpo sem totals ou sem queue (não finge fila saudável)",
+    "lê os totais, as falhas e o estado da fila",
+    "a taxa de falha soma falhas e sem-desfecho e é null quando não houve execução",
+    "listas ausentes viram vazias, não quebram",
+    "mensagemDeFalha",
+    "42501 é acesso negado, sem ecoar a mensagem crua do banco",
+    "função ainda não aplicada no banco é dita como tal, não como erro genérico",
+    "período recusado e erro genérico têm textos próprios"
    ]
   },
   "src/hooks/admin/__tests__/useMetricasOperacao.test.ts": {
@@ -396168,7 +396426,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 16205,
+   "lines": 16209,
    "exports": [
     "type Json",
     "type Database",
@@ -404610,7 +404868,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 231,
+   "lines": 237,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -406157,6 +406415,20 @@
     "handleRemoveRole propaga o piso de "
    ]
   },
+  "src/pages/admin-telemetria/AiJobsPanel.tsx": {
+   "path": "src/pages/admin-telemetria/AiJobsPanel.tsx",
+   "lines": 192,
+   "exports": [
+    "function AiJobsPanel"
+   ],
+   "errors": [
+    " className="
+   ],
+   "percents": [
+    "* para service_role: 18.541 execuções falhadas (76% da janela de 7 dias) sem"
+   ],
+   "uses_service_role": true
+  },
   "src/pages/admin-telemetria/AudioRepairPanel.tsx": {
    "path": "src/pages/admin-telemetria/AudioRepairPanel.tsx",
    "lines": 188,
@@ -406331,6 +406603,26 @@
     "refetch que falha com dados em cache: avisa defasagem e não finge bom desempenho",
     "a tabela sozinha também não anuncia bom desempenho com leitura em erro"
    ]
+  },
+  "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+   "lines": 117,
+   "is_test": true,
+   "errors": [
+    ").textContent).not.toContain(",
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "AiJobsPanel",
+    "abre em 7 dias e mostra tentativas, falhas com percentual, motivos e o que travou",
+    "o período muda o que é pedido ao banco",
+    "acesso negado aparece como recusa e nenhum número é mostrado",
+    "função ainda não aplicada no banco é dita em palavras, não como fila vazia",
+    "período sem execução diz que não houve, e não mostra 0%",
+    "corpo fora do contrato é erro, não fila saudável",
+    "não mostra o conteúdo que a IA processava e avisa disso"
+   ],
+   "uses_service_role": true
   },
   "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx": {
    "path": "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
@@ -438446,6 +438738,11 @@
    "lines": 55,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql": {
+   "path": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
+   "lines": 151,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql": {
    "path": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
    "lines": 77,
@@ -442506,10 +442803,27 @@
   }
  },
  "git": {
-  "sha": "f6b545087a9755fa999ff2c974b7879e891df6f5",
+  "sha": "73994d12376aabfc4d1d37be72e8d9b70b662481",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "73994d1",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Fila de IA ganha tela: aba \"Fila de IA\" em /admin/telemetria + RPC de saúde staff-only (#3723)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "src/hooks/admin/__tests__/useFilaIa.test.ts",
+     "src/hooks/admin/useFilaIa.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/AiJobsPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
+     "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
+     "supabase/schema-catalog.json"
+    ]
+   },
    {
     "sha": "f6b5450",
     "date": "2026-12-07",
@@ -443101,42 +443415,31 @@
      "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
      "src/components/inbox/chat/useChatPanelHandlers.ts"
     ]
-   },
-   {
-    "sha": "10f89d7",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)",
-    "files": [
-     "src/components/inbox/chat/MessageSendAttemptsList.tsx",
-     "src/components/inbox/chat/MessageSendHistorySheet.tsx",
-     "src/components/inbox/chat/__tests__/MessageHoverToolbar.historico-envio.test.tsx",
-     "src/components/inbox/chat/__tests__/MessageSendHistorySheet.tentativas.test.tsx",
-     "src/components/inbox/chat/__tests__/MessageSendHistorySheet.test.tsx",
-     "src/components/inbox/chat/messageSendTimeline.ts",
-     "src/hooks/inbox/useMessageSendAttempts.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    5
+   ],
    [
     "ESTADO.md",
     4
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
-    4
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
+    "supabase/schema-catalog.json",
+    3
    ],
    [
     "docs/talkx/ESTADOS.md",
     3
    ],
    [
-    "supabase/schema-catalog.json",
-    2
-   ],
-   [
-    "docs/DB-INVENTORY.md",
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -443184,19 +443487,15 @@
     2
    ],
    [
-    "src/components/admin/CronJobsTab.tsx",
+    "src/hooks/admin/__tests__/useFilaIa.test.ts",
     1
    ],
    [
-    "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
+    "src/hooks/admin/useFilaIa.ts",
     1
    ],
    [
-    "src/components/admin/useTarefasAgendadas.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
+    "src/pages/admin-telemetria/AiJobsPanel.tsx",
     1
    ]
   ]

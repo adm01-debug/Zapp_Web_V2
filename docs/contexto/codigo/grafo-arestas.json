@@ -8332,6 +8332,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
   ],
+  "src/hooks/admin/useFilaIa.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
   "src/hooks/admin/useMatrizDeIdentidades.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
@@ -10949,6 +10953,7 @@
    "src/components/ui/tabs.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
+   "src/pages/admin-telemetria/AiJobsPanel.tsx",
    "src/pages/admin-telemetria/AudioRepairPanel.tsx",
    "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
@@ -11114,6 +11119,11 @@
    "src/hooks/ui/useDocumentTitle.ts",
    "src/pages/lazyViews.ts",
    "src/services/navigation.service.ts"
+  ],
+  "src/pages/admin-telemetria/AiJobsPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useFilaIa.ts"
   ],
   "src/pages/admin-telemetria/AudioRepairPanel.tsx": [
    "src/components/ui/button.tsx",

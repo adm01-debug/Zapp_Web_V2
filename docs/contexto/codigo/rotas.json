@@ -245,6 +245,7 @@
     "useExternalTableBrowser",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useFilaIa",
     "useFileUploadLogic",
     "useFilesActions",
     "useFilesContainerColumns",
@@ -863,6 +864,7 @@
     "useExternalTableBrowser",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useFilaIa",
     "useFileUploadLogic",
     "useFilesActions",
     "useFilesContainerColumns",
@@ -1375,6 +1377,7 @@
     "admin_set_role",
     "admin_unlock_login",
     "agent_workload",
+    "ai_jobs_health",
     "ai_sentiment_summary",
     "app_bootstrap",
     "archive_talkx_template",
@@ -1649,7 +1652,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1680
+   "arquivos_puxados": 1682
   },
   {
    "protegida": false,
@@ -9166,6 +9169,7 @@
     "useExternalTableBrowser",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useFilaIa",
     "useFileUploadLogic",
     "useFilesActions",
     "useFilesContainerColumns",
@@ -9751,6 +9755,7 @@
     "useExternalTableBrowser",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useFilaIa",
     "useFileUploadLogic",
     "useFilesActions",
     "useFilesContainerColumns",
@@ -10233,6 +10238,7 @@
     "admin_set_role",
     "admin_unlock_login",
     "agent_workload",
+    "ai_jobs_health",
     "ai_sentiment_summary",
     "app_bootstrap",
     "archive_talkx_template",
@@ -10501,7 +10507,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1586
+   "arquivos_puxados": 1588
   },
   {
    "id": "team-chat",
@@ -10769,6 +10775,7 @@
     "useCallback",
     "useClientErrors",
     "useCrmSyncHealth",
+    "useFilaIa",
     "useMemo",
     "useMetricasOperacao",
     "useQuery",
@@ -10779,6 +10786,7 @@
    "hooks_locais": [
     "useClientErrors",
     "useCrmSyncHealth",
+    "useFilaIa",
     "useMetricasOperacao",
     "useReparoAudios",
     "useSaudeSistema"
@@ -10788,6 +10796,7 @@
     "query_telemetry"
    ],
    "rpcs": [
+    "ai_jobs_health",
     "get_crm_sync_health",
     "get_send_metrics",
     "instance_auth_event_series",
@@ -10807,7 +10816,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 37
   },
   {
    "id": "themes",
