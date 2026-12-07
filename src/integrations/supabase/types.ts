@@ -16044,6 +16044,17 @@ export type Database = {
       talkx_current_profile_id: { Args: never; Returns: string }
       talkx_delete_link: { Args: { p_link_id: string }; Returns: Json }
       talkx_engine_alerts: { Args: never; Returns: Json }
+      queue_rebalance_cron_runs: {
+        Args: { p_limit?: number }
+        Returns: {
+          end_time: string
+          jobid: number
+          return_message: string
+          runid: number
+          start_time: string
+          status: string
+        }[]
+      }
       talkx_engine_cron_runs: {
         Args: { p_limit?: number }
         Returns: {
