@@ -484,8 +484,12 @@ function dispatchRequestIdentity(input: CreateMultiplixDispatchInput): string {
  * Confirma o rascunho recem-criado (versao lida do servidor: um reenvio
  * idempotente pode devolver um rascunho ja existente). Nunca lanca: o rascunho
  * ja esta salvo, entao a falha do inicio volta como texto para a tela.
+ *
+ * F79: exportada porque a tela tambem confirma um rascunho que ja estava salvo
+ * (`Salvar e iniciar agora` depois de editar pelo painel 03) — a regra de
+ * `draft.get` + `confirm` com a versao revisada e uma so.
  */
-async function confirmCreatedDraft(dispatchId: string): Promise<NonNullable<CreateMultiplixDispatchResult['start']>> {
+export async function confirmCreatedDraft(dispatchId: string): Promise<NonNullable<CreateMultiplixDispatchResult['start']>> {
   try {
     const got = (await invokeMultiplixDispatch('draft.get', { dispatch_id: dispatchId })) as
       { data?: { dispatch_version?: unknown } | null } | null;

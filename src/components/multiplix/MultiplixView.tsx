@@ -23,9 +23,11 @@ import {
   useMultiplixRamos, useMultiplixUfs, useMultiplixSearch, useMultiplixCount, MultiplixOverLimitError,
   type MultiplixSearchFilters, type MultiplixAudienceRow,
 } from '@/hooks/integrations/useMultiplixAudience';
-import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
+import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
+import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
+import { MultiplixReviewPanel } from './MultiplixReviewPanel';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
 import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
@@ -156,6 +158,13 @@ export default function MultiplixView() {
   const [confirmStartOpen, setConfirmStartOpen] = useState(false);
   const [overLimit, setOverLimit] = useState<{ count: number; limit: number | null; startNow: boolean } | null>(null);
   const [monitorId, setMonitorId] = useState<string | null>(null);
+  // F79: o rascunho SALVO desta composição. Enquanto ele existe, a região 03
+  // mostra aptidão/revisão/prévia reais e "Salvar rascunho" atualiza o MESMO
+  // disparo (nunca cria outro). `draftBlockId` é o bloco de texto devolvido pela
+  // prévia/upsert — é ele que recebe o texto editado, pois o ENVIO materializa
+  // de `multiplix_blocks` e não do campo de texto da tabela.
+  const [draftId, setDraftId] = useState<string | null>(null);
+  const [draftBlockId, setDraftBlockId] = useState<string | null>(null);
   const [rows, setRows] = useState<MultiplixAudienceRow[]>([]);
   const [page, setPage] = useState(0);
   const [submittedFilters, setSubmittedFilters] = useState<MultiplixSearchFilters>({});
@@ -180,6 +189,10 @@ export default function MultiplixView() {
   const searchVersionRef = useRef(0);
   const submittedFiltersRef = useRef<MultiplixSearchFilters>({});
   const dispatches = useMultiplixDispatchesList();
+  // F79: o rascunho salvo invalida a revisão do servidor. Um contador na
+  // `queryKey` força o recálculo sem exigir `QueryClientProvider` — os testes
+  // antigos desta tela montam o componente sem provider e não podem quebrar.
+  const [reviewVersion, setReviewVersion] = useState(0);
   const selectableRows = rows.slice(0, POLICY_MAX_IDS);
   // F75: linhas excluídas não entram no "selecionar todas as visíveis".
   const includableRows = selectableRows.filter((r) => !excluded.has(r.company_id));
@@ -543,10 +556,44 @@ export default function MultiplixView() {
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
     if (!canSubmit) return;
+    const texto = messageTemplate.trim();
     try {
+      // F79: rascunho já salvo nesta tela -> atualiza o MESMO disparo. O texto
+      // vai para o BLOCO (fonte do envio); `message_template` é só o espelho.
+      if (draftId) {
+        await updateMultiplixDraft(draftId, {
+          name: tituloEfetivo,
+          messageTemplate: texto,
+          whatsappConnectionId,
+        });
+        const blockId = await upsertMultiplixTextBlock({ dispatchId: draftId, text: texto, blockId: draftBlockId });
+        setDraftBlockId(blockId);
+        // A revisão é do servidor: depois de salvar, o que está na tela
+        // (aptidão/revisão/prévia) tem de ser recalculado com o texto novo.
+        setReviewVersion((version) => version + 1);
+
+        if (!startNow) {
+          toast.success('Rascunho atualizado.');
+          dispatches.refetch();
+          return;
+        }
+        const start = await confirmCreatedDraft(draftId);
+        if (start.confirmed) {
+          toast.success(
+            start.status === 'scheduled'
+              ? 'Disparo confirmado e agendado. O envio começa na hora marcada.'
+              : 'Disparo confirmado. O envio começa em instantes.',
+          );
+        } else {
+          toast.error(`Rascunho salvo, mas não foi iniciado: ${start.message}`);
+        }
+        setMonitorId(draftId);
+        return;
+      }
+
       const result = await createDispatch.mutateAsync({
         name: tituloEfetivo,
-        messageTemplate: messageTemplate.trim(),
+        messageTemplate: texto,
         companyIds: Array.from(selected).filter((id) => !excluded.has(id)),
         startNow,
         confirmOverLimit,
@@ -556,7 +603,16 @@ export default function MultiplixView() {
       // recusar, o rascunho fica salvo e o motivo vem em PT-BR (nunca o codigo).
       if (!startNow) {
         toast.success(`Disparo salvo como rascunho (${result.recipientCount} contato(s)).`);
-      } else if (result.start?.confirmed) {
+        // F79: permanece na tela com o rascunho salvo, para o painel 03 mostrar
+        // aptidão, revisão e prévia REAIS antes de iniciar. Antes a tela ia
+        // direto ao monitor e a conferência real nunca acontecia.
+        setDraftId(result.id);
+        setDraftBlockId(null);
+        setReviewVersion((version) => version + 1);
+        dispatches.refetch();
+        return;
+      }
+      if (result.start?.confirmed) {
         toast.success(
           result.start.status === 'scheduled'
             ? `Disparo confirmado e agendado para ${result.recipientCount} contato(s).`
@@ -570,6 +626,8 @@ export default function MultiplixView() {
       setSelected(new Set());
       setWhatsappConnectionId(null);
       dispatches.refetch();
+      setDraftId(null);
+      setDraftBlockId(null);
       setMonitorId(result.id);
     } catch (e) {
       // F17: acima do teto, o servidor recusa e devolve o numero real.
@@ -579,6 +637,17 @@ export default function MultiplixView() {
       }
       toast.error(e instanceof Error ? e.message : 'Erro ao criar disparo');
     }
+  };
+
+  /** F79: começa uma composição nova, sem tocar no rascunho já salvo. */
+  const startNewDraft = () => {
+    setDraftId(null);
+    setDraftBlockId(null);
+    setName('');
+    setMessageTemplate('');
+    setSelected(new Set());
+    setWhatsappConnectionId(null);
+    setPreviewCompanyId('');
   };
 
   const insertPlaceholder = (token: string) => setMessageTemplate((prev) => `${prev}${prev && !prev.endsWith(' ') ? ' ' : ''}${token}`);
@@ -1098,18 +1167,23 @@ export default function MultiplixView() {
           </div>
 
           <div className="flex flex-col gap-3 p-4">
-            <p className="text-center text-2xs uppercase tracking-wider text-muted-foreground">Prévia da mensagem · não enviada</p>
-            {previewRow ? (
-              <div className="ml-3 rounded-xl border border-border bg-muted/20 p-3 text-sm text-foreground whitespace-pre-wrap break-words">
-                {previewText}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">Selecione ao menos uma empresa para ver a prévia.</p>
-            )}
+            {/* F79: aptidão + revisão + prévia reais (edge); a prévia local é
+                apenas o fallback enquanto o rascunho não existe. */}
+            <MultiplixReviewPanel
+              dispatchId={draftId}
+              companyId={previewRow?.company_id ?? null}
+              fallbackText={previewRow ? previewText : ''}
+              hasSelection={Boolean(previewRow)}
+              refreshKey={reviewVersion}
+            />
           </div>
 
           <div className="mt-auto border-t border-border p-4">
-            <p className="text-2xs text-muted-foreground">Prévia local: as variáveis são substituídas no envio.</p>
+            <p className="text-2xs text-muted-foreground">
+              {draftId
+                ? 'Rascunho salvo: a prévia usa o mesmo texto que o envio usa.'
+                : 'Prévia local: as variáveis são substituídas no envio.'}
+            </p>
             <p className="mt-1 text-2xs text-muted-foreground">Os destinatários não se veem.</p>
           </div>
         </div>
@@ -1119,15 +1193,23 @@ export default function MultiplixView() {
       <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-lg">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
+          {draftId && (
+            <p className="text-2xs text-muted-foreground">Rascunho salvo · as alterações atualizam este disparo</p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
+          {draftId && (
+            <Button variant="ghost" disabled={busy} onClick={startNewDraft}>
+              Novo disparo
+            </Button>
+          )}
           <Button variant="outline" disabled={busy || !canSubmit} onClick={() => void submit(false)}>
             {busy ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" /> : null}
-            Salvar rascunho
+            {draftId ? 'Atualizar rascunho' : 'Salvar rascunho'}
           </Button>
           <Button disabled={busy || !canSubmit} onClick={() => setConfirmStartOpen(true)}>
             {busy ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" /> : null}
-            Salvar e iniciar agora
+            {draftId ? 'Iniciar agora' : 'Salvar e iniciar agora'}
           </Button>
         </div>
       </div>

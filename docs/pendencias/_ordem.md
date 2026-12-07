@@ -30,9 +30,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · IMPLEMENTADO · depende: X119
 25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · ✅ IMPLEMENTADO (29/11) · depende: X061
 26. [X140](<rpc-talkx-monitor-panel-x140.md>) — RPC talkx_monitor_panel · **P1** · JÁ PRONTO
-27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · NAO_INICIADO
+27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · ✅ ENTREGUE (02/12/2026)
 28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · ✅ IMPLEMENTADO (05/12/2026)
-29. [F79](<painel-03-pra-via-aptida-o-revisa-o-f79.md>) — Painel 03: prévia, aptidão, revisão · **P1** · NAO_INICIADO · depende: F72
+29. [F79](<painel-03-pra-via-aptida-o-revisa-o-f79.md>) — Painel 03: prévia, aptidão, revisão · **P1** · ✅ ENTREGUE (06/12/2026) · depende: F72
 30. [IA-062](<buscar-hista-rico-do-pera-odo-no-servidor-ia062.md>) — Buscar histórico do período no servidor · **P1** · NAO_INICIADO
 31. [IA-066](<ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md>) — Métricas de tempo calculadas por código · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
 32. [IA-073](<proteger-na-meros-condia-a-es-ia073.md>) — Proteger números/condições · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function

@@ -826,13 +826,13 @@
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-      "bytes": 14544,
-      "sha256": "2a9b6de3d99c98b377dd51604ab830c92a45ed471c357ce73755ad78b49654d8"
+      "bytes": 14849,
+      "sha256": "06e96c999628e86e438c195b499b1bbfb9ca1551c0b022d95a9f982fcdac019b"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
-      "bytes": 39151,
-      "sha256": "ddde54b3b264d11d5d78c1191baa55a99e211a3d2fdae3e77c04cf3d988705b6"
+      "bytes": 39507,
+      "sha256": "37f64e07308dc98bf4a879ebab3941954d3625e0924aa19291ecdcd45b3055ed"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
@@ -846,8 +846,8 @@
     },
     {
       "path": "supabase/functions/multiplix-dispatch/index.ts",
-      "bytes": 22312,
-      "sha256": "d1b06bef847c31609302378024bcdd2be619cfdb698be3de7ce4f04ead3a35c1"
+      "bytes": 24501,
+      "sha256": "ada1d71bd77d83be84320c68781e0786fbc36f0485a5cd08efcdec40a59f26ea"
     },
     {
       "path": "supabase/functions/multiplix-send/index.ts",
@@ -2530,7 +2530,7 @@
       "name": "multiplix-dispatch",
       "entrypoint": "supabase/functions/multiplix-dispatch/index.ts",
       "verify_jwt": true,
-      "source_sha256": "b55fdbf08314b246fc1113bb2d496a9c0519a902bf3207a113b63f223fa8f8de",
+      "source_sha256": "5b102e1133fccd492ca6cc0a04a672793a93e4860e5e4a36ff417e028f7aa426",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/crm-integration-contract.ts",
@@ -3116,5 +3116,5 @@
       ]
     }
   ],
-  "manifest_sha256": "ad87e60798944478b61a7b9ee8f1fa676488d39f60274d5782b9206e95ea5e9a"
+  "manifest_sha256": "0fc942adf67e316428950dac72f318f2baabf5e460da7a27a574f3819cee5b50"
 }
