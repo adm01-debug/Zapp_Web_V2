@@ -10,6 +10,7 @@ import { Settings, Save, RotateCcw } from 'lucide-react';
 import { TalkXDataJobsCard } from './tracking/TalkXDataJobsCard';
 import { TalkXCrmLinkBatchCard } from './tracking/TalkXCrmLinkBatchCard';
 import { TalkXEngineCronCard } from './tracking/TalkXEngineCronCard';
+import { TalkXOptoutKeywordsCard } from './tracking/TalkXOptoutKeywordsCard';
 
 function displayValue(v: unknown): string {
   if (typeof v === 'object' && v !== null) return JSON.stringify(v);
@@ -139,6 +140,7 @@ export function TalkXSettings() {
       <TalkXDataJobsCard />
       <TalkXCrmLinkBatchCard />
       <TalkXEngineCronCard />
+      <TalkXOptoutKeywordsCard />
     </div>
   );
 }
