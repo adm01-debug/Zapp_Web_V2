@@ -305,7 +305,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 299. [X080](<aa-a-es-de-linha-persistidas-x080.md>) — Ações de linha persistidas · **P2** · ENTREGUE (02/12/2026) · depende: X051
 300. [X083](<colunas-canal-a-cone-ma-dia-interativo-arquivo-x083.md>) — Colunas canal/ícone/mídia/interativo/arquivo · **P2** · ENTREGUE · depende: X061, X063
 301. [X084](<rpc-save-talkx-template-versa-o-nota-restauraa-a-x084.md>) — RPC save_talkx_template (versão, nota, restauração) · **P2** · ✅ IMPLEMENTADO · depende: X083
-302. [X085](<variantes-em-conjunto-arquivar-guarda-importaa-a-x085.md>) — Variantes em conjunto, arquivar, guarda, importação · **P2** · PARCIAL · depende: X084
+302. [X085](<variantes-em-conjunto-arquivar-guarda-importaa-a-x085.md>) — Variantes em conjunto, arquivar, guarda, importação · **P2** · ENTREGUE · depende: X084
 303. [X090](<aa-a-es-unificadas-aprovaa-a-o-x090.md>) — Ações unificadas + aprovação · **P2** · ENTREGUE · depende: X066
 304. [X091](<kpis-e-desempenho-deste-template-pelas-rpcs-x091.md>) — KPIs e "Desempenho deste template" pelas RPCs · **P2** · ✅ CONCLUÍDO (conferido 05/12/2026) · depende: X086
 305. [X096](<bota-es-enquete-no-template-x096.md>) — Botões/enquete no template · **P2** · ✅ CONCLUÍDO

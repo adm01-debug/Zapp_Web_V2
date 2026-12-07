@@ -104,6 +104,52 @@ export type TemplateVariant = {
   weight: number; created_at: string;
 };
 
+/**
+ * X085: payload do lote transacional (`save_talkx_template_variants`). `id` presente
+ * = variante existente (UPDATE por id, id preservado); ausente = variante nova.
+ */
+export type TemplateVariantInput = Pick<
+  TemplateVariant, 'label' | 'content' | 'media_url' | 'media_type' | 'weight'
+> & { id?: string };
+
+/**
+ * X085: a RPC responde `{ ok, error }` em jsonb; sem traduzir, a tela mostraria o
+ * codigo cru do banco para quem esta no editor de template.
+ */
+function variantSaveErrorMessage(message: string): string {
+  if (message.includes('talkx_variant_in_use')) {
+    return 'Uma variante que ja recebeu envios nao pode ser removida.';
+  }
+  if (message.includes('weights_must_sum_to_100')) {
+    return 'Os pesos das variantes precisam somar 100%.';
+  }
+  if (message.includes('exactly_one_variant_must_have_content')) {
+    return 'Uma variante do conjunto precisa ter conteudo.';
+  }
+  if (message.includes('invalid_variant_count')) {
+    return 'Um teste A/B precisa de 2 ou 3 variantes.';
+  }
+  if (message.includes('label_conflict') || message.includes('duplicate_label') || message.includes('invalid_label')) {
+    return 'As rotulas das variantes estao em conflito. Recarregue a lista e tente de novo.';
+  }
+  if (message.includes('stale_template')) {
+    return 'Este template foi alterado por outra pessoa. Recarregue antes de mexer nas variantes.';
+  }
+  if (message.includes('not_authorized')) {
+    return 'Voce nao tem permissao para alterar as variantes deste template.';
+  }
+  if (message.includes('template_not_found')) {
+    return 'Template nao encontrado. Recarregue a lista.';
+  }
+  if (message.includes('variant_not_found')) {
+    return 'Uma das variantes nao existe mais. Recarregue a lista.';
+  }
+  if (message.includes('not_authenticated')) {
+    return 'Sessao expirada. Entre novamente para salvar as variantes.';
+  }
+  return message;
+}
+
 export function useTalkXTemplates() {
   const qc = useQueryClient();
   const { profile } = useAuth();
@@ -343,6 +389,40 @@ export function useTalkXTemplates() {
     invalidate();
   };
 
+  /**
+   * X085: grava o conjunto A/B/C inteiro numa transacao no banco. A ordem antiga
+   * (N updates + 1 insert) deixava o conjunto invalido quando uma chamada falhava
+   * no meio — A e B com peso 40 e nenhum somando 100, por exemplo.
+   */
+  const saveVariantsBatch = async (
+    templateId: string,
+    variants: TemplateVariantInput[],
+    expectedUpdatedAt?: string | null,
+  ) => {
+    const payload = variants.map((variant) => ({
+      ...(variant.id ? { id: variant.id } : {}),
+      label: variant.label,
+      content: variant.content,
+      media_url: variant.media_url ?? null,
+      media_type: variant.media_type ?? null,
+      weight: variant.weight,
+    }));
+    const { data, error } = await supabase.rpc('save_talkx_template_variants', {
+      p_template_id: templateId,
+      p_expected_updated_at: expectedUpdatedAt ?? null,
+      p_variants: payload,
+    });
+    if (error) throw new Error(`Erro ao salvar variantes: ${error.message}`);
+    let result: Record<string, unknown>;
+    try {
+      result = unwrapTalkXRpc(data);
+    } catch (rpcError) {
+      throw new Error(variantSaveErrorMessage(errorText(rpcError)));
+    }
+    invalidate();
+    return result as { saved_count?: number; removed_count?: number };
+  };
+
   const countVariantRecipients = async (variantId: string): Promise<number> => {
     const { count } = await supabase
       .from('talkx_recipients')
@@ -361,6 +441,6 @@ export function useTalkXTemplates() {
     testTemplate,
     conversion,
     fetchVersionHistory,
-    fetchVariants, saveVariant, deleteVariant, countVariantRecipients,
+    fetchVariants, saveVariant, deleteVariant, saveVariantsBatch, countVariantRecipients,
   };
 }

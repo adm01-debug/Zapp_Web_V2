@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { PrimaryButton, GhostButton, Pill } from '@/components/dashboard/overview/DashboardCard';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-import { useTalkXTemplates, type TalkXTemplate, type TemplateInput, type TemplateVariant } from '@/hooks/integrations/useTalkXTemplates';
+import { useTalkXTemplates, type TalkXTemplate, type TemplateInput, type TemplateVariant, type TemplateVariantInput } from '@/hooks/integrations/useTalkXTemplates';
 import { TalkXInteractiveEditor } from './TalkXInteractiveEditor';
 import { hydrateTalkxInteractive, validateTalkxInteractive, type TalkxInteractive } from './talkxInteractive';
 import { TalkXQueryBoundary } from './kit/states';
@@ -90,7 +90,7 @@ export function TalkXTemplateEditor({
 }: Props) {
   const {
     createTemplate, updateTemplate, duplicateTemplate, fetchVersionHistory, fetchVariants,
-    saveVariant, deleteVariant, countVariantRecipients,
+    saveVariant, deleteVariant, saveVariantsBatch, countVariantRecipients,
   } = useTalkXTemplates();
   const messageEditorRef = useRef<TalkXMessageEditorHandle>(null);
   const { confirmar, dialogo } = useTalkXConfirm();
@@ -346,6 +346,58 @@ export function TalkXTemplateEditor({
     if (ttab === 'historico') void buscasRef.current.versoes(editingId);
   }, [editingId]);
 
+  /** Distribui 100% entre as variantes, dando o resto da divisao as primeiras. */
+  const rebalancearPesos = (lista: TemplateVariant[]): TemplateVariant[] => {
+    const base = Math.floor(100 / Math.max(lista.length, 1));
+    const resto = 100 - base * lista.length;
+    return lista.map((variante, index) => ({ ...variante, weight: base + (index < resto ? 1 : 0) }));
+  };
+
+  /**
+   * X085: grava o conjunto inteiro numa transacao. A soma dos pesos e a contagem de
+   * variantes sao validadas aqui porque a RPC recusa conjunto que nao soma 100 — o
+   * aviso aparece na hora em que o agente mexe no peso, nao num erro cru depois.
+   */
+  const salvarConjunto = async (
+    templateId: string,
+    proximas: TemplateVariant[],
+    novo?: TemplateVariantInput,
+  ): Promise<boolean> => {
+    setSavingVariant(true);
+    try {
+      const payload: TemplateVariantInput[] = [
+        ...proximas.map((variante) => ({
+          id: variante.id,
+          label: variante.label,
+          content: variante.content,
+          media_url: variante.media_url,
+          media_type: variante.media_type,
+          weight: variante.weight,
+        })),
+        ...(novo ? [novo] : []),
+      ];
+      if (payload.length <= 1) {
+        // Conjunto de 1 nao e A/B (a RPC so aceita 0, 2 ou 3): e o primeiro passo do
+        // teste, em que so existe a variante A.
+        for (const item of payload) {
+          await saveVariant(templateId, { template_id: templateId, ...item });
+        }
+      } else {
+        await saveVariantsBatch(templateId, payload);
+      }
+      if (!isActiveOrigin(templateId)) return false;
+      await loadVariants(templateId);
+      return true;
+    } catch (error) {
+      if (isActiveOrigin(templateId)) {
+        toast.error(error instanceof Error ? error.message : 'Nao foi possivel salvar as variantes.');
+      }
+      return false;
+    } finally {
+      if (isActiveOrigin(templateId)) setSavingVariant(false);
+    }
+  };
+
   const removeVariant = async (variant: TemplateVariant) => {
     const templateId = variant.template_id;
     if (!isActiveOrigin(templateId)) return;
@@ -361,22 +413,27 @@ export function TalkXTemplateEditor({
       if (!isActiveOrigin(templateId)) return;
     }
 
-    await deleteVariant(variant.id);
+    const restantes = rebalancearPesos(variants.filter((item) => item.id !== variant.id));
+    const soRemoverEsta = restantes.length === 0 || restantes.some((item) => item.template_id !== templateId);
+    if (soRemoverEsta) {
+      await deleteVariant(variant.id);
+      if (!isActiveOrigin(templateId)) return;
+    } else if (!(await salvarConjunto(templateId, restantes))) {
+      return;
+    }
     if (!isActiveOrigin(templateId)) return;
-    setVariants((current) => current.filter((item) => item.id !== variant.id));
+    setVariants(restantes);
   };
 
   const saveActiveVariant = async (variant: TemplateVariant) => {
     const templateId = variant.template_id;
     if (!isActiveOrigin(templateId)) return;
-    setSavingVariant(true);
-    try {
-      if (!isActiveOrigin(templateId)) return;
-      await saveVariant(templateId, variant);
-      if (!isActiveOrigin(templateId)) return;
-    } finally {
-      if (isActiveOrigin(templateId)) setSavingVariant(false);
-    }
+    // O conjunto em tela ja carrega a alteracao; salvar so a variante mexida deixaria
+    // os pesos somando != 100 no banco, que e o estado invalido que a RPC recusa.
+    const conjunto = variants.some((item) => item.id === variant.id)
+      ? variants.map((item) => (item.id === variant.id ? { ...item, ...variant } : item))
+      : [variant];
+    await salvarConjunto(templateId, conjunto);
   };
 
   const addVariant = async () => {
@@ -391,27 +448,20 @@ export function TalkXTemplateEditor({
 
     setSavingVariant(true);
     try {
-      for (let index = 0; index < variants.length; index++) {
-        if (!isActiveOrigin(templateId)) return;
-        await saveVariant(templateId, {
-          ...variants[index],
-          weight: baseWeight + (index < extraWeight ? 1 : 0),
-        });
-        if (!isActiveOrigin(templateId)) return;
-      }
-
-      if (!isActiveOrigin(templateId)) return;
-      await saveVariant(templateId, {
-        template_id: templateId,
+      const rebalanceadas = variants.map((variante, index) => ({
+        ...variante,
+        weight: baseWeight + (index < extraWeight ? 1 : 0),
+      }));
+      // Uma chamada so: ou o conjunto novo (com as rotulas A/B/C e os pesos somando
+      // 100) fica inteiro no banco, ou nada muda.
+      const gravou = await salvarConjunto(templateId, rebalanceadas, {
         label: nextLabel,
         content: eContent,
         media_url: null,
         media_type: null,
         weight: baseWeight + (variants.length < extraWeight ? 1 : 0),
       });
-      if (!isActiveOrigin(templateId)) return;
-      await loadVariants(templateId);
-      if (!isActiveOrigin(templateId)) return;
+      if (!gravou || !isActiveOrigin(templateId)) return;
     } catch {
       if (!isActiveOrigin(templateId)) return;
       try {
