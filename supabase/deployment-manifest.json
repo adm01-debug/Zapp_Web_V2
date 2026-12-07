@@ -156,8 +156,8 @@
     },
     {
       "path": "supabase/functions/_shared/copilot-tick.ts",
-      "bytes": 28660,
-      "sha256": "5b6268f837ed41d165aaad6fdf8734211ce2a54f1c0cd843d8c4b59042fc474c"
+      "bytes": 30049,
+      "sha256": "d2ed2b4148728521f70cdac3d5768dc109f88ec3e852d843c1bd893449bd81b2"
     },
     {
       "path": "supabase/functions/_shared/cors-origins.ts",
@@ -1200,7 +1200,7 @@
       "name": "ai-jobs-worker",
       "entrypoint": "supabase/functions/ai-jobs-worker/index.ts",
       "verify_jwt": true,
-      "source_sha256": "25f61b08ec11aa94e9959e3a4160c05fa104b8aa725c32fdc486f8c073738192",
+      "source_sha256": "12a3f5da3e7334d9b93e12ac98c7078da3a5eb1af2434341fbc32bcfe153131d",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -3083,5 +3083,5 @@
       ]
     }
   ],
-  "manifest_sha256": "2a533cd63e00a4565f1676b8d8f8edee4cc7360d70f6cd69d5e661886a569a47"
+  "manifest_sha256": "78ef9e79c73a2d69d0db4ac31191bcf4f86e9fe33a2e4846739ac10ea48fa1e6"
 }
