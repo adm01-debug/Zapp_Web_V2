@@ -365,7 +365,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · IMPLEMENTADO (01/12/2026)
 360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · PARCIAL
 361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · ✅ JÁ PRONTO (decisão de projeto: cliente é estimativa local)
-362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · PARCIAL (falta expediente e useSLAMetrics/useAIStats)
+362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · ENTREGUE (06/12/2026) — hoje/24h/expediente no mesmo contrato
 363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · ✅ IMPLEMENTADO 04/12/2026 (#3628)
 364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · IMPLEMENTADO (Dedupe) · BLOQUEADO (credencial dos provedores)
 365. [IA-126](<confirmaa-a-o-de-a-udio-enviado-ia126.md>) — Confirmação de áudio enviado · **P2** · IMPLEMENTADO (01/12/2026)

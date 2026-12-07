@@ -14667,6 +14667,14 @@ export type Database = {
         Returns: undefined
       }
       leave_team_group: { Args: { p_conversation_id: string }; Returns: Json }
+      managerial_shift_window: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          opens_at: string
+          closes_at: string
+          is_open_now: boolean
+        }[]
+      }
       lgpd_purge_por_prazo: { Args: { p_limit?: number }; Returns: Json }
       link_email_crm_contact_guarded: {
         Args: {
