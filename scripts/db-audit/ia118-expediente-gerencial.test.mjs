@@ -25,7 +25,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MIGRATIONS_DIR = join(ROOT, 'supabase', 'migrations');
 const DOCKER = resolverExecutavel('docker');
 const CONTAINER = `zapp-v2-ia118-expediente-${process.pid}`;
-const IMAGE = process.env.IA118_TEST_POSTGRES_IMAGE || 'postgres:17-alpine';
+const IMAGE = process.env.IA118_TEST_POSTGRES_IMAGE || process.env.POSTGRES_TEST_IMAGE || 'postgres:17-alpine';
 
 const novas = readdirSync(MIGRATIONS_DIR).filter((f) => /_ia118_expediente_gerencial\.sql$/.test(f));
 assert.equal(
@@ -139,14 +139,21 @@ after(() => {
   docker(['rm', '-f', CONTAINER]);
 });
 
+// O `pg_isready` responde durante o initdb, no socket temporario que o proprio
+// initdb apaga logo depois; o psql que chega nesse intervalo morre com
+// "connection to server on socket ... failed". Exigir duas consultas reais
+// seguidas garante que o servidor definitivo esta de pe.
+function dormir(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
 function iniciarBanco() {
-  let pronto = false;
-  for (let i = 0; i < 60; i += 1) {
-    const r = docker(['exec', '-i', CONTAINER, 'pg_isready', '-U', 'postgres']);
-    if (r.status === 0) { pronto = true; break; }
-    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300);
+  let pronto = 0;
+  for (let i = 0; i < 90 && pronto < 2; i += 1) {
+    if (psql('SELECT 1').status === 0) pronto += 1;
+    else { pronto = 0; dormir(1000); }
   }
-  assert.ok(pronto, 'postgres descartavel nao ficou pronto');
+  assert.ok(pronto >= 2, 'postgres descartavel nao ficou pronto de forma estavel');
 }
 
 test('IA-118 — aplica a migration sobre a base montada', () => {
