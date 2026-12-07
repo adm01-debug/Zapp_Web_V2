@@ -35,6 +35,11 @@ export interface TalkXSegmentBuilderProps {
   /** Nomes já usados na biblioteca, sem o segmento em edição (para o nome repetido). */
   existingNames?: string[];
   onSave: (draft: SegmentBuilderContent) => void;
+  /**
+   * X101 — "Salvar rascunho": grava a regra como rascunho, sem publicar. O público
+   * das campanhas continua o da última versão publicada até alguém publicar.
+   */
+  onSaveDraft?: (draft: SegmentBuilderContent) => void;
   onCancel: () => void;
   /** TL-134: lista lateral (coluna 1, só xl) e botão que abre a gaveta (<xl). */
   sideList?: React.ReactNode;
@@ -53,7 +58,7 @@ export interface TalkXSegmentBuilderProps {
 }
 
 export function TalkXSegmentBuilder({
-  initial, isNew, saving, existingNames = [], onSave, onCancel, sideList, sideListButton, onGuardChange, audienceTabs,
+  initial, isNew, saving, existingNames = [], onSave, onSaveDraft, onCancel, sideList, sideListButton, onGuardChange, audienceTabs,
 }: TalkXSegmentBuilderProps) {
   const [state, dispatch] = React.useReducer(segmentBuilderReducer, initial, createBuilderState);
   const { name, description, rules } = state;
@@ -158,15 +163,26 @@ export function TalkXSegmentBuilder({
     dispatch({ type: 'addRule', groupId: gid, rule: ruleFromField(field) });
   };
 
-  const handleSave = () => {
-    if (saving) return;
+  const validaParaGravar = () => {
     setShowErrors(true);
-    if (errors.name) { toast.error(errors.name); return; }
-    if (errors.description) { toast.error(errors.description); return; }
+    if (errors.name) { toast.error(errors.name); return false; }
+    if (errors.description) { toast.error(errors.description); return false; }
     // A condição em branco é barrada por quem publica (a tela de segmentos também
     // confere antes de gravar); aqui o aviso sai na hora do clique.
-    if (errors.rules) { toast.error(errors.rules); return; }
+    if (errors.rules) { toast.error(errors.rules); return false; }
+    return true;
+  };
+
+  const handleSave = () => {
+    if (saving) return;
+    if (!validaParaGravar()) return;
     onSave(builderContent(state));
+  };
+
+  const handleSaveDraft = () => {
+    if (saving || !onSaveDraft) return;
+    if (!validaParaGravar()) return;
+    onSaveDraft(builderContent(state));
   };
   // TL-134: guarda chamada pelo pai antes de trocar de segmento/novo. Com edição
   // suja, guarda a ação pendente e abre o diálogo; limpo, libera direto.
@@ -210,6 +226,11 @@ export function TalkXSegmentBuilder({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <GhostButton onClick={requestExit}>Cancelar</GhostButton>
+            {onSaveDraft && (
+              <GhostButton onClick={handleSaveDraft} disabled={saving || !name.trim()} title="Grava a regra como rascunho; o público atual continua o da última versão publicada">
+                Salvar rascunho
+              </GhostButton>
+            )}
             <PrimaryButton icon={saving ? RefreshCw : Check} onClick={handleSave} disabled={saving || !name.trim()}>{isNew ? 'Publicar segmento' : 'Salvar'}</PrimaryButton>
           </div>
         </div>

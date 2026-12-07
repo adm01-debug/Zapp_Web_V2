@@ -309,7 +309,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 303. [X090](<aa-a-es-unificadas-aprovaa-a-o-x090.md>) — Ações unificadas + aprovação · **P2** · ENTREGUE · depende: X066
 304. [X091](<kpis-e-desempenho-deste-template-pelas-rpcs-x091.md>) — KPIs e "Desempenho deste template" pelas RPCs · **P2** · ✅ CONCLUÍDO (conferido 05/12/2026) · depende: X086
 305. [X096](<bota-es-enquete-no-template-x096.md>) — Botões/enquete no template · **P2** · ✅ CONCLUÍDO
-306. [X101](<ciclo-de-vida-do-segmento-rascunho-versa-es-tags-x101.md>) — Ciclo de vida do segmento (rascunho, versões, tags) · **P2** · PARCIAL · depende: X100
+306. [X101](<ciclo-de-vida-do-segmento-rascunho-versa-es-tags-x101.md>) — Ciclo de vida do segmento (rascunho, versões, tags) · **P2** · ENTREGUE · depende: X100
 307. [X104](<modelo-v2-no-front-x104.md>) — Modelo v2 no front · **P2** · PARCIAL · depende: X100
 308. [X107](<cata-logo-filtros-dispona-veis-x107.md>) — Catálogo "Filtros disponíveis" · **P2** · IMPLEMENTADO (01/12/2026) · depende: X100
 309. [X121](<3-confirmaa-a-es-gravadas-quem-lana-ou-x121.md>) — 3 confirmações gravadas + quem lançou · **P2** · IMPLEMENTADO · depende: X120
