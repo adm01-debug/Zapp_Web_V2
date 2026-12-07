@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18ac8b5c81` · branch `main` · 2026-12-07 14:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae1776eb47` · branch `main` · 2026-12-07 14:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4750,7 +4750,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1926 linhas — lista completa em `context.json` | |
+| … +1927 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18ac8b5c818f50ac9d1ec4550fc94e4eac906f55",
+  "commit": "ae1776eb47423e5765306ae8dc322f95d567c12b",
   "branch": "main",
-  "data_commit": "2026-12-07T11:01:30-03:00",
+  "data_commit": "2026-12-07T11:47:25-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ae1776eb",
+    "data": "2026-12-07",
+    "assunto": "Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)"
+   },
    {
     "sha": "18ac8b5c",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "2cfacb73",
     "data": "2026-12-06",
     "assunto": "Segurança › Dispositivos: \"Sessão atual\" vem do JWT (RPC my_active_sessions), não do aparelho (#3698)"
-   },
-   {
-    "sha": "9413b13c",
-    "data": "2026-12-06",
-    "assunto": "Administração ganha a aba \"Departamentos\": quem está ativo sem ninguém dentro (RPC departments_overview) (#3696)"
    }
   ],
   "arquivos_mudados_7d": 1108,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 274
+    "mudancas": 275
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15121,
   "arquivos_codigo": 5383,
-  "linhas_codigo": 988445,
+  "linhas_codigo": 988495,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -832,7 +832,7 @@
   },
   "supabase/functions": {
    "arquivos": 460,
-   "linhas": 138874
+   "linhas": 138924
   },
   "tailwind.config.ts": {
    "arquivos": 1,
