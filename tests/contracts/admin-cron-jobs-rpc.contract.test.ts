@@ -37,6 +37,20 @@ function lerUltimaDefinicaoDeLista(): string {
 }
 
 const sql = lerMigration();
+// `create or replace` NAO recria a ACL: o REVOKE/GRANT de uma migration anterior continua
+// valendo no banco. Por isso as assercoes de permissao leem todas as migrations que declaram
+// as RPCs, nao apenas a definicao mais nova do corpo.
+function lerAclDasRpcs(): string {
+  return readdirSync(DIR_MIGRACOES)
+    .filter((f) => f.endsWith('.sql'))
+    .sort()
+    .map((nome) => readFileSync(join(DIR_MIGRACOES, nome), 'utf8'))
+    .filter((c) => /public\.admin_(list_cron_jobs|toggle_cron_job|cron_jobs_permitidos)\s*\(/i.test(c))
+    .join('\n');
+}
+
+const sqlAcl = lerAclDasRpcs();
+
 const tipos = readFileSync(ARQ_TIPOS, 'utf8');
 
 // Bloco do array da allow-list (o corpo da funcao admin_cron_jobs_permitidos).
@@ -119,8 +133,8 @@ describe('contrato admin_list_cron_jobs / admin_toggle_cron_job', () => {
     expect(corpo).toMatch(/permitido boolean/i);
     // a leitura segue restrita a admin e sem acesso de PUBLIC/anon/service_role
     expect(corpo).toMatch(/if not public\.is_admin\(auth\.uid\(\)\) then/i);
-    expect(sqlLista).toMatch(/revoke all on function public\.admin_list_cron_jobs\(\)\s*from public, anon, service_role;/i);
-    expect(sqlLista).toMatch(/grant execute on function public\.admin_list_cron_jobs\(\) to authenticated;/i);
+    expect(sqlAcl).toMatch(/revoke all on function public\.admin_list_cron_jobs\(\)\s*from public, anon, service_role;/i);
+    expect(sqlAcl).toMatch(/grant execute on function public\.admin_list_cron_jobs\(\) to authenticated;/i);
   });
 
   it('liga/desliga NO LUGAR (cron.alter_job) e nunca recria por unschedule/schedule', () => {
@@ -140,22 +154,22 @@ describe('contrato admin_list_cron_jobs / admin_toggle_cron_job', () => {
   });
 
   it('fecha PUBLIC/anon/service_role e so abre para authenticated', () => {
-    expect(sql).toMatch(
+    expect(sqlAcl).toMatch(
       /revoke all on function public\.admin_cron_jobs_permitidos\(\)\s*from public, anon, authenticated, service_role;/i,
     );
-    expect(sql).toMatch(
+    expect(sqlAcl).toMatch(
       /revoke all on function public\.admin_list_cron_jobs\(\)\s*from public, anon, service_role;/i,
     );
-    expect(sql).toMatch(
+    expect(sqlAcl).toMatch(
       /revoke all on function public\.admin_toggle_cron_job\(text, boolean\)\s*from public, anon, service_role;/i,
     );
-    expect(sql).toMatch(/grant execute on function public\.admin_list_cron_jobs\(\) to authenticated;/i);
-    expect(sql).toMatch(
+    expect(sqlAcl).toMatch(/grant execute on function public\.admin_list_cron_jobs\(\) to authenticated;/i);
+    expect(sqlAcl).toMatch(
       /grant execute on function public\.admin_toggle_cron_job\(text, boolean\) to authenticated;/i,
     );
     // nunca concede a anon nem a public
-    expect(sql).not.toMatch(/grant execute on function [^;]+ to [^;]*\banon\b/i);
-    expect(sql).not.toMatch(/grant execute on function [^;]+ to [^;]*\bpublic\b/i);
+    expect(sqlAcl).not.toMatch(/grant execute on function [^;]+ to [^;]*\banon\b/i);
+    expect(sqlAcl).not.toMatch(/grant execute on function [^;]+ to [^;]*\bpublic\b/i);
   });
 
   it('os tipos gerados batem com os campos do retorno vigente de admin_list_cron_jobs', () => {
@@ -164,14 +178,14 @@ describe('contrato admin_list_cron_jobs / admin_toggle_cron_job', () => {
     const corpoDef = sqlLista.slice(inicio);
     const retorno = corpoDef
       .slice(0, corpoDef.search(/\bas\s+\$\$/i))
-      .match(/returns table \(([\s\S]*?)\)/i)![1]
+      .match(/returns table\s*\(([\s\S]*?)\)/i)![1]
       .split(',')
       .map((l) => l.trim().split(/\s+/)[0])
       .filter(Boolean)
       .sort();
 
     const bloco = tipos.slice(tipos.indexOf('admin_list_cron_jobs: {'), tipos.indexOf('admin_set_role: {'));
-    const campos = Array.from(bloco.matchAll(/^\s{10}([a-z_]+):/gm)).map((m) => m[1]).sort();
+    const campos = Array.from(bloco.matchAll(/^\s{10}([a-z0-9_]+):/gm)).map((m) => m[1]).sort();
     expect(campos).toEqual(retorno);
 
     expect(tipos).toMatch(/admin_cron_jobs_permitidos: \{ Args: never; Returns: string\[\] \}/);
