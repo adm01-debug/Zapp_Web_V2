@@ -15,6 +15,13 @@
 
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { generateWithRouting } from "../ai-generate.ts";
+import { setAiHostResolverForContracts } from "../ai-provider-egress.ts";
+// IA-016 — o adaptador do provedor sai por `validatedAiFetch`, que resolve o DNS do
+// endpoint (anti-rebinding). Este contrato roda com `--allow-net=127.0.0.1` (sem DNS
+// público) e o endpoint do provedor aqui é dublado, então a resolução é FIXADA num IP
+// público. A política de egress continua aplicada: o endereço ainda passa por
+// `isBlockedIpAddress`; só a consulta DNS deixa de depender da rede do CI.
+setAiHostResolverForContracts(() => Promise.resolve(["93.184.216.34"] as const));
 
 const SUPABASE_URL = "https://projeto-teste.supabase.co";
 

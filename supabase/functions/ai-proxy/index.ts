@@ -27,7 +27,7 @@ import { z, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { logAiUsageDetached, extractTokenUsage, extractUserIdFromRequest, medirStream, registrarConsumoDeDiagnostico } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { callLovableAI, callOpenAICompatible, callCustomWebhook, LOVABLE_AI_ENDPOINT, withRetry } from "../_shared/ai-providers.ts";
-import { validateAiProviderEndpoint, validateAiProviderSecretBinding } from "../_shared/ai-provider-egress.ts";
+import { validateAiProviderEndpoint, validateAiProviderSecretBinding, type AiHostResolver } from "../_shared/ai-provider-egress.ts";
 import {
   AiRoutingError,
   resolveProvider,
@@ -319,12 +319,26 @@ interface DispatchOptions {
   timeoutMs?: number;
   /** Orçamento de saída do diagnóstico (R2-API-032). Ausente = sem teto próprio. */
   maxTokens?: number;
+  /**
+   * IA-016 — resolver DNS do egress validado. Produção usa o default do
+   * `validatedAiFetch` (`denoAiHostResolver`, A+AAAA). Só o controle/teste injeta
+   * um resolver, porque o contrato roda sem rede e um endpoint de teste não resolve.
+   */
+  dns?: AiHostResolver;
 }
 
-/** Só manda `options` ao helper quando há teto: sem ele a chamada é a de hoje. */
-function timeoutOptions(options: DispatchOptions): { timeoutMs: number } | undefined {
+/**
+ * Só manda `options` ao helper quando há algo a mandar: sem teto e sem resolver
+ * injetado a chamada é a de hoje (`validatedAiFetch` com o resolver de produção).
+ */
+function providerCallOptions(
+  options: DispatchOptions,
+): { timeoutMs?: number; dns?: AiHostResolver } | undefined {
+  const out: { timeoutMs?: number; dns?: AiHostResolver } = {};
   const timeoutMs = options.timeoutMs;
-  return typeof timeoutMs === 'number' && timeoutMs > 0 ? { timeoutMs } : undefined;
+  if (typeof timeoutMs === 'number' && timeoutMs > 0) out.timeoutMs = timeoutMs;
+  if (options.dns) out.dns = options.dns;
+  return Object.keys(out).length > 0 ? out : undefined;
 }
 
 /**
@@ -346,7 +360,7 @@ function dispatchProvider(
   switch (provider.provider_type) {
     case 'lovable_ai': {
       const apiKey = requireProviderSecret('LOVABLE_API_KEY', LOVABLE_AI_ENDPOINT);
-      return () => callLovableAI({ messages, apiKey, model: model ?? undefined, tools, toolChoice, stream, options: timeoutOptions(options) });
+      return () => callLovableAI({ messages, apiKey, model: model ?? undefined, tools, toolChoice, stream, options: providerCallOptions(options) });
     }
     case 'openai_compatible':
     case 'google_gemini': {
@@ -360,7 +374,7 @@ function dispatchProvider(
       return () => callOpenAICompatible({
         endpoint, apiKey, messages,
         model: model ?? undefined, tools, toolChoice, stream, config,
-        options: timeoutOptions(options),
+        options: providerCallOptions(options),
       });
     }
     case 'custom_webhook':
@@ -380,9 +394,10 @@ function dispatchProvider(
         }
         apiKey = Deno.env.get(secretValidation.value) ?? undefined;
       }
-      // `callCustomWebhook` não recebe `options` (desenho congelado): sem teto próprio aqui.
+      // IA-016: o webhook também passa pelo egress validado, então ele recebe o
+      // mesmo `options` (teto e resolver DNS) que os outros adaptadores.
       const config = webhookProviderConfig(provider.config);
-      return () => callCustomWebhook({ endpoint, apiKey, messages, config });
+      return () => callCustomWebhook({ endpoint, apiKey, messages, config, options: providerCallOptions(options) });
     }
     default:
       // Tipo desconhecido não tem caminho de chamada. Antes caía no OpenRouter fixo por
@@ -416,6 +431,8 @@ async function runProviderTest(params: {
   userId: string;
   /** Mesmo requestId do fluxo normal (IA-051), para o consumo do diagnóstico não quebrar o contrato. */
   requestId?: string | null;
+  /** IA-016 — resolver DNS do egress (só o contrato injeta; produção usa o default). */
+  dns?: AiHostResolver;
 }): Promise<Response> {
   const startTime = Date.now();
   const { req, log, provider, model } = params;
@@ -479,6 +496,7 @@ async function runProviderTest(params: {
     callFn = dispatchProvider(provider, model, params.messages, params.tools, params.toolChoice, params.stream, {
       responseFormat: params.responseFormat,
       timeoutMs: TEST_TIMEOUT_MS,
+      dns: params.dns,
       maxTokens: DIAGNOSTIC_MAX_TOKENS,
     });
   } catch (configErr) {
@@ -622,7 +640,17 @@ async function exigirDiagnosticoAutorizado(req: Request, userId: string): Promis
   }
 }
 
-export async function handleAiProxy(req: Request): Promise<Response> {
+export async function handleAiProxy(
+  req: Request,
+  /**
+   * IA-016 — dependências injetáveis do egress. Em produção o `Deno.serve` chama
+   * `handleAiProxy(req)` e o `validatedAiFetch` usa o resolver de produção
+   * (`denoAiHostResolver`). O contrato offline injeta um resolver porque o
+   * endpoint de teste não resolve DNS. Nada aqui afrouxa a política: só o
+   * RESOLVEDOR muda, a validação de política/IP privado continua a mesma.
+   */
+  deps: { dns?: AiHostResolver } = {},
+): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
   const authCheck = await requireAuth(req);
@@ -773,6 +801,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
         }),
         userId: __uid,
         requestId,
+        dns: deps.dns,
       });
     }
 
@@ -866,7 +895,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
     let fallbackTo: FallbackDestination | null = null;
 
     try {
-      const callFn = dispatchProvider(provider, modelUsed, finalMessages, tools, tool_choice, streamRequested, { responseFormat: response_format });
+      const callFn = dispatchProvider(provider, modelUsed, finalMessages, tools, tool_choice, streamRequested, { responseFormat: response_format, dns: deps.dns });
       response = await withRetry(callFn, 2, 500);
     } catch (dispatchErr) {
       fallbackReason = classifyDispatchError(dispatchErr);
@@ -879,7 +908,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
       fallbackTo = { id: target.id, name: target.name };
       modelUsed = resolveModel(target, null).model;
       response = await withRetry(
-        dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format }),
+        dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format, dns: deps.dns }),
         2,
         500,
       );
@@ -906,7 +935,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
         fallbackTo = { id: target.id, name: target.name };
         modelUsed = resolveModel(target, null).model;
         response = await withRetry(
-          dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format }),
+          dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format, dns: deps.dns }),
           2,
           500,
         );
@@ -1050,4 +1079,4 @@ export async function handleAiProxy(req: Request): Promise<Response> {
   }
 }
 
-if (import.meta.main) Deno.serve(handleAiProxy);
+if (import.meta.main) Deno.serve((req) => handleAiProxy(req));

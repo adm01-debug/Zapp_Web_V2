@@ -201,6 +201,15 @@ function ledgerComErros(quantidade: number, idadeMs: number, passoMs = 1_000) {
   }));
 }
 
+/**
+ * IA-016 — o adaptador passou a sair por `validatedAiFetch`, que resolve o DNS do
+ * endpoint (anti-rebinding). Este contrato roda sem rede (`--allow-net=127.0.0.1`)
+ * e o endpoint do provedor aqui é fictício, então o resolver é injetado com um IP
+ * PÚBLICO fixo. A política de egress continua aplicada — só a consulta DNS deixa
+ * de depender da rede do CI.
+ */
+const dnsPublico = () => Promise.resolve(["93.184.216.34"] as const);
+
 function chamarGenerate() {
   return generateWithRouting({
     purpose: "tagging",
@@ -209,6 +218,7 @@ function chamarGenerate() {
     messages: [{ role: "user", content: "oi" }],
     // Orçamento desligado no teste: isola o circuito (reserva é da IA-044).
     budgetTokens: 0,
+    dns: dnsPublico,
   });
 }
 

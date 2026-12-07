@@ -256,14 +256,30 @@ export function validateAiProviderSecretBinding(
 export type AiHostResolver = (hostname: string) => Promise<readonly string[]>;
 
 /**
+ * IA-016 — resolver de CONTRATO. O CI roda `deno test --allow-net=127.0.0.1`, sem
+ * resolução DNS pública; contratos que exercitam o handler REAL com `fetch`
+ * dublado fixam a resolução do endpoint do provedor por aqui, senão o egress
+ * validado recusa antes de chegar ao dublê. A POLÍTICA de egress não muda (o
+ * endereço devolvido continua passando por `isBlockedIpAddress`); só a consulta
+ * DNS deixa de depender da rede do CI. `null` restaura o resolver de produção.
+ */
+let resolverDeContrato: AiHostResolver | null = null;
+
+/** Injeção exclusiva de contrato; em produção ninguém chama (default `null`). */
+export function setAiHostResolverForContracts(resolver: AiHostResolver | null): void {
+  resolverDeContrato = resolver;
+}
+
+/**
  * Resolver padrão de produção: A + AAAA via `Deno.resolveDns`. Falha de uma
  * família não derruba a outra; se NENHUMA responder, lança (e a chamada é
  * recusada — fail-closed). Uma resposta vazia não é "sem DNS": é recusa.
  *
- * Nas tarefas de teste/CI o resolver é injetado (o CI roda com
- * `--allow-net=127.0.0.1`, sem resolução DNS pública).
+ * Nas tarefas de teste/CI o resolver é injetado pelo parâmetro (`options.resolver`)
+ * ou por `setAiHostResolverForContracts` quando o handler é chamado de fora.
  */
 export const denoAiHostResolver: AiHostResolver = async (hostname) => {
+  if (resolverDeContrato !== null) return await resolverDeContrato(hostname);
   const addresses: string[] = [];
   let answered = false;
   try {

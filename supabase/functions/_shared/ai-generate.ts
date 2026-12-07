@@ -102,6 +102,7 @@ import { releaseBudget, reserveBudget, settleBudget } from "./ai-budget.ts";
 import {
   validateAiProviderEndpoint,
   validateAiProviderSecretBinding,
+  type AiHostResolver,
 } from "./ai-provider-egress.ts";
 import { admitAiProviderCall } from "./ai-circuit.ts";
 import { isAiProviderEnabled } from "./ai-feature-flags.ts";
@@ -452,6 +453,13 @@ export interface GenerateParams {
    * `DEFAULT_AI_BUDGET_TOKENS`. `<= 0` DESLIGA a reserva e a IA segue.
    */
   budgetTokens?: number;
+  /**
+   * IA-016 — resolver DNS do egress validado. Ausente em produção (o
+   * `validatedAiFetch` usa `denoAiHostResolver`); o contrato offline injeta um
+   * resolver fixo porque um endpoint de teste não existe em DNS. A política de
+   * egress não muda: só a consulta DNS deixa de depender da rede do CI.
+   */
+  dns?: AiHostResolver;
 }
 
 /** Desfecho da chamada, com a mesma forma que o consumidor antigo já tratava. */
@@ -617,6 +625,8 @@ interface DispatchArgs {
   extraBody: Record<string, unknown> | null;
   temperature: number | null;
   timeoutMs: number;
+  /** IA-016 - resolver DNS do egress validado; injetavel para contrato sem rede. */
+  dns?: AiHostResolver;
 }
 
 /**
@@ -641,7 +651,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
           model: args.model ?? undefined,
           tools,
           toolChoice,
-          options: { timeoutMs: args.timeoutMs },
+          options: { timeoutMs: args.timeoutMs, dns: args.dns },
         });
     }
     case "openai_compatible":
@@ -669,7 +679,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
           tools,
           toolChoice,
           config,
-          options: { timeoutMs: args.timeoutMs },
+          options: { timeoutMs: args.timeoutMs, dns: args.dns },
         });
     }
     case "custom_webhook": {
@@ -702,7 +712,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
       // IA-041: o webhook recebe o MESMO prazo por capacidade dos demais ramos
       // (interface congelada `options?: { timeoutMs?: number }`), fechando o teto
       // que antes não existia neste ramo.
-      return () => callCustomWebhook({ endpoint, apiKey, messages: args.messages, config, options: { timeoutMs: args.timeoutMs } });
+      return () => callCustomWebhook({ endpoint, apiKey, messages: args.messages, config, options: { timeoutMs: args.timeoutMs, dns: args.dns } });
     }
     case "custom_agent":
       // Tipo sem caminho de chamada neste módulo: falha explícita, nunca um chute.
@@ -1049,6 +1059,7 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
       extraBody,
       temperature,
       timeoutMs,
+      dns: params.dns,
     });
   } catch (err) {
     if (err instanceof ProviderConfigError) {
