@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33b14cd5a189e20365c734137a1632518c833855",
+  "commit": "a90ecf584f76e895d090c48b56f4fc6d5663c199",
   "branch": "main",
-  "data_commit": "2026-12-07T13:00:55-03:00",
+  "data_commit": "2026-12-07T14:14:34-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a90ecf58",
+    "data": "2026-12-07",
+    "assunto": "ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)"
+   },
    {
     "sha": "33b14cd5",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "d327551e",
     "data": "2026-12-06",
     "assunto": "Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)"
-   },
-   {
-    "sha": "3bf4d212",
-    "data": "2026-12-06",
-    "assunto": "Tags do contato: incluir e remover na ficha (RPCs add_contact_tag/remove_contact_tag) (#3699)"
    }
   ],
   "arquivos_mudados_7d": 1108,
@@ -238,16 +238,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.ts",
