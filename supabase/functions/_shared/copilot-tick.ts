@@ -73,28 +73,55 @@ export const DECISION_ROLES = ["buyer", "user", "approver", "intermediary", "unk
 const DECISION_ROLE_SET = new Set<string>(DECISION_ROLES);
 
 const texto = (max: number) => z.string().trim().min(1).max(max);
+/**
+ * Campo tolerante: valor fora do contrato vira ausente em vez de derrubar a
+ * análise inteira. O prompt já manda "campo não detectado = omita", mas um
+ * único `null`, string vazia, `temperature` como texto ou lista acima do
+ * limite reprovava o objeto todo e o tick saía como COPILOT_TIER1_CONTRACT —
+ * perdendo também os campos que vieram certos.
+ */
+const tolerante = <T extends z.ZodTypeAny>(s: T) => s.optional().catch(undefined);
+/** Lista tolerante: elemento inválido sai da lista e o excesso é cortado. */
+const lista = <T extends z.ZodTypeAny>(s: T, max: number) =>
+  z.array(tolerante(s))
+    .catch([])
+    .transform((v) => v.filter((x): x is z.output<T> => x !== undefined).slice(0, max))
+    .optional()
+    .catch(undefined);
 
 export const CopilotTier1Schema = z.object({
-  sale_stage: z.enum(SALE_STAGES).optional(),
-  temperature: z.number().int().min(0).max(100).optional(),
-  brinde: z.object({
-    budget: texto(120).optional(),
-    responsible: texto(120).optional(),
-    intention: texto(200).optional(),
-    quantity: z.number().int().positive().max(10_000_000).optional(),
-    deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-    delivery: texto(200).optional(),
-  }).partial().optional(),
-  brinde_evidence: z.record(texto(300)).optional(),
-  intent: texto(80).optional(),
-  sentiment: texto(40).optional(),
-  comm_style: texto(80).optional(),
-  decision_role: texto(80).optional(),
-  occasion: texto(120).optional(),
-  stakeholders: z.array(z.object({ name: texto(120).optional(), role: texto(120).optional() })).max(10).optional(),
-  key_moments: z.array(texto(40)).max(10).optional(),
-  risks: z.array(texto(200)).max(5).optional(),
-  next_action: texto(160).optional(),
+  sale_stage: tolerante(z.enum(SALE_STAGES)),
+  temperature: tolerante(z.number().int().min(0).max(100)),
+  brinde: tolerante(z.object({
+    budget: tolerante(texto(120)),
+    responsible: tolerante(texto(120)),
+    intention: tolerante(texto(200)),
+    quantity: tolerante(z.number().int().positive().max(10_000_000)),
+    deadline: tolerante(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)),
+    delivery: tolerante(texto(200)),
+  }).partial()),
+  brinde_evidence: z.record(tolerante(texto(300)))
+    .catch({})
+    .transform((r) => {
+      const limpo: Record<string, string> = {};
+      for (const [k, v] of Object.entries(r)) if (typeof v === "string") limpo[k] = v;
+      return Object.keys(limpo).length > 0 ? limpo : undefined;
+    })
+    .optional()
+    .catch(undefined),
+  intent: tolerante(texto(80)),
+  sentiment: tolerante(texto(40)),
+  comm_style: tolerante(texto(80)),
+  decision_role: tolerante(texto(80)),
+  occasion: tolerante(texto(120)),
+  stakeholders: lista(
+    z.object({ name: tolerante(texto(120)), role: tolerante(texto(120)) })
+      .refine((v) => Boolean(v.name ?? v.role)),
+    10,
+  ),
+  key_moments: lista(texto(40), 10),
+  risks: lista(texto(200), 5),
+  next_action: tolerante(texto(160)),
 });
 export type CopilotTier1Output = z.infer<typeof CopilotTier1Schema>;
 
@@ -581,6 +608,12 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
   const r1 = CopilotTier1Schema.safeParse(parsed1);
   if (!r1.success) throw new CopilotTickError("COPILOT_TIER1_CONTRACT");
   const out1: CopilotTier1Output = r1.data;
+  // Campo fora do contrato é descartado um a um (ver CopilotTier1Schema). Se
+  // NADA sobrou, a resposta do modelo não tem conteúdo aproveitável e o job
+  // falha com código, em vez de gravar um patch vazio.
+  if (Object.values(out1).every((v) => v === undefined)) {
+    throw new CopilotTickError("COPILOT_TIER1_CONTRACT");
+  }
   // Sanitiza deadline inválida antes de usar em patch ou prompt tier2.
   if (out1.brinde?.deadline && !isRealDate(out1.brinde.deadline)) {
     delete (out1.brinde as Record<string, unknown>).deadline;
