@@ -73,28 +73,55 @@ export const DECISION_ROLES = ["buyer", "user", "approver", "intermediary", "unk
 const DECISION_ROLE_SET = new Set<string>(DECISION_ROLES);
 
 const texto = (max: number) => z.string().trim().min(1).max(max);
+/**
+ * Campo tolerante: valor fora do contrato vira ausente em vez de derrubar a
+ * análise inteira. O prompt já manda "campo não detectado = omita", mas um
+ * único `null`, string vazia, `temperature` como texto ou lista acima do
+ * limite reprovava o objeto todo e o tick saía como COPILOT_TIER1_CONTRACT —
+ * perdendo também os campos que vieram certos.
+ */
+const tolerante = <T extends z.ZodTypeAny>(s: T) => s.optional().catch(undefined);
+/** Lista tolerante: elemento inválido sai da lista e o excesso é cortado. */
+const lista = <T extends z.ZodTypeAny>(s: T, max: number) =>
+  z.array(tolerante(s))
+    .catch([])
+    .transform((v) => v.filter((x): x is z.output<T> => x !== undefined).slice(0, max))
+    .optional()
+    .catch(undefined);
 
 export const CopilotTier1Schema = z.object({
-  sale_stage: z.enum(SALE_STAGES).optional(),
-  temperature: z.number().int().min(0).max(100).optional(),
-  brinde: z.object({
-    budget: texto(120).optional(),
-    responsible: texto(120).optional(),
-    intention: texto(200).optional(),
-    quantity: z.number().int().positive().max(10_000_000).optional(),
-    deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-    delivery: texto(200).optional(),
-  }).partial().optional(),
-  brinde_evidence: z.record(texto(300)).optional(),
-  intent: texto(80).optional(),
-  sentiment: texto(40).optional(),
-  comm_style: texto(80).optional(),
-  decision_role: texto(80).optional(),
-  occasion: texto(120).optional(),
-  stakeholders: z.array(z.object({ name: texto(120).optional(), role: texto(120).optional() })).max(10).optional(),
-  key_moments: z.array(texto(40)).max(10).optional(),
-  risks: z.array(texto(200)).max(5).optional(),
-  next_action: texto(160).optional(),
+  sale_stage: tolerante(z.enum(SALE_STAGES)),
+  temperature: tolerante(z.number().int().min(0).max(100)),
+  brinde: tolerante(z.object({
+    budget: tolerante(texto(120)),
+    responsible: tolerante(texto(120)),
+    intention: tolerante(texto(200)),
+    quantity: tolerante(z.number().int().positive().max(10_000_000)),
+    deadline: tolerante(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)),
+    delivery: tolerante(texto(200)),
+  }).partial()),
+  brinde_evidence: z.record(tolerante(texto(300)))
+    .catch({})
+    .transform((r) => {
+      const limpo: Record<string, string> = {};
+      for (const [k, v] of Object.entries(r)) if (typeof v === "string") limpo[k] = v;
+      return Object.keys(limpo).length > 0 ? limpo : undefined;
+    })
+    .optional()
+    .catch(undefined),
+  intent: tolerante(texto(80)),
+  sentiment: tolerante(texto(40)),
+  comm_style: tolerante(texto(80)),
+  decision_role: tolerante(texto(80)),
+  occasion: tolerante(texto(120)),
+  stakeholders: lista(
+    z.object({ name: tolerante(texto(120)), role: tolerante(texto(120)) })
+      .refine((v) => Boolean(v.name ?? v.role)),
+    10,
+  ),
+  key_moments: lista(texto(40), 10),
+  risks: lista(texto(200), 5),
+  next_action: tolerante(texto(160)),
 });
 export type CopilotTier1Output = z.infer<typeof CopilotTier1Schema>;
 
@@ -356,6 +383,54 @@ function linhas(msgs: TickMessage[], max: number): string[] {
   });
 }
 
+/**
+ * Texto cru do modelo → objeto JSON. O provedor não recebe `response_format`
+ * (`ai_providers.config` do DeepSeek é `{}`), então o JSON pedido por prompt
+ * costuma vir dentro de cerca ```json … ``` ou depois de uma frase. `JSON.parse`
+ * direto descartava a análise inteira do tick. Devolve `undefined` quando não há
+ * objeto; nunca lança. Não "conserta" JSON: só tira a moldura.
+ */
+export function extrairJsonDoModelo(raw: string): unknown {
+  const texto = raw.trim();
+  const tentativas: string[] = [texto];
+
+  // Cerca de bloco de código, com ou sem rótulo de linguagem.
+  const cerca = /```[a-zA-Z0-9_-]*\s*([\s\S]*?)```/.exec(texto);
+  if (cerca?.[1]) tentativas.push(cerca[1].trim());
+
+  // Primeiro objeto equilibrado: conta chaves fora de string, respeitando escape.
+  const inicio = texto.indexOf("{");
+  if (inicio >= 0) {
+    let nivel = 0;
+    let emTexto = false;
+    let escapado = false;
+    for (let i = inicio; i < texto.length; i++) {
+      const c = texto[i];
+      if (emTexto) {
+        if (escapado) escapado = false;
+        else if (c === "\\") escapado = true;
+        else if (c === '"') emTexto = false;
+        continue;
+      }
+      if (c === '"') emTexto = true;
+      else if (c === "{") nivel++;
+      else if (c === "}" && --nivel === 0) {
+        tentativas.push(texto.slice(inicio, i + 1));
+        break;
+      }
+    }
+  }
+
+  for (const candidato of tentativas) {
+    if (!candidato) continue;
+    try {
+      const valor = JSON.parse(candidato);
+      if (valor && typeof valor === "object" && !Array.isArray(valor)) return valor;
+    } catch { /* tenta o próximo recorte */ }
+  }
+  return undefined;
+}
+
 export function buildTier1System(session: SessionRow): string {
   return [
     "Você é o RADAR, assistente de análise de vendas B2B de brindes promocionais.",
@@ -525,12 +600,20 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
   if (!gen1.ok || !gen1.data) throw new CopilotTickError(gen1.errorCode ?? "COPILOT_TIER1_FAILED");
   const raw1 = (gen1.data as { choices?: Array<{ message?: { content?: string } }> })?.choices?.[0]?.message?.content;
   if (!raw1) throw new CopilotTickError("COPILOT_TIER1_FAILED");
-  let parsed1: unknown;
-  try { parsed1 = JSON.parse(raw1); } catch { throw new CopilotTickError("COPILOT_TIER1_CONTRACT"); }
+  // Código próprio: "não veio JSON" é diagnóstico diferente de "JSON fora do
+  // contrato", e os dois saíam como COPILOT_TIER1_CONTRACT na tela de telemetria.
+  const parsed1 = extrairJsonDoModelo(raw1);
+  if (parsed1 === undefined) throw new CopilotTickError("COPILOT_TIER1_JSON");
   // safeParse evita TS2589 (type instantiation excessively deep) com schemas Zod aninhados
   const r1 = CopilotTier1Schema.safeParse(parsed1);
   if (!r1.success) throw new CopilotTickError("COPILOT_TIER1_CONTRACT");
   const out1: CopilotTier1Output = r1.data;
+  // Campo fora do contrato é descartado um a um (ver CopilotTier1Schema). Se
+  // NADA sobrou, a resposta do modelo não tem conteúdo aproveitável e o job
+  // falha com código, em vez de gravar um patch vazio.
+  if (Object.values(out1).every((v) => v === undefined)) {
+    throw new CopilotTickError("COPILOT_TIER1_CONTRACT");
+  }
   // Sanitiza deadline inválida antes de usar em patch ou prompt tier2.
   if (out1.brinde?.deadline && !isRealDate(out1.brinde.deadline)) {
     delete (out1.brinde as Record<string, unknown>).deadline;
@@ -559,12 +642,12 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
     if (gen2.ok && gen2.data) {
       const raw2 = (gen2.data as { choices?: Array<{ message?: { content?: string } }> })?.choices?.[0]?.message?.content;
       if (raw2) {
-        try {
-          const parsed2 = JSON.parse(raw2);
+        const parsed2 = extrairJsonDoModelo(raw2);
+        if (parsed2 !== undefined) {
           // safeParse evita TS2589 — tier2 inválido não perde o tier1
           const r2 = CopilotTier2Schema.safeParse(parsed2);
           if (r2.success) out2 = r2.data;
-        } catch { /* tier2 inválido — não perde o tier1 */ }
+        }
       }
     }
   }
