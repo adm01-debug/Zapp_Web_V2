@@ -12775,6 +12775,10 @@ export type Database = {
       ai_is_canonical_priority: { Args: { p_value: string }; Returns: boolean }
       ai_is_canonical_sentiment: { Args: { p_value: string }; Returns: boolean }
       ai_is_canonical_urgency: { Args: { p_value: string }; Returns: boolean }
+      ai_jobs_health: {
+        Args: { p_window_hours?: number }
+        Returns: Json
+      }
       ai_provider_endpoint_is_safe: {
         Args: { endpoint: string }
         Returns: boolean
