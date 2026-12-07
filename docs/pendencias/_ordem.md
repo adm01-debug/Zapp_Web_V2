@@ -83,7 +83,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 77. [Y17-02](<barras-de-progresso-sem-nome-38-na-s-y1702.md>) — Barras de progresso sem nome (38 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 78. [Y17-03](<rolagem-horizontal-no-celular-em-queues-comparis-y1703.md>) — Rolagem horizontal no celular em /queues/comparison · **P1** · ✅ FEITO 29/11/2026
 79. [Y17-04](<contraste-de-selos-60-na-s-y1704.md>) — Contraste de selos (60 nós) · **P1** · ✅ FEITO 29/11/2026
-80. [E24](<service-role-fora-do-repo-e24.md>) — Service role fora do repo · **P1** · NAO_INICIADO
+80. [E24](<service-role-fora-do-repo-e24.md>) — Service role fora do repo · **P1** · ENTREGUE
 81. [031](<sentry-front-edges-031.md>) — Sentry front + edges · **P1** · NAO_INICIADO
 82. [032](<sentry-front-edges-032.md>) — Sentry front + edges · **P1** · NAO_INICIADO
 83. [SL-056](<sentry-front-edges-sl056.md>) — Sentry front + edges · **P1** · NAO_INICIADO
