@@ -7,7 +7,8 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/graphify-local.unit.mjs",
     "scripts/db-audit/talkx-kit-usage.test.mjs",
-    "scripts/inventario/gerar-repo.unit.mjs"
+    "scripts/inventario/gerar-repo.unit.mjs",
+    "scripts/ci/promo-tarefas-vendor.unit.mjs"
   ],
   "motor": [
     "sh",
@@ -46,6 +47,24 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "rb007-promo-tarefas-vendor",
+      "kind": "test",
+      "files": [
+        "scripts/check-promo-tarefas.mjs",
+        "scripts/ci/promo-tarefas-vendor.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/promo-tarefas-vendor.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Trava a copia versionada do promo-tarefas (RB-007/DD-88): confere o lock e o hash dos arquivos do vendor. Roda no CI/CD Pipeline; o dispatcher nao executa esta operacao."
     },
     {
       "id": "x051-guarda-kit",
