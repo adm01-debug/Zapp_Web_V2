@@ -363,6 +363,54 @@ function linhas(msgs: TickMessage[], max: number): string[] {
   });
 }
 
+/**
+ * Texto cru do modelo → objeto JSON. O provedor não recebe `response_format`
+ * (`ai_providers.config` do DeepSeek é `{}`), então o JSON pedido por prompt
+ * costuma vir dentro de cerca ```json … ``` ou depois de uma frase. `JSON.parse`
+ * direto descartava a análise inteira do tick. Devolve `undefined` quando não há
+ * objeto; nunca lança. Não "conserta" JSON: só tira a moldura.
+ */
+export function extrairJsonDoModelo(raw: string): unknown {
+  const texto = raw.trim();
+  const tentativas: string[] = [texto];
+
+  // Cerca de bloco de código, com ou sem rótulo de linguagem.
+  const cerca = /```[a-zA-Z0-9_-]*\s*([\s\S]*?)```/.exec(texto);
+  if (cerca?.[1]) tentativas.push(cerca[1].trim());
+
+  // Primeiro objeto equilibrado: conta chaves fora de string, respeitando escape.
+  const inicio = texto.indexOf("{");
+  if (inicio >= 0) {
+    let nivel = 0;
+    let emTexto = false;
+    let escapado = false;
+    for (let i = inicio; i < texto.length; i++) {
+      const c = texto[i];
+      if (emTexto) {
+        if (escapado) escapado = false;
+        else if (c === "\\") escapado = true;
+        else if (c === '"') emTexto = false;
+        continue;
+      }
+      if (c === '"') emTexto = true;
+      else if (c === "{") nivel++;
+      else if (c === "}" && --nivel === 0) {
+        tentativas.push(texto.slice(inicio, i + 1));
+        break;
+      }
+    }
+  }
+
+  for (const candidato of tentativas) {
+    if (!candidato) continue;
+    try {
+      const valor = JSON.parse(candidato);
+      if (valor && typeof valor === "object" && !Array.isArray(valor)) return valor;
+    } catch { /* tenta o próximo recorte */ }
+  }
+  return undefined;
+}
+
 export function buildTier1System(session: SessionRow): string {
   return [
     "Você é o RADAR, assistente de análise de vendas B2B de brindes promocionais.",
@@ -532,8 +580,10 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
   if (!gen1.ok || !gen1.data) throw new CopilotTickError(gen1.errorCode ?? "COPILOT_TIER1_FAILED");
   const raw1 = (gen1.data as { choices?: Array<{ message?: { content?: string } }> })?.choices?.[0]?.message?.content;
   if (!raw1) throw new CopilotTickError("COPILOT_TIER1_FAILED");
-  let parsed1: unknown;
-  try { parsed1 = JSON.parse(raw1); } catch { throw new CopilotTickError("COPILOT_TIER1_CONTRACT"); }
+  // Código próprio: "não veio JSON" é diagnóstico diferente de "JSON fora do
+  // contrato", e os dois saíam como COPILOT_TIER1_CONTRACT na tela de telemetria.
+  const parsed1 = extrairJsonDoModelo(raw1);
+  if (parsed1 === undefined) throw new CopilotTickError("COPILOT_TIER1_JSON");
   // safeParse evita TS2589 (type instantiation excessively deep) com schemas Zod aninhados
   const r1 = CopilotTier1Schema.safeParse(parsed1);
   if (!r1.success) throw new CopilotTickError("COPILOT_TIER1_CONTRACT");
@@ -565,12 +615,12 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
     if (gen2.ok && gen2.data) {
       const raw2 = (gen2.data as { choices?: Array<{ message?: { content?: string } }> })?.choices?.[0]?.message?.content;
       if (raw2) {
-        try {
-          const parsed2 = JSON.parse(raw2);
+        const parsed2 = extrairJsonDoModelo(raw2);
+        if (parsed2 !== undefined) {
           // safeParse evita TS2589 — tier2 inválido não perde o tier1
           const r2 = CopilotTier2Schema.safeParse(parsed2);
           if (r2.success) out2 = r2.data;
-        } catch { /* tier2 inválido — não perde o tier1 */ }
+        }
       }
     }
   }
