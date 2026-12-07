@@ -187,8 +187,10 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 # para corrigir o denominador do slaRate por fila, mas levou junto o card "Fila"
 # para o recorte de `estoque` (zerava para o agente). 20261204193000 restaura a
 # CTE `fila` da DASH-013 por cima da DASH-051 e passa a ser a definicao vigente.
+# A versao vigente e a que junta DASH-013 + DASH-051
+# (20261206235500); as duas migrations de origem ficam antes dela no historico.
 assert_last_definer 'RPC dashboard_contact_counts' \
-  '20261204193000_dash013_card_fila_preservado_na_dash051.sql' \
+  '20261206235500_dash013_dash051_contagens_convivem.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
 
 # DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de
