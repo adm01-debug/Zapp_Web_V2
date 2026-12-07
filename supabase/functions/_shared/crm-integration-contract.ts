@@ -45,6 +45,14 @@ export interface ValidSyncResult {
 export function parseSyncResult(value: unknown): ValidSyncResult {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('CRM_INVALID_RESPONSE');
   const candidate = value as Record<string, unknown>;
+  if (candidate.synced === false) {
+    // sync_interaction_from_zapp recusa por dois motivos definitivos: telefone
+    // fora do CRM e interacao ja sincronizada. Colapsa-los em CRM_NOT_SYNCED
+    // fazia a fila repetir 5 vezes cada item antes do dead_letter.
+    const reason = typeof candidate.reason === 'string' ? candidate.reason : '';
+    if (reason === 'contact_not_found') throw new Error('CRM_CONTACT_NOT_FOUND');
+    if (reason === 'duplicate') throw new Error('CRM_ALREADY_SYNCED');
+  }
   if (candidate.synced !== true || typeof candidate.interaction_id !== 'string' || !candidate.interaction_id ||
     candidate.interaction_id.length > 200 || typeof candidate.contact_id !== 'string' || !candidate.contact_id ||
     candidate.contact_id.length > 200 || (candidate.company_id !== undefined && candidate.company_id !== null &&
