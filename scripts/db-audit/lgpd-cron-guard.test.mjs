@@ -19,7 +19,7 @@
 //             DEFINER e search_path identicos).
 //   BLOCO C — corpo da 20261128190000 reaplicado (rollback): a guarda volta a recusar o cron,
 //             provando que o verde do BLOCO B vem da correcao e nao do ambiente.
-//   BLOCO D — 20261206235500 aplicada (decisao do dono 06/12: historico para sempre): os 3
+//   BLOCO D — 20261204190000 aplicada (decisao do dono 06/12: historico para sempre): os 3
 //             jobs saem do pg_cron, outro job `lgpd-*` fica, prazos vao a 36500 e a funcao
 //             (preservada) nao expurga mais nada.
 //
@@ -40,7 +40,7 @@ const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '../..');
 const MIGRATION_HELPER = join(ROOT, 'supabase/migrations/20260930090000_harden_status_and_wa_tag_rpc_authorization.sql');
 const MIGRATION_DEFEITO = join(ROOT, 'supabase/migrations/20261128190000_lgpd1_expurgo_por_prazo.sql');
 const MIGRATION_FIX = join(ROOT, 'supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql');
-const MIGRATION_DESLIGA = join(ROOT, 'supabase/migrations/20261206235500_lgpd1_desliga_expurgo_730.sql');
+const MIGRATION_DESLIGA = join(ROOT, 'supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql');
 const CONTAINER = `zapp-v2-lgpd-cron-guard-${process.pid}`;
 const DOCKER = resolverExecutavel('docker');
 const PSQL = ['exec', CONTAINER, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'];
@@ -346,12 +346,12 @@ test('LGPD-1: a guarda do expurgo por prazo aceita o pg_cron (Postgres descartav
     );
 
     // ─── BLOCO D: decisao do dono 06/12 — expurgo desligado ─────────────────
-    console.log('── BLOCO D: 20261206235500 (expurgo de 730 dias desligado) ──');
+    console.log('── BLOCO D: 20261204190000 (expurgo de 730 dias desligado) ──');
     psql(`UPDATE public.messages SET content='dado pessoal de 3 anos atras', media_url=NULL, anonymized_at=NULL WHERE id='${MSG_VENCIDA}'`);
     psql(`SELECT cron.schedule('lgpd-purge-talkx-dados', '17 3 * * *', 'SELECT 1')`);
     psqlFile(MIGRATION_DESLIGA);
     psqlFile(MIGRATION_DESLIGA);
-    pass('20261206235500 aplicada duas vezes (idempotente)');
+    pass('20261204190000 aplicada duas vezes (idempotente)');
     expectValue(
       'D: os 3 jobs do expurgo sairam do pg_cron',
       '0',
