@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7fe3bf8f68677335fed6340fbde13db6a710cee8",
+  "commit": "8a5d53adae896b3cde6692d179331e3e17db8c8a",
   "branch": "main",
-  "data_commit": "2026-12-07T04:48:17Z",
+  "data_commit": "2026-12-07T06:35:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a5d53ad",
+    "data": "2026-12-07",
+    "assunto": "feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)"
+   },
+   {
+    "sha": "778b71be",
+    "data": "2026-12-07",
+    "assunto": "Guard do dashboard volta a provar a definição vigente de dashboard_contact_counts (#3728)"
+   },
    {
     "sha": "7fe3bf8f",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "10f89d79",
     "data": "2026-12-06",
     "assunto": "feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)"
-   },
-   {
-    "sha": "bf103a4a",
-    "data": "2026-12-06",
-    "assunto": "Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)"
-   },
-   {
-    "sha": "904611e4",
-    "data": "2026-12-06",
-    "assunto": "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)"
    }
   ],
-  "arquivos_mudados_7d": 1081,
+  "arquivos_mudados_7d": 1085,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 444
+    "mudancas": 441
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 176
+    "mudancas": 175
    },
    {
     "pasta": "src/components/contacts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 280
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 13
+    "commits": 12
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15098,
-  "arquivos_codigo": 5366,
-  "linhas_codigo": 985712,
+  "arquivos_total": 15102,
+  "arquivos_codigo": 5370,
+  "linhas_codigo": 986477,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 147,
-  "componentes": 945,
-  "hooks": 567,
+  "componentes": 946,
+  "hooks": 568,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1201,
   "cron_jobs": 35,
-  "testes": 2964,
+  "testes": 2966,
   "workflows": 26,
   "scripts": 460,
   "docs_md": 4015
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1127,
-   "linhas": 180417
+   "arquivos": 1129,
+   "linhas": 180740
   },
   "src/i18n": {
    "arquivos": 2,
@@ -795,8 +795,8 @@
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 88,
-   "linhas": 12949
+   "arquivos": 90,
+   "linhas": 13391
   },
   "src/providers": {
    "arquivos": 10,

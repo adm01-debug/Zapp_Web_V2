@@ -351,6 +351,7 @@
     "useMessages",
     "useMessagesReactions",
     "useMetaCAPIData",
+    "useMetricasOperacao",
     "useMfaFactors",
     "useMicrophoneGuard",
     "useMinQuantityAlert",
@@ -953,6 +954,7 @@
     "useMessages",
     "useMessagesReactions",
     "useMetaCAPIData",
+    "useMetricasOperacao",
     "useMfaFactors",
     "useMicrophoneGuard",
     "useMinQuantityAlert",
@@ -1407,6 +1409,7 @@
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_own_gmail_accounts",
+    "get_send_metrics",
     "get_team_birthdays",
     "get_team_inbox",
     "get_team_messages_page",
@@ -1416,6 +1419,7 @@
     "inbox_unread_total",
     "inbox_wait_summary",
     "increment_custom_emoji_use",
+    "instance_auth_event_series",
     "is_admin_or_supervisor",
     "leave_team_group",
     "list_message_attempts",
@@ -1432,6 +1436,7 @@
     "my_calls_kpi",
     "my_network_status",
     "nps_metrics",
+    "ops_metrics",
     "pause_instance",
     "pin_message",
     "purge_gmail_account_data",
@@ -1634,7 +1639,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1673
+   "arquivos_puxados": 1675
   },
   {
    "protegida": false,
@@ -9246,6 +9251,7 @@
     "useMessages",
     "useMessagesReactions",
     "useMetaCAPIData",
+    "useMetricasOperacao",
     "useMfaFactors",
     "useMicrophoneGuard",
     "useMinQuantityAlert",
@@ -9815,6 +9821,7 @@
     "useMessages",
     "useMessagesReactions",
     "useMetaCAPIData",
+    "useMetricasOperacao",
     "useMfaFactors",
     "useMicrophoneGuard",
     "useMinQuantityAlert",
@@ -10245,6 +10252,7 @@
     "get_inbox_contact_summaries",
     "get_last_message_dates",
     "get_own_gmail_accounts",
+    "get_send_metrics",
     "get_team_birthdays",
     "get_team_inbox",
     "get_team_messages_page",
@@ -10253,6 +10261,7 @@
     "hold_conversation",
     "inbox_wait_summary",
     "increment_custom_emoji_use",
+    "instance_auth_event_series",
     "is_admin_or_supervisor",
     "leave_team_group",
     "list_message_attempts",
@@ -10269,6 +10278,7 @@
     "my_calls_kpi",
     "my_network_status",
     "nps_metrics",
+    "ops_metrics",
     "pause_instance",
     "pin_message",
     "purge_gmail_account_data",
@@ -10466,7 +10476,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1579
+   "arquivos_puxados": 1581
   },
   {
    "id": "team-chat",
@@ -10735,6 +10745,7 @@
     "useClientErrors",
     "useCrmSyncHealth",
     "useMemo",
+    "useMetricasOperacao",
     "useQuery",
     "useReparoAudios",
     "useState"
@@ -10742,6 +10753,7 @@
    "hooks_locais": [
     "useClientErrors",
     "useCrmSyncHealth",
+    "useMetricasOperacao",
     "useReparoAudios"
    ],
    "tabelas": [
@@ -10749,7 +10761,10 @@
     "query_telemetry"
    ],
    "rpcs": [
-    "get_crm_sync_health"
+    "get_crm_sync_health",
+    "get_send_metrics",
+    "instance_auth_event_series",
+    "ops_metrics"
    ],
    "edges": [
     "recover-corrupted-audios"
@@ -10758,9 +10773,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "group",
+    "note",
     "status"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "id": "themes",

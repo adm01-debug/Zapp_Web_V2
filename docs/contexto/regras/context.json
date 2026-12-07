@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7fe3bf8f68677335fed6340fbde13db6a710cee8",
+  "sha": "8a5d53adae896b3cde6692d179331e3e17db8c8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 05:08 UTC",
-  "files_total": 14946,
-  "code_files": 8447,
-  "code_lines": 1269042
+  "generated_at": "2026-12-07 07:03 UTC",
+  "files_total": 14950,
+  "code_files": 8451,
+  "code_lines": 1269807
  },
  "version": "1.3.2",
- "facts_hash": "7a5374dc9c250050",
+ "facts_hash": "8cc50f269ca59742",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3108,
-   ".tsx": 2570,
-   ".ts": 2140,
+   ".tsx": 2572,
+   ".ts": 2142,
    ".mjs": 502,
    ".py": 125,
    ".cjs": 19,
@@ -71763,9 +71763,12 @@
      "recover-corrupted-audios"
     ],
     "rpc_transitive": [
-     "get_crm_sync_health"
+     "get_crm_sync_health",
+     "get_send_metrics",
+     "instance_auth_event_series",
+     "ops_metrics"
     ],
-    "deps_count": 31
+    "deps_count": 33
    },
    {
     "path": "",
@@ -75716,6 +75719,10 @@
     "file": "src/hooks/admin/useMatrizDeIdentidades.ts"
    },
    {
+    "name": "useMetricasOperacao",
+    "file": "src/hooks/admin/useMetricasOperacao.ts"
+   },
+   {
     "name": "useReparoAudios",
     "file": "src/hooks/admin/useReparoAudios.ts"
    },
@@ -79315,8 +79322,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1127,
-   "lines": 180417,
+   "files": 1129,
+   "lines": 180740,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79438,6 +79445,7 @@
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
+    "useMetricasOperacao.ts: JanelaMetricas, JANELAS, EnvioPorStatus, EnvioPorConexao, MetricasEnvio, OperacaoConexao",
     "useReparoAudios.ts: ReparoAudiosConferencia, ReparoAudiosExecucao, ReparoAudiosFim, ReparoAudiosResultado, mapReparoAudios, mensagemDeRecusa",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
@@ -79470,8 +79478,7 @@
     "useAuthForm.ts: LockStatus, MAX_LOGIN_ATTEMPTS, tentativasRestantesAteBloqueio, useAuthForm",
     "useMFA.ts: mapMfaError, useMFA, MFA_TOTP_QUERY_KEY, useMfaFactors, useHasVerifiedTotp",
     "useReauthentication.ts: ReauthMotivo, ReauthResult, ReauthOutcome, useReauthentication",
-    "useSecureProfile.ts: useSecureProfileUpdate",
-    "useWebAuthn.ts: useWebAuthn"
+    "useSecureProfile.ts: useSecureProfileUpdate"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -79840,8 +79847,8 @@
   },
   {
    "module": "src/pages",
-   "files": 88,
-   "lines": 12949,
+   "files": 90,
+   "lines": 13391,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -79884,14 +79891,14 @@
     "AudioRepairPanel.tsx: AudioRepairPanel",
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
     "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
+    "OperationsMetricsPanel.tsx: OperationsMetricsPanel",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
     "TelemetryTable.tsx: TelemetryTable",
     "TelemetryTopOffenders.tsx: TelemetryTopOffenders",
     "telemetryTypes.ts: TelemetryRow, SeverityFilter, TimeFilter",
     "telemetryUtils.tsx: formatDuration, formatTime, getSeverityBadge, TelemetryViewState, telemetryViewState, telemetryReadFailureDetail",
     "QueueContactsTable.tsx: QueueContactsTable",
-    "QueueMetricsCards.tsx: QueueMetricsCards",
-    "queueMetrics.ts: QueueMetrics, SlaSample, QueueMetricCounts, QueueMetricsClient, SLA_PAGE_SIZE, todayWindow"
+    "QueueMetricsCards.tsx: QueueMetricsCards"
    ],
    "docs": [
     "AccessDenied.test.tsx: Tela de acesso negado: explica e dá saída. O ponto de controle de \"reduzir movimento\" é o `useReducedMotion` do framer-motion (é ele que lê `prefers-reduced-motion` no app), por isso o mock está no hook. A rota atual é lida de verdade pelo router (`useLocation`) — o teste prova o destino de cada bot …",
@@ -79996,6 +80003,7 @@
     "src/pages/admin-telemetria/AudioRepairPanel.tsx",
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+    "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
     "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
     "src/pages/admin-telemetria/TelemetryTable.tsx",
     "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
@@ -80003,8 +80011,7 @@
     "src/pages/admin-telemetria/telemetryUtils.tsx",
     "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
     "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
-    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-    "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts"
+    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx"
    ]
   },
   {
@@ -86300,6 +86307,9 @@
    "get_search_insights": [
     "docs/_arquivo/auditoria-supabase-261022/propostas/P002-get-search-insights-wrapper.sql"
    ],
+   "get_send_metrics": [
+    "src/hooks/admin/useMetricasOperacao.ts"
+   ],
    "get_talkx_cron_secret": [
     "supabase/functions/talkx-send/index.ts"
    ],
@@ -86355,6 +86365,9 @@
     "supabase/functions/_shared/evolution-webhook-messages.ts",
     "supabase/functions/webhook-replay/index.ts",
     "supabase/functions/whatsapp-webhook/index.ts"
+   ],
+   "instance_auth_event_series": [
+    "src/hooks/admin/useMetricasOperacao.ts"
    ],
    "is_account_locked": [
     "supabase/functions/webauthn/index.ts",
@@ -86527,6 +86540,9 @@
    ],
    "nps_metrics": [
     "src/hooks/business/useNPSSurveys.ts"
+   ],
+   "ops_metrics": [
+    "src/hooks/admin/useMetricasOperacao.ts"
    ],
    "pause_instance": [
     "src/services/instance-pauses.service.ts"
@@ -89704,6 +89720,11 @@
     "file": "src/hooks/admin/useMatrizDeIdentidades.ts",
     "name": "CHAVE_MATRIZ_DE_IDENTIDADES",
     "values": "'admin-identity-matrix'"
+   },
+   {
+    "file": "src/hooks/admin/useMetricasOperacao.ts",
+    "name": "JanelaMetricas",
+    "values": "24h | 7d | 30d"
    },
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
@@ -96699,6 +96720,18 @@
     "msg": "Não foi possível assumir o atendimento. Tente novamente."
    },
    {
+    "file": "src/hooks/admin/useMetricasOperacao.ts",
+    "msg": "As falhas de autenticação vieram fora do formato esperado."
+   },
+   {
+    "file": "src/hooks/admin/useMetricasOperacao.ts",
+    "msg": "As métricas de envio vieram fora do formato esperado."
+   },
+   {
+    "file": "src/hooks/admin/useMetricasOperacao.ts",
+    "msg": "O volume por conexão e a espera por fila vieram fora do formato esperado."
+   },
+   {
     "file": "src/hooks/admin/useSearchInsights.ts",
     "msg": "Contagens inconsistentes na resposta da RPC search_insights."
    },
@@ -98469,6 +98502,10 @@
    {
     "file": "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "msg": "\n          className="
+   },
+   {
+    "file": "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/admin-telemetria/TelemetryTable.tsx",
@@ -119624,6 +119661,16 @@
     "value": "'Este atendimento já foi resolvido'"
    },
    {
+    "file": "src/hooks/admin/useMetricasOperacao.ts",
+    "name": "HORA_MS",
+    "value": "3"
+   },
+   {
+    "file": "src/hooks/admin/useMetricasOperacao.ts",
+    "name": "FOLGA_30D_MS",
+    "value": "5"
+   },
+   {
     "file": "src/hooks/admin/useReparoAudios.ts",
     "name": "LOTE_PADRAO",
     "value": "20"
@@ -140677,6 +140724,12 @@
     "name": "validarDominio",
     "params": "bruto: string, existentes: string[]",
     "body": "const dominio = normalizarDominio(bruto); if (!dominio) return 'Informe um domínio, por exemplo empresa.com.br'; if (dominio.includes('@')) return 'Informe apenas o domínio, sem o e-mail (ex.: empresa.com.br)'; if (!DOMINIO_VALIDO.test(dominio)) { return 'Domínio inválido: use letras, números, hífen e ponto (ex.: empresa.com.br)'; } if (existentes.includes(dominio)) return `${dominio} já está na lista`; return null;"
+   },
+   {
+    "file": "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+    "name": "totaisPorInstancia",
+    "params": "serie: BaldeAutenticacao[]",
+    "body": "const mapa = new Map<string, { instancia: string; falhasAutenticacao: number; desconectadas: number; erros: number; total: number }>(); for (const b of serie) { const atual = mapa.get(b.instancia) ?? { instancia: b.instancia, falhasAutenticacao: 0, desconectadas: 0, erros: 0, total: 0 }; atual.falhasAutenticacao += b.falhasAutenticacao; atual.desconectadas += b.desconectadas; atual.erros += b.erros; atual.total += b.total; mapa.set(b.instancia, atual); } return [...mapa.values()].sort((a, b) => …"
    },
    {
     "file": "src/pages/admin-telemetria/telemetryUtils.tsx",
@@ -197121,6 +197174,50 @@
     "name": "motor pronto e fila com falha = atenção; fila limpa = ok"
    },
    {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "mapMetricasEnvio"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "rejeita corpo sem totals (não inventa zeros)"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "latência nula continua nula (não vira 0 ms)"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "numéricos vindos como texto do PostgREST (numeric) viram número"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "mapMetricasOperacao"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "exige as duas listas"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "espera nula fica nula; conexão sem nome ganha rótulo"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "mapSerieAutenticacao"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "só aceita lista"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "janelaDaSerieAuth"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+    "name": "24h fica 24h; 7d e 30d usam 7d (a série não tem 30 dias)"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useReparoAudios.test.ts",
     "name": "mapReparoAudios"
    },
@@ -221767,6 +221864,42 @@
    {
     "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
     "name": "fila limpa com motor pronto diz que está em dia e não inventa espera"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "OperationsMetricsPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "mostra envio, volume por conexão, espera por fila e autenticação com os números do banco"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "chama as três RPCs com o período padrão de 24h"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "30 dias: ops_metrics recebe 720, a série cai para 7d e a tela avisa, e o pedido de envio fica dentro do limite do banco"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "recusa 42501 vira "
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "um bloco que falha não derruba os outros"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "corpo fora do contrato é erro, não zero"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "período sem mensagens diz que não há registro, e latência ausente aparece como traço"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+    "name": "fila sem resposta no período mostra traço, não "
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
@@ -367056,6 +367189,55 @@
     "useMatrizDeIdentidades"
    ]
   },
+  "src/hooks/admin/useMetricasOperacao.ts": {
+   "path": "src/hooks/admin/useMetricasOperacao.ts",
+   "lines": 261,
+   "exports": [
+    "type JanelaMetricas",
+    "const JANELAS",
+    "interface EnvioPorStatus",
+    "interface EnvioPorConexao",
+    "interface MetricasEnvio",
+    "interface OperacaoConexao",
+    "interface OperacaoFila",
+    "interface MetricasOperacao",
+    "interface BaldeAutenticacao",
+    "function mapMetricasEnvio",
+    "function mapMetricasOperacao",
+    "function mapSerieAutenticacao",
+    "function janelaDaSerieAuth",
+    "function useMetricasOperacao"
+   ],
+   "rpc": [
+    "get_send_metrics",
+    "instance_auth_event_series",
+    "ops_metrics"
+   ],
+   "errors": [
+    "As falhas de autenticação vieram fora do formato esperado.",
+    "As métricas de envio vieram fora do formato esperado.",
+    "O volume por conexão e a espera por fila vieram fora do formato esperado."
+   ],
+   "enums": [
+    {
+     "name": "JanelaMetricas",
+     "values": "24h | 7d | 30d"
+    }
+   ],
+   "params": [
+    {
+     "name": "HORA_MS",
+     "value": "3"
+    },
+    {
+     "name": "FOLGA_30D_MS",
+     "value": "5"
+    }
+   ],
+   "hooks": [
+    "useMetricasOperacao"
+   ]
+  },
   "src/hooks/admin/useReparoAudios.ts": {
    "path": "src/hooks/admin/useReparoAudios.ts",
    "lines": 187,
@@ -367258,6 +367440,24 @@
     "integração desligada é estado, não defeito — e conta o que ficou guardado",
     "tarefa automática desativada aparece como parado",
     "motor pronto e fila com falha = atenção; fila limpa = ok"
+   ]
+  },
+  "src/hooks/admin/__tests__/useMetricasOperacao.test.ts": {
+   "path": "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "mapMetricasEnvio",
+    "rejeita corpo sem totals (não inventa zeros)",
+    "latência nula continua nula (não vira 0 ms)",
+    "numéricos vindos como texto do PostgREST (numeric) viram número",
+    "mapMetricasOperacao",
+    "exige as duas listas",
+    "espera nula fica nula; conexão sem nome ganha rótulo",
+    "mapSerieAutenticacao",
+    "só aceita lista",
+    "janelaDaSerieAuth",
+    "24h fica 24h; 7d e 30d usam 7d (a série não tem 30 dias)"
    ]
   },
   "src/hooks/admin/__tests__/useReparoAudios.test.ts": {
@@ -403641,7 +403841,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 219,
+   "lines": 225,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -405221,6 +405421,23 @@
     "Mostra apenas se o segredo EXISTE — nenhum valor de credencial chega ao navegador."
    ]
   },
+  "src/pages/admin-telemetria/OperationsMetricsPanel.tsx": {
+   "path": "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+   "lines": 261,
+   "exports": [
+    "function OperationsMetricsPanel"
+   ],
+   "errors": [
+    " className="
+   ],
+   "calc_fns": [
+    {
+     "name": "totaisPorInstancia",
+     "params": "serie: BaldeAutenticacao[]",
+     "body": "const mapa = new Map<string, { instancia: string; falhasAutenticacao: number; desconectadas: number; erros: number; total: number }>(); for (const b of serie) { const atual = mapa.get(b.instancia) ?? { instancia: b.instancia, falhasAutenticacao: 0, desconectadas: 0, erros: 0, total: 0 }; atual.falhasAutenticacao += b.falhasAutenticacao; atual.desconectadas += b.desconectadas; atual.erros += b.erros; atual.total += b.total; mapa.set(b.instancia, atual); } return [...mapa.values()].sort((a, b) => …"
+    }
+   ]
+  },
   "src/pages/admin-telemetria/TelemetryStatsCards.tsx": {
    "path": "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "lines": 61,
@@ -405351,6 +405568,29 @@
     "integração desligada aparece como estado, não como falha",
     "motor pronto e fila com item preso: volta a ser atenção, com a espera",
     "fila limpa com motor pronto diz que está em dia e não inventa espera"
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
+   "lines": 175,
+   "is_test": true,
+   "errors": [
+    ").length).toBe(2)); // volume + espera, mesma RPC\n    expect(screen.getAllByRole(",
+    ").length).toBeGreaterThan(0));\n    const alerta = screen.getAllByRole(",
+    ")[0].textContent).not.toContain(",
+    ")[0].textContent).toContain(",
+    ")[0];\n    expect(alerta.textContent).toContain("
+   ],
+   "tests": [
+    "OperationsMetricsPanel",
+    "mostra envio, volume por conexão, espera por fila e autenticação com os números do banco",
+    "chama as três RPCs com o período padrão de 24h",
+    "30 dias: ops_metrics recebe 720, a série cai para 7d e a tela avisa, e o pedido de envio fica dentro do limite do banco",
+    "recusa 42501 vira ",
+    "um bloco que falha não derruba os outros",
+    "corpo fora do contrato é erro, não zero",
+    "período sem mensagens diz que não há registro, e latência ausente aparece como traço",
+    "fila sem resposta no período mostra traço, não "
    ]
   },
   "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts": {
@@ -441421,10 +441661,32 @@
   }
  },
  "git": {
-  "sha": "7fe3bf8f68677335fed6340fbde13db6a710cee8",
+  "sha": "8a5d53adae896b3cde6692d179331e3e17db8c8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8a5d53a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)",
+    "files": [
+     "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
+     "src/hooks/admin/useMetricasOperacao.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "778b71b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Guard do dashboard volta a provar a definição vigente de dashboard_contact_counts (#3728)",
+    "files": [
+     "scripts/db-audit/dashboard-rls-authorization.test.sh"
+    ]
+   },
    {
     "sha": "7fe3bf8",
     "date": "2026-12-07",
@@ -442009,40 +442271,16 @@
      "src/components/admin/useAdminData.ts",
      "src/hooks/admin/useMatrizDeIdentidades.ts"
     ]
-   },
-   {
-    "sha": "c1853a3",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore(pagamentos): remove o resíduo órfão do módulo já desligado (#3685)",
-    "files": [
-     "src/components/payments/PaymentLinksView.tsx",
-     "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-     "src/hooks/payments/usePaymentLinks.ts"
-    ]
-   },
-   {
-    "sha": "4821c4d",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Aba Acessos na Supervisão: tentativas de login e desbloqueio de atendente (#3673)",
-    "files": [
-     "src/components/admin/AcessosTab.tsx",
-     "src/components/admin/SupervisaoView.tsx",
-     "src/components/admin/__tests__/AcessosTab.test.tsx",
-     "src/components/admin/__tests__/SupervisaoView.test.tsx",
-     "src/components/admin/useBloqueiosDeLogin.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "ESTADO.md",
+    "src/pages/AdminTelemetriaPage.tsx",
     3
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
-    2
+    "ESTADO.md",
+    3
    ],
    [
     "scripts/automation.config.json",
@@ -442101,19 +442339,19 @@
     2
    ],
    [
-    "src/components/security/SecurityCleanupPanel.tsx",
+    "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
     1
    ],
    [
-    "src/components/security/SecurityView.tsx",
+    "src/hooks/admin/useMetricasOperacao.ts",
     1
    ],
    [
-    "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
     1
    ],
    [
-    "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+    "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
     1
    ]
   ]

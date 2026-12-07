@@ -8320,6 +8320,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
   ],
+  "src/hooks/admin/useMetricasOperacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
   "src/hooks/admin/useReparoAudios.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
@@ -10925,6 +10929,7 @@
    "src/pages/admin-telemetria/AudioRepairPanel.tsx",
    "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+   "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
    "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "src/pages/admin-telemetria/TelemetryTable.tsx",
    "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
@@ -11107,6 +11112,12 @@
    "src/hooks/admin/useCrmSyncHealth.ts",
    "src/lib/formatDuration.ts",
    "src/pages/admin-telemetria/telemetryUtils.tsx"
+  ],
+  "src/pages/admin-telemetria/OperationsMetricsPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useMetricasOperacao.ts",
+   "src/lib/formatDuration.ts"
   ],
   "src/pages/admin-telemetria/TelemetryStatsCards.tsx": [
    "src/components/ui/card.tsx"

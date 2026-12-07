@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7fe3bf8f68` · branch `main` · 2026-12-07 05:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a5d53adae` · branch `main` · 2026-12-07 07:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1766,6 +1766,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CHAVE_KILL_SWITCH_IA | 'admin-ai-kill-switch' | `src/hooks/admin/useAiKillSwitch.ts` |
 | CrmSyncGravidade | parado \| desligado \| atencao \| ok | `src/hooks/admin/useCrmSyncHealth.ts` |
 | CHAVE_MATRIZ_DE_IDENTIDADES | 'admin-identity-matrix' | `src/hooks/admin/useMatrizDeIdentidades.ts` |
+| JanelaMetricas | 24h \| 7d \| 30d | `src/hooks/admin/useMetricasOperacao.ts` |
 | OPEN_CONVERSATION_STATUSES | 'open', 'waiting', 'pending' | `src/hooks/admin/useSupervisorQueue.ts` |
 | CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS | 'admin-departments-overview' | `src/hooks/admin/useVisaoGeralDeDepartamentos.ts` |
 | AGENT_WORKLOAD_KEY | 'agents-workload' | `src/hooks/agents/useAgentWorkload.ts` |
@@ -1934,8 +1935,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DEPARTMENT_AUDIT_ACTIONS | 'accept_invite', 'create_invite', 'join_department', 'leave_department', 'remove_member', 'update_settings', 'delete_department', 'create_department', 'update_role', 'kick_member', 'create_group', 'delete_group', 'whatsapp_updated', 'access_requested', 'invite_created', 'invite_revoked', 'invite_acc … | `src/hooks/team-chat/teamChatTypes.ts` |
 | TeamMessageStatusType | sending \| sent \| delivered \| read \| failed \| deleted | `src/hooks/team-chat/teamMessageStatus.ts` |
 | TeamFileKind | image \| document \| audio \| other | `src/hooks/team-chat/useTeamFiles.ts` |
-| TEAM_FILE_REACTION_MEDIA_TYPES | 'sticker', 'emoji', 'audio_meme' | `src/hooks/team-chat/useTeamFiles.ts` |
-| … +182 linhas — lista completa em `context.json` | | |
+| … +183 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3242,6 +3242,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const dominio = normalizarDominio(bruto); if (!dominio) return 'Informe um domínio, por exemplo empresa.com.br'; if (dominio.includes('@')) return 'Informe apenas o domínio, sem o e-mail (ex.: empresa.com.br)'; if (!DOMINIO_VALIDO.test(dominio)) { return 'Domínio inválido: use letras, números, hífen e ponto (ex.: empresa.com.br)'; } if (existentes.includes(dominio)) return `${dominio} já está na lista`; return null;
   ```
+- **totaisPorInstancia(serie: BaldeAutenticacao[])** — `src/pages/admin-telemetria/OperationsMetricsPanel.tsx`
+  ```
+  const mapa = new Map<string, { instancia: string; falhasAutenticacao: number; desconectadas: number; erros: number; total: number }>(); for (const b of serie) { const atual = mapa.get(b.instancia) ?? { instancia: b.instancia, falhasAutenticacao: 0, desconectadas: 0, erros: 0, total: 0 }; atual.falhasAutenticacao += b.falhasAutenticacao; atual.desconectadas += b.desconectadas; atual.erros += b.erros; atual.total += b.total; mapa.set(b.instancia, atual); } return [...mapa.values()].sort((a, b) => …
+  ```
 - **computeTopOffenders(rows: { rpc_name: string | null; table_name: string | null; duration_ms: number }[])** — `src/pages/admin-telemetria/telemetryUtils.tsx`
   ```
   const tableStats = new Map<string, { count: number; totalMs: number; maxMs: number }>(); for (const r of rows) { const key = r.rpc_name || r.table_name || "unknown"; const prev = tableStats.get(key) || { count: 0, totalMs: 0, maxMs: 0 }; tableStats.set(key, { count: prev.count + 1, totalMs: prev.totalMs + r.duration_ms, maxMs: Math.max(prev.maxMs, r.duration_ms), }); } return [...tableStats.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 8);
@@ -3986,7 +3990,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BAR_WIDTH` | `3` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `BAR_GAP` | `2` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
 | `TARGET_UPDATE_INTERVAL_MS` | `120` | `src/components/voice/AudioFrequencyVisualizer.tsx` |
-| … +777 linhas — lista completa em `context.json` | | |
+| … +779 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4740,7 +4744,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1916 linhas — lista completa em `context.json` | |
+| … +1920 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4817,7 +4821,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23913 testes em 2567 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23933 testes em 2569 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5121,7 +5125,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
 | `src/lib/audio/__tests__/gravacaoFormato.test.ts` | 17 | escolherMimeGravacao · escolhe webm/opus quando o navegador suporta (Chrome/Edge/Firefox) · escolhe audio/mp4 no Safari, que recusa webm · devolve null quando nenhum formato da lista é suportado (navegador decide o padrão) … |
 | `supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts` | 17 | requestId válido é aceito nos quatro schemas · requestId malformado é rejeitado (não é ecoado como lixo) · cliente ANTIGO (sem requestId/contextVersion) continua aceito — compatibilidade · periodKey (nome canônico do frontend) é aceito como apelido da versão de contexto … |
-| … +2267 linhas — lista completa em `context.json` | | |
+| … +2269 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

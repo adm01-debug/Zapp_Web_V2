@@ -911,7 +911,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 432,
+   "usado_por": 433,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -3252,7 +3252,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/dashboard",
     "components/queues",
@@ -4903,7 +4903,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",

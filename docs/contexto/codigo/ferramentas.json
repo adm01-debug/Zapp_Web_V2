@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4715)",
+   "TypeScript (4719)",
    "Markdown (4015)",
    "SQL (3108)",
    "JSON (1939)",
@@ -2988,11 +2988,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 150
+    "ocorrencias": 151
    },
    {
     "papel": "status",
-    "ocorrencias": 131
+    "ocorrencias": 132
    },
    {
     "papel": "admin",
@@ -3016,7 +3016,7 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 22
+    "ocorrencias": 23
    },
    {
     "papel": "region",
@@ -3071,16 +3071,16 @@
     "ocorrencias": 10
    },
    {
+    "papel": "note",
+    "ocorrencias": 10
+   },
+   {
     "papel": "radio",
     "ocorrencias": 10
    },
    {
     "papel": "system",
     "ocorrencias": 10
-   },
-   {
-    "papel": "note",
-    "ocorrencias": 9
    },
    {
     "papel": "combobox",
@@ -3337,6 +3337,7 @@
    "count_searchbox_sessions_this_month",
    "effective_role",
    "has_role",
+   "instance_auth_event_series",
    "is_account_locked",
    "is_admin",
    "is_admin_or_supervisor",

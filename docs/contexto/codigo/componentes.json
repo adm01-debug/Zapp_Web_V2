@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 945,
+ "total": 946,
  "orfaos": 32,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -13757,7 +13757,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 430,
+   "usado_por": 431,
    "orfao": false
   },
   {
@@ -13792,7 +13792,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 214,
+   "usado_por": 215,
    "orfao": false
   },
   {
@@ -15276,6 +15276,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+   "exports": [
+    "OperationsMetricsPanel"
+   ],
+   "export_default": null,
+   "linhas": 261,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useMetricasOperacao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "exports": [
     "TelemetryStatsCards"
@@ -15452,7 +15468,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 219,
+   "linhas": 225,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

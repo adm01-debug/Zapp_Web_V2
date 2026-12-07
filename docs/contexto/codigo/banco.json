@@ -33551,6 +33551,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_send_metrics",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_talkx_cron_secret",
    "definida": true,
    "usada_em": 1
@@ -33624,6 +33629,11 @@
    "nome": "ingest_inbound_message",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "instance_auth_event_series",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "is_account_locked",
@@ -33817,6 +33827,11 @@
   },
   {
    "nome": "nps_metrics",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "ops_metrics",
    "definida": true,
    "usada_em": 1
   },

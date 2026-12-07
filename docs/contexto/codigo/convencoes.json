@@ -8,11 +8,11 @@
   ],
   "componentes": [
    "src/components (903)",
-   "src/pages (33)",
+   "src/pages (34)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (481)",
+   "src/hooks (482)",
    "src/components (73)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2217)",
+   "co-localizado (__tests__) (2219)",
    "outro (263)",
    "co-localizado (*.test) (212)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 75,
  "extensao_componentes": [
-  ".tsx (945)"
+  ".tsx (946)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)",
+   "Guard do dashboard volta a provar a definição vigente de dashboard_contact_counts (#3728)",
    "feat(security): painel para limpar os registros antigos de segurança (#3722)",
    "Reparo de áudios recebidos ganha tela: aba \"Áudios recebidos\" em /admin/telemetria (#3719)",
-   "Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)",
-   "Desliga a limpeza de 730 dias do Zapp: histórico de interações guardado para sempre (#3714)",
-   "Auditoria de UX de navegação: 329 achados verificados com evidência arquivo:linha (#3710)"
+   "Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
