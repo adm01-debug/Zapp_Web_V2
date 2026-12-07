@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { fromTable } from '@/lib/supabaseHelpers';
 import { supabase } from '@/integrations/supabase/client';
 import { SUPABASE_URL } from '@/config/supabase';
-import type { Database } from '@/integrations/supabase/types';
+import type { Database, Json } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { toast } from 'sonner';
 import { fetchConversionRanking, type TalkXTemplateConversionState } from './useTalkXTemplatesConversion';
@@ -407,11 +407,17 @@ export function useTalkXTemplates() {
       media_type: variant.media_type ?? null,
       weight: variant.weight,
     }));
-    const { data, error } = await supabase.rpc('save_talkx_template_variants', {
+    // PostgreSQL aceita NULL em `p_expected_updated_at` (a função não é STRICT), mas o
+    // typegen não representa nulabilidade de argumentos sem default.
+    const args = {
       p_template_id: templateId,
       p_expected_updated_at: expectedUpdatedAt ?? null,
       p_variants: payload,
-    });
+    };
+    const { data, error } = await supabase.rpc(
+      'save_talkx_template_variants',
+      args as unknown as { p_template_id: string; p_expected_updated_at: string; p_variants: Json },
+    );
     if (error) throw new Error(`Erro ao salvar variantes: ${error.message}`);
     let result: Record<string, unknown>;
     try {
