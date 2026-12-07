@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73994d12376aabfc4d1d37be72e8d9b70b662481",
+  "commit": "0fa5432b86b853ed4979a74a271828ae14286963",
   "branch": "main",
-  "data_commit": "2026-12-07T07:51:50-03:00",
+  "data_commit": "2026-12-07T09:04:00-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0fa5432b",
+    "data": "2026-12-07",
+    "assunto": "Sincronização com o CRM: o cron dizia \"sucesso\" a cada 2 min sem nunca processar os 474 itens da fila (#3730)"
+   },
    {
     "sha": "73994d12",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "ef352442",
     "data": "2026-12-06",
     "assunto": "Pausar e liberar o robô pelo cabeçalho da conversa (IA-108) (#3688)"
-   },
-   {
-    "sha": "b8f4288c",
-    "data": "2026-12-06",
-    "assunto": "Configurações do Talk X mostram o motor: se o agendador parou, agora aparece na tela (#3692)"
    }
   ],
-  "arquivos_mudados_7d": 1105,
+  "arquivos_mudados_7d": 1106,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15119,
+  "arquivos_total": 15120,
   "arquivos_codigo": 5383,
   "linhas_codigo": 988420,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 571,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1205,
+  "migrations": 1206,
   "cron_jobs": 35,
   "testes": 2972,
   "workflows": 26,
