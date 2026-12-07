@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0fa5432b86b853ed4979a74a271828ae14286963",
+  "commit": "4de1ef358dd34147e25506cd217f35d763e740eb",
   "branch": "main",
-  "data_commit": "2026-12-07T09:04:00-03:00",
+  "data_commit": "2026-12-07T10:24:15-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4de1ef35",
+    "data": "2026-12-07",
+    "assunto": "Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)"
+   },
    {
     "sha": "0fa5432b",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "ac49fc1e",
     "data": "2026-12-06",
     "assunto": "Bloquear contato passa a gravar o estado no banco e o menu alterna para Desbloquear (#3687)"
-   },
-   {
-    "sha": "ef352442",
-    "data": "2026-12-06",
-    "assunto": "Pausar e liberar o robô pelo cabeçalho da conversa (IA-108) (#3688)"
    }
   ],
-  "arquivos_mudados_7d": 1106,
+  "arquivos_mudados_7d": 1107,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 789
+    "mudancas": 788
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 272
+    "mudancas": 273
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15120,
+  "arquivos_total": 15121,
   "arquivos_codigo": 5383,
-  "linhas_codigo": 988420,
+  "linhas_codigo": 988428,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -326,7 +326,7 @@
   "hooks": 571,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1206,
+  "migrations": 1207,
   "cron_jobs": 35,
   "testes": 2972,
   "workflows": 26,
@@ -832,7 +832,7 @@
   },
   "supabase/functions": {
    "arquivos": 460,
-   "linhas": 138849
+   "linhas": 138857
   },
   "tailwind.config.ts": {
    "arquivos": 1,

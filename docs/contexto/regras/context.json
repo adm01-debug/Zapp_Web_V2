@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0fa5432b86b853ed4979a74a271828ae14286963",
+  "sha": "4de1ef358dd34147e25506cd217f35d763e740eb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 12:11 UTC",
-  "files_total": 14968,
-  "code_files": 8469,
-  "code_lines": 1272251
+  "generated_at": "2026-12-07 13:29 UTC",
+  "files_total": 14969,
+  "code_files": 8470,
+  "code_lines": 1272297
  },
  "version": "1.3.2",
- "facts_hash": "9f02dd2b1e5fa383",
+ "facts_hash": "2f067afab292863d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3113,
+   ".sql": 3114,
    ".tsx": 2578,
    ".ts": 2149,
    ".mjs": 502,
@@ -29908,10 +29908,10 @@
     "args": "p_id uuid, p_lease_token uuid, p_error_code text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rows integer; v_terminal boolean := p_error_code IN ('CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH'); BEGIN UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal OR attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = now() + make_interval(secs => LEAST( 3600, (power(2, GREATEST(0, LEAST(attempt_count, 10) - 1)) * 30)::integer )), locked_at = NULL, locked_by = NULL, lease_token = NULL, last_error_code = left(p_error_code, 100), updated_at = now() WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; GET DIAGNOSTICS v_rows = ROW_COUNT; IF v_rows <> 1 THEN RAISE EXCEPTION 'crm_sync_outbox_lease_lost' USING ERRCODE = 'P0002' …",
+    "body": "DECLARE v_rows integer; v_terminal boolean := p_error_code IN ( 'CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH', 'CRM_CONTACT_NOT_FOUND', 'CRM_ALREADY_SYNCED' ); BEGIN UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal OR attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = now() + make_interval(secs => LEAST( 3600, (power(2, GREATEST(0, LEAST(attempt_count, 10) - 1)) * 30)::integer )), locked_at = NULL, locked_by = NULL, lease_token = NULL, last_error_code = left(p_error_code, 100), updated_at = now() WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; GET DIAGNOSTICS v_rows = ROW_COUNT; IF v_rows <> 1 THEN RAISE EXCEPTION 'cr …",
     "raises": [
      "crm_sync_outbox_lease_lost"
     ],
@@ -49838,6 +49838,7 @@
    "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
    "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
    "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql",
+   "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -65853,6 +65854,22 @@
     "src": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -66348,11 +66365,6 @@
    {
     "function": "upsert_crm_contact_link_guarded",
     "msg": "crm_contact_link_conflict",
-    "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql"
-   },
-   {
-    "function": "fail_crm_sync_outbox",
-    "msg": "crm_sync_outbox_lease_lost",
     "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql"
    },
    {
@@ -71469,6 +71481,11 @@
     "function": "trigger_crm_sync_outbox",
     "msg": "crm_sync_outbox: integracao ligada na flag, % item(ns) na fila e segredos do Vault ausentes (crm_sync_outbox_url / crm_sync_outbox_cron_secret) — registre os segredos ou desligue a flag crm.integration",
     "src": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
+   },
+   {
+    "function": "fail_crm_sync_outbox",
+    "msg": "crm_sync_outbox_lease_lost",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
    },
    {
     "function": "espera_contem",
@@ -80592,7 +80609,7 @@
   {
    "module": "supabase/functions",
    "files": 460,
-   "lines": 138849,
+   "lines": 138857,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -80831,8 +80848,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1206,
-   "lines": 122640,
+   "files": 1207,
+   "lines": 122678,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -99060,6 +99077,14 @@
    {
     "file": "supabase/functions/_shared/copilot-tick.ts",
     "msg": "COPILOT_WRITE_FAILED"
+   },
+   {
+    "file": "supabase/functions/_shared/crm-integration-contract.ts",
+    "msg": "CRM_ALREADY_SYNCED"
+   },
+   {
+    "file": "supabase/functions/_shared/crm-integration-contract.ts",
+    "msg": "CRM_CONTACT_NOT_FOUND"
    },
    {
     "file": "supabase/functions/_shared/crm-integration-contract.ts",
@@ -251121,10 +251146,10 @@
     "args": "p_id uuid, p_lease_token uuid, p_error_code text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rows integer; v_terminal boolean := p_error_code IN ('CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH'); BEGIN UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal OR attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = now() + make_interval(secs => LEAST( 3600, (power(2, GREATEST(0, LEAST(attempt_count, 10) - 1)) * 30)::integer )), locked_at = NULL, locked_by = NULL, lease_token = NULL, last_error_code = left(p_error_code, 100), updated_at = now() WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; GET DIAGNOSTICS v_rows = ROW_COUNT; IF v_rows <> 1 THEN RAISE EXCEPTION 'crm_sync_outbox_lease_lost' USING ERRCODE = 'P0002' …",
+    "body": "DECLARE v_rows integer; v_terminal boolean := p_error_code IN ( 'CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH', 'CRM_CONTACT_NOT_FOUND', 'CRM_ALREADY_SYNCED' ); BEGIN UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal OR attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = now() + make_interval(secs => LEAST( 3600, (power(2, GREATEST(0, LEAST(attempt_count, 10) - 1)) * 30)::integer )), locked_at = NULL, locked_by = NULL, lease_token = NULL, last_error_code = left(p_error_code, 100), updated_at = now() WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; GET DIAGNOSTICS v_rows = ROW_COUNT; IF v_rows <> 1 THEN RAISE EXCEPTION 'cr …",
     "raises": [
      "crm_sync_outbox_lease_lost"
     ],
@@ -258614,11 +258639,6 @@
     "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql"
    },
    {
-    "function": "fail_crm_sync_outbox",
-    "msg": "crm_sync_outbox_lease_lost",
-    "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql"
-   },
-   {
     "function": "cleanup_crm_sync_outbox",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql"
@@ -263732,6 +263752,11 @@
     "function": "trigger_crm_sync_outbox",
     "msg": "crm_sync_outbox: integracao ligada na flag, % item(ns) na fila e segredos do Vault ausentes (crm_sync_outbox_url / crm_sync_outbox_cron_secret) — registre os segredos ou desligue a flag crm.integration",
     "src": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
+   },
+   {
+    "function": "fail_crm_sync_outbox",
+    "msg": "crm_sync_outbox_lease_lost",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
    },
    {
     "function": "espera_contem",
@@ -272642,6 +272667,7 @@
    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
    "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
    "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql",
+   "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -288892,6 +288918,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
    },
    {
     "kind": "grant",
@@ -412457,7 +412499,7 @@
   },
   "supabase/functions/_shared/crm-integration-contract.ts": {
    "path": "supabase/functions/_shared/crm-integration-contract.ts",
-   "lines": 195,
+   "lines": 203,
    "exports": [
     "const CRM_RPC_ALLOWLIST",
     "const CRM_TABLE_ALLOWLIST",
@@ -412478,6 +412520,8 @@
     "function validateRpc"
    ],
    "errors": [
+    "CRM_ALREADY_SYNCED",
+    "CRM_CONTACT_NOT_FOUND",
     "CRM_INVALID_RESPONSE",
     "CRM_NOT_SYNCED"
    ],
@@ -438824,6 +438868,11 @@
    "lines": 71,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql": {
+   "path": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
+   "lines": 38,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -442862,10 +442911,21 @@
   }
  },
  "git": {
-  "sha": "0fa5432b86b853ed4979a74a271828ae14286963",
+  "sha": "4de1ef358dd34147e25506cd217f35d763e740eb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4de1ef3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/crm-integration-contract.ts",
+     "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
+    ]
+   },
    {
     "sha": "0fa5432",
     "date": "2026-12-07",
@@ -443459,25 +443519,12 @@
      "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
      "src/hooks/contacts/useContactsStatsSeries.ts"
     ]
-   },
-   {
-    "sha": "835fa2d",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)",
-    "files": [
-     "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
-     "src/hooks/admin/useCrmSyncHealth.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/AdminTelemetriaPage.tsx",
-    5
+    4
    ],
    [
     "ESTADO.md",
@@ -443516,20 +443563,16 @@
     2
    ],
    [
-    "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
-    2
+    "supabase/deployment-manifest.json",
+    1
    ],
    [
-    "src/hooks/admin/useCrmSyncHealth.ts",
-    2
+    "supabase/functions/_shared/crm-integration-contract.ts",
+    1
    ],
    [
-    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-    2
+    "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
+    1
    ],
    [
     "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql",
@@ -443553,6 +443596,10 @@
    ],
    [
     "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
+    1
+   ],
+   [
+    "src/components/admin/CronJobsTab.tsx",
     1
    ]
   ]

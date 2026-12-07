@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0fa5432b86` · branch `main` · 2026-12-07 12:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4de1ef358d` · branch `main` · 2026-12-07 13:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -923,7 +923,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `upsert_crm_contact_link_guarded` | contact_not_found | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
 | `upsert_crm_contact_link_guarded` | crm_contact_link_conflict | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
 | `upsert_crm_contact_link_guarded` | crm_contact_link_conflict | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
-| `fail_crm_sync_outbox` | crm_sync_outbox_lease_lost | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
 | `cleanup_crm_sync_outbox` | insufficient_privilege | `supabase/migrations/20260909120000_validate_crm_outbox_acl_and_atomic_merge.sql` |
 | `validate_talkx_template_input` | invalid_talkx_template | `supabase/migrations/20260909210000_canonicalize_talkx_template_history.sql` |
 | `increment_talkx_template_use` | authentication_required | `supabase/migrations/20260909210000_canonicalize_talkx_template_history.sql` |
@@ -1207,6 +1206,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_team_inbox` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | p_type must be ''sent'' or ''received'', got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `prevent_conversation_task_field_forgery` | Sem permissao para atribuir este contato a task | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | … +766 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -4749,7 +4749,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1924 linhas — lista completa em `context.json` | |
+| … +1926 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
