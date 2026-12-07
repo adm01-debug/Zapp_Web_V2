@@ -14253,6 +14253,7 @@ export type Database = {
       }
       get_ai_jobs_cron_secret: { Args: never; Returns: string }
       get_ai_usage_outbox_drain_cron_secret: { Args: never; Returns: string }
+      get_auto_close_conversations_cron_secret: { Args: never; Returns: string }
       get_avatars_refresh_cron_secret: { Args: never; Returns: string }
       get_channel_credentials: {
         Args: { _connection_id: string }
@@ -16310,6 +16311,7 @@ export type Database = {
           previous_status: string
         }[]
       }
+      trigger_auto_close_conversations: { Args: never; Returns: undefined }
       trigger_ai_jobs_tick: { Args: never; Returns: undefined }
       trigger_crm_sync_outbox: { Args: never; Returns: number }
       trigger_due_scheduled_report_configs: { Args: never; Returns: undefined }
