@@ -70,7 +70,7 @@ const fontes = vi.hoisted(() => ({
   emailUnread: { count: 0, status: 'ok' as 'loading' | 'ok' | 'erro' },
   useUnreadEmailCount: vi.fn(),
 }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItemsBadge: () => fontes.badgeInfo.count,
   useMyWorkItemsBadgeInfo: () => fontes.badgeInfo,
 }));

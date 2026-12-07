@@ -17,7 +17,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { PromessaTarefaRascunho } from '../PromessaTarefaRascunho';
 import { promiseTaskKey } from '@/lib/tasks/promiseTaskKey';
-import { TAREFA_CRIADA_TOAST_ID } from '@/hooks/tasks/useMyWorkItems';
+import { TAREFA_CRIADA_TOAST_ID } from '@/integrations/promo-tarefas';
 
 function montar(onClose = vi.fn()) {
   const qc = makeQueryClient();

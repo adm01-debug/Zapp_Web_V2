@@ -25,7 +25,7 @@ import {
 import type { ForwardCallback } from '@/hooks/chat/useForwardMessage';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useWhisperMessagesMutation, type MotivoRecusaSussurro } from '@/hooks/chat/useWhisperMessagesMutation';
-import { useMyWorkItems, tomorrowAtNine } from '@/hooks/tasks/useMyWorkItems';
+import { useMyWorkItems, tomorrowAtNine } from '@/integrations/promo-tarefas';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { CHAR_LIMIT } from './useChatInputLogic';
 import { sendQueue } from '@/hooks/chat/sendQueue';

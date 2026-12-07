@@ -45,7 +45,7 @@ vi.mock('@/components/notifications/PushNotificationToggle', () => ({ PushNotifi
 vi.mock('@/components/notifications/ScreenProtectionToggle', () => ({ ScreenProtectionToggle: () => null }));
 vi.mock('@/components/notifications/SoundVolumeControl', () => ({ SoundVolumeControl: () => null }));
 vi.mock('@/components/notifications/NotificationsPopover', () => ({ NotificationsPopover: () => null }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItemsBadge: () => 0,
   useMyWorkItemsBadgeInfo: () => ({ count: 0, hasOverdue: false }),
 }));

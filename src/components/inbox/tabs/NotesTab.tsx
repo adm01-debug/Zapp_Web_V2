@@ -11,11 +11,10 @@ import { HOVER_REVEAL_TAP } from '../hoverActions';
 import { calendarDayKey, parseDayKey } from '@/lib/localDay';
 import { toast } from '@/hooks/ui/use-toast';
 import { useContactNotes, type ContactNote, type ContactNoteCategory } from '@/hooks/crm/useContactNotes';
-import { useMyWorkItems } from '@/hooks/tasks/useMyWorkItems';
+import { useMyWorkItems, QuickAdd } from '@/integrations/promo-tarefas';
 import { useContactSummaryNote } from '@/hooks/crm/useContactSummaryNote';
 import { SectionCard } from './SectionCard';
 import type { KpiTone } from './KpiStrip';
-import { QuickAdd } from '@/components/tasks/shared/QuickAdd';
 import type { ConversationTab } from '../chat/ConversationTabs';
 
 interface NotesTabProps {
