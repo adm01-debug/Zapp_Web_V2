@@ -51324,9 +51324,13 @@
             {
               "file": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -51405,21 +51409,25 @@
             {
               "file": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Painel admin (Tarefas agendadas): devolve TODOS os jobs do pg_cron com a ultima execucao; `permitido` marca os que admin_toggle_cron_job aceita ligar/desligar (allow-list fixa). SECURITY DEFINER com guarda is_admin(auth.uid()).",
+        "comment": "Agenda do pg_cron para a aba \"Tarefas agendadas\" (2026-12-07): por job, ultima execucao mais runs_24h, failures_24h, failures_7d, last_failure_at e last_failure_message (ultima execucao nao bem-sucedida dos 7 dias). O comando SQL do job NUNCA entra no retorno. Somente admin (is_admin); EXECUTE fechado a PUBLIC/anon.",
         "config": [
-          "search_path=pg_catalog, public, cron"
+          "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c1f619bc6e1446a1",
-        "execute_api_roles": "authenticated",
+        "definition_sha": "1517c3c393abed07",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -51427,7 +51435,7 @@
         "leakproof": false,
         "name": "admin_list_cron_jobs",
         "owner": "postgres",
-        "returns": "TABLE(jobname text, schedule text, active boolean, last_status text, last_run_at timestamp with time zone, last_return_message text, permitido boolean)",
+        "returns": "TABLE(jobname text, schedule text, active boolean, last_status text, last_run_at timestamp with time zone, last_return_message text, permitido boolean, runs_24h integer, failures_24h integer, failures_7d integer, last_failure_at timestamp with time zone, last_failure_message text)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -59051,8 +59059,13 @@
       {
         "args": "p_since timestamp with time zone, p_connection_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useMetricasOperacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61125,8 +61138,13 @@
       {
         "args": "p_window text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useMetricasOperacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61312,7 +61330,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 39,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -64367,11 +64385,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/admin/useMetricasOperacao.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261015195448_ops_metrics_rpc.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64824,9 +64846,17 @@
             {
               "file": "supabase/migrations/20261130170000_par078_grant_guard_exec_para_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -65411,9 +65441,13 @@
             {
               "file": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.run_queue_rebalance"
@@ -67376,9 +67410,17 @@
             {
               "file": "supabase/migrations/20261015213324_client_wallet_apply.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.apply_client_wallet",
@@ -67959,11 +68001,17 @@
             {
               "file": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_queue_rebalance_tick"
+          ],
           "triggers": [],
           "views": []
         },
@@ -67984,6 +68032,41 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tick do rebalanceamento de filas (2026-12-07): declara o contexto de servico (role + request.jwt.claim.role = service_role, locais a transacao) e chama public.run_queue_rebalance(). Existe porque o guard resolve_contact_guard_actor recusa o pg_cron (postgres nao e superusuario e nao tem JWT) e set_config('role') e proibido dentro de SECURITY DEFINER. SECURITY INVOKER: quem nao pode assumir service_role recebe \"permission denied to set role\".",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "edf6a1de9cc50104",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "run_queue_rebalance_tick",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -73652,7 +73735,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "10664a0bad38ed1e",
+        "definition_sha": "c384cdd46572c327",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -94436,6 +94519,24 @@
         "statements": 3,
         "statements_sha": "f2526e725e37bb62",
         "version": "20261204190000"
+      },
+      {
+        "name": "auto_close_cron_gateway_headers",
+        "statements": 3,
+        "statements_sha": "dbbb17ba01abdab5",
+        "version": "20261204220000"
+      },
+      {
+        "name": "admin_list_cron_jobs_falhas",
+        "statements": 5,
+        "statements_sha": "0841417671209c38",
+        "version": "20261204230000"
+      },
+      {
+        "name": "run_queue_rebalance_tick",
+        "statements": 5,
+        "statements_sha": "84303aa1d2ac268a",
+        "version": "20261204240000"
       }
     ],
     "policies": [

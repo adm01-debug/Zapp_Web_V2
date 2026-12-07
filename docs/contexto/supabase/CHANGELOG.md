@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 10:16 UTC
+
+- **functions** adicionado (1): `public.run_queue_rebalance_tick()`
+- **functions** alterado (11): `public.admin_cron_jobs_permitidos()`, `public.admin_list_cron_jobs()`, `public.get_send_metrics(p_since timestamp with time zone, p_connection_id uuid)`, `public.instance_auth_event_series(p_window text)`, `public.is_admin(_user_id uuid)`, `public.ops_metrics(p_window_hours integer)`, `public.prevent_contact_assignee_hijack()`, `public.reassign_absent_agents(inactive_minutes integer)`, `public.resolve_contact_guard_actor()`, `public.run_queue_rebalance()`, `public.trigger_auto_close_conversations()`
+- **migrations** adicionado (3): `20261204220000_auto_close_cron_gateway_headers`, `20261204230000_admin_list_cron_jobs_falhas`, `20261204240000_run_queue_rebalance_tick`
+
 ## 2026-12-07 01:30 UTC
 
 - **functions** alterado (2): `public.is_privileged_contact_caller()`, `public.lgpd_purge_por_prazo(p_limit integer)`
