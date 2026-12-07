@@ -15,6 +15,8 @@ import { ServiceStatusSheet } from './kit/ServiceStatusSheet';
 import { useTalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatus';
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
 import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
+import { SegmentVersionsBlock } from './segments/SegmentVersionsBlock';
+import type { TalkXSegmentVersion } from '@/hooks/integrations/useTalkXSegmentVersions';
 import { SegmentAudienceTabs } from './segments/SegmentAudienceTabs';
 import { openContactChat } from '@/lib/openContactChat';
 import { SegmentSideList } from './segments/SegmentSideList';
@@ -411,6 +413,31 @@ export function TalkXSegments({ onUseCampaign }: Props) {
     discardSegmentDraft.mutate(s.id, { onSuccess: () => fecharSeSelecionado(s.id) });
   };
 
+  /**
+   * X110 — carregar uma revisão antiga como rascunho. Não publica: a regra antiga
+   * só entra no ar quando o operador mandar publicar, e a revisão esperada é a de
+   * hoje — quem publicou no meio faz isto voltar `stale_segment` em vez de sobrescrever.
+   */
+  const [restaurandoVersao, setRestaurandoVersao] = useState(false);
+  const carregarVersao = async (alvo: TalkXSegment, version: TalkXSegmentVersion) => {
+    if (restaurandoVersao) return;
+    setRestaurandoVersao(true);
+    try {
+      await saveSegmentDraft.mutateAsync({
+        id: alvo.id,
+        expectedRevision: alvo.revision ?? null,
+        draft: {
+          name: alvo.name,
+          description: alvo.description ?? null,
+          rules: version.rules,
+        },
+      });
+      toast.success(`Versão ${version.version_no} carregada como rascunho. Publique para aplicar.`);
+    } catch (e) {
+      toast.error(`Erro ao carregar a versão: ${e instanceof Error ? e.message : String(e)}`);
+    } finally { setRestaurandoVersao(false); }
+  };
+
   // TL-134: a lista lateral troca de segmento/novo passando pela guarda de edição
   // suja do construtor (diálogo quando há edição não salva; direto quando limpo).
   const guardedOpenNew = () => {
@@ -742,7 +769,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
       {/* Detail rail */}
       <div className="space-y-4 min-w-0">
         {selected ? (
-          <SegmentDetailRail s={selectedSegment!} others={segments.filter((x) => x.id !== selectedSegment!.id)} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} />
+          <SegmentDetailRail s={selectedSegment!} others={segments.filter((x) => x.id !== selectedSegment!.id)} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} onRestoreVersion={(v) => void carregarVersao(selectedSegment!, v)} restoringVersion={restaurandoVersao} />
         ) : (
           <RailCard icon={Bookmark} title="Selecione um segmento" subtitle="Clique em um segmento para ver os detalhes e ações disponíveis.">
             <p className="text-xs text-foreground-secondary">Os segmentos permitem direcionar suas campanhas para grupos específicos de contatos com base em regras de comportamento e dados do CRM.</p>
@@ -911,9 +938,9 @@ function describeRule(rule: SegmentRule): string {
   return `${fieldLabel} ${opLabel} ${rule.value}`;
 }
 
-function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite }: {
+function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite, onRestoreVersion, restoringVersion }: {
   s: TalkXSegment; others: TalkXSegment[]; onEdit: () => void; onCampaign: () => void; onClose: () => void;
-  onFavorite: () => void;
+  onFavorite: () => void; onRestoreVersion: (version: TalkXSegmentVersion) => void; restoringVersion?: boolean;
 }) {
   const { data: est, refetch: refetchEst, isFetching: estFetching } = useAudienceEstimate(s.rules, true);
   const rulesFlat = (s.rules?.groups ?? []).flatMap((g) => g.rules);
@@ -986,6 +1013,8 @@ function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite 
         {/* X157 — tags mais usadas por quem já recebeu campanha deste segmento.
             A RPC `talkx_segment_tags` existia sem nenhuma tela lendo (C-11). */}
         <SegmentTagsBlock segmentId={s.id} />
+        {/* X110 — o histórico era gravado desde a X101 e não tinha leitor. */}
+        <SegmentVersionsBlock segmentId={s.id} currentRevision={s.revision ?? null} onRestore={onRestoreVersion} restoring={restoringVersion} />
         <div className="flex flex-col gap-2 mt-1">
           <PrimaryButton icon={Zap} onClick={onCampaign} disabled={s.status !== 'active'} className="w-full justify-center">Usar em campanha</PrimaryButton>
           {s.status !== 'active' && <p className="text-xs text-destructive text-center">Segmento inativo: não pode ser usado em campanha.</p>}
