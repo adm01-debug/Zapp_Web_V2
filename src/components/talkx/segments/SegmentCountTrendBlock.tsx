@@ -8,8 +8,6 @@ import { TrendingDown, TrendingUp, RefreshCw } from 'lucide-react';
 import { useSegmentCountTrend } from '@/hooks/integrations/useTalkXSegmentCountHistory';
 import { fmtInt } from '../talkxShared';
 
-export { useSegmentCountTrend };
-
 interface Props {
   segmentId: string;
 }

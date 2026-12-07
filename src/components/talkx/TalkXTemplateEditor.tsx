@@ -276,7 +276,7 @@ export function TalkXTemplateEditor({
     try {
       if (activeTemplateId) {
         if (!expectedUpdatedAt) throw new Error('Versão do template indisponível; reabra o editor');
-        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, note: eVersionNote.trim() || null, ...payload });
+        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload, note: eVersionNote.trim() || null });
       }
       else await createTemplate.mutateAsync(payload);
       onClose();

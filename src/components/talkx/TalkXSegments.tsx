@@ -16,7 +16,8 @@ import { useTalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatu
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
 import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
 import { SegmentVersionsBlock } from './segments/SegmentVersionsBlock';
-import { SegmentCountTrendBlock, useSegmentCountTrend } from './segments/SegmentCountTrendBlock';
+import { SegmentCountTrendBlock } from './segments/SegmentCountTrendBlock';
+import { useSegmentCountTrend } from '@/hooks/integrations/useTalkXSegmentCountHistory';
 import type { TalkXSegmentVersion } from '@/hooks/integrations/useTalkXSegmentVersions';
 import { SegmentAudienceTabs } from './segments/SegmentAudienceTabs';
 import { openContactChat } from '@/lib/openContactChat';
