@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 944,
+ "total": 945,
  "orfaos": 32,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -10888,6 +10888,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/security/SecurityCleanupPanel.tsx",
+   "exports": [
+    "SecurityCleanupPanel"
+   ],
+   "export_default": null,
+   "linhas": 105,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useLimpezaSeguranca"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/security/SecurityNotificationsPanel.tsx",
    "exports": [
     "SecurityNotificationsPanel"
@@ -10965,7 +10981,7 @@
     "SecurityView"
    ],
    "export_default": null,
-   "linhas": 283,
+   "linhas": 287,
    "dominio": "components/security",
    "hooks_locais": [
     "useSecurityPushNotifications",
@@ -13741,7 +13757,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 429,
+   "usado_por": 430,
    "orfao": false
   },
   {
@@ -13776,7 +13792,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 214,
    "orfao": false
   },
   {

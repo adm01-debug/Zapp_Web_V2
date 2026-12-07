@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a13706fe2fadb80ae312987c5e6320b3d3ae8cb4",
+  "sha": "7fe3bf8f68677335fed6340fbde13db6a710cee8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 03:51 UTC",
-  "files_total": 14942,
-  "code_files": 8443,
-  "code_lines": 1268707
+  "generated_at": "2026-12-07 05:08 UTC",
+  "files_total": 14946,
+  "code_files": 8447,
+  "code_lines": 1269042
  },
  "version": "1.3.2",
- "facts_hash": "314c1e3ca4feac5c",
+ "facts_hash": "7a5374dc9c250050",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3108,
-   ".tsx": 2568,
-   ".ts": 2138,
+   ".tsx": 2570,
+   ".ts": 2140,
    ".mjs": 502,
    ".py": 125,
    ".cjs": 19,
@@ -75373,7 +75373,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2369,
+  "components_count": 2371,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77412,6 +77412,10 @@
     "file": "src/hooks/security/useContactProtectionPolicy.ts"
    },
    {
+    "name": "useLimpezaSeguranca",
+    "file": "src/hooks/security/useLimpezaSeguranca.ts"
+   },
+   {
     "name": "usePasswordResetRequests",
     "file": "src/hooks/security/usePasswordResetRequests.ts"
    },
@@ -78963,8 +78967,8 @@
   },
   {
    "module": "src/components",
-   "files": 2367,
-   "lines": 398911,
+   "files": 2369,
+   "lines": 399122,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79311,8 +79315,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1125,
-   "lines": 180293,
+   "files": 1127,
+   "lines": 180417,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -86979,6 +86983,9 @@
    "classify-sticker": [
     "src/components/inbox/chat/MessageBubble.tsx",
     "src/hooks/sticker-picker/useStickerPicker.ts"
+   ],
+   "cleanup-rate-limit-logs": [
+    "src/hooks/security/useLimpezaSeguranca.ts"
    ],
    "connection-health-check": [
     "src/components/connections/ConnectionsView.tsx",
@@ -96120,6 +96127,10 @@
     "msg": "Não foi possível dispensar o alerta. Tente novamente."
    },
    {
+    "file": "src/components/security/SecurityCleanupPanel.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/settings/AIProvidersManager.tsx",
     "msg": ">\n          <CardContent className="
    },
@@ -102276,6 +102287,10 @@
     "text": "Somente enquanto a aba está visível e online, uma requisição por vez (useVisiblePolling)."
    },
    {
+    "file": "src/components/security/SecurityCleanupPanel.tsx",
+    "text": "`cleanup-rate-limit-logs`, que existia deployada e sem nenhuma tela — só um cron"
+   },
+   {
     "file": "src/components/security/SecurityNotificationsPanel.tsx",
     "text": "Permission denied message */}"
    },
@@ -104830,6 +104845,14 @@
    {
     "file": "src/hooks/security/useContactProtectionPolicy.ts",
     "text": "* Grava a regra do escopo. Criar e atualizar são explícitos (insert/update por id) em vez de"
+   },
+   {
+    "file": "src/hooks/security/useLimpezaSeguranca.ts",
+    "text": "* Limpeza dos registros de segurança (edge `cleanup-rate-limit-logs`)."
+   },
+   {
+    "file": "src/hooks/security/useLimpezaSeguranca.ts",
+    "text": "NENHUMA TELA: `grep -rn \"cleanup-rate-limit-logs\" src/` não achava nada, então o"
    },
    {
     "file": "src/hooks/shortcuts/shortcutLabels.ts",
@@ -133631,6 +133654,12 @@
     "file": "src/hooks/realtime/useSupabaseRealtime.ts",
     "field": "status",
     "value": "CLOSED",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/security/useLimpezaSeguranca.ts",
+    "field": "status",
+    "value": "number",
     "kind": "compara"
    },
    {
@@ -178408,6 +178437,38 @@
     "name": "axe sem violações no painel de alertas"
    },
    {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "SecurityCleanupPanel"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "abre sem ter chamado o servidor e avisa o que nunca é apagado"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "o botão não apaga: pede confirmação primeiro"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "cancelar não chama o servidor"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "confirmado, chama a edge e mostra os três números devolvidos"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "nada antigo para apagar é dito em palavras, não só com zeros"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "recusa 403 aparece como recusa, sem número nenhum"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    "name": "corpo sem success não é tratado como sucesso"
+   },
+   {
     "file": "src/components/security/__tests__/SecurityNotificationsPanel.a11y.test.tsx",
     "name": "a11y: SecurityNotificationsPanel Switch com nome acessível"
    },
@@ -209592,6 +209653,30 @@
     "name": "unmount sai do agregado (sem canal, idle e sem selo)"
    },
    {
+    "file": "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+    "name": "mapResultadoLimpeza"
+   },
+   {
+    "file": "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+    "name": "corpo sem success:true nunca é sucesso"
+   },
+   {
+    "file": "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+    "name": "lê os três contadores e a hora"
+   },
+   {
+    "file": "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+    "name": "contador ausente ou inválido vira 0, sem quebrar"
+   },
+   {
+    "file": "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+    "name": "mensagemDeRecusa"
+   },
+   {
+    "file": "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+    "name": "403 fala de permissão, 401 de sessão, resto diz que nada foi apagado"
+   },
+   {
     "file": "src/hooks/shortcuts/__tests__/atalhosSemExecutor.test.ts",
     "name": "atalhos sem executor ficam fora da tela de atalhos e da ajuda"
    },
@@ -239364,6 +239449,10 @@
     "call": "notifyAboutIncomingMessage"
    },
    {
+    "file": "src/hooks/security/useLimpezaSeguranca.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/security/usePasswordResetRequests.ts",
     "call": "invoke("
    },
@@ -266251,6 +266340,7 @@
       "compara:src/components/agents/inviteErrors.ts",
       "compara:src/hooks/admin/useReparoAudios.ts",
       "compara:src/hooks/integrations/useWhatsAppStatus.ts",
+      "compara:src/hooks/security/useLimpezaSeguranca.ts",
       "compara:src/hooks/talkx/useTalkxAi.ts",
       "compara:src/lib/emailErrorState.ts",
       "compara:src/lib/invokeEdge.ts",
@@ -348739,6 +348829,19 @@
     "function RejectResetDialog"
    ]
   },
+  "src/components/security/SecurityCleanupPanel.tsx": {
+   "path": "src/components/security/SecurityCleanupPanel.tsx",
+   "lines": 105,
+   "exports": [
+    "function SecurityCleanupPanel"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "`cleanup-rate-limit-logs`, que existia deployada e sem nenhuma tela — só um cron"
+   ]
+  },
   "src/components/security/SecurityNotificationsPanel.tsx": {
    "path": "src/components/security/SecurityNotificationsPanel.tsx",
    "lines": 220,
@@ -348871,7 +348974,7 @@
   },
   "src/components/security/SecurityView.tsx": {
    "path": "src/components/security/SecurityView.tsx",
-   "lines": 283,
+   "lines": 287,
    "exports": [
     "function SecurityView"
    ],
@@ -349370,6 +349473,31 @@
     "erro de leitura mostra o aviso e o botão Tentar de novo",
     "mostra só 3 alertas e o contador +N expande os demais",
     "axe sem violações no painel de alertas"
+   ]
+  },
+  "src/components/security/__tests__/SecurityCleanupPanel.test.tsx": {
+   "path": "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "rule_comments": [
+    "* A edge `cleanup-rate-limit-logs` apaga registros com a service role e estava sem",
+    "nenhuma tela (`grep -rn \"cleanup-rate-limit-logs\" src/` não achava nada): só um"
+   ],
+   "tests": [
+    "SecurityCleanupPanel",
+    "abre sem ter chamado o servidor e avisa o que nunca é apagado",
+    "o botão não apaga: pede confirmação primeiro",
+    "cancelar não chama o servidor",
+    "confirmado, chama a edge e mostra os três números devolvidos",
+    "nada antigo para apagar é dito em palavras, não só com zeros",
+    "recusa 403 aparece como recusa, sem número nenhum",
+    "corpo sem success não é tratado como sucesso"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/security/__tests__/SecurityNotificationsPanel.a11y.test.tsx": {
@@ -388512,6 +388640,36 @@
     "20"
    ]
   },
+  "src/hooks/security/useLimpezaSeguranca.ts": {
+   "path": "src/hooks/security/useLimpezaSeguranca.ts",
+   "lines": 93,
+   "exports": [
+    "interface ResultadoLimpeza",
+    "function mensagemDeRecusa",
+    "function mapResultadoLimpeza",
+    "function useLimpezaSeguranca"
+   ],
+   "invokes": [
+    "cleanup-rate-limit-logs"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "number",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Limpeza dos registros de segurança (edge `cleanup-rate-limit-logs`).",
+    "NENHUMA TELA: `grep -rn \"cleanup-rate-limit-logs\" src/` não achava nada, então o"
+   ],
+   "hooks": [
+    "useLimpezaSeguranca"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/security/usePasswordResetRequests.ts": {
    "path": "src/hooks/security/usePasswordResetRequests.ts",
    "lines": 92,
@@ -388555,6 +388713,19 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts": {
+   "path": "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "mapResultadoLimpeza",
+    "corpo sem success:true nunca é sucesso",
+    "lê os três contadores e a hora",
+    "contador ausente ou inválido vira 0, sem quebrar",
+    "mensagemDeRecusa",
+    "403 fala de permissão, 401 de sessão, resto diz que nada foi apagado"
    ]
   },
   "src/hooks/shortcuts/defaultShortcuts.ts": {
@@ -441250,10 +441421,24 @@
   }
  },
  "git": {
-  "sha": "a13706fe2fadb80ae312987c5e6320b3d3ae8cb4",
+  "sha": "7fe3bf8f68677335fed6340fbde13db6a710cee8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7fe3bf8",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(security): painel para limpar os registros antigos de segurança (#3722)",
+    "files": [
+     "ESTADO.md",
+     "src/components/security/SecurityCleanupPanel.tsx",
+     "src/components/security/SecurityView.tsx",
+     "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+     "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
+     "src/hooks/security/useLimpezaSeguranca.ts"
+    ]
+   },
    {
     "sha": "a13706f",
     "date": "2026-12-07",
@@ -441848,27 +442033,12 @@
      "src/components/admin/__tests__/SupervisaoView.test.tsx",
      "src/components/admin/useBloqueiosDeLogin.ts"
     ]
-   },
-   {
-    "sha": "45d3c21",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(relatorios): gestão de relatórios agendados ligada como aba da tela de Relatórios (RES-limpeza) (#3582)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "src/__tests__/a11y/icon-buttons-baseline.json",
-     "src/components/reports/AdvancedReportsView.tsx",
-     "src/components/reports/ScheduledReportConfigs.tsx",
-     "src/components/reports/__tests__/ScheduledReportsTab.integrada.test.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    2
+    3
    ],
    [
     "src/pages/AdminTelemetriaPage.tsx",
@@ -441927,23 +442097,23 @@
     2
    ],
    [
-    "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
     "docs/talkx/ESTADOS.md",
     2
    ],
    [
-    "src/hooks/admin/__tests__/useReparoAudios.test.ts",
+    "src/components/security/SecurityCleanupPanel.tsx",
     1
    ],
    [
-    "src/hooks/admin/useReparoAudios.ts",
+    "src/components/security/SecurityView.tsx",
     1
    ],
    [
-    "src/pages/admin-telemetria/AudioRepairPanel.tsx",
+    "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
     1
    ]
   ]

@@ -4051,6 +4051,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocationPicker",
@@ -4359,6 +4360,7 @@
     "classify-audio-meme",
     "classify-emoji",
     "classify-sticker",
+    "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
     "detect-new-device",
@@ -6277,6 +6279,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocationPicker",
@@ -6484,6 +6487,7 @@
     "classify-audio-meme",
     "classify-emoji",
     "classify-sticker",
+    "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
     "detect-new-device",
@@ -7189,9 +7193,9 @@
   },
   {
    "modulo": "components/security",
-   "arquivos": 27,
-   "testes": 33,
-   "linhas": 5274,
+   "arquivos": 28,
+   "testes": 34,
+   "linhas": 5383,
    "itens_menu": [
     "Auditoria",
     "Segurança"
@@ -7201,7 +7205,7 @@
     "security"
    ],
    "rotas_http": [],
-   "componentes": 26,
+   "componentes": 27,
    "hooks_locais": [
     "useAppBootstrap",
     "useAuditLogDashboard",
@@ -7213,6 +7217,7 @@
     "useDeviceDetection",
     "useGeoBlocking",
     "useHasVerifiedTotp",
+    "useLimpezaSeguranca",
     "useLoginBlockedLog",
     "useMFA",
     "useMessageUpdateBatcher",
@@ -7243,6 +7248,7 @@
    "edges": [
     "approve-password-reset",
     "auth-login",
+    "cleanup-rate-limit-logs",
     "detect-new-device",
     "external-db-proxy",
     "revoke-auth-sessions",
@@ -12586,9 +12592,9 @@
   },
   {
    "modulo": "hooks/security",
-   "arquivos": 5,
-   "testes": 0,
-   "linhas": 1124,
+   "arquivos": 6,
+   "testes": 1,
+   "linhas": 1217,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12599,6 +12605,7 @@
     "useContactAuditTrail",
     "useContactProtectionPolicies",
     "useDeleteContactProtectionPolicy",
+    "useLimpezaSeguranca",
     "useMyContactProtectionPolicy",
     "usePasswordResetRequests",
     "useSaveContactProtectionPolicy"
@@ -12611,10 +12618,12 @@
     "useDeleteContactProtectionPolicy",
     "useMyContactProtectionPolicy",
     "useSaveContactProtectionPolicy",
+    "useLimpezaSeguranca",
     "usePasswordResetRequests"
    ],
    "edges": [
-    "approve-password-reset"
+    "approve-password-reset",
+    "cleanup-rate-limit-logs"
    ],
    "tabelas": [
     "audit_logs",
@@ -12637,7 +12646,8 @@
    "papeis": [],
    "diretos": {
     "edges": [
-     "approve-password-reset"
+     "approve-password-reset",
+     "cleanup-rate-limit-logs"
     ],
     "tabelas": [
      "audit_logs",
@@ -13287,6 +13297,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLinkPreviewCacheMetrics",
     "useLiveScoring",
     "useLiveSuggestions",
@@ -13677,6 +13688,7 @@
     "classify-audio-meme",
     "classify-emoji",
     "classify-sticker",
+    "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
     "detect-new-device",
@@ -16002,6 +16014,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocationPicker",
@@ -16326,6 +16339,7 @@
     "classify-audio-meme",
     "classify-emoji",
     "classify-sticker",
+    "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
     "detect-new-device",
@@ -17506,6 +17520,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLinkPreviewCacheMetrics",
     "useLiveScoring",
     "useLiveSuggestions",
@@ -17839,6 +17854,7 @@
     "classify-audio-meme",
     "classify-emoji",
     "classify-sticker",
+    "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
     "detect-new-device",

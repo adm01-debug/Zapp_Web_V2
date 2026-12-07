@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a13706fe2fadb80ae312987c5e6320b3d3ae8cb4",
+  "commit": "7fe3bf8f68677335fed6340fbde13db6a710cee8",
   "branch": "main",
-  "data_commit": "2026-12-07T03:41:25Z",
+  "data_commit": "2026-12-07T04:48:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7fe3bf8f",
+    "data": "2026-12-07",
+    "assunto": "feat(security): painel para limpar os registros antigos de segurança (#3722)"
+   },
    {
     "sha": "a13706fe",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "904611e4",
     "data": "2026-12-06",
     "assunto": "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)"
-   },
-   {
-    "sha": "fa0382e5",
-    "data": "2026-12-06",
-    "assunto": "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)"
    }
   ],
-  "arquivos_mudados_7d": 1076,
+  "arquivos_mudados_7d": 1081,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15094,
-  "arquivos_codigo": 5362,
-  "linhas_codigo": 985377,
+  "arquivos_total": 15098,
+  "arquivos_codigo": 5366,
+  "linhas_codigo": 985712,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 147,
-  "componentes": 944,
-  "hooks": 566,
+  "componentes": 945,
+  "hooks": 567,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1201,
   "cron_jobs": 35,
-  "testes": 2962,
+  "testes": 2964,
   "workflows": 26,
   "scripts": 460,
   "docs_md": 4015
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2367,
-   "linhas": 398911
+   "arquivos": 2369,
+   "linhas": 399122
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1125,
-   "linhas": 180293
+   "arquivos": 1127,
+   "linhas": 180417
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1301,7 +1301,6 @@
    "ai-objection-handler",
    "ai-price-anchor",
    "ai-product-recommendation",
-   "cleanup-rate-limit-logs",
    "copilot-live",
    "create-user",
    "elevenlabs-agent-token",

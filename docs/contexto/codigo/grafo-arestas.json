@@ -6247,6 +6247,11 @@
    "src/components/ui/label.tsx",
    "src/components/ui/textarea.tsx"
   ],
+  "src/components/security/SecurityCleanupPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/security/useLimpezaSeguranca.ts"
+  ],
   "src/components/security/SecurityNotificationsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6298,6 +6303,7 @@
    "src/components/security/QuarantinePanel.tsx",
    "src/components/security/RateLimitConfigPanel.tsx",
    "src/components/security/RateLimitRealtimeAlerts.tsx",
+   "src/components/security/SecurityCleanupPanel.tsx",
    "src/components/security/SecurityNotificationsPanel.tsx",
    "src/components/security/SecurityOverview.tsx",
    "src/components/security/SecuritySettingsPanel.tsx",
@@ -10023,6 +10029,10 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/security/useContactProtectionPolicy.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/security/useLimpezaSeguranca.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],

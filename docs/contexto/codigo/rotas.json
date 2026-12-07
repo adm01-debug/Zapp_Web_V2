@@ -319,6 +319,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocation",
@@ -923,6 +924,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocationPicker",
@@ -1512,6 +1514,7 @@
     "classify-audio-meme",
     "classify-emoji",
     "classify-sticker",
+    "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
     "detect-new-device",
@@ -1631,7 +1634,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1671
+   "arquivos_puxados": 1673
   },
   {
    "protegida": false,
@@ -7974,6 +7977,7 @@
     "useEffect",
     "useGeoBlocking",
     "useHasVerifiedTotp",
+    "useLimpezaSeguranca",
     "useLoginBlockedLog",
     "useMFA",
     "useMemo",
@@ -8013,6 +8017,7 @@
     "useDeviceDetection",
     "useGeoBlocking",
     "useHasVerifiedTotp",
+    "useLimpezaSeguranca",
     "useLoginBlockedLog",
     "useMFA",
     "useMessageUpdateBatcher",
@@ -8067,6 +8072,7 @@
    "edges": [
     "approve-password-reset",
     "auth-login",
+    "cleanup-rate-limit-logs",
     "detect-new-device",
     "external-db-proxy",
     "revoke-auth-sessions",
@@ -8082,7 +8088,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 117
   },
   {
    "id": "sentiment",
@@ -9208,6 +9214,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocation",
@@ -9779,6 +9786,7 @@
     "useLearningMoment",
     "useLeaveConversation",
     "useLgpdFilter",
+    "useLimpezaSeguranca",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocationPicker",
@@ -10342,6 +10350,7 @@
     "classify-audio-meme",
     "classify-emoji",
     "classify-sticker",
+    "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
     "detect-new-device",
@@ -10457,7 +10466,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1577
+   "arquivos_puxados": 1579
   },
   {
    "id": "team-chat",
