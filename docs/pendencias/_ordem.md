@@ -294,7 +294,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 288. [X052](<aba-e-campanha-na-url-x052.md>) — Aba e campanha na URL · **P2** · JÁ PRONTO
 289. [X060](<dias-da-semana-e-na-o-perturbe-x060.md>) — Dias da semana e "não perturbe" · **P2** · IMPLEMENTADO (01/12/2026) · depende: X018
 290. [X065](<a-b-completo-com-vencedor-x065.md>) — A/B completo com vencedor · **P2** · ENTREGUE (02/12/2026)
-291. [X066](<aprovaa-a-o-interna-de-template-x066.md>) — Aprovação interna de template · **P2** · PARCIAL · depende: X063
+291. [X066](<aprovaa-a-o-interna-de-template-x066.md>) — Aprovação interna de template · **P2** · ENTREGUE (06/12/2026, aguarda migration) · depende: X063
 292. [X067](<envio-de-teste-com-trilha-e-limite-x067.md>) — Envio de teste com trilha e limite · **P2** · ENTREGUE (06/12/2026) · depende: X019
 293. [X069](<escala-realtime-eco-no-chat-auditoria-x069.md>) — Escala, realtime, eco no Chat, auditoria · **P2** · PARCIAL
 294. [X071](<trilha-da-supressa-o-e-fim-do-delete-fa-sico-x071.md>) — Trilha da supressão e fim do DELETE físico · **P2** · IMPLEMENTADO (01/12/2026) · depende: X070
