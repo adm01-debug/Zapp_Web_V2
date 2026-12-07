@@ -46,7 +46,7 @@
  */
 
 import { z } from 'npm:zod@3.23.8';
-import { ensureDispatchTextBlock } from './blocks.ts';
+import { ensureDispatchTextBlock } from './blocks-ensure.ts';
 import { DispatchError, MANAGE_ALL_PERMISSION, type ActionContext } from '../index.ts';
 import { errorResponse, jsonResponse } from '../../_shared/validation.ts';
 

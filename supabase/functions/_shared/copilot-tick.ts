@@ -401,9 +401,18 @@ export function extrairJsonDoModelo(raw: string): unknown {
   const texto = raw.trim();
   const tentativas: string[] = [texto];
 
-  // Cerca de bloco de código, com ou sem rótulo de linguagem.
-  const cerca = /```[a-zA-Z0-9_-]*\s*([\s\S]*?)```/.exec(texto);
-  if (cerca?.[1]) tentativas.push(cerca[1].trim());
+  // Cerca de bloco de código, com ou sem rótulo de linguagem. Fatiada por
+  // `indexOf` (mesmo recorte do regex, sem motor de expressões regulares).
+  const abreCerca = texto.indexOf("```");
+  if (abreCerca >= 0) {
+    const fechaCerca = texto.indexOf("```", abreCerca + 3);
+    if (fechaCerca > abreCerca) {
+      const corpo = texto.slice(abreCerca + 3, fechaCerca);
+      const quebraDoRotulo = corpo.indexOf("\n");
+      const semRotulo = quebraDoRotulo >= 0 ? corpo.slice(quebraDoRotulo + 1) : corpo;
+      if (semRotulo.trim()) tentativas.push(semRotulo.trim());
+    }
+  }
 
   // Primeiro objeto equilibrado: conta chaves fora de string, respeitando escape.
   const inicio = texto.indexOf("{");

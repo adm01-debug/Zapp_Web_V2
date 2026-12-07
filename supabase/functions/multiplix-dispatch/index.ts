@@ -36,8 +36,8 @@ import {
   MultiplixPolicyLimitError,
   RESOLVE_REQUEST_MAX_IDS,
 } from '../multiplix-audience/index.ts';
+import { ensureDispatchTextBlock } from './actions/blocks-ensure.ts';
 import {
-  ensureDispatchTextBlock,
   handleBlocksDelete,
   handleBlocksReorder,
   handleBlocksUpsert,
