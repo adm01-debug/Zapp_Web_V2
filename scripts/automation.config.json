@@ -5084,6 +5084,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-6746a4190f799f65",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/lgpd-purge-gatilho-mensagens.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/lgpd-purge-gatilho-mensagens.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-bb5fcbc68bedc182",
       "kind": "legacy",
       "files": [
