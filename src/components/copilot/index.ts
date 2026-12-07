@@ -56,3 +56,7 @@ export { PurchaseSignalAlert } from './PurchaseSignalAlert';
 
 // CV-122 — coaching tip
 export { CoachingTipBanner } from './CoachingTipBanner';
+
+// CV-125-140 — painel de aprendizado (treino, role-play, funil, melhoria)
+export { RadarLearningPanel } from './RadarLearningPanel';
+export type { RadarLearningPanelProps } from './RadarLearningPanel';

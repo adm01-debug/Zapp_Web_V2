@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useRef } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Message } from '@/types/chat';
 // CV-061 — ghost text overlay (texto fantasma)
@@ -6,6 +6,8 @@ import { GhostTextOverlay, GhostTextHint } from '@/components/copilot/GhostTextO
 // CV-063..070 — painel RADAR da Fase 7 (respostas sugeridas, ditado, sugestão de anexo)
 import { RadarPhase7Panel } from '@/components/copilot/RadarPhase7Panel';
 import { RadarPhase8to15Panel } from '@/components/copilot/RadarPhase8to15Panel';
+// CV-125-140 — treino, role-play, funil e melhoria continua
+import { RadarLearningPanel } from '@/components/copilot/RadarLearningPanel';
 import type { QuickReplyTemplate } from '@/hooks/chat/useQuickReplies';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -115,6 +117,9 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     ghostSuffix = '', onGhostKeyDown,
     conversationId = '',
   } = props;
+
+  // CV-125-140 — painel de aprendizado (treino, role-play, funil, melhoria)
+  const [learningOpen, setLearningOpen] = useState(false);
 
   // CV-063..070 — entradas do painel RADAR Fase 7
   const radarMessages = useMemo(
@@ -249,6 +254,27 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           quickReplyTemplates={radarTemplates}
           onDraftText={(text) => setNativeValue(inputRef, text)}
         />
+      )}
+
+      {!logic.isMobile && !editingMessage && (
+        <>
+          <div className="px-4">
+            <button
+              type="button"
+              onClick={() => setLearningOpen((v) => !v)}
+              aria-expanded={learningOpen}
+              className="text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+            >
+              {learningOpen ? 'Ocultar treino do RADAR' : 'Treino, role-play e funil do RADAR'}
+            </button>
+          </div>
+          {learningOpen && (
+            <RadarLearningPanel
+              className="mx-4 mt-1"
+              vendorId={contactId || 'default'}
+            />
+          )}
+        </>
       )}
 
       {!logic.isMobile && !editingMessage && (
