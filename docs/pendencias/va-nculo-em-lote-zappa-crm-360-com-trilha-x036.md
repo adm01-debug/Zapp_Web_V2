@@ -1,6 +1,6 @@
 # X036 — Vínculo em lote ZAPP↔CRM 360 com trilha
 
-- **Estado**: PARCIAL — executor entregue (05/12/2026); falta o vínculo em lote
+- **Estado**: ✅ ENTREGUE (07/12/2026) — executor, vínculo em lote, trilha e tela
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
@@ -113,3 +113,33 @@ fronteira): **53/53 verdes**, incluindo os 3 testes novos do X036 — 403 sem pe
 `talkx_record_crm_link_batch_result` com `status=linked` e telefone normalizado.
 
 **NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
+
+---
+
+## Fechamento (07/12/2026) — a tela que faltava
+
+**Lacuna medida.** O backend do X036 estava completo (despachante, RPCs do lote,
+trilha `talkx_crm_link_issues` e a ação `linkBatch` da edge `crm-integration`),
+mas **nenhum arquivo em `src/` citava `linkBatch` nem `talkx_crm_link_issues`**:
+o operador não tinha como disparar o lote nem ver por que um contato não vinculou.
+
+**Entregue.**
+
+- `src/hooks/integrations/useTalkXCrmLinkBatch.ts` — `useTalkXCrmLinkIssues()`
+  (lê a trilha, mais recente primeiro) e `useRunCrmLinkBatch()` (chama a ação
+  `linkBatch` com limite 1..100 e invalida a trilha e os vínculos no sucesso).
+- `src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx` — card
+  "Vínculo em lote com o CRM 360" com botão "Vincular lote", resumo do lote
+  (`Lote de N: X vinculado(s) e Y ficaram na trilha`), erro visível e a trilha
+  traduzida por status (`Sem telefone`, `Telefone inválido`, `Não achei no CRM`,
+  `Mais de um contato no CRM`, `Erro`).
+- Ligado em `src/components/talkx/TalkXSettings.tsx`, ao lado de "Jobs de dados".
+- `linkBatch` entrou em `CRMIntegrationAction` (`src/lib/crmIntegration.ts`).
+
+**Verificado.** `npx vitest run src/components/talkx/__tests__/TalkXCrmLinkBatchCard.test.tsx`
+→ **6/6 pass** (vazio, limite 100 no disparo, resumo, fila vazia, trilha traduzida,
+erro visível). `node scripts/ci/typecheck-ratchet.mjs` → `novas=0`.
+
+**NÃO VERIFICADO.** Migrations `20261205160000` e `20261205184000` seguem sem
+apply em produção (regra 8 — DDL): até lá a trilha não existe e o card mostra o
+estado de erro da consulta, como os outros painéis.

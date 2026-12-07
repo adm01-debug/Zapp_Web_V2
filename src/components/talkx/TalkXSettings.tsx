@@ -8,6 +8,7 @@ import { TalkXQueryBoundary } from './kit/states';
 import { useTalkXSettings, useTalkXSettingUpdate } from '@/hooks/integrations/useTalkXSettings';
 import { Settings, Save, RotateCcw } from 'lucide-react';
 import { TalkXDataJobsCard } from './tracking/TalkXDataJobsCard';
+import { TalkXCrmLinkBatchCard } from './tracking/TalkXCrmLinkBatchCard';
 import { TalkXEngineCronCard } from './tracking/TalkXEngineCronCard';
 
 function displayValue(v: unknown): string {
@@ -136,6 +137,7 @@ export function TalkXSettings() {
       </div>
 
       <TalkXDataJobsCard />
+      <TalkXCrmLinkBatchCard />
       <TalkXEngineCronCard />
     </div>
   );

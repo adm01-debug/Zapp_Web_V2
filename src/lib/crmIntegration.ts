@@ -1,6 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 
-export type CRMIntegrationAction = 'rpc' | 'select' | 'mutate' | 'contactLookup' | 'contactLookupBatch' | 'emailContactContext' | 'linkEmailContactCompany' | 'enqueueSync' | 'health' | 'availability' | 'companyNames' | 'roleNames';
+export type CRMIntegrationAction = 'rpc' | 'select' | 'mutate' | 'contactLookup' | 'contactLookupBatch' | 'emailContactContext' | 'linkEmailContactCompany' | 'enqueueSync' | 'health' | 'availability' | 'companyNames' | 'roleNames' | 'linkBatch';
 
 export interface CRMIntegrationResponse<T> {
   data: T;
