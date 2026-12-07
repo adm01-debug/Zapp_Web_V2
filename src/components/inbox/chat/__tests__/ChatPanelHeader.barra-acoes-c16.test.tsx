@@ -51,6 +51,13 @@ describe('C16 — barra de ações do cabeçalho', () => {
     montar(
       <ChatPanelHeader
         conversation={conversa}
+        isContactTyping={false}
+        voiceId=""
+        speed={1}
+        onOpenTransfer={vi.fn()}
+        onOpenSchedule={vi.fn()}
+        onVoiceChange={vi.fn()}
+        onSpeedChange={vi.fn()}
         showAIAssistant={false}
         onToggleAIAssistant={vi.fn()}
         onOpenSearch={vi.fn()}
@@ -73,6 +80,13 @@ describe('C16 — barra de ações do cabeçalho', () => {
     montar(
       <ChatPanelHeader
         conversation={conversa}
+        isContactTyping={false}
+        voiceId=""
+        speed={1}
+        onOpenTransfer={vi.fn()}
+        onOpenSchedule={vi.fn()}
+        onVoiceChange={vi.fn()}
+        onSpeedChange={vi.fn()}
         showAIAssistant={false}
         onToggleAIAssistant={onToggleAIAssistant}
         onOpenSearch={onOpenSearch}
@@ -94,6 +108,13 @@ describe('C16 — barra de ações do cabeçalho', () => {
     montar(
       <ChatPanelHeader
         conversation={conversa}
+        isContactTyping={false}
+        voiceId=""
+        speed={1}
+        onOpenTransfer={vi.fn()}
+        onOpenSchedule={vi.fn()}
+        onVoiceChange={vi.fn()}
+        onSpeedChange={vi.fn()}
         showAIAssistant={false}
         onToggleAIAssistant={vi.fn()}
         onOpenSearch={vi.fn()}
@@ -109,6 +130,13 @@ describe('C16 — barra de ações do cabeçalho', () => {
     const { unmount } = montar(
       <ChatPanelHeader
         conversation={conversa}
+        isContactTyping={false}
+        voiceId=""
+        speed={1}
+        onOpenTransfer={vi.fn()}
+        onOpenSchedule={vi.fn()}
+        onVoiceChange={vi.fn()}
+        onSpeedChange={vi.fn()}
         showAIAssistant={false}
         onToggleAIAssistant={vi.fn()}
         onOpenSearch={vi.fn()}
@@ -121,6 +149,13 @@ describe('C16 — barra de ações do cabeçalho', () => {
     montar(
       <ChatPanelHeader
         conversation={conversa}
+        isContactTyping={false}
+        voiceId=""
+        speed={1}
+        onOpenTransfer={vi.fn()}
+        onOpenSchedule={vi.fn()}
+        onVoiceChange={vi.fn()}
+        onSpeedChange={vi.fn()}
         showAIAssistant={false}
         onToggleAIAssistant={vi.fn()}
         onOpenSearch={vi.fn()}
