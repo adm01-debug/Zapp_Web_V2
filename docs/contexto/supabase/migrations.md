@@ -1204,3 +1204,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204160000 | [lgpd1_guarda_aceita_cron](migrations/20261204160000_lgpd1_guarda_aceita_cron.sql) | 2 |
 | 20261204170000 | [crm_sync_health_motor](migrations/20261204170000_crm_sync_health_motor.sql) | 2 |
 | 20261204180000 | [dash051_sla_rate_elegibilidade](migrations/20261204180000_dash051_sla_rate_elegibilidade.sql) | 1 |
+| 20261204190000 | [lgpd1_desliga_expurgo_730](migrations/20261204190000_lgpd1_desliga_expurgo_730.sql) | 3 |

@@ -62046,9 +62046,13 @@
             {
               "file": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.lgpd_purge_por_prazo",
@@ -62481,15 +62485,19 @@
             {
               "file": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "LGPD-1: anonimiza contatos e esvazia mensagens vencidas por prazo (padrao 730 dias). Lotes de p_limit com SKIP LOCKED. Guarda: public.is_privileged_contact_caller() — service_role pela API ou conexao local do pg_cron (session_user postgres/supabase_admin). EXECUTE segue so para service_role (anon/authenticated revogados na 20261128190000).",
+        "comment": "LGPD-1 DESLIGADO por decisao do dono 06/12/2026 (historico de interacoes guardado para sempre): sem job no pg_cron e prazos em 36500 dias (20261204190000). Corpo preservado: anonimiza contatos e esvazia mensagens vencidas por prazo, lotes de p_limit com SKIP LOCKED. Guarda: public.is_privileged_contact_caller(); EXECUTE so para service_role.",
         "config": [
           "search_path=public, pg_temp"
         ],
@@ -94422,6 +94430,12 @@
         "statements": 1,
         "statements_sha": "3a5553fe066bf7cf",
         "version": "20261204180000"
+      },
+      {
+        "name": "lgpd1_desliga_expurgo_730",
+        "statements": 3,
+        "statements_sha": "f2526e725e37bb62",
+        "version": "20261204190000"
       }
     ],
     "policies": [
