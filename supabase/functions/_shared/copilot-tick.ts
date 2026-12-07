@@ -30,8 +30,25 @@ export const COPILOT_CAPABILITY_KEY = "ai.capability.copilot_live";
 export const MAX_NEW_MESSAGES = 20;
 /** Mensagens anteriores ao cursor, só para ancorar o modelo. */
 export const MAX_CONTEXT_MESSAGES = 5;
-/** Teto de tokens de cada chamada (orçamento do generateWithRouting). */
-const BUDGET_TOKENS = 1_200;
+/** Corte por mensagem nova e de contexto em `buildUserContent`. */
+const MAX_CHARS_NEW = 500;
+const MAX_CHARS_CONTEXT = 200;
+/**
+ * Teto de tokens de cada chamada (orçamento do generateWithRouting). A reserva
+ * estima `entrada/4 + saída` (`ai-generate.estimateAiTokens`), e a saída sozinha
+ * já é 1024: com 1_200 fixos sobravam ~176 tokens (~700 caracteres) para toda a
+ * conversa, então qualquer tick real saía como BUDGET_EXCEEDED sem chamar o
+ * modelo. O teto agora DERIVA do corte de entrada — mexer em MAX_NEW_MESSAGES
+ * ou no corte por mensagem acompanha o orçamento sozinho. Não aumenta gasto: a
+ * entrada continua cortada e a saída continua limitada pelo `maxTokens`; quem
+ * fatura é o `settleBudget` com o uso medido.
+ */
+const BUDGET_OUTPUT_TOKENS = 1_024;
+const BUDGET_TOKENS = Math.ceil(
+  // Folga de 25% sobre a entrada cortada: rótulo de turno, cabeçalhos de seção e
+  // o escape do JSON.stringify entram na estimativa e o corte não os conta.
+  ((MAX_NEW_MESSAGES * MAX_CHARS_NEW + MAX_CONTEXT_MESSAGES * MAX_CHARS_CONTEXT) / 4) * 1.25,
+) + BUDGET_OUTPUT_TOKENS;
 
 /** Falha do TRABALHO (vira `failed` com este código no worker). */
 export class CopilotTickError extends Error {
@@ -362,8 +379,8 @@ export function buildTier1System(session: SessionRow): string {
 
 export function buildUserContent(context: TickMessage[], fresh: TickMessage[]): string {
   const parts: string[] = [];
-  if (context.length) parts.push("=== CONTEXTO (anteriores) ===", ...linhas(context, 200));
-  parts.push("=== MENSAGENS NOVAS (analise estas) ===", ...linhas(fresh, 500));
+  if (context.length) parts.push("=== CONTEXTO (anteriores) ===", ...linhas(context, MAX_CHARS_CONTEXT));
+  parts.push("=== MENSAGENS NOVAS (analise estas) ===", ...linhas(fresh, MAX_CHARS_NEW));
   return parts.join("\n");
 }
 
