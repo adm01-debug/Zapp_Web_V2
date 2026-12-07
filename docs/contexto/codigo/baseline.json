@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b86c92d124a467243d108128c7451d6efa16cc5",
+  "commit": "a72e5fd680c7c4983647e7fc370d9dbd99ba624b",
   "branch": "main",
-  "data_commit": "2026-12-07T07:51:57Z",
+  "data_commit": "2026-12-07T05:17:22-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a72e5fd6",
+    "data": "2026-12-07",
+    "assunto": "Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia \"sucesso\" (#3724)"
+   },
    {
     "sha": "7b86c92d",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "1392eeb5",
     "data": "2026-12-06",
     "assunto": "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)"
-   },
-   {
-    "sha": "835fa2d6",
-    "data": "2026-12-06",
-    "assunto": "Telemetria ganha a aba \"Sincronização CRM\" (RPC get_crm_sync_health): a fila do CRM está parada há ~70 dias (#3691)"
    }
   ],
-  "arquivos_mudados_7d": 1094,
+  "arquivos_mudados_7d": 1095,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -250,12 +250,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
-    "mudancas": 8
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 7
    },
    {
     "arquivo": "src/components/inbox/AIConversationAssistant.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15111,
+  "arquivos_total": 15112,
   "arquivos_codigo": 5379,
   "linhas_codigo": 987717,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 570,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1201,
+  "migrations": 1202,
   "cron_jobs": 35,
   "testes": 2970,
   "workflows": 26,

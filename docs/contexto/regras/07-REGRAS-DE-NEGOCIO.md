@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b86c92d12` · branch `main` · 2026-12-07 07:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a72e5fd680` · branch `main` · 2026-12-07 08:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1207,7 +1207,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_team_inbox` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `increment_agent_messages` | p_type must be ''sent'' or ''received'', got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +761 linhas — lista completa em `context.json` | | |
+| … +762 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7b86c92d124a467243d108128c7451d6efa16cc5",
+  "sha": "a72e5fd680c7c4983647e7fc370d9dbd99ba624b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 07:53 UTC",
-  "files_total": 14959,
-  "code_files": 8460,
-  "code_lines": 1271047
+  "generated_at": "2026-12-07 08:23 UTC",
+  "files_total": 14960,
+  "code_files": 8461,
+  "code_lines": 1271124
  },
  "version": "1.3.2",
- "facts_hash": "58ffa033b1d2b9c9",
+ "facts_hash": "aa89e89182d6c275",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3108,
+   ".sql": 3109,
    ".tsx": 2576,
    ".ts": 2147,
    ".mjs": 502,
@@ -36445,14 +36445,16 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_cron_secret text; BEGIN SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: segredo dedicado ausente no Vault'; END IF; PERFORM net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/auto-close-conversations', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', v_cron_secret ), body := '{}'::jsonb, timeout_milliseconds := 30000 ); END;",
+    "body": "DECLARE v_cron_secret text; v_anon_key text; BEGIN SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: segredo dedicado ausente no Vault'; END IF; SELECT decrypted_secret INTO v_anon_key FROM vault.decrypted_secrets WHERE name = 'zapp_anon_key' LIMIT 1; IF v_anon_key IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)'; END IF; PERFORM net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/auto-close-conversations', headers := jsonb_build_object( 'Content-Ty …",
     "raises": [
-     "auto_close_conversations: segredo dedicado ausente no Vault"
+     "auto_close_conversations: segredo dedicado ausente no Vault",
+     "auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)"
     ],
     "tables": [
+     "v_anon_key",
      "v_cron_secret",
      "vault"
     ]
@@ -49794,6 +49796,7 @@
    "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
    "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
+   "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -65729,6 +65732,22 @@
     "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -71287,11 +71306,6 @@
     "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
    },
    {
-    "function": "trigger_auto_close_conversations",
-    "msg": "auto_close_conversations: segredo dedicado ausente no Vault",
-    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
-   },
-   {
     "function": "prevent_profile_privilege_escalation",
     "msg": "Only administrators can modify role, permissions, or access_level",
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
@@ -71320,6 +71334,16 @@
     "function": "get_crm_sync_health",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
+   },
+   {
+    "function": "trigger_auto_close_conversations",
+    "msg": "auto_close_conversations: segredo dedicado ausente no Vault",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "function": "trigger_auto_close_conversations",
+    "msg": "auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
    },
    {
     "function": "espera_contem",
@@ -80672,8 +80696,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1201,
-   "lines": 122139,
+   "files": 1202,
+   "lines": 122216,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -257375,14 +257399,16 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_cron_secret text; BEGIN SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: segredo dedicado ausente no Vault'; END IF; PERFORM net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/auto-close-conversations', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', v_cron_secret ), body := '{}'::jsonb, timeout_milliseconds := 30000 ); END;",
+    "body": "DECLARE v_cron_secret text; v_anon_key text; BEGIN SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'auto_close_conversations_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: segredo dedicado ausente no Vault'; END IF; SELECT decrypted_secret INTO v_anon_key FROM vault.decrypted_secrets WHERE name = 'zapp_anon_key' LIMIT 1; IF v_anon_key IS NULL THEN RAISE EXCEPTION 'auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)'; END IF; PERFORM net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/auto-close-conversations', headers := jsonb_build_object( 'Content-Ty …",
     "raises": [
-     "auto_close_conversations: segredo dedicado ausente no Vault"
+     "auto_close_conversations: segredo dedicado ausente no Vault",
+     "auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)"
     ],
     "tables": [
+     "v_anon_key",
      "v_cron_secret",
      "vault"
     ]
@@ -263352,11 +263378,6 @@
     "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
    },
    {
-    "function": "trigger_auto_close_conversations",
-    "msg": "auto_close_conversations: segredo dedicado ausente no Vault",
-    "src": "supabase/migrations/20261130150000_auto_close_conversations_cron.sql"
-   },
-   {
     "function": "prevent_profile_privilege_escalation",
     "msg": "Only administrators can modify role, permissions, or access_level",
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
@@ -263385,6 +263406,16 @@
     "function": "get_crm_sync_health",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
+   },
+   {
+    "function": "trigger_auto_close_conversations",
+    "msg": "auto_close_conversations: segredo dedicado ausente no Vault",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "function": "trigger_auto_close_conversations",
+    "msg": "auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
    },
    {
     "function": "espera_contem",
@@ -272288,6 +272319,7 @@
    "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
    "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
    "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
+   "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -288457,6 +288489,22 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261204140000_cs1_consentimento_historico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trigger_auto_close_conversations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
    },
    {
     "kind": "grant",
@@ -438267,6 +438315,11 @@
    "lines": 55,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql": {
+   "path": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
+   "lines": 77,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -442305,10 +442358,19 @@
   }
  },
  "git": {
-  "sha": "7b86c92d124a467243d108128c7451d6efa16cc5",
+  "sha": "a72e5fd680c7c4983647e7fc370d9dbd99ba624b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a72e5fd",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia \"sucesso\" (#3724)",
+    "files": [
+     "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+    ]
+   },
    {
     "sha": "7b86c92",
     "date": "2026-12-07",
@@ -442905,22 +442967,6 @@
      "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
      "src/hooks/team-chat/useRequestDepartmentAccess.ts"
     ]
-   },
-   {
-    "sha": "fa0382e",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Equipe: carga de cada atendente vem da RPC agent_workload (uma leitura em vez de duas paginadas) (#3677)",
-    "files": [
-     "src/components/agents/AgentsView.tsx",
-     "src/components/agents/__tests__/AgentsView.actions.test.tsx",
-     "src/components/agents/__tests__/AgentsView.conexoes.test.tsx",
-     "src/components/agents/__tests__/AgentsView.pendencias.test.tsx",
-     "src/hooks/agents/__tests__/useAgentWorkload.test.tsx",
-     "src/hooks/agents/useAgentPendingCounts.ts",
-     "src/hooks/agents/useAgentRecentSends.ts",
-     "src/hooks/agents/useAgentWorkload.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -442985,6 +443031,10 @@
     2
    ],
    [
+    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
+    1
+   ],
+   [
     "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
     1
    ],
@@ -442998,10 +443048,6 @@
    ],
    [
     "src/components/talkx/tracking/talkxOptoutKeywords.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXOptoutKeywords.ts",
     1
    ]
   ]

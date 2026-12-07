@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7b86c92d124a467243d108128c7451d6efa16cc5` (2026-12-07T07:51:57Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a72e5fd680c7c4983647e7fc370d9dbd99ba624b` (2026-12-07T05:17:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4728), Markdown (4015), SQL (3108), JSON (1939), JavaScript (530), Shell (257), Python (125), YAML (43)
+- linguagens: TypeScript (4728), Markdown (4015), SQL (3109), JSON (1939), JavaScript (530), Shell (257), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15111 |
+| arquivos_total | 15112 |
 | arquivos_codigo | 5379 |
 | linhas_codigo | 987717 |
 | rotas | 21 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 570 |
 | edge_functions | 94 |
 | tabelas | 228 |
-| migrations | 1201 |
+| migrations | 1202 |
 | cron_jobs | 35 |
 | testes | 2970 |
 | workflows | 26 |
@@ -410,27 +410,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 100302 nós · 169571 arestas · 9011 comunidades · grafo do commit `7b86c92d`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), react (1214), lucide-react (1065), vitest (886), DashboardView.tsx (726), validation.ts (679), ref_node_fs (631), cn (589), ExternalProductManagement.tsx (581), vitest-axe (513), ref_https (489), tooltip.tsx (454)
+- 100305 nós · 169573 arestas · 9036 comunidades · grafo do commit `a72e5fd6`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), react (1319), utils.ts (1135), client.ts (988), TalkXSuppression.tsx (857), ref_node_fs (682), vitest (681), ExternalProductManagement.tsx (632), DashboardView.tsx (545), cn (503), framer-motion (453), e2e-isolated-runtime.unit.mjs (418)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (36)
 - ESTADO.md (35)
-- docs/DB-INVENTORY.md (30)
+- docs/DB-INVENTORY.md (29)
 - docs/talkx/ESTADOS.md (25)
 - docs/pendencias/_ordem.md (19)
-- src/integrations/supabase/types.ts (15)
-- supabase/schema-catalog.json (13)
-- supabase/schema-manifest.json (13)
+- src/integrations/supabase/types.ts (14)
+- supabase/schema-catalog.json (12)
+- supabase/schema-manifest.json (12)
 - scripts/automation.config.json (11)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (10)
 - .github/workflows/db-guard.yml (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - .github/workflows/ci.yml (8)
-- scripts/db-audit/grants-baseline.json (8)
 - supabase/functions/send-scheduled-report/index.ts (8)
+- scripts/db-audit/grants-baseline.json (7)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
@@ -555,6 +555,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `a72e5fd6` Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia "sucesso" (#3724)
 - 2026-12-07 `7b86c92d` Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)
 - 2026-12-07 `a1b77906` feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)
 - 2026-12-07 `8a5d53ad` feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)
@@ -569,7 +570,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `e50e1ccc` Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)
 - 2026-12-06 `0512e772` feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)
 - 2026-12-06 `9ef7d369` Histórico de alteração das metas aparece no diálogo de configuração (#3701)
-- 2026-12-06 `d327551e` Gerenciar grupo: promover e rebaixar membro (dono/admin/membro) pela RPC set_team_member_role (#3700)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
