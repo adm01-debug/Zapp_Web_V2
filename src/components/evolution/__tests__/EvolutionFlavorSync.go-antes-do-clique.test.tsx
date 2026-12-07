@@ -16,7 +16,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke: f.invoke } },
 }));
 
-import { EvolutionFlavorSync, ACOES_INDISPONIVEIS_NO_GO } from '@/components/evolution/EvolutionFlavorSync';
+import { EvolutionFlavorSync } from '@/components/evolution/EvolutionFlavorSync';
+import { ACOES_INDISPONIVEIS_NO_GO } from '@/hooks/evolution/acaoIndisponivelNoGo';
 import {
   __resetUnsupportedForTests,
   useIsUnsupported,
