@@ -19,6 +19,7 @@ import { PasswordResetRequestsPanel } from './PasswordResetRequestsPanel';
 import { AclAlertsPanel } from './AclAlertsPanel';
 import { RateLimitRealtimeAlerts } from './RateLimitRealtimeAlerts';
 import { RateLimitConfigPanel } from './RateLimitConfigPanel';
+import { SecurityCleanupPanel } from './SecurityCleanupPanel';
 import { AuditLogDashboard } from './AuditLogDashboard';
 import { QuarantinePanel } from './QuarantinePanel';
 import { useUserRole } from '@/hooks/system/useUserRole';
@@ -147,7 +148,10 @@ export function SecurityView() {
               </TabsContent>
 
               <TabsContent value="rate-limit">
-                <RateLimitConfigPanel />
+                <div className="space-y-6">
+                  <RateLimitConfigPanel />
+                  <SecurityCleanupPanel />
+                </div>
               </TabsContent>
 
               <TabsContent value="audit">

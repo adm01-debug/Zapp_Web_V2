@@ -11,6 +11,9 @@ import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClientErrorsPanel } from "./admin-telemetria/ClientErrorsPanel";
 import { CrmSyncHealthPanel } from "./admin-telemetria/CrmSyncHealthPanel";
+import { AudioRepairPanel } from "./admin-telemetria/AudioRepairPanel";
+import { OperationsMetricsPanel } from "./admin-telemetria/OperationsMetricsPanel";
+import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -115,6 +118,9 @@ export default function AdminTelemetriaPage() {
           <TabsTrigger value="consultas">Consultas</TabsTrigger>
           <TabsTrigger value="navegador">Navegador</TabsTrigger>
           <TabsTrigger value="crm-sync">Sincronização CRM</TabsTrigger>
+          <TabsTrigger value="audios">Áudios recebidos</TabsTrigger>
+          <TabsTrigger value="operacao">Operação</TabsTrigger>
+          <TabsTrigger value="saude">Saúde do sistema</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
@@ -205,6 +211,18 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="crm-sync" className="space-y-6 mt-4">
           <CrmSyncHealthPanel />
+        </TabsContent>
+
+        <TabsContent value="audios" className="space-y-6 mt-4">
+          <AudioRepairPanel />
+        </TabsContent>
+
+        <TabsContent value="operacao" className="space-y-6 mt-4">
+          <OperationsMetricsPanel />
+        </TabsContent>
+
+        <TabsContent value="saude" className="space-y-6 mt-4">
+          <SystemHealthPanel />
         </TabsContent>
       </Tabs>
     </div>

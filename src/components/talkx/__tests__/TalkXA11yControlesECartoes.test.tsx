@@ -60,6 +60,18 @@ vi.mock('@/hooks/integrations/useTalkXEngineCronRuns', () => ({
   TALKX_CRON_RUNS_LIMIT: 60,
 }));
 
+// Mesma razão: o painel "Palavras de saída" (talkx_optout_keywords) também consulta por
+// conta própria.
+vi.mock('@/hooks/integrations/useTalkXOptoutKeywords', () => ({
+  useTalkXOptoutKeywords: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
+  useTalkXOptoutKeywordMutations: () => ({
+    adicionar: { mutate: vi.fn(), isPending: false },
+    alterar: { mutate: vi.fn(), isPending: false },
+    excluir: { mutate: vi.fn(), isPending: false },
+  }),
+  normalizarPalavra: (valor: string) => valor.trim().toLowerCase().replace(/\s+/g, ' '),
+}));
+
 vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
   useTalkXTemplates: () => ({
     templates: [
