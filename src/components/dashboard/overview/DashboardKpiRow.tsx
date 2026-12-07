@@ -1,5 +1,6 @@
 import { MessageSquare, Mail, Clock, Users, CheckCircle2, UserCheck, Info } from 'lucide-react';
 import { DashboardKpiCard } from './DashboardKpiCard';
+import { KpiDefinitionHelp } from '../KpiDefinitionHelp';
 import { formatShortDuration } from './formatShortDuration';
 import type { RealtimeDashboardState } from '@/hooks/analytics/useRealtimeDashboard';
 import type { useDashboardKpi } from '@/hooks/dashboard/useDashboardKpi';
@@ -45,6 +46,7 @@ export function DashboardKpiRow({ stats, realtime, kpi, isStaff = true, myActive
         index={0}
         isLoading={isLoading}
         label={isStaff ? 'Conversas Abertas' : 'Fila: Conversas Abertas'}
+        labelAdornment={<KpiDefinitionHelp label="Conversas Abertas" groupId="visao-geral" />}
         value={String(stats.openConversations)}
         delta={null}
         tile="blue"
@@ -56,6 +58,7 @@ export function DashboardKpiRow({ stats, realtime, kpi, isStaff = true, myActive
         index={1}
         isLoading={isLoading}
         label={isStaff ? 'Não Lidas' : 'Fila: Não Lidas'}
+        labelAdornment={<KpiDefinitionHelp label="Não Lidas" groupId="visao-geral" />}
         value={String(realtime.unreadMessages)}
         delta={null}
         tile="red"
@@ -80,6 +83,7 @@ export function DashboardKpiRow({ stats, realtime, kpi, isStaff = true, myActive
           index={3}
           isLoading={isLoading}
           label="Atendentes Online"
+          labelAdornment={<KpiDefinitionHelp label="Atendentes Online" groupId="visao-geral" />}
           value={stats.totalAgents > 0 ? `${stats.onlineAgents}/${stats.totalAgents}` : '—'}
           delta={stats.totalAgents > 0 ? { text: `● ${onlinePct}% online`, tone: 'success' } : { text: 'Sem dados', tone: 'muted' }}
           tile="green"
@@ -92,6 +96,7 @@ export function DashboardKpiRow({ stats, realtime, kpi, isStaff = true, myActive
           index={3}
           isLoading={isLoading}
           label="Minhas Conversas Ativas"
+          labelAdornment={<KpiDefinitionHelp label="Minhas Conversas Ativas" groupId="visao-geral" />}
           value={String(myActiveConversations)}
           delta={null}
           tile="violet"
@@ -104,6 +109,7 @@ export function DashboardKpiRow({ stats, realtime, kpi, isStaff = true, myActive
         index={4}
         isLoading={isLoading}
         label={isStaff ? 'Resolvidas Hoje' : 'Minhas Resolvidas Hoje'}
+        labelAdornment={<KpiDefinitionHelp label="Resolvidas Hoje" groupId="visao-geral" />}
         value={kpi ? String(kpi.resolvedToday) : '—'}
         delta={kpi?.deltaResolvedPct != null ? { pct: kpi.deltaResolvedPct } : null}
         tile="green"
