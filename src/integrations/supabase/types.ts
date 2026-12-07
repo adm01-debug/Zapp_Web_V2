@@ -14877,6 +14877,14 @@ export type Database = {
           total: number
         }[]
       }
+      messages_heatmap_day_hour: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          dia_semana: number
+          hora: number
+          total: number
+        }[]
+      }
       multiplix_confirm_dispatch: {
         Args: {
           p_actor_id: string
@@ -16181,6 +16189,10 @@ export type Database = {
       talkx_segment_tags: { Args: { p_segment: string }; Returns: Json }
       talkx_set_campaign_investment: {
         Args: { p_campaign_id: string; p_investment: number }
+        Returns: Json
+      }
+      talkx_set_template_status: {
+        Args: { p_reason?: string | null; p_status: string; p_template_id: string }
         Returns: Json
       }
       talkx_suppress_contact: {
