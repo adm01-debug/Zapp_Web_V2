@@ -43,8 +43,8 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 | Tabelas (`tables`) | 221 |
 | Views (`views`) | 14 |
 | Colunas (`columns`) | 2488 |
-| Funções (`functions`) | 442 |
-| Assinaturas de função (`function_signatures`) | 444 |
+| Funções (`functions`) | 444 |
+| Assinaturas de função (`function_signatures`) | 446 |
 | Funções de gatilho (`trigger_functions`) | 107 |
 | Restrições de verificação (`check_constraints`) | 278 |
 

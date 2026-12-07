@@ -14,6 +14,7 @@ import { CrmSyncHealthPanel } from "./admin-telemetria/CrmSyncHealthPanel";
 import { AudioRepairPanel } from "./admin-telemetria/AudioRepairPanel";
 import { OperationsMetricsPanel } from "./admin-telemetria/OperationsMetricsPanel";
 import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
+import { AiJobsPanel } from "./admin-telemetria/AiJobsPanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -121,6 +122,7 @@ export default function AdminTelemetriaPage() {
           <TabsTrigger value="audios">Áudios recebidos</TabsTrigger>
           <TabsTrigger value="operacao">Operação</TabsTrigger>
           <TabsTrigger value="saude">Saúde do sistema</TabsTrigger>
+          <TabsTrigger value="fila-ia">Fila de IA</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
@@ -223,6 +225,10 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="saude" className="space-y-6 mt-4">
           <SystemHealthPanel />
+        </TabsContent>
+
+        <TabsContent value="fila-ia" className="space-y-6 mt-4">
+          <AiJobsPanel />
         </TabsContent>
       </Tabs>
     </div>

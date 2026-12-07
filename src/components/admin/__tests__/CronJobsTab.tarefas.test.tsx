@@ -92,13 +92,66 @@ describe('CronJobsTab — leitura da agenda do banco', () => {
     expect(screen.getByText('Sem execução')).toBeInTheDocument();
   });
 
-  it('as colunas são exatamente as cinco previstas — nenhuma coluna de comando', async () => {
+  it('as colunas são exatamente as previstas — nenhuma coluna de comando', async () => {
     resolverLista([ATIVA]);
     render(<CronJobsTab />, { wrapper: TestQueryWrapper });
     await screen.findByText('gmail-incremental-sync');
 
     const colunas = screen.getAllByRole('columnheader').map((c) => c.textContent);
-    expect(colunas).toEqual(['Nome', 'Agenda', 'Situação', 'Última execução', 'Resultado', 'Pausar/ativar']);
+    expect(colunas).toEqual(['Nome', 'Agenda', 'Situação', 'Última execução', 'Resultado', 'Falhas (7 dias)', 'Pausar/ativar']);
+  });
+
+  // Caso real de 07/12/2026: run_queue_rebalance falhou 1.534 vezes entre 29/11 e
+  // 05/12 e a última execução deu certo — com a tela antiga a linha ficava verde.
+  it('falha repetida aparece com a contagem de 7 dias e o motivo, mesmo com a última execução em Sucesso', async () => {
+    resolverLista([{
+      ...ATIVA,
+      jobname: 'run_queue_rebalance',
+      schedule: '*/5 * * * *',
+      last_status: 'succeeded',
+      last_return_message: '1 row',
+      runs_24h: 288,
+      failures_24h: 0,
+      failures_7d: 1534,
+      last_failure_at: '2026-12-05T23:25:00.000Z',
+      last_failure_message: 'ERROR:  authentication_required',
+    }]);
+    render(<CronJobsTab />, { wrapper: TestQueryWrapper });
+
+    expect(await screen.findByText('run_queue_rebalance')).toBeInTheDocument();
+    expect(screen.getByText('Sucesso')).toBeInTheDocument();
+    expect(screen.getByText('1534 falhas em 7 dias')).toBeInTheDocument();
+    expect(screen.getByText('nenhuma nas últimas 24h')).toBeInTheDocument();
+    // O motivo fica no `title` do trecho (o texto visível é truncado em 2 linhas).
+    expect(screen.getByTitle(/authentication_required/)).toBeInTheDocument();
+  });
+
+  it('job que rodou sem falhar diz "Sem falhas" com o número de execuções', async () => {
+    resolverLista([{ ...ATIVA, runs_24h: 96, failures_24h: 0, failures_7d: 0, last_failure_at: null, last_failure_message: null }]);
+    render(<CronJobsTab />, { wrapper: TestQueryWrapper });
+
+    expect(await screen.findByText('gmail-incremental-sync')).toBeInTheDocument();
+    expect(screen.getByText('Sem falhas')).toBeInTheDocument();
+    expect(screen.getByText('96 execuções em 24h')).toBeInTheDocument();
+  });
+
+  it('contagem ausente (RPC antiga no banco) diz "Sem histórico" e nunca "0 falhas"', async () => {
+    resolverLista([ATIVA]);
+    render(<CronJobsTab />, { wrapper: TestQueryWrapper });
+
+    expect(await screen.findByText('gmail-incremental-sync')).toBeInTheDocument();
+    expect(screen.getByText('Sem histórico')).toBeInTheDocument();
+    expect(screen.queryByText(/0 falhas/)).toBeNull();
+    expect(screen.queryByText('Sem falhas')).toBeNull();
+  });
+
+  it('falha nas últimas 24h é dita separadamente da janela de 7 dias', async () => {
+    resolverLista([{ ...PAUSADA, runs_24h: 288, failures_24h: 4, failures_7d: 9, last_failure_at: '2026-12-07T01:00:00.000Z', last_failure_message: 'connection failed' }]);
+    render(<CronJobsTab />, { wrapper: TestQueryWrapper });
+
+    expect(await screen.findByText('tasks-notify-due')).toBeInTheDocument();
+    expect(screen.getByText('9 falhas em 7 dias')).toBeInTheDocument();
+    expect(screen.getByText('4 nas últimas 24h')).toBeInTheDocument();
   });
 
   it('job fora da allow-list aparece só para leitura, sem switch', async () => {

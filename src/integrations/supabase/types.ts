@@ -13033,11 +13033,16 @@ export type Database = {
         Args: never
         Returns: {
           active: boolean
+          failures_24h: number
+          failures_7d: number
           jobname: string
+          last_failure_at: string
+          last_failure_message: string
           last_return_message: string
           last_run_at: string
           last_status: string
           permitido: boolean
+          runs_24h: number
           schedule: string
         }[]
       }
@@ -13098,6 +13103,10 @@ export type Database = {
       ai_is_canonical_priority: { Args: { p_value: string }; Returns: boolean }
       ai_is_canonical_sentiment: { Args: { p_value: string }; Returns: boolean }
       ai_is_canonical_urgency: { Args: { p_value: string }; Returns: boolean }
+      ai_jobs_health: {
+        Args: { p_window_hours?: number }
+        Returns: Json
+      }
       ai_provider_endpoint_is_safe: {
         Args: { endpoint: string }
         Returns: boolean
