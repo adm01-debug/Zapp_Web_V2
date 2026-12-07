@@ -92,10 +92,10 @@ partir do código e falha quando:
 | `gmail-send` | A | `src/hooks/integrations/useGmail.ts:495` · `src/hooks/integrations/useGmail.ts:504` · `src/hooks/integrations/useGmail.ts:513` |
 | `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:127` · `src/hooks/integrations/useGmailLabels.ts:175` · `src/hooks/integrations/useGmailLabels.ts:216` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
-| `health` | E | — sem chamador no repositório — |
+| `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
 | `invite-user` | A | `src/components/agents/InviteAgentDialog.tsx:48` · `supabase/config.toml:96` |
 | `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:479` · `supabase/config.toml:49` |
-| `metrics` | E | — sem chamador no repositório — |
+| `metrics` | A | `src/hooks/admin/useSaudeSistema.ts:158` |
 | `migrate-media-storage` | A | `src/components/admin/MediaMigrationTool.tsx:97` |
 | `multiplix-audience` | A | `src/hooks/integrations/useMultiplixAudience.ts:9` |
 | `multiplix-dispatch` | A | `src/hooks/integrations/useMultiplixDispatches.ts:134` |
@@ -111,7 +111,7 @@ partir do código e falha quando:
 | `send-rate-limit-alert` | E | — sem chamador no repositório — |
 | `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
-| `status` | E | — sem chamador no repositório — |
+| `status` | A | `src/hooks/admin/useSaudeSistema.ts:96` |
 | `sync-call-records` | D | `supabase/config.toml:80` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
 | `talkx-data-jobs` | E | — sem chamador no repositório — |
@@ -140,13 +140,10 @@ mantém a lista honesta.
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `external-db-bridge`
-- `health`
-- `metrics`
 - `multiplix-voices`
 - `recover-message-media`
 - `send-email`
 - `send-rate-limit-alert`
-- `status`
 - `talkx-data-jobs`
 - `talkx-report`
 - `talkx-scheduler`
