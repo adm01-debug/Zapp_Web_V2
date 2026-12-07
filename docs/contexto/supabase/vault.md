@@ -7,6 +7,8 @@
 | auto_close_conversations_cron_secret | Credencial de maquina do cron de auto-close-conversations (pg_cron -> edge, PK-22). Gerada in-db 2026-11-30. NUNCA logar. | 2026-12-06 00:49:03.474091+00:00 |
 | avatars_refresh_cron_secret | Credencial de maquina do cron avatars-refresh (pg_cron -> edge). Gerada in-db 2026-09-30. NUNCA logar. | 2026-09-30 19:08:33.596592+00:00 |
 | connection_health_check_cron_secret | Credencial de maquina do cron connection-health-check (pg_cron -> edge). Gerada in-db 2026-09-30. NUNCA logar. | 2026-09-30 19:08:33.596592+00:00 |
+| crm_sync_outbox_cron_secret | CRON_SECRET compartilhado das edges; validado por crm-integration (index.ts:451-452). Registrado 2026-12-07. | 2026-12-07 12:39:25.435085+00:00 |
+| crm_sync_outbox_url | Endpoint da edge crm-integration chamado por trigger_crm_sync_outbox com action=processOutbox. Registrado 2026-12-07. | 2026-12-07 12:39:30.928205+00:00 |
 | gmail_cron_secret | x-cron-secret para autenticar chamadas do pg_cron a edge gmail-cron-sync | 2026-08-29 14:37:04.613267+00:00 |
 | gmail_encryption_key | Chave simetrica pgp_sym_encrypt dos tokens Gmail (gmail_accounts.*_encrypted). Gerada in-db 2026-08-27. NUNCA logar. | 2026-08-27 20:35:44.045073+00:00 |
 | multiplix_cron_secret |  | 2026-09-27 13:15:36.266338+00:00 |

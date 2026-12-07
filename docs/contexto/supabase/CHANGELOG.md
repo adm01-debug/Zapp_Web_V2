@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 23:38 UTC
+
+- **functions** adicionado (1): `public.ai_jobs_health(p_window_hours integer)`
+- **functions** alterado (4): `public.crm_sync_outbox_cron_enabled()`, `public.fail_crm_sync_outbox(p_id uuid, p_lease_token uuid, p_error_code text)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.trigger_crm_sync_outbox()`
+- **migrations** adicionado (3): `20261204210000_ai_jobs_health_rpc`, `20261204250000_crm_outbox_cron_silencio`, `20261204260000_crm_outbox_motivos_finais`
+- **vault secrets (nomes)** adicionado (2): `crm_sync_outbox_cron_secret`, `crm_sync_outbox_url`
+
 ## 2026-12-07 10:16 UTC
 
 - **functions** adicionado (1): `public.run_queue_rebalance_tick()`

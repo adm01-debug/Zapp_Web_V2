@@ -51958,6 +51958,45 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_window_hours integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/admin/useFilaIa.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Fila de trabalhos de IA (2026-12-07): saude de public.ai_jobs na janela de p_window_hours (24/168/720, default 24). Devolve {window_hours, since, totals:{por status}, failures:[{error_code, function_name, kind, count, last_at}] (top 20), queue:{queued, available_now, running, lease_expired, expired, oldest_queued_at} (estado atual), recent_failures:[... top 20]}. NUNCA devolve payload nem result (carregam texto de conversa). ai_jobs tem RLS habilitada e nenhuma policy: esta RPC e o unico caminho de leitura para staff. SECURITY DEFINER, search_path fixo, staff-only (is_admin_or_supervisor); EXECUTE fechado a PUBLIC/anon.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "719298f9d9a1e374",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ai_jobs_health",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "endpoint text",
         "callers": {
           "code": [
@@ -55389,9 +55428,13 @@
             {
               "file": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_crm_sync_health",
@@ -57506,7 +57549,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8dba4b695d456228",
+        "definition_sha": "871f48ada796a9c4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -61494,12 +61537,13 @@
               "hits": 1
             }
           ],
-          "code_total_files": 439,
+          "code_total_files": 440,
           "cron": [],
           "db": [
             "public.add_agent_xp",
             "public.admin_inbox_silence",
             "public.agent_workload",
+            "public.ai_jobs_health",
             "public.ai_sentiment_summary",
             "public.ai_usage_cost_summary",
             "public.app_bootstrap",
@@ -73761,9 +73805,13 @@
             {
               "file": "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -73774,7 +73822,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c5e0493d7510030f",
+        "definition_sha": "b39b96ea722f5e70",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -94521,6 +94569,12 @@
         "version": "20261204190000"
       },
       {
+        "name": "ai_jobs_health_rpc",
+        "statements": 4,
+        "statements_sha": "6d062ef4160ae188",
+        "version": "20261204210000"
+      },
+      {
         "name": "auto_close_cron_gateway_headers",
         "statements": 3,
         "statements_sha": "dbbb17ba01abdab5",
@@ -94537,6 +94591,18 @@
         "statements": 5,
         "statements_sha": "84303aa1d2ac268a",
         "version": "20261204240000"
+      },
+      {
+        "name": "crm_outbox_cron_silencio",
+        "statements": 3,
+        "statements_sha": "53d075eead21a7ce",
+        "version": "20261204250000"
+      },
+      {
+        "name": "crm_outbox_motivos_finais",
+        "statements": 3,
+        "statements_sha": "82225857ee919c8a",
+        "version": "20261204260000"
       }
     ],
     "policies": [
@@ -107648,6 +107714,16 @@
         "created_at": "2026-09-30T19:08:33.596592+00:00",
         "description": "Credencial de maquina do cron connection-health-check (pg_cron -> edge). Gerada in-db 2026-09-30. NUNCA logar.",
         "name": "connection_health_check_cron_secret"
+      },
+      {
+        "created_at": "2026-12-07T12:39:25.435085+00:00",
+        "description": "CRON_SECRET compartilhado das edges; validado por crm-integration (index.ts:451-452). Registrado 2026-12-07.",
+        "name": "crm_sync_outbox_cron_secret"
+      },
+      {
+        "created_at": "2026-12-07T12:39:30.928205+00:00",
+        "description": "Endpoint da edge crm-integration chamado por trigger_crm_sync_outbox com action=processOutbox. Registrado 2026-12-07.",
+        "name": "crm_sync_outbox_url"
       },
       {
         "created_at": "2026-08-29T14:37:04.613267+00:00",

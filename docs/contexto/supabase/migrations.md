@@ -1205,6 +1205,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204170000 | [crm_sync_health_motor](migrations/20261204170000_crm_sync_health_motor.sql) | 2 |
 | 20261204180000 | [dash051_sla_rate_elegibilidade](migrations/20261204180000_dash051_sla_rate_elegibilidade.sql) | 1 |
 | 20261204190000 | [lgpd1_desliga_expurgo_730](migrations/20261204190000_lgpd1_desliga_expurgo_730.sql) | 3 |
+| 20261204210000 | [ai_jobs_health_rpc](migrations/20261204210000_ai_jobs_health_rpc.sql) | 4 |
 | 20261204220000 | [auto_close_cron_gateway_headers](migrations/20261204220000_auto_close_cron_gateway_headers.sql) | 3 |
 | 20261204230000 | [admin_list_cron_jobs_falhas](migrations/20261204230000_admin_list_cron_jobs_falhas.sql) | 5 |
 | 20261204240000 | [run_queue_rebalance_tick](migrations/20261204240000_run_queue_rebalance_tick.sql) | 5 |
+| 20261204250000 | [crm_outbox_cron_silencio](migrations/20261204250000_crm_outbox_cron_silencio.sql) | 3 |
+| 20261204260000 | [crm_outbox_motivos_finais](migrations/20261204260000_crm_outbox_motivos_finais.sql) | 3 |

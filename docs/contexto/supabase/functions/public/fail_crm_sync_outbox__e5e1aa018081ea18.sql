@@ -6,7 +6,12 @@ CREATE OR REPLACE FUNCTION public.fail_crm_sync_outbox(p_id uuid, p_lease_token 
 AS $function$
 DECLARE
   v_rows integer;
-  v_terminal boolean := p_error_code IN ('CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH');
+  v_terminal boolean := p_error_code IN (
+    'CRM_CONTACT_DELETED',
+    'CRM_IDENTITY_MISMATCH',
+    'CRM_CONTACT_NOT_FOUND',
+    'CRM_ALREADY_SYNCED'
+  );
 BEGIN
   UPDATE public.crm_sync_outbox
   SET status = CASE WHEN v_terminal OR attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END,
