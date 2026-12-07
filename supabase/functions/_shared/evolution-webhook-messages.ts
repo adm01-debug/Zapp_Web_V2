@@ -943,19 +943,93 @@ export async function triggerChatbotL1IfNeeded(
       console.warn("[CHATBOT-L1] edge recusou o gatilho:", resp.status);
       return;
     }
-    const payload = await resp.json().catch(() => null) as { handled?: unknown; response?: unknown } | null;
+    const payload = await resp.json().catch(() => null) as
+      { handled?: unknown; response?: unknown; transfer_to_human?: unknown; transfer_reason?: unknown } | null;
     const resposta = typeof payload?.response === "string" ? payload.response.trim() : "";
-    // Transferência para humano / nada a responder: o atendente assume.
-    if (payload?.handled !== true || resposta.length === 0) return;
 
-    await enviarRespostaDoBot(supabase, {
-      contactId: params.contactId,
-      connectionId: params.connectionId,
-      clientMessageId,
-      texto: resposta,
-    });
+    // IA-107: a recusa do bot (`transfer_to_human`) era descartada aqui e a conversa
+    // seguia sem dono, com o cliente sem ninguém. A transferência roda pelo caminho
+    // oficial (`transfer_conversation`), DEPOIS do texto (o cliente precisa saber que
+    // alguém vai atendê-lo).
+    if (payload?.handled === true && resposta.length > 0) {
+      await enviarRespostaDoBot(supabase, {
+        contactId: params.contactId,
+        connectionId: params.connectionId,
+        clientMessageId,
+        texto: resposta,
+      });
+    }
+    if (payload?.transfer_to_human === true) {
+      const motivo = typeof payload.transfer_reason === "string" ? payload.transfer_reason.trim() : "";
+      await transferirParaHumanoSeObrigatorio(supabase, {
+        contactId: params.contactId,
+        connectionId: params.connectionId,
+        note: motivo.length > 0 ? motivo : null,
+      });
+    }
   } catch (err) {
     console.error("[CHATBOT-L1] erro inesperado no gatilho:", err instanceof Error ? err.message : String(err));
+  }
+}
+
+/**
+ * IA-107 — executa a transferência que o bot pediu (`transfer_to_human: true`).
+ *
+ * Regras, na ordem:
+ *  1. conversa já assumida por atendente não é puxada de volta — quem já está
+ *     com ela continua; o bot desistiu, o humano não.
+ *  2. com fila na regra de roteamento da conexão, vai para essa fila pelo
+ *     `transfer_conversation` (que grava o evento com o motivo do bot);
+ *  3. sem regra de fila, a conversa volta para a espera sem dono (`open`), que é
+ *     o estado "aguardando atendimento" da inbox — melhor que ficar invisível.
+ *
+ * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
+ */
+async function transferirParaHumanoSeObrigatorio(
+  supabase: EvolutionDbClient,
+  params: { contactId: string; connectionId: string; note: string | null },
+): Promise<void> {
+  const { data: contato, error: contatoErr } = await supabase.from("contacts")
+    .select("assigned_to, conversation_status")
+    .eq("id", params.contactId)
+    .maybeSingle();
+  if (contatoErr) {
+    console.warn("[IA-107] leitura do contato falhou; transferencia nao executada:", contatoErr.message);
+    return;
+  }
+  if (!contato) return;
+  if (contato.assigned_to) return; // ja tem atendente: nao puxar de volta
+
+  const { data: regras, error: regraErr } = await supabase.from("channel_routing_rules")
+    .select("queue_id")
+    .eq("channel_connection_id", params.connectionId)
+    .eq("is_active", true)
+    .limit(1);
+  if (regraErr) {
+    console.warn("[IA-107] leitura da regra de fila falhou:", regraErr.message);
+  }
+  const filaDaRegra = Array.isArray(regras) && regras.length > 0
+    ? (regras[0] as { queue_id?: string | null }).queue_id ?? null
+    : null;
+
+  if (filaDaRegra) {
+    const { error: transfErr } = await supabase.rpc("transfer_conversation", {
+      p_contact_id: params.contactId,
+      p_to_agent_id: null,
+      p_to_queue_id: filaDaRegra,
+      p_note: params.note,
+    });
+    if (transfErr) {
+      console.warn("[IA-107] transfer_conversation falhou:", transfErr.message);
+    }
+    return;
+  }
+
+  const { error: esperaErr } = await supabase.from("contacts")
+    .update({ conversation_status: "open" })
+    .eq("id", params.contactId);
+  if (esperaErr) {
+    console.warn("[IA-107] devolver a conversa para a espera falhou:", esperaErr.message);
   }
 }
 
