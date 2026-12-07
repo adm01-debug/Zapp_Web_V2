@@ -69,9 +69,11 @@ const CONEXAO_B = 'bb000000-0000-4000-8000-000000000002';
 const CONEXAO_FORA = 'bb000000-0000-4000-8000-000000000003';
 
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+-- Roles sao do CLUSTER, nao do banco isolado do shim: quando todos rodam no mesmo step os
+-- arquivos rodam em paralelo e outro teste pode ter criado o mesmo role.
+DO \$\$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;
+DO \$\$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;
+DO \$\$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;
 CREATE SCHEMA IF NOT EXISTS auth;
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid
   LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;

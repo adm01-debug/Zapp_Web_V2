@@ -223,7 +223,11 @@ jobs:
             [[ "$teste_db" == "scripts/db-audit/talkx-engine-window-contract.test.mjs" ]] && continue
             testes_db+=("$teste_db")
           done
-          node --test "${testes_db[@]}"
+          # Serial: cada contrato sobe o proprio PostgreSQL isolado, mas os roles
+          # (anon/authenticated/service_role) sao do CLUSTER compartilhado do
+          # docker-shim. Em paralelo, o `rm` de um contrato dropa roles que o
+          # outro ainda usa e o banco quebra no meio do teste.
+          node --test --test-concurrency=1 "${testes_db[@]}"
 
       # O contrato Talk X sobe seu proprio PostgreSQL. Em paralelo com a suite
       # acima, outros contratos tambem iniciam containers e podem derrubar o

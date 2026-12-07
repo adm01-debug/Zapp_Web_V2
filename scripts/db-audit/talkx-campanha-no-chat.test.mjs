@@ -73,9 +73,11 @@ const RECIPIENTE_MIDIA = '55555555-5555-4555-8555-555555555555';
 const RECIPIENTE_RUIM = '66666666-6666-4666-8666-666666666666';
 
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+-- Roles sao do CLUSTER, nao do banco isolado do shim: quando todos rodam no mesmo step os
+-- arquivos rodam em paralelo e outro teste pode ter criado o mesmo role.
+DO \$\$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;
+DO \$\$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;
+DO \$\$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;
 CREATE SCHEMA IF NOT EXISTS auth;
 CREATE OR REPLACE FUNCTION auth.role() RETURNS text
   LANGUAGE sql STABLE AS $$ SELECT COALESCE(nullif(current_setting('request.jwt.claim.role', true), ''), 'service_role') $$;
