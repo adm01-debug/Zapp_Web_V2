@@ -14675,6 +14675,15 @@ export type Database = {
           is_open_now: boolean
         }[]
       }
+      mfa_backup_restantes: { Args: Record<PropertyKey, never>; Returns: number }
+      mfa_consumir_codigo_backup: {
+        Args: { p_codigo: string }
+        Returns: { ok: boolean; restantes: number }[]
+      }
+      mfa_gerar_codigos_backup: {
+        Args: { p_codigos: string[] }
+        Returns: { gerados: number; restantes: number }[]
+      }
       lgpd_purge_por_prazo: { Args: { p_limit?: number }; Returns: Json }
       link_email_crm_contact_guarded: {
         Args: {

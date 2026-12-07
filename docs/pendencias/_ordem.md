@@ -490,7 +490,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 481. [L-34](<canais-instagram-telegram-messenger-webchat-l34.md>) — Canais Instagram/Telegram/Messenger/Webchat · **P2** · PARCIAL
 482. [L-37](<lgpd-a-portabilidade-e-eliminaa-a-o-l37.md>) — LGPD — portabilidade e eliminação · **P2** · PARCIAL
 483. [L-38](<whitelist-de-ip-ip-bloqueado-bloqueio-por-paa-s-l38.md>) — Whitelist de IP, IP bloqueado, bloqueio por país · **P2** · PARCIAL
-484. [L-39](<ca-digos-de-backup-do-2fa-l39.md>) — Códigos de backup do 2FA · **P2** · PARCIAL
+484. [L-39](<ca-digos-de-backup-do-2fa-l39.md>) — Códigos de backup do 2FA · **P2** · ENTREGUE
 485. [L-42](<rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md>) — Rotação de credenciais Evolution GO + runbook · **P2** · PARCIAL
 486. [E-04](<slo-sli-e-alertas-aciona-veis-e04.md>) — SLO/SLI e alertas acionáveis · **P2** · PARCIAL
 487. [C-01](<team-chat-sair-renomear-grupo-e-transferir-depar-c01.md>) — Team Chat: sair/renomear grupo e transferir departamento · **P2** · ENTREGUE (01/12/2026) — fechado por F-66 (#3496), reconferido 06/12/2026
@@ -957,7 +957,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 948. [T3](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t3.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 949. [T88](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t88.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 950. [CP11](<qa-de-fidelidade-completo-cp11.md>) — QA de fidelidade completo · **P3** · PARCIAL
-951. [SL-198](<timeline-de-envio-por-mensagem-sl198.md>) — Timeline de envio por mensagem · **P3** · PARCIAL
+951. [SL-198](<timeline-de-envio-por-mensagem-sl198.md>) — Timeline de envio por mensagem · **P3** · ENTREGUE (06/12/2026) — histórico de envio no menu do balão
 952. [PLANO](<total-plano-07.md>) — Total · **P3** · PARCIAL
 953. [E62](<db-migrate-enxuto-e62.md>) — db-migrate enxuto · **P3** · PARCIAL
 954. [E75](<fonte-a-nica-de-toolchain-e75.md>) — Fonte única de toolchain · **P3** · PARCIAL
