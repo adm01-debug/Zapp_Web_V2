@@ -54,7 +54,9 @@ export const MAX_CONTEXT_MESSAGES = 5;
  * `copilot-live` (kill switch de capacidade IA-009, rate limit por usuário IA-043 e
  * cota diária por usuário × função IA-054). A reserva é guarda de CONCORRÊNCIA.
  */
-
+/** Corte por mensagem nova e de contexto em `buildUserContent`. */
+const MAX_CHARS_NEW = 500;
+const MAX_CHARS_CONTEXT = 200;
 /** Falha do TRABALHO (vira `failed` com este código no worker). */
 export class CopilotTickError extends Error {
   readonly code: string;
@@ -384,8 +386,8 @@ export function buildTier1System(session: SessionRow): string {
 
 export function buildUserContent(context: TickMessage[], fresh: TickMessage[]): string {
   const parts: string[] = [];
-  if (context.length) parts.push("=== CONTEXTO (anteriores) ===", ...linhas(context, 200));
-  parts.push("=== MENSAGENS NOVAS (analise estas) ===", ...linhas(fresh, 500));
+  if (context.length) parts.push("=== CONTEXTO (anteriores) ===", ...linhas(context, MAX_CHARS_CONTEXT));
+  parts.push("=== MENSAGENS NOVAS (analise estas) ===", ...linhas(fresh, MAX_CHARS_NEW));
   return parts.join("\n");
 }
 
