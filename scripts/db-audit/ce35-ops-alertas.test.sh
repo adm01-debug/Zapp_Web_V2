@@ -26,11 +26,21 @@ psql_sql() { docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U po
 psql_file() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres < "$1"; }
 
 docker run -d --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_image" >/dev/null
+# A imagem oficial sobe um servidor TEMPORARIO (so socket, para o initdb) e o derruba
+# antes do definitivo: `pg_isready` passa no temporario e o primeiro psql cai no shutdown
+# ou no socket ausente. Medido no run 47768647864 (job "Replay local das migrations",
+# step "Provar ce35_alertas_operacionais"): 6/6 tentativas com "No such file or directory".
+# Pronto aqui = o log ja anunciou o init concluido E o definitivo aceita conexao.
+pronto=false
 for _ in $(seq 1 120); do
-  docker exec "$container_name" pg_isready -U postgres >/dev/null 2>&1 && break
+  if docker logs "$container_name" 2>&1 | grep -q 'PostgreSQL init process complete; ready for start up.' &&
+     docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c 'SELECT 1' >/dev/null 2>&1; then
+    pronto=true
+    break
+  fi
   sleep 0.5
 done
-docker exec "$container_name" pg_isready -U postgres >/dev/null 2>&1 || fail "postgres nao subiu"
+[[ "$pronto" == true ]] || fail "postgres nao subiu"
 
 # Stubs dos objetos que o schema real ja traz (a migration so depende deles).
 psql_sql "create role authenticated; create role anon; create role service_role;

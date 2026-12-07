@@ -40,11 +40,21 @@ docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" -e POSTGRES_PASSWORD=teste -e POSTGRES_DB=teste "$IMG" >/dev/null
 trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
 
-for _ in $(seq 1 60); do
-  docker exec "$NAME" pg_isready -h 127.0.0.1 -U postgres -d teste >/dev/null 2>&1 && break
+# A imagem oficial sobe um servidor TEMPORARIO (so socket) e o derruba antes do
+# definitivo: `pg_isready` passa no temporario e o primeiro psql cai no shutdown ou no
+# socket ausente ("connection to server on socket ... failed: No such file or directory").
+# Medido no run 47768647864: 6/6 tentativas do wrapper nesta assinatura. Pronto aqui =
+# init concluido E o definitivo aceitando conexao.
+pronto=false
+for _ in $(seq 1 90); do
+  if docker logs "$NAME" 2>&1 | grep -q 'PostgreSQL init process complete; ready for start up.' &&
+     docker exec "$NAME" psql -X -Atq -h 127.0.0.1 -U postgres -d teste -c 'SELECT 1' >/dev/null 2>&1; then
+    pronto=true
+    break
+  fi
   sleep 1
 done
-docker exec "$NAME" pg_isready -h 127.0.0.1 -U postgres -d teste >/dev/null 2>&1 || { echo "PG nao subiu"; exit 2; }
+[[ "$pronto" == true ]] || { echo "PG nao subiu"; exit 2; }
 
 q()            { docker exec -i -e PGPASSWORD=teste "$NAME" psql -U postgres -d teste -X -q -A -t -v ON_ERROR_STOP=1 "$@"; }
 aplica()       { docker exec -i -e PGPASSWORD=teste "$NAME" psql -U postgres -d teste -X -q -v ON_ERROR_STOP=1 < "$1" >/dev/null; }

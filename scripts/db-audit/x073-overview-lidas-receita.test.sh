@@ -28,12 +28,19 @@ pass() { printf 'PASS: %s\n' "$1"; }
 psql_test() { docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
 
 docker run -d --name "$container_name" -e POSTGRES_PASSWORD=x073test "$postgres_image" >/dev/null
-for _ in $(seq 1 60); do
-  docker exec "$container_name" pg_isready -U postgres -d postgres >/dev/null 2>&1 && break
+# A imagem oficial sobe um servidor TEMPORARIO (so socket) e o derruba antes do
+# definitivo: `pg_isready` passa no temporario e o primeiro psql cai no shutdown ou
+# no socket ausente. Pronto = init concluido E o definitivo aceitando conexao.
+pronto=false
+for _ in $(seq 1 90); do
+  if docker logs "$container_name" 2>&1 | grep -q 'PostgreSQL init process complete; ready for start up.' &&
+     docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c 'SELECT 1' >/dev/null 2>&1; then
+    pronto=true
+    break
+  fi
   sleep 0.5
 done
-docker exec "$container_name" pg_isready -U postgres -d postgres >/dev/null 2>&1 \
-  || fail "PostgreSQL descartavel nao subiu"
+[[ "$pronto" == true ]] || fail "PostgreSQL descartavel nao subiu"
 
 psql_test >/dev/null <<'SQL'
 CREATE SCHEMA auth;

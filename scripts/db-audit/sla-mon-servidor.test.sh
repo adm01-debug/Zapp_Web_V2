@@ -130,11 +130,19 @@ SQL
 
 docker run -d --rm --name "$container_name" -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
   "$postgres_image" >/dev/null
-for _ in $(seq 1 60); do
-  if docker exec "$container_name" pg_isready -U postgres >/dev/null 2>&1; then break; fi
+# A imagem oficial sobe um servidor TEMPORARIO (so socket) e o derruba antes do
+# definitivo: `pg_isready` passa no temporario e o primeiro psql cai no shutdown ou
+# no socket ausente. Pronto = init concluido E o definitivo aceitando conexao.
+pronto=false
+for _ in $(seq 1 90); do
+  if docker logs "$container_name" 2>&1 | grep -q 'PostgreSQL init process complete; ready for start up.' &&
+     docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c 'SELECT 1' >/dev/null 2>&1; then
+    pronto=true
+    break
+  fi
   sleep 1
 done
-docker exec "$container_name" pg_isready -U postgres >/dev/null 2>&1 || fail 'postgres nao subiu'
+[[ "$pronto" == true ]] || fail 'postgres nao subiu'
 mkdir -p "$tmp_dir"
 bootstrap
 
@@ -218,10 +226,17 @@ mutation() { # nome sed-expr
   docker rm -f "$container_name" >/dev/null 2>&1 || true
   docker run -d --rm --name "$container_name" -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
     "$postgres_image" >/dev/null
-  for _ in $(seq 1 60); do
-    if docker exec "$container_name" pg_isready -U postgres >/dev/null 2>&1; then break; fi
+  # Mesma espera do primeiro container: init concluido + definitivo aceitando conexao.
+  pronto=false
+  for _ in $(seq 1 90); do
+    if docker logs "$container_name" 2>&1 | grep -q 'PostgreSQL init process complete; ready for start up.' &&
+       docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c 'SELECT 1' >/dev/null 2>&1; then
+      pronto=true
+      break
+    fi
     sleep 1
   done
+  [[ "$pronto" == true ]] || fail 'postgres nao subiu (mutacao)'
   bootstrap
   psql_file "$pre_req" >/dev/null
   psql_file "$alvo" >/dev/null
