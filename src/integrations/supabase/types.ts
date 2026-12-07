@@ -12710,11 +12710,16 @@ export type Database = {
         Args: never
         Returns: {
           active: boolean
+          failures_24h: number
+          failures_7d: number
           jobname: string
+          last_failure_at: string
+          last_failure_message: string
           last_return_message: string
           last_run_at: string
           last_status: string
           permitido: boolean
+          runs_24h: number
           schedule: string
         }[]
       }

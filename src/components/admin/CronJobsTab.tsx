@@ -42,6 +42,33 @@ function rotuloResultado(tarefa: TarefaAgendada) {
   return STATUS[status] ?? { texto: 'Desconhecido', variante: 'subtle' as const };
 }
 
+/**
+ * Histórico da janela de 7 dias que o pg_cron retém. Três leituras diferentes,
+ * nunca misturadas: contagem ausente = sem histórico (a RPC com as colunas novas
+ * ainda não foi aplicada), zero = rodou sem falhar, e >0 = o número de falhas.
+ * Sem esta coluna a aba mostrava só a última execução: `run_queue_rebalance`
+ * aparecia "Sucesso" tendo falhado 1.534 vezes entre 29/11 e 05/12/2026.
+ */
+function rotuloHistorico(tarefa: TarefaAgendada) {
+  if (tarefa.failures_7d === null) {
+    return { texto: 'Sem histórico', variante: 'subtle' as const, detalhe: null };
+  }
+  if (tarefa.failures_7d === 0) {
+    const rodou = tarefa.runs_24h;
+    return {
+      texto: 'Sem falhas',
+      variante: 'success' as const,
+      detalhe: rodou === null || rodou === 0 ? null : `${rodou} execuções em 24h`,
+    };
+  }
+  const em24h = tarefa.failures_24h ?? 0;
+  return {
+    texto: `${tarefa.failures_7d} falhas em 7 dias`,
+    variante: 'destructive' as const,
+    detalhe: em24h > 0 ? `${em24h} nas últimas 24h` : 'nenhuma nas últimas 24h',
+  };
+}
+
 export function CronJobsTab() {
   const { tarefas, carregando, erro, alterando, recarregar, alternar } = useTarefasAgendadas();
   const [confirmacao, setConfirmacao] = useState<TarefaAgendada | null>(null);
@@ -104,12 +131,14 @@ export function CronJobsTab() {
                 <TableHead>Situação</TableHead>
                 <TableHead>Última execução</TableHead>
                 <TableHead>Resultado</TableHead>
+                <TableHead>Falhas (7 dias)</TableHead>
                 <TableHead className="w-[1%] text-right">Pausar/ativar</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {tarefas.map((tarefa) => {
                 const resultado = rotuloResultado(tarefa);
+                const historico = rotuloHistorico(tarefa);
                 const emAlteracao = alterando === tarefa.jobname;
                 return (
                   <TableRow key={tarefa.jobname}>
@@ -128,6 +157,17 @@ export function CronJobsTab() {
                       {tarefa.last_return_message && (
                         <span className="block text-xs text-muted-foreground line-clamp-2 mt-1" title={tarefa.last_return_message}>
                           {tarefa.last_return_message}
+                        </span>
+                      )}
+                    </TableCell>
+                    <TableCell className="max-w-[16rem]">
+                      <Badge variant={historico.variante}>{historico.texto}</Badge>
+                      {historico.detalhe && (
+                        <span className="block text-xs text-muted-foreground mt-1">{historico.detalhe}</span>
+                      )}
+                      {tarefa.last_failure_message && (
+                        <span className="block text-xs text-muted-foreground line-clamp-2 mt-1" title={tarefa.last_failure_message}>
+                          Último erro: {tarefa.last_failure_message}
                         </span>
                       )}
                     </TableCell>
