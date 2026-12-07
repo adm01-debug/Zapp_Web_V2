@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a5d53adae896b3cde6692d179331e3e17db8c8a",
+  "commit": "a1b779066af93f27c065444602e2a61b3ac3171c",
   "branch": "main",
-  "data_commit": "2026-12-07T06:35:06Z",
+  "data_commit": "2026-12-07T07:29:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a1b77906",
+    "data": "2026-12-07",
+    "assunto": "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)"
+   },
    {
     "sha": "8a5d53ad",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "5c094928",
     "data": "2026-12-06",
     "assunto": "Editar mensagem volta a gravar no Zapp (RPC edit_message em vez de UPDATE direto) (#3689)"
-   },
-   {
-    "sha": "10f89d79",
-    "data": "2026-12-06",
-    "assunto": "feat(inbox): o erro do provedor por tentativa aparece no Histórico de envio (item 029) (#3669)"
    }
   ],
-  "arquivos_mudados_7d": 1085,
+  "arquivos_mudados_7d": 1089,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 441
+    "mudancas": 438
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 175
+    "mudancas": 174
    },
    {
     "pasta": "src/components/contacts",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 280
+    "commits": 281
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 12
+    "commits": 11
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15102,
-  "arquivos_codigo": 5370,
-  "linhas_codigo": 986477,
+  "arquivos_total": 15106,
+  "arquivos_codigo": 5374,
+  "linhas_codigo": 987038,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 147,
-  "componentes": 946,
-  "hooks": 568,
+  "componentes": 947,
+  "hooks": 569,
   "edge_functions": 94,
   "tabelas": 228,
   "migrations": 1201,
   "cron_jobs": 35,
-  "testes": 2966,
+  "testes": 2968,
   "workflows": 26,
   "scripts": 460,
   "docs_md": 4015
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1129,
-   "linhas": 180740
+   "arquivos": 1131,
+   "linhas": 181014
   },
   "src/i18n": {
    "arquivos": 2,
@@ -795,8 +795,8 @@
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 90,
-   "linhas": 13391
+   "arquivos": 92,
+   "linhas": 13678
   },
   "src/providers": {
    "arquivos": 10,
@@ -1308,15 +1308,12 @@
    "fetch-link-preview",
    "gmail-send",
    "gmail-sync",
-   "health",
    "message-delivery",
-   "metrics",
    "migrate-media-storage",
    "multiplix-voices",
    "recover-message-media",
    "send-email",
    "send-rate-limit-alert",
-   "status",
    "talkx-ai",
    "talkx-report",
    "talkx-scheduler",

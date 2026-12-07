@@ -4199,6 +4199,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
@@ -4380,7 +4381,9 @@
     "get-mapbox-token",
     "get-sip-password",
     "gmail-webhook",
+    "health",
     "invite-user",
+    "metrics",
     "multiplix-audience",
     "multiplix-dispatch",
     "multiplix-send",
@@ -4389,6 +4392,7 @@
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
+    "status",
     "talkx-link",
     "talkx-send",
     "voice-agent",
@@ -9037,9 +9041,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 8,
-   "testes": 6,
-   "linhas": 1469,
+   "arquivos": 9,
+   "testes": 7,
+   "linhas": 1688,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9062,6 +9066,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReparoAudios",
+    "useSaudeSistema",
     "useSearchInsights",
     "useSupervisorQueue",
     "useTeamAlertsPreference",
@@ -9074,6 +9079,7 @@
     "useMatrizDeIdentidades",
     "useMetricasOperacao",
     "useReparoAudios",
+    "useSaudeSistema",
     "useSearchInsights",
     "useSupervisorQueue",
     "useVisaoGeralDeDepartamentos"
@@ -9081,7 +9087,10 @@
    "edges": [
     "auth-login",
     "detect-new-device",
-    "recover-corrupted-audios"
+    "health",
+    "metrics",
+    "recover-corrupted-audios",
+    "status"
    ],
    "tabelas": [
     "contacts",
@@ -9118,7 +9127,10 @@
    "papeis": [],
    "diretos": {
     "edges": [
-     "recover-corrupted-audios"
+     "health",
+     "metrics",
+     "recover-corrupted-audios",
+     "status"
     ],
     "tabelas": [
      "contacts",
@@ -13471,6 +13483,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveContactProtectionPolicy",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
@@ -13721,7 +13734,9 @@
     "get-sip-password",
     "gmail-oauth",
     "gmail-webhook",
+    "health",
     "invite-user",
+    "metrics",
     "multiplix-audience",
     "multiplix-dispatch",
     "multiplix-send",
@@ -13730,6 +13745,7 @@
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
+    "status",
     "talkx-link",
     "talkx-send",
     "voice-agent",
@@ -15727,7 +15743,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3236,
+   "linhas": 3242,
    "itens_menu": [
     "Tarefas",
     "Telemetria BD"
@@ -16186,6 +16202,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
@@ -16376,7 +16393,9 @@
     "get-sip-password",
     "gmail-oauth",
     "gmail-webhook",
+    "health",
     "invite-user",
+    "metrics",
     "multiplix-audience",
     "multiplix-dispatch",
     "multiplix-send",
@@ -16385,6 +16404,7 @@
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
+    "status",
     "talkx-link",
     "talkx-send",
     "voice-agent",
@@ -17025,22 +17045,26 @@
   },
   {
    "modulo": "pages/admin-telemetria",
-   "arquivos": 9,
-   "testes": 5,
-   "linhas": 1174,
+   "arquivos": 10,
+   "testes": 6,
+   "linhas": 1330,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 8,
+   "componentes": 9,
    "hooks_locais": [
     "useClientErrors",
     "useCrmSyncHealth",
     "useMetricasOperacao",
-    "useReparoAudios"
+    "useReparoAudios",
+    "useSaudeSistema"
    ],
    "hooks_definidos": [],
    "edges": [
-    "recover-corrupted-audios"
+    "health",
+    "metrics",
+    "recover-corrupted-audios",
+    "status"
    ],
    "tabelas": [
     "audit_logs"
@@ -17708,6 +17732,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveContactProtectionPolicy",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
@@ -17901,7 +17926,9 @@
     "get-sip-password",
     "gmail-oauth",
     "gmail-webhook",
+    "health",
     "invite-user",
+    "metrics",
     "multiplix-audience",
     "multiplix-dispatch",
     "multiplix-send",
@@ -17910,6 +17937,7 @@
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
+    "status",
     "talkx-link",
     "talkx-send",
     "voice-agent",

@@ -490,6 +490,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
@@ -1077,6 +1078,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
@@ -1539,7 +1541,9 @@
     "get-sip-password",
     "gmail-oauth",
     "gmail-webhook",
+    "health",
     "invite-user",
+    "metrics",
     "multiplix-audience",
     "multiplix-dispatch",
     "multiplix-send",
@@ -1548,6 +1552,7 @@
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
+    "status",
     "talkx-link",
     "talkx-send",
     "voice-agent",
@@ -1639,7 +1644,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1675
+   "arquivos_puxados": 1677
   },
   {
    "protegida": false,
@@ -9382,6 +9387,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
@@ -9936,6 +9942,7 @@
     "useSLOLatency",
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
+    "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
     "useScheduledReportConfigs",
@@ -10379,7 +10386,9 @@
     "get-mapbox-token",
     "get-sip-password",
     "gmail-webhook",
+    "health",
     "invite-user",
+    "metrics",
     "multiplix-audience",
     "multiplix-dispatch",
     "multiplix-send",
@@ -10388,6 +10397,7 @@
     "revoke-auth-sessions",
     "send-scheduled-report",
     "sentiment-alert",
+    "status",
     "talkx-link",
     "talkx-send",
     "voice-changer",
@@ -10476,7 +10486,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1581
+   "arquivos_puxados": 1583
   },
   {
    "id": "team-chat",
@@ -10748,13 +10758,15 @@
     "useMetricasOperacao",
     "useQuery",
     "useReparoAudios",
+    "useSaudeSistema",
     "useState"
    ],
    "hooks_locais": [
     "useClientErrors",
     "useCrmSyncHealth",
     "useMetricasOperacao",
-    "useReparoAudios"
+    "useReparoAudios",
+    "useSaudeSistema"
    ],
    "tabelas": [
     "audit_logs",
@@ -10767,7 +10779,10 @@
     "ops_metrics"
    ],
    "edges": [
-    "recover-corrupted-audios"
+    "health",
+    "metrics",
+    "recover-corrupted-audios",
+    "status"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -10777,7 +10792,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "id": "themes",

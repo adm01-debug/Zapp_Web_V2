@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8a5d53adae896b3cde6692d179331e3e17db8c8a",
+  "sha": "a1b779066af93f27c065444602e2a61b3ac3171c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 07:03 UTC",
-  "files_total": 14950,
-  "code_files": 8451,
-  "code_lines": 1269807
+  "generated_at": "2026-12-07 07:40 UTC",
+  "files_total": 14954,
+  "code_files": 8455,
+  "code_lines": 1270368
  },
  "version": "1.3.2",
- "facts_hash": "8cc50f269ca59742",
+ "facts_hash": "fe0625aa226eca36",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3108,
-   ".tsx": 2572,
-   ".ts": 2142,
+   ".tsx": 2574,
+   ".ts": 2144,
    ".mjs": 502,
    ".py": 125,
    ".cjs": 19,
@@ -71760,7 +71760,10 @@
      "audit_logs"
     ],
     "invokes_transitive": [
-     "recover-corrupted-audios"
+     "health",
+     "metrics",
+     "recover-corrupted-audios",
+     "status"
     ],
     "rpc_transitive": [
      "get_crm_sync_health",
@@ -71768,7 +71771,7 @@
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 33
+    "deps_count": 35
    },
    {
     "path": "",
@@ -75727,6 +75730,10 @@
     "file": "src/hooks/admin/useReparoAudios.ts"
    },
    {
+    "name": "useSaudeSistema",
+    "file": "src/hooks/admin/useSaudeSistema.ts"
+   },
+   {
     "name": "useSearchInsights",
     "file": "src/hooks/admin/useSearchInsights.ts"
    },
@@ -79322,8 +79329,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1129,
-   "lines": 180740,
+   "files": 1131,
+   "lines": 181014,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79447,6 +79454,7 @@
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useMetricasOperacao.ts: JanelaMetricas, JANELAS, EnvioPorStatus, EnvioPorConexao, MetricasEnvio, OperacaoConexao",
     "useReparoAudios.ts: ReparoAudiosConferencia, ReparoAudiosExecucao, ReparoAudiosFim, ReparoAudiosResultado, mapReparoAudios, mensagemDeRecusa",
+    "useSaudeSistema.ts: EstadoEdge, StatusEdge, SaudeEdge, MetricasEdge, mensagemDeRecusa, lerAmostraPrometheus",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useVisaoGeralDeDepartamentos.ts: DepartamentoVisaoGeral, ResumoDeDepartamentos, CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS, mapDepartamentos, departamentoPrecisaDeAtencao, resumirDepartamentos",
@@ -79477,8 +79485,7 @@
     "useAuth.tsx: useAuth",
     "useAuthForm.ts: LockStatus, MAX_LOGIN_ATTEMPTS, tentativasRestantesAteBloqueio, useAuthForm",
     "useMFA.ts: mapMfaError, useMFA, MFA_TOTP_QUERY_KEY, useMfaFactors, useHasVerifiedTotp",
-    "useReauthentication.ts: ReauthMotivo, ReauthResult, ReauthOutcome, useReauthentication",
-    "useSecureProfile.ts: useSecureProfileUpdate"
+    "useReauthentication.ts: ReauthMotivo, ReauthResult, ReauthOutcome, useReauthentication"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -79847,8 +79854,8 @@
   },
   {
    "module": "src/pages",
-   "files": 90,
-   "lines": 13391,
+   "files": 92,
+   "lines": 13678,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -79892,13 +79899,13 @@
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
     "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
     "OperationsMetricsPanel.tsx: OperationsMetricsPanel",
+    "SystemHealthPanel.tsx: SystemHealthPanel",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
     "TelemetryTable.tsx: TelemetryTable",
     "TelemetryTopOffenders.tsx: TelemetryTopOffenders",
     "telemetryTypes.ts: TelemetryRow, SeverityFilter, TimeFilter",
     "telemetryUtils.tsx: formatDuration, formatTime, getSeverityBadge, TelemetryViewState, telemetryViewState, telemetryReadFailureDetail",
-    "QueueContactsTable.tsx: QueueContactsTable",
-    "QueueMetricsCards.tsx: QueueMetricsCards"
+    "QueueContactsTable.tsx: QueueContactsTable"
    ],
    "docs": [
     "AccessDenied.test.tsx: Tela de acesso negado: explica e dá saída. O ponto de controle de \"reduzir movimento\" é o `useReducedMotion` do framer-motion (é ele que lê `prefers-reduced-motion` no app), por isso o mock está no hook. A rota atual é lida de verdade pelo router (`useLocation`) — o teste prova o destino de cada bot …",
@@ -80004,14 +80011,14 @@
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+    "src/pages/admin-telemetria/SystemHealthPanel.tsx",
     "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
     "src/pages/admin-telemetria/TelemetryTable.tsx",
     "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
     "src/pages/admin-telemetria/telemetryTypes.ts",
     "src/pages/admin-telemetria/telemetryUtils.tsx",
     "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
-    "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx",
-    "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx"
+    "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx"
    ]
   },
   {
@@ -87056,11 +87063,17 @@
    "gmail-oauth": [
     "src/hooks/integrations/useGmailOAuth.ts"
    ],
+   "health": [
+    "src/hooks/admin/useSaudeSistema.ts"
+   ],
    "inexistente": [
     "scripts/ai-context/cenarios.mjs"
    ],
    "invite-user": [
     "src/components/agents/InviteAgentDialog.tsx"
+   ],
+   "metrics": [
+    "src/hooks/admin/useSaudeSistema.ts"
    ],
    "multiplix-audience": [
     "src/hooks/integrations/useMultiplixAudience.ts"
@@ -87104,6 +87117,9 @@
    ],
    "sentiment-alert": [
     "src/hooks/inbox/useSentimentAlerts.ts"
+   ],
+   "status": [
+    "src/hooks/admin/useSaudeSistema.ts"
    ],
    "talkx-send": [
     "src/hooks/integrations/useTalkX.ts"
@@ -89725,6 +89741,11 @@
     "file": "src/hooks/admin/useMetricasOperacao.ts",
     "name": "JanelaMetricas",
     "values": "24h | 7d | 30d"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "name": "EstadoEdge",
+    "values": "ok | fora | negado | erro"
    },
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
@@ -106302,6 +106323,10 @@
    {
     "file": "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
     "text": "Mostra apenas se o segredo EXISTE — nenhum valor de credencial chega ao navegador."
+   },
+   {
+    "file": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+    "text": "é resposta do servidor (informação); \"negado\" é permissão; \"erro\" é não deu para"
    },
    {
     "file": "src/pages/admin-telemetria/TelemetryTable.tsx",
@@ -131724,6 +131749,90 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "status",
+    "value": "healthy",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "status",
+    "value": "up",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "estado",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "estado",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "estado",
+    "value": "fora",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "estado",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "estado",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "estado",
+    "value": "fora",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "estado",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "status",
+    "value": "number",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "status",
+    "value": "healthy",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
+    "field": "status",
+    "value": "up",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/analytics/useAIBudgetSummary.ts",
     "field": "status",
     "value": "settled",
@@ -135639,6 +135748,30 @@
     "file": "src/pages/admin/useRolesPageState.ts",
     "field": "role",
     "value": "agent",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+    "field": "estado",
+    "value": "negado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+    "field": "estado",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+    "field": "estado",
+    "value": "ok",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+    "field": "estado",
+    "value": "ok",
     "kind": "compara"
    },
    {
@@ -197274,6 +197407,46 @@
     "name": "resposta fora do contrato avisa que nada foi alterado pela tela"
    },
    {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "lerAmostraPrometheus"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "lê o valor de cada métrica do corpo real"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "zero de verdade é 0, não null"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "métrica ausente é null (não inventa zero)"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "não confunde o comentário # HELP com a amostra"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "não casa prefixo de outro nome de métrica"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "aceita amostra com rótulo"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "corpo vazio ou não-texto é null"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "mensagemDeRecusa"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    "name": "403 fala de permissão e 401 de sessão"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
     "name": "parseSearchInsights"
    },
@@ -221902,6 +222075,30 @@
     "name": "fila sem resposta no período mostra traço, não "
    },
    {
+    "file": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    "name": "SystemHealthPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    "name": "tudo no ar: mostra as três checagens verdes, a latência e os contadores"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    "name": "banco fora (503) é "
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    "name": "403 vira "
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    "name": "expositor que responde zapp_edge_up 0 é "
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    "name": "corpo fora do formato é "
+   },
+   {
     "file": "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
     "name": "periodStartIso — 7d em dias de calendario ancorados em America/Sao_Paulo"
    },
@@ -239427,6 +239624,10 @@
    },
    {
     "file": "src/hooks/admin/useReparoAudios.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/admin/useSaudeSistema.ts",
     "call": "invoke("
    },
    {
@@ -266472,6 +266673,7 @@
      "number": [
       "compara:src/components/agents/inviteErrors.ts",
       "compara:src/hooks/admin/useReparoAudios.ts",
+      "compara:src/hooks/admin/useSaudeSistema.ts",
       "compara:src/hooks/integrations/useWhatsAppStatus.ts",
       "compara:src/hooks/security/useLimpezaSeguranca.ts",
       "compara:src/hooks/talkx/useTalkxAi.ts",
@@ -266720,9 +266922,11 @@
       "compara:src/components/monitoring/MonitoringDiagnosticPanel.tsx",
       "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
       "compara:src/components/talkx/tracking/TalkXResumeChecklist.tsx",
+      "compara:src/hooks/admin/useSaudeSistema.ts",
       "escreve:src/components/dashboard/systemHealth.ts",
       "escreve:src/components/inbox/contact-details/sidebar/ProfessionalSection.tsx",
       "escreve:src/components/monitoring/MonitoringDiagnosticPanel.tsx",
+      "escreve:src/hooks/admin/useSaudeSistema.ts",
       "escreve:src/hooks/gmail/useUnreadEmailCount.ts",
       "escreve:src/hooks/integrations/useTalkXResumeChecklist.ts",
       "escreve:src/hooks/integrations/useTalkXSegments.ts",
@@ -266901,7 +267105,9 @@
      ],
      "healthy": [
       "compara:src/components/monitoring/MonitoringEventTimeline.tsx",
+      "compara:src/hooks/admin/useSaudeSistema.ts",
       "compara:src/hooks/system/useDiagnosticsData.ts",
+      "escreve:src/hooks/admin/useSaudeSistema.ts",
       "escreve:supabase/functions/health/index.ts"
      ],
      "degraded": [
@@ -267067,6 +267273,11 @@
      "published": [
       "compara:src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx"
      ],
+     "up": [
+      "compara:src/hooks/admin/useSaudeSistema.ts",
+      "escreve:src/hooks/admin/useSaudeSistema.ts",
+      "escreve:supabase/functions/health/index.ts"
+     ],
      "settled": [
       "compara:src/hooks/analytics/useAIBudgetSummary.ts"
      ],
@@ -267211,9 +267422,6 @@
      "not_linked": [
       "escreve:supabase/functions/crm-integration/index.ts"
      ],
-     "up": [
-      "escreve:supabase/functions/health/index.ts"
-     ],
      "unhealthy": [
       "escreve:supabase/functions/health/index.ts"
      ],
@@ -267321,14 +267529,26 @@
      "loading": [
       "compara:src/components/inbox/tabs/FileThumb.tsx"
      ],
-     "salvando": [
-      "compara:src/hooks/crm/useSalvarConversationMemory.ts"
-     ],
      "erro": [
+      "compara:src/hooks/crm/useSalvarConversationMemory.ts",
+      "compara:src/pages/admin-telemetria/SystemHealthPanel.tsx",
+      "escreve:src/hooks/admin/useSaudeSistema.ts"
+     ],
+     "ok": [
+      "compara:src/pages/admin-telemetria/SystemHealthPanel.tsx",
+      "escreve:src/hooks/admin/useSaudeSistema.ts"
+     ],
+     "fora": [
+      "escreve:src/hooks/admin/useSaudeSistema.ts"
+     ],
+     "salvando": [
       "compara:src/hooks/crm/useSalvarConversationMemory.ts"
      ],
      "tocando": [
       "compara:src/lib/calls/toqueDaChamada.ts"
+     ],
+     "negado": [
+      "compara:src/pages/admin-telemetria/SystemHealthPanel.tsx"
      ]
     },
     "recording_status": {
@@ -367274,6 +367494,108 @@
     "invoke("
    ]
   },
+  "src/hooks/admin/useSaudeSistema.ts": {
+   "path": "src/hooks/admin/useSaudeSistema.ts",
+   "lines": 219,
+   "exports": [
+    "type EstadoEdge",
+    "interface StatusEdge",
+    "interface SaudeEdge",
+    "interface MetricasEdge",
+    "function mensagemDeRecusa",
+    "function lerAmostraPrometheus",
+    "function useSaudeSistema"
+   ],
+   "invokes": [
+    "health",
+    "metrics",
+    "status"
+   ],
+   "enums": [
+    {
+     "name": "EstadoEdge",
+     "values": "ok | fora | negado | erro"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "healthy",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "up",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "fora",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "fora",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "number",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "healthy",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "up",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useSaudeSistema"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/admin/useSearchInsights.ts": {
    "path": "src/hooks/admin/useSearchInsights.ts",
    "lines": 112,
@@ -367482,6 +367804,23 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/hooks/admin/__tests__/useSaudeSistema.test.ts": {
+   "path": "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "lerAmostraPrometheus",
+    "lê o valor de cada métrica do corpo real",
+    "zero de verdade é 0, não null",
+    "métrica ausente é null (não inventa zero)",
+    "não confunde o comentário # HELP com a amostra",
+    "não casa prefixo de outro nome de métrica",
+    "aceita amostra com rótulo",
+    "corpo vazio ou não-texto é null",
+    "mensagemDeRecusa",
+    "403 fala de permissão e 401 de sessão"
    ]
   },
   "src/hooks/admin/__tests__/useSearchInsights.test.ts": {
@@ -403841,7 +404180,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 225,
+   "lines": 231,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -405438,6 +405777,38 @@
     }
    ]
   },
+  "src/pages/admin-telemetria/SystemHealthPanel.tsx": {
+   "path": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+   "lines": 156,
+   "exports": [
+    "function SystemHealthPanel"
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "negado",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "ok",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "ok",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "é resposta do servidor (informação); \"negado\" é permissão; \"erro\" é não deu para"
+   ]
+  },
   "src/pages/admin-telemetria/TelemetryStatsCards.tsx": {
    "path": "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "lines": 61,
@@ -405591,6 +405962,28 @@
     "corpo fora do contrato é erro, não zero",
     "período sem mensagens diz que não há registro, e latência ausente aparece como traço",
     "fila sem resposta no período mostra traço, não "
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+   "lines": 125,
+   "is_test": true,
+   "errors": [
+    ")[0].textContent).toContain("
+   ],
+   "rule_comments": [
+    "o que importa: \"fora do ar\", \"sem permissão\" e \"não deu para checar\" são estados"
+   ],
+   "tests": [
+    "SystemHealthPanel",
+    "tudo no ar: mostra as três checagens verdes, a latência e os contadores",
+    "banco fora (503) é ",
+    "403 vira ",
+    "expositor que responde zapp_edge_up 0 é ",
+    "corpo fora do formato é "
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts": {
@@ -441661,10 +442054,24 @@
   }
  },
  "git": {
-  "sha": "8a5d53adae896b3cde6692d179331e3e17db8c8a",
+  "sha": "a1b779066af93f27c065444602e2a61b3ac3171c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a1b7790",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)",
+    "files": [
+     "ESTADO.md",
+     "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+     "src/hooks/admin/useSaudeSistema.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx"
+    ]
+   },
    {
     "sha": "8a5d53a",
     "date": "2026-12-07",
@@ -442257,30 +442664,16 @@
      "src/components/settings/SettingsView.tsx",
      "src/components/settings/__tests__/SettingsView.test.tsx"
     ]
-   },
-   {
-    "sha": "e4ca1b6",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Aba Identidades no Admin: quem entra no sistema e com qual permissão de verdade (#3675)",
-    "files": [
-     "src/components/admin/AdminView.tsx",
-     "src/components/admin/IdentidadesTab.tsx",
-     "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-     "src/components/admin/__tests__/IdentidadesTab.test.tsx",
-     "src/components/admin/useAdminData.ts",
-     "src/hooks/admin/useMatrizDeIdentidades.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/AdminTelemetriaPage.tsx",
-    3
+    "ESTADO.md",
+    4
    ],
    [
-    "ESTADO.md",
-    3
+    "src/pages/AdminTelemetriaPage.tsx",
+    4
    ],
    [
     "scripts/automation.config.json",
@@ -442323,20 +442716,24 @@
     2
    ],
    [
-    "src/components/admin/AdminView.tsx",
-    2
-   ],
-   [
-    "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-    2
-   ],
-   [
-    "src/components/admin/useAdminData.ts",
-    2
-   ],
-   [
     "docs/talkx/ESTADOS.md",
     2
+   ],
+   [
+    "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
+    1
+   ],
+   [
+    "src/hooks/admin/useSaudeSistema.ts",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
+    1
    ],
    [
     "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
@@ -442348,10 +442745,6 @@
    ],
    [
     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
-    1
-   ],
-   [
-    "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
     1
    ]
   ]

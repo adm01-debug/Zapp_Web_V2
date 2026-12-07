@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 946,
+ "total": 947,
  "orfaos": 32,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -13757,7 +13757,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 431,
+   "usado_por": 432,
    "orfao": false
   },
   {
@@ -13792,7 +13792,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 215,
+   "usado_por": 216,
    "orfao": false
   },
   {
@@ -15292,6 +15292,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
+   "exports": [
+    "SystemHealthPanel"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useSaudeSistema"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "exports": [
     "TelemetryStatsCards"
@@ -15468,7 +15484,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 225,
+   "linhas": 231,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
