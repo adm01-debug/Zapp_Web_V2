@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import {
-  Sparkles, MessageSquare, FileText, ShieldQuestion, Zap, Package, Smile, Meh, Frown, AlertTriangle, ChevronRight, Brain, Lightbulb, BookOpen,
+  Sparkles, MessageSquare, FileText, ShieldQuestion, Zap, Package, Smile, Meh, Frown, AlertTriangle, ChevronRight, Brain, Lightbulb, BookOpen, GraduationCap,
 } from 'lucide-react';
 import { normalizeSentiment, type Sentiment } from '@/lib/ai-vocabulary';
 import { cn } from '@/lib/utils';
@@ -16,6 +16,7 @@ import { AssistantAskCard } from './AssistantAskCard';
 import { AISuggestions } from '../AISuggestions';
 import { ConversationSummary } from '../ConversationSummary';
 import { ObjectionDetector } from '../ObjectionDetector';
+import { UniversityHelp } from '../UniversityHelp';
 import { CopilotPanel } from '../copilot/CopilotPanel';
 import { LiveSuggestions } from '../copilot/LiveSuggestions';
 import { KnowledgeBaseSearchPanel } from '../KnowledgeBaseSearchPanel';
@@ -167,6 +168,15 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
             contactName={contactName}
             lastMessages={lastContactMessages}
             allMessages={allMessagesForObjections}
+            onSelectSuggestion={usarSugestaoIA}
+          />
+        </SectionCard>
+
+        <SectionCard icon={GraduationCap} title="Ajuda dos universitários" subtitle="Resposta a partir das mensagens selecionadas" tone="blue">
+          <UniversityHelp
+            contactId={contactId}
+            contactName={contactName}
+            messages={allMessagesForObjections}
             onSelectSuggestion={usarSugestaoIA}
           />
         </SectionCard>

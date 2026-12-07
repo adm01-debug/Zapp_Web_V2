@@ -1008,7 +1008,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 999. [C-10](<paina-is-crm-no-detalhe-do-contato-c10.md>) — Painéis CRM no detalhe do contato · **P3** · PARCIAL
 1000. [C-13](<multiplix-7-rpcs-recipient-legadas-c13.md>) — Multiplix: 7 RPCs _recipient legadas · **P3** · PARCIAL
 1001. [C-15](<external-db-bridge-c15.md>) — external-db-bridge · **P3** · PARCIAL
-1002. [C-16](<ca-digo-morto-de-ui-c16.md>) — Código morto de UI · **P3** · PARCIAL
+1002. [C-16](<ca-digo-morto-de-ui-c16.md>) — Código morto de UI · **P3** · CONCLUÍDO
 1003. [C-18](<configuraa-a-o-whatsapp-por-departamento-c18.md>) — Configuração WhatsApp por departamento · **P3** · PARCIAL
 1004. [C100-95](<runbook-exclusa-o-legados-c10095.md>) — Runbook exclusão/legados · **P3** · DIVERGENTE
 1005. [CT-52](<bota-o-enviar-produto-no-perfil-do-contato-ct52.md>) — Botão "Enviar produto" no perfil do contato · **P3** · DIVERGENTE · depende: CT-10
