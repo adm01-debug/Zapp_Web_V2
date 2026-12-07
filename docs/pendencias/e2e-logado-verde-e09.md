@@ -2,6 +2,22 @@
 
 - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
 
+- **Causa raiz da falha contínua (07/12/2026)**: além da #3535, os **cinco shards** do run
+  `47748732831` falhavam **antes de rodar qualquer teste**. O artefato
+  `playwright-report-logado-deslogado-principal` traz o veredito:
+  `{"error":"unreviewed-vault-configuration","failed_phase":"compile-without-credentials","error_source":"20261130150000_auto_close_conversations_cron.sql"}`.
+  `scripts/e2e-isolated/migrations.mjs` só reaplica no backend descartável as migrations
+  que escrevem no Vault e cujo **git-blob consta em `REVIEWED_VAULT`** (liga a revisão de
+  segurança a bytes exatos). A migration do PK-22 criava o segredo dedicado sem estar na
+  lista, e a fase de compilação abortava a suíte inteira.
+  **Correção**: revisada a migration — segredo gerado in-db
+  (`extensions.gen_random_bytes`), RPC `get_auto_close_conversations_cron_secret` restrita a
+  `service_role`, `trigger_auto_close_conversations` sem `EXECUTE` para `anon`/`authenticated`
+  — e o blob registrado em `REVIEWED_VAULT`.
+  `node --test scripts/ci/e2e-isolated-migrations.unit.mjs` → **52/52 pass**.
+  A falha local residual (`checkout-not-clean`) é do worktree do agente
+  (`.impeccable/hook.cache.json`), não do código.
+
 - **Atualização 07/12/2026**: a correção já está na `main` — PR #3535 **mergeada** em 02/12
   07:18 UTC, e `scripts/e2e-isolated/routine-ownership.mjs:11-17` documenta a causa
   (`20261127200000_pd79_outbound_post_started.sql` redefiniu `claim_outbound_message` e
