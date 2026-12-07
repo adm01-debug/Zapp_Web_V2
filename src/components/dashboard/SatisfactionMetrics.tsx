@@ -7,6 +7,7 @@ import { useSatisfactionBreakdown } from '@/hooks/business/useCSAT';
 import { useNPSMetrics, useNPSSurveys, NPS_SURVEY_LIMIT } from '@/hooks/business/useNPSSurveys';
 import { DashboardCard, SectionHeader, CardSelect, PrimaryButton, InitialsAvatar } from './overview/DashboardCard';
 import { DashboardKpiCard } from './overview/DashboardKpiCard';
+import { SatisfactionAgentRanking } from './SatisfactionAgentRanking';
 import { CHART_TICK_FONT_SIZE_SM, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
 
 const PERIOD_OPTIONS = [
@@ -45,6 +46,9 @@ export function SatisfactionMetrics() {
   const [chartMode, setChartMode] = useState('both');
   const [queueMode, setQueueMode] = useState('csat');
   const [topN, setTopN] = useState('5');
+  // C16: a lista do card mostra só o Top N; o ranking completo (com o resto da
+  // equipe e a posição de cada um) abre no diálogo.
+  const [rankingAberto, setRankingAberto] = useState(false);
   const { data: breakdown, isLoading, isError, refetch } = useSatisfactionBreakdown(periodDays as 7 | 30 | 90);
   const { surveys: npsSurveys, isTruncated: npsTruncado } = useNPSSurveys();
   // NPS do período agregado no banco (DASH-034): a leitura local de até 500 linhas
@@ -302,6 +306,16 @@ export function SatisfactionMetrics() {
                       <span className={cn('font-semibold tabular-nums', getCSATColor(a.csatPercent))}>{Math.round(a.csatPercent)}%</span>
                     </div>
                   ))}
+                  {breakdown.byAgent.length > Number.parseInt(topN) && (
+                    <button
+                      type="button"
+                      data-testid="sat-agents-ver-todos"
+                      onClick={() => setRankingAberto(true)}
+                      className="w-full pt-1 text-2xs font-semibold text-[hsl(var(--primary-text))] hover:underline"
+                    >
+                      Ver ranking completo ({breakdown.byAgent.length} agentes)
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -321,6 +335,17 @@ export function SatisfactionMetrics() {
           )}
         </div>
       </div>
+
+      <SatisfactionAgentRanking
+        open={rankingAberto}
+        onOpenChange={setRankingAberto}
+        agents={(breakdown?.byAgent ?? []).map((a) => ({
+          agentId: a.agentId,
+          agentName: a.agentName,
+          csat: Math.round(a.csatPercent),
+          responses: a.responses,
+        }))}
+      />
     </div>
   );
 }
