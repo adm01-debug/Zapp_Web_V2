@@ -131,6 +131,9 @@ export function TalkXTemplateEditor({
   const [eTagInput, setETagInput] = useState('');
   const [eCustomVars, setECustomVars] = useState<string[]>(editing?.custom_variables ?? []);
   const [eCustomVarInput, setECustomVarInput] = useState('');
+  // X098 — nota da versão: o backend já a gravava (updateTemplate -> RPC de snapshot
+  // com `p_note`) e o histórico já devolvia, mas nenhuma tela pedia nem mostrava.
+  const [eVersionNote, setEVersionNote] = useState('');
   // E47: test sheet — a janela é a MESMA do cartão/lista (`TalkXTemplateTestDialog`),
   // que escolhe a conexão (o `talkx-send` exige `connectionId`).
   const [showTest, setShowTest] = useState(false);
@@ -140,7 +143,7 @@ export function TalkXTemplateEditor({
   const [versions, setVersions] = useState<Array<{
     id: string; template_id: string; version_number: number; name: string; description: string | null; content: string;
     category: string; status: string; media_url: string|null; media_type: string|null;
-    tags: string[]; custom_variables: string[]; created_at: string;
+    tags: string[]; custom_variables: string[]; created_at: string; note: string | null;
   }>>([]);
   const [loadingVersions, setLoadingVersions] = useState(false);
   // Sub-aba que o ENDEREÇO pediu: ela segue aberta quando a biblioteca lateral troca de
@@ -232,6 +235,19 @@ export function TalkXTemplateEditor({
       || JSON.stringify(eInteractive) !== JSON.stringify(hydrateTalkxInteractive(activeTemplate.interactive))
     : eName.trim().length > 0 || eContent.trim().length > 0;
 
+  // X098 — "proteção de alterações": o editor já confirmava a troca de template,
+  // mas fechar/recarregar a aba perdia tudo em silêncio. O aviso nativo do
+  // navegador só aparece com alteração pendente.
+  useEffect(() => {
+    if (!isDirty) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [isDirty]);
+
   const save = async () => {
     if (saving) return;
     if (!eName.trim() || !eContent.trim()) return;
@@ -260,7 +276,7 @@ export function TalkXTemplateEditor({
     try {
       if (activeTemplateId) {
         if (!expectedUpdatedAt) throw new Error('Versão do template indisponível; reabra o editor');
-        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload });
+        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, note: eVersionNote.trim() || null, ...payload });
       }
       else await createTemplate.mutateAsync(payload);
       onClose();
@@ -548,6 +564,7 @@ export function TalkXTemplateEditor({
                 <div className="min-w-0">
                   <p className="text-2xs font-semibold text-foreground">v{v.version_number} · {v.name.slice(0, 20)}</p>
                   <p className="text-3xs text-muted-foreground">{new Date(v.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</p>
+                  {v.note && <p className="text-3xs text-foreground-secondary line-clamp-2">{v.note}</p>}
                 </div>
                 <button type="button" onClick={() => { void restoreVersion(v); }} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
               </div>
@@ -690,6 +707,16 @@ export function TalkXTemplateEditor({
               <GhostButton icon={Copy} onClick={() => { duplicateTemplate.mutate(activeTemplate ?? editing); onClose(); }}>Duplicar</GhostButton>
             )}
             <GhostButton icon={Send} onClick={() => setShowTest(true)}>Testar</GhostButton>
+            {activeTemplateId && (
+              <Input
+                value={eVersionNote}
+                onChange={(e) => setEVersionNote(e.target.value)}
+                placeholder="Nota desta versão (opcional)"
+                aria-label="Nota desta versão"
+                maxLength={200}
+                className="h-8 w-[220px] bg-input/40 border-border/70 text-2xs"
+              />
+            )}
             <PrimaryButton
               icon={saving ? undefined : Check}
               onClick={save}

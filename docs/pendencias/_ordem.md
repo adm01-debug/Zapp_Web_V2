@@ -776,7 +776,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 767. [X092](<rail-mais-convertidos-sugesta-es-x092.md>) — Rail: mais convertidos, sugestões · **P3** · PARCIAL · depende: X086
 768. [X094](<tela-05-no-shell-rota-sub-abas-x094.md>) — Tela 05 no shell (rota, sub-abas) · **P3** · PARCIAL
 769. [X097](<aba-variaa-a-es-a-b-x097.md>) — Aba Variações A/B · **P3** · PARCIAL · depende: X065
-770. [X098](<nota-da-versa-o-atalhos-hista-rico-x098.md>) — Nota da versão, atalhos, histórico · **P3** · PARCIAL · depende: X084
+770. [X098](<nota-da-versa-o-atalhos-hista-rico-x098.md>) — Nota da versão, atalhos, histórico · **P3** · ✅ ENTREGUE · depende: X084
 771. [X103](<rpc-da-biblioteca-hista-rico-dia-rio-x103.md>) — RPC da biblioteca + histórico diário · **P3** · PARCIAL · depende: X101
 772. [X105](<grupos-e-ou-como-no-mock-x105.md>) — Grupos E/OU como no mock · **P3** · PARCIAL · depende: X104
 773. [X106](<campos-de-valor-por-tipo-x106.md>) — Campos de valor por tipo · **P3** · PARCIAL · depende: X104
