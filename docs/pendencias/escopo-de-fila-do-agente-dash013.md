@@ -50,7 +50,7 @@ responsável) e passou a usar a CTE `fila`, que recorta só por fila e exclui o 
 está encerrado.
 
 Na revisão de 05/12/2026 o mesmo defeito foi encontrado **de volta** no banco: a
-`20261204150000_dash051_sla_rate_elegibilidade.sql` (DASH-051, corrigir o
+`20261204180000_dash051_sla_rate_elegibilidade.sql` (DASH-051, corrigir o
 denominador do `slaRate` por fila) redefiniu `dashboard_contact_counts` a partir de
 uma cópia anterior à DASH-013 e levou o `pending` de volta para `estoque`.
 
