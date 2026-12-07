@@ -176,8 +176,8 @@
     },
     {
       "path": "supabase/functions/_shared/crm-integration-contract.ts",
-      "bytes": 9825,
-      "sha256": "d0055bd610bd0389e240db2d3e7346bc4f7430fd57672cf06e8566f87d2d8b03"
+      "bytes": 10325,
+      "sha256": "7c5ea866167b43a99a206b2b20d69ac7365e8e41f3807b7acdbe18b2e7f58e2d"
     },
     {
       "path": "supabase/functions/_shared/cron-secret-auth.ts",
@@ -1912,7 +1912,7 @@
       "name": "crm-integration",
       "entrypoint": "supabase/functions/crm-integration/index.ts",
       "verify_jwt": false,
-      "source_sha256": "f723064605e68a64b911987cce0f0f6a847658fe17cbe6d9ba68d4a660910e8d",
+      "source_sha256": "7e13727d16cad71f2f9c37209314fa6173c491eab557f5e7e2535c2cabb0d18f",
       "source_files": [
         "supabase/functions/_shared/ai-vocabulary.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2513,7 +2513,7 @@
       "name": "multiplix-audience",
       "entrypoint": "supabase/functions/multiplix-audience/index.ts",
       "verify_jwt": true,
-      "source_sha256": "2e792f3aed7797d17543b1e324d083b81507cfe737ff24be0a29f3c0ba0879c7",
+      "source_sha256": "821d279ac7cb190308a75787fdf8f3509ef53ddcac300858665b3cfee151cca7",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/crm-integration-contract.ts",
@@ -2530,7 +2530,7 @@
       "name": "multiplix-dispatch",
       "entrypoint": "supabase/functions/multiplix-dispatch/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ec800384589f91e102a8975d820aa6a304578bbdf1bc66f09806a6ca3ec047ab",
+      "source_sha256": "b55fdbf08314b246fc1113bb2d496a9c0519a902bf3207a113b63f223fa8f8de",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/crm-integration-contract.ts",
@@ -3116,5 +3116,5 @@
       ]
     }
   ],
-  "manifest_sha256": "54ad6096324fc99d70f2cb32ce41d8940bd9e97d4536cd0d857700ace0792d3f"
+  "manifest_sha256": "ed5df9cd6f180c07ab94a7af7fcaa0ba34bd47aeea1b18fc65064d4406a1f80e"
 }
