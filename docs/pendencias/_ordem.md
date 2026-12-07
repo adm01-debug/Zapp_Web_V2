@@ -879,7 +879,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 870. [CT-004](<fixtures-singu-cana-nicas-ct004.md>) — Fixtures Singu canônicas · **P3** · PARCIAL
 871. [CT-011](<busca-na-1a-letra-com-destaque-ct011.md>) — Busca na 1ª letra com destaque · **P3** · PARCIAL
 872. [CT-018](<filtros-salvos-renomear-atualizar-padra-o-ct018.md>) — Filtros salvos (renomear/atualizar/padrão) · **P3** · PARCIAL
-873. [CT-020](<abas-por-tipo-lega-veis-no-celular-ct020.md>) — Abas por tipo legíveis no celular · **P3** · PARCIAL
+873. [CT-020](<abas-por-tipo-lega-veis-no-celular-ct020.md>) — Abas por tipo legíveis no celular · **P3** · ENTREGUE
 874. [CT-025](<contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md>) — Contagem exata + anúncio por leitor de tela · **P3** · PARCIAL
 875. [CT-034](<perfil-singu-na-ficha-ct034.md>) — Perfil Singu na ficha · **P3** · PARCIAL
 876. [CT-036](<ficha-completa-singu-360-ct036.md>) — Ficha completa Singu (360) · **P3** · PARCIAL

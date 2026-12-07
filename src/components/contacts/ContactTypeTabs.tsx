@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Users } from 'lucide-react';
 import { motion, LayoutGroup, useReducedMotion } from 'framer-motion';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -49,12 +50,51 @@ const TRIGGER_CLASS = 'relative isolate h-8 px-2.5 rounded-[7px] text-[11px] fon
 
 export function ContactTypeTabs({ activeTab, setActiveTab, contactCountByType }: ContactTypeTabsProps) {
   const reduceMotion = useReducedMotion() ?? false;
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const [scrollEdges, setScrollEdges] = useState({ left: false, right: false });
+
+  // CT-020: no celular as 7 abas não cabem — o trilho rola, mas sem sinal visual o
+  // usuário não descobre as abas cortadas. A dica aparece só quando há conteúdo de
+  // fato escondido do lado (medido no trilho real, não por breakpoint) e some ao
+  // chegar na ponta.
+  useEffect(() => {
+    const trilho = listRef.current;
+    if (!trilho) return;
+    let frame = 0;
+    const medir = () => {
+      frame = 0;
+      const sobra = trilho.scrollWidth - trilho.clientWidth;
+      const direita = sobra > 1 && trilho.scrollLeft < sobra - 1;
+      const esquerda = trilho.scrollLeft > 1;
+      setScrollEdges((anterior) =>
+        anterior.left === esquerda && anterior.right === direita ? anterior : { left: esquerda, right: direita },
+      );
+    };
+    // Só no próximo frame: medir no corpo do efeito faria setState síncrono no mount.
+    const agendar = () => {
+      if (frame === 0) frame = requestAnimationFrame(medir);
+    };
+    agendar();
+    trilho.addEventListener('scroll', agendar, { passive: true });
+    const observador = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(agendar);
+    observador?.observe(trilho);
+    window.addEventListener('resize', agendar);
+    return () => {
+      if (frame !== 0) cancelAnimationFrame(frame);
+      trilho.removeEventListener('scroll', agendar);
+      observador?.disconnect();
+      window.removeEventListener('resize', agendar);
+    };
+  }, []);
+
+  const dicaClass =
+    'pointer-events-none absolute inset-y-[5px] w-7 rounded-[7px] max-[559px]:inset-y-1';
 
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
       <LayoutGroup id="contacts-tabs">
-        <div className="w-full rounded-[10px] border border-border/70 bg-card p-[5px] flex items-center gap-2 mb-3 max-[559px]:gap-[3px] max-[559px]:p-1 max-[559px]:mb-3">
-          <TabsList className="flex h-8 items-center gap-1 bg-transparent border-none p-0 flex-1 justify-start overflow-x-auto flex-nowrap scrollbar-thin snap-x min-w-0 max-[559px]:gap-[3px]">
+        <div className="relative w-full rounded-[10px] border border-border/70 bg-card p-[5px] flex items-center gap-2 mb-3 max-[559px]:gap-[3px] max-[559px]:p-1 max-[559px]:mb-3">
+          <TabsList ref={listRef} className="flex h-8 items-center gap-1 bg-transparent border-none p-0 flex-1 justify-start overflow-x-auto flex-nowrap scrollbar-thin snap-x min-w-0 max-[559px]:gap-[3px]">
             <TabsTrigger value="all" className={TRIGGER_CLASS}>
               {activeTab === 'all' && <Pill reduceMotion={reduceMotion} />}
               <Users className="w-[15px] h-[15px] max-[659px]:w-3.5 max-[659px]:h-3.5" />
@@ -76,6 +116,20 @@ export function ContactTypeTabs({ activeTab, setActiveTab, contactCountByType }:
               );
             })}
           </TabsList>
+          {scrollEdges.left && (
+            <span
+              aria-hidden
+              data-testid="tabs-scroll-hint-left"
+              className={`${dicaClass} left-[5px] max-[559px]:left-1 bg-[linear-gradient(to_right,hsl(var(--card)),transparent)]`}
+            />
+          )}
+          {scrollEdges.right && (
+            <span
+              aria-hidden
+              data-testid="tabs-scroll-hint-right"
+              className={`${dicaClass} right-[5px] max-[559px]:right-1 bg-[linear-gradient(to_left,hsl(var(--card)),transparent)]`}
+            />
+          )}
         </div>
       </LayoutGroup>
     </Tabs>
