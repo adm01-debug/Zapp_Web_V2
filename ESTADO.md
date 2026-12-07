@@ -103,7 +103,7 @@ partir do código e falha quando:
 | `multiplix-voices` | E | — sem chamador no repositório — |
 | `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:44` |
 | `public-api` | D | `supabase/config.toml:35` |
-| `recover-corrupted-audios` | E | — sem chamador no repositório — |
+| `recover-corrupted-audios` | A | `src/hooks/admin/useReparoAudios.ts:150` |
 | `recover-message-media` | E | — sem chamador no repositório — |
 | `revoke-auth-sessions` | A | `src/components/admin/ForceLogoutButton.tsx:40` · `src/hooks/ui/useDeviceDetection.ts:134` · `src/hooks/ui/useDeviceDetection.ts:165` · `src/hooks/ui/useDeviceDetection.ts:176` · `src/pages/ResetPassword.tsx:168` |
 | `searchbox-budget-alert` | C | `supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:70` · `supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql:82` · `supabase/config.toml:68` |
@@ -143,7 +143,6 @@ mantém a lista honesta.
 - `health`
 - `metrics`
 - `multiplix-voices`
-- `recover-corrupted-audios`
 - `recover-message-media`
 - `send-email`
 - `send-rate-limit-alert`
