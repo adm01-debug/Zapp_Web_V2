@@ -1,6 +1,15 @@
 # IA-127 — Lista fechada de vozes/modelos TTS
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (reverificado em 06/12/2026) — é o **mesmo item da B4**, já entregue
+  - `supabase/functions/_shared/schemas.ts:273` `ELEVENLABS_VOICE_IDS` (12 vozes), `:289`
+    `ELEVENLABS_TTS_MODEL_IDS`, `:292` `ELEVENLABS_STS_MODEL_IDS`, com os sets de `:297-299`.
+  - Ligada nas 4 edges que escolhem voz/modelo: `elevenlabs-tts`, `elevenlabs-tts-stream`,
+    `elevenlabs-dialogue` e `elevenlabs-sts`.
+  - O `voice_id` do `schemas.ts:348` **não** é livre: o `refine(isAllowedElevenLabsVoiceId)`
+    recusa (mensagem `ELEVENLABS_VOICE_NOT_ALLOWED`) antes de chamar o provedor. Era essa a
+    evidência citada pela auditoria de 12/10 (`schemas.ts:169`), já superada.
+  - **Revogação**: não há ação pendente — a lista é fechada no código, então revogar uma voz é
+    tirá-la da constante e redeployar as 4 edges; nenhuma voz fica gravada em banco para revogar.
 - **Prioridade**: P1
 - **Anexo**: 03 · **Seção**: 3.3 Voz / ElevenLabs (fronteira com a área IA — dono principal: IA)
 

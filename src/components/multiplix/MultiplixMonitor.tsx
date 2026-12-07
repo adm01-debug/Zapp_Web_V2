@@ -14,7 +14,7 @@ import { multiplixActionErrorCode, multiplixActionErrorText } from '@/hooks/inte
 import { confirmResumeByStatus } from '@/hooks/integrations/multiplixResume';
 import { useMultiplixReplies, type MultiplixReplyAttribution } from '@/hooks/integrations/useMultiplixReplies';
 import { openContactChat } from '@/components/catalog/useSendProduct';
-import { useMyWorkItems } from '@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems';
+import { useMyWorkItems } from '@/integrations/promo-tarefas';
 import { ListChecks } from 'lucide-react';
 import {
   IconTile, StatusPill, fmtInt, pct, fmtDateTime,
