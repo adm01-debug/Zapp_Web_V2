@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a72e5fd680c7c4983647e7fc370d9dbd99ba624b",
+  "commit": "8cd2338286e2b59f228067a3b4553a540fad69e3",
   "branch": "main",
-  "data_commit": "2026-12-07T05:17:22-03:00",
+  "data_commit": "2026-12-07T05:50:47-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8cd23382",
+    "data": "2026-12-07",
+    "assunto": "Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)"
+   },
    {
     "sha": "a72e5fd6",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "7a398903",
     "data": "2026-12-06",
     "assunto": "Talk X Analytics: painel \"Medido no servidor\" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#369"
-   },
-   {
-    "sha": "1392eeb5",
-    "data": "2026-12-06",
-    "assunto": "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)"
    }
   ],
-  "arquivos_mudados_7d": 1095,
+  "arquivos_mudados_7d": 1096,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 282
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 11
+    "commits": 10
    },
    {
     "autor": "dependabot[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15112,
+  "arquivos_total": 15113,
   "arquivos_codigo": 5379,
   "linhas_codigo": 987717,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 570,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1202,
+  "migrations": 1203,
   "cron_jobs": 35,
   "testes": 2970,
   "workflows": 26,

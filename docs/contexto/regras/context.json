@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a72e5fd680c7c4983647e7fc370d9dbd99ba624b",
+  "sha": "8cd2338286e2b59f228067a3b4553a540fad69e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 08:23 UTC",
-  "files_total": 14960,
-  "code_files": 8461,
-  "code_lines": 1271124
+  "generated_at": "2026-12-07 08:57 UTC",
+  "files_total": 14961,
+  "code_files": 8462,
+  "code_lines": 1271207
  },
  "version": "1.3.2",
- "facts_hash": "aa89e89182d6c275",
+ "facts_hash": "55ba8d0ed8d4e992",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3109,
+   ".sql": 3110,
    ".tsx": 2576,
    ".ts": 2147,
    ".mjs": 502,
@@ -36527,6 +36527,17 @@
      "goals_configuration_history"
     ]
    },
+   "run_queue_rebalance_tick": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_queue_rebalance(); END;",
+    "raises": [],
+    "tables": []
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -49797,6 +49808,7 @@
    "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
+   "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -65748,6 +65760,22 @@
     "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_queue_rebalance_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_queue_rebalance_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -80696,8 +80724,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1202,
-   "lines": 122216,
+   "files": 1203,
+   "lines": 122299,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -257481,6 +257509,17 @@
      "goals_configuration_history"
     ]
    },
+   "run_queue_rebalance_tick": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_queue_rebalance(); END;",
+    "raises": [],
+    "tables": []
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -272320,6 +272359,7 @@
    "supabase/migrations/20261204170000_crm_sync_health_motor.sql",
    "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
+   "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -288505,6 +288545,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_queue_rebalance_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_queue_rebalance_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql"
    },
    {
     "kind": "grant",
@@ -438320,6 +438376,11 @@
    "lines": 77,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql": {
+   "path": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+   "lines": 83,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -442358,10 +442419,21 @@
   }
  },
  "git": {
-  "sha": "a72e5fd680c7c4983647e7fc370d9dbd99ba624b",
+  "sha": "8cd2338286e2b59f228067a3b4553a540fad69e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8cd2338",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+     "supabase/schema-catalog.json"
+    ]
+   },
    {
     "sha": "a72e5fd",
     "date": "2026-12-07",
@@ -442954,19 +443026,6 @@
      "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
      "src/hooks/system/useFeatureFlag.ts"
     ]
-   },
-   {
-    "sha": "904611e",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Team Chat: \"Pedir acesso\" no canal de departamento bloqueado (RPC request_department_access) (#3679)",
-    "files": [
-     "src/components/team-chat/RequestDepartmentAccess.tsx",
-     "src/components/team-chat/TeamChatPanel.tsx",
-     "src/components/team-chat/__tests__/TeamChatPanel.nao-membro.test.tsx",
-     "src/hooks/team-chat/__tests__/useRequestDepartmentAccess.test.tsx",
-     "src/hooks/team-chat/useRequestDepartmentAccess.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -442981,6 +443040,10 @@
    [
     "docs/talkx/ESTADOS.md",
     3
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    2
    ],
    [
     "src/components/talkx/TalkXSettings.tsx",
@@ -443027,8 +443090,12 @@
     2
    ],
    [
-    "src/components/team-chat/TeamChatPanel.tsx",
-    2
+    "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+    1
+   ],
+   [
+    "supabase/schema-catalog.json",
+    1
    ],
    [
     "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
@@ -443040,14 +443107,6 @@
    ],
    [
     "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
-    1
-   ],
-   [
-    "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/tracking/talkxOptoutKeywords.ts",
     1
    ]
   ]
