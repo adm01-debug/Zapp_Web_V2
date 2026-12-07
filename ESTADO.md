@@ -104,7 +104,7 @@ partir do código e falha quando:
 | `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:44` |
 | `public-api` | D | `supabase/config.toml:35` |
 | `recover-corrupted-audios` | A | `src/hooks/admin/useReparoAudios.ts:150` |
-| `recover-message-media` | E | — sem chamador no repositório — |
+| `recover-message-media` | A | `src/hooks/inbox/useRecuperarMidia.ts:81` |
 | `revoke-auth-sessions` | A | `src/components/admin/ForceLogoutButton.tsx:40` · `src/hooks/ui/useDeviceDetection.ts:134` · `src/hooks/ui/useDeviceDetection.ts:165` · `src/hooks/ui/useDeviceDetection.ts:176` · `src/pages/ResetPassword.tsx:168` |
 | `searchbox-budget-alert` | C | `supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:70` · `supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql:82` · `supabase/config.toml:68` |
 | `send-email` | E | — sem chamador no repositório — |
@@ -128,7 +128,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (16) — GATE B
+## Órfãs (11) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -141,7 +141,6 @@ mantém a lista honesta.
 - `elevenlabs-agent-token`
 - `external-db-bridge`
 - `multiplix-voices`
-- `recover-message-media`
 - `send-email`
 - `send-rate-limit-alert`
 - `talkx-data-jobs`
