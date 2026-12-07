@@ -1,5 +1,10 @@
 import { cn } from '@/lib/utils';
 import { Link2 } from 'lucide-react';
+// C16 — o cartão recebia só o `og:image` buscado pelo servidor; os links
+// (imagem/vídeo/YouTube) da própria mensagem perdiam a prévia que o
+// `LinkPreview` já sabe montar.
+import { LinkPreview } from '../LinkPreview';
+import { isImageUrl, isVideoUrl, isYouTubeUrl } from '../linkPreviewUtils';
 
 interface LinkPreviewData {
   url?: string;
@@ -13,6 +18,10 @@ interface LinkPreviewData {
 interface LinkPreviewCardProps {
   preview: unknown;
   isSent: boolean;
+}
+
+function enderecoComPreviaPropria(url: string): boolean {
+  return isImageUrl(url) || isVideoUrl(url) || isYouTubeUrl(url);
 }
 
 function parsePreview(raw: unknown): LinkPreviewData | null {
@@ -105,6 +114,16 @@ export function LinkPreviewCard({ preview, isSent }: LinkPreviewCardProps) {
           </p>
         )}
       </div>
+      {/* C16 — mensagem sem `og:image` do servidor mas cujo endereço é imagem,
+          vídeo ou YouTube: reaproveita a prévia de `LinkPreview`. Só esses três
+          tipos, porque são os únicos em que ele busca mídia sem `og:` — para uma
+          página comum o servidor é quem busca, e o navegador não deve falar
+          direto com o host (PL-09). */}
+      {!inlineImage && data.url && enderecoComPreviaPropria(data.url) && (
+        <div className="px-2.5 pb-2">
+          <LinkPreview url={data.url} compact />
+        </div>
+      )}
     </div>
   );
 
