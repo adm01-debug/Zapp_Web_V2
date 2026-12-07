@@ -777,10 +777,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 768. [X094](<tela-05-no-shell-rota-sub-abas-x094.md>) — Tela 05 no shell (rota, sub-abas) · **P3** · PARCIAL
 769. [X097](<aba-variaa-a-es-a-b-x097.md>) — Aba Variações A/B · **P3** · PARCIAL · depende: X065
 770. [X098](<nota-da-versa-o-atalhos-hista-rico-x098.md>) — Nota da versão, atalhos, histórico · **P3** · ✅ ENTREGUE · depende: X084
-771. [X103](<rpc-da-biblioteca-hista-rico-dia-rio-x103.md>) — RPC da biblioteca + histórico diário · **P3** · PARCIAL · depende: X101
+771. [X103](<rpc-da-biblioteca-hista-rico-dia-rio-x103.md>) — RPC da biblioteca + histórico diário · **P3** · ✅ ENTREGUE · depende: X101
 772. [X105](<grupos-e-ou-como-no-mock-x105.md>) — Grupos E/OU como no mock · **P3** · PARCIAL · depende: X104
 773. [X106](<campos-de-valor-por-tipo-x106.md>) — Campos de valor por tipo · **P3** · PARCIAL · depende: X104
-774. [X108](<resumo-do-segmento-com-na-meros-do-servidor-x108.md>) — Resumo do segmento com números do servidor · **P3** · PARCIAL · depende: X103
+774. [X108](<resumo-do-segmento-com-na-meros-do-servidor-x108.md>) — Resumo do segmento com números do servidor · **P3** · ✅ ENTREGUE · depende: X103
 775. [X111](<tela-03-com-rota-e-breadcrumb-x111.md>) — Tela 03 com rota e breadcrumb · **P3** · PARCIAL
 776. [X112](<lista-lateral-meus-segmentos-x112.md>) — Lista lateral "Meus segmentos" · **P3** · PARCIAL · depende: X110
 777. [X122](<wizard-no-shell-teclado-saa-da-com-penda-ncia-x122.md>) — Wizard no shell (teclado, saída com pendência) · **P3** · PARCIAL

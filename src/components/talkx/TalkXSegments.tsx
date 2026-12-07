@@ -16,6 +16,7 @@ import { useTalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatu
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
 import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
 import { SegmentVersionsBlock } from './segments/SegmentVersionsBlock';
+import { SegmentCountTrendBlock, useSegmentCountTrend } from './segments/SegmentCountTrendBlock';
 import type { TalkXSegmentVersion } from '@/hooks/integrations/useTalkXSegmentVersions';
 import { SegmentAudienceTabs } from './segments/SegmentAudienceTabs';
 import { openContactChat } from '@/lib/openContactChat';
@@ -943,6 +944,13 @@ function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite,
   onFavorite: () => void; onRestoreVersion: (version: TalkXSegmentVersion) => void; restoringVersion?: boolean;
 }) {
   const { data: est, refetch: refetchEst, isFetching: estFetching } = useAudienceEstimate(s.rules, true);
+  // X108 — números do servidor: a contagem de agora vem da RPC (est) e a variação da
+  // série diária gravada pela rotina (X103). Sem série, cai na última contagem publicada.
+  const { data: tendencia } = useSegmentCountTrend(s.id);
+  const contagemAgora = est?.count != null ? fmtInt(est.count) : s.estimated_count != null ? fmtInt(s.estimated_count) : '—';
+  const deltaResumo = tendencia?.delta != null && tendencia.delta !== 0
+    ? ` (${tendencia.delta > 0 ? '+' : '−'}${fmtInt(Math.abs(tendencia.delta))} em ${tendencia.windowDays} dias)`
+    : '';
   const rulesFlat = (s.rules?.groups ?? []).flatMap((g) => g.rules);
   const originLabel = s.origin === 'crm360' ? 'Dados do CRM 360°, sincronizado' : s.origin === 'zapp' ? 'Dados do ZAPP, em tempo real' : 'Personalizado';
   return (
@@ -977,7 +985,9 @@ function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite,
             )}
           </div>
         )}
-        <MetaRow label="Público estimado" value={<span className="font-bold text-sm">{est?.count != null ? fmtInt(est.count) : s.estimated_count != null ? fmtInt(s.estimated_count) : '—'} contatos</span>} />
+        {/* X108 — o resumo do segmento era só o número de agora: sem a variação não
+            havia como saber se o público cresce ou murcha antes de usar em campanha. */}
+        <MetaRow label="Público estimado" value={<span className="font-bold text-sm">{contagemAgora} contatos{deltaResumo}</span>} />
         <MetaRow label="Origem" value={originLabel} />
         <MetaRow label="Criado em" value={s.created_at ? fmtDateTime(s.created_at) : '—'} />
         {/* X101 — revisão publicada e quando: é a prova de qual regra está no ar. */}
@@ -1013,6 +1023,8 @@ function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite,
         {/* X157 — tags mais usadas por quem já recebeu campanha deste segmento.
             A RPC `talkx_segment_tags` existia sem nenhuma tela lendo (C-11). */}
         <SegmentTagsBlock segmentId={s.id} />
+        {/* X103/X108 — dia a dia do tamanho do público (rotina diária grava; aqui só lê). */}
+        <SegmentCountTrendBlock segmentId={s.id} />
         {/* X110 — o histórico era gravado desde a X101 e não tinha leitor. */}
         <SegmentVersionsBlock segmentId={s.id} currentRevision={s.revision ?? null} onRestore={onRestoreVersion} restoring={restoringVersion} />
         <div className="flex flex-col gap-2 mt-1">
