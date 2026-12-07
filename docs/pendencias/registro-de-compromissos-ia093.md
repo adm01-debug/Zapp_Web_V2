@@ -1,6 +1,6 @@
 # IA-093 — Registro de compromissos
 
-- **Estado**: PARCIAL (01/12/2026) — PR 3481
+- **Estado**: ✅ ENTREGUE (05/12/2026) — estados, condicao, responsavel e sincronizacao da memoria
   - **Entregue**: o registro manual já existia em `contact_notes` (category `promise`, `author_id`, `due_date`,
     `is_done`). Agora o card "Promessas feitas" da aba Notas (`src/components/inbox/tabs/NotesTab.tsx`, `PromiseItem`)
     mostra "Por: <autor da nota>" e o selo "Vencida" quando a promessa está aberta com prazo em dia anterior a hoje.
