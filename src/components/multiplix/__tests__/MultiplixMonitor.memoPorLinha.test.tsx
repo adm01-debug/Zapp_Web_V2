@@ -84,7 +84,7 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', async (importOriginal) =>
 // EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
 // O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
 // RB-007: a tela passou a importar a tarefa pela ponte `@/integrations/promo-tarefas`
-// (que registra o adaptador e chama `useAuth`); mockar `@/hooks/tasks/useMyWorkItems`
+// (que registra o adaptador e chama `useAuth`); mockar `@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems`
 // deixou de interceptar. Mockar a ponte mantem o mesmo efeito: stub sem auth.
 vi.mock('@/integrations/promo-tarefas', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
@@ -129,7 +129,7 @@ beforeEach(() => {
 // EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
 // O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
 // RB-007: a tela passou a importar a tarefa pela ponte `@/integrations/promo-tarefas`
-// (que registra o adaptador e chama `useAuth`); mockar `@/hooks/tasks/useMyWorkItems`
+// (que registra o adaptador e chama `useAuth`); mockar `@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems`
 // deixou de interceptar. Mockar a ponte mantem o mesmo efeito: stub sem auth.
 vi.mock('@/integrations/promo-tarefas', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),

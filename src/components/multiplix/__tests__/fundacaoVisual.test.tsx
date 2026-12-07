@@ -207,7 +207,7 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('@/integrations/promo-tarefas', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
 
@@ -272,7 +272,7 @@ import MultiplixView from '@/components/multiplix/MultiplixView';
 vi.mock('@/integrations/promo-tarefas', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
 

@@ -40,7 +40,7 @@ vi.mock('@/components/catalog/useSendProduct', () => ({ openContactChat: h.openC
 
 // EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
 // O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: h.create, isCreating: h.isCreating }),
 }));
 

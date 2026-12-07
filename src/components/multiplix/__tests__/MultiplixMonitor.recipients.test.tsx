@@ -54,7 +54,7 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
 
 // EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
 // O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
 
@@ -87,7 +87,7 @@ beforeEach(() => {
 });
 // EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
 // O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
 }));
 
