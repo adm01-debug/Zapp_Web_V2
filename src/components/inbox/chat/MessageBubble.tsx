@@ -258,14 +258,14 @@ export const MessageBubble = memo(function MessageBubble({
 
                 {message.type === 'image' && message.mediaUrl && (
                   <div className={cn("overflow-hidden relative", message.content ? "mb-1.5 -mx-1 -mt-0.5 rounded-xl" : "w-full")}>
-                    <MessageImage src={message.mediaUrl} />
+                    <MessageImage src={message.mediaUrl} messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="absolute m-1.5 left-0 top-0" />
                   </div>
                 )}
 
                 {message.type === 'video' && message.mediaUrl && (
                   <div className="mb-1.5 relative">
-                    <VideoPreview url={message.mediaUrl} caption={message.content} isSent={isSent} />
+                    <VideoPreview url={message.mediaUrl} caption={message.content} isSent={isSent} messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="absolute m-1.5 left-0 top-0" />
                   </div>
                 )}
@@ -282,7 +282,7 @@ export const MessageBubble = memo(function MessageBubble({
 
                 {message.type === 'document' && message.mediaUrl && (
                   <div className="mb-1.5">
-                    <DocumentPreview url={message.mediaUrl} fileName={searchQuery && highlightedMessageIds?.has(message.id) && message.content ? '' : (message.content || 'documento')} isSent={isSent} />
+                    <DocumentPreview url={message.mediaUrl} fileName={searchQuery && highlightedMessageIds?.has(message.id) && message.content ? '' : (message.content || 'documento')} isSent={isSent} messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="mt-1" />
                     {searchQuery && highlightedMessageIds?.has(message.id) && message.content && (
                       <p className="text-xs mt-1 px-1"><HighlightedText text={message.content} query={searchQuery} /></p>
@@ -301,7 +301,7 @@ export const MessageBubble = memo(function MessageBubble({
 
                 {message.type === 'sticker' && message.mediaUrl && (
                   <div className="mb-1 group/sticker relative">
-                    <MessageImage src={message.mediaUrl} alt="Sticker" />
+                    <MessageImage src={message.mediaUrl} alt="Sticker" messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="absolute top-1 left-1" />
                     {!isSent && (
                       <button
