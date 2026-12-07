@@ -103,7 +103,7 @@ vi.mock('@/hooks/chat/useConversationActions', () => ({
     snoozeConversation: db.snoozeConversation,
   }),
 }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ createAndGetId: vi.fn() }),
   tomorrowAtNine: () => new Date(),
 }));

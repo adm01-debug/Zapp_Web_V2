@@ -11,7 +11,7 @@ import {
   ArrowUp, ArrowDown, ArrowUpDown, Columns3,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { usePointerCoarse } from '@/components/tasks/shared/pointerMedia';
+import { usePointerCoarse } from '@/integrations/promo-tarefas';
 import { ContactTypeBadge } from './ContactTypeBadge';
 import { CompanyLogo } from './CompanyLogo';
 import { ContactPortrait } from './ContactPortrait';

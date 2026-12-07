@@ -11,7 +11,7 @@ import {
   MapPin, ArrowUpRight, Building2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { usePointerCoarse } from '@/components/tasks/shared/pointerMedia';
+import { usePointerCoarse } from '@/integrations/promo-tarefas';
 import { HighlightText } from './HighlightText';
 import { canDeleteContact } from './contactPermissions';
 import { calculateContactHealth, type ContactHealth, type ContactHealthInput } from '@/lib/contactHealth';
