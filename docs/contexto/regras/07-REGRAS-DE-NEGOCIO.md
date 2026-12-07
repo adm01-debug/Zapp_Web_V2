@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae1776eb47` · branch `main` · 2026-12-07 14:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33b14cd5a1` · branch `main` · 2026-12-07 16:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2063,7 +2063,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **CopilotTier1Schema** (`supabase/functions/_shared/copilot-tick.ts`, z.object):
   ```ts
-  { sale_stage: z.enum(SALE_STAGES).optional(), temperature: z.number().int().min(0).max(100).optional(), brinde: z.object({ budget: texto(120).optional(), responsible: texto(120).optional(), intention: texto(200).optional(), quantity: z.number().int().positive().max(10_000_000).optional(), deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), delivery: texto(200).optional(), }).partial().optional(), brinde_evidence: z.record(texto(300)).optional(), intent: texto(80).optional(), sentiment: texto(40).optional(), comm_style: texto(80).optional(), decision_role: texto(80).optional(), occasion: texto(120).optional(), stakeholders: z.array(z.object({ name: texto(120).optional(), role: texto(120).optional() })).max(10).optional(), key_moments: z.array(texto(40)).max(10).optional(), risks: …
+  { sale_stage: tolerante(z.enum(SALE_STAGES)), temperature: tolerante(z.number().int().min(0).max(100)), brinde: tolerante(z.object({ budget: tolerante(texto(120)), responsible: tolerante(texto(120)), intention: tolerante(texto(200)), quantity: tolerante(z.number().int().positive().max(10_000_000)), deadline: tolerante(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)), delivery: tolerante(texto(200)), }).partial()), brinde_evidence: z.record(tolerante(texto(300))) .catch({}) .transform((r) => { const limpo: Record<string, string> = {}; for (const [k, v] of Object.entries(r)) if (typeof v === "string") limpo[k] = v; return Object.keys(limpo).length > 0 ? limpo : undefined; }) .optional() .catch(undefined), intent: tolerante(texto(80)), sentiment: tolerante(texto(40)), comm_style: tolerante(texto(80)) …
   ```
 - **CopilotTier2Schema** (`supabase/functions/_shared/copilot-tick.ts`, z.object):
   ```ts
@@ -5656,4 +5656,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | abaixo do mínimo WCAG 1.4.11 (3:1) para ícones. L reduzido pra | `src/components/inbox/contact-details/ContactActionButtons.tsx` |
 | mais etiquetas); o selo por etiqueta deve sumir quando a coluna dedicada | `src/components/inbox/contact-details/ContactHeaderSection.tsx` |
 | * Cada grupo é renderizado em no máximo 5 linhas (o resto é contado). */ | `src/components/inbox/contact-details/ConversationMemorySection.tsx` |
-| … +1881 linhas — lista completa em `context.json` | |
+| … +1882 linhas — lista completa em `context.json` | |

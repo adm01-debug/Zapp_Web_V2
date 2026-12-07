@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ae1776eb47423e5765306ae8dc322f95d567c12b` (2026-12-07T11:47:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33b14cd5a189e20365c734137a1632518c833855` (2026-12-07T13:00:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15121 |
 | arquivos_codigo | 5383 |
-| linhas_codigo | 988495 |
+| linhas_codigo | 988528 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -410,13 +410,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 100351 nós · 169655 arestas · 9070 comunidades · grafo do commit `ae1776eb`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5504), react (1192), lucide-react (1164), client.ts (933), vitest (757), ref_node_fs (673), chat.ts (652), @tanstack/react-query (558), catalogShared.tsx (516), lib/logger.ts (443), useTalkXSegments.ts (437), DashboardView.tsx (426)
+- 100353 nós · 169658 arestas · 9192 comunidades · grafo do commit `33b14cd5`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), cn (1518), TalkXSuppression.tsx (1489), lucide-react (1464), react (1404), vitest (885), DashboardView.tsx (826), ref_node_fs (700), validation.ts (502), e2e-isolated-runtime.unit.mjs (452), framer-motion (437), catalogShared.tsx (406)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (39)
+- supabase/deployment-manifest.json (40)
 - ESTADO.md (35)
 - docs/DB-INVENTORY.md (31)
 - docs/talkx/ESTADOS.md (25)
@@ -555,6 +555,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `33b14cd5` fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)
 - 2026-12-07 `ae1776eb` Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)
 - 2026-12-07 `18ac8b5c` Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)
 - 2026-12-07 `4de1ef35` Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)
@@ -569,7 +570,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `778b71be` Guard do dashboard volta a provar a definição vigente de dashboard_contact_counts (#3728)
 - 2026-12-07 `7fe3bf8f` feat(security): painel para limpar os registros antigos de segurança (#3722)
 - 2026-12-07 `a13706fe` Reparo de áudios recebidos ganha tela: aba "Áudios recebidos" em /admin/telemetria (#3719)
-- 2026-12-06 `8e05fae2` Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
