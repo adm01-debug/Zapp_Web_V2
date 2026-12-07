@@ -906,7 +906,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 897. [EN-088](<media-a-o-de-mema-ria-gpu-em-browser-real-en088.md>) — Medição de memória/GPU em browser real · **P3** · PARCIAL
 898. [OTH-014](<media-a-o-de-mema-ria-gpu-em-browser-real-oth014.md>) — Medição de memória/GPU em browser real · **P3** · PARCIAL
 899. [ES-27](<transportadora-isolada-es27.md>) — Transportadora isolada · **P3** · PARCIAL
-900. [ES-30](<abrir-no-crm-es30.md>) — "Abrir no CRM" · **P3** · PARCIAL
+900. [ES-30](<abrir-no-crm-es30.md>) — "Abrir no CRM" · **P3** · ENTREGUE
 901. [ES-45](<homologaa-a-o-visual-com-dados-reais-es45.md>) — Homologação visual com dados reais · **P3** · PARCIAL
 902. [RES-4](<resa-duos-ta-cnicos-res4.md>) — Resíduos técnicos · **P3** · PARCIAL
 903. [E31](<varredura-final-sem-pipeline-como-id-e31.md>) — Varredura final sem "pipeline" como id · **P3** · PARCIAL · depende: E12
