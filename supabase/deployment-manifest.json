@@ -166,8 +166,8 @@
     },
     {
       "path": "supabase/functions/_shared/crm-integration-contract.ts",
-      "bytes": 9825,
-      "sha256": "d0055bd610bd0389e240db2d3e7346bc4f7430fd57672cf06e8566f87d2d8b03"
+      "bytes": 10325,
+      "sha256": "7c5ea866167b43a99a206b2b20d69ac7365e8e41f3807b7acdbe18b2e7f58e2d"
     },
     {
       "path": "supabase/functions/_shared/cron-secret-auth.ts",
@@ -1895,7 +1895,7 @@
       "name": "crm-integration",
       "entrypoint": "supabase/functions/crm-integration/index.ts",
       "verify_jwt": false,
-      "source_sha256": "b0ddfac7f314b68522393c4641a1417a4b0a5ddb54b4f56370079e47c90200a1",
+      "source_sha256": "0482c46bba7e70e5b134b094ca976a4feb53a4a41eca4e6258d3baa2bb146d5b",
       "source_files": [
         "supabase/functions/_shared/ai-vocabulary.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2496,7 +2496,7 @@
       "name": "multiplix-audience",
       "entrypoint": "supabase/functions/multiplix-audience/index.ts",
       "verify_jwt": true,
-      "source_sha256": "874472c0b08644ad31ef8337154c54d752a6f3de2082ed14fdc9bfa3e25f3e3d",
+      "source_sha256": "9c24f30742a8b9c95f9639e2a096857232579d1d85902f41bdeef3fa066fcd04",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/crm-integration-contract.ts",
@@ -2513,7 +2513,7 @@
       "name": "multiplix-dispatch",
       "entrypoint": "supabase/functions/multiplix-dispatch/index.ts",
       "verify_jwt": true,
-      "source_sha256": "edec972f9bdb7994c6c699a404dad42d2a13117740e565585f3b00ee68b6da76",
+      "source_sha256": "1ccdd4d7e13598721b54e70778fa5e3cf2348b7650efa936cad7ad8d5d142499",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/crm-integration-contract.ts",
@@ -3083,5 +3083,5 @@
       ]
     }
   ],
-  "manifest_sha256": "415c9eb9db16ddfe6a054b68da0e5efe3146e29f5942c963e310286efda85927"
+  "manifest_sha256": "62db70a57f5fa87c59ded1b213458ef4d9d236655f4dadaa7c5bc7e4f61bd121"
 }
