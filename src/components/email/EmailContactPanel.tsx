@@ -5,9 +5,11 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Building2, Clock, Copy, Download, FileText, Globe, Instagram, Linkedin, Mail, MessageSquare, NotebookPen, Phone, RefreshCw, Tag, User, Users, X } from 'lucide-react';
+import { Building2, Clock, Copy, Download, ExternalLink, FileText, Globe, Instagram, Linkedin, Mail, MessageSquare, NotebookPen, Phone, RefreshCw, Tag, User, Users, X } from 'lucide-react';
 import type { EmailAttachment, EmailMessage, EmailThread } from '@/hooks/integrations/useGmail';
 import { useContactNotes } from '@/hooks/crm/useContactNotes';
+import { useUserRole } from '@/hooks/system/useUserRole';
+import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { useEmailContactContext } from '@/hooks/crm/useEmailContactContext';
 import { CompanyLogo } from '@/components/contacts/CompanyLogo';
 import { formatEmailFileSize } from '@/lib/emailAttachments';
@@ -70,6 +72,8 @@ export function EmailContactPanel({
   const [showAllAttachments, setShowAllAttachments] = useState(false);
   const [showAllRelated, setShowAllRelated] = useState(false);
   const [selectedExternalContactId, setSelectedExternalContactId] = useState<string | null>(null);
+  // ES-30 — o CRM 360 é restrito a admin/supervisor; sem esse papel o atalho não aparece.
+  const { isSupervisor } = useUserRole();
   const companyQuery = useEmailContactContext({ accountId, threadId: thread.id, contactId: thread.contact_id, selectedExternalContactId });
   const companyContext = companyQuery.data;
   const linkCompany = companyQuery.linkCompany;
@@ -123,6 +127,7 @@ export function EmailContactPanel({
             candidates={companyContext?.candidates ?? []}
             selectedExternalContactId={companyContext?.source.selectedExternalContactId ?? selectedExternalContactId}
             canLink={companyContext?.source.canLink ?? false}
+            canOpenInCrm={isSupervisor}
             isLinking={linkCompany?.isPending ?? false}
             onSelectCandidate={setSelectedExternalContactId}
             onLink={async externalContactId => {
@@ -214,7 +219,7 @@ function uniqueTags(threadTags: string[], contactTags: string[], gmailLabels: st
 
 function CompanyContextSection({
   company, status, isFetching, error, linked, consultedAt, logoUrl, website, linkedin, instagram, onRefresh,
-  candidates, selectedExternalContactId, canLink, isLinking, onSelectCandidate, onLink,
+  candidates, selectedExternalContactId, canLink, canOpenInCrm = false, isLinking, onSelectCandidate, onLink,
 }: {
   company: NonNullable<ReturnType<typeof useEmailContactContext>['data']>['company'] | null;
   status: string;
@@ -230,6 +235,7 @@ function CompanyContextSection({
   candidates: Array<{ externalContactId: string; companyId: string | null; companyName: string | null }>;
   selectedExternalContactId: string | null;
   canLink: boolean;
+  canOpenInCrm?: boolean;
   isLinking: boolean;
   onSelectCandidate: (externalContactId: string) => void;
   onLink: (externalContactId: string) => Promise<void>;
@@ -264,6 +270,21 @@ function CompanyContextSection({
         <CompanyLink href={website} icon={Globe} label="Site" />
         <CompanyLink href={linkedin} icon={Linkedin} label="LinkedIn" known={company.socialsKnown} />
         <CompanyLink href={instagram} icon={Instagram} label="Instagram" known={company.socialsKnown} />
+        {/* ES-30 — só para quem enxerga o CRM 360 (admin/supervisor): a view recusa o
+            resto e o botão viraria beco sem saída. Abre a aba Empresas já filtrada. */}
+        {canOpenInCrm && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="col-span-2 h-8 justify-start gap-1 text-3xs"
+            aria-label={`Abrir ${company.name} no CRM 360`}
+            data-testid="email-open-in-crm"
+            onClick={() => navigateToView('crm360', { crmCompany: company.name })}
+          >
+            <ExternalLink className="h-3.5 w-3.5" /> Abrir no CRM
+          </Button>
+        )}
       </div>
       {!linked && canLink && selectedExternalContactId && <Button type="button" variant="outline" size="sm" className="w-full" disabled={isLinking} onClick={() => void linkSelectedCompany()}>{isLinking ? 'Vinculando…' : 'Vincular empresa ao contato'}</Button>}
       {linkError && <p role="alert" className="rounded bg-destructive/10 px-2 py-1 text-3xs text-destructive">{linkError}</p>}
