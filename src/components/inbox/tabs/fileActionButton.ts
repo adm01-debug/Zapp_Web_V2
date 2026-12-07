@@ -3,7 +3,7 @@
  *
  * O tamanho VISÍVEL não muda (28 px, `w-7 h-7`) e no desktop (mouse) nada muda.
  * Só com ponteiro de TOQUE — `@media (pointer: coarse)`, o mesmo critério de
- * `src/components/tasks/shared/pointerMedia.ts` — o botão ganha uma área
+ * `src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts` — o botão ganha uma área
  * clicável maior, por um pseudo-elemento invisível centrado em cima dele:
  *
  * - altura 44 px (`after:h-11`) — o alvo confortável de dedo (no cartão o corte

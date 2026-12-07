@@ -81,6 +81,13 @@ vi.mock('@/hooks/integrations/useTalkXTemplatesConversion', () => ({
   useTalkXTemplatesConversion: () => ({ conversion: null, state: { status: 'idle' } }),
 }));
 
+// O editor importa `useTalkX`, que abre canal Realtime de campanhas. Sem este
+// mock o teste abria WebSocket de verdade (undici) e derrubava o arquivo.
+vi.mock('@/hooks/integrations/useTalkX', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/integrations/useTalkX')>()),
+  useTalkX: () => ({ campaigns: [] }),
+}));
+
 import { TalkXTemplates } from '../TalkXTemplates';
 
 function renderTela() {

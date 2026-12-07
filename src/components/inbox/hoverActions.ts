@@ -18,7 +18,7 @@
  *
  * `HOVER_REVEAL_TAP` acrescenta o alvo de toque mínimo de 40 px
  * (`min-h-10`/`min-w-10` = 2,5rem) e SÓ sob `(pointer: coarse)` — o mesmo
- * critério de `src/components/tasks/shared/pointerMedia.ts`: com mouse nada
+ * critério de `src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts`: com mouse nada
  * muda de tamanho. Onde o ponto é um contêiner de ações, o mínimo vale para a
  * linha/barra (altura confortável de dedo); os botões internos dos grupos
  * compactos seguem no tamanho pequeno de propósito, para não roubar o toque do
