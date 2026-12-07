@@ -30,7 +30,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXOverview.tsx` | `388`, `439` | `381`, `383` | `373` | — | — | — |
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXSegments.tsx` | `535`, `537` | `448`, `533`, `643` | `458`, `529` | `473` | — | — |
-| `src/components/talkx/TalkXSettings.tsx` | — | `34` | `30` | — | — | — |
+| `src/components/talkx/TalkXSettings.tsx` | — | `35` | `31` | — | — | — |
 | `src/components/talkx/TalkXSuppression.tsx` | `646`, `648` | `644`, `724`, `888` | `640` | — | — | — |
 | `src/components/talkx/TalkXTemplateEditor.tsx` | — | `531` | `527` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
