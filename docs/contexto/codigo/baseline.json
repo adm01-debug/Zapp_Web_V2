@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4de1ef358dd34147e25506cd217f35d763e740eb",
+  "commit": "18ac8b5c818f50ac9d1ec4550fc94e4eac906f55",
   "branch": "main",
-  "data_commit": "2026-12-07T10:24:15-03:00",
+  "data_commit": "2026-12-07T11:01:30-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "18ac8b5c",
+    "data": "2026-12-07",
+    "assunto": "Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)"
+   },
    {
     "sha": "4de1ef35",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "9413b13c",
     "data": "2026-12-06",
     "assunto": "Administração ganha a aba \"Departamentos\": quem está ativo sem ninguém dentro (RPC departments_overview) (#3696)"
-   },
-   {
-    "sha": "ac49fc1e",
-    "data": "2026-12-06",
-    "assunto": "Bloquear contato passa a gravar o estado no banco e o menu alterna para Desbloquear (#3687)"
    }
   ],
-  "arquivos_mudados_7d": 1107,
+  "arquivos_mudados_7d": 1108,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 273
+    "mudancas": 274
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15121,
   "arquivos_codigo": 5383,
-  "linhas_codigo": 988428,
+  "linhas_codigo": 988445,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -832,7 +832,7 @@
   },
   "supabase/functions": {
    "arquivos": 460,
-   "linhas": 138857
+   "linhas": 138874
   },
   "tailwind.config.ts": {
    "arquivos": 1,

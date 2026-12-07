@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4de1ef358dd34147e25506cd217f35d763e740eb",
+  "sha": "18ac8b5c818f50ac9d1ec4550fc94e4eac906f55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 13:29 UTC",
+  "generated_at": "2026-12-07 14:07 UTC",
   "files_total": 14969,
   "code_files": 8470,
-  "code_lines": 1272297
+  "code_lines": 1272314
  },
  "version": "1.3.2",
- "facts_hash": "2f067afab292863d",
+ "facts_hash": "7cde1bb1d33987f8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -80609,7 +80609,7 @@
   {
    "module": "supabase/functions",
    "files": 460,
-   "lines": 138857,
+   "lines": 138874,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -122585,6 +122585,16 @@
     "value": "5"
    },
    {
+    "file": "supabase/functions/_shared/copilot-tick.ts",
+    "name": "MAX_CHARS_NEW",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/_shared/copilot-tick.ts",
+    "name": "MAX_CHARS_CONTEXT",
+    "value": "200"
+   },
+   {
     "file": "supabase/functions/_shared/cors-origins.ts",
     "name": "FALLBACK_ORIGIN",
     "value": "'https://zapp-web-v2.vercel.app'"
@@ -143803,6 +143813,10 @@
    {
     "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
     "line": "* da resposta eram byte a byte iguais. O SonarCloud mediu 4,6% de duplicação em"
+   },
+   {
+    "file": "supabase/functions/_shared/copilot-tick.ts",
+    "line": "// Folga de 25% sobre a entrada cortada: rótulo de turno, cabeçalhos de seção e"
    },
    {
     "file": "supabase/functions/ai-churn-analysis/churn-risk.ts",
@@ -412266,7 +412280,7 @@
   },
   "supabase/functions/_shared/copilot-tick.ts": {
    "path": "supabase/functions/_shared/copilot-tick.ts",
-   "lines": 605,
+   "lines": 622,
    "exports": [
     "const COPILOT_TICK_KIND",
     "const COPILOT_FUNCTION_NAME",
@@ -412381,6 +412395,14 @@
     {
      "name": "MAX_CONTEXT_MESSAGES",
      "value": "5"
+    },
+    {
+     "name": "MAX_CHARS_NEW",
+     "value": "500"
+    },
+    {
+     "name": "MAX_CHARS_CONTEXT",
+     "value": "200"
     }
    ],
    "status_values": [
@@ -412471,6 +412493,9 @@
      "params": "keyMoments: string[]",
      "body": "return keyMoments.some((m) => TIER2_MOMENTS.has(m));"
     }
+   ],
+   "percents": [
+    "// Folga de 25% sobre a entrada cortada: rótulo de turno, cabeçalhos de seção e"
    ]
   },
   "supabase/functions/_shared/cors-origins.ts": {
@@ -442911,10 +442936,20 @@
   }
  },
  "git": {
-  "sha": "4de1ef358dd34147e25506cd217f35d763e740eb",
+  "sha": "18ac8b5c818f50ac9d1ec4550fc94e4eac906f55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "18ac8b5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/copilot-tick.ts"
+    ]
+   },
    {
     "sha": "4de1ef3",
     "date": "2026-12-07",
@@ -443504,21 +443539,6 @@
      "src/hooks/integrations/__tests__/useTalkXServerInsights.test.tsx",
      "src/hooks/integrations/useTalkXServerInsights.ts"
     ]
-   },
-   {
-    "sha": "1392eeb",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Contatos: painel \"Base completa\" com os números do servidor (RPC contacts_stats_series) (#3693)",
-    "files": [
-     "src/components/contacts/ContactBaseSeriesPanel.tsx",
-     "src/components/contacts/ContactContentArea.tsx",
-     "src/components/contacts/__tests__/ContactBaseSeriesPanel.test.tsx",
-     "src/components/contacts/__tests__/contactsBaseSeries.test.ts",
-     "src/components/contacts/contactsBaseSeries.ts",
-     "src/hooks/contacts/__tests__/useContactsStatsSeries.test.tsx",
-     "src/hooks/contacts/useContactsStatsSeries.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -443543,6 +443563,10 @@
     3
    ],
    [
+    "supabase/deployment-manifest.json",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
     2
    ],
@@ -443563,7 +443587,7 @@
     2
    ],
    [
-    "supabase/deployment-manifest.json",
+    "supabase/functions/_shared/copilot-tick.ts",
     1
    ],
    [
@@ -443596,10 +443620,6 @@
    ],
    [
     "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
-    1
-   ],
-   [
-    "src/components/admin/CronJobsTab.tsx",
     1
    ]
   ]
