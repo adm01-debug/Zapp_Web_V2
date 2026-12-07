@@ -826,8 +826,8 @@
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-      "bytes": 14849,
-      "sha256": "06e96c999628e86e438c195b499b1bbfb9ca1551c0b022d95a9f982fcdac019b"
+      "bytes": 16559,
+      "sha256": "cb0f0cbf4ba047e115627841a314316c153b1e4ea81b1dac0c5181d6f14832c2"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
@@ -836,8 +836,8 @@
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
-      "bytes": 20194,
-      "sha256": "4fd8cc1a678b73db699fcb263be0b3d584268c809954fe025c5c233c930c08ce"
+      "bytes": 20832,
+      "sha256": "306ea3bead7cd6120183f7e9cb453b2724f860c9e10d1e3ae2f061f385376110"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/listing.ts",
@@ -846,8 +846,8 @@
     },
     {
       "path": "supabase/functions/multiplix-dispatch/index.ts",
-      "bytes": 24501,
-      "sha256": "ada1d71bd77d83be84320c68781e0786fbc36f0485a5cd08efcdec40a59f26ea"
+      "bytes": 22988,
+      "sha256": "59f3c287a1114819e68411418eabd75954178dbb5bf86380be6a14df8013d80a"
     },
     {
       "path": "supabase/functions/multiplix-send/index.ts",
@@ -2530,7 +2530,7 @@
       "name": "multiplix-dispatch",
       "entrypoint": "supabase/functions/multiplix-dispatch/index.ts",
       "verify_jwt": true,
-      "source_sha256": "5b102e1133fccd492ca6cc0a04a672793a93e4860e5e4a36ff417e028f7aa426",
+      "source_sha256": "5ef9ebc2035d855a48bca3c1be10174de253ea1cfbaa470555210447cbdea689",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/crm-integration-contract.ts",
@@ -3116,5 +3116,5 @@
       ]
     }
   ],
-  "manifest_sha256": "0fc942adf67e316428950dac72f318f2baabf5e460da7a27a574f3819cee5b50"
+  "manifest_sha256": "c4df60862b334537f64b6cd482de0eb1acf2e4c509486ed9980eca891e47117e"
 }

@@ -46,8 +46,9 @@
  */
 
 import { z } from 'npm:zod@3.23.8';
-import { errorResponse, jsonResponse } from '../../_shared/validation.ts';
+import { ensureDispatchTextBlock } from './blocks.ts';
 import { DispatchError, MANAGE_ALL_PERMISSION, type ActionContext } from '../index.ts';
+import { errorResponse, jsonResponse } from '../../_shared/validation.ts';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>;
@@ -55,7 +56,7 @@ type Row = Record<string, any>;
 /** Colunas lidas do dispatch — as mesmas que o front ja enxerga na tela de revisao. */
 const DISPATCH_COLUMNS =
   'id,created_by,status,dispatch_version,scheduled_at,whatsapp_connection_id,total_recipients,' +
-  'sent_count,delivered_count,failed_count,outcome_unknown_count,started_at,completed_at';
+  'sent_count,delivered_count,failed_count,outcome_unknown_count,started_at,completed_at,message_template';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -238,6 +239,16 @@ export async function handleConfirm(ctx: ActionContext): Promise<Response> {
   }
 
   const scheduledAt = p.scheduled_at ?? (dispatch.scheduled_at as string | null) ?? null;
+
+  // F79: rascunho antigo (criado quando `draft.create` so gravava o espelho
+  // `message_template`) nao tem bloco nenhum — e a RPC recusa com
+  // `multiplix_confirm_no_blocks`. Materializa o bloco a partir do texto que o
+  // operador ja tinha salvo, sem exigir que ele reedite o disparo. Idempotente:
+  // rascunho com bloco nao e tocado.
+  const template = typeof dispatch.message_template === 'string' ? dispatch.message_template.trim() : '';
+  if (template) {
+    await ensureDispatchTextBlock(ctx, p.dispatch_id, dispatch.message_template as string);
+  }
 
   // UMA chamada: a RPC revalida (F49), congela publico/blocos, avanca a versao e
   // materializa os itens — tudo na MESMA transacao (falha no meio = 0 itens).
