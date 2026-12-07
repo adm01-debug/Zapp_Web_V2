@@ -295,7 +295,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 289. [X060](<dias-da-semana-e-na-o-perturbe-x060.md>) — Dias da semana e "não perturbe" · **P2** · IMPLEMENTADO (01/12/2026) · depende: X018
 290. [X065](<a-b-completo-com-vencedor-x065.md>) — A/B completo com vencedor · **P2** · ENTREGUE (02/12/2026)
 291. [X066](<aprovaa-a-o-interna-de-template-x066.md>) — Aprovação interna de template · **P2** · PARCIAL · depende: X063
-292. [X067](<envio-de-teste-com-trilha-e-limite-x067.md>) — Envio de teste com trilha e limite · **P2** · PARCIAL · depende: X019
+292. [X067](<envio-de-teste-com-trilha-e-limite-x067.md>) — Envio de teste com trilha e limite · **P2** · ENTREGUE (06/12/2026) · depende: X019
 293. [X069](<escala-realtime-eco-no-chat-auditoria-x069.md>) — Escala, realtime, eco no Chat, auditoria · **P2** · PARCIAL
 294. [X071](<trilha-da-supressa-o-e-fim-do-delete-fa-sico-x071.md>) — Trilha da supressão e fim do DELETE físico · **P2** · IMPLEMENTADO (01/12/2026) · depende: X070
 295. [X073](<lidas-conversa-es-receita-no-talkx-overview-stat-x073.md>) — Lidas/conversões/receita no talkx_overview_stats · **P2** · ✅ IMPLEMENTADO (05/12/2026)
@@ -333,7 +333,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 327. [F73](<painel-01-completo-f73.md>) — Painel 01 completo · **P2** · PARCIAL
 328. [F75](<exclusa-es-e-pa-blicos-salvos-f75.md>) — Exclusões e públicos salvos · **P2** · IMPLEMENTADO (01/12/2026)
 329. [F78](<n-a-m-sempre-visa-vel-autosave-f78.md>) — N × M sempre visível + autosave · **P2** · ✅ JÁ PRONTO (#3627)
-330. [F80](<monitor-com-erro-lega-vel-e-paginaa-a-o-f80.md>) — Monitor com erro legível e paginação · **P2** · PARCIAL
+330. [F80](<monitor-com-erro-lega-vel-e-paginaa-a-o-f80.md>) — Monitor com erro legível e paginação · **P2** · ENTREGUE (06/12/2026)
 331. [F84](<sala-de-retornos-f84.md>) — Sala de retornos · **P2** · CONCLUÍDO
 332. [F90](<e2e-no-e2e-logado-yml-f90.md>) — E2E no e2e-logado.yml · **P2** · PARCIAL
 333. [TL-001](<e2e-wizard-advances-to-step-2-vermelho-tl001.md>) — E2E "wizard advances to step 2" vermelho · **P2** · PARCIAL
