@@ -11046,6 +11046,86 @@
         "manual"
       ],
       "reason": "Teste de banco descartavel (docker run proprio) do mapa de calor pela hora da resposta (X074). Roda no db-guard e manualmente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-149882d7ab56877b",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ia118-expediente-gerencial.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/ia118-expediente-gerencial.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) do recorte expediente da consulta gerencial (IA-118). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-eb5477a6e63ded1e",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l39-codigos-backup-mfa.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/l39-codigos-backup-mfa.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) dos codigos de backup do 2FA (L-39). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-6a46f71cd8c130c1",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-campanha-no-chat.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-campanha-no-chat.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) provando que o disparo da campanha entra em messages e aparece no Chat (X069). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-4c59ffc332eb5972",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-segment-count-history.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-segment-count-history.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) do historico diario do tamanho do publico do segmento (X103). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-f62482618758a50f",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-segment-lifecycle.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-segment-lifecycle.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) do ciclo de vida do segmento do Talk X (X101). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
