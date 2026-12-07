@@ -82,3 +82,28 @@ Nenhuma registrada.
   - Depois do apply das duas: conferir `cron.job_run_details` com `status = 'succeeded'` em execuções seguidas.
 - Não foi criada a **edge `queue-rebalance`** citada na auditoria: a automação ficou no banco, que é onde as RPCs de reatribuição já vivem. Edge function só se for necessário acionar de fora do banco.
 - `sla_history` do critério de aceite: o histórico de reatribuição já está em `conversation_events`; o histórico de SLA está em `sla_alert_events` + `sla_violations` (SLA-ESC). Não há tabela `sla_history` no repositório — decidir se vale criar antes de duplicar dado.
+
+---
+
+## Correcao do tick (07/12/2026) — a tentativa anterior estava errada
+
+**Erro corrigido.** A `20261129210100_par078_cron_rebalance_como_service_role.sql`
+(escrita nesta linha de trabalho, **nunca aplicada em producao**) trocava o comando do
+job para `DO $$ BEGIN EXECUTE 'SET LOCAL ROLE service_role'; ... PERFORM
+public.run_queue_rebalance(); END $$`. Isso **nao funciona**: `run_queue_rebalance()` e
+`SECURITY DEFINER` e o Postgres recusa com `cannot set parameter "role" within
+security-definer function`. A migration foi **removida**.
+
+**Quem corrige de verdade.** A PR #3726 (`20261204240000_run_queue_rebalance_tick.sql`)
+cria um wrapper `SECURITY INVOKER` que declara `service_role` **antes** de entrar na
+funcao `SECURITY DEFINER` e aponta o job para ele. O diagnostico dela foi reproduzido em
+Postgres 16 descartavel, com a mensagem identica da producao
+(`authentication_required` em `resolve_contact_guard_actor()`).
+
+**O que esta linha entrega.** Só a **observabilidade**: `queue_rebalance_cron_runs()`,
+que le `cron.job_run_details` do job e alimenta o painel de reatribuicao — antes disso,
+o painel dizia "Automatico: a cada 5 minutos" sem nenhuma prova e o `admin_cron_jobs_permitidos`
+nem listava o job.
+
+**Ordem de apply em producao:** `20261204240000` (#3726) e depois
+`20261207010000` (esta). Até lá o painel mostra "nenhuma execucao registrada".

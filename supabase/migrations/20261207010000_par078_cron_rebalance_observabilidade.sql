@@ -10,6 +10,16 @@
 -- Correcao: RPC de leitura das execucoes, no mesmo contrato do helper irmao
 -- public.talkx_engine_cron_runs (trava de papel no corpo, nao na ACL), com
 -- search_path fixo e EXECUTE so para authenticated e service_role.
+--
+-- Nota (07/12/2026): a correcao do PROPRIO job (o tick que falhava com
+-- authentication_required) vem na 20261204240000_run_queue_rebalance_tick
+-- (PR #3726), que troca o comando por um wrapper SECURITY INVOKER e declara o
+-- contexto de service_role ANTES de entrar na funcao SECURITY DEFINER. Uma
+-- tentativa anterior (20261129210100) fazia `EXECUTE 'SET LOCAL ROLE ...'` dentro
+-- de bloco DO e por isso NAO funcionaria: run_queue_rebalance() e SECURITY
+-- DEFINER e o Postgres recusa com "cannot set parameter role within
+-- security-definer function". Aquela migration foi removida sem ter sido
+-- aplicada em producao. Esta aqui so observa o resultado.
 
 CREATE OR REPLACE FUNCTION public.queue_rebalance_cron_runs(p_limit integer DEFAULT 20)
 RETURNS TABLE(
