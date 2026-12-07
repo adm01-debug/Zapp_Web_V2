@@ -60,7 +60,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 54. [F06](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
-57. [SL-016](<camada-de-dados-sobre-as-rpcs-novas-sl016.md>) — Camada de dados sobre as RPCs novas · **P1** · NAO_INICIADO
+57. [SL-016](<camada-de-dados-sobre-as-rpcs-novas-sl016.md>) — Camada de dados sobre as RPCs novas · **P1** · ENTREGUE
 58. [TC-005](<gesta-o-de-departamento-membros-convites-whatsap-tc005.md>) — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal) · **P1** · NAO_INICIADO · depende: F17, F47
 59. [F66](<cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · IMPLEMENTADO (01/12/2026) — PR #3496
 60. [TC-59](<cabea-alho-fixar-arquivar-renomear-sair-transfer-tc59.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · ✅ JÁ PRONTO (28/11/2026)
@@ -94,7 +94,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 88. [LGPD-2](<exportaa-a-o-portabilidade-e-exclusa-o-a-pedido--lgpd2.md>) — Exportação/portabilidade e exclusão a pedido do titular · **P1** · NAO_INICIADO
 89. [LGPD-3](<dpo-ripd-registro-de-atividades-lgpd3.md>) — DPO, RIPD, registro de atividades · **P1** · NAO_INICIADO
 90. [OBS-3](<notificaa-a-o-de-deploy-automa-tico-com-falha-obs3.md>) — Notificação de deploy automático com falha · **P1** · ✅ ENTREGUE (reverificado em 02/12/2026)
-91. [L-40](<anonimizaa-a-o-de-cpf-carta-o-nos-prompts-logs-d-l40.md>) — Anonimização de CPF/cartão nos prompts/logs de IA · **P1** · NAO_INICIADO
+91. [L-40](<anonimizaa-a-o-de-cpf-carta-o-nos-prompts-logs-d-l40.md>) — Anonimização de CPF/cartão nos prompts/logs de IA · **P1** · ENTREGUE
 92. [BKP-1](<pitr-backup-semanal-drill-widget-bkp1.md>) — PITR, backup semanal, drill, widget · **P1** · NAO_VERIFICAVEL
 93. [X023](<prova-de-paridade-de-deploy-das-5-edges-x023.md>) — Prova de paridade de deploy das 5 edges · **P1** · ✅ IMPLEMENTADO
 100. 94. [X036](<va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md>) — Vínculo em lote ZAPP↔CRM 360 com trilha · **P1** · ✅ IMPLEMENTADO
@@ -186,7 +186,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 180. [SL-136](<aposentar-dispatcher-n8n-sl136.md>) — Aposentar dispatcher N8N · **P1** · CONCLUIDO
 181. [X058](<fila-por-segmento-e-lista-paginada-x058.md>) — Fila por segmento e lista paginada · **P2** · NAO_INICIADO · depende: X057
 182. [X059](<campanha-recorrente-x059.md>) — Campanha recorrente · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026)
-183. [X063](<modelo-de-mensagem-interativa-x063.md>) — Modelo de mensagem interativa · **P2** · NAO_INICIADO
+183. [X063](<modelo-de-mensagem-interativa-x063.md>) — Modelo de mensagem interativa · **P2** · ENTREGUE
 184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · IMPLEMENTADO · depende: X063
 185. [X068](<previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md>) — Previsões no servidor (ETA, risco, sobreposição) · **P2** · NAO_INICIADO
 186. [X070](<tabela-de-motivos-de-supressa-o-x070.md>) — Tabela de motivos de supressão · **P2** · IMPLEMENTADO (01/12/2026) — PR #3513
@@ -303,7 +303,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 297. [X077](<kpis-da-visa-o-geral-vindos-da-rpc-x077.md>) — KPIs da Visão geral vindos da RPC · **P2** · ✅ IMPLEMENTADO
 298. [X078](<listagem-paginada-no-servidor-x078.md>) — Listagem paginada no servidor · **P2** · ✅ IMPLEMENTADO (05/12/2026)
 299. [X080](<aa-a-es-de-linha-persistidas-x080.md>) — Ações de linha persistidas · **P2** · ENTREGUE (02/12/2026) · depende: X051
-300. [X083](<colunas-canal-a-cone-ma-dia-interativo-arquivo-x083.md>) — Colunas canal/ícone/mídia/interativo/arquivo · **P2** · PARCIAL · depende: X061, X063
+300. [X083](<colunas-canal-a-cone-ma-dia-interativo-arquivo-x083.md>) — Colunas canal/ícone/mídia/interativo/arquivo · **P2** · ENTREGUE · depende: X061, X063
 301. [X084](<rpc-save-talkx-template-versa-o-nota-restauraa-a-x084.md>) — RPC save_talkx_template (versão, nota, restauração) · **P2** · ✅ IMPLEMENTADO · depende: X083
 302. [X085](<variantes-em-conjunto-arquivar-guarda-importaa-a-x085.md>) — Variantes em conjunto, arquivar, guarda, importação · **P2** · PARCIAL · depende: X084
 303. [X090](<aa-a-es-unificadas-aprovaa-a-o-x090.md>) — Ações unificadas + aprovação · **P2** · ENTREGUE · depende: X066
