@@ -33,15 +33,15 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · ✅ ENTREGUE (02/12/2026)
 28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · ✅ IMPLEMENTADO (05/12/2026)
 29. [F79](<painel-03-pra-via-aptida-o-revisa-o-f79.md>) — Painel 03: prévia, aptidão, revisão · **P1** · ✅ ENTREGUE (06/12/2026) · depende: F72
-30. [IA-062](<buscar-hista-rico-do-pera-odo-no-servidor-ia062.md>) — Buscar histórico do período no servidor · **P1** · NAO_INICIADO
+30. [IA-062](<buscar-hista-rico-do-pera-odo-no-servidor-ia062.md>) — Buscar histórico do período no servidor · **P1** · IMPLEMENTADO (01/12/2026) — PR #3493
 31. [IA-066](<ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md>) — Métricas de tempo calculadas por código · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
 32. [IA-073](<proteger-na-meros-condia-a-es-ia073.md>) — Proteger números/condições · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
 33. [IA-074](<conferir-promessas-antes-de-sugerir-ia074.md>) — Conferir promessas antes de sugerir · **P1** · NAO_INICIADO · depende: IA-081
-34. [IA-075](<conhecimento-relevante-nas-sugesta-es-ia075.md>) — Conhecimento relevante nas sugestões · **P1** · NAO_INICIADO
-35. [IA-100](<passagem-de-atendimento-com-evida-ncias-ia100.md>) — Passagem de atendimento com evidências · **P1** · NAO_INICIADO · depende: IA-093
+34. [IA-075](<conhecimento-relevante-nas-sugesta-es-ia075.md>) — Conhecimento relevante nas sugestões · **P1** · ✅ ENTREGUE (reverificado em 02/12/2026)
+35. [IA-100](<passagem-de-atendimento-com-evida-ncias-ia100.md>) — Passagem de atendimento com evidências · **P1** · IMPLEMENTADO (01/12/2026) — PR #3492 · depende: IA-093
 36. [IA-108](<disputa-bot-a-atendente-ia108.md>) — Disputa bot × atendente · **P1** · ✅ IMPLEMENTADO (29/11/2026)
 37. [IA-184](<testes-de-injea-a-o-de-prompt-ia184.md>) — Testes de injeção de prompt · **P1** · ✅ IMPLEMENTADO (29/11/2026)
-38. [B4](<allowlist-de-vozes-modelos-tts-b4.md>) — Allowlist de vozes/modelos TTS · **P1** · NAO_INICIADO
+38. [B4](<allowlist-de-vozes-modelos-tts-b4.md>) — Allowlist de vozes/modelos TTS · **P1** · ✅ ENTREGUE (reverificado em 02/12/2026)
 39. [DASH-006](<diciona-rio-de-indicadores-dash006.md>) — Dicionário de indicadores · **P1** · ENTREGUE (06/12/2026)
 40. [DASH-022](<autoria-e-fila-do-momento-do-fato-dash022.md>) — Autoria e fila do momento do fato · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
 41. [DASH-024](<estoque-a-fluxo-dash024.md>) — Estoque × fluxo · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
@@ -56,13 +56,13 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 50. [DASH-CONTROLS-001](<previsa-o-heura-stica-95-35-dashcontrols001.md>) — Previsão heurística (95%, 35) · **P1** · ✅ IMPLEMENTADO (29/11/2026)
 51. [A11Y-02](<combobox-de-filtros-sem-nome-acessa-vel-a11y02.md>) — Combobox de filtros sem nome acessível · **P1** · ✅ JÁ PRONTO (28/11/2026)
 52. [A11Y-04](<bota-es-sa-a-cone-sem-nome-a11y04.md>) — Botões só ícone sem nome · **P1** · ✅ JÁ PRONTO (28/11/2026)
-53. [IA-127](<lista-fechada-de-vozes-modelos-tts-ia127.md>) — Lista fechada de vozes/modelos TTS · **P1** · NAO_INICIADO
+53. [IA-127](<lista-fechada-de-vozes-modelos-tts-ia127.md>) — Lista fechada de vozes/modelos TTS · **P1** · ✅ ENTREGUE (reverificado em 06/12/2026) — é o **mesmo item da B4**, já entregue
 54. [F06](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 57. [SL-016](<camada-de-dados-sobre-as-rpcs-novas-sl016.md>) — Camada de dados sobre as RPCs novas · **P1** · NAO_INICIADO
 58. [TC-005](<gesta-o-de-departamento-membros-convites-whatsap-tc005.md>) — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal) · **P1** · NAO_INICIADO · depende: F17, F47
-59. [F66](<cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · NAO_INICIADO
+59. [F66](<cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · IMPLEMENTADO (01/12/2026) — PR #3496
 60. [TC-59](<cabea-alho-fixar-arquivar-renomear-sair-transfer-tc59.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · ✅ JÁ PRONTO (28/11/2026)
 61. [CT-021](<rls-vendedor-va-sa-os-pra-prios-contatos-ct021.md>) — RLS: vendedor vê só os próprios contatos · **P1** · NAO_INICIADO
 62. [CT-111](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
@@ -77,8 +77,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · ✅ JÁ PRONTO (28/11/2026)
 73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
-74. [PAR-078](<rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md>) — Rebalanceamento de filas e escalonamento de SLA · **P1** · NAO_INICIADO
-75. [SLA-ESC](<escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md>) — Escalonamento automático de SLA (DOC-CRON-001) · **P1** · NAO_INICIADO
+74. [PAR-078](<rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md>) — Rebalanceamento de filas e escalonamento de SLA · **P1** · PARCIAL (07/12/2026) — a função `run_queue_rebalance()` **funciona em produção** (provado por REST: `{"absent":0,"enabled":true,"overloaded":0,"inactive_minutes":30}`); o que falta é (a) aplicar `20261129210100` + `20261130170000` para o cron parar de falhar com `authentication_required` e (b) acompanhar a execução pelo painel, agora que a RPC `queue_rebalance_cron_runs` e a lista de jobs observados passaram a mostrar a prova
+75. [SLA-ESC](<escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md>) — Escalonamento automático de SLA (DOC-CRON-001) · **P1** · ✅ IMPLEMENTADO e aplicado (conferido em 01/12/2026: ledger `20261129120000`; job `sla-escalation-5min` rodando, 288/288 execuções com sucesso nas 24h)
 76. [Y17-01](<bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md>) — Botões só de ícone sem nome (142 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 77. [Y17-02](<barras-de-progresso-sem-nome-38-na-s-y1702.md>) — Barras de progresso sem nome (38 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 78. [Y17-03](<rolagem-horizontal-no-celular-em-queues-comparis-y1703.md>) — Rolagem horizontal no celular em /queues/comparison · **P1** · ✅ FEITO 29/11/2026
@@ -93,7 +93,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 87. [SL-159](<notificar-falha-da-main-por-whatsapp-sl159.md>) — Notificar falha da main por WhatsApp · **P1** · NAO_INICIADO
 88. [LGPD-2](<exportaa-a-o-portabilidade-e-exclusa-o-a-pedido--lgpd2.md>) — Exportação/portabilidade e exclusão a pedido do titular · **P1** · NAO_INICIADO
 89. [LGPD-3](<dpo-ripd-registro-de-atividades-lgpd3.md>) — DPO, RIPD, registro de atividades · **P1** · NAO_INICIADO
-90. [OBS-3](<notificaa-a-o-de-deploy-automa-tico-com-falha-obs3.md>) — Notificação de deploy automático com falha · **P1** · NAO_INICIADO
+90. [OBS-3](<notificaa-a-o-de-deploy-automa-tico-com-falha-obs3.md>) — Notificação de deploy automático com falha · **P1** · ✅ ENTREGUE (reverificado em 02/12/2026)
 91. [L-40](<anonimizaa-a-o-de-cpf-carta-o-nos-prompts-logs-d-l40.md>) — Anonimização de CPF/cartão nos prompts/logs de IA · **P1** · NAO_INICIADO
 92. [BKP-1](<pitr-backup-semanal-drill-widget-bkp1.md>) — PITR, backup semanal, drill, widget · **P1** · NAO_VERIFICAVEL
 93. [X023](<prova-de-paridade-de-deploy-das-5-edges-x023.md>) — Prova de paridade de deploy das 5 edges · **P1** · ✅ IMPLEMENTADO
@@ -185,17 +185,17 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 179. [SEC-ROT](<rotaa-a-o-de-credenciais-evolution-service-role--secrot.md>) — Rotação de credenciais (Evolution, service_role, senha DB, Lovable Bearer, MCP) · **P1** · BLOQUEADO
 180. [SL-136](<aposentar-dispatcher-n8n-sl136.md>) — Aposentar dispatcher N8N · **P1** · CONCLUIDO
 181. [X058](<fila-por-segmento-e-lista-paginada-x058.md>) — Fila por segmento e lista paginada · **P2** · NAO_INICIADO · depende: X057
-182. [X059](<campanha-recorrente-x059.md>) — Campanha recorrente · **P2** · NAO_INICIADO
+182. [X059](<campanha-recorrente-x059.md>) — Campanha recorrente · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026)
 183. [X063](<modelo-de-mensagem-interativa-x063.md>) — Modelo de mensagem interativa · **P2** · NAO_INICIADO
 184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · IMPLEMENTADO · depende: X063
 185. [X068](<previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md>) — Previsões no servidor (ETA, risco, sobreposição) · **P2** · NAO_INICIADO
-186. [X070](<tabela-de-motivos-de-supressa-o-x070.md>) — Tabela de motivos de supressão · **P2** · NAO_INICIADO
+186. [X070](<tabela-de-motivos-de-supressa-o-x070.md>) — Tabela de motivos de supressão · **P2** · IMPLEMENTADO (01/12/2026) — PR #3513
 187. [X074](<mapa-de-calor-top-segmentos-ranking-x074.md>) — Mapa de calor, top segmentos, ranking · **P2** · ✅ IMPLEMENTADO · depende: X057
 188. [X086](<ma-tricas-de-template-x086.md>) — Métricas de template · **P2** · NAO_INICIADO · depende: X041
 189. [X109](<sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md>) — Sub-abas "Prévia e Contatos" e "Sobreposição" · **P2** · ✅ IMPLEMENTADO (sub-abas no construtor, URL, busca, 25/50/100, clique no contato; "Excluir do público" sem motor SQL) · depende: X068
 190. [X110](<salvar-a-publicar-autosave-versa-es-x110.md>) — Salvar × Publicar, autosave, versões · **P2** · NAO_INICIADO · depende: X101
 191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
-192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · NAO_INICIADO · depende: X058
+192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026) · depende: X058
 193. [X177](<importar-exportar-em-lote-rpc-x177.md>) — Importar/exportar em lote (RPC) · **P2** · NAO_INICIADO · depende: X176
 194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
 195. [F65](<edge-multiplix-prepare-voice-f65.md>) — Edge multiplix-prepare-voice · **P2** · NAO_INICIADO
@@ -205,14 +205,14 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 199. [IA-060](<medir-utilidade-da-ia-ia060.md>) — Medir utilidade da IA · **P2** · NAO_INICIADO
 200. [IA-082](<documentos-com-versa-o-e-validade-ia082.md>) — Documentos com versão e validade · **P2** · NAO_INICIADO
 201. [IA-084](<melhorar-busca-textual-ia084.md>) — Melhorar busca textual · **P2** · NAO_INICIADO
-202. [IA-087](<validar-citaa-a-es-ia087.md>) — Validar citações · **P2** · NAO_INICIADO · depende: IA-082
+202. [IA-087](<validar-citaa-a-es-ia087.md>) — Validar citações · **P2** · IMPLEMENTADO (01/12/2026) — PR 3504 · depende: IA-082
 203. [IA-092](<extrair-fatos-como-propostas-ia092.md>) — Extrair fatos como propostas · **P2** · NAO_INICIADO
 204. [IA-094](<compromisso-aprovado-a-tarefa-ia094.md>) — Compromisso aprovado → tarefa · **P2** · ✅ IMPLEMENTADO · depende: IA-093
 205. [IA-096](<mema-ria-por-atendimento-assunto-ia096.md>) — Memória por atendimento/assunto · **P2** · NAO_INICIADO
 206. [IA-103](<escalonamento-e-retorno-ia103.md>) — Escalonamento e retorno · **P2** · NAO_INICIADO
 207. [IA-113](<score-a-probabilidade-ia113.md>) — Score × probabilidade · **P2** · IMPLEMENTADO (01/12/2026)
 208. [IA-151](<conversa-a-briefing-comercial-ia151.md>) — Conversa → briefing comercial · **P2** · NAO_INICIADO
-209. [IA-186](<e2e-do-percurso-de-ia-ia186.md>) — E2E do percurso de IA · **P2** · NAO_INICIADO · depende: IA-010
+209. [IA-186](<e2e-do-percurso-de-ia-ia186.md>) — E2E do percurso de IA · **P2** · IMPLEMENTADO (01/12/2026) — PR #3509 · depende: IA-010
 210. [IA-190](<decisa-o-ta-cnica-de-liberaa-a-o-ia190.md>) — Decisão técnica de liberação · **P2** · NAO_INICIADO
 211. [B15](<rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md>) — RLS de messages × ciclo de vida; bucket audio-memes público · **P2** · NAO_INICIADO
 212. [L9](<haspermission-no-servidor-l9.md>) — hasPermission no servidor · **P2** · NAO_INICIADO
@@ -221,43 +221,43 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 215. [DASH-014](<hista-rico-por-autoria-a-rls-dash014.md>) — Histórico por autoria × RLS · **P2** · NAO_INICIADO · depende: DASH-022
 216. [DASH-021](<ciclo-de-atendimento-e-recomposia-a-o-hista-rica-dash021.md>) — Ciclo de atendimento e recomposição histórica · **P2** · NAO_INICIADO
 217. [023](<ciclo-de-atendimento-e-recomposia-a-o-hista-rica-023.md>) — Ciclo de atendimento e recomposição histórica · **P2** · NAO_INICIADO
-218. [DASH-060](<presena-a-real-no-ranking-dash060.md>) — Presença real no ranking · **P2** · NAO_INICIADO
-219. [DASH-063](<sa-rie-nps-no-gra-fico-dash063.md>) — Série NPS no gráfico · **P2** · NAO_INICIADO
+218. [DASH-060](<presena-a-real-no-ranking-dash060.md>) — Presença real no ranking · **P2** · IMPLEMENTADO (01/12/2026) — PR #3499
+219. [DASH-063](<sa-rie-nps-no-gra-fico-dash063.md>) — Série NPS no gráfico · **P2** · IMPLEMENTADO (01/12/2026) — PR #3499
 220. [DASH-067](<ponderar-por-amostra-dash067.md>) — Ponderar por amostra · **P2** · NAO_INICIADO
-221. [DASH-069](<comparaa-a-o-temporal-equivalente-dash069.md>) — Comparação temporal equivalente · **P2** · NAO_INICIADO
-222. [DASH-073](<alertas-de-ia-por-interface-restrita-dash073.md>) — Alertas de IA por interface restrita · **P2** · NAO_INICIADO
-223. [DASH-076](<observado-a-estimado-metodologia-dash076.md>) — Observado × estimado; metodologia · **P2** · NAO_INICIADO
+221. [DASH-069](<comparaa-a-o-temporal-equivalente-dash069.md>) — Comparação temporal equivalente · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026)
+222. [DASH-073](<alertas-de-ia-por-interface-restrita-dash073.md>) — Alertas de IA por interface restrita · **P2** · IMPLEMENTADO (01/12/2026) — PR #3497
+223. [DASH-076](<observado-a-estimado-metodologia-dash076.md>) — Observado × estimado; metodologia · **P2** · IMPLEMENTADO (01/12/2026) — PR #3498 (só front; a RPC `dashboard_hourly_volume` já existia, não precisou de banco)
 224. [077](<observado-a-estimado-metodologia-077.md>) — Observado × estimado; metodologia · **P2** · NAO_INICIADO
 225. [DASH-078](<capacidade-configurada-dash078.md>) — Capacidade configurada · **P2** · NAO_INICIADO
-226. [DASH-079](<entradas-vazias-nan-na-previsa-o-dash079.md>) — Entradas vazias/NaN na previsão · **P2** · NAO_INICIADO
+226. [DASH-079](<entradas-vazias-nan-na-previsa-o-dash079.md>) — Entradas vazias/NaN na previsão · **P2** · IMPLEMENTADO (01/12/2026) — PR #3497
 227. [DASH-086](<relata-rio-dashboard-dash086.md>) — Relatório = Dashboard · **P2** · NAO_INICIADO · depende: DASH-083
-228. [DASH-094](<e2e-das-9-abas-dash094.md>) — E2E das 9 abas · **P2** · NAO_INICIADO
-229. [E46](<smoke-e2e-do-dashboard-e46.md>) — Smoke E2E do Dashboard · **P2** · NAO_INICIADO
-230. [A11Y-06](<barras-de-progresso-sem-nome-a11y06.md>) — Barras de progresso sem nome · **P2** · NAO_INICIADO
-231. [A11Y-09](<aria-expanded-em-div-a11y09.md>) — aria-expanded em div · **P2** · NAO_INICIADO
-232. [T77](<responsivo-1280-sheet-390-px-t77.md>) — Responsivo (<1280 Sheet, 390 px) · **P2** · NAO_INICIADO
+228. [DASH-094](<e2e-das-9-abas-dash094.md>) — E2E das 9 abas · **P2** · PARCIAL (01/12/2026) — PR #3500: UI e gating por papel cobertos com backend mockado; RLS real e papel supervisor no E2E faltam
+229. [E46](<smoke-e2e-do-dashboard-e46.md>) — Smoke E2E do Dashboard · **P2** · IMPLEMENTADO (01/12/2026) — PR #3500
+230. [A11Y-06](<barras-de-progresso-sem-nome-a11y06.md>) — Barras de progresso sem nome · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026)
+231. [A11Y-09](<aria-expanded-em-div-a11y09.md>) — aria-expanded em div · **P2** · IMPLEMENTADO (01/12/2026) — PR #3497 (DASH-089)
+232. [T77](<responsivo-1280-sheet-390-px-t77.md>) — Responsivo (<1280 Sheet, 390 px) · **P2** · IMPLEMENTADO (01/12/2026) — PR #3517
 233. [SL-018](<espera-transfera-ncia-confera-ncia-sl018.md>) — Espera, transferência, conferência · **P2** · NAO_INICIADO
 234. [IA-123](<transcria-a-o-revisa-vel-original-correa-a-o-ia123.md>) — Transcrição revisável (original + correção) · **P2** · NAO_INICIADO
-235. [IA-121](<contrato-stt-limites-de-arquivo-transcria-a-o-au-ia121.md>) — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos · **P2** · NAO_INICIADO
+235. [IA-121](<contrato-stt-limites-de-arquivo-transcria-a-o-au-ia121.md>) — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos · **P2** · IMPLEMENTADO (01/12/2026) — PR #3501 — só a parte "contrato STT: idiomas/formatos/erros"
 236. [122](<contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md>) — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos · **P2** · NAO_INICIADO
-237. [124](<contrato-stt-limites-de-arquivo-transcria-a-o-au-124.md>) — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos · **P2** · NAO_INICIADO
+237. [124](<contrato-stt-limites-de-arquivo-transcria-a-o-au-124.md>) — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos · **P2** · IMPLEMENTADO (01/12/2026) — PR #3501 — só a parte "transcrição automática sem duplicar"
 238. [128](<contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md>) — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos · **P2** · NAO_INICIADO
 239. [F35](<fechar-escrita-em-department-invites-f35.md>) — Fechar escrita em department_invites · **P2** · NAO_INICIADO · depende: F62
 240. [F47](<set-profile-department-request-department-access-f47.md>) — set_profile_department, request_department_access, notify_team_mentions · **P2** · NAO_INICIADO
-241. [F73](<presena-a-real-f73.md>) — Presença real · **P2** · NAO_INICIADO
-242. [TC-66](<presena-a-real-tc66.md>) — Presença real · **P2** · NAO_INICIADO
+241. [F73](<presena-a-real-f73.md>) — Presença real · **P2** · IMPLEMENTADO (01/12/2026) — PR #3515
+242. [TC-66](<presena-a-real-tc66.md>) — Presença real · **P2** · IMPLEMENTADO (01/12/2026) — PR #3515
 243. [F94](<e2e-team-chat-f94.md>) — E2E Team Chat · **P2** · NAO_INICIADO
 244. [TC-88](<e2e-team-chat-tc88.md>) — E2E Team Chat · **P2** · NAO_INICIADO
-245. [CT-001](<media-a-o-inicial-cliques-segundos-ct001.md>) — Medição inicial cliques/segundos · **P2** · NAO_INICIADO
-246. [CT-003](<150-contatos-de-teste-no-banco-local-ct003.md>) — 150+ contatos de teste no banco local · **P2** · NAO_INICIADO
+245. [CT-001](<media-a-o-inicial-cliques-segundos-ct001.md>) — Medição inicial cliques/segundos · **P2** · IMPLEMENTADO (01/12/2026) — PR 3516
+246. [CT-003](<150-contatos-de-teste-no-banco-local-ct003.md>) — 150+ contatos de teste no banco local · **P2** · IMPLEMENTADO (01/12/2026) — PR 3516
 247. [CT-088](<retirar-edia-a-o-em-massa-selea-a-o-limitada-a-3-ct088.md>) — Retirar edição em massa; seleção limitada a 3 · **P2** · NAO_INICIADO
 248. [CT-089](<retirar-edia-a-o-em-massa-selea-a-o-limitada-a-3-ct089.md>) — Retirar edição em massa; seleção limitada a 3 · **P2** · NAO_INICIADO
-249. [SB-93](<impacto-de-ligar-a-flag-sb93.md>) — Impacto de ligar a flag · **P2** · NAO_INICIADO
+249. [SB-93](<impacto-de-ligar-a-flag-sb93.md>) — Impacto de ligar a flag · **P2** · PARCIAL (01/12/2026) — PR #3521
 250. [RES-1](<delegar-tarefa-a-outra-pessoa-assigned-to-res1.md>) — Delegar tarefa a outra pessoa (assigned_to) · **P2** · NAO_INICIADO
 251. [CT-49](<rail-envios-hoje-7-dias-ct49.md>) — Rail "Envios hoje / 7 dias" · **P2** · NAO_INICIADO
 252. [CT-93](<breadcrumbs-catalog-alerta-no-sentry-ct93.md>) — Breadcrumbs catalog. + alerta no Sentry · **P2** · NAO_INICIADO
 253. [DIST-6](<painel-de-monitoramento-da-distribuia-a-o-e-aler-dist6.md>) — Painel de monitoramento da distribuição e alertas de fallback · **P2** · NAO_INICIADO
-254. [E13](<sinalizar-conexa-o-sem-credencial-e13.md>) — Sinalizar conexão sem credencial · **P2** · NAO_INICIADO
+254. [E13](<sinalizar-conexa-o-sem-credencial-e13.md>) — Sinalizar conexão sem credencial · **P2** · IMPLEMENTADO (01/12/2026) — PR #3518
 255. [E14](<rotaa-a-o-do-token-de-insta-ncia-e14.md>) — Rotação do token de instância · **P2** · NAO_INICIADO
 256. [E33](<rate-limit-do-webhook-por-insta-ncia-e33.md>) — Rate limit do webhook por instância · **P2** · NAO_INICIADO
 257. [GO-05](<votos-e-resultado-de-enquete-go05.md>) — Votos e resultado de enquete · **P2** · NAO_INICIADO
@@ -271,7 +271,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 265. [R2-INB-021](<favoritar-fixar-mensagem-responder-depois-report-r2inb021.md>) — Favoritar/Fixar mensagem, Responder depois, Reportar, "Adicionar tag" no header, /note e /tag · **P2** · NAO_INICIADO
 266. [R2-INB-003](<mensagens-interativas-bota-es-listas-r2inb003.md>) — Mensagens interativas (botões/listas) · **P2** · NAO_INICIADO
 267. [SL-070](<fila-offline-indexeddb-e-throttle-com-dedupe-ent-sl070.md>) — Fila offline (IndexedDB) e throttle com dedupe entre abas · **P2** · NAO_INICIADO
-268. [SL-071](<remover-derivaa-a-o-por-messages-length-status-r-sl071.md>) — Remover derivação por messages.length (status "Resolvidas") · **P2** · NAO_INICIADO
+268. [SL-071](<remover-derivaa-a-o-por-messages-length-status-r-sl071.md>) — Remover derivação por messages.length (status "Resolvidas") · **P2** · IMPLEMENTADO (01/12/2026) — PR #3518
 269. [008](<pr-size-gate-notify-ci-failure-008.md>) — PR Size Gate + Notify CI Failure · **P2** · NAO_INICIADO · depende: E90
 270. [SL-121](<pr-size-gate-notify-ci-failure-sl121.md>) — PR Size Gate + Notify CI Failure · **P2** · NAO_INICIADO · depende: E90
 271. [SL-058](<perfil-somente-leitura-sl058.md>) — Perfil somente-leitura · **P2** · NAO_INICIADO
@@ -337,7 +337,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 331. [F84](<sala-de-retornos-f84.md>) — Sala de retornos · **P2** · CONCLUÍDO
 332. [F90](<e2e-no-e2e-logado-yml-f90.md>) — E2E no e2e-logado.yml · **P2** · PARCIAL
 333. [TL-001](<e2e-wizard-advances-to-step-2-vermelho-tl001.md>) — E2E "wizard advances to step 2" vermelho · **P2** · PARCIAL
-334. [TL-180](<e95-va-nculo-pendentes-sugesta-es-de-conversa-o-tl180.md>) — E95 vínculo/pendentes/sugestões de conversão · **P2** · PARCIAL · depende: X036
+334. [TL-180](<e95-va-nculo-pendentes-sugesta-es-de-conversa-o-tl180.md>) — E95 vínculo/pendentes/sugestões de conversão · **P2** · IMPLEMENTADO · depende: X036
 335. [IA-006](<natureza-do-indicador-visa-vel-na-tela-ia006.md>) — Natureza do indicador visível na tela · **P2** · ✅ CONCLUÍDO (05/12/2026)
 336. [IA-012](<identidades-de-servia-o-pra-prias-ia012.md>) — Identidades de serviço próprias · **P2** · PARCIAL
 337. [IA-016](<restringir-destinos-de-rede-ia016.md>) — Restringir destinos de rede · **P2** · IMPLEMENTADO (01/12/2026)
@@ -367,7 +367,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · ✅ JÁ PRONTO (decisão de projeto: cliente é estimativa local)
 362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · PARCIAL (falta expediente e useSLAMetrics/useAIStats)
 363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · ✅ IMPLEMENTADO 04/12/2026 (#3628)
-364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · PARCIAL
+364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · IMPLEMENTADO (Dedupe) · BLOQUEADO (credencial dos provedores)
 365. [IA-126](<confirmaa-a-o-de-a-udio-enviado-ia126.md>) — Confirmação de áudio enviado · **P2** · IMPLEMENTADO (01/12/2026)
 366. [IA-133](<ingesta-o-segura-de-anexos-ia133.md>) — Ingestão segura de anexos · **P2** · IMPLEMENTADO (01/12/2026)
 367. [IA-139](<anexos-no-contexto-da-ana-lise-ia139.md>) — Anexos no contexto da análise · **P2** · PARCIAL (PR #3501: só quando a tela manda as mensagens; falta recorte no servidor, webhook gravar nome/legenda e transcrição funcionar)
@@ -388,8 +388,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 382. [B6](<toda-chamada-paga-no-ledger-b6.md>) — Toda chamada paga no ledger · **P2** · ✅ JÁ PRONTO (conferido 04/12/2026)
 383. [B14](<cota-realmente-ata-mica-e-fechada-b14.md>) — Cota realmente atômica e fechada · **P2** · ✅ JÁ PRONTO (fail-closed, conferido 04/12/2026)
 381. [A2](<normalizaa-a-o-de-sentimento-a2.md>) — Normalização de sentimento · **P2** · ✅ PRONTO 04/12/2026 (#3630)
-382. [B6](<toda-chamada-paga-no-ledger-b6.md>) — Toda chamada paga no ledger · **P2** · PARCIAL
-383. [B14](<cota-realmente-ata-mica-e-fechada-b14.md>) — Cota realmente atômica e fechada · **P2** · PARCIAL
+382. [B6](<toda-chamada-paga-no-ledger-b6.md>) — Toda chamada paga no ledger · **P2** · ✅ ENTREGUE (conferido em 04/12/2026)
+383. [B14](<cota-realmente-ata-mica-e-fechada-b14.md>) — Cota realmente atômica e fechada · **P2** · ✅ ENTREGUE (conferido em 04/12/2026)
 384. [DASH-007](<matriz-de-acesso-aprovada-dash007.md>) — Matriz de acesso aprovada · **P2** · PARCIAL
 385. [DASH-008](<pera-odos-padronizados-sa-o-paulo-dash008.md>) — Períodos padronizados (São Paulo) · **P2** · IMPLEMENTADO (01/12/2026)
 386. [DASH-010](<conjunto-de-aceitaa-a-o-dash010.md>) — Conjunto de aceitação · **P2** · PARCIAL
