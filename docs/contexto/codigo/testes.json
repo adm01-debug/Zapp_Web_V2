@@ -3549,11 +3549,11 @@
   {
    "arquivo": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
    "tipo": "unit",
-   "linhas": 226,
+   "linhas": 279,
    "testa": [
     "src/components/admin/CronJobsTab.tsx"
    ],
-   "casos": 13
+   "casos": 17
   },
   {
    "arquivo": "src/components/admin/__tests__/CrossTabDedupePanel.test.tsx",

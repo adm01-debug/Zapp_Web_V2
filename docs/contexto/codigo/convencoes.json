@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Tarefas agendadas: a aba mostrava \"Sucesso\" para uma rotina que falhou 1.534 vezes na semana (#3725)",
    "Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)",
    "Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia \"sucesso\" (#3724)",
    "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)",
-   "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)",
-   "feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)"
+   "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -427,7 +427,7 @@
     "CronJobsTab"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 220,
    "dominio": "components/admin",
    "hooks_locais": [
     "useTarefasAgendadas"

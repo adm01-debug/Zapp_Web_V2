@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8cd2338286e2b59f228067a3b4553a540fad69e3",
+  "commit": "f6b545087a9755fa999ff2c974b7879e891df6f5",
   "branch": "main",
-  "data_commit": "2026-12-07T05:50:47-03:00",
+  "data_commit": "2026-12-07T06:23:25-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f6b54508",
+    "data": "2026-12-07",
+    "assunto": "Tarefas agendadas: a aba mostrava \"Sucesso\" para uma rotina que falhou 1.534 vezes na semana (#3725)"
+   },
    {
     "sha": "8cd23382",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "b9630b04",
     "data": "2026-12-06",
     "assunto": "Tela de Filas passa a mostrar a espera real medida pelo banco (RPC inbox_wait_summary) (#3690)"
-   },
-   {
-    "sha": "7a398903",
-    "data": "2026-12-06",
-    "assunto": "Talk X Analytics: painel \"Medido no servidor\" expõe a RPC talkx_insights (regras contadas no banco, com a amostra) (#369"
    }
   ],
-  "arquivos_mudados_7d": 1096,
+  "arquivos_mudados_7d": 1100,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15113,
+  "arquivos_total": 15114,
   "arquivos_codigo": 5379,
-  "linhas_codigo": 987717,
+  "linhas_codigo": 987838,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -326,7 +326,7 @@
   "hooks": 570,
   "edge_functions": 94,
   "tabelas": 228,
-  "migrations": 1203,
+  "migrations": 1204,
   "cron_jobs": 35,
   "testes": 2970,
   "workflows": 26,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2373,
-   "linhas": 399670
+   "linhas": 399786
   },
   "src/config": {
    "arquivos": 3,
@@ -784,7 +784,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 16690
+   "linhas": 16695
   },
   "src/lib": {
    "arquivos": 317,
@@ -858,7 +858,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16200
+   "linhas": 16205
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

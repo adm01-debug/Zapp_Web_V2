@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8cd2338286e2b59f228067a3b4553a540fad69e3",
+  "sha": "f6b545087a9755fa999ff2c974b7879e891df6f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-07 08:57 UTC",
-  "files_total": 14961,
-  "code_files": 8462,
-  "code_lines": 1271207
+  "generated_at": "2026-12-07 09:38 UTC",
+  "files_total": 14962,
+  "code_files": 8463,
+  "code_lines": 1271447
  },
  "version": "1.3.2",
- "facts_hash": "55ba8d0ed8d4e992",
+ "facts_hash": "0a26922c89f28e45",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3110,
+   ".sql": 3111,
    ".tsx": 2576,
    ".ts": 2147,
    ".mjs": 502,
@@ -35974,22 +35974,6 @@
      "v_minute_limit"
     ]
    },
-   "admin_list_cron_jobs": {
-    "args": "",
-    "returns": "table (\n  jobname text,\n  schedule text,\n  active boolean,\n  last_status text,\n  last_run_at timestamp with time zone,\n  last_return_message text,\n  permitido boolean\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin if not public.is_admin(auth.uid()) then raise exception 'admin_list_cron_jobs: acesso restrito a administradores' using errcode = '42501'; end if; return query select j.jobname::text, j.schedule::text, j.active, d.status, d.start_time, left(coalesce(d.return_message, ''), 200), j.jobname = any (public.admin_cron_jobs_permitidos()) from cron.job j left join lateral ( select r.status, r.start_time, r.return_message from cron.job_run_details r where r.jobid = j.jobid order by r.start_time desc limit 1 ) d on true order by j.jobname; end;",
-    "raises": [
-     "admin_list_cron_jobs: acesso restrito a administradores"
-    ],
-    "tables": [
-     "cron",
-     "lateral"
-    ]
-   },
    "run_copilot_retention": {
     "args": "p_target_date date DEFAULT (current_date - 1",
     "returns": "void",
@@ -36525,6 +36509,22 @@
     "raises": [],
     "tables": [
      "goals_configuration_history"
+    ]
+   },
+   "admin_list_cron_jobs": {
+    "args": "",
+    "returns": "TABLE(\n  jobname text,\n  schedule text,\n  active boolean,\n  last_status text,\n  last_run_at timestamptz,\n  last_return_message text,\n  permitido boolean,\n  runs_24h integer,\n  failures_24h integer,\n  failures_7d integer,\n  last_failure_at timestamptz,\n  last_failure_message text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if not public.is_admin(auth.uid()) then raise exception 'admin_list_cron_jobs: acesso restrito a administradores' using errcode = '42501'; end if; return query select j.jobname::text, j.schedule::text, j.active, d.status, d.start_time, left(coalesce(d.return_message, ''), 200), j.jobname = any (public.admin_cron_jobs_permitidos()), coalesce(h.runs_24h, 0)::integer, coalesce(h.failures_24h, 0)::integer, coalesce(h.failures_7d, 0)::integer, f.start_time, left(coalesce(f.return_message, ''), 200) from cron.job j left join lateral ( select r.status, r.start_time, r.return_message from cron.job_run_details r where r.jobid = j.jobid order by r.start_time desc limit 1 ) d on true left join la …",
+    "raises": [
+     "admin_list_cron_jobs: acesso restrito a administradores"
+    ],
+    "tables": [
+     "cron",
+     "lateral"
     ]
    },
    "run_queue_rebalance_tick": {
@@ -49808,6 +49808,7 @@
    "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql",
    "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
+   "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
    "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
@@ -65762,6 +65763,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "admin_list_cron_jobs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_list_cron_jobs",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "run_queue_rebalance_tick",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -70889,11 +70906,6 @@
     "src": "supabase/migrations/20261126221500_remind_me_about_message.sql"
    },
    {
-    "function": "admin_list_cron_jobs",
-    "msg": "admin_list_cron_jobs: acesso restrito a administradores",
-    "src": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql"
-   },
-   {
     "function": "recalcular_retencao_copiloto",
     "msg": "somente admin ou supervisor pode recalcular a retencao do copiloto",
     "src": "supabase/migrations/20261127140000_fix_retencao_copiloto.sql"
@@ -71372,6 +71384,11 @@
     "function": "trigger_auto_close_conversations",
     "msg": "auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)",
     "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "function": "admin_list_cron_jobs",
+    "msg": "admin_list_cron_jobs: acesso restrito a administradores",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql"
    },
    {
     "function": "espera_contem",
@@ -75357,6 +75374,11 @@
    },
    {
     "kind": "cron (código)",
+    "detail": "*/5 * * * *",
+    "file": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx"
+   },
+   {
+    "kind": "cron (código)",
     "detail": "Ver agendamentos",
     "file": "src/components/talkx/tracking/TalkXResumeChecklist.tsx"
    },
@@ -79042,7 +79064,7 @@
   {
    "module": "src/components",
    "files": 2373,
-   "lines": 399670,
+   "lines": 399786,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79695,7 +79717,7 @@
   {
    "module": "src/integrations",
    "files": 7,
-   "lines": 16690,
+   "lines": 16695,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -80724,8 +80746,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1203,
-   "lines": 122299,
+   "files": 1204,
+   "lines": 122418,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -142943,6 +142965,18 @@
     "line": "WHERE status = 'succeeded' AND completed_at >= now() - interval '24 hours'"
    },
    {
+    "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+    "line": "and r.start_time > now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+    "line": "count(*) filter (where r.start_time > now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+    "line": "select count(*) filter (where r.start_time > now() - interval '24 hours') as runs_24h,"
+   },
+   {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
     "line": "AND created_at > now() - interval '1 hour';"
    },
@@ -148200,7 +148234,23 @@
    },
    {
     "file": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
-    "name": "as colunas são exatamente as cinco previstas — nenhuma coluna de comando"
+    "name": "as colunas são exatamente as previstas — nenhuma coluna de comando"
+   },
+   {
+    "file": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
+    "name": "falha repetida aparece com a contagem de 7 dias e o motivo, mesmo com a última execução em Sucesso"
+   },
+   {
+    "file": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
+    "name": "job que rodou sem falhar diz "
+   },
+   {
+    "file": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
+    "name": "contagem ausente (RPC antiga no banco) diz "
+   },
+   {
+    "file": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
+    "name": "falha nas últimas 24h é dita separadamente da janela de 7 dias"
    },
    {
     "file": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
@@ -240347,6 +240397,10 @@
     "call": "notify_due_tasks"
    },
    {
+    "file": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+    "call": "notify"
+   },
+   {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
     "call": "notify_sicoob_on_reply"
    },
@@ -256956,22 +257010,6 @@
      "v_minute_limit"
     ]
    },
-   "admin_list_cron_jobs": {
-    "args": "",
-    "returns": "table (\n  jobname text,\n  schedule text,\n  active boolean,\n  last_status text,\n  last_run_at timestamp with time zone,\n  last_return_message text,\n  permitido boolean\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin if not public.is_admin(auth.uid()) then raise exception 'admin_list_cron_jobs: acesso restrito a administradores' using errcode = '42501'; end if; return query select j.jobname::text, j.schedule::text, j.active, d.status, d.start_time, left(coalesce(d.return_message, ''), 200), j.jobname = any (public.admin_cron_jobs_permitidos()) from cron.job j left join lateral ( select r.status, r.start_time, r.return_message from cron.job_run_details r where r.jobid = j.jobid order by r.start_time desc limit 1 ) d on true order by j.jobname; end;",
-    "raises": [
-     "admin_list_cron_jobs: acesso restrito a administradores"
-    ],
-    "tables": [
-     "cron",
-     "lateral"
-    ]
-   },
    "run_copilot_retention": {
     "args": "p_target_date date DEFAULT (current_date - 1",
     "returns": "void",
@@ -257507,6 +257545,22 @@
     "raises": [],
     "tables": [
      "goals_configuration_history"
+    ]
+   },
+   "admin_list_cron_jobs": {
+    "args": "",
+    "returns": "TABLE(\n  jobname text,\n  schedule text,\n  active boolean,\n  last_status text,\n  last_run_at timestamptz,\n  last_return_message text,\n  permitido boolean,\n  runs_24h integer,\n  failures_24h integer,\n  failures_7d integer,\n  last_failure_at timestamptz,\n  last_failure_message text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if not public.is_admin(auth.uid()) then raise exception 'admin_list_cron_jobs: acesso restrito a administradores' using errcode = '42501'; end if; return query select j.jobname::text, j.schedule::text, j.active, d.status, d.start_time, left(coalesce(d.return_message, ''), 200), j.jobname = any (public.admin_cron_jobs_permitidos()), coalesce(h.runs_24h, 0)::integer, coalesce(h.failures_24h, 0)::integer, coalesce(h.failures_7d, 0)::integer, f.start_time, left(coalesce(f.return_message, ''), 200) from cron.job j left join lateral ( select r.status, r.start_time, r.return_message from cron.job_run_details r where r.jobid = j.jobid order by r.start_time desc limit 1 ) d on true left join la …",
+    "raises": [
+     "admin_list_cron_jobs: acesso restrito a administradores"
+    ],
+    "tables": [
+     "cron",
+     "lateral"
     ]
    },
    "run_queue_rebalance_tick": {
@@ -262972,11 +263026,6 @@
     "src": "supabase/migrations/20261126221500_remind_me_about_message.sql"
    },
    {
-    "function": "admin_list_cron_jobs",
-    "msg": "admin_list_cron_jobs: acesso restrito a administradores",
-    "src": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql"
-   },
-   {
     "function": "recalcular_retencao_copiloto",
     "msg": "somente admin ou supervisor pode recalcular a retencao do copiloto",
     "src": "supabase/migrations/20261127140000_fix_retencao_copiloto.sql"
@@ -263455,6 +263504,11 @@
     "function": "trigger_auto_close_conversations",
     "msg": "auto_close_conversations: zapp_anon_key ausente no Vault (gateway recusaria o POST)",
     "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "function": "admin_list_cron_jobs",
+    "msg": "admin_list_cron_jobs: acesso restrito a administradores",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql"
    },
    {
     "function": "espera_contem",
@@ -288545,6 +288599,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_list_cron_jobs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_list_cron_jobs",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql"
    },
    {
     "kind": "revoke",
@@ -316162,7 +316232,7 @@
   },
   "src/components/admin/CronJobsTab.tsx": {
    "path": "src/components/admin/CronJobsTab.tsx",
-   "lines": 180,
+   "lines": 220,
    "exports": [
     "function CronJobsTab"
    ],
@@ -317022,7 +317092,7 @@
   },
   "src/components/admin/useTarefasAgendadas.ts": {
    "path": "src/components/admin/useTarefasAgendadas.ts",
-   "lines": 110,
+   "lines": 133,
    "exports": [
     "interface TarefaAgendada",
     "const CHAVE_TAREFAS_AGENDADAS",
@@ -317359,7 +317429,7 @@
   },
   "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx": {
    "path": "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
-   "lines": 226,
+   "lines": 279,
    "is_test": true,
    "errors": [
     ");\n    // A negação de acesso vira a mensagem fixa do helper: nunca ecoa o texto da RPC.\n    expect(alerta).toHaveTextContent(",
@@ -317372,14 +317442,19 @@
    "cron": [
     "*/15 * * * *",
     "*/5 * * * *",
-    "*/10 * * * *"
+    "*/10 * * * *",
+    "*/5 * * * *"
    ],
    "tests": [
     "CronJobsTab — leitura da agenda do banco",
     "anuncia o carregamento enquanto a RPC não respondeu",
     "consulta admin_list_cron_jobs sem argumentos",
     "mostra nome, agenda, situação, última execução e resultado de cada job",
-    "as colunas são exatamente as cinco previstas — nenhuma coluna de comando",
+    "as colunas são exatamente as previstas — nenhuma coluna de comando",
+    "falha repetida aparece com a contagem de 7 dias e o motivo, mesmo com a última execução em Sucesso",
+    "job que rodou sem falhar diz ",
+    "contagem ausente (RPC antiga no banco) diz ",
+    "falha nas últimas 24h é dita separadamente da janela de 7 dias",
     "job fora da allow-list aparece só para leitura, sem switch",
     "estado vazio quando a lista volta sem jobs",
     "estado de erro avisa e ",
@@ -396093,7 +396168,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 16200,
+   "lines": 16205,
    "exports": [
     "type Json",
     "type Database",
@@ -438376,6 +438451,18 @@
    "lines": 77,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql": {
+   "path": "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+   "lines": 119,
+   "temporal": [
+    "and r.start_time > now() - interval '7 days'",
+    "count(*) filter (where r.start_time > now() - interval '24 hours'",
+    "select count(*) filter (where r.start_time > now() - interval '24 hours') as runs_24h,"
+   ],
+   "side_effects": [
+    "notify"
+   ]
+  },
   "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql": {
    "path": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
    "lines": 83,
@@ -442419,10 +442506,24 @@
   }
  },
  "git": {
-  "sha": "8cd2338286e2b59f228067a3b4553a540fad69e3",
+  "sha": "f6b545087a9755fa999ff2c974b7879e891df6f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f6b5450",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "Tarefas agendadas: a aba mostrava \"Sucesso\" para uma rotina que falhou 1.534 vezes na semana (#3725)",
+    "files": [
+     "src/components/admin/CronJobsTab.tsx",
+     "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
+     "src/components/admin/useTarefasAgendadas.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
+     "supabase/schema-catalog.json"
+    ]
+   },
    {
     "sha": "8cd2338",
     "date": "2026-12-07",
@@ -443015,17 +443116,6 @@
      "src/components/inbox/chat/messageSendTimeline.ts",
      "src/hooks/inbox/useMessageSendAttempts.ts"
     ]
-   },
-   {
-    "sha": "bf103a4",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Flag ligada no banco volta a valer para o atendente (RPC evaluate_feature_flags) (#3683)",
-    "files": [
-     "src/hooks/admin/useAiKillSwitch.ts",
-     "src/hooks/system/__tests__/useFeatureFlag.avaliacao.test.tsx",
-     "src/hooks/system/useFeatureFlag.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -443040,6 +443130,10 @@
    [
     "docs/talkx/ESTADOS.md",
     3
+   ],
+   [
+    "supabase/schema-catalog.json",
+    2
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -443090,23 +443184,19 @@
     2
    ],
    [
-    "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
+    "src/components/admin/CronJobsTab.tsx",
     1
    ],
    [
-    "supabase/schema-catalog.json",
+    "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql",
+    "src/components/admin/useTarefasAgendadas.ts",
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
+    "src/integrations/supabase/types.ts",
     1
    ]
   ]

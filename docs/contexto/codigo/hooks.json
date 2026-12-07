@@ -182,7 +182,7 @@
    "hooks_exportados": [
     "useTarefasAgendadas"
    ],
-   "linhas": 110,
+   "linhas": 133,
    "dominio": "components/admin",
    "tabelas": [],
    "rpcs": [],
