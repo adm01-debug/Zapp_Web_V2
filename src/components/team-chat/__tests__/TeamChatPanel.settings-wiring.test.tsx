@@ -67,6 +67,7 @@ vi.mock('../TeamChatHeader', () => ({ TeamChatHeader: () => <div data-testid="he
 vi.mock('../TeamChatInputArea', () => ({ TeamChatInputArea: () => <div data-testid="input-area" /> }));
 vi.mock('../TeamMessageItem', () => ({ TeamMessageItem: ({ msg }: { msg: { content?: string } }) => <div>{msg.content}</div> }));
 vi.mock('../AddMembersDialog', () => ({ AddMembersDialog: () => null }));
+vi.mock('../ParticipantStatsGraph', () => ({ ParticipantStatsGraph: () => <div data-testid="participant-stats" /> }));
 vi.mock('../TeamPerformancePanel', () => ({
   TeamPerformancePanel: ({ conversationId }: { conversationId: string }) => <div data-testid="performance-panel">{conversationId}</div>,
 }));

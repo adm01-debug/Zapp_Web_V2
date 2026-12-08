@@ -11,6 +11,7 @@ import { ptBR } from 'date-fns/locale';
 // refresh (react-refresh/only-export-components). Este arquivo fica com os
 // componentes e segue reexportando o tipo `SentimentData` que já era daqui.
 export type { SentimentData } from '@/hooks/dashboard/useSentimentTrend';
+import type { SentimentData as SentimentDay } from '@/hooks/dashboard/useSentimentTrend';
 
 export function SentimentIcon({ score }: { score: number }) {
   if (score >= 0.3) return <Smile className="w-5 h-5 text-success" />;
@@ -46,6 +47,28 @@ export function TrendIndicator({ current, previous }: { current: number; previou
       <span className="text-xs">-{percentage}%</span>
     </div>
   );
+}
+
+/** KPIs do período a partir da série diária: dias sem análise não entram na média. */
+export function buildSentimentStats(data: SentimentDay[]) {
+  const comAnalise = data.filter((dia) => dia.total > 0);
+  const zera = { avgScore: 0, totalAlerts: 0, avgPositive: 0, avgNegative: 0, recentAvg: 0, previousAvg: 0 };
+  if (comAnalise.length === 0) return zera;
+
+  const media = (valores: number[]) => valores.reduce((soma, v) => soma + v, 0) / valores.length;
+  const peso = comAnalise.reduce((soma, dia) => soma + dia.total, 0);
+  const corte = Math.ceil(comAnalise.length / 2);
+  const anteriores = comAnalise.slice(0, corte);
+  const recentes = comAnalise.slice(corte).length > 0 ? comAnalise.slice(corte) : anteriores;
+
+  return {
+    avgScore: peso > 0 ? comAnalise.reduce((soma, dia) => soma + dia.avg_score * dia.total, 0) / peso : 0,
+    totalAlerts: data.reduce((soma, dia) => soma + dia.alerts_count, 0),
+    avgPositive: media(comAnalise.map((dia) => dia.positive)),
+    avgNegative: media(comAnalise.map((dia) => dia.negative)),
+    recentAvg: media(recentes.map((dia) => dia.avg_score)),
+    previousAvg: media(anteriores.map((dia) => dia.avg_score)),
+  };
 }
 
 export function SentimentStatsCards({ stats }: { stats: { avgScore: number; totalAlerts: number; avgPositive: number; avgNegative: number; recentAvg: number; previousAvg: number } }) {

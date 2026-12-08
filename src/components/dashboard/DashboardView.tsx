@@ -42,6 +42,7 @@ import { TeamHighlightCard } from './overview/TeamHighlightCard';
 import { AIToolsCard } from './overview/AIToolsCard';
 import { CsatCard } from './overview/CsatCard';
 import { SentimentTrendCard } from './overview/SentimentTrendCard';
+import { SentimentStatsCard } from './overview/SentimentStatsCard';
 import { GamificationSection } from './overview/GamificationSection';
 import { WidgetConfigSheet } from './WidgetConfigSheet';
 import { useDashboardWidgets } from '@/hooks/analytics/useDashboardWidgets';
@@ -313,6 +314,9 @@ export function DashboardView() {
             </SectionErrorBoundary>
             <SectionErrorBoundary sectionName="Tendência de sentimento">
               <SentimentTrendCard />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary sectionName="Sentimento em números">
+              <SentimentStatsCard />
             </SectionErrorBoundary>
           </div>
           <div data-testid="dash-gamification">

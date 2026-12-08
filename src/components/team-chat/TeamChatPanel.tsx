@@ -19,6 +19,7 @@ import { EnterDepartmentByCode } from './EnterDepartmentByCode';
 import { RequestDepartmentAccess } from './RequestDepartmentAccess';
 import { TeamChatAnnouncer, TeamChatSkipLink } from './TeamChatA11y';
 import { TeamFilesPanel } from './TeamFilesPanel';
+import { ParticipantStatsGraph } from './ParticipantStatsGraph';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
 
@@ -159,7 +160,13 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
         )}
       </AnimatePresence>
 
-      {s.showStats && <TeamPerformancePanel conversationId={conversation.id} />}
+      {s.showStats && (
+        <>
+          <TeamPerformancePanel conversationId={conversation.id} />
+          {/* Por participante: barra de enviadas/entregues/lidas da conversa. */}
+          <ParticipantStatsGraph conversationId={conversation.id} />
+        </>
+      )}
 
       {s.showFiles && <TeamFilesPanel />}
 
