@@ -81,6 +81,8 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
   const [showScrollDown, setShowScrollDown] = useState(false);
   const [showStats, setShowStats] = useState(false);
+  // Arquivos da Equipe: painel dos anexos da conversa (useTeamFiles).
+  const [showFiles, setShowFiles] = useState(false);
   const [showTransferDialog, setShowTransferDialog] = useState(false);
   const [olderMessages, setOlderMessages] = useState<TeamMessage[]>([]);
   const [oldestCursor, setOldestCursor] = useState<{ createdAt: string; id: string } | null>(null);
@@ -577,6 +579,8 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     hasOlderMessages,
     fetchOlderMessages,
     showStats,
+    showFiles,
+    setShowFiles,
     setShowStats,
     showTransferDialog,
     setShowTransferDialog,

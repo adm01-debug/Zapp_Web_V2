@@ -18,6 +18,7 @@ import { useTeamChatPanel } from './useTeamChatPanel';
 import { EnterDepartmentByCode } from './EnterDepartmentByCode';
 import { RequestDepartmentAccess } from './RequestDepartmentAccess';
 import { TeamChatAnnouncer, TeamChatSkipLink } from './TeamChatA11y';
+import { TeamFilesPanel } from './TeamFilesPanel';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
 
@@ -138,6 +139,7 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
         onToggleArchive={() => s.flagsMutation.mutate({ conversationId: conversation.id, is_archived: !s.conversationArchived })}
         onToggleSearch={() => { s.setShowSearch(!s.showSearch); if (s.showSearch) s.setSearchQuery(''); }}
         onTogglePerformance={() => s.setShowStats(!s.showStats)}
+        showFiles={s.showFiles} onToggleFiles={() => s.setShowFiles(!s.showFiles)}
         onAddMembers={() => s.setShowAddMembers(true)} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
         onToggleMute={() => s.muteMutation.mutate({ conversationId: conversation.id, muted: !s.isMuted })} />
 
@@ -158,6 +160,8 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
       </AnimatePresence>
 
       {s.showStats && <TeamPerformancePanel conversationId={conversation.id} />}
+
+      {s.showFiles && <TeamFilesPanel />}
 
       <div ref={s.scrollRef} id="team-chat-messages" tabIndex={-1} className="flex-1 overflow-auto p-4 space-y-1 bg-muted/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring" onScroll={handleScroll} role="log" aria-label="Mensagens da conversa" aria-live="polite">
         {s.isLoading ? (
