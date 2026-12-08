@@ -295,7 +295,7 @@ export function useTalkXTemplates() {
       const { data, error } = await supabase.rpc('talkx_set_template_status', {
         p_template_id: id,
         p_status: status,
-        p_reason: reason ?? null,
+        p_reason: reason ?? undefined,
       });
       if (error) throw error;
       return data;
