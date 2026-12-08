@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3e00b1362888b2c8b1155ea425c205a82f881b9a` (2026-12-08T13:24:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fae52639f579edda2969d87433e9fa5e79b7222` (2026-12-08T19:27:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -427,7 +427,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 101676 nós · 172612 arestas · 9126 comunidades · grafo do commit `3e00b136`
+- 101676 nós · 172612 arestas · 9126 comunidades · grafo do commit `3fae5263`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), TalkXSuppression.tsx (1754), react (1279), vitest (1232), @tanstack/react-query (1223), vendor/promo-tarefas/index.ts (844), validation.ts (668), DashboardView.tsx (639), tooltip.tsx (636), chat.ts (549), cn (534), ExternalProductManagement.tsx (524)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -572,6 +572,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `3fae5263` fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)
 - 2026-12-08 `3e00b136` infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)
 - 2026-12-08 `444ab9a3` feat: resgata a pilha completa da #3632 (318 arquivos) e liga a trava de manutencao no compositor (#3713)
 - 2026-12-07 `a90ecf58` ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)
@@ -586,7 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `a72e5fd6` Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia "sucesso" (#3724)
 - 2026-12-07 `7b86c92d` Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)
 - 2026-12-07 `a1b77906` feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)
-- 2026-12-07 `8a5d53ad` feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

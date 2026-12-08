@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3e00b1362888b2c8b1155ea425c205a82f881b9a",
+  "commit": "3fae52639f579edda2969d87433e9fa5e79b7222",
   "branch": "main",
-  "data_commit": "2026-12-08T13:24:50-03:00",
+  "data_commit": "2026-12-08T19:27:12Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3fae5263",
+    "data": "2026-12-08",
+    "assunto": "fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)"
+   },
    {
     "sha": "3e00b136",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "e50e1ccc",
     "data": "2026-12-06",
     "assunto": "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)"
-   },
-   {
-    "sha": "0512e772",
-    "data": "2026-12-06",
-    "assunto": "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)"
    }
   ],
-  "arquivos_mudados_7d": 1364,
+  "arquivos_mudados_7d": 1350,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 205
+    "mudancas": 206
    },
    {
     "pasta": "src/components/contacts",

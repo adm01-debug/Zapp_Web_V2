@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3e00b1362888b2c8b1155ea425c205a82f881b9a",
+  "sha": "3fae52639f579edda2969d87433e9fa5e79b7222",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-08 16:43 UTC",
+  "generated_at": "2026-12-08 19:36 UTC",
   "files_total": 15157,
   "code_files": 8650,
   "code_lines": 1306381
@@ -458253,10 +458253,19 @@
   }
  },
  "git": {
-  "sha": "3e00b1362888b2c8b1155ea425c205a82f881b9a",
+  "sha": "3fae52639f579edda2969d87433e9fa5e79b7222",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3fae5263",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)",
+    "files": [
+     "src/hooks/integrations/useTalkXTemplates.ts"
+    ]
+   },
    {
     "sha": "3e00b136",
     "date": "2026-12-08",
@@ -459439,22 +459448,6 @@
      "src/hooks/__tests__/useDeviceDetection.test.tsx",
      "src/hooks/ui/useDeviceDetection.ts"
     ]
-   },
-   {
-    "sha": "9413b13c",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Administração ganha a aba \"Departamentos\": quem está ativo sem ninguém dentro (RPC departments_overview) (#3696)",
-    "files": [
-     "src/components/admin/AdminView.tsx",
-     "src/components/admin/DepartamentosTab.tsx",
-     "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-     "src/components/admin/__tests__/AdminView.departamentos.test.tsx",
-     "src/components/admin/__tests__/DepartamentosTab.test.tsx",
-     "src/components/admin/useAdminData.ts",
-     "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
-     "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -459495,6 +459488,10 @@
     3
    ],
    [
+    "src/hooks/integrations/useTalkXTemplates.ts",
+    2
+   ],
+   [
     "FEATURE_REGISTRY.md",
     2
    ],
@@ -459532,10 +459529,6 @@
    ],
    [
     "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
     2
    ]
   ]
