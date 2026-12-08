@@ -16,12 +16,16 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/hooks/team-chat/useDepartmentManagement', () => ({
-  useDepartmentWhatsAppCredentials: () => ({ data: { mode: 'evolution', evolution_url: null }, isError: false }),
+  useDepartmentWhatsAppCredentials: () => ({ data: { mode: 'evolution', instance_id: null }, isError: false }),
   useSaveDepartmentWhatsApp: () => ({ ...mocks.estado, mutate: mocks.mutate }),
 }));
 vi.mock('@/hooks/ui/use-toast', () => ({
   toast: (...args: unknown[]) => mocks.toast(...args),
   useToast: () => ({ toast: mocks.toast }),
+}));
+
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [] }),
 }));
 
 import { DepartmentWhatsAppView } from '../DepartmentWhatsAppView';
