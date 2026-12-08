@@ -31,18 +31,18 @@ export interface DepartmentInvite {
 
 export interface DepartmentWhatsAppCredentials {
   mode: 'none' | 'evolution' | 'official';
-  evolution_url: string | null;
+  /** `departments.whatsapp_instance_id`: a conexão de WhatsApp ligada ao departamento. */
+  instance_id: string | null;
 }
 
 const WHATSAPP_MODES = ['none', 'evolution', 'official'] as const;
 
 /**
- * A RPC `get_department_whatsapp_mode` devolve TEXTO puro — so o modo salvo
- * (`none` | `evolution` | `official`), nunca a chave da API (a RPC irma de
- * credenciais e service_role-only e o usuario logado nao pode executa-la).
- * Qualquer valor fora do enum cai em 'none', inclusive o NULL de departamento
- * inexistente. A URL nao e exposta pela RPC — `evolution_url` fica sempre nulo
- * para o formulario nao preencher nada.
+ * A RPC `get_department_whatsapp_config` (contrato F10, migration 20261006213734)
+ * devolve TABLE(mode, instance_id, has_api_key) sob `is_admin_or_supervisor` —
+ * nunca a chave. O nome da conexão (`instance_id` sozinho não diz ao admin qual
+ * número é) vem de `useMultiplixSendConnections`, que a própria tela já carrega
+ * para o seletor. Qualquer modo fora do enum cai em 'none'.
  */
 export function toDepartmentWhatsAppMode(raw: unknown): DepartmentWhatsAppCredentials['mode'] {
   return (WHATSAPP_MODES as readonly string[]).includes(raw as string)
@@ -119,9 +119,20 @@ export function useDepartmentWhatsAppCredentials(departmentId: string) {
     queryKey: queryKeys.departments.whatsapp(departmentId),
     queryFn: async () => {
       const { data, error } = await supabase
-        .rpc('get_department_whatsapp_mode', { p_department_id: departmentId });
+        .rpc('get_department_whatsapp_config', { p_department_id: departmentId });
       if (error) throw error;
-      return { mode: toDepartmentWhatsAppMode(data), evolution_url: null };
+      const row = (Array.isArray(data) ? data[0] : data) as {
+        mode?: unknown; instance_id?: string | null;
+      } | null | undefined;
+      // Departamento inexistente devolve zero linhas: a tela mostra o padrão
+      // "none" em vez de um alerta. Portao de papel reprovado (42501) chega
+      // como `error` do PostgREST, acima.
+      if (!row) return { mode: 'none', instance_id: null };
+
+      return {
+        mode: toDepartmentWhatsAppMode(row.mode),
+        instance_id: row.instance_id ?? null,
+      };
     },
     staleTime: 60 * 1000,
   });
@@ -234,15 +245,17 @@ export function useRemoveDepartmentMember(departmentId: string) {
  * auditoria e resolvido dentro da RPC.
  *
  * `p_api_key` ausente mantem a chave ja armazenada (COALESCE na RPC) — e o "em branco = manter
- * atual" do formulario. `evolution_url` nao tem coluna em `departments` nem parametro na RPC:
- * o campo continua aceito na assinatura da mutation (contrato com a tela) e nao e gravado.
+ * atual" do formulario. `p_instance_id` (E37) é a conexão de WhatsApp escolhida na tela: é o que
+ * finalmente liga o departamento a um número. Sem `p_instance_id` a conexao ja gravada e mantida
+ * (COALESCE), para salvar só a chave não desligar o número. `evolution_url` nao tem coluna em
+ * `departments` nem parametro na RPC: nao e mais enviado nem digitado (era campo morto).
  */
 export function useSaveDepartmentWhatsApp(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ mode, config }: {
       mode: 'none' | 'evolution' | 'official';
-      config: { evolution_url?: string; evolution_api_key?: string; official_token?: string };
+      config: { evolution_api_key?: string; official_token?: string; instance_id?: string | null };
       actorName: string;
     }) => {
       const apiKey = mode === 'evolution'
@@ -254,6 +267,7 @@ export function useSaveDepartmentWhatsApp(departmentId: string) {
         p_department_id: departmentId,
         p_whatsapp_mode: mode,
         p_api_key: apiKey,
+        p_instance_id: config.instance_id ?? undefined,
       });
       if (error) throw error;
       // A RPC responde {ok:false, error} com HTTP 200: sem esta checagem a recusa

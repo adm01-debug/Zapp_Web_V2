@@ -50,6 +50,16 @@ function authClientMock(opts: {
 // Cliente service-role (usado SÓ depois da autorização) com contagem de tabelas.
 // `updates` guarda o que o handler tentou gravar (R2-API-023: sem gravação, sem
 // ciclo confirmado), e `updateError` simula indisponibilidade do banco.
+/**
+ * DASH-085: o desfecho do ciclo (`last_delivery_*`) é gravado na mesma tabela do
+ * agendamento, mas é registro — não avanço. Estes asserts falam do avanço.
+ */
+const scheduling = (mock: { updates: Array<{ payload: Record<string, unknown> }> }) =>
+  mock.updates.filter((u) => !("last_delivery_status" in u.payload));
+
+const deliveryOutcome = (mock: { updates: Array<{ payload: Record<string, unknown> }> }) =>
+  mock.updates.filter((u) => "last_delivery_status" in u.payload);
+
 function serviceMock(opts: {
   report?: unknown;
   reportError?: unknown;
@@ -356,7 +366,7 @@ Deno.test("envio: provedor recusa TODOS os destinatários → não marca enviado
       assert(body.status === "failed", `status esperado "failed": ${JSON.stringify(body)}`);
       assert(body.last_sent_advanced === false, `last_sent_advanced deve ser false: ${JSON.stringify(body)}`);
       assert(resend.calls.length === 2, `os dois destinatários devem ser tentados: ${resend.calls.length}`);
-      assert(mock.updates.length === 0,
+      assert(scheduling(mock).length === 0,
         `agendamento não pode avançar após falha total: ${JSON.stringify(mock.updates)}`);
     });
   } finally {
@@ -407,7 +417,7 @@ Deno.test("envio: RESEND_API_KEY ausente com destinatários → falha de configu
       assert(body.success !== true, `success não pode ser true: ${JSON.stringify(body)}`);
       assert(body.status === "failed", `status esperado "failed": ${JSON.stringify(body)}`);
       assert(resend.calls.length === 0, "não pode chamar o provedor sem chave configurada");
-      assert(mock.updates.length === 0,
+      assert(scheduling(mock).length === 0,
         `agendamento não pode avançar sem provedor configurado: ${JSON.stringify(mock.updates)}`);
     });
   } finally {
@@ -588,7 +598,7 @@ Deno.test("pd23: domínio externo → nada é enviado, ciclo não avança e a re
       assert(body.success !== true, `não pode ser sucesso: ${JSON.stringify(body)}`);
       assert(body.rejected === 1, `rejected deve ser 1: ${JSON.stringify(body)}`);
       assert(resend.calls.length === 0, `não pode chamar o provedor para domínio externo: ${JSON.stringify(resend.calls)}`);
-      assert(mock.updates.length === 0, `ciclo não pode avançar: ${JSON.stringify(mock.updates)}`);
+      assert(scheduling(mock).length === 0, `ciclo não pode avançar: ${JSON.stringify(mock.updates)}`);
       assert(!JSON.stringify(body).includes(EXTERNO),
         `a resposta não pode conter o endereço recusado (dado pessoal): ${JSON.stringify(body)}`);
     });
@@ -649,7 +659,7 @@ Deno.test("pd23: acima do limite de destinatários → nada é enviado e o ciclo
       assert(res.status === 422, `esperado 422, recebido ${res.status}`);
       assert(body.success !== true, `não pode ser sucesso: ${JSON.stringify(body)}`);
       assert(resend.calls.length === 0, `não pode enviar acima do limite: ${resend.calls.length}`);
-      assert(mock.updates.length === 0, `ciclo não pode avançar: ${JSON.stringify(mock.updates)}`);
+      assert(scheduling(mock).length === 0, `ciclo não pode avançar: ${JSON.stringify(mock.updates)}`);
     });
   } finally {
     resend.restore();
@@ -834,7 +844,7 @@ Deno.test("dash083: config com report_type desconhecido → 404 sem envio nem av
     const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
     assert(res.status === 404, `esperado 404 (falha fechada), recebido ${res.status}`);
     assert(resend.calls.length === 0, "nada deve ser enviado com tipo desconhecido");
-    assert(mock.updates.length === 0, "o ciclo não pode avançar com tipo desconhecido");
+    assert(scheduling(mock).length === 0, "o ciclo não pode avançar com tipo desconhecido");
   } finally {
     resend.restore();
   }
@@ -1048,6 +1058,11 @@ Deno.test("dash085: cron com dono ainda admin → revalida o dono e envia", asyn
       const body = await res.json();
       assert(res.status === 200 && body.status === "sent", `esperado sent: ${res.status} ${JSON.stringify(body)}`);
       assert(resend.calls.length === 1, `1 envio esperado, recebido ${resend.calls.length}`);
+      const outcomes = deliveryOutcome(mock);
+      assert(outcomes.length === 1 && outcomes[0].payload.last_delivery_status === "sent",
+        `DASH-085: o sucesso deve aparecer na lista: ${JSON.stringify(mock.updates)}`);
+      assert(outcomes[0].payload.last_delivery_error === null,
+        "DASH-085: envio completo não tem motivo de falha");
     });
   } finally {
     resend.restore();
@@ -1060,9 +1075,14 @@ Deno.test("dash085: cron com dono ainda admin → revalida o dono e envia", asyn
 Deno.test("dash085: dono rebaixado (sem papel) → 403 e o cron pula o ciclo sem marcar envio", async () => {
   const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
   await runOwnerDenied(mock);
-  assert(mock.updates.length === 1, `um único UPDATE (pular ciclo) esperado: ${JSON.stringify(mock.updates)}`);
-  const payload = mock.updates[0].payload;
+  assert(scheduling(mock).length === 1, `um único UPDATE (pular ciclo) esperado: ${JSON.stringify(mock.updates)}`);
+  const payload = scheduling(mock)[0].payload;
   assert(typeof payload.next_send_at === "string", `next_send_at deve avançar: ${JSON.stringify(payload)}`);
+  const outcomes = deliveryOutcome(mock);
+  assert(outcomes.length === 1 && outcomes[0].payload.last_delivery_status === "forbidden",
+    `DASH-085: a recusa deve aparecer na lista: ${JSON.stringify(mock.updates)}`);
+  assert(typeof outcomes[0].payload.last_delivery_error === "string",
+    "DASH-085: a recusa precisa dizer o motivo");
   assert(!("last_sent_at" in payload), "last_sent_at não pode ser gravado sem envio");
   assert(!("last_occurrence_key" in payload), "a ocorrência não pode ser marcada sem envio");
 });
@@ -1088,13 +1108,13 @@ Deno.test("dash085: 'Enviar agora' de admin com dono rebaixado → 403 e NÃO me
   const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
   const req = makePost({ headers: { Authorization: "Bearer jwt-admin" }, body: { configId: crypto.randomUUID() } });
   await runOwnerDenied(mock, req, { authClient: authClientMock({ user: { id: "user-admin" }, privileged: true }) });
-  assert(mock.updates.length === 0, `manual não pula ciclo: ${JSON.stringify(mock.updates)}`);
+  assert(scheduling(mock).length === 0, `manual não pula ciclo: ${JSON.stringify(mock.updates)}`);
 });
 
 Deno.test("dash085: cron com config custom negada → 403 sem gravar next_send_at", async () => {
   const mock = serviceMock({ config: fullConfig("custom"), ownerRoles: [] });
   await runOwnerDenied(mock);
-  assert(mock.updates.length === 0, `custom é sob demanda, nada a pular: ${JSON.stringify(mock.updates)}`);
+  assert(scheduling(mock).length === 0, `custom é sob demanda, nada a pular: ${JSON.stringify(mock.updates)}`);
 });
 
 Deno.test("dash085: tabela legada scheduled_reports não revalida dono (sem regressão)", async () => {

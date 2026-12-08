@@ -81,6 +81,36 @@ async function applyFailureBackoff(supabase: any, configId: string): Promise<voi
   }
 }
 
+/** DASH-085: desfecho do último ciclo, exibido na lista do dashboard. */
+export type DeliveryStatus = "sent" | "partial" | "failed" | "forbidden";
+
+/**
+ * DASH-085 (parte 2) — grava o desfecho do ciclo na config
+ * (`last_delivery_status/at/error`), que a lista do dashboard lê. A UI já lia
+ * esses campos, mas nada os escrevia: a config aparecia como saudável mesmo
+ * quando o envio era recusado ou falhava. Best-effort: falha aqui só vai ao log.
+ */
+async function recordDeliveryOutcome(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  args: { configId?: string | null; status: DeliveryStatus; error?: string | null; at: Date },
+): Promise<void> {
+  if (!args.configId) return;
+  const { error } = await supabase
+    .from("scheduled_report_configs")
+    .update({
+      last_delivery_status: args.status,
+      last_delivery_at: args.at.toISOString(),
+      last_delivery_error: args.error ?? null,
+    })
+    .eq("id", args.configId);
+  if (error) {
+    console.error("[send-scheduled-report] falha ao registrar o desfecho do relatório", {
+      error: (error as Error).message,
+    });
+  }
+}
+
 /** DASH-084 (parte 2): caminho de falha com claim em mãos — registra e recua. */
 async function releaseFailedAttempt(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -89,6 +119,23 @@ async function releaseFailedAttempt(
   occurrenceKey: string | null,
   attempt: ReportAttempt,
 ): Promise<void> {
+  // DASH-085: a falha precisa ficar visível na lista mesmo quando não há claim
+  // (execução manual ou sem ocorrência) — o motivo, antes, não aparecia. Só o
+  // status é gravado: `next_send_at` é decisão do caminho de envio (o cron pula
+  // o ciclo, a execução manual não mexe no agendamento), nunca do registro.
+  const { error: outcomeError } = await supabase
+    .from("scheduled_report_configs")
+    .update({
+      last_delivery_status: "failed",
+      last_delivery_at: new Date().toISOString(),
+      last_delivery_error: attempt.error ?? null,
+    })
+    .eq("id", configId ?? undefined);
+  if (outcomeError) {
+    console.error("[send-scheduled-report] falha ao registrar o desfecho do relatório", {
+      error: (outcomeError as Error).message,
+    });
+  }
   if (!configId || !occurrenceKey) return;
   await recordReportAttempt(supabase, configId, occurrenceKey, attempt);
   await applyFailureBackoff(supabase, configId);
@@ -389,6 +436,14 @@ export async function handleScheduledReport(
             log.error("Falha ao pular o ciclo da config negada", { error: (skipError as Error).message });
           }
         }
+        // DASH-085: a recusa fica visível na lista — a config parece ativa, mas
+        // nunca enviaria, e sem isso o motivo não aparecia em lugar nenhum.
+        await recordDeliveryOutcome(supabase, {
+          configId: usingConfig ? recordId : null,
+          status: "forbidden",
+          error: "O criador deste relatório não tem mais permissão de envio",
+          at: new Date(),
+        });
         log.done(403, { status: "forbidden", reason: ownerCheck.reason });
         return jsonResponse({
           success: false,
@@ -766,6 +821,17 @@ export async function handleScheduledReport(
         // DASH-084: marca a ocorrência como CONCLUÍDA; a próxima tentativa com
         // a mesma chave devolve `already_sent` no claim.
         ...(occurrenceKey ? { last_occurrence_key: occurrenceKey, claimed_until: null } : {}),
+        // DASH-085: o desfecho vai no MESMO update do ciclo — status e avanço
+        // do agendamento não podem divergir (um gravado, o outro não).
+        ...(usingConfig
+          ? {
+            last_delivery_status: deliveryStatus,
+            last_delivery_at: now.toISOString(),
+            last_delivery_error: deliveryStatus === "partial"
+              ? "Falha no envio para um ou mais destinatários"
+              : null,
+          }
+          : {}),
       })
       .eq("id", recordId)
       .select("id");

@@ -1,11 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Save } from 'lucide-react';
 import { useDepartmentWhatsAppCredentials, useSaveDepartmentWhatsApp } from '@/hooks/team-chat/useDepartmentManagement';
+import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { toast } from '@/hooks/ui/use-toast';
+
+/** Conexao "nenhuma" no seletor: o departamento fica sem numero ligado. */
+const SEM_CONEXAO = 'sem-conexao';
 
 type Mode = 'none' | 'evolution' | 'official';
 
@@ -23,18 +28,25 @@ const MODE_CARDS: { mode: Mode; label: string; description: string }[] = [
 
 export function DepartmentWhatsAppView({ departmentId, currentUserName, isAdmin }: Props) {
   const [mode, setMode] = useState<Mode>('none');
-  const [evolutionUrl, setEvolutionUrl] = useState('');
+  // E37: o numero que atende o departamento. Antes a tela so gravava o MODO: a
+  // URL da Evolution era digitada, enviada e descartada, e nao havia como
+  // escolher a conexao — o departamento nunca ficava ligado a um numero.
+  const [instanceId, setInstanceId] = useState<string | null>(null);
   const [evolutionApiKey, setEvolutionApiKey] = useState('');
   const [officialToken, setOfficialToken] = useState('');
 
   const { data: credentials, isError } = useDepartmentWhatsAppCredentials(departmentId);
+  const { data: conexoes } = useMultiplixSendConnections();
+  // E37: `departments.whatsapp_instance_id` guarda o `instance_id` da conexao (o
+  // worker e a Evolution usam esse valor); o nome exibido sai da mesma lista.
+  const conexoesLigaveis = (conexoes ?? []).filter((c) => c.instance_id);
   const saveMutation = useSaveDepartmentWhatsApp(departmentId);
 
   useEffect(() => {
     if (!credentials) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMode(credentials.mode);
-    setEvolutionUrl(credentials.evolution_url ?? '');
+    setInstanceId(credentials.instance_id ?? null);
     // NEVER prefill API keys or tokens — blank = keep existing
   }, [credentials]);
 
@@ -42,7 +54,7 @@ export function DepartmentWhatsAppView({ departmentId, currentUserName, isAdmin 
     saveMutation.mutate({
       mode,
       config: {
-        evolution_url: evolutionUrl || undefined,
+        instance_id: instanceId,
         evolution_api_key: evolutionApiKey || undefined,
         official_token: officialToken || undefined,
       },
@@ -111,14 +123,25 @@ export function DepartmentWhatsAppView({ departmentId, currentUserName, isAdmin 
       {mode === 'evolution' && (
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <Label htmlFor="evo-url">URL da Evolution API</Label>
-            <Input
-              id="evo-url"
-              placeholder="https://evolution.exemplo.com"
-              value={evolutionUrl}
-              onChange={e => setEvolutionUrl(e.target.value)}
+            <Label htmlFor="evo-conexao">Conexão de WhatsApp do departamento</Label>
+            <Select
+              value={instanceId ?? SEM_CONEXAO}
+              onValueChange={(next) => setInstanceId(next === SEM_CONEXAO ? null : next)}
               disabled={!isAdmin}
-            />
+            >
+              <SelectTrigger id="evo-conexao" aria-label="Conexão de WhatsApp do departamento" className="w-full">
+                <SelectValue placeholder="Nenhuma conexão" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={SEM_CONEXAO}>Nenhuma conexão</SelectItem>
+                {conexoesLigaveis.map((c) => (
+                  <SelectItem key={c.id} value={c.instance_id as string}>{c.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              É o número que atende este departamento. Sem conexão, as conversas usam o roteamento geral.
+            </p>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="evo-key">API Key <span className="text-muted-foreground text-xs">(em branco = manter atual)</span></Label>
