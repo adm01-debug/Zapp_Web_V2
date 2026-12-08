@@ -507,7 +507,13 @@ jobs:
   e2e:
     name: 🎭 E2E Tests (Playwright)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # Run 48085317840 (08/12/2026): com o cache dos browsers frio, o
+    # `install --with-deps` sozinho levou o job inteiro — o log foi cancelado
+    # baixando 138 MB de pacotes do apt e NENHUM teste chegou a rodar
+    # ("The operation was canceled", 0 ocorrencias de "playwright test").
+    # O job ainda tem dois steps de teste depois da instalacao; 45 min cobre
+    # instalacao a frio (medida em ~20 min) mais as duas passadas.
+    timeout-minutes: 45
     steps:
       - name: 📥 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
