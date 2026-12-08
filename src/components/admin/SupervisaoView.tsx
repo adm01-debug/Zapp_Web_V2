@@ -5,13 +5,14 @@ import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { QueuesView } from '@/components/queues/QueuesView';
 import { SupervisorCopilot } from './SupervisorCopilot';
+import { SupervisorQueueBoard } from './SupervisorQueueBoard';
 import { CrisisRoom } from './CrisisRoom';
 import { PlaybooksManager } from './PlaybooksManager';
 import { TrainingMode } from './TrainingMode';
 import { AcessosTab } from './AcessosTab';
 import { SendHealthPanel } from './SendHealthPanel';
 
-type SupervisorTab = 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos' | 'envio';
+type SupervisorTab = 'priority' | 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos' | 'envio';
 
 /**
  * SupervisaoView — ferramentas do supervisor (supervisor e admin).
@@ -63,6 +64,7 @@ export function SupervisaoView() {
       <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as SupervisorTab)}>
         <TabsList className="flex-wrap h-auto">
           <TabsTrigger value="queue">Filas</TabsTrigger>
+          <TabsTrigger value="priority">Prioridades</TabsTrigger>
           <TabsTrigger value="copilot">Copiloto IA</TabsTrigger>
           <TabsTrigger value="crisis">Sala de Crise</TabsTrigger>
           <TabsTrigger value="playbooks">Playbooks</TabsTrigger>
@@ -74,6 +76,12 @@ export function SupervisaoView() {
         <TabsContent value="queue" className="mt-4">
           <SectionErrorBoundary key="queue" sectionName="Filas">
             <QueuesView />
+          </SectionErrorBoundary>
+        </TabsContent>
+
+        <TabsContent value="priority" className="mt-4">
+          <SectionErrorBoundary key="priority" sectionName="Prioridades">
+            <SupervisorQueueBoard />
           </SectionErrorBoundary>
         </TabsContent>
 
