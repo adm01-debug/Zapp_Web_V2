@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TeamConversation } from '@/hooks/chat/useTeamChat';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,7 +17,7 @@ import { TeamPerformancePanel } from './TeamPerformancePanel';
 import { useTeamChatPanel } from './useTeamChatPanel';
 import { EnterDepartmentByCode } from './EnterDepartmentByCode';
 import { RequestDepartmentAccess } from './RequestDepartmentAccess';
-import { TeamChatSkipLink } from './TeamChatA11y';
+import { TeamChatAnnouncer, TeamChatSkipLink } from './TeamChatA11y';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
 
@@ -103,11 +103,30 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
     );
   }
 
+  // E87 — o leitor de tela ouve a mensagem de outra pessoa assim que ela chega.
+  // A primeira carga entra silenciosa (o histórico não é novidade); só o id novo fala.
+  const ultimaDeOutro = useMemo(() => {
+    const outras = s.messages.filter((m) => m.sender_id !== s.profile?.id);
+    return outras[outras.length - 1] ?? null;
+  }, [s.messages, s.profile?.id]);
+  const [anuncio, setAnuncio] = useState('');
+  const anunciadaRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ultimaDeOutro) return;
+    if (anunciadaRef.current === null) { anunciadaRef.current = ultimaDeOutro.id; return; }
+    if (anunciadaRef.current === ultimaDeOutro.id) return;
+    anunciadaRef.current = ultimaDeOutro.id;
+    const autor = ultimaDeOutro.sender?.name ?? 'um colega';
+    const corpo = ultimaDeOutro.content?.trim() || (ultimaDeOutro.message_type !== 'text' ? 'anexo' : '');
+    setAnuncio(corpo ? `Nova mensagem de ${autor}: ${corpo}` : `Nova mensagem de ${autor}`);
+  }, [ultimaDeOutro]);
+
   return (
     <div className="flex flex-col h-full w-full relative">
       {/* E86 — skip link para a lista de mensagens: sem ele, teclado e leitor de
           tela atravessam cabeçalho, busca e toolbar a cada mensagem nova. */}
       <TeamChatSkipLink />
+      <TeamChatAnnouncer message={anuncio} />
       <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
         showSearch={s.showSearch} showPerformance={s.showStats} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
         canTransferDepartment={s.canTransferDepartment}
