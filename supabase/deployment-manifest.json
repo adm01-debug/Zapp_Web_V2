@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 95,
-    "source_file_count": 197,
+    "source_file_count": 198,
     "verify_jwt_true": 79,
     "verify_jwt_false": 16
   },
@@ -166,8 +166,8 @@
     },
     {
       "path": "supabase/functions/_shared/copilot-tick.ts",
-      "bytes": 29202,
-      "sha256": "51dba798ca21836704a0962a84f4ee8a796b68ab20299ee528cb3bb94ce768d5"
+      "bytes": 30993,
+      "sha256": "61159df975c32b12f5c36142cfba92fe4dfc484b9e2920f1ca09f0c59dd1e54a"
     },
     {
       "path": "supabase/functions/_shared/cors-origins.ts",
@@ -825,9 +825,14 @@
       "sha256": "3ac1b8507646f4dd481d3681b3ee86d546c71969dc73b9285a91f077de5fe0af"
     },
     {
+      "path": "supabase/functions/multiplix-dispatch/actions/blocks-ensure.ts",
+      "bytes": 2139,
+      "sha256": "43c6749d25883449abd3a7476a05c63b5ac719df6bc8cdf69ea7d5c6db0cfe89"
+    },
+    {
       "path": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-      "bytes": 16559,
-      "sha256": "cb0f0cbf4ba047e115627841a314316c153b1e4ea81b1dac0c5181d6f14832c2"
+      "bytes": 14849,
+      "sha256": "06e96c999628e86e438c195b499b1bbfb9ca1551c0b022d95a9f982fcdac019b"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
@@ -836,8 +841,8 @@
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
-      "bytes": 20832,
-      "sha256": "306ea3bead7cd6120183f7e9cb453b2724f860c9e10d1e3ae2f061f385376110"
+      "bytes": 20839,
+      "sha256": "c5a593638d181548587e2f696fa0a8b9e14d6f1729b4f1621ff02628402079fe"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/listing.ts",
@@ -846,8 +851,8 @@
     },
     {
       "path": "supabase/functions/multiplix-dispatch/index.ts",
-      "bytes": 22988,
-      "sha256": "59f3c287a1114819e68411418eabd75954178dbb5bf86380be6a14df8013d80a"
+      "bytes": 23031,
+      "sha256": "89a1501cf38d47070e0768d9d48ea14f98df8fbb1514ffaf19bc130373c4ac29"
     },
     {
       "path": "supabase/functions/multiplix-send/index.ts",
@@ -1215,7 +1220,7 @@
       "name": "ai-jobs-worker",
       "entrypoint": "supabase/functions/ai-jobs-worker/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ae7d783e95ddcd52828e53ae3787de94965760613a72726ee6095e800bed2865",
+      "source_sha256": "331cb43a6bb6e958452d20c2a1f47afaabcffbf99a28b761975f841681864dda",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -2530,7 +2535,7 @@
       "name": "multiplix-dispatch",
       "entrypoint": "supabase/functions/multiplix-dispatch/index.ts",
       "verify_jwt": true,
-      "source_sha256": "5ef9ebc2035d855a48bca3c1be10174de253ea1cfbaa470555210447cbdea689",
+      "source_sha256": "15cd2b77ad4c473ab451368b7701cc6e43029db861488fa795c1c822b388eb36",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/crm-integration-contract.ts",
@@ -2560,6 +2565,7 @@
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/multiplix-audience/index.ts",
         "supabase/functions/multiplix-dispatch/actions/audience.ts",
+        "supabase/functions/multiplix-dispatch/actions/blocks-ensure.ts",
         "supabase/functions/multiplix-dispatch/actions/blocks.ts",
         "supabase/functions/multiplix-dispatch/actions/inspect.ts",
         "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
@@ -3116,5 +3122,5 @@
       ]
     }
   ],
-  "manifest_sha256": "c4df60862b334537f64b6cd482de0eb1acf2e4c509486ed9980eca891e47117e"
+  "manifest_sha256": "31e15bf9537d6ad4cd95b935944d24880b97d5ec1c130c87e6a2830bec08c68e"
 }
