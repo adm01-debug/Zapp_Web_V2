@@ -210,4 +210,25 @@ describe('AIRewriteButton — desfazer e comparar original × reescrita (IA-072)
     expect(campo().value).toBe('Texto A');
     expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
   });
+
+  // IA-073 — o servidor protege números e devolve o original com o motivo.
+  // A tela precisa avisar do cancelamento, não comemorar a reescrita.
+  it('reescrita cancelada para proteger valores mostra aviso, não sucesso', async () => {
+    invoke.mockResolvedValueOnce({
+      data: {
+        enhanced: 'Entrega em 5 dias úteis',
+        reverteuPorNumeros: true,
+        numerosPerdidos: ['7'],
+        aviso: 'Reescrita cancelada: o prazo (7) seria alterado.',
+      },
+      error: null,
+    });
+    render(<Harness inicial="Entrega em 7 dias úteis" />);
+    await act(async () => {
+      escolherTom();
+    });
+    expect(campo().value).toBe('Entrega em 5 dias úteis');
+    expect(toastSpy.warning).toHaveBeenCalledWith('Reescrita cancelada: o prazo (7) seria alterado.');
+    expect(toastSpy.success).not.toHaveBeenCalled();
+  });
 });

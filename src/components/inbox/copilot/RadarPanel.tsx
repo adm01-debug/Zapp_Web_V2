@@ -20,6 +20,7 @@ import {
   DecisionMakerCard,
 } from './RadarCards';
 import { OccasionAlert } from './OccasionAlert';
+import { BrindeMeter } from './BrindeMeter';
 
 // ─── Props ────────────────────────────────────────────────
 export interface RadarPanelProps {
@@ -386,11 +387,8 @@ export function RadarPanel({
               {session && (
                 <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                   <span className="rounded bg-muted px-1.5 py-0.5 font-bold">{SALE_STAGE_META[session.stage].label}</span>
-                  <div className="flex gap-0.5">
-                    {(['B','R','I','N','D','E'] as const).map((l) => (
-                      <span key={l} className={cn('font-bold text-[10px]', session.brinde_state[l] ? 'text-primary' : 'text-muted-foreground/30')}>{l}</span>
-                    ))}
-                  </div>
+                  {/* CV-032: no modo mini o medidor mostra o mesmo estado com tooltip. */}
+                  <BrindeMeter state={session.brinde_state} evidence={session.brinde_evidence} />
                 </div>
               )}
               {session?.occasion && (
@@ -420,6 +418,9 @@ export function RadarPanel({
                       <BrindeCard
                         key="brinde"
                         brindeState={session?.brinde_state ?? null}
+                        brindeEvidence={session?.brinde_evidence ?? null}
+                        stage={session?.stage ?? null}
+                        onSelectQuestion={onUseSuggestion}
                         collapsed={isCollapsed}
                         onToggle={() => onToggleCard('brinde')}
                       />

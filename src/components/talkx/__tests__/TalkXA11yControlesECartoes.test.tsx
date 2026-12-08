@@ -72,6 +72,14 @@ vi.mock('@/hooks/integrations/useTalkXOptoutKeywords', () => ({
   normalizarPalavra: (valor: string) => valor.trim().toLowerCase().replace(/\s+/g, ' '),
 }));
 
+// Mesma razão: o painel "Vínculo em lote com o CRM 360" (X036) consulta os
+// vínculos pendentes por conta própria, e o resto do módulo segue real.
+vi.mock('@/hooks/integrations/useTalkXCrmLinkBatch', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/integrations/useTalkXCrmLinkBatch')>()),
+  useTalkXCrmLinkIssues: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
+  useRunCrmLinkBatch: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
 vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
   useTalkXTemplates: () => ({
     templates: [

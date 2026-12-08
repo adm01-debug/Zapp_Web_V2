@@ -3,9 +3,9 @@
   "fonte": "scripts/inventario/gerar-rotas.mjs (le AppRoutes.tsx, ViewRouter.tsx, lazyViews.ts, navigation.service.ts e os imports de cada tela)",
   "resumo": {
     "urls": 21,
-    "telas": 56,
-    "itens_de_menu": 54,
-    "hooks_distintos": 420,
+    "telas": 57,
+    "itens_de_menu": 55,
+    "hooks_distintos": 492,
     "problemas": 2
   },
   "urls": [
@@ -271,11 +271,15 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 63,
+      "arquivos_lidos": 70,
       "hooks": [
         {
           "nome": "useAdminData",
           "arquivo": "src/components/admin/useAdminData.ts"
+        },
+        {
+          "nome": "useAiKillSwitch",
+          "arquivo": "src/hooks/admin/useAiKillSwitch.ts"
         },
         {
           "nome": "useAppBootstrap",
@@ -296,6 +300,10 @@
         {
           "nome": "useFeatureFlag",
           "arquivo": "src/hooks/system/useFeatureFlag.ts"
+        },
+        {
+          "nome": "useMatrizDeIdentidades",
+          "arquivo": "src/hooks/admin/useMatrizDeIdentidades.ts"
         },
         {
           "nome": "useMessageUpdateBatcher",
@@ -328,6 +336,10 @@
         {
           "nome": "useUserRole",
           "arquivo": "src/hooks/system/useUserRole.ts"
+        },
+        {
+          "nome": "useVisaoGeralDeDepartamentos",
+          "arquivo": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
         }
       ],
       "buckets": [
@@ -346,10 +358,14 @@
         "admin_set_role",
         "app_bootstrap",
         "count_multiplix_dead_letters",
+        "departments_overview",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
+        "evaluate_feature_flags",
+        "get_identity_matrix",
         "get_inbox_contact_summaries",
         "list_multiplix_dead_letters",
+        "log_audit_event",
         "user_has_permission"
       ],
       "tabelas": [
@@ -359,7 +375,8 @@
         "messages",
         "profiles",
         "user_roles",
-        "user_settings"
+        "user_settings",
+        "whatsapp_connections"
       ],
       "imports_quebrados": []
     },
@@ -384,20 +401,16 @@
       "arquivos_lidos": 56,
       "hooks": [
         {
-          "nome": "useAgentPendingCounts",
-          "arquivo": "src/hooks/agents/useAgentPendingCounts.ts"
-        },
-        {
           "nome": "useAgentPresenceMap",
           "arquivo": "src/hooks/crm/useAgentPresence.ts"
         },
         {
-          "nome": "useAgentRecentSends",
-          "arquivo": "src/hooks/agents/useAgentRecentSends.ts"
-        },
-        {
           "nome": "useAgents",
           "arquivo": "src/hooks/crm/useAgents.ts"
+        },
+        {
+          "nome": "useAgentWorkload",
+          "arquivo": "src/hooks/agents/useAgentWorkload.ts"
         },
         {
           "nome": "useAppBootstrap",
@@ -449,6 +462,7 @@
         "message-delivery"
       ],
       "rpcs": [
+        "agent_workload",
         "app_bootstrap",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
@@ -487,8 +501,16 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 8,
       "hooks": [
+        {
+          "nome": "useAIAnomaliaAcoes",
+          "arquivo": "src/hooks/analytics/useAIAnomalias.ts"
+        },
+        {
+          "nome": "useAIAnomalias",
+          "arquivo": "src/hooks/analytics/useAIAnomalias.ts"
+        },
         {
           "nome": "useAIBudgetSummary",
           "arquivo": "src/hooks/analytics/useAIBudgetSummary.ts"
@@ -501,6 +523,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "ai_capability_unblock",
+        "ai_usage_incident_ack",
+        "ai_usage_incident_resolve",
         "resumo_orcamento_ia"
       ],
       "tabelas": [
@@ -622,7 +647,7 @@
         "atalho": "Alt+A",
         "layout": null
       },
-      "arquivos_lidos": 94,
+      "arquivos_lidos": 95,
       "hooks": [
         {
           "nome": "useAuth",
@@ -635,6 +660,10 @@
         {
           "nome": "useCatalogRecentSends",
           "arquivo": "src/hooks/integrations/useCatalogRecentSends.ts"
+        },
+        {
+          "nome": "useCatalogSendCounts",
+          "arquivo": "src/hooks/integrations/useCatalogSendCounts.ts"
         },
         {
           "nome": "useCatalogSendHistory",
@@ -716,6 +745,7 @@
       "tabelas": [
         "catalog_favorites",
         "catalog_send_events",
+        "catalog_send_stats",
         "contacts",
         "messages",
         "profiles",
@@ -808,7 +838,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 79,
+      "arquivos_lidos": 82,
       "hooks": [
         {
           "nome": "useAppBootstrap",
@@ -825,6 +855,10 @@
         {
           "nome": "useConnectionAuditLogs",
           "arquivo": "src/hooks/inbox/useConnectionAuditLogs.ts"
+        },
+        {
+          "nome": "useConnectionCapabilities",
+          "arquivo": "src/hooks/connections/useConnectionCapabilities.ts"
         },
         {
           "nome": "useConnectionQueues",
@@ -861,6 +895,10 @@
         {
           "nome": "useInstancePauseControls",
           "arquivo": "src/hooks/connections/useInstancePauseControls.ts"
+        },
+        {
+          "nome": "useIsUnsupported",
+          "arquivo": "src/hooks/evolution/useUnsupportedActions.ts"
         },
         {
           "nome": "useLayoutContext",
@@ -949,7 +987,7 @@
         "atalho": "Alt+O",
         "layout": null
       },
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useActionFeedback",
@@ -962,6 +1000,14 @@
         {
           "nome": "useAdvancedContactSearch",
           "arquivo": "src/hooks/crm/useAdvancedContactSearch.ts"
+        },
+        {
+          "nome": "useAgentPresenceMap",
+          "arquivo": "src/hooks/crm/useAgentPresence.ts"
+        },
+        {
+          "nome": "useAgents",
+          "arquivo": "src/hooks/crm/useAgents.ts"
         },
         {
           "nome": "useAppBootstrap",
@@ -982,6 +1028,10 @@
         {
           "nome": "useCatalogSendReadiness",
           "arquivo": "src/hooks/integrations/useCatalogSendReadiness.ts"
+        },
+        {
+          "nome": "useContactConsentHistory",
+          "arquivo": "src/hooks/crm/useContactConsentHistory.ts"
         },
         {
           "nome": "useContactFormValidation",
@@ -1024,12 +1074,20 @@
           "arquivo": "src/hooks/crm/useContactsSearch.ts"
         },
         {
+          "nome": "useContactsStatsSeries",
+          "arquivo": "src/hooks/contacts/useContactsStatsSeries.ts"
+        },
+        {
           "nome": "useContactsV2Flags",
           "arquivo": "src/hooks/contacts/useContactsV2Flags.ts"
         },
         {
           "nome": "useContactsViewState",
           "arquivo": "src/components/contacts/useContactsViewState.ts"
+        },
+        {
+          "nome": "useContactTags",
+          "arquivo": "src/hooks/contacts/useContactTags.ts"
         },
         {
           "nome": "useContainerColumns",
@@ -1089,7 +1147,7 @@
         },
         {
           "nome": "usePointerCoarse",
-          "arquivo": "src/components/tasks/shared/pointerMedia.ts"
+          "arquivo": "src/integrations/promo-tarefas/index.ts"
         },
         {
           "nome": "useRateLimitCooldown",
@@ -1106,6 +1164,10 @@
         {
           "nome": "useSendToContact",
           "arquivo": "src/components/catalog/useSendProduct.ts"
+        },
+        {
+          "nome": "useSetContactConsent",
+          "arquivo": "src/hooks/crm/useContactConsentHistory.ts"
         },
         {
           "nome": "useSupabaseRealtime",
@@ -1134,11 +1196,13 @@
         "app_bootstrap",
         "can_delete_contacts",
         "contacts_count_by_type",
+        "contacts_stats_series",
         "count_searchbox_sessions_this_month",
         "delete_contact",
         "delete_contacts",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
+        "evaluate_feature_flags",
         "get_conversation_tab_counts",
         "get_inbox_contact_summaries",
         "get_last_message_dates",
@@ -1149,9 +1213,11 @@
         "user_has_permission"
       ],
       "tabelas": [
+        "agent_presence",
         "ai_conversation_tags",
         "catalog_favorites",
         "catalog_send_events",
+        "contact_consent_history",
         "contact_custom_fields",
         "contact_notes",
         "contacts",
@@ -1161,6 +1227,8 @@
         "feature_flags",
         "messages",
         "profiles",
+        "queue_members",
+        "queues",
         "talkx_blacklist",
         "user_roles",
         "user_settings",
@@ -1329,6 +1397,7 @@
         "app_bootstrap",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
+        "evaluate_feature_flags",
         "get_inbox_contact_summaries",
         "user_has_permission"
       ],
@@ -1357,7 +1426,7 @@
         "atalho": "Alt+R",
         "layout": null
       },
-      "arquivos_lidos": 154,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useActiveAIProvider",
@@ -1452,6 +1521,10 @@
           "arquivo": "src/hooks/analytics/useGoalsDashboard.ts"
         },
         {
+          "nome": "useGoalsHistory",
+          "arquivo": "src/hooks/analytics/useGoalsHistory.ts"
+        },
+        {
           "nome": "useLeaderboard",
           "arquivo": "src/hooks/gamification/useLeaderboard.ts"
         },
@@ -1464,8 +1537,16 @@
           "arquivo": "src/hooks/system/useNotificationSettings.ts"
         },
         {
+          "nome": "useNPSMetrics",
+          "arquivo": "src/hooks/business/useNPSSurveys.ts"
+        },
+        {
           "nome": "useNPSSurveys",
           "arquivo": "src/hooks/business/useNPSSurveys.ts"
+        },
+        {
+          "nome": "useOnlineCapacity",
+          "arquivo": "src/hooks/business/useOnlineCapacity.ts"
         },
         {
           "nome": "useQueueHealth",
@@ -1528,12 +1609,20 @@
           "arquivo": "src/hooks/sla/useSLAMetrics.ts"
         },
         {
+          "nome": "useSLOLatency",
+          "arquivo": "src/hooks/sla/useSLOLatency.ts"
+        },
+        {
           "nome": "useSupabaseRealtime",
           "arquivo": "src/hooks/realtime/useSupabaseRealtime.ts"
         },
         {
           "nome": "useSystemHealthSignals",
           "arquivo": "src/hooks/system/useSystemHealthSignals.ts"
+        },
+        {
+          "nome": "useTeamProfiles",
+          "arquivo": "src/hooks/crm/useTeamProfiles.ts"
         },
         {
           "nome": "useToast",
@@ -1561,16 +1650,24 @@
       ],
       "rpcs": [
         "app_bootstrap",
+        "dashboard_active_conversations",
         "dashboard_contact_counts",
         "dashboard_daily_series",
         "dashboard_hourly_volume",
         "dashboard_kpi",
         "dashboard_leaderboard",
+        "dashboard_sentiment_alerts",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
         "get_inbox_contact_summaries",
+        "get_team_profiles",
+        "goal_target_at_period",
         "is_admin_or_supervisor",
+        "messages_daily_counts",
+        "messages_heatmap_day_hour",
+        "nps_metrics",
         "sentiment_trend",
+        "sla_first_response_metrics",
         "user_has_permission"
       ],
       "tabelas": [
@@ -1578,13 +1675,14 @@
         "agent_presence",
         "agent_stats",
         "ai_providers",
-        "audit_logs",
         "contacts",
         "conversation_analyses",
+        "conversation_closures",
         "conversation_events",
         "conversation_sla",
         "conversation_tasks",
         "csat_surveys",
+        "goals_configuration_history",
         "goals_configurations",
         "messages",
         "nps_surveys",
@@ -1595,6 +1693,7 @@
         "scheduled_report_configs",
         "sla_configurations",
         "sla_rules",
+        "slo_inbound_latency_daily",
         "user_roles",
         "user_settings",
         "whatsapp_connections"
@@ -1756,6 +1855,7 @@
         "contacts_count_by_type",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
+        "evaluate_feature_flags",
         "get_conversation_tab_counts",
         "get_inbox_contact_summaries",
         "get_last_message_dates",
@@ -1798,7 +1898,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 76,
+      "arquivos_lidos": 82,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1811,6 +1911,10 @@
         {
           "nome": "useConnectionOptions",
           "arquivo": "src/hooks/connections/useConnectionOptions.ts"
+        },
+        {
+          "nome": "useDeadLetterReplay",
+          "arquivo": "src/components/monitoring/hooks/useDeadLetterReplay.ts"
         },
         {
           "nome": "useEvolutionApi",
@@ -1843,6 +1947,10 @@
         {
           "nome": "useInboxSilence",
           "arquivo": "src/components/monitoring/hooks/useInboxSilence.ts"
+        },
+        {
+          "nome": "useInstanceAuthEvents",
+          "arquivo": "src/hooks/monitoring/useInstanceAuthEvents.ts"
         },
         {
           "nome": "useInstancePauses",
@@ -1889,16 +1997,19 @@
         "evolution-api",
         "evolution-webhook",
         "message-delivery",
-        "webhook-diagnostic"
+        "webhook-diagnostic",
+        "webhook-replay"
       ],
       "rpcs": [
         "admin_inbox_silence",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
         "get_inbox_contact_summaries",
+        "instance_auth_event_series",
         "mark_pause_investigated",
         "pause_instance",
-        "resume_instance"
+        "resume_instance",
+        "webhook_dead_letter_fila"
       ],
       "tabelas": [
         "connection_health_logs",
@@ -2063,7 +2174,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useActionFeedback",
@@ -2096,6 +2207,10 @@
         {
           "nome": "useGroupsManager",
           "arquivo": "src/hooks/chat/useGroupsManager.ts"
+        },
+        {
+          "nome": "useIsUnsupported",
+          "arquivo": "src/hooks/evolution/useUnsupportedActions.ts"
         },
         {
           "nome": "useLayoutContext",
@@ -2135,8 +2250,12 @@
         "atalho": "Alt+C",
         "layout": "full"
       },
-      "arquivos_lidos": 610,
+      "arquivos_lidos": 624,
       "hooks": [
+        {
+          "nome": "useABTest",
+          "arquivo": "src/hooks/copilot/useABTest.ts"
+        },
         {
           "nome": "useAddressAutocomplete",
           "arquivo": "src/components/inbox/location-picker/useAddressAutocomplete.ts"
@@ -2206,6 +2325,10 @@
           "arquivo": "src/hooks/auth/useAuth.tsx"
         },
         {
+          "nome": "useBattleCard",
+          "arquivo": "src/hooks/copilot/useBattleCard.ts"
+        },
+        {
           "nome": "useCatalogFavorites",
           "arquivo": "src/hooks/integrations/useExternalCatalog.ts"
         },
@@ -2250,8 +2373,20 @@
           "arquivo": "src/hooks/assistant/useContactAgenda.ts"
         },
         {
+          "nome": "useContactBlock",
+          "arquivo": "src/hooks/inbox/useContactBlock.ts"
+        },
+        {
           "nome": "useContactCrm360",
           "arquivo": "src/hooks/crm/useContactCrm360.ts"
+        },
+        {
+          "nome": "useContactCrmAttributes",
+          "arquivo": "src/hooks/crm/useContactCrmAttributes.ts"
+        },
+        {
+          "nome": "useContactCustomFields",
+          "arquivo": "src/hooks/crm/useContactCustomFields.ts"
         },
         {
           "nome": "useContactDeliveryStats",
@@ -2314,20 +2449,16 @@
           "arquivo": "src/hooks/sla/useContactSlaTimeline.ts"
         },
         {
-          "nome": "useContactsSearch",
-          "arquivo": "src/hooks/crm/useContactsSearch.ts"
-        },
-        {
-          "nome": "useContactStats",
-          "arquivo": "src/hooks/crm/useContactStats.ts"
-        },
-        {
           "nome": "useContactSummaryNote",
           "arquivo": "src/hooks/crm/useContactSummaryNote.ts"
         },
         {
           "nome": "useContactUnreadEmails",
           "arquivo": "src/hooks/gmail/useContactUnreadEmails.ts"
+        },
+        {
+          "nome": "useContinuousImprovement",
+          "arquivo": "src/hooks/copilot/useContinuousImprovement.ts"
         },
         {
           "nome": "useConversationActions",
@@ -2338,8 +2469,8 @@
           "arquivo": "src/hooks/chat/useConversationAnalyses.ts"
         },
         {
-          "nome": "useConversationHistoryTimeline",
-          "arquivo": "src/hooks/chat/useConversationHistoryTimeline.ts"
+          "nome": "useConversationHold",
+          "arquivo": "src/hooks/inbox/useConversationHold.ts"
         },
         {
           "nome": "useConversationMemory",
@@ -2352,6 +2483,10 @@
         {
           "nome": "useConversationTabCounts",
           "arquivo": "src/hooks/chat/useConversationTabCounts.ts"
+        },
+        {
+          "nome": "useConversionFunnelAnalysis",
+          "arquivo": "src/hooks/copilot/useConversionFunnelAnalysis.ts"
         },
         {
           "nome": "useCopilotFeedback",
@@ -2530,6 +2665,18 @@
           "arquivo": "src/hooks/ui/use-mobile.tsx"
         },
         {
+          "nome": "useJourneyCalls",
+          "arquivo": "src/hooks/chat/journey/useJourneyCalls.ts"
+        },
+        {
+          "nome": "useJourneyEmails",
+          "arquivo": "src/hooks/chat/journey/useJourneyEmails.ts"
+        },
+        {
+          "nome": "useJourneyTimeline",
+          "arquivo": "src/hooks/chat/journey/useJourneyTimeline.ts"
+        },
+        {
           "nome": "useKnowledgeBaseSearch",
           "arquivo": "src/hooks/integrations/useKnowledgeBaseSearch.ts"
         },
@@ -2570,6 +2717,10 @@
           "arquivo": "src/hooks/communication/useMediaVolume.ts"
         },
         {
+          "nome": "useMensagemBloqueadaPorManutencao",
+          "arquivo": "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts"
+        },
+        {
           "nome": "useMentionableProfileNames",
           "arquivo": "src/hooks/inbox/useMentionableProfiles.ts"
         },
@@ -2598,6 +2749,10 @@
           "arquivo": "src/hooks/chat/useMessages.ts"
         },
         {
+          "nome": "useMessageSendAttempts",
+          "arquivo": "src/hooks/inbox/useMessageSendAttempts.ts"
+        },
+        {
           "nome": "useMessageSignature",
           "arquivo": "src/hooks/chat/useMessageSignature.ts"
         },
@@ -2611,11 +2766,7 @@
         },
         {
           "nome": "useMyWorkItems",
-          "arquivo": "src/hooks/tasks/useMyWorkItems.ts"
-        },
-        {
-          "nome": "useNarrowViewport",
-          "arquivo": "src/components/tasks/shared/pointerMedia.ts"
+          "arquivo": "src/integrations/promo-tarefas/index.ts"
         },
         {
           "nome": "useNetworkStatus",
@@ -2652,10 +2803,6 @@
         {
           "nome": "usePeriodFilter",
           "arquivo": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx"
-        },
-        {
-          "nome": "usePointerCoarse",
-          "arquivo": "src/components/tasks/shared/pointerMedia.ts"
         },
         {
           "nome": "usePriceAnchoring",
@@ -2742,6 +2889,10 @@
           "arquivo": "src/hooks/storage/useResolvedStorageUrl.ts"
         },
         {
+          "nome": "useRolePlaySimulator",
+          "arquivo": "src/hooks/copilot/useRolePlaySimulator.ts"
+        },
+        {
           "nome": "useSalvarConversationMemory",
           "arquivo": "src/hooks/crm/useSalvarConversationMemory.ts"
         },
@@ -2774,6 +2925,14 @@
           "arquivo": "src/hooks/communication/useSpeechToText.ts"
         },
         {
+          "nome": "useSpeedToLead",
+          "arquivo": "src/hooks/copilot/useSpeedToLead.ts"
+        },
+        {
+          "nome": "useStallDetector",
+          "arquivo": "src/hooks/copilot/useStallDetector.ts"
+        },
+        {
           "nome": "useStickerPicker",
           "arquivo": "src/hooks/sticker-picker/useStickerPicker.ts"
         },
@@ -2794,10 +2953,6 @@
           "arquivo": "src/features/talk-me/useTalkMeQueue.ts"
         },
         {
-          "nome": "useTasksUiOptional",
-          "arquivo": "src/components/tasks/shared/tasksUi.ts"
-        },
-        {
           "nome": "useTextToSpeech",
           "arquivo": "src/hooks/communication/useTextToSpeech.ts"
         },
@@ -2812,6 +2967,10 @@
         {
           "nome": "useToggleMessageFavorite",
           "arquivo": "src/hooks/chat/useMessageFavorites.ts"
+        },
+        {
+          "nome": "useTrainingMode",
+          "arquivo": "src/hooks/copilot/useTrainingMode.ts"
         },
         {
           "nome": "useTypingPresence",
@@ -2913,13 +3072,18 @@
       ],
       "rpcs": [
         "app_bootstrap",
+        "assume_conversation",
         "can_delete_contacts",
         "close_conversation_atomic",
         "contacts_count_by_type",
+        "conversation_owner",
         "count_searchbox_sessions_this_month",
+        "current_profile_id",
         "delivery_stats",
+        "edit_message",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
+        "evaluate_feature_flags",
         "fn_list_audio_memes_for_user",
         "fn_send_audio_meme",
         "fn_toggle_user_meme_favorite",
@@ -2927,16 +3091,22 @@
         "get_inbox_contact_summaries",
         "get_last_message_dates",
         "get_team_profiles",
+        "hold_conversation",
         "increment_custom_emoji_use",
         "is_admin_or_supervisor",
+        "list_message_attempts",
+        "list_message_attempts_admin",
         "log_audit_event",
         "log_search_event",
         "pin_message",
+        "release_conversation_ownership",
         "remind_me_about_message",
         "reopen_conversation",
         "report_message",
+        "return_conversation_to_queue",
         "search_contacts",
         "search_knowledge_base",
+        "set_contact_blocked",
         "set_conversation_status",
         "set_conversations_status",
         "talk_me_claim",
@@ -2959,7 +3129,6 @@
         "contact_notes",
         "contacts",
         "conversation_analyses",
-        "conversation_closures",
         "conversation_events",
         "conversation_memory",
         "conversation_sla",
@@ -3123,7 +3292,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useKnowledgeBase",
@@ -3232,7 +3401,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 74,
+      "arquivos_lidos": 82,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3255,6 +3424,14 @@
           "arquivo": "src/hooks/realtime/useMessageUpdateBatcher.ts"
         },
         {
+          "nome": "useMultiplixAudienceApply",
+          "arquivo": "src/hooks/integrations/useMultiplixDispatches.ts"
+        },
+        {
+          "nome": "useMultiplixAudienceSave",
+          "arquivo": "src/hooks/integrations/useMultiplixDispatches.ts"
+        },
+        {
           "nome": "useMultiplixCount",
           "arquivo": "src/hooks/integrations/useMultiplixAudience.ts"
         },
@@ -3275,6 +3452,10 @@
           "arquivo": "src/hooks/integrations/useMultiplixDispatches.ts"
         },
         {
+          "nome": "useMultiplixPressao",
+          "arquivo": "src/hooks/integrations/useMultiplixPressao.ts"
+        },
+        {
           "nome": "useMultiplixRamos",
           "arquivo": "src/hooks/integrations/useMultiplixAudience.ts"
         },
@@ -3287,12 +3468,24 @@
           "arquivo": "src/hooks/integrations/useMultiplixReplies.ts"
         },
         {
+          "nome": "useMultiplixSavedAudiences",
+          "arquivo": "src/hooks/integrations/useMultiplixSavedAudiences.ts"
+        },
+        {
           "nome": "useMultiplixSearch",
           "arquivo": "src/hooks/integrations/useMultiplixAudience.ts"
         },
         {
+          "nome": "useMultiplixSendConnections",
+          "arquivo": "src/hooks/integrations/useMultiplixSendConnections.ts"
+        },
+        {
           "nome": "useMultiplixUfs",
           "arquivo": "src/hooks/integrations/useMultiplixAudience.ts"
+        },
+        {
+          "nome": "useMyWorkItems",
+          "arquivo": "src/integrations/promo-tarefas/index.ts"
         },
         {
           "nome": "useNotificationSettings",
@@ -3325,6 +3518,8 @@
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
         "get_inbox_contact_summaries",
+        "is_admin_or_supervisor",
+        "multiplix_pressao_de_contato",
         "talkx_resolve_audience",
         "talkx_segment_bulk_action",
         "talkx_segment_library_stats"
@@ -3333,9 +3528,13 @@
         "catalog_send_events",
         "contacts",
         "messages",
+        "multiplix_audiences",
         "profiles",
+        "queue_members",
         "talkx_segments",
-        "user_settings"
+        "user_settings",
+        "whatsapp_connection_queues",
+        "whatsapp_connections"
       ],
       "imports_quebrados": []
     },
@@ -3366,7 +3565,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "nps_metrics"
+      ],
       "tabelas": [
         "nps_surveys",
         "profiles"
@@ -3391,7 +3592,7 @@
         "atalho": null,
         "layout": "full"
       },
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAgentPresenceMap",
@@ -3466,8 +3667,20 @@
           "arquivo": "src/hooks/chat/useConversationAnalyses.ts"
         },
         {
+          "nome": "useConversationHold",
+          "arquivo": "src/hooks/inbox/useConversationHold.ts"
+        },
+        {
+          "nome": "useConversationMemory",
+          "arquivo": "src/hooks/crm/useConversationMemory.ts"
+        },
+        {
           "nome": "useConversationPanelInvalidation",
           "arquivo": "src/hooks/chat/useConversationPanelInvalidation.ts"
+        },
+        {
+          "nome": "useCopilotFeedback",
+          "arquivo": "src/hooks/copilot/useCopilotFeedback.ts"
         },
         {
           "nome": "useCRMIntegrationEnabled",
@@ -3542,6 +3755,10 @@
           "arquivo": "src/hooks/communication/useMediaVolume.ts"
         },
         {
+          "nome": "useMensagemBloqueadaPorManutencao",
+          "arquivo": "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts"
+        },
+        {
           "nome": "useMentions",
           "arquivo": "src/components/inbox/chat/MentionAutocomplete.tsx"
         },
@@ -3559,7 +3776,7 @@
         },
         {
           "nome": "useMyWorkItems",
-          "arquivo": "src/hooks/tasks/useMyWorkItems.ts"
+          "arquivo": "src/integrations/promo-tarefas/index.ts"
         },
         {
           "nome": "useNextBestAction",
@@ -3654,16 +3871,23 @@
       ],
       "rpcs": [
         "app_bootstrap",
+        "assume_conversation",
         "can_delete_contacts",
         "close_conversation_atomic",
         "contacts_count_by_type",
+        "conversation_owner",
+        "edit_message",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
+        "evaluate_feature_flags",
         "get_conversation_tab_counts",
         "get_inbox_contact_summaries",
         "get_last_message_dates",
         "get_own_gmail_accounts",
+        "hold_conversation",
+        "release_conversation_ownership",
         "reopen_conversation",
+        "return_conversation_to_queue",
         "search_contacts",
         "search_email_threads",
         "set_conversation_status",
@@ -3684,6 +3908,7 @@
         "conversation_sla",
         "conversation_snoozes",
         "conversation_tasks",
+        "copilot_feedback",
         "csat_surveys",
         "deal_activities",
         "email_attachments",
@@ -3742,6 +3967,83 @@
         "profiles",
         "queues",
         "whatsapp_connections_safe"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "id": "operacao",
+      "url": "/?view=operacao",
+      "componente": "OperacaoView",
+      "arquivo": "src/components/operacao/OperacaoView.tsx",
+      "especial": false,
+      "menu": {
+        "rotulo": "Operação",
+        "secao": "groups",
+        "grupo": "Sistema",
+        "papeis": [
+          "admin",
+          "supervisor"
+        ],
+        "permissao": null,
+        "atalho": null,
+        "layout": null
+      },
+      "arquivos_lidos": 41,
+      "hooks": [
+        {
+          "nome": "useAppBootstrap",
+          "arquivo": "src/hooks/system/useAppBootstrap.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/auth/useAuth.tsx"
+        },
+        {
+          "nome": "useMessageUpdateBatcher",
+          "arquivo": "src/hooks/realtime/useMessageUpdateBatcher.ts"
+        },
+        {
+          "nome": "useNotificationSettings",
+          "arquivo": "src/hooks/system/useNotificationSettings.ts"
+        },
+        {
+          "nome": "useOperacaoMetricas",
+          "arquivo": "src/hooks/operacao/operacaoMetricas.ts"
+        },
+        {
+          "nome": "useRealtimeNotifications",
+          "arquivo": "src/hooks/realtime/useRealtimeNotifications.ts"
+        },
+        {
+          "nome": "useSupabaseRealtime",
+          "arquivo": "src/hooks/realtime/useSupabaseRealtime.ts"
+        },
+        {
+          "nome": "useUserRole",
+          "arquivo": "src/hooks/system/useUserRole.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "auth-login",
+        "detect-new-device",
+        "message-delivery"
+      ],
+      "rpcs": [
+        "app_bootstrap",
+        "enqueue_outbound_message",
+        "enqueue_rich_outbound_message",
+        "get_inbox_contact_summaries",
+        "get_send_metrics",
+        "ops_metrics",
+        "user_has_permission"
+      ],
+      "tabelas": [
+        "contacts",
+        "messages",
+        "profiles",
+        "user_roles",
+        "user_settings"
       ],
       "imports_quebrados": []
     },
@@ -3903,8 +4205,12 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 26,
       "hooks": [
+        {
+          "nome": "useInboxWaitSummary",
+          "arquivo": "src/hooks/queues/useInboxWaitSummary.ts"
+        },
         {
           "nome": "useLayoutContext",
           "arquivo": "src/contexts/LayoutContext.tsx"
@@ -3933,6 +4239,7 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "inbox_wait_summary",
         "rpc_queue_goal_metrics"
       ],
       "tabelas": [
@@ -3962,7 +4269,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAbandonmentRate",
@@ -3977,13 +4284,50 @@
           "arquivo": "src/hooks/crm/useAgents.ts"
         },
         {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/auth/useAuth.tsx"
+        },
+        {
+          "nome": "useMessageUpdateBatcher",
+          "arquivo": "src/hooks/realtime/useMessageUpdateBatcher.ts"
+        },
+        {
+          "nome": "useNotificationSettings",
+          "arquivo": "src/hooks/system/useNotificationSettings.ts"
+        },
+        {
+          "nome": "useRealtimeNotifications",
+          "arquivo": "src/hooks/realtime/useRealtimeNotifications.ts"
+        },
+        {
           "nome": "useReportsData",
           "arquivo": "src/components/reports/useReportsData.ts"
+        },
+        {
+          "nome": "useScheduledReportConfigsAdmin",
+          "arquivo": "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
+        },
+        {
+          "nome": "useScheduledReports",
+          "arquivo": "src/hooks/chat/useScheduledReports.ts"
+        },
+        {
+          "nome": "useSupabaseRealtime",
+          "arquivo": "src/hooks/realtime/useSupabaseRealtime.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
-      "rpcs": [],
+      "edges": [
+        "auth-login",
+        "detect-new-device",
+        "message-delivery",
+        "send-scheduled-report"
+      ],
+      "rpcs": [
+        "enqueue_outbound_message",
+        "enqueue_rich_outbound_message",
+        "get_inbox_contact_summaries"
+      ],
       "tabelas": [
         "agent_presence",
         "contacts",
@@ -3991,7 +4335,10 @@
         "messages",
         "profiles",
         "queue_members",
-        "queues"
+        "queues",
+        "scheduled_report_configs",
+        "scheduled_reports",
+        "user_settings"
       ],
       "imports_quebrados": []
     },
@@ -4126,7 +4473,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 88,
+      "arquivos_lidos": 90,
       "hooks": [
         {
           "nome": "useAppBootstrap",
@@ -4151,6 +4498,10 @@
         {
           "nome": "useGeoBlocking",
           "arquivo": "src/hooks/system/useGeoBlocking.ts"
+        },
+        {
+          "nome": "useLimpezaSeguranca",
+          "arquivo": "src/hooks/security/useLimpezaSeguranca.ts"
         },
         {
           "nome": "useLoginBlockedLog",
@@ -4221,6 +4572,7 @@
       "edges": [
         "approve-password-reset",
         "auth-login",
+        "cleanup-rate-limit-logs",
         "detect-new-device",
         "external-db-proxy",
         "message-delivery",
@@ -4232,6 +4584,7 @@
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
         "get_inbox_contact_summaries",
+        "my_active_sessions",
         "my_network_status",
         "user_has_permission"
       ],
@@ -4276,16 +4629,21 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useSentimentData",
           "arquivo": "src/components/dashboard/useSentimentData.ts"
+        },
+        {
+          "nome": "useSentimentSummary",
+          "arquivo": "src/hooks/analytics/useSentimentSummary.ts"
         }
       ],
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "ai_sentiment_summary",
         "dashboard_sentiment_alerts"
       ],
       "tabelas": [
@@ -4310,7 +4668,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 126,
+      "arquivos_lidos": 130,
       "hooks": [
         {
           "nome": "useActionFeedback",
@@ -4363,6 +4721,10 @@
         {
           "nome": "useDensity",
           "arquivo": "src/hooks/ui/useDensity.ts"
+        },
+        {
+          "nome": "useDeviceDetection",
+          "arquivo": "src/hooks/ui/useDeviceDetection.ts"
         },
         {
           "nome": "useEvolutionApi",
@@ -4473,13 +4835,16 @@
         "elevenlabs-sfx",
         "elevenlabs-voice-design",
         "evolution-api",
-        "message-delivery"
+        "message-delivery",
+        "revoke-auth-sessions"
       ],
       "rpcs": [
         "app_bootstrap",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
         "get_inbox_contact_summaries",
+        "my_active_sessions",
+        "nps_metrics",
         "set_default_whatsapp_connection",
         "skill_based_assign",
         "user_has_permission"
@@ -4509,7 +4874,9 @@
         "queue_skill_requirements",
         "queues",
         "stickers",
+        "user_devices",
         "user_roles",
+        "user_sessions",
         "user_settings",
         "whatsapp_connections"
       ],
@@ -4533,7 +4900,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useSLAConfigurations",
@@ -4562,7 +4929,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "sla_first_response_metrics"
+      ],
       "tabelas": [
         "contacts",
         "conversation_sla",
@@ -4591,8 +4960,12 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 61,
+      "arquivos_lidos": 73,
       "hooks": [
+        {
+          "nome": "useAgentPresenceMap",
+          "arquivo": "src/hooks/crm/useAgentPresence.ts"
+        },
         {
           "nome": "useAppBootstrap",
           "arquivo": "src/hooks/system/useAppBootstrap.ts"
@@ -4602,12 +4975,20 @@
           "arquivo": "src/hooks/auth/useAuth.tsx"
         },
         {
+          "nome": "useBloqueiosDeLogin",
+          "arquivo": "src/components/admin/useBloqueiosDeLogin.ts"
+        },
+        {
           "nome": "useConnectionsHealth",
           "arquivo": "src/hooks/connections/useConnectionsHealth.ts"
         },
         {
           "nome": "useCrisisRoomMetrics",
           "arquivo": "src/hooks/business/useCrisisRoomMetrics.ts"
+        },
+        {
+          "nome": "useInboxWaitSummary",
+          "arquivo": "src/hooks/queues/useInboxWaitSummary.ts"
         },
         {
           "nome": "useLayoutContext",
@@ -4638,6 +5019,10 @@
           "arquivo": "src/hooks/realtime/useRealtimeNotifications.ts"
         },
         {
+          "nome": "useSendMetrics",
+          "arquivo": "src/hooks/system/useSendMetrics.ts"
+        },
+        {
           "nome": "useSupabaseRealtime",
           "arquivo": "src/hooks/realtime/useSupabaseRealtime.ts"
         },
@@ -4659,15 +5044,22 @@
         "message-delivery"
       ],
       "rpcs": [
+        "admin_unlock_login",
         "app_bootstrap",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
         "get_inbox_contact_summaries",
+        "get_send_metrics",
+        "inbox_wait_summary",
         "rpc_queue_goal_metrics",
-        "user_has_permission"
+        "user_has_permission",
+        "warroom_agent_today",
+        "warroom_queue_stats"
       ],
       "tabelas": [
+        "agent_presence",
         "contacts",
+        "login_attempts",
         "messages",
         "playbooks",
         "profiles",
@@ -4699,7 +5091,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 230,
+      "arquivos_lidos": 263,
       "hooks": [
         {
           "nome": "useActiveDepartments",
@@ -4711,6 +5103,10 @@
         },
         {
           "nome": "useAudienceEstimate",
+          "arquivo": "src/hooks/integrations/useTalkXSegments.ts"
+        },
+        {
+          "nome": "useAudiencePage",
           "arquivo": "src/hooks/integrations/useTalkXSegments.ts"
         },
         {
@@ -4728,6 +5124,10 @@
         {
           "nome": "useCatalogQuickSearch",
           "arquivo": "src/hooks/integrations/useCatalogQuickSearch.ts"
+        },
+        {
+          "nome": "useConnectionOptions",
+          "arquivo": "src/hooks/connections/useConnectionOptions.ts"
         },
         {
           "nome": "useContactCustomFields",
@@ -4790,6 +5190,18 @@
           "arquivo": "src/hooks/realtime/useRealtimeNotifications.ts"
         },
         {
+          "nome": "useRunCrmLinkBatch",
+          "arquivo": "src/hooks/integrations/useTalkXCrmLinkBatch.ts"
+        },
+        {
+          "nome": "useSegmentLibraryStats",
+          "arquivo": "src/hooks/integrations/useTalkXSegments.ts"
+        },
+        {
+          "nome": "useSegmentOverlap",
+          "arquivo": "src/hooks/integrations/useTalkXSegments.ts"
+        },
+        {
           "nome": "useSupabaseRealtime",
           "arquivo": "src/hooks/realtime/useSupabaseRealtime.ts"
         },
@@ -4810,8 +5222,24 @@
           "arquivo": "src/hooks/integrations/useTalkXAnalytics.ts"
         },
         {
+          "nome": "useTalkXCampaignHeatmap",
+          "arquivo": "src/hooks/integrations/useTalkXCampaignHeatmap.ts"
+        },
+        {
+          "nome": "useTalkXCampaignList",
+          "arquivo": "src/hooks/integrations/useTalkXCampaignList.ts"
+        },
+        {
           "nome": "useTalkXCampaignLogs",
           "arquivo": "src/hooks/integrations/useTalkXCampaignLogs.ts"
+        },
+        {
+          "nome": "useTalkXCampaignMessagesPage",
+          "arquivo": "src/hooks/integrations/useTalkXCampaignMessagesPage.ts"
+        },
+        {
+          "nome": "useTalkXCampaignPace",
+          "arquivo": "src/hooks/integrations/useTalkXCampaignPace.ts"
         },
         {
           "nome": "useTalkXCampaignRevenue",
@@ -4838,12 +5266,20 @@
           "arquivo": "src/hooks/integrations/useTalkXConnectionStatus.ts"
         },
         {
+          "nome": "useTalkXCrmLinkIssues",
+          "arquivo": "src/hooks/integrations/useTalkXCrmLinkBatch.ts"
+        },
+        {
           "nome": "useTalkXDataJobs",
           "arquivo": "src/hooks/integrations/useTalkXDataJobs.ts"
         },
         {
           "nome": "useTalkXEngineAlerts",
           "arquivo": "src/hooks/integrations/useTalkXEngineAlerts.ts"
+        },
+        {
+          "nome": "useTalkXEngineCronRuns",
+          "arquivo": "src/hooks/integrations/useTalkXEngineCronRuns.ts"
         },
         {
           "nome": "useTalkXEvents",
@@ -4862,6 +5298,10 @@
           "arquivo": "src/hooks/integrations/useTalkXInsights.ts"
         },
         {
+          "nome": "useTalkXLaunchChecks",
+          "arquivo": "src/hooks/integrations/useTalkXLaunchChecks.ts"
+        },
+        {
           "nome": "useTalkXLifecycle",
           "arquivo": "src/components/talkx/useTalkXLifecycle.tsx"
         },
@@ -4878,6 +5318,10 @@
           "arquivo": "src/hooks/integrations/useTalkXLiveChannel.ts"
         },
         {
+          "nome": "useTalkXMediaUpload",
+          "arquivo": "src/components/talkx/useTalkXMediaUpload.ts"
+        },
+        {
           "nome": "useTalkXMediaUrl",
           "arquivo": "src/hooks/integrations/useTalkXMediaUrl.ts"
         },
@@ -4886,8 +5330,16 @@
           "arquivo": "src/hooks/integrations/useTalkXMonitor.ts"
         },
         {
+          "nome": "useTalkXMonitorPanel",
+          "arquivo": "src/hooks/integrations/useTalkXMonitorPanel.ts"
+        },
+        {
           "nome": "useTalkXOverviewStats",
           "arquivo": "src/hooks/integrations/useTalkXOverviewStats.ts"
+        },
+        {
+          "nome": "useTalkXRecipientsPage",
+          "arquivo": "src/hooks/integrations/useTalkXRecipientsPage.ts"
         },
         {
           "nome": "useTalkXResumeChecklist",
@@ -4904,6 +5356,10 @@
         {
           "nome": "useTalkXSegmentTags",
           "arquivo": "src/hooks/integrations/useTalkXSegmentTags.ts"
+        },
+        {
+          "nome": "useTalkXServerInsights",
+          "arquivo": "src/hooks/integrations/useTalkXServerInsights.ts"
         },
         {
           "nome": "useTalkXServerResumePrecheck",
@@ -4924,6 +5380,14 @@
         {
           "nome": "useTalkXSuppressionActivity",
           "arquivo": "src/hooks/integrations/useTalkXSuppression.ts"
+        },
+        {
+          "nome": "useTalkXSuppressionList",
+          "arquivo": "src/hooks/integrations/useTalkXSuppression.ts"
+        },
+        {
+          "nome": "useTalkXSuppressionReasons",
+          "arquivo": "src/hooks/integrations/useTalkXSuppressionReasons.ts"
         },
         {
           "nome": "useTalkXSuppressionStats",
@@ -4948,6 +5412,10 @@
         {
           "nome": "useUserRole",
           "arquivo": "src/hooks/system/useUserRole.ts"
+        },
+        {
+          "nome": "useWizardAudienceSummary",
+          "arquivo": "src/components/talkx/useWizardAudienceSummary.ts"
         }
       ],
       "buckets": [
@@ -4966,13 +5434,18 @@
       ],
       "rpcs": [
         "app_bootstrap",
+        "archive_talkx_template",
         "can_delete_contacts",
+        "confirm_talkx_campaign_launch",
         "contacts_count_by_type",
         "decide_talkx_ab_winner",
         "delete_talkx_campaign",
+        "delete_talkx_template",
         "duplicate_talkx_campaign",
+        "duplicate_talkx_template",
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
+        "evaluate_feature_flags",
         "get_inbox_contact_summaries",
         "get_last_message_dates",
         "get_team_profiles",
@@ -4981,12 +5454,16 @@
         "replace_talkx_draft_recipients",
         "retry_talkx_recipients",
         "save_talkx_campaign_draft",
+        "save_talkx_template",
         "search_contacts",
         "set_talkx_campaign_ab",
         "snapshot_talkx_campaign_audience",
         "talkx_benchmarks",
         "talkx_block_recipient",
+        "talkx_campaign_heatmap",
+        "talkx_campaign_launch_checks",
         "talkx_campaign_logs",
+        "talkx_campaign_pace",
         "talkx_campaign_queue_by_segment",
         "talkx_campaign_ranking",
         "talkx_campaign_recipients_page",
@@ -4995,14 +5472,21 @@
         "talkx_campaign_revenue",
         "talkx_campaign_segment_progress",
         "talkx_campaign_variant_stats",
+        "talkx_crm360_contact_count",
         "talkx_delete_link",
+        "talkx_engine_cron_runs",
         "talkx_engine_window_open",
+        "talkx_insights",
+        "talkx_monitor_panel",
         "talkx_overview_stats",
         "talkx_resolve_audience",
         "talkx_segment_bulk_action",
         "talkx_segment_library_stats",
         "talkx_segment_tags",
         "talkx_set_campaign_investment",
+        "talkx_set_template_status",
+        "talkx_suppression_activity",
+        "talkx_suppression_list",
         "talkx_suppression_stats",
         "talkx_template_library_stats",
         "talkx_template_stats",
@@ -5030,6 +5514,7 @@
         "talkx_campaign_metrics",
         "talkx_campaign_segments",
         "talkx_campaigns",
+        "talkx_crm_link_issues",
         "talkx_data_jobs",
         "talkx_link_clicks",
         "talkx_links",
@@ -5037,6 +5522,7 @@
         "talkx_recipients",
         "talkx_segments",
         "talkx_settings",
+        "talkx_suppression_reasons",
         "talkx_template_variants",
         "talkx_template_versions",
         "talkx_templates",
@@ -5124,93 +5610,45 @@
         "atalho": "Alt+K",
         "layout": "full"
       },
-      "arquivos_lidos": 113,
+      "arquivos_lidos": 49,
       "hooks": [
         {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/auth/useAuth.tsx"
-        },
-        {
           "nome": "useContactsSearch",
-          "arquivo": "src/hooks/crm/useContactsSearch.ts"
-        },
-        {
-          "nome": "useLayoutContext",
-          "arquivo": "src/contexts/LayoutContext.tsx"
-        },
-        {
-          "nome": "useMessageUpdateBatcher",
-          "arquivo": "src/hooks/realtime/useMessageUpdateBatcher.ts"
+          "arquivo": "src/vendor/promo-tarefas/hospedeiro/useContactsSearch.ts"
         },
         {
           "nome": "useMyWorkItems",
-          "arquivo": "src/hooks/tasks/useMyWorkItems.ts"
+          "arquivo": "src/vendor/promo-tarefas/hooks/tasks/useMyWorkItems.ts"
         },
         {
           "nome": "useNarrowViewport",
-          "arquivo": "src/components/tasks/shared/pointerMedia.ts"
-        },
-        {
-          "nome": "useNotificationSettings",
-          "arquivo": "src/hooks/system/useNotificationSettings.ts"
+          "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts"
         },
         {
           "nome": "usePointerCoarse",
-          "arquivo": "src/components/tasks/shared/pointerMedia.ts"
+          "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts"
         },
         {
           "nome": "usePressaoLonga",
-          "arquivo": "src/components/tasks/shared/pointerMedia.ts"
-        },
-        {
-          "nome": "useRealtimeNotifications",
-          "arquivo": "src/hooks/realtime/useRealtimeNotifications.ts"
-        },
-        {
-          "nome": "useSupabaseRealtime",
-          "arquivo": "src/hooks/realtime/useSupabaseRealtime.ts"
+          "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts"
         },
         {
           "nome": "useTasksFilters",
-          "arquivo": "src/hooks/tasks/useTasksFilters.ts"
+          "arquivo": "src/vendor/promo-tarefas/hooks/tasks/useTasksFilters.ts"
         },
         {
           "nome": "useTasksUi",
-          "arquivo": "src/components/tasks/shared/tasksUi.ts"
+          "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/tasksUi.ts"
         },
         {
           "nome": "useTasksUiOptional",
-          "arquivo": "src/components/tasks/shared/tasksUi.ts"
+          "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/tasksUi.ts"
         }
       ],
       "buckets": [],
-      "edges": [
-        "auth-login",
-        "detect-new-device",
-        "message-delivery"
-      ],
-      "rpcs": [
-        "can_delete_contacts",
-        "contacts_count_by_type",
-        "enqueue_outbound_message",
-        "enqueue_rich_outbound_message",
-        "get_inbox_contact_summaries",
-        "get_last_message_dates",
-        "search_contacts"
-      ],
-      "tabelas": [
-        "ai_conversation_tags",
-        "catalog_send_events",
-        "contact_custom_fields",
-        "contact_notes",
-        "contacts",
-        "conversation_sla",
-        "conversation_tasks",
-        "csat_surveys",
-        "messages",
-        "profiles",
-        "user_settings"
-      ],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -5228,7 +5666,7 @@
         "atalho": "Alt+M",
         "layout": "full"
       },
-      "arquivos_lidos": 125,
+      "arquivos_lidos": 136,
       "hooks": [
         {
           "nome": "useActiveDepartments",
@@ -5249,6 +5687,10 @@
         {
           "nome": "useAddDepartmentMember",
           "arquivo": "src/hooks/team-chat/useDepartmentManagement.ts"
+        },
+        {
+          "nome": "useAgentPresenceMap",
+          "arquivo": "src/hooks/crm/useAgentPresence.ts"
         },
         {
           "nome": "useAudioMemes",
@@ -5339,6 +5781,10 @@
           "arquivo": "src/hooks/realtime/useRealtimeNotifications.ts"
         },
         {
+          "nome": "useRedeemDepartmentInvite",
+          "arquivo": "src/hooks/team-chat/useRedeemDepartmentInvite.ts"
+        },
+        {
           "nome": "useRemoveConversationMember",
           "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts"
         },
@@ -5351,6 +5797,10 @@
           "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts"
         },
         {
+          "nome": "useRequestDepartmentAccess",
+          "arquivo": "src/hooks/team-chat/useRequestDepartmentAccess.ts"
+        },
+        {
           "nome": "useResolvedStorageUrl",
           "arquivo": "src/hooks/storage/useResolvedStorageUrl.ts"
         },
@@ -5361,6 +5811,14 @@
         {
           "nome": "useSendTeamMessage",
           "arquivo": "src/hooks/chat/useTeamChat.ts"
+        },
+        {
+          "nome": "useSetTeamMemberFlags",
+          "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts"
+        },
+        {
+          "nome": "useSetTeamMemberRole",
+          "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts"
         },
         {
           "nome": "useSpeechToText",
@@ -5423,6 +5881,10 @@
           "arquivo": "src/hooks/chat/useTeamChat.ts"
         },
         {
+          "nome": "useTransferConversation",
+          "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts"
+        },
+        {
           "nome": "useTransferConversationDepartment",
           "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts"
         },
@@ -5451,6 +5913,7 @@
         "voice-changer"
       ],
       "rpcs": [
+        "accept_department_invite",
         "create_department_invite",
         "create_team_group_conversation",
         "enqueue_outbound_message",
@@ -5466,15 +5929,20 @@
         "get_team_messages_page",
         "get_team_profiles",
         "increment_custom_emoji_use",
+        "leave_team_group",
         "mark_team_conversation_read",
+        "remove_team_member",
+        "request_department_access",
         "search_team_messages",
         "set_department_whatsapp_config",
         "set_team_member_pref",
+        "set_team_member_role",
         "toggle_team_reaction",
         "transfer_team_conversation_department",
         "transfer_team_conversation_ownership"
       ],
       "tabelas": [
+        "agent_presence",
         "audio_memes",
         "contacts",
         "custom_emojis",
@@ -5510,16 +5978,28 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useClientErrors",
           "arquivo": "src/hooks/system/useClientErrors.ts"
+        },
+        {
+          "nome": "useCrmSyncHealth",
+          "arquivo": "src/hooks/admin/useCrmSyncHealth.ts"
+        },
+        {
+          "nome": "useReparoAudios",
+          "arquivo": "src/hooks/admin/useReparoAudios.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
-      "rpcs": [],
+      "edges": [
+        "recover-corrupted-audios"
+      ],
+      "rpcs": [
+        "get_crm_sync_health"
+      ],
       "tabelas": [
         "audit_logs",
         "query_telemetry"
@@ -5644,7 +6124,7 @@
         "atalho": "Alt+T",
         "layout": null
       },
-      "arquivos_lidos": 98,
+      "arquivos_lidos": 100,
       "hooks": [
         {
           "nome": "useAppBootstrap",
@@ -5705,6 +6185,10 @@
         {
           "nome": "useMediaElementVolume",
           "arquivo": "src/hooks/communication/useMediaElementVolume.ts"
+        },
+        {
+          "nome": "useMediaQuery",
+          "arquivo": "src/hooks/ui/useMediaQuery.ts"
         },
         {
           "nome": "useMediaVolume",
@@ -5827,7 +6311,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 54,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAppBootstrap",
@@ -5860,6 +6344,10 @@
         {
           "nome": "useEvolutionMessaging",
           "arquivo": "src/hooks/evolution/useEvolutionMessaging.ts"
+        },
+        {
+          "nome": "useIsUnsupported",
+          "arquivo": "src/hooks/evolution/useUnsupportedActions.ts"
         },
         {
           "nome": "useMessageUpdateBatcher",
@@ -5968,7 +6456,7 @@
         "atalho": null,
         "layout": null
       },
-      "arquivos_lidos": 45,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useAgentPresenceMap",
@@ -5989,6 +6477,14 @@
         {
           "nome": "useNotificationSettings",
           "arquivo": "src/hooks/system/useNotificationSettings.ts"
+        },
+        {
+          "nome": "useQueueRebalanceAuto",
+          "arquivo": "src/hooks/crm/useQueueRebalanceAuto.ts"
+        },
+        {
+          "nome": "useQueueRebalanceCronRuns",
+          "arquivo": "src/hooks/crm/useQueueRebalanceAuto.ts"
         },
         {
           "nome": "useRealtimeNotifications",
@@ -6021,6 +6517,7 @@
         "enqueue_outbound_message",
         "enqueue_rich_outbound_message",
         "get_inbox_contact_summaries",
+        "queue_rebalance_cron_runs",
         "reassign_absent_agents",
         "reassign_overloaded_agents",
         "warroom_agent_today",
@@ -6028,6 +6525,7 @@
       ],
       "tabelas": [
         "agent_presence",
+        "app_settings",
         "contacts",
         "conversation_sla",
         "messages",
@@ -6039,6 +6537,24 @@
     }
   ],
   "hooks": {
+    "useABTest": {
+      "arquivo": "src/hooks/copilot/useABTest.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
+    "useAIAnomaliaAcoes": {
+      "arquivo": "src/hooks/analytics/useAIAnomalias.ts",
+      "telas": [
+        "ai-usage"
+      ]
+    },
+    "useAIAnomalias": {
+      "arquivo": "src/hooks/analytics/useAIAnomalias.ts",
+      "telas": [
+        "ai-usage"
+      ]
+    },
     "useAIBudgetSummary": {
       "arquivo": "src/hooks/analytics/useAIBudgetSummary.ts",
       "telas": [
@@ -6159,21 +6675,18 @@
         "dashboard"
       ]
     },
-    "useAgentPendingCounts": {
-      "arquivo": "src/hooks/agents/useAgentPendingCounts.ts",
-      "telas": [
-        "agents"
-      ]
-    },
     "useAgentPresenceMap": {
       "arquivo": "src/hooks/crm/useAgentPresence.ts",
       "telas": [
         "agents",
+        "contacts",
         "dashboard",
         "inbox",
         "omni-inbox",
         "reports",
         "schedule",
+        "supervisao",
+        "team-chat",
         "warroom"
       ]
     },
@@ -6183,8 +6696,8 @@
         "warroom"
       ]
     },
-    "useAgentRecentSends": {
-      "arquivo": "src/hooks/agents/useAgentRecentSends.ts",
+    "useAgentWorkload": {
+      "arquivo": "src/hooks/agents/useAgentWorkload.ts",
       "telas": [
         "agents"
       ]
@@ -6193,6 +6706,7 @@
       "arquivo": "src/hooks/crm/useAgents.ts",
       "telas": [
         "agents",
+        "contacts",
         "dashboard",
         "inbox",
         "omni-inbox",
@@ -6204,6 +6718,12 @@
       "arquivo": "src/hooks/crm/useAgentsLite.ts",
       "telas": [
         "inbox"
+      ]
+    },
+    "useAiKillSwitch": {
+      "arquivo": "src/hooks/admin/useAiKillSwitch.ts",
+      "telas": [
+        "admin"
       ]
     },
     "useAiRequestGeneration": {
@@ -6240,6 +6760,7 @@
         "inbox",
         "integrations",
         "omni-inbox",
+        "operacao",
         "security",
         "settings",
         "supervisao",
@@ -6274,6 +6795,12 @@
       ]
     },
     "useAudienceEstimate": {
+      "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useAudiencePage": {
       "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
       "telas": [
         "talkx"
@@ -6327,15 +6854,16 @@
         "integrations",
         "multiplix",
         "omni-inbox",
+        "operacao",
         "performance",
         "privacy",
+        "reports",
         "schedule",
         "security",
         "settings",
         "supervisao",
         "talkx",
         "talkx-kit",
-        "tasks",
         "team-chat",
         "voip",
         "wa-templates",
@@ -6354,10 +6882,22 @@
         "automations"
       ]
     },
+    "useBattleCard": {
+      "arquivo": "src/hooks/copilot/useBattleCard.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
     "useBitrixApi": {
       "arquivo": "src/hooks/integrations/useBitrixApi.ts",
       "telas": [
         "integrations"
+      ]
+    },
+    "useBloqueiosDeLogin": {
+      "arquivo": "src/components/admin/useBloqueiosDeLogin.ts",
+      "telas": [
+        "supervisao"
       ]
     },
     "useBusinessHours": {
@@ -6452,6 +6992,12 @@
     },
     "useCatalogRecentSends": {
       "arquivo": "src/hooks/integrations/useCatalogRecentSends.ts",
+      "telas": [
+        "catalog"
+      ]
+    },
+    "useCatalogSendCounts": {
+      "arquivo": "src/hooks/integrations/useCatalogSendCounts.ts",
       "telas": [
         "catalog"
       ]
@@ -6572,6 +7118,12 @@
         "connections"
       ]
     },
+    "useConnectionCapabilities": {
+      "arquivo": "src/hooks/connections/useConnectionCapabilities.ts",
+      "telas": [
+        "connections"
+      ]
+    },
     "useConnectionHealthBanner": {
       "arquivo": "src/hooks/inbox/useConnectionHealthBanner.ts",
       "telas": [
@@ -6590,6 +7142,7 @@
       "telas": [
         "evolution-monitor",
         "inbox",
+        "talkx",
         "voip",
         "wa-templates"
       ]
@@ -6627,8 +7180,26 @@
         "inbox"
       ]
     },
+    "useContactBlock": {
+      "arquivo": "src/hooks/inbox/useContactBlock.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
+    "useContactConsentHistory": {
+      "arquivo": "src/hooks/crm/useContactConsentHistory.ts",
+      "telas": [
+        "contacts"
+      ]
+    },
     "useContactCrm360": {
       "arquivo": "src/hooks/crm/useContactCrm360.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
+    "useContactCrmAttributes": {
+      "arquivo": "src/hooks/crm/useContactCrmAttributes.ts",
       "telas": [
         "inbox"
       ]
@@ -6636,6 +7207,7 @@
     "useContactCustomFields": {
       "arquivo": "src/hooks/crm/useContactCustomFields.ts",
       "telas": [
+        "inbox",
         "talkx"
       ]
     },
@@ -6748,16 +7320,16 @@
         "contacts"
       ]
     },
-    "useContactStats": {
-      "arquivo": "src/hooks/crm/useContactStats.ts",
-      "telas": [
-        "inbox"
-      ]
-    },
     "useContactSummaryNote": {
       "arquivo": "src/hooks/crm/useContactSummaryNote.ts",
       "telas": [
         "inbox"
+      ]
+    },
+    "useContactTags": {
+      "arquivo": "src/hooks/contacts/useContactTags.ts",
+      "telas": [
+        "contacts"
       ]
     },
     "useContactUnreadEmails": {
@@ -6788,8 +7360,13 @@
       "arquivo": "src/hooks/crm/useContactsSearch.ts",
       "telas": [
         "contacts",
-        "inbox",
         "tasks"
+      ]
+    },
+    "useContactsStatsSeries": {
+      "arquivo": "src/hooks/contacts/useContactsStatsSeries.ts",
+      "telas": [
+        "contacts"
       ]
     },
     "useContactsV2Flags": {
@@ -6810,6 +7387,12 @@
         "contacts"
       ]
     },
+    "useContinuousImprovement": {
+      "arquivo": "src/hooks/copilot/useContinuousImprovement.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
     "useConversationActions": {
       "arquivo": "src/hooks/chat/useConversationActions.ts",
       "telas": [
@@ -6824,16 +7407,18 @@
         "omni-inbox"
       ]
     },
-    "useConversationHistoryTimeline": {
-      "arquivo": "src/hooks/chat/useConversationHistoryTimeline.ts",
+    "useConversationHold": {
+      "arquivo": "src/hooks/inbox/useConversationHold.ts",
       "telas": [
-        "inbox"
+        "inbox",
+        "omni-inbox"
       ]
     },
     "useConversationMemory": {
       "arquivo": "src/hooks/crm/useConversationMemory.ts",
       "telas": [
-        "inbox"
+        "inbox",
+        "omni-inbox"
       ]
     },
     "useConversationPanelInvalidation": {
@@ -6849,10 +7434,17 @@
         "inbox"
       ]
     },
+    "useConversionFunnelAnalysis": {
+      "arquivo": "src/hooks/copilot/useConversionFunnelAnalysis.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
     "useCopilotFeedback": {
       "arquivo": "src/hooks/copilot/useCopilotFeedback.ts",
       "telas": [
-        "inbox"
+        "inbox",
+        "omni-inbox"
       ]
     },
     "useCopilotRetention": {
@@ -6895,6 +7487,12 @@
       "arquivo": "src/hooks/business/useCrisisRoomMetrics.ts",
       "telas": [
         "supervisao"
+      ]
+    },
+    "useCrmSyncHealth": {
+      "arquivo": "src/hooks/admin/useCrmSyncHealth.ts",
+      "telas": [
+        "telemetry"
       ]
     },
     "useCustomEmojis": {
@@ -6952,6 +7550,12 @@
       "arquivo": "src/hooks/analytics/useDashboardWidgets.ts",
       "telas": [
         "dashboard"
+      ]
+    },
+    "useDeadLetterReplay": {
+      "arquivo": "src/components/monitoring/hooks/useDeadLetterReplay.ts",
+      "telas": [
+        "evolution-monitor"
       ]
     },
     "useDeadlineCalculator": {
@@ -7037,7 +7641,8 @@
     "useDeviceDetection": {
       "arquivo": "src/hooks/ui/useDeviceDetection.ts",
       "telas": [
-        "security"
+        "security",
+        "settings"
       ]
     },
     "useDiagnosticsData": {
@@ -7384,6 +7989,12 @@
         "dashboard"
       ]
     },
+    "useGoalsHistory": {
+      "arquivo": "src/hooks/analytics/useGoalsHistory.ts",
+      "telas": [
+        "dashboard"
+      ]
+    },
     "useGroupActions": {
       "arquivo": "src/hooks/groups/actions.ts",
       "telas": [
@@ -7438,6 +8049,19 @@
         "inbox"
       ]
     },
+    "useInboxWaitSummary": {
+      "arquivo": "src/hooks/queues/useInboxWaitSummary.ts",
+      "telas": [
+        "queues",
+        "supervisao"
+      ]
+    },
+    "useInstanceAuthEvents": {
+      "arquivo": "src/hooks/monitoring/useInstanceAuthEvents.ts",
+      "telas": [
+        "evolution-monitor"
+      ]
+    },
     "useInstancePauseControls": {
       "arquivo": "src/hooks/connections/useInstancePauseControls.ts",
       "telas": [
@@ -7464,6 +8088,32 @@
         "inbox",
         "omni-inbox",
         "team-chat"
+      ]
+    },
+    "useIsUnsupported": {
+      "arquivo": "src/hooks/evolution/useUnsupportedActions.ts",
+      "telas": [
+        "connections",
+        "groups",
+        "wa-templates"
+      ]
+    },
+    "useJourneyCalls": {
+      "arquivo": "src/hooks/chat/journey/useJourneyCalls.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
+    "useJourneyEmails": {
+      "arquivo": "src/hooks/chat/journey/useJourneyEmails.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
+    "useJourneyTimeline": {
+      "arquivo": "src/hooks/chat/journey/useJourneyTimeline.ts",
+      "telas": [
+        "inbox"
       ]
     },
     "useKnowledgeBase": {
@@ -7503,7 +8153,6 @@
         "queues",
         "schedule",
         "supervisao",
-        "tasks",
         "voip",
         "wa-flows",
         "wallet"
@@ -7531,6 +8180,12 @@
       "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts",
       "telas": [
         "team-chat"
+      ]
+    },
+    "useLimpezaSeguranca": {
+      "arquivo": "src/hooks/security/useLimpezaSeguranca.ts",
+      "telas": [
+        "security"
       ]
     },
     "useLiveSuggestions": {
@@ -7563,6 +8218,12 @@
         "security"
       ]
     },
+    "useMatrizDeIdentidades": {
+      "arquivo": "src/hooks/admin/useMatrizDeIdentidades.ts",
+      "telas": [
+        "admin"
+      ]
+    },
     "useMediaElementVolume": {
       "arquivo": "src/hooks/communication/useMediaElementVolume.ts",
       "telas": [
@@ -7577,6 +8238,12 @@
       "arquivo": "src/components/settings/media-library/useMediaLibrary.ts",
       "telas": [
         "settings"
+      ]
+    },
+    "useMediaQuery": {
+      "arquivo": "src/hooks/ui/useMediaQuery.ts",
+      "telas": [
+        "voip"
       ]
     },
     "useMediaSenderProfiles": {
@@ -7599,6 +8266,13 @@
         "team-chat",
         "transcriptions",
         "voip"
+      ]
+    },
+    "useMensagemBloqueadaPorManutencao": {
+      "arquivo": "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts",
+      "telas": [
+        "inbox",
+        "omni-inbox"
       ]
     },
     "useMentionableProfileNames": {
@@ -7639,6 +8313,12 @@
         "inbox"
       ]
     },
+    "useMessageSendAttempts": {
+      "arquivo": "src/hooks/inbox/useMessageSendAttempts.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
     "useMessageSignature": {
       "arquivo": "src/hooks/chat/useMessageSignature.ts",
       "telas": [
@@ -7672,15 +8352,16 @@
         "integrations",
         "multiplix",
         "omni-inbox",
+        "operacao",
         "performance",
         "privacy",
+        "reports",
         "schedule",
         "security",
         "settings",
         "supervisao",
         "talkx",
         "talkx-kit",
-        "tasks",
         "team-chat",
         "voip",
         "wa-templates",
@@ -7730,6 +8411,18 @@
         "evolution-monitor"
       ]
     },
+    "useMultiplixAudienceApply": {
+      "arquivo": "src/hooks/integrations/useMultiplixDispatches.ts",
+      "telas": [
+        "multiplix"
+      ]
+    },
+    "useMultiplixAudienceSave": {
+      "arquivo": "src/hooks/integrations/useMultiplixDispatches.ts",
+      "telas": [
+        "multiplix"
+      ]
+    },
     "useMultiplixCount": {
       "arquivo": "src/hooks/integrations/useMultiplixAudience.ts",
       "telas": [
@@ -7772,6 +8465,12 @@
         "multiplix"
       ]
     },
+    "useMultiplixPressao": {
+      "arquivo": "src/hooks/integrations/useMultiplixPressao.ts",
+      "telas": [
+        "multiplix"
+      ]
+    },
     "useMultiplixRamos": {
       "arquivo": "src/hooks/integrations/useMultiplixAudience.ts",
       "telas": [
@@ -7790,8 +8489,20 @@
         "multiplix"
       ]
     },
+    "useMultiplixSavedAudiences": {
+      "arquivo": "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+      "telas": [
+        "multiplix"
+      ]
+    },
     "useMultiplixSearch": {
       "arquivo": "src/hooks/integrations/useMultiplixAudience.ts",
+      "telas": [
+        "multiplix"
+      ]
+    },
+    "useMultiplixSendConnections": {
+      "arquivo": "src/hooks/integrations/useMultiplixSendConnections.ts",
       "telas": [
         "multiplix"
       ]
@@ -7815,11 +8526,18 @@
       ]
     },
     "useMyWorkItems": {
-      "arquivo": "src/hooks/tasks/useMyWorkItems.ts",
+      "arquivo": "src/integrations/promo-tarefas/index.ts",
       "telas": [
         "inbox",
+        "multiplix",
         "omni-inbox",
         "tasks"
+      ]
+    },
+    "useNPSMetrics": {
+      "arquivo": "src/hooks/business/useNPSSurveys.ts",
+      "telas": [
+        "dashboard"
       ]
     },
     "useNPSSurveys": {
@@ -7831,9 +8549,8 @@
       ]
     },
     "useNarrowViewport": {
-      "arquivo": "src/components/tasks/shared/pointerMedia.ts",
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts",
       "telas": [
-        "inbox",
         "tasks"
       ]
     },
@@ -7876,15 +8593,16 @@
         "integrations",
         "multiplix",
         "omni-inbox",
+        "operacao",
         "performance",
         "privacy",
+        "reports",
         "schedule",
         "security",
         "settings",
         "supervisao",
         "talkx",
         "talkx-kit",
-        "tasks",
         "team-chat",
         "voip",
         "wa-templates",
@@ -7913,6 +8631,18 @@
       "arquivo": "src/hooks/ui/useOnboarding.ts",
       "telas": [
         "settings"
+      ]
+    },
+    "useOnlineCapacity": {
+      "arquivo": "src/hooks/business/useOnlineCapacity.ts",
+      "telas": [
+        "dashboard"
+      ]
+    },
+    "useOperacaoMetricas": {
+      "arquivo": "src/hooks/operacao/operacaoMetricas.ts",
+      "telas": [
+        "operacao"
       ]
     },
     "usePasswordResetRequests": {
@@ -7947,15 +8677,14 @@
       ]
     },
     "usePointerCoarse": {
-      "arquivo": "src/components/tasks/shared/pointerMedia.ts",
+      "arquivo": "src/integrations/promo-tarefas/index.ts",
       "telas": [
         "contacts",
-        "inbox",
         "tasks"
       ]
     },
     "usePressaoLonga": {
-      "arquivo": "src/components/tasks/shared/pointerMedia.ts",
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts",
       "telas": [
         "tasks"
       ]
@@ -8027,6 +8756,18 @@
       "arquivo": "src/hooks/dashboard/useQueueHealth.ts",
       "telas": [
         "dashboard"
+      ]
+    },
+    "useQueueRebalanceAuto": {
+      "arquivo": "src/hooks/crm/useQueueRebalanceAuto.ts",
+      "telas": [
+        "warroom"
+      ]
+    },
+    "useQueueRebalanceCronRuns": {
+      "arquivo": "src/hooks/crm/useQueueRebalanceAuto.ts",
+      "telas": [
+        "warroom"
       ]
     },
     "useQueues": {
@@ -8124,15 +8865,16 @@
         "integrations",
         "multiplix",
         "omni-inbox",
+        "operacao",
         "performance",
         "privacy",
+        "reports",
         "schedule",
         "security",
         "settings",
         "supervisao",
         "talkx",
         "talkx-kit",
-        "tasks",
         "team-chat",
         "voip",
         "wa-templates",
@@ -8175,6 +8917,12 @@
         "inbox"
       ]
     },
+    "useRedeemDepartmentInvite": {
+      "arquivo": "src/hooks/team-chat/useRedeemDepartmentInvite.ts",
+      "telas": [
+        "team-chat"
+      ]
+    },
     "useRemindMessage": {
       "arquivo": "src/hooks/chat/useRemindMessage.ts",
       "telas": [
@@ -8205,6 +8953,12 @@
         "team-chat"
       ]
     },
+    "useReparoAudios": {
+      "arquivo": "src/hooks/admin/useReparoAudios.ts",
+      "telas": [
+        "telemetry"
+      ]
+    },
     "useReportMessage": {
       "arquivo": "src/hooks/chat/useReportMessage.ts",
       "telas": [
@@ -8215,6 +8969,12 @@
       "arquivo": "src/components/reports/useReportsData.ts",
       "telas": [
         "reports"
+      ]
+    },
+    "useRequestDepartmentAccess": {
+      "arquivo": "src/hooks/team-chat/useRequestDepartmentAccess.ts",
+      "telas": [
+        "team-chat"
       ]
     },
     "useResolvedMergeContacts": {
@@ -8232,10 +8992,22 @@
         "transcriptions"
       ]
     },
+    "useRolePlaySimulator": {
+      "arquivo": "src/hooks/copilot/useRolePlaySimulator.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
     "useRovingTabindex": {
       "arquivo": "src/components/a11y/a11yHooks.tsx",
       "telas": [
         "dashboard"
+      ]
+    },
+    "useRunCrmLinkBatch": {
+      "arquivo": "src/hooks/integrations/useTalkXCrmLinkBatch.ts",
+      "telas": [
+        "talkx"
       ]
     },
     "useSLACalculation": {
@@ -8283,6 +9055,12 @@
         "sla"
       ]
     },
+    "useSLOLatency": {
+      "arquivo": "src/hooks/sla/useSLOLatency.ts",
+      "telas": [
+        "dashboard"
+      ]
+    },
     "useSalvarConversationMemory": {
       "arquivo": "src/hooks/crm/useSalvarConversationMemory.ts",
       "telas": [
@@ -8315,6 +9093,18 @@
         "dashboard"
       ]
     },
+    "useScheduledReportConfigsAdmin": {
+      "arquivo": "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
+      "telas": [
+        "reports"
+      ]
+    },
+    "useScheduledReports": {
+      "arquivo": "src/hooks/chat/useScheduledReports.ts",
+      "telas": [
+        "reports"
+      ]
+    },
     "useSearchHistory": {
       "arquivo": "src/hooks/system/useSearchHistory.ts",
       "telas": [
@@ -8331,6 +9121,24 @@
       "arquivo": "src/hooks/system/useSecurityPushNotifications.ts",
       "telas": [
         "security"
+      ]
+    },
+    "useSegmentLibraryStats": {
+      "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useSegmentOverlap": {
+      "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useSendMetrics": {
+      "arquivo": "src/hooks/system/useSendMetrics.ts",
+      "telas": [
+        "supervisao"
       ]
     },
     "useSendTeamMessage": {
@@ -8360,10 +9168,34 @@
         "sentiment"
       ]
     },
+    "useSentimentSummary": {
+      "arquivo": "src/hooks/analytics/useSentimentSummary.ts",
+      "telas": [
+        "sentiment"
+      ]
+    },
     "useSentimentTrend": {
       "arquivo": "src/hooks/dashboard/useSentimentTrend.ts",
       "telas": [
         "dashboard"
+      ]
+    },
+    "useSetContactConsent": {
+      "arquivo": "src/hooks/crm/useContactConsentHistory.ts",
+      "telas": [
+        "contacts"
+      ]
+    },
+    "useSetTeamMemberFlags": {
+      "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts",
+      "telas": [
+        "team-chat"
+      ]
+    },
+    "useSetTeamMemberRole": {
+      "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts",
+      "telas": [
+        "team-chat"
       ]
     },
     "useSmartTemplates": {
@@ -8377,6 +9209,18 @@
       "telas": [
         "inbox",
         "team-chat"
+      ]
+    },
+    "useSpeedToLead": {
+      "arquivo": "src/hooks/copilot/useSpeedToLead.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
+    "useStallDetector": {
+      "arquivo": "src/hooks/copilot/useStallDetector.ts",
+      "telas": [
+        "inbox"
       ]
     },
     "useStickerPicker": {
@@ -8412,16 +9256,17 @@
         "integrations",
         "multiplix",
         "omni-inbox",
+        "operacao",
         "performance",
         "privacy",
         "queues",
+        "reports",
         "schedule",
         "security",
         "settings",
         "supervisao",
         "talkx",
         "talkx-kit",
-        "tasks",
         "team-chat",
         "voip",
         "wa-templates",
@@ -8465,8 +9310,32 @@
         "talkx"
       ]
     },
+    "useTalkXCampaignHeatmap": {
+      "arquivo": "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useTalkXCampaignList": {
+      "arquivo": "src/hooks/integrations/useTalkXCampaignList.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
     "useTalkXCampaignLogs": {
       "arquivo": "src/hooks/integrations/useTalkXCampaignLogs.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useTalkXCampaignMessagesPage": {
+      "arquivo": "src/hooks/integrations/useTalkXCampaignMessagesPage.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useTalkXCampaignPace": {
+      "arquivo": "src/hooks/integrations/useTalkXCampaignPace.ts",
       "telas": [
         "talkx"
       ]
@@ -8507,6 +9376,12 @@
         "talkx"
       ]
     },
+    "useTalkXCrmLinkIssues": {
+      "arquivo": "src/hooks/integrations/useTalkXCrmLinkBatch.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
     "useTalkXDataJobs": {
       "arquivo": "src/hooks/integrations/useTalkXDataJobs.ts",
       "telas": [
@@ -8515,6 +9390,12 @@
     },
     "useTalkXEngineAlerts": {
       "arquivo": "src/hooks/integrations/useTalkXEngineAlerts.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useTalkXEngineCronRuns": {
+      "arquivo": "src/hooks/integrations/useTalkXEngineCronRuns.ts",
       "telas": [
         "talkx"
       ]
@@ -8543,6 +9424,12 @@
         "talkx"
       ]
     },
+    "useTalkXLaunchChecks": {
+      "arquivo": "src/hooks/integrations/useTalkXLaunchChecks.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
     "useTalkXLifecycle": {
       "arquivo": "src/components/talkx/useTalkXLifecycle.tsx",
       "telas": [
@@ -8567,6 +9454,12 @@
         "talkx"
       ]
     },
+    "useTalkXMediaUpload": {
+      "arquivo": "src/components/talkx/useTalkXMediaUpload.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
     "useTalkXMediaUrl": {
       "arquivo": "src/hooks/integrations/useTalkXMediaUrl.ts",
       "telas": [
@@ -8579,11 +9472,23 @@
         "talkx"
       ]
     },
+    "useTalkXMonitorPanel": {
+      "arquivo": "src/hooks/integrations/useTalkXMonitorPanel.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
     "useTalkXOverviewStats": {
       "arquivo": "src/hooks/integrations/useTalkXOverviewStats.ts",
       "telas": [
         "talkx",
         "talkx-kit"
+      ]
+    },
+    "useTalkXRecipientsPage": {
+      "arquivo": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+      "telas": [
+        "talkx"
       ]
     },
     "useTalkXResumeChecklist": {
@@ -8606,6 +9511,12 @@
     },
     "useTalkXSegments": {
       "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useTalkXServerInsights": {
+      "arquivo": "src/hooks/integrations/useTalkXServerInsights.ts",
       "telas": [
         "talkx"
       ]
@@ -8636,6 +9547,18 @@
     },
     "useTalkXSuppressionActivity": {
       "arquivo": "src/hooks/integrations/useTalkXSuppression.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useTalkXSuppressionList": {
+      "arquivo": "src/hooks/integrations/useTalkXSuppression.ts",
+      "telas": [
+        "talkx"
+      ]
+    },
+    "useTalkXSuppressionReasons": {
+      "arquivo": "src/hooks/integrations/useTalkXSuppressionReasons.ts",
       "telas": [
         "talkx"
       ]
@@ -8680,21 +9603,20 @@
       ]
     },
     "useTasksFilters": {
-      "arquivo": "src/hooks/tasks/useTasksFilters.ts",
+      "arquivo": "src/vendor/promo-tarefas/hooks/tasks/useTasksFilters.ts",
       "telas": [
         "tasks"
       ]
     },
     "useTasksUi": {
-      "arquivo": "src/components/tasks/shared/tasksUi.ts",
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/tasksUi.ts",
       "telas": [
         "tasks"
       ]
     },
     "useTasksUiOptional": {
-      "arquivo": "src/components/tasks/shared/tasksUi.ts",
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/tasksUi.ts",
       "telas": [
-        "inbox",
         "tasks"
       ]
     },
@@ -8744,6 +9666,7 @@
       "arquivo": "src/hooks/crm/useTeamProfiles.ts",
       "telas": [
         "agents",
+        "dashboard",
         "talkx",
         "team-chat"
       ]
@@ -8816,6 +9739,18 @@
         "team-chat"
       ]
     },
+    "useTrainingMode": {
+      "arquivo": "src/hooks/copilot/useTrainingMode.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
+    "useTransferConversation": {
+      "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts",
+      "telas": [
+        "team-chat"
+      ]
+    },
     "useTransferConversationDepartment": {
       "arquivo": "src/hooks/team-chat/useTeamChatMutations.ts",
       "telas": [
@@ -8879,6 +9814,7 @@
         "inbox",
         "integrations",
         "omni-inbox",
+        "operacao",
         "security",
         "settings",
         "supervisao",
@@ -8894,6 +9830,12 @@
         "omni-inbox",
         "settings",
         "team-chat"
+      ]
+    },
+    "useVisaoGeralDeDepartamentos": {
+      "arquivo": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
+      "telas": [
+        "admin"
       ]
     },
     "useVisiblePolling": {
@@ -8965,6 +9907,12 @@
       "telas": [
         "inbox",
         "omni-inbox"
+      ]
+    },
+    "useWizardAudienceSummary": {
+      "arquivo": "src/components/talkx/useWizardAudienceSummary.ts",
+      "telas": [
+        "talkx"
       ]
     }
   },

@@ -224,11 +224,23 @@ const H = vi.hoisted(() => ({
   // supabase (tabela -> resolvedor)
   tabelas: {} as Record<string, () => Promise<Resposta>>,
   chamadas: [] as string[],
+  // RPCs chamadas neste cenário (a lista da Supressão vem de função, não de tabela)
+  rpcs: [] as string[],
+  /** Supressão: a tela quebra pela RPC (o caso dela não passa por tabela). */
+  tabelaSupressaoEmErro: false,
   // hooks do Monitor
   eventsError: null as Error | null,
   refetchEvents: vi.fn(),
   rateError: null as Error | null,
   refetchRate: vi.fn(),
+  /** Painel do Monitor (X140) — mockado abaixo, sem QueryClient. */
+  panelError: null as Error | null,
+  panelRefetches: 0,
+  refetchPanel: () => { H.panelRefetches++; },
+  /** Lista da Supressão (X176) — mockada abaixo, sem QueryClient. */
+  suppressionListError: null as Error | null,
+  suppressionListLoading: false,
+  suppressionListRefetches: 0,
 }));
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -263,10 +275,31 @@ vi.mock('@/integrations/supabase/client', () => {
       from: (tabela: string) => cadeia(tabela),
       channel: canal,
       removeChannel: () => undefined,
-      rpc: () => Promise.resolve({ data: null, error: null }),
+      rpc: (nome: string) =>
+        Promise.resolve({
+          data: null,
+          error: H.estado === 'erro' ? new Error(`falha exclusiva X047 — ${nome}`) : null,
+        }),
     },
   };
 });
+
+/**
+ * RPC falsa do harness: conta a chamada (o retry da Supressão refaz a RPC da
+ * lista) e responde o que o cenário pede — erro só para as funções que a tela
+ * lê como conteúdo (lista/estatística/trilha), para não confundir "sem a função
+ * no banco" com "a consulta falhou".
+ */
+function rpcMock(nome: string) {
+  H.rpcs.push(nome);
+  // Só as funções de LEITURA: o painel do Monitor lê `talkx_monitor_panel`.
+  // A supressão só quebra sob `H.estado` (a matriz dela é própria); no Monitor o
+  // gatilho é a tabela do cenário — ali o painel devolve JSON válido mesmo em erro.
+  if (H.estado === 'erro' && H.tabelaSupressaoEmErro && /^talkx_suppression_(list|stats|activity)$/.test(nome)) {
+    return Promise.resolve({ data: null, error: new Error(`falha exclusiva X047 — ${nome}`) });
+  }
+  return Promise.resolve({ data: null, error: null });
+}
 
 vi.mock('@/lib/supabaseHelpers', () => {
   const cadeia = () => {
@@ -285,10 +318,32 @@ vi.mock('@/lib/supabaseHelpers', () => {
   };
   return {
     fromTable: () => cadeia(),
-    supabase: { from: () => cadeia(), channel: () => ({ on: () => ({ subscribe: () => ({}) }) }), removeChannel: () => undefined, rpc: () => Promise.resolve({ data: null, error: null }) },
+    supabase: { from: () => cadeia(), channel: () => ({ on: () => ({ subscribe: () => ({}) }) }), removeChannel: () => undefined, rpc: rpcMock },
     invokeEdge: () => Promise.resolve({ data: null, error: null }),
   };
 });
+
+// X078 — a lista da Visão geral é recortada no servidor por `useTalkXCampaignList`;
+// a prova é do que depende do hook real, então aqui ele é neutralizado (sem
+// `QueryClientProvider` a consulta não monta).
+vi.mock('@/hooks/integrations/useTalkXCampaignList', () => ({
+  TALKX_CAMPAIGN_DEFAULT_PAGE_SIZE: 10,
+  TALKX_CAMPAIGN_PAGE_SIZES: [10, 20, 50],
+  useTalkXCampaignList: (o: Record<string, unknown>) => {
+    // Modo memória da Visão geral: o hook só existe para satisfazer o
+    // `paginateOnServer` desligado, então devolve o mesmo conjunto da tela.
+    const rows = H.campaigns;
+    return {
+      campaigns: rows, rows, totalCount: rows.length, totalPages: 1, page: 1, pageSize: 10,
+      pageSizeOptions: [10, 20, 50], goToPage: () => {}, setPageSize: () => {},
+      // Em MODO MEMÓRIA quem manda no estado da tabela é a consulta do contêiner
+      // (props `isLoading`/`isError`), não o recorte do servidor — que aqui só
+      // existe para satisfazer o formato do hook.
+      isLive: false, isLoading: false, isFetching: false, isError: false, error: null,
+      hasNextPage: false, hasPreviousPage: false, refetch: async () => ({ data: undefined }),
+    };
+  },
+}));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({
@@ -367,8 +422,29 @@ vi.mock('@/hooks/integrations/useTalkXEvents', () => ({
   useTalkXEvents: () => ({ events: [], isLoading: false, isError: H.eventsError !== null, error: H.eventsError, refetch: H.refetchEvents, logEvent: vi.fn() }),
 }));
 
+// O painel do Monitor (X140) é consultado pelo componente via TanStack Query;
+// sem o mock a tela exige QueryClientProvider só para montar.
+vi.mock('@/hooks/integrations/useTalkXMonitorPanel', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/integrations/useTalkXMonitorPanel')>()),
+  useTalkXMonitorPanel: () => ({ panel: undefined, isLoading: false, isFetching: false, isError: H.panelError !== null, error: H.panelError, refetch: H.refetchPanel }),
+}));
+
 vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
   useTalkXMonitor: () => ({ rateByMinute: [], isLoading: false, isError: H.rateError !== null, error: H.rateError, refetch: H.refetchRate }),
+}));
+
+// X176: a lista da Supressão vem da RPC `talkx_suppression_list` via TanStack Query.
+// O harness não tem QueryClient, e o mock de `supabase` não chega até o hook real.
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/integrations/useTalkXSuppression')>()),
+  useTalkXSuppressionList: () => ({
+    rows: [],
+    total: 0,
+    isLoading: H.suppressionListLoading,
+    isError: H.suppressionListError !== null,
+    error: H.suppressionListError,
+    refetch: () => { H.suppressionListRefetches++; },
+  }),
 }));
 
 vi.mock('@/hooks/integrations/useTalkXConnectionStatus', () => ({
@@ -413,6 +489,7 @@ import { TalkXCampaignScheduled } from '../../TalkXCampaignScheduled';
 import TalkXView from '../../TalkXView';
 
 const ERRO = /Não foi possível carregar/;
+const ERRO_RE = new RegExp(ERRO.source);
 
 type Caso = 'erro' | 'retry' | 'carregando' | 'vazio';
 
@@ -420,7 +497,7 @@ interface Linha {
   tela: string;
   arquivo: string;
   casos: Caso[];
-  preparar: (estado: EstadoCena) => void;
+  preparar?: (estado: EstadoCena) => void;
   montar: () => ReactElement;
   /** vazio específico da tela (prova que ele NÃO aparece sob erro) */
   vazioTexto?: RegExp;
@@ -428,6 +505,17 @@ interface Linha {
   retrySpy?: Mock;
   /** refetch por nova chamada ao Supabase nesta tabela */
   retryTabela?: string;
+  /**
+   * Refetch por nova chamada a esta RPC (telas cuja lista vem de função do banco,
+   * como a Supressão desde o X176 — ali a tabela não é consultada).
+   */
+  retryRpc?: string;
+  retryPainel?: boolean;
+  /** Blocos secundários que podem estar vazios sem derrubar o corpo da tela. */
+  vaziosPermitidos?: number;
+  /** Idem para o esqueleto de um cartão secundário (o corpo da lista já carregou). */
+  carregandoPermitidos?: number;
+  retrySupressao?: boolean;
 }
 
 function erroGenerico(texto: string): () => Promise<Resposta> {
@@ -507,13 +595,14 @@ const LINHAS: Linha[] = [
     arquivo: 'TalkXSuppression.tsx',
     casos: ['erro', 'retry', 'carregando', 'vazio'],
     preparar: (estado) => {
-      if (estado === 'erro') H.tabelas.talkx_blacklist = erroGenerico('falha exclusiva X047 — Supressão');
-      if (estado === 'carregando') H.tabelas.talkx_blacklist = pendente();
-      if (estado === 'vazio') H.tabelas.talkx_blacklist = vazio();
+      // X176: a lista vem da RPC, lida pelo hook mockado — o estado da linha da
+      // matriz é o do hook (nem tabela nem `rpcMock` passam por ele).
+      if (estado === 'erro') H.suppressionListError = new Error('falha exclusiva X047 — Supressão');
+      if (estado === 'carregando') H.suppressionListLoading = true;
     },
     montar: () => <TalkXSuppression />,
     vazioTexto: /Nenhum contato na lista de supressão/,
-    retryTabela: 'talkx_blacklist',
+    retrySupressao: true,
   },
   {
     tela: 'Analytics',
@@ -541,13 +630,20 @@ const LINHAS: Linha[] = [
     arquivo: 'TalkXLiveMonitor.tsx',
     casos: ['erro', 'retry', 'carregando', 'vazio'],
     preparar: (estado) => {
-      if (estado === 'erro') H.tabelas.talkx_campaigns = erroGenerico('falha exclusiva X047 — Monitor');
+      // X140: o painel da RPC alimenta KPIs/saúde; a falha dele cai para os números
+      // da campanha (by design, sem derrubar o corpo). Quem tem o erro que PARA a
+      // tela com "Tentar novamente" é o ritmo (`useTalkXMonitor`, mockado aqui).
+      if (estado === 'erro') H.rateError = new Error('falha exclusiva X047 — Monitor');
       if (estado === 'carregando') H.tabelas.talkx_campaigns = pendente();
       if (estado === 'vazio') H.tabelas.talkx_campaigns = vazioNulo();
     },
     montar: () => <TalkXLiveMonitor campaignId="camp-matriz" onBack={vi.fn()} />,
     vazioTexto: /Campanha não encontrada/,
     retryTabela: 'talkx_campaigns',
+    retrySpy: H.refetchRate,
+    vaziosPermitidos: 1,
+    // O cartão de ritmo fica no esqueleto próprio enquanto a consulta dele falha.
+    carregandoPermitidos: 1,
   },
   {
     tela: 'Em andamento',
@@ -603,6 +699,14 @@ function limpar() {
   H.settingsError = null;
   H.tabelas = {};
   H.chamadas = [];
+  H.rpcs = [];
+  H.tabelaSupressaoEmErro = false;
+  H.panelError = null;
+  H.panelRefetches = 0;
+  H.suppressionListError = null;
+  H.suppressionListLoading = false;
+  H.suppressionListRefetches = 0;
+  H.panelRefetches = 0;
   H.eventsError = null;
   H.rateError = null;
   H.refetchCampaigns.mockClear();
@@ -622,6 +726,20 @@ function chamadasDe(tabela: string): number {
   return H.chamadas.filter((t) => t === tabela).length;
 }
 
+/**
+ * Erro da TELA (o boundary da lista), não o de um painel lateral. A Supressão
+ * também tem o rail da trilha, que falha junto e traz o mesmo prefixo
+ * ("Não foi possível carregar…"); `getAllByText` cobre os dois.
+ */
+function erroDaTela(): Element {
+  expect(screen.queryAllByText(ERRO_RE).length).toBeGreaterThan(0);
+  return screen.getAllByText(ERRO_RE)[0];
+}
+
+function chamadasDeRpc(funcao: string): number {
+  return H.rpcs.filter((t) => t === funcao).length;
+}
+
 for (const linha of LINHAS) {
   describe(`matriz por tela — ${linha.tela} (${linha.arquivo})`, () => {
     beforeEach(() => {
@@ -637,12 +755,21 @@ for (const linha of LINHAS) {
     if (linha.casos.includes('erro')) {
       it('consulta com erro: mostra o erro e NUNCA o vazio', async () => {
         H.estado = 'erro';
-        linha.preparar('erro');
+        linha.preparar?.('erro');
         const { container } = montar(linha);
 
-        await waitFor(() => expect(screen.getByText(ERRO)).toBeTruthy());
-        expect(container.querySelector('[data-talkx-query="empty"]')).toBeNull();
-        expect(container.querySelector('[data-talkx-query="loading"]')).toBeNull();
+        // X176: a lista da Supressão vem da RPC `talkx_suppression_list` (função do
+        // banco), então o erro do cenário é a própria RPC recusando — nenhuma
+        // tabela é consultada e o antigo preparo de tabela não tinha efeito.
+        // A tela pode resolver em microtask (useQuery) — `await erroDaTela()` não
+        // esperaria; o waitFor cobre erro assíncrono.
+        await waitFor(() => expect(erroDaTela()).toBeTruthy(), { timeout: 5000 });
+        // X140: o Monitor tem uma consulta de ritmo independente, que pode estar
+        // vazia legitimamente sem que a tela anuncie "vazio" no corpo.
+        const vazios = document.querySelectorAll('[data-talkx-query="empty"]').length;
+        expect(vazios, `${linha.tela}:${vazios}`).toBeLessThanOrEqual(linha.vaziosPermitidos ?? 0);
+        const esqueletos = document.querySelectorAll('[data-talkx-query="loading"]').length;
+        expect(esqueletos, `${linha.tela}:${esqueletos}`).toBeLessThanOrEqual(linha.carregandoPermitidos ?? 0);
         if (linha.vazioTexto) expect(screen.queryByText(linha.vazioTexto)).toBeNull();
       });
     }
@@ -650,26 +777,30 @@ for (const linha of LINHAS) {
     if (linha.casos.includes('carregando')) {
       it('carregando: expõe aria-busy e não anuncia erro', async () => {
         H.estado = 'carregando';
-        linha.preparar('carregando');
+        linha.preparar?.('carregando');
         const { container } = montar(linha);
 
         await waitFor(() => expect(container.querySelector('[aria-busy="true"]')).toBeTruthy());
         expect(container.querySelector('[data-talkx-query="loading"]')).toBeTruthy();
-        expect(screen.queryByText(ERRO)).toBeNull();
+        expect(screen.queryByText(ERRO_RE)).toBeNull();
       });
     }
 
-    if (linha.casos.includes('retry') && (linha.retrySpy || linha.retryTabela)) {
+    if (linha.casos.includes('retry') && (linha.retrySpy || linha.retryTabela || linha.retryRpc || linha.retryPainel || linha.retrySupressao)) {
       it('"Tentar novamente" refaz a consulta da tela', async () => {
         H.estado = 'erro';
-        linha.preparar('erro');
+        linha.preparar?.('erro');
         montar(linha);
 
-        await waitFor(() => expect(screen.getByText(ERRO)).toBeTruthy());
+        await waitFor(() => expect(erroDaTela()).toBeTruthy(), { timeout: 5000 });
 
         const antes = linha.retryTabela ? chamadasDe(linha.retryTabela) : 0;
+        const antesRpc = linha.retryRpc ? chamadasDeRpc(linha.retryRpc) : 0;
         const antesSpy = linha.retrySpy ? linha.retrySpy.mock.calls.length : 0;
-        fireEvent.click(screen.getByRole('button', { name: /Tentar novamente/i }));
+        const antesPainel = H.panelRefetches;
+        const antesSupressao = H.suppressionListRefetches;
+        const botao = screen.getAllByRole('button', { name: /Tentar novamente/i })[0];
+        fireEvent.click(botao);
 
         if (linha.retrySpy) {
           await waitFor(() => expect(linha.retrySpy!.mock.calls.length).toBeGreaterThan(antesSpy));
@@ -677,18 +808,27 @@ for (const linha of LINHAS) {
         if (linha.retryTabela) {
           await waitFor(() => expect(chamadasDe(linha.retryTabela!)).toBeGreaterThan(antes));
         }
+        if (linha.retryRpc) {
+          await waitFor(() => expect(chamadasDeRpc(linha.retryRpc!)).toBeGreaterThan(antesRpc));
+        }
+        if (linha.retrySupressao) {
+          await waitFor(() => expect(H.suppressionListRefetches).toBeGreaterThan(antesSupressao));
+        }
+        if (linha.retryPainel) {
+          await waitFor(() => expect(H.panelRefetches).toBeGreaterThan(antesPainel));
+        }
       });
     }
 
     if (linha.casos.includes('vazio') && linha.vazioTexto) {
       it('sem erro e vazio de verdade: aí sim mostra o vazio', async () => {
         H.estado = 'vazio';
-        linha.preparar('vazio');
+        linha.preparar?.('vazio');
         const { container } = montar(linha);
 
         await waitFor(() => expect(container.querySelector('[data-talkx-query="empty"]')).toBeTruthy());
         expect(screen.getByText(linha.vazioTexto!)).toBeTruthy();
-        expect(screen.queryByText(ERRO)).toBeNull();
+        expect(screen.queryByText(ERRO_RE)).toBeNull();
       });
     }
   });

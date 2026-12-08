@@ -179,14 +179,20 @@ assert_last_definer 'RPC dashboard_kpi' \
 assert_last_definer 'RPC dashboard_hourly_volume' \
   '20260925221406_dashboard_fix_p_agent_uuid_perf_and_fanout.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_hourly_volume|ALTER FUNCTION[^;]*public\.dashboard_hourly_volume|DROP FUNCTION[^;]*public\.dashboard_hourly_volume)'
-# DASH-024 (20261129171000_dash024_estoque_x_fluxo.sql) separou ESTOQUE de FLUXO; depois
-# dela DASH-013 (20261204080000) e DASH-051 (20261204180000) redefiniram a mesma RPC, e
-# esta ultima e a definicao VIGENTE. As tres sao autocontidas (so o CREATE OR REPLACE de
-# dashboard_contact_counts) e entram na cadeia aplicada abaixo, para o teste provar o
-# contrato de hoje. Todas preservam a trava E33 (is_admin_or_supervisor +
-# get_profile_id_for_user), SET search_path e o filtro deleted_at IS NULL.
+# DASH-024 (20261129171000_dash024_estoque_x_fluxo.sql) separou ESTOQUE de FLUXO. O corpo preserva a trava E33 (is_admin_or_supervisor
+# + get_profile_id_for_user), SET search_path e o filtro deleted_at IS NULL; muda so
+# os filtros de data do fluxo e o myActive pela resolucao de perfil.
+# DASH-051 (20261204180000_dash051_sla_rate_elegibilidade.sql) redefine a mesma RPC
+# para corrigir o denominador do slaRate por fila, mas levou junto o card "Fila"
+# para o recorte de `estoque` (zerava para o agente). 20261204193000 restaura a
+# CTE `fila` da DASH-013 por cima da DASH-051 e passa a ser a definicao vigente.
+# A versao vigente e a que junta DASH-013 + DASH-051
+# (20261206235500); as duas migrations de origem ficam antes dela no historico.
+# DASH-024, DASH-013 e DASH-051 sao autocontidas (so o CREATE OR REPLACE de
+# dashboard_contact_counts) e entram na cadeia aplicada abaixo, para o teste
+# provar o contrato de hoje. Todas preservam a trava E33.
 assert_last_definer 'RPC dashboard_contact_counts' \
-  '20261204180000_dash051_sla_rate_elegibilidade.sql' \
+  '20261206235500_dash013_dash051_contagens_convivem.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
 
 # DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de

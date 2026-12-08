@@ -107,7 +107,7 @@ export function TalkXCampaignRevenueCard({
       </div>
 
       {isError ? (
-        <TalkXErrorState entity="conversões da campanha" onRetry={onRetry} />
+        <TalkXErrorState entity="as conversões da campanha" onRetry={onRetry} />
       ) : (
         <>
           <div className="grid grid-cols-3 gap-3">

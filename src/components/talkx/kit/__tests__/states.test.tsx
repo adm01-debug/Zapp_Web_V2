@@ -82,7 +82,7 @@ describe('Estados do kit (prancha 17)', () => {
   it('TalkXErrorState entity=campanhas — titulo literal, onRetry e "Ver detalhes" revela error.message', () => {
     const onRetry = vi.fn();
     const error = new Error('Falha exclusiva de rede: servidor X007 indisponivel');
-    render(<TalkXErrorState entity="campanhas" error={error} onRetry={onRetry} />);
+    render(<TalkXErrorState entity="as campanhas" error={error} onRetry={onRetry} />);
 
     const region = screen.getByRole('alert');
     expect(norm(region.textContent)).toContain('Nao foi possivel carregar as campanhas');
@@ -144,7 +144,7 @@ describe('Estados do kit (prancha 17)', () => {
     expect(screen.getByRole('status')).toBeInTheDocument();
     unmount();
 
-    render(<TalkXErrorState entity="campanhas" error={new Error('x')} />);
+    render(<TalkXErrorState entity="as campanhas" error={new Error('x')} />);
     expect(screen.getByRole('alert')).toBeInTheDocument();
   });
 });

@@ -1,6 +1,6 @@
 # X083 — Colunas canal/ícone/mídia/interativo/arquivo
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (migration aditiva em 20261011000020, UI em TalkXTemplateEditor/TalkXMediaDropzone)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -13,6 +13,10 @@ Colunas canal/ícone/mídia/interativo/arquivo.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
+- **Conferência de 06/12/2026 (byte-a-byte)**: entregue por outro trabalho, sem depender deste:
+  - banco: `supabase/migrations/20261011000020_talkx_templates_channel_media_archive.sql` — `channel` (com `CHECK channel = 'whatsapp'`), `icon` (≤16 chars), `interactive`, `media_file_name`, `media_size_bytes`, `media_width`, `media_height` e `archived_at`, todas em `talkx_templates` e idempotentes;
+  - UI: `src/components/talkx/TalkXMediaDropzone.tsx` (arquivo/mídia), `TalkXTemplateEditor.tsx` (canal/ícone/interativo) e `src/components/talkx/templateActionsMenu.ts` (arquivar);
+  - testes: `TalkXTemplateEditor.uploadMidia.test.tsx`, `TalkXMediaDropzone.test.tsx`, `TalkXTemplates.acoesTemplate.test.tsx`.
 - **Planejado**: Migration aditiva
 - **Existe hoje** (evidência da auditoria): Mídia por URL legada
 - **Falta**: Migration

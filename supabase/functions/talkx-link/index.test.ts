@@ -505,6 +505,46 @@ Deno.test("POST com value acima do teto (erro da RPC) devolve 422 sem vazar text
   assert(!JSON.stringify(body).includes("exceeds_max"), `vazou texto do banco: ${JSON.stringify(body)}`);
 });
 
+// ── `source` da conversão (melhoria vinda da branch
+// `claude/fix-talkx-conversao-source-261128-2333`, commit 109060eaa) ────────
+// Lista literal do CHECK `talkx_conversions_source_check` no banco oficial,
+// conferida ao vivo com `pg_get_constraintdef` em 02/12/2026. Se o banco mudar e
+// esta lista não, o teste do default abaixo acusa.
+const SOURCES_ACEITAS_NO_BANCO = ["whatsapp", "manual", "import", "api", "checkout", "deal"];
+
+Deno.test("POST sem source grava com 'deal' (venda fechada informada por sistema externo)", async () => {
+  const supabase = makeFakeSupabase({
+    recipientRow: { campaign_id: "camp-1" },
+    conversionResult: { status: "recorded", id: "conv-1" },
+  });
+  const req = await makePost({ action: "convert", recipient_id: "rec-1", value: 990, external_ref: "venda-1" });
+  const res = await handleTalkxLink(req, { supabase, env: makeEnv() });
+  assert(res.status === 200, `status ${res.status} != 200`);
+  const call = supabase.rpcCalls.find((c) => c.fn === "record_talkx_conversion");
+  assert(call !== undefined, "record_talkx_conversion não chamada");
+  assert(call!.args.p_source === "deal", `p_source ${String(call!.args.p_source)} != deal`);
+  assert(SOURCES_ACEITAS_NO_BANCO.includes(call!.args.p_source as string), "default fora da lista do banco");
+});
+
+Deno.test("POST com source inválido devolve 400 com a lista aceita, sem chamar a RPC", async () => {
+  const supabase = makeFakeSupabase({ recipientRow: { campaign_id: "camp-1" } });
+  for (const source of ["webhook", "", 42]) {
+    const req = await makePost({ action: "convert", recipient_id: "rec-1", external_ref: "venda-2", source });
+    const res = await handleTalkxLink(req, { supabase, env: makeEnv() });
+    assert(res.status === 400, `source ${JSON.stringify(source)}: status ${res.status} != 400`);
+    const body = await res.json();
+    assert(body.error === "invalid_source", `erro errado: ${JSON.stringify(body)}`);
+    assert(
+      JSON.stringify(body.accepted) === JSON.stringify(SOURCES_ACEITAS_NO_BANCO),
+      `lista aceita divergente do banco: ${JSON.stringify(body.accepted)}`,
+    );
+  }
+  assert(
+    supabase.rpcCalls.filter((c) => c.fn === "record_talkx_conversion").length === 0,
+    "source inválido não pode chegar à RPC",
+  );
+});
+
 // ── [refazer 1+2] GET com token opaco (?r=<token>) ──────────────────────────
 // O token é montado literalmente aqui (o teste NÃO importa função do
 // handler): UUID cifrado com máscara SHA-256(secret + "|talkx-track-enc-v1")

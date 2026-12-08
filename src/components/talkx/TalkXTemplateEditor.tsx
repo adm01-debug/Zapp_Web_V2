@@ -11,7 +11,9 @@ import { Badge } from '@/components/ui/badge';
 import { PrimaryButton, GhostButton, Pill } from '@/components/dashboard/overview/DashboardCard';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-import { useTalkXTemplates, type TalkXTemplate, type TemplateInput, type TemplateVariant } from '@/hooks/integrations/useTalkXTemplates';
+import { useTalkXTemplates, type TalkXTemplate, type TemplateInput, type TemplateVariant, type TemplateVariantInput } from '@/hooks/integrations/useTalkXTemplates';
+import { TalkXInteractiveEditor } from './TalkXInteractiveEditor';
+import { hydrateTalkxInteractive, validateTalkxInteractive, type TalkxInteractive } from './talkxInteractive';
 import { TalkXQueryBoundary } from './kit/states';
 import {
   useTalkXTemplateLibraryStats,
@@ -30,6 +32,7 @@ import { useTalkX } from '@/hooks/integrations/useTalkX';
 import { KpiCard } from './kit/kpi';
 import { PRESETS_DO_PRODUTO } from './kit/dialogPresets';
 import { useTalkXConfirm } from './kit/useTalkXConfirm';
+import { TalkXTemplateApprovalControl } from './TalkXTemplateApprovalControl';
 import {
   IconTile, RailCard, TalkXSkeletonRows, TEMPLATE_CATEGORIES, TEMPLATE_STATUS,
   VARIABLE_KEYS, personalizePreview, fmtInt,
@@ -77,15 +80,17 @@ interface Props {
   onClose: () => void;
   /** X091 — clique do widget "Em andamento" abre o monitor da campanha. */
   onOpenMonitor?: (campaignId: string) => void;
+  /** X090 — troca de status pela RPC (aprovador guardado no banco). */
+  onApprovalStatus?: (templateId: string, status: 'draft' | 'review' | 'approved', reason: string | null) => void;
 }
 
 export function TalkXTemplateEditor({
   templates, isLoading, isError = false, error = null, onRetry, editing, initialTtab = 'conteudo',
-  onActiveTemplateChange, onClose, onOpenMonitor,
+  onActiveTemplateChange, onClose, onOpenMonitor, onApprovalStatus,
 }: Props) {
   const {
     createTemplate, updateTemplate, duplicateTemplate, fetchVersionHistory, fetchVariants,
-    saveVariant, deleteVariant, countVariantRecipients,
+    saveVariant, deleteVariant, saveVariantsBatch, countVariantRecipients,
   } = useTalkXTemplates();
   const messageEditorRef = useRef<TalkXMessageEditorHandle>(null);
   const { confirmar, dialogo } = useTalkXConfirm();
@@ -126,6 +131,9 @@ export function TalkXTemplateEditor({
   const [eTagInput, setETagInput] = useState('');
   const [eCustomVars, setECustomVars] = useState<string[]>(editing?.custom_variables ?? []);
   const [eCustomVarInput, setECustomVarInput] = useState('');
+  // X098 — nota da versão: o backend já a gravava (updateTemplate -> RPC de snapshot
+  // com `p_note`) e o histórico já devolvia, mas nenhuma tela pedia nem mostrava.
+  const [eVersionNote, setEVersionNote] = useState('');
   // E47: test sheet — a janela é a MESMA do cartão/lista (`TalkXTemplateTestDialog`),
   // que escolhe a conexão (o `talkx-send` exige `connectionId`).
   const [showTest, setShowTest] = useState(false);
@@ -135,7 +143,7 @@ export function TalkXTemplateEditor({
   const [versions, setVersions] = useState<Array<{
     id: string; template_id: string; version_number: number; name: string; description: string | null; content: string;
     category: string; status: string; media_url: string|null; media_type: string|null;
-    tags: string[]; custom_variables: string[]; created_at: string;
+    tags: string[]; custom_variables: string[]; created_at: string; note: string | null;
   }>>([]);
   const [loadingVersions, setLoadingVersions] = useState(false);
   // Sub-aba que o ENDEREÇO pediu: ela segue aberta quando a biblioteca lateral troca de
@@ -175,6 +183,8 @@ export function TalkXTemplateEditor({
   const { stats: libStats } = useTalkXTemplateLibraryStats(30, 3);
   const [statsDias, setStatsDias] = useState(30);
   const { stats: templateStats } = useTalkXTemplateStats(activeTemplateId, statsDias);
+  // X096: botoes/enquete do template (coluna `interactive` de talkx_templates).
+  const [eInteractive, setEInteractive] = useState<TalkxInteractive | null>(() => hydrateTalkxInteractive(editing?.interactive));
 
   // X091 — widget "Em andamento" do cabeçalho: a campanha em envio MAIS RECENTE
   // (`status='sending'`, por `started_at`). Sem campanha em envio ele não aparece.
@@ -222,7 +232,21 @@ export function TalkXTemplateEditor({
       || eMediaUrl !== (activeTemplate.media_url ?? '')
       || eMediaType !== (activeTemplate.media_type ?? '')
       || JSON.stringify(eCustomVars) !== JSON.stringify(activeTemplate.custom_variables ?? [])
+      || JSON.stringify(eInteractive) !== JSON.stringify(hydrateTalkxInteractive(activeTemplate.interactive))
     : eName.trim().length > 0 || eContent.trim().length > 0;
+
+  // X098 — "proteção de alterações": o editor já confirmava a troca de template,
+  // mas fechar/recarregar a aba perdia tudo em silêncio. O aviso nativo do
+  // navegador só aparece com alteração pendente.
+  useEffect(() => {
+    if (!isDirty) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [isDirty]);
 
   const save = async () => {
     if (saving) return;
@@ -235,6 +259,11 @@ export function TalkXTemplateEditor({
       toast.error('Envie um arquivo ou informe uma URL de mídia HTTPS válida.');
       return;
     }
+    const interactiveValidation = validateTalkxInteractive(eInteractive);
+    if (!interactiveValidation.ok) {
+      toast.error(interactiveValidation.errors[0] ?? 'Revise os botoes/enquete do template.');
+      return;
+    }
     setSaving(true);
     const payload: TemplateInput = {
       name: eName, description: eDesc || null, category: eCat, content: eContent,
@@ -242,11 +271,12 @@ export function TalkXTemplateEditor({
       media_type: eHasMedia && eMediaType ? eMediaType : null,
       tags: eTags, status: eStatus,
       custom_variables: eCustomVars,
+      interactive: (eInteractive ?? null) as TemplateInput['interactive'],
     };
     try {
       if (activeTemplateId) {
         if (!expectedUpdatedAt) throw new Error('Versão do template indisponível; reabra o editor');
-        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload });
+        await updateTemplate.mutateAsync({ id: activeTemplateId, expectedUpdatedAt, ...payload, note: eVersionNote.trim() || null });
       }
       else await createTemplate.mutateAsync(payload);
       onClose();
@@ -275,6 +305,7 @@ export function TalkXTemplateEditor({
     setEName(t.name); setEDesc(t.description ?? ''); setECat(t.category);
     setEContent(t.content); setEMediaUrl(t.media_url ?? ''); setEMediaType(t.media_type ?? '');
     setEHasMedia(!!t.media_url); setEStatus(t.status); setETags(t.tags ?? []); setECustomVars(t.custom_variables ?? []);
+    setEInteractive(hydrateTalkxInteractive(t.interactive));
     if (manterVariacoes) void loadVariants(t.id);
     if (manterHistorico) void fetchVersions(t.id);
   };
@@ -331,6 +362,58 @@ export function TalkXTemplateEditor({
     if (ttab === 'historico') void buscasRef.current.versoes(editingId);
   }, [editingId]);
 
+  /** Distribui 100% entre as variantes, dando o resto da divisao as primeiras. */
+  const rebalancearPesos = (lista: TemplateVariant[]): TemplateVariant[] => {
+    const base = Math.floor(100 / Math.max(lista.length, 1));
+    const resto = 100 - base * lista.length;
+    return lista.map((variante, index) => ({ ...variante, weight: base + (index < resto ? 1 : 0) }));
+  };
+
+  /**
+   * X085: grava o conjunto inteiro numa transacao. A soma dos pesos e a contagem de
+   * variantes sao validadas aqui porque a RPC recusa conjunto que nao soma 100 — o
+   * aviso aparece na hora em que o agente mexe no peso, nao num erro cru depois.
+   */
+  const salvarConjunto = async (
+    templateId: string,
+    proximas: TemplateVariant[],
+    novo?: TemplateVariantInput,
+  ): Promise<boolean> => {
+    setSavingVariant(true);
+    try {
+      const payload: TemplateVariantInput[] = [
+        ...proximas.map((variante) => ({
+          id: variante.id,
+          label: variante.label,
+          content: variante.content,
+          media_url: variante.media_url,
+          media_type: variante.media_type,
+          weight: variante.weight,
+        })),
+        ...(novo ? [novo] : []),
+      ];
+      if (payload.length <= 1) {
+        // Conjunto de 1 nao e A/B (a RPC so aceita 0, 2 ou 3): e o primeiro passo do
+        // teste, em que so existe a variante A.
+        for (const item of payload) {
+          await saveVariant(templateId, { template_id: templateId, ...item });
+        }
+      } else {
+        await saveVariantsBatch(templateId, payload);
+      }
+      if (!isActiveOrigin(templateId)) return false;
+      await loadVariants(templateId);
+      return true;
+    } catch (error) {
+      if (isActiveOrigin(templateId)) {
+        toast.error(error instanceof Error ? error.message : 'Nao foi possivel salvar as variantes.');
+      }
+      return false;
+    } finally {
+      if (isActiveOrigin(templateId)) setSavingVariant(false);
+    }
+  };
+
   const removeVariant = async (variant: TemplateVariant) => {
     const templateId = variant.template_id;
     if (!isActiveOrigin(templateId)) return;
@@ -346,22 +429,27 @@ export function TalkXTemplateEditor({
       if (!isActiveOrigin(templateId)) return;
     }
 
-    await deleteVariant(variant.id);
+    const restantes = rebalancearPesos(variants.filter((item) => item.id !== variant.id));
+    const soRemoverEsta = restantes.length === 0 || restantes.some((item) => item.template_id !== templateId);
+    if (soRemoverEsta) {
+      await deleteVariant(variant.id);
+      if (!isActiveOrigin(templateId)) return;
+    } else if (!(await salvarConjunto(templateId, restantes))) {
+      return;
+    }
     if (!isActiveOrigin(templateId)) return;
-    setVariants((current) => current.filter((item) => item.id !== variant.id));
+    setVariants(restantes);
   };
 
   const saveActiveVariant = async (variant: TemplateVariant) => {
     const templateId = variant.template_id;
     if (!isActiveOrigin(templateId)) return;
-    setSavingVariant(true);
-    try {
-      if (!isActiveOrigin(templateId)) return;
-      await saveVariant(templateId, variant);
-      if (!isActiveOrigin(templateId)) return;
-    } finally {
-      if (isActiveOrigin(templateId)) setSavingVariant(false);
-    }
+    // O conjunto em tela ja carrega a alteracao; salvar so a variante mexida deixaria
+    // os pesos somando != 100 no banco, que e o estado invalido que a RPC recusa.
+    const conjunto = variants.some((item) => item.id === variant.id)
+      ? variants.map((item) => (item.id === variant.id ? { ...item, ...variant } : item))
+      : [variant];
+    await salvarConjunto(templateId, conjunto);
   };
 
   const addVariant = async () => {
@@ -376,27 +464,20 @@ export function TalkXTemplateEditor({
 
     setSavingVariant(true);
     try {
-      for (let index = 0; index < variants.length; index++) {
-        if (!isActiveOrigin(templateId)) return;
-        await saveVariant(templateId, {
-          ...variants[index],
-          weight: baseWeight + (index < extraWeight ? 1 : 0),
-        });
-        if (!isActiveOrigin(templateId)) return;
-      }
-
-      if (!isActiveOrigin(templateId)) return;
-      await saveVariant(templateId, {
-        template_id: templateId,
+      const rebalanceadas = variants.map((variante, index) => ({
+        ...variante,
+        weight: baseWeight + (index < extraWeight ? 1 : 0),
+      }));
+      // Uma chamada so: ou o conjunto novo (com as rotulas A/B/C e os pesos somando
+      // 100) fica inteiro no banco, ou nada muda.
+      const gravou = await salvarConjunto(templateId, rebalanceadas, {
         label: nextLabel,
         content: eContent,
         media_url: null,
         media_type: null,
         weight: baseWeight + (variants.length < extraWeight ? 1 : 0),
       });
-      if (!isActiveOrigin(templateId)) return;
-      await loadVariants(templateId);
-      if (!isActiveOrigin(templateId)) return;
+      if (!gravou || !isActiveOrigin(templateId)) return;
     } catch {
       if (!isActiveOrigin(templateId)) return;
       try {
@@ -419,6 +500,7 @@ export function TalkXTemplateEditor({
     setEStatus(v.status as 'draft'|'review'|'approved');
     setEMediaUrl(v.media_url ?? ''); setEMediaType(v.media_type ?? ''); setEHasMedia(!!v.media_url);
     setETags(v.tags ?? []); setECustomVars(v.custom_variables ?? []);
+    setEInteractive(hydrateTalkxInteractive(activeTemplate?.interactive));
     setShowVersions(false);
   };
 
@@ -482,6 +564,7 @@ export function TalkXTemplateEditor({
                 <div className="min-w-0">
                   <p className="text-2xs font-semibold text-foreground">v{v.version_number} · {v.name.slice(0, 20)}</p>
                   <p className="text-3xs text-muted-foreground">{new Date(v.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</p>
+                  {v.note && <p className="text-3xs text-foreground-secondary line-clamp-2">{v.note}</p>}
                 </div>
                 <button type="button" onClick={() => { void restoreVersion(v); }} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
               </div>
@@ -624,6 +707,16 @@ export function TalkXTemplateEditor({
               <GhostButton icon={Copy} onClick={() => { duplicateTemplate.mutate(activeTemplate ?? editing); onClose(); }}>Duplicar</GhostButton>
             )}
             <GhostButton icon={Send} onClick={() => setShowTest(true)}>Testar</GhostButton>
+            {activeTemplateId && (
+              <Input
+                value={eVersionNote}
+                onChange={(e) => setEVersionNote(e.target.value)}
+                placeholder="Nota desta versão (opcional)"
+                aria-label="Nota desta versão"
+                maxLength={200}
+                className="h-8 w-[220px] bg-input/40 border-border/70 text-2xs"
+              />
+            )}
             <PrimaryButton
               icon={saving ? undefined : Check}
               onClick={save}
@@ -645,12 +738,17 @@ export function TalkXTemplateEditor({
                 <SelectContent>{TEMPLATE_CATEGORIES.map((c) => <SelectItem key={c} value={c} className="capitalize">{c}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div>
-              <Label htmlFor="talkx-template-status" className="text-xs text-foreground-secondary">Status</Label>
-              <Select value={eStatus} onValueChange={(v) => setEStatus(v as 'draft' | 'review' | 'approved')}>
-                <SelectTrigger id="talkx-template-status" className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
-                <SelectContent>{Object.entries(TEMPLATE_STATUS).map(([v, m]) => <SelectItem key={v} value={v}>{m.label}</SelectItem>)}</SelectContent>
-              </Select>
+            <div className="space-y-1.5">
+              <span className="text-xs text-foreground-secondary">Status</span>
+              {/* X090 — o select livre saiu: aprovar exige papel e rastro. */}
+              {activeTemplate ? (
+                <TalkXTemplateApprovalControl
+                  template={activeTemplate}
+                  onStatus={({ id, status, reason }) => onApprovalStatus?.(id, status, reason ?? null)}
+                />
+              ) : (
+                <p className="text-xs text-muted-foreground">Salve o template primeiro para enviar para revisão.</p>
+              )}
             </div>
           </div>
 
@@ -713,6 +811,14 @@ export function TalkXTemplateEditor({
             {eHasMedia && <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange} disabled={saving} />}
           </div>
 
+
+          {/* X096: botões/enquete do template — gravados na coluna `interactive`
+              e levados automaticamente para a campanha ao usar o template. */}
+          <div>
+            <p className="text-xs text-foreground-secondary mb-1.5">Botões e enquete</p>
+            <p className="text-2xs text-muted-foreground mb-2">Anexe até 3 botões ou uma enquete a esta mensagem. Ao escolher o template na campanha, eles vêm junto.</p>
+            <TalkXInteractiveEditor value={eInteractive} onChange={setEInteractive} messageBody={eContent} disabled={saving} />
+          </div>
 
           {/* E45: Variaveis customizadas */}
           <div>

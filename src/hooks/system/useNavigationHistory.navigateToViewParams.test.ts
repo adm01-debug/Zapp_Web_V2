@@ -48,8 +48,24 @@ describe('navigateToView — parâmetros extras', () => {
     expect(param('emailTo')).toBe('maria@test.com');
   });
 
-  it('descarta emailContact que não é UUID e chave fora da lista', () => {
-    navigateToView('email-chat', {
+  // ES-30 — "Abrir no CRM" grava a empresa pesquisada no CRM 360.
+  it('grava crmCompany aparado e descarta valor vazio ou gigante', () => {
+    window.history.replaceState(null, '', '/?view=inbox');
+
+    navigateToView('crm360', { crmCompany: '  ACME Ltda  ' });
+    expect(param('view')).toBe('crm360');
+    expect(param('crmCompany')).toBe('ACME Ltda');
+
+    // Não é "vazio apaga": valor descartado pelo saneador mantém o que já estava na URL.
+    window.history.replaceState(null, '', '/?view=inbox&crmCompany=ACME');
+    navigateToView('crm360', { crmCompany: '   ' });
+    expect(param('crmCompany')).toBe('ACME');
+
+    navigateToView('crm360', { crmCompany: 'x'.repeat(121) });
+    expect(param('crmCompany')).toBe('ACME');
+  });
+
+  it('descarta emailContact que não é UUID e chave fora da lista', () => {    navigateToView('email-chat', {
       emailContact: 'nao-e-uuid',
       emailTo: 'maria@test.com',
       // chave desconhecida tem de ser ignorada

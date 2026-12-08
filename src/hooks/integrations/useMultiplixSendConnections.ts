@@ -17,6 +17,12 @@ import { withoutTestFixtureConnections } from '@/lib/whatsapp/sendConnection';
 export interface MultiplixSendConnection {
   id: string;
   name: string;
+  /**
+   * E37: `whatsapp_connections.instance_id` — o identificador que a Evolution e
+   * `departments.whatsapp_instance_id` usam. O `id` e a chave da linha, nao serve
+   * para ligar o departamento ao numero.
+   */
+  instance_id: string | null;
   capabilities: Record<string, unknown>;
 }
 
@@ -41,6 +47,7 @@ export async function fetchMultiplixSendConnections(): Promise<MultiplixSendConn
   const toOption = (c: (typeof connections)[number]): MultiplixSendConnection => ({
     id: c.id,
     name: c.name,
+    instance_id: c.instance_id ?? null,
     capabilities: asCapabilities(c.capabilities),
   });
 

@@ -45,11 +45,14 @@ export function useWizardAudienceSummary(ed: WizardAudienceInput): WizardAudienc
   const hasRules = completeRules.groups.some((group) => group.rules.length > 0);
   const summarySegmentIds = ed.audienceSource === 'segment' ? ed.segmentIds : [];
   const hasSegments = summarySegmentIds.length > 0;
-  const summaryEnabled = (ed.audienceSource === 'contacts' && hasRules) || hasSegments;
+  // X125: a origem CRM 360 sempre tem resumo (o universo vinculado), com ou sem filtro.
+  const isCrm360 = ed.audienceSource === 'crm360';
+  const summaryEnabled = (ed.audienceSource === 'contacts' && hasRules) || hasSegments || isCrm360;
   // Mesma chave de consulta de sempre: rail, Entrega e Revisão dividem o cache (sem RPC extra).
   const summary = useTalkXCampaignSummary({
     rules: ed.audienceSource === 'contacts' ? completeRules : null,
     segmentIds: hasSegments ? summarySegmentIds : null,
+    crm360: isCrm360,
     enabled: summaryEnabled,
   });
   const manualCount = ed.audienceSource === 'contacts' ? ed.selectedContacts.length : 0;

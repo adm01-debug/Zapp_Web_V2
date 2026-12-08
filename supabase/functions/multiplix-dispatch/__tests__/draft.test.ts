@@ -72,6 +72,7 @@ interface Mutation {
 interface FakeState {
   dispatches: Doc[];
   profiles: Doc[];
+  blocks: Doc[];
   /** Permissoes de PUBLICO concedidas (`multiplix.audience.*`). Vazio = 403. */
   permissions: string[];
   isAdmin: boolean;
@@ -88,6 +89,7 @@ interface FakeState {
 function makeState(overrides: Partial<FakeState> = {}): FakeState {
   return {
     dispatches: [],
+    blocks: [],
     profiles: [
       { id: PROFILE, user_id: AUTH_USER },
       { id: OTHER_PROFILE, user_id: OTHER_USER },
@@ -110,12 +112,15 @@ function makeSupabase(state: FakeState) {
   const tables: Record<string, Doc[]> = {
     multiplix_dispatches: state.dispatches,
     profiles: state.profiles,
+    // F79: o rascunho nasce com o bloco de texto (fonte do envio).
+    multiplix_blocks: state.blocks,
   };
 
   function from(table: string) {
     const rows = tables[table] ?? (tables[table] = []);
     let op: Mutation['op'] | 'select' = 'select';
     let payload: unknown = null;
+    let limit: number | null = null;
     const filters: Array<[string, unknown]> = [];
 
     const matching = () => rows.filter((r) => filters.every(([c, v]) => r[c] === v));
@@ -140,14 +145,34 @@ function makeSupabase(state: FakeState) {
       return targets;
     };
 
-    const finish = () => {
+    const finishRows = (): Doc[] => {
       // Falha de BANCO na leitura: nao pode virar "nao encontrado".
       if (op === 'select' && state.failReadsOn === table) {
-        return { data: null, error: { message: 'db down (teste)', code: '08006' } };
+        throw { message: 'db down (teste)', code: '08006' };
       }
-      const out = run();
+      return run();
+    };
+
+    const finish = () => {
+      let out: Doc[];
+      try {
+        out = finishRows();
+      } catch (e) {
+        return { data: null, error: e as { message: string; code: string } };
+      }
       if (out.length > 1) return { data: null, error: { code: 'PGRST116', message: 'multiple rows' } };
       return { data: out.length ? out[0] : null, error: null };
+    };
+
+    /** Lista (sem `.maybeSingle()`): `.limit()` awaited, como o handler faz. */
+    const finishList = () => {
+      let out: Doc[];
+      try {
+        out = finishRows();
+      } catch (e) {
+        return { data: null, error: e as { message: string; code: string } };
+      }
+      return { data: limit === null ? out : out.slice(0, limit), error: null };
     };
 
     const api = {
@@ -178,9 +203,15 @@ function makeSupabase(state: FakeState) {
         return api;
       },
       order: () => api,
-      limit: () => api,
+      limit: (n: number) => {
+        limit = n;
+        return api;
+      },
       range: () => api,
       maybeSingle: () => Promise.resolve(finish()),
+      // `await supabase.from(t).select(c).eq(...).limit(1)` devolve a LISTA.
+      then: (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) =>
+        Promise.resolve(finishList()).then(resolve, reject),
     };
     return api;
   }
@@ -585,4 +616,87 @@ Deno.test('MX08 draft.create: teto de destinatarios (F17) continua nomeado com c
   const out = await body(res);
   assert(out.error === 'multiplix_over_recipient_limit', `codigo nomeado esperado, veio ${JSON.stringify(out)}`);
   assert(out.count === 3 && out.limit === 2, `contagem/limite do teto: ${JSON.stringify(out)}`);
+});
+
+// ---------------------------------------------------------------------------
+// F79 — o rascunho NASCE com o bloco de texto.
+//
+// Prova do defeito (migration 20261001341230_f51, L200-210): o `confirm` exige
+// `count(*) FROM multiplix_blocks > 0` e levanta `multiplix_confirm_no_blocks`;
+// o envio materializa de `multiplix_blocks`, nunca de `message_template`. Como o
+// `draft.create` so gravava `message_template`, TODO rascunho nascia inutil:
+// previa e validacao vazias e "Salvar e iniciar agora" falhando sempre.
+// ---------------------------------------------------------------------------
+
+const blockInserts = (state: FakeState) =>
+  state.mutations.filter((m) => m.table === 'multiplix_blocks' && m.op === 'insert');
+
+Deno.test('F79 draft.create: cria UM bloco de texto com o texto do operador (senao o confirm recusa)', async () => {
+  const state = makeState();
+  const res = await handleDraftCreate(
+    makeCtx(state, createPayload({ message_template: 'Oi {{empresa}}' }), 'draft.create'),
+    bridge(SINGU_ROWS),
+  );
+  assert(res.status === 200, `draft.create deveria ser 200, veio ${res.status}`);
+  const inserted = blockInserts(state);
+  assert(inserted.length === 1, `deveria inserir exatamente 1 bloco, veio ${inserted.length}`);
+  assert(
+    (inserted[0].payload as Doc).content !== undefined,
+    'o bloco precisa do content (fonte da previa/validacao/envio)',
+  );
+  const payload = inserted[0].payload as Doc;
+  assert(
+    JSON.stringify(payload.content) === JSON.stringify({ text: 'Oi {{empresa}}' }),
+    `o bloco deve levar o texto composto, veio ${JSON.stringify(payload.content)}`,
+  );
+  assert(payload.block_type === 'text', `block_type deve ser text, veio ${String(payload.block_type)}`);
+  assert(payload.block_order === 1, `block_order deve ser 1, veio ${String(payload.block_order)}`);
+  assert(payload.dispatch_id === NEW_DISPATCH, `o bloco pertence ao disparo criado, veio ${String(payload.dispatch_id)}`);
+  assert(state.blocks.length === 1, 'o bloco deveria existir no banco');
+});
+
+Deno.test('F79 draft.create: rascunho que JA tem bloco nao ganha duplicata (idempotente)', async () => {
+  const state = makeState({ blocks: [{ id: DISPATCH, dispatch_id: NEW_DISPATCH, block_type: 'media' }] });
+  const res = await handleDraftCreate(makeCtx(state, createPayload(), 'draft.create'), bridge(SINGU_ROWS));
+  assert(res.status === 200, `draft.create deveria ser 200, veio ${res.status}`);
+  assert(blockInserts(state).length === 0, 'nunca um segundo bloco: o disparo ja tinha mensagem');
+  assert(state.blocks.length === 1, `o bloco existente permanece intacto, veio ${state.blocks.length}`);
+});
+
+Deno.test('F79 draft.create: falha ao ler os blocos vira 502, nao rascunho sem mensagem', async () => {
+  const state = makeState({ failReadsOn: 'multiplix_blocks' });
+  let thrown: unknown = null;
+  try {
+    await handleDraftCreate(makeCtx(state, createPayload(), 'draft.create'), bridge(SINGU_ROWS));
+  } catch (error) {
+    thrown = error;
+  }
+  assert(thrown !== null, 'erro de banco nos blocos deve subir como DispatchError');
+  const err = thrown as { code?: string; status?: number };
+  assert(err.status === 502, `deve ser 502, veio ${String(err.status)}`);
+  assert(err.code === 'MULTIPLIX_BLOCKS_ENSURE', `codigo nomeado, veio ${String(err.code)}`);
+  assert(blockInserts(state).length === 0, 'nenhum bloco meio-escrito');
+});
+
+Deno.test('F79 draft.update: aceita message_template (espelho do bloco) e o aplica no patch', async () => {
+  const state = makeState({ dispatches: [{ id: DISPATCH, status: 'draft', created_by: PROFILE, message_template: 'antigo' }] });
+  const res = await handleDraftUpdate(
+    makeCtx(state, { dispatch_id: DISPATCH, message_template: 'Oi {{empresa}} novo' }, 'draft.update'),
+  );
+  assert(res.status === 200, `draft.update com message_template deveria ser 200, veio ${res.status}`);
+  const update = state.mutations.find((m) => m.table === 'multiplix_dispatches' && m.op === 'update');
+  assert(update !== undefined, 'deveria atualizar o disparo');
+  assert(
+    (update!.payload as Doc).message_template === 'Oi {{empresa}} novo',
+    `o patch deve levar o texto novo, veio ${JSON.stringify(update!.payload)}`,
+  );
+});
+
+Deno.test('F79 draft.update: `message_template` vazio e recusado (400) e nada e escrito', async () => {
+  const state = makeState({ dispatches: [{ id: DISPATCH, status: 'draft', created_by: PROFILE }] });
+  const res = await handleDraftUpdate(
+    makeCtx(state, { dispatch_id: DISPATCH, message_template: '' }, 'draft.update'),
+  );
+  assert(res.status === 400, `texto vazio deve ser 400, veio ${res.status}`);
+  assert(state.mutations.length === 0, 'nenhuma escrita com payload invalido');
 });

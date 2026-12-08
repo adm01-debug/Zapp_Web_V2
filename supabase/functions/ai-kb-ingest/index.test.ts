@@ -66,7 +66,9 @@ interface Capturas {
   statuses: string[];
   articles: Record<string, unknown>[];
   downloads: string[];
+  /** Inserts por tabela: o mesmo laço grava knowledge_base_articles e knowledge_base_chunks. */
   inserts: number;
+  insertsPorTabela: Record<string, number>;
   links: Record<string, unknown>[];
   deletes: string[];
   roleChecks: string[];
@@ -96,6 +98,7 @@ function clienteFalso(estado: Estado): { supabase: SupabaseClient; capturas: Cap
     articles: [],
     downloads: [],
     inserts: 0,
+    insertsPorTabela: {},
     links: [],
     deletes: [],
     roleChecks: [],
@@ -156,7 +159,8 @@ function clienteFalso(estado: Estado): { supabase: SupabaseClient; capturas: Cap
     };
     builder.insert = (row: Record<string, unknown>) => {
       capturas.inserts += 1;
-      capturas.articles.push(row);
+      capturas.insertsPorTabela[_table] = (capturas.insertsPorTabela[_table] ?? 0) + 1;
+      if (_table === "knowledge_base_articles") capturas.articles.push(row);
       return {
         select: () => ({
           single: () =>
@@ -291,7 +295,7 @@ Deno.test("R2-API-054: documento de texto vira artigo publicado e o arquivo fech
   // O conteúdo foi extraído de verdade...
   assertEquals(capturas.downloads, ["whatsapp-media/kb/manual.md"]);
   // ...virou UM artigo publicado (é o que a IA lê)...
-  assertEquals(capturas.inserts, 1);
+  assertEquals(capturas.insertsPorTabela.knowledge_base_articles ?? 0, 1);
   const artigo = capturas.articles[0];
   assertEquals(artigo.title, "manual");
   assertEquals(artigo.content, texto);
@@ -317,7 +321,7 @@ Deno.test("R2-API-054: formato sem extrator local NÃO vira artigo — fica 'uns
     assertEquals(body.articleId, null);
   });
 
-  assertEquals(capturas.inserts, 0, "nada pode ser publicado como conhecimento");
+  assertEquals(capturas.insertsPorTabela.knowledge_base_articles ?? 0, 0, "nada pode ser publicado como conhecimento");
   assertEquals(capturas.downloads.length, 0, "não vale baixar o que não sabe extrair");
   assertEquals(capturas.statuses, ["processing", "unsupported"]);
 });
@@ -381,7 +385,7 @@ Deno.test("R2-API-054: se só o update completed falha, remove o artigo para nã
   });
 
   assertEquals(capturas.claims, 1, "a reivindicação processing não pode falhar neste teste");
-  assertEquals(capturas.inserts, 1, "o artigo foi criado antes da falha terminal");
+  assertEquals(capturas.insertsPorTabela.knowledge_base_articles ?? 0, 1, "o artigo foi criado antes da falha terminal");
   assertEquals(capturas.deletes, [ARTICLE_ID], "artigo publicado é removido no rollback compensatório");
   assertEquals(capturas.statuses, ["processing", "failed"]);
 });
@@ -561,5 +565,5 @@ Deno.test("IA-133: arquivo com NUL nos primeiros bytes é binário; texto puro s
     const body = await corpo(await handleAiKbIngest(pedido(FILE_ID), { supabase: limpo.supabase }));
     assertEquals(body.status, "completed");
   });
-  assertEquals(limpo.capturas.inserts, 1);
+  assertEquals(limpo.capturas.insertsPorTabela.knowledge_base_articles ?? 0, 1);
 });

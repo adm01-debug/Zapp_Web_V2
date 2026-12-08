@@ -4,6 +4,7 @@ import { ptBR } from 'date-fns/locale';
 import { History, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { type AnalysisData, type AgentPerformance, statusConfig, sentimentConfig, departmentConfig } from './analysisConfigs';
+import { SentimentEmoji } from '@/components/inbox/SentimentIndicator';
 import { type AnalysisFreshnessSource, getAnalysisFreshness, staleLabel } from './analysisFreshness';
 
 interface HistoryItem {
@@ -110,9 +111,12 @@ export function HistoryTab({ analyses, historyLoading, onLoadHistory, messages }
                 </Badge>
               )}
             </div>
-            <Badge variant="outline" className={`text-3xs ${sentimentConfig[item.sentiment]?.color || ''}`}>
-              {item.sentiment_score == null ? '—' : `${item.sentiment_score}%`}
-            </Badge>
+            <div className="flex items-center gap-1">
+              <span data-testid="analise-historico-sentimento"><SentimentEmoji sentiment={item.sentiment} animated={false} /></span>
+              <Badge variant="outline" className={`text-3xs ${sentimentConfig[item.sentiment]?.color || ''}`}>
+                {item.sentiment_score == null ? '—' : `${item.sentiment_score}%`}
+              </Badge>
+            </div>
           </div>
           <p className="line-clamp-2 text-xs leading-relaxed">{item.summary}</p>
           <div className="mt-2 flex items-center gap-1.5">

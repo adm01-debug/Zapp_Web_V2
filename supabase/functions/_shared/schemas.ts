@@ -194,7 +194,8 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
 export const AiAutoTagSchema = z.object({
   contactId: z.string().uuid().optional().nullable(),
   messages: z.array(MessageSchema).max(100).optional(),
-  /** IA-102 — simulação: decide etiquetas/fila sem gravar nada. */
+  // IA-102 — simulação: devolve a classificação e a decisão de fila sem gravar
+  // etiquetas, contato ou notificações (consome a cota de IA normalmente).
   dryRun: z.boolean().optional(),
 });
 

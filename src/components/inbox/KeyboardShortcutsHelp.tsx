@@ -50,10 +50,10 @@ export function KeyboardShortcutsHelp() {
 
         <PopoverContent className="w-72 p-0" align="end">
           <div className="p-3 border-b border-border">
-            <h4 className="font-semibold text-sm text-foreground flex items-center gap-2">
+            <div className="font-semibold text-sm text-foreground flex items-center gap-2">
               <Keyboard className="w-4 h-4" />
               Atalhos de Teclado
-            </h4>
+            </div>
           </div>
           <div className="p-2 space-y-1">
             {inboxShortcuts.map((shortcut) => {

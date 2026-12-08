@@ -11,6 +11,9 @@ import type { CopilotSessionState } from '@/hooks/copilot/useCopilotSession';
 import type { LiveSuggestion } from '@/hooks/copilot/useLiveSuggestions';
 import { DecisionMakerBadge } from './DecisionMakerBadge';
 import { StakeholdersCard } from './StakeholdersCard';
+import { BrindeMeter } from './BrindeMeter';
+import { MissingQuestions } from './MissingQuestions';
+import { StageIndicator } from './StageIndicator';
 
 // ─── Card base ────────────────────────────────────────────────
 interface CardProps {
@@ -61,16 +64,19 @@ export function StageCard({ stage, temperature, collapsed, onToggle }: StageCard
 
   return (
     <CardBase id="stage" title="Etapa da venda" icon={<MapPin className="h-3.5 w-3.5" />} collapsed={collapsed} onToggle={onToggle} badge={badge}>
-      <div className="flex items-center gap-2 pt-1">
-        <span className={cn('rounded px-1.5 py-0.5 text-[11px] font-bold text-white', meta?.dot ?? 'bg-muted')}>
-          {label}
-        </span>
-        {temperature != null && (
-          <span className={cn('ml-auto text-[11px] font-semibold', temperature >= 70 ? 'text-green-500' : temperature >= 40 ? 'text-amber-500' : 'text-muted-foreground')}>
-            {temperature}°
+      {stage && temperature != null ? (
+        // CV-034: mesma informação com a barra de temperatura (0–100 em 10
+        // marcas), que era o desenho do indicador e nunca tinha sido ligada.
+        <div className="pt-1">
+          <StageIndicator stage={stage} temperature={temperature} />
+        </div>
+      ) : (
+        <div className="flex items-center gap-2 pt-1">
+          <span className={cn('rounded px-1.5 py-0.5 text-[11px] font-bold text-white', meta?.dot ?? 'bg-muted')}>
+            {label}
           </span>
-        )}
-      </div>
+        </div>
+      )}
     </CardBase>
   );
 }
@@ -83,14 +89,25 @@ const BRINDE_LABELS: Record<string, string> = {
 
 interface BrindeCardProps {
   brindeState: CopilotSessionState['brinde_state'] | null;
+  brindeEvidence?: CopilotSessionState['brinde_evidence'] | null;
+  stage?: CopilotSessionState['stage'] | null;
+  /** Leva a pergunta sugerida para o campo de mensagem. */
+  onSelectQuestion?: (text: string) => void;
   collapsed: boolean;
   onToggle: () => void;
 }
 
-export function BrindeCard({ brindeState, collapsed, onToggle }: BrindeCardProps) {
+const BRINDE_VAZIO = { B: null, R: null, I: null, N: null, D: null, E: null } as const;
+
+export function BrindeCard({ brindeState, brindeEvidence, stage, onSelectQuestion, collapsed, onToggle }: BrindeCardProps) {
   const filled = brindeState ? BRINDE_LETTERS.filter((l) => brindeState[l]) : [];
+  const estado = brindeState ?? BRINDE_VAZIO;
   const badge = (
-    <span className="ml-auto mr-1 text-[10px] text-muted-foreground">{filled.length}/6</span>
+    <span className="ml-auto mr-1 flex items-center gap-1.5">
+      {/* CV-032: medidor compacto — seis casas que acendem conforme o campo. */}
+      <BrindeMeter state={estado} evidence={brindeEvidence ?? undefined} />
+      <span className="text-[10px] text-muted-foreground">{filled.length}/6</span>
+    </span>
   );
 
   return (
@@ -111,6 +128,15 @@ export function BrindeCard({ brindeState, collapsed, onToggle }: BrindeCardProps
           );
         })}
       </div>
+      {/* CV-033: o que falta perguntar, só sobre as letras ainda vazias. */}
+      {onSelectQuestion && (
+        <MissingQuestions
+          brinde_state={estado}
+          stage={stage ?? 'novo_contato'}
+          onSelectQuestion={onSelectQuestion}
+          className="mt-2"
+        />
+      )}
     </CardBase>
   );
 }

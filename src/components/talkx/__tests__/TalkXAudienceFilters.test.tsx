@@ -149,14 +149,28 @@ describe('X126 · os filtros de audiência (mock 08)', () => {
     expect(limpezasExtras).toHaveBeenCalledTimes(1);
   });
 
-  it('Estágio no funil e RFM (coluna fora do motor) ficam desabilitados com "sem dados ainda"', () => {
+  // X126 (06/12/2026): os dois campos entraram no motor pela migration
+  // `20261206210000` (projeção X037/X040), então deixam de ser "sem dados ainda".
+  it('Estágio no funil e RFM escrevem regra nos campos da projeção', () => {
     render(<Harness />);
 
-    const estagio = within(screen.getByRole('group', { name: 'Estágio no funil' }));
-    const rfm = within(screen.getByRole('group', { name: 'RFM' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Estágio no funil' }), { target: { value: 'negociacao' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'RFM' }), { target: { value: 'campeao' } });
 
-    expect((estagio.getByRole('button', { name: 'sem dados ainda' }) as HTMLButtonElement).disabled).toBe(true);
-    expect((rfm.getByRole('button', { name: 'sem dados ainda' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(textoDaRegra('relationship_stage')).toEqual(['relationship_stage eq negociacao']);
+    expect(textoDaRegra('rfm_segment')).toEqual(['rfm_segment eq campeao']);
+    expect(screen.queryByRole('button', { name: 'sem dados ainda' })).toBeNull();
+  });
+
+  it('"Limpar filtros" apaga também as regras de estágio e RFM', () => {
+    render(<Harness />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Estágio no funil' }), { target: { value: 'negociacao' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'RFM' }), { target: { value: 'campeao' } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }));
+
+    expect(regrasDoCampo('relationship_stage')).toEqual([]);
+    expect(regrasDoCampo('rfm_segment')).toEqual([]);
   });
 
   it('filtro sem dado na base aparece desabilitado com "sem dados ainda", em vez de sumir', () => {
@@ -167,8 +181,10 @@ describe('X126 · os filtros de audiência (mock 08)', () => {
     expect(screen.getByRole('group', { name: 'Vendedor' })).toBeTruthy();
 
     // ...e os que dependem de dado da base ficam desabilitados, não somem.
+    // X126: estágio e RFM passaram a ter controle próprio, então sobram 2 desabilitados
+    // (Empresa e Vendedor, que dependem da base carregada).
     const desabilitados = screen.getAllByRole('button', { name: 'sem dados ainda' }) as HTMLButtonElement[];
-    expect(desabilitados).toHaveLength(4);
+    expect(desabilitados).toHaveLength(2);
     expect(desabilitados.every((botao) => botao.disabled)).toBe(true);
     expect(screen.queryByRole('checkbox')).toBeNull();
   });

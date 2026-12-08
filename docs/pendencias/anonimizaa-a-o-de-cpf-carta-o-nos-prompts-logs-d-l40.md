@@ -1,6 +1,6 @@
 # L-40 — Anonimização de CPF/cartão nos prompts/logs de IA
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ENTREGUE (mascaramento em `_shared/redact-pii.ts`, aplicado no `ai-proxy`)
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.8 Segurança, LGPD e IA
 
@@ -13,6 +13,10 @@ Anonimização de CPF/cartão nos prompts/logs de IA.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
+- **Conferência de 06/12/2026 (byte-a-byte)**: entregue por outro trabalho:
+  - `supabase/functions/_shared/redact-pii.ts` — `redactDocumentos` (CPF/CNPJ formatado e cru, preservando os 2 últimos dígitos), `redactDocumentosValue` (objeto aninhado) e `redactAiMessages` (prompts);
+  - aplicação real: `supabase/functions/ai-proxy/index.ts:49` importa e `:704` mascara as mensagens antes de enviar ao provedor;
+  - provas: `supabase/functions/_shared/redact-pii.test.ts` (CPF cru/formatado, objeto aninhado, mensagens).
 - **Planejado**: audit_report "Auto-Anonymize" P0 ⏳
 - **Existe hoje** (evidência da auditoria): ai-proxy sem redaction (grep cpf/redact/anonymi: 0); só talkx-ai remove telefone/e-mail do prompt
 - **Falta**: camada de mascaramento no ai-proxy

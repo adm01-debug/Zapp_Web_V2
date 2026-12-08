@@ -1,6 +1,6 @@
 # L-04 — Chatbot / fluxos e Chatbot L1
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ ENTREGUE (reverificado em 05/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.2 Automação, chatbot e atendimento automático
 
@@ -38,3 +38,21 @@ pode existir chamada via n8n — não verificável
 
 - FORGOTTEN #2, CSF 36: triggers keyword/first_message/menu/webhook/schedule
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Veredicto (05/12/2026)
+
+A lacuna descrita pela auditoria **não existe mais**. O que ela reportou como ausente foi
+entregue depois da data do anúncio:
+
+| Exigência da auditoria | Evidência no código |
+|---|---|
+| webhook aciona o chatbot L1 | `supabase/functions/_shared/evolution-webhook-messages.ts:607` — *"O webhook é o Único chamador da edge `chatbot-l1`"*; funções `chatbotL1Endpoint` (:641) e `chatbotReplyClientMessageId` (:652) |
+| respeita a flag da capacidade | `evolution-webhook-messages.ts:687-696` — lê `ai.capability.chatbot_l1` do `feature_flags`, **falha fechada e ausência = desligado** |
+| só dispara sem atendente | `evolution-webhook-messages.ts:869` — aciona quando não há atendente e o fluxo `ai_l1` está ativo |
+| resposta sai pelo pipeline oficial | `evolution-webhook-messages.ts:906-913` — entrega pelo mesmo caminho da mensagem de ausência, com `client_message_id` determinístico |
+| teste de contrato | `supabase/functions/_shared/__tests__/evolution-webhook-messages.chatbot-l1.test.ts` (309 linhas: HMAC assinado, 1 POST por mensagem, flag desligada não chama) |
+
+Não sobrou camada a ligar: o cadastro/editor já existia, o webhook chama, a edge responde e o
+envio passa pelo pipeline oficial. **Paridade confirmada com o banco**: a tabela
+`chatbot_executions` tem as 8 colunas no OpenAPI de produção.
+
+Nenhuma alteração de código foi necessária neste item.

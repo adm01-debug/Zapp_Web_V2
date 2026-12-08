@@ -175,7 +175,7 @@ function TabOverview({ c, chartData, replyGrowthPct, historyQuery, onRetryHistor
       {/* Ritmo de Envio — X047: carregando -> erro -> vazio -> conteúdo */}
       <TalkXQueryBoundary
         query={historyQuery}
-        entity="estatísticas de envio"
+        entity="as estatísticas de envio"
         onRetry={onRetryHistory}
         skeleton={(
           <div className="rounded-2xl bg-card border border-border/70 p-4">
@@ -308,7 +308,7 @@ function TabMessages({ campaignId }: { campaignId: string }) {
       {/* X047: carregando -> erro -> vazio -> conteúdo (cabeçalho e lista juntos) */}
       <TalkXQueryBoundary
         query={{ isLoading, isFetching, isError, error }}
-        entity="mensagens"
+        entity="as mensagens"
         onRetry={() => { void refetch(); }}
         skeleton={<div className="space-y-3 p-4">{Array.from({ length: 4 }).map((_, index) => <div key={index} className="h-24 bg-muted/40 rounded-xl animate-pulse" />)}</div>}
         isEmpty={messages.length === 0}
@@ -471,7 +471,7 @@ function TabLogs({ campaignId, active, segmentName }: { campaignId: string; acti
       {/* X047: carregando -> erro -> vazio -> conteúdo (cabeçalho e lista juntos) */}
       <TalkXQueryBoundary
         query={{ isLoading, isFetching, isError, error }}
-        entity="atividades em tempo real"
+        entity="as atividades em tempo real"
         onRetry={() => { void refetch(); }}
         skeleton={<div className="p-4"><TalkXSkeletonRows rows={4} /></div>}
         isEmpty={events.length === 0}
@@ -582,7 +582,7 @@ function TabResults({ c, sentHistory, historyQuery, onRetryHistory }: {
       {c.started_at && c.status === 'sending' && pending > 0 && (
         <TalkXQueryBoundary
           query={historyQuery}
-          entity="estatísticas de envio"
+          entity="as estatísticas de envio"
           onRetry={onRetryHistory}
           skeleton={(
             <div className="rounded-2xl bg-card border border-border/70 p-4">
@@ -868,7 +868,7 @@ export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId 
       {/* X047: a lista de campanhas decide carregando -> erro -> vazio -> conteúdo */}
       <TalkXQueryBoundary
         query={{ isLoading: campaignsLoading, isFetching: campaignsFetching, isError: campaignsIsError, error: campaignsError }}
-        entity="campanhas"
+        entity="as campanhas"
         onRetry={() => { void refetchCampaigns(); }}
         skeleton={<div className="rounded-2xl border border-border/50 bg-card p-4"><TalkXSkeletonRows rows={4} /></div>}
         isEmpty={sending.length === 0 || !campaign}

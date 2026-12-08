@@ -1,6 +1,34 @@
 # E09 — E2E logado verde
 
 - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
+
+- **Causa raiz da falha contínua (07/12/2026)**: além da #3535, os **cinco shards** do run
+  `47748732831` falhavam **antes de rodar qualquer teste**. O artefato
+  `playwright-report-logado-deslogado-principal` traz o veredito:
+  `{"error":"unreviewed-vault-configuration","failed_phase":"compile-without-credentials","error_source":"20261130150000_auto_close_conversations_cron.sql"}`.
+  `scripts/e2e-isolated/migrations.mjs` só reaplica no backend descartável as migrations
+  que escrevem no Vault e cujo **git-blob consta em `REVIEWED_VAULT`** (liga a revisão de
+  segurança a bytes exatos). A migration do PK-22 criava o segredo dedicado sem estar na
+  lista, e a fase de compilação abortava a suíte inteira.
+  **Correção**: revisada a migration — segredo gerado in-db
+  (`extensions.gen_random_bytes`), RPC `get_auto_close_conversations_cron_secret` restrita a
+  `service_role`, `trigger_auto_close_conversations` sem `EXECUTE` para `anon`/`authenticated`
+  — e o blob registrado em `REVIEWED_VAULT`.
+  `node --test scripts/ci/e2e-isolated-migrations.unit.mjs` → **52/52 pass**.
+  A falha local residual (`checkout-not-clean`) é do worktree do agente
+  (`.impeccable/hook.cache.json`), não do código.
+
+- **Atualização 07/12/2026**: a correção já está na `main` — PR #3535 **mergeada** em 02/12
+  07:18 UTC, e `scripts/e2e-isolated/routine-ownership.mjs:11-17` documenta a causa
+  (`20261127200000_pd79_outbound_post_started.sql` redefiniu `claim_outbound_message` e
+  `mark_outbound_post_started` sem atualizar os hashes cravados). Os 8 hashes das linhas 28-35
+  foram recalculados.
+- **O que ainda falta para fechar**: um run `success` do `e2e-logado.yml` na `main` **depois** de
+  02/12. Não consegui medir agora — a API do GitHub devolveu `HTTP 403 rate limit exceeded`
+  nesta sessão (`2026-12-07 05:39 UTC`). A verificação de ownership exige sessão
+  `supabase_admin` (`routine-ownership.mjs:186-198`), que a chave de serviço não tem, então
+  **não é conferível pela REST**. Sem esse run registrado, o item continua aberto por falta de
+  prova, não por defeito conhecido.
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
@@ -50,3 +78,30 @@ Nenhuma registrada.
 
 - 3 specs vermelhos corrigidos ou em fixme com issue; 5 verdes seguidos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+
+### Tentativa de confirmacao em CI: bloqueada pelo gate (07/12/2026)
+
+
+Disparei `e2e-logado.yml --ref claude/feat-resgate-completo-...` (run `47759649077`). Os 5 shards
+`failure` **sem executar nenhum teste**: o job `preparar` recusa disparo que nao seja da `main`
+(`.github/workflows/e2e-logado.yml:94`: `Este workflow so pode ser disparado a partir da main`).
+Nao existe artefato nem `status.json` para ler — **este run nao mede nada**.
+
+
+**O que esta provado e o que nao esta:**
+
+
+| Item | Evidencia |
+|---|---|
+
+| Causa raiz (migration de Vault nao revisada) | `status.json` do run `47748732831`, erro `unreviewed-vault-configuration` em `20261130150000_auto_close_conversations_cron.sql` |
+
+| Correcao aplicada | `c0d2da51ad...` presente em `REVIEWED_VAULT` (13 entradas) |
+
+| Registro da revisao | `node --test scripts/ci/e2e-isolated-migrations.unit.mjs` -> **52/52 pass** |
+
+| Suite completa verde em CI | **NAO VERIFICADO** — so sera medida num run a partir da `main` |
+
+
+Conclusao: a causa foi removida; o verde da suite so aparece no primeiro run pos-merge da `main`.

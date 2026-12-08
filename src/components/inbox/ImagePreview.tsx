@@ -8,11 +8,12 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, ZoomIn, ZoomOut } from 'lucide-react';
+import { X, Download, ZoomIn, ZoomOut, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 import { toast } from 'sonner';
 import { useResolvedStorageUrl } from '@/hooks/storage/useResolvedStorageUrl';
+import { useRecuperarMidia } from '@/hooks/inbox/useRecuperarMidia';
 import { cfImagesSrcSet } from '@/lib/cfImages';
 
 // Mesmo seletor do ToolPanel (o outro diálogo modal da inbox): usado para prender
@@ -211,12 +212,61 @@ export const ImagePreview = forwardRef<HTMLDivElement, ImagePreviewProps>(functi
 interface MessageImageProps {
   src: string;
   alt?: string;
+  /**
+   * Id da mensagem. Habilita a recuperação da mídia vencida (`recover-message-media`):
+   * sem ele o balão continua só mostrando "Mídia indisponível", como antes.
+   */
+  messageId?: string;
 }
 
-export function MessageImage({ src, alt = 'Image' }: MessageImageProps) {
+export function MessageImage({ src, alt = 'Image', messageId }: MessageImageProps) {
   const [showPreview, setShowPreview] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  const { url: resolvedUrl, isLoading, error, refresh } = useResolvedStorageUrl(src);
+  // Fonte vigente: a URL recuperada assume o lugar da vencida sem remontar o balão,
+  // e passa pelo mesmo `useResolvedStorageUrl` (bucket privado precisa de assinatura).
+  const [srcRecuperado, setSrcRecuperado] = useState('');
+  // Guarda QUAL src falhou (e não um booleano): se a re-resolução devolver outra
+  // URL, o erro cai sozinho — mesmo desenho do VideoPreview.
+  const [failedSrc, setFailedSrc] = useState('');
+  const { url: resolvedUrl, isLoading, error, refresh } = useResolvedStorageUrl(srcRecuperado || src);
+  const { recuperar, recuperando } = useRecuperarMidia(messageId);
+
+  const loadFailed = (Boolean(error) && !isLoading) || (Boolean(resolvedUrl) && failedSrc === resolvedUrl);
+
+  const handleRecuperar = async () => {
+    const { mediaUrl } = await recuperar();
+    // Sem URL nova não há o que recarregar: o aviso fica, e o toast do hook já
+    // disse o motivo (limite de 10 min, sem acesso, servidor fora).
+    if (!mediaUrl) return;
+    setFailedSrc('');
+    setIsLoaded(false);
+    setSrcRecuperado(mediaUrl);
+  };
+
+  // Mídia que não carrega troca o balão pelo aviso: sem isso o esqueleto
+  // (`!isLoaded`) girava para sempre e o atendente não tinha ação nenhuma.
+  // Fora do <button> de propósito — botão dentro de botão não é HTML válido.
+  if (loadFailed) {
+    return (
+      <div
+        role="alert"
+        className="flex max-w-[280px] flex-col items-center justify-center gap-2 rounded-lg bg-muted p-4 text-center"
+      >
+        <AlertTriangle className="h-6 w-6 text-warning" />
+        <p className="text-xs text-muted-foreground">Mídia indisponível.</p>
+        {messageId && (
+          <button
+            type="button"
+            onClick={() => { void handleRecuperar(); }}
+            disabled={recuperando}
+            className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+          >
+            {recuperando ? 'Recuperando…' : 'Recuperar mídia'}
+          </button>
+        )}
+      </div>
+    );
+  }
 
   return (
     <>
@@ -244,14 +294,11 @@ export function MessageImage({ src, alt = 'Image' }: MessageImageProps) {
               sizes="(max-width: 768px) 90vw, 280px"
               alt={alt}
               onLoad={() => setIsLoaded(true)}
-              onError={() => { setIsLoaded(false); void refresh(); }}
+              onError={() => { setIsLoaded(false); setFailedSrc(resolvedUrl); void refresh(); }}
               initial={{ opacity: 0 }}
               animate={{ opacity: isLoaded ? 1 : 0 }}
               className="max-w-[280px] max-h-[200px] object-cover rounded-lg"
             />
-          )}
-          {error && !isLoading && (
-            <span className="block px-3 py-2 text-xs text-destructive">Mídia indisponível</span>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
             <span className="text-primary-foreground text-xs font-medium">Clique para expandir</span>
@@ -261,7 +308,7 @@ export function MessageImage({ src, alt = 'Image' }: MessageImageProps) {
 
       <AnimatePresence>
         {showPreview && (
-          <ImagePreview src={resolvedUrl || src} alt={alt} onClose={() => setShowPreview(false)} />
+          <ImagePreview src={resolvedUrl || srcRecuperado || src} alt={alt} onClose={() => setShowPreview(false)} />
         )}
       </AnimatePresence>
     </>

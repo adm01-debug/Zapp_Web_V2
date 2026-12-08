@@ -8,12 +8,61 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { useAgentGamification } from '@/hooks/gamification/useAgentGamification';
+import { useAgentGamification, ACHIEVEMENT_TYPES } from '@/hooks/gamification/useAgentGamification';
+import type { Achievement as ConquistaGravada } from '@/hooks/gamification/types';
+// O diálogo declara sua própria forma de `Achievement` (com progresso/raro);
+// alias para não colidir com o tipo gravado no banco.
+import type { Achievement } from './AchievementDetailDialog';
 import { AchievementBadge } from './AchievementBadge';
+import { AchievementDetailDialog } from './AchievementDetailDialog';
 import { AchievementsStatsHeader, AchievementsHeaderBadges, isNewAchievement } from './AchievementsStats';
 
 type SortOption = 'recent' | 'xp' | 'type';
 type FilterOption = 'all' | 'today' | 'week' | 'month';
+
+const RARIDADE_POR_TIPO: Record<string, 'common' | 'rare' | 'epic' | 'legendary'> = {
+  [ACHIEVEMENT_TYPES.SPEED_DEMON]: 'rare',
+  [ACHIEVEMENT_TYPES.PERFECT_RATING]: 'rare',
+  [ACHIEVEMENT_TYPES.STREAK_MASTER]: 'epic',
+  [ACHIEVEMENT_TYPES.LEVEL_UP]: 'epic',
+};
+
+const ICONE_POR_TIPO: Record<string, 'trophy' | 'star' | 'medal' | 'target' | 'zap' | 'crown' | 'flame' | 'award'> = {
+  [ACHIEVEMENT_TYPES.FAST_RESPONSE]: 'zap',
+  [ACHIEVEMENT_TYPES.SPEED_DEMON]: 'zap',
+  [ACHIEVEMENT_TYPES.STREAK]: 'flame',
+  [ACHIEVEMENT_TYPES.STREAK_MASTER]: 'flame',
+  [ACHIEVEMENT_TYPES.RESOLUTION]: 'trophy',
+  [ACHIEVEMENT_TYPES.PERFECT_RATING]: 'star',
+  [ACHIEVEMENT_TYPES.LEVEL_UP]: 'crown',
+  [ACHIEVEMENT_TYPES.DAILY_GOAL]: 'target',
+  [ACHIEVEMENT_TYPES.FIRST_MESSAGE]: 'medal',
+  [ACHIEVEMENT_TYPES.FIRST_RESOLUTION]: 'medal',
+  [ACHIEVEMENT_TYPES.MESSAGE_MILESTONE]: 'trophy',
+  [ACHIEVEMENT_TYPES.TEAM_PLAYER]: 'award',
+};
+
+/**
+ * Conquista já GANHA (a linha só existe depois do desbloqueio): o diálogo recebe
+ * `isUnlocked: true` e o XP real. Raridade e ícone saem do tipo; sem meta nem
+ * pedido de reivindicação — o servidor já creditou o XP, então não há botão que
+ * prometa crédito inexistente.
+ */
+function detalheDaConquista(c: ConquistaGravada): Achievement {
+  return {
+    id: c.id,
+    name: c.achievement_name,
+    description: c.achievement_description ?? '',
+    icon: ICONE_POR_TIPO[c.achievement_type] ?? 'award',
+    category: 'special',
+    rarity: RARIDADE_POR_TIPO[c.achievement_type] ?? 'common',
+    progress: 1,
+    target: 1,
+    xpReward: c.xp_earned,
+    isUnlocked: true,
+    unlockedAt: new Date(c.earned_at),
+  };
+}
 
 export function AchievementsPanel() {
   const { achievements, achievementsTotal, stats, isLoading, hasMore, isLoadingMore, isErrorForMore, loadMore } = useAgentGamification();
@@ -21,6 +70,9 @@ export function AchievementsPanel() {
   const [sortBy, setSortBy] = useState<SortOption>('recent');
   const [filterBy, setFilterBy] = useState<FilterOption>('all');
   const [selectedTab, setSelectedTab] = useState('all');
+  // C16: o badge na lista só mostra o resumo; o detalhe (raridade, recompensa e
+  // valor em XP) abre no diálogo, reaproveitando `AchievementDetailDialog`.
+  const [conquistaAberta, setConquistaAberta] = useState<string | null>(null);
 
   const filteredAchievements = useMemo(() => {
     let result = [...achievements];
@@ -87,7 +139,16 @@ export function AchievementsPanel() {
                   <div className="space-y-3">
                     {filteredAchievements.map((achievement, index) => (
                       <motion.div key={achievement.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} transition={{ delay: index * 0.03 }}>
-                        <AchievementBadge type={achievement.achievement_type} name={achievement.achievement_name} description={achievement.achievement_description} xpEarned={achievement.xp_earned} earnedAt={achievement.earned_at} isNew={isNewAchievement(achievement.earned_at)} />
+                        <div
+                          role="button"
+                          tabIndex={0}
+                          data-testid="conquista-abrir-detalhe"
+                          className="cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          onClick={() => setConquistaAberta(achievement.id)}
+                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setConquistaAberta(achievement.id); } }}
+                        >
+                          <AchievementBadge type={achievement.achievement_type} name={achievement.achievement_name} description={achievement.achievement_description} xpEarned={achievement.xp_earned} earnedAt={achievement.earned_at} isNew={isNewAchievement(achievement.earned_at)} />
+                        </div>
                       </motion.div>
                     ))}
                   </div>
@@ -112,6 +173,17 @@ export function AchievementsPanel() {
           </TabsContent>
         </Tabs>
       </CardContent>
+
+      {(() => {
+        const conquista = achievements.find((a) => a.id === conquistaAberta);
+        if (!conquista) return null;
+        return (
+          <AchievementDetailDialog
+            achievement={detalheDaConquista(conquista)}
+            onClose={() => setConquistaAberta(null)}
+          />
+        );
+      })()}
     </Card>
   );
 }

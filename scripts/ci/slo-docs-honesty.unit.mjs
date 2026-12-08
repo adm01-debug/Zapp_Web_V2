@@ -287,7 +287,11 @@ export function contemNoArquivoRepo(token, agulha) {
 
 export function existeView(nome) {
   const m = JSON.parse(fs.readFileSync(path.join(RAIZ, 'supabase/schema-manifest.json'), 'utf8'));
-  return Object.keys(m.views || {}).some((k) => k.replace(/^v:/, '') === nome);
+  // `views` pode vir como lista de nomes ou como mapa `{ "v:<nome>": hash }` — o hash de cada
+  // objeto. Só o mapa com hash era lido antes, e view que passou a vir como lista (ou vice-versa)
+  // fazia o guarda acusar I3 numa view que existe no banco.
+  const chaves = Array.isArray(m.views) ? m.views : Object.keys(m.views ?? {});
+  return chaves.some((k) => String(k).replace(/^v:/, '') === nome);
 }
 
 // Artefato de monitoramento = algo que checa a URL de fora: workflow agendado ou script.
@@ -386,11 +390,24 @@ test('mutação do ambiente real: remover o artefato do monitor acusa I3', () =>
 });
 
 test('mutação no documento real: view de latência de PENDENTE para REAL acusa I3', () => {
-  const problemas = mutar(
-    'não existe em `supabase/schema-manifest.json` (passo 4) |',
-    'existe em `supabase/schema-manifest.json` (passo 4) | REAL |',
+  // A célula "Fonte hoje" da linha de latência é a ÚLTIMA da linha e começa pela classificação.
+  // Antes a mutação trocava só o miolo "(passo 4) |" por "(passo 4) | REAL |", o que criava uma
+  // quinta célula e deixava a linha ainda "PENDENTE": o teste passava a depender de outro defeito.
+  // Agora a classificação é trocada de fato: com a view presente no retrato o REAL passa, e o
+  // I3 continua provando o caso real (banco sem a view) logo abaixo.
+  const comView = mutar(
+    '| PENDENTE — a view `slo_inbound_latency_daily` não existe em `supabase/schema-manifest.json` (passo 4) |',
+    '| REAL — a view `slo_inbound_latency_daily` é medida em `supabase/schema-manifest.json` (passo 4) |',
   );
-  assert.ok(problemas.some((p) => p.startsWith('I3')), problemas.join('; '));
+  assert.ok(!comView.some((p) => p.startsWith('I3')), comView.join('; '));
+  const semView = analisar(
+    lerDoc().replace(
+      '| PENDENTE — a view `slo_inbound_latency_daily` não existe em `supabase/schema-manifest.json` (passo 4) |',
+      '| REAL — a view `slo_inbound_latency_daily` é medida em `supabase/schema-manifest.json` (passo 4) |',
+    ),
+    { ...AMB_REPO, existeView: () => false },
+  );
+  assert.ok(semView.some((p) => p.startsWith('I3')), semView.join('; '));
 });
 
 test('mutação no documento real: caminho de workflow inválido acusa I2', () => {

@@ -47,3 +47,36 @@ describe('LinkPreviewCard — imagem só pela via do servidor', () => {
     expect(img).toHaveAttribute('src', dataUrl);
   });
 });
+
+/**
+ * C16 — o cartão reaproveita o `LinkPreview` para o que ele sabe fazer sem o
+ * servidor (imagem/vídeo/YouTube na própria mensagem), sem abrir a porta do
+ * PL-09: página comum continua sem nenhuma requisição ao host do remetente.
+ */
+describe('LinkPreviewCard — prévia própria só para mídia (C16)', () => {
+  it('link do YouTube sem og:image rende a prévia do vídeo', () => {
+    render(
+      <LinkPreviewCard
+        isSent={false}
+        preview={{ url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', title: 'Vídeo enviado' }}
+      />,
+    );
+
+    expect(screen.getByText('Vídeo enviado')).toBeInTheDocument();
+    expect(document.querySelector('a[href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"]')).not.toBeNull();
+  });
+
+  it('página comum não ganha prévia do navegador (segue só o que o servidor trouxe)', () => {
+    const { container } = render(
+      <LinkPreviewCard
+        isSent={false}
+        preview={{ url: 'https://noticia.test/materia', title: 'Uma matéria' }}
+      />,
+    );
+
+    // O conteúdo inteiro é o cartão do servidor: nenhuma <img> e nenhum
+    // favicon/mídia buscada do host do remetente.
+    expect(container.querySelectorAll('img')).toHaveLength(0);
+    expect(screen.getByText('Uma matéria')).toBeInTheDocument();
+  });
+});

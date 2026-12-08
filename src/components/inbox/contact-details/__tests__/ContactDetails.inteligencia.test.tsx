@@ -4,6 +4,16 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ContactDetails } from '../../ContactDetails';
 import type { Conversation } from '@/types/chat';
 
+// Hooks dos componentes resgatados no painel do contato (AnalysisBadges,
+// BusinessHoursBadge, CRMSyncButton): devolvem vazio para o teste olhar só o
+// que ele afirma.
+
+vi.mock('@/hooks/chat/useLatestAnalysis', () => ({ useLatestAnalysis: () => ({ data: null }) }));
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null }) }));
+vi.mock('@/hooks/integrations/useSyncToCRM', () => ({
+  useSyncToCRM: () => ({ syncConversation: vi.fn(), syncConversationAsync: vi.fn(), isSyncing: false, isConfigured: false }),
+}));
+
 interface Intel {
   found: boolean;
   briefing?: {

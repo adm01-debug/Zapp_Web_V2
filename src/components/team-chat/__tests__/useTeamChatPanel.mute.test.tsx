@@ -55,9 +55,17 @@ vi.mock('@/hooks/team-chat/useTeamMessageReactions', () => ({
   useTeamMessageReactions: () => ({}),
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: vi.fn(), storage: { from: vi.fn() } },
-}));
+vi.mock('@/integrations/supabase/client', () => {
+  // F85: o painel passou a abrir o canal de "digitando" (useTeamTyping) — o mock
+  // precisa do canal, senão o renderHook morre em `supabase.channel is not a function`.
+  const canal: Record<string, unknown> = {};
+  canal.on = () => canal;
+  canal.subscribe = () => canal;
+  canal.send = vi.fn(() => Promise.resolve('ok'));
+  return {
+    supabase: { from: vi.fn(), storage: { from: vi.fn() }, channel: () => canal, removeChannel: () => Promise.resolve('ok') },
+  };
+});
 
 const membro = (isMuted: boolean) => ({
   id: 'm1',

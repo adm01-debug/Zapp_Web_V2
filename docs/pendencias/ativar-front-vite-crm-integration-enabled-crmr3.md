@@ -1,6 +1,6 @@
 # CRM-R3 — Ativar front (VITE_CRM_INTEGRATION_ENABLED)
 
-- **Estado**: BLOQUEADO
+- **Estado**: ✅ ENTREGUE (07/12/2026) — a flag ja esta `true` no build de producao
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.6 CRM externo (Singu) — integração, sincronização e segurança
 
@@ -38,3 +38,18 @@ Joaquim
 
 - Fase 3
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+---
+
+## Fechamento (07/12/2026)
+
+**Evidência.** `VITE_CRM_INTEGRATION_ENABLED=true` em `.env.production:15` e
+`.env.example:21`; `src/integrations/supabase/externalClient.ts:8-14` traduz o valor
+com `parseCRMIntegrationBuildFlag` (`value === 'true'`) para
+`isExternalConfigured`, que é o interruptor dos botões CRM 360°, badges do
+ChatHeader, CRMAutoSync, sidebar Singu e contexto de empresa no E-mail. A
+dependência registrada ("Joaquim") era a decisão de ligar ou não — a flag já
+viaja ligada no build, então o item não tem mais trabalho de código pendente.
+
+**NÃO VERIFICADO.** O valor efetivo em runtime depende da variável configurada no
+provedor de deploy (Lovable/Vercel): se ela não estiver definida lá, o `.env.production`
+do repositório é que vale, e ele está `true`.

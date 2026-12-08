@@ -20,6 +20,8 @@ import { ContactPresenceIndicator } from '../chat/ContactPresenceIndicator';
 import type { ContactPresenceFields } from '../chat/contactPresence';
 import { ContactActionButtons } from './ContactActionButtons';
 import { CONTACT_TYPE_CONFIG } from '@/components/contacts/contactTypeConfig';
+import { AnalysisBadges } from '../AnalysisBadges';
+import { BusinessHoursBadge } from '../BusinessHoursBadge';
 
 // Rótulo e cor do SENTIMENTO canônico (pt-BR). O valor cru passa antes por
 // normalizeSentiment, que traduz o legado em inglês e devolve `value: null`
@@ -253,6 +255,15 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
               {SENTIMENT_CHIP[sentiment.value].label}
             </Badge>
           )}
+          {/* Sentimento/urgência da ÚLTIMA ANÁLISE de IA da conversa — fonte
+              diferente do sentimento do contato acima (esse vem do cadastro).
+              O componente e o hook `useLatestAnalysis` existiam sem nenhuma
+              tela. */}
+          <TooltipProvider>
+            <AnalysisBadges contactId={contact.id} compact />
+            {/* Fora do horário de atendimento da instância que atende a conversa. */}
+            <BusinessHoursBadge connectionId={conversation?.contact?.whatsapp_connection_id} />
+          </TooltipProvider>
         </div>
 
         <ContactActionButtons

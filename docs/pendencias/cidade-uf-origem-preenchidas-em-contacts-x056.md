@@ -1,6 +1,6 @@
 # X056 — Cidade/UF/origem preenchidas em contacts
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -38,3 +38,22 @@ X037–X040
 
 - Backfill + cobertura por atributo
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Implementado (2026-12-05)
+
+`supabase/migrations/20261205180000_x056_cidade_uf_origem_em_contacts.sql` + edge `crm-integration`.
+
+- **Causa raiz**: a projeção `talkx_contact_attributes` e `contacts` tinham as colunas
+  `city`/`state`/`lead_origin`, mas nada as preenchia. A edge `crm-integration` (ação
+  `attributesBatch`) pedia ao CRM só `id,relationship_stage,relationship_score,sentiment,source`
+  e a RPC `talkx_apply_contact_attributes_batch` gravava 5 colunas, sem localização nem origem.
+- **Correção**: a edge passa a pedir e enviar `city`/`state`; a RPC aceita `city`/`state` por linha
+  (UF em `upper()`) e reflete `city`/`state`/`lead_origin` (do `lead_source`) em `public.contacts`
+  com `COALESCE` — o valor do CRM vence e a ausência nunca apaga o existente. Índice
+  `idx_contacts_city_state` para os filtros de segmento.
+- **Efeito colateral resolvido**: `RULE_FIELDS` marcava `lead_origin` como `comingSoon` ("nada
+  preenche a coluna"). O filtro foi liberado e entra na estimativa/PostgREST.
+- **Verificado**: migrations aplicadas limpas em Postgres descartável; lote grava city/state
+  normalizando UF; id inexistente ignorado; lote sem `city` não apaga o existente; lote vazio
+  devolve 0. Suíte: 261 arquivos / 2344 testes verdes, `tsc --noEmit` limpo.
+- **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).

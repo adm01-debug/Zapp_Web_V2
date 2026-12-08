@@ -41,15 +41,28 @@ vi.mock('@/hooks/crm/useEmailContactContext', () => ({
   useEmailContactContext: vi.fn(),
 }));
 
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: vi.fn(),
+}));
+
+vi.mock('@/hooks/system/useNavigationHistory', () => ({
+  navigateToView: vi.fn(),
+}));
+
 import { EmailContactPanel } from '../EmailContactPanel';
 import { useEmailContactContext } from '@/hooks/crm/useEmailContactContext';
+import { useUserRole } from '@/hooks/system/useUserRole';
+import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { toast } from 'sonner';
 import { COPIADO, FALHA_COPIA } from '@/lib/clipboard';
 
 const contextQuery = vi.mocked(useEmailContactContext);
+const roleQuery = vi.mocked(useUserRole);
 
 beforeEach(() => {
   contextQuery.mockReturnValue({ data: null, status: 'not_linked', isFetching: false, error: null, refetch: vi.fn() } as never);
+  roleQuery.mockReturnValue({ isSupervisor: false, loading: false } as never);
+  vi.mocked(navigateToView).mockClear();
 });
 
 const BASE_THREAD: EmailThread = {
@@ -353,5 +366,36 @@ describe('EmailContactPanel', () => {
     fireEvent.click(botao);
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(FALHA_COPIA));
     expect(toast.success).toHaveBeenCalledTimes(1);
+  });
+
+  // ES-30 — "Abrir no CRM": o CRM 360 é restrito a admin/supervisor. Quem enxerga
+  // ganha o atalho que abre a aba Empresas já filtrada pela empresa da conversa.
+  describe('Abrir no CRM (ES-30)', () => {
+    const comEmpresa = () => contextQuery.mockReturnValue({
+      data: {
+        company: {
+          id: 'company-1', name: 'ACME Ltda', legalName: null, website: null, logoUrl: null,
+          industry: null, location: null, about: null, relationships: [], relationshipsKnown: true,
+          socials: [], socialsKnown: true, aboutKnown: true, updatedAt: null,
+        },
+        source: { linked: true, consultedAt: null },
+      },
+      status: 'available', isFetching: false, error: null, refetch: vi.fn(),
+    } as never);
+
+    it('leva ao CRM 360 com a empresa preenchida quando o usuário é supervisor', () => {
+      comEmpresa();
+      roleQuery.mockReturnValue({ isSupervisor: true, loading: false } as never);
+      render(<EmailContactPanel accountId="acc1" thread={BASE_THREAD} onClose={vi.fn()} />);
+      fireEvent.click(screen.getByTestId('email-open-in-crm'));
+      expect(navigateToView).toHaveBeenCalledWith('crm360', { crmCompany: 'ACME Ltda' });
+    });
+
+    it('não oferece o atalho a quem não abre o CRM 360', () => {
+      comEmpresa();
+      render(<EmailContactPanel accountId="acc1" thread={BASE_THREAD} onClose={vi.fn()} />);
+      expect(screen.queryByTestId('email-open-in-crm')).toBeNull();
+      expect(navigateToView).not.toHaveBeenCalled();
+    });
   });
 });

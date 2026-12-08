@@ -63,6 +63,9 @@ vi.stubGlobal('Deno', {
       return 'segredo-ficticio';
     },
   },
+  // IA-016: com o egress validado o adaptador resolve o DNS do host do provedor
+  // antes de enviar; rede dublada, então o resolver devolve um IP público.
+  resolveDns: async () => ['93.184.216.34'],
 });
 
 beforeEach(() => {

@@ -22,6 +22,15 @@
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/classify-sticker/index.test.ts
 
+import { setAiHostResolverForContracts } from "../_shared/ai-provider-egress.ts";
+
+// IA-016 — o adaptador do provedor sai por `validatedAiFetch`, que resolve o DNS do
+// endpoint (anti-rebinding). Este contrato roda com `--allow-net=127.0.0.1` (sem DNS
+// público) e o endpoint do provedor aqui é dublado, então a resolução é FIXADA num IP
+// público. A política de egress continua aplicada: o endereço ainda passa por
+// `isBlockedIpAddress`; só a consulta DNS deixa de depender da rede do CI.
+setAiHostResolverForContracts(() => Promise.resolve(["93.184.216.34"] as const));
+
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }

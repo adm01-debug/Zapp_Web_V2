@@ -26,7 +26,8 @@ export type RuleField =
   | 'consent_status' | 'lead_score' | 'risk_score' | 'ai_priority' | 'ai_sentiment'
   | 'lead_origin' | 'updated_at' | 'created_at' | 'email'
   | 'city' | 'state' | 'assigned_to' | 'group_category'
-  | 'real_sector' | 'real_uf';
+  | 'real_sector' | 'real_uf'
+  | 'relationship_stage' | 'rfm_segment';
 export type RuleOp =
   | 'eq' | 'neq' | 'contains' | 'not_contains' | 'gt' | 'gte' | 'lt' | 'lte'
   | 'in_last_days' | 'not_in_last_days' | 'is_set' | 'is_empty';
@@ -61,6 +62,19 @@ export interface TalkXSegment {
   created_at: string;
   updated_at: string;
   creator?: { name: string | null } | null;
+  // X101 — ciclo de vida (migration 20261207140000). `revision` sobe a cada
+  // publicação; `draft_rules` é a regra salva como rascunho e ainda não publicada;
+  // `archived_at` marca o segmento fora de cena (N22: arquivar, não excluir).
+  tags?: string[] | null;
+  details?: string | null;
+  icon?: string | null;
+  color?: string | null;
+  revision?: number;
+  draft_rules?: SegmentRules | null;
+  draft_saved_at?: string | null;
+  published_at?: string | null;
+  published_by?: string | null;
+  archived_at?: string | null;
 }
 
 export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'array' | 'number' | 'date' | 'enum' | 'uuid'; category: 'basico' | 'comportamento' | 'comercial' | 'lgpd'; options?: string[]; comingSoon?: boolean; ponteOnly?: boolean }[] = [
@@ -82,13 +96,28 @@ export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'arr
   // Valores canônicos dos grupos (mesma lista que classifica public.contacts.group_category),
   // para a regra nunca oferecer categoria que o banco não guarda.
   { value: 'group_category', label: 'Grupo', kind: 'enum', category: 'basico', options: GROUP_CATEGORIES.map((c) => c.value) },
+  // X126 — estágio no funil e segmento RFM vivem na projeção comercial
+  // (`talkx_contact_attributes.relationship_stage` desde X037 e `rfm_segment`
+  // desde X040). O motor de audiência passou a ler os dois por LEFT JOIN
+  // (migration 20261205182000), então filtrar por eles deixa de ser inerte.
+  // `enum` = igualdade exata, que é o único sentido do valor gravado; um
+  // `text` duplicado destes mesmos campos existia aqui e vencia o `.find()`,
+  // oferecendo "contém" sobre uma coluna de valor único.
+  { value: 'relationship_stage', label: 'Estágio no funil', kind: 'enum', category: 'comercial' },
+  { value: 'rfm_segment', label: 'Segmento RFM', kind: 'enum', category: 'comercial' },
   { value: 'email', label: 'E-mail', kind: 'text', category: 'basico' },
   { value: 'channel_type', label: 'Canal de origem', kind: 'text', category: 'basico' },
-  // Origem do lead: nada preenche contacts.lead_origin de forma padronizada no
-  // momento — filtrar por ela retornaria sempre vazio. Fica "em breve" até
-  // existir pipeline de atribuição de origem no banco.
-  { value: 'lead_origin', label: 'Origem do lead', kind: 'text', category: 'basico', comingSoon: true },
+  // X056 — a origem do lead passa a ser preenchida: `talkx_apply_contact_attributes_batch`
+  // reflete o `lead_source` do CRM 360 em `contacts.lead_origin` (lote de atributos),
+  // então filtrar por ela deixa de retornar sempre vazio.
+  { value: 'lead_origin', label: 'Origem do lead', kind: 'text', category: 'basico' },
   { value: 'assigned_to', label: 'Responsável', kind: 'uuid', category: 'comercial' },
+  // X126 ? estágio do funil e segmento RFM vivem na projeção comercial
+  // (`talkx_contact_attributes.relationship_stage` desde X037 e `rfm_segment`
+  // desde X040). O motor de audiência passou a ler os dois por LEFT JOIN
+  // (migration 20261205182000), então filtrar por eles deixa de ser inerte.
+  { value: 'relationship_stage', label: 'Estágio no funil', kind: 'enum', category: 'comercial' },
+  { value: 'rfm_segment', label: 'Segmento RFM', kind: 'enum', category: 'comercial' },
   // Tipos de contato e status de conversa vem das fontes canonicas: uma regra de segmento
   // nunca pode oferecer valor que o banco rejeita (a lista local tinha 'lead'/'sicoob_gifts',
   // extintos, e omitia 3 dos 6 tipos reais).
@@ -464,7 +493,13 @@ export async function fetchAudiencePage(rules: SegmentRules | null | undefined, 
 }
 
 /** Paginação Anterior/Próxima sobre fetchAudiencePage; a pilha de cursores zera quando as regras mudam. */
-export function useAudiencePage(rules: SegmentRules | null | undefined, pageSize = 25, enabled = true) {
+export function useAudiencePage(
+  rules: SegmentRules | null | undefined,
+  pageSize = 25,
+  enabled = true,
+  /** X109 — filtro por nome/telefone/e-mail aplicado sobre a página (o telefone chega mascarado). */
+  search: string = '',
+) {
   const rulesSig = JSON.stringify(rules ?? null);
   const [cursor, setCursor] = useState<{ forRules: string; stack: (string | null)[] }>({ forRules: rulesSig, stack: [null] });
   const stack = cursor.forRules === rulesSig ? cursor.stack : [null];
@@ -476,8 +511,18 @@ export function useAudiencePage(rules: SegmentRules | null | undefined, pageSize
     staleTime: 15_000,
   });
   const data = query.data;
+  // A busca não pode ir para a RPC (o keyset é do servidor, a paginação ficaria
+  // furada): filtra a página já carregada, o que basta para achar um contato na prévia.
+  const term = search.trim().toLowerCase();
+  const filtered = term && data
+    ? {
+        ...data,
+        rows: data.rows.filter((c) =>
+          [c.name, c.nickname, c.phone, c.company].some((v) => (v ?? '').toLowerCase().includes(term))),
+      }
+    : data;
   return {
-    data,
+    data: filtered,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     isError: query.isError,
@@ -918,6 +963,91 @@ export async function applySegmentBulkAction(input: {
 /* CRUD                                                               */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* X101 — ciclo de vida do segmento (rascunho -> publicado -> arquivado) */
+/* ------------------------------------------------------------------ */
+
+/** O que o construtor manda para o servidor: regra + rótulos do cartão. */
+export interface TalkXSegmentLifecycleDraft {
+  name?: string;
+  description?: string | null;
+  details?: string | null;
+  icon?: string | null;
+  color?: string | null;
+  tags?: string[];
+  rules: SegmentRules;
+}
+
+/** Resposta das RPCs de ciclo de vida (todas devolvem jsonb com `ok`). */
+export interface TalkXSegmentDraftResult {
+  id: string;
+  revision: number;
+  status: string;
+  draft_saved_at: string | null;
+}
+
+export interface TalkXSegmentPublishResult {
+  id: string;
+  revision: number;
+  estimated_count: number;
+  version_id: string;
+  published_at: string | null;
+}
+
+type TalkXLifecycleRpc = (name: string, args: Record<string, unknown>) => Promise<{
+  data: unknown;
+  error: { message: string; code?: string | null } | null;
+}>;
+
+const SEGMENT_LIFECYCLE_MESSAGES: Record<string, string> = {
+  not_authenticated: 'Sessão expirada: entre novamente para mexer nos segmentos.',
+  not_authorized: 'Só quem criou o segmento ou um admin/supervisor pode alterá-lo.',
+  segment_not_found: 'Este segmento não existe mais.',
+  stale_segment: 'Alguém publicou este segmento enquanto você editava. Recarregue para ver a versão atual antes de salvar.',
+  no_draft_to_publish: 'Não há alterações pendentes para publicar.',
+  invalid_rules: 'A regra do segmento não é válida para o motor de público.',
+  invalid_rules_payload: 'A regra do segmento chegou vazia ou fora do formato esperado.',
+  invalid_name: 'O segmento precisa de um nome.',
+  invalid_tags: 'As tags do segmento chegaram fora do formato esperado.',
+  invalid_payload: 'Os dados do segmento chegaram incompletos.',
+  segment_in_use: 'O segmento está em campanha agendada, enviando ou pausada: cancele a campanha antes de arquivar.',
+};
+
+/**
+ * Traduz o código devolvido pelas RPCs de ciclo de vida. A guarda de uso manda o
+ * motivo dentro de `detail` (nome e status da campanha): o aviso na tela precisa
+ * dizer QUAL campanha impede o arquivamento, senão o operador fica sem saída.
+ */
+export function segmentLifecycleErrorMessage(error: unknown): string {
+  const mensagem = error instanceof Error ? error.message : String(error ?? '');
+  const [codigo, detalhe] = mensagem.split('|');
+  if (codigo === 'segment_in_use' && detalhe) {
+    return `${SEGMENT_LIFECYCLE_MESSAGES.segment_in_use} ${detalhe}`;
+  }
+  return SEGMENT_LIFECYCLE_MESSAGES[codigo] ?? mensagem;
+}
+
+/**
+ * Chama uma RPC de ciclo de vida. Essas funções NÃO devolvem erro PostgREST para
+ * recusa de negócio: respondem 200 com `{ok:false, error, detail}`. Sem desembrulhar,
+ * a tela trataria segmento barrado pela guarda como sucesso.
+ */
+async function callSegmentLifecycleRpc(
+  name: string,
+  args: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
+  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXLifecycleRpc;
+  const { data, error } = await rpc(name, args);
+  if (error) throw new Error(error.message || 'talkx_rpc_failed');
+  const payload = (data ?? {}) as Record<string, unknown>;
+  if (payload.ok !== true) {
+    const codigo = typeof payload.error === 'string' ? payload.error : 'talkx_rpc_failed';
+    const detalhe = typeof payload.detail === 'string' ? payload.detail : '';
+    throw new Error(detalhe ? `${codigo}|${detalhe}` : codigo);
+  }
+  return payload;
+}
+
 /** Modo de visualização da biblioteca de segmentos: lista (uma coluna) ou grade. */
 export type TalkXSegmentsViewMode = 'list' | 'grid';
 
@@ -1013,6 +1143,71 @@ export function useTalkXSegments() {
     onError: (e: Error) => toast.error(`Recontagem incompleta: ${e.message}`),
   });
 
+  // X101 — rascunho, publicação com revisão e versão, descarte, arquivo e restauração.
+  // A tela NÃO grava mais regra por UPDATE direto: `updateSegment` segue servindo
+  // metadados (favorito, status, nome do cartão), mas regra que muda de público
+  // passa por aqui, que é quem valida o motor, conta o público e versiona.
+  const saveSegmentDraft = useMutation({
+    mutationFn: async (input: {
+      id: string | null;
+      expectedRevision?: number | null;
+      draft: TalkXSegmentLifecycleDraft;
+    }) => {
+      const payload = await callSegmentLifecycleRpc('save_talkx_segment_draft', {
+        p_segment_id: input.id,
+        p_expected_revision: input.expectedRevision ?? null,
+        p_payload: input.draft,
+      });
+      return payload as unknown as TalkXSegmentDraftResult;
+    },
+    onSuccess: () => { invalidate(); toast.success('Rascunho do segmento salvo'); },
+    onError: (e: Error) => toast.error(segmentLifecycleErrorMessage(e)),
+  });
+
+  const publishSegment = useMutation({
+    mutationFn: async (input: { id: string; expectedRevision?: number | null; note?: string | null }) => {
+      const payload = await callSegmentLifecycleRpc('publish_talkx_segment', {
+        p_segment_id: input.id,
+        p_expected_revision: input.expectedRevision ?? null,
+        p_note: input.note ?? null,
+      });
+      return payload as unknown as TalkXSegmentPublishResult;
+    },
+    onSuccess: (payload) => {
+      invalidate();
+      toast.success(`Segmento publicado (revisão ${payload.revision}, ${payload.estimated_count.toLocaleString('pt-BR')} contatos)`);
+    },
+    onError: (e: Error) => toast.error(segmentLifecycleErrorMessage(e)),
+  });
+
+  const discardSegmentDraft = useMutation({
+    mutationFn: async (id: string) => {
+      const payload = await callSegmentLifecycleRpc('discard_talkx_segment_draft', { p_segment_id: id });
+      return Boolean(payload.deleted);
+    },
+    onSuccess: (deleted) => {
+      invalidate();
+      toast.success(deleted ? 'Rascunho descartado e segmento removido' : 'Rascunho descartado');
+    },
+    onError: (e: Error) => toast.error(segmentLifecycleErrorMessage(e)),
+  });
+
+  const archiveSegment = useMutation({
+    mutationFn: async (id: string) => {
+      await callSegmentLifecycleRpc('archive_talkx_segment', { p_segment_id: id });
+    },
+    onSuccess: () => { invalidate(); toast.success('Segmento arquivado'); },
+    onError: (e: Error) => toast.error(segmentLifecycleErrorMessage(e)),
+  });
+
+  const restoreSegment = useMutation({
+    mutationFn: async (id: string) => {
+      await callSegmentLifecycleRpc('restore_talkx_segment', { p_segment_id: id });
+    },
+    onSuccess: () => { invalidate(); toast.success('Segmento restaurado'); },
+    onError: (e: Error) => toast.error(segmentLifecycleErrorMessage(e)),
+  });
+
   // X114 — seleção em massa da biblioteca. Guardamos só os ids: "selecionar
   // todos" é o que a tela considerar visível (filtro/página), não o catálogo.
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -1036,6 +1231,9 @@ export function useTalkXSegments() {
     libraryStatsError: libraryStatsQuery.error as Error | null,
     refetchLibraryStats: libraryStatsQuery.refetch,
     createSegment, updateSegment, deleteSegment, refreshEstimates,
+    // X101 — o ciclo de vida é sempre por RPC: a regra publicada nunca é
+    // sobrescrita por um UPDATE vindo da tela.
+    saveSegmentDraft, publishSegment, discardSegmentDraft, archiveSegment, restoreSegment,
     viewMode, setViewMode,
     // X114 — seleção e ações em massa (RPC guardada talkx_segment_bulk_action).
     // `runBulkAction` devolve o resultado POR SEGMENTO; a tela decide o que

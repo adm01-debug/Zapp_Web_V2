@@ -2,20 +2,31 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * Contrato da RPC de MODO do WhatsApp do departamento (QA5-09).
+ * Contrato da RPC de configuracao do WhatsApp do departamento.
  *
  * A tela chamava `get_department_whatsapp_credentials` — service_role-only no
  * banco (REVOKE de PUBLIC/anon/authenticated), entao o usuario logado levava
  * 42501 e o modo salvo nunca carregava. Alem disso essa RPC devolve a chave da
- * API. A RPC nova, `get_department_whatsapp_mode(p_department_id)`, devolve
- * TEXTO puro ('none' | 'evolution' | 'official'): o tipo de retorno nao tem
- * campo de chave, entao nem um payload malicioso vira credencial no hook.
- * `evolution_url` segue sempre null (a RPC nao expoe URL).
+ * API.
+ *
+ * Contrato vigente (migration 20261006213734, F10):
+ * `get_department_whatsapp_config(p_department_id)` devolve
+ * TABLE(mode, instance_id, has_api_key) sob `is_admin_or_supervisor`.
+ *
+ * E37: `instance_id` e o que liga o departamento ao numero — a tela grava
+ * exatamente esse valor em `departments.whatsapp_instance_id`.
  */
-const f = vi.hoisted(() => ({
-  rpc: vi.fn(() => Promise.resolve({ data: 'evolution' as unknown, error: null as unknown })),
-  captured: undefined as undefined | { queryFn: () => Promise<unknown> },
-}));
+const f = vi.hoisted(() => {
+  const respostas: Record<string, unknown> = {
+    get_department_whatsapp_config: [{ mode: 'evolution', instance_id: 'inst-1', has_api_key: true }],
+  };
+  return {
+    respostas,
+    rpc: vi.fn((name: string, _args?: unknown) =>
+      Promise.resolve({ data: respostas[name] as unknown, error: null as unknown })),
+    captured: undefined as undefined | { queryFn: () => Promise<unknown> },
+  };
+});
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { rpc: f.rpc },
@@ -41,41 +52,43 @@ async function runQuery(): Promise<unknown> {
   return out;
 }
 
-describe('useDepartmentWhatsAppCredentials — contrato da RPC de modo', () => {
+const RESPOSTA_PADRAO = [{ mode: 'evolution', instance_id: 'inst-1', has_api_key: true }];
+
+describe('useDepartmentWhatsAppCredentials — contrato da RPC de configuracao', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     f.captured = undefined;
+    f.respostas.get_department_whatsapp_config = RESPOSTA_PADRAO;
   });
 
-  it('chama a RPC nova com p_department_id (assinatura real do banco)', async () => {
+  it('chama a RPC canonica com p_department_id (assinatura real do banco)', async () => {
     await runQuery();
-    expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_mode', {
+    expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_config', {
       p_department_id: 'dep-1',
     });
   });
 
-  it('mapeia o texto da RPC para o modo declarado do hook', async () => {
+  it('mapeia modo e conexao da RPC para o hook', async () => {
     const out = await runQuery();
-    expect(out).toEqual({ mode: 'evolution', evolution_url: null });
+    expect(out).toEqual({ mode: 'evolution', instance_id: 'inst-1' });
   });
 
-  it('normaliza modo fora do enum para "none" (não vaza valor cru)', async () => {
-    f.rpc.mockResolvedValueOnce({ data: 'inventado', error: null });
+  it('normaliza modo fora do enum para "none" (nao vaza valor cru)', async () => {
+    f.respostas.get_department_whatsapp_config = [
+      { mode: 'inventado', instance_id: null, has_api_key: false },
+    ];
     const out = await runQuery();
-    expect(out).toEqual({ mode: 'none', evolution_url: null });
+    expect(out).toEqual({ mode: 'none', instance_id: null });
   });
 
-  it('departamento inexistente (null) devolve o default "none"', async () => {
-    f.rpc.mockResolvedValueOnce({ data: null, error: null });
+  it('departamento inexistente (zero linhas) devolve o default "none"', async () => {
+    f.respostas.get_department_whatsapp_config = [];
     const out = await runQuery();
-    expect(out).toEqual({ mode: 'none', evolution_url: null });
+    expect(out).toEqual({ mode: 'none', instance_id: null });
   });
 
-  it('um texto de chave devolvido nunca vira campo de credencial', async () => {
-    f.rpc.mockResolvedValueOnce({ data: 'chave-secreta', error: null });
-    const out = (await runQuery()) as Record<string, unknown>;
-    expect(Object.keys(out).sort()).toEqual(['evolution_url', 'mode']);
-    expect(out).toEqual({ mode: 'none', evolution_url: null });
-    expect(JSON.stringify(out)).not.toContain('chave-secreta');
+  it('uma unica chamada de RPC por leitura (o nome da conexao nao custa outra RPC)', async () => {
+    await runQuery();
+    expect(f.rpc).toHaveBeenCalledTimes(1);
   });
 });

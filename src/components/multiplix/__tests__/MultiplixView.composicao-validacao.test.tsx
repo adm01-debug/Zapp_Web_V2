@@ -10,7 +10,25 @@ import { render, screen, fireEvent } from '@testing-library/react';
 
 // F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
 // teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
-vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+// EVO-2: a pressão de contato consulta o servidor (React Query). Estes casos
+// montam a view sem provider; a empresa não está acionada, então a lista vazia
+// é a resposta — e o alerta não aparece.
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
+const conexoes = vi.hoisted(() => ({ data: [] as unknown[] }));
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: conexoes.data, isLoading: false, isError: false }),
+}));
+// O seletor em si tem teste proprio; aqui ele vira um botao que escolhe a conexao.
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({
+  MultiplixConnectionPicker: ({ onChange }: { onChange: (id: string | null) => void }) => (
+    <button type="button" onClick={() => onChange('conn-curta')}>escolher conexao curta</button>
+  ),
+}));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
 
 vi.mock('@tanstack/react-virtual', () => ({
@@ -100,10 +118,19 @@ function escrever(valor: string) {
   fireEvent.change(screen.getByRole('textbox', { name: 'Mensagem' }), { target: { value: valor } });
 }
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — contador e validação da mensagem (F76)', () => {
   beforeEach(() => {
     h.createDispatch.mockReset();
     h.searchMutate.mockReset();
+    conexoes.data = [];
   });
 
   it('avisa variável desconhecida ao digitar', () => {
@@ -154,5 +181,31 @@ describe('MultiplixView — contador e validação da mensagem (F76)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'inserir a saudação na mensagem' }));
 
     expect(screen.getByRole('textbox', { name: 'Mensagem' })).toHaveValue('{{empresa}} {{saudacao}}');
+  });
+
+  it('usa o max_chars da conexão escolhida como teto do contador e do envio (F60 × F76)', async () => {
+    conexoes.data = [{ id: 'conn-curta', name: 'Conexão curta', capabilities: { max_chars: 100 } }];
+    render(<MultiplixView />);
+    await selecionarEmpresaA();
+    fireEvent.click(screen.getByRole('button', { name: 'escolher conexao curta' }));
+
+    escrever('x'.repeat(100));
+    expect(screen.getByText('100/100')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeEnabled();
+
+    escrever('x'.repeat(101));
+    expect(screen.getByText('101/100 · 1 acima do limite')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^salvar e iniciar agora$/i })).toBeDisabled();
+  });
+
+  it('conexão automática (sem escolha) continua usando o teto do Multiplix', async () => {
+    conexoes.data = [{ id: 'conn-curta', name: 'Conexão curta', capabilities: { max_chars: 100 } }];
+    render(<MultiplixView />);
+    await selecionarEmpresaA();
+
+    escrever('x'.repeat(101));
+    expect(screen.getByText('101/65536')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeEnabled();
   });
 });

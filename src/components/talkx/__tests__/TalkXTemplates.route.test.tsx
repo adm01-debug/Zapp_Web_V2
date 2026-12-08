@@ -106,6 +106,10 @@ afterEach(() => {
   abrirBiblioteca();
 });
 
+function abrirSelect(alvo: HTMLElement) {
+  fireEvent.pointerDown(alvo, { button: 0, ctrlKey: false, pointerType: 'mouse' });
+}
+
 describe('TalkXTemplates — o editor de template vive no endereço (X094)', () => {
   it('link direto (e F5) abre o editor no template do endereço', async () => {
     abrirEditorNoEndereco('tpl_1');
@@ -145,7 +149,8 @@ describe('TalkXTemplates — o editor de template vive no endereço (X094)', () 
     abrirBiblioteca();
     render(<TalkXTemplates onUseTemplate={vi.fn()} />);
 
-    fireEvent.click(screen.getAllByLabelText('Editar')[0]);
+    abrirSelect(screen.getByRole('button', { name: 'Ações de Promoção do mês' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Editar' }));
 
     await waitFor(() => expect(editorAberto()).toBe(true));
     expect(search().get('template')).toBe('tpl_1');

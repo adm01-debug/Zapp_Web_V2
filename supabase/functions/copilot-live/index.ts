@@ -65,7 +65,7 @@ serve(async (req) => {
     // CV-141: mesma guarda de IA (kill switch de capacidade, rate limit por
     // usuário e cota diária via ai_usage_logs) que as demais funções de IA do
     // repo aplicam antes de chamar generateWithRouting (ex.: ai-enhance-message).
-    const guardResponse = await enforceAiGuards({ functionName: 'copilot-live', userId, req });
+    const guardResponse = await enforceAiGuards({ functionName: 'copilot-live', userId, req, aiPurpose: 'copilot' });
     if (guardResponse) return guardResponse;
 
     // contacts.assigned_to armazena profiles.id (não auth.users.id).

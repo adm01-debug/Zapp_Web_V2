@@ -1,6 +1,6 @@
 # X125 — Origem ZAPP / CRM 360 resolvida no servidor
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -38,3 +38,23 @@ X036, X038
 
 - Ambas as origens
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Implementado (2026-12-05)
+
+`supabase/migrations/20261205181000_x125_origem_crm360_no_servidor.sql` + UI do wizard.
+
+- **Causa raiz**: a campanha já aceitava `audience_source='crm360'` no CHECK, no editor e no hook,
+  mas nenhum caminho do servidor tratava esse valor — `snapshot_talkx_campaign_audience` caía no
+  ramo `contacts` (visibilidade pessoal), não no universo CRM 360. Na UI o cartão CRM 360° ficava
+  `disabled` com "Vinculação CRM 360° não configurada".
+- **Correção**: `talkx_crm360_contact_count()`, `talkx_crm360_contact_ids(p_limit, p_after)` (keyset,
+  ≤1000/página) e `talkx_crm360_contact_eligible(uuid)`; `snapshot_talkx_campaign_audience` ganhou o
+  ramo `crm360` (universo inteiro materializado respeitando `respect_suppression` e A/B quando não há
+  filtro; com filtro, o universo vira restrição no caminho normal).
+- **UI**: o cartão CRM 360° sai do `disabled`, mostra a contagem de vinculados e o resumo do rail vem
+  de `talkx_crm360_contact_count` (com a origem na `queryKey`), em vez de "?".
+- **Verificado** (Postgres descartável): universo = 3; paginação keyset 2+1; snapshot
+  `{"eligible":2,"suppressed":1}` com 2 destinatários; `anon` barrado por GRANT. Não-regressão:
+  origem `contacts` continua com 2 destinatários; crm360 **com** filtro restringe dentro do universo
+  (1 destinatário); revisão errada continua barrada. UI: 9/9 no teste do resumo.
+- **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).

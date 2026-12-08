@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "project_ref": "tnnnlkbymytvtqngbbqh",
+  "git_sha": null,
+  "created_at": "2026-12-04T21:42:08.875Z",
+  "verificado": {
+    "local": true,
+    "remoto": true,
+    "secrets": true
+  },
+  "verde": false,
+  "funcoes_preflight": [
+    "talkx-send",
+    "talkx-scheduler",
+    "talkx-link",
+    "talkx-report",
+    "evolution-webhook"
+  ],
+  "local": [
+    {
+      "funcao": "talkx-send",
+      "source_sha256": "57ba09084a540ee2b803fb584f8b9f7a0de4275258332dfdc125be4e969cfeac",
+      "verify_jwt": true,
+      "digest_diverge": false,
+      "verify_jwt_diverge": false,
+      "ok": true
+    },
+    {
+      "funcao": "talkx-scheduler",
+      "source_sha256": "d5a9a8aaff5a3b2b5a5ddbb0801dc6848af86805c5195be793a9456fcc8ce84c",
+      "verify_jwt": true,
+      "digest_diverge": false,
+      "verify_jwt_diverge": false,
+      "ok": true
+    },
+    {
+      "funcao": "talkx-link",
+      "source_sha256": "3307676717abb715d227a29a0c6b010ec9a93dadb1f65c38718469f03a1c876d",
+      "verify_jwt": false,
+      "digest_diverge": false,
+      "verify_jwt_diverge": false,
+      "ok": true
+    },
+    {
+      "funcao": "talkx-report",
+      "source_sha256": "764d6e7c630366b11b279899e6490e182ebda41be46f82f59bef39dcb6ee63ed",
+      "verify_jwt": true,
+      "digest_diverge": false,
+      "verify_jwt_diverge": false,
+      "ok": true
+    },
+    {
+      "funcao": "evolution-webhook",
+      "source_sha256": "5af37dbbf2058efbc5cdd675110cc7cb70a54ecd71aaa07f8705801aa246361b",
+      "verify_jwt": false,
+      "digest_diverge": false,
+      "verify_jwt_diverge": false,
+      "ok": true
+    }
+  ],
+  "divergidas": {
+    "local": [],
+    "remoto": [],
+    "total": 0
+  },
+  "secrets": {
+    "exigidos": [
+      "EVOLUTION_API_URL",
+      "EVOLUTION_API_KEY",
+      "EVOLUTION_INSTANCE_TOKEN",
+      "RESEND_API_KEY",
+      "TALKX_LINK_IP_SALT",
+      "TALKX_LINK_BASE_URL"
+    ],
+    "ausentes": [
+      "TALKX_LINK_BASE_URL",
+      "TALKX_LINK_IP_SALT"
+    ],
+    "missing": 2
+  },
+  "vault_e_job": "-- Existência dos segredos do motor no Vault (nomes apenas, nunca os valores):\nSELECT name, created_at\n  FROM vault.secrets\n WHERE name IN ('talkx_cron_secret', 'talkx_send_url', 'talkx_scheduler_url')\n ORDER BY name;\n\n-- Comando do job do tick (deve conter trigger_talkx_engine_tick):\nSELECT jobname, schedule, active, command\n  FROM cron.job\n WHERE jobname = 'talkx-scheduler-1min';",
+  "conclusao": "divergências encontradas — disparar deploy-functions.yml / corrigir segredos antes do disparo real",
+  "nota_2026_12_05": "Medicao completa: remoto verificado (Management API, 0 divergencias nas 5 edges) e secrets medidos. Ausentes: TALKX_CONVERT_SECRET (BLOQUEANTE - sem ele o GET e o POST do talkx-link respondem 503 e {{link}} nunca vira URL rastreavel), TALKX_LINK_BASE_URL (fallback: URL do projeto) e TALKX_LINK_IP_SALT (fallback: service role key). Bug de ferramenta corrigido no mesmo commit: node_modules dentro de supabase/functions derrubava o preflight antes de qualquer medicao."
+}

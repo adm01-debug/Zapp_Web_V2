@@ -11,7 +11,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 // pode sobrescrever passando `onOpenContact`.
 import { openContactChat } from '@/components/catalog/useSendProduct';
 import { toast } from 'sonner';
-import { ShieldBan, Plus, Trash2, Search, UserX, ShieldCheck, Settings, ListChecks, X, AlertTriangle, UserPlus, UserMinus, PencilLine, FileInput, FileOutput, Activity, Pencil, Eye, Megaphone, RotateCcw, Save } from 'lucide-react';
+import { ShieldBan, Plus, Trash2, Search, UserX, ShieldCheck, Settings, ListChecks, X, AlertTriangle, UserPlus, UserMinus, PencilLine, FileInput, FileOutput, Activity, Pencil, Eye, Megaphone, RotateCcw, Save, History } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { TalkXDialogShell } from './kit/dialogs';
 import { Input } from '@/components/ui/input';
@@ -31,8 +31,10 @@ import {
   type TalkXSuppressionStat,
 } from '@/hooks/integrations/useTalkXSuppression';
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
+import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
+import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
 import { useTalkXSuppressionReasons } from '@/hooks/integrations/useTalkXSuppressionReasons';
 import { PRESETS_DO_MOCK } from './kit/dialogPresets';
 
@@ -55,9 +57,13 @@ interface BlacklistEntry {
   created_at: string;
   origin: string;
   campaign_id: string | null;
+  /** Nome da campanha de origem (vem da RPC da lista). */
+  campaign_name?: string | null;
   expires_at: string | null;
   removed_by: string | null;
   removed_at: string | null;
+  /** Rótulo do motivo calculado no servidor (fallback do `reason`). */
+  reason_label?: string | null;
   contacts: { name: string; phone: string; company: string | null; avatar_url: string | null } | null;
 }
 
@@ -112,6 +118,29 @@ function displayPhone(entry: Pick<BlacklistEntry, 'phone' | 'contacts'>): string
 
 function displayName(entry: Pick<BlacklistEntry, 'phone' | 'contacts'>): string {
   return entry.contacts?.name ?? displayPhone(entry);
+}
+
+/** X176 — linha de `talkx_suppression_list` no formato que a tabela já desenha. */
+function listRowToEntry(row: TalkXSuppressionListRow): BlacklistEntry {
+  return {
+    id: row.id,
+    contact_id: row.contact_id,
+    phone: row.phone,
+    reason: row.reason,
+    reason_code: row.reason_code as ReasonCodeValue | null,
+    blocked_by: null,
+    created_at: row.created_at,
+    origin: row.origin,
+    campaign_id: row.campaign_id,
+    campaign_name: row.campaign_name,
+    expires_at: row.expires_at,
+    removed_by: null,
+    removed_at: row.removed_at,
+    reason_label: row.reason_label,
+    contacts: row.contact_id || row.contact_name
+      ? { name: row.contact_name ?? '', phone: row.phone ?? '', company: null, avatar_url: row.contact_avatar }
+      : null,
+  };
 }
 
 function localDateInput(date: Date): string {
@@ -305,6 +334,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // O filtro e a página entram na chave da consulta, então cada recorte tem o
   // seu próprio resultado (a resposta de uma página antiga não sobrescreve a nova).
   const [showHistory, setShowHistory] = useState(false);
+  const [showLedger, setShowLedger] = useState(false);
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
@@ -313,44 +343,27 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     limit: historyPageSize, page: historyPage - 1, eventType: historyType, enabled: showHistory,
   });
 
-  const { data: blacklist = [], isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['talkx-blacklist', search],
-    queryFn: async () => {
-      // HZ2-013 — sem `.range()` o PostgREST devolvia só a primeira fatia (teto
-      // de linhas do projeto): a lista de supressão parava em 1000 linhas sem
-      // avisar. A ordem desempata por `id` para a fatia não repetir/perder linha
-      // entre páginas quando duas supressões têm o mesmo `created_at`.
-      const base = (embed: string) => supabase
-        .from('talkx_blacklist')
-        .select(`*, ${embed}(name, phone, company, avatar_url)`)
-        .is('removed_at', null)
-        .order('created_at', { ascending: false })
-        .order('id', { ascending: false });
-      const q = search.trim().toLowerCase();
-      if (!q) {
-        return fetchAllTalkXPages<BlacklistEntry>((from, to) => base('contacts').range(from, to));
-      }
-      // Um `.or()` não mistura colunas da supressão com colunas do contato:
-      // duas consultas filtradas no servidor, cada uma com o seu grupo, unidas por id.
-      // O join interno só entra na consulta do contato — a de colunas próprias
-      // precisa manter as supressões por telefone avulso (sem contato).
-      const qDigits = q.replace(/\D/g, '');
-      const phoneQuery = qDigits.length > 0 && /^[\d\s()+.-]+$/.test(q);
-      const term = escapeOrFilterValue(`%${q}%`);
-      const ownFilter = phoneQuery
-        ? `reason.ilike.${term},phone.ilike.${escapeOrFilterValue(`%${qDigits}%`)}`
-        : `reason.ilike.${term}`;
-      const [own, joined] = await Promise.all([
-        fetchAllTalkXPages<BlacklistEntry>((from, to) => base('contacts').or(ownFilter).range(from, to)),
-        fetchAllTalkXPages<BlacklistEntry>((from, to) => base('contacts!inner')
-          .or(`name.ilike.${term},phone.ilike.${term}`, { referencedTable: 'contacts' })
-          .range(from, to)),
-      ]);
-      const byId = new Map<string, BlacklistEntry>();
-      for (const row of [...own, ...joined]) byId.set(row.id, row);
-      return [...byId.values()].sort((x, y) => y.created_at.localeCompare(x.created_at));
-    },
+  // X176 — a lista vem de `talkx_suppression_list` (busca, origem, motivo,
+  // ordenação, status e paginação no servidor). Antes a tela puxava a tabela
+  // inteira em páginas de 1000 e não abria acima do teto do PostgREST.
+  const debouncedSearch = useDebounce(search.trim(), CONTACT_SEARCH_DEBOUNCE_MS);
+  // Os filtros entram na chave da consulta como estão (origem/motivo), então a
+  // RPC repete exatamente o que a tela mostra.
+  const list = useTalkXSuppressionList({
+    busca: debouncedSearch || null,
+    origens: filterValues.origin !== 'all' ? [filterValues.origin] : null,
+    motivos: filterValues.motivo !== 'all' ? [filterValues.motivo] : null,
+    status: 'suprimido',
+    ordenacao: 'data',
+    direcao: 'desc',
+    limite: pageSize,
+    offset: (page - 1) * pageSize,
   });
+  const { isLoading, isError, error, refetch } = list;
+  const total = list.total;
+  // A tabela, a seleção e os modais seguem trabalhando com a lista de linhas;
+  // o que vem do servidor é só a página atual (o `total` cuida da paginação).
+  const blacklist: BlacklistEntry[] = useMemo(() => list.rows.map(listRowToEntry), [list.rows]);
 
   const { data: availableContacts = [] } = useQuery({
     queryKey: ['contacts-for-blacklist', debouncedContactSearch],
@@ -401,18 +414,14 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     return usage;
   }, [blacklist, catalogReasons]);
 
-  const filtered = useMemo(() => {
-    let r = blacklist;
-    if (filterValues.origin !== 'all') r = r.filter((b) => b.origin === filterValues.origin);
-    if (filterValues.motivo !== 'all') r = r.filter((b) => (b.reason ?? '').toLowerCase().includes(filterValues.motivo.toLowerCase()));
-    return r;
-  }, [blacklist, filterValues.origin, filterValues.motivo]);
-
   const filterDefs = useMemo(() => [
     { key: 'origin', label: 'Todas as origens', allLabel: 'Todas as origens', options: Object.entries(SUPPRESSION_ORIGIN).map(([v, m]) => ({ value: v, label: m.label })) },
   ], []);
 
-  const paged = filtered.slice((page - 1) * pageSize, page * pageSize);
+  // X176 — a busca já foi aplicada no servidor, então "nenhum resultado" depende
+  // de haver termo OU filtro ativo: sem isso o vazio seria o estado da consulta.
+  const filteredOrSearched = Boolean(search.trim()) || hasActive;
+  const paged = blacklist;
   const pageIds = paged.map((b) => b.id);
   const allOnPageSelected = pageIds.length > 0 && pageIds.every((id) => selected.has(id));
   const toggleAllOnPage = () => {
@@ -642,10 +651,10 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             entity="os contatos suprimidos"
             onRetry={() => refetch()}
             skeleton={<div className="p-4"><TalkXSkeletonRows rows={5} /></div>}
-            isEmpty={blacklist.length === 0 && !search.trim()}
+            isEmpty={blacklist.length === 0 && !filteredOrSearched}
             empty={<div className="p-4"><TalkXEmptyState icon={ShieldCheck} title="Nenhum contato na lista de supressão" description="Contatos suprimidos são automaticamente excluídos de todos os envios de campanhas, segmentos e automações." /></div>}
           >
-           {filtered.length === 0 ? (<div className="p-4"><TalkXEmptyState icon={Search} title="Nenhum resultado" /></div>)
+           {paged.length === 0 ? (<div className="p-4"><TalkXEmptyState icon={Search} title="Nenhum resultado" /></div>)
            : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse">
@@ -664,13 +673,13 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
                         <Td>
                           <div className="flex items-center gap-2.5">
                             <div className="w-8 h-8 rounded-full bg-dash-red/10 flex items-center justify-center text-xs font-bold text-dash-red shrink-0">{b.contacts?.avatar_url ? <img src={b.contacts.avatar_url} alt="" className="w-full h-full rounded-full object-cover" loading="lazy" decoding="async" /> : (b.contacts?.name || '?')[0].toUpperCase()}</div>
-                            <div className="min-w-0"><p className="text-[13px] font-medium text-foreground truncate">{b.contacts?.name ?? 'Sem contato vinculado'}</p><p className="text-2xs text-foreground-secondary truncate">{b.contacts?.company}</p></div>
+                            <div className="min-w-0"><p className="text-[13px] font-medium text-foreground truncate">{b.contacts?.name || 'Sem contato vinculado'}</p><p className="text-2xs text-foreground-secondary truncate">{b.contacts?.company}</p></div>
                           </div>
                         </Td>
                         <Td><span className="text-xs text-foreground-secondary">{displayPhone(b)}</span></Td>
                         <Td><Pill label={om.label} tone={om.tone} /></Td>
                         <Td><span className="text-xs text-foreground-secondary max-w-[180px] block truncate">{b.reason || '—'}</span></Td>
-                        <Td><span className="text-2xs text-foreground-secondary">{b.campaign_id ? 'Campanha' : '—'}</span></Td>
+                        <Td><span className="text-2xs text-foreground-secondary">{b.campaign_name ?? (b.campaign_id ? 'Campanha' : '—')}</span></Td>
                         <Td><span className="text-xs text-foreground-secondary">{fmtDateTime(b.created_at)}</span></Td>
                         <Td><Pill label={status.label} tone={status.tone} dot /></Td>
                         <Td className="text-right">
@@ -684,7 +693,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             </div>
           )}
           </TalkXQueryBoundary>
-          {filtered.length > 0 && <div className="px-4 pb-4 pt-2 border-t border-border/50"><TalkXPagination page={page} pageSize={pageSize} total={filtered.length} onPage={setPage} onPageSize={(n) => { setPageSize(n); setPage(1); }} noun="contatos suprimidos" /></div>}
+          {total > 0 && <div className="px-4 pb-4 pt-2 border-t border-border/50"><TalkXPagination page={page} pageSize={pageSize} total={total} onPage={setPage} onPageSize={(n) => { setPageSize(n); setPage(1); }} noun="contatos suprimidos" /></div>}
         </section>
       </div>
 
@@ -694,6 +703,10 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
           <div className="flex flex-col gap-2">
             <RailAction icon={Plus} color="blue" title="Adicionar contato" subtitle="Inserir manualmente" onClick={() => setShowAdd(true)} />
             <RailAction icon={Settings} color="violet" title="Gerenciar motivos" subtitle="Personalizar categorias" onClick={() => setShowReasons(true)} />
+            {/* X176 — a lista acima mostra só quem ESTÁ suprimido (`removed_at IS NULL`).
+                A RPC `talkx_suppression_list` separa no banco os expirados e os
+                removidos, com busca e paginação no servidor. */}
+            <RailAction icon={History} color="blue" title="Histórico da supressão" subtitle="Expirados e quem saiu da lista" onClick={() => setShowLedger(true)} />
           </div>
         </RailCard>
 
@@ -907,6 +920,9 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
           )}
         </div>
       </TalkXDialogShell>
+
+      {/* X176 — histórico da supressão pelo servidor (RPC `talkx_suppression_list`) */}
+      {showLedger && <TalkXSuppressionLedgerDialog open onClose={() => setShowLedger(false)} />}
 
       {/* Modal gerenciar motivos (X070: catálogo `talkx_suppression_reasons`) */}
       {showReasons && (

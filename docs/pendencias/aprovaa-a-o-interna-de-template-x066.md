@@ -1,6 +1,6 @@
 # X066 — Aprovação interna de template
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (aguarda migration em produção)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
@@ -38,3 +38,24 @@ X063
 
 - Submeter/revisar por outra pessoa
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferência byte-a-byte — 06/12/2026
+
+Entregue pelo trabalho anterior, conferido linha a linha agora:
+
+- **Regra no banco** — `supabase/migrations/20261206220000_x090_aprovacao_template.sql`
+  define `talkx_set_template_status(p_template_id, p_status, p_reason)`: valida o papel
+  (`admin`/`supervisor`) no banco, grava `approved_by`/`approved_at` e exige motivo ao
+  devolver template de outra pessoa. `GRANT EXECUTE` só para `authenticated`.
+- **UI** — `src/components/talkx/TalkXTemplateApprovalControl.tsx`: autor vê
+  "Enviar para revisão"; admin/supervisor vê "Aprovar"/"Devolver" com motivo; mostra
+  quem aprovou e quando. Ações privilegiadas ficam ocultas para agente (não só
+  desabilitadas).
+- **Chamada** — `src/hooks/integrations/useTalkXTemplates.ts:249` usa a RPC (não um
+  update direto de `status`, que era a autoaprovação do editor).
+- **Tipos** — `src/integrations/supabase/types.ts:16215` já declara a função.
+
+**Pendência de produção:** a RPC responde `PGRST202` (função inexistente) no projeto
+`tnnnlkbymytvtqngbbqh` — a migration está no repositório e na PR #3713, e só vai ao
+banco na promoção das migrations (regra 8: exige autorização do dono). Em código o
+item está completo; no banco, não.

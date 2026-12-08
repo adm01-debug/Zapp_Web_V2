@@ -83,13 +83,42 @@ vi.mock('@/integrations/supabase/client', () => ({
       };
       return builder;
     },
-    // DASH-022: a autoria por agente vem da RPC. Aqui ela responde ERRO (ainda n?o publicada no
-    // banco), que ? justamente o cen?rio do plano B: agrupar pelo `assigned_to` como antes.
-    rpc: vi.fn(() => {
-      const r: Record<string, unknown> = {};
-      r.then = (ok?: (v: unknown) => unknown, err?: (e: unknown) => unknown) =>
-        Promise.resolve({ data: null, error: { message: 'rpc ausente' } }).then(ok, err);
-      return r;
+    // DASH-031: o painel soma no servidor. O dublê reproduce o `sla_first_response_metrics`
+    // (migration validada em produção): mesma elegibilidade do `slaFirstResponse.ts`, autoria pelo
+    // `assigned_to` (aqui as fixtures não têm evento de transferência).
+    rpc: vi.fn((fn: string) => {
+      if (fn !== 'sla_first_response_metrics') {
+        return Promise.resolve({ data: null, error: { message: 'rpc ausente' } });
+      }
+      const conta = (rows: Array<Record<string, unknown>>) => {
+        const respondidas = rows.filter(
+          (r) => r.first_response_at != null || r.first_response_breached === true
+        );
+        const pendentes = rows.filter(
+          (r) => r.first_response_at == null && r.first_response_breached !== true
+        );
+        const onTime = respondidas.filter((r) => r.first_response_breached !== true).length;
+        return {
+          evaluated: respondidas.length,
+          onTime,
+          breached: respondidas.length - onTime,
+          pending: pendentes.length,
+        };
+      };
+      const porAgente = new Map<string, Array<Record<string, unknown>>>();
+      for (const row of h.rows) {
+        const dono = (row.contacts as { assigned_to?: string | null } | undefined)?.assigned_to;
+        if (!dono) continue;
+        if (!porAgente.has(dono)) porAgente.set(dono, []);
+        porAgente.get(dono)!.push(row);
+      }
+      return Promise.resolve({
+        data: {
+          overall: { totalConversations: h.rows.length, ...conta(h.rows) },
+          byAgent: [...porAgente.entries()].map(([agentId, rows]) => ({ agentId, ...conta(rows) })),
+        },
+        error: null,
+      });
     }),
   },
 }));

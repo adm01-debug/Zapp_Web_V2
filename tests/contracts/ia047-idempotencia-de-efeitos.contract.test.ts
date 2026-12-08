@@ -43,7 +43,9 @@ const ARQ_MIGRATION = resolve(
   ROOT,
   'supabase/migrations/20261002411230_ia047_idempotencia_de_efeitos.sql',
 );
-const ARQ_HOOK = resolve(ROOT, 'src/hooks/tasks/useMyWorkItems.ts');
+const ARQ_HOOK = resolve(ROOT, 'src/vendor/promo-tarefas/hooks/tasks/useMyWorkItems.ts');
+// RB-007: o tratamento de 23505 saiu do hook para o adapter da fonte.
+const ARQ_ADAPTER = resolve(ROOT, 'src/vendor/promo-tarefas/adapters/supabaseConversationTasks.ts');
 const ARQ_CRM = resolve(ROOT, 'src/components/inbox/tabs/Crm360Tab.tsx');
 const ARQ_EDGE = resolve(ROOT, 'supabase/functions/talkx-send/index.ts');
 
@@ -207,7 +209,7 @@ describe('(4) tarefa: insert envia a chave idempotente e trata 23505 (IA-047)', 
   });
 
   it('o erro de unicidade (23505) é tratado como idempotente, não como erro genérico', () => {
-    const src = hook();
+    const src = ler(ARQ_ADAPTER);
     expect(src).toMatch(/code\s*===\s*['"]23505['"]/);
   });
 

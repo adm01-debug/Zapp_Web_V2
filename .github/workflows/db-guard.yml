@@ -223,7 +223,11 @@ jobs:
             [[ "$teste_db" == "scripts/db-audit/talkx-engine-window-contract.test.mjs" ]] && continue
             testes_db+=("$teste_db")
           done
-          node --test "${testes_db[@]}"
+          # Serial: cada contrato sobe o proprio PostgreSQL isolado, mas os roles
+          # (anon/authenticated/service_role) sao do CLUSTER compartilhado do
+          # docker-shim. Em paralelo, o `rm` de um contrato dropa roles que o
+          # outro ainda usa e o banco quebra no meio do teste.
+          node --test --test-concurrency=1 "${testes_db[@]}"
 
       # O contrato Talk X sobe seu proprio PostgreSQL. Em paralelo com a suite
       # acima, outros contratos tambem iniciam containers e podem derrubar o
@@ -885,6 +889,9 @@ jobs:
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-benchmarks-period-names.test.sh
       - name: Simular dicas por regra no servidor (X075 / N-124)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-insights-rules.test.sh
+
+      - name: Simular monitor de SLA varrendo no servidor (SLA-MON)
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sla-mon-servidor.test.sh
 
       - name: Simular retry manual de destinatário terminal (V19)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-v19-retry-recipient.test.sh
@@ -1989,3 +1996,18 @@ jobs:
 
       - name: Provar talkx_n102_window_acl
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-n102-window-acl.test.sh
+
+      - name: Provar ce35_alertas_operacionais
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ce35-ops-alertas.test.sh
+
+      - name: Provar sl062_department_whatsapp_vault
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sl062-department-whatsapp-vault.test.sh
+
+      - name: Provar x073_overview_lidas_receita
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x073-overview-lidas-receita.test.sh
+
+      - name: Provar x074_heatmap_hora_da_resposta
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x074-heatmap-hora-resposta.test.sh
+
+      - name: Provar x100_motor_whitelist
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh

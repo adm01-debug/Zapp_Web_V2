@@ -189,6 +189,17 @@ vi.mock('../chat/ChatQuickRepliesPopover', () => ({ ChatQuickRepliesPopover: () 
 vi.mock('../chat/ChatSearchBar', () => ({ ChatSearchBar: () => null }));
 vi.mock('../chat/UnconfirmedMessagesPanel', () => ({ UnconfirmedMessagesPanel: () => null }));
 vi.mock('../WhisperMode', () => ({ WhisperMode: () => null }));
+// IA-100: o diálogo passou a ler a memória do contato para o briefing da nota.
+// Aqui o contrato é a escrita atômica (`transfer_conversation`), então a leitura
+// é neutralizada; o briefing tem teste próprio em TransferDialog.test.tsx.
+vi.mock('@/hooks/crm/useConversationMemory', () => ({
+  useConversationMemory: () => ({ memory: null, status: 'ok' }),
+  hasMemoryContent: () => false,
+  parseConversationMemory: () => null,
+  toMemoryItemList: () => [],
+  memoryItemText: () => '',
+}));
+
 vi.mock('../NextBestActionEngine', () => ({ NextBestActionEngine: () => null }));
 vi.mock('../AIConversationAssistant', () => ({ AIConversationAssistant: () => null }));
 vi.mock('../CloseConversationDialog', () => ({ CloseConversationDialog: () => null }));

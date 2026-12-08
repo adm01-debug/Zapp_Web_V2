@@ -101,6 +101,8 @@ supabase/.temp/
 *.backup
 *_backup*
 *_old*
+# Migrations versionadas: podem citar "backup"/"old" no nome (ex.: L-39 mfa_backup_codes).
+!supabase/migrations/*.sql
 *.orig
 *.suo
 *.ntvs*

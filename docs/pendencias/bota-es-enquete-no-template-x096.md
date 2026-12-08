@@ -1,6 +1,6 @@
 # X096 — Botões/enquete no template
 
-- **Estado**: PARCIAL
+- **Estado**: CONCLUÍDO (06/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -9,6 +9,22 @@
 Botões/enquete no template.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md` (3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)).
+
+## Entrega (06/12/2026)
+
+- `TalkXTemplateEditor.tsx`: bloco **"Botões e enquete"** com o `TalkXInteractiveEditor`
+  (mesmo componente do assistente), hidratado da coluna `interactive` ao abrir e ao
+  trocar de template; entra no `isDirty`, é validado por `validateTalkxInteractive`
+  antes de salvar e vai no payload (`interactive`).
+- `useTalkXTemplates.ts`: `TemplateInput.interactive` e as duas RPCs de salvamento
+  (`update_talkx_template_with_snapshot`, `save_talkx_template`) recebem `p_interactive`.
+- `20261206090000_x096_interactive_no_template.sql`: parâmetro `p_interactive jsonb
+  DEFAULT NULL` nas duas RPCs (sem overload), guard `guard_talkx_template_update`
+  passa a autorizar o campo pelo snapshot e `talkx_template_interactive_valid(jsonb)`
+  valida com as mesmas regras do editor (3 botões, rótulo ≤20, link só `https://`,
+  enquete 2–12 opções, nunca botões + enquete).
+- Testes: `useTalkXTemplates.test.ts` (CTA vai para a RPC) e
+  `__tests__/TalkXTemplateEditor.x096.test.tsx` (bloco na tela, hidratação e persistência).
 
 ## Estado real conferido
 

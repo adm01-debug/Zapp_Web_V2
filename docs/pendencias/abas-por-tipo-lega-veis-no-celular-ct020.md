@@ -1,6 +1,6 @@
 # CT-020 — Abas por tipo legíveis no celular
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE em 06/12/2026
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -17,6 +17,12 @@ Abas por tipo legíveis no celular.
 - **Existe hoje** (evidência da auditoria): 7 abas com overflow (ContactTypeTabs.tsx)
 - **Falta**: Affordance de rolagem
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Implementação — 06/12/2026
+
+- `src/components/contacts/ContactTypeTabs.tsx`: o trilho já rolava (`overflow-x-auto snap-x`), mas nada avisava que havia abas fora da tela. Agora o componente mede o trilho real (`scrollWidth - clientWidth` + `scrollLeft`) e desenha um degradê na borda com conteúdo escondido — à direita quando falta ver o fim, à esquerda depois de rolar. A dica some na ponta e é `aria-hidden` (puramente visual), entra no `requestAnimationFrame` e reage a `scroll`, `resize` e `ResizeObserver`. Não usa breakpoint: em desktop com espaço sobrando nenhuma dica aparece.
+- Testes (`src/components/contacts/__tests__/ContactTypeTabs.test.tsx`): 3 casos novos — dica à direita com overflow, troca de lado após rolar, nenhuma dica sem overflow.
+- Provas rodadas: `npx vitest run src/components/contacts/__tests__/ContactTypeTabs.test.tsx` → **6 verdes**; suíte de `src/components/contacts` + `src/pages` → **724 verdes / 0 falhas**; `tsc --noEmit` → **0 erros**; `eslint` nos 2 arquivos → limpo.
 
 ## Camadas afetadas
 

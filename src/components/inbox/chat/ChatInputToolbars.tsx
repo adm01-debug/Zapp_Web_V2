@@ -169,7 +169,7 @@ export function TertiaryToolsMenu({
         contactName={contactName}
         onSelectSuggestion={onSelectSuggestion}
       />
-      <MessageTemplates onSelectTemplate={onSelectTemplate} />
+      <MessageTemplates onSelectTemplate={onSelectTemplate} contactData={{ name: contactName }} />
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="ghost" size="sm" className="justify-start gap-2 text-muted-foreground hover:text-foreground w-full" aria-label="Respostas rápidas">

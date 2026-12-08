@@ -25,33 +25,12 @@ interface WarRoomAlert {
 // um segundo cliente admin esbarram em 23505 e não criam linha — logo, não disparam
 // som nem push. Alerta já dispensado continua ocupando a chave: o incidente
 // encerrado pelo operador não volta a alertar.
-const SLA_MONITOR_SOURCE = 'sla-monitor';
+// SLA-MON: a chave saiu para `@/lib/slaIncidentKey` porque o monitor do servidor
+// (pg_cron → `public.sla_monitor_check()`) precisa calcular exatamente a mesma.
+export { slaIncidentKey } from '@/lib/slaIncidentKey';
+import { SLA_MONITOR_SOURCE, slaIncidentKey } from '@/lib/slaIncidentKey';
+
 const SLA_BREACH_PAGE = 1000; // teto de linhas do PostgREST numa resposta
-
-function hex32(valor: number): string {
-  return (valor >>> 0).toString(16).padStart(8, '0');
-}
-
-/**
- * Identidade do incidente "estas conversas com SLA violado": hash FNV-1a de 64 bits
- * (duas passadas) sobre o conjunto ORDENADO de ids. Estável entre ciclos e entre
- * clientes. Não usa os ids crus porque uma entrada de índice btree não passa de
- * ~2,7 kB e o conjunto pode ter centenas de ids.
- */
-export function slaIncidentKey(breachIds: readonly string[]): string {
-  let h1 = 0x811c9dc5;
-  let h2 = 0xc2b2ae35;
-  for (const id of [...breachIds].sort()) {
-    for (let i = 0; i < id.length; i += 1) {
-      const c = id.charCodeAt(i);
-      h1 = Math.imul(h1 ^ c, 0x01000193);
-      h2 = Math.imul(h2 ^ (c + i), 0x27d4eb2d);
-    }
-    h1 = Math.imul(h1 ^ 0x2c, 0x01000193); // separador: ['a','bc'] difere de ['ab','c']
-    h2 = Math.imul(h2 ^ 0x2c, 0x27d4eb2d);
-  }
-  return `${SLA_MONITOR_SOURCE}:v1:${hex32(h1)}${hex32(h2)}`;
-}
 
 /**
  * Lê TODAS as conversas com SLA violado, página a página: uma resposta truncada no

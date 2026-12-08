@@ -40,13 +40,13 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 
 | Objeto | Quantidade |
 |---|---|
-| Tabelas (`tables`) | 219 |
-| Views (`views`) | 13 |
-| Colunas (`columns`) | 2457 |
-| Funções (`functions`) | 438 |
-| Assinaturas de função (`function_signatures`) | 440 |
-| Funções de gatilho (`trigger_functions`) | 106 |
-| Restrições de verificação (`check_constraints`) | 273 |
+| Tabelas (`tables`) | 221 |
+| Views (`views`) | 14 |
+| Colunas (`columns`) | 2488 |
+| Funções (`functions`) | 444 |
+| Assinaturas de função (`function_signatures`) | 446 |
+| Funções de gatilho (`trigger_functions`) | 107 |
+| Restrições de verificação (`check_constraints`) | 278 |
 
 As tabelas estão inventariadas uma a uma na seção seguinte. Views, funções, colunas e restrições
 têm o inventário completo no catálogo (`supabase/schema-catalog.json`) e o manifesto com hash de
@@ -156,6 +156,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `gmail_accounts` | Contas Gmail conectadas (endereço, tokens cifrados e estado de sincronização) | ativo | `supabase/functions/_shared/__tests__/gmail-cursor-cas-db.test.ts`, `supabase/functions/_shared/__tests__/gmail-helpers-account-scope.test.ts`, `supabase/functions/_shared/__tests__/gmail-helpers.test.ts` … |
 | `gmail_oauth_states` | Estado temporário do fluxo OAuth do Gmail. | ativo | `supabase/functions/gmail-oauth/index.test.ts`, `supabase/functions/gmail-oauth/index.ts` |
 | `goals_configurations` | Metas por agente ou fila (diária, semanal e tipo) | ativo | `src/components/dashboard/GoalsConfigDialog.tsx`, `src/components/dashboard/__tests__/GoalsConfigDialog.metas.test.tsx`, `src/components/dashboard/__tests__/GoalsConfigDialog.test.tsx` … |
+| `goals_configuration_history` | Histórico das metas por agente ou fila (vigência e autor da mudança), escrito pela RPC de metas e lido pela tela de histórico do painel. | ativo | `src/components/dashboard/GoalsHistoryCard.tsx`, `src/hooks/analytics/useGoalsHistory.ts`, `src/hooks/analytics/__tests__/useGoalsHistory.test.tsx` |
 | `instance_pauses` | Pausas programadas da instância de WhatsApp | ativo | `src/components/monitoring/EvolutionMonitoringDashboard.tsx`, `src/components/monitoring/__tests__/EvolutionMonitoringDashboard.pauses.test.tsx`, `src/components/monitoring/__tests__/MonitoringInstancePauses.behavior.test.tsx` … |
 | `ip_whitelist` | IPs liberados, com descrição e autor | ativo | `src/components/security/IPWhitelistPanel.tsx`, `src/components/security/__tests__/BotoesAcao.nomes.test.tsx`, `scripts/db-audit/network-policy-rpc.test.sh` … |
 | `knowledge_base_articles` | Artigos da base de conhecimento usada pela IA e pelo chatbot | ativo | `src/components/knowledge/__tests__/KnowledgeBaseView.erro.test.tsx`, `src/components/settings/ChatbotL1Config.tsx`, `src/components/settings/__tests__/ChatbotL1Config.test.tsx` … |
@@ -209,8 +210,8 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `sales_pipeline_stages` | Etapas do pipeline de vendas (ordem, cor e estado) | ativo | `src/hooks/crm/useContactCrm360.ts`, `scripts/db-audit/talkx-contact-attributes.test.sh` |
 | `saved_filters` | Filtros salvos pelo usuário por tipo de entidade | ativo | `src/hooks/chat/useSavedFilters.ts` |
 | `scheduled_messages` | Mensagens agendadas (conteúdo, mídia e horário) | ativo | `src/hooks/chat/useScheduledMessages.ts`, `src/test/mocks/scheduledMessagesServer.ts`, `.github/workflows/db-migrate.yml` … |
-| `scheduled_report_configs` | Configuração de relatórios agendados pela tela (frequência e destinatários) | ativo | `src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx`, `src/hooks/dashboard/useScheduledReportConfigsAdmin.ts`, `src/hooks/dashboard/useScheduledReportConfigs.ts` … |
-| `scheduled_report_attempts` | Desfecho de cada ocorrência de um relatório agendado (uma linha por ocorrência): idempotência do envio, entregues/total/falhas e status. Existe no banco desde 2026-11 e é escrita pelas RPCs do relatório; nenhum arquivo do repositório cita o nome ainda, por isso o status é `roadmap` | roadmap | — |
+| `scheduled_report_configs` | Configuração de relatórios agendados pela tela (frequência e destinatários) | ativo | `src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx`, `src/hooks/dashboard/useScheduledReportConfigs.ts`, `src/lib/scheduledReportValidation.ts` … |
+| `scheduled_report_attempts` | Desfecho de cada ocorrência de um relatório agendado (uma linha por ocorrência): idempotência do envio, entregues/total/falhas e status. Criada pela migration do DASH-084 e escrita pelas RPCs do relatório; nenhuma tela lê a tabela direto. | ativo | `supabase/functions/send-scheduled-report/index.ts` |
 | `scheduled_reports` | Relatórios agendados (tipo, frequência, destinatários e formato) | ativo | `src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx`, `src/hooks/chat/useScheduledReports.ts`, `supabase/functions/send-scheduled-report/index.test.ts` … |
 | `search_events` | Eventos de uso da busca para análise de pesquisa. | ativo | `src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx`, `src/hooks/admin/useSearchInsights.ts` |
 | `searchbox_budget_alert_cron` | Cron de alerta de orçamento do Searchbox (agendamento mensal) | parcial | `scripts/db-audit/searchbox-budget-alert-monthly-idempotency.test.sh` |
@@ -241,7 +242,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `talkx_recipients` | Destinatários da campanha TalkX (mensagem personalizada e estado) | ativo | `src/components/talkx/TalkXAnalytics.tsx`, `src/components/talkx/TalkXCampaignPaused.tsx`, `src/components/talkx/TalkXCampaignRunning.tsx` … |
 | `talkx_segment_fields` | Campos disponíveis para construção de segmentos do TalkX | parcial | `scripts/db-audit/talkx-segment-fields.test.sh` |
 | `talkx_segment_library_history` | Histórico de versões dos segmentos da biblioteca TalkX | parcial | `scripts/db-audit/talkx-segment-library-stats.test.sh` |
-| `talkx_segment_versions` | Versões dos segmentos reutilizáveis do TalkX | roadmap | — |
+| `talkx_segment_versions` | Versões dos segmentos reutilizáveis do TalkX | ativo | `src/components/talkx/segments/SegmentVersionsBlock.tsx`, `src/hooks/integrations/useTalkXSegmentVersions.ts` … |
 | `talkx_segments` | Segmentos de audiência reutilizáveis do TalkX | ativo | `src/components/talkx/TalkXCampaignRunning.tsx`, `src/components/talkx/__tests__/TalkXCampaignRunning.segmentoPico.test.tsx`, `src/components/talkx/__tests__/TalkXSegments.builder.test.tsx` … |
 | `talkx_settings` | Configurações chave-valor do TalkX | ativo | `src/components/talkx/__tests__/TalkXCampaignRunning.checklist.test.tsx`, `src/components/talkx/__tests__/TalkXResumeChecklist.test.tsx`, `src/hooks/integrations/__tests__/useTalkXResumeChecklist.test.tsx` … |
 | `talkx_storage_purge_queue` | Fila de limpeza de objetos de storage do Talk X. | ativo | `supabase/functions/talkx-storage-purge/index.test.ts`, `supabase/functions/talkx-storage-purge/index.ts`, `scripts/db-audit/talkx-tick-expurgo.test.sh` |

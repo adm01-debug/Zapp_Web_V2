@@ -1,6 +1,6 @@
 # PAR-078 — Rebalanceamento de filas e escalonamento de SLA
 
-- **Estado**: PARCIAL (03/12/2026) — migration `20261129130000` aplicada em produção, mas o cron `run_queue_rebalance` falha 100% (`authentication_required`); correções `20261129210100` + `20261130170000` aguardam apply
+- **Estado**: PARCIAL (07/12/2026) — a função `run_queue_rebalance()` **funciona em produção** (provado por REST: `{"absent":0,"enabled":true,"overloaded":0,"inactive_minutes":30}`); o que falta é (a) aplicar `20261129210100` + `20261130170000` para o cron parar de falhar com `authentication_required` e (b) acompanhar a execução pelo painel, agora que a RPC `queue_rebalance_cron_runs` e a lista de jobs observados passaram a mostrar a prova
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -11,6 +11,12 @@ Rebalanceamento de filas e escalonamento de SLA.
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/05-tarefas-catalogo-mapa-go.md` (3.4 Filas, SLA, War Room e Distribuição).
 
 ## Estado real conferido
+
+> **Aferido em 07/12/2026 contra produção (somente leitura).**
+>
+> - `POST /rest/v1/rpc/run_queue_rebalance` respondeu `{"absent": 0, "enabled": true, "overloaded": 0, "inactive_minutes": 30}` — a função existe, está ligada e não reatribuiu ninguém (base sem agente parado, comportamento idempotente). `app_settings` confirma `queue_rebalance_auto=true` e `queue_rebalance_inactive_minutes=30`.
+> - A falha em 100% das execuções vem do **agendador**, não da função: `20261129210100` faz o job entrar como `service_role` (em vez de `authenticated` sem claims) e `20261130170000` devolve o `EXECUTE` de `resolve_contact_guard_actor` a `service_role`. Nenhuma das duas afrouxa a guarda.
+> - **Lacuna de observabilidade fechada**: `run_queue_rebalance` não estava em `admin_cron_jobs_permitidos()`, então o job que falhava não aparecia no painel; e `AgentReassignmentPanel` afirmava "automático a cada 5 minutos" sem checar nada. Agora existe `public.queue_rebalance_cron_runs(p_limit)` (mesmo contrato de papel do `talkx_engine_cron_runs`) e a tela mostra a última execução — sucesso com data, falha com a mensagem do banco, ou "nenhuma execução registrada".
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Edge queue-rebalance, cron de 5 min, sla_history
@@ -76,3 +82,28 @@ Nenhuma registrada.
   - Depois do apply das duas: conferir `cron.job_run_details` com `status = 'succeeded'` em execuções seguidas.
 - Não foi criada a **edge `queue-rebalance`** citada na auditoria: a automação ficou no banco, que é onde as RPCs de reatribuição já vivem. Edge function só se for necessário acionar de fora do banco.
 - `sla_history` do critério de aceite: o histórico de reatribuição já está em `conversation_events`; o histórico de SLA está em `sla_alert_events` + `sla_violations` (SLA-ESC). Não há tabela `sla_history` no repositório — decidir se vale criar antes de duplicar dado.
+
+---
+
+## Correcao do tick (07/12/2026) — a tentativa anterior estava errada
+
+**Erro corrigido.** A `20261129210100_par078_cron_rebalance_como_service_role.sql`
+(escrita nesta linha de trabalho, **nunca aplicada em producao**) trocava o comando do
+job para `DO $$ BEGIN EXECUTE 'SET LOCAL ROLE service_role'; ... PERFORM
+public.run_queue_rebalance(); END $$`. Isso **nao funciona**: `run_queue_rebalance()` e
+`SECURITY DEFINER` e o Postgres recusa com `cannot set parameter "role" within
+security-definer function`. A migration foi **removida**.
+
+**Quem corrige de verdade.** A PR #3726 (`20261204240000_run_queue_rebalance_tick.sql`)
+cria um wrapper `SECURITY INVOKER` que declara `service_role` **antes** de entrar na
+funcao `SECURITY DEFINER` e aponta o job para ele. O diagnostico dela foi reproduzido em
+Postgres 16 descartavel, com a mensagem identica da producao
+(`authentication_required` em `resolve_contact_guard_actor()`).
+
+**O que esta linha entrega.** Só a **observabilidade**: `queue_rebalance_cron_runs()`,
+que le `cron.job_run_details` do job e alimenta o painel de reatribuicao — antes disso,
+o painel dizia "Automatico: a cada 5 minutos" sem nenhuma prova e o `admin_cron_jobs_permitidos`
+nem listava o job.
+
+**Ordem de apply em producao:** `20261204240000` (#3726) e depois
+`20261207010000` (esta). Até lá o painel mostra "nenhuma execucao registrada".

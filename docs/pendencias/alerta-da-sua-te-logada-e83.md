@@ -1,6 +1,14 @@
 # E83 — Alerta da suíte logada
 
 - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
+
+- **Atualização 07/12/2026**: o código do alerta está correto e presente —
+  `.github/workflows/e2e-logado.yml:177` usa `(failure() || cancelled()) && …`, que cobre o
+  timeout (`cancelled`), e o contrato `scripts/ci/marcador-specs.unit.mjs` passa **9/9** nesta
+  branch. O que trava o item é o mesmo do E09: falta um run **verde** do `e2e-logado.yml` na
+  `main` depois da #3535 (mergeada 02/12). Medição bloqueada nesta sessão por
+  `HTTP 403 rate limit exceeded` da API do GitHub. Sem prova do run, o item fica aberto por falta
+  de evidência, não por defeito.
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 

@@ -21,6 +21,7 @@ import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
 import { Accordion } from '@/components/ui/accordion';
 import { getStoredSidebarState, saveSidebarState } from './contact-details/sidebar/sidebarSections';
+import { CRMSyncButton } from './CRMAutoSync';
 
 interface ContactDetailsProps {
   conversation: Conversation;
@@ -96,6 +97,13 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
         <div className="flex items-center gap-2">
           <div className="w-1 h-5 rounded-full bg-primary" />
           <h3 className="font-semibold text-foreground text-sm">Detalhes do Contato</h3>
+          {/* O botão manual de sincronização com o CRM existia com dois testes
+              próprios (`crm-desligado`, `dica-focavel`) e nunca tinha tela: o
+              `CRMAutoSync` renderizado no ChatPanel é nulo (o gatilho de banco já
+              enfileira toda closure). Aqui fica o caminho manual. */}
+          <TooltipProvider>
+            <CRMSyncButton conversation={conversation} />
+          </TooltipProvider>
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>

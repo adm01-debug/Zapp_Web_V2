@@ -1,4 +1,4 @@
-import { redactAiMessages, redactDocumentos, redactDocumentosValue } from "./redact-pii.ts";
+import { redactAiMessages, redactDocumentos, redactDocumentosValue, redactSegredos } from "./redact-pii.ts";
 import { Logger } from "./validation.ts";
 
 function assertEquals(actual: unknown, expected: unknown, msg = "") {
@@ -73,4 +73,52 @@ Deno.test("Logger não imprime CPF/cartão vindos do texto de erro do provedor (
   const parsed = JSON.parse(linha);
   assertEquals(parsed.status, 400);
   assertEquals(parsed.fn, "ai-proxy");
+});
+
+Deno.test("redactSegredos mascara bearer, chave de provedor e JWT (IA-059)", () => {
+  assertEquals(
+    redactSegredos("req Authorization: Bearer abc123def456ghi789"),
+    "req Authorization: Bearer ***",
+  );
+  assertEquals(redactSegredos("usou sk-proj-abcdefghij1234567890 no provider"), "usou *** no provider");
+  assertEquals(redactSegredos("chave sk-abcdefghij1234567890abc"), "chave ***");
+  assertEquals(
+    redactSegredos("jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijklmnop fim"),
+    "jwt *** fim",
+  );
+});
+
+Deno.test("redactSegredos mascara chave=valor em query e corpo", () => {
+  assertEquals(redactSegredos("?api_key=abcdef123456&x=1"), "?api_key=***&x=1");
+  assertEquals(redactSegredos("password: hunter2secreto"), "password: ***");
+  assertEquals(redactSegredos('{"token":"abc123def456"}'), '{"token":"***"}');
+});
+
+Deno.test("redactSegredos nao mexe em log comum", () => {
+  const txt = "provider=openai status=502 rid=3f2c9a1e durou 1234ms";
+  assertEquals(redactSegredos(txt), txt);
+});
+
+Deno.test("Logger nao imprime token nem chave do provedor (IA-059)", () => {
+  const linhas: string[] = [];
+  const orig = { log: console.log, warn: console.warn, error: console.error };
+  console.log = (l: string) => linhas.push(l);
+  console.warn = (l: string) => linhas.push(l);
+  console.error = (l: string) => linhas.push(l);
+  try {
+    const log = new Logger("ai-generate");
+    log.error("falha no provedor", {
+      authorization: "Bearer abc123def456ghi789",
+      api_key: "sk-proj-abcdefghij1234567890",
+      prompt: "cliente informou cpf 123.456.789-09",
+    });
+  } finally {
+    console.log = orig.log;
+    console.warn = orig.warn;
+    console.error = orig.error;
+  }
+  const linha = linhas.join("\n");
+  if (linha.includes("abc123def456ghi789")) throw new Error("bearer vazou: " + linha);
+  if (linha.includes("sk-proj-abcdefghij")) throw new Error("chave de provedor vazou: " + linha);
+  if (linha.includes("123.456.789-09")) throw new Error("cpf vazou: " + linha);
 });

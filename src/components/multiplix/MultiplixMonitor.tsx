@@ -14,6 +14,8 @@ import { multiplixActionErrorCode, multiplixActionErrorText } from '@/hooks/inte
 import { confirmResumeByStatus } from '@/hooks/integrations/multiplixResume';
 import { useMultiplixReplies, type MultiplixReplyAttribution } from '@/hooks/integrations/useMultiplixReplies';
 import { openContactChat } from '@/components/catalog/useSendProduct';
+import { useMyWorkItems } from '@/integrations/promo-tarefas';
+import { ListChecks } from 'lucide-react';
 import {
   IconTile, StatusPill, fmtInt, pct, fmtDateTime,
 } from '@/components/talkx/talkxShared';
@@ -99,6 +101,34 @@ const REPLY_ATTRIBUTION_TEXT: Record<MultiplixReplyAttribution, string> = {
  */
 function ReturnsRoom({ dispatchId }: { dispatchId: string }) {
   const { replies, status, error, isRefreshing, refetch } = useMultiplixReplies(dispatchId);
+  /**
+   * EVO-3 — "resposta vira tarefa": o retorno pode nascer como item do Meu Dia
+   * sem sair da tela e reabrir a conversa. A tarefa fica ligada ao contato (a
+   * ficha mostra junto) e o titulo ja diz de qual disparo ela veio.
+   */
+  const tarefas = useMyWorkItems();
+  // `isPending`, nunca `isCreating`: a mesma acao roda duas vezes seguidas e o segundo clique
+  // criava tarefa duplicada no Meu Dia (a RPC de retorno ja e idempotente, a de tarefa nao).
+  const [criandoTarefa, setCriandoTarefa] = useState<string | null>(null);
+  // `MultiplixReply` e agregado por destinatario: a chave da linha e
+  // `recipient_id` (nao existe `id` no retorno).
+  const criarTarefaDaResposta = async (r: { recipient_id: string; contact_id?: string | null; company_name?: string | null; replied_at?: string | null }) => {
+    if (criandoTarefa) return;
+    setCriandoTarefa(r.recipient_id);
+    try {
+      await tarefas.create({
+        title: `Retornar para ${r.company_name || 'empresa do disparo'}`,
+        contactId: r.contact_id ?? null,
+        description: r.replied_at
+          ? `Respondeu ao disparo em ${fmtDateTime(r.replied_at)}.`
+          : 'Respondeu ao disparo.',
+        priority: 'high',
+        status: 'todo',
+      });
+    } finally {
+      setCriandoTarefa(null);
+    }
+  };
   return (
     <section aria-label="Retornos" className="rounded-2xl bg-card border border-border/70 overflow-hidden">
       <div className="flex items-center justify-between px-4 py-3 border-b border-border/50">
@@ -144,6 +174,19 @@ function ReturnsRoom({ dispatchId }: { dispatchId: string }) {
                 )}
               </div>
               <span className="text-3xs text-muted-foreground shrink-0">{fmtDateTime(r.replied_at)}</span>
+              {r.contact_id && (
+                <button
+                  type="button"
+                  onClick={() => void criarTarefaDaResposta(r)}
+                  disabled={criandoTarefa === r.recipient_id || tarefas.isCreating}
+                  aria-busy={criandoTarefa === r.recipient_id || tarefas.isCreating}
+                  aria-label={`Criar tarefa de retorno para ${r.company_name || 'a empresa'}`}
+                  className="h-8 px-3 rounded-lg border border-border bg-background text-foreground-secondary text-xs font-semibold shrink-0 inline-flex items-center gap-1 transition-colors motion-safe:duration-150 hover:bg-muted/40 disabled:opacity-60"
+                >
+                  <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
+                  Criar tarefa
+                </button>
+              )}
               {r.contact_id && (
                 <button
                   type="button"

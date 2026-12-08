@@ -75,6 +75,20 @@ vi.mock('@/hooks/integrations/useTalkXSegments', async (importOriginal) => {
       refetch: vi.fn(),
       createSegment: { mutateAsync: f.create },
       updateSegment: { mutateAsync: f.update },
+      // X101 — a tela publica pelo ciclo de vida (rascunho -> publicar). O mock
+      // registra o conteúdo nos MESMOS spies do CRUD: o assert de "o que a tela
+      // mandou" continua valendo, só o caminho mudou.
+      saveSegmentDraft: {
+        mutateAsync: async (input: { id: string | null; draft: Record<string, unknown> }) => {
+          if (input.id) {
+            await f.update({ id: input.id, ...input.draft });
+            return { id: input.id, revision: 0, status: 'active', draft_saved_at: null };
+          }
+          const criado = await f.create(input.draft) as { id?: string } | undefined;
+          return { id: criado?.id ?? 'seg-novo', revision: 0, status: 'draft', draft_saved_at: null };
+        },
+      },
+      publishSegment: { mutateAsync: async () => ({}) },
       deleteSegment: { mutate: vi.fn() },
       refreshEstimates: { mutate: vi.fn() },
     }),

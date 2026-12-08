@@ -1,6 +1,6 @@
 # E37 — Departamento → conexão
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 
@@ -10,31 +10,32 @@ Departamento → conexão.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/05-tarefas-catalogo-mapa-go.md` (3.7 Multi-conexão Evolution GO (50)).
 
-## Estado real conferido
+## Estado conferido
 
-- **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Novo contrato
-- **Existe hoje** (evidência da auditoria): Salvar WhatsApp do departamento grava em department_whatsapp_configs, tabela inexistente (src/hooks/team-chat/useDepartmentManagement.ts:245; known-violations.json:6); a RPC set_department_whatsapp_config existe mas não é usada
-- **Falta**: Usar a RPC ou criar a tabela
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- O upsert direto em `department_whatsapp_configs` (tabela inexistente) **já foi
+  substituído** pela RPC canônica `set_department_whatsapp_config`
+  (`useSaveDepartmentWhatsApp`, `src/hooks/team-chat/useDepartmentManagement.ts:245`).
+  A leitura usa `get_department_whatsapp_mode` (texto puro, sem segredo).
+- **Lacuna real encontrada**: a RPC recusa com `{ok:false, error}` em **HTTP 200**
+  (`not_authorized`, `invalid_mode`, `department_not_found`) e a tela
+  (`DepartmentWhatsAppView`) descartava o resultado — o botão voltava ao normal e o
+  admin acreditava ter gravado. Sem `onError`/`isError`, qualquer recusa era silenciosa.
 
-## Camadas afetadas
+## O que foi feito
 
-banco, functions, integrações, UI
+| Arquivo | Mudança |
+| --- | --- |
+| `src/components/team-chat/department-management/DepartmentWhatsAppView.tsx` | `mutate` recebe retorno: sucesso → toast "WhatsApp do departamento salvo" e campos de chave/token limpos (o segredo nunca fica na tela); erro → toast destrutivo com o código da recusa **e** linha `role="alert"` com o motivo. |
 
-## Regras de negócio aplicáveis
+## Evidência (local, 05/12/2026)
 
-Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
-
-## Raio de impacto
-
-O botão "Salvar" do WhatsApp do departamento falha sempre
-
-## Dependências
-
-Nenhuma registrada.
+- `DepartmentWhatsAppView.retorno-de-erro.test.tsx` — 4/4: payload com modo + chave
+  digitada + autor, recusa aparece em toast e em `role="alert"`, sucesso em toast,
+  modo salvo continua renderizado no caminho feliz.
+- Diretório `src/components/team-chat/department-management`: **13/13**.
+- `tsc` limpo, `eslint` limpo no diretório.
 
 ## Critério de aceite
 
-- Novo contrato
-- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+- [x] Salvar usa o contrato real (RPC) e o botão informa sucesso ou recusa
+- [x] Integração de ponta a ponta (banco → hook → UI), sem regressão

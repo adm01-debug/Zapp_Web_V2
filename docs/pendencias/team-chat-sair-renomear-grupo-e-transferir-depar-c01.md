@@ -1,6 +1,9 @@
 # C-01 — Team Chat: sair/renomear grupo e transferir departamento
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (01/12/2026) — fechado por **F-66** (PR #3496); reconferido byte-a-byte em 06/12/2026 (PR #3713)
+  - O mesmo achado está registrado como F-66 ("Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas") e foi lá que os handlers foram ligados — não havia lacuna própria deste item.
+  - Prova no código de hoje: `TeamChatPanel.tsx` passa `onRenameGroup`/`onLeaveGroup` (abrem `GroupManagementDialog`) e `onTransfer` (abre `TransferConversationDialog`), com os dois diálogos montados de fato; `leaveMutation` é chamado com `onSuccess` que fecha o diálogo e volta para a lista.
+  - Coberto por `TeamChatPanel.acoes-f66.test.tsx` (4 casos, verdes na suíte `src/components/team-chat`).
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 

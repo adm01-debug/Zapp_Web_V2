@@ -15,7 +15,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 // O TalkXSegments REAL entra (motor de regras real, via importOriginal); só a
 // lista e o CRUD de segmentos viram spies.
 
-const f = vi.hoisted(() => ({ create: vi.fn(), update: vi.fn() }));
+const f = vi.hoisted(() => ({ create: vi.fn(), update: vi.fn(), draft: vi.fn(), publish: vi.fn() }));
 
 const state = vi.hoisted(() => ({ segments: [] as unknown[] }));
 
@@ -60,6 +60,9 @@ vi.mock('@/hooks/integrations/useTalkXSegments', async (importOriginal) => {
       refetch: vi.fn(),
       createSegment: { mutateAsync: f.create },
       updateSegment: { mutateAsync: f.update },
+      // X101 — publicar passa a ser rascunho + publicação versionada.
+      saveSegmentDraft: { mutateAsync: f.draft },
+      publishSegment: { mutateAsync: f.publish },
       deleteSegment: { mutate: vi.fn() },
       refreshEstimates: { mutate: vi.fn() },
     }),
@@ -121,6 +124,8 @@ async function editarESalvar() {
   fireEvent.change(screen.getByPlaceholderText(/Adicione uma descrição/), { target: { value: 'descrição nova' } });
   fireEvent.change(screen.getByPlaceholderText('Valor…'), { target: { value: 'OURO' } });
   f.update.mockResolvedValue(salvo);
+  f.draft.mockResolvedValue({ id: 'seg-1', revision: 0, status: 'active', draft_saved_at: '2026-10-06T12:00:00.000Z' });
+  f.publish.mockResolvedValue({ id: 'seg-1', revision: 1, estimated_count: 77, version_id: 'v-1', published_at: '2026-10-06T12:00:00.000Z' });
   fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
 }
 
@@ -129,6 +134,8 @@ describe('TalkXSegments · detalhe do segmento depois de salvar (#408)', () => {
     state.segments = [antigo];
     f.create.mockReset();
     f.update.mockReset();
+    f.draft.mockReset();
+    f.publish.mockReset();
   });
 
   // X111: o construtor aberto vive no endereço; cada teste começa na biblioteca.
@@ -142,14 +149,18 @@ describe('TalkXSegments · detalhe do segmento depois de salvar (#408)', () => {
 
     editarESalvar();
 
-    // A linha devolvida pelo update é a fonte do detalhe depois de salvar.
+    // X101: com a regra alterada, o caminho é rascunho -> publicação versionada.
     await waitFor(() => expect(screen.getByText('descrição nova')).toBeInTheDocument());
     expect(screen.getByText('Segmento novo')).toBeInTheDocument();
-    expect(f.update).toHaveBeenCalledWith(expect.objectContaining({
+    expect(f.draft).toHaveBeenCalledWith(expect.objectContaining({
       id: 'seg-1',
-      name: 'Segmento novo',
-      description: 'descrição nova',
+      expectedRevision: null,
+      draft: expect.objectContaining({ name: 'Segmento novo', description: 'descrição nova' }),
     }));
+    // A publicação usa a revisão DEVOLVIDA pelo rascunho: é ela que evita
+    // publicar por cima de quem salvou no meio do caminho.
+    expect(f.publish).toHaveBeenCalledWith(expect.objectContaining({ id: 'seg-1', expectedRevision: 0 }));
+    expect(f.update).not.toHaveBeenCalled();
   });
 
   it('reabrir o editor depois de salvar não traz nome nem condição obsoletos', async () => {
@@ -166,17 +177,22 @@ describe('TalkXSegments · detalhe do segmento depois de salvar (#408)', () => {
     expect(screen.queryByDisplayValue('VIP')).toBeNull();
   });
 
-  it('publicar um segmento novo continua fechando o construtor e chamando o insert', async () => {
+  it('publicar um segmento novo cria o rascunho, publica e fecha o construtor', async () => {
     renderView();
     fireEvent.click(await screen.findByRole('button', { name: 'Novo segmento' }));
     fireEvent.change(await screen.findByPlaceholderText('Nome do segmento…'), { target: { value: 'Segmento novo' } });
-    f.create.mockResolvedValue(salvo);
+    f.draft.mockResolvedValue({ id: 'seg-novo', revision: 0, status: 'draft', draft_saved_at: '2026-10-06T12:00:00.000Z' });
+    f.publish.mockResolvedValue({ id: 'seg-novo', revision: 1, estimated_count: 0, version_id: 'v-1', published_at: '2026-10-06T12:00:00.000Z' });
 
     fireEvent.click(screen.getByRole('button', { name: 'Publicar segmento' }));
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Novo segmento' })).toBeInTheDocument());
     expect(screen.queryByPlaceholderText('Nome do segmento…')).toBeNull();
-    expect(f.create).toHaveBeenCalledWith(expect.objectContaining({ name: 'Segmento novo' }));
-    expect(f.update).not.toHaveBeenCalled();
+    expect(f.draft).toHaveBeenCalledWith(expect.objectContaining({
+      id: null,
+      draft: expect.objectContaining({ name: 'Segmento novo' }),
+    }));
+    expect(f.publish).toHaveBeenCalledWith(expect.objectContaining({ id: 'seg-novo', expectedRevision: 0 }));
+    expect(f.create).not.toHaveBeenCalled();
   });
 });

@@ -19,10 +19,19 @@ cleanup() { docker rm -f "$CNAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 docker run -d --name "$CNAME" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/null
-for _ in $(seq 1 30); do
-  docker exec "$CNAME" pg_isready -U postgres >/dev/null 2>&1 && break
+# A imagem oficial sobe um servidor TEMPORARIO (so socket) e o derruba antes do
+# definitivo: `pg_isready` passa no temporario e o primeiro psql cai no shutdown ou
+# no socket ausente. Pronto = init concluido E o definitivo aceitando conexao.
+pronto=false
+for _ in $(seq 1 120); do
+  if docker logs "$CNAME" 2>&1 | grep -q 'PostgreSQL init process complete; ready for start up.' &&
+     docker exec "$CNAME" psql -X -Atq -U postgres -d postgres -c 'SELECT 1' >/dev/null 2>&1; then
+    pronto=true
+    break
+  fi
   sleep 1
 done
+[[ "$pronto" == true ]] || fail "postgres descartavel nao subiu"
 PSQL=(docker exec -i "$CNAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -X -q -A -t)
 
 echo "== N-102b: sobe esquema mínimo (estado pós-fatia-a: colunas existem, RPCs vigentes) =="

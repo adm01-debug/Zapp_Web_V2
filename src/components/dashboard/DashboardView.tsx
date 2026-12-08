@@ -42,9 +42,11 @@ import { TeamHighlightCard } from './overview/TeamHighlightCard';
 import { AIToolsCard } from './overview/AIToolsCard';
 import { CsatCard } from './overview/CsatCard';
 import { SentimentTrendCard } from './overview/SentimentTrendCard';
+import { SentimentStatsCard } from './overview/SentimentStatsCard';
 import { GamificationSection } from './overview/GamificationSection';
 import { WidgetConfigSheet } from './WidgetConfigSheet';
 import { useDashboardWidgets } from '@/hooks/analytics/useDashboardWidgets';
+import { invalidateDashboardIndicators } from '@/lib/dashboard/refreshIndicators';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { DailyBriefStrip } from './DailyBriefStrip';
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
@@ -149,12 +151,10 @@ export function DashboardView() {
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
-    await refetch();
-    // Chaves das hooks da Fase 5-7 (ainda não existem antes delas — invalidateQueries
-    // é um no-op seguro para queryKey sem cache correspondente).
-    queryClient.invalidateQueries({ queryKey: ['dashboard-kpi'] });
-    queryClient.invalidateQueries({ queryKey: ['recent-conversation-events'] });
-    queryClient.invalidateQueries({ queryKey: ['today-hourly-volume'] });
+    // DASH-047: o botão atualiza TODOS os indicadores do painel, não só as 3
+    // chaves que estavam aqui — o mapa evento → query vive em
+    // src/lib/dashboard/refreshIndicators.ts.
+    await Promise.all([refetch(), invalidateDashboardIndicators(queryClient)]);
     setTimeout(() => setIsRefreshing(false), 500);
   };
 
@@ -314,6 +314,9 @@ export function DashboardView() {
             </SectionErrorBoundary>
             <SectionErrorBoundary sectionName="Tendência de sentimento">
               <SentimentTrendCard />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary sectionName="Sentimento em números">
+              <SentimentStatsCard />
             </SectionErrorBoundary>
           </div>
           <div data-testid="dash-gamification">
