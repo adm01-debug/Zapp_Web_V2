@@ -33,6 +33,11 @@ vi.mock('@/services/contact.service', () => ({
 // Filhos que falam direto com a rede / animações pesadas: fora do escopo aqui.
 vi.mock('../ContactActivityTimeline', () => ({ ContactActivityTimeline: () => <div data-testid="timeline" /> }));
 vi.mock('../ContactNotes', () => ({ ContactNotes: () => <div data-testid="notes" /> }));
+vi.mock('../ContactCrmAttributesCard', () => ({
+  ContactCrmAttributesCard: ({ contactId }: { contactId: string }) => (
+    <div data-testid="crm-attrs" data-contact={contactId} />
+  ),
+}));
 vi.mock('@/hooks/integrations/useCatalogSendHistory', () => ({
   useCatalogSendHistory: () => ({ rows: [], isLoading: false, error: null }),
 }));
