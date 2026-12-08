@@ -1,6 +1,7 @@
 import { Activity } from 'lucide-react';
 import { useRealSentimentData } from '@/hooks/dashboard/useSentimentTrend';
-import { SentimentStatsCards, buildSentimentStats } from '../SentimentHelpers';
+import { SentimentStatsCards } from '../SentimentHelpers';
+import { buildSentimentStats } from '../sentimentStats';
 import { DashboardCard, SectionHeader } from './DashboardCard';
 
 const PERIODO_DIAS = 14;

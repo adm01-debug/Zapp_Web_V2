@@ -81,6 +81,24 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
     }
   };
 
+  // E87 — o leitor de tela ouve a mensagem de outra pessoa assim que ela chega.
+  // A primeira carga entra silenciosa (o histórico não é novidade); só o id novo fala.
+  const ultimaDeOutro = useMemo(() => {
+    const outras = s.messages.filter((m) => m.sender_id !== s.profile?.id);
+    return outras[outras.length - 1] ?? null;
+  }, [s.messages, s.profile?.id]);
+  const [anuncio, setAnuncio] = useState('');
+  const anunciadaRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ultimaDeOutro) return;
+    if (anunciadaRef.current === null) { anunciadaRef.current = ultimaDeOutro.id; return; }
+    if (anunciadaRef.current === ultimaDeOutro.id) return;
+    anunciadaRef.current = ultimaDeOutro.id;
+    const autor = ultimaDeOutro.sender?.name ?? 'um colega';
+    const corpo = ultimaDeOutro.content?.trim() || (ultimaDeOutro.message_type !== 'text' ? 'anexo' : '');
+    setAnuncio(corpo ? `Nova mensagem de ${autor}: ${corpo}` : `Nova mensagem de ${autor}`);
+  }, [ultimaDeOutro]);
+
   // E68: locked view for non-members of department channels
   if (!isChannelMember) {
     return (
@@ -104,24 +122,6 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
       </div>
     );
   }
-
-  // E87 — o leitor de tela ouve a mensagem de outra pessoa assim que ela chega.
-  // A primeira carga entra silenciosa (o histórico não é novidade); só o id novo fala.
-  const ultimaDeOutro = useMemo(() => {
-    const outras = s.messages.filter((m) => m.sender_id !== s.profile?.id);
-    return outras[outras.length - 1] ?? null;
-  }, [s.messages, s.profile?.id]);
-  const [anuncio, setAnuncio] = useState('');
-  const anunciadaRef = useRef<string | null>(null);
-  useEffect(() => {
-    if (!ultimaDeOutro) return;
-    if (anunciadaRef.current === null) { anunciadaRef.current = ultimaDeOutro.id; return; }
-    if (anunciadaRef.current === ultimaDeOutro.id) return;
-    anunciadaRef.current = ultimaDeOutro.id;
-    const autor = ultimaDeOutro.sender?.name ?? 'um colega';
-    const corpo = ultimaDeOutro.content?.trim() || (ultimaDeOutro.message_type !== 'text' ? 'anexo' : '');
-    setAnuncio(corpo ? `Nova mensagem de ${autor}: ${corpo}` : `Nova mensagem de ${autor}`);
-  }, [ultimaDeOutro]);
 
   return (
     <div className="flex flex-col h-full w-full relative">

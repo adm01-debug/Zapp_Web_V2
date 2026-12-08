@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildSentimentStats } from '../SentimentHelpers';
+import { buildSentimentStats } from '../sentimentStats';
 
 const dia = (over: Partial<{ date: string; positive: number; neutral: number; negative: number; avg_score: number; alerts_count: number; total: number; positives: number }>) => ({
   date: '2026-03-01',
