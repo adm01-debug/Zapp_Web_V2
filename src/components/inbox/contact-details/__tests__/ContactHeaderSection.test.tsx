@@ -3,6 +3,13 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { ContactHeaderSection } from '../ContactHeaderSection';
 import type { Conversation } from '@/types/chat';
 
+// Hooks dos componentes resgatados no painel do contato (AnalysisBadges,
+// BusinessHoursBadge, CRMSyncButton): devolvem vazio para o teste olhar só o
+// que ele afirma.
+
+vi.mock('@/hooks/chat/useLatestAnalysis', () => ({ useLatestAnalysis: () => ({ data: null }) }));
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null }) }));
+
 // Minimal mocks
 let crm360DataMock: unknown = null;
 vi.mock('@/hooks/crm/useExternalContact360', () => ({

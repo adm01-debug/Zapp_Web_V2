@@ -22,6 +22,7 @@ import { SlashCommands, SlashCommand } from '../SlashCommands';
 import { AudioRecorder } from '../AudioRecorder';
 import { FileUploaderRef } from '../FileUploader';
 import { SecondaryToolbar, TertiaryToolsMenu } from './ChatInputToolbars';
+import { AutomationSuggestionsBar } from './AutomationSuggestionsBar';
 import { StickerPicker } from '../StickerPicker';
 import { CustomEmojiPicker } from '../CustomEmojiPicker';
 import { RichTextToggle } from './RichTextToolbar';
@@ -312,6 +313,14 @@ export function ChatInputArea(props: ChatInputAreaProps) {
         </AnimatePresence>
 
         <SlashCommands inputValue={inputValue} onSelectCommand={onSlashCommand} onClose={onCloseSlashCommands} isOpen={showSlashCommands} />
+
+        {!editingMessage && (
+          <AutomationSuggestionsBar
+            contactId={contactId}
+            lastInboundMessageId={lastContactMessageId}
+            onSelect={(text) => setNativeValue(inputRef, text)}
+          />
+        )}
 
         {/* Regra dos três níveis (regras.md §4.2): o atendente sempre sabe que a conexão caiu. */}
         <ConnectionHealthBanner banner={connectionBanner} />
