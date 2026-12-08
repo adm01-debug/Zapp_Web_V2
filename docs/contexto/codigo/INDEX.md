@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a90ecf584f76e895d090c48b56f4fc6d5663c199` (2026-12-07T14:14:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `444ab9a33b1166b30e4a7abb6f004afc3fc1b465` (2026-12-08T12:28:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4732), Markdown (4015), SQL (3114), JSON (1939), JavaScript (530), Shell (257), Python (125), YAML (43)
+- linguagens: TypeScript (4856), Markdown (4015), SQL (3164), JSON (1940), JavaScript (536), Shell (263), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,34 +34,34 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15121 |
-| arquivos_codigo | 5383 |
-| linhas_codigo | 988528 |
+| arquivos_total | 15308 |
+| arquivos_codigo | 5513 |
+| linhas_codigo | 1013193 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
-| vistas_por_id | 56 |
-| itens_menu | 62 |
-| modulos | 147 |
-| componentes | 949 |
-| hooks | 571 |
-| edge_functions | 94 |
-| tabelas | 228 |
-| migrations | 1207 |
-| cron_jobs | 35 |
-| testes | 2972 |
+| vistas_por_id | 57 |
+| itens_menu | 63 |
+| modulos | 151 |
+| componentes | 967 |
+| hooks | 593 |
+| edge_functions | 95 |
+| tabelas | 238 |
+| migrations | 1257 |
+| cron_jobs | 49 |
+| testes | 3048 |
 | workflows | 26 |
-| scripts | 460 |
+| scripts | 466 |
 | docs_md | 4015 |
 
 ## Onde ficam as coisas
-- telas: src/components (53), src/pages (23)
-- componentes: src/components (904), src/pages (36), src/features (2)
-- hooks: src/hooks (485), src/components (73), src/contexts (2)
-- servicos_logica: src/lib (165), src/services (21), src/utils (8)
-- testes: co-localizado (__tests__) (2225), outro (263), co-localizado (*.test) (212)
+- telas: src/components (54), src/pages (23)
+- componentes: src/components (922), src/pages (36), src/features (2)
+- hooks: src/hooks (507), src/components (73), src/contexts (2)
+- servicos_logica: src/lib (169), src/services (21), src/utils (8)
+- testes: co-localizado (__tests__) (2293), outro (263), co-localizado (*.test) (220)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-audit (310), scripts/ci (43), scripts/e2e-isolated (41)
+- scripts: scripts/db-audit (316), scripts/ci (43), scripts/e2e-isolated (41)
 - docs: docs (34), (raiz) (16), .github (1)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/admin | 6 | 7 | 33 | 47 | 7 | 18 |
+| components/admin | 6 | 7 | 36 | 54 | 7 | 18 |
 | components/agents | 1 | 1 | 5 | 22 | 3 | 9 |
 | components/ai | 2 | 2 | 4 | 1 | 2 | 1 |
 | components/auth | 0 | 0 | 6 | 15 | 2 | 5 |
@@ -79,38 +79,39 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/chatbot | 1 | 1 | 6 | 2 | 0 | 2 |
 | components/compliance | 1 | 1 | 1 | 11 | 2 | 4 |
 | components/connections | 1 | 1 | 16 | 31 | 4 | 15 |
-| components/contacts | 1 | 1 | 58 | 71 | 6 | 19 |
-| components/copilot | 0 | 0 | 23 | 33 | 2 | 6 |
+| components/contacts | 1 | 1 | 59 | 72 | 6 | 19 |
+| components/copilot | 0 | 0 | 24 | 38 | 2 | 6 |
 | components/crm360 | 1 | 1 | 7 | 21 | 4 | 6 |
-| components/dashboard | 3 | 3 | 78 | 73 | 3 | 27 |
+| components/dashboard | 3 | 3 | 82 | 74 | 3 | 27 |
 | components/diagnostics | 1 | 1 | 2 | 2 | 1 | 4 |
 | components/docs | 1 | 1 | 2 | 0 | 0 | 0 |
 | components/effects | 0 | 0 | 5 | 3 | 0 | 0 |
-| components/email | 1 | 1 | 8 | 25 | 3 | 14 |
+| components/email | 1 | 1 | 8 | 27 | 3 | 15 |
 | components/gamification | 1 | 1 | 10 | 16 | 2 | 6 |
 | components/gmail | 1 | 1 | 6 | 15 | 2 | 8 |
 | components/groups | 1 | 1 | 3 | 12 | 1 | 3 |
-| components/inbox | 1 | 1 | 277 | 260 | 23 | 50 |
+| components/inbox | 1 | 1 | 278 | 271 | 24 | 50 |
 | components/integrations | 2 | 2 | 6 | 20 | 3 | 9 |
 | components/knowledge | 1 | 1 | 1 | 4 | 1 | 2 |
-| components/layout | 0 | 0 | 18 | 563 | 56 | 136 |
+| components/layout | 0 | 0 | 18 | 595 | 57 | 137 |
 | components/meta-capi | 1 | 1 | 1 | 2 | 0 | 2 |
 | components/mobile | 0 | 0 | 9 | 22 | 2 | 11 |
-| components/monitoring | 1 | 1 | 25 | 27 | 7 | 8 |
-| components/multiplix | 1 | 1 | 4 | 43 | 6 | 9 |
+| components/monitoring | 1 | 1 | 26 | 28 | 7 | 8 |
+| components/multiplix | 1 | 1 | 5 | 47 | 6 | 14 |
 | components/notifications | 0 | 0 | 13 | 32 | 2 | 20 |
 | components/nps | 1 | 1 | 1 | 3 | 0 | 2 |
-| components/omnichannel | 2 | 2 | 4 | 194 | 21 | 52 |
+| components/omnichannel | 2 | 2 | 4 | 204 | 22 | 52 |
 | components/onboarding | 0 | 0 | 6 | 12 | 2 | 6 |
-| components/performance | 1 | 1 | 8 | 420 | 36 | 105 |
+| components/operacao | 1 | 1 | 1 | 14 | 2 | 5 |
+| components/performance | 1 | 1 | 8 | 437 | 37 | 105 |
 | components/queues | 2 | 2 | 17 | 18 | 0 | 9 |
 | components/reports | 1 | 1 | 10 | 19 | 3 | 9 |
 | components/schedule | 1 | 1 | 1 | 17 | 2 | 7 |
-| components/security | 2 | 2 | 28 | 36 | 7 | 18 |
+| components/security | 2 | 2 | 28 | 38 | 7 | 18 |
 | components/settings | 2 | 2 | 45 | 50 | 9 | 31 |
 | components/sla | 0 | 0 | 6 | 18 | 2 | 10 |
-| components/talkx | 1 | 2 | 123 | 99 | 7 | 26 |
-| components/team-chat | 1 | 1 | 29 | 73 | 9 | 15 |
+| components/talkx | 1 | 2 | 130 | 106 | 7 | 26 |
+| components/team-chat | 1 | 1 | 30 | 76 | 9 | 18 |
 | components/theme | 0 | 0 | 5 | 2 | 0 | 0 |
 | components/transcriptions | 1 | 1 | 2 | 4 | 0 | 1 |
 | components/transitions | 0 | 0 | 6 | 2 | 0 | 0 |
@@ -118,35 +119,35 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/voice | 0 | 0 | 10 | 3 | 5 | 0 |
 | components/wallet | 1 | 1 | 1 | 4 | 0 | 3 |
 | components/whatsapp-flows | 1 | 1 | 2 | 3 | 0 | 1 |
-| hooks/admin | 0 | 0 | 10 | 24 | 6 | 7 |
-| hooks/analytics | 0 | 0 | 20 | 49 | 2 | 16 |
+| hooks/admin | 0 | 0 | 11 | 26 | 6 | 7 |
+| hooks/analytics | 0 | 0 | 21 | 51 | 2 | 16 |
 | hooks/assistant | 0 | 0 | 5 | 19 | 3 | 12 |
-| hooks/auth | 0 | 0 | 7 | 18 | 3 | 5 |
+| hooks/auth | 0 | 0 | 8 | 20 | 3 | 5 |
 | hooks/business | 0 | 0 | 16 | 35 | 2 | 15 |
 | hooks/calls | 0 | 0 | 8 | 31 | 4 | 8 |
 | hooks/chat | 0 | 0 | 54 | 94 | 6 | 39 |
 | hooks/communication | 0 | 0 | 17 | 27 | 7 | 6 |
 | hooks/contacts | 0 | 0 | 6 | 21 | 2 | 10 |
-| hooks/copilot | 0 | 0 | 64 | 76 | 2 | 8 |
-| hooks/crm | 0 | 0 | 30 | 52 | 4 | 19 |
+| hooks/copilot | 0 | 0 | 71 | 82 | 2 | 8 |
+| hooks/crm | 0 | 0 | 31 | 54 | 4 | 19 |
 | hooks/dashboard | 0 | 0 | 11 | 26 | 3 | 7 |
-| hooks/evolution | 0 | 0 | 6 | 5 | 0 | 0 |
+| hooks/evolution | 0 | 0 | 8 | 6 | 0 | 0 |
 | hooks/gamification | 0 | 0 | 6 | 17 | 2 | 6 |
 | hooks/gmail | 0 | 0 | 5 | 2 | 0 | 2 |
-| hooks/inbox | 0 | 0 | 24 | 76 | 7 | 26 |
-| hooks/integrations | 0 | 0 | 80 | 132 | 14 | 37 |
+| hooks/inbox | 0 | 0 | 26 | 78 | 7 | 26 |
+| hooks/integrations | 0 | 0 | 86 | 138 | 14 | 38 |
 | hooks/performance | 0 | 0 | 5 | 9 | 0 | 0 |
 | hooks/realtime | 0 | 0 | 12 | 17 | 2 | 5 |
 | hooks/security | 0 | 0 | 6 | 9 | 2 | 7 |
 | hooks/sla | 0 | 0 | 19 | 28 | 2 | 18 |
-| hooks/system | 0 | 0 | 44 | 601 | 57 | 143 |
+| hooks/system | 0 | 0 | 45 | 634 | 58 | 144 |
 | hooks/team-chat | 0 | 0 | 23 | 51 | 2 | 12 |
 | hooks/ui | 0 | 0 | 35 | 51 | 4 | 7 |
 | hooks/voice | 0 | 0 | 9 | 1 | 2 | 0 |
-| lib | 0 | 0 | 124 | 19 | 6 | 17 |
+| lib | 0 | 0 | 127 | 19 | 6 | 17 |
 | lib/calls | 0 | 0 | 22 | 2 | 1 | 0 |
 | lib/journey | 0 | 0 | 6 | 0 | 0 | 0 |
-| pages | 2 | 17 | 18 | 585 | 57 | 139 |
+| pages | 2 | 17 | 18 | 618 | 58 | 140 |
 | pages/admin | 1 | 6 | 11 | 27 | 2 | 15 |
 | pages/admin-telemetria | 0 | 0 | 11 | 6 | 4 | 1 |
 | services | 0 | 0 | 18 | 11 | 5 | 17 |
@@ -221,6 +222,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `nps` → src/components/nps/NPSDashboard.tsx
 - `omni-inbox` → src/components/omnichannel/OmnichannelInbox.tsx
 - `omnichannel` → src/components/omnichannel/OmnichannelManager.tsx
+- `operacao` → src/components/operacao/OperacaoView.tsx
 - `performance` → src/components/performance/PerformanceMonitor.tsx
 - `privacy` → src/components/compliance/LGPDComplianceView.tsx
 - `public-api` → src/components/admin/PublicApiDashboard.tsx
@@ -256,7 +258,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ai-deadline-calculator` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `ai-enhance-message` — tabelas: -; chamada por 2 arquivo(s) do front
 - `ai-jobs-worker` — tabelas: ai_jobs; chamada por 0 arquivo(s) do front, por SQL/cron
-- `ai-kb-ingest` — tabelas: knowledge_base_articles, knowledge_base_files; chamada por 1 arquivo(s) do front
+- `ai-kb-ingest` — tabelas: knowledge_base_articles, knowledge_base_chunks, knowledge_base_files; chamada por 1 arquivo(s) do front
 - `ai-lead-temperature` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `ai-loss-risk` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `ai-multimodal-analysis` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -282,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `connection-health-check` (verify_jwt=false) — tabelas: audit_logs, connection_alert_preferences, connection_health_logs, global_settings, messages, notifications, profiles, reconnection_logs, talkx_campaigns, user_roles, warroom_alerts, whatsapp_connections; chamada por 3 arquivo(s) do front, por SQL/cron
 - `copilot-live` — tabelas: assistant_profiles, contacts, conversation_tasks, copilot_insights, copilot_sessions, profiles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `create-user` — tabelas: audit_logs, gmail_accounts, profiles, user_roles, user_service_accounts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `crm-integration` (verify_jwt=false) — tabelas: carriers, companies, company_addresses, company_social_media, contact_phones, contacts, conversation_closures, crm_contact_links, crm_sync_outbox, customers, email_messages, email_threads, feature_flags, gmail_accounts, profiles, suppliers; chamada por 1 arquivo(s) do front
+- `crm-integration` (verify_jwt=false) — tabelas: carriers, companies, company_addresses, company_social_media, contact_phones, contacts, conversation_closures, crm_contact_links, crm_sync_outbox, customers, email_messages, email_threads, feature_flags, gmail_accounts, profiles, suppliers; chamada por 1 arquivo(s) do front, por SQL/cron
 - `csp-report` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `detect-new-device` — tabelas: security_alerts, user_devices, user_sessions; chamada por 1 arquivo(s) do front
 - `elevenlabs-agent-token` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -325,11 +327,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `searchbox-budget-alert` (verify_jwt=false) — tabelas: searchbox_usage_daily; chamada por 0 arquivo(s) do front, por SQL/cron
 - `send-email` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `send-rate-limit-alert` — tabelas: blocked_ips, notifications, security_alerts, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `send-scheduled-report` (verify_jwt=false) — tabelas: agent_stats, contacts, conversation_analyses, conversation_sla, messages, profiles, user_roles; chamada por 2 arquivo(s) do front, por SQL/cron
+- `send-scheduled-report` (verify_jwt=false) — tabelas: conversation_analyses, conversation_sla, profiles, scheduled_report_configs, user_roles; chamada por 2 arquivo(s) do front, por SQL/cron
 - `sentiment-alert` — tabelas: contacts, conversation_analyses, profiles, user_settings; chamada por 1 arquivo(s) do front
 - `status` — tabelas: -; chamada por 1 arquivo(s) do front
 - `sync-call-records` (verify_jwt=false) — tabelas: calls; chamada por 0 arquivo(s) do front
 - `talkx-ai` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `talkx-data-jobs` — tabelas: contacts, crm_contact_links, talkx_data_jobs; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `talkx-link` (verify_jwt=false) — tabelas: talkx_links, talkx_recipients; chamada por 1 arquivo(s) do front
 - `talkx-report` — tabelas: profiles, talkx_campaigns, talkx_recipients; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `talkx-scheduler` — tabelas: talkx_campaigns, talkx_settings, whatsapp_connections; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -346,8 +349,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Cron jobs (pg_cron / vercel)
 - `ai-jobs-tick-1min` * * * * * (20261002371230_ia045_ia046_ai_jobs_durabilidade_e_estados.sql)
 - `ai-usage-outbox-drain` 3-53/10 * * * * → edge ai-usage-outbox-drain (20261103223000_ai_usage_outbox_drain_cron.sql)
+- `auto-close-conversations-diario` 10 9 * * * → edge auto-close-conversations (20261205130000_l09_cron_auto_close_inativas.sql)
 - `auto-close-conversations-trigger` */15 * * * * (20261130150000_auto_close_conversations_cron.sql)
+- `automations-time-inactive-15min` 5,20,35,50 * * * * (20261205170000_l05_l06_executores_automacao_followup.sql)
 - `avatars-refresh` 0 * * * * → edge batch-fetch-avatars (20260828200100_cron_avatars_refresh_hourly.sql)
+- `ce35-ops-alertas` */10 * * * * (20261205200000_ce35_alertas_operacionais_servidor.sql)
 - `cleanup-edge-rate-limits` */15 * * * * (20260905070000_ingest_lock_feature_flags_audit_rate_limit_cleanup.sql)
 - `cleanup-link-preview-cache` 0 3 * * * (20260826210100_cron_cleanup_link_preview_cache.sql)
 - `close-stale-calls` */5 * * * * (20261014014129_close_stale_calls.sql)
@@ -360,10 +366,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `dispatch-scheduled-messages` * * * * * (20261011133612_dispatch_scheduled_messages.sql)
 - `expire-orphan-user-sessions` 23 3 * * * (20261013230007_my_active_sessions.sql)
 - `expire-stale-agent-presence` */2 * * * * (20260925100542_agent_presence_server_ttl.sql)
+- `followup-sequences-15min` 10,25,40,55 * * * * (20261205170000_l05_l06_executores_automacao_followup.sql)
 - `gmail-incremental-sync` */5 * * * * → edge gmail-cron-sync (20260829110000_gmail_incremental_sync_cron.sql)
+- `ia058-alerta-consumo` */15 * * * * (20261205185000_ia058_alerta_consumo_anomalo.sql)
 - `lgpd-anonimiza-contatos` 27 4 * * * (20261128190000_lgpd1_expurgo_por_prazo.sql)
+- `lgpd-purge-ai-rate-limit` 37 3 * * * (20261205150000_058_agendar_jobs_lgpd_purge.sql)
 - `lgpd-purge-logs-90d` 37 4 * * * (20261128190000_lgpd1_expurgo_por_prazo.sql)
 - `lgpd-purge-mensagens` 17 4 * * * (20261128190000_lgpd1_expurgo_por_prazo.sql)
+- `lgpd-purge-talkx-dados` 17 3 * * * (20261205150000_058_agendar_jobs_lgpd_purge.sql)
+- `lgpd-purge-voice-logs` 47 3 * * * (20261205150000_058_agendar_jobs_lgpd_purge.sql)
 - `login-attempts-retention-90d` 41 4 * * * (20261102012400_login_attempts_retencao_90d.sql)
 - `multiplix-send-trigger` */2 * * * * (20260927320000_multiplix_cron_scheduler.sql)
 - `outbound-sending-sweeper` * * * * * (20261113171400_varredura_mensagens_presas_em_enviando.sql)
@@ -375,19 +386,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `security-acl-score` 23 * * * * (20261013230008_security_acl_alerts_monitor.sql)
 - `send-scheduled-report-trigger` */2 * * * * (20261120080000_scheduled_report_cron.sql)
 - `sla-escalation-5min` */5 * * * * (20261129120000_slaesc_escalonamento_automatico.sql)
+- `sla-mon-servidor` */5 * * * * (20261204121000_sla_mon_cron_servidor.sql)
+- `sla-monitor-alerts-2min` */2 * * * * (20261203190500_sla_mon_alerta_estouro.sql)
+- `slamon-monitor` */15 * * * * (20261203190000_slamon_monitor_no_servidor.sql)
+- `talkx-data-jobs-15min` 8,23,38,53 * * * * (20261205160000_x036_despachante_talkx_data_jobs.sql)
+- `talkx-data-jobs-sync-attrs` */15 * * * * (20261201120000_x038_agendador_job_atributos_crm.sql)
 - `talkx-scheduler-1min` * * * * * (20260909000000_talkx_scheduler_cron.sql)
+- `talkx-segment-counts-daily` 37 7 * * * (20261208120000_x103_historico_contagem_segmento.sql)
 - `tasks-notify-due` * * * * * (20260928140100_tasks_notify_due_cron.sql)
 - `user-sessions-expire-diario` 17 3 * * * (20261010063527_user_sessions_expire_diario.sql)
 - `voice-changer-tmp-purge` 17 * * * * (20261015224516_audio_memes_storage_paths.sql)
 
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, i18next, react-query, zod
-- hosts mais citados: stub.supabase.co, edge.invalid, cdn.test, proj.supabase.co, zapp-web-v2.vercel.app, edge.test, example.invalid, tnnnlkbymytvtqngbbqh.supabase.co, exemplo.test, api.openai.com, example.supabase.co, projeto.supabase.co, local.test, supabase-test.example, api.elevenlabs.io
+- hosts mais citados: stub.supabase.co, edge.invalid, cdn.test, zapp-web-v2.vercel.app, proj.supabase.co, edge.test, example.invalid, tnnnlkbymytvtqngbbqh.supabase.co, projeto.supabase.co, exemplo.test, api.openai.com, example.supabase.co, local.test, supabase-test.example, api.elevenlabs.io
 - webhooks recebidos: ai-usage-outbox-drain, auth-login, batch-fetch-avatars, connection-health-check, crm-integration, csp-report, elevenlabs-webhook, evolution-webhook, gmail-cron-sync, gmail-webhook, public-api, searchbox-budget-alert, send-scheduled-report, sync-call-records, talkx-link, whatsapp-webhook
 - env de integração (só nomes): ANTHROPIC_API_KEY, BITRIX_WEBHOOK_URL, CHATBOT_L1_WEBHOOK_SECRET, CRON_SECRET, ELEVENLABS_WEBHOOK_SECRET, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EVOLUTION_VPS_SUPABASE_ANON_KEY, EVOLUTION_VPS_SUPABASE_URL, EVOLUTION_WEBHOOK_ENFORCE, EVOLUTION_WEBHOOK_SECRET, GMAIL_CAS_JWT, GMAIL_CAS_POSTGREST_URL, GMAIL_OIDC_AUDIENCE, GMAIL_OIDC_EMAIL, GMAIL_OIDC_JWKS_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, GROQ_API_KEY, INTERNAL_ALERT_SECRET, MULTIPLIX_SCOPE_HMAC_SECRET, OPENAI_API_KEY, PREVIEW_EGRESS_SHARED_SECRET, RESEND_API_KEY, TALKX_CONVERT_SECRET, VITE_ENABLE_GMAIL_INTEGRATION, VITE_SENTRY_DSN, VITE_SENTRY_ENVIRONMENT, WEBHOOK_SECRET, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN
 
 ## Permissões / papéis
-- papéis no código: alert (152), status (134), admin (76), agent (66), user (41), supervisor (39), dialog (33), group (24), region (20), button (19), img (19), authenticated (18), service_role (15), tab (15), tablist (14), listbox (13), radiogroup (12), option (11), progressbar (11), anon (10), menuitem (10), note (10), radio (10), system (10), combobox (8), alertdialog (7), list (7), toolbar (7), fornecedor (6), log (5), tabpanel (5), assistant (4), cliente (4), complementary (4), menu (4), article (3), grid (3), leader (3), main (3), navigation (3), presentation (3), row (3), separator (3), slider (3), tooltip (3), RH (2), follower (2), form (2), fundo (2), gridcell (2), listitem (2), owner (2), string (2), switch (2), texto (2), A (1), B (1), ausente (1), banner (1), body (1), customer (1), driver (1), edge (1), gateway (1), grand (1), html (1), intermediary (1), link (1), member (1), parent (1), positive (1), postgres (1), primary (1), public (1), search (1), special_agent (1), sup (1), target (1), textbox (1), timer (1), transportadora (1), unknown (1), untrusted (1)
+- papéis no código: alert (162), status (139), admin (76), agent (68), user (41), supervisor (39), dialog (33), group (30), button (20), img (20), region (20), authenticated (18), tab (16), service_role (15), tablist (15), listbox (13), radiogroup (12), menuitem (11), option (11), progressbar (11), anon (10), note (10), radio (10), system (10), combobox (8), alertdialog (7), list (7), toolbar (7), fornecedor (6), log (5), tabpanel (5), assistant (4), cliente (4), complementary (4), menu (4), vendor (4), article (3), grid (3), leader (3), main (3), navigation (3), presentation (3), row (3), separator (3), slider (3), tooltip (3), RH (2), follower (2), form (2), fundo (2), gridcell (2), listitem (2), owner (2), string (2), switch (2), texto (2), A (1), B (1), ausente (1), banner (1), body (1), buyer (1), customer (1), driver (1), edge (1), gateway (1), grand (1), html (1), intermediary (1), link (1), member (1), parent (1), positive (1), postgres (1), primary (1), public (1), search (1), special_agent (1), sup (1), target (1), textbox (1), timer (1), transportadora (1), unknown (1), untrusted (1)
 - enums de papel: app_role: admin|supervisor|agent
 - guards: src/components/auth/ProtectedRoute.tsx, src/components/copilot/DiscountGuardrailBanner.tsx · rotas protegidas: 11 · públicas: /*, /2fa, /access-denied, /auth, /auth/callback, /forgot-password, /install, /reset-password, /verify-email
 - feature flags: FEATURE_FLAGS_QUERY_KEY, ENABLE_ANALYTICS, ENABLE_DEBUG, ENABLE_GAMIFICATION, ENABLE_GMAIL_INTEGRATION, ENABLE_IMAGE_TRANSFORMATION, FEATURE_AUDIT, FEATURE_CTA, FEATURE_GATES, FEATURE_REGISTRY, FEATURE_TILE, FEATURE_X, crm.integration, inbox.talk-me, nova-tela, video_call
@@ -396,41 +413,41 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 8 — ex.: Enviados -> SENT, Favoritos -> STARRED, Importantes -> IMPORTANT
-- edges_orfas: 26 — ex.: ai-auto-tag, ai-deadline-calculator, ai-lead-temperature
+- edges_orfas: 27 — ex.: ai-auto-tag, ai-deadline-calculator, ai-lead-temperature
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 10 — ex.: avatars, carriers, categories
-- tabelas_com_drift_migration_vs_types: 10 — ex.: app_settings, contacts, edge_rate_limits
+- tabelas_com_drift_migration_vs_types: 12 — ex.: app_settings, contacts, departments
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
-- componentes_orfaos: 32 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx
+- componentes_orfaos: 17 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx
 - componentes_com_nome_duplicado: 41 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
 - scripts_orfaos: 1 — ex.: scripts/db-audit/n118-window-open-proof.test.sql
-- env_usadas_nao_declaradas: 9 — ex.: DEV, MODE, NODE_ENV
-- ciclos_de_import: 12
+- env_usadas_nao_declaradas: 10 — ex.: DEV, MODE, NODE_ENV
+- ciclos_de_import: 13
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 100353 nós · 169658 arestas · 9192 comunidades · grafo do commit `a90ecf58`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), cn (1518), TalkXSuppression.tsx (1489), lucide-react (1464), react (1404), vitest (885), DashboardView.tsx (826), ref_node_fs (700), validation.ts (502), e2e-isolated-runtime.unit.mjs (452), framer-motion (437), catalogShared.tsx (406)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
+- 101676 nós · 172612 arestas · 9126 comunidades · grafo do commit `444ab9a3`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), TalkXSuppression.tsx (1754), react (1279), vitest (1232), @tanstack/react-query (1223), vendor/promo-tarefas/index.ts (844), validation.ts (668), DashboardView.tsx (639), tooltip.tsx (636), chat.ts (549), cn (534), ExternalProductManagement.tsx (524)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (40)
-- ESTADO.md (35)
-- docs/DB-INVENTORY.md (31)
-- docs/talkx/ESTADOS.md (25)
-- docs/pendencias/_ordem.md (19)
-- src/integrations/supabase/types.ts (16)
-- supabase/schema-catalog.json (15)
-- supabase/schema-manifest.json (12)
-- scripts/automation.config.json (11)
-- docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (10)
-- .github/workflows/ci.yml (9)
-- .github/workflows/db-guard.yml (9)
-- supabase/functions/send-scheduled-report/index.test.ts (9)
-- supabase/functions/send-scheduled-report/index.ts (8)
-- scripts/db-audit/grants-baseline.json (7)
+- supabase/deployment-manifest.json (41)
+- ESTADO.md (36)
+- docs/DB-INVENTORY.md (32)
+- docs/talkx/ESTADOS.md (26)
+- docs/pendencias/_ordem.md (20)
+- src/integrations/supabase/types.ts (17)
+- supabase/schema-catalog.json (16)
+- supabase/schema-manifest.json (13)
+- scripts/automation.config.json (12)
+- docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (11)
+- .github/workflows/ci.yml (10)
+- .github/workflows/db-guard.yml (10)
+- supabase/functions/send-scheduled-report/index.test.ts (10)
+- supabase/functions/send-scheduled-report/index.ts (9)
+- scripts/db-audit/grants-baseline.json (8)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
@@ -506,8 +523,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CHANGELOG.md` — Changelog (90 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — Guia de Contribuição — Zapp Web V2 (119 linhas)
-- `ESTADO.md` — ESTADO.md — o que está ligado e quem chama (150 linhas)
-- `FEATURE_REGISTRY.md` — FEATURE_REGISTRY.md — registro das views do V2 (109 linhas)
+- `ESTADO.md` — ESTADO.md — o que está ligado e quem chama (151 linhas)
+- `FEATURE_REGISTRY.md` — FEATURE_REGISTRY.md — registro das views do V2 (110 linhas)
 - `HANDOFF_NEXT_SESSION.md` — HANDOFF — Próxima sessão (Claude Code) (177 linhas)
 - `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (461 linhas)
 - `README.md` — 🚀 ZAPP-WEB (Pronto Talk Suite) (369 linhas)
@@ -523,7 +540,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/COMPLETE_SYSTEM_FEATURES.md` — 📋 Levantamento Completo de Funcionalidades do Sistema (1061 linhas)
 - `docs/CONEXOES_WHATSAPP_RUNBOOK.md` — Runbook — Conexões de WhatsApp (V2) (241 linhas)
 - `docs/CRM360_TECHNICAL_DOCS.md` — ZAPP-WEB × CRM 360° — Documentação Técnica (109 linhas)
-- `docs/DB-INVENTORY.md` — Inventário de objetos do banco — `public` (303 linhas)
+- `docs/DB-INVENTORY.md` — Inventário de objetos do banco — `public` (304 linhas)
 - `docs/DB-SECURITY.md` — Seguranca do banco — notas operacionais (279 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Guia de Deploy - ZAPP-WEB (349 linhas)
 - `docs/DISTRIBUTION-FALLBACKS.md` — Distribuição de Atendimentos — Tabela-Verdade de Fallbacks (314 linhas)
@@ -555,6 +572,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `444ab9a3` feat: resgata a pilha completa da #3632 (318 arquivos) e liga a trava de manutencao no compositor (#3713)
 - 2026-12-07 `a90ecf58` ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)
 - 2026-12-07 `33b14cd5` fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)
 - 2026-12-07 `ae1776eb` Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)
@@ -569,7 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `a1b77906` feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)
 - 2026-12-07 `8a5d53ad` feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)
 - 2026-12-07 `778b71be` Guard do dashboard volta a provar a definição vigente de dashboard_contact_counts (#3728)
-- 2026-12-07 `7fe3bf8f` feat(security): painel para limpar os registros antigos de segurança (#3722)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

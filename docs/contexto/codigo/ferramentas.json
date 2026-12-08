@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4732)",
+   "TypeScript (4856)",
    "Markdown (4015)",
-   "SQL (3114)",
-   "JSON (1939)",
-   "JavaScript (530)",
-   "Shell (257)",
+   "SQL (3164)",
+   "JSON (1940)",
+   "JavaScript (536)",
+   "Shell (263)",
    "Python (125)",
    "YAML (43)"
   ],
@@ -313,6 +313,7 @@
    "npm_scripts": [
     "build",
     "mutation:mapa",
+    "test:contracts",
     "test:e2e"
    ],
    "secrets": [
@@ -456,6 +457,7 @@
     "scripts/db-audit/calls-telefonia-contract.test.sh",
     "scripts/db-audit/catalog-manifest.test.sh",
     "scripts/db-audit/catalog-rate-limit-policy-pinned.test.sh",
+    "scripts/db-audit/ce35-ops-alertas.test.sh",
     "scripts/db-audit/check-live-invariants.test.sh",
     "scripts/db-audit/check-mcp-exec-acl.test.sh",
     "scripts/db-audit/check-migration-drift.mjs",
@@ -551,6 +553,8 @@
     "scripts/db-audit/secd-caller-check.test.sh",
     "scripts/db-audit/secdef-guard-check.test.sh",
     "scripts/db-audit/send-messages-permission-authorization.test.sh",
+    "scripts/db-audit/sl062-department-whatsapp-vault.test.sh",
+    "scripts/db-audit/sla-mon-servidor.test.sh",
     "scripts/db-audit/storage-limits-stickers-audio-memes.test.sh",
     "scripts/db-audit/storage-limits-whatsapp-audio-multiplix.test.sh",
     "scripts/db-audit/supabase-snapshot-stats.test.sh",
@@ -655,7 +659,10 @@
     "scripts/db-audit/wa-label-connection-scope.test.sh",
     "scripts/db-audit/wa-tag-and-status-authorization.test.sh",
     "scripts/db-audit/whatsapp-default-connection-atomicity.test.sh",
-    "scripts/db-audit/whatsapp-media-select-scope.test.sh"
+    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+    "scripts/db-audit/x073-overview-lidas-receita.test.sh",
+    "scripts/db-audit/x074-heatmap-hora-resposta.test.sh",
+    "scripts/db-audit/x100-motor-whitelist.test.sh"
    ],
    "npm_scripts": [],
    "secrets": [],
@@ -1278,12 +1285,12 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 150
+   "linhas": 151
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
    "titulo": "FEATURE_REGISTRY.md — registro das views do V2",
-   "linhas": 109
+   "linhas": 110
   },
   {
    "arquivo": "HANDOFF_NEXT_SESSION.md",
@@ -1363,7 +1370,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 303
+   "linhas": 304
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -1680,10 +1687,12 @@
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
    "VITE_CRM_INTEGRATION_ENABLED",
+   "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
   "usadas_nas_edges": [
+   "BITRIX_INTEGRACAO_DESATIVADA",
    "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
    "CRON_SECRET",
@@ -1767,6 +1776,7 @@
    "TZ",
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
+   "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
@@ -1870,19 +1880,19 @@
    },
    {
     "host": "cdn.test",
-    "arquivos": 25
+    "arquivos": 26
+   },
+   {
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 26
    },
    {
     "host": "proj.supabase.co",
     "arquivos": 25
    },
    {
-    "host": "zapp-web-v2.vercel.app",
-    "arquivos": 24
-   },
-   {
     "host": "edge.test",
-    "arquivos": 23
+    "arquivos": 24
    },
    {
     "host": "example.invalid",
@@ -1891,6 +1901,10 @@
    {
     "host": "tnnnlkbymytvtqngbbqh.supabase.co",
     "arquivos": 18
+   },
+   {
+    "host": "projeto.supabase.co",
+    "arquivos": 16
    },
    {
     "host": "exemplo.test",
@@ -1902,10 +1916,6 @@
    },
    {
     "host": "example.supabase.co",
-    "arquivos": 14
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 14
    },
    {
@@ -1957,6 +1967,10 @@
     "arquivos": 8
    },
    {
+    "host": "mmg.whatsapp.net",
+    "arquivos": 8
+   },
+   {
     "host": "zapp.example",
     "arquivos": 8
    },
@@ -1970,10 +1984,6 @@
    },
    {
     "host": "cdn.exemplo.com",
-    "arquivos": 7
-   },
-   {
-    "host": "mmg.whatsapp.net",
     "arquivos": 7
    },
    {
@@ -2077,6 +2087,10 @@
     "arquivos": 4
    },
    {
+    "host": "test.com",
+    "arquivos": 4
+   },
+   {
     "host": "www.zappweb.app.br",
     "arquivos": 4
    },
@@ -2101,10 +2115,6 @@
     "arquivos": 3
    },
    {
-    "host": "evolution.exemplo.com",
-    "arquivos": 3
-   },
-   {
     "host": "exemplo.supabase.co",
     "arquivos": 3
    },
@@ -2114,10 +2124,6 @@
    },
    {
     "host": "img.youtube.com",
-    "arquivos": 3
-   },
-   {
-    "host": "local.supabase.test",
     "arquivos": 3
    },
    {
@@ -2157,11 +2163,11 @@
     "arquivos": 3
    },
    {
-    "host": "test.com",
+    "host": "www.google.com",
     "arquivos": 3
    },
    {
-    "host": "www.google.com",
+    "host": "www.youtube.com",
     "arquivos": 3
    },
    {
@@ -2209,6 +2215,10 @@
     "arquivos": 2
    },
    {
+    "host": "evolution.exemplo.com",
+    "arquivos": 2
+   },
+   {
     "host": "exemplo.invalido",
     "arquivos": 2
    },
@@ -2234,6 +2244,10 @@
    },
    {
     "host": "local.invalid",
+    "arquivos": 2
+   },
+   {
+    "host": "local.supabase.test",
     "arquivos": 2
    },
    {
@@ -2286,10 +2300,6 @@
    },
    {
     "host": "www.linkedin.com",
-    "arquivos": 2
-   },
-   {
-    "host": "www.youtube.com",
     "arquivos": 2
    },
    {
@@ -2649,14 +2659,6 @@
     "arquivos": 1
    },
    {
-    "host": "portal-b.bitrix.test",
-    "arquivos": 1
-   },
-   {
-    "host": "portal.bitrix.test",
-    "arquivos": 1
-   },
-   {
     "host": "portal.example",
     "arquivos": 1
    },
@@ -2988,11 +2990,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 152
+    "ocorrencias": 162
    },
    {
     "papel": "status",
-    "ocorrencias": 134
+    "ocorrencias": 139
    },
    {
     "papel": "admin",
@@ -3000,7 +3002,7 @@
    },
    {
     "papel": "agent",
-    "ocorrencias": 66
+    "ocorrencias": 68
    },
    {
     "papel": "user",
@@ -3016,35 +3018,35 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 24
+    "ocorrencias": 30
+   },
+   {
+    "papel": "button",
+    "ocorrencias": 20
+   },
+   {
+    "papel": "img",
+    "ocorrencias": 20
    },
    {
     "papel": "region",
     "ocorrencias": 20
    },
    {
-    "papel": "button",
-    "ocorrencias": 19
-   },
-   {
-    "papel": "img",
-    "ocorrencias": 19
-   },
-   {
     "papel": "authenticated",
     "ocorrencias": 18
+   },
+   {
+    "papel": "tab",
+    "ocorrencias": 16
    },
    {
     "papel": "service_role",
     "ocorrencias": 15
    },
    {
-    "papel": "tab",
-    "ocorrencias": 15
-   },
-   {
     "papel": "tablist",
-    "ocorrencias": 14
+    "ocorrencias": 15
    },
    {
     "papel": "listbox",
@@ -3053,6 +3055,10 @@
    {
     "papel": "radiogroup",
     "ocorrencias": 12
+   },
+   {
+    "papel": "menuitem",
+    "ocorrencias": 11
    },
    {
     "papel": "option",
@@ -3064,10 +3070,6 @@
    },
    {
     "papel": "anon",
-    "ocorrencias": 10
-   },
-   {
-    "papel": "menuitem",
     "ocorrencias": 10
    },
    {
@@ -3124,6 +3126,10 @@
    },
    {
     "papel": "menu",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "vendor",
     "ocorrencias": 4
    },
    {
@@ -3224,6 +3230,10 @@
    },
    {
     "papel": "body",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "buyer",
     "ocorrencias": 1
    },
    {
@@ -3557,6 +3567,13 @@
    },
    {
     "rotulo": "Omnichannel",
+    "papeis": [
+     "admin",
+     "supervisor"
+    ]
+   },
+   {
+    "rotulo": "Operação",
     "papeis": [
      "admin",
      "supervisor"

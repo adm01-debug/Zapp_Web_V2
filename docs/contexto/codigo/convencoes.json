@@ -3,33 +3,33 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/components (53)",
+   "src/components (54)",
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (904)",
+   "src/components (922)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (485)",
+   "src/hooks (507)",
    "src/components (73)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (165)",
+   "src/lib (169)",
    "src/services (21)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2225)",
+   "co-localizado (__tests__) (2293)",
    "outro (263)",
-   "co-localizado (*.test) (212)"
+   "co-localizado (*.test) (220)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (310)",
+   "scripts/db-audit (316)",
    "scripts/ci (43)",
    "scripts/e2e-isolated (41)"
   ],
@@ -46,9 +46,9 @@
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 75,
+ "barrels_index": 76,
  "extensao_componentes": [
-  ".tsx (949)"
+  ".tsx (967)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat: resgata a pilha completa da #3632 (318 arquivos) e liga a trava de manutencao no compositor (#3713)",
    "ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)",
    "fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)",
    "Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)",
-   "Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)",
-   "Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)"
+   "Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

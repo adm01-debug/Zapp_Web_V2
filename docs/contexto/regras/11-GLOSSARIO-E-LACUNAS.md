@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a90ecf584f` · branch `main` · 2026-12-07 17:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `444ab9a33b` · branch `main` · 2026-12-08 15:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -17,11 +17,14 @@
 | `agent_skills` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `agent_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `agent_visibility_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `ai_alert_thresholds` | IA-058: limiar de anomalia por (escopo, alvo, sinal). limiar > 0; abaixo de min_samples o sinal não dispara. alvo_id = '*' vale para todo o escopo. | 8 colunas | migration |
 | `ai_budget_reservations` | [RLS-sem-policy: intencional] Reservas de budget de IA gerenciadas exclusivamente pelo ai-jobs-worker (service_role). Nenhum acesso direto do front. | 10 colunas | migration |
+| `ai_capability_blocks` | IA-058: bloqueio de UMA capacidade (modality, purpose). Só a linha bloqueada recusa; o resto do sistema atende. Retomada é manual (liberado_em). | 10 colunas | migration |
 | `ai_conversation_tags` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `ai_jobs` | [RLS-sem-policy: intencional] Fila de jobs de IA. Leitura/escrita pelo ai-jobs-worker (service_role). Front acessa status via RPC ai_job_status (security-definer). | 24 colunas | migration |
 | `ai_model_prices` | IA-055: tarifas versionadas por modelo/unidade. valid_from inclusivo, valid_to exclusivo (NULL = vigente). source separa tarifa interna de tarifa reconciliada com o extrato do provedor. | 11 colunas | migration |
 | `ai_providers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `ai_usage_incidents` | IA-058: incidente de anomalia de consumo. Identidade = (escopo, alvo_id, sinal, janela). Ciclo: aberto -> reconhecido -> resolvido; reincidência reabre. | 19 colunas | migration |
 | `ai_usage_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `ai_usage_outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `allowed_countries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -32,6 +35,7 @@
 | `audit_logs` | Trilha de auditoria: login, mudancas de role/permissao, client_error do front (errorReporter) e acoes sensiveis. Leitura restrita a admin. | 10 colunas | migration |
 | `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `auto_close_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `automation_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `automations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `away_message_log` | Registro de envio da mensagem de ausência por contato+conexão (janela de 24 h consultada por should_send_away_message). Só service_role, via RPC. | 4 colunas | migration |
 | `away_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -59,9 +63,9 @@
 | `contact_custom_fields` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `contact_deletion_audit` | Trilha append-only de exclusao/restauracao/purge de contato. Gravada por trigger em public.contacts; escrita so via SECURITY DEFINER; leitura so admin/supervisor. | 9 colunas | migration |
 | `contact_identity_map` | Mapa LID -> JID do WhatsApp (identidade anonima vs numero) para reconciliar contatos. | 5 colunas | migration |
-| `contact_notes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `contact_notes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `contact_protection_policy` | CT-091: politica de protecao de contatos. scope_role NULL = padrao global; linha por papel sobrepoe. Só o admin altera. | 9 colunas | migration |
-| `contacts` | Contato/cliente por canal (WhatsApp, e-mail, SICOOB): identidade, atribuicao (assigned_to, queue_id), classificacao por IA e conexao de origem. Uma linha = uma conversa/thread ativa com o contato. | 47 colunas | migration |
+| `contacts` | Contato/cliente por canal (WhatsApp, e-mail, SICOOB): identidade, atribuicao (assigned_to, queue_id), classificacao por IA e conexao de origem. Uma linha = uma conversa/thread ativa com o contato. | 48 colunas | migration |
 | `conversation_analyses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `conversation_closures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conversation_events` | Linha do tempo de uma conversa: transferencias de agente/fila, abertura/fechamento e demais transicoes, com quem executou (performed_by) e metadata. | 11 colunas | migration |
@@ -93,7 +97,7 @@
 | `department_audit_logs` | Immutable audit trail for department membership and config changes | 7 colunas | migration |
 | `department_invitations` | Pending invitations to join a department (token-based) | 13 colunas | migration |
 | `department_invites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `departments` | Organizational departments; each may own a team_conversation of type=department | 8 colunas | migration |
+| `departments` | Organizational departments; each may own a team_conversation of type=department | 9 colunas | migration |
 | `edge_rate_limits` | [RLS-sem-policy: intencional] Bucket de rate limiting das edge functions. Escrito/lido pelo middleware de rate limit (service_role). Cron cleanup-edge-rate-limits purga a cada 15 min. | 4 colunas | migration |
 | `email_attachments` | Anexos de email_messages (unico por mensagem+attachment_id). | 7 colunas | migration |
 | `email_labels` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -114,7 +118,8 @@
 | `goals_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `instance_pauses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `knowledge_base_articles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `knowledge_base_articles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `knowledge_base_chunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `knowledge_base_files` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `link_preview_cache` | [RLS-sem-policy: intencional] Cache de previews de links. Populado pela edge function fetch-link-preview (service_role). Grants a anon/authenticated revogados em 20261026220300. | 6 colunas | migration |
 | `link_preview_cache_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -125,8 +130,9 @@
 | `message_reactions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `message_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `message_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `messages` | Mensagens de todas as origens. O trigger trg_sicoob_reply (Sicoob Bridge) foi removido em 29/09/2026. | 43 colunas | migration |
+| `messages` | Mensagens de todas as origens. O trigger trg_sicoob_reply (Sicoob Bridge) foi removido em 29/09/2026. | 44 colunas | migration |
 | `meta_capi_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `mfa_backup_codes` | L-39: codigos de backup do 2FA (bcrypt). Acesso somente pelas RPCs mfa_gerar_codigos_backup / mfa_consumir_codigo_backup / mfa_backup_restantes. | 6 colunas | migration |
 | `mfa_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `multiplix_audience_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `multiplix_audiences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -141,6 +147,7 @@
 | `nps_surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `number_reputation` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `ops.hermes_change_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
+| `ops_alert_thresholds` | C-E35: limiares dos alertas operacionais (disco, conexoes, backup). Ajuste por UPDATE, sem deploy. | 6 colunas | migration |
 | `optout_call_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `outbox_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | types.ts |
 | `passkey_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -169,8 +176,9 @@
 | `sales_pipeline_stages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `saved_filters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `scheduled_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `scheduled_report_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `scheduled_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `scheduled_report_attempts` | DASH-084: uma linha por tentativa de envio do relatorio agendado (enviado, parcial, falho ou ja enviado no ciclo). | 10 colunas | migration |
+| `scheduled_report_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
+| `scheduled_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `search_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `searchbox_budget_alert_cron` | [RLS-sem-policy: intencional] Controle de execução do cron searchbox-budget-alert. Só service_role via pg_cron. | 4 colunas | migration |
 | `searchbox_budget_alert_emails` | [RLS-sem-policy: intencional] Destinatários dos alertas de budget. Só service_role via edge function searchbox-budget-alert. | 9 colunas | migration |
@@ -192,9 +200,10 @@
 | `talkx_blacklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `talkx_campaign_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `talkx_campaign_segments` | Talk X (X057): segmentos de uma campanha, em ordem (position 1..10). A ordem define qual segmento "ganha" quando o mesmo contato aparece em mais de um. | 7 colunas | migration |
-| `talkx_campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 78 colunas | migration |
+| `talkx_campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 79 colunas | migration |
 | `talkx_contact_attributes` | Talk X · projeção de atributos comerciais por contato (X037). Nesta leva só as colunas de compra/RFM (X040); as colunas de CRM entram por ALTER nas ondas de banco. | 31 colunas | migration |
 | `talkx_conversions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `talkx_crm_link_issues` | X036: trilha por contato do vinculo em lote ZAPP -> CRM 360 (status + motivo + data). | 7 colunas | migration |
 | `talkx_data_jobs` | Talk X · trilha de dados: catálogo dos jobs (X036). Leitura só admin/supervisor; escrita só service_role. | 7 colunas | migration |
 | `talkx_ddd_regions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `talkx_delivery_log` | X033: log por destinatario do motor Talk X (etapa/tentativa/resultado/duracao). SEM telefone e SEM texto de mensagem — so ids, codigos e metricas. Escrita service_role (edge talkx-send), leitura admin/supervisor; expurgo de 30 dias pelo purge_talkx_expired_data. | 11 colunas | migration |
@@ -203,6 +212,7 @@
 | `talkx_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `talkx_optout_keywords` | Talk X (X029): palavras de opt-out configuraveis. match_mode exact = mensagem inteira; contains = palavra em qualquer posicao. | 5 colunas | migration |
 | `talkx_recipients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
+| `talkx_segment_count_history` | Talk X (X103): tamanho do publico elegivel de cada segmento, um ponto por dia (segment_id + counted_on). Gravado pela rotina talkx_snapshot_segment_counts; o cliente so le. | 6 colunas | migration |
 | `talkx_segment_fields` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `talkx_segment_library_history` | Talk X (X103): retrato da biblioteca de segmentos por dia (chave counted_on). No mes corrente o dia e o de hoje; nos meses fechados e o ultimo dia do mes. Grava os MESMOS numeros dos KPIs (estoque total/crm360, uso real, entregues e conversoes). Leitura para admin/supervisor; escrita so pela rotina talkx_refresh_segment_library_history. | 7 colunas | migration |
 | `talkx_segment_versions` | Talk X (X101): revisoes PUBLICADAS de um segmento (uma linha por publicacao). O gatilho talkx_segment_versions_trim mantem as 20 ultimas; reconstruir uma revisao antiga e o restore da etapa de publicacao. | 8 colunas | migration |
@@ -212,7 +222,7 @@
 | `talkx_suppression_reasons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `talkx_template_variants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `talkx_template_versions` | Historico imutavel de templates Talk X; escrita somente pela RPC atomica canonica. | 15 colunas | migration |
-| `talkx_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
+| `talkx_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `talkx_test_send_claims` | [RLS-sem-policy: intencional] Claims para envios de teste do TalkX. Só service_role via talkx-send. | 5 colunas | migration |
 | `talkx_test_sends` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `team_chat_media_acl_r2_db_020_rb` | [RLS-sem-policy: intencional] Tabela de rebuild para ACL de mídia do Team Chat. Só service_role durante scripts de migração. | 5 colunas | migration |
@@ -297,17 +307,7 @@
 | `SidebarSectionTone` (TS) | blue \| purple \| green |  | `src/components/inbox/contact-details/sidebar/SidebarSection.tsx` |
 | `SinguDetailKind` (TS) | metaprograms \| fears \| decision \| budget \| influencers \| rapport \| objections |  | `src/components/inbox/contact-details/sidebar/SinguProfileDetailSheet.tsx` |
 | `SIDEBAR_SECTIONS` (TS) | 'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos' |  | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| `ReopenAction` (TS) | reopen \| unarchive |  | `src/components/inbox/conversation-list/ConversationReopenDialog.tsx` |
-| `MainTab` (TS) | open \| resolved \| search |  | `src/components/inbox/conversation-list/StatusChips.tsx` |
-| `SubTab` (TS) | attending \| waiting |  | `src/components/inbox/conversation-list/StatusChips.tsx` |
-| `ChipTab` (TS) | all \| unread \| attending \| waiting \| resolved \| archived |  | `src/components/inbox/conversation-list/StatusChips.tsx` |
-| `SearchStatus` (TS) | idle \| typing \| loading \| ok \| empty \| error \| paused |  | `src/components/inbox/location-picker/useAddressAutocomplete.ts` |
-| `LocationOrigin` (TS) | suggest \| forward \| click \| gps |  | `src/components/inbox/location-picker/useLocationPicker.ts` |
-| `FileThumbSize` (TS) | card \| row \| cell |  | `src/components/inbox/tabs/FileThumb.tsx` |
-| `KpiTone` (TS) | blue \| green \| purple \| yellow \| red |  | `src/components/inbox/tabs/KpiStrip.tsx` |
-| `SenderAvatarSize` (TS) | sm \| md |  | `src/components/inbox/tabs/SenderAvatar.tsx` |
-| `DocumentFamily` (TS) | pdf \| sheet \| doc \| ppt \| archive \| generic |  | `src/components/inbox/tabs/fileDisplay.ts` |
-| … +420 linhas — lista completa em `context.json` | | | |
+| … +448 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -365,7 +365,6 @@
 | status | valor `fallback` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx`<br>`compara:supabase/functions/_shared/ai-usage.ts` |
 | status | valor `decided` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXCampaignRunning.tsx`<br>`compara:src/hooks/integrations/useTalkXAbStats.ts`<br>`escreve:src/hooks/integrations/useTalkXAbStats.ts` |
 | status | valor `insufficient_data` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXCampaignRunning.tsx`<br>`escreve:src/hooks/integrations/useTalkXAbStats.ts` |
-| status | valor `suprimido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXSuppression.tsx` |
 | status | valor `published` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/analytics/useGoalNotifications.ts`<br>`compara:src/hooks/integrations/useWhatsAppStatus.ts`<br>`compara:src/lib/commandPaletteSearch.ts`<br>`compara:supabase/functions/gmail-cron-sync/index.ts` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/auth/useMFA.ts` |
@@ -375,9 +374,9 @@
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useAudioMemes.ts`<br>`compara:src/hooks/realtime/useSupabaseRealtime.ts`<br>`compara:src/hooks/team-chat/useTeamConversations.ts`<br>`compara:src/hooks/team-chat/useTeamMessageReactions.ts` |
 | status | valor `offer` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useIncomingCallListener.ts`<br>`compara:supabase/functions/_shared/notification-events.ts` |
 | status | valor `not-found` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/inbox/useRealtimeInbox.ts` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/inbox/useRecuperarMidia.ts`<br>`compara:src/lib/calls/terminoRemoto.ts`<br>`compara:src/services/outbound-message.service.ts`<br>`compara:supabase/functions/_shared/evolution-webhook-handlers.ts` |
 | status | valor `segstatus` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/integrations/useTalkXSegments.ts` |
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/realtime/useSupabaseRealtime.ts` |
-| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/calls/terminoRemoto.ts`<br>`compara:src/services/outbound-message.service.ts`<br>`compara:supabase/functions/_shared/evolution-webhook-handlers.ts`<br>`compara:supabase/functions/elevenlabs-webhook/index.ts` |
 | status | valor `request_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/ai-usage.ts` |
 | status | valor `approved_email_failed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/approve-password-reset/index.ts` |
 | status | valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/health/index.ts` |
@@ -387,6 +386,10 @@
 | status | valor `qr` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mfa/MFAEnroll.tsx` |
 | status | valor `stop` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/talkx-send/index.ts` |
 | status | valor `loaded` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/catalog/catalogShared.tsx`<br>`escreve:src/components/catalog/catalogShared.tsx` |
+| status | valor `lead` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/copilot/radarMockData.ts` |
+| status | valor `diagnostico` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/copilot/radarMockData.ts` |
+| status | valor `negociacao` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/copilot/radarMockData.ts` |
+| status | valor `fechado` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/copilot/radarMockData.ts` |
 | status | valor `string` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/integrations/useTalkXCampaignLogs.ts`<br>`compara:src/lib/mapboxToken.ts` |
 | status | valor `rpc_error` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/ai-budget.ts` |
 | status | valor `no_rows` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/ai-budget.ts` |
@@ -402,7 +405,7 @@
 | coluna | coluna `relationship_stage` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `sentiment` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `source` usada no código não existe no schema de `contacts` |  |
-| coluna | coluna `company` usada no código não existe no schema de `talkx_blacklist` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `crm_contact_links` |  |
 | coluna | coluna `is_new` usada no código não existe no schema de `products` |  |
 | coluna | coluna `novelty_expires_at` usada no código não existe no schema de `products` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -457,6 +460,7 @@
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs`<br>`scripts/db-audit/supabase-usage-guard.mjs` |
 | tabela | tabela `x_novo` usada no código não existe nas migrations/types do repo | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
 | rls | `ai_jobs`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `department_audit_logs`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/team-chat/useDepartmentManagement.ts` |
 | rls | `gmail_oauth_states`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `link_preview_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `messages`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/monitoring/hooks/useMonitoringActions.ts` |
@@ -546,6 +550,7 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-proxy/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/migrate-media-storage/index.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/multiplix-dispatch/__tests__/draft.test.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/multiplix-dispatch/actions/lifecycle.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/multiplix-send/index.test.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/multiplix-voices/index.ts` |
@@ -574,9 +579,11 @@
 - `contacts.conversation_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `contacts.presence_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `contacts.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `contact_notes.promise_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `scheduled_messages.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `conversation_analyses.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `whatsapp_templates.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `scheduled_reports.last_delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `csat_surveys.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sales_deals.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `knowledge_base_articles.embedding_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -585,6 +592,7 @@
 - `followup_steps.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `followup_executions.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `followup_executions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `scheduled_report_configs.last_attempt_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `channel_connections.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `connection_health_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `gmail_accounts.sync_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -608,8 +616,9 @@
 - `talkx_ddd_regions.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `scheduled_report_attempts.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 166/233 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 168/243 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

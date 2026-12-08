@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 460,
+ "total": 466,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -295,7 +295,7 @@
   {
    "arquivo": "scripts/ci/check-workflow-pins-resolvem.mjs",
    "descricao": "Todo pin de Action (`owner/repo@<sha40> # vX.Y.Z`) precisa ser o commit REAL da tag declarada no comentário.",
-   "linhas": 147,
+   "linhas": 152,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -739,6 +739,17 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/ce35-ops-alertas.test.sh",
+   "descricao": "feat(infra): C-E35 — alertas operacionais (disco, conexoes, backup) no servidor. BLOCO A — estado ANTERIOR: nenhuma funcao de monitor operacional existe (ops_alert_check",
+   "linhas": 118,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1309,7 +1320,7 @@
   {
    "arquivo": "scripts/db-audit/cron-remocao-vacuum-messages.test.sh",
    "descricao": "Prova, em PostgreSQL descartavel, da remocao do job pg_cron residual `vacuum-messages-post-expurgo` (item 471 / DELTA-CRON-ANUAL).",
-   "linhas": 228,
+   "linhas": 238,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1342,7 +1353,7 @@
   {
    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
    "descricao": "Fronteira real de autorização das RPCs do Dashboard (DASH-ACCEPTANCE-001, aceites DASH-091/DASH-092: testes executáveis no código produtivo, com JWT",
-   "linhas": 820,
+   "linhas": 826,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2139,7 +2150,7 @@
   {
    "arquivo": "scripts/db-audit/pg-cron-escalonamento.test.sh",
    "descricao": "Prova em PG descartavel do escalonamento dos jobs do pg_cron (20261002541230). A. reproduz fielmente a API usada (cron.job / cron.alter_job) + os 3 roles do",
-   "linhas": 128,
+   "linhas": 132,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2395,7 +2406,7 @@
   {
    "arquivo": "scripts/db-audit/retry-disposable-postgres-test.sh",
    "descricao": "GitHub-hosted runners can sporadically terminate a brand-new disposable PostgreSQL container before its first readiness probe. Retry only that exact",
-   "linhas": 170,
+   "linhas": 175,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2550,6 +2561,28 @@
    "arquivo": "scripts/db-audit/send-messages-permission-authorization.test.sh",
    "descricao": "Contrato de autorizacao do envio: a permissao send_messages imposta no banco (L9 da matriz docs/ia/IA-004-matriz-autorizacao.md).",
    "linhas": 471,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/sl062-department-whatsapp-vault.test.sh",
+   "descricao": "SL-062 ? departments.whatsapp_api_key ? Vault (docs/audits/funcionalidades-pendentes-2026-10-11/07-infra-ci-banco-governanca.md ? 3.6).",
+   "linhas": 356,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/sla-mon-servidor.test.sh",
+   "descricao": "SLA-MON: o monitor de SLA passa a ter batida no servidor. DEFEITO FECHADO: o detector de SLA violado vivia so no navegador",
+   "linhas": 269,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -3154,7 +3187,7 @@
   {
    "arquivo": "scripts/db-audit/talkx-n102b-cast.test.sh",
    "descricao": "N-102b (fatia b) — send_weekdays/respect_dnd persistem via save/update com 22023. Pré-estado = corpos VIGENTES extraídos verbatim da base (últimas definições:",
-   "linhas": 256,
+   "linhas": 265,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -3922,7 +3955,40 @@
   {
    "arquivo": "scripts/db-audit/whatsapp-media-select-scope.test.sh",
    "descricao": "Contrato de escopo de posse da midia privada do Storage (auditoria docs/audits/SEGURANCA_DEFINER_GRANTS_STORAGE_2026-10-07.md, achado 01 P1).",
-   "linhas": 516,
+   "linhas": 595,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/x073-overview-lidas-receita.test.sh",
+   "descricao": "X073: talkx_overview_stats devolve lidas, conversoes e receita. Bootstrap minimo (auth.uid, roles, talkx_campaigns/recipients/conversions e as",
+   "linhas": 210,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/x074-heatmap-hora-resposta.test.sh",
+   "descricao": "X074: mapa de calor da campanha pela hora da RESPOSTA. Bootstrap minimo (auth.uid, profiles, is_admin_or_supervisor, talkx_campaigns e",
+   "linhas": 183,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/x100-motor-whitelist.test.sh",
+   "descricao": "X100: o motor de audiencia do Talk X le a whitelist OFICIAL. Bootstrap minimo (auth.uid, roles, contacts com as colunas tocadas,",
+   "linhas": 227,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -4129,7 +4195,7 @@
   {
    "arquivo": "scripts/e2e-isolated/migrations.mjs",
    "descricao": "Only the active migration chain was inspected. These hashes bind the review of Vault calls to exact source bytes; future changes must be reviewed again.",
-   "linhas": 84,
+   "linhas": 101,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -4537,7 +4603,7 @@
   {
    "arquivo": "scripts/edge-deploy/manifest-lib.mjs",
    "descricao": null,
-   "linhas": 359,
+   "linhas": 363,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -4633,7 +4699,7 @@
   {
    "arquivo": "scripts/edge-deploy/talkx-preflight.mjs",
    "descricao": "X023 — Preflight de paridade de deploy das 5 edges + segredos, antes do primeiro disparo real (CAP-046, CAP-051).",
-   "linhas": 270,
+   "linhas": 274,
    "env": [
     "SUPABASE_ACCESS_TOKEN"
    ],

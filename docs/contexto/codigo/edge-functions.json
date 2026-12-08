@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 94,
+ "total": 95,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -29,6 +29,7 @@
   "supabase/functions/_shared/__tests__/ai-attachment-guard.test.ts",
   "supabase/functions/_shared/__tests__/ai-audio-authz-runtime.test.ts",
   "supabase/functions/_shared/__tests__/ai-audio-authz.test.ts",
+  "supabase/functions/_shared/__tests__/ai-audio-metadata.test.ts",
   "supabase/functions/_shared/__tests__/ai-auth-service-path.test.ts",
   "supabase/functions/_shared/__tests__/ai-auth.test.ts",
   "supabase/functions/_shared/__tests__/ai-citations.test.ts",
@@ -36,6 +37,7 @@
   "supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts",
   "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
   "supabase/functions/_shared/__tests__/ai-generate-egress.test.ts",
+  "supabase/functions/_shared/__tests__/ai-guards-capability-block.test.ts",
   "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
   "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
   "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
@@ -123,12 +125,14 @@
   "supabase/functions/_shared/ai-attachment-guard.ts",
   "supabase/functions/_shared/ai-audio-authz.ts",
   "supabase/functions/_shared/ai-audio-input.ts",
+  "supabase/functions/_shared/ai-audio-metadata.ts",
   "supabase/functions/_shared/ai-auth.ts",
   "supabase/functions/_shared/ai-budget.ts",
   "supabase/functions/_shared/ai-capabilities.ts",
   "supabase/functions/_shared/ai-circuit.test.ts",
   "supabase/functions/_shared/ai-circuit.ts",
   "supabase/functions/_shared/ai-citations.ts",
+  "supabase/functions/_shared/ai-contexto-contato.ts",
   "supabase/functions/_shared/ai-conversation-pipeline.ts",
   "supabase/functions/_shared/ai-feature-flags.ts",
   "supabase/functions/_shared/ai-generate.test.ts",
@@ -137,6 +141,7 @@
   "supabase/functions/_shared/ai-image-input.ts",
   "supabase/functions/_shared/ai-jobs.ts",
   "supabase/functions/_shared/ai-json.ts",
+  "supabase/functions/_shared/ai-kb-ingest-chunks.test.ts",
   "supabase/functions/_shared/ai-kb-ingest.ts",
   "supabase/functions/_shared/ai-provider-egress.ts",
   "supabase/functions/_shared/ai-providers.test.ts",
@@ -507,13 +512,14 @@
    "nome": "ai-kb-ingest",
    "entrada": "supabase/functions/ai-kb-ingest/index.ts",
    "arquivos": 1,
-   "linhas": 302,
+   "linhas": 343,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
    "tabelas": [
     "knowledge_base_articles",
+    "knowledge_base_chunks",
     "knowledge_base_files"
    ],
    "rpcs": [
@@ -710,7 +716,7 @@
    "nome": "ai-proxy",
    "entrada": "supabase/functions/ai-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 1006,
+   "linhas": 1083,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -752,7 +758,7 @@
    "nome": "ai-suggest-reply",
    "entrada": "supabase/functions/ai-suggest-reply/index.ts",
    "arquivos": 1,
-   "linhas": 273,
+   "linhas": 281,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -768,6 +774,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "ai-contexto-contato.ts",
     "ai-generate.ts",
     "ai-guards.ts",
     "ai-response-contracts.ts",
@@ -787,7 +794,7 @@
    "nome": "ai-transcribe-audio",
    "entrada": "supabase/functions/ai-transcribe-audio/index.ts",
    "arquivos": 2,
-   "linhas": 1158,
+   "linhas": 1178,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1067,7 +1074,7 @@
    "nome": "bitrix-api",
    "entrada": "supabase/functions/bitrix-api/index.ts",
    "arquivos": 1,
-   "linhas": 371,
+   "linhas": 382,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1077,6 +1084,7 @@
     "is_admin_or_supervisor"
    ],
    "env": [
+    "BITRIX_INTEGRACAO_DESATIVADA",
     "BITRIX_WEBHOOK_URL",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -1390,7 +1398,7 @@
    "nome": "crm-integration",
    "entrada": "supabase/functions/crm-integration/index.ts",
    "arquivos": 1,
-   "linhas": 1062,
+   "linhas": 1138,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -1425,6 +1433,8 @@
     "link_email_crm_contact_guarded",
     "sync_interaction_from_zapp",
     "talkx_apply_contact_attributes_batch",
+    "talkx_record_crm_link_batch_result",
+    "talkx_run_crm_link_batch",
     "upsert_crm_contact_link_guarded",
     "user_has_permission"
    ],
@@ -1443,7 +1453,7 @@
     "src/lib/crmIntegration.ts"
    ],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 1
   },
@@ -2458,8 +2468,8 @@
   {
    "nome": "multiplix-dispatch",
    "entrada": "supabase/functions/multiplix-dispatch/index.ts",
-   "arquivos": 6,
-   "linhas": 3731,
+   "arquivos": 7,
+   "linhas": 3823,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2854,28 +2864,33 @@
    "nome": "send-scheduled-report",
    "entrada": "supabase/functions/send-scheduled-report/index.ts",
    "arquivos": 1,
-   "linhas": 790,
+   "linhas": 1125,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
-    "agent_stats",
-    "contacts",
     "conversation_analyses",
     "conversation_sla",
-    "messages",
     "profiles",
+    "scheduled_report_configs",
     "user_roles"
    ],
    "rpcs": [
+    "backoff_scheduled_report",
     "claim_scheduled_report",
+    "dashboard_contact_counts",
+    "dashboard_kpi",
+    "dashboard_leaderboard",
     "get_scheduled_report_cron_secret",
-    "is_admin_or_supervisor"
+    "is_admin_or_supervisor",
+    "record_scheduled_report_attempt",
+    "sentiment_trend"
    ],
    "env": [
     "CRON_SECRET",
     "RESEND_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "TRUSTED_EMAIL_DOMAINS"
    ],
    "buckets": [],
@@ -2969,7 +2984,7 @@
    "nome": "sync-call-records",
    "entrada": "supabase/functions/sync-call-records/index.ts",
    "arquivos": 1,
-   "linhas": 253,
+   "linhas": 264,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -2979,6 +2994,7 @@
    ],
    "rpcs": [],
    "env": [
+    "BITRIX_INTEGRACAO_DESATIVADA",
     "BITRIX_WEBHOOK_URL"
    ],
    "buckets": [],
@@ -3027,10 +3043,41 @@
    "testes": 1
   },
   {
+   "nome": "talkx-data-jobs",
+   "entrada": "supabase/functions/talkx-data-jobs/index.ts",
+   "arquivos": 1,
+   "linhas": 266,
+   "verify_jwt": true,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [
+    "contacts",
+    "crm_contact_links",
+    "talkx_data_jobs"
+   ],
+   "rpcs": [
+    "talkx_apply_contact_attributes_batch"
+   ],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cron-secret-auth.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 1
+  },
+  {
    "nome": "talkx-link",
    "entrada": "supabase/functions/talkx-link/index.ts",
    "arquivos": 1,
-   "linhas": 404,
+   "linhas": 427,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [

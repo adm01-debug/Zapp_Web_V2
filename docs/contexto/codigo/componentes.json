@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 949,
- "orfaos": 32,
+ "total": 967,
+ "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -313,6 +313,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/AIAnomaliasTab.tsx",
+   "exports": [
+    "AIAnomaliasTab"
+   ],
+   "export_default": null,
+   "linhas": 225,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAIAnomaliaAcoes",
+    "useAIAnomalias"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/AIBudgetTab.tsx",
    "exports": [
     "AIBudgetTab"
@@ -350,7 +367,7 @@
     "AIUsageDashboard"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 200,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAIUsageDashboard"
@@ -594,12 +611,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/SendHealthPanel.tsx",
+   "exports": [
+    "SendHealthPanel"
+   ],
+   "export_default": null,
+   "linhas": 232,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useSendMetrics"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/SupervisaoView.tsx",
    "exports": [
     "SupervisaoView"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 127,
    "dominio": "components/admin",
    "hooks_locais": [
     "useUserRole"
@@ -615,7 +648,7 @@
     "SupervisorCopilot"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 310,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -626,6 +659,25 @@
    "edges": [
     "ai-proxy"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/SupervisorQueueBoard.tsx",
+   "exports": [
+    "SupervisorQueueBoard"
+   ],
+   "export_default": null,
+   "linhas": 241,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAgents",
+    "useQueues",
+    "useSupervisorQueue",
+    "useSupervisorQueueActions"
+   ],
+   "tabelas": [],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -2096,7 +2148,7 @@
     "InstanceSettingsDialog"
    ],
    "export_default": null,
-   "linhas": 253,
+   "linhas": 266,
    "dominio": "components/connections",
    "hooks_locais": [
     "useEvolutionApi",
@@ -2337,6 +2389,22 @@
    "dominio": "components/contacts",
    "hooks_locais": [
     "useContainerColumns"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contacts/ContactCrmAttributesCard.tsx",
+   "exports": [
+    "ContactCrmAttributesCard"
+   ],
+   "export_default": null,
+   "linhas": 152,
+   "dominio": "components/contacts",
+   "hooks_locais": [
+    "useContactCrmAttributes"
    ],
    "tabelas": [],
    "edges": [],
@@ -2778,7 +2846,7 @@
     "ContactTypeTabs"
    ],
    "export_default": null,
-   "linhas": 84,
+   "linhas": 138,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useReducedMotion"
@@ -3052,6 +3120,27 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/copilot/RadarLearningPanel.tsx",
+   "exports": [
+    "RadarLearningPanel",
+    "RadarLearningPanelProps"
+   ],
+   "export_default": null,
+   "linhas": 357,
+   "dominio": "components/copilot",
+   "hooks_locais": [
+    "useABTest",
+    "useContinuousImprovement",
+    "useConversionFunnelAnalysis",
+    "useRolePlaySimulator",
+    "useTrainingMode"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/copilot/RadarPhase10Panel.tsx",
    "exports": [
     "RadarPhase10Panel",
@@ -3273,7 +3362,7 @@
     "CRM360ExplorerView"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 161,
    "dominio": "components/crm360",
    "hooks_locais": [
     "useCRMIntegrationEnabled",
@@ -3306,7 +3395,7 @@
     "DataExplorerTable"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 200,
    "dominio": "components/crm360",
    "hooks_locais": [
     "useExternalTableBrowser"
@@ -3405,14 +3494,12 @@
     "ConversationHeatmap"
    ],
    "export_default": "ConversationHeatmap",
-   "linhas": 332,
+   "linhas": 335,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useReducedMotion"
    ],
-   "tabelas": [
-    "messages"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -3471,7 +3558,7 @@
     "DashboardToolbar"
    ],
    "export_default": null,
-   "linhas": 39,
+   "linhas": 41,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -3485,7 +3572,7 @@
     "DashboardView"
    ],
    "export_default": null,
-   "linhas": 384,
+   "linhas": 387,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDashboardData",
@@ -3668,6 +3755,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/dashboard/KpiDefinitionHelp.tsx",
+   "exports": [
+    "KpiDefinitionHelp"
+   ],
+   "export_default": null,
+   "linhas": 45,
+   "dominio": "components/dashboard",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/dashboard/KpiDictionaryDialog.tsx",
+   "exports": [
+    "KpiDictionaryDialog"
+   ],
+   "export_default": "KpiDictionaryDialog",
+   "linhas": 101,
+   "dominio": "components/dashboard",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/dashboard/metrics/AnimatedMetricCard.tsx",
    "exports": [
     "AnimatedMetricCard"
@@ -3826,7 +3941,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 51,
    "orfao": false
   },
   {
@@ -3866,7 +3981,7 @@
     "DashboardKpiRow"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 123,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -4012,6 +4127,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/dashboard/overview/SentimentStatsCard.tsx",
+   "exports": [
+    "SentimentStatsCard"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useRealSentimentData"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/dashboard/overview/SentimentTrendCard.tsx",
    "exports": [
     "SentimentTrendCard"
@@ -4103,8 +4234,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/dashboard/SatisfactionMetrics.tsx",
@@ -4112,7 +4243,7 @@
     "SatisfactionMetrics"
    ],
    "export_default": null,
-   "linhas": 327,
+   "linhas": 352,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useNPSMetrics",
@@ -4130,7 +4261,7 @@
     "ScheduledReportsManager"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 370,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useScheduledReportConfigs"
@@ -4166,13 +4297,13 @@
     "TrendIndicator"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 142,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/dashboard/SentimentSummaryCard.tsx",
@@ -4290,7 +4421,7 @@
     "SLAMetricsDashboard"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 144,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useSLAHistory",
@@ -4614,11 +4745,12 @@
     "EmailContactPanel"
    ],
    "export_default": null,
-   "linhas": 339,
+   "linhas": 360,
    "dominio": "components/email",
    "hooks_locais": [
     "useContactNotes",
-    "useEmailContactContext"
+    "useEmailContactContext",
+    "useUserRole"
    ],
    "tabelas": [],
    "edges": [],
@@ -4715,16 +4847,17 @@
   {
    "arquivo": "src/components/gamification/AchievementDetailDialog.tsx",
    "exports": [
+    "Achievement",
     "AchievementDetailDialog"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 92,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/gamification/AchievementsPanel.tsx",
@@ -4732,7 +4865,7 @@
     "AchievementsPanel"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 190,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useAgentGamification"
@@ -4991,11 +5124,12 @@
     "AgentReassignmentPanel"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 194,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAgentReassignment",
-    "useQueueRebalanceAuto"
+    "useQueueRebalanceAuto",
+    "useQueueRebalanceCronRuns"
    ],
    "tabelas": [],
    "edges": [],
@@ -5036,7 +5170,7 @@
     "HistoryTab"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 136,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -5232,8 +5366,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/AudioMemePicker.tsx",
@@ -5257,7 +5391,7 @@
     "AudioMessagePlayer"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 221,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAudioPlayer"
@@ -5316,8 +5450,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/chat/AIEnhanceButton.tsx",
@@ -5325,7 +5459,7 @@
     "AIEnhanceButton"
    ],
    "export_default": null,
-   "linhas": 201,
+   "linhas": 210,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -5341,7 +5475,7 @@
     "AIRewriteButton"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 223,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -5360,6 +5494,22 @@
    "linhas": 41,
    "dominio": "components/inbox",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/inbox/chat/AutomationSuggestionsBar.tsx",
+   "exports": [
+    "AutomationSuggestionsBar"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "dominio": "components/inbox",
+   "hooks_locais": [
+    "useAutomationSuggestions"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -5413,13 +5563,13 @@
     "ChatHeaderToolbar"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 84,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
@@ -5427,11 +5577,12 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 416,
+   "linhas": 467,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
     "useConnectionHealthBanner",
+    "useMensagemBloqueadaPorManutencao",
     "useMentions"
    ],
    "tabelas": [],
@@ -5495,7 +5646,7 @@
     "ChatPanelHeader"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 419,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useApplicableSLA",
@@ -5720,7 +5871,7 @@
     "InputExtraTools"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 125,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -5748,7 +5899,7 @@
     "LinkPreviewCard"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 144,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -5812,7 +5963,7 @@
     "MessageBubble"
    ],
    "export_default": null,
-   "linhas": 426,
+   "linhas": 438,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",
@@ -6396,7 +6547,7 @@
     "ContactHeaderSection"
    ],
    "export_default": null,
-   "linhas": 273,
+   "linhas": 284,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useCRMIntegrationEnabled",
@@ -6524,7 +6675,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6533,7 +6684,7 @@
     "ContactSidebarSections"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 82,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactSidebar"
@@ -6735,7 +6886,7 @@
     "ContactDetails"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 187,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactEnrichedData",
@@ -6875,8 +7026,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/copilot/CopilotPanel.tsx",
@@ -6951,8 +7102,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/copilot/OccasionAlert.tsx",
@@ -6980,7 +7131,7 @@
     "SuggestionsCard"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 291,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -7015,7 +7166,7 @@
     "RadarPanelProps"
    ],
    "export_default": null,
-   "linhas": 515,
+   "linhas": 516,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -7034,8 +7185,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/copilot/StakeholdersCard.tsx",
@@ -7065,7 +7216,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -7156,10 +7307,11 @@
     "MessageImage"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 317,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useDownloadPermission",
+    "useRecuperarMidia",
     "useResolvedStorageUrl"
    ],
    "tabelas": [],
@@ -7279,8 +7431,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/KnowledgeBaseSearchPanel.tsx",
@@ -7310,8 +7462,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/location-picker/SuggestionList.tsx",
@@ -7386,11 +7538,12 @@
     "VideoPreview"
    ],
    "export_default": null,
-   "linhas": 294,
+   "linhas": 371,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useDownloadPermission",
     "useMediaElementVolume",
+    "useRecuperarMidia",
     "useResolvedStorageUrl"
    ],
    "tabelas": [],
@@ -7470,7 +7623,7 @@
     "MessageTemplates"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 187,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",
@@ -7742,8 +7895,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/SLAIndicator.tsx",
@@ -7916,7 +8069,7 @@
     "AiTab"
    ],
    "export_default": null,
-   "linhas": 261,
+   "linhas": 271,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactLeadScore",
@@ -8403,7 +8556,7 @@
     "NotesTab"
    ],
    "export_default": null,
-   "linhas": 343,
+   "linhas": 457,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactNotes",
@@ -8531,15 +8684,15 @@
     "VariableInserter"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 145,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/TextToAudioButton.tsx",
@@ -8579,11 +8732,12 @@
     "TransferTargetType"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 356,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAgents",
     "useAuth",
+    "useConversationMemory",
     "useQueues"
    ],
    "tabelas": [],
@@ -8621,7 +8775,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -8812,7 +8966,7 @@
     "IntegrationsHub"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 106,
    "dominio": "components/integrations",
    "hooks_locais": [],
    "tabelas": [],
@@ -9231,13 +9385,13 @@
     "MFABackupCodes"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 184,
    "dominio": "components/mfa",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/mfa/MFAEnroll.tsx",
@@ -9261,10 +9415,12 @@
     "MFASettings"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 298,
    "dominio": "components/mfa",
    "hooks_locais": [
-    "useMFA"
+    "useBackupCodes",
+    "useMFA",
+    "useSaldoCodigosBackup"
    ],
    "tabelas": [],
    "edges": [],
@@ -9277,7 +9433,7 @@
     "MFAVerify"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 285,
    "dominio": "components/mfa",
    "hooks_locais": [
     "useMFA"
@@ -9462,10 +9618,26 @@
     "EvolutionMonitoringDashboard"
    ],
    "export_default": null,
-   "linhas": 435,
+   "linhas": 451,
    "dominio": "components/monitoring",
    "hooks_locais": [
     "useEvolutionMonitoring"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/monitoring/MonitoringAuthEvents.tsx",
+   "exports": [
+    "MonitoringAuthEvents"
+   ],
+   "export_default": null,
+   "linhas": 201,
+   "dominio": "components/monitoring",
+   "hooks_locais": [
+    "useInstanceAuthEvents"
    ],
    "tabelas": [],
    "edges": [],
@@ -9695,7 +9867,7 @@
     "MultiplixMonitor"
    ],
    "export_default": null,
-   "linhas": 612,
+   "linhas": 655,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useConfirmMultiplixDispatch",
@@ -9703,8 +9875,24 @@
     "useMultiplixDispatchAction",
     "useMultiplixEstimate",
     "useMultiplixRecipients",
-    "useMultiplixReplies"
+    "useMultiplixReplies",
+    "useMyWorkItems"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/multiplix/MultiplixReviewPanel.tsx",
+   "exports": [
+    "MultiplixReviewPanel",
+    "MultiplixReviewPanelProps"
+   ],
+   "export_default": null,
+   "linhas": 330,
+   "dominio": "components/multiplix",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -9734,15 +9922,17 @@
     "MultiplixView"
    ],
    "export_default": "MultiplixView",
-   "linhas": 1159,
+   "linhas": 1285,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useCreateMultiplixDispatch",
     "useDebouncedCallback",
     "useMultiplixCount",
     "useMultiplixDispatchesList",
+    "useMultiplixPressao",
     "useMultiplixRamos",
     "useMultiplixSearch",
+    "useMultiplixSendConnections",
     "useMultiplixUfs"
    ],
    "tabelas": [],
@@ -10047,6 +10237,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/operacao/OperacaoView.tsx",
+   "exports": [
+    "OperacaoView"
+   ],
+   "export_default": null,
+   "linhas": 281,
+   "dominio": "components/operacao",
+   "hooks_locais": [
+    "useOperacaoMetricas",
+    "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/performance/LazyRoutes.tsx",
    "exports": [
     "LazyAdminView",
@@ -10220,7 +10427,7 @@
     "QueueCard"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 158,
    "dominio": "components/queues",
    "hooks_locais": [],
    "tabelas": [],
@@ -10296,7 +10503,7 @@
     "QueuesView"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 182,
    "dominio": "components/queues",
    "hooks_locais": [
     "useInboxWaitSummary",
@@ -11681,7 +11888,7 @@
     "SLAHistoryDashboard"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 133,
    "dominio": "components/sla",
    "hooks_locais": [
     "useSLAHistory"
@@ -11892,7 +12099,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -11922,7 +12129,7 @@
     "InsightType"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 140,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkxAi"
@@ -12035,7 +12242,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -12056,7 +12263,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -12099,7 +12306,7 @@
     "TalkXCampaignReportProps"
    ],
    "export_default": null,
-   "linhas": 402,
+   "linhas": 409,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useDownloadPermission",
@@ -12190,11 +12397,27 @@
     "SegmentAudienceTabs"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 285,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudiencePage",
     "useSegmentOverlap"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/segments/SegmentCountTrendBlock.tsx",
+   "exports": [
+    "SegmentCountTrendBlock"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useSegmentCountTrend"
    ],
    "tabelas": [],
    "edges": [],
@@ -12209,7 +12432,7 @@
     "SegmentSideListProps"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 324,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAuth"
@@ -12236,13 +12459,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/segments/SegmentVersionsBlock.tsx",
+   "exports": [
+    "SegmentVersionsBlock"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkXSegmentVersions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
    "exports": [
     "TalkXSegmentBuilder",
     "TalkXSegmentBuilderProps"
    ],
    "export_default": null,
-   "linhas": 435,
+   "linhas": 465,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",
@@ -12284,12 +12523,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/suppression/TalkXSuppressionLedgerDialog.tsx",
+   "exports": [
+    "TalkXSuppressionLedgerDialog",
+    "TalkXSuppressionLedgerDialogProps",
+    "TalkXSuppressionLedgerList",
+    "TalkXSuppressionLedgerListProps"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkXSuppressionList"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/TalkXAnalytics.tsx",
    "exports": [
     "TalkXAnalytics"
    ],
    "export_default": null,
-   "linhas": 754,
+   "linhas": 758,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useActiveDepartments",
@@ -12311,7 +12569,7 @@
     "TalkXAudienceFilters"
    ],
    "export_default": null,
-   "linhas": 430,
+   "linhas": 446,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
@@ -12402,10 +12660,11 @@
   {
    "arquivo": "src/components/talkx/TalkXContactSelector.tsx",
    "exports": [
+    "TalkXCRMBadge",
     "TalkXContactSelector"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 237,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useCRMIntegrationEnabled",
@@ -12444,7 +12703,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -12453,7 +12712,7 @@
     "TalkXLiveMonitor"
    ],
    "export_default": null,
-   "linhas": 384,
+   "linhas": 394,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXConnectionStatus",
@@ -12532,10 +12791,11 @@
     "TalkXOverview"
    ],
    "export_default": null,
-   "linhas": 632,
+   "linhas": 724,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useCampaignRowActions",
+    "useTalkXCampaignList",
     "useTalkXInsights",
     "useTalkXLifecycle",
     "useTalkXOverviewStats"
@@ -12566,10 +12826,11 @@
     "TalkXSegments"
    ],
    "export_default": null,
-   "linhas": 866,
+   "linhas": 1045,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",
+    "useSegmentCountTrend",
     "useTalkXSegments",
     "useTalkXServiceStatus"
    ],
@@ -12584,7 +12845,7 @@
     "TalkXSettings"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 147,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXSettingUpdate",
@@ -12601,22 +12862,38 @@
     "TalkXSuppression"
    ],
    "export_default": null,
-   "linhas": 918,
+   "linhas": 934,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAuth",
     "useDebounce",
     "useTalkXFilterState",
     "useTalkXSuppressionActivity",
+    "useTalkXSuppressionList",
     "useTalkXSuppressionReasons",
     "useTalkXSuppressionStats"
    ],
    "tabelas": [
-    "contacts",
-    "talkx_blacklist"
+    "contacts"
    ],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/TalkXTemplateApprovalControl.tsx",
+   "exports": [
+    "TalkXTemplateApprovalControl"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -12625,7 +12902,7 @@
     "TalkXTemplateEditor"
    ],
    "export_default": null,
-   "linhas": 864,
+   "linhas": 970,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkX",
@@ -12660,7 +12937,7 @@
     "TemplateListItem"
    ],
    "export_default": null,
-   "linhas": 694,
+   "linhas": 701,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useDownloadPermission",
@@ -12698,7 +12975,7 @@
     "TalkXView"
    ],
    "export_default": "TalkXView",
-   "linhas": 806,
+   "linhas": 809,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useGlobalKeyboard",
@@ -12765,6 +13042,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx",
+   "exports": [
+    "TalkXCrmLinkBatchCard"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useRunCrmLinkBatch",
+    "useTalkXCrmLinkIssues"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/tracking/TalkXDataJobsCard.tsx",
    "exports": [
     "TalkXDataJobsCard",
@@ -12824,7 +13118,7 @@
     "TalkXHealthCardProps"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 84,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
@@ -13180,10 +13474,11 @@
     "DepartmentWhatsAppView"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 193,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useDepartmentWhatsAppCredentials",
+    "useMultiplixSendConnections",
     "useSaveDepartmentWhatsApp"
    ],
    "tabelas": [],
@@ -13286,8 +13581,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/team-chat/RequestDepartmentAccess.tsx",
@@ -13329,7 +13624,7 @@
     "TeamChatHeader"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 350,
    "dominio": "components/team-chat",
    "hooks_locais": [],
    "tabelas": [],
@@ -13361,7 +13656,7 @@
     "TeamChatPanel"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 276,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useTeamChatPanel"
@@ -13417,6 +13712,23 @@
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useActiveDepartments"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/team-chat/TeamFilesPanel.tsx",
+   "exports": [
+    "TeamFilesPanel"
+   ],
+   "export_default": null,
+   "linhas": 179,
+   "dominio": "components/team-chat",
+   "hooks_locais": [
+    "useResolvedStorageUrl",
+    "useTeamFiles"
    ],
    "tabelas": [],
    "edges": [],
@@ -13703,7 +14015,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -13737,7 +14049,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 239,
+   "usado_por": 246,
    "orfao": false
   },
   {
@@ -13774,7 +14086,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 434,
+   "usado_por": 444,
    "orfao": false
   },
   {
@@ -13809,7 +14121,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 217,
+   "usado_por": 221,
    "orfao": false
   },
   {
@@ -13843,7 +14155,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -13949,7 +14261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 101,
    "orfao": false
   },
   {
@@ -14240,7 +14552,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 179,
+   "usado_por": 183,
    "orfao": false
   },
   {
@@ -14458,7 +14770,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -14532,7 +14844,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "orfao": false
   },
   {
@@ -14583,7 +14895,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 121,
    "orfao": false
   },
   {
@@ -14640,7 +14952,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 90,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -14782,7 +15094,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -14799,7 +15111,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -14898,7 +15210,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 98,
+   "usado_por": 99,
    "orfao": false
   },
   {
@@ -15585,7 +15897,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 199,
+   "linhas": 201,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -15790,7 +16102,7 @@
     "ViewRouter"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 273,
    "dominio": "pages",
    "hooks_locais": [
     "useAriaAnnouncer",

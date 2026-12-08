@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1207,
+ "migrations": 1257,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -17,7 +17,7 @@
   "supabase/migrations/_foreign/seed-talkx-connection.sql"
  ],
  "avisos": [
-  "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -137,10 +137,13 @@
   "admin_toggle_cron_job",
   "admin_unlock_login",
   "agent_workload",
+  "ai_alert_tick",
   "ai_budget_reconcile",
   "ai_budget_release",
   "ai_budget_reserve",
   "ai_budget_settle",
+  "ai_capability_blocked",
+  "ai_capability_unblock",
   "ai_is_canonical_churn_risk",
   "ai_is_canonical_priority",
   "ai_is_canonical_sentiment",
@@ -152,12 +155,18 @@
   "ai_rate_limit_purge",
   "ai_sentiment_summary",
   "ai_text_array",
+  "ai_usage_capability_key",
   "ai_usage_cost_summary",
+  "ai_usage_incident_ack",
+  "ai_usage_incident_register",
+  "ai_usage_incident_resolve",
+  "ai_usage_snapshot",
   "ai_usage_summary",
   "app_bootstrap",
   "apply_client_wallet",
   "apply_pg_cron_escalonamento",
   "apply_zapp_cron_secrets_l5",
+  "archive_talkx_segment",
   "archive_talkx_template",
   "assume_conversation",
   "attribute_multiplix_item_reply",
@@ -171,7 +180,9 @@
   "auto_assign_contact",
   "auto_assign_to_queue_agent",
   "auto_pause_instance",
+  "automation_trigger_matches",
   "backfill_reminders_to_conversation_tasks",
+  "backoff_scheduled_report",
   "bump_conversation_updated_at",
   "can_access_realtime_topic",
   "can_delete_contacts",
@@ -180,6 +191,7 @@
   "can_manage_contacts",
   "cancel_ai_job",
   "catalog_rate_limit_hit",
+  "check_sla_alert_events",
   "check_sla_violations",
   "claim_ai_jobs",
   "claim_crm_sync_outbox",
@@ -245,6 +257,7 @@
   "delivery_stats",
   "department_audit_logs_fill_profile_name",
   "departments_overview",
+  "discard_talkx_segment_draft",
   "dispatch_scheduled_messages",
   "duplicate_talkx_campaign",
   "duplicate_talkx_template",
@@ -266,6 +279,7 @@
   "enqueue_group_outbound_message",
   "enqueue_outbound_message",
   "enqueue_rich_outbound_message",
+  "enroll_followup_sequence",
   "ensure_single_default_ai_provider",
   "ensure_single_default_filter",
   "evaluate_feature_flags",
@@ -295,6 +309,7 @@
   "get_crm_sync_health",
   "get_department_whatsapp_api_key",
   "get_department_whatsapp_config",
+  "get_department_whatsapp_connection_name",
   "get_department_whatsapp_credentials",
   "get_department_whatsapp_mode",
   "get_gmail_tokens",
@@ -383,6 +398,7 @@
   "log_search_event",
   "log_talkx_campaign_checklist",
   "log_unauthorized_inbox_scope",
+  "managerial_shift_window",
   "mark_ai_job_effect_started",
   "mark_first_response",
   "mark_multiplix_item_dispatch_started",
@@ -399,7 +415,11 @@
   "message_reactions_normalize_author",
   "message_sender_atual",
   "messages_daily_counts",
+  "messages_heatmap_day_hour",
   "messages_sla_first_response_trigger",
+  "mfa_backup_restantes",
+  "mfa_consumir_codigo_backup",
+  "mfa_gerar_codigos_backup",
   "multiplix_audiences_validate_shared_roles",
   "multiplix_bump_version_on_block_change",
   "multiplix_bump_version_on_dispatch_edit",
@@ -408,6 +428,7 @@
   "multiplix_create_draft",
   "multiplix_dispatch_window_is_open",
   "multiplix_materialize_legacy_queue",
+  "multiplix_pressao_de_contato",
   "my_active_sessions",
   "my_calls_kpi",
   "my_network_status",
@@ -417,6 +438,8 @@
   "notify_due_tasks",
   "notify_searchbox_budget",
   "nps_metrics",
+  "ops_alert_check",
+  "ops_health_snapshot",
   "ops_metrics",
   "pause_dispatches_for_connection",
   "pause_instance",
@@ -433,6 +456,7 @@
   "prevent_contact_queue_hijack",
   "prevent_conversation_task_field_forgery",
   "prevent_profile_privilege_escalation",
+  "publish_talkx_segment",
   "purge_gmail_account_data",
   "purge_old_search_events",
   "purge_qr_attempts",
@@ -441,6 +465,7 @@
   "purge_voice_command_logs",
   "queue_overflow_rewrite",
   "queue_pick_agent",
+  "queue_rebalance_cron_runs",
   "queues_prevent_overflow_cycle",
   "rate_limit_reset_requests",
   "reap_ai_jobs",
@@ -453,6 +478,7 @@
   "record_multiplix_item_sent",
   "record_multiplix_recipient_delivered",
   "record_multiplix_recipient_sent",
+  "record_scheduled_report_attempt",
   "record_sla_alert",
   "record_talkx_campaign_lifecycle_event",
   "record_talkx_conversion",
@@ -470,6 +496,7 @@
   "release_conversation_ownership",
   "release_multiplix_item_claim",
   "release_multiplix_recipient_claim",
+  "release_scheduled_report_claim",
   "release_talkx_campaign_worker",
   "release_talkx_recipient_claim",
   "remind_me_about_message",
@@ -498,6 +525,7 @@
   "resolve_sla_alert",
   "resolve_talkx_outcome_unknown",
   "resolve_unconfirmed_message",
+  "restore_talkx_segment",
   "resume_instance",
   "resumo_orcamento_ia",
   "retry_talkx_recipient",
@@ -505,15 +533,20 @@
   "return_conversation_to_queue",
   "revoke_auth_sessions",
   "rpc_queue_goal_metrics",
+  "run_automation_time_inactive",
+  "run_automations",
   "run_copilot_retention",
   "run_crm_sync_outbox_cleanup",
+  "run_followup_sequences",
   "run_queue_rebalance",
   "run_queue_rebalance_tick",
   "sanitize_reset_request",
   "save_talkx_campaign_draft",
+  "save_talkx_segment_draft",
   "save_talkx_template",
   "save_talkx_template_variants",
   "schedule_next_talkx_recurrence",
+  "scheduled_report_configs_set_owner",
   "score_security_acl",
   "search_contacts",
   "search_email_threads",
@@ -540,8 +573,16 @@
   "set_team_member_role",
   "set_voip_profile_credentials",
   "should_send_away_message",
+  "sincronizar_promessas_da_memoria",
   "skill_based_assign",
+  "sla_alert_severity",
   "sla_first_response_by_actor",
+  "sla_first_response_metrics",
+  "sla_hex32",
+  "sla_incident_key",
+  "sla_mon_resolve_answered",
+  "sla_mon_run",
+  "sla_monitor_check",
   "sla_violation_upsert",
   "snapshot_talkx_campaign_audience",
   "stamp_message_transcribed_at",
@@ -562,6 +603,7 @@
   "talkx_analytics_scope",
   "talkx_apply_contact_attributes_batch",
   "talkx_assign_variant",
+  "talkx_attribute_purchases",
   "talkx_audience_query",
   "talkx_benchmarks",
   "talkx_blacklist_audit_trigger",
@@ -588,6 +630,9 @@
   "talkx_connection_send_budget",
   "talkx_connection_send_budget_internal",
   "talkx_contact_attributes_batch",
+  "talkx_crm360_contact_count",
+  "talkx_crm360_contact_eligible",
+  "talkx_crm360_contact_ids",
   "talkx_current_profile_id",
   "talkx_delete_link",
   "talkx_engine_alerts",
@@ -605,18 +650,26 @@
   "talkx_normalize_optout_text",
   "talkx_overview_stats",
   "talkx_recipient_is_suppressed",
+  "talkx_recompute_purchase_metrics",
+  "talkx_record_crm_link_batch_result",
   "talkx_refresh_local_attributes",
   "talkx_refresh_segment_library_history",
   "talkx_resolve_audience",
   "talkx_resolve_speed_pace",
+  "talkx_run_crm_link_batch",
+  "talkx_run_data_job_sync_contact_attributes",
+  "talkx_run_data_jobs",
   "talkx_segment_block_in_use",
   "talkx_segment_bulk_action",
+  "talkx_segment_count_history",
   "talkx_segment_health",
   "talkx_segment_library_month",
   "talkx_segment_library_stats",
   "talkx_segment_tags",
   "talkx_segment_versions_trim",
   "talkx_set_campaign_investment",
+  "talkx_set_template_status",
+  "talkx_snapshot_segment_counts",
   "talkx_suppress_contact",
   "talkx_suppression_activity",
   "talkx_suppression_list",
@@ -625,6 +678,7 @@
   "talkx_sync_campaign_segments",
   "talkx_sync_contact_attribute_mirror",
   "talkx_sync_seller_name_on_profile",
+  "talkx_template_interactive_valid",
   "talkx_template_library_kpis",
   "talkx_template_library_stats",
   "talkx_template_metrics",
@@ -647,7 +701,10 @@
   "transfer_team_conversation_ownership",
   "transition_multiplix_dispatch",
   "transition_talkx_campaign",
+  "trg_enroll_followup_on_close",
   "trg_revoke_sessions_on_profile_deactivate",
+  "trg_run_automations_on_inbound",
+  "trg_run_automations_on_tag_added",
   "trg_talkx_increment_replied_count",
   "trg_talkx_increment_template_use_count",
   "trg_talkx_recipients_failed_at",
@@ -925,6 +982,13 @@
    "funcao": "redact_crm_sync_on_contact_delete"
   },
   {
+   "nome": "trg_run_automations_on_tag_added",
+   "quando": "after",
+   "evento": "update of tags",
+   "tabela": "contacts",
+   "funcao": "trg_run_automations_on_tag_added"
+  },
+  {
    "nome": "update_contacts_updated_at",
    "quando": "before",
    "evento": "update",
@@ -944,6 +1008,13 @@
    "evento": "insert",
    "tabela": "conversation_closures",
    "funcao": "enqueue_crm_sync_from_closure"
+  },
+  {
+   "nome": "trg_enroll_followup_on_close",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "conversation_closures",
+   "funcao": "trg_enroll_followup_on_close"
   },
   {
    "nome": "trg_gamification_on_closure",
@@ -1203,6 +1274,13 @@
    "evento": "update",
    "tabela": "messages",
    "funcao": "stamp_message_transcribed_at"
+  },
+  {
+   "nome": "trg_run_automations_on_inbound",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "messages",
+   "funcao": "trg_run_automations_on_inbound"
   },
   {
    "nome": "update_messages_updated_at",
@@ -1483,6 +1561,13 @@
    "evento": "update",
    "tabela": "scheduled_messages",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_scheduled_report_configs_owner",
+   "quando": "before",
+   "evento": "insert or update of created_by",
+   "tabela": "scheduled_report_configs",
+   "funcao": "scheduled_report_configs_set_owner"
   },
   {
    "nome": "trg_set_scheduled_report_config_owner",
@@ -1876,15 +1961,31 @@
    "chama_edge": "ai-usage-outbox-drain"
   },
   {
+   "nome": "auto-close-conversations-diario",
+   "agenda": "10 9 * * *",
+   "migration": "20261205130000_l09_cron_auto_close_inativas.sql",
+   "chama_edge": "auto-close-conversations"
+  },
+  {
    "nome": "auto-close-conversations-trigger",
    "agenda": "*/15 * * * *",
    "migration": "20261130150000_auto_close_conversations_cron.sql"
+  },
+  {
+   "nome": "automations-time-inactive-15min",
+   "agenda": "5,20,35,50 * * * *",
+   "migration": "20261205170000_l05_l06_executores_automacao_followup.sql"
   },
   {
    "nome": "avatars-refresh",
    "agenda": "0 * * * *",
    "migration": "20260828200100_cron_avatars_refresh_hourly.sql",
    "chama_edge": "batch-fetch-avatars"
+  },
+  {
+   "nome": "ce35-ops-alertas",
+   "agenda": "*/10 * * * *",
+   "migration": "20261205200000_ce35_alertas_operacionais_servidor.sql"
   },
   {
    "nome": "cleanup-edge-rate-limits",
@@ -1948,15 +2049,30 @@
    "migration": "20260925100542_agent_presence_server_ttl.sql"
   },
   {
+   "nome": "followup-sequences-15min",
+   "agenda": "10,25,40,55 * * * *",
+   "migration": "20261205170000_l05_l06_executores_automacao_followup.sql"
+  },
+  {
    "nome": "gmail-incremental-sync",
    "agenda": "*/5 * * * *",
    "migration": "20260829110000_gmail_incremental_sync_cron.sql",
    "chama_edge": "gmail-cron-sync"
   },
   {
+   "nome": "ia058-alerta-consumo",
+   "agenda": "*/15 * * * *",
+   "migration": "20261205185000_ia058_alerta_consumo_anomalo.sql"
+  },
+  {
    "nome": "lgpd-anonimiza-contatos",
    "agenda": "27 4 * * *",
    "migration": "20261128190000_lgpd1_expurgo_por_prazo.sql"
+  },
+  {
+   "nome": "lgpd-purge-ai-rate-limit",
+   "agenda": "37 3 * * *",
+   "migration": "20261205150000_058_agendar_jobs_lgpd_purge.sql"
   },
   {
    "nome": "lgpd-purge-logs-90d",
@@ -1967,6 +2083,16 @@
    "nome": "lgpd-purge-mensagens",
    "agenda": "17 4 * * *",
    "migration": "20261128190000_lgpd1_expurgo_por_prazo.sql"
+  },
+  {
+   "nome": "lgpd-purge-talkx-dados",
+   "agenda": "17 3 * * *",
+   "migration": "20261205150000_058_agendar_jobs_lgpd_purge.sql"
+  },
+  {
+   "nome": "lgpd-purge-voice-logs",
+   "agenda": "47 3 * * *",
+   "migration": "20261205150000_058_agendar_jobs_lgpd_purge.sql"
   },
   {
    "nome": "login-attempts-retention-90d",
@@ -2025,9 +2151,39 @@
    "migration": "20261129120000_slaesc_escalonamento_automatico.sql"
   },
   {
+   "nome": "sla-mon-servidor",
+   "agenda": "*/5 * * * *",
+   "migration": "20261204121000_sla_mon_cron_servidor.sql"
+  },
+  {
+   "nome": "sla-monitor-alerts-2min",
+   "agenda": "*/2 * * * *",
+   "migration": "20261203190500_sla_mon_alerta_estouro.sql"
+  },
+  {
+   "nome": "slamon-monitor",
+   "agenda": "*/15 * * * *",
+   "migration": "20261203190000_slamon_monitor_no_servidor.sql"
+  },
+  {
+   "nome": "talkx-data-jobs-15min",
+   "agenda": "8,23,38,53 * * * *",
+   "migration": "20261205160000_x036_despachante_talkx_data_jobs.sql"
+  },
+  {
+   "nome": "talkx-data-jobs-sync-attrs",
+   "agenda": "*/15 * * * *",
+   "migration": "20261201120000_x038_agendador_job_atributos_crm.sql"
+  },
+  {
    "nome": "talkx-scheduler-1min",
    "agenda": "* * * * *",
    "migration": "20260909000000_talkx_scheduler_cron.sql"
+  },
+  {
+   "nome": "talkx-segment-counts-daily",
+   "agenda": "37 7 * * *",
+   "migration": "20261208120000_x103_historico_contagem_segmento.sql"
   },
   {
    "nome": "tasks-notify-due",
@@ -2707,9 +2863,7 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [
-    "send-scheduled-report"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "on_agent_stats_update_level",
     "update_agent_stats_updated_at",
@@ -2811,6 +2965,85 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "ai_alert_thresholds": {
+   "colunas": {
+    "alvo_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'*'",
+     "ref": null
+    },
+    "escopo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "habilitado": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "limiar": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "min_samples": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "10",
+     "ref": null
+    },
+    "sinal": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admin e supervisor leem limiares de ia",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "updated_by->profiles"
+   ],
+   "criada_em": "20261205185000_ia058_alerta_consumo_anomalo.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "ai_budget_reservations": {
    "colunas": {
     "actual_tokens": {
@@ -2911,6 +3144,101 @@
     "so_na_migration": [],
     "so_no_types": []
    },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "ai_capability_blocks": {
+   "colunas": {
+    "bloqueado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "bloqueado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "incident_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "ai_usage_incidents"
+    },
+    "liberado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "liberado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "modality": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pause_reason": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'ai_capability_blocked'",
+     "ref": null
+    },
+    "purpose": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'bloqueada'",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admin e supervisor leem bloqueios de ia",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "bloqueado_por->profiles",
+    "incident_id->ai_usage_incidents",
+    "liberado_por->profiles"
+   ],
+   "criada_em": "20261205185000_ia058_alerta_consumo_anomalo.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -3572,6 +3900,173 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "ai_usage_incidents": {
+   "colunas": {
+    "alvo_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "detalhe": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "escopo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "janela": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "limiar": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "modality": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocorrencias": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "purpose": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reconhecido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reconhecido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "resolvido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "samples": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "severidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aviso'",
+     "ref": null
+    },
+    "sinal": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aberto'",
+     "ref": null
+    },
+    "ultima_deteccao": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admin e supervisor leem incidentes de ia",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_ai_usage_incidents_abertos",
+     "colunas": "janela desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_ai_usage_incidents_capacidade",
+     "colunas": "modality, purpose",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "reconhecido_por->profiles"
+   ],
+   "criada_em": "20261205185000_ia058_alerta_consumo_anomalo.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "ai_usage_logs": {
    "colunas": {
@@ -4559,6 +5054,118 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "automation_executions": {
+   "colunas": {
+    "actions_applied": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "actions_planned": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "actions_skipped": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "automation_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "automations"
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "event_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "matched_keyword": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "trigger_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Authenticated can view automation executions",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_automation_executions_automation_created",
+     "colunas": "automation_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_automation_executions_contact_created",
+     "colunas": "contact_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "automation_id->automations",
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261205170000_l05_l06_executores_automacao_followup.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "automations": {
    "colunas": {
@@ -6610,7 +7217,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -7554,6 +8163,20 @@
     "contact_id->contacts"
    ],
    "criada_em": "20261204140000_cs1_consentimento_historico.sql",
+   "colunas_types": {
+    "changed_at": "string",
+    "changed_by": "string | null",
+    "contact_id": "string",
+    "from_status": "string | null",
+    "id": "string",
+    "note": "string | null",
+    "source": "string",
+    "to_status": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
@@ -7947,6 +8570,27 @@
      "default": "false",
      "ref": null
     },
+    "promise_condition": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "promise_owner_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "promise_status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'proposta'",
+     "ref": null
+    },
     "updated_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -8026,11 +8670,17 @@
      "nome": "idx_contact_notes_contact_id",
      "colunas": "contact_id",
      "unico": false
+    },
+    {
+     "nome": "idx_contact_notes_promise_abertas",
+     "colunas": "contact_id, due_date",
+     "unico": false
     }
    ],
    "fks": [
     "author_id->profiles",
-    "contact_id->contacts"
+    "contact_id->contacts",
+    "promise_owner_id->profiles"
    ],
    "criada_em": "20251220181137_fdfc620a-2977-487f-b0a7-feaa897d14c6.sql",
    "colunas_types": {
@@ -8043,6 +8693,9 @@
     "id": "string",
     "is_done": "boolean",
     "is_pinned": "boolean",
+    "promise_condition": "string | null",
+    "promise_owner_id": "string | null",
+    "promise_status": "string",
     "updated_at": "string"
    },
    "drift": {
@@ -8579,6 +9232,11 @@
      "unico": false
     },
     {
+     "nome": "idx_contacts_city_state",
+     "colunas": "state, city",
+     "unico": false
+    },
+    {
      "nome": "idx_contacts_contact_type",
      "colunas": "contact_type",
      "unico": false
@@ -8659,6 +9317,7 @@
     "ai_projection_analysis_id": "string | null",
     "ai_projection_updated_at": "string | null",
     "ai_sentiment": "string | null",
+    "anonymized_at": "string | null",
     "assigned_to": "string | null",
     "avatar_fetch_attempted_at": "string | null",
     "avatar_url": "string | null",
@@ -8702,14 +9361,12 @@
     "whatsapp_connection_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "anonymized_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": [
      "consent_status"
     ]
    },
-   "usada_no_front": 62,
+   "usada_no_front": 63,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -8725,8 +9382,8 @@
     "evolution-api",
     "gmail-webhook",
     "message-delivery",
-    "send-scheduled-report",
     "sentiment-alert",
+    "talkx-data-jobs",
     "voice-copilot-action"
    ],
    "triggers": [
@@ -8745,6 +9402,7 @@
     "trg_prevent_contact_assignee_hijack",
     "trg_prevent_contact_queue_hijack",
     "trg_redact_crm_sync_on_contact_delete",
+    "trg_run_automations_on_tag_added",
     "update_contacts_updated_at"
    ],
    "sem_rls": false,
@@ -9162,6 +9820,7 @@
    "triggers": [
     "trg_conversation_closures_force_author",
     "trg_enqueue_crm_sync_from_closure",
+    "trg_enroll_followup_on_close",
     "trg_gamification_on_closure",
     "trg_guard_conversation_closure_request_id",
     "trg_reject_repeated_conversation_closure_without_reopen",
@@ -9554,6 +10213,18 @@
     "owner_user_id->profiles"
    ],
    "criada_em": "20261129160000_ia108_lease_de_posse_bot_atendente.sql",
+   "colunas_types": {
+    "contact_id": "string",
+    "held_until": "string",
+    "owner_kind": "string",
+    "owner_user_id": "string | null",
+    "updated_at": "string",
+    "whatsapp_connection_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -9696,7 +10367,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "send-scheduled-report"
    ],
@@ -11643,7 +12314,8 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "crm-integration"
+    "crm-integration",
+    "talkx-data-jobs"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -12779,8 +13451,8 @@
      "default": "now()",
      "ref": null
     },
-    "whatsapp_api_key": {
-     "tipo": "text",
+    "whatsapp_api_key_vault_id": {
+     "tipo": "uuid",
      "nn": false,
      "pk": false,
      "default": null,
@@ -12830,8 +13502,12 @@
     "whatsapp_mode": "string"
    },
    "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
+    "so_na_migration": [
+     "whatsapp_api_key_vault_id"
+    ],
+    "so_no_types": [
+     "whatsapp_api_key"
+    ]
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -14965,6 +15641,24 @@
     "queue_id->queues"
    ],
    "criada_em": "20261204120000_dash056_vigencia_metas.sql",
+   "colunas_types": {
+    "changed_by": "string | null",
+    "daily_target": "number",
+    "goal_configuration_id": "string",
+    "goal_type": "string",
+    "id": "string",
+    "is_active": "boolean",
+    "monthly_target": "number",
+    "profile_id": "string | null",
+    "queue_id": "string | null",
+    "valid_from": "string",
+    "valid_to": "string | null",
+    "weekly_target": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
@@ -15344,9 +16038,23 @@
      "default": "'general'",
      "ref": null
     },
+    "chunk_count": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "content": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "content_sha256": {
+     "tipo": "text",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -15393,6 +16101,13 @@
      "default": null,
      "ref": null
     },
+    "source_origin": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tags": {
      "tipo": "text[]",
      "nn": false,
@@ -15432,6 +16147,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_kb_articles_content_sha256",
+     "colunas": "content_sha256",
+     "unico": false
+    },
+    {
      "nome": "idx_kb_articles_search",
      "colunas": "search_vector",
      "unico": false
@@ -15460,7 +16180,11 @@
     "updated_at": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "content_sha256",
+     "chunk_count",
+     "source_origin"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -15471,6 +16195,80 @@
    "triggers": [
     "update_kb_articles_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "knowledge_base_chunks": {
+   "colunas": {
+    "article_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "knowledge_base_articles"
+    },
+    "char_end": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "char_start": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chunk_index": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "content": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "kb_chunks_leitura_publicada",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "article_id->knowledge_base_articles"
+   ],
+   "criada_em": "20261205190000_ia083_ingestao_rastreavel.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "ai-kb-ingest"
+   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -16970,6 +17768,7 @@
    "criada_em": "20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql",
    "colunas_types": {
     "agent_id": "string | null",
+    "anonymized_at": "string | null",
     "audio_meme_id": "string | null",
     "caption": "string | null",
     "channel_connection_id": "string | null",
@@ -17014,12 +17813,10 @@
     "whatsapp_group_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "anonymized_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 42,
+   "usada_no_front": 41,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -17035,7 +17832,6 @@
     "migrate-media-storage",
     "recover-corrupted-audios",
     "recover-message-media",
-    "send-scheduled-report",
     "voice-copilot-action",
     "webhook-diagnostic",
     "whatsapp-webhook"
@@ -17048,6 +17844,7 @@
     "trg_guard_message_provenance_fields",
     "trg_messages_sla_first_response",
     "trg_messages_stamp_transcribed_at",
+    "trg_run_automations_on_inbound",
     "update_messages_updated_at"
    ],
    "sem_rls": false,
@@ -17181,6 +17978,70 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "mfa_backup_codes": {
+   "colunas": {
+    "code_hash": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "revoked_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "used_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_mfa_backup_codes_pendentes",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->auth"
+   ],
+   "criada_em": "20261208140000_l39_codigos_backup_mfa.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "mfa_sessions": {
    "colunas": {
@@ -19549,6 +20410,62 @@
    ],
    "fks": [],
    "criada_em": "20260903135434_create_ops_hermes_change_log.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "ops_alert_thresholds": {
+   "colunas": {
+    "descricao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "habilitado": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "limiar": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sinal": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "unidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261205200000_ce35_alertas_operacionais_servidor.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22910,6 +23827,121 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "scheduled_report_attempts": {
+   "colunas": {
+    "config_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "scheduled_report_configs"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "delivered": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "failed": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "http_status": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "occurrence_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "total": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "scheduled_report_attempts_select_scope",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_scheduled_report_attempts_config",
+     "colunas": "config_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "config_id->scheduled_report_configs"
+   ],
+   "criada_em": "20261203200000_dash084_registro_de_falha_e_backoff.sql",
+   "colunas_types": {
+    "config_id": "string",
+    "created_at": "string",
+    "delivered": "number",
+    "error": "string | null",
+    "failed": "number",
+    "http_status": "number | null",
+    "id": "string",
+    "occurrence_key": "string",
+    "status": "string",
+    "total": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "scheduled_report_configs": {
    "colunas": {
     "claimed_at": {
@@ -22931,6 +23963,13 @@
      "nn": true,
      "pk": false,
      "default": "'{}'",
+     "ref": null
+    },
+    "consecutive_failures": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
      "ref": null
     },
     "created_at": {
@@ -22968,6 +24007,48 @@
      "default": "true",
      "ref": null
     },
+    "last_attempt_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_attempt_error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_attempt_status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_delivery_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_delivery_error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_delivery_status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "last_occurrence_key": {
      "tipo": "text",
      "nn": false,
@@ -22998,6 +24079,13 @@
     },
     "occurrence_key": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_user_id": {
+     "tipo": "uuid",
      "nn": false,
      "pk": false,
      "default": null,
@@ -23069,31 +24157,42 @@
    ],
    "criada_em": "20260318014923_892f2440-ac97-4f1b-84bf-58d90f2b0c95.sql",
    "colunas_types": {
+    "claimed_at": "string | null",
+    "claimed_until": "string | null",
     "config": "Json",
+    "consecutive_failures": "number",
     "created_at": "string",
     "created_by": "string | null",
     "frequency": "string",
     "id": "string",
     "is_active": "boolean",
+    "last_attempt_at": "string | null",
+    "last_attempt_error": "string | null",
+    "last_attempt_status": "string | null",
+    "last_delivery_at": "string | null",
+    "last_delivery_error": "string | null",
+    "last_delivery_status": "string | null",
+    "last_occurrence_key": "string | null",
     "last_sent_at": "string | null",
     "name": "string",
     "next_send_at": "string | null",
+    "occurrence_key": "string | null",
     "recipients": "string[]",
     "report_type": "string",
     "updated_at": "string"
    },
    "drift": {
     "so_na_migration": [
-     "occurrence_key",
-     "last_occurrence_key",
-     "claimed_at",
-     "claimed_until"
+     "owner_user_id"
     ],
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "send-scheduled-report"
+   ],
    "triggers": [
+    "trg_scheduled_report_configs_owner",
     "trg_set_scheduled_report_config_owner",
     "update_scheduled_report_configs_updated_at"
    ],
@@ -23218,6 +24317,9 @@
     "frequency": "string",
     "id": "string",
     "is_active": "boolean | null",
+    "last_delivery_at": "string | null",
+    "last_delivery_error": "string | null",
+    "last_delivery_status": "string | null",
     "last_sent_at": "string | null",
     "name": "string",
     "next_send_at": "string | null",
@@ -23227,7 +24329,11 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": []
+    "so_no_types": [
+     "last_delivery_at",
+     "last_delivery_error",
+     "last_delivery_status"
+    ]
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -25431,7 +26537,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_talkx_blacklist_audit",
@@ -26398,6 +27504,7 @@
     "draft_step": "number | null",
     "failed_count": "number",
     "id": "string",
+    "interactive": "Json | null",
     "investment": "number | null",
     "launch_confirmations": "Json | null",
     "launch_confirmed_at": "string | null",
@@ -26454,9 +27561,7 @@
     "worker_lease_expires_at": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "interactive"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 5,
@@ -26750,14 +27855,24 @@
    "criada_em": "20261009032406_talkx_v4_x040_rfm_local_purchases.sql",
    "colunas_types": {
     "avg_ticket": "number | null",
+    "city": "string | null",
+    "company": "string | null",
     "contact_id": "string",
+    "crm_sentiment": "string | null",
+    "crm_synced_at": "string | null",
     "last_purchase_at": "string | null",
+    "lead_source": "string | null",
     "orders_count": "number",
+    "owner_id": "string | null",
     "purchases_synced_at": "string | null",
+    "relationship_score": "number | null",
+    "relationship_stage": "string | null",
     "rfm_frequency": "number | null",
     "rfm_monetary": "number | null",
     "rfm_recency_days": "number | null",
     "rfm_segment": "string | null",
+    "seller_name": "string | null",
+    "state": "string | null",
     "total_spent": "number",
     "updated_at": "string"
    },
@@ -26765,7 +27880,6 @@
     "so_na_migration": [
      "salesperson_name",
      "salesperson_profile_id",
-     "state",
      "region",
      "funnel_stage",
      "last_message_at",
@@ -26773,16 +27887,7 @@
      "segment",
      "purchases_total",
      "purchases_count",
-     "sources",
-     "crm_synced_at",
-     "company",
-     "city",
-     "owner_id",
-     "seller_name",
-     "relationship_stage",
-     "relationship_score",
-     "crm_sentiment",
-     "lead_source"
+     "sources"
     ],
     "so_no_types": []
    },
@@ -26932,6 +28037,84 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "talkx_crm_link_issues": {
+   "colunas": {
+    "attempts": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "contacts"
+    },
+    "detail": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "external_contact_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "first_seen_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "last_seen_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins and supervisors read crm link issues",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_talkx_crm_link_issues_status",
+     "colunas": "status, last_seen_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261205184000_x036_vinculo_em_lote_crm.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "talkx_data_jobs": {
    "colunas": {
     "created_at": {
@@ -27010,7 +28193,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "talkx-data-jobs"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -28020,6 +29205,77 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "talkx_segment_count_history": {
+   "colunas": {
+    "captured_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "contact_count": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "counted_on": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "revision": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "segment_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "talkx_segment_count_history_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_talkx_segment_count_history_segment_day",
+     "colunas": "segment_id, counted_on desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "segment_id->talkx_segments"
+   ],
+   "criada_em": "20261208120000_x103_historico_contagem_segmento.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "talkx_segment_fields": {
    "colunas": {
@@ -29107,6 +30363,20 @@
   },
   "talkx_templates": {
    "colunas": {
+    "approved_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "approved_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
     "archived_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -29240,6 +30510,13 @@
      "default": null,
      "ref": null
     },
+    "rejection_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "status": {
      "tipo": "text",
      "nn": true,
@@ -29314,6 +30591,7 @@
     }
    ],
    "fks": [
+    "approved_by->profiles",
     "created_by->profiles",
     "current_version_id->talkx_template_versions"
    ],
@@ -29344,7 +30622,11 @@
     "use_count": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "approved_by",
+     "approved_at",
+     "rejection_reason"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -33128,6 +34410,11 @@
    "usada_em": 1
   },
   {
+   "nome": "ai_capability_blocked",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "ai_jobs_health",
    "definida": true,
    "usada_em": 1
@@ -33176,6 +34463,11 @@
    "nome": "auto_pause_instance",
    "definida": true,
    "usada_em": 4
+  },
+  {
+   "nome": "backoff_scheduled_report",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "can_delete_contacts",
@@ -33355,17 +34647,17 @@
   {
    "nome": "dashboard_contact_counts",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "dashboard_kpi",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 3
   },
   {
    "nome": "dashboard_leaderboard",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "dashboard_sentiment_alerts",
@@ -33508,7 +34800,7 @@
    "usada_em": 2
   },
   {
-   "nome": "get_department_whatsapp_mode",
+   "nome": "get_department_whatsapp_config",
    "definida": true,
    "usada_em": 1
   },
@@ -33560,7 +34852,7 @@
   {
    "nome": "get_send_metrics",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 3
   },
   {
    "nome": "get_talkx_cron_secret",
@@ -33733,6 +35025,11 @@
    "usada_em": 1
   },
   {
+   "nome": "managerial_shift_window",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "mark_ai_job_effect_started",
    "definida": true,
    "usada_em": 1
@@ -33773,6 +35070,26 @@
    "usada_em": 1
   },
   {
+   "nome": "messages_heatmap_day_hour",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "mfa_backup_restantes",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "mfa_consumir_codigo_backup",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "mfa_gerar_codigos_backup",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "multiplix_confirm_dispatch",
    "definida": true,
    "usada_em": 1
@@ -33804,6 +35121,11 @@
   },
   {
    "nome": "multiplix_materialize_legacy_queue",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "multiplix_pressao_de_contato",
    "definida": true,
    "usada_em": 1
   },
@@ -33840,7 +35162,7 @@
   {
    "nome": "ops_metrics",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "pause_instance",
@@ -33874,6 +35196,11 @@
   },
   {
    "nome": "purge_gmail_account_data",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "queue_rebalance_cron_runs",
    "definida": true,
    "usada_em": 1
   },
@@ -33919,6 +35246,11 @@
   },
   {
    "nome": "record_multiplix_recipient_delivered",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "record_scheduled_report_attempt",
    "definida": true,
    "usada_em": 1
   },
@@ -34068,6 +35400,16 @@
    "usada_em": 2
   },
   {
+   "nome": "save_talkx_template",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "save_talkx_template_variants",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "search_contacts",
    "definida": true,
    "usada_em": 1
@@ -34100,7 +35442,7 @@
   {
    "nome": "sentiment_trend",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "set_contact_blocked",
@@ -34153,7 +35495,7 @@
    "usada_em": 2
   },
   {
-   "nome": "sla_first_response_by_actor",
+   "nome": "sla_first_response_metrics",
    "definida": true,
    "usada_em": 1
   },
@@ -34190,7 +35532,7 @@
   {
    "nome": "talkx_apply_contact_attributes_batch",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "talkx_benchmarks",
@@ -34273,6 +35615,11 @@
    "usada_em": 1
   },
   {
+   "nome": "talkx_insights",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "talkx_match_optout",
    "definida": true,
    "usada_em": 1
@@ -34298,7 +35645,27 @@
    "usada_em": 2
   },
   {
+   "nome": "talkx_record_crm_link_batch_result",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "talkx_run_crm_link_batch",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "talkx_set_template_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "talkx_suppress_contact",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "talkx_suppression_list",
    "definida": true,
    "usada_em": 1
   },
@@ -34325,7 +35692,7 @@
   {
    "nome": "transfer_conversation",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "transfer_team_conversation_department",

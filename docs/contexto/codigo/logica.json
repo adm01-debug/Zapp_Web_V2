@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 226,
+ "total": 230,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 165,
+  "lib": 169,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -876,11 +876,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/contacts",
     "components/inbox",
     "components/layout",
+    "components/multiplix",
     "components/notifications",
     "hooks/assistant",
     "hooks/chat",
@@ -911,7 +912,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 436,
+   "usado_por": 450,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -961,6 +962,8 @@
     "hooks/groups",
     "hooks/inbox",
     "hooks/integrations",
+    "hooks/monitoring",
+    "hooks/operacao",
     "hooks/queues",
     "hooks/reactions",
     "hooks/realtime",
@@ -981,7 +984,7 @@
     "pages/admin",
     "services"
    ],
-   "coberto_por_testes": 45,
+   "coberto_por_testes": 46,
    "orfao": false
   },
   {
@@ -1024,7 +1027,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 16209,
+   "linhas": 16710,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1120,10 +1123,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "adapters",
     "components/ai",
+    "components/dashboard",
     "components/inbox",
     "hooks/analytics",
     "hooks/integrations",
@@ -2507,7 +2511,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/admin",
     "components/inbox",
@@ -2575,6 +2579,62 @@
     "services"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/dashboard-kpi-dictionary.ts",
+   "camada": "lib",
+   "exports": [
+    "KPI_DEFINITIONS",
+    "KPI_DICTIONARY",
+    "KpiDefinition",
+    "KpiGroup",
+    "KpiUnit",
+    "findKpiDefinition",
+    "findKpiGroup",
+    "searchKpiDefinitions"
+   ],
+   "export_default": null,
+   "linhas": 389,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/dashboard"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/dashboard/refreshIndicators.ts",
+   "camada": "lib",
+   "exports": [
+    "DASHBOARD_INDICATOR_QUERY_KEYS",
+    "invalidateDashboardIndicators"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/dashboard"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3150,7 +3210,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/reports",
     "components/settings",
@@ -3858,7 +3918,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "usado_por_modulos": [
     "components/alerts",
     "components/contacts",
@@ -3904,7 +3964,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 224,
+   "usado_por": 228,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4005,10 +4065,13 @@
    "exports": [
     "ManagerialPeriod",
     "ManagerialPeriodRange",
-    "resolveManagerialPeriod"
+    "ShiftWindow",
+    "parseShiftWindow",
+    "resolveManagerialPeriod",
+    "resolveShiftPeriod"
    ],
    "export_default": null,
-   "linhas": 39,
+   "linhas": 100,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4495,7 +4558,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/catalog",
     "components/talkx",
@@ -4903,7 +4966,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -4913,11 +4976,13 @@
     "hooks/admin",
     "hooks/contacts",
     "hooks/inbox",
+    "hooks/monitoring",
+    "hooks/operacao",
     "hooks/queues",
     "hooks/security",
     "hooks/system"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -5002,6 +5067,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/scheduledReportValidation.ts",
+   "camada": "lib",
+   "exports": [
+    "DEFAULT_TRUSTED_EMAIL_DOMAINS",
+    "MAX_RECIPIENTS_PER_REPORT",
+    "REPORT_FREQUENCIES",
+    "REPORT_TYPES",
+    "ScheduledReportFormErrors",
+    "ScheduledReportFormValues",
+    "parseRecipientList",
+    "recipientError",
+    "validateScheduledReportForm"
+   ],
+   "export_default": null,
+   "linhas": 95,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/dashboard"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/schemas/slaRule.ts",
    "camada": "lib",
    "exports": [
@@ -5048,7 +5144,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/contacts",
     "components/dashboard",
@@ -5060,6 +5156,7 @@
     "components/reports",
     "components/ui",
     "components/voice",
+    "hooks/auth",
     "lib",
     "lib/calls"
    ],
@@ -5243,6 +5340,30 @@
    "usado_por_modulos": [
     "components/contacts",
     "components/inbox"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/slaIncidentKey.ts",
+   "camada": "lib",
+   "exports": [
+    "SLA_MONITOR_SOURCE",
+    "slaIncidentKey"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/business"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5450,7 +5571,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_modulos": [
     "components/admin",
     "components/security",
@@ -5486,8 +5607,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/admin",
     "hooks/admin"
    ],
    "coberto_por_testes": 1,
@@ -5771,10 +5893,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 487,
+   "usado_por": 493,
    "usado_por_modulos": [
     "components",
     "components/a11y",
+    "components/admin",
     "components/agents",
     "components/ai",
     "components/alerts",
@@ -6287,7 +6410,7 @@
     "SearchContactsParams"
    ],
    "export_default": null,
-   "linhas": 335,
+   "linhas": 373,
    "tabelas": [
     "ai_conversation_tags",
     "contact_custom_fields",
@@ -6623,7 +6746,7 @@
     "NavigationService"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 224,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
