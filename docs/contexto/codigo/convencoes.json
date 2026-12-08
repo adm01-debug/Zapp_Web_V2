@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)",
    "feat: resgata a pilha completa da #3632 (318 arquivos) e liga a trava de manutencao no compositor (#3713)",
    "ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)",
    "fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)",
-   "Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)",
-   "Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)"
+   "Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

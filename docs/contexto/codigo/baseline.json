@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "444ab9a33b1166b30e4a7abb6f004afc3fc1b465",
+  "commit": "3e00b1362888b2c8b1155ea425c205a82f881b9a",
   "branch": "main",
-  "data_commit": "2026-12-08T12:28:36-03:00",
+  "data_commit": "2026-12-08T13:24:50-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3e00b136",
+    "data": "2026-12-08",
+    "assunto": "infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)"
+   },
    {
     "sha": "444ab9a3",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "0512e772",
     "data": "2026-12-06",
     "assunto": "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)"
-   },
-   {
-    "sha": "9ef7d369",
-    "data": "2026-12-06",
-    "assunto": "Histórico de alteração das metas aparece no diálogo de configuração (#3701)"
    }
   ],
   "arquivos_mudados_7d": 1364,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 2212
+    "mudancas": 2210
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -234,12 +234,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "444ab9a33b1166b30e4a7abb6f004afc3fc1b465",
+  "sha": "3e00b1362888b2c8b1155ea425c205a82f881b9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-08 15:57 UTC",
+  "generated_at": "2026-12-08 16:43 UTC",
   "files_total": 15157,
   "code_files": 8650,
   "code_lines": 1306381
@@ -458253,10 +458253,19 @@
   }
  },
  "git": {
-  "sha": "444ab9a33b1166b30e4a7abb6f004afc3fc1b465",
+  "sha": "3e00b1362888b2c8b1155ea425c205a82f881b9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3e00b136",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "444ab9a3",
     "date": "2026-12-08",
@@ -459446,22 +459455,6 @@
      "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
      "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
     ]
-   },
-   {
-    "sha": "ac49fc1e",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Bloquear contato passa a gravar o estado no banco e o menu alterna para Desbloquear (#3687)",
-    "files": [
-     "src/components/inbox/ContactDetails.tsx",
-     "src/components/inbox/contact-details/ContactActionButtons.tsx",
-     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactActionButtons.bloqueio.test.tsx",
-     "src/hooks/inbox/__tests__/useContactBlock.test.tsx",
-     "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
-     "src/hooks/inbox/useContactBlock.ts",
-     "src/hooks/inbox/useContactQuickActions.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -459486,6 +459479,10 @@
     4
    ],
    [
+    ".github/workflows/ci.yml",
+    3
+   ],
+   [
     "docs/DB-INVENTORY.md",
     3
    ],
@@ -459496,10 +459493,6 @@
    [
     "src/integrations/supabase/types.ts",
     3
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
    ],
    [
     "FEATURE_REGISTRY.md",
@@ -459515,14 +459508,6 @@
    ],
    [
     "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    2
-   ],
-   [
-    "src/components/inbox/ContactDetails.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
     2
    ],
    [
@@ -459543,6 +459528,14 @@
    ],
    [
     "src/components/team-chat/__tests__/useTeamChatPanel.audio-send.test.tsx",
+    2
+   ],
+   [
+    "src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx",
+    2
+   ],
+   [
+    "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
     2
    ]
   ]
