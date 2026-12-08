@@ -14,7 +14,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 
 | Tela | Vazio | Carregando (esqueleto) | Erro de consulta | CRM 360 indisponível | WhatsApp desconectado | Sem permissão |
 |---|---|---|---|---|---|---|
-| `src/components/talkx/TalkXAnalytics.tsx` | `331` | `329`, `414` | `326` | — | — | — |
+| `src/components/talkx/TalkXAnalytics.tsx` | `335` | `333`, `418` | `330` | — | — | — |
 | `src/components/talkx/TalkXAudienceFilters.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `169` | `166` | `162` | — | — | — |
 | `src/components/talkx/TalkXCampaignRunning.tsx` | — | `182`, `476`, `589`, `873` | `176`, `309`, `472`, `583`, `869` | — | — | — |
@@ -23,30 +23,31 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXLiveMonitor.tsx` | `219` | `217`, `285`, `358` | `213`, `281`, `354` | — | — | — |
+| `src/components/talkx/TalkXLiveMonitor.tsx` | `224` | `222`, `290`, `368` | `218`, `286`, `364` | — | — | — |
 | `src/components/talkx/TalkXMediaDropzone.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessageEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessagePreview.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXOverview.tsx` | `388`, `439` | `381`, `383` | `373` | — | — | — |
+| `src/components/talkx/TalkXOverview.tsx` | `457`, `526` | `450`, `452`, `509` | `442`, `514` | — | — | — |
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXSegments.tsx` | `535`, `537` | `448`, `533`, `643` | `458`, `529` | `473` | — | — |
-| `src/components/talkx/TalkXSettings.tsx` | — | `35` | `31` | — | — | — |
-| `src/components/talkx/TalkXSuppression.tsx` | `646`, `648` | `644`, `724`, `888` | `640` | — | — | — |
-| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `531` | `527` | — | — | — |
+| `src/components/talkx/TalkXSegments.tsx` | `670`, `672` | `583`, `668`, `795` | `593`, `664` | `608` | — | — |
+| `src/components/talkx/TalkXSettings.tsx` | — | `36` | `32` | — | — | — |
+| `src/components/talkx/TalkXSuppression.tsx` | `655`, `657` | `653`, `737`, `901` | `649` | — | — | — |
+| `src/components/talkx/TalkXTemplateApprovalControl.tsx` | — | — | — | — | — | — |
+| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `614` | `610` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXTemplates.tsx` | `432`, `436`, `443` | `384`, `430`, `472`, `506` | `426` | — | — | — |
+| `src/components/talkx/TalkXTemplates.tsx` | `436`, `440`, `447` | `388`, `434`, `476`, `510` | `430` | — | — | — |
 | `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
 | `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `105` | — |
 
 ## Resumo
 
-- **Vazio**: 9 de 24 telas
-- **Carregando (esqueleto)**: 12 de 24 telas
-- **Erro de consulta**: 12 de 24 telas
-- **CRM 360 indisponível**: 1 de 24 telas
-- **WhatsApp desconectado**: 3 de 24 telas
-- **Sem permissão**: 0 de 24 telas
+- **Vazio**: 9 de 25 telas
+- **Carregando (esqueleto)**: 12 de 25 telas
+- **Erro de consulta**: 12 de 25 telas
+- **CRM 360 indisponível**: 1 de 25 telas
+- **WhatsApp desconectado**: 3 de 25 telas
+- **Sem permissão**: 0 de 25 telas
 
 ## Como usar
 

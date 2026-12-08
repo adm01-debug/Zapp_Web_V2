@@ -103,6 +103,12 @@ function abrirSelect(alvo: HTMLElement) {
   fireEvent.pointerDown(alvo, { button: 0, ctrlKey: false, pointerType: 'mouse' });
 }
 
+async function cliqueNaAcao(nome: string, template = 'Boas-vindas') {
+  const gatilho = screen.getByRole('button', { name: `Ações de ${template}` });
+  abrirSelect(gatilho);
+  fireEvent.click(await screen.findByRole('menuitem', { name: nome }));
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   h.templates = [];
@@ -120,26 +126,26 @@ afterEach(() => {
 });
 
 describe('N-127 — arquivar pela biblioteca', () => {
-  it('o botão Arquivar chama a RPC com archived: true (não apaga nada)', () => {
+  it('o botão Arquivar chama a RPC com archived: true (não apaga nada)', async () => {
     h.templates = [tpl()];
     renderTemplates();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Arquivar' }));
+    await cliqueNaAcao('Arquivar');
 
     expect(h.archive).toHaveBeenCalledWith({ id: 'tpl-1', archived: true });
   });
 
-  it('template arquivado oferece Desarquivar, com archived: false', () => {
+  it('template arquivado oferece Desarquivar, com archived: false', async () => {
     h.templates = [tpl({ archived_at: '2026-02-01T00:00:00Z' })];
     renderTemplates();
 
     // "Ativos" é o padrão: o arquivado não aparece até o filtro mudar.
-    expect(screen.queryByRole('button', { name: 'Desarquivar' })).toBeNull();
+    expect(screen.queryByRole('menuitem', { name: 'Desarquivar' })).toBeNull();
 
     abrirSelect(screen.getByRole('combobox', { name: 'Ativos' }));
     fireEvent.click(screen.getByRole('option', { name: 'Arquivados' }));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Desarquivar' }));
+    await cliqueNaAcao('Desarquivar');
     expect(h.archive).toHaveBeenCalledWith({ id: 'tpl-1', archived: false });
   });
 
@@ -163,7 +169,7 @@ describe('N-127 — janela de teste do template', () => {
     h.templates = [tpl()];
     renderTemplates();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Testar' }));
+    await cliqueNaAcao('Testar');
     expect(screen.getByRole('dialog', { name: 'Testar template' })).toBeTruthy();
 
     fireEvent.change(screen.getByLabelText('Número de destino'), { target: { value: '(41) 99999-8888' } });
@@ -179,12 +185,12 @@ describe('N-127 — janela de teste do template', () => {
     await waitFor(() => expect(screen.getByText('Mensagem enviada para 41999998888')).toBeTruthy());
   });
 
-  it('sem conexão conectada avisa e não deixa enviar', () => {
+  it('sem conexão conectada avisa e não deixa enviar', async () => {
     h.templates = [tpl()];
     h.connections = [];
     renderTemplates();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Testar' }));
+    await cliqueNaAcao('Testar');
 
     expect(screen.getByText(/Nenhuma conexão conectada/)).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Número de destino'), { target: { value: '41999998888' } });
@@ -196,7 +202,7 @@ describe('N-127 — janela de teste do template', () => {
     h.testTemplate.mockRejectedValue(new Error('Limite de 5 testes em 10 minutos'));
     renderTemplates();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Testar' }));
+    await cliqueNaAcao('Testar');
     fireEvent.change(screen.getByLabelText('Número de destino'), { target: { value: '41999998888' } });
     fireEvent.click(screen.getByRole('button', { name: /Enviar/ }));
 

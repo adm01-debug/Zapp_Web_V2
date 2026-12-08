@@ -178,6 +178,9 @@ GRANT EXECUTE ON FUNCTION public.is_contact_visible_to_user(uuid, uuid) TO authe
 GRANT EXECUTE ON FUNCTION public.get_visible_agent_ids(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_profile_id_for_user(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.user_has_permission(uuid, text) TO authenticated;
+-- Escrita no Storage: sem estes GRANTs o Storage nao chega a avaliar a policy (permission
+-- denied em vez de RLS); o veredito de permitir/negar e sempre da policy.
+GRANT INSERT, UPDATE, DELETE ON storage.objects TO authenticated;
 
 -- ---- ESTADO ANTERIOR: policies de midia como estao em producao hoje ----
 -- (01) 20261003142707 — libera por qualquer mensagem visivel com media_url no caminho.
@@ -223,6 +226,32 @@ CREATE POLICY "Users can read assigned audio messages"
         SELECT c.id::text FROM public.contacts c
         WHERE c.assigned_to IN (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid())
       )
+    )
+  );
+
+-- (03) 20260401003240 ? upload/copia da propria pasta do contato (mesma policy de producao).
+CREATE POLICY "Users can upload assigned whatsapp media"
+  ON storage.objects FOR INSERT TO authenticated WITH CHECK (
+    bucket_id = 'whatsapp-media'
+    AND (
+      is_admin_or_supervisor(auth.uid())
+      OR (storage.foldername(name))[1] IN (
+        SELECT c.id::text FROM public.contacts c
+        WHERE c.assigned_to IN (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid())
+      )
+      OR (storage.foldername(name))[1] = auth.uid()::text
+    )
+  );
+CREATE POLICY "Users can upload assigned audio messages"
+  ON storage.objects FOR INSERT TO authenticated WITH CHECK (
+    bucket_id = 'audio-messages'
+    AND (
+      is_admin_or_supervisor(auth.uid())
+      OR (storage.foldername(name))[1] IN (
+        SELECT c.id::text FROM public.contacts c
+        WHERE c.assigned_to IN (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid())
+      )
+      OR (storage.foldername(name))[1] = auth.uid()::text
     )
   );
 
@@ -511,5 +540,55 @@ expect_value 'B10 mensagem de SAIDA (agent) com message_type igual a pasta legad
   "$(leitura "$DORA" whatsapp-media "$legacy_obj")"
 expect_value 'B11 a mensagem forjada de saida existe (a negacao e da policy, nao da ausencia da linha)' '1' \
   "SELECT count(*) FROM public.messages WHERE external_id = 'ext-forjada-legado'"
+
+echo
+echo '-- B12-B16 (ARQ-39): copia no Storage e leitura dos 4 tipos de midia recebida --'
+# O Storage implementa `copy` como INSERT do objeto de destino. A copia so e permitida quando o
+# DESTINO esta na pasta de um contato do chamador (policy de INSERT); a leitura do ORIGEM e
+# barrada pela policy de SELECT, que ja e provada em B2-B11.
+copia() {
+  printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims','%s',false); INSERT INTO storage.objects (bucket_id, name) VALUES ('whatsapp-media','%s') RETURNING 1" "$1" "$2"
+}
+expect_value 'B12 CARLA copia midia para a PROPRIA pasta -- permitido' '1' \
+  "$(copia "$CARLA" "$contact_carla/document/carla-contrato.pdf")"
+expect_error 'B13 CARLA copiando para a pasta da DORA e recusada (42501 row-level security)' \
+  'row-level security' \
+  "$(copia "$CARLA" "$contact_dora/document/copia.pdf")"
+expect_value 'B14 a copia negada nao criou objeto na pasta da DORA' '0' \
+  "SELECT count(*) FROM storage.objects WHERE name = '$contact_dora/document/copia.pdf'"
+expect_value 'B15 DORA NAO le a midia que a CARLA copiou para a propria pasta (a posse vale na copia)' '0' \
+  "$(leitura "$DORA" whatsapp-media "$contact_carla/document/carla-contrato.pdf")"
+expect_value 'B16 admin copia para qualquer pasta' '1' \
+  "$(copia "$ADM" "$contact_dora/image/admin-copia.jpg")"
+
+# 4 prefixos de midia recebida que o WhatsApp entrega (image/, video/, document/, audio/).
+# Antes do fix do escopo cada pasta precisa de uma mensagem RECEBIDA do proprio contato.
+psql_sql "INSERT INTO public.messages (contact_id, sender, message_type, media_url, external_id) VALUES
+  ('$contact_carla','contact','video','$base/whatsapp-media/$contact_carla/video/carla-video.mp4','ext-video'),
+  ('$contact_carla','contact','document','$base/whatsapp-media/$contact_carla/document/carla-contrato.pdf','ext-document'),
+  ('$contact_carla','contact','audio','$base/audio-messages/$contact_carla/audio/carla-audio.ogg','ext-audio')" >/dev/null
+psql_sql "INSERT INTO storage.objects (bucket_id, name) VALUES
+  ('whatsapp-media','$contact_carla/video/carla-video.mp4'),
+  ('audio-messages','$contact_carla/audio/carla-audio.ogg')" >/dev/null
+# image/: o objeto e a mensagem recebida ja do seed (B3).
+expect_value 'B17 midia recebida image/ legivel pelo dono do contato' '1' \
+  "$(leitura "$CARLA" whatsapp-media "$carla_obj")"
+expect_value 'B18 midia recebida image/ NAO legivel por outro agente' '0' \
+  "$(leitura "$DORA" whatsapp-media "$carla_obj")"
+for tipo in video/mp4 document/pdf; do
+  nome="${tipo%%/*}"
+  caso="${tipo##*/}"
+  [[ "$nome" = document ]] && arq=carla-contrato.pdf || arq="carla-$nome.$caso"
+  obj="$contact_carla/$nome/$arq"
+  bucket=whatsapp-media
+  expect_value "B17 midia recebida ${nome}/ legivel pelo dono do contato" '1' \
+    "$(leitura "$CARLA" "$bucket" "$obj")"
+  expect_value "B18 midia recebida ${nome}/ NAO legivel por outro agente" '0' \
+    "$(leitura "$DORA" "$bucket" "$obj")"
+done
+expect_value 'B17 midia recebida audio/ legivel pelo dono do contato' '1' \
+  "$(leitura "$CARLA" audio-messages "$contact_carla/audio/carla-audio.ogg")"
+expect_value 'B18 midia recebida audio/ NAO legivel por outro agente' '0' \
+  "$(leitura "$DORA" audio-messages "$contact_carla/audio/carla-audio.ogg")"
 
 printf '\n[OK] contrato de escopo de posse da midia privada do Storage verificado\n'

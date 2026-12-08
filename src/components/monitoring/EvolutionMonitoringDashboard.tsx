@@ -5,7 +5,7 @@ import { Switch } from '@/components/ui/switch';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Activity, Wifi, Webhook, RefreshCw, Stethoscope, Timer, Bell, BellOff, CalendarDays, BarChart3, Clock, Volume2, VolumeX, AlertTriangle, PauseCircle } from 'lucide-react';
+import { Activity, Wifi, Webhook, RefreshCw, Stethoscope, Timer, Bell, BellOff, CalendarDays, BarChart3, Clock, Volume2, VolumeX, AlertTriangle, PauseCircle, KeyRound } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useEvolutionMonitoring } from './hooks/useEvolutionMonitoring';
 import type { TimePeriod } from './hooks/useEvolutionMonitoring';
@@ -21,6 +21,7 @@ import { MonitoringSLAPanel } from './MonitoringSLAPanel';
 import { MonitoringIncidents } from './MonitoringIncidents';
 import { MonitoringInboxSilence } from './MonitoringInboxSilence';
 import { MonitoringInstancePauses } from './MonitoringInstancePauses';
+import { MonitoringAuthEvents } from './MonitoringAuthEvents';
 import { DashboardSkeleton } from './MonitoringSkeletons';
 import { DeviceChatsPanel } from './DeviceChatsPanel';
 
@@ -297,6 +298,9 @@ export function EvolutionMonitoringDashboard() {
           <TabsTrigger value="pauses" className="gap-1.5">
             <PauseCircle className="w-4 h-4" />Pausas
           </TabsTrigger>
+          <TabsTrigger value="auth" className="gap-1.5">
+            <KeyRound className="w-4 h-4" />Autenticação
+          </TabsTrigger>
           <TabsTrigger value="health-logs" className="gap-1.5">
             <Activity className="w-4 h-4" />Logs
             {errLogs > 0 && (
@@ -414,6 +418,18 @@ export function EvolutionMonitoringDashboard() {
               transition={{ duration: 0.2 }}
             >
               <MonitoringInstancePauses />
+            </motion.div>
+          </TabsContent>
+
+          {/* Só monta com a aba aberta: a RPC por instância não roda em outra aba. */}
+          <TabsContent value="auth" key="auth">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <MonitoringAuthEvents />
             </motion.div>
           </TabsContent>
 

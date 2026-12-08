@@ -1,6 +1,6 @@
 # SL-062 — departments.whatsapp_api_key → Vault
 
-- **Estado**: PARCIAL
+- **Estado**: ? IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.6 Pendências do Dono (08/10) — itens da área
 
@@ -38,3 +38,25 @@ trilha de banco
 
 - DROP COLUMN, segredo no Vault
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Entregue (05/12/2026)
+
+Migration `supabase/migrations/20261205210000_sl062_departments_segredo_vault.sql`:
+
+- `public.departments.whatsapp_api_key_vault_id` (uuid) referencia o segredo em `vault.secrets`.
+- Os valores que estavam em texto puro viram segredos `department_whatsapp_api_key_<id>` no Vault
+  (idempotente: segredo existente e reaproveitado).
+- `set_department_whatsapp_config` grava no Vault (`create_secret` na 1a vez, `update_secret` nas
+  seguintes) e **nunca** em coluna de tabela; guarda canonica, vocabulario de modo, "p_api_key NULL =
+  manter", auditoria `whatsapp_updated` com `has_api_key` medindo o estado armazenado: tudo preservado.
+- `get_department_whatsapp_config` (tela) continua devolvendo `mode, instance_id, has_api_key`.
+- `get_department_whatsapp_credentials` / `get_department_whatsapp_api_key` (service_role-only) devolvem
+  a chave decifrada do Vault, mesmo formato e mesmas permissoes.
+- `DROP COLUMN whatsapp_api_key` executado **somente** quando nao resta valor sem referencia no Vault
+  (zero perda de dado); a migration aborta o drop e avisa caso contrario.
+
+Prova: `scripts/db-audit/sl062-department-whatsapp-vault.test.sh` (27 assercoes, PostgreSQL 17
+descartavel com Vault falso, migration REAL). Roda no `.github/workflows/db-guard.yml`.
+Replay local: `REPLAY=verde`, 1187 ok, 0 falha inesperada.
+
+Pendente do dono: promover a migration a producao (regra 8 ? contem DDL).

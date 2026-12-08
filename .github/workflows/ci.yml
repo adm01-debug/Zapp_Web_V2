@@ -195,6 +195,17 @@ jobs:
       - name: 📊 Verificar placar V4 (--check)
         run: node scripts/talkx/v4-status.mjs --check --ref HEAD
 
+      # A suite tests/contracts (101 arquivos, ~1.690 testes) nao tinha job nenhum:
+      # o `unit-tests` usa o config padrao do vitest, que nao a cobre, e o
+      # `edge-contracts` roda `deno test` so em supabase/functions. Resultado: testes
+      # ficaram vermelhos na main sem ninguem ver. Entra como PASSO deste job porque
+      # `node-scripts` ja e dependencia do `CI Gate (required check)` — vira
+      # bloqueante sem mexer em branch protection.
+      - name: 🧾 Suíte de contratos (tests/contracts)
+        run: bun run test:contracts
+        env:
+          CI: true
+
       - name: 🧪 Test Vercel ignore-build guard
         run: node scripts/vercel/ignore-build.unit.mjs
 
@@ -496,7 +507,13 @@ jobs:
   e2e:
     name: 🎭 E2E Tests (Playwright)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # Run 48085317840 (08/12/2026): com o cache dos browsers frio, o
+    # `install --with-deps` sozinho levou o job inteiro — o log foi cancelado
+    # baixando 138 MB de pacotes do apt e NENHUM teste chegou a rodar
+    # ("The operation was canceled", 0 ocorrencias de "playwright test").
+    # O job ainda tem dois steps de teste depois da instalacao; 45 min cobre
+    # instalacao a frio (medida em ~20 min) mais as duas passadas.
+    timeout-minutes: 45
     steps:
       - name: 📥 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

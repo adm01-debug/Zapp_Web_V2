@@ -23,7 +23,10 @@ import { cn } from '@/lib/utils';
  * `tags` chega pela coluna de X101 (`talkx_segments.tags text[]`); aqui o campo
  * é opcional para o filtro do funil já funcionar quando a coluna existir.
  */
-export type SegmentLike = TalkXSegment & { tags?: string[] };
+// O alias existe para o teste montar segmentos parciais; a interseção antiga
+// (`& { tags?: string[] }`) estreitava `tags` e tornava `TalkXSegment` — que traz
+// `string[] | null | undefined` — incompatível com a própria lista.
+export type SegmentLike = TalkXSegment;
 
 /** Selo do cartão — `draft` entra quando X101 abrir o status de rascunho. */
 const STATUS_MAP: Record<string, { label: string; tone: PillTone }> = {
@@ -206,7 +209,7 @@ function SideListBody({
 
       <TalkXQueryBoundary
         query={{ isLoading: !!isLoading, isError: !!isError, error: error ?? null }}
-        entity="segmentos"
+        entity="os segmentos"
         onRetry={onRetry}
         skeleton={<TalkXSkeletonRows rows={3} variant="cards" />}
         isEmpty={segments.length === 0}

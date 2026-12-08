@@ -662,8 +662,13 @@ describe('Team Chat — Exhaustive Audit', () => {
       expect(panelSrc).not.toContain('forward');
     });
 
-    it('GAP: no typing indicators', () => {
-      expect(panelSrc).not.toMatch(/typing.*indicator/i);
+    // F85/TC-78 (06/12/2026): a lacuna fechou — `useTeamTyping` (existente e
+    // testado, mas sem consumidor) passou a ser usado pelo painel, que anuncia
+    // "fulano está digitando..." numa região viva acima do campo.
+    it('typing indicators are wired through the panel (F85)', () => {
+      expect(panelSrc).toMatch(/team-typing-indicator/);
+      expect(panelSrc).toMatch(/typingLabel/);
+      expect(panelHookSrc).toMatch(/useTeamTyping\(/);
     });
 
     it('GAP: no online/offline presence', () => {

@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2 } from 'lucide-react';
+import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2, TriangleAlert } from 'lucide-react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talkx/talkxShared';
 import { Button } from '@/components/ui/button';
@@ -23,9 +23,13 @@ import {
   useMultiplixRamos, useMultiplixUfs, useMultiplixSearch, useMultiplixCount, MultiplixOverLimitError,
   type MultiplixSearchFilters, type MultiplixAudienceRow,
 } from '@/hooks/integrations/useMultiplixAudience';
-import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
+import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
+import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
+import { MultiplixReviewPanel } from './MultiplixReviewPanel';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
+import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
 
 const DISPATCH_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'warning' | 'info' | 'violet' | 'muted' }> = {
@@ -143,6 +147,9 @@ export default function MultiplixView() {
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
   // F60: conexão de envio escolhida; `null` = automática (comportamento anterior).
   const [whatsappConnectionId, setWhatsappConnectionId] = useState<string | null>(null);
+  // F60/F76: `max_chars` declarado da conexão escolhida vira o teto do compositor.
+  const { data: sendConnectionsData } = useMultiplixSendConnections();
+  const sendConnections = sendConnectionsData ?? [];
   // F72: a composição vive na região 02 da própria tela (antes, só dentro do
   // MultiplixComposerDialog, que o Radix não montava fechado).
   const [name, setName] = useState('');
@@ -151,6 +158,13 @@ export default function MultiplixView() {
   const [confirmStartOpen, setConfirmStartOpen] = useState(false);
   const [overLimit, setOverLimit] = useState<{ count: number; limit: number | null; startNow: boolean } | null>(null);
   const [monitorId, setMonitorId] = useState<string | null>(null);
+  // F79: o rascunho SALVO desta composição. Enquanto ele existe, a região 03
+  // mostra aptidão/revisão/prévia reais e "Salvar rascunho" atualiza o MESMO
+  // disparo (nunca cria outro). `draftBlockId` é o bloco de texto devolvido pela
+  // prévia/upsert — é ele que recebe o texto editado, pois o ENVIO materializa
+  // de `multiplix_blocks` e não do campo de texto da tabela.
+  const [draftId, setDraftId] = useState<string | null>(null);
+  const [draftBlockId, setDraftBlockId] = useState<string | null>(null);
   const [rows, setRows] = useState<MultiplixAudienceRow[]>([]);
   const [page, setPage] = useState(0);
   const [submittedFilters, setSubmittedFilters] = useState<MultiplixSearchFilters>({});
@@ -175,6 +189,10 @@ export default function MultiplixView() {
   const searchVersionRef = useRef(0);
   const submittedFiltersRef = useRef<MultiplixSearchFilters>({});
   const dispatches = useMultiplixDispatchesList();
+  // F79: o rascunho salvo invalida a revisão do servidor. Um contador na
+  // `queryKey` força o recálculo sem exigir `QueryClientProvider` — os testes
+  // antigos desta tela montam o componente sem provider e não podem quebrar.
+  const [reviewVersion, setReviewVersion] = useState(0);
   const selectableRows = rows.slice(0, POLICY_MAX_IDS);
   // F75: linhas excluídas não entram no "selecionar todas as visíveis".
   const includableRows = selectableRows.filter((r) => !excluded.has(r.company_id));
@@ -518,18 +536,64 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
-  // F76: acima de MULTIPLIX_MESSAGE_MAX_CHARS o disparo não sai. Conta o texto
+  // F76/F60: o teto do texto é o da CONEXÃO escolhida quando ele é menor que o
+  // do Multiplix — a conexão com `max_chars` declarado recusa o item no worker, e
+  // o compositor não pode deixar isso passar só no disparo. Sem conexão escolhida
+  // (automática) ou sem `max_chars` declarado vale o teto do Multiplix.
+  const maxCharsDaConexao = whatsappConnectionId
+    ? sendConnections.find((c) => c.id === whatsappConnectionId)?.capabilities.max_chars
+    : undefined;
+  const messageMaxChars = typeof maxCharsDaConexao === 'number' && Number.isFinite(maxCharsDaConexao) && maxCharsDaConexao > 0
+    ? Math.min(maxCharsDaConexao, MULTIPLIX_MESSAGE_MAX_CHARS)
+    : MULTIPLIX_MESSAGE_MAX_CHARS;
+
+  // F76: acima de messageMaxChars o disparo não sai. Conta o texto
   // SEM trim — a mesma base do contador do editor (`value.length`), para o botão
   // nunca travar com o contador dentro do limite (nem o contrário).
-  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= MULTIPLIX_MESSAGE_MAX_CHARS && selected.size > 0 && tituloEfetivo.length > 0;
+  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
+
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
     if (!canSubmit) return;
+    const texto = messageTemplate.trim();
     try {
+      // F79: rascunho já salvo nesta tela -> atualiza o MESMO disparo. O texto
+      // vai para o BLOCO (fonte do envio); `message_template` é só o espelho.
+      if (draftId) {
+        await updateMultiplixDraft(draftId, {
+          name: tituloEfetivo,
+          messageTemplate: texto,
+          whatsappConnectionId,
+        });
+        const blockId = await upsertMultiplixTextBlock({ dispatchId: draftId, text: texto, blockId: draftBlockId });
+        setDraftBlockId(blockId);
+        // A revisão é do servidor: depois de salvar, o que está na tela
+        // (aptidão/revisão/prévia) tem de ser recalculado com o texto novo.
+        setReviewVersion((version) => version + 1);
+
+        if (!startNow) {
+          toast.success('Rascunho atualizado.');
+          dispatches.refetch();
+          return;
+        }
+        const start = await confirmCreatedDraft(draftId);
+        if (start.confirmed) {
+          toast.success(
+            start.status === 'scheduled'
+              ? 'Disparo confirmado e agendado. O envio começa na hora marcada.'
+              : 'Disparo confirmado. O envio começa em instantes.',
+          );
+        } else {
+          toast.error(`Rascunho salvo, mas não foi iniciado: ${start.message}`);
+        }
+        setMonitorId(draftId);
+        return;
+      }
+
       const result = await createDispatch.mutateAsync({
         name: tituloEfetivo,
-        messageTemplate: messageTemplate.trim(),
+        messageTemplate: texto,
         companyIds: Array.from(selected).filter((id) => !excluded.has(id)),
         startNow,
         confirmOverLimit,
@@ -539,7 +603,16 @@ export default function MultiplixView() {
       // recusar, o rascunho fica salvo e o motivo vem em PT-BR (nunca o codigo).
       if (!startNow) {
         toast.success(`Disparo salvo como rascunho (${result.recipientCount} contato(s)).`);
-      } else if (result.start?.confirmed) {
+        // F79: permanece na tela com o rascunho salvo, para o painel 03 mostrar
+        // aptidão, revisão e prévia REAIS antes de iniciar. Antes a tela ia
+        // direto ao monitor e a conferência real nunca acontecia.
+        setDraftId(result.id);
+        setDraftBlockId(null);
+        setReviewVersion((version) => version + 1);
+        dispatches.refetch();
+        return;
+      }
+      if (result.start?.confirmed) {
         toast.success(
           result.start.status === 'scheduled'
             ? `Disparo confirmado e agendado para ${result.recipientCount} contato(s).`
@@ -553,6 +626,8 @@ export default function MultiplixView() {
       setSelected(new Set());
       setWhatsappConnectionId(null);
       dispatches.refetch();
+      setDraftId(null);
+      setDraftBlockId(null);
       setMonitorId(result.id);
     } catch (e) {
       // F17: acima do teto, o servidor recusa e devolve o numero real.
@@ -564,10 +639,26 @@ export default function MultiplixView() {
     }
   };
 
+  /** F79: começa uma composição nova, sem tocar no rascunho já salvo. */
+  const startNewDraft = () => {
+    setDraftId(null);
+    setDraftBlockId(null);
+    setName('');
+    setMessageTemplate('');
+    setSelected(new Set());
+    setWhatsappConnectionId(null);
+    setPreviewCompanyId('');
+  };
+
   const insertPlaceholder = (token: string) => setMessageTemplate((prev) => `${prev}${prev && !prev.endsWith(' ') ? ' ' : ''}${token}`);
 
   // Regiao 03: previa derivada da selecao (sem efeito de sincronizacao).
   const selectedRows = useMemo(() => rows.filter((r) => selected.has(r.company_id)), [rows, selected]);
+
+  // EVO-2: a empresa que já recebeu mensagem nos últimos dias é anunciada
+  // ANTES do disparo. O cálculo é do servidor; aqui só se filtra as acionadas.
+  const pressao = useMultiplixPressao(selectedRows.map((r) => r.company_id));
+  const jaAcionadas = useMemo(() => acionadasNaJanela(pressao.data ?? []), [pressao.data]);
   const previewRow = selectedRows.find((r) => r.company_id === previewCompanyId) ?? selectedRows[0] ?? null;
   const previewText = messageTemplate.replace(/\{\{\s*empresa\s*\}\}/gi, previewRow?.company_name ?? '{{empresa}}');
 
@@ -1010,7 +1101,7 @@ export default function MultiplixView() {
               onChange={setMessageTemplate}
               placeholder="Olá {{empresa}}, {{saudacao}}!"
               rows={7}
-              limit={MULTIPLIX_MESSAGE_MAX_CHARS}
+              limit={messageMaxChars}
               knownVariables={MULTIPLIX_KNOWN_VARIABLES}
             />
             <div className="flex flex-wrap gap-2 pt-1">
@@ -1076,18 +1167,23 @@ export default function MultiplixView() {
           </div>
 
           <div className="flex flex-col gap-3 p-4">
-            <p className="text-center text-2xs uppercase tracking-wider text-muted-foreground">Prévia da mensagem · não enviada</p>
-            {previewRow ? (
-              <div className="ml-3 rounded-xl border border-border bg-muted/20 p-3 text-sm text-foreground whitespace-pre-wrap break-words">
-                {previewText}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">Selecione ao menos uma empresa para ver a prévia.</p>
-            )}
+            {/* F79: aptidão + revisão + prévia reais (edge); a prévia local é
+                apenas o fallback enquanto o rascunho não existe. */}
+            <MultiplixReviewPanel
+              dispatchId={draftId}
+              companyId={previewRow?.company_id ?? null}
+              fallbackText={previewRow ? previewText : ''}
+              hasSelection={Boolean(previewRow)}
+              refreshKey={reviewVersion}
+            />
           </div>
 
           <div className="mt-auto border-t border-border p-4">
-            <p className="text-2xs text-muted-foreground">Prévia local: as variáveis são substituídas no envio.</p>
+            <p className="text-2xs text-muted-foreground">
+              {draftId
+                ? 'Rascunho salvo: a prévia usa o mesmo texto que o envio usa.'
+                : 'Prévia local: as variáveis são substituídas no envio.'}
+            </p>
             <p className="mt-1 text-2xs text-muted-foreground">Os destinatários não se veem.</p>
           </div>
         </div>
@@ -1097,15 +1193,23 @@ export default function MultiplixView() {
       <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-lg">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
+          {draftId && (
+            <p className="text-2xs text-muted-foreground">Rascunho salvo · as alterações atualizam este disparo</p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
+          {draftId && (
+            <Button variant="ghost" disabled={busy} onClick={startNewDraft}>
+              Novo disparo
+            </Button>
+          )}
           <Button variant="outline" disabled={busy || !canSubmit} onClick={() => void submit(false)}>
             {busy ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" /> : null}
-            Salvar rascunho
+            {draftId ? 'Atualizar rascunho' : 'Salvar rascunho'}
           </Button>
           <Button disabled={busy || !canSubmit} onClick={() => setConfirmStartOpen(true)}>
             {busy ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" /> : null}
-            Salvar e iniciar agora
+            {draftId ? 'Iniciar agora' : 'Salvar e iniciar agora'}
           </Button>
         </div>
       </div>
@@ -1118,8 +1222,30 @@ export default function MultiplixView() {
               {/* F78: o número que vale é o de MENSAGENS (contatos × blocos), o mesmo
                   do card da composição. Antes mostrava só as empresas selecionadas,
                   então quem confirmava via um número menor do que o enviado. */}
-              Isso envia {messageCountLabel} no WhatsApp para {contactCount === 1 ? '1 empresa' : `${contactCount} empresas`} — sem volta. Confirma?
+              Isso envia <strong>{messageCountLabel}</strong> no WhatsApp para{' '}
+              {contactCount} empresa{contactCount === 1 ? '' : 's'} — sem volta. Confirma?
             </AlertDialogDescription>
+            {jaAcionadas.length > 0 && (
+              <div
+                data-testid="multiplix-pressao-aviso"
+                className="rounded-md border border-warning/40 bg-warning/10 p-2 text-xs text-foreground"
+              >
+                <p className="flex items-center gap-1.5 font-semibold">
+                  <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  {jaAcionadas.length} empresa(s) já foram acionadas recentemente
+                </p>
+                <ul className="mt-1 list-disc pl-5">
+                  {jaAcionadas.slice(0, 5).map((r) => (
+                    <li key={r.company_id}>
+                      <strong>{r.empresa ?? 'Empresa'}</strong> — {descreverPressao(r)}
+                    </li>
+                  ))}
+                </ul>
+                {jaAcionadas.length > 5 && (
+                  <p className="mt-1 text-muted-foreground">+{jaAcionadas.length - 5} outra(s) empresa(s).</p>
+                )}
+              </div>
+            )}
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>

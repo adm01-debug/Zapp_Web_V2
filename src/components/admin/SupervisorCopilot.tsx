@@ -8,7 +8,7 @@ import { Brain, Send, Loader2, MessageSquare, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { WARROOM_MAX_ROWS, type WarRoomAgentRpcRow, type WarRoomQueueRpcRow } from '@/hooks/business/useWarRoomData';
-import { resolveManagerialPeriod, type ManagerialPeriodRange } from '@/lib/managerialPeriods';
+import { parseShiftWindow, resolveManagerialPeriod, resolveShiftPeriod, type ManagerialPeriodRange } from '@/lib/managerialPeriods';
 
 interface InsightResult {
   question: string;
@@ -37,6 +37,15 @@ interface ManagerialMetrics {
   messagesToday: number | null;
   last24h: ManagerialPeriodRange;
   today: ManagerialPeriodRange;
+  /**
+   * IA-118 — recorte "expediente": `null` quando não há expediente configurado para
+   * hoje (ou a janela não foi medida). Nunca um horário comercial inventado.
+   */
+  shift: ManagerialPeriodRange | null;
+  /** Mensagens dentro do expediente; `null` = não medido. */
+  messagesShift: number | null;
+  /** `true` quando o dia TEM expediente configurado, mesmo que a janela ainda não tenha mensagem lida. */
+  shiftConfigured: boolean;
   /** `null` = não medido (erro, sem permissão — a RPC devolve `[]` — ou resposta fora do formato). */
   queues: WarRoomQueueRpcRow[] | null;
   /** `null` = não medido, pelos mesmos motivos de `queues`. */
@@ -89,7 +98,7 @@ function managerialWindow(): { now: Date; last24h: ManagerialPeriodRange; today:
  * mandava "responder com base nos dados reais" sem dizer quais existiam, e o
  * copiloto respondia sobre SLA, backlog e motivos de encerramento sem base alguma.
  */
-function buildManagerialContext({ queueNames, activeAgents, messagesLast24h, messagesToday, last24h, today, queues, agents, now }: ManagerialMetrics): string {
+function buildManagerialContext({ queueNames, activeAgents, messagesLast24h, messagesToday, last24h, today, shift, messagesShift, shiftConfigured, queues, agents, now }: ManagerialMetrics): string {
   const lines = [
     'Consulta gerencial (base reproduzível):',
     `- Período: ${last24h.label} [${last24h.since.toISOString()} a ${now.toISOString()}]`,
@@ -98,6 +107,13 @@ function buildManagerialContext({ queueNames, activeAgents, messagesLast24h, mes
     // IA-118 — "hoje" é o dia de calendário em São Paulo, não as últimas 24h.
     `- Período "hoje": ${today.label} [${today.since.toISOString()} a ${now.toISOString()}] (fuso America/Sao_Paulo)`,
     `- Mensagens hoje: ${orNotMeasured(messagesToday)}`,
+    // IA-118 — expediente = união das janelas das conexões conectadas (managerial_shift_window).
+    shift
+      ? `- Período "expediente": ${shift.label} [${shift.since.toISOString()} a ${shift.until.toISOString()}]`
+      : shiftConfigured
+        ? '- Período "expediente": a janela do dia existe, mas não foi lida nesta consulta — não medido'
+        : '- Período "expediente": nenhuma conexão conectada tem horário aberto hoje — não medido',
+    `- Mensagens no expediente: ${orNotMeasured(messagesShift)}`,
     `- Filas: ${queueNames.join(', ') || 'nenhuma'}`,
     `- Agentes ativos: ${activeAgents.map(a => `${a.name} (${a.role})`).join(', ') || 'nenhum'}`,
   ];
@@ -142,13 +158,17 @@ export function SupervisorCopilot() {
     try {
       // Build context from real data — a consulta, o período e a amostra ficam
       // explícitos no contexto para que a resposta seja reproduzível (IA-117).
-      const [queueData, agentData, messageData, messageTodayData, queueStats, agentToday] = await Promise.all([
+      const [queueData, agentData, messageData, messageTodayData, shiftData, queueStats, agentToday] = await Promise.all([
         supabase.from('queues').select('id, name').limit(20),
         supabase.from('profiles').select('id, name, role, is_active').eq('is_active', true).limit(50),
         supabase.from('messages').select('id', { count: 'exact', head: true })
           .gte('created_at', last24h.since.toISOString()),
         supabase.from('messages').select('id', { count: 'exact', head: true })
           .gte('created_at', today.since.toISOString()),
+        // IA-118 — janela de expediente vigente, montada no servidor a partir de
+        // `business_hours` das conexões conectadas (fuso, dia da semana e noite virada).
+        // Erro aqui vira "não medido" e não impede a consulta.
+        supabase.rpc('managerial_shift_window'),
         // A5 / IA-117 — SLA, backlog e espera por fila; carga e desempenho por agente.
         // Agregados no banco (só admin/supervisor); falha vira "não medido", nunca zero.
         readWarRoomRows<WarRoomQueueRpcRow>(supabase.rpc('warroom_queue_stats')),
@@ -161,6 +181,17 @@ export function SupervisorCopilot() {
         throw new CopilotError('Não foi possível ler as métricas do período; nada foi enviado à IA. Tente novamente.');
       }
 
+      // IA-118 — o recorte de expediente só é medido com a janela do servidor.
+      const shiftWindow = shiftData.error ? null : parseShiftWindow(shiftData.data);
+      const shift = shiftWindow ? resolveShiftPeriod(shiftWindow, now) : null;
+      let messagesShift: number | null = null;
+      if (shift) {
+        const { count, error } = await supabase.from('messages').select('id', { count: 'exact', head: true })
+          .gte('created_at', shift.since.toISOString())
+          .lte('created_at', shift.until.toISOString());
+        messagesShift = error ? null : (count ?? null);
+      }
+
       const context = buildManagerialContext({
         queueNames: (queueData.data || []).map(q => q.name),
         activeAgents: (agentData.data || []).map(a => ({ name: a.name, role: a.role ?? 'sem papel' })),
@@ -168,6 +199,9 @@ export function SupervisorCopilot() {
         messagesToday: messageTodayData.error ? null : (messageTodayData.count ?? null),
         last24h,
         today,
+        shift,
+        messagesShift,
+        shiftConfigured: shiftWindow !== null,
         queues: queueStats,
         agents: agentToday,
         now,
@@ -177,7 +211,7 @@ export function SupervisorCopilot() {
       const response = await supabase.functions.invoke('ai-proxy', {
         body: {
           messages: [
-            { role: 'system', content: `Você é um copiloto de supervisor de atendimento. Responda SOMENTE com as métricas listadas em "Consulta gerencial". Se a pergunta exigir uma métrica marcada como não medida (ou fora da amostra do período), diga explicitamente que o dado não está disponível nesta consulta — não estime nem invente números. Se a pergunta disser "hoje", use o recorte "hoje" (dia em São Paulo); se disser "24h", use o recorte das últimas 24h. Seja conciso e direto. Use bullet points.\n\n${context}` },
+            { role: 'system', content: `Você é um copiloto de supervisor de atendimento. Responda SOMENTE com as métricas listadas em "Consulta gerencial". Se a pergunta exigir uma métrica marcada como não medida (ou fora da amostra do período), diga explicitamente que o dado não está disponível nesta consulta — não estime nem invente números. Se a pergunta disser "hoje", use o recorte "hoje" (dia em São Paulo); se disser "24h", use o recorte das últimas 24h; se disser "expediente" ou "horário comercial", use o recorte "expediente" (união das janelas de atendimento das conexões conectadas). Seja conciso e direto. Use bullet points.\n\n${context}` },
             { role: 'user', content: query },
           ],
           model: 'google/gemini-3-flash-preview',

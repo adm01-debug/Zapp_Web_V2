@@ -36,7 +36,12 @@ import {
   MultiplixPolicyLimitError,
   RESOLVE_REQUEST_MAX_IDS,
 } from '../multiplix-audience/index.ts';
-import { handleBlocksDelete, handleBlocksReorder, handleBlocksUpsert } from './actions/blocks.ts';
+import { ensureDispatchTextBlock } from './actions/blocks-ensure.ts';
+import {
+  handleBlocksDelete,
+  handleBlocksReorder,
+  handleBlocksUpsert,
+} from './actions/blocks.ts';
 import {
   buildExternalAudienceSource,
   handleAudienceApply,
@@ -90,6 +95,10 @@ const DraftGetSchema = z.object({ dispatch_id: z.string().uuid() });
 const DraftUpdateSchema = z.object({
   dispatch_id: z.string().uuid(),
   name: z.string().min(1).max(200).optional(),
+  // F79: espelho do bloco de texto. O envio le `multiplix_blocks`; sem este
+  // campo o `message_template` ficaria congelado no texto da criacao e qualquer
+  // relatorio/leitor da coluna veria a mensagem antiga.
+  message_template: z.string().min(1).max(65_536).optional(),
   whatsapp_connection_id: z.string().uuid().nullish(),
   scheduled_at: z.string().datetime().nullish(),
 });
@@ -249,6 +258,11 @@ export async function handleDraftCreate(ctx: ActionContext, deps: DraftCreateDep
     const row = (Array.isArray(data) ? data[0] : data) as
       | { dispatch_id?: string; recipient_count?: number; created?: boolean }
       | null;
+    // F79: o disparo precisa da mensagem como BLOCO para poder ser previsto,
+    // validado e confirmado. Sem isto o rascunho e inutil (confirm recusa).
+    if (row?.dispatch_id) {
+      await ensureDispatchTextBlock(ctx, row.dispatch_id, p.message_template);
+    }
     return jsonResponse({
       data: {
         dispatch_id: row?.dispatch_id ?? null,
@@ -319,6 +333,7 @@ export async function handleDraftUpdate(ctx: ActionContext): Promise<Response> {
 
   const patch: Record<string, unknown> = {};
   if (changes.name !== undefined) patch.name = changes.name;
+  if (changes.message_template !== undefined) patch.message_template = changes.message_template;
   if (changes.whatsapp_connection_id !== undefined) patch.whatsapp_connection_id = changes.whatsapp_connection_id;
   if (changes.scheduled_at !== undefined) patch.scheduled_at = changes.scheduled_at;
   if (Object.keys(patch).length === 0) {

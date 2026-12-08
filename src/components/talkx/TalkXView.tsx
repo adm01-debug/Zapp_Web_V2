@@ -458,7 +458,7 @@ export default function TalkXView() {
       <SectionErrorBoundary sectionName="Monitor ao vivo">
         <TalkXQueryBoundary
           query={{ isLoading, isError, error: campaignsError }}
-          entity="campanhas"
+          entity="as campanhas"
           onRetry={() => { void refetchCampaigns(); }}
           skeleton={<TalkXSkeletonRows rows={4} />}
           isEmpty={!monitorCampaign}
@@ -752,6 +752,9 @@ export default function TalkXView() {
           )}
           <TalkXOverview
             campaigns={campaigns} segments={segments} creators={creators} isLoading={isLoading}
+            // X078 — a Visão geral recorta a lista no servidor (`useTalkXCampaignList`);
+            // `campaigns` segue servindo KPIs, rail e rascunhos.
+            paginateOnServer
             isError={isError} error={campaignsError} onRetry={() => refetchCampaigns()}
             onNew={() => openNew()} onEdit={openEdit} onView={onView} onViewScheduled={openScheduled} onViewRunning={onViewRunning} onDuplicate={duplicateCampaign}
             onStart={(id) => { void startCampaign(id); }}

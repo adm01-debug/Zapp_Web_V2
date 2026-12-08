@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, ShieldCheck, ShieldOff, Trash2, Plus, Loader2, AlertTriangle, RotateCw } from 'lucide-react';
+import { Shield, ShieldCheck, ShieldOff, Trash2, Plus, Loader2, AlertTriangle, RotateCw, KeyRound } from 'lucide-react';
 import { useMFA } from '@/hooks/auth/useMFA';
+import { useBackupCodes, useSaldoCodigosBackup } from '@/hooks/auth/useBackupCodes';
 import { MFAEnroll } from './MFAEnroll';
+import { MFABackupCodes } from './MFABackupCodes';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -28,6 +30,16 @@ export function MFASettings() {
   const [factorToRemove, setFactorToRemove] = useState<string | null>(null);
   const [removing, setRemoving] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  // L-39 — codigos de backup. A geracao fala com o servidor (que grava so o
+  // bcrypt); esta tela e o unico lugar onde eles aparecem em claro.
+  const { gerar, gerando, erro: erroBackup } = useBackupCodes();
+  const [codigosBackup, setCodigosBackup] = useState<string[] | null>(null);
+  const saldoBackup = useSaldoCodigosBackup(isMFAEnabled && !loadError);
+
+  const gerarCodigosBackup = useCallback(async () => {
+    const gerados = await gerar();
+    if (gerados) setCodigosBackup(gerados);
+  }, [gerar]);
 
   // fetchFactors passou a relançar (PH-07): erro de leitura não pode virar
   // "Inativo" — ausência de dado não é dado.
@@ -171,6 +183,38 @@ export function MFASettings() {
                 <Plus className="w-4 h-4 mr-2" />
                 {isMFAEnabled ? 'Adicionar outro método' : 'Configurar 2FA'}
               </Button>
+
+              {isMFAEnabled && (
+                <div
+                  className="flex items-center justify-between gap-3 p-3 border rounded-lg"
+                  data-testid="mfa-backup-codes-tile"
+                >
+                  <div className="flex items-center gap-3">
+                    <KeyRound className="w-5 h-5 text-primary" />
+                    <div>
+                      <p className="font-medium text-sm">Códigos de backup</p>
+                      <p className="text-xs text-muted-foreground">
+                        {saldoBackup === null
+                          ? 'Ainda não carregado'
+                          : saldoBackup === 0
+                            ? 'Nenhum código ativo — gere um lote para não ficar sem acesso se perder o celular'
+                            : `${saldoBackup} ${saldoBackup === 1 ? 'código ativo' : 'códigos ativos'}`}
+                      </p>
+                    </div>
+                  </div>
+                  <Button variant="outline" size="sm" onClick={gerarCodigosBackup} disabled={gerando}>
+                    {gerando ? <Loader2 className="w-4 h-4 animate-spin" /> : saldoBackup === 0 ? 'Gerar' : 'Trocar'}
+                  </Button>
+                </div>
+              )}
+              {erroBackup && (
+                <p role="alert" className="text-xs text-destructive">
+                  {erroBackup}
+                </p>
+              )}
+              <p className="text-xs text-muted-foreground">
+                Os códigos de backup são a sua entrada quando o celular com o autenticador se perde. Cada um vale uma vez.
+              </p>
             </div>
           )}
         </CardContent>
@@ -196,6 +240,27 @@ export function MFASettings() {
             }}
             onCancel={encerrarCadastro}
           />
+        </DialogContent>
+      </Dialog>
+
+      {/* L-39 — códigos de backup: aparecem UMA vez, logo após a geração */}
+      <Dialog
+        open={codigosBackup !== null}
+        onOpenChange={(aberto) => {
+          if (!aberto) setCodigosBackup(null);
+        }}
+      >
+        <DialogContent aria-describedby={undefined} className="sm:max-w-md p-0">
+          <DialogTitle className="sr-only">Códigos de backup da sua conta</DialogTitle>
+          <div className="p-4">
+            <MFABackupCodes
+              codes={codigosBackup ?? []}
+              onRegenerate={gerarCodigosBackup}
+              carregando={gerando}
+              erro={erroBackup}
+              onClose={() => setCodigosBackup(null)}
+            />
+          </div>
         </DialogContent>
       </Dialog>
 

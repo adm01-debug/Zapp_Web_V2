@@ -179,7 +179,7 @@ export function TalkXKit() {
                 </div>
               </CartaoEstado>
               <CartaoEstado estado="error">
-                <TalkXErrorState entity="campanhas" onRetry={() => undefined} />
+                <TalkXErrorState entity="as campanhas" onRetry={() => undefined} />
               </CartaoEstado>
               <CartaoEstado estado="crm">
                 <TalkXCrmUnavailableState />
@@ -283,7 +283,7 @@ export function TalkXKit() {
               ) : statsError ? (
                 <div data-testid="talkx-kit-kpi-erro" className="sm:col-span-2 xl:col-span-3">
                   <TalkXErrorState
-                    entity="métricas"
+                    entity="as métricas"
                     message="Os indicadores não puderam ser lidos agora. Tente novamente em alguns instantes."
                     onRetry={() => { void refetchStats(); }}
                   />

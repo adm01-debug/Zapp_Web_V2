@@ -156,9 +156,14 @@ insert into public.global_settings (id, key, value, description) values
   ('77777777-7777-7777-7777-777777777701', 'app_bootstrap_fixt_zz_api_key', 'SEGREDO-NAO-DEVE-VAZAR', 'fixture-segredo'),
   ('77777777-7777-7777-7777-777777777702', 'app_bootstrap_fixt_zz_option',  'valor-publico',           'fixture-publico');
 
-insert into public.departments (id, name, is_active, whatsapp_mode, whatsapp_api_key) values
-  ('44444444-4444-4444-4444-444444444401', 'Fixt Dept Ativo',   true,  'none', 'CHAVE-DO-DEPTO-NAO-DEVE-VAZAR'),
-  ('44444444-4444-4444-4444-444444444402', 'Fixt Dept Inativo', false, 'none', null);
+-- SL-062 (20261205210000): a chave do departamento saiu da tabela e vive no Vault; a fixture usa a
+-- referencia (segredo em texto puro) e o payload NAO pode trazer nem o valor nem a referencia.
+insert into public.departments (id, name, is_active, whatsapp_mode) values
+  ('44444444-4444-4444-4444-444444444401', 'Fixt Dept Ativo',   true,  'none'),
+  ('44444444-4444-4444-4444-444444444402', 'Fixt Dept Inativo', false, 'none');
+update public.departments
+   set whatsapp_api_key_vault_id = '44444444-4444-4444-4444-4444444444a1'
+ where id = '44444444-4444-4444-4444-444444444401';
 
 set local session_replication_role = default;
 
@@ -296,8 +301,10 @@ begin
   -- nenhum payload carrega o VALOR do segredo nem a coluna de segredo do departamento
   perform pg_temp.espera('G4 valor de whatsapp_api_key do departamento não vaza (nem pro admin)',
     (position('CHAVE-DO-DEPTO-NAO-DEVE-VAZAR' in v_adm::text) = 0)::text, 'true');
-  perform pg_temp.espera('G5 departamento não traz a coluna whatsapp_api_key',
+  perform pg_temp.espera('G5 departamento n?o traz whatsapp_api_key',
     (position('whatsapp_api_key' in (v_agt->'departments')::text) = 0)::text, 'true');
+  perform pg_temp.espera('G5b departamento nao traz a referencia do Vault (SL-062)',
+    (position('whatsapp_api_key_vault_id' in (v_agt->'departments')::text) = 0)::text, 'true');
   perform pg_temp.espera('G6 departamento inativo NÃO aparece',
     (v_agt->'departments' @> jsonb_build_array(jsonb_build_object('name', 'Fixt Dept Inativo')))::text, 'false');
 end

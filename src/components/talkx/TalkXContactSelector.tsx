@@ -29,8 +29,37 @@ const RFM_SEGMENT_COLORS: Record<string, string> = {
 const CONTACT_ROW_ESTIMATE = 56;
 const CONTACT_OVERSCAN = 6;
 
-function TalkXCRMBadge({ crmInfo }: { crmInfo: CRMBatchResult | undefined }) {
-  if (!crmInfo?.company_name) return null;
+// TL-180: o selo do CRM precisa dizer também quando o contato NÃO tem vínculo.
+// Antes, `if (!crmInfo?.company_name) return null` fazia a linha sem vínculo e a
+// linha ainda carregando ficarem idênticas — o operador não distinguia "não tem
+// empresa no CRM" de "o CRM ainda está respondendo", e o vínculo pendente ficava
+// invisível na lista de destinatários.
+export function TalkXCRMBadge({
+  crmInfo,
+  isLoading,
+}: {
+  crmInfo: CRMBatchResult | undefined;
+  isLoading: boolean;
+}) {
+  if (isLoading) {
+    return (
+      <div className="flex items-center gap-1 mt-0.5" aria-hidden="true">
+        <Building2 className="w-3 h-3 text-muted-foreground/40 shrink-0" />
+        <span className="text-3xs text-muted-foreground/70">CRM…</span>
+      </div>
+    );
+  }
+  if (!crmInfo?.company_name) {
+    return (
+      <div
+        className="flex items-center gap-1 mt-0.5"
+        title="Este contato não está vinculado a nenhuma empresa do CRM 360°. O vínculo em lote fica em Talk X › Rastreamento › Vínculo com o CRM 360°."
+      >
+        <Building2 className="w-3 h-3 text-warning/70 shrink-0" />
+        <span className="text-3xs text-warning">Sem vínculo no CRM 360°</span>
+      </div>
+    );
+  }
   return (
     <div className="flex items-center gap-1 mt-0.5">
       <Building2 className="w-3 h-3 text-primary/60 shrink-0" />
@@ -81,7 +110,7 @@ export const TalkXContactSelector: React.FC<Props> = ({
     () => filteredContacts.map((c) => ({ id: c.id, phone: c.phone })),
     [filteredContacts]
   );
-  const { lookup: crmLookup } = useExternalContact360Batch(crmContacts);
+  const { lookup: crmLookup, isLoading: crmIsLoading } = useExternalContact360Batch(crmContacts);
 
   // V24 — a lista pode vir com milhares de contatos (o número vem do pai via
   // `filteredContacts`); renderizar todos de uma vez trava o passo 1 do
@@ -191,7 +220,9 @@ export const TalkXContactSelector: React.FC<Props> = ({
                         {contact.nickname && <span className="text-muted-foreground ml-1 font-normal">({contact.nickname})</span>}
                       </p>
                       <p className="text-xs text-muted-foreground truncate">{contact.phone}{contact.company && ` · ${contact.company}`}</p>
-                      {crmIntegrationEnabled && <TalkXCRMBadge crmInfo={crmLookup(contact.phone)} />}
+                      {crmIntegrationEnabled && (
+                        <TalkXCRMBadge crmInfo={crmLookup(contact.phone)} isLoading={crmIsLoading} />
+                      )}
                     </div>
                   </label>
                 </div>

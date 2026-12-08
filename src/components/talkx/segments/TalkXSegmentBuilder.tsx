@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowLeft, BarChart3, Bookmark, Check, ChevronDown, ChevronUp, Copy, MoreVertical, Plus, RefreshCw, Redo2, Sparkles, Trash2, Undo2, X,
+  ArrowLeft, BarChart3, Bookmark, Check, ChevronDown, ChevronUp, Copy, MoreVertical, Plus, RefreshCw, Redo2, Sparkles, Trash2, Undo2, Users, X,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -35,6 +35,11 @@ export interface TalkXSegmentBuilderProps {
   /** Nomes já usados na biblioteca, sem o segmento em edição (para o nome repetido). */
   existingNames?: string[];
   onSave: (draft: SegmentBuilderContent) => void;
+  /**
+   * X101 — "Salvar rascunho": grava a regra como rascunho, sem publicar. O público
+   * das campanhas continua o da última versão publicada até alguém publicar.
+   */
+  onSaveDraft?: (draft: SegmentBuilderContent) => void;
   onCancel: () => void;
   /** TL-134: lista lateral (coluna 1, só xl) e botão que abre a gaveta (<xl). */
   sideList?: React.ReactNode;
@@ -45,10 +50,15 @@ export interface TalkXSegmentBuilderProps {
    * edição não salva, ou libera direto (`proceed`) quando está limpo.
    */
   onGuardChange?: (guard: (proceed: () => void) => void) => void;
+  /**
+   * X109: sub-abas "Prévia e Contatos"/"Sobreposição" abaixo do Resumo. Só o
+   * proprietário monta (o pai decide); passa o segmento salvo e os demais.
+   */
+  audienceTabs?: React.ReactNode;
 }
 
 export function TalkXSegmentBuilder({
-  initial, isNew, saving, existingNames = [], onSave, onCancel, sideList, sideListButton, onGuardChange,
+  initial, isNew, saving, existingNames = [], onSave, onSaveDraft, onCancel, sideList, sideListButton, onGuardChange, audienceTabs,
 }: TalkXSegmentBuilderProps) {
   const [state, dispatch] = React.useReducer(segmentBuilderReducer, initial, createBuilderState);
   const { name, description, rules } = state;
@@ -153,15 +163,26 @@ export function TalkXSegmentBuilder({
     dispatch({ type: 'addRule', groupId: gid, rule: ruleFromField(field) });
   };
 
-  const handleSave = () => {
-    if (saving) return;
+  const validaParaGravar = () => {
     setShowErrors(true);
-    if (errors.name) { toast.error(errors.name); return; }
-    if (errors.description) { toast.error(errors.description); return; }
+    if (errors.name) { toast.error(errors.name); return false; }
+    if (errors.description) { toast.error(errors.description); return false; }
     // A condição em branco é barrada por quem publica (a tela de segmentos também
     // confere antes de gravar); aqui o aviso sai na hora do clique.
-    if (errors.rules) { toast.error(errors.rules); return; }
+    if (errors.rules) { toast.error(errors.rules); return false; }
+    return true;
+  };
+
+  const handleSave = () => {
+    if (saving) return;
+    if (!validaParaGravar()) return;
     onSave(builderContent(state));
+  };
+
+  const handleSaveDraft = () => {
+    if (saving || !onSaveDraft) return;
+    if (!validaParaGravar()) return;
+    onSaveDraft(builderContent(state));
   };
   // TL-134: guarda chamada pelo pai antes de trocar de segmento/novo. Com edição
   // suja, guarda a ação pendente e abre o diálogo; limpo, libera direto.
@@ -205,6 +226,11 @@ export function TalkXSegmentBuilder({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <GhostButton onClick={requestExit}>Cancelar</GhostButton>
+            {onSaveDraft && (
+              <GhostButton onClick={handleSaveDraft} disabled={saving || !name.trim()} title="Grava a regra como rascunho; o público atual continua o da última versão publicada">
+                Salvar rascunho
+              </GhostButton>
+            )}
             <PrimaryButton icon={saving ? RefreshCw : Check} onClick={handleSave} disabled={saving || !name.trim()}>{isNew ? 'Publicar segmento' : 'Salvar'}</PrimaryButton>
           </div>
         </div>
@@ -400,7 +426,7 @@ export function TalkXSegmentBuilder({
           {incompleteCount > 0 && (
             <p className="text-2xs text-dash-amber mt-2">{incompleteCount} condição(ões) incompleta(s) fora da estimativa</p>
           )}
-          {est?.sample && est.sample.length > 0 && (
+          {est?.sample && est.sample.length > 0 && !audienceTabs && (
             <div className="mt-3">
               <p className="text-2xs text-foreground-secondary mb-1.5">Amostra de contatos (5)</p>
               {est.sample.map((c) => (
@@ -412,6 +438,10 @@ export function TalkXSegmentBuilder({
             </div>
           )}
         </RailCard>
+
+        {/* X109: a lista completa do público substitui a amostra de 5 quando o
+            segmento já existe (a Prévia pagina pela RPC e a Sobreposição compara). */}
+        {audienceTabs && <RailCard icon={Users} title="Público do segmento">{audienceTabs}</RailCard>}
       </div>
 
       <AlertDialog open={confirmExit} onOpenChange={(v) => { if (!v) { setConfirmExit(false); setPendingProceed(null); } }}>

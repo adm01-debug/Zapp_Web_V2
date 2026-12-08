@@ -72,6 +72,13 @@ import { ContactHeaderSection } from '../contact-details/ContactHeaderSection';
 import { CompactContactHeader } from '../contact-details/CompactContactHeader';
 import { getInitials } from '@/lib/formatters';
 
+// Hooks dos componentes resgatados no painel do contato (AnalysisBadges,
+// BusinessHoursBadge, CRMSyncButton): devolvem vazio para o teste olhar só o
+// que ele afirma.
+
+vi.mock('@/hooks/chat/useLatestAnalysis', () => ({ useLatestAnalysis: () => ({ data: null }) }));
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null }) }));
+
 const conversa: Conversation = {
   id: 'conv1',
   contact: { id: 'c1', name: 'Maria Silva', phone: '+551****9999', tags: [], conversation_status: 'open' },

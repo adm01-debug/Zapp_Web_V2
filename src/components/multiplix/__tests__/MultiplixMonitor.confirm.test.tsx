@@ -35,6 +35,12 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }));
 
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 import { toast } from 'sonner';
 import type { MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
@@ -149,6 +155,11 @@ async function confirmarNoDialogo(acionLabel: string) {
   const dialog = await screen.findByRole('alertdialog');
   fireEvent.click(within(dialog).getByRole('button', { name: acionLabel }));
 }
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — rascunho se inicia pelo confirm (F51/MX01)', () => {
   it('Iniciar agora de um rascunho chama a acao `confirm` com a versao revisada e NAO o worker', async () => {

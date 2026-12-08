@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { BASE36_MAIUSCULO, secureRandomChars } from '../../lib/secureRandom';
 import { motion } from 'framer-motion';
-import { Shield, Copy, Check, Download, RefreshCw, AlertTriangle } from 'lucide-react';
+import { Shield, Copy, Check, Download, RefreshCw, AlertTriangle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
@@ -11,6 +11,9 @@ interface MFABackupCodesProps {
   codes?: string[];
   onRegenerate?: () => void;
   onClose?: () => void;
+  /** L-39: gerando/erro vêm de quem fala com o servidor (useBackupCodes). */
+  carregando?: boolean;
+  erro?: string | null;
 }
 
 /**
@@ -26,6 +29,11 @@ interface MFABackupCodesProps {
  * (`XXXX-XXXX`). `toString(36).substring(2, 6)` podia devolver menos de 4
  * caracteres em casos raros (string curta); `secureRandomChars(4, ...)` devolve
  * sempre 4 — mais consistente, nunca menos.
+ *
+ * L-39: estes codigos passam a ser os MESMOS gravados no servidor (hash bcrypt
+ * em `mfa_backup_codes`). O `generateBackupCodes` local continua existindo como
+ * ultimo recurso de exibicao quando nenhum codigo chega por prop — a fonte real
+ * e o `useBackupCodes`, e o fallback nao pode ser confundido com persistencia.
  */
 function generateBackupCodes(count: number = 10): string[] {
   const codes: string[] = [];
@@ -37,12 +45,19 @@ function generateBackupCodes(count: number = 10): string[] {
   return codes;
 }
 
-export function MFABackupCodes({ codes: initialCodes, onRegenerate, onClose }: MFABackupCodesProps) {
+export function MFABackupCodes({
+  codes: initialCodes,
+  onRegenerate,
+  onClose,
+  carregando = false,
+  erro = null,
+}: MFABackupCodesProps) {
   const [codes] = useState<string[]>(initialCodes || generateBackupCodes());
   const [copied, setCopied] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
 
   const handleCopyAll = () => {
+    if (codes.length === 0) return;
     void navigator.clipboard.writeText(codes.join('\n'));
     setCopied(true);
     toast.success('Códigos copiados!');
@@ -92,22 +107,41 @@ export function MFABackupCodes({ codes: initialCodes, onRegenerate, onClose }: M
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="bg-muted/50 rounded-lg p-4"
-        >
-          <div className="grid grid-cols-2 gap-2">
-            {codes.map((code, i) => (
-              <div
-                key={i}
-                className="font-mono text-sm px-3 py-1.5 bg-background rounded border text-center"
-              >
-                {code}
-              </div>
-            ))}
+        {carregando ? (
+          <div
+            role="status"
+            className="bg-muted/50 rounded-lg p-6 flex flex-col items-center gap-2"
+          >
+            <Loader2 className="w-5 h-5 animate-spin text-primary" />
+            <p className="text-sm text-muted-foreground">Gerando seus códigos de backup...</p>
           </div>
-        </motion.div>
+        ) : erro ? (
+          <p role="alert" className="text-sm text-destructive text-center">
+            {erro}
+          </p>
+        ) : codes.length === 0 ? (
+          <p role="status" className="text-sm text-muted-foreground text-center">
+            Nenhum código de backup gerado ainda.
+          </p>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="bg-muted/50 rounded-lg p-4"
+            data-testid="mfa-backup-codes-grid"
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {codes.map((code, i) => (
+                <div
+                  key={i}
+                  className="font-mono text-sm px-3 py-1.5 bg-background rounded border text-center"
+                >
+                  {code}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
 
         <div className="flex items-start gap-2 p-3 bg-destructive/10 rounded-lg">
           <AlertTriangle className="w-4 h-4 text-destructive mt-0.5 shrink-0" />

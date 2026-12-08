@@ -169,6 +169,9 @@ function destinatario(i: number) {
 // F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
 // teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
 vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -198,6 +201,15 @@ vi.mock('@tanstack/react-virtual', () => ({
 }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// RB-007: a tarefa entra pela ponte `@/integrations/promo-tarefas` (que chama
+// `useAuth`); o mock do caminho antigo nao intercepta mais.
+vi.mock('@/integrations/promo-tarefas', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 vi.mock('@/hooks/integrations/useMultiplixAudience', () => ({
   useMultiplixRamos: () => ({ data: [], isLoading: false }),
@@ -253,6 +265,17 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
 }));
 
 import MultiplixView from '@/components/multiplix/MultiplixView';
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+// RB-007: a tarefa entra pela ponte `@/integrations/promo-tarefas` (que chama
+// `useAuth`); o mock do caminho antigo nao intercepta mais.
+vi.mock('@/integrations/promo-tarefas', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 
 function comQueryClient(ui: ReactElement) {
@@ -276,6 +299,14 @@ beforeEach(() => {
 /* ------------------------------------------------------------------ *
  * As regras
  * ------------------------------------------------------------------ */
+
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
 
 describe('TL-038 (F70) — fundação visual: tokens reais e zero px arbitrário', () => {
   it('os tokens que a tela usa existem na folha que o app carrega (claro e escuro)', () => {

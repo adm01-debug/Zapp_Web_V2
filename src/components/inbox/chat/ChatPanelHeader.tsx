@@ -23,6 +23,7 @@ import { ConversationReopenDialog } from '../conversation-list/ConversationReope
 import { SpeedSelector } from '../SpeedSelector';
 import { VisionIcon } from '../ai-tools/VisionIcon';
 import { openChatPopup } from '@/lib/popupManager';
+import { ChatHeaderToolbar } from './ChatHeaderToolbar';
 import { PinnedConversationsStack, PinnedChatItem } from './PinnedConversationsStack';
 import { CrmBadges } from './CrmBadges';
 import { useExternalContact360 } from '@/hooks/crm/useExternalContact360';
@@ -269,6 +270,25 @@ function ChatPanelHeaderBase({
 
       <div className={cn('flex items-center gap-2', showPinnedStack && 'lg:flex-1 lg:justify-center lg:px-4')}>
         <SpeedSelector speed={speed} onSpeedChange={onSpeedChange} className="hidden md:inline-flex" />
+        {/* C16 — as mesmas ações do menu "Mais ações", expostas como botões no
+            desktop: no celular a barra nao caberia e o menu continua sendo a
+            entrada. Fonte unica das duas: ChatHeaderToolbar. */}
+        {!isMobile && (
+          <div className="hidden lg:flex items-center gap-1" data-testid="chat-header-toolbar">
+            <ChatHeaderToolbar
+              activeTool={activeTool}
+              showAIAssistant={showAIAssistant}
+              showDetails={showDetails}
+              showSummaryPanel={showSummaryPanel}
+              isSummaryLoading={isSummaryLoading}
+              onOpenSearch={onOpenSearch}
+              onSetActiveTool={onSetActiveTool}
+              onToggleAIAssistant={onToggleAIAssistant}
+              onToggleDetails={onToggleDetails}
+              onGenerateSummary={onGenerateSummary}
+            />
+          </div>
+        )}
         <DropdownMenu>
           <Tooltip><TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>

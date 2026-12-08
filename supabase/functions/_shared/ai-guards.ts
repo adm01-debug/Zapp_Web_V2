@@ -18,7 +18,7 @@
  * ilimitado para o provedor pago; o custo de recusar é o usuário tentar de novo.
  */
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { checkRateLimit, errorResponse, requireEnv } from "./validation.ts";
+import { checkRateLimit, errorResponse, getCorsHeaders, requireEnv } from "./validation.ts";
 import { enforceAiCapability } from "./ai-feature-flags.ts";
 import { QUOTA_ATTEMPT_MAXIMO, STATUS_FORA_DA_QUOTA } from "./ai-usage.ts";
 
@@ -38,6 +38,10 @@ export interface AiGuardOptions {
   serviceId?: string | null;
   /** Provedor de IA alvo da chamada (escopo compartilhado por provedor). */
   provider?: string | null;
+  /** Modalidade efetiva da chamada, para o bloqueio por capacidade (IA-058). */
+  aiModality?: string | null;
+  /** Finalidade da chamada (`copilot`, `summary`…), para o bloqueio por capacidade (IA-058). */
+  aiPurpose?: string | null;
   /** Limite por janela do contador compartilhado. Default = perUserPerMinute. */
   sharedPerMinute?: number;
   /** Janela (segundos) do contador compartilhado. Default 60. */
@@ -198,6 +202,94 @@ export async function checkSharedAiRateLimits(opts: {
   }
 }
 
+/**
+ * IA-058 ? a capacidade (`(modality, purpose)`) está BLOQUEADA por anomalia de consumo?
+ *
+ * O bloqueio nasce do incidente (`ai_usage_incident_register`) com escopo de capacidade e
+ * afeta SÓ aquela capacidade: o resto do sistema continua atendendo, como no F60 (conexão
+ * em risco pausada com motivo). A recusa é EXPLÍCITA — degradar em silêncio para outro
+ * provedor manteria o gasto e tornaria o bloqueio inútil.
+ *
+ * Falha de leitura FECHA (503), igual ao contador compartilhado (REV-RL): se não dá para
+ * saber se a capacidade está bloqueada, não se chama o provedor pago.
+ */
+export type AiCapabilityBlockReader = (
+  modality: string,
+  purpose: string,
+) => Promise<{ blocked: boolean; motivo?: string | null }>;
+
+async function readCapabilityBlock(
+  modality: string,
+  purpose: string,
+): Promise<{ blocked: boolean; motivo?: string | null }> {
+  const supabase = await getServiceClient();
+  const { data, error } = await supabase.rpc("ai_capability_blocked", {
+    p_modality: modality,
+    p_purpose: purpose,
+  });
+  if (error) throw new Error(error.message);
+  return { blocked: data === true };
+}
+
+export interface AiCapabilityBlockOptions {
+  /** Modalidade efetiva da chamada (`need.modality`, default `text`). */
+  modality?: string | null;
+  /** Finalidade da chamada (`copilot`, `analysis`, `summary`, `tagging`, `auto_reply`). */
+  purpose?: string | null;
+  req?: Request;
+  /** Injeção para teste; em produção lê a RPC `ai_capability_blocked`. */
+  readBlock?: AiCapabilityBlockReader;
+}
+
+/** `null` = capacidade liberada; `Response` (503) = capacidade bloqueada por incidente. */
+export async function enforceAiCapabilityBlock(
+  opts: AiCapabilityBlockOptions,
+): Promise<Response | null> {
+  const modality = opts.modality && opts.modality.trim() !== "" ? opts.modality.trim() : "text";
+  const purpose = opts.purpose && opts.purpose.trim() !== "" ? opts.purpose.trim() : null;
+  // Sem finalidade não há chave de capacidade: nada a consultar (e nada a recusar).
+  if (purpose === null) return null;
+
+  const read = opts.readBlock ?? readCapabilityBlock;
+  let blocked: boolean;
+  try {
+    blocked = (await read(modality, purpose)).blocked === true;
+  } catch (err) {
+    console.warn(JSON.stringify({
+      level: "warn",
+      source: "edge",
+      msg: "[ai-guards] leitura do bloqueio de capacidade indisponivel; chamada recusada (fail-closed)",
+      modality,
+      purpose,
+      error: err instanceof Error ? err.message : String(err),
+    }));
+    return errorResponse(
+      "Controle de consumo de IA indisponível no momento. Tente novamente em instantes.",
+      503,
+      opts.req,
+    );
+  }
+  if (!blocked) return null;
+
+  console.warn(JSON.stringify({
+    level: "warn",
+    source: "edge",
+    msg: "[ai-feature-flags] capacidade de IA bloqueada por anomalia de consumo: sem chamada ao provedor",
+    modality,
+    purpose,
+  }));
+  return new Response(
+    JSON.stringify({
+      error: "AI capability blocked",
+      code: "AI_CAPABILITY_BLOCKED",
+      detail: `Capacidade ${modality}/${purpose} bloqueada por consumo anômalo. A liberação é manual.`,
+      modality,
+      purpose,
+    }),
+    { status: 503, headers: { ...getCorsHeaders(opts.req), "Content-Type": "application/json" } },
+  );
+}
+
 export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | null> {
   const { functionName, userId, req } = opts;
   if (!userId) return errorResponse("Unauthenticated", 401, req);
@@ -209,6 +301,16 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
   //    de leitura ou valor não booleano FECHAM (fail-closed/503).
   const capability = await enforceAiCapability({ functionName, req });
   if (capability) return capability;
+
+  // 0b) Bloqueio por anomalia de consumo (IA-058). Mesmo lugar do kill switch: antes
+  //     do contador e da cota, porque capacidade bloqueada não consome limite nem
+  //     orçamento. Só a capacidade afetada recusa.
+  const bloqueio = await enforceAiCapabilityBlock({
+    modality: opts.aiModality ?? "text",
+    purpose: opts.aiPurpose ?? null,
+    req,
+  });
+  if (bloqueio) return bloqueio;
 
   const perMin = opts.perUserPerMinute ?? DEFAULT_PER_USER_PER_MIN;
 

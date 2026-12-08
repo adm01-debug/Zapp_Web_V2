@@ -1,6 +1,6 @@
 # E24 — Service role fora do repo
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ENTREGUE (nenhum workflow consome segredo service_role de nível repo; o job de deploy está sob `environment: producao-edge-functions`)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
@@ -13,6 +13,11 @@ Service role fora do repo.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
+- **Conferência de 06/12/2026 (byte-a-byte)**:
+  - `.github/workflows/e2e-logado.yml` e `e2e-logado-isolado.yml` não referenciam mais `secrets.SUPABASE_SERVICE_ROLE_KEY` (grep = 0);
+  - os segredos `*_SUPABASE_SERVICE_ROLE_KEY` só aparecem em `.github/workflows/deploy-functions.yml`, dentro do job com `environment: producao-edge-functions` (:107);
+  - `vercel-env-cleanup.yml` cita `SUPABASE_SERVICE_ROLE_KEY` apenas em comentário (:12) — não consome o segredo;
+  - varredura do repo por JWT com claim `role=service_role`: 0 ocorrências (os tokens commitados são `anon`, que é público por desenho).
 - **Planejado**: SUPABASE_SERVICE_ROLE_KEY em environment e2e-producao
 - **Existe hoje** (evidência da auditoria): e2e-logado.yml:178,202 lê secrets.SUPABASE_SERVICE_ROLE_KEY (nível repo)
 - **Falta**: Mover para environment

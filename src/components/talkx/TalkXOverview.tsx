@@ -19,6 +19,10 @@ import { useTalkXInsights } from '@/hooks/integrations/useTalkXInsights';
 import { useTalkXOverviewStats } from '@/hooks/integrations/useTalkXOverviewStats';
 import { useCampaignRowActions } from './useCampaignRowActions';
 import { useTalkXLifecycle, TalkXLifecycleDialog } from './useTalkXLifecycle';
+import {
+  TALKX_CAMPAIGN_DEFAULT_PAGE_SIZE, TALKX_CAMPAIGN_PAGE_SIZES,
+  useTalkXCampaignList, type TalkXCampaignSortField,
+} from '@/hooks/integrations/useTalkXCampaignList';
 
 const STORAGE_KEY = 'talkx.overview.filters';
 const LAYOUT_KEY = 'talkx.overview.layout';
@@ -68,11 +72,29 @@ interface Props {
   /** Devolve promessa quando o chamador sabe o resultado: o lote usa isso para manter selecionado o que falhou. */
   onDelete: (id: string) => void | Promise<unknown>;
   onGoTab: (tab: string) => void;
+  /**
+   * X078 — com `true` a lista é recortada no SERVIDOR (`useTalkXCampaignList`):
+   * busca, status, segmento, criador, período, ordem e página vão na consulta, e
+   * `campaigns` deixa de ser a fonte da lista. Sem a flag (mocks e chamadores
+   * antigos) a tela segue com o recorte em memória.
+   */
+  paginateOnServer?: boolean;
 }
+
+/** X078 — chave de ordenação da tela -> coluna ordenada pelo servidor. */
+const SERVER_SORT: Partial<Record<string, TalkXCampaignSortField>> = {
+  name: 'name',
+  status: 'status',
+  results: 'sent_count',
+  date: 'scheduled_at',
+};
+
+/** Sentinela dos seletores da tela para "sem filtro" (a mesma da barra). */
+const ANY = 'all';
 
 const OBJ_COLOR: Record<string, 'blue' | 'green' | 'red' | 'violet' | 'amber'> = { vendas: 'green', engajamento: 'blue', reativacao: 'amber', relacionamento: 'violet', pesquisa: 'blue', institucional: 'red' };
 
-export function TalkXOverview({ campaigns, segments, creators, isLoading, isError, error, onRetry, onNew, onEdit, onView, onViewScheduled, onViewRunning, onDuplicate, onPause, onCancel, onDelete, onGoTab }: Props) {
+export function TalkXOverview({ campaigns, segments, creators, isLoading, isError, error, onRetry, onNew, onEdit, onView, onViewScheduled, onViewRunning, onDuplicate, onPause, onCancel, onDelete, onGoTab, paginateOnServer = false }: Props) {
   const saved = useMemo(() => loadFilters(), []);
   const { data: insights } = useTalkXInsights();
   // X051 — UM controlador para iniciar/pausar/retomar/cancelar: a Visão geral
@@ -87,7 +109,10 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
   const [period, setPeriod] = useState<string | null>(null);
   const [periodRange, setPeriodRange] = useState<TalkXPeriodRange | null>(null);
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(8);
+  // X078 — no servidor o tamanho da página precisa ser um dos oferecidos pela consulta.
+  const [pageSize, setPageSize] = useState<number>(
+    paginateOnServer ? TALKX_CAMPAIGN_DEFAULT_PAGE_SIZE : 8,
+  );
   const [layout, setLayout] = useState<'list' | 'grid'>(loadLayout);
   const [refreshing, setRefreshing] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -183,7 +208,7 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
     });
   }, [campaigns, periodRange]);
 
-  const filtered = useMemo(() => {
+  const filteredMemoria = useMemo(() => {
     let r = noPeriodo;
     if (status !== 'all') r = r.filter((c) => c.status === status);
     if (objective !== 'all') r = r.filter((c) => (c.objective ?? 'engajamento') === objective);
@@ -199,8 +224,39 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
     return r;
   }, [noPeriodo, status, objective, channel, segment, creator, search]);
 
+  // X078 — o recorte da lista no banco. O motor só envia por WhatsApp (A15):
+  // escolher o canal real não recorta nada e um valor fora de TALKX_CHANNELS
+  // (sessão antiga) não casa — os dois casos viram o mesmo "sem linhas".
+  const canalForaDoMotor = channel !== ANY && !TALKX_CHANNELS.some((ch) => ch.value === channel);
+  const serverList = useTalkXCampaignList({
+    search,
+    status,
+    segmentId: segment,
+    createdBy: creator,
+    from: periodRange ? periodRange.from.toISOString() : null,
+    to: periodRange ? periodRange.to.toISOString() : null,
+    sortBy: sort ? SERVER_SORT[sort.key] : undefined,
+    sortAscending: sort ? sort.dir === 'asc' : undefined,
+    // O objetivo não é coluna: quando escolhido, a página do servidor é filtrada
+    // aqui — os demais filtros vão todos na consulta.
+    refinar: (rows) => (objective === ANY ? rows : rows.filter((c) => (c.objective ?? 'engajamento') === objective)),
+    page,
+    onPageSizeChange: (next) => { setPageSize(next); setPage(1); },
+    onPageChange: setPage,
+  });
+  const usarServidor = paginateOnServer;
+  const filtered = useMemo(
+    () => (usarServidor
+      ? (canalForaDoMotor ? [] : serverList.rows)
+      : (canalForaDoMotor ? [] : filteredMemoria)),
+    [usarServidor, canalForaDoMotor, serverList.rows, filteredMemoria],
+  );
+  const totalDaLista = usarServidor ? (canalForaDoMotor ? 0 : serverList.totalCount) : filteredMemoria.length;
+  const paginaDaLista = usarServidor ? serverList.page : page;
+  const opcoesDePagina: number[] = usarServidor ? [...TALKX_CAMPAIGN_PAGE_SIZES] : [8, 20, 50];
+
   const sorted = useMemo(() => {
-    if (!sort) return filtered;
+    if (usarServidor || !sort) return filtered;
     const valor = (c: TalkXCampaign): string | number => {
       switch (sort.key) {
         case 'name': return c.name.toLocaleLowerCase('pt-BR');
@@ -219,9 +275,10 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
       if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
       return String(va).localeCompare(String(vb), 'pt-BR') * dir;
     });
-  }, [filtered, sort, segments]);
+  }, [filtered, sort, segments, usarServidor]);
 
-  const pageItems = sorted.slice((page - 1) * pageSize, page * pageSize);
+  // No servidor a página já vem recortada; na memória o recorte é local.
+  const pageItems = usarServidor ? sorted : sorted.slice((page - 1) * pageSize, page * pageSize);
   // Mudou o recorte (filtro, período, busca, página, ordenação) → a seleção é zerada.
   const recorteAtual = [status, objective, channel, segment, creator, period ?? '', search.trim(), page, pageSize, sort?.key ?? '', sort?.dir ?? ''].join('|');
 
@@ -247,7 +304,12 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
   // que aceita só draft e scheduled). Oferecer `cancelled` habilitava um botão
   // que a RPC recusa com `talkx_campaign_not_deletable`, e deixava de fora a
   // agendada que o menu da linha já exclui.
-  const selectedList = useMemo(() => campaigns.filter((c) => selected.has(c.id)), [campaigns, selected]);
+  // X078 — no servidor a coleção completa não está no navegador (é justamente o
+  // que a listagem paginada evita trafegar): os alvos saem das linhas carregadas.
+  const selectedList = useMemo(
+    () => (usarServidor ? filtered.filter((c) => selected.has(c.id)) : campaigns.filter((c) => selected.has(c.id))),
+    [usarServidor, filtered, campaigns, selected],
+  );
   const pauseEligible  = selectedList.filter((c) => c.status === 'sending');
   const cancelEligible = selectedList.filter((c) => c.status === 'sending' || c.status === 'paused' || c.status === 'scheduled');
   const deleteEligible = selectedList.filter((c) => c.status === 'draft' || c.status === 'scheduled');
@@ -312,6 +374,13 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
 
   const drafts = useMemo(() => campaigns.filter((c) => c.status === 'draft'), [campaigns]);
 
+  // X078 — o "Tentar novamente" é o da consulta que de fato alimenta a lista.
+  const refetchLista = serverList.refetch;
+  const retryLista = React.useCallback(() => {
+    if (usarServidor) void refetchLista();
+    else void onRetry?.();
+  }, [usarServidor, refetchLista, onRetry]);
+
   // Colunas do mock da tela 01 (X079), sobre o `TalkXTable` do kit e as células do kit.
   const columns: TalkXColumn<TalkXCampaign>[] = [
     {
@@ -372,7 +441,7 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
   return (
     <TalkXQueryBoundary
       query={{ isLoading, isError, error }}
-      entity="campanhas"
+      entity="as campanhas"
       onRetry={onRetry}
       skeleton={
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-4 min-w-0">
@@ -435,7 +504,25 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
 
         {/* Tabela */}
         <section className="rounded-2xl bg-card border border-border/70 overflow-hidden">
-          {filtered.length === 0 ? (
+          {usarServidor && serverList.isLoading ? (
+            // Primeira carga do recorte do servidor: esqueleto, nunca "nenhuma campanha".
+            <div className="p-4"><TalkXSkeletonRows rows={Math.min(pageSize, 8)} /></div>
+          ) : usarServidor && serverList.isError ? (
+            // Consulta falhou: o erro tem precedência sobre o vazio (regra do kit) e
+            // sobre o esqueleto — a lista já não está vindo.
+            <div className="p-4">
+              <TalkXQueryBoundary
+                query={{ isError: true, error: serverList.error as Error | null }}
+                entity="as campanhas"
+                onRetry={retryLista}
+                skeleton={null}
+                isEmpty={false}
+                empty={null}
+              >
+                {null}
+              </TalkXQueryBoundary>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="p-4"><TalkXFilteredEmptyState onClearFilters={clear} /></div>
           ) : layout === 'grid' ? (
             <div className="p-4 grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3">
@@ -451,14 +538,19 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
               onSelectionChange={setSelected}
               selectionResetKey={recorteAtual}
               sort={sort}
-              onSortChange={(next) => { setSort(next); setPage(1); }}
+              onSortChange={(next) => {
+                // Coluna que o servidor não ordena (segmento, progresso) volta à
+                // ordem da consulta em vez de ordenar só a página visível.
+                setSort(usarServidor && next && !SERVER_SORT[next.key] ? null : next);
+                setPage(1);
+              }}
               rowLabel={(c) => c.name}
               rowBusy={(c) => rowActions.pendingId === c.id}
               rowActions={rowActionsFor}
               className="min-w-0"
             />
           )}
-          {filtered.length > 0 && <div className="px-4 pb-4 pt-2 border-t border-border/50"><TalkXPagination page={page} pageSize={pageSize} total={filtered.length} onPage={setPage} onPageSize={(n) => { setPageSize(n); setPage(1); }} noun="campanhas" /></div>}
+          {filtered.length > 0 && <div className="px-4 pb-4 pt-2 border-t border-border/50"><TalkXPagination page={paginaDaLista} pageSize={pageSize} total={totalDaLista} pageSizes={opcoesDePagina} onPage={usarServidor ? serverList.goToPage : setPage} onPageSize={(n) => { setPageSize(n); setPage(1); }} noun="campanhas" /></div>}
         </section>
 
         {/* E68: Rascunhos pendentes — abaixo da tabela e recolhido por padrão (N35 / TL-115). */}

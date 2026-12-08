@@ -33,6 +33,7 @@ import {
   Volume2,
   Pencil,
   LogOut,
+  Paperclip,
 } from 'lucide-react';
 
 const SPEED_OPTIONS = [0.75, 1.0, 1.25, 1.5] as const;
@@ -45,6 +46,7 @@ interface TeamChatHeaderProps {
   showSearch: boolean;
   showStats?: boolean;
   showPerformance?: boolean;
+  showFiles?: boolean;
   isMuted?: boolean;
   canTransfer?: boolean;
   /** Move a conversa de departamento (RPC guardada). Vem de `useTeamChatPanel`. */
@@ -55,6 +57,7 @@ interface TeamChatHeaderProps {
   onToggleSearch?: () => void;
   onToggleStats?: () => void;
   onTogglePerformance?: () => void;
+  onToggleFiles?: () => void;
   onAddMembers?: () => void;
   onVoiceChange: (voiceId: string) => void;
   onSpeedChange: (speed: number) => void;
@@ -77,6 +80,7 @@ export function TeamChatHeader({
   showSearch,
   showStats,
   showPerformance,
+  showFiles,
   isMuted,
   canTransfer,
   canTransferDepartment,
@@ -86,6 +90,7 @@ export function TeamChatHeader({
   onToggleSearch,
   onToggleStats,
   onTogglePerformance,
+  onToggleFiles,
   onAddMembers,
   onVoiceChange: _onVoiceChange,
   onSpeedChange,
@@ -161,6 +166,25 @@ export function TeamChatHeader({
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom">Estatísticas</TooltipContent>
+          </Tooltip>
+        )}
+
+        {onToggleFiles !== undefined && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className={cn('w-9 h-9 text-muted-foreground hover:text-foreground hover:bg-muted', showFiles && 'text-primary bg-primary/10')}
+                onClick={onToggleFiles}
+                aria-label={showFiles ? 'Fechar arquivos da equipe' : 'Ver arquivos da equipe'}
+                aria-pressed={showFiles}
+              >
+                <Paperclip className="w-[18px] h-[18px]" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Arquivos</TooltipContent>
           </Tooltip>
         )}
 

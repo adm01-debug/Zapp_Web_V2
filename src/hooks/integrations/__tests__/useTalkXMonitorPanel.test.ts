@@ -7,7 +7,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useTalkXMonitorPanel } from '../useTalkXMonitorPanel';
+import { useTalkXMonitorPanel, parseTalkXMotorHealth } from '../useTalkXMonitorPanel';
 
 const h = vi.hoisted(() => {
   const calls: Array<Record<string, unknown>> = [];
@@ -98,5 +98,21 @@ describe('useTalkXMonitorPanel', () => {
     expect(h.calls[0]).toMatchObject({ p_campaign_id: 'cmp_1' });
     expect(h.calls[0].p_day).toBeUndefined();
     expect(h.calls[0].p_segment_id).toBeUndefined();
+  });
+});
+describe('parseTalkXMotorHealth (X148/X033)', () => {
+  it('lê o bloco motor que a RPC devolve dentro de health', () => {
+    expect(parseTalkXMotorHealth({ stalled_campaign: true, stale_lease: false, cron_status: 'ok' })?.state)
+      .toBe('stalled');
+    expect(parseTalkXMotorHealth({ stalled_campaign: false, stale_lease: true })?.state).toBe('stalled');
+    expect(parseTalkXMotorHealth({ stalled_campaign: false, cron_status: 'ok' })?.state).toBe('running');
+    expect(parseTalkXMotorHealth({ stalled_campaign: false, cron_status: 'error' })?.state).toBe('error');
+  });
+
+  it('sem sinal do motor devolve null (o card cai na dedução pelas datas)', () => {
+    expect(parseTalkXMotorHealth(null)).toBeNull();
+    expect(parseTalkXMotorHealth(undefined)).toBeNull();
+    expect(parseTalkXMotorHealth({})).toBeNull();
+    expect(parseTalkXMotorHealth({ cron_status: 'unknown' })).toBeNull();
   });
 });

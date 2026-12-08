@@ -142,12 +142,23 @@ type RegistroBitrix = {
   CALL_RECORD_URL?: string;
 };
 
+/**
+ * Bitrix24 desligado (onda 0, G0 jurídico). A chave de ambiente permite religar sem
+ * deploy de código e deixa o contrato exercitar o fluxo normal atrás do desligamento
+ * (`BITRIX_INTEGRACAO_DESATIVADA=false`). Ausente = DESLIGADA.
+ */
+function integracaoDesativada(): boolean {
+  const bruto = (Deno.env.get("BITRIX_INTEGRACAO_DESATIVADA") ?? "true").trim().toLowerCase();
+  return bruto !== "false";
+}
+
 export async function handleSyncCallRecords(req: Request) {
   // (o Deno.serve fica no fim, sob import.meta.main: importar este modulo num teste
   //  nao pode subir um servidor na porta 8000.)
   const logger = new Logger("sync-call-records");
   const preflight = handleCors(req);
   if (preflight) return preflight;
+  if (integracaoDesativada()) return errorResponse('Integração Bitrix24 desativada', 410, req);
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
 

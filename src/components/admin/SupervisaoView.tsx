@@ -5,12 +5,14 @@ import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { QueuesView } from '@/components/queues/QueuesView';
 import { SupervisorCopilot } from './SupervisorCopilot';
+import { SupervisorQueueBoard } from './SupervisorQueueBoard';
 import { CrisisRoom } from './CrisisRoom';
 import { PlaybooksManager } from './PlaybooksManager';
 import { TrainingMode } from './TrainingMode';
 import { AcessosTab } from './AcessosTab';
+import { SendHealthPanel } from './SendHealthPanel';
 
-type SupervisorTab = 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos';
+type SupervisorTab = 'priority' | 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos' | 'envio';
 
 /**
  * SupervisaoView — ferramentas do supervisor (supervisor e admin).
@@ -62,16 +64,24 @@ export function SupervisaoView() {
       <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as SupervisorTab)}>
         <TabsList className="flex-wrap h-auto">
           <TabsTrigger value="queue">Filas</TabsTrigger>
+          <TabsTrigger value="priority">Prioridades</TabsTrigger>
           <TabsTrigger value="copilot">Copiloto IA</TabsTrigger>
           <TabsTrigger value="crisis">Sala de Crise</TabsTrigger>
           <TabsTrigger value="playbooks">Playbooks</TabsTrigger>
           <TabsTrigger value="training">Treinamento</TabsTrigger>
           <TabsTrigger value="acessos">Acessos</TabsTrigger>
+          <TabsTrigger value="envio">Envio</TabsTrigger>
         </TabsList>
 
         <TabsContent value="queue" className="mt-4">
           <SectionErrorBoundary key="queue" sectionName="Filas">
             <QueuesView />
+          </SectionErrorBoundary>
+        </TabsContent>
+
+        <TabsContent value="priority" className="mt-4">
+          <SectionErrorBoundary key="priority" sectionName="Prioridades">
+            <SupervisorQueueBoard />
           </SectionErrorBoundary>
         </TabsContent>
 
@@ -102,6 +112,12 @@ export function SupervisaoView() {
         <TabsContent value="acessos" className="mt-4">
           <SectionErrorBoundary key="acessos" sectionName="Acessos">
             <AcessosTab isAdmin={isAdmin} />
+          </SectionErrorBoundary>
+        </TabsContent>
+
+        <TabsContent value="envio" className="mt-4">
+          <SectionErrorBoundary key="envio" sectionName="Saúde de Envio">
+            <SendHealthPanel />
           </SectionErrorBoundary>
         </TabsContent>
       </Tabs>

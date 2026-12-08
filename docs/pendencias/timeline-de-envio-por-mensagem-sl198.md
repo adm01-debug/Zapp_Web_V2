@@ -1,6 +1,9 @@
 # SL-198 — Timeline de envio por mensagem
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (06/12/2026) — reconferido byte-a-byte; entrega anterior à varredura
+  - O "Histórico de envio" está montado: `MessageBubble` → `MessageHoverToolbar` (menu "⋮") abre o `MessageSendHistorySheet`, e o comentário em `MessageHoverToolbar.tsx:45-48` registra a correção do inventário 061.
+  - O cálculo (`messageSendTimeline.ts`) é usado em dois lugares: o sheet por balão e o resumo de entrega da conversa (`ConversationDeliverySummary`, montado em `ChatPanel.tsx:523`).
+  - Verificado: `MessageHoverToolbar.historico-envio.test.tsx` 2/2; `MessageSendHistorySheet.tentativas.test.tsx` e `MessageSendHistorySheet.test.tsx` verdes na suíte `src/components/inbox`.
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.12 Segunda leva (cartões SL do recorte Inbox/Design System/Acessibilidade)
 

@@ -7,7 +7,8 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/graphify-local.unit.mjs",
     "scripts/db-audit/talkx-kit-usage.test.mjs",
-    "scripts/inventario/gerar-repo.unit.mjs"
+    "scripts/inventario/gerar-repo.unit.mjs",
+    "scripts/ci/promo-tarefas-vendor.unit.mjs"
   ],
   "motor": [
     "sh",
@@ -32,6 +33,39 @@
     "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks"
   },
   "registrations": [
+    {
+      "id": "legacy-5cac766e1d7cf9be",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sla-mon-servidor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sla-mon-servidor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "rb007-promo-tarefas-vendor",
+      "kind": "test",
+      "files": [
+        "scripts/check-promo-tarefas.mjs",
+        "scripts/ci/promo-tarefas-vendor.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/promo-tarefas-vendor.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Trava a copia versionada do promo-tarefas (RB-007/DD-88): confere o lock e o hash dos arquivos do vendor. Roda no CI/CD Pipeline; o dispatcher nao executa esta operacao."
+    },
     {
       "id": "x051-guarda-kit",
       "kind": "test",
@@ -4146,17 +4180,31 @@
     {
       "id": "legacy-78fbc8009ba89bab",
       "kind": "legacy",
-      "files": ["scripts/db-audit/check-webhook-failures-replay.test.sh"],
-      "manual": ["sh", "scripts/db-audit/check-webhook-failures-replay.test.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/db-audit/check-webhook-failures-replay.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/check-webhook-failures-replay.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-f9fd67e33134c002",
       "kind": "legacy",
-      "files": ["scripts/db-audit/city-whitelist-network-policy.test.sh"],
-      "manual": ["sh", "scripts/db-audit/city-whitelist-network-policy.test.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/db-audit/city-whitelist-network-policy.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/city-whitelist-network-policy.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
@@ -5079,6 +5127,22 @@
         "node",
         "--test",
         "scripts/db-audit/lgpd-cron-guard.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-6746a4190f799f65",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/lgpd-purge-gatilho-mensagens.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/lgpd-purge-gatilho-mensagens.test.mjs"
       ],
       "triggers": [
         "manual"
@@ -7373,9 +7437,16 @@
     {
       "id": "legacy-e115addc13fe1204",
       "kind": "legacy",
-      "files": ["scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"],
-      "manual": ["sh", "scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
@@ -10885,6 +10956,176 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-8032a6ea13f48117",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sl062-department-whatsapp-vault.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/sl062-department-whatsapp-vault.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio com Vault falso), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-9d26b24cd2fc0145",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ce35-ops-alertas.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/ce35-ops-alertas.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-fb7205862f847820",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/whatsapp-media-select-scope.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/whatsapp-media-select-scope.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d215252a39715919",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/x100-motor-whitelist.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/x100-motor-whitelist.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-9c4f5a8dce298d70",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/x073-overview-lidas-receita.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/x073-overview-lidas-receita.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-5d2a7c1e94b36f08",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/x074-heatmap-hora-resposta.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/x074-heatmap-hora-resposta.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio) do mapa de calor pela hora da resposta (X074). Roda no db-guard e manualmente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-149882d7ab56877b",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ia118-expediente-gerencial.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/ia118-expediente-gerencial.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) do recorte expediente da consulta gerencial (IA-118). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-eb5477a6e63ded1e",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l39-codigos-backup-mfa.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/l39-codigos-backup-mfa.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) dos codigos de backup do 2FA (L-39). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-6a46f71cd8c130c1",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-campanha-no-chat.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-campanha-no-chat.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) provando que o disparo da campanha entra em messages e aparece no Chat (X069). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-4c59ffc332eb5972",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-segment-count-history.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-segment-count-history.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) do historico diario do tamanho do publico do segmento (X103). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-f62482618758a50f",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-segment-lifecycle.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-segment-lifecycle.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) do ciclo de vida do segmento do Talk X (X101). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

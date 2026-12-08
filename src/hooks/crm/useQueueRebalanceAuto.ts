@@ -55,3 +55,42 @@ export function useQueueRebalanceAuto() {
     staleTime: 5 * 60_000,
   });
 }
+
+export interface QueueRebalanceCronRun {
+  status: string;
+  returnMessage: string | null;
+  startTime: string | null;
+  endTime: string | null;
+}
+
+export const QUEUE_REBALANCE_RUNS_QUERY_KEY = 'queue-rebalance-cron-runs';
+
+/**
+ * Prova de que o cron está rodando (PAR-078).
+ *
+ * A tela afirmava "a cada 5 minutos" sem checar nada: o job ficou 288/288
+ * execuções falhando com `authentication_required` e ninguém viu. Aqui a última
+ * execução do pg_cron chega à tela; `null` significa job não agendado, e
+ * `empty` significa agendado mas ainda sem execução registrada.
+ */
+export function useQueueRebalanceCronRuns(enabled: boolean) {
+  return useQuery({
+    queryKey: [QUEUE_REBALANCE_RUNS_QUERY_KEY],
+    enabled,
+    queryFn: async (): Promise<QueueRebalanceCronRun[]> => {
+      const { data, error } = await supabase.rpc('queue_rebalance_cron_runs', { p_limit: 5 });
+      if (error) {
+        log.error('falha ao ler execuções do cron de rebalanceamento', error);
+        throw error;
+      }
+      return (data ?? []).map((r) => ({
+        status: String(r.status ?? ''),
+        returnMessage: r.return_message ?? null,
+        startTime: r.start_time ?? null,
+        endTime: r.end_time ?? null,
+      }));
+    },
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+  });
+}

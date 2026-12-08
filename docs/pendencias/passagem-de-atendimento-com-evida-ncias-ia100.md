@@ -3,7 +3,13 @@
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3492
   - O diálogo "Transferir" do painel do contato (HandoffDialog) monta um briefing automático com a `conversation_memory` (resumo, promessas, pendências, fatos e objeções, até 5 itens por lista). Tem os estados carregando, erro com nova tentativa e vazio, e o checkbox "Anexar briefing à nota", que vem ligado.
   - O briefing vai para a nota interna (`contact_notes`) junto com o comentário. Sem comentário, a nota fica "Transferido." + briefing. A RPC `transfer_conversation` continua recebendo só o comentário.
-  - Ficou de fora: o TransferDialog do chat continua sem briefing, e a evidência por mensagem e o dono/prazo dos compromissos dependem do IA-093.
+  - TransferDialog do chat **também** passa a anexar o briefing (fechado em 06/12/2026):
+    recebe `contactId`, lê a `conversation_memory` só com o diálogo aberto e só em conversa única
+    (`scope='single'`; no lote não existe contato único), mostra o texto com os estados
+    carregando/sem memória/erro e o checkbox "Anexar briefing à nota". O texto entra no `p_note`
+    da RPC `transfer_conversation`, abaixo da mensagem do atendente. Sem memória e sem mensagem,
+    a RPC recebe `undefined` — nada de nota em branco.
+  - Continua de fora: a evidência por mensagem e o dono/prazo dos compromissos dependem do IA-093.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

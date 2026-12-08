@@ -16,9 +16,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { ModeSwitcher } from '../../src/components/tasks/shared/ModeSwitcher';
-import { KANBAN_COLUMNS, WIP_LIMITS, type WorkItemStatus } from '../../src/hooks/tasks/workItem.types';
-import { canTransition } from '../../src/hooks/tasks/workItemMachine';
+import { ModeSwitcher } from '../../src/vendor/promo-tarefas/components/tasks/shared/ModeSwitcher';
+import { KANBAN_COLUMNS, WIP_LIMITS, type WorkItemStatus } from '../../src/vendor/promo-tarefas/hooks/tasks/workItem.types';
+import { canTransition } from '../../src/vendor/promo-tarefas/hooks/tasks/workItemMachine';
 
 afterEach(cleanup);
 

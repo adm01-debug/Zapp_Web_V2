@@ -4,10 +4,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Plus, MoreVertical, Edit, Trash2, Users, Clock, MessageSquare, UserMinus, Eye, Target, Timer } from 'lucide-react';
+import { Plus, MoreVertical, Edit, Trash2, Users, Clock, MessageSquare, UserMinus, Eye, Target, Timer, ArrowRightLeft, Link2, Pause, Wrench } from 'lucide-react';
 import type { QueueWithMembers } from '@/hooks/business/useQueues';
 import type { QueueWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
 import { formatSegundos } from '@/lib/formatDuration';
+import { QUEUE_DISTRIBUTIONS } from './queueDistribution';
 
 interface QueueCardProps {
   queue: QueueWithMembers;
@@ -17,6 +18,8 @@ interface QueueCardProps {
   esperaCarregando?: boolean;
   /** Texto do erro quando a medição não pôde ser lida — nunca exibir 0 nesse caso. */
   esperaErro?: string | null;
+  /** Nome da fila de transbordo (PAR-077: o card mostra para onde a fila manda o excedente). */
+  overflowQueueName?: string | null;
   onAddMember: (queue: QueueWithMembers) => void;
   onRemoveMember: (queueId: string, profileId: string) => void;
   onSetGoals: (queue: QueueWithMembers) => void;
@@ -24,7 +27,7 @@ interface QueueCardProps {
   onDelete: (queue: QueueWithMembers) => void;
 }
 
-export function QueueCard({ queue, alertCount, espera, esperaCarregando = false, esperaErro = null, onAddMember, onRemoveMember, onSetGoals, onEdit, onDelete }: QueueCardProps) {
+export function QueueCard({ queue, alertCount, espera, esperaCarregando = false, esperaErro = null, overflowQueueName = null, onAddMember, onRemoveMember, onSetGoals, onEdit, onDelete }: QueueCardProps) {
   const navigate = useNavigate();
   const activeMembers = queue.members.filter(m => m.is_active && m.profile?.is_active);
 
@@ -38,7 +41,10 @@ export function QueueCard({ queue, alertCount, espera, esperaCarregando = false,
               <MessageSquare className="w-5 h-5" style={{ color: queue.color }} />
             </div>
             <div>
-              <CardTitle className="text-lg text-foreground">{queue.name}</CardTitle>
+              <div className="flex items-center gap-2">
+                <CardTitle className="text-lg text-foreground">{queue.name}</CardTitle>
+                {queue.paused && <Badge variant="destructive" className="text-3xs px-1.5">Pausada</Badge>}
+              </div>
               {queue.description && <p className="text-sm text-muted-foreground">{queue.description}</p>}
             </div>
           </div>
@@ -117,6 +123,32 @@ export function QueueCard({ queue, alertCount, espera, esperaCarregando = false,
                 <p className="text-xs text-muted-foreground">Idade média das conversas abertas: {formatSegundos(espera.avgOpenSeconds)}</p>
               )}
             </>
+          )}
+        </div>
+        {/* PAR-077 — o roteamento configurado (mesmos campos do diálogo "Editar fila")
+            aparece no card: sem isso, a fila parecia round-robin mesmo em "menos
+            ocupado" e ninguém via que a pausa valia. Só aparece o que está ligado. */}
+        <div className="pt-2 border-t border-border/20 space-y-1.5" data-testid={`queue-roteamento-${queue.id}`}>
+          <div className="flex items-center gap-2 text-muted-foreground mb-1"><Wrench className="w-4 h-4" /><span className="text-xs uppercase tracking-wide">Como distribui</span></div>
+          <p className="text-sm text-foreground">
+            {QUEUE_DISTRIBUTIONS.find((d) => d.value === queue.distribution)?.label ?? 'Menos ocupado (padrão)'}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {queue.sticky_enabled && (
+              <Badge variant="secondary" className="bg-primary/10 text-foreground gap-1 text-3xs"><Link2 className="w-3 h-3" aria-hidden />Mantém o último atendente</Badge>
+            )}
+            {queue.max_per_agent != null && (
+              <Badge variant="secondary" className="bg-muted/30 text-foreground text-3xs">Até {queue.max_per_agent} conversa{queue.max_per_agent > 1 ? 's' : ''} por atendente</Badge>
+            )}
+            {queue.overflow_queue_id && (
+              <Badge variant="secondary" className="bg-muted/30 text-foreground gap-1 text-3xs"><ArrowRightLeft className="w-3 h-3" aria-hidden />Transborda para {overflowQueueName ?? 'outra fila'}</Badge>
+            )}
+            {queue.paused && (
+              <Badge variant="secondary" className="bg-destructive/10 text-destructive gap-1 text-3xs"><Pause className="w-3 h-3" aria-hidden />Não recebe novas conversas</Badge>
+            )}
+          </div>
+          {queue.distribution === 'skill' && (
+            <p className="text-3xs text-muted-foreground">Só entra quem tem todas as habilidades exigidas pela fila (cadastro em Configurações · Distribuição por habilidade).</p>
           )}
         </div>
       </CardContent>

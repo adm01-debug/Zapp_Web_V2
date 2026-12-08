@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Loader2 } from 'lucide-react';
+import { Shield, Loader2, KeyRound, ArrowLeft } from 'lucide-react';
 import { useMFA } from '@/hooks/auth/useMFA';
+import { consumirCodigoBackup, MENSAGEM_RECUSA } from '@/hooks/auth/useBackupCodes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -25,6 +26,37 @@ export function MFAVerify({
   const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  // L-39 — quando o celular com o autenticador se perde, o codigo de backup e a
+  // unica entrada. Antes disso o componente existia mas nao validava nada em
+  // lugar nenhum: a conta ficava trancada para sempre.
+  const [modoBackup, setModoBackup] = useState(false);
+  const [backupCode, setBackupCode] = useState('');
+  const backupRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (modoBackup) backupRef.current?.focus();
+  }, [modoBackup]);
+
+  const handleVerifyBackup = async () => {
+    const codigo = backupCode.trim().toUpperCase();
+    if (codigo.length < 8) return;
+    setVerifying(true);
+    setError('');
+    try {
+      const { ok } = await consumirCodigoBackup(codigo);
+      if (!ok) {
+        setError(MENSAGEM_RECUSA);
+        setBackupCode('');
+        return;
+      }
+      onSuccess?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Não foi possível validar o código agora.');
+      setBackupCode('');
+    } finally {
+      setVerifying(false);
+    }
+  };
 
   // fetchFactors passou a relançar (PH-07): sem o catch o erro virava promise
   // não tratada e a tela seguia dizendo "Nenhum fator MFA encontrado" — falta
@@ -109,6 +141,69 @@ export function MFAVerify({
       </CardHeader>
 
       <CardContent className="space-y-4">
+        {modoBackup ? (
+          <div className="space-y-2">
+            <Label htmlFor="mfa-backup-code">Código de Backup</Label>
+            <Input
+              id="mfa-backup-code"
+              ref={backupRef}
+              type="text"
+              autoComplete="one-time-code"
+              maxLength={9}
+              placeholder="XXXX-XXXX"
+              value={backupCode}
+              onChange={(e) => {
+                setError('');
+                setBackupCode(e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 9));
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') void handleVerifyBackup();
+              }}
+              className={`text-center text-xl tracking-widest font-mono ${error ? 'border-destructive' : ''}`}
+              disabled={verifying}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'mfa-backup-code-error' : undefined}
+            />
+            {error && (
+              <p id="mfa-backup-code-error" role="alert" className="text-sm text-destructive text-center">
+                {error}
+              </p>
+            )}
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="flex-1"
+                onClick={() => {
+                  setModoBackup(false);
+                  setBackupCode('');
+                  setError('');
+                }}
+                disabled={verifying}
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Voltar
+              </Button>
+              <Button
+                className="flex-1"
+                onClick={handleVerifyBackup}
+                disabled={backupCode.replace(/[^A-Z0-9]/g, '').length < 8 || verifying}
+              >
+                {verifying ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Verificando...
+                  </>
+                ) : (
+                  'Usar código'
+                )}
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground text-center">
+              Use um dos códigos de backup que você salvou. Cada um vale uma vez.
+            </p>
+          </div>
+        ) : (
+        <>
         <div className="space-y-2">
           <Label htmlFor="mfa-code">Código de Verificação</Label>
           <Input
@@ -167,6 +262,22 @@ export function MFAVerify({
         <p className="text-xs text-muted-foreground text-center">
           Abra seu app autenticador e digite o código de 6 dígitos
         </p>
+
+        <Button
+          variant="link"
+          className="w-full text-xs"
+          onClick={() => {
+            setModoBackup(true);
+            setCode('');
+            setError('');
+          }}
+          data-testid="mfa-usar-codigo-backup"
+        >
+          <KeyRound className="w-3.5 h-3.5 mr-1" />
+          Perdi o celular — usar um código de backup
+        </Button>
+        </>
+        )}
       </CardContent>
     </Card>
   );

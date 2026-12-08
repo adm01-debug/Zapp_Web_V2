@@ -10,7 +10,7 @@ import { useSyncExternalStore } from 'react';
  * A chave é só a ação: o provedor vale para o deploy inteiro, não por conexão.
  * Fica guardado na sessão da aba (sessionStorage); fechar a aba zera.
  */
-const ACOES = ['toggle-ephemeral', 'invite-info', 'send-template', 'set-presence'] as const;
+const ACOES = ['toggle-ephemeral', 'invite-info', 'send-template', 'set-presence', 'get-settings'] as const;
 export type AcaoEvolutionGo = typeof ACOES[number];
 
 const CHAVE = 'zapp:evolution-acoes-nao-suportadas';
@@ -37,6 +37,32 @@ export function markUnsupported(acao: AcaoEvolutionGo): void {
   const atual = lerMarcadas();
   if (atual.has(acao)) return;
   marcadas = new Set([...atual, acao]);
+  try {
+    if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(CHAVE, JSON.stringify([...marcadas]));
+  } catch {
+    // Sem sessionStorage: vale só até recarregar a página.
+  }
+  ouvintes.forEach((ouvir) => ouvir());
+}
+
+/**
+ * E43 — marca em bloco as ações que o provedor NO AR não tem.
+ *
+ * Antes, a marca nascia só do erro: em aba nova, o primeiro clique em cada
+ * botão falhava antes de ele sumir. O provedor é decisão de deploy (o mesmo
+ * para todas as conexões) e a Edge o anuncia em `evolution-api/maintenance-status`;
+ * quem chama passa a lista aqui ANTES do primeiro render. Idempotente.
+ *
+ * Recebe `unknown` de propósito: o corpo vem de uma chamada HTTP e uma lista
+ * corrompida não pode ligar marca inexistente.
+ */
+export function markUnsupportedMany(acoes: readonly unknown[]): void {
+  const validas = acoes.filter((x): x is AcaoEvolutionGo => (ACOES as readonly unknown[]).includes(x));
+  if (validas.length === 0) return;
+  const atual = lerMarcadas();
+  const faltando = validas.filter((acao) => !atual.has(acao));
+  if (faltando.length === 0) return;
+  marcadas = new Set([...atual, ...faltando]);
   try {
     if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(CHAVE, JSON.stringify([...marcadas]));
   } catch {

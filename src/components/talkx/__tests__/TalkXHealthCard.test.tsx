@@ -231,6 +231,21 @@ describe('TalkXHealthCard — medições (X148)', () => {
     expect(deriveTalkXHealth({ status: 'paused', pauseReason: 'pausado_pelo_cliente' }).workerState).toBe('paused_manual');
     expect(deriveTalkXHealth({ status: 'sending', lastActivityAt: null, pending: 10 }).workerState).toBe('sending');
   });
+
+  it('o veredito do motor vence a dedução pelas datas (X148/X033)', () => {
+    const recent = new Date().toISOString();
+    // Envio recente, mas o motor diz que a campanha está parada.
+    const stalled = deriveTalkXHealth({ status: 'sending', lastActivityAt: recent, pending: 10, motor: { state: 'stalled' } });
+    expect(stalled.workerState).toBe('stalled');
+    expect(stalled.needsHelp).toBe(true);
+    // Rodada do motor falhou: também é parada, com texto próprio.
+    const failed = deriveTalkXHealth({ status: 'sending', lastActivityAt: recent, pending: 10, motor: { state: 'error' } });
+    expect(failed.workerState).toBe('stalled');
+    expect(failed.label).toContain('rodada do motor falhou');
+    // Motor rodando não inventa parada: a dedução pelas datas continua valendo.
+    const sending = deriveTalkXHealth({ status: 'sending', lastActivityAt: recent, pending: 10, motor: { state: 'running' } });
+    expect(sending.workerState).toBe('sending');
+  });
 });
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -304,6 +319,12 @@ vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
 
 // X144: a saúde que a tela mostra vem do painel do servidor (`health.last_activity_at`).
 vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
+  // X148/X033: o veredito do motor é lido do bloco `motor` do painel — aqui só o
+  // tradutor é reaproveitado; o painel é o fixture do teste.
+  parseTalkXMotorHealth: (motor: { stalled_campaign?: boolean } | null | undefined) =>
+    motor && typeof motor.stalled_campaign === 'boolean'
+      ? { state: motor.stalled_campaign ? 'stalled' : 'running', motor }
+      : null,
   useTalkXMonitorPanel: () => ({
     panel: h.rateError
       ? null
@@ -363,5 +384,64 @@ describe('TalkXLiveMonitor — o card de saúde usa o que a tela carrega (X148)'
     expect(screen.getByText('Enviando normalmente')).toBeTruthy();
     expect(screen.queryByText(/^Envio parado/)).toBeNull();
     expect(screen.getByText('Taxa de envio (por minuto)')).toBeTruthy();
+  });
+});
+
+// X148 — a coluna do servidor. A RPC `talkx_monitor_panel` já classifica o worker
+// (`health.worker_state`) e já emite a recomendação (`health.recommendation_code`);
+// antes disso esses dois campos morriam na borda do hook e o card recalculava tudo
+// no cliente. Estes casos cobrem a ponte.
+describe('TalkXHealthCard — estado do servidor (X148)', () => {
+  it('worker_state do servidor vence a derivação local', () => {
+    const now = Date.now();
+    // Localmente seria "stalled" (sem envio há 40 min, 40 pendentes); o servidor diz
+    // que está pausada automaticamente por janela de envio — e é ele quem manda.
+    renderCard({
+      status: 'paused',
+      lastActivityAt: new Date(now - 40 * MINUTE).toISOString(),
+      pending: 40,
+      nowMs: now,
+      server: { worker_state: 'paused_auto', pause_reason: 'send_window', recommendation_code: 'ok' },
+    });
+
+    expect(screen.getByText(/fora da janela de envio — volta sozinha/)).toBeTruthy();
+    expect(screen.queryByText(/Envio parado/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /Ver o que fazer/ })).toBeNull();
+  });
+
+  it('recommendation_code do servidor vira o alerta e o caminho de ajuda', () => {
+    renderCard({
+      status: 'sending',
+      lastActivityAt: new Date().toISOString(),
+      pending: 10,
+      server: { worker_state: 'stalled', recommendation_code: 'stalled' },
+      onOpenHelp: vi.fn(),
+    });
+
+    expect(screen.getByText(/O envio parou — ver o que fazer/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Ver o que fazer/ })).toBeTruthy();
+  });
+
+  it('recomendação de qualidade aparece sem trocar o selo do ritmo', () => {
+    renderCard({
+      status: 'sending',
+      lastActivityAt: new Date().toISOString(),
+      pending: 10,
+      server: { worker_state: 'sending', recommendation_code: 'high_failure' },
+    });
+
+    expect(screen.getByText(/Muitas falhas nos envios/)).toBeTruthy();
+    expect(screen.getByText('Enviando')).toBeTruthy();
+  });
+
+  it('worker_state fora do vocabulário do servidor cai na regra local', () => {
+    renderCard({
+      status: 'sending',
+      lastActivityAt: new Date().toISOString(),
+      pending: 10,
+      server: { worker_state: 'idle', recommendation_code: null },
+    });
+
+    expect(screen.getByText('Enviando normalmente')).toBeTruthy();
   });
 });

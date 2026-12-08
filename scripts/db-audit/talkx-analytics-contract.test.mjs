@@ -43,11 +43,13 @@ test('Talk X analytics reports read from read_count, keeps delivery/read honest'
   assert.doesNotMatch(analytics, /stats\.sent\s*\*\s*0\.964/);
   assert.doesNotMatch(analytics, /0\.128/);
   assert.doesNotMatch(analytics, /0\.046/);
-  // X186: os degraus do funil saem dos mesmos medidores, e a métrica que a plataforma
-  // ainda não mede (conversão por mensagem) entra NULA — nunca zero.
+  // X186: os degraus do funil saem dos mesmos medidores. Conversão passou a ser medida
+  // pela RPC na X073 (`current.conversions`); campo ausente continua entrando NULO —
+  // nunca zero inventado (A9).
   assert.match(analytics, /label: 'Entregues', value: stats\.delivered/);
   assert.match(analytics, /label: 'Lidas', value: stats\.read/);
-  assert.match(analytics, /label: 'Conversões', value: null/);
+  assert.match(analytics, /label: 'Conversões', value: conversoesAtribuidas/);
+  assert.match(analytics, /analytics\?\.current\?\.conversions === 'number'/);
   assert.match(analytics, /outcomeUnknown = filtered\.reduce/);
 });
 

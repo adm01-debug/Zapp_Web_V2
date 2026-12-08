@@ -11,6 +11,10 @@ vi.mock('@/hooks/team-chat/useDepartmentManagement', () => ({
   useSaveDepartmentWhatsApp: () => ({ mutate: h.salvar, isPending: false }),
 }));
 
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [] }),
+}));
+
 import { DepartmentWhatsAppView } from '@/components/team-chat/department-management/DepartmentWhatsAppView';
 
 // Falha de leitura NAO pode virar formulario no padrao "Nenhum".
@@ -58,7 +62,7 @@ describe('DepartmentWhatsAppView — erro de leitura não vira "Nenhum"', () => 
   });
 
   it('departamento sem configuração de verdade continua mostrando o formulário', () => {
-    h.cred = { data: { mode: 'none', evolution_url: null }, isError: false };
+    h.cred = { data: { mode: 'none', instance_id: null }, isError: false };
     renderizar();
 
     expect(screen.getByText('Modo de integração')).toBeInTheDocument();
@@ -67,7 +71,7 @@ describe('DepartmentWhatsAppView — erro de leitura não vira "Nenhum"', () => 
 
   it('configuração existente continua carregando sem alerta', () => {
     h.cred = {
-      data: { mode: 'evolution', evolution_url: 'https://evo.example.com' },
+      data: { mode: 'evolution', instance_id: 'inst-1' },
       isError: false,
     };
     renderizar();

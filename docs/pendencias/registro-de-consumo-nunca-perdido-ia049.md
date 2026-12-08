@@ -1,6 +1,6 @@
 # IA-049 — Registro de consumo nunca perdido
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -12,29 +12,40 @@ Registro de consumo nunca perdido.
 
 ## Estado real conferido
 
-- **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Outbox durável para ledger de uso
-- **Existe hoje** (evidência da auditoria): Código grava em ai_usage_outbox/outbox_events (_shared/ai-usage.ts:453,675) mas as tabelas não existem (ausentes em supabase/migrations, schema-catalog.json, types.ts); reprocessarLogEssencial (ai-usage.ts:516) sem chamador
-- **Falta**: DDL das 2 tabelas, cron reprocessador, secret AI_OUTBOX_HMAC_SECRET
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+A auditoria de 12/10/2026 dizia que as tabelas do outbox não existiam. Conferência contra o
+repositório atual mostra que **três das quatro lacunas foram fechadas** depois daquele retrato:
 
-## Camadas afetadas
+| Lacuna da auditoria | Situação hoje | Evidência |
+| --- | --- | --- |
+| DDL de `ai_usage_outbox` | existe | `supabase/migrations/20261008210159_ia_usage_outbox_duravel.sql:27` |
+| DDL de `outbox_events` | existe | `supabase/migrations/20261009012702_ia_outbox_stats_hmac.sql:38` |
+| Cron reprocessador | existe | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` (job `ai-usage-outbox-drain`) |
+| `reprocessarLogEssencial` sem chamador | **tem chamador** | `supabase/functions/ai-usage-outbox-drain/index.ts:130` |
+| `AI_OUTBOX_HMAC_SECRET` | **faltava na automação** | criado à mão no Vault por cada ambiente |
 
-banco, functions, UI
+## Lacuna real fechada agora
 
-## Regras de negócio aplicáveis
+`_shared/ai-usage.ts` (`SEGREDO_DA_OUTBOX_DE_IA`, `gravarEstatisticaNaoConfirmada`) é
+**fail-closed**: sem o segredo no Vault, nenhum evento `ia.stats` é assinado nem gravado em
+`outbox_events`. Como o segredo só existia por criação manual, um ambiente novo (ou restaurado)
+perdia silenciosamente **todo** o consumo de IA — exatamente o sintoma que este item deve impedir.
 
-Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
+`supabase/migrations/20261205192000_ia049_outbox_consumo_ia.sql`:
 
-## Raio de impacto
+- semeia `AI_OUTBOX_HMAC_SECRET` em `vault.secrets` com 32 bytes de `gen_random_bytes`, **só se
+  ausente** (idempotente, não rotaciona segredo em uso);
+- guarda de presença para `vault.secrets` / `vault.create_secret` (replay descartável e
+  ambientes sem Vault não quebram);
+- documenta no cabeçalho que o mesmo valor precisa ser gravado como secret das Edge Functions
+  (o runtime lê do `Deno.env`, não do Vault) e o rollback.
 
-Consumo pago pode sumir do relatório quando a gravação falha
+## Verificação
 
-## Dependências
+- `bash scripts/db-audit/replay-local.sh` → **REPLAY=verde**, 1185 ok / 25 falhas esperadas
+  (0 inesperadas) de 1210 migrations, incluindo `20261205192000`.
+- `supabase/functions/_shared/ai-usage.test.ts` — cobre o caminho fail-closed do segredo.
 
-DDL no lote do dia + secret
+## Pendência fora do código (dono)
 
-## Critério de aceite
-
-- Outbox durável para ledger de uso
-- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+Gravar o valor de `AI_OUTBOX_HMAC_SECRET` também como secret das Edge Functions — o código da
+migration não alcança o `Deno.env`.

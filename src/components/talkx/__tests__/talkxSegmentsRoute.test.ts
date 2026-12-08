@@ -59,4 +59,28 @@ describe('Talk X segments route contract (X111)', () => {
     const source = new URL('https://zapp.example/?view=talkx&tab=segments&segment=seg_1&mode=edit&sub=previa');
     expect(formatTalkXSegmentsRoute(source, null)).toBe('/?view=talkx&tab=segments&sub=previa');
   });
+
+  it('X109 carries the audience sub-tab: overlap is read, written and cleared', () => {
+    const overlapUrl = '?view=talkx&tab=segments&segment=seg_1&mode=edit&segsuaba=overlap';
+    expect(parseTalkXSegmentsRoute(overlapUrl)).toEqual({
+      route: { segmentId: 'seg_1', mode: 'edit', subtab: 'overlap' }, needsNormalization: false,
+    });
+    const base = new URL('https://zapp.example/?view=talkx&tab=segments&segment=seg_1&mode=edit');
+    expect(formatTalkXSegmentsRoute(base, { segmentId: 'seg_1', mode: 'edit', subtab: 'overlap' }))
+      .toBe('/?view=talkx&tab=segments&segment=seg_1&mode=edit&segsuaba=overlap');
+    expect(formatTalkXSegmentsRoute(base, { segmentId: 'seg_1', mode: 'edit', subtab: 'preview' }))
+      .toBe('/?view=talkx&tab=segments&segment=seg_1&mode=edit');
+    const overlap = new URL(`https://zapp.example/${overlapUrl}`);
+    expect(formatTalkXSegmentsRoute(overlap, { segmentId: 'seg_1', mode: 'edit', subtab: null }))
+      .toBe('/?view=talkx&tab=segments&segment=seg_1&mode=edit');
+  });
+
+  it('X109 rejects an unknown or duplicated sub-tab', () => {
+    for (const search of [
+      '?view=talkx&tab=segments&segment=seg_1&mode=edit&segsuaba=contatos',
+      '?view=talkx&tab=segments&segment=seg_1&mode=edit&segsuaba=overlap&segsuaba=overlap',
+    ]) {
+      expect(parseTalkXSegmentsRoute(search)).toEqual({ route: null, needsNormalization: true });
+    }
+  });
 });

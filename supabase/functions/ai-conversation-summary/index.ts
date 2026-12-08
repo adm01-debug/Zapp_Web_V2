@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
   const authCheck = await requireAuth(req);
   if (authCheck instanceof Response) return authCheck;
   const __uid = (authCheck as { userId: string }).userId;
-  const __guard = await enforceAiGuards({ functionName: "ai-conversation-summary", userId: __uid, req });
+  const __guard = await enforceAiGuards({ functionName: "ai-conversation-summary", userId: __uid, req, aiPurpose: "summary" });
   if (__guard) return __guard;
 
 

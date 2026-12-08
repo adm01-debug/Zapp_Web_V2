@@ -41,7 +41,14 @@ export interface TalkXMonitorPanelSpark {
 }
 
 export interface TalkXMonitorPanelMotor {
-  [key: string]: unknown;
+  /** `talkx_engine_health.kind = 'stalled_campaign'` para esta campanha. */
+  stalled_campaign?: boolean;
+  /** `kind = 'stale_lease'`: destinatário com reserva vencida (worker morreu no meio). */
+  stale_lease?: boolean;
+  outcome_unknown_24h?: number;
+  failure_rate_15m?: number;
+  /** `kind = 'cron_run'` (global, só admin/supervisor enxerga; senão `unknown`). */
+  cron_status?: string;
 }
 
 export interface TalkXMonitorPanelHealth {
@@ -50,7 +57,44 @@ export interface TalkXMonitorPanelHealth {
   last_activity_at: string | null;
   rate_per_minute: number | null;
   recommendation_code: string;
+  /** X033 — espelho de `talkx_engine_health` (cron do motor). `null` = sem sinal. */
   motor?: TalkXMonitorPanelMotor | null;
+}
+
+/**
+ * X148 — o que o bloco `motor` de `talkx_engine_health` diz sobre o envio desta
+ * campanha. `talkx_engine_health` (X033) é escrita pelo cron do motor e não tinha
+ * leitor: o card de saúde deduzia "Envio parado" só pelas datas dos destinatários.
+ * Sinais ausentes/estranhos viram `null` (o card então usa a dedução local).
+ */
+export interface TalkXMotorHealthSignal {
+  /**
+   * `running` = o motor se declarou vivo na última rodada;
+   * `stalled` = a última rodada do motor acusou a campanha parada;
+   * `paused` = o motor parou a campanha de propósito (pausa automática);
+   * `error` = a última rodada do motor falhou (ou o cron não rodou).
+   */
+  state: 'running' | 'stalled' | 'paused' | 'error';
+  /** Linha crua do motor que gerou a leitura (auditoria/ajuda). */
+  motor: TalkXMonitorPanelMotor;
+}
+
+/**
+ * Lê o bloco `motor` de `talkx_monitor_panel` (espelho de `talkx_engine_health`, X033).
+ * `null` quando não há sinal nenhum para a campanha — aí o card usa a dedução local
+ * pelas datas dos destinatários, que continua valendo.
+ */
+export function parseTalkXMotorHealth(motor: unknown): TalkXMotorHealthSignal | null {
+  if (!motor || typeof motor !== 'object') return null;
+  const row = motor as TalkXMonitorPanelMotor;
+  const cron = String(row.cron_status ?? '').toLowerCase();
+  let state: TalkXMotorHealthSignal['state'];
+  if (row.stalled_campaign === true || row.stale_lease === true) state = 'stalled';
+  else if (cron === 'error' || cron === 'failed') state = 'error';
+  else if (row.stalled_campaign === false) state = 'running';
+  else if (cron === 'ok' || cron === 'running' || cron === 'stalled' || cron === 'degraded') state = 'running';
+  else return null;
+  return { state, motor: row };
 }
 
 export interface TalkXMonitorPanelPayload {

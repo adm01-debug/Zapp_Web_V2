@@ -102,7 +102,7 @@ export function TalkXCampaignLogsCard({
       )}
 
       {!semPermissao && isError && (
-        <TalkXErrorState entity="execuções da campanha" error={error} onRetry={onRetry} />
+        <TalkXErrorState entity="as execuções da campanha" error={error} onRetry={onRetry} />
       )}
 
       {!semPermissao && !isError && isLoading && (

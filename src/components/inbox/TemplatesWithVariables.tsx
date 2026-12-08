@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import { log } from '@/lib/logger';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -30,13 +29,30 @@ function VariableHighlighter({ text, className }: { text: string; className?: st
   );
 }
 
+/**
+ * Aceita as duas formas de template do app: a gravada no banco
+ * (`useMessageTemplates.Template`) e a do editor (`TemplateEditorDialog`). A
+ * lista usa só id/título/conteúdo/categoria/atalho, que existem nos dois.
+ */
+type TemplateDaLista = (Template | import('@/hooks/chat/useMessageTemplates').Template) & {
+  is_global?: boolean;
+  created_at?: string;
+  updated_at?: string;
+};
+
 interface TemplateWithVariablesProps {
-  templates: Template[];
-  onUseTemplate: (content: string, variables: Record<string, string>) => void;
+  templates: TemplateDaLista[];
+  /** Recebe o template usado e o texto JÁ com as variáveis substituídas. */
+  onUseTemplate: (template: TemplateDaLista, contentProcessado: string) => void;
+  /**
+   * Persiste o template na tabela `message_templates` (mesmo caminho do editor
+   * simples). Sem esta prop a aba é somente leitura — nunca fingimos salvar.
+   */
+  onSaveTemplate?: (dados: Partial<Template>) => Promise<void> | void;
   contactData?: { name?: string; company?: string; job_title?: string };
 }
 
-export function TemplatesWithVariables({ templates, onUseTemplate, contactData }: TemplateWithVariablesProps) {
+export function TemplatesWithVariables({ templates, onUseTemplate, onSaveTemplate, contactData }: TemplateWithVariablesProps) {
   const { profile } = useAuth();
   const agentName = profile?.name?.trim() || undefined;
   const [search, setSearch] = useState('');
@@ -54,14 +70,18 @@ export function TemplatesWithVariables({ templates, onUseTemplate, contactData }
 
   const categories = useMemo(() => ['all', ...Array.from(new Set(templates.map(t => t.category)))], [templates]);
 
-  const handleUseTemplate = (template: Template) => {
+  const handleUseTemplate = (template: TemplateDaLista) => {
     const processedContent = replaceVariables(template.content, contactData, undefined, agentName);
-    onUseTemplate(processedContent, {});
+    onUseTemplate(template, processedContent);
     toast.success(`Template "${template.title}" aplicado!`);
   };
 
   const handleSave = async (data: Partial<Template>) => {
-    log.debug('Saving template:', { ...editingTemplate, ...data });
+    if (!onSaveTemplate) {
+      toast.error('Edição de template indisponível nesta tela.');
+      return;
+    }
+    await onSaveTemplate(editingTemplate ? { ...data, id: editingTemplate.id } : data);
     toast.success(editingTemplate ? 'Template atualizado!' : 'Template criado!');
   };
 
@@ -103,7 +123,7 @@ export function TemplatesWithVariables({ templates, onUseTemplate, contactData }
                       <div className="mt-1 text-xs text-muted-foreground line-clamp-2"><VariableHighlighter text={template.content} /></div>
                     </div>
                     <div className={`flex items-center gap-1 ${HOVER_REVEAL_TAP} transition-opacity`}>
-                      <Button variant="ghost" size="icon" aria-label="Editar template" className="h-7 w-7" onClick={() => { setEditingTemplate(template); setEditorOpen(true); }}><Edit2 className="w-3 h-3" /></Button>
+                      <Button variant="ghost" size="icon" aria-label="Editar template" className="h-7 w-7" onClick={() => { setEditingTemplate(template as Template); setEditorOpen(true); }}><Edit2 className="w-3 h-3" /></Button>
                       <Button variant="ghost" size="icon" aria-label="Usar template" className="h-7 w-7" onClick={() => handleUseTemplate(template)}><Copy className="w-3 h-3" /></Button>
                     </div>
                   </div>

@@ -191,6 +191,7 @@ export function setViewParam(view: string, replace = false, entryId?: string, ex
 const UUID_PARAM_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL_PARAM_RE = /^[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+$/;
 const EMAIL_TO_MAX_LENGTH = 254;
+const CRM_SEARCH_MAX_LENGTH = 120;
 
 /**
  * Lista fixa de parâmetros extras aceitos por `navigateToView`: chave → saneador.
@@ -200,6 +201,8 @@ const NAV_PARAM_SANITIZERS: Record<string, (value: string) => string | null> = {
   emailContact: value => (UUID_PARAM_RE.test(value) ? value : null),
   emailTo: value => (value.length <= EMAIL_TO_MAX_LENGTH && EMAIL_PARAM_RE.test(value) ? value : null),
   cid: value => (UUID_PARAM_RE.test(value) ? value : null),
+  // ES-30 — empresa a localizar no CRM 360 (`Abrir no CRM`).
+  crmCompany: value => (value.trim() && value.length <= CRM_SEARCH_MAX_LENGTH ? value.trim() : null),
 };
 
 /**

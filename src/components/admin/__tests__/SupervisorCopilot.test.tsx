@@ -7,7 +7,7 @@ import { appDayStart } from '@/lib/localDay';
 /** Filtros `.gte` recebidos pela tabela `messages` e o resultado devolvido para cada `since`. */
 const mensagens = vi.hoisted(() => ({
   gte: [] as Array<{ column: string; value: string }>,
-  resultado: (_since: string): unknown => ({ count: 42, error: null }),
+  resultado: (_since: string, _lte?: string | null): unknown => ({ count: 42, error: null }),
 }));
 
 /**
@@ -18,6 +18,7 @@ vi.mock('@/integrations/supabase/client', () => {
   const makeBuilder = (result: unknown, onGte?: (column: string, value: string) => void) => {
     const self: Record<string, unknown> = {};
     let since: string | null = null;
+    let lteValue: string | null = null;
     self.select = () => self;
     self.eq = () => self;
     self.gte = (column: string, value: string) => {
@@ -25,9 +26,14 @@ vi.mock('@/integrations/supabase/client', () => {
       onGte?.(column, value);
       return self;
     };
+    // IA-118 — o recorte de expediente fecha a janela com `.lte` (até o fechamento).
+    self.lte = (_column: string, value: string) => {
+      lteValue = value;
+      return self;
+    };
     self.limit = () => self;
     self.then = (resolve: (value: unknown) => unknown) =>
-      Promise.resolve(onGte && since !== null ? mensagens.resultado(since) : result).then(resolve);
+      Promise.resolve(onGte && since !== null ? mensagens.resultado(since, lteValue) : result).then(resolve);
     return self;
   };
 
@@ -136,6 +142,67 @@ describe('SupervisorCopilot (IA-117)', () => {
       expect(sistema).toContain('Mensagens hoje: não medido');
       expect(sistema).not.toContain('Mensagens hoje: 42');
       expect(sistema).not.toContain('Mensagens hoje: 0');
+    });
+  });
+
+  describe('IA-118: recorte "expediente" montado no servidor', () => {
+    // 01/12/2026 12:30 em São Paulo: expediente das 08:00 às 18:00 (11:00Z a 21:00Z).
+    const AGORA = new Date('2026-12-01T15:30:00.000Z');
+    const ABRE = '2026-12-01T11:00:00.000Z';
+    const FECHA = '2026-12-01T21:00:00.000Z';
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(AGORA);
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('mede as mensagens entre a abertura e agora e declara a janela no contexto', async () => {
+      mockRpc({
+        warroom_queue_stats: { data: [FILA], error: null },
+        warroom_agent_today: { data: [AGENTE], error: null },
+        managerial_shift_window: { data: [{ opens_at: ABRE, closes_at: FECHA, is_open_now: true }], error: null },
+      });
+      mensagens.resultado = (since, lte) =>
+        since === ABRE
+          ? { count: 7, error: lte === AGORA.toISOString() ? null : { message: `janela errada: ${lte}` } }
+          : { count: 42, error: null };
+
+      const sistema = await contextoEnviado();
+
+      expect(mensagens.gte).toContainEqual({ column: 'created_at', value: ABRE });
+      expect(sistema).toContain('Período "expediente": expediente de hoje');
+      expect(sistema).toContain('em andamento');
+      expect(sistema).toContain('Mensagens no expediente: 7');
+      expect(sistema).toContain('se disser "expediente"');
+    });
+
+    it('dia sem expediente configurado não vira 09:00–18:00: declara o vazio e não mede', async () => {
+      mockRpc({
+        warroom_queue_stats: { data: [FILA], error: null },
+        warroom_agent_today: { data: [AGENTE], error: null },
+        managerial_shift_window: { data: [], error: null },
+      });
+
+      const sistema = await contextoEnviado();
+
+      expect(sistema).toContain('nenhuma conexão conectada tem horário aberto hoje');
+      expect(sistema).toContain('Mensagens no expediente: não medido');
+      expect(mensagens.gte).not.toContainEqual({ column: 'created_at', value: ABRE });
+    });
+
+    it('erro na janela do servidor não derruba a resposta nem inventa expediente', async () => {
+      mockRpc({
+        warroom_queue_stats: { data: [FILA], error: null },
+        warroom_agent_today: { data: [AGENTE], error: null },
+        managerial_shift_window: { data: null, error: { message: 'permission denied' } },
+      });
+
+      const sistema = await contextoEnviado();
+
+      expect(sistema).toContain('Mensagens no expediente: não medido');
+      expect(sistema).not.toContain('expediente de hoje');
+      expect(sistema).toContain('Mensagens no período: 42');
     });
   });
 

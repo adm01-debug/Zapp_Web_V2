@@ -22,8 +22,7 @@ import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, fmtInt, pct, 
 import { TalkXLiveKpiRow, type TalkXLiveKpiPanel } from './tracking/TalkXLiveKpiRow';
 import { TalkXServerResumePrecheck } from './tracking/TalkXServerResumePrecheck';
 import { useTalkXServerResumePrecheck } from '@/hooks/integrations/useTalkXServerResumePrecheck';
-import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
-import { TalkXQueryBoundary, TalkXEmptyState, TalkXSkeletonRows } from './kit/states';
+import { useTalkXMonitorPanel, parseTalkXMotorHealth } from '@/hooks/integrations/useTalkXMonitorPanel';import { TalkXQueryBoundary, TalkXEmptyState, TalkXSkeletonRows } from './kit/states';
 import { TalkXHealthCard } from './tracking/TalkXHealthCard';
 import { TalkXEngineAlertsCard } from './tracking/TalkXEngineAlertsCard';
 import { campaignPauseReason, talkxStallWindowMs } from './tracking/talkxHealth';
@@ -148,6 +147,12 @@ export function TalkXLiveMonitor({
   // mostraria "Envio parado" para uma campanha que está enviando normalmente.
   const health = monitorPanel?.health ?? null;
   const healthMeasured = !!monitorPanel;
+  // X148/X033: o veredito do motor (`talkx_engine_health`) vem no bloco `motor` do
+  // mesmo painel. Sem ele, o card continua deduzindo pelas datas dos destinatários.
+  const motorHealth = useMemo(
+    () => parseTalkXMotorHealth(monitorPanel?.health?.motor),
+    [monitorPanel?.health?.motor],
+  );
 
   // N-097: pré-checagem de retomada no servidor, só com a campanha pausada (antes do return antecipado).
   const { precheck: serverPrecheck } = useTalkXServerResumePrecheck(campaign ?? null);
@@ -212,7 +217,7 @@ export function TalkXLiveMonitor({
     return (
       <TalkXQueryBoundary
         query={{ isLoading: campaignLoading, isFetching, isError: campaignError, error: campaignErrorObj }}
-        entity="campanhas"
+        entity="as campanhas"
         onRetry={() => refetchCampaign()}
         skeleton={<div className="space-y-4"><div className="h-32 bg-muted rounded-2xl" /><TalkXSkeletonRows rows={3} variant="kpi" /></div>}
         isEmpty={!campaign}
@@ -280,7 +285,7 @@ export function TalkXLiveMonitor({
             <p className="text-sm font-bold text-foreground mb-3">Ritmo de Entrega <span className="text-xs font-normal text-foreground-secondary ml-1">(últimos 60 min · estimado)</span></p>
             <TalkXQueryBoundary
               query={{ isLoading: rateLoading, isError: rateError, error: null }}
-              entity="estimativas de ritmo"
+              entity="o ritmo de entrega"
               onRetry={() => refetchRate()}
               skeleton={<TalkXSkeletonRows rows={3} variant="rail" />}
               isEmpty={chartData.length === 0}
@@ -301,6 +306,10 @@ export function TalkXLiveMonitor({
           </section>
           <TalkXHealthCard
             status={campaign.status}
+            // X148: o estado do worker e a recomendação vêm do bloco `health` da RPC
+            // (`worker_state` + `recommendation_code`); sem o painel, a regra local
+            // classifica os mesmos dados da campanha.
+            server={monitorPanel?.health ?? null}
             pauseReason={campaignPauseReason(campaign)}
             // Sem nenhum envio ainda, a atividade de referência é o próprio início da
             // campanha: parada é não enviar desde que começou.
@@ -311,6 +320,7 @@ export function TalkXLiveMonitor({
             ratePerMinute={healthMeasured ? (health?.rate_per_minute ?? null) : null}
             startedAt={campaign.started_at}
             onOpenHelp={onOpenHelp}
+            motor={motorHealth}
           />
           {/* C-11/X158: `talkx_alerts` era escrita pelo motor e não tinha tela. */}
           <TalkXEngineAlertsCard campaignId={campaignId} />
@@ -353,7 +363,7 @@ export function TalkXLiveMonitor({
           <p className="text-[15px] font-bold text-foreground mb-3">Linha do Tempo Operacional</p>
           <TalkXQueryBoundary
             query={{ isLoading: eventsLoading, isError: eventsError, error: eventsErrorObj }}
-            entity="atividades da campanha"
+            entity="as atividades da campanha"
             onRetry={() => refetchEvents()}
             skeleton={<TalkXSkeletonRows rows={3} />}
             isEmpty={events.length === 0}

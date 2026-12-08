@@ -25,6 +25,10 @@ const cenario = vi.hoisted(() => ({
   erro: null as Error | null,
   /** Cada leitura da trilha: filtro de tipo, fatia pedida. */
   leituras: [] as Array<{ tipos: unknown; tipo: unknown; from: number; to: number }>,
+  /** Cada chamada da RPC `talkx_suppression_activity`: limite e offset. */
+  rpcLeituras: [] as Array<{ limite: number; offset: number }>,
+  /** Erro que a RPC devolve (para provar o estado de erro do card). */
+  rpcErro: null as Error | null,
   /** Linhas de `talkx_blacklist` usadas para achar o contato do evento. */
   linhas: [] as Array<Record<string, unknown>>,
   contatos: [] as Array<Record<string, unknown>>,
@@ -89,7 +93,42 @@ vi.mock('@/integrations/supabase/client', () => {
     self.then = (ok: (v: unknown) => unknown, err?: (e: unknown) => unknown) => resposta().then(ok, err);
     return self;
   };
-  return { supabase: { from: (tabela: string) => cadeia(tabela) } };
+  // X176 — a trilha vem da RPC `talkx_suppression_activity` (evento + ator +
+  // contato numa chamada). O mock monta as linhas do contrato a partir do mesmo
+  // cenário, para o teste continuar provando a TELA.
+  const rotulo = (evento: Record<string, unknown>) => {
+    const tipo = String(evento.event_type);
+    const linha = (cenario.linhas as Array<Record<string, unknown>>).find((l) => l.id === evento.entity_id);
+    const contatoId = (linha?.contact_id as string | null) ?? null;
+    const contato = (cenario.contatos as Array<Record<string, unknown>>).find((c) => c.id === contatoId);
+    return {
+      id: evento.id,
+      event_type: tipo,
+      actor_name: (evento.actor as { name?: string } | null)?.name ?? null,
+      contact_name: (contato?.name as string | null | undefined) ?? null,
+      contact_email: (contato?.email as string | null | undefined) ?? null,
+      contact_phone: (contato?.phone as string | null | undefined) ?? (linha?.phone as string | null | undefined) ?? null,
+      message: (evento.message as string | null) ?? null,
+      created_at: evento.created_at,
+    };
+  };
+  return {
+    supabase: {
+      from: (tabela: string) => cadeia(tabela),
+      rpc: (nome: string, args: Record<string, unknown> = {}) => {
+        if (nome !== 'talkx_suppression_activity') return Promise.resolve({ data: null, error: null });
+        if (cenario.rpcErro) return Promise.resolve({ data: null, error: { message: cenario.rpcErro.message } });
+        const limite = Number(args.p_limite ?? 5);
+        const offset = Number(args.p_offset ?? 0);
+        cenario.rpcLeituras.push({ limite, offset });
+        const eventos = cenario.eventos;
+        return Promise.resolve({
+          data: { total: cenario.total, rows: eventos.slice(offset, offset + limite).map(rotulo) },
+          error: null,
+        });
+      },
+    },
+  };
 });
 
 vi.mock('@/hooks/auth/useAuth', () => ({
@@ -135,6 +174,8 @@ beforeEach(() => {
   cenario.total = 0;
   cenario.erro = null;
   cenario.leituras = [];
+  cenario.rpcLeituras = [];
+  cenario.rpcErro = null;
   cenario.linhas = [];
   cenario.contatos = [];
   cenario.contatosDisponiveis = [];
@@ -168,11 +209,9 @@ describe('X184 · Atividade recente da supressão (TalkXSuppression)', () => {
     montar(<TalkXSuppression />);
     await screen.findByText('Contato adicionado à lista');
 
-    expect(cenario.leituras).toHaveLength(1);
-    expect(cenario.leituras[0].tipos).toEqual([
-      'suppression_add', 'suppression_remove', 'suppression_update', 'suppression_import', 'suppression_export',
-    ]);
-    expect(cenario.leituras[0]).toMatchObject({ from: 0, to: 4, tipo: null });
+    // Uma chamada à RPC, já recortada: a fatia do rail é limite 5 / offset 0.
+    expect(cenario.rpcLeituras).toHaveLength(1);
+    expect(cenario.rpcLeituras[0]).toEqual({ limite: 5, offset: 0 });
   });
 
   it('trilha vazia: "Nenhuma atividade ainda", sem paginação', async () => {
@@ -183,7 +222,7 @@ describe('X184 · Atividade recente da supressão (TalkXSuppression)', () => {
   });
 
   it('erro na trilha: mostra o erro e NÃO o vazio do card', async () => {
-    cenario.erro = new Error('trilha fora do ar X184');
+    cenario.rpcErro = new Error('trilha fora do ar X184');
     montar(<TalkXSuppression />);
     await screen.findByText('Não foi possível carregar a atividade da lista.');
     expect(screen.queryByText('Nenhuma atividade ainda')).toBeNull();
@@ -208,14 +247,14 @@ describe('X184 · Atividade recente da supressão (TalkXSuppression)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ver todas' }));
     // O total vem da CONTAGEM do servidor, não do tamanho da página.
     await screen.findByText('Mostrando 1 a 20 de 45 atividades');
-    expect(cenario.leituras[1]).toMatchObject({ from: 0, to: 19 });
+    expect(cenario.rpcLeituras[1]).toEqual({ limite: 20, offset: 0 });
     const noHistorico = () => within(screen.getByRole('dialog'));
     expect(noHistorico().getByText('contato20@exemplo.com')).toBeTruthy();
     expect(noHistorico().queryByText('contato21@exemplo.com')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: '2' }));
     await screen.findByText('Mostrando 21 a 40 de 45 atividades');
-    await waitFor(() => expect(cenario.leituras[2]).toMatchObject({ from: 20, to: 39 }));
+    await waitFor(() => expect(cenario.rpcLeituras[2]).toEqual({ limite: 20, offset: 20 }));
     expect(noHistorico().getByText('contato21@exemplo.com')).toBeTruthy();
     expect(noHistorico().queryByText('contato1@exemplo.com')).toBeNull();
   });
@@ -225,7 +264,7 @@ describe('X184 · Atividade recente da supressão (TalkXSuppression)', () => {
     cenario.contatosDisponiveis = [{ id: 'c9', name: 'Contato Novo', phone: '5511955556666', company: null }];
     montar(<TalkXSuppression />);
     await screen.findByText('Contato adicionado à lista');
-    expect(cenario.leituras).toHaveLength(1);
+    expect(cenario.rpcLeituras).toHaveLength(1);
 
     fireEvent.click(screen.getByRole('button', { name: /Adicionar contato/ }));
     fireEvent.click(await screen.findByRole('button', { name: /Contato Novo/ }));
@@ -234,6 +273,6 @@ describe('X184 · Atividade recente da supressão (TalkXSuppression)', () => {
     await waitFor(() => expect(cenario.insercoes).toHaveLength(1));
     expect(cenario.insercoes[0]).toMatchObject({ contact_id: 'c9', origin: 'manual' });
     // A trilha é relida depois da mutação terminar: o card não fica com o dado velho.
-    await waitFor(() => expect(cenario.leituras).toHaveLength(2));
+    await waitFor(() => expect(cenario.rpcLeituras).toHaveLength(2));
   });
 });

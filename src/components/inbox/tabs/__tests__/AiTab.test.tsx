@@ -31,6 +31,7 @@ vi.mock('../AssistantAgendaCard', () => ({
 }));
 vi.mock('../../ConversationSummary', () => ({ ConversationSummary: () => <div>mock-summary</div> }));
 vi.mock('../../ObjectionDetector', () => ({ ObjectionDetector: () => <div>mock-objections</div> }));
+vi.mock('../../UniversityHelp', () => ({ UniversityHelp: () => <div>mock-university-help</div> }));
 vi.mock('../../contact-details/AIInsightsWidget', () => ({
   AIInsightsWidget: ({ contactId }: { contactId: string }) => <div>mock-ai-insights {contactId}</div>,
 }));
@@ -107,6 +108,13 @@ describe('AiTab', () => {
   it('produtos vazios mostra o empty state honesto', async () => {
     renderTab();
     expect(await screen.findByText('Nenhum produto cadastrado')).toBeInTheDocument();
+  });
+
+  it('monta a Ajuda dos universitários ao lado do detector de objeções (C16)', () => {
+    renderTab();
+    expect(screen.getByText('Ajuda dos universitários')).toBeInTheDocument();
+    expect(screen.getByText('mock-university-help')).toBeInTheDocument();
+    expect(screen.getByText('mock-objections')).toBeInTheDocument();
   });
 
   it('mostra os cards restaurados "Insights da IA" e "Base de conhecimento"', () => {

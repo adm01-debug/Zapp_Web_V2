@@ -16,6 +16,7 @@ import { useAgentReassignment } from '@/hooks/crm/useAgentReassignment';
 import {
   QUEUE_REBALANCE_CRON_MINUTES,
   useQueueRebalanceAuto,
+  useQueueRebalanceCronRuns,
 } from '@/hooks/crm/useQueueRebalanceAuto';
 import { UserMinus, Scale, Loader2, Bot, BotOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -32,6 +33,8 @@ interface AgentReassignmentPanelProps {
 export function AgentReassignmentPanel({ className }: AgentReassignmentPanelProps) {
   const { reassignAbsent, reassignOverloaded, isLoading } = useAgentReassignment();
   const { data: auto, isLoading: carregandoAuto } = useQueueRebalanceAuto();
+  const { data: cronRuns, isLoading: carregandoCron } = useQueueRebalanceCronRuns(!!auto?.enabled);
+  const ultimaExecucao = cronRuns?.[0] ?? null;
   const [confirming, setConfirming] = useState<BulkAction | null>(null);
 
   const isAbsent = confirming === 'absent';
@@ -83,6 +86,46 @@ export function AgentReassignmentPanel({ className }: AgentReassignmentPanelProp
           )}
         </p>
 
+        {/* PAR-078: prova de que o cron executou. Sem isso a frase acima é promessa
+            — o job ficou 288/288 execuções falhando e ninguém percebeu. */}
+        {auto?.enabled && (
+          <p
+            className={cn(
+              'flex items-start gap-1.5 text-[11px] leading-snug',
+              ultimaExecucao?.status === 'succeeded'
+                ? 'text-muted-foreground'
+                : 'text-[hsl(var(--warning-text))]',
+            )}
+            data-testid="rebalanceamento-ultima-execucao"
+          >
+            {carregandoCron ? (
+              <>
+                <Loader2 className="mt-0.5 h-3 w-3 shrink-0 animate-spin" />
+                Verificando a última execução…
+              </>
+            ) : !cronRuns || cronRuns.length === 0 ? (
+              <>
+                <BotOff className="mt-0.5 h-3 w-3 shrink-0" />
+                Nenhuma execução registrada — o agendamento pode não estar ativo.
+              </>
+            ) : ultimaExecucao?.status === 'succeeded' ? (
+              <>
+                <Bot className="mt-0.5 h-3 w-3 shrink-0 text-success" />
+                Última execução deu certo
+                {ultimaExecucao.startTime
+                  ? ` em ${new Date(ultimaExecucao.startTime).toLocaleString('pt-BR')}`
+                  : ''}
+                .
+              </>
+            ) : (
+              <>
+                <BotOff className="mt-0.5 h-3 w-3 shrink-0" />
+                Última execução falhou
+                {ultimaExecucao?.returnMessage ? `: ${ultimaExecucao.returnMessage}` : ''}
+              </>
+            )}
+          </p>
+        )}
         <div className="flex gap-2">
         <Tooltip>
           <TooltipTrigger asChild>

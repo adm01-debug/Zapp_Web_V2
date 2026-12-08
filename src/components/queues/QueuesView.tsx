@@ -147,6 +147,7 @@ export function QueuesView() {
         {queues.map((queue) => (
           <QueueCard key={queue.id} queue={queue} alertCount={getQueueAlertCount(queue.id)}
             espera={esperaPorFila[queue.id]} esperaCarregando={esperaCarregando} esperaErro={esperaErro}
+            overflowQueueName={queue.overflow_queue_id ? (queues.find((q) => q.id === queue.overflow_queue_id)?.name ?? null) : null}
             onAddMember={(q) => { setSelectedQueue(q); setAddMemberDialogOpen(true); }}
             onRemoveMember={(queueId, profileId) => removeMember(queueId, profileId)}
             onSetGoals={(q) => { setSelectedQueue(q); setGoalsDialogOpen(true); }}

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Search, Radar, GraduationCap, FileText, Info, Loader2 } from 'lucide-react';
 import { VisionIcon } from '../ai-tools/VisionIcon';
+import { KeyboardShortcutsHelp } from '../KeyboardShortcutsHelp';
 
 type ActiveTool = 'chatSearch' | 'objections' | 'university' | 'aiAssistant' | 'summary' | null;
 
@@ -74,6 +75,9 @@ export function ChatHeaderToolbar({
       {onToggleDetails && (
         <ToolButton icon={<Info className="w-[18px] h-[18px]" />} label="Detalhes do contato" active={showDetails} onClick={onToggleDetails} badge={!showDetails} />
       )}
+      {/* A11Y-13: a ajuda de atalhos existia só como componente + teste
+          (`KeyboardShortcutsHelp.aria.test.tsx`) e não tinha entrada na tela. */}
+      <KeyboardShortcutsHelp />
     </>
   );
 }

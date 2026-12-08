@@ -15,6 +15,7 @@
 | Monitor | `src/components/multiplix/MultiplixMonitor.tsx` | Progresso ao vivo, lista de destinatários, pausar/retomar/cancelar |
 | Conexão de envio (F60) | `src/components/multiplix/MultiplixConnectionPicker.tsx` | Escolhe a conexão do disparo ("Automática" por padrão); lista só conexões `connected`, filtra por fila para quem não é admin/supervisor e avisa quando o texto passa do `max_chars` declarado |
 | Públicos salvos (F75) | `src/components/multiplix/MultiplixSavedAudiences.tsx` | Região 01: lista/aplica públicos do próprio dono (`audience.apply`, respeitando exclusões e o teto de 10.000) e salva como lista ou regra (`audience.save`, só admin/supervisor) |
+| Revisão e prévia (F79) | `src/components/multiplix/MultiplixReviewPanel.tsx` | Região 03 com dado real da edge: quem recebe (`eligibility.summary`), o que está errado (`validate`) e o texto exato que sai (`preview`) — cada seção mostra carregando, erro com "tentar de novo" ou o dado, nunca valor inventado |
 
 ## Front — dados (hooks e lib)
 

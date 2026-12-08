@@ -26,12 +26,22 @@ const authState = vi.hoisted(() => ({
 const sendMutateAsync = vi.hoisted(() => vi.fn());
 const toastError = vi.hoisted(() => vi.fn());
 
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    storage: { from: storageMocks.storageFrom },
-    from: vi.fn(),
-  },
-}));
+vi.mock('@/integrations/supabase/client', () => {
+  // F85: o painel abre o canal de "digitando" (useTeamTyping) — este teste monta
+  // o painel para provar o locator de mídia, então o mock precisa do canal.
+  const canal: Record<string, unknown> = {};
+  canal.on = () => canal;
+  canal.subscribe = () => canal;
+  canal.send = vi.fn(() => Promise.resolve('ok'));
+  return {
+    supabase: {
+      storage: { from: storageMocks.storageFrom },
+      from: vi.fn(),
+      channel: () => canal,
+      removeChannel: () => Promise.resolve('ok'),
+    },
+  };
+});
 
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ profile: authState.profile }),

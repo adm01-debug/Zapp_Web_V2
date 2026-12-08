@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useRef } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Message } from '@/types/chat';
 // CV-061 — ghost text overlay (texto fantasma)
@@ -6,6 +6,8 @@ import { GhostTextOverlay, GhostTextHint } from '@/components/copilot/GhostTextO
 // CV-063..070 — painel RADAR da Fase 7 (respostas sugeridas, ditado, sugestão de anexo)
 import { RadarPhase7Panel } from '@/components/copilot/RadarPhase7Panel';
 import { RadarPhase8to15Panel } from '@/components/copilot/RadarPhase8to15Panel';
+// CV-125-140 — treino, role-play, funil e melhoria continua
+import { RadarLearningPanel } from '@/components/copilot/RadarLearningPanel';
 import type { QuickReplyTemplate } from '@/hooks/chat/useQuickReplies';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -20,6 +22,7 @@ import { SlashCommands, SlashCommand } from '../SlashCommands';
 import { AudioRecorder } from '../AudioRecorder';
 import { FileUploaderRef } from '../FileUploader';
 import { SecondaryToolbar, TertiaryToolsMenu } from './ChatInputToolbars';
+import { AutomationSuggestionsBar } from './AutomationSuggestionsBar';
 import { StickerPicker } from '../StickerPicker';
 import { CustomEmojiPicker } from '../CustomEmojiPicker';
 import { RichTextToggle } from './RichTextToolbar';
@@ -31,6 +34,7 @@ import { InputPreviewBars } from './InputPreviewBars';
 import { useChatInputLogic, setNativeValue } from './useChatInputLogic';
 import { ConnectionHealthBanner } from './ConnectionHealthBanner';
 import { useConnectionHealthBanner } from '@/hooks/inbox/useConnectionHealthBanner';
+import { useMensagemBloqueadaPorManutencao } from '@/hooks/inbox/useMensagemBloqueadaPorManutencao';
 import { RadarBoundary } from '@/components/inbox/copilot/RadarBoundary';
 
 // CV-051..060 — painel RADAR ao vivo (Fases 4-6), sob demanda. Sem sessao do motor
@@ -115,6 +119,9 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     conversationId = '',
   } = props;
 
+  // CV-125-140 — painel de aprendizado (treino, role-play, funil, melhoria)
+  const [learningOpen, setLearningOpen] = useState(false);
+
   // CV-063..070 — entradas do painel RADAR Fase 7
   const radarMessages = useMemo(
     () => messages.slice(-20).map((m) => ({ content: m.content ?? '', sender: m.sender })),
@@ -161,6 +168,9 @@ export function ChatInputArea(props: ChatInputAreaProps) {
   }, [ultimaMensagemEm]);
 
   const connectionBanner = useConnectionHealthBanner(instanceName);
+  // E02 — janela de manutenção do WhatsApp: trava o envio com o motivo em vez de
+  // deixar o agente apertar Enter e a mensagem sumir sem explicação.
+  const manutencao = useMensagemBloqueadaPorManutencao(true);
 
 
   const logic = useChatInputLogic({
@@ -248,6 +258,27 @@ export function ChatInputArea(props: ChatInputAreaProps) {
       )}
 
       {!logic.isMobile && !editingMessage && (
+        <>
+          <div className="px-4">
+            <button
+              type="button"
+              onClick={() => setLearningOpen((v) => !v)}
+              aria-expanded={learningOpen}
+              className="text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+            >
+              {learningOpen ? 'Ocultar treino do RADAR' : 'Treino, role-play e funil do RADAR'}
+            </button>
+          </div>
+          {learningOpen && (
+            <RadarLearningPanel
+              className="mx-4 mt-1"
+              vendorId={contactId || 'default'}
+            />
+          )}
+        </>
+      )}
+
+      {!logic.isMobile && !editingMessage && (
         <RadarPhase8to15Panel
           className="px-4 pt-2"
           lastClientMessage={lastClientMessage ?? ''}
@@ -283,6 +314,14 @@ export function ChatInputArea(props: ChatInputAreaProps) {
 
         <SlashCommands inputValue={inputValue} onSelectCommand={onSlashCommand} onClose={onCloseSlashCommands} isOpen={showSlashCommands} />
 
+        {!editingMessage && (
+          <AutomationSuggestionsBar
+            contactId={contactId}
+            lastInboundMessageId={lastContactMessageId}
+            onSelect={(text) => setNativeValue(inputRef, text)}
+          />
+        )}
+
         {/* Regra dos três níveis (regras.md §4.2): o atendente sempre sabe que a conexão caiu. */}
         <ConnectionHealthBanner banner={connectionBanner} />
 
@@ -309,11 +348,23 @@ export function ChatInputArea(props: ChatInputAreaProps) {
                 ghostSuffix={ghostSuffix}
                 hidden={!ghostSuffix}
               />
+              {/* E02 — aviso da janela de manutenção, com o fim no fuso do app */}
+              {manutencao.bloqueada && manutencao.motivo && (
+                <div
+                  data-testid="manutencao-composer-banner"
+                  role="status"
+                  className="mb-1 px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300"
+                >
+                  {manutencao.motivo}
+                </div>
+              )}
               <textarea ref={inputRef} value={inputValue}
                 onChange={(e) => { onInputChange(e); checkForMention(e.target.value, e.target.selectionStart ?? 0); }}
                 onKeyDown={(e) => {
                   // CV-061 — intercepta Tab/Esc para o ghost text antes de repassar
                   if (onGhostKeyDown?.(e as React.KeyboardEvent<HTMLTextAreaElement>)) return;
+                  // E02 — dentro da janela de manutenção o Enter não envia; o rascunho fica.
+                  if (manutencao.bloqueada && e.key === 'Enter' && !e.shiftKey) return;
                   onKeyDown(e);
                 }}
                 onBlur={onBlur} onPaste={logic.handlePaste}
@@ -387,7 +438,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button onClick={logic.handleSendWithAnimation}
-                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending}
+                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending || manutencao.bloqueada}
                 size="icon"
                 className={cn("w-11 h-11 rounded-[10px] shrink-0 disabled:opacity-40 touch-manipulation active:scale-95 transition-all",
                   "bg-primary hover:bg-primary/90 text-primary-foreground",

@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Gift, Trophy, Star, Medal, Target, Zap, Crown, Flame, Award } from 'lucide-react';
 
-interface Achievement {
+export interface Achievement {
   id: string;
   name: string;
   description: string;
@@ -30,14 +30,20 @@ const rarityConfig = {
 interface AchievementDetailDialogProps {
   achievement: Achievement | null;
   onClose: () => void;
-  onClaim: (achievement: Achievement) => void;
+  /** Só oferecido quando a conquista ainda PODE ser reivindicada (ver `isUnlocked && isNew`). */
+  onClaim?: (achievement: Achievement) => void;
 }
 
+/**
+ * A UI só oferece o botão de reivindicar quando a conquista está desbloqueada e
+ * ainda não foi reivindicada (`isUnlocked && isNew`) E existe `onClaim` — nunca
+ * renderizamos botão que não faz nada.
+ */
 export function AchievementDetailDialog({ achievement, onClose, onClaim }: AchievementDetailDialogProps) {
   if (!achievement) return null;
 
-  const Icon = iconMap[achievement.icon];
-  const rarity = rarityConfig[achievement.rarity];
+  const Icon = iconMap[achievement.icon] ?? Award;
+  const rarity = rarityConfig[achievement.rarity] ?? rarityConfig.common;
 
   return (
     <Dialog open={!!achievement} onOpenChange={() => onClose()}>
@@ -63,17 +69,17 @@ export function AchievementDetailDialog({ achievement, onClose, onClaim }: Achie
             <Badge variant="secondary"><Gift className="h-3 w-3 mr-1" />{achievement.xpReward} XP</Badge>
           </div>
 
-          {!achievement.isUnlocked && (
+          {!achievement.isUnlocked && achievement.target > 0 && (
             <div>
               <div className="flex items-center justify-between text-sm mb-2">
                 <span className="text-muted-foreground">Progresso</span>
                 <span>{achievement.progress}/{achievement.target}</span>
               </div>
-              <Progress value={(achievement.progress / achievement.target) * 100} aria-label={`Progresso de ${achievement.name}`} className="h-3" />
+              <Progress value={Math.min(100, Math.max(0, (achievement.progress / achievement.target) * 100))} aria-label={`Progresso de ${achievement.name}`} className="h-3" />
             </div>
           )}
 
-          {achievement.isUnlocked && achievement.isNew && (
+          {achievement.isUnlocked && achievement.isNew && onClaim && (
             <Button className="w-full" onClick={() => { onClaim(achievement); onClose(); }}>
               <Gift className="h-4 w-4 mr-2" />Reivindicar Recompensa
             </Button>

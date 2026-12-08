@@ -15,6 +15,14 @@
  *   deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/copilot-live/index.test.ts
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { setAiHostResolverForContracts } from "../_shared/ai-provider-egress.ts";
+
+// IA-016 — o adaptador do provedor sai por `validatedAiFetch`, que resolve o DNS do
+// endpoint (anti-rebinding). Este contrato roda com `--allow-net=127.0.0.1` (sem DNS
+// público) e o endpoint do provedor aqui é dublado, então a resolução é FIXADA num IP
+// público. A política de egress continua aplicada: o endereço ainda passa por
+// `isBlockedIpAddress`; só a consulta DNS deixa de depender da rede do CI.
+setAiHostResolverForContracts(() => Promise.resolve(["93.184.216.34"] as const));
 
 // ─── captura do handler pelo servidor do std (listener e conexão falsos) ─────
 
@@ -188,6 +196,8 @@ async function cenario<T>(rotas: Rotas, fn: (calls: Chamada[]) => Promise<T>): P
       return Promise.resolve(json([{ assigned_to: rotas.responsavelDoContato ?? PERFIL_ID }]));
     }
     if (url.includes("/rest/v1/copilot_insights")) return Promise.resolve(new Response(null, { status: 201 }));
+    // IA-058: guard pergunta se a capacidade está pausada — liberada neste cenário.
+    if (url.includes("/rpc/ai_capability_blocked")) return Promise.resolve(json(false, 200));
     if (url.includes("/rest/v1/rpc/")) return Promise.resolve(json({ code: "PGRST000", message: "rpc indisponivel no stub" }, 400));
     if (url.includes("/rest/v1/feature_flags")) {
       // enforceAiGuards (ai-feature-flags.ts): .maybeSingle() — ausência da

@@ -68,6 +68,12 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', async () => {
   };
 });
 
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 import { MultiplixDispatchEdgeError } from '@/hooks/integrations/useMultiplixDispatches';
 
@@ -100,6 +106,11 @@ beforeEach(() => {
   };
   h.skippedCountError = false;
 });
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — estado de erro do disparo (F80)', () => {
   it('mostra o erro legivel e a saida quando a leitura do disparo falha (nunca o skeleton eterno)', () => {

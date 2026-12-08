@@ -11,6 +11,9 @@ import { useTalkXTemplates, type TalkXTemplate } from '@/hooks/integrations/useT
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 import { TalkXTemplateImportDialog } from './TalkXTemplateImportDialog';
 import { TalkXTemplateTestDialog } from './TalkXTemplateTestDialog';
+import { TalkXTemplateApprovalControl } from './TalkXTemplateApprovalControl';
+import { RowActionsMenu } from './kit/table';
+import { templateActionsMenu } from './templateActionsMenu';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import {
   serializeTemplatesToCsv, serializeTemplatesToJson, downloadTemplateFile,
@@ -85,7 +88,7 @@ function resumoVariaveis(content: string): string | null {
 }
 
 export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onOpenMonitor }: Props) {
-  const { templates, isLoading, isError, error, refetch, createTemplate, updateTemplate, deleteTemplate, duplicateTemplate, archiveTemplate, conversion: conversionFromHook } = useTalkXTemplates();
+  const { templates, isLoading, isError, error, refetch, createTemplate, updateTemplate, deleteTemplate, duplicateTemplate, archiveTemplate, setTemplateStatus, conversion: conversionFromHook } = useTalkXTemplates();
   // O teste de envio é do `talkx-send` (`action=test`), que só aceita admin/supervisor.
   const { isAdmin, isSupervisor } = useUserRole();
   const canTest = isAdmin || isSupervisor;
@@ -366,6 +369,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
         editing={route.templateId === 'new' ? null : routedTemplate}
         initialTtab={route.ttab}
         onActiveTemplateChange={mirrorEditorTemplate}
+        onApprovalStatus={(id, status, reason) => setTemplateStatus.mutate({ id, status, reason })}
         onClose={closeEditor}
         onOpenMonitor={onOpenMonitor}
       />
@@ -629,12 +633,13 @@ function TemplateCard({ t, selected, onClick, onEdit, onDuplicate, onDelete, onU
         <p className="text-2xs text-muted-foreground mt-1 truncate" title={`Atualizado em ${fmtDateTime(t.updated_at)}`}>Atualizado em {fmtDateTime(t.updated_at)}</p>
         <div className="flex items-center gap-2 mt-3 pt-3 border-t border-border/50">
           <button type="button" disabled={!aprovado} title={motivoBloqueio} onClick={(e) => { e.stopPropagation(); onUse(); }} className="h-8 px-3 rounded-lg bg-primary text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed">Usar template</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); onEdit(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label="Editar"><Pencil className="w-3.5 h-3.5" /></button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); onDuplicate(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label="Duplicar"><Copy className="w-3.5 h-3.5" /></button>
-          {onTest && <button type="button" onClick={(e) => { e.stopPropagation(); onTest(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label="Testar"><Send className="w-3.5 h-3.5" /></button>}
-          <button type="button" onClick={(e) => { e.stopPropagation(); onArchive(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label={t.archived_at ? 'Desarquivar' : 'Arquivar'} title={t.archived_at ? 'Voltar para a lista ativa' : 'Tirar da lista ativa sem apagar'}>{t.archived_at ? <ArchiveRestore className="w-3.5 h-3.5" /> : <Archive className="w-3.5 h-3.5" />}</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); onDelete(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-dash-red/10 hover:text-dash-red ml-auto" aria-label="Excluir"><Trash2 className="w-3.5 h-3.5" /></button>
           <span className="text-3xs text-muted-foreground" title={`${fmtInt(t.use_count)} campanhas lançadas com este template`}>{fmtInt(t.use_count)} usos</span>
+          <div className="ml-auto" onClick={(e) => e.stopPropagation()}>
+            <RowActionsMenu
+              label={`Ações de ${t.name}`}
+              actions={templateActionsMenu({ t, onEdit, onDuplicate, onDelete, onUse, onArchive, onTest, canTest: !!onTest })}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -682,11 +687,13 @@ export function TemplateListItem({ t, selected, onClick, onEdit, onDuplicate, on
       </div>
       <div className="flex items-center gap-1 shrink-0">
         <button type="button" disabled={!aprovado} title={aprovado ? undefined : 'Só templates aprovados podem ser usados em campanhas'} onClick={(e) => { e.stopPropagation(); onUse(); }} className="h-7 px-2.5 rounded-lg bg-primary text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed">Usar</button>
-        <button type="button" onClick={(e) => { e.stopPropagation(); onEdit(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label="Editar"><Pencil className="w-3 h-3" /></button>
-        <button type="button" onClick={(e) => { e.stopPropagation(); onDuplicate(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label="Duplicar"><Copy className="w-3 h-3" /></button>
-        {onTest && <button type="button" onClick={(e) => { e.stopPropagation(); onTest(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label="Testar"><Send className="w-3 h-3" /></button>}
-        <button type="button" onClick={(e) => { e.stopPropagation(); onArchive(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label={t.archived_at ? 'Desarquivar' : 'Arquivar'} title={t.archived_at ? 'Voltar para a lista ativa' : 'Tirar da lista ativa sem apagar'}>{t.archived_at ? <ArchiveRestore className="w-3 h-3" /> : <Archive className="w-3 h-3" />}</button>
-        <button type="button" onClick={(e) => { e.stopPropagation(); onDelete(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-dash-red/10 hover:text-dash-red" aria-label="Excluir"><Trash2 className="w-3 h-3" /></button>
+        {/* X090 — as cinco ações soltas viraram o menu ⋮ único. */}
+        <div onClick={(e) => e.stopPropagation()}>
+          <RowActionsMenu
+            label={`Ações de ${t.name}`}
+            actions={templateActionsMenu({ t, onEdit, onDuplicate, onDelete, onUse, onArchive, onTest, canTest: !!onTest })}
+          />
+        </div>
       </div>
     </div>
   );

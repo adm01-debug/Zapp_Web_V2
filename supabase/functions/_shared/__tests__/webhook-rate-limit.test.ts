@@ -24,6 +24,9 @@ const ENV = {
   WHATSAPP_APP_SECRET: "segredo-de-teste",
   BITRIX_WEBHOOK_URL: "https://bitrix.stub/rest/1/abc",
   SYNC_CALLS_SHARED_SECRET: "segredo-dedicado-do-n8n-de-teste",
+  // Onda 0 (G0 jurídico) desliga o Bitrix24 por padrão. Aqui se prova o limiter,
+  // que roda ANTES do desligamento: com `false` o fluxo normal continua alcançável.
+  BITRIX_INTEGRACAO_DESATIVADA: "false",
 };
 
 interface Chamada {
@@ -225,9 +228,26 @@ Deno.test("sync-call-records (A-056): o segredo dedicado passa do gate do Bearer
     const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.44", {
       authorization: `Bearer ${ENV.SYNC_CALLS_SHARED_SECRET}`,
     }));
+    // Sem a chave de teste, o 410 de "integração desativada" (onda 0) já prova que o
+    // gate do Bearer foi vencido; com a chave, o fluxo normal não pode dar 401.
     assert(res.status !== 401, `esperava passar do gate, veio ${res.status}`);
     await res.body?.cancel();
   });
+});
+
+Deno.test("sync-call-records (onda 0): sem a chave de religação, a integração responde 410 antes do limiter", async () => {
+  const original = Deno.env.get("BITRIX_INTEGRACAO_DESATIVADA");
+  Deno.env.delete("BITRIX_INTEGRACAO_DESATIVADA");
+  const stub = stubFetch(true);
+  try {
+    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.45"));
+    assertEquals(res.status, 410);
+    await res.body?.cancel();
+    assertEquals(stub.calls.length, 0, "desligada não consulta limiter nem Bitrix");
+  } finally {
+    stub.restore();
+    if (original !== undefined) Deno.env.set("BITRIX_INTEGRACAO_DESATIVADA", original);
+  }
 });
 
 Deno.test("sync-call-records: limiter liberando -> segue até o gate do Bearer (401 sem token)", async () => {

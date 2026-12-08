@@ -102,6 +102,7 @@ import { releaseBudget, reserveBudget, settleBudget } from "./ai-budget.ts";
 import {
   validateAiProviderEndpoint,
   validateAiProviderSecretBinding,
+  type AiHostResolver,
 } from "./ai-provider-egress.ts";
 import { admitAiProviderCall } from "./ai-circuit.ts";
 import { isAiProviderEnabled } from "./ai-feature-flags.ts";
@@ -217,6 +218,30 @@ export const AI_REQUEST_ERROR_STATUS = "request_error";
  * chamou.
  */
 export const AI_DISABLED_STATUS = "denied";
+
+/**
+ * `status` do ledger para tentativa NEGADA pela RESERVA de orçamento (IA-044): o
+ * teto de reservas vivas do dono estourou, então o provedor NUNCA foi chamado.
+ *
+ * Antes esta linha era gravada como `'error'`, e isso causava três defeitos de uma
+ * vez, todos medidos em produção em 02/12/2026 (7 dias de `ai_usage_logs`:
+ * 3.574 negações de orçamento, 3.009 bloqueios de circuito e apenas 4 erros reais
+ * de provedor no `copilot-live`):
+ *
+ *  1. o circuito (IA-050) conta `'error'` como desfecho de provedor, então 5
+ *     negações seguidas ABRIAM o circuito do provedor — exatamente o que o
+ *     comentário de `AI_CIRCUIT_OPEN_STATUS` diz que não pode acontecer, e com o
+ *     mesmo efeito de travar: `circuit_open` é ignorado na derivação, então só um
+ *     `success` fecha — e o orçamento negava quase todos;
+ *  2. `linhaConsomeQuota` (`ai-usage.ts`) isenta só os status "sem chamada ao
+ *     provedor", então a negação CONSUMIA a cota diária de quem chamou, por uma
+ *     chamada que não aconteceu;
+ *  3. o relatório contava a negação como falha de provedor.
+ *
+ * `budget_denied` já estava no vocabulário de `STATUS_SEM_CHAMADA` (`ai-usage.ts`)
+ * — faltava usá-lo aqui.
+ */
+export const AI_BUDGET_DENIED_STATUS = "budget_denied";
 
 /**
  * Código estável do bloqueio por provedor DESLIGADO (SL-010 / IA-009 §2.2).
@@ -428,6 +453,13 @@ export interface GenerateParams {
    * `DEFAULT_AI_BUDGET_TOKENS`. `<= 0` DESLIGA a reserva e a IA segue.
    */
   budgetTokens?: number;
+  /**
+   * IA-016 — resolver DNS do egress validado. Ausente em produção (o
+   * `validatedAiFetch` usa `denoAiHostResolver`); o contrato offline injeta um
+   * resolver fixo porque um endpoint de teste não existe em DNS. A política de
+   * egress não muda: só a consulta DNS deixa de depender da rede do CI.
+   */
+  dns?: AiHostResolver;
 }
 
 /** Desfecho da chamada, com a mesma forma que o consumidor antigo já tratava. */
@@ -593,6 +625,8 @@ interface DispatchArgs {
   extraBody: Record<string, unknown> | null;
   temperature: number | null;
   timeoutMs: number;
+  /** IA-016 - resolver DNS do egress validado; injetavel para contrato sem rede. */
+  dns?: AiHostResolver;
 }
 
 /**
@@ -617,7 +651,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
           model: args.model ?? undefined,
           tools,
           toolChoice,
-          options: { timeoutMs: args.timeoutMs },
+          options: { timeoutMs: args.timeoutMs, dns: args.dns },
         });
     }
     case "openai_compatible":
@@ -645,7 +679,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
           tools,
           toolChoice,
           config,
-          options: { timeoutMs: args.timeoutMs },
+          options: { timeoutMs: args.timeoutMs, dns: args.dns },
         });
     }
     case "custom_webhook": {
@@ -678,7 +712,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
       // IA-041: o webhook recebe o MESMO prazo por capacidade dos demais ramos
       // (interface congelada `options?: { timeoutMs?: number }`), fechando o teto
       // que antes não existia neste ramo.
-      return () => callCustomWebhook({ endpoint, apiKey, messages: args.messages, config, options: { timeoutMs: args.timeoutMs } });
+      return () => callCustomWebhook({ endpoint, apiKey, messages: args.messages, config, options: { timeoutMs: args.timeoutMs, dns: args.dns } });
     }
     case "custom_agent":
       // Tipo sem caminho de chamada neste módulo: falha explícita, nunca um chute.
@@ -1025,6 +1059,7 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
       extraBody,
       temperature,
       timeoutMs,
+      dns: params.dns,
     });
   } catch (err) {
     if (err instanceof ProviderConfigError) {
@@ -1070,7 +1105,8 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
     const motivo = `Orcamento de IA esgotado para ${functionName} (${reserva.usedTokens}/${reserva.limitTokens} tokens).`;
     await logUsage({
       model,
-      status: "error",
+      // NÃO é `'error'`: o provedor não foi chamado. Ver `AI_BUDGET_DENIED_STATUS`.
+      status: AI_BUDGET_DENIED_STATUS,
       errorMessage: motivo,
       providerId,
       providerName,

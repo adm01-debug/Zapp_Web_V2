@@ -1,6 +1,6 @@
 # TL-099 — Revogar token GitHub vazado
 
-- **Estado**: BLOQUEADO
+- **Estado**: BLOQUEADO — **reverificado em 07/12/2026**: não há token GitHub válido no repositório nem na `main`; a única ocorrência de `ghp_` é o marcador sintético de teste `scripts/ci/edge-coverage-authz.unit.mjs:412`. A revogação do PAT antigo é ação de painel do dono (GitHub → Settings → Developer settings), não do código.
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.6 Pendências do Dono (08/10) — itens da área
 
