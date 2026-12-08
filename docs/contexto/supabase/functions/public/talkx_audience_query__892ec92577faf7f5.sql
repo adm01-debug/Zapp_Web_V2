@@ -27,7 +27,6 @@ DECLARE
   v_threshold timestamptz;
   v_days integer;
   v_respect boolean := COALESCE(p_respect_suppression, true);
-  v_require_granted boolean;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'talkx_audience_authentication_required' USING ERRCODE = '42501';
@@ -37,20 +36,6 @@ BEGIN
 
   IF p_contact_ids IS NOT NULL THEN
     v_where := v_where || format(' AND c.id = ANY(%L::uuid[])', p_contact_ids);
-  END IF;
-
-  -- X032 (N10): quem pediu para sair NUNCA volta a audiencia. O filtro e mandatorio e
-  -- independe das regras do usuario; NULL (desconhecido) continua entrando.
-  v_where := v_where || ' AND c.consent_status IS DISTINCT FROM ''revoked''';
-
-  -- X032: modo estrito opcional. Padrao DESLIGADO — so passou a existir a coluna agora e
-  -- a base inteira esta 'unknown'; ligar por padrao zeraria a audiencia.
-  SELECT COALESCE((settings.value #>> '{}')::boolean, false)
-    INTO v_require_granted
-    FROM public.talkx_settings AS settings
-   WHERE settings.key = 'require_granted_consent';
-  IF v_require_granted IS TRUE THEN
-    v_where := v_where || ' AND c.consent_status = ''granted''';
   END IF;
 
   IF p_rules IS NOT NULL THEN
@@ -109,6 +94,8 @@ BEGIN
             WHEN 'updated_at' THEN 'date'
             WHEN 'created_at' THEN 'date'
             WHEN 'consent_status' THEN 'enum'
+            WHEN 'relationship_stage' THEN 'text'
+            WHEN 'rfm_segment' THEN 'text'
             ELSE NULL
           END;
           IF v_kind IS NULL THEN
@@ -152,7 +139,12 @@ BEGIN
             END IF;
           END IF;
 
-          v_col := format('c.%I', v_field);
+          -- X126: os dois campos da projecao moram em talkx_contact_attributes.
+          IF v_field IN ('relationship_stage', 'rfm_segment') THEN
+            v_col := format('(SELECT min(p.%I) FROM public.talkx_contact_attributes p WHERE p.contact_id = c.id)', v_field);
+          ELSE
+            v_col := format('c.%I', v_field);
+          END IF;
 
           IF v_op = 'is_set' THEN
             v_rule_sql := format('%s IS NOT NULL', v_col);

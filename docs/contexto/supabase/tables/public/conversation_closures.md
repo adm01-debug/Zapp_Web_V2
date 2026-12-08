@@ -108,6 +108,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 |---|---|---|---|---|---|
 | trg_conversation_closures_force_author | BEFORE | INSERT OR UPDATE | ROW | enabled | public.force_conversation_closure_author |
 | trg_enqueue_crm_sync_from_closure | AFTER | INSERT | ROW | enabled | public.enqueue_crm_sync_from_closure |
+| trg_enroll_followup_on_close | AFTER | INSERT | ROW | enabled | public.trg_enroll_followup_on_close |
 | trg_gamification_on_closure | AFTER | INSERT OR UPDATE | ROW | enabled | public.handle_conversation_closure_gamification |
 | trg_guard_conversation_closure_request_id | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_conversation_closure_request_id |
 | trg_reject_repeated_conversation_closure_without_reopen | BEFORE | INSERT | ROW | enabled | public.reject_repeated_conversation_closure_without_reopen |

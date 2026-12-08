@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fae52639f579edda2969d87433e9fa5e79b7222` (2026-12-08T19:27:12Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a0437a4b423fed39930b7c3db015f510dee8fd3` (2026-12-08T18:28:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -427,14 +427,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 101676 nós · 172612 arestas · 9126 comunidades · grafo do commit `3fae5263`
+- 101676 nós · 172612 arestas · 9126 comunidades · grafo do commit `8a0437a4`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), TalkXSuppression.tsx (1754), react (1279), vitest (1232), @tanstack/react-query (1223), vendor/promo-tarefas/index.ts (844), validation.ts (668), DashboardView.tsx (639), tooltip.tsx (636), chat.ts (549), cn (534), ExternalProductManagement.tsx (524)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (41)
-- ESTADO.md (36)
+- supabase/deployment-manifest.json (40)
+- ESTADO.md (35)
 - docs/DB-INVENTORY.md (32)
 - docs/talkx/ESTADOS.md (26)
 - docs/pendencias/_ordem.md (20)
@@ -572,6 +572,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `8a0437a4` docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)
+- 2026-12-08 `2b1e585d` Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)
+- 2026-12-08 `d77a1a03` test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)
 - 2026-12-08 `3fae5263` fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)
 - 2026-12-08 `3e00b136` infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)
 - 2026-12-08 `444ab9a3` feat: resgata a pilha completa da #3632 (318 arquivos) e liga a trava de manutencao no compositor (#3713)
@@ -584,9 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `73994d12` Fila de IA ganha tela: aba "Fila de IA" em /admin/telemetria + RPC de saúde staff-only (#3723)
 - 2026-12-07 `f6b54508` Tarefas agendadas: a aba mostrava "Sucesso" para uma rotina que falhou 1.534 vezes na semana (#3725)
 - 2026-12-07 `8cd23382` Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)
-- 2026-12-07 `a72e5fd6` Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia "sucesso" (#3724)
-- 2026-12-07 `7b86c92d` Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)
-- 2026-12-07 `a1b77906` feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

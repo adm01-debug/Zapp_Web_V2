@@ -23,8 +23,12 @@ BEGIN
     'tz', v_tz,
     'cells', COALESCE(
       jsonb_agg(
-        jsonb_build_object('dow', dow, 'hour', hour, 'sent', sent, 'delivered', delivered, 'replied', replied)
-        ORDER BY dow, hour
+        jsonb_build_object(
+          'dow', dow, 'hour', hour,
+          'sent', sent, 'delivered', delivered, 'replied', replied,
+          'responded_dow', responded_dow, 'responded_hour', responded_hour, 'responded', responded
+        )
+        ORDER BY dow, hour, responded_dow NULLS FIRST, responded_hour NULLS FIRST
       ),
       '[]'::jsonb
     )
@@ -32,15 +36,42 @@ BEGIN
   INTO v_result
   FROM (
     SELECT
-      EXTRACT(DOW FROM sent_at AT TIME ZONE v_tz)::int AS dow,
-      EXTRACT(HOUR FROM sent_at AT TIME ZONE v_tz)::int AS hour,
-      COUNT(*) AS sent,
-      COUNT(*) FILTER (WHERE delivered_at IS NOT NULL) AS delivered,
-      COUNT(*) FILTER (WHERE replied_at IS NOT NULL) AS replied
-    FROM public.talkx_recipients
-    WHERE campaign_id = p_campaign_id AND sent_at IS NOT NULL
-    GROUP BY dow, hour
-  ) sub;
+      sub.dow, sub.hour, sub.sent, sub.delivered, sub.replied,
+      resp.responded_dow, resp.responded_hour, coalesce(resp.responded, 0) AS responded
+    FROM (
+      SELECT
+        EXTRACT(DOW FROM sent_at AT TIME ZONE v_tz)::int AS dow,
+        EXTRACT(HOUR FROM sent_at AT TIME ZONE v_tz)::int AS hour,
+        COUNT(*) AS sent,
+        COUNT(*) FILTER (WHERE delivered_at IS NOT NULL) AS delivered,
+        COUNT(*) FILTER (WHERE replied_at IS NOT NULL) AS replied
+      FROM public.talkx_recipients
+      WHERE campaign_id = p_campaign_id AND sent_at IS NOT NULL
+      GROUP BY dow, hour
+    ) sub
+    -- X074: respostas por hora da RESPOSTA. Uma linha de (balde do envio x balde
+    -- da resposta x quantas respostas); com a soma do front cada resposta cai no
+    -- balde certo independentemente do balde do envio.
+    LEFT JOIN (
+      SELECT
+        s.sdow AS sent_dow, s.shour AS sent_hour,
+        EXTRACT(DOW FROM r.replied_at AT TIME ZONE v_tz)::int AS responded_dow,
+        EXTRACT(HOUR FROM r.replied_at AT TIME ZONE v_tz)::int AS responded_hour,
+        COUNT(*) AS responded
+      FROM public.talkx_recipients r
+      CROSS JOIN LATERAL (
+        SELECT
+          EXTRACT(DOW FROM r.sent_at AT TIME ZONE v_tz)::int AS sdow,
+          EXTRACT(HOUR FROM r.sent_at AT TIME ZONE v_tz)::int AS shour
+      ) s
+      WHERE r.campaign_id = p_campaign_id
+        AND r.sent_at IS NOT NULL
+        AND r.replied_at IS NOT NULL
+      GROUP BY s.sdow, s.shour,
+               EXTRACT(DOW FROM r.replied_at AT TIME ZONE v_tz)::int,
+               EXTRACT(HOUR FROM r.replied_at AT TIME ZONE v_tz)::int
+    ) resp ON resp.sent_dow = sub.dow AND resp.sent_hour = sub.hour
+  ) balde;
 
   RETURN COALESCE(
     v_result,

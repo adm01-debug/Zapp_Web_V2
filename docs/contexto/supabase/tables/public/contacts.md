@@ -165,6 +165,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.ai_conversation_tags | ai_conversation_tags_contact_id_fkey | contact_id | NO ACTION |
+| public.automation_executions | automation_executions_contact_id_fkey | contact_id | CASCADE |
 | public.away_message_log | away_message_log_contact_id_fkey | contact_id | CASCADE |
 | public.calls | calls_contact_id_fkey | contact_id | SET NULL |
 | public.campaign_contacts | campaign_contacts_contact_id_fkey | contact_id | CASCADE |
@@ -203,6 +204,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | public.sla_violations | sla_violations_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_blacklist | talkx_blacklist_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_contact_attributes | talkx_contact_attributes_contact_id_fkey | contact_id | CASCADE |
+| public.talkx_crm_link_issues | talkx_crm_link_issues_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_recipients | talkx_recipients_contact_id_fkey | contact_id | CASCADE |
 | public.whisper_messages | whisper_messages_contact_id_fkey | contact_id | NO ACTION |
 
@@ -220,6 +222,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | idx_contacts_assigned_to_gamif | btree | assigned_to | não | sim | `(assigned_to IS NOT NULL)` | `CREATE INDEX idx_contacts_assigned_to_gamif ON public.contacts USING btree (assigned_to) WHERE (assigned_to IS NOT NULL)` |
 | idx_contacts_blocked_at | btree | blocked_at | não | sim | `(blocked_at IS NOT NULL)` | `CREATE INDEX idx_contacts_blocked_at ON public.contacts USING btree (blocked_at) WHERE (blocked_at IS NOT NULL)` |
 | idx_contacts_channel_connection_id | btree | channel_connection_id | não | sim |  | `CREATE INDEX idx_contacts_channel_connection_id ON public.contacts USING btree (channel_connection_id)` |
+| idx_contacts_city_state | btree | state, city | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_contacts_city_state ON public.contacts USING btree (state, city) WHERE (deleted_at IS NULL)` |
 | idx_contacts_contact_type | btree | contact_type | não | sim |  | `CREATE INDEX idx_contacts_contact_type ON public.contacts USING btree (contact_type)` |
 | idx_contacts_conv_status_active | btree | conversation_status | não | sim | `(conversation_status <> ALL (ARRAY['resolved'::text, 'archived'::text]))` | `CREATE INDEX idx_contacts_conv_status_active ON public.contacts USING btree (conversation_status) WHERE (conversation_status <> ALL (ARRAY['resolved'::text, 'archived'::text]))` |
 | idx_contacts_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_contacts_created_at ON public.contacts USING btree (created_at DESC)` |
@@ -290,6 +293,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | trg_prevent_contact_assignee_hijack | BEFORE | UPDATE | ROW | enabled | public.prevent_contact_assignee_hijack |
 | trg_prevent_contact_queue_hijack | BEFORE | UPDATE | ROW | enabled | public.prevent_contact_queue_hijack |
 | trg_redact_crm_sync_on_contact_delete | BEFORE | DELETE | ROW | enabled | public.redact_crm_sync_on_contact_delete |
+| trg_run_automations_on_tag_added | AFTER | UPDATE | ROW | enabled | public.trg_run_automations_on_tag_added |
 | update_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

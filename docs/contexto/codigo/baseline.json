@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3fae52639f579edda2969d87433e9fa5e79b7222",
+  "commit": "8a0437a4b423fed39930b7c3db015f510dee8fd3",
   "branch": "main",
-  "data_commit": "2026-12-08T19:27:12Z",
+  "data_commit": "2026-12-08T18:28:06-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a0437a4",
+    "data": "2026-12-08",
+    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)"
+   },
+   {
+    "sha": "2b1e585d",
+    "data": "2026-12-08",
+    "assunto": "Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)"
+   },
+   {
+    "sha": "d77a1a03",
+    "data": "2026-12-08",
+    "assunto": "test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)"
+   },
    {
     "sha": "3fae5263",
     "data": "2026-12-08",
@@ -116,24 +131,9 @@
     "sha": "5c03edc4",
     "data": "2026-12-06",
     "assunto": "Auditoria de UX de navegação: 329 achados verificados com evidência arquivo:linha (#3710)"
-   },
-   {
-    "sha": "5c98993e",
-    "data": "2026-12-06",
-    "assunto": "LGPD: o expurgo por prazo nunca rodou — a guarda recusava o próprio pg_cron (#3702)"
-   },
-   {
-    "sha": "1d57bbfd",
-    "data": "2026-12-06",
-    "assunto": "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)"
-   },
-   {
-    "sha": "e50e1ccc",
-    "data": "2026-12-06",
-    "assunto": "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)"
    }
   ],
-  "arquivos_mudados_7d": 1350,
+  "arquivos_mudados_7d": 1351,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 298
+    "mudancas": 296
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",

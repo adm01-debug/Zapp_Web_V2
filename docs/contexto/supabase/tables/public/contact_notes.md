@@ -52,6 +52,9 @@ contact_notes_update_policy [command=UPDATE; roles=authenticated; PERMISSIVE]
 | 8 | `is_done` | `boolean` | não | `false` |  |  |
 | 9 | `due_date` | `timestamp with time zone` | sim |  |  |  |
 | 10 | `is_pinned` | `boolean` | não | `false` |  |  |
+| 11 | `promise_condition` | `text` | sim |  |  | IA-093: condicao do compromisso (ex.: entrega condicionada a aprovacao da arte) |
+| 12 | `promise_owner_id` | `uuid` | sim |  |  | IA-093: quem assumiu o compromisso (null = quem registrou a nota) |
+| 13 | `promise_status` | `text` | não | `'proposta'::text` |  | IA-093: proposta \| confirmada \| alterada \| cancelada \| cumprida |
 
 
 ## Constraints
@@ -62,6 +65,9 @@ contact_notes_update_policy [command=UPDATE; roles=authenticated; PERMISSIVE]
 | contact_notes_category_check | CHECK | `CHECK (category = ANY (ARRAY['note'::text, 'fact'::text, 'objection'::text, 'promise'::text]))` |  |  | sim |
 | contact_notes_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | contact_notes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| contact_notes_promise_cancelada_ck | CHECK | `CHECK (NOT (promise_status = 'cancelada'::text AND is_done = true))` |  |  | sim |
+| contact_notes_promise_owner_id_fkey | FOREIGN KEY | `FOREIGN KEY (promise_owner_id) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| contact_notes_promise_status_check | CHECK | `CHECK (promise_status = ANY (ARRAY['proposta'::text, 'confirmada'::text, 'alterada'::text, 'cancelada'::text, 'cumprida'::text]))` |  |  | sim |
 
 
 ## Índices
@@ -73,6 +79,7 @@ contact_notes_update_policy [command=UPDATE; roles=authenticated; PERMISSIVE]
 | idx_contact_notes_author_id | btree | author_id | não | sim |  | `CREATE INDEX idx_contact_notes_author_id ON public.contact_notes USING btree (author_id)` |
 | idx_contact_notes_contact_category | btree | contact_id, category | não | sim |  | `CREATE INDEX idx_contact_notes_contact_category ON public.contact_notes USING btree (contact_id, category)` |
 | idx_contact_notes_contact_id | btree | contact_id | não | sim |  | `CREATE INDEX idx_contact_notes_contact_id ON public.contact_notes USING btree (contact_id)` |
+| idx_contact_notes_promise_abertas | btree | contact_id, due_date | não | sim | `((category = 'promise'::text) AND (is_done = false))` | `CREATE INDEX idx_contact_notes_promise_abertas ON public.contact_notes USING btree (contact_id, due_date) WHERE ((category = 'promise'::text) AND (is_done = false))` |
 
 
 ## Policies (RLS)

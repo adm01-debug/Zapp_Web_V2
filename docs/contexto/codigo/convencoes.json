@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)",
+   "Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)",
+   "test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)",
    "fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)",
-   "infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)",
-   "feat: resgata a pilha completa da #3632 (318 arquivos) e liga a trava de manutencao no compositor (#3713)",
-   "ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)",
-   "fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)"
+   "infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

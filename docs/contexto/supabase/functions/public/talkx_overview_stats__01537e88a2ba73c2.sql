@@ -31,85 +31,59 @@ BEGIN
     JOIN sc ON sc.campaign_id = c.id
     WHERE c.started_at >= p_from AND c.started_at < p_to
   ),
+  conv AS (
+    -- Chave do contato: o do destinatario; sem destinatario, campanha + referencia
+    -- externa (nunca se confunde entre campanhas). A mesma chave vale para o total e a serie.
+    SELECT coalesce(r.contact_id::text,
+                    cv.campaign_id::text || ':ext:' || coalesce(cv.external_ref, cv.id::text)) AS contact_key,
+           cv.value
+    FROM public.talkx_conversions AS cv
+    JOIN sc ON sc.campaign_id = cv.campaign_id
+    LEFT JOIN public.talkx_recipients AS r ON r.id = cv.recipient_id
+    WHERE cv.occurred_at >= p_from AND cv.occurred_at < p_to
+  ),
   rec AS (
-    SELECT r.contact_id, r.sent_at, r.delivered_at, r.replied_at, r.read_at, r.segment_id
+    SELECT r.contact_id, r.sent_at, r.delivered_at, r.replied_at, r.read_at
     FROM public.talkx_recipients AS r
     JOIN sc ON sc.campaign_id = r.campaign_id
     WHERE (r.sent_at >= p_from AND r.sent_at < p_to)
        OR (r.delivered_at >= p_from AND r.delivered_at < p_to)
        OR (r.replied_at >= p_from AND r.replied_at < p_to)
-       OR (r.read_at >= p_from AND r.read_at < p_to)
-  ),
-  cv AS (
-    SELECT cv.value,
-           (SELECT r2.segment_id FROM public.talkx_recipients AS r2 WHERE r2.id = cv.recipient_id) AS segment_id
-    FROM public.talkx_conversions AS cv
-    JOIN sc ON sc.campaign_id = cv.campaign_id
-    WHERE cv.occurred_at >= p_from AND cv.occurred_at < p_to
-  ),
-  flags AS (
-    SELECT
-      EXISTS (SELECT 1
-              FROM public.talkx_recipients AS r2
-              JOIN sc ON sc.campaign_id = r2.campaign_id
-              WHERE r2.read_at IS NOT NULL) AS any_read,
-      EXISTS (SELECT 1
-              FROM public.talkx_conversions AS c2
-              JOIN sc ON sc.campaign_id = c2.campaign_id) AS any_conv
-  ),
-  agg AS (
-    SELECT
-      (SELECT count(*) FROM rec WHERE sent_at >= p_from AND sent_at < p_to) AS sent,
-      (SELECT count(*) FROM rec WHERE delivered_at >= p_from AND delivered_at < p_to) AS delivered,
-      (SELECT count(*) FROM rec WHERE replied_at >= p_from AND replied_at < p_to) AS replied,
-      (SELECT count(*) FROM rec WHERE read_at >= p_from AND read_at < p_to) AS read_c,
-      (SELECT count(*) FROM rec WHERE sent_at >= p_from AND sent_at < p_to AND segment_id IS NOT NULL) AS sent_seg,
-      (SELECT count(*) FROM cv) AS conv_c,
-      (SELECT count(*) FROM cv WHERE segment_id IS NOT NULL) AS conv_seg,
-      (SELECT coalesce(sum(value), 0) FROM cv) AS revenue
   )
   SELECT jsonb_build_object(
     'campaigns_sent',   (SELECT count(*) FROM camp),
     'completed',        (SELECT count(*) FROM camp WHERE status = 'completed'),
     'contacts_reached', (SELECT count(DISTINCT contact_id) FROM rec
                          WHERE sent_at >= p_from AND sent_at < p_to),
-    'sent',             a.sent,
-    'delivered',        a.delivered,
-    'replied',          a.replied,
-    'read',             CASE WHEN f.any_read THEN to_jsonb(a.read_c) ELSE 'null'::jsonb END,
-    'conversions',      CASE WHEN f.any_conv THEN to_jsonb(a.conv_c) ELSE 'null'::jsonb END,
-    'revenue',          CASE WHEN f.any_conv THEN to_jsonb(a.revenue) ELSE 'null'::jsonb END,
+    'sent',             (SELECT count(*) FROM rec WHERE sent_at >= p_from AND sent_at < p_to),
+    'delivered',        (SELECT count(*) FROM rec WHERE delivered_at >= p_from AND delivered_at < p_to),
+    'replied',          (SELECT count(*) FROM rec WHERE replied_at >= p_from AND replied_at < p_to),
     'failed',           (SELECT coalesce(sum(failed_count), 0) FROM camp),
     'unknown',          (SELECT coalesce(sum(outcome_unknown_count), 0) FROM camp),
-    'delivery_rate_pct', CASE
-        WHEN a.sent > 0
-        THEN round(a.delivered::numeric / a.sent * 100, 1)
-        ELSE 0 END,
-    'reply_rate_pct', CASE
-        WHEN a.sent > 0
-        THEN round(a.replied::numeric / a.sent * 100, 1)
-        ELSE 0 END,
-    'conversion_rate_pct', CASE
-        WHEN f.any_conv AND a.sent > 0 THEN round(a.conv_c::numeric / a.sent * 100, 1)
-        WHEN f.any_conv THEN 0
-        ELSE NULL END,
-    'segment_conversion_rate_pct', CASE
-        WHEN f.any_conv AND a.sent_seg > 0 THEN round(a.conv_seg::numeric / a.sent_seg * 100, 1)
-        ELSE NULL END,
-    'funnel', jsonb_build_array(
-      jsonb_build_object('step', 'sent',        'count', a.sent,
-        'pct', CASE WHEN a.sent > 0 THEN 100.0 END),
-      jsonb_build_object('step', 'delivered',   'count', a.delivered,
-        'pct', CASE WHEN a.sent > 0 THEN round(a.delivered::numeric / a.sent * 100, 1) END),
-      jsonb_build_object('step', 'read',        'count', CASE WHEN f.any_read THEN a.read_c END,
-        'pct', CASE WHEN f.any_read AND a.sent > 0 THEN round(a.read_c::numeric / a.sent * 100, 1) END),
-      jsonb_build_object('step', 'replied',     'count', a.replied,
-        'pct', CASE WHEN a.sent > 0 THEN round(a.replied::numeric / a.sent * 100, 1) END),
-      jsonb_build_object('step', 'conversions', 'count', CASE WHEN f.any_conv THEN a.conv_c END,
-        'pct', CASE WHEN f.any_conv AND a.sent > 0 THEN round(a.conv_c::numeric / a.sent * 100, 1) END)
-    )
-  ) INTO v_curr
-  FROM agg a CROSS JOIN flags f;
+    'delivery_rate_pct', (SELECT CASE
+        WHEN count(*) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) > 0
+        THEN round(count(*) FILTER (WHERE delivered_at >= p_from AND delivered_at < p_to)::numeric
+                   / count(*) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) * 100, 1)
+        ELSE 0 END FROM rec),
+    'reply_rate_pct', (SELECT CASE
+        WHEN count(*) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) > 0
+        THEN round(count(*) FILTER (WHERE replied_at >= p_from AND replied_at < p_to)::numeric
+                   / count(*) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) * 100, 1)
+        ELSE 0 END FROM rec),
+    'read', (SELECT count(*) FROM rec WHERE read_at >= p_from AND read_at < p_to),
+    'read_rate_pct', (SELECT CASE
+        WHEN count(*) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) > 0
+        THEN round(count(*) FILTER (WHERE read_at >= p_from AND read_at < p_to)::numeric
+                   / count(*) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) * 100, 1)
+        ELSE 0 END FROM rec),
+    'conversions', (SELECT count(DISTINCT contact_key) FROM conv),
+    'revenue', (SELECT coalesce(sum(value), 0) FROM conv),
+    'segment_conversion_rate_pct', (SELECT CASE
+        WHEN count(DISTINCT contact_id) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) > 0
+        THEN round((SELECT count(DISTINCT contact_key) FROM conv)::numeric
+                   / count(DISTINCT contact_id) FILTER (WHERE sent_at >= p_from AND sent_at < p_to) * 100, 1)
+        ELSE 0 END FROM rec)
+  ) INTO v_curr;
 
   -- --------------------------------------------------------------- previous
   -- NULL quando o periodo anterior nao tem campanha iniciada (sem base de comparacao).
@@ -130,85 +104,57 @@ BEGIN
       JOIN sc ON sc.campaign_id = c.id
       WHERE c.started_at >= v_prev_from AND c.started_at < p_from
     ),
+    conv AS (
+      SELECT coalesce(r.contact_id::text,
+                      cv.campaign_id::text || ':ext:' || coalesce(cv.external_ref, cv.id::text)) AS contact_key,
+             cv.value
+      FROM public.talkx_conversions AS cv
+      JOIN sc ON sc.campaign_id = cv.campaign_id
+      LEFT JOIN public.talkx_recipients AS r ON r.id = cv.recipient_id
+      WHERE cv.occurred_at >= v_prev_from AND cv.occurred_at < p_from
+    ),
     rec AS (
-      SELECT r.contact_id, r.sent_at, r.delivered_at, r.replied_at, r.read_at, r.segment_id
+      SELECT r.contact_id, r.sent_at, r.delivered_at, r.replied_at, r.read_at
       FROM public.talkx_recipients AS r
       JOIN sc ON sc.campaign_id = r.campaign_id
       WHERE (r.sent_at >= v_prev_from AND r.sent_at < p_from)
          OR (r.delivered_at >= v_prev_from AND r.delivered_at < p_from)
          OR (r.replied_at >= v_prev_from AND r.replied_at < p_from)
-         OR (r.read_at >= v_prev_from AND r.read_at < p_from)
-    ),
-    cv AS (
-      SELECT cv.value,
-             (SELECT r2.segment_id FROM public.talkx_recipients AS r2 WHERE r2.id = cv.recipient_id) AS segment_id
-      FROM public.talkx_conversions AS cv
-      JOIN sc ON sc.campaign_id = cv.campaign_id
-      WHERE cv.occurred_at >= v_prev_from AND cv.occurred_at < p_from
-    ),
-    flags AS (
-      SELECT
-        EXISTS (SELECT 1
-                FROM public.talkx_recipients AS r2
-                JOIN sc ON sc.campaign_id = r2.campaign_id
-                WHERE r2.read_at IS NOT NULL) AS any_read,
-        EXISTS (SELECT 1
-                FROM public.talkx_conversions AS c2
-                JOIN sc ON sc.campaign_id = c2.campaign_id) AS any_conv
-    ),
-    agg AS (
-      SELECT
-        (SELECT count(*) FROM rec WHERE sent_at >= v_prev_from AND sent_at < p_from) AS sent,
-        (SELECT count(*) FROM rec WHERE delivered_at >= v_prev_from AND delivered_at < p_from) AS delivered,
-        (SELECT count(*) FROM rec WHERE replied_at >= v_prev_from AND replied_at < p_from) AS replied,
-        (SELECT count(*) FROM rec WHERE read_at >= v_prev_from AND read_at < p_from) AS read_c,
-        (SELECT count(*) FROM rec WHERE sent_at >= v_prev_from AND sent_at < p_from AND segment_id IS NOT NULL) AS sent_seg,
-        (SELECT count(*) FROM cv) AS conv_c,
-        (SELECT count(*) FROM cv WHERE segment_id IS NOT NULL) AS conv_seg,
-        (SELECT coalesce(sum(value), 0) FROM cv) AS revenue
     )
     SELECT jsonb_build_object(
       'campaigns_sent',   (SELECT count(*) FROM camp),
       'completed',        (SELECT count(*) FROM camp WHERE status = 'completed'),
       'contacts_reached', (SELECT count(DISTINCT contact_id) FROM rec
                            WHERE sent_at >= v_prev_from AND sent_at < p_from),
-      'sent',             a.sent,
-      'delivered',        a.delivered,
-      'replied',          a.replied,
-      'read',             CASE WHEN f.any_read THEN to_jsonb(a.read_c) ELSE 'null'::jsonb END,
-      'conversions',      CASE WHEN f.any_conv THEN to_jsonb(a.conv_c) ELSE 'null'::jsonb END,
-      'revenue',          CASE WHEN f.any_conv THEN to_jsonb(a.revenue) ELSE 'null'::jsonb END,
+      'sent',             (SELECT count(*) FROM rec WHERE sent_at >= v_prev_from AND sent_at < p_from),
+      'delivered',        (SELECT count(*) FROM rec WHERE delivered_at >= v_prev_from AND delivered_at < p_from),
+      'replied',          (SELECT count(*) FROM rec WHERE replied_at >= v_prev_from AND replied_at < p_from),
       'failed',           (SELECT coalesce(sum(failed_count), 0) FROM camp),
       'unknown',          (SELECT coalesce(sum(outcome_unknown_count), 0) FROM camp),
-      'delivery_rate_pct', CASE
-          WHEN a.sent > 0
-          THEN round(a.delivered::numeric / a.sent * 100, 1)
-          ELSE 0 END,
-      'reply_rate_pct', CASE
-          WHEN a.sent > 0
-          THEN round(a.replied::numeric / a.sent * 100, 1)
-          ELSE 0 END,
-      'conversion_rate_pct', CASE
-          WHEN f.any_conv AND a.sent > 0 THEN round(a.conv_c::numeric / a.sent * 100, 1)
-          WHEN f.any_conv THEN 0
-          ELSE NULL END,
-      'segment_conversion_rate_pct', CASE
-          WHEN f.any_conv AND a.sent_seg > 0 THEN round(a.conv_seg::numeric / a.sent_seg * 100, 1)
-          ELSE NULL END,
-      'funnel', jsonb_build_array(
-        jsonb_build_object('step', 'sent',        'count', a.sent,
-          'pct', CASE WHEN a.sent > 0 THEN 100.0 END),
-        jsonb_build_object('step', 'delivered',   'count', a.delivered,
-          'pct', CASE WHEN a.sent > 0 THEN round(a.delivered::numeric / a.sent * 100, 1) END),
-        jsonb_build_object('step', 'read',        'count', CASE WHEN f.any_read THEN a.read_c END,
-          'pct', CASE WHEN f.any_read AND a.sent > 0 THEN round(a.read_c::numeric / a.sent * 100, 1) END),
-        jsonb_build_object('step', 'replied',     'count', a.replied,
-          'pct', CASE WHEN a.sent > 0 THEN round(a.replied::numeric / a.sent * 100, 1) END),
-        jsonb_build_object('step', 'conversions', 'count', CASE WHEN f.any_conv THEN a.conv_c END,
-          'pct', CASE WHEN f.any_conv AND a.sent > 0 THEN round(a.conv_c::numeric / a.sent * 100, 1) END)
-      )
-    ) INTO v_prev
-    FROM agg a CROSS JOIN flags f;
+      'delivery_rate_pct', (SELECT CASE
+          WHEN count(*) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) > 0
+          THEN round(count(*) FILTER (WHERE delivered_at >= v_prev_from AND delivered_at < p_from)::numeric
+                     / count(*) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) * 100, 1)
+          ELSE 0 END FROM rec),
+      'reply_rate_pct', (SELECT CASE
+          WHEN count(*) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) > 0
+          THEN round(count(*) FILTER (WHERE replied_at >= v_prev_from AND replied_at < p_from)::numeric
+                     / count(*) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) * 100, 1)
+          ELSE 0 END FROM rec),
+      'read', (SELECT count(*) FROM rec WHERE read_at >= v_prev_from AND read_at < p_from),
+      'read_rate_pct', (SELECT CASE
+          WHEN count(*) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) > 0
+          THEN round(count(*) FILTER (WHERE read_at >= v_prev_from AND read_at < p_from)::numeric
+                     / count(*) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) * 100, 1)
+          ELSE 0 END FROM rec),
+      'conversions', (SELECT count(DISTINCT contact_key) FROM conv),
+      'revenue', (SELECT coalesce(sum(value), 0) FROM conv),
+      'segment_conversion_rate_pct', (SELECT CASE
+          WHEN count(DISTINCT contact_id) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) > 0
+          THEN round((SELECT count(DISTINCT contact_key) FROM conv)::numeric
+                     / count(DISTINCT contact_id) FILTER (WHERE sent_at >= v_prev_from AND sent_at < p_from) * 100, 1)
+          ELSE 0 END FROM rec)
+    ) INTO v_prev;
   ELSE
     v_prev := NULL;
   END IF;
@@ -256,19 +202,34 @@ BEGIN
     WHERE r.replied_at >= p_from AND r.replied_at < p_to
     GROUP BY 1
   ),
+  rd AS (
+    SELECT (r.read_at AT TIME ZONE p_timezone)::date AS day, count(*) AS c
+    FROM public.talkx_recipients AS r
+    JOIN sc ON sc.campaign_id = r.campaign_id
+    WHERE r.read_at >= p_from AND r.read_at < p_to
+    GROUP BY 1
+  ),
   cvd AS (
-    SELECT (cv.occurred_at AT TIME ZONE p_timezone)::date AS day, count(*) AS c
-    FROM public.talkx_conversions AS cv
-    JOIN sc ON sc.campaign_id = cv.campaign_id
-    WHERE cv.occurred_at >= p_from AND cv.occurred_at < p_to
+    -- Mesma chave de contato do total (current.conversions), por dia.
+    SELECT (cv.occurred_at AT TIME ZONE p_timezone)::date AS day, count(DISTINCT cv.contact_key) AS c
+    FROM (
+      SELECT coalesce(r.contact_id::text,
+                      x.campaign_id::text || ':ext:' || coalesce(x.external_ref, x.id::text)) AS contact_key,
+             x.occurred_at
+      FROM public.talkx_conversions AS x
+      JOIN sc ON sc.campaign_id = x.campaign_id
+      LEFT JOIN public.talkx_recipients AS r ON r.id = x.recipient_id
+      WHERE x.occurred_at >= p_from AND x.occurred_at < p_to
+    ) AS cv
     GROUP BY 1
   )
   SELECT jsonb_agg(
     jsonb_build_object(
-      'day',         d.day,
-      'sent',        coalesce(snt.c, 0),
-      'delivered',   coalesce(dlv.c, 0),
-      'replied',     coalesce(rpl.c, 0),
+      'day',       d.day,
+      'sent',      coalesce(snt.c, 0),
+      'delivered', coalesce(dlv.c, 0),
+      'replied',   coalesce(rpl.c, 0),
+      'read',        coalesce(rd.c, 0),
       'conversions', coalesce(cvd.c, 0)
     ) ORDER BY d.day
   )
@@ -277,6 +238,7 @@ BEGIN
   LEFT JOIN snt ON snt.day = d.day
   LEFT JOIN dlv ON dlv.day = d.day
   LEFT JOIN rpl ON rpl.day = d.day
+  LEFT JOIN rd ON rd.day = d.day
   LEFT JOIN cvd ON cvd.day = d.day;
 
   RETURN jsonb_build_object(

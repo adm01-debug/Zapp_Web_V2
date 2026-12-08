@@ -41,10 +41,10 @@ departments_select [command=SELECT; roles=authenticated; PERMISSIVE]
 | 2 | `name` | `text` | não |  |  |  |
 | 3 | `is_active` | `boolean` | não | `true` |  |  |
 | 4 | `whatsapp_mode` | `text` | não | `'none'::text` |  |  |
-| 5 | `whatsapp_api_key` | `text` | sim |  |  |  |
 | 6 | `whatsapp_instance_id` | `text` | sim |  |  |  |
 | 7 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 8 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 9 | `whatsapp_api_key_vault_id` | `uuid` | sim |  |  | SL-062: id do segredo em vault.secrets com a chave da instancia WhatsApp. O valor nunca fica em coluna de tabela. |
 
 
 ## Constraints

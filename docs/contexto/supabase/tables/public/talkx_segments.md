@@ -96,6 +96,7 @@ talkx_segments_update [command=UPDATE; roles=authenticated; PERMISSIVE]
 |---|---|---|---|
 | public.talkx_campaign_segments | talkx_campaign_segments_segment_id_fkey | segment_id | CASCADE |
 | public.talkx_campaigns | talkx_campaigns_segment_id_fkey | segment_id | SET NULL |
+| public.talkx_segment_count_history | talkx_segment_count_history_segment_id_fkey | segment_id | CASCADE |
 | public.talkx_segment_versions | talkx_segment_versions_segment_id_fkey | segment_id | CASCADE |
 
 

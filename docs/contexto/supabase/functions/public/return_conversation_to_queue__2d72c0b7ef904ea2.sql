@@ -73,12 +73,14 @@ BEGIN
    WHERE id = p_contact_id
      AND assigned_to = v_expected;
 
-  -- IA-108 — devolver à fila libera a posse: o bot L1 volta a poder responder.
-  PERFORM public.release_conversation_ownership(p_contact_id);
-
   IF NOT FOUND THEN
     RAISE EXCEPTION 'concurrent_update' USING ERRCODE = 'P0001';
   END IF;
+
+  -- IA-108 — devolver à fila libera a posse: o bot L1 volta a poder responder.
+  -- IA-108b — depois do guard: PERFORM sobrescreve FOUND e matava o
+  -- compare-and-set acima.
+  PERFORM public.release_conversation_ownership(p_contact_id);
 
   INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
   VALUES (

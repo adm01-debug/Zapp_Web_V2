@@ -20,7 +20,6 @@ AS $function$
     select b.id,
            b.first_response_at,
            b.breached,
-           -- quem respondia no instante da primeira resposta
            (select coalesce(ev.to_agent_id, ev.from_agent_id)
               from public.conversation_events ev
              where ev.contact_id = b.contact_id
@@ -37,7 +36,8 @@ AS $function$
              limit 1) as queue_no_fato,
            b.current_agent,
            b.current_queue,
-           (b.first_response_at is not null) as avaliado
+           -- DASH-022: violacao sem carimbo continua sendo desfecho AVALIADO.
+           (b.breached or b.first_response_at is not null) as avaliado
       from base b
   )
   select coalesce(agent_no_fato, current_agent)        as agent_id,

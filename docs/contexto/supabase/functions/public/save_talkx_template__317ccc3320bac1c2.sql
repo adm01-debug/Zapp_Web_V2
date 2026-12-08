@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.save_talkx_template(p_template_id uuid, p_expected_updated_at timestamp with time zone, p_name text, p_content text, p_category text, p_status text, p_media_url text, p_media_type text, p_tags text[], p_custom_variables text[], p_note text)
+CREATE OR REPLACE FUNCTION public.save_talkx_template(p_template_id uuid, p_expected_updated_at timestamp with time zone, p_name text, p_content text, p_category text, p_status text, p_media_url text, p_media_type text, p_tags text[], p_custom_variables text[], p_note text, p_interactive jsonb DEFAULT NULL::jsonb)
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -12,7 +12,6 @@ DECLARE
   v_actor_profile_id uuid;
   v_saved_at timestamptz := statement_timestamp();
 BEGIN
-  -- Somente usuario autenticado com perfil ativo (nega por padrao).
   IF COALESCE(auth.role(), '') <> 'authenticated' OR auth.uid() IS NULL THEN
     RAISE EXCEPTION 'authentication_required' USING ERRCODE = '42501';
   END IF;
@@ -22,7 +21,10 @@ BEGIN
     RAISE EXCEPTION 'authenticated_profile_not_found' USING ERRCODE = '42501';
   END IF;
 
-  -- Optimistic locking: trava a linha e confere a versao esperada.
+  IF public.talkx_template_interactive_valid(p_interactive) IS NOT TRUE THEN
+    RAISE EXCEPTION 'invalid_talkx_template' USING ERRCODE = '22023';
+  END IF;
+
   SELECT * INTO v_template
   FROM public.talkx_templates
   WHERE id = p_template_id
@@ -37,12 +39,10 @@ BEGIN
     RAISE EXCEPTION 'optimistic_lock_failed' USING ERRCODE = '40001';
   END IF;
 
-  -- version_number = MAX + 1 desta linha.
   SELECT COALESCE(MAX(version_number), 0) + 1 INTO v_version_number
   FROM public.talkx_template_versions
   WHERE template_id = p_template_id;
 
-  -- Historico recebe o estado anterior (exigencia do guard canonico) + a nota.
   INSERT INTO public.talkx_template_versions (
     template_id, version_number, name, description, content, category, status,
     media_url, media_type, tags, custom_variables, saved_by, created_at, note
@@ -54,7 +54,6 @@ BEGIN
   )
   RETURNING id INTO v_version_id;
 
-  -- Linha viva recebe o conteudo salvo.
   UPDATE public.talkx_templates
   SET name = p_name,
       content = p_content,
@@ -64,6 +63,7 @@ BEGIN
       media_type = p_media_type,
       tags = COALESCE(p_tags, '{}'),
       custom_variables = COALESCE(p_custom_variables, '{}'),
+      interactive = CASE WHEN p_interactive = '{}'::jsonb THEN NULL ELSE p_interactive END,
       updated_at = now()
   WHERE id = p_template_id;
 

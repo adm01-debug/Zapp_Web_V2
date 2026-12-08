@@ -41,7 +41,13 @@ BEGIN
               AND NEW.is_deleted IS TRUE
               AND NEW.content = '[Mensagem apagada]')
      AND NOT (current_user = 'postgres'
-              AND coalesce(current_setting('app.edit_message_rpc', true), 'off') = 'on') THEN
+              AND coalesce(current_setting('app.edit_message_rpc', true), 'off') = 'on')
+     -- Expurgo por prazo (LGPD, 20261128190000 + 20261204160000): o dono da funcao
+     -- SECURITY DEFINER grava o tombstone de retencao na primeira anonimizacao da linha.
+     AND NOT (current_user = 'postgres'
+              AND OLD.anonymized_at IS NULL
+              AND NEW.anonymized_at IS NOT NULL
+              AND NEW.content = '[mensagem expurgada por prazo de retencao]') THEN
     RAISE EXCEPTION 'message_content_edit_requires_rpc'
       USING ERRCODE = '42501';
   END IF;

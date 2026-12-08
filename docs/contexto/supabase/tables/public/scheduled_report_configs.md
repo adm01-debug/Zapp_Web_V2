@@ -62,6 +62,10 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | 18 | `last_attempt_at` | `timestamp with time zone` | sim |  |  |  |
 | 19 | `last_attempt_status` | `text` | sim |  |  |  |
 | 20 | `last_attempt_error` | `text` | sim |  |  |  |
+| 21 | `last_delivery_status` | `text` | sim |  |  | DASH-085: desfecho do ultimo envio (sent/partial/failed/forbidden). NULL = nunca tentado. |
+| 22 | `last_delivery_at` | `timestamp with time zone` | sim |  |  | DASH-085: quando o desfecho acima foi gravado. |
+| 23 | `last_delivery_error` | `text` | sim |  |  | DASH-085: motivo legivel da falha, sem endereco de destinatario. |
+| 24 | `owner_user_id` | `uuid` | sim |  |  | DASH-086: usuário (auth.users.id) dono da config; a Edge usa o escopo dele nas RPCs do Dashboard. Derivado de created_by por trigger. |
 
 
 ## Constraints
@@ -69,7 +73,10 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | scheduled_report_configs_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| scheduled_report_configs_frequency_check | CHECK | `CHECK (frequency = ANY (ARRAY['daily'::text, 'weekly'::text, 'biweekly'::text, 'monthly'::text, 'custom'::text]))` |  |  | sim |
+| scheduled_report_configs_last_delivery_status_check | CHECK | `CHECK (last_delivery_status IS NULL OR (last_delivery_status = ANY (ARRAY['sent'::text, 'partial'::text, 'failed'::text, 'forbidden'::text])))` |  |  | sim |
 | scheduled_report_configs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| scheduled_report_configs_report_type_check | CHECK | `CHECK (report_type = ANY (ARRAY['performance'::text, 'satisfaction'::text, 'sla'::text, 'conversations'::text, 'agents'::text, 'full'::text, 'dashboard'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -135,6 +142,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_scheduled_report_configs_owner | BEFORE | INSERT OR UPDATE | ROW | enabled | public.scheduled_report_configs_set_owner |
 | trg_set_scheduled_report_config_owner | BEFORE | INSERT | ROW | enabled | public.set_scheduled_report_config_owner |
 | update_scheduled_report_configs_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

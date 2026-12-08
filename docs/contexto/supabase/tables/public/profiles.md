@@ -102,7 +102,11 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.agent_visibility_grants | agent_visibility_grants_agent_id_fkey | agent_id | CASCADE |
 | public.agent_visibility_grants | agent_visibility_grants_can_see_agent_id_fkey | can_see_agent_id | CASCADE |
 | public.agent_visibility_grants | agent_visibility_grants_granted_by_fkey | granted_by | SET NULL |
+| public.ai_alert_thresholds | ai_alert_thresholds_updated_by_fkey | updated_by | SET NULL |
+| public.ai_capability_blocks | ai_capability_blocks_bloqueado_por_fkey | bloqueado_por | SET NULL |
+| public.ai_capability_blocks | ai_capability_blocks_liberado_por_fkey | liberado_por | SET NULL |
 | public.ai_providers | ai_providers_created_by_fkey | created_by | NO ACTION |
+| public.ai_usage_incidents | ai_usage_incidents_reconhecido_por_fkey | reconhecido_por | SET NULL |
 | public.ai_usage_logs | ai_usage_logs_profile_id_fkey | profile_id | SET NULL |
 | public.auto_close_config | auto_close_config_updated_by_fkey | updated_by | SET NULL |
 | public.automations | automations_created_by_fkey | created_by | SET NULL |
@@ -114,6 +118,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.chatbot_flows | chatbot_flows_created_by_fkey | created_by | NO ACTION |
 | public.client_wallet_rules | client_wallet_rules_agent_id_fkey | agent_id | CASCADE |
 | public.contact_notes | contact_notes_author_id_fkey | author_id | CASCADE |
+| public.contact_notes | contact_notes_promise_owner_id_fkey | promise_owner_id | SET NULL |
 | public.contacts | contacts_assigned_to_fkey | assigned_to | SET NULL |
 | public.conversation_analyses | conversation_analyses_analyzed_by_fkey | analyzed_by | NO ACTION |
 | public.conversation_closures | conversation_closures_closed_by_fkey | closed_by | SET NULL |
@@ -176,6 +181,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.talkx_segments | talkx_segments_created_by_fkey | created_by | SET NULL |
 | public.talkx_segments | talkx_segments_published_by_fkey | published_by | SET NULL |
 | public.talkx_template_versions | talkx_template_versions_saved_by_fkey | saved_by | SET NULL |
+| public.talkx_templates | talkx_templates_approved_by_fkey | approved_by | SET NULL |
 | public.talkx_templates | talkx_templates_created_by_fkey | created_by | SET NULL |
 | public.team_conversation_members | team_conversation_members_profile_id_fkey | profile_id | CASCADE |
 | public.team_conversations | team_conversations_created_by_fkey | created_by | NO ACTION |

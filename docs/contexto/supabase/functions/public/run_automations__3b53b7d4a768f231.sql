@@ -1,0 +1,190 @@
+CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_automation record;
+  v_action jsonb;
+  v_applied text[] := '{}';
+  v_skipped text[] := '{}';
+  v_execution_id uuid;
+  v_message_id uuid;
+  v_matched text;
+  v_keywords text[];
+  v_total integer := 0;
+BEGIN
+  IF COALESCE(auth.role(), '') <> 'service_role' THEN
+    RAISE EXCEPTION 'run_automations: acesso restrito ao service_role' USING ERRCODE = '42501';
+  END IF;
+
+  IF p_event IS NULL OR p_contact_id IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'p_event e p_contact_id sao obrigatorios');
+  END IF;
+
+  FOR v_automation IN
+    SELECT a.id, a.name, a.trigger_type, a.trigger_config, a.actions
+      FROM public.automations a
+     WHERE a.is_active
+       AND a.trigger_type = p_event
+     ORDER BY a.created_at
+  LOOP
+    CONTINUE WHEN NOT public.automation_trigger_matches(
+      v_automation.trigger_type, v_automation.trigger_config, p_content,
+      p_contact_id, p_connection_id, now()
+    );
+
+    -- Marca a palavra que casou (auditoria legível no histórico da UI).
+    v_matched := NULL;
+    IF v_automation.trigger_type = 'keyword' THEN
+      IF jsonb_typeof(v_automation.trigger_config->'keywords') = 'array' THEN
+        SELECT array_agg(lower(btrim(value))) INTO v_keywords
+          FROM jsonb_array_elements_text(v_automation.trigger_config->'keywords') AS value;
+      ELSE
+        SELECT array_agg(lower(btrim(part))) INTO v_keywords
+          FROM unnest(string_to_array(COALESCE(v_automation.trigger_config->>'keywords', ''), ',')) AS part;
+      END IF;
+      SELECT k INTO v_matched
+        FROM unnest(COALESCE(v_keywords, '{}'::text[])) AS k
+       WHERE p_content IS NOT NULL AND lower(p_content) LIKE '%' || k || '%'
+       LIMIT 1;
+    END IF;
+
+    v_applied := '{}';
+    v_skipped := '{}';
+
+    FOR v_action IN SELECT jsonb_array_elements(COALESCE(v_automation.actions, '[]'::jsonb))
+    LOOP
+      BEGIN
+        CASE v_action->>'type'
+          WHEN 'send_message' THEN
+            IF COALESCE(btrim(v_action->'config'->>'message'), '') = '' THEN
+              v_skipped := array_append(v_skipped, 'send_message: mensagem vazia');
+              CONTINUE;
+            END IF;
+            INSERT INTO public.messages (
+              contact_id, whatsapp_connection_id, sender, content, message_type,
+              status, client_message_id
+            ) VALUES (
+              p_contact_id,
+              p_connection_id,
+              'agent',
+              v_action->'config'->>'message',
+              'text',
+              'pending',
+              gen_random_uuid()
+            )
+            RETURNING id INTO v_message_id;
+            v_applied := array_append(v_applied, 'send_message:' || v_message_id::text);
+
+          WHEN 'assign_agent' THEN
+            IF COALESCE(btrim(v_action->'config'->>'agent_id'), '') = '' THEN
+              v_skipped := array_append(v_skipped, 'assign_agent: agente nao informado');
+              CONTINUE;
+            END IF;
+            IF p_agent_id IS NOT NULL AND p_agent_id::text = v_action->'config'->>'agent_id' THEN
+              SELECT assigned_to INTO v_matched FROM public.contacts WHERE id = p_contact_id;
+            END IF;
+            UPDATE public.contacts
+               SET assigned_to = (v_action->'config'->>'agent_id')::uuid,
+                   updated_at = now()
+             WHERE id = p_contact_id;
+            INSERT INTO public.conversation_events (contact_id, event_type, to_agent_id, metadata, performed_by)
+            VALUES (
+              p_contact_id, 'assignment_changed',
+              (v_action->'config'->>'agent_id')::uuid,
+              jsonb_build_object('source', 'automation', 'automation_id', v_automation.id),
+              NULL
+            );
+            v_applied := array_append(v_applied, 'assign_agent:' || (v_action->'config'->>'agent_id'));
+
+          WHEN 'add_tag' THEN
+            IF COALESCE(btrim(v_action->'config'->>'tag_id'), '') = '' THEN
+              v_skipped := array_append(v_skipped, 'add_tag: tag nao informada');
+              CONTINUE;
+            END IF;
+            -- `contacts.tags` é text[]; append idempotente sem duplicar.
+            UPDATE public.contacts
+               SET tags = (
+                     SELECT array_agg(DISTINCT t ORDER BY t)
+                       FROM unnest(COALESCE(tags, '{}'::text[]) || (v_action->'config'->>'tag_id')::text) AS t
+                   ),
+                   updated_at = now()
+             WHERE id = p_contact_id;
+            v_applied := array_append(v_applied, 'add_tag:' || (v_action->'config'->>'tag_id'));
+
+          WHEN 'send_notification' THEN
+            IF COALESCE(btrim(v_action->'config'->>'message'), '') = '' THEN
+              v_skipped := array_append(v_skipped, 'send_notification: mensagem vazia');
+              CONTINUE;
+            END IF;
+            -- Notifica quem cuida do atendimento: responsável atual ou, na falta,
+            -- todo admin/supervisor da equipe.
+            INSERT INTO public.notifications (user_id, title, message, type, metadata, dedupe_key)
+            SELECT destino, 'Automacao: ' || v_automation.name,
+                   v_action->'config'->>'message',
+                   COALESCE(v_action->'config'->>'priority', 'info'),
+                   jsonb_build_object('source', 'automation', 'automation_id', v_automation.id,
+                                      'contact_id', p_contact_id),
+                   'automation:' || v_automation.id || ':' || p_contact_id || ':' || v_automation.trigger_type
+              FROM (
+                SELECT assigned_to AS destino FROM public.contacts WHERE id = p_contact_id AND assigned_to IS NOT NULL
+                UNION
+                SELECT ur.user_id AS destino FROM public.user_roles ur
+                 WHERE ur.role IN ('admin', 'supervisor')
+                   AND NOT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.assigned_to IS NOT NULL)
+              ) alvo
+            ON CONFLICT (dedupe_key) DO NOTHING;
+            v_applied := array_append(v_applied, 'send_notification');
+
+          WHEN 'close_conversation' THEN
+            PERFORM public.close_conversation_atomic(
+              p_contact_id,
+              gen_random_uuid(),
+              COALESCE(v_action->'config'->>'reason', 'automation'),
+              NULL, NULL,
+              'Encerrado pela automacao ' || v_automation.name
+            );
+            v_applied := array_append(v_applied, 'close_conversation');
+
+          ELSE
+            v_skipped := array_append(v_skipped, COALESCE(v_action->>'type', 'sem tipo') || ': acao desconhecida');
+        END CASE;
+      EXCEPTION
+        WHEN unique_violation THEN
+          -- Já aplicado neste mesmo fato: repetir não é erro, é idempotência.
+          v_skipped := array_append(v_skipped, COALESCE(v_action->>'type', '?') || ': ja aplicado');
+        WHEN OTHERS THEN
+          -- Uma ação quebrada não impede as outras: registra e segue.
+          v_skipped := array_append(v_skipped, COALESCE(v_action->>'type', '?') || ': ' || SQLERRM);
+      END;
+    END LOOP;
+
+    -- Log com deduplicação por (automação, fato de origem). Conflito significa
+    -- que esta automação já tratou este fato: nada é reaplicado.
+    INSERT INTO public.automation_executions (
+      automation_id, contact_id, trigger_type, event_key, matched_keyword,
+      actions_planned, actions_applied, actions_skipped
+    ) VALUES (
+      v_automation.id, p_contact_id, v_automation.trigger_type,
+      COALESCE(p_event_key, v_automation.id::text || ':' || p_contact_id::text || ':' || clock_timestamp()::text),
+      v_matched, COALESCE(v_automation.actions, '[]'::jsonb),
+      to_jsonb(v_applied), to_jsonb(v_skipped)
+    )
+    ON CONFLICT (automation_id, event_key) DO NOTHING
+    RETURNING id INTO v_execution_id;
+
+    CONTINUE WHEN v_execution_id IS NULL;
+
+    UPDATE public.automations
+       SET last_triggered_at = now(),
+           trigger_count = trigger_count + 1
+     WHERE id = v_automation.id;
+
+    v_total := v_total + 1;
+  END LOOP;
+
+  RETURN jsonb_build_object('ok', true, 'executadas', v_total);
+END;
+$function$

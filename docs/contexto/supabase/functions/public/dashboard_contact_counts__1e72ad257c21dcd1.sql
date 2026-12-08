@@ -12,6 +12,17 @@ AS $function$
            ELSE public.get_profile_id_for_user(auth.uid())
       END AS agent
   ),
+  -- FILA (DASH-013): o que está sem responsável e ainda não foi encerrado, nas
+  -- filas do recorte — sem o filtro de agente, que é o que zerava o card.
+  fila AS MATERIALIZED (
+    SELECT c.queue_id
+    FROM contacts c
+    WHERE c.deleted_at IS NULL
+      AND c.assigned_to IS NULL
+      AND c.queue_id IS NOT NULL
+      AND c.conversation_status NOT IN ('resolved', 'archived')
+      AND (p_queue IS NULL OR c.queue_id = p_queue)
+  ),
   -- ESTOQUE: mesmo recorte de fila/agente da versão anterior, sem data.
   estoque AS MATERIALIZED (
     SELECT c.id, c.queue_id, c.assigned_to, c.conversation_status
@@ -59,7 +70,7 @@ AS $function$
                  AND (p_until IS NULL OR c.updated_at <= p_until)
                  AND c.deleted_at IS NULL),
     'open', (SELECT count(*) FROM estoque WHERE assigned_to IS NOT NULL AND conversation_status = 'open'),
-    'pending', (SELECT count(*) FROM estoque WHERE assigned_to IS NULL AND queue_id IS NOT NULL AND conversation_status NOT IN ('resolved', 'archived')),
+    'pending', (SELECT count(*) FROM fila),
     'myActive', (SELECT count(*) FROM estoque
                   WHERE assigned_to = public.get_profile_id_for_user(auth.uid())
                     AND conversation_status NOT IN ('resolved', 'archived')),

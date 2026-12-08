@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   v_campaign_id uuid;
   v_external_id text := NULLIF(btrim(p_external_id), '');
+  v_message_text text;
 BEGIN
   IF COALESCE(auth.role(), '') <> 'service_role' THEN
     RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501';
@@ -53,5 +54,56 @@ BEGIN
      SET sent_count = campaign.sent_count + 1,
          updated_at = statement_timestamp()
    WHERE campaign.id = v_campaign_id;
+
+  -- X069: espelha a mensagem entregue no Chat do contato.
+  BEGIN
+    SELECT COALESCE(
+             NULLIF(btrim(recipient.personalized_message), ''),
+             NULLIF(btrim(campaign.message_template), ''),
+             '(mensagem da campanha)'
+           )
+      INTO v_message_text
+      FROM public.talkx_recipients AS recipient
+      JOIN public.talkx_campaigns AS campaign ON campaign.id = recipient.campaign_id
+     WHERE recipient.id = p_recipient_id;
+
+    INSERT INTO public.messages (
+      contact_id,
+      whatsapp_connection_id,
+      sender,
+      content,
+      message_type,
+      media_url,
+      external_id,
+      status,
+      channel_type,
+      is_read
+    )
+    SELECT recipient.contact_id,
+           campaign.whatsapp_connection_id,
+           'agent',
+           v_message_text,
+           CASE
+             WHEN recipient.media_url_snapshot IS NOT NULL
+               THEN COALESCE(NULLIF(btrim(recipient.media_type_snapshot), ''), 'image')
+             ELSE 'text'
+           END,
+           recipient.media_url_snapshot,
+           v_external_id,
+           'sent',
+           'whatsapp',
+           true
+      FROM public.talkx_recipients AS recipient
+      JOIN public.talkx_campaigns AS campaign ON campaign.id = recipient.campaign_id
+     WHERE recipient.id = p_recipient_id
+       AND recipient.contact_id IS NOT NULL
+       AND NOT EXISTS (
+         SELECT 1 FROM public.messages AS existing
+         WHERE existing.external_id = v_external_id
+       );
+  EXCEPTION WHEN OTHERS THEN
+    -- Trilha do Chat é acessória: nunca derruba a contabilidade da entrega.
+    NULL;
+  END;
 END;
 $function$

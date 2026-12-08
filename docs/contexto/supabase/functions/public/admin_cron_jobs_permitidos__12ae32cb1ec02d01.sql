@@ -11,6 +11,7 @@ AS $function$
     'expire-stale-agent-presence',
     'gmail-incremental-sync',
     'multiplix-send-trigger',
+    'run_queue_rebalance',
     'searchbox-budget-alert',
     'talkx-scheduler-1min',
     'tasks-notify-due'

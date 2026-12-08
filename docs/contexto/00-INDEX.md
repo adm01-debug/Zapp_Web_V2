@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-08 19:39 UTC · HEAD `3fae52639f` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-08 22:02 UTC · HEAD `8a0437a4b4` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 3 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 9h atrás · ⚠️ 1 erro(s) de coleta no manifest (erros); 1 seção(ões) com erro em errors.md; desatualizado há 9h40 |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 0 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 8 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 8 min atrás · ⚠️ 1 erro(s) de coleta no manifest (erros); 1 seção(ões) com erro em errors.md |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 4 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -73,11 +73,14 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/agent_skills.md`
 - `docs/contexto/supabase/tables/public/agent_stats.md`
 - `docs/contexto/supabase/tables/public/agent_visibility_grants.md`
+- `docs/contexto/supabase/tables/public/ai_alert_thresholds.md`
 - `docs/contexto/supabase/tables/public/ai_budget_reservations.md`
+- `docs/contexto/supabase/tables/public/ai_capability_blocks.md`
 - `docs/contexto/supabase/tables/public/ai_conversation_tags.md`
 - `docs/contexto/supabase/tables/public/ai_jobs.md`
 - `docs/contexto/supabase/tables/public/ai_model_prices.md`
 - `docs/contexto/supabase/tables/public/ai_providers.md`
+- `docs/contexto/supabase/tables/public/ai_usage_incidents.md`
 - `docs/contexto/supabase/tables/public/ai_usage_logs.md`
 - `docs/contexto/supabase/tables/public/ai_usage_outbox.md`
 - `docs/contexto/supabase/tables/public/allowed_countries.md`
@@ -87,6 +90,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/audio_memes.md`
 - `docs/contexto/supabase/tables/public/audit_logs.md`
 - `docs/contexto/supabase/tables/public/auto_close_config.md`
+- `docs/contexto/supabase/tables/public/automation_executions.md`
 - `docs/contexto/supabase/tables/public/automations.md`
 - `docs/contexto/supabase/tables/public/away_message_log.md`
 - `docs/contexto/supabase/tables/public/away_messages.md`
@@ -104,11 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/channel_connections.md`
 - `docs/contexto/supabase/tables/public/channel_routing_rules.md`
 - `docs/contexto/supabase/tables/public/chatbot_executions.md`
-- `docs/contexto/supabase/tables/public/chatbot_flows.md`
-- `docs/contexto/supabase/tables/public/city_whitelist.md`
-- `docs/contexto/supabase/tables/public/client_wallet_rules.md`
-- `docs/contexto/supabase/tables/public/connection_alert_preferences.md`
-- … +185
+- … +194
 
 </details>
 

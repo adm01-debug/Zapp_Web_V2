@@ -239,6 +239,7 @@ messages_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | trg_guard_message_provenance_fields | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_message_provenance_fields |
 | trg_messages_sla_first_response | AFTER | INSERT OR UPDATE | ROW | enabled | public.messages_sla_first_response_trigger |
 | trg_messages_stamp_transcribed_at | BEFORE | UPDATE | ROW | enabled | public.stamp_message_transcribed_at |
+| trg_run_automations_on_inbound | AFTER | INSERT | ROW | enabled | public.trg_run_automations_on_inbound |
 | update_messages_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

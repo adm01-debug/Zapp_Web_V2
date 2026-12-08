@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.update_talkx_template_with_snapshot(p_template_id uuid, p_expected_updated_at timestamp with time zone, p_name text, p_description text, p_category text, p_content text, p_media_url text, p_media_type text, p_tags text[], p_status text, p_custom_variables text[])
+CREATE OR REPLACE FUNCTION public.update_talkx_template_with_snapshot(p_template_id uuid, p_expected_updated_at timestamp with time zone, p_name text, p_description text, p_category text, p_content text, p_media_url text, p_media_type text, p_tags text[], p_status text, p_custom_variables text[], p_interactive jsonb DEFAULT NULL::jsonb)
  RETURNS TABLE(template_id uuid, updated_at timestamp with time zone, version_number integer)
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -62,7 +62,8 @@ BEGIN
        WHERE variable !~ '^[A-Za-z_][A-Za-z0-9_]{0,63}$'
      )
      OR cardinality(ARRAY(SELECT DISTINCT value FROM unnest(COALESCE(p_custom_variables, '{}'::text[])) value))
-        IS DISTINCT FROM cardinality(COALESCE(p_custom_variables, '{}'::text[])) THEN
+        IS DISTINCT FROM cardinality(COALESCE(p_custom_variables, '{}'::text[]))
+     OR public.talkx_template_interactive_valid(p_interactive) IS NOT TRUE THEN
     RAISE EXCEPTION 'invalid_talkx_template' USING ERRCODE = '22023';
   END IF;
 
@@ -71,7 +72,6 @@ BEGIN
   FROM public.talkx_template_versions history
   WHERE history.template_id = p_template_id;
 
-  -- Snapshot do estado ANTERIOR: autoriza o 1o UPDATE no guard.
   INSERT INTO public.talkx_template_versions (
     template_id, version_number, name, description, content, category, status,
     media_url, media_type, tags, custom_variables, saved_by, created_at
@@ -93,12 +93,10 @@ BEGIN
       tags = COALESCE(p_tags, '{}'::text[]),
       status = p_status,
       custom_variables = COALESCE(p_custom_variables, '{}'::text[]),
+      interactive = CASE WHEN p_interactive = '{}'::jsonb THEN NULL ELSE p_interactive END,
       updated_at = v_snapshot_at
   WHERE template.id = p_template_id;
 
-  -- Snapshot do estado NOVO (conteudo que acabou de ficar vivo). created_at TEM de
-  -- ser statement_timestamp(): e o que o guard compara ao autorizar o 2o UPDATE, e o
-  -- updated_at persistido (transaction_timestamp() via trigger) pode ser diferente.
   INSERT INTO public.talkx_template_versions (
     template_id, version_number, name, description, content, category, status,
     media_url, media_type, tags, custom_variables, saved_by, created_at
@@ -108,13 +106,9 @@ BEGIN
     COALESCE(p_tags, '{}'::text[]), COALESCE(p_custom_variables, '{}'::text[]),
     v_actor_profile_id, v_snapshot_at
   )
-  -- RETURNING qualificado: RETURNS TABLE declara "version_number" como variavel
-  -- PL/pgSQL e a coluna de talkx_template_versions tem o mesmo nome.
   RETURNING public.talkx_template_versions.id, public.talkx_template_versions.version_number
   INTO v_current_version_id, v_current_version_number;
 
-  -- O 2o UPDATE tambem passa pelo trigger de updated_at: devolve o valor
-  -- realmente persistido por ele, nunca um candidato calculado antes.
   UPDATE public.talkx_templates template
   SET current_version_id = v_current_version_id
   WHERE template.id = p_template_id
