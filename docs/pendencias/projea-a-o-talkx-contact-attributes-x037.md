@@ -1,6 +1,6 @@
 # X037 — Projeção talkx_contact_attributes
 
-- **Estado**: ⚠️ NÃO IMPLEMENTADO (reaberto em 02/12/2026) — a projeção existe e está VAZIA em produção
+- **Estado**: ⚠️ NÃO IMPLEMENTADO (reaberto em 02/12/2026; causa raiz encontrada em 08/12/2026) — a projeção existe e continua vazia porque a varredura que a alimenta **falhava em 100% das execuções** por dois bugs na edge `talkx-data-jobs` (ver "Causa raiz (08/12/2026)")
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
@@ -71,6 +71,46 @@ Escrever a ponta solta sem a regra de negócio seria inventar comportamento. Fal
 
 Nada foi apagado: tabela, RPCs, ação da edge e jobs continuam no lugar, prontos para serem
 ligados assim que a regra existir.
+
+## Causa raiz (08/12/2026): dois bugs na varredura, zero linhas projetadas
+
+O agendador que o item pedia **já existe** — outro agente criou depois do reaberto: `cron.job`
+`talkx-data-jobs-sync-attrs` (jobid 51, `*/15 * * * *`) chama
+`talkx_run_data_job_sync_contact_attributes()`, que dispara a edge `talkx-data-jobs`. Em 08/12/2026
+os dois jobs de `talkx_data_jobs` (`sync_contact_attributes` e `attribute_purchases`) rodaram e
+registraram `last_finished_at`. **Mesmo assim `crm_synced_at` continuou 0.** Lendo a resposta do
+`pg_net` e reproduzindo a chamada com a service key:
+
+```json
+{"job":"sync_contact_attributes","processed":0,"updated":0,"batches":0,"failed":0,
+ "error":"CRM_ATTR_LINKS:42703"}
+```
+
+**42703 = undefined_column.** A edge pedia `crm_contact_links.created_at`, e essa coluna **não
+existe**: a tabela tem `linked_at` (NOT NULL). A varredura morria na primeira query, antes de
+qualquer escrita:
+
+- `supabase/functions/talkx-data-jobs/index.ts:213` — `.select('zapp_contact_id,external_contact_id,created_at')`
+- `:214` — `.order('created_at')`; `:219` — `.gte('created_at', cursorAt)`; `:229` e `:253` — leitura do cursor
+
+O teste da edge passava porque o mock também usava `created_at` — **o mock inventava a coluna**.
+Corrigido para `linked_at` em `index.ts` e no teste, com um teste novo que falha se a query voltar a
+pedir `created_at`.
+
+**Segundo bug, encontrado pelo teste novo:** a paginação nunca podia funcionar. O filtro do cursor
+era aplicado **depois** do `limit()`:
+
+```ts
+let query = db.from('crm_contact_links').select(...).limit(batchSize);   // já é Promise
+if (cursorAt !== null) query = query.gte('linked_at', cursorAt);        // TypeError: gte is not a function
+```
+
+Com mais de um lote (teto de 100 vínculos por página) a segunda volta estourava. Agora o `gte` entra
+antes do `limit`.
+
+**O que ainda depende do dono** (e não é bug): `crm_contact_links` tem **1 linha** em produção, então
+mesmo corrigida a varredura vai escrever no máximo 1 contato. Encher as 4.531 linhas da projeção
+continua exigindo decidir se o ZAPP pode gravar no CRM 360 — o portão descrito abaixo.
 
 ## Por que a projeção está vazia: a corrente arrebenta ANTES (02/12/2026)
 
