@@ -56,7 +56,8 @@ export interface TalkxDataJobsInjected {
 interface LinkRow {
   zapp_contact_id: string;
   external_contact_id: string;
-  created_at: string;
+  /** Cursor da paginação. `crm_contact_links` não tem `created_at`; a data do vínculo é `linked_at`. */
+  linked_at: string;
 }
 
 export interface SyncSummary {
@@ -207,17 +208,18 @@ export async function handleTalkxDataJobs(
   let cursorAt: string | null = null;
 
   for (let batch = 0; batch < maxBatches; batch++) {
-    // Paginação por (created_at, id): estável mesmo se a projeção mudar no meio.
+    // Paginação por (linked_at, id): estável mesmo se a projeção mudar no meio.
+    // `crm_contact_links` não tem `created_at` — a data do vínculo é `linked_at`.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let query: any = db.from('crm_contact_links')
-      .select('zapp_contact_id,external_contact_id,created_at')
-      .order('created_at', { ascending: true })
+    let base: any = db.from('crm_contact_links')
+      .select('zapp_contact_id,external_contact_id,linked_at')
+      .order('linked_at', { ascending: true })
       .order('external_contact_id', { ascending: true })
       .not('zapp_contact_id', 'is', null)
-      .not('external_contact_id', 'is', null)
-      .limit(batchSize);
-    if (cursorAt !== null) query = query.gte('created_at', cursorAt);
-    const { data: links, error: linksError } = await query;
+      .not('external_contact_id', 'is', null);
+    // O filtro do cursor precisa entrar ANTES do `limit`, que fecha a promise.
+    if (cursorAt !== null) base = base.gte('linked_at', cursorAt);
+    const { data: links, error: linksError } = await base.limit(batchSize);
     if (linksError) {
       summary.error = `CRM_ATTR_LINKS:${linksError.code ?? 'unknown'}`;
       break;
@@ -226,7 +228,7 @@ export async function handleTalkxDataJobs(
     // Evita reprocessar o último registro da página anterior na virada de cursor.
     const fresh: LinkRow[] = cursorAt === null
       ? page
-      : page.filter((row: LinkRow) => row.created_at > cursorAt!);
+      : page.filter((row: LinkRow) => row.linked_at > cursorAt!);
     if (fresh.length === 0) break;
 
     try {
@@ -250,7 +252,7 @@ export async function handleTalkxDataJobs(
 
     summary.processed += fresh.length;
     summary.batches += 1;
-    cursorAt = fresh[fresh.length - 1].created_at;
+    cursorAt = fresh[fresh.length - 1].linked_at;
     if (page.length < batchSize) break;
   }
 
