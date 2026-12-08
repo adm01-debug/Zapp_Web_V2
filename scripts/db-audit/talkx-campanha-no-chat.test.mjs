@@ -50,7 +50,7 @@ function docker(args, opts = {}) {
 
 function psql(sql) {
   return docker(
-    ['exec', '-i', CONTAINER, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'],
+    ['exec', '-i', CONTAINER, 'psql', '-h', '127.0.0.1', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'],
     { input: sql },
   );
 }
