@@ -42,6 +42,13 @@ async function installSidebarMocks(page: import('@playwright/test').Page, sideba
     next.push({ key: 'crm.integration', enabled: true, description: 'E2E', updated_at: '2026-10-03T12:00:00Z' });
     await route.fulfill({ response, json: next });
   });
+  // `useFeatureFlag` (#3683) decide pela RPC `evaluate_feature_flags`: sem acrescentar a chave
+  // aqui, a linha forçada na tabela acima não liga o CRM para o usuário do E2E.
+  await page.route(/\/rest\/v1\/rpc\/evaluate_feature_flags/, async (route) => {
+    const response = await route.fetch();
+    const ligadas = await response.json() as string[];
+    await route.fulfill({ response, json: [...new Set([...(Array.isArray(ligadas) ? ligadas : []), 'crm.integration'])] });
+  });
   await page.route(CRM_ROUTE, async (route) => {
     const body = route.request().postDataJSON() as Record<string, unknown> | null;
     if (body?.action !== 'contactLookup' || body?.lookup !== 'sidebar' || body?.contactId !== E2E_FIXTURE_CONTACT_ID) {
