@@ -31,6 +31,10 @@ vi.mock('@/hooks/ui/use-toast', async () => {
   return { ...actual, toast: (...args: unknown[]) => mockToast(...args) };
 });
 
+vi.mock('@/components/inbox/contact-details/ImportarPromessasBanner', () => ({
+  ImportarPromessasBanner: () => null,
+}));
+
 function makeNote(over: Partial<ContactNote> = {}): ContactNote {
   return {
     id: 'n1',
