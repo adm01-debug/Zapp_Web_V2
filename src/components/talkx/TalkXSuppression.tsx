@@ -35,6 +35,8 @@ import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/i
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
+import { SuppressionImportDialog, type SuppressionImportPayload } from './suppression/SuppressionImportDialog';
+import { baixarListaDeSupressao, chaveDoTelefone } from './suppression/talkxSuppressionFile';
 import { useTalkXSuppressionReasons } from '@/hooks/integrations/useTalkXSuppressionReasons';
 import { PRESETS_DO_MOCK } from './kit/dialogPresets';
 
@@ -335,6 +337,11 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // seu próprio resultado (a resposta de uma página antiga não sobrescreve a nova).
   const [showHistory, setShowHistory] = useState(false);
   const [showLedger, setShowLedger] = useState(false);
+  // X176 — "Saiba mais" era `href="#"` (link morto): agora abre a explicação do comportamento.
+  const [showHelp, setShowHelp] = useState(false);
+  // E53 — importar/exportar a lista em CSV (o inventário marcava só o "Adicionar"
+  // individual; quem chega com planilha de opt-outs não tinha por onde entrar).
+  const [showImport, setShowImport] = useState(false);
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
@@ -493,6 +500,67 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     onSuccess: () => { invalidateList(); toast.success('Contato adicionado à lista de supressão'); setShowAdd(false); resetAddForm(); },
     onError: (e: Error & { code?: string }) => toast.error(e.code === '23505' ? 'Este contato já está na lista de supressão' : `Erro: ${e.message}`),
   });
+
+  /**
+   * E53 — gravação em massa. Usa o MESMO formato do "Adicionar" (`phone` com
+   * todos os dígitos, `blocked_by` do perfil, `reason` + `reason_code`), em lotes
+   * de 100. O lote pode bater no índice único de telefone ativo quando outra
+   * aba suprimiu o número no meio do caminho; nesse caso cai linha a linha para
+   * não perder o arquivo inteiro por causa de um repetido.
+   */
+  const importMutation = useMutation({
+    mutationFn: async ({ rows, reasonCode }: { rows: SuppressionImportPayload[]; reasonCode: string }) => {
+      const code = reasonCode || undefined;
+      const linhas = rows.map((r) => ({
+        phone: r.telefone.replace(/\D/g, ''),
+        contact_id: null,
+        reason: r.motivo || 'Importado de planilha',
+        blocked_by: profile?.id ?? null,
+        origin: 'list',
+        ...(code ? { reason_code: code } : {}),
+      }));
+      let inseridos = 0;
+      let falhas = 0;
+      const LOTE = 100;
+      for (let i = 0; i < linhas.length; i += LOTE) {
+        const lote = linhas.slice(i, i + LOTE);
+        const { error } = await fromTable('talkx_blacklist').insert(lote);
+        if (!error) { inseridos += lote.length; continue; }
+        if (error.code !== '23505') throw error;
+        for (const linha of lote) {
+          const { error: erroLinha } = await fromTable('talkx_blacklist').insert(linha);
+          if (erroLinha) falhas++; else inseridos++;
+        }
+      }
+      return { inseridos, falhas };
+    },
+    onSuccess: () => { invalidateList(); },
+  });
+
+  /** Chaves já suprimidas — o diálogo usa para não contar duas vezes o mesmo número. */
+  const chavesSuprimidas = useMemo(() => {
+    const set = new Set<string>();
+    for (const b of blacklist) {
+      const chave = chaveDoTelefone(b.contacts?.phone ?? b.phone ?? '');
+      if (chave) set.add(chave);
+    }
+    return set;
+  }, [blacklist]);
+
+  /** E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar. */
+  const exportarLista = () => {
+    const ativos = blacklist.filter((b) => suppressionStatus(b) === 'suprimido');
+    if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
+    baixarListaDeSupressao(ativos.map((b) => ({
+      telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
+      nome: b.contacts?.name ?? null,
+      motivo: b.reason_label ?? b.reason ?? null,
+      origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
+      expiraEm: b.expires_at,
+      adicionadoEm: b.created_at,
+    })));
+    toast.success(`${ativos.length} contato(s) exportado(s)`);
+  };
 
   const addReady = addTab === 'phone' ? Boolean(addPhoneKey) && !addPhoneDuplicate : Boolean(addContactId);
 
@@ -707,6 +775,9 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
                 A RPC `talkx_suppression_list` separa no banco os expirados e os
                 removidos, com busca e paginação no servidor. */}
             <RailAction icon={History} color="blue" title="Histórico da supressão" subtitle="Expirados e quem saiu da lista" onClick={() => setShowLedger(true)} />
+            {/* E53 — planilha: importar em massa e levar a lista para auditar. */}
+            <RailAction icon={FileInput} color="blue" title="Importar lista" subtitle="Planilha CSV de telefones" onClick={() => setShowImport(true)} />
+            <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV dos suprimidos de hoje" onClick={exportarLista} />
           </div>
         </RailCard>
 
@@ -729,7 +800,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
         </RailCard>
         <div className="rounded-xl border border-dash-amber/30 bg-dash-amber/10 p-3 flex items-start gap-2.5">
           <AlertTriangle className="w-4 h-4 text-dash-amber shrink-0 mt-0.5" />
-          <p className="text-xs text-foreground-secondary">Contatos suprimidos são automaticamente excluídos de <b className="text-foreground">todos</b> os envios de campanhas, segmentos e automações. <a href="#" className="text-[hsl(var(--primary-text))] underline">Saiba mais →</a></p>
+          <p className="text-xs text-foreground-secondary">Contatos suprimidos são automaticamente excluídos de <b className="text-foreground">todos</b> os envios de campanhas, segmentos e automações. <a href="#" onClick={(e) => { e.preventDefault(); setShowHelp(true); }} className="text-[hsl(var(--primary-text))] underline">Saiba mais →</a></p>
         </div>
 
         <RailCard icon={Activity} color="violet" title="Atividade recente" subtitle="Últimas mudanças na lista de supressão">
@@ -921,8 +992,32 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
         </div>
       </TalkXDialogShell>
 
+      {/* X176 — "Saiba mais": explicação do comportamento real da lista (origens, prazo e estado) */}
+      <TalkXDialogShell open={showHelp} onClose={() => setShowHelp(false)} title="Como funciona a lista de supressão" className="max-w-xl">
+        <div className="space-y-3 py-1 text-xs text-foreground-secondary">
+          <p>Quem está nesta lista é excluído dos envios de campanhas, segmentos e automações — a exclusão vale no momento do disparo, não é só uma marcação visual.</p>
+          <ul className="list-disc space-y-1.5 pl-4">
+            <li><b className="text-foreground">Origem:</b> bloqueio manual, opt-out solicitado, opt-out automático, número inválido, LGPD ou sem permissão comercial.</li>
+            <li><b className="text-foreground">Prazo:</b> a entrada pode expirar em uma data escolhida, em N dias, ou nunca expirar.</li>
+            <li><b className="text-foreground">Situação:</b> só conta como supressão ativa enquanto não expirou e não foi removida; Expirado e Removido saem do bloqueio.</li>
+            <li><b className="text-foreground">Motivos protegidos:</b> opt-out e LGPD exigem confirmação extra para remover ou reduzir o bloqueio.</li>
+            <li><b className="text-foreground">Reativar:</b> devolve a entrada ao estado ativo, sem prazo de expiração.</li>
+          </ul>
+          <p>O histórico completo — quem entrou, quem saiu e o que expirou — fica em <b className="text-foreground">Histórico da supressão</b>.</p>
+        </div>
+      </TalkXDialogShell>
+
       {/* X176 — histórico da supressão pelo servidor (RPC `talkx_suppression_list`) */}
       {showLedger && <TalkXSuppressionLedgerDialog open onClose={() => setShowLedger(false)} />}
+      {showImport && (
+        <SuppressionImportDialog
+          open
+          onClose={() => setShowImport(false)}
+          reasons={activeReasons}
+          jaSuprimidos={chavesSuprimidas}
+          onImport={(rows, reasonCode) => importMutation.mutateAsync({ rows, reasonCode })}
+        />
+      )}
 
       {/* Modal gerenciar motivos (X070: catálogo `talkx_suppression_reasons`) */}
       {showReasons && (

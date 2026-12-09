@@ -10,6 +10,7 @@ import {
   NotebookPen, Database, MapPin, UserRound, BarChart3, Building, Globe, ShieldCheck,
 } from 'lucide-react';
 import { ContactActivityTimeline } from './ContactActivityTimeline';
+import { ContactCrmAttributesCard } from './ContactCrmAttributesCard';
 import { ContactNotes } from './ContactNotes';
 import { ContactPortrait } from './ContactPortrait';
 import { ContactTypeBadge } from './ContactTypeBadge';
@@ -941,7 +942,8 @@ export function ContactDetailPanel<T extends ContactDetail>({
                   )}
 
                   {aba === 'details' && (
-                    <div className="mt-[13px]">
+                    <div className="mt-[13px] space-y-[13px]">
+                      <ContactCrmAttributesCard contactId={contact.id} />
                       <ContactCatalogSendHistory contactId={contact.id} />
                     </div>
                   )}

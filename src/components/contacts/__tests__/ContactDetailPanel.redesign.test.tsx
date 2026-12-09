@@ -43,6 +43,11 @@ vi.mock('../ContactActivityTimeline', () => ({
   ContactActivityTimeline: () => <div data-testid="timeline" />,
 }));
 vi.mock('../ContactNotes', () => ({ ContactNotes: () => <div data-testid="notes" /> }));
+vi.mock('../ContactCrmAttributesCard', () => ({
+  ContactCrmAttributesCard: ({ contactId }: { contactId: string }) => (
+    <div data-testid="crm-attrs" data-contact={contactId} />
+  ),
+}));
 // CS1 — o conteúdo do consentimento tem teste próprio (ContactConsentPanel.test.tsx).
 vi.mock('../ContactConsentPanel', () => ({ ContactConsentPanel: ({ contactId }: { contactId: string }) => <div data-testid="consent" data-contact={contactId} /> }));
 vi.mock('../ContactEngagementScore', () => ({
@@ -185,5 +190,10 @@ describe('ficha do contato — visão geral (ZD-074)', () => {
   it('não renderiza grupo de redes sociais quando não há link', () => {
     renderPanel();
     expect(screen.getByText('Nenhuma rede social vinculada a este contato.')).toBeInTheDocument();
+  });
+
+  it('liga o card de atributos do CRM na visão geral (X037)', () => {
+    renderPanel();
+    expect(screen.getByTestId('crm-attrs')).toHaveAttribute('data-contact', 'c1');
   });
 });

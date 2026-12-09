@@ -35,6 +35,7 @@ function fakeDb(opts: {
 } = {}) {
   const upserts: Record<string, unknown>[] = [];
   const rpcCalls: { name: string; args: unknown }[] = [];
+  const linkQueries: { select?: string; orders: string[]; gte: string[] } = { orders: [], gte: [] };
   const db = {
     from(table: string) {
       if (table === 'talkx_data_jobs') {
@@ -50,11 +51,11 @@ function fakeDb(opts: {
       }
       const builder: Record<string, unknown> = {};
       const self = {
-        select: () => self,
-        order: () => self,
+        select: (cols: string) => { linkQueries.select = cols; return self; },
+        order: (col: string) => { linkQueries.orders.push(col); return self; },
         not: () => self,
         limit: async () => ({ data: opts.links ?? [], error: null }),
-        gte: () => self,
+        gte: (col: string) => { linkQueries.gte.push(col); return self; },
       };
       return self;
     },
@@ -65,7 +66,7 @@ function fakeDb(opts: {
     },
     auth: { getUser: async () => ({ data: { user: null }, error: new Error('nao usado') }) },
   };
-  return { db, upserts, rpcCalls };
+  return { db, upserts, rpcCalls, linkQueries };
 }
 
 function fakeExternal(rows: Record<string, unknown>[]) {
@@ -126,8 +127,8 @@ Deno.test('job dentro do intervalo devolve not_due sem tocar o banco', async () 
 
 Deno.test('job vencido varre os vinculos e grava atributos na projecao', async () => {
   const links = [
-    { zapp_contact_id: 'c1', external_contact_id: 'e1', created_at: '2026-12-01T00:00:00Z' },
-    { zapp_contact_id: 'c2', external_contact_id: 'e2', created_at: '2026-12-01T00:00:01Z' },
+    { zapp_contact_id: 'c1', external_contact_id: 'e1', linked_at: '2026-12-01T00:00:00Z' },
+    { zapp_contact_id: 'c2', external_contact_id: 'e2', linked_at: '2026-12-01T00:00:01Z' },
   ];
   const { db, upserts, rpcCalls } = fakeDb({
     jobRow: { job: SYNC_JOB, enabled: true, interval_minutes: 360, last_finished_at: '2026-12-04T00:00:00Z' },
@@ -155,8 +156,32 @@ Deno.test('job vencido varre os vinculos e grava atributos na projecao', async (
   assertEquals(upserts.some((u) => 'last_finished_at' in u), true);
 });
 
+Deno.test('pagina crm_contact_links pela coluna real (linked_at, nao created_at)', async () => {
+  const links = [
+    { zapp_contact_id: 'c1', external_contact_id: 'e1', linked_at: '2026-12-01T00:00:00Z' },
+    { zapp_contact_id: 'c2', external_contact_id: 'e2', linked_at: '2026-12-01T00:00:01Z' },
+    { zapp_contact_id: 'c3', external_contact_id: 'e3', linked_at: '2026-12-01T00:00:02Z' },
+  ];
+  const { db, linkQueries } = fakeDb({
+    jobRow: { job: SYNC_JOB, enabled: true, interval_minutes: 360, last_finished_at: null },
+    links,
+  });
+  const res = await handleTalkxDataJobs(req(), {
+    supabase: db, credential: SERVICE_KEY, env: () => undefined, batchSize: 2,
+  });
+  const body = await res.json();
+  assertEquals(res.status, 200);
+  assertEquals(body.data.error, null);
+  // PostgREST devolve 42703 (undefined_column) se pedirmos coluna inexistente.
+  assertEquals(linkQueries.select?.includes('linked_at'), true);
+  assertEquals(linkQueries.select?.includes('created_at'), false);
+  assertEquals(linkQueries.orders.includes('linked_at'), true);
+  // virou o cursor: segunda volta do lote filtra por linked_at
+  assertEquals(linkQueries.gte.includes('linked_at'), true);
+});
+
 Deno.test('sem configuracao do CRM externo nao grava e nao falha', async () => {
-  const links = [{ zapp_contact_id: 'c1', external_contact_id: 'e1', created_at: '2026-12-01T00:00:00Z' }];
+  const links = [{ zapp_contact_id: 'c1', external_contact_id: 'e1', linked_at: '2026-12-01T00:00:00Z' }];
   const { db, rpcCalls } = fakeDb({
     jobRow: { job: SYNC_JOB, enabled: true, interval_minutes: 360, last_finished_at: null },
     links,
