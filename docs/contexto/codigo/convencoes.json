@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)",
+   "docs: projeto V2 esta na conta juca1, nao na tipromos-projects (#3744)",
    "docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)",
    "Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)",
-   "test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)",
-   "fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)",
-   "infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)"
+   "test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

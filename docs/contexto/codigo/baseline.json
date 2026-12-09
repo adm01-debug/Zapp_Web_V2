@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a0437a4b423fed39930b7c3db015f510dee8fd3",
+  "commit": "c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807",
   "branch": "main",
-  "data_commit": "2026-12-08T18:28:06-03:00",
+  "data_commit": "2026-12-08T20:35:47-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c57272ef",
+    "data": "2026-12-08",
+    "assunto": "fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)"
+   },
+   {
+    "sha": "f1a762e1",
+    "data": "2026-12-08",
+    "assunto": "docs: projeto V2 esta na conta juca1, nao na tipromos-projects (#3744)"
+   },
    {
     "sha": "8a0437a4",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "8e05fae2",
     "data": "2026-12-06",
     "assunto": "Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)"
-   },
-   {
-    "sha": "57724297",
-    "data": "2026-12-06",
-    "assunto": "Desliga a limpeza de 730 dias do Zapp: histórico de interações guardado para sempre (#3714)"
-   },
-   {
-    "sha": "5c03edc4",
-    "data": "2026-12-06",
-    "assunto": "Auditoria de UX de navegação: 329 achados verificados com evidência arquivo:linha (#3710)"
    }
   ],
-  "arquivos_mudados_7d": 1351,
+  "arquivos_mudados_7d": 1352,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 296
+    "mudancas": 295
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 223
+    "mudancas": 220
    },
    {
     "pasta": "src/hooks/integrations",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -247,10 +247,6 @@
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 9
    },
    {
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 8
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
+    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
     "mudancas": 7
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15308,
+  "arquivos_total": 15309,
   "arquivos_codigo": 5513,
   "linhas_codigo": 1013193,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 593,
   "edge_functions": 95,
   "tabelas": 238,
-  "migrations": 1257,
+  "migrations": 1258,
   "cron_jobs": 49,
   "testes": 3048,
   "workflows": 26,

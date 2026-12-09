@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8a0437a4b423fed39930b7c3db015f510dee8fd3",
+  "sha": "c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-08 21:54 UTC",
-  "files_total": 15157,
-  "code_files": 8650,
-  "code_lines": 1306381
+  "generated_at": "2026-12-09 00:09 UTC",
+  "files_total": 15158,
+  "code_files": 8651,
+  "code_lines": 1306538
  },
  "version": "1.3.2",
- "facts_hash": "31f8a4b2a6bb48f5",
+ "facts_hash": "93efa0bb9e1e5284",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3164,
+   ".sql": 3165,
    ".tsx": 2649,
    ".ts": 2202,
    ".mjs": 508,
@@ -38550,6 +38550,39 @@
      "v_total"
     ]
    },
+   "check_sla_alert_events_tick": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.check_sla_alert_events(); END;",
+    "raises": [],
+    "tables": []
+   },
+   "run_automation_time_inactive_tick": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_automation_time_inactive(); END;",
+    "raises": [],
+    "tables": []
+   },
+   "run_followup_sequences_tick": {
+    "args": "p_limit integer DEFAULT 100",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_followup_sequences(greatest(1, least(coalesce(p_limit, 100), 1000))); END;",
+    "raises": [],
+    "tables": []
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -51997,6 +52030,7 @@
    "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql",
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
+   "supabase/migrations/20261208141500_crons_service_role_claim.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -69486,6 +69520,54 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_sla_alert_events_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_sla_alert_events_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automation_time_inactive_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automation_time_inactive_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_followup_sequences_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_followup_sequences_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -84875,8 +84957,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1257,
-   "lines": 131990,
+   "files": 1258,
+   "lines": 132147,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -267314,6 +267396,39 @@
      "v_total"
     ]
    },
+   "check_sla_alert_events_tick": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.check_sla_alert_events(); END;",
+    "raises": [],
+    "tables": []
+   },
+   "run_automation_time_inactive_tick": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_automation_time_inactive(); END;",
+    "raises": [],
+    "tables": []
+   },
+   "run_followup_sequences_tick": {
+    "args": "p_limit integer DEFAULT 100",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_followup_sequences(greatest(1, least(coalesce(p_limit, 100), 1000))); END;",
+    "raises": [],
+    "tables": []
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -282768,6 +282883,7 @@
    "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql",
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
+   "supabase/migrations/20261208141500_crons_service_role_claim.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -300532,6 +300648,54 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_sla_alert_events_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_sla_alert_events_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automation_time_inactive_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automation_time_inactive_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_followup_sequences_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_followup_sequences_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
    },
    {
     "kind": "grant",
@@ -454195,6 +454359,11 @@
    "lines": 150,
    "uses_service_role": true
   },
+  "supabase/migrations/20261208141500_crons_service_role_claim.sql": {
+   "path": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+   "lines": 157,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -458253,10 +458422,28 @@
   }
  },
  "git": {
-  "sha": "8a0437a4b423fed39930b7c3db015f510dee8fd3",
+  "sha": "c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c57272ef",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)",
+    "files": [
+     "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+    ]
+   },
+   {
+    "sha": "f1a762e1",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "docs: projeto V2 esta na conta juca1, nao na tipromos-projects (#3744)",
+    "files": [
+     "docs/agentes/vercel-deploy.md"
+    ]
+   },
    {
     "sha": "8a0437a4",
     "date": "2026-12-08",
@@ -459398,32 +459585,6 @@
     "files": [
      "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql"
     ]
-   },
-   {
-    "sha": "0512e772",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sentimento): resumo do periodo com ai_sentiment_summary (#3703)",
-    "files": [
-     "src/components/dashboard/SentimentAlertsDashboard.tsx",
-     "src/components/dashboard/SentimentSummaryCard.tsx",
-     "src/components/dashboard/__tests__/SentimentSummaryCard.test.tsx",
-     "src/hooks/analytics/__tests__/useSentimentSummary.test.tsx",
-     "src/hooks/analytics/useSentimentSummary.ts"
-    ]
-   },
-   {
-    "sha": "9ef7d369",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Histórico de alteração das metas aparece no diálogo de configuração (#3701)",
-    "files": [
-     "src/components/dashboard/GoalsConfigDialog.tsx",
-     "src/components/dashboard/GoalsHistoryCard.tsx",
-     "src/components/dashboard/__tests__/GoalsHistoryCard.test.tsx",
-     "src/hooks/analytics/__tests__/useGoalsHistory.test.tsx",
-     "src/hooks/analytics/useGoalsHistory.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -459464,6 +459625,10 @@
     3
    ],
    [
+    "docs/agentes/vercel-deploy.md",
+    2
+   ],
+   [
     "scripts/db-audit/talkx-campanha-no-chat.test.mjs",
     2
    ],
@@ -459501,10 +459666,6 @@
    ],
    [
     "src/pages/lazyViews.ts",
-    2
-   ],
-   [
-    "scripts/db-audit/lgpd-cron-guard.test.mjs",
     2
    ]
   ]

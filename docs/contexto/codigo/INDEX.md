@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a0437a4b423fed39930b7c3db015f510dee8fd3` (2026-12-08T18:28:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807` (2026-12-08T20:35:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4856), Markdown (4015), SQL (3164), JSON (1940), JavaScript (536), Shell (263), Python (125), YAML (43)
+- linguagens: TypeScript (4856), Markdown (4015), SQL (3165), JSON (1940), JavaScript (536), Shell (263), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15308 |
+| arquivos_total | 15309 |
 | arquivos_codigo | 5513 |
 | linhas_codigo | 1013193 |
 | rotas | 21 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 593 |
 | edge_functions | 95 |
 | tabelas | 238 |
-| migrations | 1257 |
+| migrations | 1258 |
 | cron_jobs | 49 |
 | testes | 3048 |
 | workflows | 26 |
@@ -427,14 +427,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 101676 nós · 172612 arestas · 9126 comunidades · grafo do commit `8a0437a4`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), TalkXSuppression.tsx (1754), react (1279), vitest (1232), @tanstack/react-query (1223), vendor/promo-tarefas/index.ts (844), validation.ts (668), DashboardView.tsx (639), tooltip.tsx (636), chat.ts (549), cn (534), ExternalProductManagement.tsx (524)
+- 101681 nós · 172616 arestas · 9249 comunidades · grafo do commit `c57272ef`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), TalkXSuppression.tsx (1367), react (1331), vitest (1180), framer-motion (1084), utils.ts (1074), lucide-react (949), ref_node_fs (669), validation.ts (660), ExternalProductManagement.tsx (602), DashboardView.tsx (582), ref_https (532)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (40)
-- ESTADO.md (35)
+- supabase/deployment-manifest.json (39)
+- ESTADO.md (34)
 - docs/DB-INVENTORY.md (32)
 - docs/talkx/ESTADOS.md (26)
 - docs/pendencias/_ordem.md (20)
@@ -445,9 +445,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (11)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (11)
 - .github/workflows/db-guard.yml (10)
-- supabase/functions/send-scheduled-report/index.test.ts (10)
-- supabase/functions/send-scheduled-report/index.ts (9)
+- supabase/functions/send-scheduled-report/index.test.ts (9)
 - scripts/db-audit/grants-baseline.json (8)
+- src/components/team-chat/TeamChatPanel.tsx (8)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
@@ -572,6 +572,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `c57272ef` fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)
+- 2026-12-08 `f1a762e1` docs: projeto V2 esta na conta juca1, nao na tipromos-projects (#3744)
 - 2026-12-08 `8a0437a4` docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)
 - 2026-12-08 `2b1e585d` Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)
 - 2026-12-08 `d77a1a03` test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)
@@ -585,8 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `4de1ef35` Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)
 - 2026-12-07 `0fa5432b` Sincronização com o CRM: o cron dizia "sucesso" a cada 2 min sem nunca processar os 474 itens da fila (#3730)
 - 2026-12-07 `73994d12` Fila de IA ganha tela: aba "Fila de IA" em /admin/telemetria + RPC de saúde staff-only (#3723)
-- 2026-12-07 `f6b54508` Tarefas agendadas: a aba mostrava "Sucesso" para uma rotina que falhou 1.534 vezes na semana (#3725)
-- 2026-12-07 `8cd23382` Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
