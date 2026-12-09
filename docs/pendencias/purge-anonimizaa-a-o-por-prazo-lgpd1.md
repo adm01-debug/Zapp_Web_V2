@@ -1,6 +1,7 @@
 # LGPD-1 — Purge/anonimização por prazo
 
-- **Estado**: JÁ PRONTO (28/11/2026) — migration `20261128190000_lgpd1_expurgo_por_prazo.sql`
+- **Estado**: DESLIGADO por decisão do dono em 06/12/2026 — o histórico de mensagens, contatos e notas fica guardado para sempre; migration `20261204190000_lgpd1_desliga_expurgo_730.sql` (a função `lgpd_purge_por_prazo` segue no banco, só `service_role`, sem cron; prazos `retention_days_*` = 36500). Religar exige nova decisão do dono. Status visível, somente leitura, em Admin > Tarefas agendadas (`RetencaoLgpdCard`).
+- **Estado original**: JÁ PRONTO (28/11/2026) — migration `20261128190000_lgpd1_expurgo_por_prazo.sql`
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.8 LGPD, backup, observabilidade e segurança operacional
 

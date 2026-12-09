@@ -34,3 +34,15 @@ A edge `evolution-api` (ação `connect`) resolve sozinha, em três camadas:
 
 `whatsapp_connections` não é tocado nesse fluxo e o token não muda — nenhum secret precisa ser
 regerado. Não há passo manual no Postgres da GO (o MCP `HOSTINGER` não expõe docker-exec).
+
+## Credenciais por departamento e por canal (funções SQL)
+
+Só `get_department_whatsapp_connection_name` tem consumidor no front; as demais não são para hook ou tela.
+
+| Função | Quem chama | Regra |
+|---|---|---|
+| `get_department_whatsapp_connection_name(p_instance_id)` | `useDepartmentWhatsAppConnectionName` → `DepartmentWhatsAppView` | admin/supervisor; devolve só o rótulo (NULL = conexão removida). Mostra o número ligado ao departamento mesmo desconectado. |
+| `get_department_whatsapp_config(p_department_id)` | `useDepartmentWhatsAppCredentials` | admin/supervisor; `mode`, `instance_id`, `has_api_key` (sem a chave). Substitui `get_department_whatsapp_mode` (mantida, sem uso). |
+| `get_department_whatsapp_credentials`, `get_department_whatsapp_api_key` | nenhum (reservadas à futura edge de envio por departamento) | **service_role-only**; a chave fica no Vault e nunca vai ao navegador. Hoje o envio usa `EVOLUTION_API_KEY` global (`supabase/functions/multiplix-send/index.ts`). |
+| `get_channel_credentials`, `get_channel_credentials_safe` | nenhum | devolvem `channel_connections.credentials` bruto. **Nunca chamar de hook**; a UI de canais lê a view `channel_connections_safe`. `_safe` está liberada a `authenticated` (admin) apesar do nome: achado de segurança, correção só por migration aprovada pelo dono. |
+| `get_connection_instance`, `get_connection_qr_code` | nenhum | superadas pela lista de conexões e pela edge `evolution-api` (`connect`); ficam como gate previsto da etapa 009 de `docs/qa/04-PLANO.md` (QR só admin). |
