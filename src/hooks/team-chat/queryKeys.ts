@@ -73,5 +73,6 @@ export const queryKeys = {
     invites: (departmentId: string): QueryKey => ['departmentChat', 'invites', departmentId],
     audit: (departmentId: string): QueryKey => ['departmentChat', 'audit', departmentId],
     whatsapp: (departmentId: string): QueryKey => ['departmentChat', 'whatsapp', departmentId],
+    whatsappConexao: (instanceId: string): QueryKey => ['departmentChat', 'whatsapp-conexao', instanceId],
   },
 } as const;
