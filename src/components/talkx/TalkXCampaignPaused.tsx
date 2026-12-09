@@ -29,6 +29,11 @@ import { TalkXCampaignPausedOverview } from './tracking/TalkXCampaignPausedOverv
 import { TalkXResumeChecklist } from './tracking/TalkXResumeChecklist';
 import { useTalkXResumeChecklist } from '@/hooks/integrations/useTalkXResumeChecklist';
 import {
+  TALKX_PAUSED_TABS, TALKX_PAUSED_TAB_LABELS, goPausedTab, parseTalkXPausedTabRoute,
+  replaceTalkXPausedTabRoute, type TalkXPausedTab,
+} from './talkxRoute';
+import { TalkXPausedTabsPanel } from './tracking/TalkXPausedTabsPanel';
+import {
   SUMMARY_WINDOWS,
   buildSentSummaryPoints,
   type TalkXReportHourBucket,
@@ -190,6 +195,22 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
   const panelsLoading = panelsQuery.isLoading;
   const panels = panelsQuery.data;
 
+  // X157 — a aba aberta mora no endereço (`&ptab=`): recarregar ou compartilhar
+  // o link mantém a aba. `goPausedTab` faz pushState e dispara `popstate`, então
+  // o estado é sempre lido da URL, nunca escrito por fora dela.
+  const [tab, setTab] = useState<TalkXPausedTab>(() => parseTalkXPausedTabRoute(window.location.search).tab);
+  useEffect(() => {
+    const sync = () => {
+      const parsed = parseTalkXPausedTabRoute(window.location.search);
+      setTab(parsed.tab);
+      // `ptab` duplicado/desconhecido: reescreve o endereço sem criar histórico.
+      if (parsed.needsNormalization) replaceTalkXPausedTabRoute(parsed.tab);
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+
   return (
     <TalkXQueryBoundary
       query={{ isLoading, isFetching, isError, error }}
@@ -247,39 +268,63 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
             </p>
           </AlertCard>
 
-          {/* Checklist para retomar (X159): o operador confere antes de clicar em Retomar */}
-          <TalkXResumeChecklist items={resumeChecklist.items} onToggle={resumeChecklist.toggle} />
+          {/* X157 — faixa das 8 abas do kit, cada uma com endereço */}
+          <div className="rounded-xl border border-border/70 bg-card/60 p-1 overflow-x-auto">
+            <div role="tablist" aria-label="Abas da campanha pausada" className="flex items-center gap-1 min-w-max">
+              {TALKX_PAUSED_TABS.map((id) => {
+                const active = id === tab;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => goPausedTab(id)}
+                    className={`h-8 px-3 rounded-lg text-2xs font-semibold whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-primary/15 text-primary border border-primary/40'
+                        : 'text-foreground-secondary border border-transparent hover:bg-muted/40'
+                    }`}
+                  >
+                    {TALKX_PAUSED_TAB_LABELS[id]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          {/* Visão Geral (X158): 4 KPIs por audiência, anel de 3 fatias e card de segmentos */}
-          <TalkXCampaignPausedOverview
+          {/* Conteúdo da aba (X157). Visão Geral reúne X158 (KPIs, anel e
+              segmentos) e X160 (série, benchmarks, checklist e resumo). */}
+          <TalkXPausedTabsPanel
+            tab={tab}
             campaign={campaign}
-            spark={overviewPanel.panel?.spark ?? null}
-            segments={segmentProgress.data}
-            segmentNames={segmentNamesQuery.data}
-            segmentsLoading={segmentProgress.isLoading}
-            segmentsError={segmentProgress.isError}
-            onRetrySegments={() => { void segmentProgress.refetch(); }}
-            segmentId={segmentId}
-            onSegmentChange={setSegmentId}
-          />
-
-          {/* Painéis de acompanhamento (X160): série real do painel + benchmarks */}
-          <TalkXSentSummaryChart
-            points={panels?.points ?? []}
-            windowId={summaryWindow}
-            onWindowChange={setSummaryWindow}
-            pausedAt={campaign.paused_at ?? null}
-            loading={panelsLoading}
-          />
-          <TalkXKeyMetricsCard
-            metrics={panels?.metrics ?? keyMetricsFromCampaign(campaign, null)}
-            benchmarks={panels?.benchmarks ?? { ...KEY_METRICS_NO_BASELINE }}
-          />
-          {/* Linha do tempo (X160): só o ciclo de vida — evento por destinatário não entra aqui */}
-          <TalkXOperationalTimeline
-            campaignId={campaign.id}
-            title="Linha do Tempo da Campanha"
-            kinds={TIMELINE_LIFECYCLE_KINDS}
+            onTab={goPausedTab}
+            timelineTitle="Linha do Tempo da Campanha"
+            timelineKinds={TIMELINE_LIFECYCLE_KINDS}
+            overview={(
+              <TalkXCampaignPausedOverview
+                campaign={campaign}
+                spark={overviewPanel.panel?.spark ?? null}
+                segments={segmentProgress.data}
+                segmentNames={segmentNamesQuery.data}
+                segmentsLoading={segmentProgress.isLoading}
+                segmentsError={segmentProgress.isError}
+                onRetrySegments={() => { void segmentProgress.refetch(); }}
+                segmentId={segmentId}
+                onSegmentChange={setSegmentId}
+              />
+            )}
+            summary={{
+              points: panels?.points ?? [],
+              windowId: summaryWindow,
+              onWindowChange: setSummaryWindow,
+              pausedAt: campaign.paused_at ?? null,
+              loading: panelsLoading,
+            }}
+            metrics={{
+              metrics: panels?.metrics ?? keyMetricsFromCampaign(campaign, null),
+              benchmarks: panels?.benchmarks ?? { ...KEY_METRICS_NO_BASELINE },
+            }}
           />
 
           {/* Ações */}
