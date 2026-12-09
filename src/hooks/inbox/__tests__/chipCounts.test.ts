@@ -231,9 +231,19 @@ const aplicarCombo = (result: { current: Hook }, combo: Combo) => {
   act(() => result.current.setSelectedQueueId(combo.queueId ?? null));
 };
 
+// Usuário com inbox.view_all: a matriz exercita 'Mostrar todos' liberado.
+const ESCOPO_TOTAL = {
+  canViewAll: true,
+  canViewDepartment: true,
+  loading: false,
+  error: false,
+  settled: true,
+  reportUnauthorized: async () => {},
+};
+
 const montarMatriz = (snoozedIds?: Set<string>) =>
   renderHook(
-    () => useInboxFilters({ conversations: CONVERSAS_MATRIZ, profileId: PROFILE_ID, snoozedIds }),
+    () => useInboxFilters({ conversations: CONVERSAS_MATRIZ, profileId: PROFILE_ID, snoozedIds, scope: ESCOPO_TOTAL }),
     { wrapper },
   );
 

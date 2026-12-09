@@ -30,6 +30,12 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
+vi.mock('@/hooks/inbox/useInboxScopePermissions', () => ({
+  useInboxScopePermissions: () => ({
+    canViewAll: false, canViewDepartment: false, loading: false, error: false, settled: true,
+    reportUnauthorized: vi.fn(),
+  }),
+}));
 vi.mock('@/hooks/inbox/useRealtimeInbox', () => ({ useRealtimeInbox: () => mocks.inbox }));
 vi.mock('@/hooks/inbox/useInboxBulkActions', () => ({ useInboxBulkActions: () => mocks.bulk }));
 

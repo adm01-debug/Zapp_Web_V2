@@ -15,7 +15,10 @@ Departamento → conexão.
 - O upsert direto em `department_whatsapp_configs` (tabela inexistente) **já foi
   substituído** pela RPC canônica `set_department_whatsapp_config`
   (`useSaveDepartmentWhatsApp`, `src/hooks/team-chat/useDepartmentManagement.ts:245`).
-  A leitura usa `get_department_whatsapp_mode` (texto puro, sem segredo).
+  A leitura usa `get_department_whatsapp_config` (modo, `instance_id`, `has_api_key`; sem segredo);
+  `get_department_whatsapp_mode` foi superada por ela. O nome da conexão ligada, mesmo
+  desconectada ou removida, vem de `get_department_whatsapp_connection_name`
+  (`useDepartmentWhatsAppConnectionName`).
 - **Lacuna real encontrada**: a RPC recusa com `{ok:false, error}` em **HTTP 200**
   (`not_authorized`, `invalid_mode`, `department_not_found`) e a tela
   (`DepartmentWhatsAppView`) descartava o resultado — o botão voltava ao normal e o

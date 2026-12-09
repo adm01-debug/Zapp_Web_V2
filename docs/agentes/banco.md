@@ -37,7 +37,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
 | URL | `https://tnnnlkbymytvtqngbbqh.supabase.co` |
 | Dashboard | https://supabase.com/dashboard/project/tnnnlkbymytvtqngbbqh |
 | PostgreSQL | 17.6 |
-| MCP para SQL | **`SUPABASE - ZAPP WEB V2 - MCP`** (`db_query` via `mcp_exec`, service_role; multi-statement = 1 transação; timeout 120s) |
+| MCP para SQL | **`SUPABASE - ZAPP WEB V2 - MCP`** (`db_query` via `mcp_exec`, service_role; multi-statement = 1 transação; timeout 120s). `mcp_exec`/`mcp_exec_many` são infra do gateway (SQL arbitrário, EXECUTE só `postgres`/`service_role`): aparecem como órfãs no inventário por uso externo; nunca chamar do front |
 | Ledger | `supabase_migrations.schema_migrations` |
 
 ### Bancos que NÃO são deste projeto (não escrever neles)
@@ -109,3 +109,17 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
 
 Sessões paralelas commitam no mesmo repo e no mesmo banco: re-sync antes de editar, conferir
 `max(version)` antes de registrar migration.
+
+## Funções de rede, lockout e papel — qual é a fonte de decisão (verificado no banco oficial em 2026-12-09)
+
+Estas funções existem no banco sem consumidor em `src/`, `supabase/functions/`, `api/` ou `server/`
+(só em `types.ts` e em fixtures de teste). **Não ligue nenhuma delas a UI ou edge nova**: a regra
+canônica vive em outro lugar e ligá-las duplicaria e divergiria dela. Nada é dropado.
+
+| Função | Status | Quem decide de verdade |
+|---|---|---|
+| `is_ip_blocked`, `is_ip_whitelisted` | superada, mantida como primitiva `service_role` | `resolve_network_policy` (usada por `auth-login` e `requireAuth`): IP bloqueado e não liberado nega; whitelist isenta só o bloqueio de IP, não país/cidade |
+| `is_country_blocked`, `is_country_allowed` | superada, mantida como primitiva `service_role` | `resolve_network_policy`: país ausente em modo ativo nega (falha fechada); os helpers liberam país nulo (fail-open) |
+| `get_own_lockout_status` | superada, só `service_role` | edge `auth-login` (`record_failed_login`/`consume_login_gate`) devolve o estado do lock; admin destrava por `admin_unlock_login`. Reabrir para `anon`/`authenticated` reintroduz enumeração de lockout (migration `20260924221209`) |
+| `get_profile_role_for_check` | infra, `authenticated`: só o próprio papel ou, para admin/supervisor, o de outro | papel efetivo = `user_roles` + `role_permissions` (`user_has_permission`, `useUserRole`). `profiles.role` é espelho legado |
+| `log_unauthorized_inbox_scope` | **integrada**, `authenticated` | `useInboxScopePermissions` → `useInboxFilters`: 'Mostrar todos' exige `inbox.view_all`; filtrar por outro atendente exige `inbox.view_department` ou `view_all`; tentativa negada é auditada (1/h por usuário+escopo, `audit_logs.action = 'unauthorized_inbox_scope_access'`, visível a admin na aba Auditoria) |

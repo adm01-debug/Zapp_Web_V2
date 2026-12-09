@@ -16,6 +16,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useTarefasAgendadas, type TarefaAgendada } from './useTarefasAgendadas';
+import { RetencaoLgpdCard } from './RetencaoLgpdCard';
 
 // `pt-BR` com formatador único (nada de data "na mão"): a última execução vem do
 // banco em ISO/UTC e é o navegador que converte para o fuso do operador.
@@ -117,6 +118,9 @@ export function CronJobsTab() {
         </Button>
       </CardHeader>
       <CardContent>
+        <div className="mb-4">
+          <RetencaoLgpdCard tarefas={tarefas} />
+        </div>
         {tarefas.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 py-12 text-center text-muted-foreground">
             <CalendarClock className="w-8 h-8" aria-hidden="true" />

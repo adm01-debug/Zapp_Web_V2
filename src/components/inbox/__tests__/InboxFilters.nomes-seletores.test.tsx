@@ -18,10 +18,6 @@ vi.mock('@/hooks/crm/useAgents', () => ({
   useAgents: () => ({ agents: [] }),
 }));
 
-vi.mock('@/hooks/system/useUserRole', () => ({
-  useUserRole: () => ({ isAdmin: true, isSupervisor: false, roles: ['admin'] }),
-}));
-
 vi.mock('@/hooks/business/useQueues', () => ({
   useQueues: () => ({ queues: [{ id: 'q1', name: 'Suporte' }], loading: false }),
 }));
@@ -31,6 +27,7 @@ describe('InboxFilters — nomes acessíveis nos seletores', () => {
     filters: { status: [], agentId: null, dateRange: { from: null, to: null } },
     onFiltersChange: vi.fn(),
     showAll: true,
+    canViewAll: true,
     onShowAllChange: vi.fn(),
     onQueueChange: vi.fn(),
     onContactTypeChange: vi.fn(),
@@ -50,6 +47,13 @@ describe('InboxFilters — nomes acessíveis nos seletores', () => {
     render(<InboxFilters {...baseProps} />);
     abrirPopover();
     expect(screen.getByRole('combobox', { name: 'Agente' })).toBeInTheDocument();
+  });
+
+  it('sem a permissão inbox.view_all não há "Mostrar todos" nem filtro por agente (o papel não conta)', () => {
+    render(<InboxFilters {...baseProps} canViewAll={false} />);
+    abrirPopover();
+    expect(screen.queryByRole('switch', { name: 'Mostrar todos' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Agente' })).not.toBeInTheDocument();
   });
 
   it('o switch "mostrar todos" tem aria-label', () => {
