@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 95,
-    "source_file_count": 198,
+    "source_file_count": 199,
     "verify_jwt_true": 79,
     "verify_jwt_false": 16
   },
@@ -261,8 +261,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-handlers.ts",
-      "bytes": 30900,
-      "sha256": "40a354bbe9f7f698e553b6abd3eb11729e1ada6fff6405c769d7ead7b839ac1c"
+      "bytes": 31320,
+      "sha256": "ab4a5ad7a6a2f8b431011ef326040c2bebbb7b5e0a688a7eedc6e1ad75037c37"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
@@ -378,6 +378,11 @@
       "path": "supabase/functions/_shared/preservar-numeros.ts",
       "bytes": 5976,
       "sha256": "06d8210b450bcc14a6752c19155540f425a536fb102650aa2646669cc161002b"
+    },
+    {
+      "path": "supabase/functions/_shared/qr-attempts.ts",
+      "bytes": 3435,
+      "sha256": "b7e58ec03bd137a94740361f96b2092481484a276341e1b3e88e86a45fc22cab"
     },
     {
       "path": "supabase/functions/_shared/rate-limit-log.ts",
@@ -721,8 +726,8 @@
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
-      "bytes": 117848,
-      "sha256": "aba888c9e97283d4ea3ca3021c3223ab4e3762b2710575283d0e832d62e6884a"
+      "bytes": 118811,
+      "sha256": "7b2cfc554544dea9d8237fa5a55fb2c7e0d2b4cfab6c2218c56e0820d67bde23"
     },
     {
       "path": "supabase/functions/evolution-sync/index.ts",
@@ -731,8 +736,8 @@
     },
     {
       "path": "supabase/functions/evolution-webhook/index.ts",
-      "bytes": 18782,
-      "sha256": "c3161b41a3ed110c8aff6a9e9561b4cddff03f107b2b56d515ade8ee34f61a8e"
+      "bytes": 19335,
+      "sha256": "741450b111c017680440ccc7ce6b5470486e7922097795b9eb0f0702fb771e80"
     },
     {
       "path": "supabase/functions/external-db-bridge/index.ts",
@@ -761,8 +766,8 @@
     },
     {
       "path": "supabase/functions/get-sip-password/index.ts",
-      "bytes": 4358,
-      "sha256": "7b98d59d49bfa3bc14c8138b47697a69f009d009c6bb25953ab90af379b8074f"
+      "bytes": 6533,
+      "sha256": "ce6838eff3ec3a84b78171005d22bb7ec37aba36feb3fb9d5ae5777314e279f5"
     },
     {
       "path": "supabase/functions/gmail-cron-sync/index.ts",
@@ -2153,7 +2158,7 @@
       "name": "evolution-api",
       "entrypoint": "supabase/functions/evolution-api/index.ts",
       "verify_jwt": true,
-      "source_sha256": "2b4e5e8dd69ea49b05d143b835abc6b37bcad7e95969506c1dbaa34ce1dc1114",
+      "source_sha256": "82b802d24d81c352dcba1878596edb232d36e08f6662d8f89db2c661322e44f8",
       "source_files": [
         "supabase/functions/_shared/connection-audit.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2171,6 +2176,7 @@
         "supabase/functions/_shared/instance_pause.ts",
         "supabase/functions/_shared/instance-pause-actions.ts",
         "supabase/functions/_shared/media-egress.ts",
+        "supabase/functions/_shared/qr-attempts.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
@@ -2203,7 +2209,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "eaaf465d411c1e7d75a234dee26dc6525f1c4656f1f51e87252b8227abf32f7a",
+      "source_sha256": "30f34ae85ca47667680a75cd38a739feb88159165357e60b173fb7226aede3a2",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2224,6 +2230,7 @@
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/media-egress.ts",
         "supabase/functions/_shared/notification-events.ts",
+        "supabase/functions/_shared/qr-attempts.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
@@ -2324,7 +2331,7 @@
       "name": "get-sip-password",
       "entrypoint": "supabase/functions/get-sip-password/index.ts",
       "verify_jwt": true,
-      "source_sha256": "e573ee9f5c1b720fc80a58ea0938383eb89ff4790d9583d4a7966df8d8ab7bda",
+      "source_sha256": "af73d28a97df973f41efa9dde1f65172a090212cea135d459ad731a429fa1f78",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -3122,5 +3129,5 @@
       ]
     }
   ],
-  "manifest_sha256": "ec81748fa60069696b02d74ce5ab649ed7b1cea0cc40b71b5b3373577f038d32"
+  "manifest_sha256": "26f4cdb7ccb15d6a650b07d16630aced17eed963d66b4b9ce3fa70f7998d4019"
 }
