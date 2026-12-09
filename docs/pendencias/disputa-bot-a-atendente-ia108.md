@@ -52,6 +52,11 @@ respondia: `contacts.assigned_to` mudava, mas o bot não lia isso.
 `release_conversation_ownership`. Posse vencida = livre (sem rotina de faxina).
 Sem policy de INSERT/UPDATE/DELETE para `authenticated`: posse não se forja.
 
+> **Superada (2026-12-09)**: a tela usa `hold_conversation(contato, minutos)` (`src/hooks/inbox/useConversationHold.ts`),
+> que deriva a conexão de `contacts.whatsapp_connection_id`. `register_conversation_ownership` recebe a conexão do
+> chamador, continua no banco (sem chamador em `src/`, `supabase/functions/` ou outra função) e não é a porta de
+> assunção a usar.
+
 **As três portas de assunção passaram a registrar posse** — nenhuma mudou de
 assinatura, retorno, permissão ou validação:
 
