@@ -335,6 +335,8 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // seu próprio resultado (a resposta de uma página antiga não sobrescreve a nova).
   const [showHistory, setShowHistory] = useState(false);
   const [showLedger, setShowLedger] = useState(false);
+  // X176 — "Saiba mais" era `href="#"` (link morto): agora abre a explicação do comportamento.
+  const [showHelp, setShowHelp] = useState(false);
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
@@ -729,7 +731,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
         </RailCard>
         <div className="rounded-xl border border-dash-amber/30 bg-dash-amber/10 p-3 flex items-start gap-2.5">
           <AlertTriangle className="w-4 h-4 text-dash-amber shrink-0 mt-0.5" />
-          <p className="text-xs text-foreground-secondary">Contatos suprimidos são automaticamente excluídos de <b className="text-foreground">todos</b> os envios de campanhas, segmentos e automações. <a href="#" className="text-[hsl(var(--primary-text))] underline">Saiba mais →</a></p>
+          <p className="text-xs text-foreground-secondary">Contatos suprimidos são automaticamente excluídos de <b className="text-foreground">todos</b> os envios de campanhas, segmentos e automações. <a href="#" onClick={(e) => { e.preventDefault(); setShowHelp(true); }} className="text-[hsl(var(--primary-text))] underline">Saiba mais →</a></p>
         </div>
 
         <RailCard icon={Activity} color="violet" title="Atividade recente" subtitle="Últimas mudanças na lista de supressão">
@@ -918,6 +920,21 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
               noun="atividades"
             />
           )}
+        </div>
+      </TalkXDialogShell>
+
+      {/* X176 — "Saiba mais": explicação do comportamento real da lista (origens, prazo e estado) */}
+      <TalkXDialogShell open={showHelp} onClose={() => setShowHelp(false)} title="Como funciona a lista de supressão" className="max-w-xl">
+        <div className="space-y-3 py-1 text-xs text-foreground-secondary">
+          <p>Quem está nesta lista é excluído dos envios de campanhas, segmentos e automações — a exclusão vale no momento do disparo, não é só uma marcação visual.</p>
+          <ul className="list-disc space-y-1.5 pl-4">
+            <li><b className="text-foreground">Origem:</b> bloqueio manual, opt-out solicitado, opt-out automático, número inválido, LGPD ou sem permissão comercial.</li>
+            <li><b className="text-foreground">Prazo:</b> a entrada pode expirar em uma data escolhida, em N dias, ou nunca expirar.</li>
+            <li><b className="text-foreground">Situação:</b> só conta como supressão ativa enquanto não expirou e não foi removida; Expirado e Removido saem do bloqueio.</li>
+            <li><b className="text-foreground">Motivos protegidos:</b> opt-out e LGPD exigem confirmação extra para remover ou reduzir o bloqueio.</li>
+            <li><b className="text-foreground">Reativar:</b> devolve a entrada ao estado ativo, sem prazo de expiração.</li>
+          </ul>
+          <p>O histórico completo — quem entrou, quem saiu e o que expirou — fica em <b className="text-foreground">Histórico da supressão</b>.</p>
         </div>
       </TalkXDialogShell>
 

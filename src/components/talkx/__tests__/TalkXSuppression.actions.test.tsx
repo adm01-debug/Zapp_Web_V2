@@ -555,4 +555,13 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
     );
     expect(toastSuccess).not.toHaveBeenCalled();
   });
+
+  it('"Saiba mais" abre a explicação — não é mais link morto (X176)', async () => {
+    renderView();
+    await screen.findByText('Ana Souza');
+
+    fireEvent.click(screen.getByRole('link', { name: /Saiba mais/i }));
+
+    expect(await screen.findByText('Como funciona a lista de supressão')).toBeTruthy();
+  });
 });
