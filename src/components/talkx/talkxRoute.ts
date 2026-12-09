@@ -270,16 +270,28 @@ export function replaceTalkXRoute(route: TalkXRoute | null): void {
 // escolhe aba por conta própria — cai na Visão Geral e o endereço é reescrito.
 
 export const TALKX_PAUSED_TABS = [
-  'overview',
-  'segments',
-  'recipients',
-  'messages',
-  'schedule',
-  'analytics',
-  'history',
-  'config',
+  'visao-geral',
+  'segmentos',
+  'destinatarios',
+  'mensagens',
+  'agendamentos',
+  'analises',
+  'historico',
+  'configuracoes',
 ] as const;
 export type TalkXPausedTab = (typeof TALKX_PAUSED_TABS)[number];
+
+/** Rótulo de cada aba, na ordem do kit (faixa de abas da Tela 13). */
+export const TALKX_PAUSED_TAB_LABELS: Record<TalkXPausedTab, string> = {
+  'visao-geral': 'Visão Geral',
+  segmentos: 'Segmentos',
+  destinatarios: 'Destinatários',
+  mensagens: 'Mensagens',
+  agendamentos: 'Agendamentos',
+  analises: 'Análises',
+  historico: 'Histórico',
+  configuracoes: 'Configurações',
+};
 
 export type ParsedTalkXPausedTabRoute = {
   tab: TalkXPausedTab;
@@ -293,15 +305,15 @@ function isPausedTab(value: string): value is TalkXPausedTab {
 
 export function parseTalkXPausedTabRoute(search: string): ParsedTalkXPausedTabRoute {
   const raw = readSingle(new URLSearchParams(search), 'ptab');
-  if (raw === undefined) return { tab: 'overview', needsNormalization: false };
-  if (raw === null || !isPausedTab(raw)) return { tab: 'overview', needsNormalization: true };
+  if (raw === undefined) return { tab: 'visao-geral', needsNormalization: false };
+  if (raw === null || !isPausedTab(raw)) return { tab: 'visao-geral', needsNormalization: true };
   return { tab: raw, needsNormalization: false };
 }
 
 export function formatTalkXPausedTabRoute(current: URL, tab: TalkXPausedTab): string {
   const url = new URL(current.href);
-  // A aba canônica é a Visão Geral: `&ptab=overview` polui o endereço sem mudar nada.
-  if (tab === 'overview') url.searchParams.delete('ptab');
+  // A aba canônica é a Visão Geral: `&ptab=visao-geral` polui o endereço sem mudar nada.
+  if (tab === 'visao-geral') url.searchParams.delete('ptab');
   else url.searchParams.set('ptab', tab);
   return `${url.pathname}${url.search}${url.hash}`;
 }
