@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 06:44 UTC
+
+- **functions** adicionado (3): `public.check_sla_alert_events_tick()`, `public.run_automation_time_inactive_tick()`, `public.run_followup_sequences_tick(p_limit integer)`
+- **functions** alterado (5): `public.check_sla_alert_events()`, `public.record_sla_alert(p_contact_id uuid, p_alert_type text, p_severity text)`, `public.run_automation_time_inactive()`, `public.run_followup_sequences(p_limit integer)`, `public.talkx_campaign_queue_by_segment(p_campaign_id uuid)`
+- **migrations** adicionado (1): `20261208141500_crons_service_role_claim`
+
 ## 2026-12-08 21:53 UTC
 
 - **colunas** adicionado (94): `public.ai_alert_thresholds.alvo_id`, `public.ai_alert_thresholds.escopo`, `public.ai_alert_thresholds.habilitado`, `public.ai_alert_thresholds.limiar`, `public.ai_alert_thresholds.min_samples`, `public.ai_alert_thresholds.sinal`, `public.ai_alert_thresholds.updated_at`, `public.ai_alert_thresholds.updated_by`, `public.ai_capability_blocks.bloqueado_em`, `public.ai_capability_blocks.bloqueado_por`, `public.ai_capability_blocks.incident_id`, `public.ai_capability_blocks.liberado_em`, `public.ai_capability_blocks.liberado_por`, `public.ai_capability_blocks.modality`, `public.ai_capability_blocks.motivo`, `public.ai_capability_blocks.pause_reason`, `public.ai_capability_blocks.purpose`, `public.ai_capability_blocks.status`, `public.ai_usage_incidents.alvo_id`, `public.ai_usage_incidents.created_at`, `public.ai_usage_incidents.detalhe`, `public.ai_usage_incidents.escopo`, `public.ai_usage_incidents.id`, `public.ai_usage_incidents.janela`, `public.ai_usage_incidents.limiar`, `public.ai_usage_incidents.modality`, `public.ai_usage_incidents.ocorrencias`, `public.ai_usage_incidents.purpose`, `public.ai_usage_incidents.reconhecido_em`, `public.ai_usage_incidents.reconhecido_por`, `public.ai_usage_incidents.resolvido_em`, `public.ai_usage_incidents.samples`, `public.ai_usage_incidents.severidade`, `public.ai_usage_incidents.sinal`, `public.ai_usage_incidents.status`, `public.ai_usage_incidents.ultima_deteccao`, `public.ai_usage_incidents.valor`, `public.automation_executions.actions_applied`, `public.automation_executions.actions_planned`, `public.automation_executions.actions_skipped` … (+54)

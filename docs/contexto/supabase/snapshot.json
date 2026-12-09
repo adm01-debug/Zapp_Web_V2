@@ -55906,11 +55906,17 @@
             {
               "file": "supabase/migrations/20261203190500_sla_mon_alerta_estouro.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.check_sla_alert_events_tick"
+          ],
           "triggers": [],
           "views": []
         },
@@ -55931,6 +55937,41 @@
         "returns": "integer",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tick do monitor de SLA no servidor (2026-12-08): declara o contexto de serviço (role + request.jwt.claim.role = service_role, locais à transação) e chama public.check_sla_alert_events(). Existe porque o pg_cron roda como postgres, sem JWT, e record_sla_alert recusa sessão sem auth.uid()/service_role.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "55fc7468487a7612",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "check_sla_alert_events_tick",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -68824,9 +68865,13 @@
             {
               "file": "supabase/migrations/20261204121000_sla_mon_cron_servidor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.check_sla_alert_events",
@@ -70942,12 +70987,17 @@
             {
               "file": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
-            "public.automation_trigger_matches"
+            "public.automation_trigger_matches",
+            "public.run_automation_time_inactive_tick"
           ],
           "triggers": [],
           "views": []
@@ -70969,6 +71019,41 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tick das automações de tempo de inatividade (2026-12-08): declara o contexto de serviço e chama public.run_automation_time_inactive(), que exige service_role.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "a363f374e4ceb4a1",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "run_automation_time_inactive_tick",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -71094,11 +71179,17 @@
             {
               "file": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_followup_sequences_tick"
+          ],
           "triggers": [],
           "views": []
         },
@@ -71119,6 +71210,41 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tick das sequências de follow-up (2026-12-08): declara o contexto de serviço e chama public.run_followup_sequences(), que exige service_role. p_limit é limitado a 1..1000 para um erro de configuração não virar enxurrada de envios.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "9bef0fc12712d975",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "run_followup_sequences_tick",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -74175,11 +74301,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/talkx/TalkXCampaignPaused.tsx",
+              "hits": 1
+            },
+            {
               "file": "src/components/talkx/report/TalkXCampaignReport.tsx",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -99476,6 +99606,12 @@
         "statements": 14,
         "statements_sha": "465777a1c609be10",
         "version": "20261208140000"
+      },
+      {
+        "name": "crons_service_role_claim",
+        "statements": 13,
+        "statements_sha": "dffd0998a4934d97",
+        "version": "20261208141500"
       }
     ],
     "policies": [

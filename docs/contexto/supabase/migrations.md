@@ -1261,3 +1261,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261208120000 | [x103_historico_contagem_segmento](migrations/20261208120000_x103_historico_contagem_segmento.sql) | 22 |
 | 20261208130000 | [ia118_expediente_gerencial](migrations/20261208130000_ia118_expediente_gerencial.sql) | 3 |
 | 20261208140000 | [l39_codigos_backup_mfa](migrations/20261208140000_l39_codigos_backup_mfa.sql) | 14 |
+| 20261208141500 | [crons_service_role_claim](migrations/20261208141500_crons_service_role_claim.sql) | 13 |
