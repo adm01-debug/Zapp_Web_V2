@@ -30,11 +30,18 @@ function makeQuery(data: any = null): any {
   return q;
 }
 
-interface ServiceState { vaultToken: string | null; setCalls: Array<Record<string, unknown>>; connection: boolean }
+interface ServiceState { vaultToken: string | null; setCalls: Array<Record<string, unknown>>; connection: boolean; qrAttempts: Array<Record<string, unknown>> }
 
 function makeService(state: ServiceState): any {
   return {
-    from: (table: string) => table === "whatsapp_connections" && state.connection ? makeQuery({ id: "conn-1" }) : makeQuery(null),
+    from: (table: string) => {
+      if (table === "qr_attempts") {
+        const q = makeQuery(null);
+        q.insert = (row: Record<string, unknown>) => { state.qrAttempts.push(row); return q; };
+        return q;
+      }
+      return table === "whatsapp_connections" && state.connection ? makeQuery({ id: "conn-1" }) : makeQuery(null);
+    },
     rpc: (fn: string, args: Record<string, unknown>) => {
       if (fn === "get_instance_token") return Promise.resolve({ data: state.vaultToken, error: null });
       if (fn === "set_instance_token") {
@@ -82,7 +89,7 @@ async function run(
   if (opts.flavor) Deno.env.set("EVOLUTION_API_FLAVOR", opts.flavor);
   else Deno.env.delete("EVOLUTION_API_FLAVOR");
 
-  const state: ServiceState = { vaultToken: opts.vaultToken ?? null, setCalls: [], connection: opts.connection ?? true };
+  const state: ServiceState = { vaultToken: opts.vaultToken ?? null, setCalls: [], connection: opts.connection ?? true, qrAttempts: [] };
   const calls: Call[] = [];
   const original = globalThis.fetch;
   globalThis.fetch = (async (input: Request | URL | string, init: RequestInit = {}) => {
@@ -118,6 +125,35 @@ Deno.test("connect: erro de rede/DNS na GO → 200 + go_unreachable (antes: 500 
   assertEquals(r.body.error, true);
   assertEquals(r.body.code, "go_unreachable");
   assertEquals(r.body.status, 502);
+});
+
+Deno.test("connect: QR gerado grava tentativa 'pending' no histórico (qr_attempts)", async () => {
+  const r = await run("connect", (url) => {
+    if (url === "/instance/connect") return json(200, { message: "success" });
+    if (url === "/instance/qr") return json(200, QR_OK);
+    return json(200, {});
+  }, { vaultToken: OLD_TOKEN });
+  assertEquals(r.body.status, "qr_pending");
+  assertEquals(r.state.qrAttempts, [{ connection_id: "conn-1", status: "pending" }]);
+});
+
+Deno.test("connect: falha da GO grava 'error' com frase fixa (sem texto cru do provedor)", async () => {
+  const r = await run("connect", () => { throw new TypeError("error sending request: dns error host=go.invalid"); }, { vaultToken: OLD_TOKEN });
+  assertEquals(r.body.code, "go_unreachable");
+  assertEquals(r.state.qrAttempts.length, 1);
+  assertEquals(r.state.qrAttempts[0].connection_id, "conn-1");
+  assertEquals(r.state.qrAttempts[0].status, "error");
+  assertEquals(r.state.qrAttempts[0].error_message, "O servidor WhatsApp não respondeu ao gerar o QR Code.");
+});
+
+Deno.test("connect: sem conexão cadastrada o histórico é ignorado e o connect segue normal", async () => {
+  const r = await run("connect", (url) => {
+    if (url === "/instance/connect") return json(200, { message: "success" });
+    if (url === "/instance/qr") return json(200, QR_OK);
+    return json(200, {});
+  }, { vaultToken: OLD_TOKEN, connection: false });
+  assertEquals(r.body.status, "qr_pending");
+  assertEquals(r.state.qrAttempts, []);
 });
 
 Deno.test("connect: tempo esgotado no /instance/connect → 200 + go_unreachable 504", async () => {

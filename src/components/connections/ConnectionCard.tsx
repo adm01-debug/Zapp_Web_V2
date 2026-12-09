@@ -290,6 +290,7 @@ export function ConnectionCard({
           onOpenChange={setAuditOpen}
           connectionName={connection.name}
           instanceId={connection.instance_id ?? null}
+          connectionId={connection.id}
         />
       )}
       {/* Monta só aberto: cada abertura relê o jsonb atual antes do merge. */}
