@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/hooks/team-chat/useDepartmentManagement', () => ({
   useDepartmentWhatsAppCredentials: () => ({ data: { mode: 'evolution', instance_id: null }, isError: false }),
+  useDepartmentWhatsAppConnectionName: () => ({ data: undefined, isLoading: false, isError: false }),
   useSaveDepartmentWhatsApp: () => ({ ...mocks.estado, mutate: mocks.mutate }),
 }));
 vi.mock('@/hooks/ui/use-toast', () => ({
