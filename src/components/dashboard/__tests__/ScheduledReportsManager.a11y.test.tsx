@@ -18,6 +18,10 @@ vi.mock('@/hooks/dashboard/useScheduledReportConfigs', () => ({
   }),
 }));
 
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isSupervisor: false }),
+}));
+
 describe('a11y: ScheduledReportsManager (nome nos seletores e no interruptor)', () => {
   beforeEach(() => {
     mocks.configs.length = 0;
