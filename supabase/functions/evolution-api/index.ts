@@ -15,6 +15,7 @@ import {
 import { goHistoryNotSupported } from "../_shared/evolution-sync-actions.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 import { writeConnectionAuditLog } from "../_shared/connection-audit.ts";
+import { qrErrorMessage, recordQrAttemptForInstance, type QrAttemptStatus, type QrAttemptsDb } from "../_shared/qr-attempts.ts";
 
 /**
  * Ação da Evolution v2 sem equivalente na Evolution GO: responde 200 com
@@ -796,6 +797,10 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
           userAgent,
         });
       };
+      // Histórico de tentativas de QR (public.qr_attempts): nunca lança; a
+      // mensagem de erro é fixa por código (sem texto cru do provedor).
+      const recordQr = (status: QrAttemptStatus, code?: string): Promise<void> =>
+        recordQrAttemptForInstance(supabase as unknown as QrAttemptsDb, instance, status, code ? qrErrorMessage(code) : undefined);
       if (!isGoFlavor) {
         const route = resolveSessionRoute('v2', 'connect', instance);
         const v2Fetch = await safeFetch(`${evolutionApiUrl}${route.path}`, {
@@ -806,12 +811,14 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
           },
         }, 15_000);
         if (!v2Fetch.ok) {
+          await recordQr('error', 'go_unreachable');
           return new Response(JSON.stringify({ error: true, status: v2Fetch.kind === 'timeout' ? 504 : 502, code: 'go_unreachable', message: goUnreachableMessage(v2Fetch.kind, 'ao conectar').replace('(Evolution GO)', '(Evolution API v2)') }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
         const response = v2Fetch.response;
         let data: { message?: unknown; [k: string]: unknown } = {};
         try { const _t = await response.text(); data = JSON.parse(_t); } catch { /* non-JSON from v2 */ }
         if (!response.ok) {
+          await recordQr('error', 'provider_error');
           return new Response(JSON.stringify({ error: true, status: response.status, message: data?.message ?? 'Falha ao conectar instância na Evolution API v2.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
         // v2 devolve o QR no corpo do connect ({ base64, code, pairingCode,
@@ -821,6 +828,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         if (qr) {
           await supabase.from('whatsapp_connections').update({ qr_code: qr.base64, status: 'qr_pending', instance_id: instance }).eq('instance_id', instance);
           await auditConnectOnce({ status: 'qr_pending' });
+          await recordQr('pending');
           // stripInstanceToken: o v2 pode ecoar hash/token da instância no corpo do connect.
           return new Response(JSON.stringify({ ...(stripInstanceToken(data) as Record<string, unknown>), status: 'qr_pending', qrcode: qr }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
@@ -831,6 +839,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         }
         // Mesma convenção dos outros ramos: 200 com error:true (o front lê
         // error/message; um 409 cru cairia no ramo de erro de rede).
+        await recordQr('error', 'no_qr');
         return new Response(JSON.stringify({ error: true, status: 409, message: 'A Evolution API v2 respondeu ao connect sem QR Code e sem sessão aberta. Verifique a instância e tente novamente.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
       // 13/11 (QR quebrado em produção): nenhum fetch deste fluxo pode LANÇAR.
@@ -847,8 +856,11 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       const remaining = () => hardDeadline - Date.now();
       const within = (ms: number) => Math.max(1, Math.min(ms, remaining()));
       const deadlineMessage = 'O servidor WhatsApp (Evolution GO) está lento demais para gerar o QR Code agora. Tente "Gerar novo código" em instantes.';
-      const fail = (status: number, code: string, message: string, extra: Record<string, unknown> = {}) =>
-        new Response(JSON.stringify({ error: true, status, code, message, ...extra }), { status: 200, headers: jsonHeaders });
+      // Async: toda falha do connect GO fica no histórico de QR antes de responder.
+      const fail = async (status: number, code: string, message: string, extra: Record<string, unknown> = {}): Promise<Response> => {
+        await recordQr('error', code);
+        return new Response(JSON.stringify({ error: true, status, code, message, ...extra }), { status: 200, headers: jsonHeaders });
+      };
       const failDeadline = () => fail(504, 'go_unreachable', deadlineMessage);
       // Recriação da sessão órfã é DESTRUTIVA (DELETE + create). Só apaga se o
       // create couber inteiro: antes do DELETE precisa sobrar o teto do delete
@@ -989,6 +1001,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       if (qr.base64) {
         await supabase.from('whatsapp_connections').update({ qr_code: qr.base64, status: 'qr_pending', instance_id: instance }).eq('instance_id', instance);
         await auditConnectOnce({ status: 'qr_pending' });
+        await recordQr('pending');
         // stripInstanceToken: a GO pode ecoar credencial no corpo do connect.
         return new Response(JSON.stringify({ ...(stripInstanceToken(data) as Record<string, unknown>), status: 'qr_pending', qrcode: { base64: qr.base64, code: qr.code } }), { status: 200, headers: jsonHeaders });
       }
@@ -1152,12 +1165,14 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
               userAgent,
             });
             await auditConnectOnce({ status: 'qr_pending', recovered: true });
+            await recordQr('pending');
             return new Response(JSON.stringify(stripInstanceToken({ status: 'qr_pending', qrcode: { base64: healed.base64, code: healed.code }, recovered: true })), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
           }
         }
         new Logger('evolution-api').error('connect: recriação da instância na GO não gerou QR', { instance, goId: goOrphan.id });
       }
       new Logger('evolution-api').warn('connect: nenhum QR gerado e instância não logada — sessão pendente na GO', { instance });
+      await recordQr('error', 'no_qr');
       return new Response(JSON.stringify({ error: true, status: 409, message: 'A instância não gerou um QR Code novo e a recriação automática da sessão na Evolution GO não resolveu. Verifique se o serviço da Evolution GO está no ar e tente novamente.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
