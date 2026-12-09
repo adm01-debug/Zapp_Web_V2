@@ -11219,6 +11219,37 @@
         "manual"
       ],
       "reason": "Teste de banco descartavel (postgres proprio) do ciclo de vida do segmento do Talk X (X101). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d8792671af107aa0",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-50891dab90f45a23",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartável (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot não. Sem vínculo automático hoje; execução manual controlada. O dispatcher não executa esta operação."
     }
   ],
   "ci": [
