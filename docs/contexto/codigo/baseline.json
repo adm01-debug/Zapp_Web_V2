@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3f8f2d10bcc26c61465ab494d3c8a923bfb8b3f1",
+  "commit": "feed9d7cc8e5a4a2999fd1bba2f0682d24927b07",
   "branch": "main",
-  "data_commit": "2026-12-09T12:26:52Z",
+  "data_commit": "2026-12-09T15:19:42Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "feed9d7c",
+    "data": "2026-12-09",
+    "assunto": "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)"
+   },
    {
     "sha": "3f8f2d10",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "a90ecf58",
     "data": "2026-12-07",
     "assunto": "ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)"
-   },
-   {
-    "sha": "33b14cd5",
-    "data": "2026-12-07",
-    "assunto": "fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)"
    }
   ],
-  "arquivos_mudados_7d": 1248,
+  "arquivos_mudados_7d": 1242,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 847
+    "mudancas": 844
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 571
+    "mudancas": 573
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 221
+    "mudancas": 220
    },
    {
     "pasta": "src/hooks/integrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "ESTADO.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 7
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/copilot-live/index.test.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15346,
   "arquivos_codigo": 5548,
-  "linhas_codigo": 1019459,
+  "linhas_codigo": 1019461,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2466,
-   "linhas": 416794
+   "linhas": 416796
   },
   "src/config": {
    "arquivos": 3,

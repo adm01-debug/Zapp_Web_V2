@@ -14068,11 +14068,11 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
    "tipo": "unit",
-   "linhas": 306,
+   "linhas": 335,
    "testa": [
     "src/components/talkx/TalkXLiveMonitor.tsx"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXMediaDropzone.test.tsx",

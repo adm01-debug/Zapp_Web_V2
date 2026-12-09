@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3f8f2d10bcc26c61465ab494d3c8a923bfb8b3f1",
+  "sha": "feed9d7cc8e5a4a2999fd1bba2f0682d24927b07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 13:10 UTC",
+  "generated_at": "2026-12-09 16:22 UTC",
   "files_total": 15195,
   "code_files": 8687,
-  "code_lines": 1312831
+  "code_lines": 1312833
  },
  "version": "1.3.2",
- "facts_hash": "596386ff1236dedb",
+ "facts_hash": "d2b88993cb386217",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83322,7 +83322,7 @@
   {
    "module": "src/components",
    "files": 2466,
-   "lines": 416794,
+   "lines": 416796,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -190864,6 +190864,10 @@
    {
     "file": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
     "name": "canal degradado (live=false): o componente passa o panelPollMs do canal ao painel"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
+    "name": "X141: a aba Linha do Tempo le o hook paginado e oferece Ver todos"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXMediaDropzone.test.tsx",
@@ -367439,7 +367443,7 @@
   },
   "src/components/talkx/TalkXLiveMonitor.tsx": {
    "path": "src/components/talkx/TalkXLiveMonitor.tsx",
-   "lines": 394,
+   "lines": 367,
    "exports": [
     "function TalkXLiveMonitor"
    ],
@@ -370254,7 +370258,7 @@
   },
   "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
-   "lines": 306,
+   "lines": 335,
    "is_test": true,
    "errors": [
     ")).toBeTruthy();\n  });\n\n  it("
@@ -370272,7 +370276,8 @@
     "ritmo de entrega com erro: erro no bloco, retry do bloco e sem o texto de vazio",
     "linha do tempo com erro: erro no bloco, retry do bloco e sem ",
     "canal ao vivo (live=true): o componente desliga o polling do painel passando false",
-    "canal degradado (live=false): o componente passa o panelPollMs do canal ao painel"
+    "canal degradado (live=false): o componente passa o panelPollMs do canal ao painel",
+    "X141: a aba Linha do Tempo le o hook paginado e oferece Ver todos"
    ]
   },
   "src/components/talkx/__tests__/TalkXMediaDropzone.test.tsx": {
@@ -460394,10 +460399,22 @@
   }
  },
  "git": {
-  "sha": "3f8f2d10bcc26c61465ab494d3c8a923bfb8b3f1",
+  "sha": "feed9d7cc8e5a4a2999fd1bba2f0682d24927b07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "feed9d7c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXLiveMonitor.tsx",
+     "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx"
+    ]
+   },
    {
     "sha": "3f8f2d10",
     "date": "2026-12-09",
@@ -461423,23 +461440,6 @@
     "files": [
      "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
     ]
-   },
-   {
-    "sha": "73994d12",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Fila de IA ganha tela: aba \"Fila de IA\" em /admin/telemetria + RPC de saúde staff-only (#3723)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/hooks/admin/__tests__/useFilaIa.test.ts",
-     "src/hooks/admin/useFilaIa.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/AiJobsPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
-     "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
-     "supabase/schema-catalog.json"
-    ]
    }
   ],
   "hot_files": [
@@ -461448,11 +461448,11 @@
     7
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "docs/talkx/ESTADOS.md",
     5
    ],
    [
-    "docs/talkx/ESTADOS.md",
+    "docs/DB-INVENTORY.md",
     4
    ],
    [
@@ -461472,16 +461472,16 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "supabase/schema-catalog.json",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    2
+   ],
+   [
+    "src/components/talkx/TalkXLiveMonitor.tsx",
+    2
    ],
    [
     "ESTADO.md",

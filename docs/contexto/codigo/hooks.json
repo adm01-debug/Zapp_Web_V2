@@ -10566,9 +10566,8 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/talkx/TalkXLiveMonitor.tsx",
     "src/components/talkx/tracking/talkxTimelineCopy.ts",
     "src/hooks/integrations/useTalkXCampaignTimeline.ts"
    ],

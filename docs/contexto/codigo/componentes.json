@@ -12781,11 +12781,10 @@
     "TalkXLiveMonitor"
    ],
    "export_default": null,
-   "linhas": 394,
+   "linhas": 367,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXConnectionStatus",
-    "useTalkXEvents",
     "useTalkXLifecycle",
     "useTalkXLiveChannel",
     "useTalkXMonitor",
@@ -13288,7 +13287,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {

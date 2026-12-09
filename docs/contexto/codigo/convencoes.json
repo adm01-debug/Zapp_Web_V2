@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)",
    "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)",
    "chore(db): sincronizar artefatos derivados do banco (#3769)",
    "fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)",
-   "feat(voip): integrar ramal por atendente e histórico de QR (#3757)",
-   "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)"
+   "feat(voip): integrar ramal por atendente e histórico de QR (#3757)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
