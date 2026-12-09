@@ -22,8 +22,12 @@ import {
   type TalkXLifecycleOptions,
 } from './useTalkXLifecycle';
 import { TalkXSentSummaryChart } from './tracking/TalkXSentSummaryChart';
+import { TalkXOperationalTimeline } from './tracking/TalkXOperationalTimeline';
+import { TIMELINE_LIFECYCLE_KINDS } from './tracking/talkxTimelineCopy';
 import { TalkXKeyMetricsCard } from './tracking/TalkXKeyMetricsCard';
 import { TalkXCampaignPausedOverview } from './tracking/TalkXCampaignPausedOverview';
+import { TalkXResumeChecklist } from './tracking/TalkXResumeChecklist';
+import { useTalkXResumeChecklist } from '@/hooks/integrations/useTalkXResumeChecklist';
 import {
   SUMMARY_WINDOWS,
   buildSentSummaryPoints,
@@ -106,6 +110,8 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
   const [segmentId, setSegmentId] = useState<string | null>(null);
   const overviewPanel = useTalkXMonitorPanel(campaign?.id, { segmentId, refetchInterval: false });
   const segmentProgress = useTalkXSegmentProgress(campaign?.id);
+  // X159: "Checklist para retomar" — cinco itens; o hook só lê com a campanha pausada.
+  const resumeChecklist = useTalkXResumeChecklist(campaign);
   const segmentNamesQuery = useQuery({
     queryKey: ['talkx-paused-queue-segment', campaign?.id ?? null],
     queryFn: async () => {
@@ -241,6 +247,9 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
             </p>
           </AlertCard>
 
+          {/* Checklist para retomar (X159): o operador confere antes de clicar em Retomar */}
+          <TalkXResumeChecklist items={resumeChecklist.items} onToggle={resumeChecklist.toggle} />
+
           {/* Visão Geral (X158): 4 KPIs por audiência, anel de 3 fatias e card de segmentos */}
           <TalkXCampaignPausedOverview
             campaign={campaign}
@@ -265,6 +274,12 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
           <TalkXKeyMetricsCard
             metrics={panels?.metrics ?? keyMetricsFromCampaign(campaign, null)}
             benchmarks={panels?.benchmarks ?? { ...KEY_METRICS_NO_BASELINE }}
+          />
+          {/* Linha do tempo (X160): só o ciclo de vida — evento por destinatário não entra aqui */}
+          <TalkXOperationalTimeline
+            campaignId={campaign.id}
+            title="Linha do Tempo da Campanha"
+            kinds={TIMELINE_LIFECYCLE_KINDS}
           />
 
           {/* Ações */}
