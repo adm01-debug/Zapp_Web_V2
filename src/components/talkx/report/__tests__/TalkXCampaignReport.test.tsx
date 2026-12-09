@@ -275,6 +275,43 @@ describe('TalkXCampaignReport', () => {
     expect(screen.getByText('Fuso do relatório')).toBeInTheDocument();
   });
 
+  it('mini-barras dos KPIs: só Enviados, Entregues e Respostas recebem sparkline (T13-023)', async () => {
+    // A série do relatório é montada a partir de talkx_recipients.sent_at, então
+    // não existe série para Lidas/Falhas/A confirmar/Duração. O cartão não pode
+    // inventar barra para quem não tem fonte.
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 7,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    state.recipients = [
+      { sent_at: '2026-10-05T10:00:00Z', delivered_at: '2026-10-05T10:00:05Z', replied_at: null },
+      { sent_at: '2026-10-06T10:00:00Z', delivered_at: '2026-10-06T10:00:05Z', replied_at: '2026-10-06T11:00:00Z' },
+      { sent_at: '2026-10-07T10:00:00Z', delivered_at: null, replied_at: null },
+    ];
+    renderReport();
+    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
+    const barras = await screen.findAllByTestId('kpi-bars');
+    expect(barras).toHaveLength(3);
+    barras.forEach((b) => expect(b.querySelectorAll('div').length).toBeGreaterThan(0));
+  });
+
+  it('mini-barras: sem série de envios o cartão não desenha sparkline nenhum', async () => {
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 7,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    state.recipients = [];
+    renderReport();
+    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
+    expect(screen.queryAllByTestId('kpi-bars')).toHaveLength(0);
+  });
+
   it('renderiza os três cartões gráficos quando KPIs estão disponíveis', async () => {
     state.report = {
       kpis: {

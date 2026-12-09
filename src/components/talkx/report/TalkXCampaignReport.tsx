@@ -10,6 +10,7 @@ import { downloadFileWithPermission } from '@/lib/downloadFile';
 import { buildTalkXCampaignCsvBlob } from '@/lib/talkxCsv';
 import { buildTalkXCampaignPdfBlob } from '@/lib/talkxReportPdf';
 import { IconTile, MetaRow, RailCard, TalkXQueryBoundary, TalkXSkeletonRows, fmtDurationShort, fmtInt, type TalkXQueryLike } from '../talkxShared';
+import { KpiBars } from '@/components/dashboard/overview/DashboardKpiCard';
 import { TalkXReportFunnel } from './TalkXReportFunnel';
 import { TalkXSegmentProgressTable } from '@/components/talkx/tracking/TalkXSegmentProgressTable';
 import { TalkXOperationalTimeline } from '@/components/talkx/tracking/TalkXOperationalTimeline';
@@ -271,12 +272,24 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   };
 
   const durationText = kpis ? fmtDurationShort(kpis.duration_secs) : '—';
-  const kpiCards: { label: string; value: string; hint?: string }[] = kpis
+
+  /**
+   * T13-023 — mini-barras dos KPIs. Só os três indicadores que a própria série do
+   * relatório sabe contar por balde (envio, entrega e resposta) ganham sparkline:
+   * os demais continuam sem gráfico, porque o banco não tem série para eles
+   * (regra "nenhum número sem fonte"). A janela é o fim da série, para caber na
+   * caixa de 55 px do componente.
+   */
+  const KPI_SERIES_BARS = 12;
+  const caudaDaSerie = (chave: 'sent' | 'delivered' | 'replied'): number[] | null =>
+    series.length === 0 ? null : series.slice(-KPI_SERIES_BARS).map((p) => p[chave]);
+
+  const kpiCards: { label: string; value: string; hint?: string; bars?: number[] | null; color?: 'blue' | 'green' | 'violet' }[] = kpis
     ? [
         { label: 'Destinatários', value: fmtInt(kpis.total_recipients) },
-        { label: 'Enviados', value: fmtInt(kpis.sent_count) },
-        { label: 'Entregues', value: fmtInt(kpis.delivered_count), hint: `${String(kpis.delivery_rate_pct).replace('.', ',')}% dos enviados` },
-        { label: 'Respostas', value: fmtInt(campaign.replied_count ?? 0) },
+        { label: 'Enviados', value: fmtInt(kpis.sent_count), bars: caudaDaSerie('sent'), color: 'blue' },
+        { label: 'Entregues', value: fmtInt(kpis.delivered_count), hint: `${String(kpis.delivery_rate_pct).replace('.', ',')}% dos enviados`, bars: caudaDaSerie('delivered'), color: 'green' },
+        { label: 'Respostas', value: fmtInt(campaign.replied_count ?? 0), bars: caudaDaSerie('replied'), color: 'violet' },
         { label: 'Lidas', value: fmtInt(kpis.read_count) },
         { label: 'Falhas', value: fmtInt(kpis.failed_count) },
         { label: 'A confirmar', value: fmtInt(kpis.outcome_unknown_count) },
@@ -343,9 +356,12 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
         <>
           <RailCard title="Resumo da Campanha" subtitle={campaign.objective ? `Objetivo: ${campaign.objective}` : 'Números consolidados da campanha'} color="blue" icon={FileBarChart2}>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-              {kpiCards.map(({ label, value, hint }) => (
+              {kpiCards.map(({ label, value, hint, bars, color }) => (
                 <div key={label} className="rounded-xl border border-border/60 bg-input/20 p-3">
-                  <p className="text-2xl font-bold text-foreground tabular-nums">{value}</p>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-2xl font-bold text-foreground tabular-nums">{value}</p>
+                    {bars && color && <KpiBars bars={bars} color={color} />}
+                  </div>
                   <p className="text-2xs font-semibold text-foreground-secondary mt-0.5">{label}</p>
                   {hint && <p className="text-3xs text-muted-foreground mt-0.5">{hint}</p>}
                 </div>

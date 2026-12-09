@@ -34,6 +34,32 @@ export interface TalkXSegmentProgressTableProps {
   onSelectSegment?: (segmentId: string | null) => void;
   /** Quantas linhas no card antes do "Ver todos →" (tela 11: 4). */
   previewSize?: number;
+  /** Tela 13 usa "Segmentos da Campanha"; telas 11/12 mantêm "Fila por Segmento". */
+  title?: string;
+  subtitle?: string;
+  /** Tela 13 (X158) pede a coluna Status — Concluído / Em execução / Pendente. */
+  showStatus?: boolean;
+}
+
+const SEGMENT_STATUS_LABEL: Record<string, string> = {
+  done: 'Concluído',
+  running: 'Em execução',
+  pending: 'Pendente',
+};
+
+const SEGMENT_STATUS_CLASS: Record<string, string> = {
+  done: 'text-success',
+  running: 'text-primary',
+  pending: 'text-muted-foreground',
+};
+
+/** Status textual do público. Valor fora do contrato mostra o cru, nunca some. */
+function SegmentStatusCell({ status }: { status: string }) {
+  return (
+    <span className={`text-2xs font-semibold ${SEGMENT_STATUS_CLASS[status] ?? 'text-foreground-secondary'}`}>
+      {SEGMENT_STATUS_LABEL[status] ?? status}
+    </span>
+  );
 }
 
 /**
@@ -66,10 +92,11 @@ function SegmentProgressCell({ percent, done }: { percent: number; done: boolean
 }
 
 function SegmentRow({
-  item, onSelectSegment,
+  item, onSelectSegment, showStatus,
 }: {
   item: TalkXSegmentProgressItem;
   onSelectSegment?: (segmentId: string | null) => void;
+  showStatus: boolean;
 }) {
   return (
     <tr className="border-b border-border/40 last:border-0">
@@ -89,6 +116,11 @@ function SegmentRow({
       <Td className="py-2 text-right tabular-nums">{fmtInt(item.total)}</Td>
       <Td className="py-2 text-right tabular-nums">{fmtInt(item.sent)}</Td>
       <Td className="py-2 text-right tabular-nums">{fmtInt(item.remaining)}</Td>
+      {showStatus && (
+        <Td className="py-2">
+          <SegmentStatusCell status={item.status} />
+        </Td>
+      )}
       <Td className="py-2">
         <SegmentProgressCell percent={item.percent} done={item.done} />
       </Td>
@@ -97,26 +129,29 @@ function SegmentRow({
 }
 
 function SegmentTable({
-  items, onSelectSegment,
+  items, onSelectSegment, showStatus = false, title = 'Fila por segmento',
 }: {
   items: TalkXSegmentProgressItem[];
   onSelectSegment?: (segmentId: string | null) => void;
+  showStatus?: boolean;
+  title?: string;
 }) {
   return (
     <table className="w-full border-collapse text-xs">
-      <caption className="sr-only">Fila por segmento: total, enviadas, restante e progresso</caption>
+      <caption className="sr-only">{title}: destinatários, enviadas, restante e progresso</caption>
       <thead>
         <tr className="border-b border-border/60">
           <Th>Segmento</Th>
           <Th className="text-right">Total</Th>
           <Th className="text-right">Enviadas</Th>
           <Th className="text-right">Restante</Th>
+          {showStatus && <Th>Status</Th>}
           <Th>Progresso</Th>
         </tr>
       </thead>
       <tbody>
         {items.map((item) => (
-          <SegmentRow key={item.id} item={item} onSelectSegment={onSelectSegment} />
+          <SegmentRow key={item.id} item={item} onSelectSegment={onSelectSegment} showStatus={showStatus} />
         ))}
       </tbody>
     </table>
@@ -131,6 +166,9 @@ export function TalkXSegmentProgressTable({
   onRetry,
   onSelectSegment,
   previewSize = SEGMENT_PREVIEW_SIZE,
+  title = 'Fila por Segmento',
+  subtitle,
+  showStatus = false,
 }: TalkXSegmentProgressTableProps) {
   const [open, setOpen] = useState(false);
   const items = useMemo(() => toSegmentProgressItems(rows, segmentNames), [rows, segmentNames]);
@@ -141,7 +179,8 @@ export function TalkXSegmentProgressTable({
     <RailCard
       icon={ListOrdered}
       color="violet"
-      title="Fila por Segmento"
+      title={title}
+      subtitle={subtitle}
       right={hasMore ? (
         <button
           type="button"
@@ -166,7 +205,7 @@ export function TalkXSegmentProgressTable({
           />
         )}
       >
-        <SegmentTable items={preview} onSelectSegment={onSelectSegment} />
+        <SegmentTable items={preview} onSelectSegment={onSelectSegment} showStatus={showStatus} title={title} />
         {hasMore && (
           <p className="border-t border-border/40 pt-2 text-2xs text-muted-foreground">
             Mostrando os {previewSize} primeiros de {items.length} segmentos.
@@ -177,11 +216,11 @@ export function TalkXSegmentProgressTable({
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
           <SheetHeader className="space-y-1 border-b border-border/60 px-4 py-3 text-left">
-            <SheetTitle className="text-sm">Fila por Segmento</SheetTitle>
+            <SheetTitle className="text-sm">{title}</SheetTitle>
             <p className="text-2xs text-muted-foreground">Todos os públicos, na ordem de envio.</p>
           </SheetHeader>
           <div className="flex-1 overflow-y-auto px-4 py-3">
-            <SegmentTable items={items} onSelectSegment={onSelectSegment} />
+            <SegmentTable items={items} onSelectSegment={onSelectSegment} showStatus={showStatus} title={title} />
           </div>
         </SheetContent>
       </Sheet>
