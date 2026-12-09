@@ -49,6 +49,21 @@
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-a8de42714ed33753",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/slaesc-aviso-escalonar.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/slaesc-aviso-escalonar.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "rb007-promo-tarefas-vendor",
       "kind": "test",
       "files": [
