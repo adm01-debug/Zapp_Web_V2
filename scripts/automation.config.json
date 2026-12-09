@@ -129,6 +129,22 @@
       "reason": "Guarda da regra do CSAT: a nota 1..5 a um convite aberto nao reabre a conversa; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
     },
     {
+      "id": "sla-autoria-evento",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/sla-autoria-evento.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/sla-autoria-evento.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda do DASH-022: a última migration das RPCs de SLA de 1ª resposta mantém a autoria pelo evento de atribuição; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
       "id": "x051-guarda-kit",
       "kind": "test",
       "files": [
