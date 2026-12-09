@@ -37,7 +37,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
 | URL | `https://tnnnlkbymytvtqngbbqh.supabase.co` |
 | Dashboard | https://supabase.com/dashboard/project/tnnnlkbymytvtqngbbqh |
 | PostgreSQL | 17.6 |
-| MCP para SQL | **`SUPABASE - ZAPP WEB V2 - MCP`** (`db_query` via `mcp_exec`, service_role; multi-statement = 1 transação; timeout 120s) |
+| MCP para SQL | **`SUPABASE - ZAPP WEB V2 - MCP`** (`db_query` via `mcp_exec`, service_role; multi-statement = 1 transação; timeout 120s). `mcp_exec`/`mcp_exec_many` são infra do gateway (SQL arbitrário, EXECUTE só `postgres`/`service_role`): aparecem como órfãs no inventário por uso externo; nunca chamar do front |
 | Ledger | `supabase_migrations.schema_migrations` |
 
 ### Bancos que NÃO são deste projeto (não escrever neles)
