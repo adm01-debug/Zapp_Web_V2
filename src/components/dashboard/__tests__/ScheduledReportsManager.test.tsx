@@ -23,6 +23,10 @@ vi.mock('@/hooks/dashboard/useScheduledReportConfigs', () => ({
   }),
 }));
 
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isSupervisor: false }),
+}));
+
 describe('ScheduledReportsManager — frequência "Personalizada"', () => {
   beforeEach(() => {
     mocks.configs.length = 0;
