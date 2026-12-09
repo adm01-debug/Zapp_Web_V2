@@ -35,6 +35,8 @@ import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/i
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
+import { SuppressionImportDialog, type SuppressionImportPayload } from './suppression/SuppressionImportDialog';
+import { baixarListaDeSupressao, chaveDoTelefone } from './suppression/talkxSuppressionFile';
 import { useTalkXSuppressionReasons } from '@/hooks/integrations/useTalkXSuppressionReasons';
 import { PRESETS_DO_MOCK } from './kit/dialogPresets';
 
@@ -337,6 +339,9 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   const [showLedger, setShowLedger] = useState(false);
   // X176 — "Saiba mais" era `href="#"` (link morto): agora abre a explicação do comportamento.
   const [showHelp, setShowHelp] = useState(false);
+  // E53 — importar/exportar a lista em CSV (o inventário marcava só o "Adicionar"
+  // individual; quem chega com planilha de opt-outs não tinha por onde entrar).
+  const [showImport, setShowImport] = useState(false);
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
@@ -495,6 +500,67 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     onSuccess: () => { invalidateList(); toast.success('Contato adicionado à lista de supressão'); setShowAdd(false); resetAddForm(); },
     onError: (e: Error & { code?: string }) => toast.error(e.code === '23505' ? 'Este contato já está na lista de supressão' : `Erro: ${e.message}`),
   });
+
+  /**
+   * E53 — gravação em massa. Usa o MESMO formato do "Adicionar" (`phone` com
+   * todos os dígitos, `blocked_by` do perfil, `reason` + `reason_code`), em lotes
+   * de 100. O lote pode bater no índice único de telefone ativo quando outra
+   * aba suprimiu o número no meio do caminho; nesse caso cai linha a linha para
+   * não perder o arquivo inteiro por causa de um repetido.
+   */
+  const importMutation = useMutation({
+    mutationFn: async ({ rows, reasonCode }: { rows: SuppressionImportPayload[]; reasonCode: string }) => {
+      const code = reasonCode || undefined;
+      const linhas = rows.map((r) => ({
+        phone: r.telefone.replace(/\D/g, ''),
+        contact_id: null,
+        reason: r.motivo || 'Importado de planilha',
+        blocked_by: profile?.id ?? null,
+        origin: 'list',
+        ...(code ? { reason_code: code } : {}),
+      }));
+      let inseridos = 0;
+      let falhas = 0;
+      const LOTE = 100;
+      for (let i = 0; i < linhas.length; i += LOTE) {
+        const lote = linhas.slice(i, i + LOTE);
+        const { error } = await fromTable('talkx_blacklist').insert(lote);
+        if (!error) { inseridos += lote.length; continue; }
+        if (error.code !== '23505') throw error;
+        for (const linha of lote) {
+          const { error: erroLinha } = await fromTable('talkx_blacklist').insert(linha);
+          if (erroLinha) falhas++; else inseridos++;
+        }
+      }
+      return { inseridos, falhas };
+    },
+    onSuccess: () => { invalidateList(); },
+  });
+
+  /** Chaves já suprimidas — o diálogo usa para não contar duas vezes o mesmo número. */
+  const chavesSuprimidas = useMemo(() => {
+    const set = new Set<string>();
+    for (const b of blacklist) {
+      const chave = chaveDoTelefone(b.contacts?.phone ?? b.phone ?? '');
+      if (chave) set.add(chave);
+    }
+    return set;
+  }, [blacklist]);
+
+  /** E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar. */
+  const exportarLista = () => {
+    const ativos = blacklist.filter((b) => suppressionStatus(b) === 'suprimido');
+    if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
+    baixarListaDeSupressao(ativos.map((b) => ({
+      telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
+      nome: b.contacts?.name ?? null,
+      motivo: b.reason_label ?? b.reason ?? null,
+      origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
+      expiraEm: b.expires_at,
+      adicionadoEm: b.created_at,
+    })));
+    toast.success(`${ativos.length} contato(s) exportado(s)`);
+  };
 
   const addReady = addTab === 'phone' ? Boolean(addPhoneKey) && !addPhoneDuplicate : Boolean(addContactId);
 
@@ -709,6 +775,9 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
                 A RPC `talkx_suppression_list` separa no banco os expirados e os
                 removidos, com busca e paginação no servidor. */}
             <RailAction icon={History} color="blue" title="Histórico da supressão" subtitle="Expirados e quem saiu da lista" onClick={() => setShowLedger(true)} />
+            {/* E53 — planilha: importar em massa e levar a lista para auditar. */}
+            <RailAction icon={FileInput} color="blue" title="Importar lista" subtitle="Planilha CSV de telefones" onClick={() => setShowImport(true)} />
+            <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV dos suprimidos de hoje" onClick={exportarLista} />
           </div>
         </RailCard>
 
@@ -940,6 +1009,15 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
 
       {/* X176 — histórico da supressão pelo servidor (RPC `talkx_suppression_list`) */}
       {showLedger && <TalkXSuppressionLedgerDialog open onClose={() => setShowLedger(false)} />}
+      {showImport && (
+        <SuppressionImportDialog
+          open
+          onClose={() => setShowImport(false)}
+          reasons={activeReasons}
+          jaSuprimidos={chavesSuprimidas}
+          onImport={(rows, reasonCode) => importMutation.mutateAsync({ rows, reasonCode })}
+        />
+      )}
 
       {/* Modal gerenciar motivos (X070: catálogo `talkx_suppression_reasons`) */}
       {showReasons && (

@@ -145,11 +145,11 @@ Cobertas nas sessões anteriores (PRs #289–#307). Ver `_arquivo/HANDOFF_SESSAO
 | Enum `reason_code` (opt_out/invalid_number/manual/lgpd/no_commercial_permission/bounce) | ✅ E51 | tipo `talkx_blacklist_reason` + migration 20260910090000 |
 | Campo `expires_at` (supressão temporária) | ✅ E51 | `expires_at timestamptz`; query ativa filtra expires_at IS NULL OR > now() |
 | Unique parcial em `phone` (WHERE removed_at IS NULL) | ✅ **V05** | `talkx_blacklist_phone_active_unique` + migration `20260929860000` (até a V05 existia **só no banco**, 0 migrations/0 ledger — o drift que o `check-migration-drift.mjs` acusava) |
-| Hook `useTalkXSuppression` (isSuppressed 2 passos) | ⚠️ **código morto** | `src/hooks/integrations/useTalkXSuppression.ts` existe, mas **nenhum arquivo o importa** (`grep -rn useTalkXSuppression src/` = 0 fora dele) e ele faz DELETE físico — contraria a trilha append-only da V11.1. Consumidor real é `TalkXSuppression.tsx` direto |
+| Hook `useTalkXSuppression` (isSuppressed 2 passos) | ✅ consumido (`useTalkXSuppressionList`) | `TalkXSuppression.tsx:32-34` importa `useTalkXSuppressionList`, a atividade e as estatísticas desse módulo (confirmado: `grep -rn "hooks/integrations/useTalkXSuppression'"` = 10 arquivos). O `insert`/`select` de `isSuppressed` não tem consumidor hoje, e a remoção continua por `UPDATE removed_at` (append-only) — o DELETE físico do hook ficou sem uso |
 | UI: phone avulso + reason_code pill + coluna Expira em | ✅ E52 | `TalkXSuppression.tsx` |
-| CSV import por phone (lookup em contacts + insert contact_id) | ⚠️ E53 parcial | phone-only direto ainda pendente |
+| CSV import por phone (lookup em contacts + insert contact_id) | ✅ **E53** | `suppression/SuppressionImportDialog.tsx` + `suppression/talkxSuppressionFile.ts`: planilha `;`/`,`, cabeçalho opcional, prévia com entra/já na lista/inválidas/repetidas, gravação em lote pelo MESMO formato do "Adicionar" (`phone` só dígitos, `origin='list'`, `reason_code` do catálogo, `blocked_by` do perfil). Telefone avulso entra direto (`contact_id: null`) — o lookup em `contacts` não é necessário porque o motor de envio compara `talkx_blacklist.phone`. Teste: `__tests__/TalkXSuppression.importExport.test.tsx` |
 | Search digit guard | ✅ E53/CR | `qNum.length > 0` antes de phone.includes |
-| Export CSV com fallback `b.phone` | ✅ E53/CR | `b.contacts?.phone ?? b.phone ?? ''` |
+| Export CSV com fallback `b.phone` | ✅ E53/CR | `b.contacts?.phone ?? b.phone ?? ''` · botão "Exportar lista" no rail usa `baixarListaDeSupressao` (`suppression/talkxSuppressionFile.ts`, BOM + `;` + `\r\n` para o Excel pt-BR) com só os suprimidos ativos |
 | Filtro phone-based no wizard + expires_at | ✅ E54 | `blacklistData.phones` em `useCampaignEditor.ts` |
 | Card Motivos (top 3 reason_code) + Card Expiram em breve | ✅ E55 | `TalkXSuppression.tsx` rail |
 | Soft-delete removed_by + removed_at | ✅ E56 | migration 20260910080000 + `removeMutation` UPDATE |
