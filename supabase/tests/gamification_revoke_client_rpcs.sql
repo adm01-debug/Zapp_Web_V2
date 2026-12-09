@@ -48,7 +48,7 @@ INSERT INTO public.agent_stats (profile_id, messages_sent, messages_received,
     SET messages_sent = 9, messages_received = 0, current_streak = 0,
         best_streak = 0, xp = 0, level = 1, achievements_count = 0;
 
--- ==================== T1: ACL das 4 funcoes ====================
+-- ==================== T1: ACL das 5 funcoes (4 + credit_agent_mini_game_xp, 20261209033000) ====================
 DO $$
 DECLARE
   v_fn  text;
@@ -56,7 +56,8 @@ DECLARE
     'public.add_agent_xp(uuid,integer)',
     'public.grant_agent_achievement(uuid,text,text,text,integer)',
     'public.increment_agent_messages(uuid,text)',
-    'public.update_agent_streak(uuid,boolean)'
+    'public.update_agent_streak(uuid,boolean)',
+    'public.credit_agent_mini_game_xp(uuid,text,integer)'
   ];
   v_pub boolean;
 BEGIN
