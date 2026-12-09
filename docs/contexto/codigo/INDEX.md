@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807` (2026-12-08T20:35:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bbca101af3ec29a64a4069275a1d521682d8a892` (2026-12-08T22:44:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15309 |
 | arquivos_codigo | 5513 |
-| linhas_codigo | 1013193 |
+| linhas_codigo | 1013814 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -417,7 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 10 — ex.: avatars, carriers, categories
-- tabelas_com_drift_migration_vs_types: 12 — ex.: app_settings, contacts, departments
+- tabelas_com_drift_migration_vs_types: 7 — ex.: app_settings, contacts, edge_rate_limits
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 17 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx
 - componentes_com_nome_duplicado: 41 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
@@ -427,26 +427,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 101681 nós · 172616 arestas · 9249 comunidades · grafo do commit `c57272ef`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), TalkXSuppression.tsx (1367), react (1331), vitest (1180), framer-motion (1084), utils.ts (1074), lucide-react (949), ref_node_fs (669), validation.ts (660), ExternalProductManagement.tsx (602), DashboardView.tsx (582), ref_https (532)
+- 101682 nós · 172617 arestas · 9190 comunidades · grafo do commit `bbca101a`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), lucide-react (1483), react (1460), cn (1437), TalkXSuppression.tsx (1081), vitest (832), DashboardView.tsx (634), ExternalProductManagement.tsx (611), validation.ts (587), ref_https (511), ref_node_fs (480), ai-generate.ts (459)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (39)
 - ESTADO.md (34)
-- docs/DB-INVENTORY.md (32)
+- docs/DB-INVENTORY.md (33)
 - docs/talkx/ESTADOS.md (26)
-- docs/pendencias/_ordem.md (20)
-- src/integrations/supabase/types.ts (17)
-- supabase/schema-catalog.json (16)
-- supabase/schema-manifest.json (13)
+- docs/pendencias/_ordem.md (21)
+- src/integrations/supabase/types.ts (18)
+- supabase/schema-catalog.json (17)
+- supabase/schema-manifest.json (14)
 - scripts/automation.config.json (12)
 - .github/workflows/ci.yml (11)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (11)
 - .github/workflows/db-guard.yml (10)
+- scripts/db-audit/grants-baseline.json (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
-- scripts/db-audit/grants-baseline.json (8)
 - src/components/team-chat/TeamChatPanel.tsx (8)
 
 ## Workflows
@@ -540,7 +540,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/COMPLETE_SYSTEM_FEATURES.md` — 📋 Levantamento Completo de Funcionalidades do Sistema (1061 linhas)
 - `docs/CONEXOES_WHATSAPP_RUNBOOK.md` — Runbook — Conexões de WhatsApp (V2) (241 linhas)
 - `docs/CRM360_TECHNICAL_DOCS.md` — ZAPP-WEB × CRM 360° — Documentação Técnica (109 linhas)
-- `docs/DB-INVENTORY.md` — Inventário de objetos do banco — `public` (304 linhas)
+- `docs/DB-INVENTORY.md` — Inventário de objetos do banco — `public` (313 linhas)
 - `docs/DB-SECURITY.md` — Seguranca do banco — notas operacionais (279 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Guia de Deploy - ZAPP-WEB (349 linhas)
 - `docs/DISTRIBUTION-FALLBACKS.md` — Distribuição de Atendimentos — Tabela-Verdade de Fallbacks (314 linhas)
@@ -572,6 +572,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `bbca101a` chore(db): sync de types/catálogo com o banco + inventário das 9 tabelas novas (#3748)
+- 2026-12-09 `94d399c9` chore(docs): PAR-078 fechado — cron de rebalanceamento comprovado em producao (#3746)
 - 2026-12-08 `c57272ef` fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)
 - 2026-12-08 `f1a762e1` docs: projeto V2 esta na conta juca1, nao na tipromos-projects (#3744)
 - 2026-12-08 `8a0437a4` docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)
@@ -585,8 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `ae1776eb` Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)
 - 2026-12-07 `18ac8b5c` Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)
 - 2026-12-07 `4de1ef35` Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)
-- 2026-12-07 `0fa5432b` Sincronização com o CRM: o cron dizia "sucesso" a cada 2 min sem nunca processar os 474 itens da fila (#3730)
-- 2026-12-07 `73994d12` Fila de IA ganha tela: aba "Fila de IA" em /admin/telemetria + RPC de saúde staff-only (#3723)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

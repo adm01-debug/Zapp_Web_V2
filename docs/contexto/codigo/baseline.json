@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807",
+  "commit": "bbca101af3ec29a64a4069275a1d521682d8a892",
   "branch": "main",
-  "data_commit": "2026-12-08T20:35:47-03:00",
+  "data_commit": "2026-12-08T22:44:39-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bbca101a",
+    "data": "2026-12-08",
+    "assunto": "chore(db): sync de types/catálogo com o banco + inventário das 9 tabelas novas (#3748)"
+   },
+   {
+    "sha": "94d399c9",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): PAR-078 fechado — cron de rebalanceamento comprovado em producao (#3746)"
+   },
    {
     "sha": "c57272ef",
     "data": "2026-12-08",
@@ -121,16 +131,6 @@
     "sha": "7fe3bf8f",
     "data": "2026-12-07",
     "assunto": "feat(security): painel para limpar os registros antigos de segurança (#3722)"
-   },
-   {
-    "sha": "a13706fe",
-    "data": "2026-12-07",
-    "assunto": "Reparo de áudios recebidos ganha tela: aba \"Áudios recebidos\" em /admin/telemetria (#3719)"
-   },
-   {
-    "sha": "8e05fae2",
-    "data": "2026-12-06",
-    "assunto": "Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)"
    }
   ],
   "arquivos_mudados_7d": 1352,
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -215,19 +215,19 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -246,12 +246,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 8
+    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15309,
   "arquivos_codigo": 5513,
-  "linhas_codigo": 1013193,
+  "linhas_codigo": 1013814,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -784,7 +784,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 17200
+   "linhas": 17821
   },
   "src/lib": {
    "arquivos": 325,
@@ -858,7 +858,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16710
+   "linhas": 17331
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1344,16 +1344,11 @@
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
    "contacts",
-   "departments",
    "edge_rate_limits",
    "feature_flags",
    "global_settings",
-   "knowledge_base_articles",
-   "scheduled_report_configs",
-   "scheduled_reports",
    "talkx_contact_attributes",
-   "talkx_settings",
-   "talkx_templates"
+   "talkx_settings"
   ],
   "rpcs_sem_definicao": [
    "admin_set_role",

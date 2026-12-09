@@ -3041,6 +3041,20 @@
     "updated_by->profiles"
    ],
    "criada_em": "20261205185000_ia058_alerta_consumo_anomalo.sql",
+   "colunas_types": {
+    "alvo_id": "string",
+    "escopo": "string",
+    "habilitado": "boolean",
+    "limiar": "number",
+    "min_samples": "number",
+    "sinal": "string",
+    "updated_at": "string",
+    "updated_by": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -3242,6 +3256,22 @@
     "liberado_por->profiles"
    ],
    "criada_em": "20261205185000_ia058_alerta_consumo_anomalo.sql",
+   "colunas_types": {
+    "bloqueado_em": "string",
+    "bloqueado_por": "string | null",
+    "incident_id": "string | null",
+    "liberado_em": "string | null",
+    "liberado_por": "string | null",
+    "modality": "string",
+    "motivo": "string | null",
+    "pause_reason": "string",
+    "purpose": "string",
+    "status": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -4065,6 +4095,31 @@
     "reconhecido_por->profiles"
    ],
    "criada_em": "20261205185000_ia058_alerta_consumo_anomalo.sql",
+   "colunas_types": {
+    "alvo_id": "string",
+    "created_at": "string",
+    "detalhe": "Json",
+    "escopo": "string",
+    "id": "string",
+    "janela": "string",
+    "limiar": "number",
+    "modality": "string | null",
+    "ocorrencias": "number",
+    "purpose": "string | null",
+    "reconhecido_em": "string | null",
+    "reconhecido_por": "string | null",
+    "resolvido_em": "string | null",
+    "samples": "number",
+    "severidade": "string",
+    "sinal": "string",
+    "status": "string",
+    "ultima_deteccao": "string",
+    "valor": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -5164,6 +5219,23 @@
     "contact_id->contacts"
    ],
    "criada_em": "20261205170000_l05_l06_executores_automacao_followup.sql",
+   "colunas_types": {
+    "actions_applied": "Json",
+    "actions_planned": "Json",
+    "actions_skipped": "Json",
+    "automation_id": "string",
+    "contact_id": "string | null",
+    "created_at": "string",
+    "error": "string | null",
+    "event_key": "string",
+    "id": "string",
+    "matched_keyword": "string | null",
+    "trigger_type": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -13500,17 +13572,13 @@
     "is_active": "boolean",
     "name": "string",
     "updated_at": "string",
-    "whatsapp_api_key": "string | null",
+    "whatsapp_api_key_vault_id": "string | null",
     "whatsapp_instance_id": "string | null",
     "whatsapp_mode": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "whatsapp_api_key_vault_id"
-    ],
-    "so_no_types": [
-     "whatsapp_api_key"
-    ]
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -16171,23 +16239,22 @@
    "criada_em": "20260315203210_e3fc9cb2-d7f5-4bb0-b5fe-ef563a584c9b.sql",
    "colunas_types": {
     "category": "string | null",
+    "chunk_count": "number",
     "content": "string",
+    "content_sha256": "string | null",
     "created_at": "string | null",
     "created_by": "string | null",
     "embedding_status": "string | null",
     "id": "string",
     "is_published": "boolean | null",
     "search_vector": "unknown",
+    "source_origin": "string | null",
     "tags": "string[] | null",
     "title": "string",
     "updated_at": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "content_sha256",
-     "chunk_count",
-     "source_origin"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -16267,6 +16334,19 @@
     "article_id->knowledge_base_articles"
    ],
    "criada_em": "20261205190000_ia083_ingestao_rastreavel.sql",
+   "colunas_types": {
+    "article_id": "string",
+    "char_end": "number",
+    "char_start": "number",
+    "chunk_index": "number",
+    "content": "string",
+    "created_at": "string",
+    "id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [
     "ai-kb-ingest"
@@ -18040,6 +18120,18 @@
     "user_id->auth"
    ],
    "criada_em": "20261208140000_l39_codigos_backup_mfa.sql",
+   "colunas_types": {
+    "code_hash": "string",
+    "created_at": "string",
+    "id": "string",
+    "revoked_at": "string | null",
+    "used_at": "string | null",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -20469,6 +20561,18 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261205200000_ce35_alertas_operacionais_servidor.sql",
+   "colunas_types": {
+    "descricao": "string",
+    "habilitado": "boolean",
+    "limiar": "number",
+    "sinal": "string",
+    "unidade": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -24180,14 +24284,13 @@
     "name": "string",
     "next_send_at": "string | null",
     "occurrence_key": "string | null",
+    "owner_user_id": "string | null",
     "recipients": "string[]",
     "report_type": "string",
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "owner_user_id"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -24320,9 +24423,6 @@
     "frequency": "string",
     "id": "string",
     "is_active": "boolean | null",
-    "last_delivery_at": "string | null",
-    "last_delivery_error": "string | null",
-    "last_delivery_status": "string | null",
     "last_sent_at": "string | null",
     "name": "string",
     "next_send_at": "string | null",
@@ -24332,11 +24432,7 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": [
-     "last_delivery_at",
-     "last_delivery_error",
-     "last_delivery_status"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -28112,6 +28208,19 @@
     "contact_id->contacts"
    ],
    "criada_em": "20261205184000_x036_vinculo_em_lote_crm.sql",
+   "colunas_types": {
+    "attempts": "number",
+    "contact_id": "string",
+    "detail": "string | null",
+    "external_contact_id": "string | null",
+    "first_seen_at": "string",
+    "last_seen_at": "string",
+    "status": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
@@ -29274,6 +29383,18 @@
     "segment_id->talkx_segments"
    ],
    "criada_em": "20261208120000_x103_historico_contagem_segmento.sql",
+   "colunas_types": {
+    "captured_at": "string",
+    "contact_count": "number",
+    "counted_on": "string",
+    "id": "string",
+    "revision": "number | null",
+    "segment_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -30600,6 +30721,8 @@
    ],
    "criada_em": "20260908120000_talkx_segments_templates_events.sql",
    "colunas_types": {
+    "approved_at": "string | null",
+    "approved_by": "string | null",
     "archived_at": "string | null",
     "category": "string",
     "channel": "string",
@@ -30619,17 +30742,14 @@
     "media_url": "string | null",
     "media_width": "number | null",
     "name": "string",
+    "rejection_reason": "string | null",
     "status": "string",
     "tags": "string[]",
     "updated_at": "string",
     "use_count": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "approved_by",
-     "approved_at",
-     "rejection_reason"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,

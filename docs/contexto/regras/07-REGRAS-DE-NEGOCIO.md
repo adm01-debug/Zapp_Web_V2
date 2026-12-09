@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c57272ef0f` · branch `main` · 2026-12-09 00:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbca101af3` · branch `main` · 2026-12-09 02:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1543 linhas — lista completa em `context.json` | | |
+| … +1544 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1238,7 +1238,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `conversation_analyses` | `status` | **livre (sem enum/CHECK)** | `pendente` |
 | `password_reset_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
 | `whatsapp_templates` | `status` | **livre (sem enum/CHECK)** | `draft` |
-| `scheduled_reports` | `last_delivery_status` | **livre (sem enum/CHECK)** |  |
 | `csat_surveys` | `status` | **livre (sem enum/CHECK)** |  |
 | `campaigns` | `status` | `cancelled`, `completed`, `draft`, `paused`, `scheduled`, `sending` | `draft` |
 | `campaign_contacts` | `status` | `delivered`, `failed`, `pending`, `read`, `sent` | `pending` |

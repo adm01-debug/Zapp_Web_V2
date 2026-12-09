@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c57272ef0f` · branch `main` · 2026-12-09 00:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbca101af3` · branch `main` · 2026-12-09 02:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -118,7 +118,7 @@
 | `goals_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `instance_pauses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `knowledge_base_articles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `knowledge_base_articles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `knowledge_base_chunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `knowledge_base_files` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `link_preview_cache` | [RLS-sem-policy: intencional] Cache de previews de links. Populado pela edge function fetch-link-preview (service_role). Grants a anon/authenticated revogados em 20261026220300. | 6 colunas | migration |
@@ -178,7 +178,7 @@
 | `scheduled_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `scheduled_report_attempts` | DASH-084: uma linha por tentativa de envio do relatorio agendado (enviado, parcial, falho ou ja enviado no ciclo). | 10 colunas | migration |
 | `scheduled_report_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
-| `scheduled_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `scheduled_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `search_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `searchbox_budget_alert_cron` | [RLS-sem-policy: intencional] Controle de execução do cron searchbox-budget-alert. Só service_role via pg_cron. | 4 colunas | migration |
 | `searchbox_budget_alert_emails` | [RLS-sem-policy: intencional] Destinatários dos alertas de budget. Só service_role via edge function searchbox-budget-alert. | 9 colunas | migration |
@@ -222,7 +222,7 @@
 | `talkx_suppression_reasons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `talkx_template_variants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `talkx_template_versions` | Historico imutavel de templates Talk X; escrita somente pela RPC atomica canonica. | 15 colunas | migration |
-| `talkx_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
+| `talkx_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `talkx_test_send_claims` | [RLS-sem-policy: intencional] Claims para envios de teste do TalkX. Só service_role via talkx-send. | 5 colunas | migration |
 | `talkx_test_sends` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `team_chat_media_acl_r2_db_020_rb` | [RLS-sem-policy: intencional] Tabela de rebuild para ACL de mídia do Team Chat. Só service_role durante scripts de migração. | 5 colunas | migration |
@@ -583,7 +583,6 @@
 - `scheduled_messages.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `conversation_analyses.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `whatsapp_templates.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `scheduled_reports.last_delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `csat_surveys.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sales_deals.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `knowledge_base_articles.embedding_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807",
+  "sha": "bbca101af3ec29a64a4069275a1d521682d8a892",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 00:09 UTC",
+  "generated_at": "2026-12-09 02:14 UTC",
   "files_total": 15158,
   "code_files": 8651,
-  "code_lines": 1306538
+  "code_lines": 1307159
  },
  "version": "1.3.2",
- "facts_hash": "93efa0bb9e1e5284",
+ "facts_hash": "00e188f2b144e8b5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -5390,27 +5390,6 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260315123034_fb4761eb-5659-4530-b537-8dae9420d1ef.sql"
-     },
-     {
-      "name": "last_delivery_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "last_delivery_error",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "last_delivery_status",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -6599,6 +6578,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261205190000_ia083_ingestao_rastreavel.sql"
+     },
+     {
+      "name": "chunk_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "source_origin",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -12768,6 +12761,13 @@
       "src": "supabase/migrations/20261206220000_x090_aprovacao_template.sql"
      },
      {
+      "name": "approved_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "icon",
       "type": "string | null",
       "fk": "",
@@ -12805,6 +12805,13 @@
      {
       "name": "media_width",
       "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "rejection_reason",
+      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -83924,7 +83931,7 @@
   {
    "module": "src/integrations",
    "files": 7,
-   "lines": 17200,
+   "lines": 17821,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -116945,6 +116952,11 @@
     "table": "knowledge_base_articles",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "knowledge_base_articles",
+    "column": "chunk_count",
+    "rule": "obrigatório"
    },
    {
     "table": "knowledge_base_files",
@@ -274569,14 +274581,6 @@
      "type": "TEXT NOT NULL DEFAULT 'draft'"
     },
     {
-     "table": "scheduled_reports",
-     "column": "last_delivery_status",
-     "enum": "",
-     "allowed": [],
-     "default": "",
-     "type": "string | null"
-    },
-    {
      "table": "csat_surveys",
      "column": "status",
      "enum": "",
@@ -304188,7 +304192,6 @@
    "`scheduled_messages.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`conversation_analyses.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`whatsapp_templates.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`scheduled_reports.last_delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`csat_surveys.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sales_deals.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`knowledge_base_articles.embedding_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -411066,7 +411069,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 16710,
+   "lines": 17331,
    "exports": [
     "type Json",
     "type Database",
@@ -458422,10 +458425,34 @@
   }
  },
  "git": {
-  "sha": "c57272ef0f2e1ed8a8f8a598b4fd7d0ca52fc807",
+  "sha": "bbca101af3ec29a64a4069275a1d521682d8a892",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bbca101a",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(db): sync de types/catálogo com o banco + inventário das 9 tabelas novas (#3748)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "scripts/db-audit/grants-baseline.json",
+     "scripts/db-audit/known-violations.json",
+     "src/integrations/supabase/types.ts",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
+   {
+    "sha": "94d399c9",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(docs): PAR-078 fechado — cron de rebalanceamento comprovado em producao (#3746)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md"
+    ]
+   },
    {
     "sha": "c57272ef",
     "date": "2026-12-08",
@@ -459562,35 +459589,24 @@
      "scripts/db-audit/lgpd-cron-guard.test.mjs",
      "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql"
     ]
-   },
-   {
-    "sha": "1d57bbfd",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "A tela da fila do CRM passa a dizer por que nada é enviado (#3708)",
-    "files": [
-     "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
-     "src/hooks/admin/__tests__/useCrmSyncHealth.test.tsx",
-     "src/hooks/admin/useCrmSyncHealth.ts",
-     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
-     "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
-    ]
-   },
-   {
-    "sha": "e50e1ccc",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Desfaz a versão de migration duplicada que travava push e CI de todas as PRs (#3704)",
-    "files": [
-     "supabase/migrations/20261204180000_dash051_sla_rate_elegibilidade.sql"
-    ]
    }
   ],
   "hot_files": [
    [
+    "supabase/schema-catalog.json",
+    5
+   ],
+   [
     "supabase/deployment-manifest.json",
     5
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    4
    ],
    [
     "ESTADO.md",
@@ -459598,10 +459614,6 @@
    ],
    [
     "supabase/functions/_shared/copilot-tick.ts",
-    4
-   ],
-   [
-    "supabase/schema-catalog.json",
     4
    ],
    [
@@ -459613,16 +459625,28 @@
     3
    ],
    [
-    "docs/DB-INVENTORY.md",
-    3
-   ],
-   [
     "scripts/automation.config.json",
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    "scripts/db-audit/grants-baseline.json",
+    2
+   ],
+   [
+    "scripts/db-audit/known-violations.json",
+    2
+   ],
+   [
+    "supabase/schema-manifest.json",
+    2
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
+   ],
+   [
+    "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
+    2
    ],
    [
     "docs/agentes/vercel-deploy.md",
@@ -459646,26 +459670,6 @@
    ],
    [
     "inventario/estado/rotas.json",
-    2
-   ],
-   [
-    "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    2
-   ],
-   [
-    "src/components/inbox/tabs/NotesTab.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/TalkXSettings.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-    2
-   ],
-   [
-    "src/pages/lazyViews.ts",
     2
    ]
   ]
