@@ -328,6 +328,14 @@ jobs:
       - name: Simular contrato de acesso da auto-reconexao de conexoes
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/auto-reconnect-logs.test.sh
 
+      # C12 (tabelas sem consumidor): da consumidor a playbooks e crisis_room_alerts.
+      # Prova em PostgreSQL descartavel o gatilho de versoes (Criado/Editado/Excluido,
+      # changed_by real, retencao de 50, RLS por papel) e o alerta ATIVO unico por metrica.
+      - name: Simular consumidor das tabelas de playbooks e alertas de crise (C12)
+        env:
+          C12_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh
+
       # Exclusao de conexao: a policy de DELETE exigia so is_admin_or_supervisor,
       # entao o SUPERVISOR apagava a conexao pela tabela e a Edge (service_role,
       # que ignora RLS) apagava a instancia no provedor em nome dele. O harness
