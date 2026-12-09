@@ -41,7 +41,7 @@ vi.mock('@tanstack/react-query', () => ({
   useMutation: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
 }));
 
-import { useDepartmentWhatsAppCredentials } from '@/hooks/team-chat/useDepartmentManagement';
+import { useDepartmentWhatsAppConnectionName, useDepartmentWhatsAppCredentials } from '@/hooks/team-chat/useDepartmentManagement';
 
 async function runQuery(): Promise<unknown> {
   renderHook(() => useDepartmentWhatsAppCredentials('dep-1'));
@@ -90,5 +90,39 @@ describe('useDepartmentWhatsAppCredentials — contrato da RPC de configuracao',
   it('uma unica chamada de RPC por leitura (o nome da conexao nao custa outra RPC)', async () => {
     await runQuery();
     expect(f.rpc).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('useDepartmentWhatsAppConnectionName — contrato da RPC', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    f.captured = undefined;
+  });
+
+  async function runNome(instanceId: string | null): Promise<unknown> {
+    renderHook(() => useDepartmentWhatsAppConnectionName(instanceId));
+    let out: unknown;
+    await act(async () => {
+      out = await f.captured?.queryFn();
+    });
+    return out;
+  }
+
+  it('chama get_department_whatsapp_connection_name com p_instance_id e devolve o nome', async () => {
+    f.respostas.get_department_whatsapp_connection_name = 'Comercial';
+    expect(await runNome('inst-1')).toBe('Comercial');
+    expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_connection_name', {
+      p_instance_id: 'inst-1',
+    });
+  });
+
+  it('conexão inexistente (NULL) vira null', async () => {
+    f.respostas.get_department_whatsapp_connection_name = null;
+    expect(await runNome('inst-x')).toBeNull();
+  });
+
+  it('erro da RPC (ex.: 42501) é lançado, não vira vazio', async () => {
+    f.rpc.mockResolvedValueOnce({ data: null, error: { code: '42501', message: 'negado' } });
+    await expect(runNome('inst-1')).rejects.toMatchObject({ code: '42501' });
   });
 });
