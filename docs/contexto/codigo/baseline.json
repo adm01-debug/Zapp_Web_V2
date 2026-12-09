@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "93b226b5f9cf30c332bd9a421fe6ed078e75c7b0",
+  "commit": "d5fc6b85ef7a105e08ca176aecc5bcab844fac26",
   "branch": "main",
-  "data_commit": "2026-12-09T01:00:31-03:00",
+  "data_commit": "2026-12-09T01:42:25-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5fc6b85",
+    "data": "2026-12-09",
+    "assunto": "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)"
+   },
    {
     "sha": "93b226b5",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "a1b77906",
     "data": "2026-12-07",
     "assunto": "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)"
-   },
-   {
-    "sha": "8a5d53ad",
-    "data": "2026-12-07",
-    "assunto": "feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)"
    }
   ],
-  "arquivos_mudados_7d": 1350,
+  "arquivos_mudados_7d": 1341,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 841
+    "mudancas": 842
    },
    {
     "pasta": "src/components/talkx",

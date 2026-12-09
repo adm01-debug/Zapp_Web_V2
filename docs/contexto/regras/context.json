@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "93b226b5f9cf30c332bd9a421fe6ed078e75c7b0",
+  "sha": "d5fc6b85ef7a105e08ca176aecc5bcab844fac26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 04:20 UTC",
+  "generated_at": "2026-12-09 04:50 UTC",
   "files_total": 15162,
   "code_files": 8655,
   "code_lines": 1307998
@@ -458644,10 +458644,19 @@
   }
  },
  "git": {
-  "sha": "93b226b5f9cf30c332bd9a421fe6ed078e75c7b0",
+  "sha": "d5fc6b85ef7a105e08ca176aecc5bcab844fac26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d5fc6b85",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)",
+    "files": [
+     "src/components/inbox/chat/ChatMessagesArea.tsx"
+    ]
+   },
    {
     "sha": "93b226b5",
     "date": "2026-12-09",
@@ -459813,16 +459822,6 @@
      "src/vendor/promo-tarefas/test/cssDoHospedeiro.ts",
      "src/vendor/promo-tarefas/test/mocks/supabase.ts",
      "src/vendor/promo-tarefas/test/mocks/tarefas.ts"
-    ]
-   },
-   {
-    "sha": "57724297",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Desliga a limpeza de 730 dias do Zapp: histórico de interações guardado para sempre (#3714)",
-    "files": [
-     "scripts/db-audit/lgpd-cron-guard.test.mjs",
-     "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql"
     ]
    }
   ],
