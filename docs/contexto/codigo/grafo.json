@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2562,
- "arestas": 8919,
+ "nos": 2568,
+ "arestas": 8956,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
-   "importado_por": 77
+   "importado_por": 81
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -105,15 +105,15 @@
    "importado_por": 56
   },
   {
+   "arquivo": "src/hooks/integrations/useTalkX.ts",
+   "importado_por": 55
+  },
+  {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "importado_por": 54
   },
   {
    "arquivo": "src/hooks/integrations/useExternalCatalog.ts",
-   "importado_por": 51
-  },
-  {
-   "arquivo": "src/hooks/integrations/useTalkX.ts",
    "importado_por": 51
   },
   {
@@ -133,11 +133,11 @@
    "importado_por": 44
   },
   {
-   "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 42
+   "arquivo": "src/lib/supabaseHelpers.ts",
+   "importado_por": 44
   },
   {
-   "arquivo": "src/lib/supabaseHelpers.ts",
+   "arquivo": "src/components/ui/popover.tsx",
    "importado_por": 42
   },
   {

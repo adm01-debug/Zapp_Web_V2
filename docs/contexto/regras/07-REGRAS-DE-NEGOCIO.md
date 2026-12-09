@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1985fcd373` · branch `main` · 2026-12-09 05:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6cfedcffe8` · branch `main` · 2026-12-09 07:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1732,6 +1732,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TalkxInteractiveMode | none \| buttons \| poll | `src/components/talkx/talkxInteractive.ts` |
 | TalkXScreen | monitor \| scheduled \| running \| paused \| report | `src/components/talkx/talkxRoute.ts` |
 | TALKX_TABS | 'overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics' | `src/components/talkx/talkxRoute.ts` |
+| TALKX_PAUSED_TABS | 'visao-geral', 'segmentos', 'destinatarios', 'mensagens', 'agendamentos', 'analises', 'historico', 'configuracoes', | `src/components/talkx/talkxRoute.ts` |
 | ConflictAction | skip \| overwrite \| copy | `src/components/talkx/talkxTemplateFile.ts` |
 | TalkXTemplateTab | conteudo \| ab \| historico | `src/components/talkx/talkxTemplateRoute.ts` |
 | AudienceSource | contacts \| segment \| crm360 | `src/components/talkx/useCampaignEditor.ts` |
@@ -1946,8 +1947,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SLARuleScope | contact \| company \| job_title \| contact_type \| queue \| agent | `src/hooks/sla/useSLARules.ts` |
 | SlaAlertStatusFilter | ativos \| resolvidos \| todos | `src/hooks/sla/useSlaAlertEvents.ts` |
 | SlaViolationType | first_response \| resolution | `src/hooks/sla/useSlaViolations.ts` |
-| ConnectionAlertKind | degraded \| disconnected | `src/hooks/system/useConnectionAlertPreferences.ts` |
-| … +205 linhas — lista completa em `context.json` | | |
+| … +206 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4048,6 +4048,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `TALKX_RATE_WINDOW_MIN` | `5` | `src/components/talkx/tracking/talkxHealth.ts` |
 | `RAIO` | `46` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
+| `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
 | `MANUAL_SEGMENT_LABEL` | `'Seleção manual'` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
 | `SUMMARY_BUCKET` | `'hour'` | `src/components/talkx/tracking/talkxSentSummary.ts` |
@@ -4058,8 +4059,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SEM_CONEXAO` | `'sem-conexao'` | `src/components/team-chat/department-management/DepartmentWhatsAppView.tsx` |
 | `CHAT_FONT_SIZE_VAR` | `'--chat-font-size'` | `src/components/theme/useChatTextSize.ts` |
 | `DEFAULT_CHAT_TEXT_SIZE` | `'padrao'` | `src/components/theme/useChatTextSize.ts` |
-| `MAX_DURATION` | `0.4` | `src/components/transitions/transitionVariants.ts` |
-| … +822 linhas — lista completa em `context.json` | | |
+| … +823 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4894,7 +4894,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24612 testes em 2654 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24641 testes em 2657 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4959,6 +4959,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/auth-login/index.test.ts` | 37 | negação por IP (403) responde ANTES de body/credenciais/efeitos · negação por país (403) não chama autenticação nem grava tentativa · erro de decisão responde 503 (indecidível, sem vazar regras) · bloqueio por país registra log_login_block com IP, país, motivo e user-agent … |
 | `supabase/functions/talkx-link/index.test.ts` | 37 | mergeUtm adiciona os UTM ao destino sem query · mergeUtm não sobrescreve parâmetro existente do destino · mergeUtm preserva URL sem link e URL inválida · GET registra clique e redireciona com UTM do link … |
 | `src/components/security/__tests__/RateLimitConfigPanel.test.tsx` | 36 | RateLimitConfigPanel · Rendering · renders title · renders description … |
+| `src/components/talkx/__tests__/talkxRoute.test.ts` | 36 | Talk X route contract (X052) · sem parâmetros abre a Visão geral e não normaliza nada · lê a aba e a sub-visão gravadas · tab=monitor é aba conhecida e não pede normalização … |
 | `src/features/talk-me/__tests__/TalkMeView.test.tsx` | 36 | TalkMeView · mostra os dados reais e mantém o atendimento mais antigo selecionado · navega manualmente sem autoplay e oferece fallback para áudio e cadastro incompleto · aceita uma única identidade e só abre o chat depois da confirmação do servidor … |
 | `src/lib/__tests__/slaTimeline.test.ts` | 36 | slaStatusForDuration · sem duração não há situação · sem prazo válido não há situação · dentro do prazo com folga é  … |
 | `src/components/email/__tests__/EmailChatThread.test.tsx` | 35 | EmailChatThread · preserva a leitura antiga, avisa sobre nova mensagem e desce sob comando · não usa rolagem animada quando movimento reduzido está ativo · lifecycle: setSelectedThreadId … |
@@ -4997,7 +4998,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/gmail/__tests__/EmailComposer.test.tsx` | 30 | EmailComposer — inicialização e comportamento de envio · modo new: campo Para vazio e botão Enviar desabilitado · restaura rascunho isolado da conta e sinaliza anexos que precisam ser selecionados novamente · remove a sessão local e o draft remoto ao confirmar descarte de conteúdo restaurado … |
 | `src/components/inbox/chat/motion/__tests__/chat-motion.test.tsx` | 30 | AnimatedNumber · (1) com movimento reduzido entrega o valor final na hora, em pt-BR · (2) sem redução conta de 0 até o valor EXATO (não para em  · ShimmerSkeleton … |
 | `src/components/inbox/tabs/__tests__/FileCard.test.tsx` | 30 | FileCard — layout do mockup (R04, S28–S31) · S28: a linha 1 e o nome; o nome completo/tecnico fica na dica · S29: a linha 2 e so tipo · tamanho, com virgula no decimal · S30: a linha 3 e a data curta do cartao … |
-| `src/components/talkx/__tests__/talkxRoute.test.ts` | 30 | Talk X route contract (X052) · sem parâmetros abre a Visão geral e não normaliza nada · lê a aba e a sub-visão gravadas · tab=monitor é aba conhecida e não pede normalização … |
 | `src/lib/__tests__/supervisorPriority.test.ts` | 30 | computePriority (regras P1-P4) · P1: sem atendente há exatamente 30 min (fronteira) · P1: 29 min sem atendente NÃO é P1 (fronteira abaixo) · P1: com atendente, 30 min de espera não dispara a regra de  … |
 | `supabase/functions/ai-transcribe-audio/index.test.ts` | 30 | SL-195a: magic bytes vencem metadado divergente — OGG servido como audio/mpeg vai como audio/ogg · SL-195a: magic bytes vencem metadado divergente — MPEG servido como audio/ogg vai como audio/mpeg · SL-195a: assinatura não reconhecida mantém o fallback do metadado declarado (não regride) · SL-195a: resolveTranscriptionAudioFormat marca a fonte da decisão … |
 | `tests/contracts/ai-resilience-prazos-retry.contract.test.ts` | 30 | (1) classifyFailure: transitório × permanente × estado desconhecido (IA-042) · %s → transient (pode reenviar) · %s → permanent (NUNCA reenviar) · erro de REDE (sem resposta HTTP) → transient … |
@@ -5198,7 +5198,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/communication/__tests__/mediaVolume.players.test.tsx` | 17 | S41 — MediaPreviewDialog (janela do arquivo) obedece o volume das mídias · o vídeo do visualizador obedece ao volume global (S41) · o áudio do visualizador obedece ao volume global (S41) · S42 — AudioMessagePlayer (via useAudioPlayer) obedece … |
 | `src/hooks/contacts/__tests__/useContactSearchV2.test.tsx` | 17 | useContactSearchV2 — busca na primeira letra, no debounce curto · consulta a RPC local no debounce (≤ 300 ms) e devolve o resultado · espaço em volta não vira busca e o campo vazio não consulta · useContactSearchV2 — corrida entre buscas … |
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
-| … +2354 linhas — lista completa em `context.json` | | |
+| … +2357 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5727,4 +5727,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não deve ler `conversation_memory` a cada abertura do painel. O hook sai | `src/components/inbox/collaboration/HandoffDialog.tsx` |
 | Falha real (ID inválido, permissão negada, nada gravado): o diálogo | `src/components/inbox/collaboration/HandoffDialog.tsx` |
 | apenas com quem casa o termo digitado, sem corte pela amostra de 20. | `src/components/inbox/collaboration/MentionInput.tsx` |
-| … +1956 linhas — lista completa em `context.json` | |
+| … +1957 linhas — lista completa em `context.json` | |

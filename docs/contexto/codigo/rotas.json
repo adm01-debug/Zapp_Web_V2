@@ -413,6 +413,7 @@
     "useNetworkStatus",
     "useNewConversation",
     "useNextBestAction",
+    "useNextOccurrence",
     "useNonAnnoyingFollowUp",
     "useNotificationLeader",
     "useNotificationSettings",
@@ -524,6 +525,7 @@
     "useSearchParams",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
+    "useSegmentIndex",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendMetrics",
@@ -1736,7 +1738,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1763
+   "arquivos_puxados": 1769
   },
   {
    "protegida": false,
@@ -8879,6 +8881,7 @@
     "useMutation",
     "useNavigate",
     "useNavigationHistory",
+    "useNextOccurrence",
     "useNotificationLeader",
     "useNotificationSettings",
     "useOfflineCache",
@@ -8896,6 +8899,7 @@
     "useRef",
     "useRunCrmLinkBatch",
     "useSegmentCountTrend",
+    "useSegmentIndex",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
@@ -9183,7 +9187,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 323
+   "arquivos_puxados": 329
   },
   {
    "id": "talkx-kit",
@@ -9665,6 +9669,7 @@
     "useNetworkStatus",
     "useNewConversation",
     "useNextBestAction",
+    "useNextOccurrence",
     "useNonAnnoyingFollowUp",
     "useNotificationLeader",
     "useNotificationSettings",
@@ -9770,6 +9775,7 @@
     "useSearchParams",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
+    "useSegmentIndex",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendMetrics",
@@ -10926,7 +10932,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1666
+   "arquivos_puxados": 1672
   },
   {
    "id": "team-chat",

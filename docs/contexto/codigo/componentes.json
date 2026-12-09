@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 970,
+ "total": 975,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -12599,7 +12599,7 @@
     "TalkXCampaignPaused"
    ],
    "export_default": null,
-   "linhas": 319,
+   "linhas": 364,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkX",
@@ -13042,7 +13042,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -13172,7 +13172,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -13187,7 +13187,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -13238,7 +13238,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -13252,6 +13252,73 @@
    "hooks_locais": [
     "useTalkXOptoutKeywordMutations",
     "useTalkXOptoutKeywords"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+   "exports": [
+    "TalkXPausedAnalyticsTab"
+   ],
+   "export_default": null,
+   "linhas": 79,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useDecidirTalkXAbWinner",
+    "useTalkXAbStats"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
+   "exports": [
+    "TalkXPausedConfigTab"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkX"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx",
+   "exports": [
+    "TalkXPausedMessagesTab"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkXCampaignMessagesPage"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
+   "exports": [
+    "TalkXPausedTabsPanel"
+   ],
+   "export_default": null,
+   "linhas": 162,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkXResumeChecklist",
+    "useTalkXSegmentProgress",
+    "useTalkXServerResumePrecheck"
    ],
    "tabelas": [],
    "edges": [],
@@ -13305,7 +13372,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -13320,7 +13387,21 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXScheduleTab.tsx",
+   "exports": [
+    "TalkXScheduleTab"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "dominio": "components/talkx",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -13335,7 +13416,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -13349,7 +13430,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

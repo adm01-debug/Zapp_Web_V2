@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1985fcd373` · branch `main` · 2026-12-09 05:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6cfedcffe8` · branch `main` · 2026-12-09 07:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `SidebarSectionTone` (TS) | blue \| purple \| green |  | `src/components/inbox/contact-details/sidebar/SidebarSection.tsx` |
 | `SinguDetailKind` (TS) | metaprograms \| fears \| decision \| budget \| influencers \| rapport \| objections |  | `src/components/inbox/contact-details/sidebar/SinguProfileDetailSheet.tsx` |
 | `SIDEBAR_SECTIONS` (TS) | 'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos' |  | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| … +448 linhas — lista completa em `context.json` | | | |
+| … +449 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -363,8 +363,8 @@
 | status | valor `off` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecurityOverview.tsx` |
 | status | valor `enabled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecuritySettingsPanel.tsx`<br>`escreve:src/components/security/SecuritySettingsPanel.tsx` |
 | status | valor `fallback` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx`<br>`compara:supabase/functions/_shared/ai-usage.ts` |
-| status | valor `decided` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXCampaignRunning.tsx`<br>`compara:src/hooks/integrations/useTalkXAbStats.ts`<br>`escreve:src/hooks/integrations/useTalkXAbStats.ts` |
-| status | valor `insufficient_data` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXCampaignRunning.tsx`<br>`escreve:src/hooks/integrations/useTalkXAbStats.ts` |
+| status | valor `decided` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXCampaignRunning.tsx`<br>`compara:src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx`<br>`compara:src/hooks/integrations/useTalkXAbStats.ts`<br>`escreve:src/hooks/integrations/useTalkXAbStats.ts` |
+| status | valor `insufficient_data` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXCampaignRunning.tsx`<br>`compara:src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx`<br>`escreve:src/hooks/integrations/useTalkXAbStats.ts` |
 | status | valor `published` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/analytics/useGoalNotifications.ts`<br>`compara:src/hooks/integrations/useWhatsAppStatus.ts`<br>`compara:src/lib/commandPaletteSearch.ts`<br>`compara:supabase/functions/gmail-cron-sync/index.ts` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/auth/useMFA.ts` |

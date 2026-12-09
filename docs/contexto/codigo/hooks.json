@@ -10061,7 +10061,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 21,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXAnalytics.tsx",
     "src/components/talkx/TalkXCampaignPaused.tsx",
@@ -10076,7 +10076,11 @@
     "src/components/talkx/TalkXWizardDelivery.tsx",
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/components/talkx/talkxScheduleStatus.ts",
+    "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+    "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
+    "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
     "src/components/talkx/tracking/talkxCampaignRules.ts",
+    "src/components/talkx/tracking/talkxScheduleTab.ts",
     "src/components/talkx/useCampaignEditor.ts",
     "src/components/talkx/useCampaignRowActions.tsx",
     "src/components/talkx/useTalkXLifecycle.tsx",
@@ -10104,10 +10108,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXCampaignRunning.tsx",
     "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+    "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
     "src/components/talkx/useCampaignEditor.ts"
    ],
    "coberto_por_testes": 1
@@ -10221,9 +10226,10 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/talkx/TalkXCampaignRunning.tsx"
+    "src/components/talkx/TalkXCampaignRunning.tsx",
+    "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -10731,10 +10737,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXCampaignPaused.tsx",
     "src/components/talkx/TalkXCampaignRunning.tsx",
+    "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
     "src/components/talkx/tracking/TalkXResumeChecklist.tsx"
    ],
    "coberto_por_testes": 2
@@ -10777,10 +10784,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXCampaignPaused.tsx",
-    "src/components/talkx/report/TalkXCampaignReport.tsx"
+    "src/components/talkx/report/TalkXCampaignReport.tsx",
+    "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -10903,12 +10911,15 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXLiveMonitor.tsx",
-    "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx"
+    "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
+    "src/components/talkx/tracking/TalkXScheduleTab.tsx",
+    "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx",
+    "src/components/talkx/tracking/talkxScheduleTab.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXServiceStatus.ts",

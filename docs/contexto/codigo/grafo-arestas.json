@@ -6942,10 +6942,12 @@
    "src/hooks/integrations/useTalkXSegments.ts"
   ],
   "src/components/talkx/TalkXCampaignPaused.tsx": [
+   "src/components/talkx/talkxRoute.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
    "src/components/talkx/tracking/TalkXKeyMetricsCard.tsx",
    "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+   "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
    "src/components/talkx/tracking/TalkXResumeChecklist.tsx",
    "src/components/talkx/tracking/TalkXSentSummaryChart.tsx",
    "src/components/talkx/tracking/talkxKeyMetrics.ts",
@@ -7713,6 +7715,42 @@
    "src/hooks/integrations/useTalkXOptoutKeywords.ts",
    "src/lib/rlsError.ts"
   ],
+  "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+   "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXAbStats.ts"
+  ],
+  "src/components/talkx/tracking/TalkXPausedConfigTab.tsx": [
+   "src/components/talkx/talkxLimits.ts",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
+   "src/components/talkx/tracking/talkxCampaignRules.ts",
+   "src/hooks/integrations/useTalkX.ts"
+  ],
+  "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx": [
+   "src/components/talkx/talkxMessageSnapshot.ts",
+   "src/components/talkx/talkxShared.ts",
+   "src/hooks/integrations/useTalkXCampaignMessagesPage.ts"
+  ],
+  "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx": [
+   "src/components/talkx/talkxRoute.ts",
+   "src/components/talkx/tracking/TalkXKeyMetricsCard.tsx",
+   "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+   "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+   "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
+   "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx",
+   "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
+   "src/components/talkx/tracking/TalkXResumeChecklist.tsx",
+   "src/components/talkx/tracking/TalkXScheduleTab.tsx",
+   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+   "src/components/talkx/tracking/TalkXSentSummaryChart.tsx",
+   "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXResumeChecklist.ts",
+   "src/hooks/integrations/useTalkXSegmentProgress.ts",
+   "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
+   "src/lib/supabaseHelpers.ts"
+  ],
   "src/components/talkx/tracking/TalkXProgressRing.tsx": [
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/talkxProgressRing.ts"
@@ -7735,6 +7773,12 @@
    "src/components/talkx/kit/rail.tsx",
    "src/components/ui/checkbox.tsx",
    "src/hooks/integrations/useTalkXResumeChecklist.ts"
+  ],
+  "src/components/talkx/tracking/TalkXScheduleTab.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxScheduleTab.ts",
+   "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
+   "src/lib/supabaseHelpers.ts"
   ],
   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx": [
    "src/components/talkx/kit/states.tsx",
@@ -7786,6 +7830,11 @@
   ],
   "src/components/talkx/tracking/talkxOptoutKeywords.ts": [
    "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+  ],
+  "src/components/talkx/tracking/talkxScheduleTab.ts": [
+   "src/components/talkx/tracking/talkxCampaignRules.ts",
+   "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXServerResumePrecheck.ts"
   ],
   "src/components/talkx/tracking/talkxServerInsights.ts": [
    "src/components/talkx/kit/constants.ts"

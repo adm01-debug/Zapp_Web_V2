@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1985fcd37348fa2398b3b7b7f59f94774088453e",
+  "sha": "6cfedcffe8fd20dc1fb7a9a4327f71b11ea43359",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 05:40 UTC",
-  "files_total": 15166,
-  "code_files": 8659,
-  "code_lines": 1308909
+  "generated_at": "2026-12-09 07:20 UTC",
+  "files_total": 15175,
+  "code_files": 8668,
+  "code_lines": 1310169
  },
  "version": "1.3.2",
- "facts_hash": "482f127621bd0960",
+ "facts_hash": "f6214e89a527c21b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3165,
-   ".tsx": 2654,
-   ".ts": 2205,
+   ".tsx": 2661,
+   ".ts": 2207,
    ".mjs": 508,
    ".py": 125,
    ".cjs": 19,
@@ -79559,7 +79559,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2451,
+  "components_count": 2460,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -83277,8 +83277,8 @@
   },
   {
    "module": "src/components",
-   "files": 2449,
-   "lines": 414196,
+   "files": 2458,
+   "lines": 415456,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93960,6 +93960,11 @@
     "file": "src/components/talkx/talkxRoute.ts",
     "name": "TALKX_TABS",
     "values": "'overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics'"
+   },
+   {
+    "file": "src/components/talkx/talkxRoute.ts",
+    "name": "TALKX_PAUSED_TABS",
+    "values": "'visao-geral', 'segmentos', 'destinatarios', 'mensagens', 'agendamentos', 'analises', 'historico', 'configuracoes',"
    },
    {
     "file": "src/components/talkx/talkxTemplateFile.ts",
@@ -107846,6 +107851,10 @@
    {
     "file": "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
     "text": "A regra dos estados fica em ./talkxOptoutKeywords.ts (o lint só admite componente em .tsx)."
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
+    "text": "* Somente leitura enquanto a campanha está pausada — a exceção é o botão"
    },
    {
     "file": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
@@ -125141,6 +125150,11 @@
     "value": "2"
    },
    {
+    "file": "src/components/talkx/tracking/talkxScheduleTab.ts",
+    "name": "TALKX_SCHEDULE_DEFAULT_TZ",
+    "value": "'America/Sao_Paulo'"
+   },
+   {
     "file": "src/components/talkx/tracking/talkxSegmentProgress.ts",
     "name": "SEGMENT_PREVIEW_SIZE",
     "value": "4"
@@ -136655,6 +136669,18 @@
     "file": "src/components/talkx/tracking/TalkXMonitorHeader.tsx",
     "field": "status",
     "value": "all",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+    "field": "status",
+    "value": "decided",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+    "field": "status",
+    "value": "insufficient_data",
     "kind": "compara"
    },
    {
@@ -189266,6 +189292,26 @@
     "name": "audiência zero não desenha anel — nada de "
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx",
+    "name": "Tela 13 — 8 abas endereçáveis (X157)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx",
+    "name": "mostra as 8 abas na ordem da spec"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx",
+    "name": "&ptab=historico abre a aba Histórico direto pelo endereço"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx",
+    "name": "a aba Agendamentos de campanha sem recorrência mostra "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx",
+    "name": "nenhuma das 8 abas abre vazia"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXCampaignRevenueCard.test.tsx",
     "name": "Retorno da campanha — TalkXCampaignRevenueCard (X041)"
    },
@@ -191116,6 +191162,30 @@
    {
     "file": "src/components/talkx/__tests__/TalkXResumeChecklist.test.tsx",
     "name": "marcar o item 1 grava pela CAP-056 com a chave do item"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+    "name": "aba Agendamentos da Tela 13 (X157)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+    "name": "envio único não mostra card de recorrência"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+    "name": "janela fechada mostra o horário de abertura e a retomada automática"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+    "name": "sem pré-checagem a aba não inventa janela nem retomada"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+    "name": "recorrência semanal mostra a próxima ocorrência vinda do banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+    "name": "sem próxima ocorrência criada, a aba explica quem cria a seguinte"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx",
@@ -193906,6 +193976,30 @@
     "name": "screenForStatus mapeia situações às telas corretas"
    },
    {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "Talk X abas da Tela 13 (X157)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "sem ptab abre a Visão Geral e não normaliza nada"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "lê cada uma das 8 abas, na ordem do kit"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "aba desconhecida ou duplicada cai na Visão Geral e pede normalização"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "format escreve ptab e omite a aba canônica"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "replace grava a aba sem perder a campanha aberta"
+   },
+   {
     "file": "src/components/talkx/__tests__/talkxRunningHistory.test.ts",
     "name": "recentMinuteSeries (R2-MOD-033)"
    },
@@ -193952,6 +194046,54 @@
    {
     "file": "src/components/talkx/__tests__/talkxRunningHistory.test.ts",
     "name": "nada pendente → indisponível"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "aba Agendamentos da Tela 13 (X157)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "sem recorrência a campanha é envio único"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "recorrência semanal mostra a frequência e os dias"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "recorrência diária não repete a lista de dias da semana"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "janela aberta agora"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "janela fechada informa o horário em que abre"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "sem pré-checagem do servidor não há linha de janela nem de retomada (A9)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "fora da janela a retomada automática é prevista para a abertura"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "dentro da janela a campanha pausada aguarda o operador"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "linhas na ordem de leitura, com fuso padrão e datas já formatadas"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "campanha sem janela diz que não restringe horário"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+    "name": "fim da recorrência só aparece quando há data e recorrência"
    },
    {
     "file": "src/components/talkx/__tests__/talkxSegmentsRoute.test.ts",
@@ -277991,11 +278133,13 @@
      ],
      "decided": [
       "compara:src/components/talkx/TalkXCampaignRunning.tsx",
+      "compara:src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
       "compara:src/hooks/integrations/useTalkXAbStats.ts",
       "escreve:src/hooks/integrations/useTalkXAbStats.ts"
      ],
      "insufficient_data": [
       "compara:src/components/talkx/TalkXCampaignRunning.tsx",
+      "compara:src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
       "escreve:src/hooks/integrations/useTalkXAbStats.ts"
      ],
      "server": [
@@ -302987,6 +303131,7 @@
     "msg": "valor `decided` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/talkx/TalkXCampaignRunning.tsx",
+     "compara:src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
      "compara:src/hooks/integrations/useTalkXAbStats.ts",
      "escreve:src/hooks/integrations/useTalkXAbStats.ts"
     ]
@@ -302996,6 +303141,7 @@
     "msg": "valor `insufficient_data` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/talkx/TalkXCampaignRunning.tsx",
+     "compara:src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
      "escreve:src/hooks/integrations/useTalkXAbStats.ts"
     ]
    },
@@ -366168,7 +366314,7 @@
   },
   "src/components/talkx/TalkXCampaignPaused.tsx": {
    "path": "src/components/talkx/TalkXCampaignPaused.tsx",
-   "lines": 319,
+   "lines": 364,
    "exports": [
     "function TalkXCampaignPaused"
    ],
@@ -367339,7 +367485,7 @@
   },
   "src/components/talkx/talkxRoute.ts": {
    "path": "src/components/talkx/talkxRoute.ts",
-   "lines": 265,
+   "lines": 329,
    "exports": [
     "const TALKX_TABS",
     "type TalkXTab",
@@ -367362,7 +367508,15 @@
     "function screenForStatus",
     "function parseTalkXScreenRoute",
     "function formatTalkXRoute",
-    "function replaceTalkXRoute"
+    "function replaceTalkXRoute",
+    "const TALKX_PAUSED_TABS",
+    "type TalkXPausedTab",
+    "const TALKX_PAUSED_TAB_LABELS",
+    "type ParsedTalkXPausedTabRoute",
+    "function parseTalkXPausedTabRoute",
+    "function formatTalkXPausedTabRoute",
+    "function goPausedTab",
+    "function replaceTalkXPausedTabRoute"
    ],
    "enums": [
     {
@@ -367372,6 +367526,10 @@
     {
      "name": "TALKX_TABS",
      "values": "'overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics'"
+    },
+    {
+     "name": "TALKX_PAUSED_TABS",
+     "values": "'visao-geral', 'segmentos', 'destinatarios', 'mensagens', 'agendamentos', 'analises', 'historico', 'configuracoes',"
     }
    ],
    "status_values": [
@@ -368561,6 +368719,18 @@
     "audiência zero não desenha anel — nada de "
    ]
   },
+  "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx",
+   "lines": 212,
+   "is_test": true,
+   "tests": [
+    "Tela 13 — 8 abas endereçáveis (X157)",
+    "mostra as 8 abas na ordem da spec",
+    "&ptab=historico abre a aba Histórico direto pelo endereço",
+    "a aba Agendamentos de campanha sem recorrência mostra ",
+    "nenhuma das 8 abas abre vazia"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXCampaignRevenueCard.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignRevenueCard.test.tsx",
    "lines": 122,
@@ -369654,6 +369824,19 @@
     "janela fechada vira ",
     "a marcação salva na pausa atual volta marcada ao reabrir a tela",
     "marcar o item 1 grava pela CAP-056 com a chave do item"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+   "lines": 128,
+   "is_test": true,
+   "tests": [
+    "aba Agendamentos da Tela 13 (X157)",
+    "envio único não mostra card de recorrência",
+    "janela fechada mostra o horário de abertura e a retomada automática",
+    "sem pré-checagem a aba não inventa janela nem retomada",
+    "recorrência semanal mostra a próxima ocorrência vinda do banco",
+    "sem próxima ocorrência criada, a aba explica quem cria a seguinte"
    ]
   },
   "src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx": {
@@ -371264,7 +371447,7 @@
   },
   "src/components/talkx/__tests__/talkxRoute.test.ts": {
    "path": "src/components/talkx/__tests__/talkxRoute.test.ts",
-   "lines": 249,
+   "lines": 288,
    "is_test": true,
    "tests": [
     "Talk X route contract (X052)",
@@ -371296,7 +371479,13 @@
     "formatTalkXRoute limpa screen quando não informado",
     "formatTalkXRoute limpa tudo quando rota é null",
     "replaceTalkXRoute escreve a rota canônica",
-    "screenForStatus mapeia situações às telas corretas"
+    "screenForStatus mapeia situações às telas corretas",
+    "Talk X abas da Tela 13 (X157)",
+    "sem ptab abre a Visão Geral e não normaliza nada",
+    "lê cada uma das 8 abas, na ordem do kit",
+    "aba desconhecida ou duplicada cai na Visão Geral e pede normalização",
+    "format escreve ptab e omite a aba canônica",
+    "replace grava a aba sem perder a campanha aberta"
    ]
   },
   "src/components/talkx/__tests__/talkxRunningHistory.test.ts": {
@@ -371316,6 +371505,25 @@
     "ritmo medido em zero (10 min sem envio) resulta em previsão indisponível",
     "ritmo positivo arredonda para cima em minutos inteiros",
     "nada pendente → indisponível"
+   ]
+  },
+  "src/components/talkx/__tests__/talkxScheduleTab.test.ts": {
+   "path": "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+   "lines": 117,
+   "is_test": true,
+   "tests": [
+    "aba Agendamentos da Tela 13 (X157)",
+    "sem recorrência a campanha é envio único",
+    "recorrência semanal mostra a frequência e os dias",
+    "recorrência diária não repete a lista de dias da semana",
+    "janela aberta agora",
+    "janela fechada informa o horário em que abre",
+    "sem pré-checagem do servidor não há linha de janela nem de retomada (A9)",
+    "fora da janela a retomada automática é prevista para a abertura",
+    "dentro da janela a campanha pausada aguarda o operador",
+    "linhas na ordem de leitura, com fuso padrão e datas já formatadas",
+    "campanha sem janela diz que não restringe horário",
+    "fim da recorrência só aparece quando há data e recorrência"
    ]
   },
   "src/components/talkx/__tests__/talkxSegmentsRoute.test.ts": {
@@ -373907,6 +374115,53 @@
    ],
    "doc": "TalkXOptoutKeywordsCard.tsx — painel \"Palavras de saída\" das Configurações do Talk X. Liga a tabela `talkx_optout_keywords` à tela: antes dela o dono só via a CONTAGEM no checklist do Talk X (\"10 palavras-chave\") e não tinha como saber quais eram, corrigir uma errada nem desligar outra. Quem compara …"
   },
+  "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx": {
+   "path": "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+   "lines": 79,
+   "exports": [
+    "function TalkXPausedAnalyticsTab"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "decided",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "insufficient_data",
+     "kind": "compara"
+    }
+   ],
+   "doc": "X157 — Tela 13 (Campanha Pausada) · aba \"Análises\". Resultados já apurados (contagens da linha da campanha) + resultado por variante quando o A/B está ligado (X065). Sem ETA nem ritmo: campanha pausada não está enviando, então \"tempo para concluir\" seria número inventado."
+  },
+  "src/components/talkx/tracking/TalkXPausedConfigTab.tsx": {
+   "path": "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
+   "lines": 101,
+   "exports": [
+    "function TalkXPausedConfigTab"
+   ],
+   "rule_comments": [
+    "* Somente leitura enquanto a campanha está pausada — a exceção é o botão"
+   ],
+   "doc": "X157 — Tela 13 (Campanha Pausada) · aba \"Configurações\". Somente leitura enquanto a campanha está pausada — a exceção é o botão \"Editar limites\" (X154/E78), que é o ajuste permitido a qualquer momento e vale a partir do próximo envio."
+  },
+  "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx": {
+   "path": "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx",
+   "lines": 115,
+   "exports": [
+    "function TalkXPausedMessagesTab"
+   ],
+   "doc": "X157 — Tela 13 (Campanha Pausada) · aba \"Mensagens\". Mesma fonte da tela 12 (`useTalkXCampaignMessagesPage`, X141): o snapshot imutável gravado antes do disparo. Nunca reconstitui o texto a partir do template atual — a campanha pode ter sido editada depois de iniciada."
+  },
+  "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx": {
+   "path": "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
+   "lines": 162,
+   "exports": [
+    "function TalkXPausedTabsPanel"
+   ],
+   "doc": "X157 — Tela 13 (Campanha Pausada): conteúdo das 8 abas. Cada aba usa o componente que já existe no módulo — nenhuma tela nova é reimplementada aqui: Segmentos (TalkXSegmentProgressTable), Destinatários (TalkXRecipientsTable), Mensagens (TalkXPausedMessagesTab), Agendamentos (TalkXScheduleTab), Análi …"
+  },
   "src/components/talkx/tracking/TalkXProgressRing.tsx": {
    "path": "src/components/talkx/tracking/TalkXProgressRing.tsx",
    "lines": 74,
@@ -374018,6 +374273,14 @@
    "cron": [
     "Ver agendamentos"
    ]
+  },
+  "src/components/talkx/tracking/TalkXScheduleTab.tsx": {
+   "path": "src/components/talkx/tracking/TalkXScheduleTab.tsx",
+   "lines": 83,
+   "exports": [
+    "function TalkXScheduleTab"
+   ],
+   "doc": "X157 — Tela 13 (Campanha Pausada) · aba \"Agendamentos\". Mostra o agendamento da campanha pausada sem sair da tela: tipo (envio único ou recorrência), janela de envio, dias, fuso, o estado da janela agora e se a retomada acontece sozinha. Quando a série tem próxima ocorrência já criada pelo servidor, …"
   },
   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx": {
    "path": "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
@@ -374309,6 +374572,27 @@
     }
    ],
    "doc": "X158 — matemática do anel \"Progresso da Campanha\" (tela 13). Separado do componente para o ESLint de fast refresh (arquivo de componente só exporta componente) e para testar a geometria sem render."
+  },
+  "src/components/talkx/tracking/talkxScheduleTab.ts": {
+   "path": "src/components/talkx/tracking/talkxScheduleTab.ts",
+   "lines": 115,
+   "exports": [
+    "const TALKX_SCHEDULE_DEFAULT_TZ",
+    "type TalkXScheduleCampaign",
+    "type TalkXScheduleRow",
+    "const TALKX_RECURRENCE_LABEL",
+    "function scheduleKindLabel",
+    "function windowOpensAt",
+    "function windowNowLabel",
+    "function autoResumeLabel",
+    "function buildScheduleRows"
+   ],
+   "params": [
+    {
+     "name": "TALKX_SCHEDULE_DEFAULT_TZ",
+     "value": "'America/Sao_Paulo'"
+    }
+   ]
   },
   "src/components/talkx/tracking/talkxSegmentProgress.ts": {
    "path": "src/components/talkx/tracking/talkxSegmentProgress.ts",
@@ -458873,10 +459157,31 @@
   }
  },
  "git": {
-  "sha": "1985fcd37348fa2398b3b7b7f59f94774088453e",
+  "sha": "6cfedcffe8fd20dc1fb7a9a4327f71b11ea43359",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6cfedcff",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXCampaignPaused.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignPausedTabs.test.tsx",
+     "src/components/talkx/__tests__/TalkXScheduleTab.test.tsx",
+     "src/components/talkx/__tests__/talkxRoute.test.ts",
+     "src/components/talkx/__tests__/talkxScheduleTab.test.ts",
+     "src/components/talkx/talkxRoute.ts",
+     "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+     "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
+     "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx",
+     "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
+     "src/components/talkx/tracking/TalkXScheduleTab.tsx",
+     "src/components/talkx/tracking/talkxScheduleTab.ts"
+    ]
+   },
    {
     "sha": "1985fcd3",
     "date": "2026-12-09",
@@ -459855,20 +460160,6 @@
      "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
      "src/hooks/security/useLimpezaSeguranca.ts"
     ]
-   },
-   {
-    "sha": "a13706fe",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Reparo de áudios recebidos ganha tela: aba \"Áudios recebidos\" em /admin/telemetria (#3719)",
-    "files": [
-     "ESTADO.md",
-     "src/hooks/admin/__tests__/useReparoAudios.test.ts",
-     "src/hooks/admin/useReparoAudios.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/AudioRepairPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -459877,12 +460168,12 @@
     6
    ],
    [
-    "supabase/schema-catalog.json",
+    "docs/talkx/ESTADOS.md",
     5
    ],
    [
-    "docs/talkx/ESTADOS.md",
-    4
+    "supabase/schema-catalog.json",
+    5
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -459893,19 +460184,23 @@
     4
    ],
    [
-    "ESTADO.md",
-    4
-   ],
-   [
     "supabase/functions/_shared/copilot-tick.ts",
     4
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
-    4
+    "src/components/talkx/TalkXCampaignPaused.tsx",
+    3
    ],
    [
     ".github/workflows/ci.yml",
+    3
+   ],
+   [
+    "ESTADO.md",
+    3
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
     3
    ],
    [
@@ -459930,10 +460225,6 @@
    ],
    [
     "supabase/functions/talkx-data-jobs/index.ts",
-    2
-   ],
-   [
-    "src/components/talkx/TalkXCampaignPaused.tsx",
     2
    ],
    [

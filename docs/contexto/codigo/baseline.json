@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1985fcd37348fa2398b3b7b7f59f94774088453e",
+  "commit": "6cfedcffe8fd20dc1fb7a9a4327f71b11ea43359",
   "branch": "main",
-  "data_commit": "2026-12-09T02:33:03-03:00",
+  "data_commit": "2026-12-09T03:30:16-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6cfedcff",
+    "data": "2026-12-09",
+    "assunto": "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)"
+   },
    {
     "sha": "1985fcd3",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "a72e5fd6",
     "data": "2026-12-07",
     "assunto": "Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia \"sucesso\" (#3724)"
-   },
-   {
-    "sha": "7b86c92d",
-    "data": "2026-12-07",
-    "assunto": "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)"
    }
   ],
-  "arquivos_mudados_7d": 1339,
+  "arquivos_mudados_7d": 1288,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 563
+    "mudancas": 575
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15317,
-  "arquivos_codigo": 5521,
-  "linhas_codigo": 1015564,
+  "arquivos_total": 15326,
+  "arquivos_codigo": 5530,
+  "linhas_codigo": 1016824,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 970,
+  "componentes": 975,
   "hooks": 593,
   "edge_functions": 95,
   "tabelas": 238,
   "migrations": 1258,
   "cron_jobs": 49,
-  "testes": 3051,
+  "testes": 3054,
   "workflows": 26,
   "scripts": 466,
   "docs_md": 4015
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2449,
-   "linhas": 414196
+   "arquivos": 2458,
+   "linhas": 415456
   },
   "src/config": {
    "arquivos": 3,
@@ -958,7 +958,7 @@
   }
  ],
  "qualidade": {
-  "any": 427,
+  "any": 429,
   "console_log": 515,
   "ts_ignore": 0,
   "eslint_disable": 1,
