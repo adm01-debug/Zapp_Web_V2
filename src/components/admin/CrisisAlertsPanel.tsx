@@ -42,7 +42,10 @@ interface CrisisAlertsPanelProps {
 export function CrisisAlertsPanel({ signals }: CrisisAlertsPanelProps) {
   const { isSupervisor } = useUserRole();
   const alerts = useCrisisRoomAlerts();
-  useCrisisAlertSync(signals, alerts.active, { enabled: isSupervisor && alerts.isReady });
+  useCrisisAlertSync(signals, alerts.active, {
+    enabled: isSupervisor && alerts.isReady,
+    history: alerts.history,
+  });
 
   const reconhecer = async (id: string) => {
     try {

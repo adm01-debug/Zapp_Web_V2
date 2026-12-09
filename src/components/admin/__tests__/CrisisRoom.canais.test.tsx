@@ -15,7 +15,8 @@ import { render, screen, waitFor } from '@testing-library/react';
  * das conexões: assim o banner de crise só pode vir dela.
  */
 
-const { CONNECTIONS, PRESENCA_SAUDAVEL } = vi.hoisted(() => ({
+const { CONNECTIONS, PRESENCA_SAUDAVEL, PAINEL } = vi.hoisted(() => ({
+  PAINEL: { signals: undefined as { metricName: string; threshold: number }[] | undefined },
   CONNECTIONS: {
     connections: [] as unknown[],
     loading: false,
@@ -59,7 +60,10 @@ vi.mock('@/hooks/connections/useConnectionsHealth', () => ({
 // O registro de alertas (`crisis_room_alerts`) tem teste próprio (CrisisAlertsPanel.test.tsx);
 // aqui ele é isolado para a prova de que a MEDIÇÃO não consulta tabela nenhuma continuar valendo.
 vi.mock('@/components/admin/CrisisAlertsPanel', () => ({
-  CrisisAlertsPanel: () => null,
+  CrisisAlertsPanel: ({ signals }: { signals: { metricName: string; threshold: number }[] | undefined }) => {
+    PAINEL.signals = signals;
+    return null;
+  },
 }));
 
 import { CrisisRoom } from '@/components/admin/CrisisRoom';
@@ -107,6 +111,7 @@ describe('CrisisRoom — canais de WhatsApp ativos (PJ-06)', () => {
     expect(await metricValue('Canais no WhatsApp')).toBe('1');
     expect(screen.getByText('Atenção')).toBeInTheDocument();
     expect(screen.queryByText('MODO CRISE ATIVO')).not.toBeInTheDocument();
+    expect(PAINEL.signals?.find((s) => s.metricName === 'whatsapp_channels')?.threshold).toBe(2);
   });
 
   it('nenhuma conexão conectada vira crise — ninguém recebe nem envia', async () => {
@@ -117,6 +122,8 @@ describe('CrisisRoom — canais de WhatsApp ativos (PJ-06)', () => {
     expect(await metricValue('Canais no WhatsApp')).toBe('0');
     expect(screen.getByText('🔴 MODO CRISE ATIVO')).toBeInTheDocument();
     expect(screen.getByText('Operação em estado crítico!')).toBeInTheDocument();
+    // O alerta grava o limite cruzado (0 online), não o total de canais.
+    expect(PAINEL.signals?.find((s) => s.metricName === 'whatsapp_channels')?.threshold).toBe(0);
   });
 
   it('sem conexão cadastrada o cartão é "não medido" (—), não zero e não alarme', async () => {

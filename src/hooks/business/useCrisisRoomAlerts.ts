@@ -13,7 +13,8 @@ import { CRISIS_ROOM_REFETCH_INTERVAL_MS, type CrisisSeverity } from './useCrisi
  * métrica (índice único parcial `ux_crisis_room_alerts_active_metric`). O alerta deixa
  * de estar ativo quando (a) um admin/supervisor o reconhece (`acknowledged_by` =
  * `profiles.id`, não `auth.uid()`) ou (b) a métrica volta a "ok" (resolução automática,
- * sem `acknowledged_by`). Métrica `unknown` (não medida) NUNCA grava nem resolve alerta:
+ * sem `acknowledged_by`). Reconhecer ENCERRA o alerta: a métrica ainda ruim não reabre outro
+ * até voltar a "ok" (ou piorar de severidade). Métrica `unknown` (não medida) NUNCA grava nem resolve alerta:
  * falha de leitura não é zero (PF-02).
  *
  * Limitação: o registro só acontece com a Sala de Crise aberta por um supervisor/admin
@@ -51,6 +52,21 @@ export function crisisAlertMessage(signal: CrisisAlertSignal): string {
   return `${signal.label}: ${signal.value ?? '—'} ${signal.unit} (limite de ${nivel}: ${signal.threshold})`;
 }
 
+const SEVERITY_RANK: Record<string, number> = { warning: 1, critical: 2 };
+
+/**
+ * `true` quando o alerta mais recente da métrica (o histórico vem do mais novo ao mais
+ * antigo) foi RECONHECIDO por um supervisor e cobre a severidade atual: a métrica segue
+ * ruim, mas o supervisor já tomou ciência — reabrir seria repetir o alerta que ele acabou
+ * de encerrar. Alerta fechado sem `acknowledged_by` (métrica normalizou ou escalou) não
+ * suprime nada.
+ */
+function foiReconhecido(signal: CrisisAlertSignal, history: CrisisAlertRow[]): boolean {
+  const ultimo = history.find((alert) => alert.metric_name === signal.metricName);
+  if (!ultimo?.acknowledged_by) return false;
+  return (SEVERITY_RANK[ultimo.severity] ?? 0) >= (SEVERITY_RANK[signal.severity] ?? 0);
+}
+
 export interface CrisisAlertSyncPlan {
   /** Ids de alertas ativos a fechar sem reconhecimento (métrica normalizou ou escalou). */
   close: string[];
@@ -63,13 +79,17 @@ export interface CrisisAlertSyncPlan {
  * um estado já sincronizado é vazio (por isso o efeito que a chama não entra em laço).
  *  - `unknown`: ignora (não abre, não fecha);
  *  - `ok`: fecha os ativos da métrica;
- *  - `warning`/`critical` sem ativo: abre;
+ *  - `warning`/`critical` sem ativo: abre — exceto se o alerta mais recente da métrica foi
+ *    reconhecido com severidade igual ou maior e a métrica não passou por "ok" desde então
+ *    (`okVistas` = métricas vistas em "ok" nesta sessão): reconhecer encerra o alerta;
  *  - severidade que ESCALA (warning -> critical): fecha o ativo e abre outro;
  *  - mesma severidade ou queda de critical -> warning: mantém o ativo.
  */
 export function planCrisisAlertSync(
   signals: CrisisAlertSignal[],
   active: CrisisAlertRow[],
+  history: CrisisAlertRow[] = [],
+  okVistas: ReadonlySet<string> = new Set(),
 ): CrisisAlertSyncPlan {
   const plan: CrisisAlertSyncPlan = { close: [], open: [] };
   for (const signal of signals) {
@@ -80,7 +100,7 @@ export function planCrisisAlertSync(
       continue;
     }
     if (doMetric.length === 0) {
-      plan.open.push(signal);
+      if (okVistas.has(signal.metricName) || !foiReconhecido(signal, history)) plan.open.push(signal);
       continue;
     }
     if (signal.severity === 'critical' && doMetric.every((alert) => alert.severity !== 'critical')) {
@@ -194,22 +214,28 @@ export function useCrisisRoomAlerts({ enabled = true }: UseCrisisRoomAlertsOptio
 export function useCrisisAlertSync(
   signals: CrisisAlertSignal[] | undefined,
   active: CrisisAlertRow[],
-  { enabled }: { enabled: boolean },
+  { enabled, history = [] }: { enabled: boolean; history?: CrisisAlertRow[] },
 ) {
   const queryClient = useQueryClient();
   const emVoo = useRef(false);
   const ultimaFalha = useRef<string | null>(null);
+  // Métricas vistas em "ok" desde o último alerta aberto: só elas reabrem após um
+  // reconhecimento (a métrica voltou ao normal e piorou de novo = transição nova).
+  const okVistas = useRef(new Set<string>());
 
   const assinatura = signals
     ? signals.map((s) => `${s.metricName}:${s.severity}:${s.value ?? '-'}`).join('|') +
       '#' +
-      active.map((a) => `${a.id}:${a.severity}`).join('|')
+      active.map((a) => `${a.id}:${a.severity}`).join('|') +
+      '#' +
+      history.map((a) => `${a.id}:${a.acknowledged_by ?? '-'}`).join('|')
     : null;
 
   useEffect(() => {
     if (!enabled || !signals || assinatura === null || emVoo.current) return;
+    for (const s of signals) if (s.severity === 'ok') okVistas.current.add(s.metricName);
     if (ultimaFalha.current === assinatura) return;
-    const plan = planCrisisAlertSync(signals, active);
+    const plan = planCrisisAlertSync(signals, active, history, okVistas.current);
     if (plan.close.length === 0 && plan.open.length === 0) return;
 
     emVoo.current = true;
@@ -235,6 +261,7 @@ export function useCrisisAlertSync(
           // 23505 = outro supervisor já abriu o alerta ativo desta métrica: está ok.
           if (error && error.code !== '23505') throw error;
         }
+        for (const signal of plan.open) okVistas.current.delete(signal.metricName);
         ultimaFalha.current = null;
       } catch {
         ultimaFalha.current = assinatura;

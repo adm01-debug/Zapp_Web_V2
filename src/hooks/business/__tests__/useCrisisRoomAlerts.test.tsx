@@ -16,6 +16,7 @@ const db = vi.hoisted(() => ({
   ativos: [] as Record<string, unknown>[],
   historico: [] as Record<string, unknown>[],
   perfil: { id: 'perfil-1' } as { id: string } | null,
+  aoAtualizar: null as ((patch: Record<string, unknown>) => void) | null,
 }));
 
 vi.mock('@/hooks/auth/useAuth', () => ({
@@ -47,6 +48,7 @@ vi.mock('@/integrations/supabase/client', () => {
           update: (patch: Record<string, unknown>) => {
             const registro = { patch, filtros: [] as unknown[][] };
             db.updates.push(registro);
+            db.aoAtualizar?.(patch);
             const cadeia = {
               in: (...args: unknown[]) => {
                 registro.filtros.push(['in', ...args]);
@@ -112,7 +114,11 @@ beforeEach(() => {
   db.ativos = [];
   db.historico = [];
   db.perfil = { id: 'perfil-1' };
+  db.aoAtualizar = null;
 });
+
+const reconhecido = (over: Partial<CrisisAlertRow> = {}): CrisisAlertRow =>
+  ativo({ id: 'h1', is_active: false, acknowledged_by: 'perfil-1', acknowledged_at: '2026-12-09T10:05:00Z', ...over });
 
 describe('planCrisisAlertSync', () => {
   it('abre alerta quando a métrica cruza o limiar e não há ativo', () => {
@@ -150,6 +156,39 @@ describe('planCrisisAlertSync', () => {
       open: [],
     });
     expect(planCrisisAlertSync([sinal({ severity: 'unknown', value: null })], [])).toEqual({ close: [], open: [] });
+  });
+
+  it('reconhecido e ainda ruim: não reabre o alerta', () => {
+    expect(planCrisisAlertSync([sinal()], [], [reconhecido()])).toEqual({ close: [], open: [] });
+  });
+
+  it('reconhecido como critical e a métrica cai para warning: não reabre', () => {
+    expect(planCrisisAlertSync([sinal()], [], [reconhecido({ severity: 'critical' })])).toEqual({
+      close: [],
+      open: [],
+    });
+  });
+
+  it('reconhecido como warning e a métrica escala para critical: abre o crítico', () => {
+    const plano = planCrisisAlertSync(
+      [sinal({ severity: 'critical', value: 12, threshold: 10 })],
+      [],
+      [reconhecido()],
+    );
+    expect(plano.open).toHaveLength(1);
+  });
+
+  it('reconhecido, mas a métrica passou por ok desde então: abre de novo', () => {
+    expect(planCrisisAlertSync([sinal()], [], [reconhecido()], new Set(['sla_breached'])).open).toHaveLength(1);
+  });
+
+  it('alerta mais recente fechado sem reconhecimento (resolvido/escalado) não suprime', () => {
+    const plano = planCrisisAlertSync([sinal()], [], [reconhecido({ id: 'h2', acknowledged_by: null })]);
+    expect(plano.open).toHaveLength(1);
+  });
+
+  it('o reconhecimento de OUTRA métrica não suprime', () => {
+    expect(planCrisisAlertSync([sinal()], [], [reconhecido({ metric_name: 'queue_ratio' })]).open).toHaveLength(1);
   });
 
   it('mensagem em PT-BR traz valor e limite do nível cruzado', () => {
@@ -227,6 +266,44 @@ describe('useCrisisAlertSync', () => {
     await waitFor(() => expect(db.inserts).toHaveLength(1));
     await new Promise((r) => setTimeout(r, 30));
     expect(db.inserts).toHaveLength(1);
+  });
+});
+
+describe('ciclo reconhecer -> sync', () => {
+  const useCiclo = (signals: CrisisAlertSignal[]) => {
+    const alerts = useCrisisRoomAlerts();
+    useCrisisAlertSync(signals, alerts.active, { enabled: alerts.isReady, history: alerts.history });
+    return alerts;
+  };
+
+  it('reconhecer com a métrica ainda ruim NÃO insere um alerta novo', async () => {
+    db.ativos = [ativo()];
+    db.aoAtualizar = (patch) => {
+      db.ativos = [];
+      db.historico = [reconhecido({ acknowledged_at: String(patch.acknowledged_at) })];
+    };
+    const { result } = renderHook(() => useCiclo([sinal()]), { wrapper });
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    await act(async () => {
+      await result.current.acknowledge('a1');
+    });
+    await waitFor(() => expect(result.current.active).toHaveLength(0));
+    expect(result.current.history.map((a) => a.id)).toEqual(['h1']);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(db.inserts).toHaveLength(0);
+  });
+
+  it('depois de reconhecido, passar por ok e piorar de novo abre um alerta novo', async () => {
+    db.historico = [reconhecido()];
+    let severidade: CrisisAlertSignal['severity'] = 'ok';
+    const { result, rerender } = renderHook(() => useCiclo([sinal({ severity: severidade })]), { wrapper });
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(db.inserts).toHaveLength(0);
+    severidade = 'warning';
+    rerender();
+    await waitFor(() => expect(db.inserts).toHaveLength(1));
+    expect(db.inserts[0]).toMatchObject({ metric_name: 'sla_breached', severity: 'warning' });
   });
 });
 

@@ -119,7 +119,8 @@ export function CrisisRoom() {
         label: canais.label,
         unit: canais.unit,
         value: canais.value,
-        threshold: canais.threshold,
+        // Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais.
+        threshold: canais.severity === 'critical' ? 0 : canais.threshold,
         severity: canais.severity,
       },
     ];

@@ -120,11 +120,11 @@ describe('CrisisAlertsPanel', () => {
     HOOK.atual = { ...BASE, active: [linha()] };
     render(<CrisisAlertsPanel signals={[]} />);
     expect(screen.queryByRole('button', { name: 'Reconhecer' })).toBeNull();
-    expect(SYNC).toHaveBeenCalledWith([], expect.anything(), { enabled: false });
+    expect(SYNC).toHaveBeenCalledWith([], expect.anything(), { enabled: false, history: expect.anything() });
   });
 
   it('supervisor com a leitura pronta liga o registro com os sinais recebidos', () => {
     render(<CrisisAlertsPanel signals={[]} />);
-    expect(SYNC).toHaveBeenCalledWith([], [], { enabled: true });
+    expect(SYNC).toHaveBeenCalledWith([], [], { enabled: true, history: [] });
   });
 });
