@@ -1736,7 +1736,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1758
+   "arquivos_puxados": 1761
   },
   {
    "protegida": false,
@@ -9181,7 +9181,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 318
+   "arquivos_puxados": 321
   },
   {
    "id": "talkx-kit",
@@ -10924,7 +10924,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1661
+   "arquivos_puxados": 1664
   },
   {
    "id": "team-chat",

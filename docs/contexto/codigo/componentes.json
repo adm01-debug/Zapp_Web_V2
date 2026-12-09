@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 967,
+ "total": 969,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -3962,17 +3962,18 @@
    "arquivo": "src/components/dashboard/overview/DashboardKpiCard.tsx",
    "exports": [
     "DashboardKpiCard",
+    "KpiBars",
     "KpiDelta"
    ],
    "export_default": null,
-   "linhas": 350,
+   "linhas": 352,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useReducedMotion"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -12306,7 +12307,7 @@
     "TalkXCampaignReportProps"
    ],
    "export_default": null,
-   "linhas": 409,
+   "linhas": 425,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useDownloadPermission",
@@ -12583,11 +12584,14 @@
     "TalkXCampaignPaused"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 319,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkX",
-    "useTalkXLifecycleWith"
+    "useTalkXLifecycleWith",
+    "useTalkXMonitorPanel",
+    "useTalkXResumeChecklist",
+    "useTalkXSegmentProgress"
    ],
    "tabelas": [],
    "edges": [],
@@ -13042,6 +13046,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
+   "exports": [
+    "TalkXCampaignPausedOverview",
+    "TalkXCampaignPausedOverviewProps",
+    "TalkXPausedOverviewCampaign"
+   ],
+   "export_default": null,
+   "linhas": 141,
+   "dominio": "components/talkx",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx",
    "exports": [
     "TalkXCrmLinkBatchCard"
@@ -13164,12 +13184,12 @@
     "TalkXLiveKpiSpark"
    ],
    "export_default": null,
-   "linhas": 252,
+   "linhas": 352,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -13192,17 +13212,18 @@
   {
    "arquivo": "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
    "exports": [
-    "TalkXOperationalTimeline"
+    "TalkXOperationalTimeline",
+    "TalkXOperationalTimelineProps"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 162,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXCampaignTimeline"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -13217,6 +13238,20 @@
     "useTalkXOptoutKeywordMutations",
     "useTalkXOptoutKeywords"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXProgressRing.tsx",
+   "exports": [
+    "TalkXProgressRing"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "dominio": "components/talkx",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -13270,7 +13305,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -13280,12 +13315,12 @@
     "TalkXSegmentProgressTableProps"
    ],
    "export_default": null,
-   "linhas": 191,
+   "linhas": 230,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

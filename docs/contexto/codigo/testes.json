@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3048,
+ "total": 3049,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2743
+  "unit": 2744
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2293
+   "arquivos": 2294
   },
   {
    "padrao": "outro",
@@ -421,7 +421,7 @@
   {
    "arquivo": "e2e/fixtures/email-navy.ts",
    "tipo": "e2e",
-   "linhas": 259,
+   "linhas": 261,
    "testa": [],
    "casos": 0
   },
@@ -504,7 +504,7 @@
   {
    "arquivo": "e2e/inbox-contact-sidebar.spec.ts",
    "tipo": "e2e",
-   "linhas": 168,
+   "linhas": 175,
    "testa": [],
    "casos": 5
   },
@@ -641,7 +641,7 @@
   {
    "arquivo": "e2e/talk-me.spec.ts",
    "tipo": "e2e",
-   "linhas": 342,
+   "linhas": 345,
    "testa": [],
    "casos": 3
   },
@@ -697,7 +697,7 @@
   {
    "arquivo": "e2e/team-chat.spec.ts",
    "tipo": "e2e",
-   "linhas": 393,
+   "linhas": 400,
    "testa": [],
    "casos": 6
   },
@@ -13618,11 +13618,21 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
    "tipo": "unit",
-   "linhas": 268,
+   "linhas": 327,
    "testa": [
     "src/components/talkx/TalkXCampaignPaused.tsx"
    ],
-   "casos": 10
+   "casos": 13
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+   "tipo": "unit",
+   "linhas": 131,
+   "testa": [
+    "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
+    "src/components/talkx/tracking/talkxSegmentProgress.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXCampaignRevenueCard.test.tsx",
@@ -14082,12 +14092,13 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
    "tipo": "unit",
-   "linhas": 267,
+   "linhas": 338,
    "testa": [
     "src/components/talkx/kit/format.ts",
-    "src/components/talkx/tracking/TalkXOperationalTimeline.tsx"
+    "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+    "src/components/talkx/tracking/talkxTimelineCopy.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
@@ -15297,13 +15308,13 @@
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
    "tipo": "unit",
-   "linhas": 407,
+   "linhas": 444,
    "testa": [
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/components/talkx/report/talkxReportData.ts",
     "src/hooks/integrations/useTalkX.ts"
    ],
-   "casos": 25
+   "casos": 27
   },
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXReportFunnel.test.tsx",
@@ -28629,6 +28640,7 @@
   "src/components/talkx/talkxWizardRoute.ts": 2,
   "src/components/talkx/tracking/TalkXAbTestResults.tsx": 1,
   "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx": 1,
+  "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx": 1,
   "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx": 1,
   "src/components/talkx/tracking/TalkXDataJobsCard.tsx": 1,
   "src/components/talkx/tracking/TalkXEngineAlertsCard.tsx": 1,
@@ -28654,11 +28666,11 @@
   "src/components/talkx/tracking/talkxHealth.ts": 1,
   "src/components/talkx/tracking/talkxKeyMetrics.ts": 2,
   "src/components/talkx/tracking/talkxOptoutKeywords.ts": 1,
-  "src/components/talkx/tracking/talkxSegmentProgress.ts": 1,
+  "src/components/talkx/tracking/talkxSegmentProgress.ts": 2,
   "src/components/talkx/tracking/talkxSentSummary.ts": 2,
   "src/components/talkx/tracking/talkxServerInsights.ts": 2,
   "src/components/talkx/tracking/talkxTestSend.ts": 1,
-  "src/components/talkx/tracking/talkxTimelineCopy.ts": 1,
+  "src/components/talkx/tracking/talkxTimelineCopy.ts": 2,
   "src/components/talkx/useCampaignEditor.ts": 3,
   "src/components/talkx/useCampaignRowActions.tsx": 1,
   "src/components/talkx/useTalkXLifecycle.tsx": 2,

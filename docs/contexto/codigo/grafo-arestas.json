@@ -6942,12 +6942,19 @@
   ],
   "src/components/talkx/TalkXCampaignPaused.tsx": [
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
    "src/components/talkx/tracking/TalkXKeyMetricsCard.tsx",
+   "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+   "src/components/talkx/tracking/TalkXResumeChecklist.tsx",
    "src/components/talkx/tracking/TalkXSentSummaryChart.tsx",
    "src/components/talkx/tracking/talkxKeyMetrics.ts",
    "src/components/talkx/tracking/talkxSentSummary.ts",
+   "src/components/talkx/tracking/talkxTimelineCopy.ts",
    "src/components/talkx/useTalkXLifecycle.tsx",
    "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXMonitorPanel.ts",
+   "src/hooks/integrations/useTalkXResumeChecklist.ts",
+   "src/hooks/integrations/useTalkXSegmentProgress.ts",
    "src/lib/supabaseHelpers.ts"
   ],
   "src/components/talkx/TalkXCampaignRunning.tsx": [
@@ -7442,6 +7449,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/talkx/report/TalkXCampaignReport.tsx": [
+   "src/components/dashboard/overview/DashboardKpiCard.tsx",
    "src/components/talkx/report/TalkXReportFunnel.tsx",
    "src/components/talkx/report/TalkXReportHeatmap.tsx",
    "src/components/talkx/report/TalkXReportPerformance.tsx",
@@ -7613,6 +7621,13 @@
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/talkxCampaignRules.ts"
   ],
+  "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
+   "src/components/talkx/tracking/TalkXProgressRing.tsx",
+   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+   "src/components/talkx/tracking/talkxSegmentProgress.ts"
+  ],
   "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/kit/states.tsx",
@@ -7683,6 +7698,10 @@
    "src/components/ui/switch.tsx",
    "src/hooks/integrations/useTalkXOptoutKeywords.ts",
    "src/lib/rlsError.ts"
+  ],
+  "src/components/talkx/tracking/TalkXProgressRing.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxProgressRing.ts"
   ],
   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx": [
    "src/components/ui/alert-dialog.tsx",

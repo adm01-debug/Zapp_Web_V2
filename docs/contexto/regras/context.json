@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbca101af3ec29a64a4069275a1d521682d8a892",
+  "sha": "93b226b5f9cf30c332bd9a421fe6ed078e75c7b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 02:14 UTC",
-  "files_total": 15158,
-  "code_files": 8651,
-  "code_lines": 1307159
+  "generated_at": "2026-12-09 04:20 UTC",
+  "files_total": 15162,
+  "code_files": 8655,
+  "code_lines": 1307998
  },
  "version": "1.3.2",
- "facts_hash": "00e188f2b144e8b5",
+ "facts_hash": "1b2857c93a93dcd3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3165,
-   ".tsx": 2649,
-   ".ts": 2202,
+   ".tsx": 2652,
+   ".ts": 2203,
    ".mjs": 508,
    ".py": 125,
    ".cjs": 19,
@@ -79559,7 +79559,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2443,
+  "components_count": 2447,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -82783,7 +82783,7 @@
   {
    "module": "e2e",
    "files": 82,
-   "lines": 19407,
+   "lines": 19426,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -83277,8 +83277,8 @@
   },
   {
    "module": "src/components",
-   "files": 2441,
-   "lines": 412492,
+   "files": 2445,
+   "lines": 413312,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -91222,6 +91222,7 @@
     "src/hooks/integrations/useTalkXLaunchChecks.ts"
    ],
    "talkx_campaign_queue_by_segment": [
+    "src/components/talkx/TalkXCampaignPaused.tsx",
     "src/components/talkx/report/TalkXCampaignReport.tsx"
    ],
    "talkx_campaign_ranking": [
@@ -107695,6 +107696,10 @@
     "text": "X074 — grade de Envios agregada no servidor; erro/permissão → amostra do cliente."
    },
    {
+    "file": "src/components/talkx/report/TalkXCampaignReport.tsx",
+    "text": "(regra \"nenhum número sem fonte\"). A janela é o fim da série, para caber na"
+   },
+   {
     "file": "src/components/talkx/report/talkxReportCharts.ts",
     "text": "cartões usam ficam separadas do `.tsx` (regra `react-refresh/only-export-components`"
    },
@@ -107771,6 +107776,10 @@
     "text": "a tela libera a comparação pela mesma regra, nunca pela soma."
    },
    {
+    "file": "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
+    "text": "sem fonte simplesmente não aparece (regra A9)."
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx",
     "text": "* Limite por lote aceito pela edge (contrato: 1..100). */"
    },
@@ -107809,6 +107818,10 @@
    {
     "file": "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
     "text": "Linha neutra (taxa, porcentagem da base, \"de N contatos\") não pode virar verde por acaso."
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
+    "text": "existe porcentagem: a linha do cartão simplesmente não é desenhada (regra A9)."
    },
    {
     "file": "src/components/talkx/tracking/TalkXMonitorHeader.tsx",
@@ -124986,6 +124999,11 @@
     "value": "'America/Sao_Paulo'"
    },
    {
+    "file": "src/components/talkx/report/TalkXCampaignReport.tsx",
+    "name": "KPI_SERIES_BARS",
+    "value": "12"
+   },
+   {
     "file": "src/components/talkx/report/talkxReportData.ts",
     "name": "REPORT_SAMPLE_LIMIT",
     "value": "20"
@@ -125031,6 +125049,11 @@
     "value": "'text-2xs text-foreground-secondary'"
    },
    {
+    "file": "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
+    "name": "TODOS",
+    "value": "'all'"
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx",
     "name": "BATCH_LIMIT",
     "value": "100"
@@ -125064,6 +125087,16 @@
     "file": "src/components/talkx/tracking/talkxHealth.ts",
     "name": "TALKX_RATE_WINDOW_MIN",
     "value": "5"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxProgressRing.ts",
+    "name": "RAIO",
+    "value": "46"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxProgressRing.ts",
+    "name": "CIRCUNFERENCIA",
+    "value": "2"
    },
    {
     "file": "src/components/talkx/tracking/talkxSegmentProgress.ts",
@@ -136701,6 +136734,12 @@
     "field": "state",
     "value": "error",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/tracking/talkxSegmentProgress.ts",
+    "field": "status",
+    "value": "done",
+    "kind": "escreve"
    },
    {
     "file": "src/components/talkx/tracking/talkxSegmentProgress.ts",
@@ -189123,6 +189162,58 @@
     "name": "campanha retomada por fora: avisa o contêiner pai para navegar"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
+    "name": "TalkXCampaignPaused — checklist para retomar (X159)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
+    "name": "a Visão Geral da tela 13 monta o checklist com os cinco itens"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
+    "name": "marcar um item manual chama a gravação com a chave do item"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
+    "name": "TalkXCampaignPaused — linha do tempo da campanha (X160)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
+    "name": "monta o card "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "TalkXCampaignPausedOverview — Visão Geral da tela 13 (X158)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "mostra 67% da audiência e o anel "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "os 4 KPIs são contados por audiência"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "sem a RPC de segmentos o cartão de pendentes não aparece nem mostra zero inventado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "status "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "status "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "escolher um público avisa a tela (que repassa p_segment_id ao painel)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+    "name": "audiência zero não desenha anel — nada de "
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXCampaignRevenueCard.test.tsx",
     "name": "Retorno da campanha — TalkXCampaignRevenueCard (X041)"
    },
@@ -190477,6 +190568,22 @@
    {
     "file": "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
     "name": "erro no bloco: mostra o erro (nunca o vazio) e o retry refaz só esta consulta"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
+    "name": "TalkXOperationalTimeline — card da tela 13 restrito ao ciclo de vida (X160)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
+    "name": "usa o título da tela 13 e consulta só os tipos de ciclo de vida"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
+    "name": "o card não mostra evento de destinatário nem de tipo fora do ciclo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
+    "name": "o filtro do painel "
    },
    {
     "file": "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
@@ -195441,6 +195548,14 @@
    {
     "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
     "name": "cartão "
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "mini-barras dos KPIs: só Enviados, Entregues e Respostas recebem sparkline (T13-023)"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "mini-barras: sem série de envios o cartão não desenha sparkline nenhum"
    },
    {
     "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
@@ -315519,7 +315634,7 @@
   },
   "e2e/inbox-contact-sidebar.spec.ts": {
    "path": "e2e/inbox-contact-sidebar.spec.ts",
-   "lines": 168,
+   "lines": 175,
    "is_test": true,
    "temporal": [
     "await expect(panel).toBeVisible({ timeout: 20_000 });"
@@ -316066,7 +316181,7 @@
   },
   "e2e/talk-me.spec.ts": {
    "path": "e2e/talk-me.spec.ts",
-   "lines": 342,
+   "lines": 345,
    "is_test": true,
    "errors": [
     ")).toHaveCount(0);\n  });\n\n  test(",
@@ -316277,7 +316392,7 @@
   },
   "e2e/team-chat.spec.ts": {
    "path": "e2e/team-chat.spec.ts",
-   "lines": 393,
+   "lines": 400,
    "is_test": true,
    "params": [
     {
@@ -316561,7 +316676,7 @@
   },
   "e2e/fixtures/email-navy.ts": {
    "path": "e2e/fixtures/email-navy.ts",
-   "lines": 259,
+   "lines": 261,
    "exports": [
     "function mockEmailNavy"
    ],
@@ -341014,8 +341129,9 @@
   },
   "src/components/dashboard/overview/DashboardKpiCard.tsx": {
    "path": "src/components/dashboard/overview/DashboardKpiCard.tsx",
-   "lines": 350,
+   "lines": 352,
    "exports": [
+    "function KpiBars",
     "type KpiDelta",
     "function DashboardKpiCard"
    ],
@@ -365928,12 +366044,13 @@
   },
   "src/components/talkx/TalkXCampaignPaused.tsx": {
    "path": "src/components/talkx/TalkXCampaignPaused.tsx",
-   "lines": 265,
+   "lines": 319,
    "exports": [
     "function TalkXCampaignPaused"
    ],
    "rpc": [
     "talkx_benchmarks",
+    "talkx_campaign_queue_by_segment",
     "talkx_campaign_report"
    ],
    "errors": [
@@ -368268,7 +368385,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
-   "lines": 268,
+   "lines": 327,
    "is_test": true,
    "errors": [
     ");\n    expect(alerta.textContent).toContain("
@@ -368284,7 +368401,33 @@
     "encerrar com a chamada estourando: erro em português dentro do diálogo, sem navegar",
     "consulta com erro: mostra o erro e não o conteúdo",
     "sem a campanha na lista: mostra o vazio, não o conteúdo",
-    "campanha retomada por fora: avisa o contêiner pai para navegar"
+    "campanha retomada por fora: avisa o contêiner pai para navegar",
+    "TalkXCampaignPaused — checklist para retomar (X159)",
+    "a Visão Geral da tela 13 monta o checklist com os cinco itens",
+    "marcar um item manual chama a gravação com a chave do item",
+    "TalkXCampaignPaused — linha do tempo da campanha (X160)",
+    "monta o card "
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+   "lines": 131,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PROCESSADOS",
+     "value": "1680"
+    }
+   ],
+   "tests": [
+    "TalkXCampaignPausedOverview — Visão Geral da tela 13 (X158)",
+    "mostra 67% da audiência e o anel ",
+    "os 4 KPIs são contados por audiência",
+    "sem a RPC de segmentos o cartão de pendentes não aparece nem mostra zero inventado",
+    "status ",
+    "status ",
+    "escolher um público avisa a tela (que repassa p_segment_id ao painel)",
+    "audiência zero não desenha anel — nada de "
    ]
   },
   "src/components/talkx/__tests__/TalkXCampaignRevenueCard.test.tsx": {
@@ -369098,8 +369241,11 @@
   },
   "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
-   "lines": 267,
+   "lines": 338,
    "is_test": true,
+   "rule_comments": [
+    "3 eventos de ciclo + 2 que a tela 13 não deve listar"
+   ],
    "calc_fns": [
     {
      "name": "aplicarCursor",
@@ -369114,7 +369260,11 @@
     "evento sem mensagem fica só com o título (sem trecho)",
     "o card mostra 5 itens com o horário HH:mm e ",
     "cursor compound desempata por id: o evento empatado na borda da página não se perde",
-    "erro no bloco: mostra o erro (nunca o vazio) e o retry refaz só esta consulta"
+    "erro no bloco: mostra o erro (nunca o vazio) e o retry refaz só esta consulta",
+    "TalkXOperationalTimeline — card da tela 13 restrito ao ciclo de vida (X160)",
+    "usa o título da tela 13 e consulta só os tipos de ciclo de vida",
+    "o card não mostra evento de destinatário nem de tipo fora do ciclo",
+    "o filtro do painel "
    ]
   },
   "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx": {
@@ -372357,7 +372507,7 @@
   },
   "src/components/talkx/report/TalkXCampaignReport.tsx": {
    "path": "src/components/talkx/report/TalkXCampaignReport.tsx",
-   "lines": 409,
+   "lines": 425,
    "exports": [
     "interface TalkXCampaignReportProps",
     "function TalkXCampaignReport"
@@ -372373,11 +372523,16 @@
     {
      "name": "DEFAULT_TIMEZONE",
      "value": "'America/Sao_Paulo'"
+    },
+    {
+     "name": "KPI_SERIES_BARS",
+     "value": "12"
     }
    ],
    "rule_comments": [
     "não pode afunilar ao contrário.",
-    "X074 — grade de Envios agregada no servidor; erro/permissão → amostra do cliente."
+    "X074 — grade de Envios agregada no servidor; erro/permissão → amostra do cliente.",
+    "(regra \"nenhum número sem fonte\"). A janela é o fim da série, para caber na"
    ]
   },
   "src/components/talkx/report/TalkXReportFunnel.tsx": {
@@ -372490,8 +372645,11 @@
   },
   "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx": {
    "path": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-   "lines": 407,
+   "lines": 444,
    "is_test": true,
+   "rule_comments": [
+    "não existe série para Lidas/Falhas/A confirmar/Duração. O cartão não pode"
+   ],
    "tests": [
     "talkxReportData",
     "talkxReportSeriesFromRows",
@@ -372513,6 +372671,8 @@
     "mostra o nome do Responsável quando a campanha tem dono e o mapa de criadores chega",
     "omite o Responsável quando o dono não está no mapa de criadores",
     "cartão ",
+    "mini-barras dos KPIs: só Enviados, Entregues e Respostas recebem sparkline (T13-023)",
+    "mini-barras: sem série de envios o cartão não desenha sparkline nenhum",
     "renderiza os três cartões gráficos quando KPIs estão disponíveis",
     "hasConversionSource é false — série Conversões não é renderizada",
     "falha ao gerar o PDF avisa o usuário e libera o botão",
@@ -373305,6 +373465,25 @@
    ],
    "doc": "X154 (TL-161) — Card \"Ações da Campanha\" + bloco \"Configurações Atuais\" (tela 12). O card de ações vivia em faixa horizontal no fim de `TalkXCampaignRunning` (CR:673-722), sem mostrar as regras que estão valendo. Aqui ele passa a ser um componente próprio, com os botões EMPILHADOS, e ganha o bloco \" …"
   },
+  "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx": {
+   "path": "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
+   "lines": 141,
+   "exports": [
+    "interface TalkXPausedOverviewCampaign",
+    "interface TalkXCampaignPausedOverviewProps",
+    "function TalkXCampaignPausedOverview"
+   ],
+   "params": [
+    {
+     "name": "TODOS",
+     "value": "'all'"
+    }
+   ],
+   "rule_comments": [
+    "sem fonte simplesmente não aparece (regra A9)."
+   ],
+   "doc": "X158 — Visão Geral da tela 13 (Campanha Pausada). Junta os três blocos que o mock da tela 13 pede: 1. os 4 KPIs por audiência (TalkXLiveKpiRow · variante `tela13`); 2. o anel de 3 fatias (TalkXProgressRing) com o seletor de público; 3. o card \"Segmentos da Campanha\" com o status de cada público. Apr …"
+  },
   "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx": {
    "path": "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx",
    "lines": 117,
@@ -373416,7 +373595,7 @@
   },
   "src/components/talkx/tracking/TalkXLiveKpiRow.tsx": {
    "path": "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
-   "lines": 252,
+   "lines": 352,
    "exports": [
     "interface TalkXLiveKpiSpark",
     "interface TalkXLiveKpiPanel",
@@ -373431,7 +373610,8 @@
    ],
    "rule_comments": [
     "// Regra A9: comparativo sem dado NÃO vira \"0%\" nem \"—\"; a linha simplesmente não existe.",
-    "Linha neutra (taxa, porcentagem da base, \"de N contatos\") não pode virar verde por acaso."
+    "Linha neutra (taxa, porcentagem da base, \"de N contatos\") não pode virar verde por acaso.",
+    "existe porcentagem: a linha do cartão simplesmente não é desenhada (regra A9)."
    ],
    "doc": "X146 · Talk X — faixa de KPIs ao vivo das telas 11 (Monitor) e 12 (Em andamento). O componente é APRESENTACIONAL: não faz consulta nenhuma. Toda a faixa vem do objeto `panel` — o mesmo payload que o painel `useTalkXMonitorPanel` (X144) entrega. É o que garante que a tela e o painel contem a mesma hi …"
   },
@@ -373479,8 +373659,9 @@
   },
   "src/components/talkx/tracking/TalkXOperationalTimeline.tsx": {
    "path": "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
-   "lines": 147,
+   "lines": 162,
    "exports": [
+    "interface TalkXOperationalTimelineProps",
     "function TalkXOperationalTimeline"
    ]
   },
@@ -373498,6 +373679,13 @@
     "A regra dos estados fica em ./talkxOptoutKeywords.ts (o lint só admite componente em .tsx)."
    ],
    "doc": "TalkXOptoutKeywordsCard.tsx — painel \"Palavras de saída\" das Configurações do Talk X. Liga a tabela `talkx_optout_keywords` à tela: antes dela o dono só via a CONTAGEM no checklist do Talk X (\"10 palavras-chave\") e não tinha como saber quais eram, corrigir uma errada nem desligar outra. Quem compara …"
+  },
+  "src/components/talkx/tracking/TalkXProgressRing.tsx": {
+   "path": "src/components/talkx/tracking/TalkXProgressRing.tsx",
+   "lines": 74,
+   "exports": [
+    "function TalkXProgressRing"
+   ]
   },
   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx": {
    "path": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
@@ -373606,7 +373794,7 @@
   },
   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx": {
    "path": "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
-   "lines": 191,
+   "lines": 230,
    "exports": [
     "interface TalkXSegmentProgressTableProps",
     "function TalkXSegmentProgressTable"
@@ -373870,9 +374058,34 @@
     "const ROTULO_MODO"
    ]
   },
+  "src/components/talkx/tracking/talkxProgressRing.ts": {
+   "path": "src/components/talkx/tracking/talkxProgressRing.ts",
+   "lines": 69,
+   "exports": [
+    "interface TalkXProgressRingProps",
+    "const RAIO",
+    "const CIRCUNFERENCIA",
+    "interface Fatura",
+    "interface Arco",
+    "function talkxFaturasDoAnel",
+    "function talkxPercentualDaAudiencia",
+    "function talkxArcosDoAnel"
+   ],
+   "params": [
+    {
+     "name": "RAIO",
+     "value": "46"
+    },
+    {
+     "name": "CIRCUNFERENCIA",
+     "value": "2"
+    }
+   ],
+   "doc": "X158 — matemática do anel \"Progresso da Campanha\" (tela 13). Separado do componente para o ESLint de fast refresh (arquivo de componente só exporta componente) e para testar a geometria sem render."
+  },
   "src/components/talkx/tracking/talkxSegmentProgress.ts": {
    "path": "src/components/talkx/tracking/talkxSegmentProgress.ts",
-   "lines": 100,
+   "lines": 103,
    "exports": [
     "const SEGMENT_PREVIEW_SIZE",
     "const MANUAL_SEGMENT_LABEL",
@@ -373893,6 +374106,11 @@
     }
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "done",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "done",
@@ -374013,13 +374231,14 @@
   },
   "src/components/talkx/tracking/talkxTimelineCopy.ts": {
    "path": "src/components/talkx/tracking/talkxTimelineCopy.ts",
-   "lines": 218,
+   "lines": 227,
    "exports": [
     "interface TalkXTimelineCopy",
     "function isMachineText",
     "function readableMessage",
     "function describeLimitsChange",
     "function timelineKindLabel",
+    "const TIMELINE_LIFECYCLE_KINDS",
     "function timelineKindOptions",
     "interface TalkXTimelineDescription",
     "function describeTimelineEvent"
@@ -458425,10 +458644,46 @@
   }
  },
  "git": {
-  "sha": "bbca101af3ec29a64a4069275a1d521682d8a892",
+  "sha": "93b226b5f9cf30c332bd9a421fe6ed078e75c7b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "93b226b5",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): Tela 13 — visão geral, checklist e linha do tempo (X158 + X159 + X160) (#3750)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "src/components/dashboard/overview/DashboardKpiCard.tsx",
+     "src/components/talkx/TalkXCampaignPaused.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
+     "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
+     "src/components/talkx/report/TalkXCampaignReport.tsx",
+     "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+     "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
+     "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
+     "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+     "src/components/talkx/tracking/TalkXProgressRing.tsx",
+     "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+     "src/components/talkx/tracking/talkxProgressRing.ts",
+     "src/components/talkx/tracking/talkxSegmentProgress.ts",
+     "src/components/talkx/tracking/talkxTimelineCopy.ts"
+    ]
+   },
+   {
+    "sha": "d0802d9e",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): suíte logada volta a ligar a flag do TALK ME e aceita o broadcast do digitando (#3749)",
+    "files": [
+     "e2e/fixtures/email-navy.ts",
+     "e2e/inbox-contact-sidebar.spec.ts",
+     "e2e/talk-me.spec.ts",
+     "e2e/team-chat.spec.ts"
+    ]
+   },
    {
     "sha": "bbca101a",
     "date": "2026-12-08",
@@ -459569,26 +459824,6 @@
      "scripts/db-audit/lgpd-cron-guard.test.mjs",
      "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql"
     ]
-   },
-   {
-    "sha": "5c03edc4",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Auditoria de UX de navegação: 329 achados verificados com evidência arquivo:linha (#3710)",
-    "files": [
-     "UX-NAVEGACAO-AUDITORIA-261206.md"
-    ]
-   },
-   {
-    "sha": "5c98993e",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "LGPD: o expurgo por prazo nunca rodou — a guarda recusava o próprio pg_cron (#3702)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/db-audit/lgpd-cron-guard.test.mjs",
-     "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -459621,12 +459856,32 @@
     4
    ],
    [
+    "docs/talkx/ESTADOS.md",
+    3
+   ],
+   [
     ".github/workflows/ci.yml",
     3
    ],
    [
-    "scripts/automation.config.json",
-    3
+    "src/components/talkx/TalkXCampaignPaused.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/report/TalkXCampaignReport.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+    2
    ],
    [
     "scripts/db-audit/grants-baseline.json",
@@ -459650,26 +459905,6 @@
    ],
    [
     "docs/agentes/vercel-deploy.md",
-    2
-   ],
-   [
-    "scripts/db-audit/talkx-campanha-no-chat.test.mjs",
-    2
-   ],
-   [
-    "src/hooks/integrations/useTalkXTemplates.ts",
-    2
-   ],
-   [
-    "FEATURE_REGISTRY.md",
-    2
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
-    "inventario/estado/rotas.json",
     2
    ]
   ]

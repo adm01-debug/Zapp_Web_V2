@@ -2047,7 +2047,7 @@
    "modulo": "components/dashboard",
    "arquivos": 82,
    "testes": 66,
-   "linhas": 10878,
+   "linhas": 10880,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -7986,9 +7986,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 130,
-   "testes": 207,
-   "linhas": 30867,
+   "arquivos": 133,
+   "testes": 208,
+   "linhas": 31387,
    "itens_menu": [
     "Campanhas"
    ],
@@ -7997,7 +7997,7 @@
     "talkx-kit"
    ],
    "rotas_http": [],
-   "componentes": 85,
+   "componentes": 87,
    "hooks_locais": [
     "useActiveDepartments",
     "useAnimationFrame",

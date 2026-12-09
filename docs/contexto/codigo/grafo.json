@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2557,
- "arestas": 8894,
+ "nos": 2560,
+ "arestas": 8909,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -65,12 +65,12 @@
    "importado_por": 94
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 76
+   "arquivo": "src/components/talkx/talkxShared.ts",
+   "importado_por": 77
   },
   {
-   "arquivo": "src/components/talkx/talkxShared.ts",
-   "importado_por": 75
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 76
   },
   {
    "arquivo": "src/hooks/ui/use-toast.ts",

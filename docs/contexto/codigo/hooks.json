@@ -10626,8 +10626,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/talkx/TalkXCampaignPaused.tsx",
     "src/components/talkx/TalkXCampaignRunning.tsx",
     "src/components/talkx/TalkXLiveMonitor.tsx",
     "src/components/talkx/tracking/TalkXHealthCard.tsx",
@@ -10730,8 +10731,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/talkx/TalkXCampaignPaused.tsx",
     "src/components/talkx/TalkXCampaignRunning.tsx",
     "src/components/talkx/tracking/TalkXResumeChecklist.tsx"
    ],
@@ -10775,8 +10777,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/talkx/TalkXCampaignPaused.tsx",
     "src/components/talkx/report/TalkXCampaignReport.tsx"
    ],
    "coberto_por_testes": 1
