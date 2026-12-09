@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d87e6d8352` · branch `main` · 2026-12-09 09:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10a6bbddf9` · branch `main` · 2026-12-09 10:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1883,6 +1883,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ConnectionBannerLevel | ok \| warn \| down | `src/hooks/inbox/useConnectionHealthBanner.ts` |
 | INBOX_FILTER_PRESETS_QUERY_KEY | 'saved-filters', INBOX_FILTER_PRESET_ENTITY, | `src/hooks/inbox/useInboxFilterPresets.ts` |
 | InboxScope | department \| all | `src/hooks/inbox/useInboxScopePermissions.ts` |
+| QrAttemptStatus | pending \| connected \| expired \| error | `src/hooks/inbox/useQrAttempts.ts` |
 | RecuperacaoMidiaStatus | ok \| ja_permanente \| indisponivel \| negado \| erro | `src/hooks/inbox/useRecuperarMidia.ts` |
 | CatalogSendStatus | sent \| partial \| failed | `src/hooks/integrations/useCatalogContactSearch.ts` |
 | CatalogSendTemplate | formal \| informal \| promo \| custom | `src/hooks/integrations/useCatalogContactSearch.ts` |
@@ -1946,8 +1947,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SLAStatus | ok \| warning \| breached | `src/hooks/sla/useSLACalculation.ts` |
 | HistoryPeriod | 7d \| 14d \| 30d \| 90d | `src/hooks/sla/useSLAHistory.ts` |
 | PeriodFilter | today \| week \| month \| all | `src/hooks/sla/useSLAMetrics.ts` |
-| SLARuleScope | contact \| company \| job_title \| contact_type \| queue \| agent | `src/hooks/sla/useSLARules.ts` |
-| … +208 linhas — lista completa em `context.json` | | |
+| … +210 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4063,7 +4063,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MIN_SEARCH_CHARS` | `2` | `src/components/team-chat/useTeamChatPanel.ts` |
 | `SEARCH_LIMIT` | `100` | `src/components/team-chat/useTeamChatPanel.ts` |
 | `SEM_CONEXAO` | `'sem-conexao'` | `src/components/team-chat/department-management/DepartmentWhatsAppView.tsx` |
-| … +827 linhas — lista completa em `context.json` | | |
+| … +830 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4819,7 +4819,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1976 linhas — lista completa em `context.json` | |
+| … +1977 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4899,7 +4899,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24683 testes em 2661 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24705 testes em 2664 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5026,6 +5026,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/scenario-simulation.test.ts` | 27 | Simulação: computeChurnRisk (500 contatos aleatórios) · score sempre dentro de [0, 100] · riskLevel sempre coerente com o score · reasons nunca vazio e payload sempre completo … |
 | `src/lib/journey/__tests__/model.test.ts` | 27 | KIND_TO_CATEGORY · cobre todos os tipos finos e só eles · CATEGORY_META · cobre todas as categorias e só elas … |
 | `supabase/functions/_shared/__tests__/ai-response-contracts.test.ts` | 27 | análise bem formada passa e preserva os valores · sentiment fora do vocabulário canônico é rejeitado · sentimentScore em string é rejeitado (não vira 80) · sentimentScore fora da faixa 0-100 é rejeitado … |
+| `supabase/functions/evolution-api/connect-go-token.test.ts` | 27 | connect: erro de rede/DNS na GO → 200 + go_unreachable (antes: 500 do catch-all) · connect: QR gerado grava tentativa  · connect: falha da GO grava  · connect: sem conexão cadastrada o histórico é ignorado e o connect segue normal … |
 | `tests/contracts/ai-conversation-summary-contract.test.ts` | 27 | ai-conversation-summary — sem fallback que invente análise (IA-023) · não inventa defaults numéricos para sentimento/satisfação ausentes · não usa o fallback textual que sintetizava um resumo · não aplica o default de churnRisk nem clamp em braço … |
 | `e2e/skins-e2e.spec.ts` | 26 | CP8 — fidelidade das 19 skins · as 19 skins aplicam as vars exatas do catálogo e a cor pintada (sidebar/fundo, ΔE76 ≤ 6) · modo claro mantém a skin: corporate, gx-classic e diversity · raio: GX trava em 10px, clássica em 14px, presets rápidos seguem livres … |
 | `src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx` | 26 | VirtualizedRealtimeList — badge de canal e mini-avatar do atendente · mostra o badge do canal para Instagram, mas não para WhatsApp · esconde o mini-avatar quando a conversa é do próprio usuário logado (compara com o profile.id, não com o auth id — #349) · sem entrada no agentsMap para o assigned_to, não quebra e não mostra mini-avatar … |
@@ -5049,7 +5050,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/system/__tests__/useSecurityPushNotifications.test.ts` | 24 | useSecurityPushNotifications — envio do alerta · com push disponível envia notificação com IP, urgência e vibração longa · severidade baixa não exige interação e usa vibração curta · descrição ausente cai no texto padrão … |
 | `src/lib/__tests__/e2e-messaging-fixture.test.ts` | 24 | e2e/messaging.spec.ts — o spec real (R2-INF-007) · com conversa alheia em PRIMEIRO lugar envia para a fixture e nunca para ela · com a fixture no topo segue enviando (caminho feliz preservado) · sem a fixture visivel aborta sem clicar, digitar ou enviar … |
 | `src/services/__tests__/navigation.service.test.ts` | 24 | NavigationService integration maturity · keeps incomplete integrations out of production-ready groups · exposes every navigation id exactly once across primary and grouped menus · preserves the full-layout contract for workspace views … |
-| `supabase/functions/evolution-api/connect-go-token.test.ts` | 24 | connect: erro de rede/DNS na GO → 200 + go_unreachable (antes: 500 do catch-all) · connect: tempo esgotado no /instance/connect → 200 + go_unreachable 504 · connect: /instance/qr estoura o tempo (GO dorme 3 s no GetQr) → go_unreachable, sem lançar · connect: QR lento numa instância já pareada (sessão morta) → go_unreachable e ZERO delete/create … |
 | `supabase/functions/talkx-scheduler/index.test.ts` | 24 | X015 auth: sem x-cron-secret e sem Authorization → 401 · X015 auth: x-cron-secret errado → 401 · X015 auth: x-cron-secret correto → passa e o tick sem campanhas fecha 200 · X015 auth: Authorization Bearer com a service key → passa (não é 401) … |
 | `src/components/catalog/__tests__/sendProductUtils.test.ts` | 23 | groupVariantsByColor · agrupa variantes pela cor e coleta thumbs sem duplicar · usa  · lista vazia retorna array vazio … |
 | `src/components/contacts/__tests__/useContactFormValidation.test.ts` | 23 | useContactFormValidation — checkEmailDuplicate · debounces query by 500 ms — no call before timeout · consecutive changes within 500 ms fire only one query (last value wins) · escapes % wildcard in email passed to ilike … |
@@ -5203,7 +5203,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/communication/__tests__/mediaVolume.players.test.tsx` | 17 | S41 — MediaPreviewDialog (janela do arquivo) obedece o volume das mídias · o vídeo do visualizador obedece ao volume global (S41) · o áudio do visualizador obedece ao volume global (S41) · S42 — AudioMessagePlayer (via useAudioPlayer) obedece … |
 | `src/hooks/contacts/__tests__/useContactSearchV2.test.tsx` | 17 | useContactSearchV2 — busca na primeira letra, no debounce curto · consulta a RPC local no debounce (≤ 300 ms) e devolve o resultado · espaço em volta não vira busca e o campo vazio não consulta · useContactSearchV2 — corrida entre buscas … |
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
-| … +2361 linhas — lista completa em `context.json` | | |
+| … +2364 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5732,4 +5732,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | O atraso de cada item sai de `zappStaggerDelaySeconds` (a regra, com o teto, | `src/components/inbox/chat/motion/StaggerList.tsx` |
 | * Regra do dono (11/10/2026): só as cores que o sistema já tem. Toda cor sai | `src/components/inbox/chat/motion/tone.ts` |
 | não deve ler `conversation_memory` a cada abertura do painel. O hook sai | `src/components/inbox/collaboration/HandoffDialog.tsx` |
-| … +1967 linhas — lista completa em `context.json` | |
+| … +1970 linhas — lista completa em `context.json` | |

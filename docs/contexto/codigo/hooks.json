@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 595,
+ "total": 596,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -9063,6 +9063,31 @@
     "src/hooks/inbox/index.ts"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/inbox/useQrAttempts.ts",
+   "hooks_exportados": [
+    "useQrAttempts"
+   ],
+   "linhas": 126,
+   "dominio": "hooks/inbox",
+   "tabelas": [
+    "qr_attempts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/connections/ConnectionQrAttemptsTab.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/inbox/useRealtimeInbox.ts",

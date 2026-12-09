@@ -79,6 +79,7 @@
   "supabase/functions/_shared/__tests__/evolution-webhook-inbound-ingest.test.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-messages.chatbot-l1.test.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts",
   "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts",
   "supabase/functions/_shared/__tests__/fake-evolution.test.ts",
@@ -96,6 +97,7 @@
   "supabase/functions/_shared/__tests__/messaging-evolution-go.test.ts",
   "supabase/functions/_shared/__tests__/multiplix-eligibility.test.ts",
   "supabase/functions/_shared/__tests__/postgrest-filters.test.ts",
+  "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
   "supabase/functions/_shared/__tests__/r2-api-016-webhook-status-envelope.test.ts",
   "supabase/functions/_shared/__tests__/rate-limit-log.test.ts",
   "supabase/functions/_shared/__tests__/request-policy-city.test.ts",
@@ -221,6 +223,7 @@
   "supabase/functions/_shared/providers/index.ts",
   "supabase/functions/_shared/providers/registry.ts",
   "supabase/functions/_shared/providers/types.ts",
+  "supabase/functions/_shared/qr-attempts.ts",
   "supabase/functions/_shared/rate-limit-log.ts",
   "supabase/functions/_shared/redact-pii.test.ts",
   "supabase/functions/_shared/redact-pii.ts",
@@ -1784,7 +1787,7 @@
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
-   "linhas": 1772,
+   "linhas": 1787,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1828,6 +1831,7 @@
     "evolution-sync-actions.ts",
     "instance-pause-actions.ts",
     "instance_pause.ts",
+    "qr-attempts.ts",
     "schemas.ts",
     "validation.ts"
    ],
@@ -1875,7 +1879,7 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 358,
+   "linhas": 366,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -1906,6 +1910,7 @@
     "evolution-webhook-handlers.ts",
     "evolution-webhook-messages.ts",
     "hmac-validation.ts",
+    "qr-attempts.ts",
     "schemas.ts",
     "validation.ts"
    ],
@@ -2066,13 +2071,15 @@
    "nome": "get-sip-password",
    "entrada": "supabase/functions/get-sip-password/index.ts",
    "arquivos": 1,
-   "linhas": 95,
+   "linhas": 129,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_voip_profile_credentials"
+   ],
    "env": [
     "SIP_PASSWORD"
    ],

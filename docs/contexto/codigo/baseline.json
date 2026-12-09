@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d87e6d835227ff5b9b5795dc6d542049499f4602",
+  "commit": "10a6bbddf94976e9bf20e1f79f3ae016123d44e1",
   "branch": "main",
-  "data_commit": "2026-12-09T09:31:04Z",
+  "data_commit": "2026-12-09T10:07:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "10a6bbdd",
+    "data": "2026-12-09",
+    "assunto": "feat(voip): integrar ramal por atendente e histórico de QR (#3757)"
+   },
    {
     "sha": "d87e6d83",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "4de1ef35",
     "data": "2026-12-07",
     "assunto": "Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)"
-   },
-   {
-    "sha": "0fa5432b",
-    "data": "2026-12-07",
-    "assunto": "Sincronização com o CRM: o cron dizia \"sucesso\" a cada 2 min sem nunca processar os 474 itens da fila (#3730)"
    }
   ],
-  "arquivos_mudados_7d": 1322,
+  "arquivos_mudados_7d": 1334,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 851
+    "mudancas": 847
    },
    {
     "pasta": "src/components/talkx",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 295
+    "mudancas": 299
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "ESTADO.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/inbox/AIConversationAssistant.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/talkx/TalkXAnalytics.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/scorecard.yml",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15335,
-  "arquivos_codigo": 5538,
-  "linhas_codigo": 1017878,
+  "arquivos_total": 15341,
+  "arquivos_codigo": 5544,
+  "linhas_codigo": 1018678,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 976,
-  "hooks": 595,
+  "componentes": 977,
+  "hooks": 596,
   "edge_functions": 95,
   "tabelas": 238,
   "migrations": 1258,
   "cron_jobs": 49,
-  "testes": 3059,
+  "testes": 3062,
   "workflows": 26,
   "scripts": 466,
   "docs_md": 4016
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2462,
-   "linhas": 415989
+   "arquivos": 2464,
+   "linhas": 416278
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1177,
-   "linhas": 186990
+   "arquivos": 1178,
+   "linhas": 187116
   },
   "src/i18n": {
    "arquivos": 2,
@@ -831,8 +831,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 468,
-   "linhas": 142204
+   "arquivos": 471,
+   "linhas": 142589
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -870,7 +870,7 @@
   },
   {
    "arquivo": "supabase/functions/evolution-api/index.ts",
-   "linhas": 1772
+   "linhas": 1787
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-webhook-messages.ts",
@@ -958,7 +958,7 @@
   }
  ],
  "qualidade": {
-  "any": 429,
+  "any": 430,
   "console_log": 515,
   "ts_ignore": 0,
   "eslint_disable": 1,

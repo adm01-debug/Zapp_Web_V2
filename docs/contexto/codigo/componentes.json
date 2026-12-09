@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 976,
+ "total": 977,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -2015,7 +2015,7 @@
     "ConnectionAuditDialog"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 119,
    "dominio": "components/connections",
    "hooks_locais": [
     "useConnectionAuditLogs"
@@ -2047,7 +2047,7 @@
     "ConnectionCard"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 308,
    "dominio": "components/connections",
    "hooks_locais": [
     "useUserRole"
@@ -2080,6 +2080,22 @@
    "linhas": 72,
    "dominio": "components/connections",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/connections/ConnectionQrAttemptsTab.tsx",
+   "exports": [
+    "ConnectionQrAttemptsTab"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "dominio": "components/connections",
+   "hooks_locais": [
+    "useQrAttempts"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -14235,7 +14251,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 444,
+   "usado_por": 445,
    "orfao": false
   },
   {
@@ -14993,7 +15009,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 76,
+   "usado_por": 77,
    "orfao": false
   },
   {
@@ -15260,7 +15276,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {

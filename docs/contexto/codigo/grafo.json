@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2571,
- "arestas": 8967,
+ "nos": 2574,
+ "arestas": 8977,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 497
+   "importado_por": 498
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 448
+   "importado_por": 449
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 134
+   "importado_por": 135
   },
   {
    "arquivo": "src/types/chat.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 76
+   "importado_por": 77
   },
   {
    "arquivo": "src/hooks/ui/use-toast.ts",
@@ -125,16 +125,16 @@
    "importado_por": 46
   },
   {
+   "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 45
+  },
+  {
    "arquivo": "src/hooks/integrations/useGmail.ts",
    "importado_por": 45
   },
   {
    "arquivo": "src/lib/supabaseHelpers.ts",
    "importado_por": 45
-  },
-  {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
@@ -157,11 +157,11 @@
    "importado_por": 38
   },
   {
-   "arquivo": "src/hooks/system/useNavigationHistory.ts",
-   "importado_por": 37
+   "arquivo": "supabase/functions/_shared/evolution-types.ts",
+   "importado_por": 38
   },
   {
-   "arquivo": "supabase/functions/_shared/evolution-types.ts",
+   "arquivo": "src/hooks/system/useNavigationHistory.ts",
    "importado_por": 37
   }
  ],

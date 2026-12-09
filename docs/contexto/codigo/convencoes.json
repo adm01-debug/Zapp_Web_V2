@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (931)",
+   "src/components (932)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (508)",
+   "src/hooks (509)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2303)",
+   "co-localizado (__tests__) (2306)",
    "outro (264)",
    "co-localizado (*.test) (220)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 76,
  "extensao_componentes": [
-  ".tsx (976)"
+  ".tsx (977)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(voip): integrar ramal por atendente e histórico de QR (#3757)",
    "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)",
    "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)",
    "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)",
-   "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)",
-   "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)"
+   "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

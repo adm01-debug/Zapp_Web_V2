@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d87e6d835227ff5b9b5795dc6d542049499f4602",
+  "sha": "10a6bbddf94976e9bf20e1f79f3ae016123d44e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 09:39 UTC",
-  "files_total": 15184,
-  "code_files": 8676,
-  "code_lines": 1311223
+  "generated_at": "2026-12-09 10:33 UTC",
+  "files_total": 15190,
+  "code_files": 8682,
+  "code_lines": 1312023
  },
  "version": "1.3.2",
- "facts_hash": "92d2da33f0ff55f3",
+ "facts_hash": "bb194c712506cd0c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3165,
-   ".tsx": 2666,
-   ".ts": 2209,
+   ".tsx": 2668,
+   ".ts": 2213,
    ".mjs": 509,
    ".py": 125,
    ".cjs": 19,
@@ -77458,6 +77458,7 @@
      "global_settings",
      "messages",
      "profiles",
+     "qr_attempts",
      "whatsapp_connections"
     ],
     "env": [
@@ -77528,6 +77529,7 @@
      "message_reactions",
      "messages",
      "profiles",
+     "qr_attempts",
      "stickers",
      "talkx_campaigns",
      "talkx_optout_keywords",
@@ -79564,7 +79566,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2464,
+  "components_count": 2466,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -81117,6 +81119,10 @@
    {
     "name": "useObjectionDetector",
     "file": "src/hooks/inbox/useObjectionDetector.ts"
+   },
+   {
+    "name": "useQrAttempts",
+    "file": "src/hooks/inbox/useQrAttempts.ts"
    },
    {
     "name": "useRealtimeInbox",
@@ -83294,8 +83300,8 @@
   },
   {
    "module": "src/components",
-   "files": 2462,
-   "lines": 415989,
+   "files": 2464,
+   "lines": 416278,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83642,8 +83648,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1177,
-   "lines": 186990,
+   "files": 1178,
+   "lines": 187116,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -83714,6 +83720,7 @@
     "pinned_conversations",
     "products",
     "profiles",
+    "qr_attempts",
     "queue_goals",
     "queue_members",
     "queues",
@@ -84738,8 +84745,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 468,
-   "lines": 142204,
+   "files": 471,
+   "lines": 142589,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -84805,6 +84812,7 @@
     "product_variants",
     "products",
     "profiles",
+    "qr_attempts",
     "query_telemetry",
     "queue_members",
     "queues",
@@ -84976,8 +84984,8 @@
     "supabase/functions/_shared/observability.ts",
     "supabase/functions/_shared/postgrest-filters.ts",
     "supabase/functions/_shared/preservar-numeros.ts",
-    "supabase/functions/_shared/rate-limit-log.ts",
-    "supabase/functions/_shared/redact-pii.test.ts"
+    "supabase/functions/_shared/qr-attempts.ts",
+    "supabase/functions/_shared/rate-limit-log.ts"
    ]
   },
   {
@@ -86989,6 +86997,14 @@
      "scripts/ci/db-inventory-doc.unit.mjs"
     ]
    },
+   "qr_attempts": {
+    "select": [
+     "src/hooks/inbox/useQrAttempts.ts"
+    ],
+    "insert": [
+     "supabase/functions/_shared/qr-attempts.ts"
+    ]
+   },
    "query_telemetry": {
     "select": [
      "src/pages/AdminTelemetriaPage.tsx",
@@ -87785,9 +87801,11 @@
      "supabase/functions/_shared/evolution-sync-actions.ts",
      "supabase/functions/_shared/evolution-webhook-handlers.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
+     "supabase/functions/_shared/qr-attempts.ts",
      "supabase/functions/batch-fetch-avatars/index.ts",
      "supabase/functions/connection-health-check/index.ts",
      "supabase/functions/evolution-api/index.ts",
+     "supabase/functions/evolution-webhook/index.ts",
      "supabase/functions/health/index.ts",
      "supabase/functions/message-delivery/index.ts",
      "supabase/functions/migrate-media-storage/index.ts",
@@ -88652,6 +88670,11 @@
     "role",
     "signature",
     "user_id"
+   ],
+   "qr_attempts": [
+    "connection_id",
+    "id",
+    "status"
    ],
    "query_telemetry": [
     "created_at",
@@ -90745,6 +90768,9 @@
    "get_visible_agent_ids": [
     "src/hooks/crm/useVisibleAgents.ts"
    ],
+   "get_voip_profile_credentials": [
+    "supabase/functions/get-sip-password/index.ts"
+   ],
    "ghost_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -92337,7 +92363,6 @@
    "outbox_events",
    "prova_anterior",
    "prova_hz503_asserts",
-   "qr_attempts",
    "queue_positions",
    "reminders",
    "scheduled_report_attempts",
@@ -94746,6 +94771,11 @@
     "values": "department | all"
    },
    {
+    "file": "src/hooks/inbox/useQrAttempts.ts",
+    "name": "QrAttemptStatus",
+    "values": "pending | connected | expired | error"
+   },
+   {
     "file": "src/hooks/inbox/useRecuperarMidia.ts",
     "name": "RecuperacaoMidiaStatus",
     "values": "ok | ja_permanente | indisponivel | negado | erro"
@@ -95899,6 +95929,11 @@
     "file": "supabase/functions/_shared/preservar-numeros.ts",
     "name": "TipoDeNumero",
     "values": "moeda | percentual | data | numero"
+   },
+   {
+    "file": "supabase/functions/_shared/qr-attempts.ts",
+    "name": "QrAttemptStatus",
+    "values": "pending | connected | expired | error"
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
@@ -99421,6 +99456,10 @@
    },
    {
     "file": "src/components/connections/ConnectionDisconnectDialog.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/connections/ConnectionQrAttemptsTab.tsx",
     "msg": " className="
    },
    {
@@ -112534,6 +112573,18 @@
    {
     "file": "supabase/functions/_shared/preservar-numeros.ts",
     "text": "condição que a reescrita não pode perder."
+   },
+   {
+    "file": "supabase/functions/_shared/qr-attempts.ts",
+    "text": "// Mesma regra de `connection-audit.ts`: NUNCA lança — o histórico é"
+   },
+   {
+    "file": "supabase/functions/_shared/qr-attempts.ts",
+    "text": "observabilidade e não pode derrubar o pareamento. `error_message` é sempre uma"
+   },
+   {
+    "file": "supabase/functions/_shared/qr-attempts.ts",
+    "text": "* Limite da coluna (`char_length(error_message) between 1 and 500`). */"
    },
    {
     "file": "supabase/functions/_shared/rate-limit-log.ts",
@@ -126100,6 +126151,16 @@
     "value": "250"
    },
    {
+    "file": "src/hooks/inbox/useQrAttempts.ts",
+    "name": "QR_ATTEMPTS_PAGE_SIZE",
+    "value": "20"
+   },
+   {
+    "file": "src/hooks/inbox/useQrAttempts.ts",
+    "name": "QR_ATTEMPTS_COLUMNS",
+    "value": "'id, status, error_message, created_at'"
+   },
+   {
     "file": "src/hooks/integrations/multiplixActionErrors.ts",
     "name": "MULTIPLIX_OUTSIDE_WINDOW",
     "value": "'multiplix_outside_window'"
@@ -128388,6 +128449,11 @@
     "file": "supabase/functions/_shared/multiplix-eligibility.ts",
     "name": "MULTIPLIX_ELIGIBILITY_FALLBACK",
     "value": "'out_of_scope'"
+   },
+   {
+    "file": "supabase/functions/_shared/qr-attempts.ts",
+    "name": "QR_ERROR_MESSAGE_MAX",
+    "value": "500"
    },
    {
     "file": "supabase/functions/_shared/rate-limit-log.ts",
@@ -139439,6 +139505,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/inbox/useQrAttempts.ts",
+    "field": "status",
+    "value": "expired",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/inbox/useRealtimeInbox.ts",
     "field": "status",
     "value": "loading",
@@ -143239,6 +143311,18 @@
    {
     "file": "supabase/functions/_shared/evolution-webhook-handlers.ts",
     "field": "status",
+    "value": "qr_pending",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-webhook-handlers.ts",
+    "field": "status",
+    "value": "connected",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-webhook-handlers.ts",
+    "field": "status",
     "value": "connected",
     "kind": "compara"
    },
@@ -143547,6 +143631,12 @@
     "field": "type",
     "value": "counter",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/qr-attempts.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/_shared/redact-pii.ts",
@@ -144999,6 +145089,12 @@
     "field": "status",
     "value": "disconnected",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/evolution-webhook/index.ts",
+    "field": "status",
+    "value": "qr_pending",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/get-call-recording/index.ts",
@@ -160943,6 +161039,34 @@
    {
     "file": "src/components/connections/__tests__/BusinessHoursIndicator.test.tsx",
     "name": "falha na leitura não renderiza selo nenhum e registra o erro"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+    "name": "ConnectionAuditDialog — aba Tentativas de QR"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+    "name": "não consulta qr_attempts enquanto a aba de auditoria está ativa"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+    "name": "lista status em pt-BR, erro sanitizado e data; resumo de falhas; consulta pela conexão"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+    "name": "estado vazio honesto quando não há tentativa nos últimos 30 dias"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+    "name": "falha de leitura mostra erro, sem lista vazia nem resumo"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+    "name": "paginação: 21 tentativas viram 2 páginas e a 2ª busca o range seguinte"
+   },
+   {
+    "file": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+    "name": "sem connectionId a aba não consulta nada e mostra o vazio"
    },
    {
     "file": "src/components/connections/__tests__/ConnectionAuditDialog.test.tsx",
@@ -235849,6 +235973,18 @@
     "name": "sucesso NAO leva a guarda: o texto tem de ser gravado de qualquer forma"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
+    "name": "qr_pending -> open: grava tentativa "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
+    "name": "open repetido com a conexão já conectada: não duplica o histórico"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
+    "name": "reconexão de conexão desconectada (sem QR em curso): não grava tentativa"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts",
     "name": "E26 (reconexao): corrida de retry nao duplica o alerta de reconexao no War Room"
    },
@@ -236279,6 +236415,26 @@
    {
     "file": "supabase/functions/_shared/__tests__/postgrest-filters.test.ts",
     "name": "escapeOrFilterValue deixa parênteses inertes depois de citado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
+    "name": "pending/connected/expired gravam só connection_id + status (sem error_message)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
+    "name": "error grava a mensagem truncada em 500 e nunca vazia"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
+    "name": "nunca lança: erro do banco e exceção de rede são engolidos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
+    "name": "por instância: resolve a conexão; instância desconhecida não grava nada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
+    "name": "qrErrorMessage: código conhecido tem frase fixa; desconhecido cai no genérico"
    },
    {
     "file": "supabase/functions/_shared/__tests__/r2-api-016-webhook-status-envelope.test.ts",
@@ -239802,6 +239958,18 @@
    },
    {
     "file": "supabase/functions/evolution-api/connect-go-token.test.ts",
+    "name": "connect: QR gerado grava tentativa "
+   },
+   {
+    "file": "supabase/functions/evolution-api/connect-go-token.test.ts",
+    "name": "connect: falha da GO grava "
+   },
+   {
+    "file": "supabase/functions/evolution-api/connect-go-token.test.ts",
+    "name": "connect: sem conexão cadastrada o histórico é ignorado e o connect segue normal"
+   },
+   {
+    "file": "supabase/functions/evolution-api/connect-go-token.test.ts",
     "name": "connect: tempo esgotado no /instance/connect → 200 + go_unreachable 504"
    },
    {
@@ -240631,6 +240799,22 @@
    {
     "file": "supabase/functions/get-sip-password/index.test.ts",
     "name": "rate limit por USUARIO pos-auth: conta comprometida trocando de IP -> 429"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "ramal próprio: atendente com credencial recebe ramal e senha DELE, não a compartilhada"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "erro da RPC: 503 com código estável e sem entregar nenhuma senha"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "a senha do atendente não vai para o log (nem no sucesso nem no erro)"
    },
    {
     "file": "supabase/functions/gmail-cron-sync/reauth-e-backoff.test.ts",
@@ -277736,6 +277920,7 @@
       "compara:src/pages/TwoFactorAuth.tsx",
       "compara:src/pages/VerifyEmail.tsx",
       "compara:supabase/functions/_shared/ai-usage.ts",
+      "compara:supabase/functions/_shared/qr-attempts.ts",
       "escreve:src/components/admin/MediaMigrationTool.tsx",
       "escreve:src/components/auth/ProtectedRoute.tsx",
       "escreve:src/components/inbox/location-picker/useAddressAutocomplete.ts",
@@ -278375,6 +278560,7 @@
       "compara:src/components/omnichannel/OmnichannelInbox.tsx",
       "compara:supabase/functions/_shared/evolution-webhook-handlers.ts",
       "compara:supabase/functions/connection-health-check/index.ts",
+      "compara:supabase/functions/evolution-webhook/index.ts",
       "escreve:supabase/functions/_shared/evolution-webhook-handlers.ts",
       "escreve:supabase/functions/evolution-api/index.ts",
       "escreve:supabase/functions/evolution-webhook/index.ts",
@@ -278568,6 +278754,10 @@
       "compara:src/hooks/inbox/conversationArchive.ts",
       "escreve:supabase/functions/gmail-send/index.ts"
      ],
+     "expired": [
+      "compara:src/pages/VerifyEmail.tsx",
+      "filtra:src/hooks/inbox/useQrAttempts.ts"
+     ],
      "not-found": [
       "escreve:src/hooks/inbox/useRealtimeInbox.ts"
      ],
@@ -278630,9 +278820,6 @@
      ],
      "calling": [
       "compara:src/lib/calls/adapters/CallEngine.ts"
-     ],
-     "expired": [
-      "compara:src/pages/VerifyEmail.tsx"
      ],
      "request_error": [
       "compara:supabase/functions/_shared/ai-usage.ts"
@@ -282936,6 +283123,7 @@
    "supabase/functions/_shared/evolution-types.ts",
    "supabase/functions/_shared/evolution-webhook-messages.ts",
    "supabase/functions/_shared/instance_pause.ts",
+   "supabase/functions/_shared/qr-attempts.ts",
    "supabase/functions/_shared/rate-limit-log.ts",
    "supabase/functions/_shared/request-policy.ts",
    "supabase/functions/_shared/talkx-reply.ts",
@@ -283007,6 +283195,7 @@
    "supabase/functions/fetch-link-preview/index.test.ts",
    "supabase/functions/fetch-link-preview/index.ts",
    "supabase/functions/get-mapbox-token/index.test.ts",
+   "supabase/functions/get-sip-password/index.ts",
    "supabase/functions/gmail-cron-sync/index.ts",
    "supabase/functions/gmail-cron-sync/reauth-e-backoff.test.ts",
    "supabase/functions/gmail-oauth/index.test.ts",
@@ -303376,7 +303565,7 @@
      "compara:src/components/omnichannel/OmnichannelInbox.tsx",
      "compara:supabase/functions/_shared/evolution-webhook-handlers.ts",
      "compara:supabase/functions/connection-health-check/index.ts",
-     "escreve:supabase/functions/_shared/evolution-webhook-handlers.ts"
+     "compara:supabase/functions/evolution-webhook/index.ts"
     ]
    },
    {
@@ -336171,7 +336360,7 @@
   },
   "src/components/connections/ConnectionAuditDialog.tsx": {
    "path": "src/components/connections/ConnectionAuditDialog.tsx",
-   "lines": 101,
+   "lines": 119,
    "exports": [
     "function ConnectionAuditDialog"
    ],
@@ -336192,7 +336381,7 @@
   },
   "src/components/connections/ConnectionCard.tsx": {
    "path": "src/components/connections/ConnectionCard.tsx",
-   "lines": 307,
+   "lines": 308,
    "exports": [
     "function ConnectionCard"
    ],
@@ -336336,6 +336525,16 @@
    "lines": 72,
    "exports": [
     "function ConnectionDisconnectDialog"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
+  "src/components/connections/ConnectionQrAttemptsTab.tsx": {
+   "path": "src/components/connections/ConnectionQrAttemptsTab.tsx",
+   "lines": 93,
+   "exports": [
+    "function ConnectionQrAttemptsTab"
    ],
    "errors": [
     " className="
@@ -336666,6 +336865,21 @@
     "filtra pela conexão e pelo dia de hoje",
     "showLabel=false esconde o texto e mantém só o ícone",
     "falha na leitura não renderiza selo nenhum e registra o erro"
+   ]
+  },
+  "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx": {
+   "path": "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+   "lines": 177,
+   "is_test": true,
+   "doc": "Aba \"Tentativas de QR\" do diálogo de auditoria (public.qr_attempts). O componente REAL é renderizado com o client Supabase falso e prova-se: - a aba só consulta quando é aberta (a trilha de auditoria segue sendo a padrão); - a consulta filtra por connection_id, pede só as colunas explícitas e pagina …",
+   "tests": [
+    "ConnectionAuditDialog — aba Tentativas de QR",
+    "não consulta qr_attempts enquanto a aba de auditoria está ativa",
+    "lista status em pt-BR, erro sanitizado e data; resumo de falhas; consulta pela conexão",
+    "estado vazio honesto quando não há tentativa nos últimos 30 dias",
+    "falha de leitura mostra erro, sem lista vazia nem resumo",
+    "paginação: 21 tentativas viram 2 páginas e a 2ª busca o range seguinte",
+    "sem connectionId a aba não consulta nada e mostra o vazio"
    ]
   },
   "src/components/connections/__tests__/ConnectionAuditDialog.test.tsx": {
@@ -397603,6 +397817,63 @@
     "invoke("
    ]
   },
+  "src/hooks/inbox/useQrAttempts.ts": {
+   "path": "src/hooks/inbox/useQrAttempts.ts",
+   "lines": 126,
+   "exports": [
+    "const QR_ATTEMPTS_PAGE_SIZE",
+    "type QrAttemptStatus",
+    "interface QrAttemptEntry",
+    "interface QrAttemptsPage",
+    "function qrAttemptStatusLabel",
+    "function fetchQrAttemptsPage",
+    "interface QrAttemptsState",
+    "function useQrAttempts"
+   ],
+   "tables": [
+    {
+     "table": "qr_attempts",
+     "op": "select"
+    },
+    {
+     "table": "qr_attempts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "qr_attempts": [
+     "connection_id",
+     "id",
+     "status"
+    ]
+   },
+   "enums": [
+    {
+     "name": "QrAttemptStatus",
+     "values": "pending | connected | expired | error"
+    }
+   ],
+   "params": [
+    {
+     "name": "QR_ATTEMPTS_PAGE_SIZE",
+     "value": "20"
+    },
+    {
+     "name": "QR_ATTEMPTS_COLUMNS",
+     "value": "'id, status, error_message, created_at'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "expired",
+     "kind": "filtra"
+    }
+   ],
+   "hooks": [
+    "useQrAttempts"
+   ]
+  },
   "src/hooks/inbox/useRealtimeInbox.ts": {
    "path": "src/hooks/inbox/useRealtimeInbox.ts",
    "lines": 414,
@@ -429656,7 +429927,7 @@
   },
   "supabase/functions/_shared/evolution-webhook-handlers.ts": {
    "path": "supabase/functions/_shared/evolution-webhook-handlers.ts",
-   "lines": 636,
+   "lines": 643,
    "exports": [
     "function handleConnectionUpdate",
     "function handleContactsUpsert",
@@ -429847,6 +430118,16 @@
     {
      "field": "status",
      "value": "connected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "connected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "qr_pending",
      "kind": "compara"
     },
     {
@@ -431201,6 +431482,60 @@
     "condição que a reescrita não pode perder."
    ],
    "doc": "IA-073 — números e condições preservados na reescrita. O modelo reescreve a mensagem do atendente antes do envio no WhatsApp. Nada garantia que preço, quantidade, prazo ou data sobrevivessem: \"R$ 45,90\" podia sair como \"R$ 54,90\" e a mensagem ia direto para o cliente. Aqui os números da mensagem ori …"
+  },
+  "supabase/functions/_shared/qr-attempts.ts": {
+   "path": "supabase/functions/_shared/qr-attempts.ts",
+   "lines": 85,
+   "exports": [
+    "type QrAttemptStatus",
+    "interface QrAttemptsDb",
+    "const QR_ERROR_MESSAGE_MAX",
+    "function qrErrorMessage",
+    "function recordQrAttempt",
+    "function recordQrAttemptForInstance"
+   ],
+   "tables": [
+    {
+     "table": "qr_attempts",
+     "op": "insert"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "whatsapp_connections": [
+     "id",
+     "instance_id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "QrAttemptStatus",
+     "values": "pending | connected | expired | error"
+    }
+   ],
+   "params": [
+    {
+     "name": "QR_ERROR_MESSAGE_MAX",
+     "value": "500"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "// Mesma regra de `connection-audit.ts`: NUNCA lança — o histórico é",
+    "observabilidade e não pode derrubar o pareamento. `error_message` é sempre uma",
+    "* Limite da coluna (`char_length(error_message) between 1 and 500`). */"
+   ],
+   "doc": "Histórico de tentativas de pareamento por QR (public.qr_attempts). Cada geração/desfecho de QR vira uma linha: pending (QR gerado), connected (pareado), expired (QR venceu sem leitura) ou error (falha ao gerar). Só o service_role escreve (as edges); admin/supervisor leem pela RLS. O purge de 30 dias …",
+   "uses_service_role": true
   },
   "supabase/functions/_shared/rate-limit-log.ts": {
    "path": "supabase/functions/_shared/rate-limit-log.ts",
@@ -433445,6 +433780,17 @@
     "sucesso NAO leva a guarda: o texto tem de ser gravado de qualquer forma"
    ]
   },
+  "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "doc": "Histórico de QR no webhook: o pareamento concluído (qr_pending -> connected) grava UMA linha 'connected' em qr_attempts; evento que não é pareamento (já conectado, desconectado normal) não grava nada. Run with: deno test --config scripts/ci/deno.json --frozen --allow-env supabase/functions/_shared/_ …",
+   "tests": [
+    "qr_pending -> open: grava tentativa ",
+    "open repetido com a conexão já conectada: não duplica o histórico",
+    "reconexão de conexão desconectada (sem QR em curso): não grava tentativa"
+   ]
+  },
   "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts": {
    "path": "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts",
    "lines": 79,
@@ -433785,6 +434131,25 @@
     "escapeOrFilterValue escapa aspas duplas embutidas",
     "escapeOrFilterValue escapa barra invertida sem deixar a aspa desprotegida",
     "escapeOrFilterValue deixa parênteses inertes depois de citado"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/qr-attempts.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "errors": [
+    "rede caiu"
+   ],
+   "rule_comments": [
+    "trunca a mensagem no limite da coluna e NUNCA lança (o pareamento não pode"
+   ],
+   "doc": "Histórico de QR (public.qr_attempts): o helper grava uma linha por tentativa, trunca a mensagem no limite da coluna e NUNCA lança (o pareamento não pode cair por causa de observabilidade). Run with: deno test --config scripts/ci/deno.json --frozen --allow-env supabase/functions/_shared/__tests__/qr- …",
+   "tests": [
+    "pending/connected/expired gravam só connection_id + status (sem error_message)",
+    "error grava a mensagem truncada em 500 e nunca vazia",
+    "nunca lança: erro do banco e exceção de rede são engolidos",
+    "por instância: resolve a conexão; instância desconhecida não grava nada",
+    "qrErrorMessage: código conhecido tem frase fixa; desconhecido cai no genérico"
    ]
   },
   "supabase/functions/_shared/__tests__/r2-api-016-webhook-status-envelope.test.ts": {
@@ -440095,11 +440460,12 @@
   },
   "supabase/functions/evolution-api/connect-go-token.test.ts": {
    "path": "supabase/functions/evolution-api/connect-go-token.test.ts",
-   "lines": 359,
+   "lines": 395,
    "is_test": true,
    "errors": [
     "connection refused",
-    "error sending request: dns error"
+    "error sending request: dns error",
+    "error sending request: dns error host=go.invalid"
    ],
    "role_checks": [
     "agent",
@@ -440108,6 +440474,9 @@
    "doc": "13/11 — QR quebrado em produção: POST evolution-api/connect respondia HTTP 500 genérico. Causa: fetch do fluxo GO sem proteção — AbortSignal.timeout (TimeoutError) e erro de rede (TypeError) subiam até o catch-all. Estes testes simulam as respostas da Evolution GO com fetch falso (sem rede) e provam …",
    "tests": [
     "connect: erro de rede/DNS na GO → 200 + go_unreachable (antes: 500 do catch-all)",
+    "connect: QR gerado grava tentativa ",
+    "connect: falha da GO grava ",
+    "connect: sem conexão cadastrada o histórico é ignorado e o connect segue normal",
     "connect: tempo esgotado no /instance/connect → 200 + go_unreachable 504",
     "connect: /instance/qr estoura o tempo (GO dorme 3 s no GetQr) → go_unreachable, sem lançar",
     "connect: QR lento numa instância já pareada (sessão morta) → go_unreachable e ZERO delete/create",
@@ -440290,7 +440659,7 @@
   },
   "supabase/functions/evolution-api/index.ts": {
    "path": "supabase/functions/evolution-api/index.ts",
-   "lines": 1772,
+   "lines": 1787,
    "exports": [
     "function isInstanceGonePayload",
     "function maintenanceWindowState",
@@ -440826,7 +441195,7 @@
   },
   "supabase/functions/evolution-webhook/index.ts": {
    "path": "supabase/functions/evolution-webhook/index.ts",
-   "lines": 358,
+   "lines": 366,
    "exports": [
     "interface EvolutionWebhookDeps",
     "function handleEvolutionWebhook"
@@ -440838,12 +441207,18 @@
     },
     {
      "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
      "op": "update"
     }
    ],
    "table_cols": {
     "whatsapp_connections": [
-     "instance_id"
+     "id",
+     "instance_id",
+     "status"
     ]
    },
    "rpc": [
@@ -440872,6 +441247,11 @@
      "field": "status",
      "value": "disconnected",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "qr_pending",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -441284,12 +441664,20 @@
   },
   "supabase/functions/get-sip-password/index.test.ts": {
    "path": "supabase/functions/get-sip-password/index.test.ts",
-   "lines": 98,
+   "lines": 166,
    "is_test": true,
    "params": [
     {
      "name": "USER",
      "value": "\"00000000-0000-4000-8000-000000000001\""
+    },
+    {
+     "name": "SEGREDO_PROPRIO",
+     "value": "\"senha-propria-do-atendente-XYZ\""
+    },
+    {
+     "name": "SEGREDO_COMPARTILHADO",
+     "value": "\"senha-compartilhada-ABC\""
     }
    ],
    "rule_comments": [
@@ -441303,15 +441691,20 @@
     "T15: porta vazia ou não-numérica cai no default (nunca NaN)",
     "T15: wsPort sai como número (o front tipa number)",
     "rate limit (IP) nega antes de autenticar -> 429 sem entregar a senha",
-    "rate limit por USUARIO pos-auth: conta comprometida trocando de IP -> 429"
+    "rate limit por USUARIO pos-auth: conta comprometida trocando de IP -> 429",
+    "ramal próprio: atendente com credencial recebe ramal e senha DELE, não a compartilhada",
+    "sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)",
+    "erro da RPC: 503 com código estável e sem entregar nenhuma senha",
+    "a senha do atendente não vai para o log (nem no sucesso nem no erro)"
    ]
   },
   "supabase/functions/get-sip-password/index.ts": {
    "path": "supabase/functions/get-sip-password/index.ts",
-   "lines": 95,
+   "lines": 129,
    "exports": [
     "function provisionamentoSip",
     "interface GetSipCallerClient",
+    "interface SipCredential",
     "interface GetSipPasswordDeps",
     "function handleGetSipPassword"
    ],
@@ -441327,12 +441720,16 @@
      "user_id"
     ]
    },
+   "rpc": [
+    "get_voip_profile_credentials"
+   ],
    "env": [
     "SIP_PASSWORD"
    ],
    "rule_comments": [
     "teste exercitar o gate de rate limit sem tocar rede."
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/gmail-cron-sync/index.ts": {
    "path": "supabase/functions/gmail-cron-sync/index.ts",
@@ -459677,10 +460074,35 @@
   }
  },
  "git": {
-  "sha": "d87e6d835227ff5b9b5795dc6d542049499f4602",
+  "sha": "10a6bbddf94976e9bf20e1f79f3ae016123d44e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "10a6bbdd",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(voip): integrar ramal por atendente e histórico de QR (#3757)",
+    "files": [
+     "ESTADO.md",
+     "docs/DB-INVENTORY.md",
+     "src/components/connections/ConnectionAuditDialog.tsx",
+     "src/components/connections/ConnectionCard.tsx",
+     "src/components/connections/ConnectionQrAttemptsTab.tsx",
+     "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
+     "src/hooks/inbox/useQrAttempts.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
+     "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
+     "supabase/functions/_shared/evolution-webhook-handlers.ts",
+     "supabase/functions/_shared/qr-attempts.ts",
+     "supabase/functions/evolution-api/connect-go-token.test.ts",
+     "supabase/functions/evolution-api/index.ts",
+     "supabase/functions/evolution-webhook/index.ts",
+     "supabase/functions/get-sip-password/index.test.ts",
+     "supabase/functions/get-sip-password/index.ts"
+    ]
+   },
    {
     "sha": "d87e6d83",
     "date": "2026-12-09",
@@ -460692,31 +461114,15 @@
     "files": [
      "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
     ]
-   },
-   {
-    "sha": "7b86c92d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXSettings.tsx",
-     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-     "src/components/talkx/__tests__/TalkXOptoutKeywordsCard.test.tsx",
-     "src/components/talkx/__tests__/talkxOptoutKeywords.test.ts",
-     "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
-     "src/components/talkx/tracking/talkxOptoutKeywords.ts",
-     "src/hooks/integrations/useTalkXOptoutKeywords.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    6
+    7
    ],
    [
-    "docs/talkx/ESTADOS.md",
+    "docs/DB-INVENTORY.md",
     5
    ],
    [
@@ -460724,7 +461130,7 @@
     5
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "docs/talkx/ESTADOS.md",
     4
    ],
    [
@@ -460742,6 +461148,10 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "ESTADO.md",
+    2
    ],
    [
     "docs/agentes/banco.md",
@@ -460785,10 +461195,6 @@
    ],
    [
     "docs/pendencias/ca-digo-morto-de-ui-c16.md",
-    2
-   ],
-   [
-    "src/components/talkx/TalkXSuppression.tsx",
     2
    ]
   ]

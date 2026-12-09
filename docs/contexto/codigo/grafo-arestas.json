@@ -1411,9 +1411,11 @@
    "src/lib/utils.ts"
   ],
   "src/components/connections/ConnectionAuditDialog.tsx": [
+   "src/components/connections/ConnectionQrAttemptsTab.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/tabs.tsx",
    "src/hooks/inbox/useConnectionAuditLogs.ts"
   ],
   "src/components/connections/ConnectionCapabilitiesDialog.tsx": [
@@ -1448,6 +1450,11 @@
   "src/components/connections/ConnectionDisconnectDialog.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx"
+  ],
+  "src/components/connections/ConnectionQrAttemptsTab.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/hooks/inbox/useQrAttempts.ts"
   ],
   "src/components/connections/ConnectionQueuesDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -9931,6 +9938,9 @@
    "src/lib/aiRequest/context.ts",
    "src/lib/clipboard.ts"
   ],
+  "src/hooks/inbox/useQrAttempts.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/inbox/useRealtimeInbox.ts": [
    "src/adapters/inboxAdapter.ts",
    "src/hooks/auth/useAuth.tsx",
@@ -12016,7 +12026,8 @@
    "supabase/functions/_shared/evolution-helpers.ts",
    "supabase/functions/_shared/evolution-types.ts",
    "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
-   "supabase/functions/_shared/notification-events.ts"
+   "supabase/functions/_shared/notification-events.ts",
+   "supabase/functions/_shared/qr-attempts.ts"
   ],
   "supabase/functions/_shared/evolution-webhook-messages.ts": [
    "supabase/functions/_shared/ai-feature-flags.ts",
@@ -12115,6 +12126,9 @@
   ],
   "supabase/functions/_shared/providers/types.ts": [
    "supabase/functions/_shared/messaging/evolution-go.ts"
+  ],
+  "supabase/functions/_shared/qr-attempts.ts": [
+   "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/_shared/request-policy.ts": [
    "supabase/functions/_shared/rate-limit-log.ts",
@@ -12491,6 +12505,7 @@
    "supabase/functions/_shared/evolution-sync-actions.ts",
    "supabase/functions/_shared/instance-pause-actions.ts",
    "supabase/functions/_shared/instance_pause.ts",
+   "supabase/functions/_shared/qr-attempts.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -12508,6 +12523,7 @@
    "supabase/functions/_shared/evolution-webhook-handlers.ts",
    "supabase/functions/_shared/evolution-webhook-messages.ts",
    "supabase/functions/_shared/hmac-validation.ts",
+   "supabase/functions/_shared/qr-attempts.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],

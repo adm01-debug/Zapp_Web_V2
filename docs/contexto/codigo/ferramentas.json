@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4880)",
+   "TypeScript (4886)",
    "Markdown (4016)",
    "SQL (3165)",
    "JSON (1940)",
@@ -1370,7 +1370,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 313
+   "linhas": 319
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -2990,7 +2990,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 164
+    "ocorrencias": 165
    },
    {
     "papel": "status",

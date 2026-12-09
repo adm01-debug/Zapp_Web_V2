@@ -453,6 +453,7 @@
     "usePurchaseSignals",
     "usePurgeGmailAccountData",
     "usePushNotifications",
+    "useQrAttempts",
     "useQuarantineForMessage",
     "useQuarantineMedia",
     "useQueries",
@@ -1087,6 +1088,7 @@
     "usePurchaseSignals",
     "usePurgeGmailAccountData",
     "usePushNotifications",
+    "useQrAttempts",
     "useQuarantineForMessage",
     "useQuarantineMedia",
     "useQueueGoalAlerts",
@@ -1398,6 +1400,7 @@
     "playbooks",
     "products",
     "profiles",
+    "qr_attempts",
     "query_telemetry",
     "queue_goals",
     "queue_members",
@@ -1746,7 +1749,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1772
+   "arquivos_puxados": 1774
   },
   {
    "protegida": false,
@@ -4703,6 +4706,7 @@
     "useNotificationSettings",
     "useOfflineCache",
     "usePublishIncomingAlertIdentity",
+    "useQrAttempts",
     "useQuery",
     "useQueryClient",
     "useQueues",
@@ -4741,6 +4745,7 @@
     "useNotificationSettings",
     "useOfflineCache",
     "usePublishIncomingAlertIdentity",
+    "useQrAttempts",
     "useQueues",
     "useRealtimeMessages",
     "useRealtimeNotifications",
@@ -4762,6 +4767,7 @@
     "messages",
     "number_reputation",
     "profiles",
+    "qr_attempts",
     "queue_members",
     "queues",
     "user_roles",
@@ -4800,7 +4806,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 123
   },
   {
    "id": "contacts",
@@ -9719,6 +9725,7 @@
     "usePurchaseSignals",
     "usePurgeGmailAccountData",
     "usePushNotifications",
+    "useQrAttempts",
     "useQuarantineForMessage",
     "useQuarantineMedia",
     "useQueries",
@@ -10319,6 +10326,7 @@
     "usePurchaseSignals",
     "usePurgeGmailAccountData",
     "usePushNotifications",
+    "useQrAttempts",
     "useQuarantineForMessage",
     "useQuarantineMedia",
     "useQueueGoalMetrics",
@@ -10613,6 +10621,7 @@
     "playbooks",
     "products",
     "profiles",
+    "qr_attempts",
     "query_telemetry",
     "queue_goals",
     "queue_members",
@@ -10954,7 +10963,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1675
+   "arquivos_puxados": 1677
   },
   {
    "id": "team-chat",
