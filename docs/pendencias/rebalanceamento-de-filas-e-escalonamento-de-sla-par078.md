@@ -1,6 +1,6 @@
 # PAR-078 — Rebalanceamento de filas e escalonamento de SLA
 
-- **Estado**: PARCIAL (07/12/2026) — a função `run_queue_rebalance()` **funciona em produção** (provado por REST: `{"absent":0,"enabled":true,"overloaded":0,"inactive_minutes":30}`); o que falta é (a) aplicar `20261129210100` + `20261130170000` para o cron parar de falhar com `authentication_required` e (b) acompanhar a execução pelo painel, agora que a RPC `queue_rebalance_cron_runs` e a lista de jobs observados passaram a mostrar a prova
+- **Estado**: ✅ IMPLEMENTADO (verificado em produção em 08/12/2026) — `run_queue_rebalance()` funciona e o **cron parou de falhar**: `cron.job_run_details` mostra 1022 falhas entre 01/12 00h e 05/12 20h e, depois disso, **1235 execuções `succeeded` seguidas** (a última em 08/12 20h), sem nenhuma nova falha. A `authentication_required` foi eliminada pela `20261204240000_run_queue_rebalance_tick.sql` (wrapper `SECURITY INVOKER`), não pela `20261129210100` — ver a seção "Correcao do tick" abaixo; a `20261129210100` **nunca foi aplicada e não é necessária**. As quatro migrations do item estão no ledger (`20261129130000`, `20261130170000`, `20261204240000`, `20261207010000`) e a RPC `queue_rebalance_cron_runs()` responde sob o gate `admin_required`, alimentando o painel de reatribuição
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -76,10 +76,12 @@ Nenhuma registrada.
 
 ### O que falta para considerar 100%
 
-- ~~Aplicar a migration em produção~~ — aplicada (ledger `20261129130000`, `cron.job` `run_queue_rebalance` ativo); **o job falha em 100% das execuções** com `authentication_required`.
-  - Causa 1 (03/12/2026): o `postgres` do Supabase Cloud não é superusuário, então o cron não passa na guarda de contatos → corrigido trocando o comando do job para entrar como `service_role` (`20261129210100`).
-  - Causa 2 (03/12/2026, medida em produção com transação revertida): `resolve_contact_guard_actor()` continua sem `EXECUTE` para `service_role` (o `REVOKE ... FROM service_role` de `20260930460000`) → `permission denied for function resolve_contact_guard_actor`. Com o grant, o caminho completo do cron devolve `{"absent": 0, "enabled": true, "overloaded": 5, "inactive_minutes": 30}` sem erro. Correção: `20261130170000_par078_grant_guard_exec_para_cron.sql`.
-  - Depois do apply das duas: conferir `cron.job_run_details` com `status = 'succeeded'` em execuções seguidas.
+~~**Nada.**~~ Fechado em 08/12/2026 com leitura direta de `cron.job_run_details`.
+
+- ~~Aplicar a migration em produção~~ — aplicada (ledger `20261129130000`, `20261130170000`, `20261204240000`, `20261207010000`); `cron.job` `run_queue_rebalance` (jobid 43) ativo a cada 5 min, **sem falha desde 05/12 20h**.
+  - Causa 1 (03/12/2026): o `postgres` do Supabase Cloud não é superusuário, então o cron não passa na guarda de contatos.
+  - Causa 2 (03/12/2026, medida em produção com transação revertida): `resolve_contact_guard_actor()` continua sem `EXECUTE` para `service_role` (o `REVOKE ... FROM service_role` de `20260930460000`). Correção: `20261130170000_par078_grant_guard_exec_para_cron.sql` — aplicada.
+  - **Fechamento**: `20261204240000` (wrapper `SECURITY INVOKER` + `cron.alter_job`) é o que eliminou a `authentication_required`; o job passou a `succeeded` de forma contínua e o painel lê a prova por `queue_rebalance_cron_runs()`.
 - Não foi criada a **edge `queue-rebalance`** citada na auditoria: a automação ficou no banco, que é onde as RPCs de reatribuição já vivem. Edge function só se for necessário acionar de fora do banco.
 - `sla_history` do critério de aceite: o histórico de reatribuição já está em `conversation_events`; o histórico de SLA está em `sla_alert_events` + `sla_violations` (SLA-ESC). Não há tabela `sla_history` no repositório — decidir se vale criar antes de duplicar dado.
 
@@ -107,3 +109,21 @@ nem listava o job.
 
 **Ordem de apply em producao:** `20261204240000` (#3726) e depois
 `20261207010000` (esta). Até lá o painel mostra "nenhuma execucao registrada".
+
+---
+
+## Fechamento (08/12/2026) — o job esta verde em producao
+
+Leitura direta de `cron.job_run_details` (somente leitura) em 08/12/2026 20h:
+
+| Medida | Valor |
+|---|---|
+| Job | `run_queue_rebalance` — jobid 43, `*/5 * * * *`, comando `SELECT public.run_queue_rebalance_tick()` |
+| Falhas | 1022, janela de 01/12 00h a 05/12 20h (todas `authentication_required` / `connection failed`) |
+| Sucessos | **1235, de 04/12 13h ate 08/12 20h**, sem nenhuma falha depois de 05/12 20h |
+| Migrations no ledger | `20261129130000`, `20261130170000`, `20261204240000`, `20261207010000` |
+| Painel | `public.queue_rebalance_cron_runs(p_limit)` existe e responde sob `admin_required` |
+
+O que **nao** foi feito e nao e necessario: a `20261129210100_par078_cron_rebalance_como_service_role.sql`. Ela foi substituida pela `20261204240000` e nunca entrou no ledger — o motivo esta na secao "Correcao do tick".
+
+Pendencia residual, fora do escopo deste item: criar uma tabela `sla_history` continua em aberto (o dado ja vive em `conversation_events` + `sla_alert_events` + `sla_violations`); nao duplicar sem decisao de produto.
