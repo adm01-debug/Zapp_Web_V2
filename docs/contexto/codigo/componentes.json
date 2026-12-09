@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 977,
+ "total": 978,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -5014,9 +5014,10 @@
     "EmailComposer"
    ],
    "export_default": null,
-   "linhas": 583,
+   "linhas": 641,
    "dominio": "components/gmail",
    "hooks_locais": [
+    "useEmailSignatures",
     "useGmail"
    ],
    "tabelas": [],
@@ -5035,7 +5036,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -11435,6 +11436,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/settings/EmailSignaturesSettings.tsx",
+   "exports": [
+    "EmailSignaturesSettings"
+   ],
+   "export_default": null,
+   "linhas": 234,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useEmailSignatures"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/settings/FollowUpExecutionsHistory.tsx",
    "exports": [
     "FollowUpExecutionsHistory"
@@ -11625,7 +11642,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 314,
+   "linhas": 321,
    "dominio": "components/settings",
    "hooks_locais": [
     "useOnboarding",
@@ -14164,7 +14181,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -14214,7 +14231,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 247,
+   "usado_por": 248,
    "orfao": false
   },
   {
@@ -14251,7 +14268,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 445,
+   "usado_por": 446,
    "orfao": false
   },
   {
@@ -14717,7 +14734,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -14731,7 +14748,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "orfao": false
   },
   {
@@ -15117,7 +15134,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 93,
+   "usado_por": 94,
    "orfao": false
   },
   {

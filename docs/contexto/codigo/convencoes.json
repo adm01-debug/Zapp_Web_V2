@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (932)",
+   "src/components (933)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (509)",
+   "src/hooks (510)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2306)",
+   "co-localizado (__tests__) (2308)",
    "outro (264)",
    "co-localizado (*.test) (220)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 76,
  "extensao_componentes": [
-  ".tsx (977)"
+  ".tsx (978)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)",
+   "chore(db): sincronizar artefatos derivados do banco (#3769)",
    "fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)",
    "feat(voip): integrar ramal por atendente e histórico de QR (#3757)",
-   "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)",
-   "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)",
-   "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)"
+   "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

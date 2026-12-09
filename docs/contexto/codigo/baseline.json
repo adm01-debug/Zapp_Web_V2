@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6392e5d256ba26cf897fef9a07fc62711b41730",
+  "commit": "3f8f2d10bcc26c61465ab494d3c8a923bfb8b3f1",
   "branch": "main",
-  "data_commit": "2026-12-09T10:52:40Z",
+  "data_commit": "2026-12-09T12:26:52Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3f8f2d10",
+    "data": "2026-12-09",
+    "assunto": "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)"
+   },
+   {
+    "sha": "c69e92c6",
+    "data": "2026-12-09",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3769)"
+   },
    {
     "sha": "b6392e5d",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "33b14cd5",
     "data": "2026-12-07",
     "assunto": "fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)"
-   },
-   {
-    "sha": "ae1776eb",
-    "data": "2026-12-07",
-    "assunto": "Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)"
-   },
-   {
-    "sha": "18ac8b5c",
-    "data": "2026-12-07",
-    "assunto": "Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)"
    }
   ],
-  "arquivos_mudados_7d": 1337,
+  "arquivos_mudados_7d": 1248,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 573
+    "mudancas": 571
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 206
+    "mudancas": 208
    },
    {
     "pasta": "src/components/contacts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "ESTADO.md",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -219,18 +219,18 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 14
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
@@ -247,14 +247,10 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/copilot-live/index.test.ts",
     "mudancas": 8
    },
    {
@@ -274,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 7
    },
@@ -294,18 +286,26 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/scorecard.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 282
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 9
+    "commits": 10
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15342,
-  "arquivos_codigo": 5544,
-  "linhas_codigo": 1018678,
+  "arquivos_total": 15346,
+  "arquivos_codigo": 5548,
+  "linhas_codigo": 1019459,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 977,
-  "hooks": 596,
+  "componentes": 978,
+  "hooks": 597,
   "edge_functions": 95,
   "tabelas": 238,
   "migrations": 1259,
   "cron_jobs": 49,
-  "testes": 3062,
+  "testes": 3064,
   "workflows": 26,
   "scripts": 466,
   "docs_md": 4016
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2464,
-   "linhas": 416278
+   "arquivos": 2466,
+   "linhas": 416794
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1178,
-   "linhas": 187116
+   "arquivos": 1180,
+   "linhas": 187381
   },
   "src/i18n": {
    "arquivos": 2,

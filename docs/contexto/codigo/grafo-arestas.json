@@ -2988,11 +2988,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/hooks/integrations/useEmailSignatures.ts",
    "src/hooks/integrations/useGmail.ts",
    "src/lib/emailAttachments.ts",
    "src/lib/emailComposeFormat.ts",
    "src/lib/emailDraftSession.ts",
    "src/lib/emailErrorState.ts",
+   "src/lib/emailHtml.ts",
    "src/lib/emailRecipients.ts",
    "src/lib/emailRichText.ts"
   ],
@@ -6567,6 +6569,17 @@
    "src/components/ui/switch.tsx",
    "src/hooks/system/useConnectionAlertPreferences.ts"
   ],
+  "src/components/settings/EmailSignaturesSettings.tsx": [
+   "src/components/gmail/EmailRichTextEditor.tsx",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/integrations/useEmailSignatures.ts",
+   "src/lib/emailHtml.ts"
+  ],
   "src/components/settings/FollowUpExecutionsHistory.tsx": [
    "src/components/ui/GenericEmptyState.tsx",
    "src/components/ui/badge.tsx",
@@ -6699,6 +6712,7 @@
    "src/components/settings/AutomationSettings.tsx",
    "src/components/settings/CSATAutoConfig.tsx",
    "src/components/settings/ChatbotL1Config.tsx",
+   "src/components/settings/EmailSignaturesSettings.tsx",
    "src/components/settings/FollowUpSequences.tsx",
    "src/components/settings/GlobalSettingsSection.tsx",
    "src/components/settings/IntegrationKeysSection.tsx",
@@ -10042,6 +10056,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/utils/fileExtensions.ts"
+  ],
+  "src/hooks/integrations/useEmailSignatures.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useEmailThreadForContact.ts": [
    "src/integrations/supabase/client.ts"

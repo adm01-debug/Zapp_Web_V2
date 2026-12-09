@@ -230,6 +230,7 @@
     "useEditor",
     "useEffect",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEmergencyStop",
@@ -889,6 +890,7 @@
     "useDownloadPermission",
     "useEditTeamMessage",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEmergencyStop",
@@ -1366,6 +1368,7 @@
     "email_attachments",
     "email_labels",
     "email_messages",
+    "email_signatures",
     "email_threads",
     "favorite_contacts",
     "feature_flags",
@@ -1749,7 +1752,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1774
+   "arquivos_puxados": 1776
   },
   {
    "protegida": false,
@@ -5555,6 +5558,7 @@
     "useEditor",
     "useEffect",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEvaluatedFeatureFlags",
@@ -5594,6 +5598,7 @@
     "useConversationTabCounts",
     "useDownloadPermission",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEvaluatedFeatureFlags",
@@ -5625,6 +5630,7 @@
     "email_attachments",
     "email_labels",
     "email_messages",
+    "email_signatures",
     "email_threads",
     "feature_flags",
     "messages",
@@ -5668,7 +5674,7 @@
     "supervisor",
     "toolbar"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 111
   },
   {
    "id": "evolution-monitor",
@@ -5802,6 +5808,7 @@
     "useDownloadPermission",
     "useEditor",
     "useEffect",
+    "useEmailSignatures",
     "useGmail",
     "useGmailLabelsManagement",
     "useId",
@@ -5829,6 +5836,7 @@
    "hooks_locais": [
     "useAuth",
     "useDownloadPermission",
+    "useEmailSignatures",
     "useGmail",
     "useGmailLabelsManagement",
     "useMessageUpdateBatcher",
@@ -5848,6 +5856,7 @@
     "email_attachments",
     "email_labels",
     "email_messages",
+    "email_signatures",
     "email_threads",
     "messages",
     "profiles",
@@ -5875,7 +5884,7 @@
     "status",
     "toolbar"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 81
   },
   {
    "id": "gmail-webhook",
@@ -7241,6 +7250,7 @@
     "useEditor",
     "useEffect",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEmergencyStop",
@@ -7474,6 +7484,7 @@
     "useDiscountGuardrail",
     "useDownloadPermission",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEmergencyStop",
@@ -7638,6 +7649,7 @@
     "email_attachments",
     "email_labels",
     "email_messages",
+    "email_signatures",
     "email_threads",
     "favorite_contacts",
     "feature_flags",
@@ -7781,7 +7793,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 562
+   "arquivos_puxados": 563
   },
   {
    "id": "omnichannel",
@@ -8489,7 +8501,9 @@
     "useCustomShortcuts",
     "useDensity",
     "useDeviceDetection",
+    "useEditor",
     "useEffect",
+    "useEmailSignatures",
     "useEvolutionApi",
     "useEvolutionApiCore",
     "useEvolutionGroups",
@@ -8547,6 +8561,7 @@
     "useCustomShortcuts",
     "useDensity",
     "useDeviceDetection",
+    "useEmailSignatures",
     "useEvolutionApi",
     "useEvolutionApiCore",
     "useEvolutionGroups",
@@ -8593,6 +8608,7 @@
     "connection_alert_preferences",
     "contacts",
     "csat_auto_config",
+    "email_signatures",
     "followup_executions",
     "followup_sequences",
     "followup_steps",
@@ -8650,9 +8666,10 @@
     "system",
     "tab",
     "tablist",
+    "toolbar",
     "user"
    ],
-   "arquivos_puxados": 172
+   "arquivos_puxados": 176
   },
   {
    "id": "sla",
@@ -9515,6 +9532,7 @@
     "useEditor",
     "useEffect",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEmergencyStop",
@@ -10140,6 +10158,7 @@
     "useDownloadPermission",
     "useEditTeamMessage",
     "useEmailContactContext",
+    "useEmailSignatures",
     "useEmailThreadForContact",
     "useEmailThreadListQuery",
     "useEmergencyStop",
@@ -10588,6 +10607,7 @@
     "email_attachments",
     "email_labels",
     "email_messages",
+    "email_signatures",
     "email_threads",
     "favorite_contacts",
     "feature_flags",
@@ -10963,7 +10983,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1677
+   "arquivos_puxados": 1679
   },
   {
    "id": "team-chat",

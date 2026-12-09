@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b6392e5d256ba26cf897fef9a07fc62711b41730",
+  "sha": "3f8f2d10bcc26c61465ab494d3c8a923bfb8b3f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 10:59 UTC",
-  "files_total": 15191,
-  "code_files": 8683,
-  "code_lines": 1312050
+  "generated_at": "2026-12-09 13:10 UTC",
+  "files_total": 15195,
+  "code_files": 8687,
+  "code_lines": 1312831
  },
  "version": "1.3.2",
- "facts_hash": "73df41772a7909f6",
+ "facts_hash": "596386ff1236dedb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3166,
-   ".tsx": 2668,
-   ".ts": 2213,
+   ".tsx": 2671,
+   ".ts": 2214,
    ".mjs": 509,
    ".py": 125,
    ".cjs": 19,
@@ -79583,7 +79583,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2466,
+  "components_count": 2468,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -81188,6 +81188,10 @@
    {
     "name": "useCustomEmojis",
     "file": "src/hooks/integrations/useCustomEmojis.ts"
+   },
+   {
+    "name": "useEmailSignatures",
+    "file": "src/hooks/integrations/useEmailSignatures.ts"
    },
    {
     "name": "useEmailThreadForContact",
@@ -83317,8 +83321,8 @@
   },
   {
    "module": "src/components",
-   "files": 2464,
-   "lines": 416278,
+   "files": 2466,
+   "lines": 416794,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83665,8 +83669,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1178,
-   "lines": 187116,
+   "files": 1180,
+   "lines": 187381,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -83711,6 +83715,7 @@
     "email_attachments",
     "email_labels",
     "email_messages",
+    "email_signatures",
     "email_threads",
     "favorite_contacts",
     "feature_flags",
@@ -86234,6 +86239,20 @@
      "supabase/functions/gmail-sync/index.ts"
     ]
    },
+   "email_signatures": {
+    "select": [
+     "src/hooks/integrations/useEmailSignatures.ts"
+    ],
+    "insert": [
+     "src/hooks/integrations/useEmailSignatures.ts"
+    ],
+    "update": [
+     "src/hooks/integrations/useEmailSignatures.ts"
+    ],
+    "delete": [
+     "src/hooks/integrations/useEmailSignatures.ts"
+    ]
+   },
    "email_threads": {
     "select": [
      "src/components/admin/GmailWebhookMonitor.tsx",
@@ -88379,6 +88398,10 @@
     "subject",
     "thread_id",
     "to_addresses"
+   ],
+   "email_signatures": [
+    "id",
+    "is_default"
    ],
    "email_threads": [
     "contact_id",
@@ -92367,7 +92390,6 @@
    "crisis_room_alerts",
    "decrypted_secrets",
    "edge_rate_limits",
-   "email_signatures",
    "entity_versions",
    "hermes_change_log",
    "link_preview_cache_metrics",
@@ -93579,6 +93601,11 @@
     "file": "src/components/settings/AutoCloseSettings.tsx",
     "field": "inactivity-hours",
     "rules": "type=number, min=1, max=168"
+   },
+   {
+    "file": "src/components/settings/EmailSignaturesSettings.tsx",
+    "field": "email-signature-name",
+    "rules": "max"
    },
    {
     "file": "src/components/settings/SoundCustomizationPanel.tsx",
@@ -94811,6 +94838,11 @@
     "file": "src/hooks/integrations/useCatalogRecentSends.ts",
     "name": "CATALOG_SEND_EVENTS_KEY",
     "values": "'catalog-send-events'"
+   },
+   {
+    "file": "src/hooks/integrations/useEmailSignatures.ts",
+    "name": "EMAIL_SIGNATURES_QUERY_KEY",
+    "values": "'email-signatures'"
    },
    {
     "file": "src/hooks/integrations/useEmailThreadForContact.ts",
@@ -100929,6 +100961,10 @@
    },
    {
     "file": "src/components/settings/ConnectionAlertPreferences.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/settings/EmailSignaturesSettings.tsx",
     "msg": " className="
    },
    {
@@ -109430,6 +109466,10 @@
    {
     "file": "src/hooks/integrations/useCustomEmojis.ts",
     "text": "funciona só para admin — o atendente comum recebia erro de permissão."
+   },
+   {
+    "file": "src/hooks/integrations/useEmailSignatures.ts",
+    "text": "Cada usuário tem várias assinaturas e no máximo uma padrão (índice único parcial)."
    },
    {
     "file": "src/hooks/integrations/useEvolutionApi.ts",
@@ -124243,6 +124283,11 @@
     "value": "'miniGameHighScores'"
    },
    {
+    "file": "src/components/gmail/EmailComposer.tsx",
+    "name": "NO_SIGNATURE",
+    "value": "'__none__'"
+   },
+   {
     "file": "src/components/gmail/GmailInboxView.tsx",
     "name": "SEARCH_DEBOUNCE_MS",
     "value": "300"
@@ -126231,6 +126276,11 @@
     "file": "src/hooks/integrations/useCustomEmojis.ts",
     "name": "CUSTOM_EMOJIS_PAGE_SIZE",
     "value": "500"
+   },
+   {
+    "file": "src/hooks/integrations/useEmailSignatures.ts",
+    "name": "EMAIL_SIGNATURE_MAX_HTML",
+    "value": "20000"
    },
    {
     "file": "src/hooks/integrations/useExternalEvolution.ts",
@@ -147096,6 +147146,12 @@
     "body": "const value = (name ?? '').trim(); if (value.length === 0) { return { ok: false, value: '', error: 'Informe um nome para o filtro.' }; } if (value.length > PRESET_NAME_MAX_LENGTH) { return { ok: false, value, error: `O nome deve ter no máximo ${PRESET_NAME_MAX_LENGTH} caracteres.`, }; } if (CONTROL_CHARS.test(value)) { return { ok: false, value, error: 'O nome contém caracteres inválidos.' }; } const duplicated = presets.some( (p) => p.id !== ignoreId && (p.name ?? '').trim().toLowerCase() === v …"
    },
    {
+    "file": "src/hooks/integrations/useEmailSignatures.ts",
+    "name": "invalidate",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: EMAIL_SIGNATURES_QUERY_KEY });"
+   },
+   {
     "file": "src/hooks/integrations/useGmail.ts",
     "name": "shouldRetryGmailSync",
     "params": "failureCount: number, error: unknown",
@@ -167527,6 +167583,14 @@
    },
    {
     "file": "src/components/gmail/__tests__/EmailComposer.test.tsx",
+    "name": "assinatura padrão: aplicada uma vez no envio, com separador, e removível no seletor"
+   },
+   {
+    "file": "src/components/gmail/__tests__/EmailComposer.test.tsx",
+    "name": "assinatura padrão não é aplicada sobre rascunho restaurado"
+   },
+   {
+    "file": "src/components/gmail/__tests__/EmailComposer.test.tsx",
     "name": "modo reply: handleSend chama replyEmail.mutateAsync com thread_id"
    },
    {
@@ -186890,6 +186954,54 @@
     "name": "nao tem violacao de acessibilidade"
    },
    {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "EmailSignaturesSettings"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "estado de carregamento mostra skeleton acessível"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "estado vazio: avisa que não há assinatura e oferece criar"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "erro de leitura: mensagem em PT-BR e botão que refaz a consulta"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "lista mostra badge Padrão e "
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "definir como padrão chama a mutation com o id e avisa o usuário"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "definir como padrão com conflito mostra o erro traduzido"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "nome em branco bloqueia o salvar e não chama o banco"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "salvar grava HTML sanitizado (sem script nem handler inline)"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "HTML acima de 20000 caracteres é recusado com mensagem"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "editar chama update com o id da assinatura"
+   },
+   {
+    "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+    "name": "excluir pede confirmação antes de remover"
+   },
+   {
     "file": "src/components/settings/__tests__/FollowUpSequences.a11y.test.tsx",
     "name": "FollowUpSequences — acessibilidade dos controles"
    },
@@ -187599,7 +187711,7 @@
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
-    "name": "staff: percorrer os grupos expoe as 17 abas, sem aba orfa e sem duplicata"
+    "name": "staff: percorrer os grupos expoe as 18 abas, sem aba orfa e sem duplicata"
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
@@ -187624,6 +187736,10 @@
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
     "name": "o painel monta sem guard de staff (agente ve o proprio DevicesPanel)"
+   },
+   {
+    "file": "src/components/settings/__tests__/SettingsView.test.tsx",
+    "name": "a aba Assinatura de e-mail e pessoal: monta para o agente sem guard de staff"
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
@@ -215500,6 +215616,34 @@
    {
     "file": "src/hooks/integrations/__tests__/useCustomEmojis.uploadUid.test.tsx",
     "name": "Escape durante o Salvar não remove o objeto: a linha criada aponta para o objeto existente"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+    "name": "useEmailSignatures"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+    "name": "lista as assinaturas e expõe a padrão"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+    "name": "erro de leitura vira isError (não "
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+    "name": "create grava nome aparado e HTML, sem enviar user_id"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+    "name": "setDefault desmarca a padrão atual ANTES de marcar a nova"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+    "name": "setDefault com conflito 23505 devolve a padrão anterior e propaga o erro"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+    "name": "remove exclui pelo id e propaga erro de exclusão"
    },
    {
     "file": "src/hooks/integrations/__tests__/useEmailThreadForContact.test.tsx",
@@ -343741,7 +343885,7 @@
   },
   "src/components/gmail/EmailComposer.tsx": {
    "path": "src/components/gmail/EmailComposer.tsx",
-   "lines": 583,
+   "lines": 641,
    "exports": [
     "function EmailComposer"
    ],
@@ -343753,6 +343897,12 @@
     "Não foi possível confirmar o resultado do envio. Confira a pasta Enviados antes de tentar novamente.",
     "Não foi possível descartar o rascunho remoto. A composição e o rascunho local foram mantidos.",
     "Revise os destinatários inválidos: ${invalid.join("
+   ],
+   "params": [
+    {
+     "name": "NO_SIGNATURE",
+     "value": "'__none__'"
+    }
    ],
    "side_effects": [
     "sendEmail"
@@ -343811,7 +343961,7 @@
   },
   "src/components/gmail/__tests__/EmailComposer.atalhoAssunto.test.tsx": {
    "path": "src/components/gmail/__tests__/EmailComposer.atalhoAssunto.test.tsx",
-   "lines": 94,
+   "lines": 98,
    "is_test": true,
    "doc": "R2-COM-008 (#486) — o atalho do compositor (Ctrl/Cmd+Enter no editor) ignorava a exigência de assunto aplicada ao botão Enviar: o botão ficava desabilitado com o assunto vazio, mas o atalho chamava o mesmo `handleSend`, que só conferia o destinatário. O teste renderiza o compositor REAL, digita no e …",
    "tests": [
@@ -343825,7 +343975,7 @@
   },
   "src/components/gmail/__tests__/EmailComposer.test.tsx": {
    "path": "src/components/gmail/__tests__/EmailComposer.test.tsx",
-   "lines": 436,
+   "lines": 485,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent(",
@@ -343846,6 +343996,8 @@
     "modo reply-all (inbound): Para inclui from + to exceto conta ativa; Cc inclui cc_addresses",
     "botão Enviar desabilitado quando assunto vazio (Para preenchido)",
     "modo new: handleSend chama sendEmail.mutateAsync e dispara onSent e onClose",
+    "assinatura padrão: aplicada uma vez no envio, com separador, e removível no seletor",
+    "assinatura padrão não é aplicada sobre rascunho restaurado",
     "modo reply: handleSend chama replyEmail.mutateAsync com thread_id",
     "modo reply-all: handleSend chama replyEmail.mutateAsync",
     "Descartar chama onClose sem enviar",
@@ -364731,6 +364883,22 @@
     " className="
    ]
   },
+  "src/components/settings/EmailSignaturesSettings.tsx": {
+   "path": "src/components/settings/EmailSignaturesSettings.tsx",
+   "lines": 234,
+   "exports": [
+    "function EmailSignaturesSettings"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "email-signature-name",
+     "rules": "max"
+    }
+   ]
+  },
   "src/components/settings/FollowUpExecutionsHistory.tsx": {
    "path": "src/components/settings/FollowUpExecutionsHistory.tsx",
    "lines": 91,
@@ -364896,7 +365064,7 @@
   },
   "src/components/settings/SettingsView.tsx": {
    "path": "src/components/settings/SettingsView.tsx",
-   "lines": 314,
+   "lines": 321,
    "exports": [
     "function SettingsView"
    ]
@@ -365173,6 +365341,28 @@
     "explica que o e-mail depende do envio configurado (PK-15)",
     "nao oferece nenhum controle de exportar",
     "nao tem violacao de acessibilidade"
+   ]
+  },
+  "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx": {
+   "path": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+   "lines": 158,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "EmailSignaturesSettings",
+    "estado de carregamento mostra skeleton acessível",
+    "estado vazio: avisa que não há assinatura e oferece criar",
+    "erro de leitura: mensagem em PT-BR e botão que refaz a consulta",
+    "lista mostra badge Padrão e ",
+    "definir como padrão chama a mutation com o id e avisa o usuário",
+    "definir como padrão com conflito mostra o erro traduzido",
+    "nome em branco bloqueia o salvar e não chama o banco",
+    "salvar grava HTML sanitizado (sem script nem handler inline)",
+    "HTML acima de 20000 caracteres é recusado com mensagem",
+    "editar chama update com o id da assinatura",
+    "excluir pede confirmação antes de remover"
    ]
   },
   "src/components/settings/__tests__/FollowUpSequences.a11y.test.tsx": {
@@ -365520,7 +365710,7 @@
   },
   "src/components/settings/__tests__/SettingsView.test.tsx": {
    "path": "src/components/settings/__tests__/SettingsView.test.tsx",
-   "lines": 251,
+   "lines": 257,
    "is_test": true,
    "tests": [
     "SettingsView — guard das abas staff-only (RBAC)",
@@ -365532,13 +365722,14 @@
     "abas têm min-h-[44px] no celular (max-sm) para toque acessível",
     "SettingsView — agrupamento em dois niveis",
     "staff: barra de categorias mostra os 6 grupos logicos",
-    "staff: percorrer os grupos expoe as 17 abas, sem aba orfa e sem duplicata",
+    "staff: percorrer os grupos expoe as 18 abas, sem aba orfa e sem duplicata",
     "staff: a seção de marcadores automáticos saiu do grupo de IA",
     "agente: so o grupo Aparência aparece e traz as 4 abas pessoais",
     "staff: clicar num grupo troca as abas do segundo nivel",
     "SettingsView — aba Dispositivos (pessoal)",
     "agente alcanca o grupo Conta e seguranca e a aba Dispositivos",
     "o painel monta sem guard de staff (agente ve o proprio DevicesPanel)",
+    "a aba Assinatura de e-mail e pessoal: monta para o agente sem guard de staff",
     "staff tambem ve a aba (a aba e pessoal, nao staff-only)"
    ]
   },
@@ -399480,6 +399671,80 @@
     "0"
    ]
   },
+  "src/hooks/integrations/useEmailSignatures.ts": {
+   "path": "src/hooks/integrations/useEmailSignatures.ts",
+   "lines": 125,
+   "exports": [
+    "interface EmailSignature",
+    "interface EmailSignatureInput",
+    "const EMAIL_SIGNATURE_MAX_HTML",
+    "const EMAIL_SIGNATURE_MAX_NAME",
+    "const EMAIL_SIGNATURES_QUERY_KEY",
+    "function emailSignatureErrorMessage",
+    "function useEmailSignatures"
+   ],
+   "tables": [
+    {
+     "table": "email_signatures",
+     "op": "select"
+    },
+    {
+     "table": "email_signatures",
+     "op": "insert"
+    },
+    {
+     "table": "email_signatures",
+     "op": "update"
+    },
+    {
+     "table": "email_signatures",
+     "op": "delete"
+    },
+    {
+     "table": "email_signatures",
+     "op": "select,update"
+    },
+    {
+     "table": "email_signatures",
+     "op": "update"
+    },
+    {
+     "table": "email_signatures",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "email_signatures": [
+     "id",
+     "is_default"
+    ]
+   },
+   "enums": [
+    {
+     "name": "EMAIL_SIGNATURES_QUERY_KEY",
+     "values": "'email-signatures'"
+    }
+   ],
+   "params": [
+    {
+     "name": "EMAIL_SIGNATURE_MAX_HTML",
+     "value": "20000"
+    }
+   ],
+   "rule_comments": [
+    "Cada usuário tem várias assinaturas e no máximo uma padrão (índice único parcial)."
+   ],
+   "hooks": [
+    "useEmailSignatures"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidate",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: EMAIL_SIGNATURES_QUERY_KEY });"
+    }
+   ]
+  },
   "src/hooks/integrations/useEmailThreadForContact.ts": {
    "path": "src/hooks/integrations/useEmailThreadForContact.ts",
    "lines": 46,
@@ -403210,6 +403475,20 @@
     "CustomEmojiPicker — fechar com prévia pendente não deixa órfão (item 226)",
     "fechar o popover com prévia pendente remove o objeto do Storage",
     "Escape durante o Salvar não remove o objeto: a linha criada aponta para o objeto existente"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx": {
+   "path": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+   "lines": 140,
+   "is_test": true,
+   "tests": [
+    "useEmailSignatures",
+    "lista as assinaturas e expõe a padrão",
+    "erro de leitura vira isError (não ",
+    "create grava nome aparado e HTML, sem enviar user_id",
+    "setDefault desmarca a padrão atual ANTES de marcar a nova",
+    "setDefault com conflito 23505 devolve a padrão anterior e propaga o erro",
+    "remove exclui pelo id e propaga erro de exclusão"
    ]
   },
   "src/hooks/integrations/__tests__/useEmailThreadForContact.test.tsx": {
@@ -460115,10 +460394,39 @@
   }
  },
  "git": {
-  "sha": "b6392e5d256ba26cf897fef9a07fc62711b41730",
+  "sha": "3f8f2d10bcc26c61465ab494d3c8a923bfb8b3f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3f8f2d10",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "docs/agentes/regras-dominio.md",
+     "src/components/gmail/EmailComposer.tsx",
+     "src/components/gmail/__tests__/EmailComposer.atalhoAssunto.test.tsx",
+     "src/components/gmail/__tests__/EmailComposer.test.tsx",
+     "src/components/settings/EmailSignaturesSettings.tsx",
+     "src/components/settings/SettingsView.tsx",
+     "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+     "src/components/settings/__tests__/SettingsView.test.tsx",
+     "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+     "src/hooks/integrations/useEmailSignatures.ts"
+    ]
+   },
+   {
+    "sha": "c69e92c6",
+    "date": "2026-12-09",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar artefatos derivados do banco (#3769)",
+    "files": [
+     "scripts/db-audit/grants-baseline.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "b6392e5d",
     "date": "2026-12-09",
@@ -461132,31 +461440,6 @@
      "supabase/migrations/20261204210000_ai_jobs_health_rpc.sql",
      "supabase/schema-catalog.json"
     ]
-   },
-   {
-    "sha": "f6b54508",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Tarefas agendadas: a aba mostrava \"Sucesso\" para uma rotina que falhou 1.534 vezes na semana (#3725)",
-    "files": [
-     "src/components/admin/CronJobsTab.tsx",
-     "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
-     "src/components/admin/useTarefasAgendadas.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql",
-     "supabase/schema-catalog.json"
-    ]
-   },
-   {
-    "sha": "8cd23382",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
-     "supabase/schema-catalog.json"
-    ]
    }
   ],
   "hot_files": [
@@ -461169,15 +461452,7 @@
     5
    ],
    [
-    "supabase/schema-catalog.json",
-    5
-   ],
-   [
     "docs/talkx/ESTADOS.md",
-    4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     4
    ],
    [
@@ -461185,7 +461460,23 @@
     4
    ],
    [
+    "scripts/db-audit/grants-baseline.json",
+    3
+   ],
+   [
+    "supabase/schema-manifest.json",
+    3
+   ],
+   [
     "src/components/talkx/TalkXCampaignPaused.tsx",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "supabase/schema-catalog.json",
     3
    ],
    [
@@ -461198,10 +461489,6 @@
    ],
    [
     "docs/agentes/banco.md",
-    2
-   ],
-   [
-    "src/components/admin/CronJobsTab.tsx",
     2
    ],
    [
@@ -461234,10 +461521,6 @@
    ],
    [
     "src/hooks/team-chat/useDepartmentManagement.ts",
-    2
-   ],
-   [
-    "docs/pendencias/ca-digo-morto-de-ui-c16.md",
     2
    ]
   ]

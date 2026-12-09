@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 596,
+ "total": 597,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -9430,6 +9430,31 @@
     "src/hooks/integrations/index.ts"
    ],
    "coberto_por_testes": 4
+  },
+  {
+   "arquivo": "src/hooks/integrations/useEmailSignatures.ts",
+   "hooks_exportados": [
+    "useEmailSignatures"
+   ],
+   "linhas": 125,
+   "dominio": "hooks/integrations",
+   "tabelas": [
+    "email_signatures"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/gmail/EmailComposer.tsx",
+    "src/components/settings/EmailSignaturesSettings.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/integrations/useEmailThreadForContact.ts",

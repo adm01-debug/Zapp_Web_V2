@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3062,
+ "total": 3064,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2757
+  "unit": 2759
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2306
+   "arquivos": 2308
   },
   {
    "padrao": "outro",
@@ -7251,7 +7251,7 @@
   {
    "arquivo": "src/components/gmail/__tests__/EmailComposer.atalhoAssunto.test.tsx",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 98,
    "testa": [
     "src/components/gmail/EmailComposer.tsx"
    ],
@@ -7260,13 +7260,13 @@
   {
    "arquivo": "src/components/gmail/__tests__/EmailComposer.test.tsx",
    "tipo": "unit",
-   "linhas": 436,
+   "linhas": 485,
    "testa": [
     "src/components/gmail/EmailComposer.tsx",
     "src/hooks/integrations/useGmail.ts",
     "src/lib/emailDraftSession.ts"
    ],
-   "casos": 28
+   "casos": 30
   },
   {
    "arquivo": "src/components/gmail/__tests__/EmailThreadView.test.tsx",
@@ -12957,6 +12957,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
+   "tipo": "unit",
+   "linhas": 158,
+   "testa": [
+    "src/components/settings/EmailSignaturesSettings.tsx",
+    "src/hooks/integrations/useEmailSignatures.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/components/settings/__tests__/FollowUpSequences.a11y.test.tsx",
    "tipo": "unit",
    "linhas": 108,
@@ -13060,11 +13070,11 @@
   {
    "arquivo": "src/components/settings/__tests__/SettingsView.test.tsx",
    "tipo": "unit",
-   "linhas": 251,
+   "linhas": 257,
    "testa": [
     "src/components/settings/SettingsView.tsx"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "src/components/settings/__tests__/SkillBasedRoutingSettings.skills-assign.test.tsx",
@@ -20349,6 +20359,15 @@
     "src/hooks/integrations/useCustomEmojis.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
+   "tipo": "unit",
+   "linhas": 140,
+   "testa": [
+    "src/hooks/integrations/useEmailSignatures.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useEmailThreadForContact.test.tsx",
@@ -28647,6 +28666,7 @@
   "src/components/settings/CSATAutoConfig.tsx": 1,
   "src/components/settings/ChatbotL1Config.tsx": 1,
   "src/components/settings/ConnectionAlertPreferences.tsx": 1,
+  "src/components/settings/EmailSignaturesSettings.tsx": 1,
   "src/components/settings/FollowUpSequences.tsx": 1,
   "src/components/settings/GlobalSettingsSection.tsx": 1,
   "src/components/settings/IntegrationKeysSection.tsx": 1,
@@ -29128,6 +29148,7 @@
   "src/hooks/integrations/useCatalogSendReadiness.ts": 3,
   "src/hooks/integrations/useChatbotFlows.ts": 7,
   "src/hooks/integrations/useCustomEmojis.ts": 4,
+  "src/hooks/integrations/useEmailSignatures.ts": 2,
   "src/hooks/integrations/useEmailThreadForContact.ts": 1,
   "src/hooks/integrations/useEvolutionApi.ts": 2,
   "src/hooks/integrations/useEvolutionContactProfile.ts": 1,

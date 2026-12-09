@@ -912,7 +912,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 452,
+   "usado_por": 453,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -2951,10 +2951,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/email",
-    "components/gmail"
+    "components/gmail",
+    "components/settings"
    ],
    "coberto_por_testes": 5,
    "orfao": false
