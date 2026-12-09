@@ -302,6 +302,7 @@
     "useInboxBulkActions",
     "useInboxFilterPresets",
     "useInboxFilters",
+    "useInboxScopePermissions",
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
@@ -951,6 +952,7 @@
     "useInboxBulkActions",
     "useInboxFilterPresets",
     "useInboxFilters",
+    "useInboxScopePermissions",
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
@@ -1508,6 +1510,7 @@
     "log_audit_event",
     "log_search_event",
     "log_talkx_campaign_checklist",
+    "log_unauthorized_inbox_scope",
     "managerial_shift_window",
     "mark_pause_investigated",
     "mark_team_conversation_read",
@@ -1738,7 +1741,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1769
+   "arquivos_puxados": 1770
   },
   {
    "protegida": false,
@@ -6115,6 +6118,7 @@
     "useInboxBulkActions",
     "useInboxFilterPresets",
     "useInboxFilters",
+    "useInboxScopePermissions",
     "useInboxUIState",
     "useInfiniteQuery",
     "useInteractiveMessage",
@@ -6410,6 +6414,7 @@
     "useInboxBulkActions",
     "useInboxFilterPresets",
     "useInboxFilters",
+    "useInboxScopePermissions",
     "useInboxUIState",
     "useInteractiveMessage",
     "useIsMobile",
@@ -6623,6 +6628,7 @@
     "list_message_attempts_admin",
     "log_audit_event",
     "log_search_event",
+    "log_unauthorized_inbox_scope",
     "pin_message",
     "release_conversation_ownership",
     "remind_me_about_message",
@@ -6726,7 +6732,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 751
+   "arquivos_puxados": 752
   },
   {
    "id": "integrations",
@@ -9563,6 +9569,7 @@
     "useInboxBulkActions",
     "useInboxFilterPresets",
     "useInboxFilters",
+    "useInboxScopePermissions",
     "useInboxSilence",
     "useInboxUIState",
     "useInboxWaitSummary",
@@ -10178,6 +10185,7 @@
     "useInboxBulkActions",
     "useInboxFilterPresets",
     "useInboxFilters",
+    "useInboxScopePermissions",
     "useInboxSilence",
     "useInboxUIState",
     "useInboxWaitSummary",
@@ -10707,6 +10715,7 @@
     "log_audit_event",
     "log_search_event",
     "log_talkx_campaign_checklist",
+    "log_unauthorized_inbox_scope",
     "managerial_shift_window",
     "mark_pause_investigated",
     "mark_team_conversation_read",
@@ -10932,7 +10941,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1672
+   "arquivos_puxados": 1673
   },
   {
    "id": "team-chat",

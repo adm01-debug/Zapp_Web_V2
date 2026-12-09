@@ -35148,6 +35148,11 @@
    "usada_em": 1
   },
   {
+   "nome": "log_unauthorized_inbox_scope",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "managerial_shift_window",
    "definida": true,
    "usada_em": 1
@@ -35860,7 +35865,7 @@
   {
    "nome": "user_has_permission",
    "definida": true,
-   "usada_em": 10
+   "usada_em": 11
   },
   {
    "nome": "warroom_agent_today",

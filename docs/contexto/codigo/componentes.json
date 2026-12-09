@@ -6985,7 +6985,7 @@
     "ConversationListSidebar"
    ],
    "export_default": null,
-   "linhas": 653,
+   "linhas": 656,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useIsMobile",
@@ -7345,12 +7345,11 @@
     "InboxSavedFiltersIntegration"
    ],
    "export_default": null,
-   "linhas": 320,
+   "linhas": 323,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAgents",
-    "useQueues",
-    "useUserRole"
+    "useQueues"
    ],
    "tabelas": [],
    "edges": [],
@@ -7769,7 +7768,7 @@
     "RealtimeInboxView"
    ],
    "export_default": null,
-   "linhas": 572,
+   "linhas": 575,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactCrm360",
@@ -7780,6 +7779,7 @@
     "useGlobalSearchShortcut",
     "useInboxBulkActions",
     "useInboxFilters",
+    "useInboxScopePermissions",
     "useIsMobile",
     "usePullToRefresh",
     "useRealtimeInbox",
@@ -10766,11 +10766,12 @@
    "exports": [
     "AuditLogDashboard",
     "ENTITY_TYPES_BY_FILTER",
+    "INBOX_SCOPE_ACTION",
     "ROLE_ACTION_PREFIX",
     "ROLE_FILTER_VALUE"
    ],
    "export_default": null,
-   "linhas": 281,
+   "linhas": 292,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuditLogDashboard"
@@ -15649,7 +15650,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 118,
    "orfao": false
   },
   {

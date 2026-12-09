@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6cfedcffe8fd20dc1fb7a9a4327f71b11ea43359",
+  "commit": "ad53e0044f64949c277db24471ad64ce7ac731b2",
   "branch": "main",
-  "data_commit": "2026-12-09T03:30:16-03:00",
+  "data_commit": "2026-12-09T04:22:01-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ad53e004",
+    "data": "2026-12-09",
+    "assunto": "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)"
+   },
    {
     "sha": "6cfedcff",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "8cd23382",
     "data": "2026-12-07",
     "assunto": "Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)"
-   },
-   {
-    "sha": "a72e5fd6",
-    "data": "2026-12-07",
-    "assunto": "Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia \"sucesso\" (#3724)"
    }
   ],
-  "arquivos_mudados_7d": 1288,
+  "arquivos_mudados_7d": 1311,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 842
+    "mudancas": 857
    },
    {
     "pasta": "src/components/talkx",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15326,
-  "arquivos_codigo": 5530,
-  "linhas_codigo": 1016824,
+  "arquivos_total": 15329,
+  "arquivos_codigo": 5533,
+  "linhas_codigo": 1017346,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
   "componentes": 975,
-  "hooks": 593,
+  "hooks": 594,
   "edge_functions": 95,
   "tabelas": 238,
   "migrations": 1258,
   "cron_jobs": 49,
-  "testes": 3054,
+  "testes": 3056,
   "workflows": 26,
   "scripts": 466,
   "docs_md": 4015
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2458,
-   "linhas": 415456
+   "linhas": 415582
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1174,
-   "linhas": 186539
+   "arquivos": 1177,
+   "linhas": 186935
   },
   "src/i18n": {
    "arquivos": 2,

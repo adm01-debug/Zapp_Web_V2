@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4873)",
+   "TypeScript (4876)",
    "Markdown (4015)",
    "SQL (3165)",
    "JSON (1940)",
@@ -2998,7 +2998,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 76
+    "ocorrencias": 75
    },
    {
     "papel": "agent",
@@ -3355,6 +3355,7 @@
    "is_instance_paused",
    "is_within_business_hours",
    "list_message_attempts_admin",
+   "log_unauthorized_inbox_scope",
    "revoke_auth_sessions",
    "set_team_member_role",
    "talkx_recipient_is_suppressed",

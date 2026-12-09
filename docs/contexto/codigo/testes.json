@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3054,
+ "total": 3056,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2749
+  "unit": 2751
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2299
+   "arquivos": 2301
   },
   {
    "padrao": "outro",
@@ -7662,11 +7662,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx",
    "tipo": "unit",
-   "linhas": 281,
+   "linhas": 298,
    "testa": [
     "src/components/inbox/ConversationListSidebar.tsx"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/components/inbox/__tests__/ConversationListSidebar.filtros-salvos.test.tsx",
@@ -8029,11 +8029,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 88,
    "testa": [
     "src/components/inbox/InboxFilters.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/inbox/__tests__/InboxFilters.todos-os-tipos.test.tsx",
@@ -8405,7 +8405,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.aria-novas-mensagens.test.tsx",
    "tipo": "unit",
-   "linhas": 177,
+   "linhas": 183,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -8416,7 +8416,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.atalhos-teclado.test.tsx",
    "tipo": "unit",
-   "linhas": 233,
+   "linhas": 239,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -8427,7 +8427,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.contato-fora-lista.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 176,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx"
@@ -8437,7 +8437,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 154,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx"
@@ -8447,7 +8447,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.empty-chat-nova-conversa.test.tsx",
    "tipo": "unit",
-   "linhas": 150,
+   "linhas": 156,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -8458,7 +8458,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.mobile-nova-conversa.test.tsx",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 173,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -8469,7 +8469,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.offline-cache.test.tsx",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 172,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx"
@@ -8479,7 +8479,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.pagination.test.tsx",
    "tipo": "unit",
-   "linhas": 275,
+   "linhas": 281,
    "testa": [
     "src/components/inbox/ChatPanel.tsx",
     "src/components/inbox/RealtimeInboxView.tsx",
@@ -8491,7 +8491,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.selectedMessagesError.test.tsx",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 192,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -8502,7 +8502,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/RealtimeInboxView.talk-me-entry.test.tsx",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 251,
    "testa": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/ui/tooltip.tsx"
@@ -12562,11 +12562,11 @@
   {
    "arquivo": "src/components/security/__tests__/AuditLogDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 445,
+   "linhas": 470,
    "testa": [
     "src/components/security/AuditLogDashboard.tsx"
    ],
-   "casos": 31
+   "casos": 33
   },
   {
    "arquivo": "src/components/security/__tests__/BlockedIPsPanel.select.test.tsx",
@@ -19808,7 +19808,7 @@
   {
    "arquivo": "src/hooks/inbox/__tests__/chipCounts.test.ts",
    "tipo": "unit",
-   "linhas": 432,
+   "linhas": 442,
    "testa": [
     "src/components/inbox/InboxFilters.tsx",
     "src/components/inbox/TicketTabs.tsx",
@@ -20011,6 +20011,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "src/hooks/inbox/useInboxFilters.ts",
+    "src/hooks/inbox/useInboxScopePermissions.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/inbox/__tests__/useInboxFilters.fsm-padrao.test.tsx",
    "tipo": "unit",
    "linhas": 91,
@@ -20056,6 +20066,15 @@
     "src/hooks/inbox/useInboxFilters.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/hooks/inbox/useInboxScopePermissions.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
@@ -29031,7 +29050,8 @@
   "src/hooks/inbox/useConversationHold.ts": 1,
   "src/hooks/inbox/useInboxBulkActions.ts": 1,
   "src/hooks/inbox/useInboxFilterPresets.ts": 2,
-  "src/hooks/inbox/useInboxFilters.ts": 8,
+  "src/hooks/inbox/useInboxFilters.ts": 9,
+  "src/hooks/inbox/useInboxScopePermissions.ts": 2,
   "src/hooks/inbox/useInboxUIState.ts": 2,
   "src/hooks/inbox/useInboxUnreadTotal.ts": 1,
   "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts": 1,

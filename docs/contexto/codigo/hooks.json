@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 593,
+ "total": 594,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2869,7 +2869,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 117,
+   "usado_por": 118,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -8844,7 +8844,7 @@
    "hooks_exportados": [
     "useInboxFilters"
    ],
-   "linhas": 269,
+   "linhas": 345,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -8863,7 +8863,33 @@
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/hooks/inbox/index.ts"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
+  },
+  {
+   "arquivo": "src/hooks/inbox/useInboxScopePermissions.ts",
+   "hooks_exportados": [
+    "useInboxScopePermissions"
+   ],
+   "linhas": 77,
+   "dominio": "hooks/inbox",
+   "tabelas": [],
+   "rpcs": [
+    "log_unauthorized_inbox_scope",
+    "user_has_permission"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/inbox/RealtimeInboxView.tsx",
+    "src/hooks/inbox/useInboxFilters.ts"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/inbox/useInboxUIState.ts",
@@ -13396,7 +13422,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 53,
+   "usado_por": 52,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -13418,7 +13444,6 @@
     "src/components/dashboard/DashboardView.tsx",
     "src/components/email/EmailContactPanel.tsx",
     "src/components/inbox/AdvancedMessageMenu.tsx",
-    "src/components/inbox/InboxFilters.tsx",
     "src/components/inbox/chat/UnconfirmedMessagesPanel.tsx",
     "src/components/inbox/contact-details/EvolutionContactProfileSection.tsx",
     "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
@@ -13427,7 +13452,8 @@
     "src/components/integrations/GmailIntegrationCard.tsx",
     "src/components/layout/Sidebar.tsx",
     "src/components/layout/SidebarUserPill.tsx",
-    "src/components/mobile/MobileDrawerMenu.tsx"
+    "src/components/mobile/MobileDrawerMenu.tsx",
+    "src/components/operacao/OperacaoView.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -14020,7 +14046,7 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "usado_por_arquivos": [
     "src/components/connections/ConnectionCapabilitiesDialog.tsx",
     "src/components/connections/ConnectionCard.tsx",

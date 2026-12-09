@@ -3362,7 +3362,6 @@
    "src/hooks/business/useQueues.ts",
    "src/hooks/crm/useAgents.ts",
    "src/hooks/inbox/useInboxFilterPresets.ts",
-   "src/hooks/system/useUserRole.ts",
    "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
@@ -3574,6 +3573,7 @@
    "src/hooks/gmail/useContactUnreadEmails.ts",
    "src/hooks/inbox/useInboxBulkActions.ts",
    "src/hooks/inbox/useInboxFilters.ts",
+   "src/hooks/inbox/useInboxScopePermissions.ts",
    "src/hooks/inbox/useRealtimeInbox.ts",
    "src/hooks/system/useFeatureFlag.ts",
    "src/hooks/system/useNavigationHistory.ts",
@@ -9879,8 +9879,15 @@
    "src/components/inbox/TicketTabs.tsx",
    "src/hooks/chat/useRealtimeMessages.ts",
    "src/hooks/inbox/chipCounts.ts",
+   "src/hooks/inbox/useInboxScopePermissions.ts",
    "src/hooks/system/useUrlFilters.ts",
+   "src/hooks/ui/use-toast.ts",
    "src/lib/localDay.ts"
+  ],
+  "src/hooks/inbox/useInboxScopePermissions.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/inbox/useInboxUIState.ts": [
    "src/components/inbox/chat/ConversationTabs.tsx",

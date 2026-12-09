@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (507)",
+   "src/hooks (508)",
    "src/components (73)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2299)",
+   "co-localizado (__tests__) (2301)",
    "outro (263)",
    "co-localizado (*.test) (220)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)",
    "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)",
    "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)",
    "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)",
-   "feat(talkx): Tela 13 — visão geral, checklist e linha do tempo (X158 + X159 + X160) (#3750)",
-   "fix(e2e): suíte logada volta a ligar a flag do TALK ME e aceita o broadcast do digitando (#3749)"
+   "feat(talkx): Tela 13 — visão geral, checklist e linha do tempo (X158 + X159 + X160) (#3750)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

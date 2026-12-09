@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6cfedcffe8fd20dc1fb7a9a4327f71b11ea43359",
+  "sha": "ad53e0044f64949c277db24471ad64ce7ac731b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 07:20 UTC",
-  "files_total": 15175,
-  "code_files": 8668,
-  "code_lines": 1310169
+  "generated_at": "2026-12-09 07:51 UTC",
+  "files_total": 15178,
+  "code_files": 8671,
+  "code_lines": 1310691
  },
  "version": "1.3.2",
- "facts_hash": "f6214e89a527c21b",
+ "facts_hash": "f2ca0e676be3b287",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3165,
-   ".tsx": 2661,
-   ".ts": 2207,
+   ".tsx": 2663,
+   ".ts": 2208,
    ".mjs": 508,
    ".py": 125,
    ".cjs": 19,
@@ -81074,6 +81074,10 @@
     "file": "src/hooks/inbox/useInboxFilters.ts"
    },
    {
+    "name": "useInboxScopePermissions",
+    "file": "src/hooks/inbox/useInboxScopePermissions.ts"
+   },
+   {
     "name": "useInboxUIState",
     "file": "src/hooks/inbox/useInboxUIState.ts"
    },
@@ -83278,7 +83282,7 @@
   {
    "module": "src/components",
    "files": 2458,
-   "lines": 415456,
+   "lines": 415582,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83624,8 +83628,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1174,
-   "lines": 186539,
+   "files": 1177,
+   "lines": 186935,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -90852,6 +90856,9 @@
    "log_talkx_campaign_checklist": [
     "src/hooks/integrations/useTalkXResumeChecklist.ts"
    ],
+   "log_unauthorized_inbox_scope": [
+    "src/hooks/inbox/useInboxScopePermissions.ts"
+   ],
    "managerial_shift_window": [
     "src/components/admin/SupervisorCopilot.tsx"
    ],
@@ -91344,6 +91351,7 @@
    "user_has_permission": [
     "scripts/db-audit/check-screen-permission-db-guards.test.mjs",
     "src/__tests__/security-and-performance.test.ts",
+    "src/hooks/inbox/useInboxScopePermissions.ts",
     "src/hooks/system/usePermissions.ts",
     "src/hooks/system/useUserRole.ts",
     "src/services/role.service.ts",
@@ -94705,6 +94713,11 @@
     "file": "src/hooks/inbox/useInboxFilterPresets.ts",
     "name": "INBOX_FILTER_PRESETS_QUERY_KEY",
     "values": "'saved-filters', INBOX_FILTER_PRESET_ENTITY,"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+    "name": "InboxScope",
+    "values": "department | all"
    },
    {
     "file": "src/hooks/inbox/useRecuperarMidia.ts",
@@ -102157,6 +102170,14 @@
     "msg": "Usuário não autenticado"
    },
    {
+    "file": "src/hooks/inbox/useInboxFilters.ts",
+    "msg": "Não foi possível verificar suas permissões"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxFilters.ts",
+    "msg": "Sem permissão para este escopo"
+   },
+   {
     "file": "src/hooks/inbox/useObjectionDetector.ts",
     "msg": "Aguarde alguns segundos antes de tentar novamente."
    },
@@ -105211,6 +105232,10 @@
     "value": "vendor"
    },
    {
+    "file": "src/components/inbox/ConversationListSidebar.tsx",
+    "value": "true"
+   },
+   {
     "file": "src/components/inbox/WhisperMode.tsx",
     "value": "admin"
    },
@@ -106333,6 +106358,10 @@
     "text": "disse o motivo (limite de 10 min, sem acesso, servidor fora)."
    },
    {
+    "file": "src/components/inbox/InboxFilters.tsx",
+    "text": "* Permissão `inbox.view_all` (não o papel): libera \"Mostrar todos\" e o filtro por agente."
+   },
+   {
     "file": "src/components/inbox/InboxSavedFiltersMenu.tsx",
     "text": "de gravar — a regra é a mesma função nos dois lugares)."
    },
@@ -107135,6 +107164,10 @@
    {
     "file": "src/components/security/AclAlertsPanel.tsx",
     "text": "* Teto de linhas do painel: um acúmulo de achados não pode travar a tela. */"
+   },
+   {
+    "file": "src/components/security/AuditLogDashboard.tsx",
+    "text": "Tentativa de usar escopo da inbox sem permissão (RPC log_unauthorized_inbox_scope)."
    },
    {
     "file": "src/components/security/PasswordResetRequestsPanel.tsx",
@@ -109175,6 +109208,34 @@
    {
     "file": "src/hooks/inbox/useInboxFilters.ts",
     "text": "retomada acontece quando o conjunto encolhe no vencimento do prazo."
+   },
+   {
+    "file": "src/hooks/inbox/useInboxFilters.ts",
+    "text": "Escopo por permissão: 'Todos' exige inbox.view_all e filtrar por outro atendente"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxFilters.ts",
+    "text": "exige inbox.view_department (ou view_all). Sem a permissão (inclusive durante o"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxFilters.ts",
+    "text": "agentId de outro atendente sem permissão (ex.: colado na URL) é ignorado."
+   },
+   {
+    "file": "src/hooks/inbox/useInboxFilters.ts",
+    "text": "* Permissão inbox.view_all: libera 'Mostrar todos' e o filtro por atendente. */"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+    "text": "* Escopo da inbox por permissão (migration `20261011142742_inbox_scope_permissions`):"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+    "text": "(no máximo 1 registro/hora por usuário+escopo, sem dado pessoal)."
+   },
+   {
+    "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+    "text": "* Mesma checagem do ProtectedRoute (`user_has_permission`); o erro SOBE: falha de leitura não é \"sem permissão\". */"
    },
    {
     "file": "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts",
@@ -124645,6 +124706,11 @@
     "value": "200"
    },
    {
+    "file": "src/components/security/AuditLogDashboard.tsx",
+    "name": "INBOX_SCOPE_ACTION",
+    "value": "'unauthorized_inbox_scope_access'"
+   },
+   {
     "file": "src/components/security/MfaAdminNudge.tsx",
     "name": "DISMISS_TTL_MS",
     "value": "24"
@@ -125963,6 +126029,16 @@
     "file": "src/hooks/inbox/useInboxFilters.ts",
     "name": "DEFAULT_CHIP",
     "value": "'attending'"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+    "name": "PERM_VIEW_ALL",
+    "value": "'inbox.view_all'"
+   },
+   {
+    "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+    "name": "PERM_VIEW_DEPARTMENT",
+    "value": "'inbox.view_department'"
    },
    {
     "file": "src/hooks/inbox/useInboxUnreadTotal.ts",
@@ -168761,6 +168837,10 @@
    },
    {
     "file": "src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx",
+    "name": "sem a permissão inbox.view_all o atalho "
+   },
+   {
+    "file": "src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx",
     "name": "tipo de contato escondendo: "
    },
    {
@@ -169714,6 +169794,10 @@
    {
     "file": "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx",
     "name": "o seletor de agente tem aria-label"
+   },
+   {
+    "file": "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx",
+    "name": "sem a permissão inbox.view_all não há "
    },
    {
     "file": "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx",
@@ -185610,6 +185694,14 @@
    {
     "file": "src/components/security/__tests__/AuditLogDashboard.test.tsx",
     "name": "filtro "
+   },
+   {
+    "file": "src/components/security/__tests__/AuditLogDashboard.test.tsx",
+    "name": "filtro "
+   },
+   {
+    "file": "src/components/security/__tests__/AuditLogDashboard.test.tsx",
+    "name": "filtro de tentativas fora do escopo sem registros mostra "
    },
    {
     "file": "src/components/security/__tests__/AuditLogDashboard.test.tsx",
@@ -214212,6 +214304,38 @@
     "name": "só "
    },
    {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "useInboxFilters — escopo por permissão"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "setShowAll(true) sem inbox.view_all mantém false, avisa e audita o escopo "
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "com inbox.view_all liga o showAll e não audita"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "permissão ainda carregando: nega sem auditar (não é tentativa indevida)"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "erro ao ler a permissão: nega, avisa o usuário e não audita"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "agentId de outro atendente na URL sem permissão é ignorado e auditado como "
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "o próprio agentId na URL é mantido sem auditoria"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+    "name": "com inbox.view_department o agentId de outro atendente é aceito"
+   },
+   {
     "file": "src/hooks/inbox/__tests__/useInboxFilters.fsm-padrao.test.tsx",
     "name": "useInboxFilters — o estado persistido é a fonte por padrão (SL-071)"
    },
@@ -214318,6 +214442,34 @@
    {
     "file": "src/hooks/inbox/__tests__/useInboxFilters.type-url.test.tsx",
     "name": "a lista e os contadores dos chips usam o mesmo contexto (uma varredura)"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "useInboxScopePermissions"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "agente sem permissão: nada concedido e a tentativa vai para a RPC com o escopo "
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "supervisor com as duas permissões: concedido e sem chamada de auditoria"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "só inbox.view_department: departamento sim, todos não"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "enquanto carrega nada é concedido nem tratado como tentativa indevida"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "erro ao ler a permissão: acesso negado (fail-closed) e sinaliza erro, sem "
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "RPC de auditoria com erro ou exceção não quebra a tela (vira aviso no log)"
    },
    {
     "file": "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
@@ -343949,7 +344101,7 @@
   },
   "src/components/inbox/ConversationListSidebar.tsx": {
    "path": "src/components/inbox/ConversationListSidebar.tsx",
-   "lines": 653,
+   "lines": 656,
    "exports": [
     "function ConversationListSidebar"
    ],
@@ -343979,6 +344131,9 @@
      "name": "SIDEBAR_RESERVED_WIDTH",
      "value": "60"
     }
+   ],
+   "role_checks": [
+    "true"
    ],
    "rule_comments": [
     "O teto acompanha a janela: a lista não pode engolir o painel da conversa.",
@@ -344191,11 +344346,14 @@
   },
   "src/components/inbox/InboxFilters.tsx": {
    "path": "src/components/inbox/InboxFilters.tsx",
-   "lines": 320,
+   "lines": 323,
    "exports": [
     "interface InboxSavedFiltersIntegration",
     "interface InboxFiltersState",
     "function InboxFilters"
+   ],
+   "rule_comments": [
+    "* Permissão `inbox.view_all` (não o papel): libera \"Mostrar todos\" e o filtro por agente."
    ]
   },
   "src/components/inbox/InboxSavedFiltersMenu.tsx": {
@@ -344731,7 +344889,7 @@
   },
   "src/components/inbox/RealtimeInboxView.tsx": {
    "path": "src/components/inbox/RealtimeInboxView.tsx",
-   "lines": 572,
+   "lines": 575,
    "exports": [
     "function RealtimeInboxView"
    ],
@@ -346207,7 +346365,7 @@
   },
   "src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx": {
    "path": "src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx",
-   "lines": 281,
+   "lines": 298,
    "is_test": true,
    "rule_comments": [
     "Nunca deve dizer \"Sem conversas\" quando existem 3 carregadas."
@@ -346218,6 +346376,7 @@
     "filtros escondem tudo: diz quantas há no total e oferece atalhos com contagem",
     "atalho ",
     "escopo ",
+    "sem a permissão inbox.view_all o atalho ",
     "tipo de contato escondendo: ",
     "contagens zeradas: nenhum atalho é oferecido",
     "banco realmente vazio: mantém ",
@@ -346712,12 +346871,13 @@
   },
   "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx": {
    "path": "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx",
-   "lines": 84,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "InboxFilters — nomes acessíveis nos seletores",
     "o seletor de fila tem aria-label",
     "o seletor de agente tem aria-label",
+    "sem a permissão inbox.view_all não há ",
     "o switch ",
     "o painel Filtros não oferece mais recorte por etiqueta",
     "o axe não acusa "
@@ -347335,7 +347495,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.aria-novas-mensagens.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.aria-novas-mensagens.test.tsx",
-   "lines": 177,
+   "lines": 183,
    "is_test": true,
    "rule_comments": [
     "A carga inicial entra com não lidas e NÃO pode anunciar nada: abrir a Inbox"
@@ -347351,7 +347511,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.atalhos-teclado.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.atalhos-teclado.test.tsx",
-   "lines": 233,
+   "lines": 239,
    "is_test": true,
    "tests": [
     "Inbox — escopo dos atalhos de teclado (t_15c578b9)",
@@ -347364,7 +347524,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.contato-fora-lista.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.contato-fora-lista.test.tsx",
-   "lines": 170,
+   "lines": 176,
    "is_test": true,
    "params": [
     {
@@ -347381,7 +347541,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx",
-   "lines": 148,
+   "lines": 154,
    "is_test": true,
    "doc": "U03 — integração do chip \"E-mail\" na barra de abas do chat. A barra REAL (`ConversationTabs` + `EmailUnreadChip`) é renderizada com o `RealtimeInboxView` REAL; só o hook de contagem (U02) e o `navigateToView` são substituídos. Prova o caminho de produção: - não lidos do contato → chip com a contagem …",
    "tests": [
@@ -347394,7 +347554,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.empty-chat-nova-conversa.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.empty-chat-nova-conversa.test.tsx",
-   "lines": 150,
+   "lines": 156,
    "is_test": true,
    "doc": "t_16e19364 — o botão do estado vazio abre o NewConversationModal. Aqui a `InboxEmptyChat` é montada de VERDADE (não há mock dela): o clique no botão tem de chegar ao `setShowNewConversation(true)` da `RealtimeInboxView`, que é quem monta o modal. Também prova que os contadores exibidos são os mesmos …",
    "tests": [
@@ -347405,7 +347565,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.mobile-nova-conversa.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.mobile-nova-conversa.test.tsx",
-   "lines": 167,
+   "lines": 173,
    "is_test": true,
    "doc": "N-032 — 'Nova conversa' alcançável no celular e seletor do diálogo com nome. Prova que, com isMobile=true: 1. Existe botão com nome 'Nova conversa' (44×44) que abre o NewConversationModal. 2. O seletor de conexão do modal tem nome acessível (aria-label).",
    "tests": [
@@ -347419,7 +347579,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.offline-cache.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.offline-cache.test.tsx",
-   "lines": 166,
+   "lines": 172,
    "is_test": true,
    "params": [
     {
@@ -347437,7 +347597,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.pagination.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.pagination.test.tsx",
-   "lines": 275,
+   "lines": 281,
    "is_test": true,
    "temporal": [
     "const ESPERA_LAZY = { timeout: 10000, interval: 50 };"
@@ -347450,7 +347610,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.selectedMessagesError.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.selectedMessagesError.test.tsx",
-   "lines": 186,
+   "lines": 192,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n  });\n\n  it(",
@@ -347469,7 +347629,7 @@
   },
   "src/components/inbox/__tests__/RealtimeInboxView.talk-me-entry.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.talk-me-entry.test.tsx",
-   "lines": 245,
+   "lines": 251,
    "is_test": true,
    "doc": "Entrada do TALK ME no Inbox. A orquestração da RealtimeInboxView é real; lista, chat e overlay são stubs pequenos para observar montagem e estado sem trazer os hooks pesados desses filhos para o contrato desta integração.",
    "tests": [
@@ -362722,13 +362882,14 @@
   },
   "src/components/security/AuditLogDashboard.tsx": {
    "path": "src/components/security/AuditLogDashboard.tsx",
-   "lines": 281,
+   "lines": 292,
    "exports": [
     "const ROLE_ACTION_PREFIX",
     "const ROLE_FILTER_VALUE",
     "const isRoleAction",
     "const isSensitiveAction",
     "const ENTITY_TYPES_BY_FILTER",
+    "const INBOX_SCOPE_ACTION",
     "function AuditLogDashboard"
    ],
    "errors": [
@@ -362742,7 +362903,14 @@
     {
      "name": "LOGS_PAGE_LIMIT",
      "value": "200"
+    },
+    {
+     "name": "INBOX_SCOPE_ACTION",
+     "value": "'unauthorized_inbox_scope_access'"
     }
+   ],
+   "rule_comments": [
+    "Tentativa de usar escopo da inbox sem permissão (RPC log_unauthorized_inbox_scope)."
    ]
   },
   "src/components/security/BlockedIPDialogs.tsx": {
@@ -363346,7 +363514,7 @@
   },
   "src/components/security/__tests__/AuditLogDashboard.test.tsx": {
    "path": "src/components/security/__tests__/AuditLogDashboard.test.tsx",
-   "lines": 445,
+   "lines": 470,
    "is_test": true,
    "dyn_from": 1,
    "errors": [
@@ -363403,6 +363571,8 @@
     "R2-AUTH-032 — papéis entram no contador sensível e nos filtros",
     "contador ",
     "filtro ",
+    "filtro ",
+    "filtro de tentativas fora do escopo sem registros mostra ",
     "filtro ",
     "HZ1-08 — totais reais e Realtime",
     "conta no servidor: 500 linhas na base e só 200 na tela; o cartão mostra as 500",
@@ -396921,10 +397091,14 @@
   },
   "src/hooks/inbox/useInboxFilters.ts": {
    "path": "src/hooks/inbox/useInboxFilters.ts",
-   "lines": 269,
+   "lines": 345,
    "exports": [
     "function inboxFiltersStorageKey",
     "function useInboxFilters"
+   ],
+   "errors": [
+    "Não foi possível verificar suas permissões",
+    "Sem permissão para este escopo"
    ],
    "params": [
     {
@@ -396933,10 +397107,52 @@
     }
    ],
    "rule_comments": [
-    "retomada acontece quando o conjunto encolhe no vencimento do prazo."
+    "retomada acontece quando o conjunto encolhe no vencimento do prazo.",
+    "Escopo por permissão: 'Todos' exige inbox.view_all e filtrar por outro atendente",
+    "exige inbox.view_department (ou view_all). Sem a permissão (inclusive durante o",
+    "agentId de outro atendente sem permissão (ex.: colado na URL) é ignorado.",
+    "* Permissão inbox.view_all: libera 'Mostrar todos' e o filtro por atendente. */"
    ],
    "hooks": [
     "useInboxFilters"
+   ]
+  },
+  "src/hooks/inbox/useInboxScopePermissions.ts": {
+   "path": "src/hooks/inbox/useInboxScopePermissions.ts",
+   "lines": 77,
+   "exports": [
+    "type InboxScope",
+    "const inboxScopePermissionsKey",
+    "type InboxScopePermissions",
+    "function useInboxScopePermissions"
+   ],
+   "rpc": [
+    "log_unauthorized_inbox_scope",
+    "user_has_permission"
+   ],
+   "enums": [
+    {
+     "name": "InboxScope",
+     "values": "department | all"
+    }
+   ],
+   "params": [
+    {
+     "name": "PERM_VIEW_ALL",
+     "value": "'inbox.view_all'"
+    },
+    {
+     "name": "PERM_VIEW_DEPARTMENT",
+     "value": "'inbox.view_department'"
+    }
+   ],
+   "rule_comments": [
+    "* Escopo da inbox por permissão (migration `20261011142742_inbox_scope_permissions`):",
+    "(no máximo 1 registro/hora por usuário+escopo, sem dado pessoal).",
+    "* Mesma checagem do ProtectedRoute (`user_has_permission`); o erro SOBE: falha de leitura não é \"sem permissão\". */"
+   ],
+   "hooks": [
+    "useInboxScopePermissions"
    ]
   },
   "src/hooks/inbox/useInboxUIState.test.ts": {
@@ -397342,7 +397558,7 @@
   },
   "src/hooks/inbox/__tests__/chipCounts.test.ts": {
    "path": "src/hooks/inbox/__tests__/chipCounts.test.ts",
-   "lines": 432,
+   "lines": 442,
    "is_test": true,
    "rule_comments": [
     "- a conversa com 0 mensagens não vira \"Resolvida\" (regra antiga derrubada);",
@@ -397774,6 +397990,33 @@
     "só "
    ]
   },
+  "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx": {
+   "path": "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+   "lines": 119,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PROFILE",
+     "value": "'p1'"
+    }
+   ],
+   "rule_comments": [
+    "* Escopo da inbox por permissão (inbox.view_all / inbox.view_department):",
+    "'Mostrar todos' e filtro por outro atendente só valem com a permissão; a",
+    "tentativa sem permissão é negada e auditada (log_unauthorized_inbox_scope)."
+   ],
+   "doc": "Escopo da inbox por permissão (inbox.view_all / inbox.view_department): 'Mostrar todos' e filtro por outro atendente só valem com a permissão; a tentativa sem permissão é negada e auditada (log_unauthorized_inbox_scope).",
+   "tests": [
+    "useInboxFilters — escopo por permissão",
+    "setShowAll(true) sem inbox.view_all mantém false, avisa e audita o escopo ",
+    "com inbox.view_all liga o showAll e não audita",
+    "permissão ainda carregando: nega sem auditar (não é tentativa indevida)",
+    "erro ao ler a permissão: nega, avisa o usuário e não audita",
+    "agentId de outro atendente na URL sem permissão é ignorado e auditado como ",
+    "o próprio agentId na URL é mantido sem auditoria",
+    "com inbox.view_department o agentId de outro atendente é aceito"
+   ]
+  },
   "src/hooks/inbox/__tests__/useInboxFilters.fsm-padrao.test.tsx": {
    "path": "src/hooks/inbox/__tests__/useInboxFilters.fsm-padrao.test.tsx",
    "lines": 91,
@@ -397860,6 +398103,24 @@
     "a busca nunca vai para a URL e recorta a lista",
     "descartar os termos: zera a busca e a lista volta ao todo",
     "a lista e os contadores dos chips usam o mesmo contexto (uma varredura)"
+   ]
+  },
+  "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx": {
+   "path": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+   "lines": 114,
+   "is_test": true,
+   "rule_comments": [
+    "* Escopo da inbox por permissão: 'Todos' exige inbox.view_all, 'Departamento' exige"
+   ],
+   "doc": "Escopo da inbox por permissão: 'Todos' exige inbox.view_all, 'Departamento' exige inbox.view_department (view_all cobre os dois). Falha de leitura e carregamento não concedem nada; a tentativa indevida é auditada por log_unauthorized_inbox_scope sem nunca quebrar a tela.",
+   "tests": [
+    "useInboxScopePermissions",
+    "agente sem permissão: nada concedido e a tentativa vai para a RPC com o escopo ",
+    "supervisor com as duas permissões: concedido e sem chamada de auditoria",
+    "só inbox.view_department: departamento sim, todos não",
+    "enquanto carrega nada é concedido nem tratado como tentativa indevida",
+    "erro ao ler a permissão: acesso negado (fail-closed) e sinaliza erro, sem ",
+    "RPC de auditoria com erro ou exceção não quebra a tela (vira aviso no log)"
    ]
   },
   "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx": {
@@ -459157,10 +459418,41 @@
   }
  },
  "git": {
-  "sha": "6cfedcffe8fd20dc1fb7a9a4327f71b11ea43359",
+  "sha": "ad53e0044f64949c277db24471ad64ce7ac731b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ad53e004",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)",
+    "files": [
+     "docs/agentes/banco.md",
+     "src/components/inbox/ConversationListSidebar.tsx",
+     "src/components/inbox/InboxFilters.tsx",
+     "src/components/inbox/RealtimeInboxView.tsx",
+     "src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx",
+     "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.aria-novas-mensagens.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.atalhos-teclado.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.contato-fora-lista.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.empty-chat-nova-conversa.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.mobile-nova-conversa.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.offline-cache.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.pagination.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.selectedMessagesError.test.tsx",
+     "src/components/inbox/__tests__/RealtimeInboxView.talk-me-entry.test.tsx",
+     "src/components/security/AuditLogDashboard.tsx",
+     "src/components/security/__tests__/AuditLogDashboard.test.tsx",
+     "src/hooks/inbox/__tests__/chipCounts.test.ts",
+     "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
+     "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+     "src/hooks/inbox/useInboxFilters.ts",
+     "src/hooks/inbox/useInboxScopePermissions.ts"
+    ]
+   },
    {
     "sha": "6cfedcff",
     "date": "2026-12-09",
@@ -460146,20 +460438,6 @@
     "files": [
      "scripts/db-audit/dashboard-rls-authorization.test.sh"
     ]
-   },
-   {
-    "sha": "7fe3bf8f",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(security): painel para limpar os registros antigos de segurança (#3722)",
-    "files": [
-     "ESTADO.md",
-     "src/components/security/SecurityCleanupPanel.tsx",
-     "src/components/security/SecurityView.tsx",
-     "src/components/security/__tests__/SecurityCleanupPanel.test.tsx",
-     "src/hooks/security/__tests__/useLimpezaSeguranca.test.ts",
-     "src/hooks/security/useLimpezaSeguranca.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -460193,10 +460471,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "ESTADO.md",
     3
    ],
    [
@@ -460241,6 +460515,10 @@
    ],
    [
     "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+    2
+   ],
+   [
+    "scripts/db-audit/grants-baseline.json",
     2
    ]
   ]
