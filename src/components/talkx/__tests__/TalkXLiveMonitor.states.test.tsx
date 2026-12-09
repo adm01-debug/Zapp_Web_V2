@@ -27,6 +27,7 @@ const h = vi.hoisted(() => ({
   recipientsPending: false,
   rateError: null as Error | null,
   eventsError: null as Error | null,
+  timelineItems: [] as Array<{ id: string; kind: string; at: string; actorName: string | null; message: string | null; contactName: string | null; contactPhone: string | null }>,
   liveStatus: 'live' as 'connecting' | 'live' | 'degraded' | 'offline',
   panelPollMs: null as number | null,
   monitorInterval: null as number | false | null,
@@ -88,14 +89,20 @@ vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({ startCampaign: vi.fn(), pauseCampaign: vi.fn(), cancelCampaign: vi.fn() }),
 }));
 
-vi.mock('@/hooks/integrations/useTalkXEvents', () => ({
-  useTalkXEvents: () => ({
-    events: [],
+// X141: a aba "Linha do Tempo" do Monitor lê o hook paginado (o mesmo da tela 13).
+vi.mock('@/hooks/integrations/useTalkXCampaignTimeline', () => ({
+  TIMELINE_PAGE_SIZE: 20,
+  TIMELINE_PREVIEW_SIZE: 5,
+  useTalkXCampaignTimeline: () => ({
+    items: h.timelineItems,
     isLoading: false,
+    isFetching: false,
     isError: h.eventsError !== null,
     error: h.eventsError,
+    hasMore: false,
+    isLoadingMore: false,
+    loadMore: vi.fn(),
     refetch: h.refetchEvents,
-    logEvent: vi.fn(),
   }),
 }));
 
@@ -175,6 +182,7 @@ beforeEach(() => {
   h.recipientsPending = false;
   h.rateError = null;
   h.eventsError = null;
+  h.timelineItems = [];
   h.liveStatus = 'live';
   h.panelPollMs = null;
   h.monitorInterval = null;
@@ -301,5 +309,26 @@ describe('matriz de estados — TalkXLiveMonitor (X047c)', () => {
 
     await waitFor(() => expect(screen.getByText('Campanha X047')).toBeTruthy());
     expect(h.monitorInterval).toBe(15_000);
+  });
+
+  it('X141: a aba Linha do Tempo le o hook paginado e oferece Ver todos', async () => {
+    h.timelineItems = Array.from({ length: 7 }, (_, i) => ({
+      id: `ev-${i}`,
+      kind: 'started',
+      at: `2026-12-09T10:0${i}:00.000Z`,
+      actorName: 'Ana',
+      message: `evento ${i}`,
+      contactName: null,
+      contactPhone: null,
+    }));
+    renderMonitor();
+
+    await waitFor(() => expect(screen.getByText('Campanha X047')).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: /Linha do Tempo/ }));
+
+    const section = sectionOf(/Linha do Tempo Operacional/);
+    await waitFor(() => expect(within(section).getByText(/evento 4/)).toBeTruthy());
+    expect(within(section).queryByText(/evento 6/)).toBeNull();
+    expect(within(section).getByRole('button', { name: /Ver todos/ })).toBeTruthy();
   });
 });
