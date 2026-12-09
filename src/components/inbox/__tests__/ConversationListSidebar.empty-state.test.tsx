@@ -41,6 +41,7 @@ interface Opts {
   filtered?: Conv[];
   chipTab?: string;
   showAll?: boolean;
+  canViewAll?: boolean;
   search?: string;
   selectedContactType?: string | null;
   chipCounts?: Record<string, number>;
@@ -55,6 +56,7 @@ function makeProps(opts: Opts = {}) {
     filtered = [],
     chipTab = 'attending',
     showAll = false,
+    canViewAll = true,
     search = '',
     selectedContactType = 'all',
     chipCounts = ZERO_COUNTS,
@@ -79,6 +81,7 @@ function makeProps(opts: Opts = {}) {
       filters: {},
       setFilters: vi.fn(),
       showAll,
+      canViewAll,
       setShowAll: vi.fn(),
       selectedContactType,
       handleContactTypeChange: vi.fn(),
@@ -173,6 +176,20 @@ describe('ConversationListSidebar — lista vazia explica o que está escondendo
     const btn = screen.getByRole('button', { name: 'Ver todos os atendentes' });
     fireEvent.click(btn);
     expect(props.inboxFilters.setShowAll).toHaveBeenCalledWith(true);
+  });
+
+  it('sem a permissão inbox.view_all o atalho "Ver todos os atendentes" não aparece', () => {
+    const props = makeProps({
+      conversations: three,
+      filtered: [],
+      chipTab: 'attending',
+      showAll: false,
+      canViewAll: false,
+      chipCounts: { ...ZERO_COUNTS, all: 3, waiting: 2, attending: 0 },
+    });
+    render(<ConversationListSidebar {...props} />);
+
+    expect(screen.queryByRole('button', { name: 'Ver todos os atendentes' })).not.toBeInTheDocument();
   });
 
   it('tipo de contato escondendo: "Limpar filtro de tipo" limpa o filtro', () => {
