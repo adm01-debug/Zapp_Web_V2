@@ -15,14 +15,16 @@
  *      sent, external_id do provedor), nenhum convite revertido;
  *   5. falha de envio (HTTP 500, exceção de rede, telefone inválido, texto vazio):
  *      a linha volta para 'failed' (só a que está 'sent') e os demais convites seguem;
- *   6. falha do claim: 500, nada enviado.
+ *   6. falha do claim: 500, nada enviado;
+ *   7. orçamento de tempo: esgotado no meio do lote, o que não foi tentado volta a
+ *      'scheduled' (só o que está 'sent') e nada além do já enviado sai.
  *
  * Run with:
  *   deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/csat-dispatch/index.test.ts
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { resetInstanceTokenCache } from "../_shared/evolution-instance-token.ts";
-import { handleCsatDispatch } from "./index.ts";
+import { CSAT_BATCH_LIMIT, CSAT_WALL_BUDGET_MS, handleCsatDispatch } from "./index.ts";
 
 const SEGREDO_CRON = "segredo-cron-csat-sintetico";
 const SERVICE_KEY = "service-role-sintetica";
@@ -73,6 +75,10 @@ function fakeSupabase(opts: FakeOpts = {}) {
     for (const m of ["select", "order", "limit"]) q[m] = () => q;
     q.eq = (coluna: string, valor: unknown) => {
       filtros.push([coluna, valor]);
+      return q;
+    };
+    q.in = (coluna: string, valores: unknown[]) => {
+      filtros.push([coluna, valores]);
       return q;
     };
     q.maybeSingle = () => {
@@ -263,7 +269,8 @@ Deno.test("csat-dispatch: claim vazio responde 200 sem envio", async () => {
     assertEquals(corpo.claimed, 0);
     assertEquals(posts.length, 0);
     const claim = fake.rpcs.find((r) => r.nome === "claim_due_csat_surveys");
-    assertEquals(claim?.args, { p_limit: 50 });
+    assertEquals(claim?.args, { p_limit: CSAT_BATCH_LIMIT });
+    assertEquals(CSAT_BATCH_LIMIT <= 10, true);
   });
 });
 
@@ -358,5 +365,26 @@ Deno.test("csat-dispatch: falha ao gravar o histórico não reverte o convite j�
     assertEquals([corpo.sent, corpo.failed], [1, 0]);
     assertEquals(posts.length, 1);
     assertEquals(fake.updates.length, 0);
+  });
+});
+
+Deno.test("csat-dispatch: orçamento de tempo esgotado devolve a 'scheduled' o que não foi tentado", async () => {
+  const { client, fake } = fakeSupabase({ convites: [CONVITE_A, CONVITE_B, { ...CONVITE_B, id: "s5", contact_id: "c5", phone: "5511999990005" }] });
+  await comEvolution({}, async (posts) => {
+    // 1ª leitura = início; 2ª (antes do 1º envio) dentro do orçamento; 3ª (antes do 2º) estourada.
+    const leituras = [0, 0, CSAT_WALL_BUDGET_MS];
+    let i = 0;
+    const relogio = () => leituras[Math.min(i++, leituras.length - 1)];
+    const res = await handleCsatDispatch(comCron(), injetado(client), relogio);
+    const corpo = await res.json();
+    assertEquals(res.status, 200);
+    assertEquals([corpo.claimed, corpo.sent, corpo.failed, corpo.released], [3, 1, 0, 2]);
+    assertEquals(posts.length, 1);
+    assertEquals(fake.inserts.length, 1);
+    assertEquals(fake.updates, [{
+      tabela: "csat_surveys",
+      valores: { status: "scheduled" },
+      filtros: [["id", ["s2", "s5"]], ["status", "sent"]],
+    }]);
   });
 });

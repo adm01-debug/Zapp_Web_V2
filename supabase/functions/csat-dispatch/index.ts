@@ -18,7 +18,8 @@
  *      -> senão não reivindica (os convites esperam, sem se perder; o tick expira o que
  *      passar de 72 h);
  *   3. claim_due_csat_surveys(p_limit) marca 'sent' e devolve o lote (cooldown de 30 dias,
- *      consentimento revogado e contato apagado já resolvidos lá);
+ *      consentimento revogado e contato apagado já resolvidos lá); lote pequeno e orçamento
+ *      de tempo: o convite ainda não tentado quando o orçamento acaba volta a 'scheduled';
  *   4. cada convite é enviado UMA vez. O claim já marcou 'sent', então toda falha de envio
  *      (HTTP, rede, telefone inválido) reverte a linha para 'failed' — 'failed' não consome
  *      o cooldown e nunca é reenviado. Sem retry: um POST ambíguo não pode virar duplicata.
@@ -34,10 +35,19 @@ import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { isInstancePaused } from "../_shared/instance_pause.ts";
 
-/** Convites por passada (o tick roda a cada minuto; o claim aceita até 200). */
-export const CSAT_BATCH_LIMIT = 50;
+/**
+ * Convites por passada (o tick roda a cada minuto; o claim aceita até 200). Lote pequeno
+ * limita o que fica preso em 'sent' se a edge morrer no meio do envio sequencial.
+ */
+export const CSAT_BATCH_LIMIT = 10;
 /** Teto de espera pelo provedor por envio. */
-const SEND_TIMEOUT_MS = 20_000;
+const SEND_TIMEOUT_MS = 10_000;
+/**
+ * Orçamento de tempo da passada. Passou disso, o que ainda não foi tentado volta para
+ * 'scheduled' (não saiu nada, então não há risco de duplicata) e o próximo tick retoma.
+ * Fica abaixo do limite de execução da edge, descontado o pior envio (SEND_TIMEOUT_MS).
+ */
+export const CSAT_WALL_BUDGET_MS = 90_000;
 
 interface ClaimedSurvey {
   id: string;
@@ -57,6 +67,8 @@ export async function handleCsatDispatch(
   req: Request,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   injected?: EdgeInjected<any>,
+  /** Relógio injetável (teste do orçamento de tempo). */
+  now: () => number = Date.now,
 ): Promise<Response> {
   const { cors, log, headers, supabase: client, serviceKey } = bootEdge<SupabaseClient>(req, {
     fnName: "csat-dispatch",
@@ -155,9 +167,24 @@ export async function handleCsatDispatch(
 
     let sent = 0;
     let failed = 0;
+    let released = 0;
+    const startedAt = now();
 
     // ── 4. Envio, um convite por vez, sem retry ──
-    for (const survey of claimed) {
+    for (const [index, survey] of claimed.entries()) {
+      if (now() - startedAt >= CSAT_WALL_BUDGET_MS) {
+        // Nenhum destes foi tentado: devolve à fila (só o que o claim marcou 'sent').
+        const pendingIds = claimed.slice(index).map((c) => c.id);
+        const { error } = await supabase
+          .from("csat_surveys")
+          .update({ status: "scheduled" })
+          .in("id", pendingIds)
+          .eq("status", "sent");
+        if (error) log.error("Falha ao devolver convites CSAT nao tentados", { error: errorReason(error) });
+        else released = pendingIds.length;
+        log.warn("Orcamento de tempo do CSAT esgotado: convites restantes voltam a scheduled", { released });
+        break;
+      }
       const text = typeof survey.message_text === "string" ? survey.message_text.trim() : "";
       const number = (survey.phone ?? "").replace(/\D/g, "");
       if (text === "" || number.length < 8) {
@@ -219,8 +246,8 @@ export async function handleCsatDispatch(
       }
     }
 
-    log.done(200, { claimed: claimed.length, sent, failed });
-    return jsonResponse({ message: `CSAT: ${sent} enviadas`, claimed: claimed.length, sent, failed }, 200, req);
+    log.done(200, { claimed: claimed.length, sent, failed, released });
+    return jsonResponse({ message: `CSAT: ${sent} enviadas`, claimed: claimed.length, sent, failed, released }, 200, req);
   } catch (error) {
     log.error("Unexpected error", { error: errorReason(error) });
     return internalErrorResponse(error, req);

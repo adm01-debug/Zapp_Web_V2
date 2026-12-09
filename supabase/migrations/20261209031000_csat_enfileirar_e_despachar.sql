@@ -11,11 +11,13 @@
 --
 -- O que esta migration faz (aditiva; nada é removido):
 --   1. Segredo DEDICADO do job no Vault (csat_dispatch_cron_secret), criado só se
---      ausente, com valor aleatório gerado in-db; RPC SECURITY DEFINER para a edge ler
+--      ausente, com valor aleatório gerado in-db (falha de criação aborta a migration); RPC SECURITY DEFINER para a edge ler
 --      o mesmo segredo (padrão de 20261130150000_auto_close_conversations_cron.sql).
 --   2. fn_enqueue_csat_on_closure + trigger AFTER INSERT em conversation_closures:
 --      lê csat_auto_config e grava o convite 'scheduled' em csat_surveys. Nunca barra
 --      o encerramento: qualquer erro vira WARNING e a conversa fecha normalmente.
+--   2b. messages_sla_first_response_trigger passa a ignorar a mensagem do convite (sender
+--      'agent' sem agent_id e com o texto de um convite 'sent'): não vira primeira resposta no SLA.
 --   3. trigger_csat_dispatch + job pg_cron 'csat-dispatch-tick' (1 min): chama a edge
 --      csat-dispatch (supabase/functions/csat-dispatch/index.ts) via pg_net, com os
 --      headers de gateway de 20261204220000_auto_close_cron_gateway_headers.sql
@@ -46,27 +48,31 @@
 --   DROP FUNCTION IF EXISTS public.fn_enqueue_csat_on_closure();
 --   DROP FUNCTION IF EXISTS public.trigger_csat_dispatch();
 --   DROP FUNCTION IF EXISTS public.get_csat_dispatch_cron_secret();
+--   recriar public.messages_sla_first_response_trigger() com o corpo de 20261006211248
+--   (seção 2b abaixo)
 --   (o segredo pode ficar no Vault; convites já gravados em csat_surveys ficam)
 
 -- ---------------------------------------------------------------------------
 -- 1) Segredo dedicado do cron + RPC de leitura para a edge
 -- ---------------------------------------------------------------------------
+-- Sem guard de assinatura (em produção a função é vault.create_secret(text,text,text,uuid),
+-- e um guard de 3 args dava NULL e pulava a criação em silêncio) e SEM EXCEPTION: se o
+-- Vault existe e a criação falha, a migration falha em vez de seguir sem segredo
+-- (mesmo padrão de 20261130150000_auto_close_conversations_cron.sql). Só a ausência do
+-- schema vault (replay local sem a extensão) vira NOTICE.
 DO $$
 BEGIN
-  IF to_regclass('vault.secrets') IS NOT NULL
-     AND to_regprocedure('vault.create_secret(text,text,text)') IS NOT NULL THEN
-    IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'csat_dispatch_cron_secret') THEN
-      PERFORM vault.create_secret(
-        encode(gen_random_bytes(32), 'hex'),
-        'csat_dispatch_cron_secret',
-        'Credencial de maquina do cron de csat-dispatch (pg_cron -> edge, CSAT L-12). Gerada in-db 2026-12-09. NUNCA logar.'
-      );
-    END IF;
-  ELSE
+  IF to_regclass('vault.secrets') IS NULL THEN
     RAISE NOTICE 'csat-dispatch: supabase_vault ausente - segredo nao criado neste ambiente.';
+    RETURN;
   END IF;
-EXCEPTION WHEN OTHERS THEN
-  RAISE NOTICE 'csat-dispatch: nao foi possivel criar o segredo no Vault (%)', SQLERRM;
+  IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'csat_dispatch_cron_secret') THEN
+    PERFORM vault.create_secret(
+      encode(extensions.gen_random_bytes(32), 'hex'),
+      'csat_dispatch_cron_secret',
+      'Credencial de maquina do cron de csat-dispatch (pg_cron -> edge, CSAT L-12). Gerada in-db 2026-12-09. NUNCA logar.'
+    );
+  END IF;
 END
 $$;
 
@@ -176,6 +182,45 @@ DROP TRIGGER IF EXISTS trg_enqueue_csat_on_closure ON public.conversation_closur
 CREATE TRIGGER trg_enqueue_csat_on_closure
   AFTER INSERT ON public.conversation_closures
   FOR EACH ROW EXECUTE FUNCTION public.fn_enqueue_csat_on_closure();
+
+-- ---------------------------------------------------------------------------
+-- 2b) O convite não conta como primeira resposta do atendente (SLA)
+-- ---------------------------------------------------------------------------
+-- A edge csat-dispatch grava o convite em messages com sender 'agent' (messages_sender_check
+-- só aceita 'agent'/'contact'), status 'sent' e agent_id nulo: é exatamente o que dispara
+-- trg_messages_sla_first_response. Se o cliente escreveu por último e o encerramento foi
+-- sem resposta dele, register_first_response_internal gravaria uma "primeira resposta"
+-- falsa em conversation_sla. Mesma função do gatilho (20261006211248), com um único
+-- desvio: pula a mensagem sem agente cujo texto é o de um convite 'sent' do mesmo
+-- contato. Atendente humano sempre tem agent_id, então nada legítimo é pulado.
+-- rollback: recriar a função com o corpo de 20261006211248_sla_first_response_delivery_timestamp.sql.
+CREATE OR REPLACE FUNCTION public.messages_sla_first_response_trigger()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF NEW.agent_id IS NULL AND EXISTS (
+    SELECT 1
+      FROM public.csat_surveys cs
+     WHERE cs.contact_id = NEW.contact_id
+       AND cs.status = 'sent'
+       AND btrim(cs.message_text) = btrim(NEW.content)
+  ) THEN
+    RETURN NULL;
+  END IF;
+
+  -- Instante da resposta = quando a mensagem EFETIVAMENTE saiu (status sent),
+  -- nao quando foi criada. O created_at segue como fronteira de ordenacao.
+  PERFORM public.register_first_response_internal(
+    NEW.contact_id,
+    coalesce(NEW.status_updated_at, NEW.created_at),
+    NEW.created_at
+  );
+  RETURN NULL;
+END;
+$$;
 
 -- ---------------------------------------------------------------------------
 -- 3) Tick do envio (pg_cron -> edge csat-dispatch)

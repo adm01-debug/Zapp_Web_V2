@@ -35,9 +35,10 @@ const REVIEWED_VAULT = {
   // Vault ausente, migracao idempotente e DDL que aborta se sobrar valor sem
   // referencia (zero perda).
   '20261205210000_sl062_departments_segredo_vault.sql': 'bb9890e6e41de017c7729e105685b90e0b578bfa',
-  // L-12: cron do csat-dispatch cria secret dedicado gerado in-db, so se ausente,
-  // com guarda para ambiente sem Vault; RPC de leitura restrita a service_role.
-  '20261209031000_csat_enfileirar_e_despachar.sql': 'b6ebfc012683bf90a7439a44d57c5c571dde7ae9',
+  // L-12: cron do csat-dispatch cria secret dedicado gerado in-db, so se ausente;
+  // so a ausencia do schema vault vira NOTICE (falha de criacao aborta); RPC de
+  // leitura restrita a service_role.
+  '20261209031000_csat_enfileirar_e_despachar.sql': 'd85791f90674d07a42a0413f4d83e39f6f8c0d88',
 };
 const LOCAL_URL_CONFIGURATION = new Set([
   '20261001391230_talkx_engine_tick.sql',

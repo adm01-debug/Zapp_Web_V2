@@ -17,7 +17,10 @@
 --   7) contato com consent 'revoked' ENFILEIRA (o veto é do claim, que o marca 'failed');
 --   8) erro no enfileiramento nunca derruba o encerramento (WARNING, closure gravada);
 --   9) trigger_csat_dispatch expira convite 'scheduled' com send_at > 72 h e NÃO expira
---      o futuro; ACL: service_role executa as 3 funções, anon/authenticated negados.
+--      o futuro; ACL: service_role executa as 3 funções, anon/authenticated negados;
+--  10) com Vault, o segredo csat_dispatch_cron_secret existe; a mensagem do convite
+--      (sender agent, agent_id nulo) NÃO grava primeira resposta em conversation_sla e a
+--      resposta de atendente com agent_id continua gravando.
 --
 -- COMO RODA (banco LOCAL, nunca produção):
 --   zapp-db-local psql . csat_enfileirar < supabase/tests/csat_enfileirar.sql
@@ -295,6 +298,53 @@ BEGIN
     RAISE EXCEPTION 'T9 FALHOU: anon/authenticated com EXECUTE';
   END IF;
   RAISE NOTICE 'T9 OK: expiracao de 72 h e ACL';
+END $$;
+
+-- ==================== T10: segredo no Vault e convite fora do SLA ====================
+-- (a) Com Vault no banco, a migration TEM de ter criado o segredo dedicado (antes, o guard
+--     de assinatura e o EXCEPTION engoliam a falha e ele nunca existia).
+DO $$
+BEGIN
+  IF to_regclass('vault.secrets') IS NOT NULL THEN
+    IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'csat_dispatch_cron_secret') THEN
+      RAISE EXCEPTION 'T10 FALHOU: segredo csat_dispatch_cron_secret ausente no Vault';
+    END IF;
+    RAISE NOTICE 'T10a OK: segredo dedicado existe no Vault';
+  ELSE
+    RAISE NOTICE 'T10a PULADO: banco sem schema vault';
+  END IF;
+END $$;
+
+-- (b) A mensagem do convite (sender agent, agent_id nulo, texto = convite 'sent') NAO vira
+--     primeira resposta em conversation_sla; resposta de atendente com agent_id continua
+--     registrando (controle).
+INSERT INTO public.messages (contact_id, sender, content, message_type, status, created_at) VALUES
+  ('c0000000-0000-0000-0000-0000000000a4', 'contact', 'Preciso de ajuda', 'text', 'received', now() - interval '10 minutes'),
+  ('c0000000-0000-0000-0000-0000000000a5', 'contact', 'Preciso de ajuda', 'text', 'received', now() - interval '10 minutes');
+DELETE FROM public.conversation_sla WHERE contact_id IN
+  ('c0000000-0000-0000-0000-0000000000a4', 'c0000000-0000-0000-0000-0000000000a5');
+INSERT INTO public.csat_surveys (id, contact_id, status, send_at, conversation_id, message_text) VALUES
+  ('d0000000-0000-0000-0000-0000000000b1', 'c0000000-0000-0000-0000-0000000000a4', 'sent', now() - interval '1 minute',
+   'e0000000-0000-0000-0000-0000000000fb', 'Ola Davi! Avalie de 1 a 5.');
+
+DO $$
+DECLARE v_n integer;
+BEGIN
+  -- como a edge grava: sender agent, agent_id nulo, status sent, texto do convite (com espacos nas pontas)
+  INSERT INTO public.messages (contact_id, sender, content, message_type, status, is_read, created_at)
+  VALUES ('c0000000-0000-0000-0000-0000000000a4', 'agent', ' Ola Davi! Avalie de 1 a 5. ', 'text', 'sent', true, now() - interval '5 minutes');
+  SELECT count(*) INTO v_n FROM public.conversation_sla
+   WHERE contact_id = 'c0000000-0000-0000-0000-0000000000a4' AND first_response_at IS NOT NULL;
+  IF v_n <> 0 THEN RAISE EXCEPTION 'T10 FALHOU: convite CSAT registrou primeira resposta no SLA (% linha(s))', v_n; END IF;
+
+  -- controle: atendente com agent_id responde outro contato sem resposta -> SLA registrado
+  INSERT INTO public.messages (contact_id, sender, content, message_type, status, agent_id, created_at)
+  VALUES ('c0000000-0000-0000-0000-0000000000a5', 'agent', 'Ola, ja te ajudo', 'text', 'sent',
+          'a0000000-0000-0000-0000-0000000000a1', now() - interval '5 minutes');
+  SELECT count(*) INTO v_n FROM public.conversation_sla
+   WHERE contact_id = 'c0000000-0000-0000-0000-0000000000a5' AND first_response_at IS NOT NULL;
+  IF v_n <> 1 THEN RAISE EXCEPTION 'T10 FALHOU: resposta de atendente deveria registrar SLA (% linha(s))', v_n; END IF;
+  RAISE NOTICE 'T10b OK: convite CSAT nao suja o SLA; resposta de atendente continua registrando';
 END $$;
 
 ROLLBACK;
