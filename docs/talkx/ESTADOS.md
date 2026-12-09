@@ -16,7 +16,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 |---|---|---|---|---|---|---|
 | `src/components/talkx/TalkXAnalytics.tsx` | `335` | `333`, `418` | `330` | — | — | — |
 | `src/components/talkx/TalkXAudienceFilters.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXCampaignPaused.tsx` | `169` | `166` | `162` | — | — | — |
+| `src/components/talkx/TalkXCampaignPaused.tsx` | `195` | `192` | `188` | — | — | — |
 | `src/components/talkx/TalkXCampaignRunning.tsx` | — | `182`, `476`, `589`, `873` | `176`, `309`, `472`, `583`, `869` | — | — | — |
 | `src/components/talkx/TalkXCampaignScheduled.tsx` | `121` | `118` | `114` | — | — | — |
 | `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `440` | — |
