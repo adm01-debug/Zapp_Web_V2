@@ -64,13 +64,13 @@
   }
  },
  "commits": {
-  "convencao": "livre",
+  "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)",
    "feat(voip): integrar ramal por atendente e histórico de QR (#3757)",
    "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)",
    "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)",
-   "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)",
-   "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)"
+   "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

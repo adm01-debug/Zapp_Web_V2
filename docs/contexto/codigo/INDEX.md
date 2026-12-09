@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10a6bbddf94976e9bf20e1f79f3ae016123d44e1` (2026-12-09T10:07:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6392e5d256ba26cf897fef9a07fc62711b41730` (2026-12-09T10:52:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4886), Markdown (4016), SQL (3165), JSON (1940), JavaScript (537), Shell (263), Python (125), YAML (43)
+- linguagens: TypeScript (4886), Markdown (4016), SQL (3166), JSON (1940), JavaScript (537), Shell (263), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15341 |
+| arquivos_total | 15342 |
 | arquivos_codigo | 5544 |
 | linhas_codigo | 1018678 |
 | rotas | 21 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 596 |
 | edge_functions | 95 |
 | tabelas | 238 |
-| migrations | 1258 |
+| migrations | 1259 |
 | cron_jobs | 49 |
 | testes | 3062 |
 | workflows | 26 |
@@ -427,7 +427,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 101893 nós · 173279 arestas · 9077 comunidades · grafo do commit `10a6bbdd`
+- 101894 nós · 173279 arestas · 9078 comunidades · grafo do commit `b6392e5d`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), react (1427), vitest (1019), framer-motion (956), lucide-react (856), cn (818), tooltip.tsx (785), ref_node_assert (677), chat.ts (563), @tanstack/react-query (552), src/lib/localDay.ts (470), validation.ts (460)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -445,9 +445,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (11)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (11)
 - .github/workflows/db-guard.yml (10)
-- supabase/functions/send-scheduled-report/index.test.ts (9)
 - scripts/db-audit/grants-baseline.json (8)
 - src/components/team-chat/TeamChatPanel.tsx (8)
+- supabase/functions/copilot-live/index.test.ts (8)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
@@ -572,6 +572,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `b6392e5d` fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)
 - 2026-12-09 `10a6bbdd` feat(voip): integrar ramal por atendente e histórico de QR (#3757)
 - 2026-12-09 `d87e6d83` feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)
 - 2026-12-09 `87097988` docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)
@@ -586,7 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `94d399c9` chore(docs): PAR-078 fechado — cron de rebalanceamento comprovado em producao (#3746)
 - 2026-12-08 `c57272ef` fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)
 - 2026-12-08 `f1a762e1` docs: projeto V2 esta na conta juca1, nao na tipromos-projects (#3744)
-- 2026-12-08 `8a0437a4` docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

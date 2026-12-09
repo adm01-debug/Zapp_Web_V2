@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "10a6bbddf94976e9bf20e1f79f3ae016123d44e1",
+  "sha": "b6392e5d256ba26cf897fef9a07fc62711b41730",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 10:33 UTC",
-  "files_total": 15190,
-  "code_files": 8682,
-  "code_lines": 1312023
+  "generated_at": "2026-12-09 10:59 UTC",
+  "files_total": 15191,
+  "code_files": 8683,
+  "code_lines": 1312050
  },
  "version": "1.3.2",
- "facts_hash": "bb194c712506cd0c",
+ "facts_hash": "73df41772a7909f6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3165,
+   ".sql": 3166,
    ".tsx": 2668,
    ".ts": 2213,
    ".mjs": 509,
@@ -52038,6 +52038,7 @@
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+   "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -69575,6 +69576,22 @@
     "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "credit_agent_mini_game_xp",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "credit_agent_mini_game_xp",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -84990,8 +85007,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1258,
-   "lines": 132147,
+   "files": 1259,
+   "lines": 132167,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -85088,7 +85105,7 @@
   {
    "module": "supabase/tests",
    "files": 92,
-   "lines": 28166,
+   "lines": 28173,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -283754,6 +283771,7 @@
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+   "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -283794,6 +283812,7 @@
    "supabase/tests/instance_pause_investigation.sql",
    "supabase/tests/instance_pauses.sql",
    "supabase/tests/messages_transcribed_at.sql",
+   "supabase/tests/mini_game_xp_daily_limit.sql",
    "supabase/tests/multiplix_cota_conexao_itens_e_legado.sql",
    "supabase/tests/my_active_sessions.sql",
    "supabase/tests/my_network_status.sql",
@@ -301566,6 +301585,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "credit_agent_mini_game_xp",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "credit_agent_mini_game_xp",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
    },
    {
     "kind": "grant",
@@ -456016,6 +456051,11 @@
    "lines": 157,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql": {
+   "path": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
+   "lines": 20,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -456286,7 +456326,7 @@
   },
   "supabase/tests/gamification_revoke_client_rpcs.sql": {
    "path": "supabase/tests/gamification_revoke_client_rpcs.sql",
-   "lines": 173,
+   "lines": 174,
    "is_test": true,
    "uses_service_role": true
   },
@@ -456450,8 +456490,9 @@
   },
   "supabase/tests/mini_game_xp_daily_limit.sql": {
    "path": "supabase/tests/mini_game_xp_daily_limit.sql",
-   "lines": 207,
-   "is_test": true
+   "lines": 213,
+   "is_test": true,
+   "uses_service_role": true
   },
   "supabase/tests/multiplix_cota_conexao_itens_e_legado.sql": {
    "path": "supabase/tests/multiplix_cota_conexao_itens_e_legado.sql",
@@ -460074,10 +460115,21 @@
   }
  },
  "git": {
-  "sha": "10a6bbddf94976e9bf20e1f79f3ae016123d44e1",
+  "sha": "b6392e5d256ba26cf897fef9a07fc62711b41730",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b6392e5d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)",
+    "files": [
+     "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
+     "supabase/tests/gamification_revoke_client_rpcs.sql",
+     "supabase/tests/mini_game_xp_daily_limit.sql"
+    ]
+   },
    {
     "sha": "10a6bbdd",
     "date": "2026-12-09",
@@ -461104,15 +461156,6 @@
      "docs/DB-INVENTORY.md",
      "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
      "supabase/schema-catalog.json"
-    ]
-   },
-   {
-    "sha": "a72e5fd6",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Encerramento automático de conversas: o cron tomava 401 do gateway a cada 15 min e o painel dizia \"sucesso\" (#3724)",
-    "files": [
-     "supabase/migrations/20261204220000_auto_close_cron_gateway_headers.sql"
     ]
    }
   ],
