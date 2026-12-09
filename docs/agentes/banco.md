@@ -123,3 +123,16 @@ canônica vive em outro lugar e ligá-las duplicaria e divergiria dela. Nada é 
 | `get_own_lockout_status` | superada, só `service_role` | edge `auth-login` (`record_failed_login`/`consume_login_gate`) devolve o estado do lock; admin destrava por `admin_unlock_login`. Reabrir para `anon`/`authenticated` reintroduz enumeração de lockout (migration `20260924221209`) |
 | `get_profile_role_for_check` | infra, `authenticated`: só o próprio papel ou, para admin/supervisor, o de outro | papel efetivo = `user_roles` + `role_permissions` (`user_has_permission`, `useUserRole`). `profiles.role` é espelho legado |
 | `log_unauthorized_inbox_scope` | **integrada**, `authenticated` | `useInboxScopePermissions` → `useInboxFilters`: 'Mostrar todos' exige `inbox.view_all`; filtrar por outro atendente exige `inbox.view_department` ou `view_all`; tentativa negada é auditada (1/h por usuário+escopo, `audit_logs.action = 'unauthorized_inbox_scope_access'`, visível a admin na aba Auditoria) |
+## Funções legadas ou de reparo, sem chamador no app (não religar sem decisão)
+
+Conferido em 2026-12-09 (nenhuma é chamada em `src/`, `supabase/functions/`, `api/`, `server/` ou por outra função):
+
+- `notify_due_reminders()` — **legada**. O aviso de lembrete vencido é `notify_due_tasks()` (cron `tasks-notify-due`,
+  lê `conversation_tasks.remind_at`); `reminders` foi unificada em `conversation_tasks`
+  (`20260928140000`) e o cron `notify-due-reminders` foi desagendado (`20260928140100`). Religar geraria aviso duplicado.
+- `backfill_reminders_to_conversation_tasks()` — **helper de reparo** de uma migração já concluída (R2-DB-005).
+  Só `service_role`: `SELECT public.backfill_reminders_to_conversation_tasks();`. Teste: `scripts/db-audit/reminders-migracao-identidade.test.sh`.
+- `goal_target_at(uuid, timestamptz)` — forma unitária da vigência de metas; o app usa a variante em lote
+  `goal_target_at_period(uuid[], timestamptz)` (`src/hooks/analytics/useGoalsDashboard.ts`).
+- `register_conversation_ownership(uuid, uuid, integer)` — **superada** por `hold_conversation` (a conexão vem do contato,
+  não do cliente). Não usar como porta de assunção.

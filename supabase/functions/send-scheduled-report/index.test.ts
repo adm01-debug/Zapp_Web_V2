@@ -1263,6 +1263,7 @@ Deno.test("dash084b: envio confirmado → tentativa 'sent' registrada e sem back
   }
   assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
   assert(!mock.rpcCalls.includes("backoff_scheduled_report"), "envio que saiu não recua o agendamento");
+  assert(!mock.rpcCalls.includes("release_scheduled_report_claim"), "envio que saiu não devolve o ciclo");
 });
 
 Deno.test("dash084b: envio recusado por todos → tentativa 'failed' + backoff + 502", async () => {
@@ -1280,6 +1281,7 @@ Deno.test("dash084b: envio recusado por todos → tentativa 'failed' + backoff +
   }
   assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
   assert(mock.rpcCalls.includes("backoff_scheduled_report"), "falha precisa recuar o próximo envio");
+  assert(mock.rpcCalls.includes("release_scheduled_report_claim"), "falha devolve a ocorrência e o lease");
   const update = mock.updates.find((u) => u.table === "scheduled_report_configs");
   assert(!update || !("last_occurrence_key" in update.payload), "falha não conclui a ocorrência");
 });
@@ -1298,6 +1300,7 @@ Deno.test("dash084b: nenhum destinatário permitido → tentativa 'failed' e bac
   }
   assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
   assert(mock.rpcCalls.includes("backoff_scheduled_report"), "falha precisa recuar o próximo envio");
+  assert(mock.rpcCalls.includes("release_scheduled_report_claim"), "falha devolve a ocorrência e o lease");
 });
 
 Deno.test("dash084b: tabela legada envia e NÃO registra tentativa (sem colunas novas)", async () => {
@@ -1311,6 +1314,7 @@ Deno.test("dash084b: tabela legada envia e NÃO registra tentativa (sem colunas 
   assert(res.status === 200, `esperado 200, recebido ${res.status}`);
   assert(attemptCalls(mock).length === 0, "sem ocorrência não há tentativa a registrar");
   assert(!mock.rpcCalls.includes("backoff_scheduled_report"), "legado não tem backoff");
+  assert(!mock.rpcCalls.includes("release_scheduled_report_claim"), "legado não tem ciclo a devolver");
 });
 function rpcClientMock(answers: Record<string, unknown | { error: string }> = {}) {
   const calls: Array<{ name: string; args: Record<string, unknown> }> = [];

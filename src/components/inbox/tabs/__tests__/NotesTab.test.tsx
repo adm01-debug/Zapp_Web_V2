@@ -12,6 +12,7 @@ const mockDeleteNote = vi.fn();
 const mockToggleNoteDone = vi.fn();
 const mockCreateTask = vi.fn();
 const mockOnTabChange = vi.fn();
+const mockBanner = vi.fn((_props: { contactId: string; promessasRegistradas: string[] }) => null);
 
 vi.mock('@/hooks/crm/useContactNotes', async () => {
   const actual = await vi.importActual<typeof import('@/hooks/crm/useContactNotes')>('@/hooks/crm/useContactNotes');
@@ -25,6 +26,10 @@ vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
 }));
 vi.mock('@/hooks/crm/useContactSummaryNote', () => ({
   useContactSummaryNote: (...args: unknown[]) => mockUseContactSummaryNote(...args),
+}));
+
+vi.mock('@/components/inbox/contact-details/ImportarPromessasBanner', () => ({
+  ImportarPromessasBanner: (props: { contactId: string; promessasRegistradas: string[] }) => mockBanner(props),
 }));
 
 const NOTES: ContactNote[] = [
@@ -56,6 +61,12 @@ describe('NotesTab', () => {
   it('mostra a nota na categoria correta', () => {
     renderTab();
     expect(screen.getByText('nota qualquer')).toBeInTheDocument();
+  });
+
+  it('entrega ao banner de importação o contato e os textos das promessas já registradas (IA-093)', () => {
+    const promise: ContactNote = { id: 'n9', contact_id: 'c1', author_id: 'me', content: 'Enviar catálogo', category: 'promise', is_done: false, due_date: null, created_at: '2026-09-03T10:00:00Z', updated_at: '2026-09-03T10:00:00Z' };
+    renderTab([...NOTES, promise]);
+    expect(mockBanner).toHaveBeenCalledWith({ contactId: 'c1', promessasRegistradas: ['Enviar catálogo'] });
   });
 
   it('extrai a tag entre colchetes de uma objeção', () => {

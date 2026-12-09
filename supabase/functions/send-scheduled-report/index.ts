@@ -81,6 +81,21 @@ async function applyFailureBackoff(supabase: any, configId: string): Promise<voi
   }
 }
 
+/**
+ * DASH-084 (parte 2) — devolve a ocorrência e o lease depois de uma falha, para
+ * o mesmo ciclo poder ser retomado quando o backoff vencer em vez de esperar o
+ * lease de `CLAIM_LEASE_SECONDS` expirar. `release_scheduled_report_claim` não
+ * zera `consecutive_failures` nem `last_occurrence_key`: ciclo já enviado não é
+ * reenviado. Best-effort: falha aqui só vai ao log.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function releaseReportClaim(supabase: any, configId: string): Promise<void> {
+  const { error } = await supabase.rpc("release_scheduled_report_claim", { p_config_id: configId });
+  if (error) {
+    console.error("[send-scheduled-report] falha ao liberar o ciclo", { error: (error as Error).message });
+  }
+}
+
 /** DASH-085: desfecho do último ciclo, exibido na lista do dashboard. */
 export type DeliveryStatus = "sent" | "partial" | "failed" | "forbidden";
 
@@ -139,6 +154,7 @@ async function releaseFailedAttempt(
   if (!configId || !occurrenceKey) return;
   await recordReportAttempt(supabase, configId, occurrenceKey, attempt);
   await applyFailureBackoff(supabase, configId);
+  await releaseReportClaim(supabase, configId);
 }
 
 export interface ScheduledReportDeps {
