@@ -42,10 +42,10 @@ export interface ReportAttempt {
 
 /**
  * DASH-084 (parte 2) — registra o desfecho de cada tentativa que passou pelo
- * claim: grava o histórico em `scheduled_report_attempts`, atualiza o estado da
- * config e, quando a tentativa falhou, libera o lease (o cron pode tentar de
- * novo no próximo backoff). Best-effort: uma falha aqui não muda a resposta do
- * envio, só fica no log.
+ * claim: grava o histórico em `scheduled_report_attempts` e atualiza o estado da
+ * config. Em falha o lease (`CLAIM_LEASE_SECONDS`) NÃO é devolvido: ele segura
+ * o ciclo enquanto o backoff recua o `next_send_at`. Best-effort: uma falha
+ * aqui não muda a resposta do envio, só fica no log.
  */
 async function recordReportAttempt(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -61,7 +61,8 @@ async function recordReportAttempt(
     p_error: attempt.error ? String(attempt.error).slice(0, 500) : null,
     p_delivered: attempt.delivered ?? 0,
     p_failed: attempt.failed ?? 0,
-    p_rejected: attempt.rejected ?? 0,
+    // A função viva não tem `p_rejected`: o total é tudo o que a config declarou.
+    p_total: (attempt.delivered ?? 0) + (attempt.failed ?? 0) + (attempt.rejected ?? 0),
   });
   if (error) {
     console.error("[send-scheduled-report] falha ao registrar a tentativa", { error: (error as Error).message });
@@ -78,21 +79,6 @@ async function applyFailureBackoff(supabase: any, configId: string): Promise<voi
   const { error } = await supabase.rpc("backoff_scheduled_report", { p_config_id: configId });
   if (error) {
     console.error("[send-scheduled-report] falha ao aplicar o backoff", { error: (error as Error).message });
-  }
-}
-
-/**
- * DASH-084 (parte 2) — devolve a ocorrência e o lease depois de uma falha, para
- * o mesmo ciclo poder ser retomado quando o backoff vencer em vez de esperar o
- * lease de `CLAIM_LEASE_SECONDS` expirar. `release_scheduled_report_claim` não
- * zera `consecutive_failures` nem `last_occurrence_key`: ciclo já enviado não é
- * reenviado. Best-effort: falha aqui só vai ao log.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function releaseReportClaim(supabase: any, configId: string): Promise<void> {
-  const { error } = await supabase.rpc("release_scheduled_report_claim", { p_config_id: configId });
-  if (error) {
-    console.error("[send-scheduled-report] falha ao liberar o ciclo", { error: (error as Error).message });
   }
 }
 
@@ -154,7 +140,6 @@ async function releaseFailedAttempt(
   if (!configId || !occurrenceKey) return;
   await recordReportAttempt(supabase, configId, occurrenceKey, attempt);
   await applyFailureBackoff(supabase, configId);
-  await releaseReportClaim(supabase, configId);
 }
 
 export interface ScheduledReportDeps {

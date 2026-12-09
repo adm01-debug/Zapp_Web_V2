@@ -350,7 +350,10 @@ export function NotesTab({ contactId, onTabChange }: NotesTabProps) {
         </div>
       )}
 
-      <ImportarPromessasBanner contactId={contactId} promessasRegistradas={byCategory('promise').map((n) => n.content)} />
+      {/* Sem as notas carregadas a lista de promessas registradas vem vazia e o banner anunciaria tudo como pendente. */}
+      {!isLoading && !error && (
+        <ImportarPromessasBanner contactId={contactId} promessasRegistradas={byCategory('promise').map((n) => n.content)} />
+      )}
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         <NoteCategoryCard

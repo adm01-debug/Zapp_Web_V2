@@ -130,9 +130,10 @@ export function useScheduledReportConfigs() {
     },
   });
 
-  // DASH-084: devolve a ocorrência e o lease de um ciclo que falhou, para o cron
-  // poder retomá-lo sem esperar o lease expirar. A RPC só aceita admin/supervisor
-  // (ou service_role) e não zera as falhas seguidas nem reenvia ciclo já enviado.
+  // DASH-084: ação manual do admin — devolve a ocorrência e o lease de um ciclo
+  // preso pela última falha, sem esperar o lease expirar. A RPC só aceita
+  // admin/supervisor (ou service_role) e não zera as falhas seguidas (o cron só
+  // volta a eleger a config com `consecutive_failures = 0`) nem reenvia ciclo já enviado.
   const releaseClaim = useMutation({
     mutationFn: async (id: string) => {
       const { data, error } = await supabase.rpc('release_scheduled_report_claim', { p_config_id: id });
@@ -143,7 +144,7 @@ export function useScheduledReportConfigs() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey });
-      toast.success('Ciclo liberado: o relatório será retomado no próximo agendamento');
+      toast.success('Ciclo liberado');
     },
     onError: (e: Error) => toast.error(e.message),
   });

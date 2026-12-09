@@ -89,6 +89,7 @@ function serviceMock(opts: {
   const fromCalls: string[] = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const rpcCalls: string[] = [];
+  const rpcArgs: Array<{ name: string; args: Record<string, unknown> }> = [];
   let currentTable = "";
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const qb: any = {
@@ -166,8 +167,9 @@ function serviceMock(opts: {
       return qb;
     },
     // Vault do cron (DASH-083): devolve o segredo quando a Edge consulta a RPC.
-    rpc: (name: string) => {
+    rpc: (name: string, args: Record<string, unknown> = {}) => {
       rpcCalls.push(name);
+      rpcArgs.push({ name, args });
       if (name === "claim_scheduled_report") {
         return Promise.resolve({
           data: opts.claim ?? { claimed: true, occurrence_key: "ocorrencia" },
@@ -177,7 +179,7 @@ function serviceMock(opts: {
       return Promise.resolve({ data: "segredo", error: null });
     },
   };
-  return { supabase, fromCalls, updates, rpcCalls };
+  return { supabase, fromCalls, updates, rpcCalls, rpcArgs };
 }
 
 Deno.test("auth: sem identidade → 401 e zero lookup/Resend/service-role", async () => {
@@ -1264,6 +1266,10 @@ Deno.test("dash084b: envio confirmado → tentativa 'sent' registrada e sem back
   assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
   assert(!mock.rpcCalls.includes("backoff_scheduled_report"), "envio que saiu não recua o agendamento");
   assert(!mock.rpcCalls.includes("release_scheduled_report_claim"), "envio que saiu não devolve o ciclo");
+  // Assinatura viva: p_total existe, p_rejected não (PGRST202 derrubaria o registro).
+  const sent = mock.rpcArgs.find((c) => c.name === "record_scheduled_report_attempt")!;
+  assert(!("p_rejected" in sent.args), `p_rejected não existe na função: ${JSON.stringify(sent.args)}`);
+  assert(typeof sent.args.p_total === "number", `p_total esperado: ${JSON.stringify(sent.args)}`);
 });
 
 Deno.test("dash084b: envio recusado por todos → tentativa 'failed' + backoff + 502", async () => {
@@ -1281,7 +1287,7 @@ Deno.test("dash084b: envio recusado por todos → tentativa 'failed' + backoff +
   }
   assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
   assert(mock.rpcCalls.includes("backoff_scheduled_report"), "falha precisa recuar o próximo envio");
-  assert(mock.rpcCalls.includes("release_scheduled_report_claim"), "falha devolve a ocorrência e o lease");
+  assert(!mock.rpcCalls.includes("release_scheduled_report_claim"), "falha mantém o lease: devolvê-lo causava tempestade a cada 2 min");
   const update = mock.updates.find((u) => u.table === "scheduled_report_configs");
   assert(!update || !("last_occurrence_key" in update.payload), "falha não conclui a ocorrência");
 });
@@ -1300,7 +1306,7 @@ Deno.test("dash084b: nenhum destinatário permitido → tentativa 'failed' e bac
   }
   assert(attemptCalls(mock).length === 1, `1 registro de tentativa esperado: ${JSON.stringify(mock.rpcCalls)}`);
   assert(mock.rpcCalls.includes("backoff_scheduled_report"), "falha precisa recuar o próximo envio");
-  assert(mock.rpcCalls.includes("release_scheduled_report_claim"), "falha devolve a ocorrência e o lease");
+  assert(!mock.rpcCalls.includes("release_scheduled_report_claim"), "falha mantém o lease: devolvê-lo causava tempestade a cada 2 min");
 });
 
 Deno.test("dash084b: tabela legada envia e NÃO registra tentativa (sem colunas novas)", async () => {

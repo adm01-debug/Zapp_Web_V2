@@ -33,6 +33,23 @@ describe('toMemoryItemList', () => {
     ]);
   });
 
+  it('chave "text" vale como "texto" (mesma leitura do banco)', () => {
+    expect(toMemoryItemList([{ text: ' Ligar sexta ' }, { texto: 'A', text: 'B' }]).map((i) => i.texto)).toEqual(['Ligar sexta', 'A']);
+  });
+
+  it('soTexto espelha o banco: ignora número, booleano, array e objeto sem texto', () => {
+    const lista = [' Enviar amostra ', { texto: 'Ligar' }, { text: 'Visitar' }, { valor: 1 }, 42, true, ['x'], null, '', '  ', { texto: '  ' }, { texto: null, text: 'Cair no text' }];
+    expect(toMemoryItemList(lista, { soTexto: true }).map((i) => i.texto)).toEqual(
+      ['Enviar amostra', 'Ligar', 'Visitar', 'Cair no text'],
+    );
+  });
+
+  it('promises_made usa soTexto (contador do banner = o que o banco importa); as outras listas seguem sem perder dado', () => {
+    const mem = parseConversationMemory({ promises_made: ['A', 7, { valor: 1 }, { text: 'B' }], facts: [7, { valor: 1 }] });
+    expect(mem?.promisesMade.map((i) => i.texto)).toEqual(['A', 'B']);
+    expect(mem?.facts.map((i) => i.texto)).toEqual(['7', '{"valor":1}']);
+  });
+
   it('parseConversationMemory aceita listas mistas (legado + objeto)', () => {
     const mem = parseConversationMemory({
       promises_made: ['Enviar amostra', { texto: 'Ligar sexta', origem: 'humano', natureza: 'declarado' }],

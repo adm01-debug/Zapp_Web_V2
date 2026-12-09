@@ -7,7 +7,7 @@
  *  - Self-contained state: formName, formType, formFrequency, formRecipients
  *  - recipients como texto livre separado por vírgula (não chips)
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FileText, Plus, Trash2, RefreshCw, Calendar, LayoutTemplate, Lightbulb, BarChart3, Users, Heart, MessageSquare, X, Search, ArrowUpDown, ChevronRight, Clock, Sparkles, Loader2, CheckCircle2, AlertTriangle, ShieldAlert, Circle, Unlock } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
@@ -99,6 +99,12 @@ export function ScheduledReportsManager() {
   const { configs, isLoading, createConfig, toggleActive, sendNow, releaseClaim, deleteConfig } = useScheduledReportConfigs();
   // DASH-084: a RPC de liberar o ciclo só aceita admin/supervisor.
   const { isSupervisor } = useUserRole();
+  // Relógio do lease do ciclo (DASH-084): o botão "Liberar ciclo" some quando ele vence.
+  const [agora, setAgora] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setAgora(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
   const [showCreate, setShowCreate] = useState(false);
   const [formName, setFormName] = useState('');
   const [formType, setFormType] = useState('performance');
@@ -234,8 +240,9 @@ export function ScheduledReportsManager() {
                         {cfg.last_attempt_error && cfg.last_attempt_error !== cfg.last_delivery_error && (
                           <span className="text-[11px] text-destructive truncate max-w-[320px]">{cfg.last_attempt_error}</span>
                         )}
+                        {/* Só enquanto o lease da falha ainda vale (bloqueia o "Enviar agora"). */}
                         {isSupervisor && cfg.is_active && cfg.last_attempt_status === 'failed'
-                          && !!cfg.claimed_until && (
+                          && !!cfg.claimed_until && new Date(cfg.claimed_until).getTime() > agora && (
                           <Button
                             variant="outline"
                             size="sm"
@@ -243,7 +250,7 @@ export function ScheduledReportsManager() {
                             onClick={() => releaseClaim.mutate(cfg.id)}
                             disabled={releaseClaim.isPending}
                             aria-label={`Liberar ciclo ${cfg.name}`}
-                            title="Devolve o ciclo preso pela última falha para o agendamento retomá-lo"
+                            title="Devolve o ciclo preso pela última falha (libera um novo Enviar agora)"
                           >
                             {releaseClaim.isPending && releaseClaim.variables === cfg.id
                               ? <Loader2 className="w-3 h-3 animate-spin" />

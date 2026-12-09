@@ -139,5 +139,12 @@ describe('ScheduledReportsManager — resultado do último envio (DASH-085)', ()
       render(<ScheduledReportsManager />);
       expect(screen.queryByRole('button', { name: /Liberar ciclo/ })).toBeNull();
     });
+
+    it('lease já vencido não oferece liberar (o ciclo já está livre)', () => {
+      mocks.isSupervisor = true;
+      mocks.configs.push(config({ ...preso, claimed_until: new Date(Date.now() - 60_000).toISOString() }));
+      render(<ScheduledReportsManager />);
+      expect(screen.queryByRole('button', { name: /Liberar ciclo/ })).toBeNull();
+    });
   });
 });
