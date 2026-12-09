@@ -57,8 +57,10 @@ function legado(texto: string): MemoryItem {
 
 /** Item no formato IA-091 (`{ texto, origem, natureza, autor_profile_id, em }`). */
 function toMemoryItem(obj: Record<string, unknown>): MemoryItem | null {
-  if (typeof obj.texto !== 'string') return null;
-  const texto = obj.texto.trim();
+  // O banco (`sincronizar_promessas_da_memoria`) lê `texto` e, na falta, `text`.
+  const bruto = obj.texto ?? obj.text;
+  if (typeof bruto !== 'string') return null;
+  const texto = bruto.trim();
   if (!texto) return null;
   return {
     texto,
@@ -75,15 +77,35 @@ function toMemoryItem(obj: Record<string, unknown>): MemoryItem | null {
  * formato IA-091 vira item com origem, primitivo vira texto e qualquer outro
  * objeto/array vira JSON — nunca `String(obj)` = "[object Object]", que
  * apagaria o dado registrado. Vazio/nulo é descartado.
+ *
+ * `soTexto` espelha a regra do banco em `sincronizar_promessas_da_memoria`
+ * (contador do banner "Importar promessas" não pode divergir do que o banco
+ * importa): só entram string e objeto com `texto`/`text`; número, booleano,
+ * array e objeto sem texto são ignorados.
  */
-export function toMemoryItemList(value: unknown): MemoryItem[] {
+export function toMemoryItemList(value: unknown, opcoes: { soTexto?: boolean } = {}): MemoryItem[] {
   if (!Array.isArray(value)) return [];
   const out: MemoryItem[] = [];
   for (const item of value) {
     if (item === null || item === undefined) continue;
-    if (typeof item === 'object' && !Array.isArray(item)) {
+    const ehObjeto = typeof item === 'object' && !Array.isArray(item);
+    if (ehObjeto) {
       const parsed = toMemoryItem(item as Record<string, unknown>);
       if (parsed) { out.push(parsed); continue; }
+    }
+    if (opcoes.soTexto) {
+      if (typeof item === 'string') {
+        const t = item.trim();
+        if (t) out.push(legado(t));
+      } else if (ehObjeto) {
+        // `texto` presente e não-string (ex.: número) o banco lê como texto.
+        const o = item as Record<string, unknown>;
+        const bruto = o.texto ?? o.text;
+        if (bruto !== null && bruto !== undefined && typeof bruto !== 'string') {
+          out.push(legado(typeof bruto === 'number' || typeof bruto === 'boolean' ? String(bruto) : JSON.stringify(bruto)));
+        }
+      }
+      continue;
     }
     const text = typeof item === 'string'
       ? item.trim()
@@ -116,7 +138,7 @@ export function parseConversationMemory(row: unknown): ConversationMemoryData | 
   return {
     facts: toMemoryItemList(r.facts),
     objectionsHandled: toMemoryItemList(r.objections_handled),
-    promisesMade: toMemoryItemList(r.promises_made),
+    promisesMade: toMemoryItemList(r.promises_made, { soTexto: true }),
     pendingItems: toMemoryItemList(r.pending_items),
     commercialSummary: toText(r.commercial_summary),
     cumulativeSummary: toText(r.cumulative_summary),

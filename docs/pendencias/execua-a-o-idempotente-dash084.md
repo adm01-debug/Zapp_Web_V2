@@ -100,3 +100,14 @@ a primeira já estava em curso.
 
 **Não verificado**: migration ainda não aplicada em produção (`db push`
 pendente) e a Edge não deployada.
+
+**Pendência de DDL (dono, PR separada)** — `trigger_due_scheduled_report_configs()`
+só elege configs com `consecutive_failures = 0`. Com o registro da tentativa
+corrigido na edge (a função viva não tem `p_rejected`; a edge agora envia
+`p_total`), uma config que falhou deixa de ser reeleita pelo cron até um envio
+manual bem-sucedido ("Enviar agora") zerar as falhas. A edge **não** chama
+`release_scheduled_report_claim` após falha: devolver o lease junto com a falha
+registrada fazia o cron reenviar a cada 2 min. "Liberar ciclo" é ação manual do
+admin, só enquanto o lease (`claimed_until`) ainda vale. Trocar o filtro por
+`consecutive_failures = 0 OR next_send_at <= now()` (retomada após o backoff) é
+DDL: não foi feito aqui.
