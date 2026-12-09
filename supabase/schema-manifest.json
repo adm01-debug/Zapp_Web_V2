@@ -7086,7 +7086,7 @@
         "e:public.multiplix_dispatch_status|postgres|USAGE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "e:public.multiplix_recipient_status|postgres|USAGE|grantor=postgres": "68934a3e9455fa72420237eb05902327"
     },
-    "generated_at": "2026-12-08T23:56:36Z",
+    "generated_at": "2026-12-09T10:57:54Z",
     "column_grants": {
         "r:public.departments.id|authenticated|INSERT|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "r:public.departments.id|authenticated|SELECT|grantor=postgres": "68934a3e9455fa72420237eb05902327",
@@ -8334,7 +8334,6 @@
         "f:release_multiplix_recipient_claim(p_recipient_id uuid, p_claim_token uuid)|service_role|EXECUTE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "f:talkx_insights(p_from timestamp with time zone, p_to timestamp with time zone)|postgres|EXECUTE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "f:talkx_segment_bulk_action(p_action text, p_segment_ids uuid[], p_tag text)|service_role|EXECUTE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
-        "f:credit_agent_mini_game_xp(p_profile_id uuid, p_game_id text, p_xp integer)|authenticated|EXECUTE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "f:dashboard_kpi(p_since timestamp with time zone, p_queue uuid, p_agent uuid)|service_role|EXECUTE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "f:goal_target_at(p_goal_configuration_id uuid, p_at timestamp with time zone)|service_role|EXECUTE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "f:nps_metrics(p_from timestamp with time zone, p_to timestamp with time zone)|service_role|EXECUTE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
