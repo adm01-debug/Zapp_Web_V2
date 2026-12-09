@@ -226,6 +226,8 @@ export async function mockEmailNavy(page: Page, options: { includeExtreme?: bool
   const crmContext = options.crmContext ?? 'disabled';
   let linkedExternalContactId: string | null = null;
   if (crmContext !== 'disabled') {
+    // `useFeatureFlag` (#3683) decide pela RPC `evaluate_feature_flags`, não só pela linha da tabela.
+    await page.route(/\/rest\/v1\/rpc\/evaluate_feature_flags/, route => json(route, ['crm.integration']));
     await page.route(/\/rest\/v1\/feature_flags/, route => isRead(route.request().method())
       ? json(route, [{ key: 'crm.integration', enabled: true, description: 'Fixture CRM Email', updated_at: '2026-10-03T12:00:00.000Z' }])
       : json(route, { message: 'escrita bloqueada' }, 403));
