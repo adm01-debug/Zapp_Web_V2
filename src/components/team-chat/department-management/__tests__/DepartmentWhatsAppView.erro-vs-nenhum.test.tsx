@@ -8,6 +8,7 @@ const h = vi.hoisted(() => ({
 
 vi.mock('@/hooks/team-chat/useDepartmentManagement', () => ({
   useDepartmentWhatsAppCredentials: () => h.cred,
+  useDepartmentWhatsAppConnectionName: () => ({ data: undefined, isLoading: false, isError: false }),
   useSaveDepartmentWhatsApp: () => ({ mutate: h.salvar, isPending: false }),
 }));
 
