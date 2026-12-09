@@ -15,7 +15,7 @@ import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import type { TalkXCampaign, TalkXRecipient } from '@/hooks/integrations/useTalkX';
 import { useTalkXLifecycle, TalkXLifecycleDialog } from './useTalkXLifecycle';
-import { useTalkXEvents } from '@/hooks/integrations/useTalkXEvents';
+import { TalkXOperationalTimeline } from './tracking/TalkXOperationalTimeline';
 import { useTalkXLiveChannel } from '@/hooks/integrations/useTalkXLiveChannel';
 import { useTalkXConnectionStatus } from '@/hooks/integrations/useTalkXConnectionStatus';
 import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, fmtInt, pct, fmtDateTime, fmtAgo } from './talkxShared';
@@ -57,9 +57,9 @@ export function TalkXLiveMonitor({
   const liveChannel = useTalkXLiveChannel(campaignId);
   // X047: cada bloco assíncrono deste Monitor declara o próprio estado (carga/erro/vazio)
   // e o próprio refetch. O retry de um bloco não troca a campanha aberta.
-  const {
-    events, isLoading: eventsLoading, isError: eventsError, error: eventsErrorObj, refetch: refetchEvents,
-  } = useTalkXEvents(campaignId);
+  // X141: a aba "Linha do Tempo" lê o hook paginado (`useTalkXCampaignTimeline`,
+  // dentro de `TalkXOperationalTimeline`) em vez da leitura fixa de 50 eventos —
+  // antes a tela cortava em 50 e não tinha "Ver todos" nem filtro por tipo.
   const [tab, setTab] = useState<MonitorTab>('overview');
   // X145: quando o cabeçalho da aba Monitor manda o filtro, ele é a fonte; sem ele o
   // select do card de destinatários continua sendo o dono do estado.
@@ -204,9 +204,9 @@ export function TalkXLiveMonitor({
     void refetchCampaign();
     void refetchRecipients();
     void refetchRate();
-    void refetchEvents();
+    void qc.invalidateQueries({ queryKey: ['talkx-campaign-timeline', campaignId] });
     void refetchPanel();
-  }, [refreshToken, refetchCampaign, refetchRecipients, refetchRate, refetchEvents, refetchPanel]);
+  }, [refreshToken, refetchCampaign, refetchRecipients, refetchRate, refetchPanel, qc, campaignId]);
 
   // X047: o boundary decide na ordem carregando -> erro -> vazio -> conteudo. O erro tem
   // precedência sobre o vazio: consulta que falhou mostra "Não foi possível carregar" e o
@@ -358,34 +358,7 @@ export function TalkXLiveMonitor({
         />
       )}
 
-      {tab==='timeline' && (
-        <section className="rounded-2xl bg-card border border-border/70 p-4">
-          <p className="text-[15px] font-bold text-foreground mb-3">Linha do Tempo Operacional</p>
-          <TalkXQueryBoundary
-            query={{ isLoading: eventsLoading, isError: eventsError, error: eventsErrorObj }}
-            entity="as atividades da campanha"
-            onRetry={() => refetchEvents()}
-            skeleton={<TalkXSkeletonRows rows={3} />}
-            isEmpty={events.length === 0}
-            empty={<p className="text-xs text-muted-foreground">Nenhum evento registrado ainda.</p>}
-          >
-            <div className="space-y-0">
-              {events.map((ev,i) => (
-                <div key={ev.id} className="flex gap-3">
-                  <div className="flex flex-col items-center">
-                    <div className={cn('w-2.5 h-2.5 rounded-full mt-1.5 shrink-0',ev.event_type==='started'?'bg-primary':ev.event_type==='completed'?'bg-dash-green':ev.event_type==='paused'?'bg-dash-amber':ev.event_type==='cancelled'?'bg-dash-red':'bg-border')}/>
-                    {i<events.length-1 && <div className="w-px flex-1 bg-border/50 my-0.5"/>}
-                  </div>
-                  <div className="pb-3 min-w-0">
-                    <p className="text-xs font-medium text-foreground">{ev.message||ev.event_type}</p>
-                    <p className="text-2xs text-muted-foreground">{fmtDateTime(ev.created_at)}{ev.actor?.name?` · ${ev.actor.name}`:''}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </TalkXQueryBoundary>
-        </section>
-      )}
+      {tab==='timeline' && <TalkXOperationalTimeline campaignId={campaignId} />}
 
       <TalkXLifecycleDialog controller={lifecycle} />
     </div>
