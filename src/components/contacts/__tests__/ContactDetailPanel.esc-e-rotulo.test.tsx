@@ -21,6 +21,11 @@ vi.mock('@/services/contact.service', () => ({
 // Filhos que falam com a rede: fora do escopo deste teste.
 vi.mock('../ContactActivityTimeline', () => ({ ContactActivityTimeline: () => <div /> }));
 vi.mock('../ContactNotes', () => ({ ContactNotes: () => <div /> }));
+vi.mock('../ContactCrmAttributesCard', () => ({
+  ContactCrmAttributesCard: ({ contactId }: { contactId: string }) => (
+    <div data-testid="crm-attrs" data-contact={contactId} />
+  ),
+}));
 vi.mock('@/hooks/integrations/useCatalogSendHistory', () => ({
   useCatalogSendHistory: () => ({ rows: [], isLoading: false, error: null }),
 }));

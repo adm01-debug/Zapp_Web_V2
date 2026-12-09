@@ -177,32 +177,31 @@ describe('TalkXSuppression · Ações da lista no rail (X182/T06-053)', () => {
     expect(screen.getByRole('button', { name: /Gerenciar motivos/ })).toBeTruthy();
   });
 
-  it('não promete importar nem exportar em nenhum ponto do card', async () => {
+  it('importar e exportar são ações vivas do card (E53 implementado)', async () => {
     renderView();
 
     await screen.findByText('Ações da lista');
 
-    // O Zapp não importa nem exporta: fora as ações desabilitadas, também sai o
-    // subtítulo e o aviso "ainda não estão disponíveis".
-    expect(screen.queryByRole('button', { name: /Importar/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /Exportar/i })).toBeNull();
-    expect(screen.queryByText(/Importar, exportar/i)).toBeNull();
+    // A guarda anterior (remover os botões desabilitados que prometiam arquivo)
+    // caiu quando o E53 entrou: as ações abrem o diálogo de importação e geram
+    // o CSV — o caminho real está em `TalkXSuppression.importExport.test.tsx`.
+    expect(screen.getByRole('button', { name: /Importar lista/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Exportar lista/i })).toBeTruthy();
     expect(screen.queryByText(/ainda não estão disponíveis/i)).toBeNull();
   });
 
-  it('não oferece nenhuma ação de arquivo no card, nem desabilitada (regra: nada entra nem sai por arquivo)', async () => {
+  it('o card não promete nada além das cinco ações que existem', async () => {
     renderView();
 
     const card = (await screen.findByText('Ações da lista')).closest('section');
     expect(card).toBeTruthy();
 
-    // O card fica só com as três ações vivas (adicionar, motivos e histórico):
-    // nenhum botão e nenhum texto do card pode prometer importar/exportar/baixar
-    // arquivo (CSV, XLSX, TXT).
-    const botoes = Array.from(card!.querySelectorAll('button')).map((b) => b.textContent ?? '');
-    expect(botoes).toHaveLength(3);
-    expect(botoes.join(' ')).not.toMatch(/importar|exportar|csv|xlsx|txt|arquivo|baixar|planilha/i);
-    expect(card!.textContent ?? '').not.toMatch(/importar|exportar|csv|xlsx|txt|arquivo|baixar|planilha/i);
+    // Cinco ações vivas: adicionar, motivos, histórico, importar e exportar.
+    // Nenhuma desabilitada e nenhum texto de "%s em breve".
+    const botoes = Array.from(card!.querySelectorAll('button'));
+    expect(botoes.map((b) => b.textContent ?? '')).toHaveLength(5);
+    expect(botoes.every((b) => !b.hasAttribute('disabled'))).toBe(true);
+    expect(card!.textContent ?? '').not.toMatch(/em breve|desabilitad|indisponível/i);
   });
 
   it('tira o "Adicionar contato" da barra de filtros: ele passa a ser a ação do card', async () => {

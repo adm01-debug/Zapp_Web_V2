@@ -57,6 +57,10 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 | `effects/ParallaxContainer.tsx`, `effects/ScrollEffects.tsx`, `effects/EasterEggs.tsx` | Biblioteca de efeitos decorativos de marketing; nenhuma tela operacional pede parallax/magnetic. Ligar seria churn visual sem requisito. |
 | `hooks/chat/useChatKeyboardNavigation.ts` | Navegação por teclado nas mensagens pronta e testada, mas depende de destaque de "mensagem selecionada" na lista para ser honesta (`r` responderia a uma mensagem invisível). Pendência de UI, registrada em `_ordem.md`. |
 | `hooks/ui/useParallax.ts`, `a11y/a11yHooks.tsx` (parte sem consumo) | Utilidades públicas com teste próprio; `SkipLinks`/`LiveRegion` já têm equivalente em `components/ui`. |
+| `hooks/chat/useMessageStatus.ts` | Realtime de `messages.status`/`status_updated_at` com teste próprio, mas sem tela: o status já chega no objeto `Message` e a bolha desenha por `MessageStatusIcon` (`MessageBubble.tsx:396`), com o realtime do inbox invalidando a query. Ligar criaria a segunda fonte para o mesmo estado. |
+| `hooks/ui/usePrefetchOnHover.ts` | Desligado de propósito: o teste `layout/__tests__/SidebarNavItem.prefetch.test.tsx` prova que o item de menu **não** deve disparar `prefetchQuery` (6 das 8 chaves não existiam). O prefetch que funciona é de chunk, em `components/performance/hotRoutePrefetch.ts`. |
+| `hooks/team-chat/useTeamPresence.ts` | Presença de equipe já é entregue por `useAgentPresenceMap` (`hooks/crm/useAgentPresence.ts:191`) + `teamPresence.ts`, usados em `TeamMemberProfileHeader.tsx:55` e `TeamMemberDetails.tsx:48`. Um canal de presence por conversa seria um terceiro caminho. |
+| `hooks/team-chat/useTeamMessageSearch.ts` | A busca no histórico completo já está no próprio painel (`components/team-chat/useTeamChatPanel.ts:323`, RPC `search_team_messages`) — o hook é a mesma consulta em paralelo. |
 
 ## Camadas afetadas
 
