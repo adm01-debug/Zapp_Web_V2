@@ -5,8 +5,9 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
-const { invokeMock, toastMock } = vi.hoisted(() => ({
+const { invokeMock, rpcMock, toastMock } = vi.hoisted(() => ({
   invokeMock: vi.fn(),
+  rpcMock: vi.fn(),
   toastMock: { success: vi.fn(), info: vi.fn(), warning: vi.fn(), error: vi.fn() },
 }));
 
@@ -31,6 +32,7 @@ vi.mock('@/integrations/supabase/client', () => {
       from: (...args: unknown[]) =>
         (supabaseBox.override as { from: (...a: unknown[]) => unknown } | null)?.from(...args) ?? builder,
       functions: { invoke: invokeMock },
+      rpc: (...args: unknown[]) => rpcMock(...args),
     },
   };
 });
@@ -255,5 +257,42 @@ describe('useScheduledReportConfigs (DASH-087)', () => {
       await result.current.deleteConfig.mutateAsync('cfg-1');
     });
     await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Relatório removido'));
+  });
+});
+
+describe('useScheduledReportConfigs.releaseClaim (DASH-084)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    h.userId = 'user-1';
+  });
+
+  async function release(result: ReturnType<typeof setup>['result']) {
+    await act(async () => {
+      await result.current.releaseClaim.mutateAsync('cfg-1').catch(() => undefined);
+    });
+  }
+
+  it('chama a RPC com o config id, invalida a lista e avisa o sucesso', async () => {
+    rpcMock.mockResolvedValue({ data: { released: true }, error: null });
+    const { result, invalidate } = setup();
+    await release(result);
+    expect(rpcMock).toHaveBeenCalledWith('release_scheduled_report_claim', { p_config_id: 'cfg-1' });
+    await waitFor(() => expect(toastMock.success).toHaveBeenCalled());
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: scheduledReportsQueryKey('user-1') });
+  });
+
+  it('config inexistente (released:false) vira erro, não sucesso', async () => {
+    rpcMock.mockResolvedValue({ data: { released: false }, error: null });
+    const { result } = setup();
+    await release(result);
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Relatório não encontrado; nada foi liberado'));
+    expect(toastMock.success).not.toHaveBeenCalled();
+  });
+
+  it('erro da RPC (sem permissão) mostra a mensagem do banco', async () => {
+    rpcMock.mockResolvedValue({ data: null, error: new Error('Sem permissao para liberar relatorio agendado.') });
+    const { result } = setup();
+    await release(result);
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('Sem permissao para liberar relatorio agendado.'));
   });
 });
