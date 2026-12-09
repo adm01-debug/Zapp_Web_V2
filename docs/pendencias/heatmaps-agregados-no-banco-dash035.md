@@ -1,6 +1,8 @@
 # DASH-035 — Heatmaps agregados no banco
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (núcleo, reverificado em 09/12/2026)
+- **Reverificado (09/12/2026)**: `messages_daily_counts` (`supabase/migrations/20261129150000_dash035_heatmap_agregado_no_banco.sql`) e `messages_heatmap_day_hour` (`20261206233000_dash035_heatmap_dia_hora.sql`) já estão no banco oficial; `src/components/dashboard/ActivityHeatmap.tsx:70` e `src/components/dashboard/ConversationHeatmap.tsx:63` chamam as RPCs e `DashboardView.tsx:336,339` os renderiza. O "aguarda db push" abaixo está desatualizado.
+  Resíduo: o heatmap de relatórios (`src/components/reports/ConversationHeatmap.tsx:50`, usado em `AdvancedReportsView.tsx:180`) ainda lê `messages` cru por `fetchAllRows` (teto de 100 páginas, dia/hora no fuso do navegador); coberto por outra PR. Testes e banco ao vivo não reexecutados nesta reverificação.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
