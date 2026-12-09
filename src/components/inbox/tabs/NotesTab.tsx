@@ -19,6 +19,7 @@ import { useContactSummaryNote } from '@/hooks/crm/useContactSummaryNote';
 import { SectionCard } from './SectionCard';
 import type { KpiTone } from './KpiStrip';
 import { PromessaTarefaRascunho } from '../contact-details/PromessaTarefaRascunho';
+import { ImportarPromessasBanner } from '../contact-details/ImportarPromessasBanner';
 import type { ConversationTab } from '../chat/ConversationTabs';
 
 interface NotesTabProps {
@@ -347,6 +348,11 @@ export function NotesTab({ contactId, onTabChange }: NotesTabProps) {
             Tentar novamente
           </Button>
         </div>
+      )}
+
+      {/* Sem as notas carregadas a lista de promessas registradas vem vazia e o banner anunciaria tudo como pendente. */}
+      {!isLoading && !error && (
+        <ImportarPromessasBanner contactId={contactId} promessasRegistradas={byCategory('promise').map((n) => n.content)} />
       )}
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
