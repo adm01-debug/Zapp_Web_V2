@@ -23,7 +23,9 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
 ## Convites de departamento (Team Chat)
 
 - O convite vive em `department_invitations` — a tabela que o aceite (`accept_department_invite`) lê.
-  `department_invites` é legada. Decisão de produto: **somente admin** cria e apaga convites.
+  `department_invites` é legada (0 linhas em produção; nenhuma função do banco a referencia): o app **não**
+  deve ler nem escrever nela, e o fluxo canônico é `department_invitations` + RPCs `create_department_invite` /
+  `accept_department_invite`. A tabela fica só pelas guardas de RLS/CI. Decisão de produto: **somente admin** cria e apaga convites.
   Detalhes em `src/hooks/team-chat/README.md` (contrato verificado por `__tests__/contratosModulo.test.ts`).
 
 ## UI
@@ -34,3 +36,12 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
 - Renomear rótulo ≠ renomear id: ids internos de aba (`orders`, `history`) ficam; quem renomear id
   precisa de `TAB_REDIRECTS` em `useInboxUIState.ts` (precedente `reminders → tasks`). Estatísticas de
   contato não têm série histórica — não reintroduzir % de variação sem query real.
+
+## Assinatura de e-mail
+
+- `email_signatures` é dado pessoal: só o dono lê, cria, edita e exclui (RLS "own", sem acesso de staff).
+  Vários por usuário, no máximo uma padrão (índice único parcial), HTML até 20000 caracteres.
+- UI: Configurações → Conta e segurança → Assinatura de e-mail (`EmailSignaturesSettings`). O HTML é
+  sanitizado com `sanitizeEmailHtml` antes de salvar. O compositor (`EmailComposer`) anexa a padrão ao final
+  (separador `-- `) em e-mail novo, resposta e encaminhamento; não aplica sobre rascunho restaurado; o
+  seletor "Assinatura" troca ou remove antes de enviar.
