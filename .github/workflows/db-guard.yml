@@ -328,6 +328,16 @@ jobs:
       - name: Simular contrato de acesso da auto-reconexao de conexoes
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/auto-reconnect-logs.test.sh
 
+      # L-04 motor de fluxos do chatbot: sem as colunas de retomada e sem o job de minuto
+      # em minuto, fluxo com pergunta/Aguardar para para sempre. O harness aplica a
+      # migration em PostgreSQL descartavel e prova colunas, contagem (ACL por papel),
+      # segredo no Vault e reagendamento idempotente, inclusive as duas mutacoes.
+      - name: Simular contrato de banco do motor de fluxos do chatbot
+        env:
+          L04_ENGINE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/l04-motor-de-fluxos.test.sh
+
       # Exclusao de conexao: a policy de DELETE exigia so is_admin_or_supervisor,
       # entao o SUPERVISOR apagava a conexao pela tabela e a Edge (service_role,
       # que ignora RLS) apagava a instancia no provedor em nome dele. O harness
