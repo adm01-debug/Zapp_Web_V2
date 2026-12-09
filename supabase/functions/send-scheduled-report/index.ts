@@ -42,10 +42,10 @@ export interface ReportAttempt {
 
 /**
  * DASH-084 (parte 2) — registra o desfecho de cada tentativa que passou pelo
- * claim: grava o histórico em `scheduled_report_attempts`, atualiza o estado da
- * config e, quando a tentativa falhou, libera o lease (o cron pode tentar de
- * novo no próximo backoff). Best-effort: uma falha aqui não muda a resposta do
- * envio, só fica no log.
+ * claim: grava o histórico em `scheduled_report_attempts` e atualiza o estado da
+ * config. Em falha o lease (`CLAIM_LEASE_SECONDS`) NÃO é devolvido: ele segura
+ * o ciclo enquanto o backoff recua o `next_send_at`. Best-effort: uma falha
+ * aqui não muda a resposta do envio, só fica no log.
  */
 async function recordReportAttempt(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -61,7 +61,8 @@ async function recordReportAttempt(
     p_error: attempt.error ? String(attempt.error).slice(0, 500) : null,
     p_delivered: attempt.delivered ?? 0,
     p_failed: attempt.failed ?? 0,
-    p_rejected: attempt.rejected ?? 0,
+    // A função viva não tem `p_rejected`: o total é tudo o que a config declarou.
+    p_total: (attempt.delivered ?? 0) + (attempt.failed ?? 0) + (attempt.rejected ?? 0),
   });
   if (error) {
     console.error("[send-scheduled-report] falha ao registrar a tentativa", { error: (error as Error).message });

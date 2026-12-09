@@ -130,6 +130,25 @@ export function useScheduledReportConfigs() {
     },
   });
 
+  // DASH-084: ação manual do admin — devolve a ocorrência e o lease de um ciclo
+  // preso pela última falha, sem esperar o lease expirar. A RPC só aceita
+  // admin/supervisor (ou service_role) e não zera as falhas seguidas (o cron só
+  // volta a eleger a config com `consecutive_failures = 0`) nem reenvia ciclo já enviado.
+  const releaseClaim = useMutation({
+    mutationFn: async (id: string) => {
+      const { data, error } = await supabase.rpc('release_scheduled_report_claim', { p_config_id: id });
+      if (error) throw error;
+      if ((data as { released?: boolean } | null)?.released !== true) {
+        throw new Error('Relatório não encontrado; nada foi liberado');
+      }
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey });
+      toast.success('Ciclo liberado');
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   // DASH-087: `.select('id')` devolve as linhas realmente removidas. Sem isso um
   // delete barrado pela RLS (ou de um id que já não existe) "acontece" sem erro e
   // a tela anuncia "Relatório removido" com o relatório ainda na lista.
@@ -143,5 +162,5 @@ export function useScheduledReportConfigs() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  return { configs, isLoading, createConfig, toggleActive, sendNow, deleteConfig };
+  return { configs, isLoading, createConfig, toggleActive, sendNow, releaseClaim, deleteConfig };
 }
