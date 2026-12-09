@@ -56,6 +56,12 @@ vi.mock('@/hooks/connections/useConnectionsHealth', () => ({
   }),
 }));
 
+// O registro de alertas (`crisis_room_alerts`) tem teste próprio (CrisisAlertsPanel.test.tsx);
+// aqui ele é isolado para a prova de que a MEDIÇÃO não consulta tabela nenhuma continuar valendo.
+vi.mock('@/components/admin/CrisisAlertsPanel', () => ({
+  CrisisAlertsPanel: () => null,
+}));
+
 import { CrisisRoom } from '@/components/admin/CrisisRoom';
 
 /** Conexão como o store global entrega (status `connected` = saudável). */
