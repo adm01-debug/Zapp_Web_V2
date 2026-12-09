@@ -5,7 +5,7 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou dep
 | O que | Valor |
 |---|---|
 | Projeto | `zapp_web_v2` — ID `prj_J4wb8egzz8iL1CJnSOXJDtqnbvRp` (confirmado com `vercel project inspect zapp_web_v2`) |
-| Team | `tipromos-projects` (conta pessoal `juca`) — **não** `tipromos-projects`. Aquela team tem `zapp_web_v3` e o legado `zapp-web`; `vercel projects ls --scope tipromos-projects` não lista `zapp_web_v2` |
+
 | Alias de projeto V2 | `https://zapp-web-v2.vercel.app` (é o `FALLBACK_ORIGIN` em `supabase/functions/_shared/cors-origins.ts`) |
 | Domínio principal | `https://zappweb.app.br` serve a **V3**, não este projeto (`/version.json` lá expõe contrato V3 com `gitSha`/`releaseId`; o alias acima expõe o contrato V2 com `buildId` igual ao SHA da `main`). O workflow `front-release-targets.yml` monitora as duas trilhas separadamente. |
 | Preview URL pattern | `https://zappwebv2-{hash}-juca1.vercel.app` |
