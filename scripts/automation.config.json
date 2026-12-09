@@ -67,6 +67,22 @@
       "reason": "Trava a copia versionada do promo-tarefas (RB-007/DD-88): confere o lock e o hash dos arquivos do vendor. Roda no CI/CD Pipeline; o dispatcher nao executa esta operacao."
     },
     {
+      "id": "multiplix-fila-legado",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/multiplix-fila-legado.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/multiplix-fila-legado.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda do legado F32 do Multiplix; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
       "id": "x051-guarda-kit",
       "kind": "test",
       "files": [
