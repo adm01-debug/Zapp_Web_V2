@@ -171,7 +171,9 @@ BEGIN
     RAISE EXCEPTION '10 FALHOU: outro usuario authenticated deveria receber permission denied';
   EXCEPTION WHEN OTHERS THEN
     EXECUTE 'RESET ROLE';
-    IF SQLERRM <> 'permission denied' THEN
+    -- Depois de 20261209033000 a barreira e a ACL ('permission denied for function ...');
+    -- antes dela era a guarda interna ('permission denied'). As duas provam o bloqueio.
+    IF SQLERRM <> 'permission denied' AND SQLERRM NOT LIKE 'permission denied for function%' THEN
       RAISE;
     END IF;
   END;
@@ -184,13 +186,17 @@ BEGIN
   END IF;
   RAISE NOTICE 'PASS|10|authenticated de outro usuario recebe permission denied sem alterar xp';
 
-  -- 11. ACL: anon sem EXECUTE; authenticated com EXECUTE; tabela fechada para
+  -- 11. ACL: anon e authenticated sem EXECUTE; service_role com EXECUTE; tabela fechada para
   -- authenticated (sem SELECT/INSERT/UPDATE/DELETE).
   IF has_function_privilege('anon', 'public.credit_agent_mini_game_xp(uuid,text,integer)', 'EXECUTE') THEN
     RAISE EXCEPTION '11 FALHOU: anon nao deveria ter EXECUTE na RPC';
   END IF;
-  IF NOT has_function_privilege('authenticated', 'public.credit_agent_mini_game_xp(uuid,text,integer)', 'EXECUTE') THEN
-    RAISE EXCEPTION '11 FALHOU: authenticated deveria ter EXECUTE na RPC';
+  -- 20261209033000: authenticated perdeu EXECUTE (ADR-011 D4); so service_role credita.
+  IF has_function_privilege('authenticated', 'public.credit_agent_mini_game_xp(uuid,text,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION '11 FALHOU: authenticated nao deveria ter EXECUTE na RPC (D4)';
+  END IF;
+  IF NOT has_function_privilege('service_role', 'public.credit_agent_mini_game_xp(uuid,text,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION '11 FALHOU: service_role deveria ter EXECUTE na RPC';
   END IF;
   IF has_table_privilege('authenticated', 'public.agent_mini_game_xp_daily', 'SELECT')
      OR has_table_privilege('authenticated', 'public.agent_mini_game_xp_daily', 'INSERT')
@@ -198,7 +204,7 @@ BEGIN
      OR has_table_privilege('authenticated', 'public.agent_mini_game_xp_daily', 'DELETE') THEN
     RAISE EXCEPTION '11 FALHOU: authenticated nao deveria ter privilegio na tabela';
   END IF;
-  RAISE NOTICE 'PASS|11|ACL confere (anon sem EXECUTE, authenticated com EXECUTE, tabela fechada)';
+  RAISE NOTICE 'PASS|11|ACL confere (anon e authenticated sem EXECUTE, service_role com EXECUTE, tabela fechada)';
 
   RAISE NOTICE 'mini_game_xp_daily_limit: suite OK';
 END $$;
