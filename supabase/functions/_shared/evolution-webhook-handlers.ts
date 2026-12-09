@@ -14,6 +14,7 @@ import {
   deveNotificarChamada,
 } from "./notification-events.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
+import { recordQrAttempt, type QrAttemptsDb } from "./qr-attempts.ts";
 
 // Re-export message handlers for backward compatibility
 export {
@@ -81,6 +82,12 @@ export async function handleConnectionUpdate(supabase: EvolutionDbClient, instan
   invalidateConnectionCache(instance);
 
   console.log(`Connection ${instance} status: ${status}`);
+
+  // Histórico de QR: pareamento concluído (qr_pending -> connected). Só na
+  // transição, para o webhook repetido da GO não duplicar a linha.
+  if (status === 'connected' && prevConn?.status === 'qr_pending' && typeof prevConn.id === 'string') {
+    await recordQrAttempt(supabase as unknown as QrAttemptsDb, prevConn.id, 'connected');
+  }
 
   // Feche a chave única da queda ao iniciar um novo ciclo saudável. Isso torna
   // o dedupe por episódio (e não por toda a vida da conexão), permitindo alertar
