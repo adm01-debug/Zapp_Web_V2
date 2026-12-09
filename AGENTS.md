@@ -94,6 +94,7 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   (checks obrigatórios, `strict=true`, squash only). Mudou perímetro → atualize
   `scripts/ci/github-settings-baseline.json` na mesma PR.
 - **Regras de domínio** — ler `docs/agentes/regras-dominio.md` ao mexer em Talk X, contatos, convites ou inbox.
+- **Órfãs mantidas de propósito** — `docs/agentes/funcoes-orfas-superadas.md` antes de dar tela/uso a XP do agente, fila Multiplix legado (`*_multiplix_recipient*`) ou categorias de audio memes.
 - **Contexto gerado para agentes** — branch gerada `contexto` (histórico; nunca edite nem abra PR dela),
   regerada por automação (`.github/workflows/contexto.yml`) a cada 10 min e a cada push em `main` que toque
   `src/`, `supabase/`, `api/`, `server/` ou os scripts das automações. Leia **antes** do README:
