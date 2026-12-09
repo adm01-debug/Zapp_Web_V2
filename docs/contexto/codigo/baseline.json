@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ad53e0044f64949c277db24471ad64ce7ac731b2",
+  "commit": "15a534ac2274f0df6f23101222ee849a7dbe937d",
   "branch": "main",
-  "data_commit": "2026-12-09T04:22:01-03:00",
+  "data_commit": "2026-12-09T05:24:53-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "15a534ac",
+    "data": "2026-12-09",
+    "assunto": "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)"
+   },
    {
     "sha": "ad53e004",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "f6b54508",
     "data": "2026-12-07",
     "assunto": "Tarefas agendadas: a aba mostrava \"Sucesso\" para uma rotina que falhou 1.534 vezes na semana (#3725)"
-   },
-   {
-    "sha": "8cd23382",
-    "data": "2026-12-07",
-    "assunto": "Rebalanceamento de filas: as 1.534 falhas não foram corrigidas, só pararam de acontecer — a causa está aqui (#3726)"
    }
   ],
-  "arquivos_mudados_7d": 1311,
+  "arquivos_mudados_7d": 1315,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15329,
-  "arquivos_codigo": 5533,
-  "linhas_codigo": 1017346,
+  "arquivos_total": 15330,
+  "arquivos_codigo": 5534,
+  "linhas_codigo": 1017535,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 238,
   "migrations": 1258,
   "cron_jobs": 49,
-  "testes": 3056,
+  "testes": 3057,
   "workflows": 26,
   "scripts": 466,
   "docs_md": 4015
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2458,
-   "linhas": 415582
+   "arquivos": 2459,
+   "linhas": 415716
   },
   "src/config": {
    "arquivos": 3,
@@ -776,7 +776,7 @@
   },
   "src/hooks": {
    "arquivos": 1177,
-   "linhas": 186935
+   "linhas": 186990
   },
   "src/i18n": {
    "arquivos": 2,

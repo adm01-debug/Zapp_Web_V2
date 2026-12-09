@@ -13606,9 +13606,10 @@
     "DepartmentWhatsAppView"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 221,
    "dominio": "components/team-chat",
    "hooks_locais": [
+    "useDepartmentWhatsAppConnectionName",
     "useDepartmentWhatsAppCredentials",
     "useMultiplixSendConnections",
     "useSaveDepartmentWhatsApp"

@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2301)",
+   "co-localizado (__tests__) (2302)",
    "outro (263)",
    "co-localizado (*.test) (220)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)",
    "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)",
    "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)",
    "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)",
-   "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)",
-   "feat(talkx): Tela 13 — visão geral, checklist e linha do tempo (X158 + X159 + X160) (#3750)"
+   "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

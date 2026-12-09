@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4876)",
+   "TypeScript (4877)",
    "Markdown (4015)",
    "SQL (3165)",
    "JSON (1940)",
@@ -1360,7 +1360,7 @@
   {
    "arquivo": "docs/CONEXOES_WHATSAPP_RUNBOOK.md",
    "titulo": "Runbook — Conexões de WhatsApp (V2)",
-   "linhas": 241
+   "linhas": 243
   },
   {
    "arquivo": "docs/CRM360_TECHNICAL_DOCS.md",

@@ -13542,11 +13542,12 @@
     "useDepartmentAuditLogs",
     "useDepartmentInvites",
     "useDepartmentProfiles",
+    "useDepartmentWhatsAppConnectionName",
     "useDepartmentWhatsAppCredentials",
     "useRemoveDepartmentMember",
     "useSaveDepartmentWhatsApp"
    ],
-   "linhas": 284,
+   "linhas": 304,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "department_audit_logs",
@@ -13556,6 +13557,7 @@
    "rpcs": [
     "create_department_invite",
     "get_department_whatsapp_config",
+    "get_department_whatsapp_connection_name",
     "get_team_profiles",
     "set_department_whatsapp_config"
    ],
