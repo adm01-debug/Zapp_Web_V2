@@ -1,6 +1,6 @@
 # X038 — Atualizar projeção pelo CRM 360 em lotes
 
-- **Estado**: ⚠️ NÃO IMPLEMENTADO (reaberto em 02/12/2026) — a ação da edge existe e nunca foi chamada
+- **Estado**: ⚠️ NÃO IMPLEMENTADO (reaberto em 02/12/2026, atualizado em 09/12/2026) — a ação da edge existe e nunca foi chamada, mas os jobs já rodam por cron
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
@@ -10,7 +10,7 @@ Atualizar projeção pelo CRM 360 em lotes.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md` (3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)).
 
-## Nunca executou em produção (02/12/2026)
+## Nunca executou em produção (02/12/2026) — defasado, ver a seção seguinte
 
 O item foi marcado IMPLEMENTADO em 29/11/2026. A ação `attributesBatch` da edge
 `crm-integration` está escrita por inteiro e correta, mas **nunca rodou**: das 4.353 linhas de
@@ -43,6 +43,53 @@ SELECT count(*) FROM cron.job
 WHERE command ILIKE '%contact_attributes%' OR command ILIKE '%talkx_data_jobs%';
 -- 0
 ```
+
+### O que mudou até 09/12/2026 (verificado no banco oficial, só SELECT)
+
+O texto de 02/12 abaixo fica como registro, mas **já não descreve o banco**. Estado conferido em
+09/12/2026, projeto `tnnnlkbymytvtqngbbqh`:
+
+```sql
+SELECT jobname, schedule FROM cron.job WHERE command ILIKE '%talkx%';
+-- talkx-data-jobs-15min       '8,23,38,53 * * * *'  -> talkx_run_data_jobs(false)
+-- talkx-data-jobs-sync-attrs  '*/15 * * * *'        -> talkx_run_data_job_sync_contact_attributes()
+-- talkx-scheduler-1min, talkx-segment-counts-daily, lgpd-purge-talkx-dados
+
+SELECT job, enabled, interval_minutes, last_started_at FROM talkx_data_jobs;
+-- recompute_purchase_metrics  enabled=false  1440  NULL
+-- attribute_purchases         enabled=true    360  2026-12-08T21:38Z
+-- sync_contact_attributes     enabled=true    360  2026-12-08T23:37Z
+
+SELECT status, last_error_code, count(*) FROM crm_sync_outbox GROUP BY 1,2;
+-- dead_letter  CRM_CONTACT_NOT_FOUND  479
+-- dead_letter  CRM_NOT_SYNCED           1
+-- succeeded    (null)                   1   -> interação 9b7748fa..., 07/12 12:49Z
+
+SELECT count(*) FROM crm_contact_links;                -- 1
+SELECT count(*), count(crm_synced_at) FROM talkx_contact_attributes;  -- 4531 / 0
+SELECT count(*), count(sent_at) FROM talkx_recipients; -- 8175 / 0
+SELECT count(*) FROM talkx_conversions;                -- 0
+```
+
+Correções ao diagnóstico de 02/12:
+
+1. **"Nada agenda" não vale mais.** Três `cron.job` leem `talkx_data_jobs` e chamam as rotinas.
+   `last_started_at` de `sync_contact_attributes` é 08/12 23:37Z — o job **já começou**.
+2. **O outbox drenou.** `crm_sync_outbox_cron_enabled()` = **true** e a fila está **vazia** (0
+   `pending`): 480 terminais, 479 delas `CRM_CONTACT_NOT_FOUND` (o telefone do contato do Zapp não
+   existe no CRM 360) e 1 `CRM_NOT_SYNCED`. O único sucesso criou o vínculo de 07/12 — nenhuma
+   interação em lote foi despejada no CRM de terceiros, como o portão de 02/12 previa.
+3. **`sync_contact_attributes` rodava e não gravava** por bug na edge `talkx-data-jobs`: filtrava
+   `crm_contact_links.created_at`, coluna que não existe (ela é `linked_at`) → `CRM_ATTR_LINKS:42703`.
+   Corrigido na PR #3747, com teste de paginação (`gte` antes de `limit`). O vínculo de 07/12 é
+   exatamente o que a varredura passa a alcançar.
+4. **`recompute_purchase_metrics` continua desligado — e está correto.** `talkx_conversions` tem
+   **0 linhas** e nenhum dos 8.175 `talkx_recipients` tem `sent_at`: não existe compra para agregar.
+   Ligar esse job só faria 4.531 `UPDATE` de reset por ciclo. O RFM continua bloqueado no X039.
+
+Ou seja: o elo que arrebenta hoje não é mais "nada roda", é **`crm_contact_links` com 1 linha**,
+porque 479 de 480 contatos encerrados não têm cadastro correspondente no CRM externo. A ordem para
+destravar (abaixo) não muda — só o item 1, cujos segredos do Vault já existem.
 
 ### As 4 pontas soltas (nenhuma é opinião — todas verificáveis)
 
