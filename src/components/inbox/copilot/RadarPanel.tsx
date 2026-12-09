@@ -4,7 +4,7 @@
  * "não perturbe", acessibilidade, atalhos de teclado, indicador de pensamento.
  */
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { X, Minimize2, Maximize2, Minus, BellOff, Bell, RefreshCw, Radar } from 'lucide-react';
+import { X, Minimize2, Maximize2, Minus, BellOff, Bell, RefreshCw, Radar, LifeBuoy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SALE_STAGE_META } from '@/data/copilot/sale-stages';
 import type { RadarMode, RadarCardId, RadarInsight } from '@/hooks/copilot/useRadarPanel';
@@ -58,6 +58,11 @@ export interface RadarPanelProps {
    * nao acompanhava o painel (revisao do Devin e do Codex na #3222).
    */
   historico?: RadarInsight[];
+  /** CV-123 — "Chamar gestor": abre um pedido de ajuda ao supervisor nesta conversa. */
+  onRequestHelp?: () => void;
+  /** Já existe pedido aberto nesta conversa (botão desabilitado). */
+  helpPending?: boolean;
+  helpSending?: boolean;
   className?: string;
 }
 
@@ -94,6 +99,9 @@ export function RadarPanel({
   suggestedProducts = [],
   conversationId,
   historico,
+  onRequestHelp,
+  helpPending = false,
+  helpSending = false,
   className,
 }: RadarPanelProps) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -320,6 +328,20 @@ export function RadarPanel({
         >
           {isDnd ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
         </button>
+
+        {/* Chamar gestor (CV-123) */}
+        {onRequestHelp && (
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onRequestHelp(); }}
+            disabled={helpPending || helpSending}
+            className="text-muted-foreground hover:text-foreground transition-colors disabled:opacity-40"
+            title={helpPending ? 'Gestor já chamado nesta conversa' : 'Chamar gestor'}
+            aria-label={helpPending ? 'Gestor já chamado' : 'Chamar gestor'}
+          >
+            <LifeBuoy className="h-3.5 w-3.5" />
+          </button>
+        )}
 
         {/* Refresh */}
         {onRefresh && (

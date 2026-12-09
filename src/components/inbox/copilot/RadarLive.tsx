@@ -15,6 +15,9 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useCopilotSession } from '@/hooks/copilot/useCopilotSession';
 import { useLiveSuggestions } from '@/hooks/copilot/useLiveSuggestions';
 import { useRadarPanel } from '@/hooks/copilot/useRadarPanel';
+import { useCopilotSellerSettings } from '@/hooks/copilot/useCopilotSellerSettings';
+import { useRequestHelp } from '@/hooks/copilot/useCopilotHelpRequests';
+import { useUserRole } from '@/hooks/system/useUserRole';
 import { RadarPanel } from './RadarPanel';
 
 export interface RadarLiveProps {
@@ -33,6 +36,12 @@ export default function RadarLive({ contactId, onDraftText, className, lastConta
   const { session, loading: sessionLoading, refresh: refreshSession } = useCopilotSession(contactId);
   const live = useLiveSuggestions(session?.id ?? null, refreshSession);
   const panel = useRadarPanel(user?.id, contactId);
+  // CV-116: opt-out do vendedor esconde o painel (o gatilho do banco já não gera tick).
+  const { optedIn } = useCopilotSellerSettings();
+  // CV-123: "Chamar gestor" abre um pedido de ajuda com o briefing do RADAR.
+  const ajuda = useRequestHelp(contactId);
+  // Supervisor/admin é quem atende o pedido: não chama a si mesmo.
+  const { isSupervisor } = useUserRole();
 
   // Sem sessao carregada nao existe assinatura de insights (useLiveSuggestions
   // exige sessionId) e `copilot_sessions` nao esta no Realtime: nada reconsulta,
@@ -65,7 +74,7 @@ export default function RadarLive({ contactId, onDraftText, className, lastConta
     }
   }, [sugestoes, isDnd, pushInsight]);
 
-  if (!session) return null;
+  if (!optedIn || !session) return null;
 
   // "Antes nesta conversa" = o que JA saiu de cena. O que ainda esta no painel nao
   // se repete aqui. O bloco e renderizado DENTRO do RadarPanel: no desktop o painel
@@ -104,6 +113,9 @@ export default function RadarLive({ contactId, onDraftText, className, lastConta
       alerts={live.alerts}
       conversationId={contactId}
       historico={historico}
+      onRequestHelp={isSupervisor ? undefined : () => ajuda.chamarGestor()}
+      helpPending={ajuda.pedidoAberto}
+      helpSending={ajuda.enviando}
     />
   );
 }

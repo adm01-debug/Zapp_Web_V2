@@ -50,6 +50,8 @@ interface RadarPhase8to15PanelProps {
   firstClientMessageAt?: Date | string | null;
   /** Data/hora da última mensagem do atendente (CV-093: speed-to-lead). */
   lastAgentMessageAt?: Date | string | null;
+  /** CV-139 — contato da conversa; habilita "Sugerir tratamento ao catálogo" na objeção. */
+  contactId?: string;
   className?: string;
 }
 
@@ -65,6 +67,7 @@ export function RadarPhase8to15Panel({
   minutesSinceLastMessage,
   firstClientMessageAt,
   lastAgentMessageAt,
+  contactId,
   className,
 }: RadarPhase8to15PanelProps) {
   const [objectionDismissed, setObjectionDismissed] = useState(false);
@@ -247,6 +250,7 @@ export function RadarPhase8to15Panel({
           result={objection}
           onUseSuggestion={onInsertText}
           onDismiss={() => setObjectionDismissed(true)}
+          contactId={contactId}
         />
       )}
 
