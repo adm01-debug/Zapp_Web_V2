@@ -262,3 +262,67 @@ export function formatTalkXRoute(current: URL, route: TalkXRoute | null): string
 export function replaceTalkXRoute(route: TalkXRoute | null): void {
   window.history.replaceState(null, '', formatTalkXRoute(new URL(window.location.href), route));
 }
+
+// --- Abas da Tela 13 (X157) -----------------------------------------------
+// A campanha pausada tem telas próprias dentro da mesma página; a aba vive em
+// `&ptab=` para o operador poder mandar o link de "Agendamentos" ou "Histórico"
+// a outra pessoa. Mesmo rigor do resto do módulo: duplicado ou desconhecido não
+// escolhe aba por conta própria — cai na Visão Geral e o endereço é reescrito.
+
+export const TALKX_PAUSED_TABS = [
+  'visao-geral',
+  'segmentos',
+  'destinatarios',
+  'mensagens',
+  'agendamentos',
+  'analises',
+  'historico',
+  'configuracoes',
+] as const;
+export type TalkXPausedTab = (typeof TALKX_PAUSED_TABS)[number];
+
+/** Rótulo de cada aba, na ordem do kit (faixa de abas da Tela 13). */
+export const TALKX_PAUSED_TAB_LABELS: Record<TalkXPausedTab, string> = {
+  'visao-geral': 'Visão Geral',
+  segmentos: 'Segmentos',
+  destinatarios: 'Destinatários',
+  mensagens: 'Mensagens',
+  agendamentos: 'Agendamentos',
+  analises: 'Análises',
+  historico: 'Histórico',
+  configuracoes: 'Configurações',
+};
+
+export type ParsedTalkXPausedTabRoute = {
+  tab: TalkXPausedTab;
+  /** `ptab` duplicado/desconhecido: reescrever o endereço sem criar entrada de histórico. */
+  needsNormalization: boolean;
+};
+
+function isPausedTab(value: string): value is TalkXPausedTab {
+  return (TALKX_PAUSED_TABS as readonly string[]).includes(value);
+}
+
+export function parseTalkXPausedTabRoute(search: string): ParsedTalkXPausedTabRoute {
+  const raw = readSingle(new URLSearchParams(search), 'ptab');
+  if (raw === undefined) return { tab: 'visao-geral', needsNormalization: false };
+  if (raw === null || !isPausedTab(raw)) return { tab: 'visao-geral', needsNormalization: true };
+  return { tab: raw, needsNormalization: false };
+}
+
+export function formatTalkXPausedTabRoute(current: URL, tab: TalkXPausedTab): string {
+  const url = new URL(current.href);
+  // A aba canônica é a Visão Geral: `&ptab=visao-geral` polui o endereço sem mudar nada.
+  if (tab === 'visao-geral') url.searchParams.delete('ptab');
+  else url.searchParams.set('ptab', tab);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
+export function goPausedTab(tab: TalkXPausedTab): void {
+  window.history.pushState(null, '', formatTalkXPausedTabRoute(new URL(window.location.href), tab));
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
+
+export function replaceTalkXPausedTabRoute(tab: TalkXPausedTab): void {
+  window.history.replaceState(null, '', formatTalkXPausedTabRoute(new URL(window.location.href), tab));
+}

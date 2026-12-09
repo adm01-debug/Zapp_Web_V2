@@ -12,6 +12,7 @@ import { chipDoStatusReaberto } from './conversation-list/reopenChip';
 import { useGlobalSearchShortcut } from '@/hooks/ui/useGlobalSearchShortcut';
 import { useInboxBulkActions } from '@/hooks/inbox/useInboxBulkActions';
 import { useInboxFilters } from '@/hooks/inbox/useInboxFilters';
+import { useInboxScopePermissions } from '@/hooks/inbox/useInboxScopePermissions';
 import { useRealtimeInbox } from '@/hooks/inbox/useRealtimeInbox';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { WifiOff, RefreshCw, Loader2, MessageSquarePlus, AlertCircle, SearchX } from 'lucide-react';
@@ -143,10 +144,12 @@ export function RealtimeInboxView() {
   const conversationActions = useConversationActions();
   // `snoozedIds` entra no filtro para a lista ativa suspender a conversa adiada e
   // retomá-la no vencimento do prazo (R2-INB-029).
+  const inboxScope = useInboxScopePermissions();
   const inboxFilters = useInboxFilters({
     conversations: inbox.cachedConversations,
     profileId: inbox.profile?.id,
     snoozedIds: conversationActions.snoozedIds,
+    scope: inboxScope,
   });
   const bulkActions = useInboxBulkActions({ refetch: inbox.refetch, filteredConversations: inboxFilters.filteredConversations });
   const [talkMeOpen, setTalkMeOpen] = useState(false);

@@ -39,9 +39,16 @@ const ACTION_COLORS: Record<string, string> = {
   mfa_disabled: 'bg-destructive/10 text-destructive',
   password_change: 'bg-warning/10 text-warning',
   role_change: 'bg-accent/10 text-accent-foreground',
+  unauthorized: 'bg-warning/10 text-warning',
 };
 
 const LOGS_PAGE_LIMIT = 200;
+
+// Tentativa de usar escopo da inbox sem permissão (RPC log_unauthorized_inbox_scope).
+export const INBOX_SCOPE_ACTION = 'unauthorized_inbox_scope_access';
+const ACTION_LABELS: Record<string, string> = {
+  [INBOX_SCOPE_ACTION]: 'Tentativa de acesso a escopo da caixa de entrada',
+};
 
 const ACTION_ICONS: Record<string, typeof Shield> = {
   login: User,
@@ -53,6 +60,7 @@ const ACTION_ICONS: Record<string, typeof Shield> = {
   mfa_disabled: Shield,
   password_change: Shield,
   role_change: Shield,
+  unauthorized: Shield,
 };
 
 export function AuditLogDashboard() {
@@ -165,6 +173,7 @@ export function AuditLogDashboard() {
                 <SelectItem value="delete">Exclusão</SelectItem>
                 <SelectItem value="export">Exportação</SelectItem>
                 <SelectItem value={ROLE_FILTER_VALUE}>Papéis (concessões e revogações)</SelectItem>
+                <SelectItem value={INBOX_SCOPE_ACTION}>Tentativas fora do escopo da caixa de entrada</SelectItem>
               </SelectContent>
             </Select>
             <Select value={entityFilter} onValueChange={setEntityFilter}>
@@ -206,7 +215,9 @@ export function AuditLogDashboard() {
                 ))
               ) : filteredLogs.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">
-                  Nenhum log encontrado
+                  {actionFilter === INBOX_SCOPE_ACTION
+                    ? 'Nenhuma tentativa indevida registrada'
+                    : 'Nenhum log encontrado'}
                 </p>
               ) : (
                 filteredLogs.map((log: AuditLogRow) => {
@@ -225,7 +236,7 @@ export function AuditLogDashboard() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-sm">{log.action}</span>
+                            <span className="font-medium text-sm">{ACTION_LABELS[log.action] ?? log.action}</span>
                             {log.entity_type && (
                               <Badge variant="outline" className="text-xs">
                                 {log.entity_type}

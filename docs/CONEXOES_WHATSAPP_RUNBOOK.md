@@ -61,6 +61,8 @@ no Vault → excluir a linha e recriar.
 
 ## 2. Leitura do QR Code e pareamento
 
+> As RPCs `get_connection_qr_code` e `get_connection_instance` estão superadas por este fluxo (edge `connect` + lista de conexões) e não têm consumidor; ficam no banco como gate da etapa 009 (`docs/qa/04-PLANO.md`: QR só admin). Achado em aberto: a coluna `qr_code` ainda tem SELECT para `authenticated` com RLS de supervisor.
+
 - A ação de conexão é a `connect` (`supabase/functions/evolution-api/index.ts:490`).
   Ela resolve a sessão por *flavor*: no GO usa as rotas nativas (`/instance/connect`,
   poll de `/instance/qr`, recriação de sessão órfã — `:492-495`); no flavor v2 o

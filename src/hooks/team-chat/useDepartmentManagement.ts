@@ -138,6 +138,26 @@ export function useDepartmentWhatsAppCredentials(departmentId: string) {
   });
 }
 
+/**
+ * Nome da conexão (`whatsapp_connections.name`) ligada ao departamento, em
+ * qualquer estado dela. A lista do seletor só traz conexões `connected`; sem
+ * isto, um número desconectado ou removido aparecia como "Nenhuma conexão".
+ * A RPC (admin/supervisor) devolve NULL quando o `instance_id` não existe mais.
+ */
+export function useDepartmentWhatsAppConnectionName(instanceId: string | null) {
+  return useQuery<string | null>({
+    queryKey: queryKeys.departments.whatsappConexao(instanceId ?? ''),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .rpc('get_department_whatsapp_connection_name', { p_instance_id: instanceId as string });
+      if (error) throw error;
+      return data ?? null;
+    },
+    enabled: !!instanceId,
+    staleTime: 60 * 1000,
+  });
+}
+
 export function useCreateDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
