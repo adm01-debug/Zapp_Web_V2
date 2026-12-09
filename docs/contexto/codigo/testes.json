@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 3057,
+ "total": 3059,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2752
+  "unit": 2754
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2302
+   "arquivos": 2303
   },
   {
    "padrao": "outro",
-   "arquivos": 263
+   "arquivos": 264
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1846,6 +1846,13 @@
    "linhas": 82,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "scripts/ci/multiplix-fila-legado.unit.mjs",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "scripts/ci/multiplix-retoma-instance-paused.unit.mjs",
@@ -3702,6 +3709,16 @@
     "src/services/navigation.service.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "src/components/admin/RetencaoLgpdCard.tsx",
+    "src/components/admin/useTarefasAgendadas.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/components/admin/__tests__/SearchInsightsView.test.tsx",
@@ -28011,6 +28028,7 @@
   "src/components/admin/LinkPreviewCachePanel.tsx": 1,
   "src/components/admin/MediaMigrationTool.tsx": 3,
   "src/components/admin/PublicApiDashboard.tsx": 1,
+  "src/components/admin/RetencaoLgpdCard.tsx": 1,
   "src/components/admin/SearchInsightsView.tsx": 1,
   "src/components/admin/SendHealthPanel.tsx": 1,
   "src/components/admin/SupervisaoView.tsx": 1,
@@ -28021,6 +28039,7 @@
   "src/components/admin/VoipRamalField.tsx": 1,
   "src/components/admin/dedupeEntreAbas.ts": 1,
   "src/components/admin/useAdminData.ts": 15,
+  "src/components/admin/useTarefasAgendadas.ts": 1,
   "src/components/agents/AgentsView.tsx": 4,
   "src/components/agents/ConfigurePermissionsDialog.tsx": 1,
   "src/components/agents/InviteAgentDialog.tsx": 1,
@@ -29704,7 +29723,7 @@
    "src/components/a11y/a11yHooks.tsx",
    "src/components/a11y/KeyboardNavigation.tsx",
    "src/components/admin/useBloqueiosDeLogin.ts",
-   "src/components/admin/useTarefasAgendadas.ts",
+   "src/components/admin/useRetencaoLgpd.ts",
    "src/components/cognitive/ProgressiveDisclosure.tsx",
    "src/components/effects/EasterEggs.tsx",
    "src/components/inbox/ai-tools/useAnalysisTts.ts",

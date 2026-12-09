@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4877)",
-   "Markdown (4015)",
+   "TypeScript (4880)",
+   "Markdown (4016)",
    "SQL (3165)",
    "JSON (1940)",
-   "JavaScript (536)",
+   "JavaScript (537)",
    "Shell (263)",
    "Python (125)",
    "YAML (43)"
@@ -1260,7 +1260,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Zapp Web V2",
-   "linhas": 120
+   "linhas": 121
   },
   {
    "arquivo": "AUDIT-A-PROCESSAR-261031.md",
@@ -1583,7 +1583,7 @@
   },
   {
    "pasta": "docs/agentes",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/migration",
@@ -2990,11 +2990,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 163
+    "ocorrencias": 164
    },
    {
     "papel": "status",
-    "ocorrencias": 139
+    "ocorrencias": 140
    },
    {
     "papel": "admin",

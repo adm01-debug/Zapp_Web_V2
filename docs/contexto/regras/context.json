@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15a534ac2274f0df6f23101222ee849a7dbe937d",
+  "sha": "d87e6d835227ff5b9b5795dc6d542049499f4602",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 08:35 UTC",
-  "files_total": 15179,
-  "code_files": 8672,
-  "code_lines": 1310880
+  "generated_at": "2026-12-09 09:39 UTC",
+  "files_total": 15184,
+  "code_files": 8676,
+  "code_lines": 1311223
  },
  "version": "1.3.2",
- "facts_hash": "96cbbe589e5ab3ec",
+ "facts_hash": "92d2da33f0ff55f3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,9 +369,9 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3165,
-   ".tsx": 2664,
-   ".ts": 2208,
-   ".mjs": 508,
+   ".tsx": 2666,
+   ".ts": 2209,
+   ".mjs": 509,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -79485,6 +79485,11 @@
    },
    {
     "kind": "cron (código)",
+    "detail": "17 4 * * *",
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx"
+   },
+   {
+    "kind": "cron (código)",
     "detail": "Ver agendamentos",
     "file": "src/components/talkx/tracking/TalkXResumeChecklist.tsx"
    },
@@ -79559,7 +79564,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2461,
+  "components_count": 2464,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -79604,6 +79609,10 @@
    {
     "name": "useBloqueiosDeLogin",
     "file": "src/components/admin/useBloqueiosDeLogin.ts"
+   },
+   {
+    "name": "useRetencaoLgpd",
+    "file": "src/components/admin/useRetencaoLgpd.ts"
    },
    {
     "name": "useTarefasAgendadas",
@@ -82947,8 +82956,8 @@
   },
   {
    "module": "scripts",
-   "files": 518,
-   "lines": 109850,
+   "files": 519,
+   "lines": 109920,
    "tables": [
     "a",
     "alem_do_limite",
@@ -83285,8 +83294,8 @@
   },
   {
    "module": "src/components",
-   "files": 2459,
-   "lines": 415716,
+   "files": 2462,
+   "lines": 415989,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83334,6 +83343,7 @@
     "stickers",
     "talkx_campaigns",
     "talkx_recipients",
+    "talkx_settings",
     "team_messages",
     "training_sessions",
     "user_roles",
@@ -83371,6 +83381,7 @@
     "MediaMigrationTool.tsx: MediaMigrationTool",
     "PlaybooksManager.tsx: PlaybooksManager",
     "PublicApiDashboard.tsx: PublicApiDashboard",
+    "RetencaoLgpdCard.tsx: RetencaoLgpdCard",
     "SearchInsightsView.tsx: SearchInsightsView",
     "SendHealthPanel.tsx: SendHealthPanel",
     "SupervisaoView.tsx: SupervisaoView",
@@ -83382,8 +83393,7 @@
     "dedupeEntreAbas.ts: MAX_ACOES_DISPUTADAS, MAX_ROTULOS, AcaoDisputada, ehReivindicacaoRival, rotular",
     "useAdminData.ts: UserWithRole, AuditLog, roleConfig, roleChangeErrorMessage, accessLevelConfig, MIN_PASSWORD_LENGTH",
     "useBloqueiosDeLogin.ts: TentativaDeLogin, LIMITE_TENTATIVAS, CHAVE_BLOQUEIOS_DE_LOGIN, estaBloqueado, useBloqueiosDeLogin",
-    "useTarefasAgendadas.ts: TarefaAgendada, CHAVE_TAREFAS_AGENDADAS, useTarefasAgendadas",
-    "TelemetryCharts.tsx: TelemetryCharts"
+    "useRetencaoLgpd.ts: RetencaoLgpd, CHAVE_RETENCAO_LGPD, useRetencaoLgpd"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -83479,6 +83489,7 @@
     "src/components/admin/MediaMigrationTool.tsx",
     "src/components/admin/PlaybooksManager.tsx",
     "src/components/admin/PublicApiDashboard.tsx",
+    "src/components/admin/RetencaoLgpdCard.tsx",
     "src/components/admin/SearchInsightsView.tsx",
     "src/components/admin/SendHealthPanel.tsx",
     "src/components/admin/SupervisaoView.tsx",
@@ -83490,6 +83501,7 @@
     "src/components/admin/dedupeEntreAbas.ts",
     "src/components/admin/useAdminData.ts",
     "src/components/admin/useBloqueiosDeLogin.ts",
+    "src/components/admin/useRetencaoLgpd.ts",
     "src/components/admin/useTarefasAgendadas.ts",
     "src/components/admin/__tests__/AIAnomaliasTab.ia058.test.tsx",
     "src/components/admin/__tests__/AIUsageDashboard.estado-a11y.test.tsx",
@@ -83518,9 +83530,7 @@
     "src/components/admin/__tests__/DepartamentosTab.test.tsx",
     "src/components/admin/__tests__/ForceLogoutButton.test.tsx",
     "src/components/admin/__tests__/GmailWebhookMonitor.falha-consulta.test.tsx",
-    "src/components/admin/__tests__/IdentidadesTab.test.tsx",
-    "src/components/admin/__tests__/LinkPreviewCachePanel.test.tsx",
-    "src/components/admin/__tests__/MediaMigrationTool.progresso.test.tsx"
+    "src/components/admin/__tests__/IdentidadesTab.test.tsx"
    ]
   },
   {
@@ -87453,6 +87463,7 @@
    },
    "talkx_settings": {
     "select": [
+     "src/components/admin/useRetencaoLgpd.ts",
      "src/hooks/integrations/useTalkXSettings.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
      "supabase/functions/talkx-scheduler/index.ts",
@@ -90444,6 +90455,9 @@
    ],
    "claim_multiplix_item": [
     "supabase/functions/multiplix-send/index.ts"
+   ],
+   "claim_multiplix_recipient": [
+    "scripts/ci/multiplix-fila-legado.unit.mjs"
    ],
    "claim_outbound_message": [
     "supabase/functions/_shared/evolution-webhook-messages.ts",
@@ -93605,6 +93619,11 @@
     "file": "src/components/admin/useBloqueiosDeLogin.ts",
     "name": "CHAVE_BLOQUEIOS_DE_LOGIN",
     "values": "'admin-login-attempts'"
+   },
+   {
+    "file": "src/components/admin/useRetencaoLgpd.ts",
+    "name": "CHAVE_RETENCAO_LGPD",
+    "values": "'admin-retencao-lgpd'"
    },
    {
     "file": "src/components/admin/useTarefasAgendadas.ts",
@@ -99099,6 +99118,10 @@
    {
     "file": "src/components/admin/PublicApiDashboard.tsx",
     "msg": ";\nimport { Card, CardContent, CardHeader, CardTitle } from "
+   },
+   {
+    "file": "src/components/admin/RetencaoLgpdCard.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/SearchInsightsView.tsx",
@@ -105619,6 +105642,10 @@
    {
     "file": "src/components/admin/GmailWebhookMonitor.tsx",
     "text": "qualquer uma delas nao pode sobrescrever o ultimo dado bom com zero."
+   },
+   {
+    "file": "src/components/admin/RetencaoLgpdCard.tsx",
+    "text": "* Status somente leitura do expurgo LGPD por prazo. Sem botão e sem interruptor:"
    },
    {
     "file": "src/components/admin/SearchInsightsView.tsx",
@@ -123826,6 +123853,11 @@
     "file": "src/components/admin/PlaybooksManager.tsx",
     "name": "ERRO_CARGA",
     "value": "'Não foi possível carregar os playbooks. Tente novamente.'"
+   },
+   {
+    "file": "src/components/admin/RetencaoLgpdCard.tsx",
+    "name": "DIAS_PARA_SEMPRE",
+    "value": "36500"
    },
    {
     "file": "src/components/admin/SupervisorCopilot.tsx",
@@ -146195,6 +146227,12 @@
     "body": "const bwp = baseline.workflow_permissions; await gh('PUT', `/repos/${OWNER}/${REPO_NAME}/actions/permissions/workflow`, { default_workflow_permissions: bwp.default_workflow_permissions, can_approve_pull_request_reviews: bwp.can_approve_pull_request_reviews, }); console.log(' ✓ workflow permissions aplicadas');"
    },
    {
+    "file": "src/components/admin/useRetencaoLgpd.ts",
+    "name": "valorDe",
+    "params": "chave: string",
+    "body": "porChave.get(chave);"
+   },
+   {
     "file": "src/components/ai/AutoTicketClassifier.tsx",
     "name": "applyServerClassifications",
     "params": "list: ClassifiedTicket[], results: ServerClassification[],",
@@ -155237,6 +155275,50 @@
    {
     "file": "src/components/admin/__tests__/PublicApiDashboard.disabled.test.tsx",
     "name": "nao renderiza token, gerador, copia ou endpoint de envio"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "RetencaoLgpdCard — status somente leitura do expurgo por prazo"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "anuncia o carregamento enquanto a consulta não respondeu"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "lê só as duas chaves de prazo em talkx_settings"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "mostra Desligado quando o prazo é 36500 dias e não há job de expurgo"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "aceita o prazo gravado como texto no jsonb"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "mostra Ligado quando existe job de expurgo por prazo ativo"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "job de expurgo pausado não conta como ligado"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "mostra Ligado quando o prazo é menor que 36500 dias"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "prazo ausente aparece como não configurado e não afirma Desligado"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "erro de consulta mostra mensagem genérica sem nome de tabela"
+   },
+   {
+    "file": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+    "name": "não oferece botão nem interruptor de ação"
    },
    {
     "file": "src/components/admin/__tests__/SearchInsightsView.test.tsx",
@@ -282786,6 +282868,7 @@
    "scripts/team-chat/team-chat-db-validate.mjs",
    "scripts/team-chat/team-chat-db-validate.unit.mjs",
    "src/__tests__/rls-boundary.test.ts",
+   "src/components/admin/RetencaoLgpdCard.tsx",
    "src/components/calls/__tests__/calls-access.test.ts",
    "src/components/inbox/AudioMessagePlayer.tsx",
    "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
@@ -321328,6 +321411,17 @@
    ],
    "doc": "E53: prova que as linhas de resumo de divergência aparecem no stdout ANTES de qualquer saída de log no stderr, permitindo `grep '^[0-9]'` no stdout para triagem rápida em CI. Formato garantido: `AAAAAAAAAAAAAA | disco | ledger | motivo` (14 dígitos, espaço-pipe-espaço, três colunas)"
   },
+  "scripts/ci/multiplix-fila-legado.unit.mjs": {
+   "path": "scripts/ci/multiplix-fila-legado.unit.mjs",
+   "lines": 70,
+   "exports": [
+    "function achaLegado"
+   ],
+   "rpc": [
+    "claim_multiplix_recipient"
+   ],
+   "doc": "!/usr/bin/env node Guarda do legado F32 do Multiplix: as 6 funções `*_multiplix_recipient*` estão DEPRECATED (ver docs/agentes/funcoes-orfas-superadas.md). Código vivo só pode usar as versões `*_item`."
+  },
   "scripts/ci/multiplix-retoma-instance-paused.unit.mjs": {
    "path": "scripts/ci/multiplix-retoma-instance-paused.unit.mjs",
    "lines": 137,
@@ -329315,7 +329409,7 @@
   },
   "src/components/admin/CronJobsTab.tsx": {
    "path": "src/components/admin/CronJobsTab.tsx",
-   "lines": 220,
+   "lines": 224,
    "exports": [
     "function CronJobsTab"
    ],
@@ -329603,6 +329697,26 @@
    "errors": [
     ";\nimport { Card, CardContent, CardHeader, CardTitle } from "
    ]
+  },
+  "src/components/admin/RetencaoLgpdCard.tsx": {
+   "path": "src/components/admin/RetencaoLgpdCard.tsx",
+   "lines": 92,
+   "exports": [
+    "function RetencaoLgpdCard"
+   ],
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "DIAS_PARA_SEMPRE",
+     "value": "36500"
+    }
+   ],
+   "rule_comments": [
+    "* Status somente leitura do expurgo LGPD por prazo. Sem botão e sem interruptor:"
+   ],
+   "uses_service_role": true
   },
   "src/components/admin/SearchInsightsView.tsx": {
    "path": "src/components/admin/SearchInsightsView.tsx",
@@ -330207,6 +330321,43 @@
     "useBloqueiosDeLogin"
    ]
   },
+  "src/components/admin/useRetencaoLgpd.ts": {
+   "path": "src/components/admin/useRetencaoLgpd.ts",
+   "lines": 51,
+   "exports": [
+    "interface RetencaoLgpd",
+    "const CHAVE_RETENCAO_LGPD",
+    "function useRetencaoLgpd"
+   ],
+   "tables": [
+    {
+     "table": "talkx_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "talkx_settings": [
+     "key",
+     "value"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CHAVE_RETENCAO_LGPD",
+     "values": "'admin-retencao-lgpd'"
+    }
+   ],
+   "hooks": [
+    "useRetencaoLgpd"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorDe",
+     "params": "chave: string",
+     "body": "porChave.get(chave);"
+    }
+   ]
+  },
   "src/components/admin/useTarefasAgendadas.ts": {
    "path": "src/components/admin/useTarefasAgendadas.ts",
    "lines": 133,
@@ -330763,6 +330914,33 @@
     "PublicApiDashboard kill switch",
     "nao anuncia a API na navegacao avancada",
     "nao renderiza token, gerador, copia ou endpoint de envio"
+   ]
+  },
+  "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx": {
+   "path": "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "Mock no LIMITE (cliente Supabase): o card e o hook reais rodam; só a leitura de"
+   ],
+   "cron": [
+    "17 4 * * *"
+   ],
+   "tests": [
+    "RetencaoLgpdCard — status somente leitura do expurgo por prazo",
+    "anuncia o carregamento enquanto a consulta não respondeu",
+    "lê só as duas chaves de prazo em talkx_settings",
+    "mostra Desligado quando o prazo é 36500 dias e não há job de expurgo",
+    "aceita o prazo gravado como texto no jsonb",
+    "mostra Ligado quando existe job de expurgo por prazo ativo",
+    "job de expurgo pausado não conta como ligado",
+    "mostra Ligado quando o prazo é menor que 36500 dias",
+    "prazo ausente aparece como não configurado e não afirma Desligado",
+    "erro de consulta mostra mensagem genérica sem nome de tabela",
+    "não oferece botão nem interruptor de ação"
    ]
   },
   "src/components/admin/__tests__/SearchInsightsView.test.tsx": {
@@ -459499,10 +459677,37 @@
   }
  },
  "git": {
-  "sha": "15a534ac2274f0df6f23101222ee849a7dbe937d",
+  "sha": "d87e6d835227ff5b9b5795dc6d542049499f4602",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d87e6d83",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/ops/runbook-pg-cron-capacidade.md",
+     "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
+     "src/components/admin/CronJobsTab.tsx",
+     "src/components/admin/RetencaoLgpdCard.tsx",
+     "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
+     "src/components/admin/useRetencaoLgpd.ts"
+    ]
+   },
+   {
+    "sha": "87097988",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/funcoes-orfas-superadas.md",
+     "scripts/automation.config.json",
+     "scripts/ci/multiplix-fila-legado.unit.mjs"
+    ]
+   },
    {
     "sha": "15a534ac",
     "date": "2026-12-09",
@@ -460503,33 +460708,6 @@
      "src/components/talkx/tracking/talkxOptoutKeywords.ts",
      "src/hooks/integrations/useTalkXOptoutKeywords.ts"
     ]
-   },
-   {
-    "sha": "a1b77906",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)",
-    "files": [
-     "ESTADO.md",
-     "src/hooks/admin/__tests__/useSaudeSistema.test.ts",
-     "src/hooks/admin/useSaudeSistema.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/SystemHealthPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx"
-    ]
-   },
-   {
-    "sha": "8a5d53ad",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(admin): aba Operação com métricas de envio, filas e autenticação das conexões (#3720)",
-    "files": [
-     "src/hooks/admin/__tests__/useMetricasOperacao.test.ts",
-     "src/hooks/admin/useMetricasOperacao.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -460566,8 +460744,16 @@
     3
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
-    3
+    "docs/agentes/banco.md",
+    2
+   ],
+   [
+    "src/components/admin/CronJobsTab.tsx",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "docs/pendencias/departamento-a-conexa-o-e37.md",
@@ -460603,14 +460789,6 @@
    ],
    [
     "src/components/talkx/TalkXSuppression.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
     2
    ]
   ]

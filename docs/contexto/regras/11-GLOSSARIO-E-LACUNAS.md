@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15a534ac22` · branch `main` · 2026-12-09 08:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d87e6d8352` · branch `main` · 2026-12-09 09:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -261,6 +261,7 @@
 | `multiplix_eligibility` (enum) | eligible, no_destination, suppressed, out_of_scope, media_pending, connection_unavailable, requires_template |  | banco |
 | `talkx_blacklist_reason` (enum) | opt_out, bounce, spam, manual, other |  | banco |
 | `CHAVE_BLOQUEIOS_DE_LOGIN` (TS) | 'admin-login-attempts' |  | `src/components/admin/useBloqueiosDeLogin.ts` |
+| `CHAVE_RETENCAO_LGPD` (TS) | 'admin-retencao-lgpd' |  | `src/components/admin/useRetencaoLgpd.ts` |
 | `CHAVE_TAREFAS_AGENDADAS` (TS) | 'admin-cron-jobs' |  | `src/components/admin/useTarefasAgendadas.ts` |
 | `TriggerConfigInput` (TS) | keywords \| number \| text |  | `src/components/automations/automationConstants.ts` |
 | `CanalDeSaida` (TS) | voip \| whatsapp |  | `src/components/calls/NewCallPanel.tsx` |
@@ -306,8 +307,7 @@
 | `StoryMediaKind` (TS) | image \| video \| text |  | `src/components/inbox/contact-details/storyUtils.ts` |
 | `SidebarSectionTone` (TS) | blue \| purple \| green |  | `src/components/inbox/contact-details/sidebar/SidebarSection.tsx` |
 | `SinguDetailKind` (TS) | metaprograms \| fears \| decision \| budget \| influencers \| rapport \| objections |  | `src/components/inbox/contact-details/sidebar/SinguProfileDetailSheet.tsx` |
-| `SIDEBAR_SECTIONS` (TS) | 'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos' |  | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| … +450 linhas — lista completa em `context.json` | | | |
+| … +451 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

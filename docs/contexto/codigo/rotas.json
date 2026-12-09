@@ -500,6 +500,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRovingTabindex",
     "useRunCrmLinkBatch",
@@ -1127,6 +1128,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRovingTabindex",
     "useRunCrmLinkBatch",
@@ -1744,7 +1746,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1770
+   "arquivos_puxados": 1772
   },
   {
    "protegida": false,
@@ -4132,6 +4134,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRef",
+    "useRetencaoLgpd",
     "useState",
     "useSyncExternalStore",
     "useTarefasAgendadas",
@@ -4164,6 +4167,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useRetencaoLgpd",
     "useTarefasAgendadas",
     "useTeamAlertsPreference",
     "useToast",
@@ -4177,6 +4181,7 @@
     "feature_flags",
     "messages",
     "profiles",
+    "talkx_settings",
     "user_roles",
     "user_settings",
     "whatsapp_connections"
@@ -4219,7 +4224,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 104
+   "arquivos_puxados": 106
   },
   {
    "id": "agents",
@@ -9760,6 +9765,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRovingTabindex",
     "useRunCrmLinkBatch",
@@ -10353,6 +10359,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRovingTabindex",
     "useRunCrmLinkBatch",
@@ -10947,7 +10954,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1673
+   "arquivos_puxados": 1675
   },
   {
    "id": "team-chat",

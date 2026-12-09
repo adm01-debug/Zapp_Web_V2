@@ -290,9 +290,9 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 36,
-   "testes": 50,
-   "linhas": 7726,
+   "arquivos": 38,
+   "testes": 51,
+   "linhas": 7873,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -311,7 +311,7 @@
     "supervisao"
    ],
    "rotas_http": [],
-   "componentes": 32,
+   "componentes": 33,
    "hooks_locais": [
     "useAIAnomaliaAcoes",
     "useAIAnomalias",
@@ -355,6 +355,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useRetencaoLgpd",
     "useSearchInsights",
     "useSendMetrics",
     "useSupabaseRealtime",
@@ -371,6 +372,7 @@
    "hooks_definidos": [
     "useAdminData",
     "useBloqueiosDeLogin",
+    "useRetencaoLgpd",
     "useTarefasAgendadas"
    ],
    "edges": [
@@ -397,6 +399,7 @@
     "queue_goals",
     "queue_members",
     "queues",
+    "talkx_settings",
     "training_sessions",
     "user_roles",
     "user_settings",
@@ -472,6 +475,7 @@
      "playbooks",
      "profiles",
      "queues",
+     "talkx_settings",
      "training_sessions",
      "user_roles"
     ],
@@ -4273,6 +4277,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRovingTabindex",
     "useRunCrmLinkBatch",
@@ -6652,6 +6657,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRovingTabindex",
     "useSLACalculation",
@@ -6879,6 +6885,7 @@
     "slo_inbound_latency_daily",
     "stickers",
     "talkx_blacklist",
+    "talkx_settings",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -13982,6 +13989,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRolesPageState",
     "useRoutePrefetch",
@@ -16809,6 +16817,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRovingTabindex",
     "useRunCrmLinkBatch",
@@ -18403,6 +18412,7 @@
     "useRequestDepartmentAccess",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useRetencaoLgpd",
     "useRolePlaySimulator",
     "useRolesPageState",
     "useRovingTabindex",

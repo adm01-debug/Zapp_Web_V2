@@ -522,6 +522,7 @@
    "src/hooks/connections/useConnectionsHealth.ts"
   ],
   "src/components/admin/CronJobsTab.tsx": [
+   "src/components/admin/RetencaoLgpdCard.tsx",
    "src/components/admin/useTarefasAgendadas.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -599,6 +600,12 @@
   ],
   "src/components/admin/PublicApiDashboard.tsx": [
    "src/components/ui/alert.tsx",
+   "src/components/ui/card.tsx"
+  ],
+  "src/components/admin/RetencaoLgpdCard.tsx": [
+   "src/components/admin/useRetencaoLgpd.ts",
+   "src/components/admin/useTarefasAgendadas.ts",
+   "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx"
   ],
   "src/components/admin/SearchInsightsView.tsx": [
@@ -687,6 +694,9 @@
   ],
   "src/components/admin/useBloqueiosDeLogin.ts": [
    "src/lib/rlsError.ts",
+   "src/lib/supabaseHelpers.ts"
+  ],
+  "src/components/admin/useRetencaoLgpd.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
   "src/components/admin/useTarefasAgendadas.ts": [

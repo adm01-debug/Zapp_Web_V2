@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 975,
+ "total": 976,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -444,7 +444,7 @@
     "CronJobsTab"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 224,
    "dominio": "components/admin",
    "hooks_locais": [
     "useTarefasAgendadas"
@@ -589,6 +589,22 @@
    "linhas": 38,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/RetencaoLgpdCard.tsx",
+   "exports": [
+    "RetencaoLgpdCard"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useRetencaoLgpd"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -14182,7 +14198,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 246,
+   "usado_por": 247,
    "orfao": false
   },
   {
@@ -14254,7 +14270,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 221,
+   "usado_por": 222,
    "orfao": false
   },
   {

@@ -7,13 +7,13 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (930)",
+   "src/components (931)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
    "src/hooks (508)",
-   "src/components (73)",
+   "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
@@ -22,8 +22,8 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2302)",
-   "outro (263)",
+   "co-localizado (__tests__) (2303)",
+   "outro (264)",
    "co-localizado (*.test) (220)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 76,
  "extensao_componentes": [
-  ".tsx (975)"
+  ".tsx (976)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)",
+   "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)",
    "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)",
    "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)",
-   "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)",
-   "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)",
-   "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)"
+   "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

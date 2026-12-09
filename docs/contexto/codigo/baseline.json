@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15a534ac2274f0df6f23101222ee849a7dbe937d",
+  "commit": "d87e6d835227ff5b9b5795dc6d542049499f4602",
   "branch": "main",
-  "data_commit": "2026-12-09T05:24:53-03:00",
+  "data_commit": "2026-12-09T09:31:04Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d87e6d83",
+    "data": "2026-12-09",
+    "assunto": "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)"
+   },
+   {
+    "sha": "87097988",
+    "data": "2026-12-09",
+    "assunto": "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)"
+   },
    {
     "sha": "15a534ac",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "0fa5432b",
     "data": "2026-12-07",
     "assunto": "Sincronização com o CRM: o cron dizia \"sucesso\" a cada 2 min sem nunca processar os 474 itens da fila (#3730)"
-   },
-   {
-    "sha": "73994d12",
-    "data": "2026-12-07",
-    "assunto": "Fila de IA ganha tela: aba \"Fila de IA\" em /admin/telemetria + RPC de saúde staff-only (#3723)"
-   },
-   {
-    "sha": "f6b54508",
-    "data": "2026-12-07",
-    "assunto": "Tarefas agendadas: a aba mostrava \"Sucesso\" para uma rotina que falhou 1.534 vezes na semana (#3725)"
    }
   ],
-  "arquivos_mudados_7d": 1315,
+  "arquivos_mudados_7d": 1322,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 857
+    "mudancas": 851
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 575
+    "mudancas": 573
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -226,12 +226,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15330,
-  "arquivos_codigo": 5534,
-  "linhas_codigo": 1017535,
+  "arquivos_total": 15335,
+  "arquivos_codigo": 5538,
+  "linhas_codigo": 1017878,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 975,
-  "hooks": 594,
+  "componentes": 976,
+  "hooks": 595,
   "edge_functions": 95,
   "tabelas": 238,
   "migrations": 1258,
   "cron_jobs": 49,
-  "testes": 3057,
+  "testes": 3059,
   "workflows": 26,
   "scripts": 466,
-  "docs_md": 4015
+  "docs_md": 4016
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -647,8 +647,8 @@
    "linhas": 89
   },
   "scripts/ci": {
-   "arquivos": 233,
-   "linhas": 50866
+   "arquivos": 234,
+   "linhas": 50936
   },
   "scripts/db": {
    "arquivos": 2,
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2459,
-   "linhas": 415716
+   "arquivos": 2462,
+   "linhas": 415989
   },
   "src/config": {
    "arquivos": 3,
