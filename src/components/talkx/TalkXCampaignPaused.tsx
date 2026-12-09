@@ -22,6 +22,8 @@ import {
   type TalkXLifecycleOptions,
 } from './useTalkXLifecycle';
 import { TalkXSentSummaryChart } from './tracking/TalkXSentSummaryChart';
+import { TalkXOperationalTimeline } from './tracking/TalkXOperationalTimeline';
+import { TIMELINE_LIFECYCLE_KINDS } from './tracking/talkxTimelineCopy';
 import { TalkXKeyMetricsCard } from './tracking/TalkXKeyMetricsCard';
 import { TalkXCampaignPausedOverview } from './tracking/TalkXCampaignPausedOverview';
 import { TalkXResumeChecklist } from './tracking/TalkXResumeChecklist';
@@ -272,6 +274,12 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
           <TalkXKeyMetricsCard
             metrics={panels?.metrics ?? keyMetricsFromCampaign(campaign, null)}
             benchmarks={panels?.benchmarks ?? { ...KEY_METRICS_NO_BASELINE }}
+          />
+          {/* Linha do tempo (X160): só o ciclo de vida — evento por destinatário não entra aqui */}
+          <TalkXOperationalTimeline
+            campaignId={campaign.id}
+            title="Linha do Tempo da Campanha"
+            kinds={TIMELINE_LIFECYCLE_KINDS}
           />
 
           {/* Ações */}

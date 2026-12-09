@@ -180,6 +180,15 @@ export function timelineKindLabel(kind: string): string {
   return (TIMELINE_COPY[kind] ?? TIMELINE_COPY_PADRAO).title;
 }
 
+/**
+ * Card da tela 13 (X160): a linha do tempo abre restrita ao CICLO DE VIDA da campanha —
+ * pausada (ator e motivo), retomada, iniciada (nº de destinatários), segmentos revisados,
+ * mensagens aprovadas e criada. Evento por destinatário ou de entidade fica de fora.
+ */
+export const TIMELINE_LIFECYCLE_KINDS: readonly TalkXEventType[] = [
+  'paused', 'resumed', 'resumed_auto', 'started', 'created', 'segments_reviewed',
+];
+
 /** Opções do filtro por tipo, em ordem alfabética de título. */
 export function timelineKindOptions(): { value: string; label: string }[] {
   return Object.keys(TIMELINE_COPY)

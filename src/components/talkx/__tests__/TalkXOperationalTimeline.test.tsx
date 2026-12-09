@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render, screen, waitFor, within, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fmtTime } from '../kit/format';
@@ -21,7 +21,7 @@ import { fmtTime } from '../kit/format';
  */
 
 const h = vi.hoisted(() => ({
-  calls: [] as Array<{ cursor: string | null; kind: string | null }>,
+  calls: [] as Array<{ cursor: string | null; kind: string | null; kinds: string[] }>,
   primeiraPagina: [] as unknown[],
   segundaPagina: [] as unknown[],
   erro: null as Error | null,
@@ -52,27 +52,30 @@ vi.mock('@/integrations/supabase/client', () => {
 
   const makeChain = () => {
     let orFilter: string | null = null;
-    let kind: string | null = null;
+    let kinds: string[] = [];
     let limit = 20;
     let registrado = false;
+    const doTipo = (rows: unknown[]) => (kinds.length === 0
+      ? rows
+      : rows.filter((row) => kinds.includes(String((row as Record<string, unknown>).event_type))));
     const resolver = () => {
       if (!registrado) {
         registrado = true;
-        h.calls.push({ cursor: orFilter, kind });
+        h.calls.push({ cursor: orFilter, kind: kinds[0] ?? null, kinds });
       }
       if (h.erro) return Promise.resolve({ data: null, error: h.erro });
       if (orFilter === null) {
-        return Promise.resolve({ data: h.primeiraPagina.slice(0, limit), error: null });
+        return Promise.resolve({ data: doTipo(h.primeiraPagina).slice(0, limit), error: null });
       }
       const candidatos = [...h.primeiraPagina, ...h.segundaPagina] as Record<string, unknown>[];
-      return Promise.resolve({ data: aplicarCursor(candidatos, orFilter).slice(0, limit), error: null });
+      return Promise.resolve({ data: doTipo(aplicarCursor(candidatos, orFilter)).slice(0, limit), error: null });
     };
     const chain: Record<string, unknown> = {};
     chain.select = () => chain;
     chain.eq = () => chain;
     chain.order = () => chain;
     chain.limit = (n: number) => { limit = n; return chain; };
-    chain.in = (_col: string, values: string[]) => { kind = values[0] ?? null; return chain; };
+    chain.in = (_col: string, values: string[]) => { kinds = values; return chain; };
     chain.or = (filter: string) => { orFilter = filter; return chain; };
     chain.then = (onFulfilled: (value: unknown) => unknown) => resolver().then(onFulfilled);
     return chain;
@@ -87,6 +90,7 @@ vi.mock('@/integrations/supabase/client', () => {
 });
 
 import { TalkXOperationalTimeline } from '../tracking/TalkXOperationalTimeline';
+import { TIMELINE_LIFECYCLE_KINDS } from '../tracking/talkxTimelineCopy';
 
 const BASE = Date.UTC(2026, 9, 8, 12, 0, 0);
 /** 20 eventos, do mais novo para o mais antigo, um por minuto. */
@@ -262,5 +266,72 @@ describe('TalkXOperationalTimeline — leitura do servidor (X152)', () => {
 
     await waitFor(() => expect(h.calls.length).toBeGreaterThan(antes));
     expect(h.calls[0].kind).toBeNull();
+  });
+});
+/**
+ * X160 — o card da tela 13 é a mesma linha do tempo, restrita ao CICLO DE VIDA da
+ * campanha. O defeito que este bloco trava: sem `kinds`, o card misturava evento por
+ * destinatário e evento de entidade com a história da campanha.
+ */
+describe('TalkXOperationalTimeline — card da tela 13 restrito ao ciclo de vida (X160)', () => {
+  // O Select do Radix rola o item ativo para a vista ao abrir; o jsdom não tem scrollIntoView.
+  beforeAll(() => {
+    Element.prototype.scrollIntoView = Element.prototype.scrollIntoView ?? (() => {});
+  });
+
+  const renderRestrito = () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(
+      <QueryClientProvider client={qc}>
+        <TalkXOperationalTimeline
+          campaignId="camp-1"
+          title="Linha do Tempo da Campanha"
+          kinds={TIMELINE_LIFECYCLE_KINDS}
+        />
+      </QueryClientProvider>,
+    );
+  };
+
+  it('usa o título da tela 13 e consulta só os tipos de ciclo de vida', async () => {
+    renderRestrito();
+
+    const section = await waitFor(() => screen.getByText('Linha do Tempo da Campanha').closest('section') as HTMLElement);
+    await waitFor(() => expect(h.calls.length).toBeGreaterThan(0));
+    expect(h.calls[0].kinds).toEqual([...TIMELINE_LIFECYCLE_KINDS]);
+    expect(screen.queryByText('Linha do Tempo Operacional')).toBeNull();
+  });
+
+  it('o card não mostra evento de destinatário nem de tipo fora do ciclo', async () => {
+    // 3 eventos de ciclo + 2 que a tela 13 não deve listar
+    h.primeiraPagina = [
+      evento(0, { event_type: 'paused', actor: { name: 'Ana Souza' }, message: 'Semana curta' }),
+      evento(1, { event_type: 'started' }),
+      evento(2, { event_type: 'segments_reviewed' }),
+      evento(3, { event_type: 'note' }),
+      evento(4, { event_type: 'limits_updated' }),
+    ];
+    renderRestrito();
+
+    const section = await waitFor(() => screen.getByText('Linha do Tempo da Campanha').closest('section') as HTMLElement);
+    await waitFor(() => expect(within(section).getByText('Campanha pausada')).toBeTruthy());
+    expect(within(section).getByText('Segmentos revisados')).toBeTruthy();
+    expect(within(section).queryByText('Observação')).toBeNull();
+    expect(within(section).queryByText('Limites alterados')).toBeNull();
+  });
+
+  it('o filtro do painel "Ver todos" só oferece os tipos do ciclo de vida', async () => {
+    renderRestrito();
+
+    const section = await waitFor(() => screen.getByText('Linha do Tempo da Campanha').closest('section') as HTMLElement);
+    fireEvent.click(await within(section).findByRole('button', { name: /Ver todos/ }));
+    const painel = await screen.findByRole('dialog');
+    expect(within(painel).getByText('Linha do Tempo da Campanha')).toBeTruthy();
+
+    fireEvent.click(within(painel).getByRole('combobox', { name: /Tipo de evento/ }));
+    const opcoes = await waitFor(() => screen.getAllByRole('option').map((option) => option.textContent));
+    expect(opcoes).toContain('Campanha pausada');
+    expect(opcoes).toContain('Segmentos revisados');
+    expect(opcoes).not.toContain('Limites alterados');
+    expect(opcoes).not.toContain('Observação');
   });
 });

@@ -308,3 +308,19 @@ describe('TalkXCampaignPaused — checklist para retomar (X159)', () => {
     await waitFor(() => expect(h.checklistToggle).toHaveBeenCalledWith('segments', true));
   });
 });
+/**
+ * X160 — a tela 13 monta a "Linha do Tempo da Campanha" restrita ao ciclo de vida.
+ * O defeito que este caso trava: os painéis do X160 (resumo, métricas) estavam na tela
+ * e a linha do tempo continuava sem montagem nenhuma fora do Monitor.
+ */
+describe('TalkXCampaignPaused — linha do tempo da campanha (X160)', () => {
+  it('monta o card "Linha do Tempo da Campanha" na Visão Geral', () => {
+    setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
+    render(view());
+
+    const card = screen.getByText('Linha do Tempo da Campanha').closest('section') as HTMLElement;
+    expect(card).toBeTruthy();
+    // A tela 13 não é o Monitor: o título operacional não aparece aqui.
+    expect(screen.queryByText('Linha do Tempo Operacional')).toBeNull();
+  });
+});
