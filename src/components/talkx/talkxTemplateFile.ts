@@ -152,7 +152,7 @@ function desprotegerFormula(v: string): string {
  * e, pior, a primeira parte passava a validacao e era salva assim, com o resto
  * virando um registro invalido. O estado de aspas tem de atravessar o `\n`.
  */
-function parseCsvRecords(text: string): { records: string[][]; aspasAbertas: boolean } {
+export function parseCsvRecords(text: string, sep: string = SEP): { records: string[][]; aspasAbertas: boolean } {
   const records: string[][] = [];
   let record: string[] = [];
   let cell = '';
@@ -182,7 +182,7 @@ function parseCsvRecords(text: string): { records: string[][]; aspasAbertas: boo
       continue;
     }
     if (ch === '"' && cell === '') { inQ = true; quoted = true; continue; }
-    if (ch === SEP) { fecharCelula(); continue; }
+    if (ch === sep) { fecharCelula(); continue; }
     if (ch === '\r') continue;
     if (ch === '\n') { fecharRegistro(); continue; }
     cell += ch;
