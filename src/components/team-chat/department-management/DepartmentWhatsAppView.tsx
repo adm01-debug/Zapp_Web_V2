@@ -5,7 +5,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Save } from 'lucide-react';
-import { useDepartmentWhatsAppCredentials, useSaveDepartmentWhatsApp } from '@/hooks/team-chat/useDepartmentManagement';
+import {
+  useDepartmentWhatsAppConnectionName,
+  useDepartmentWhatsAppCredentials,
+  useSaveDepartmentWhatsApp,
+} from '@/hooks/team-chat/useDepartmentManagement';
 import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { toast } from '@/hooks/ui/use-toast';
 
@@ -41,6 +45,22 @@ export function DepartmentWhatsAppView({ departmentId, currentUserName, isAdmin 
   // worker e a Evolution usam esse valor); o nome exibido sai da mesma lista.
   const conexoesLigaveis = (conexoes ?? []).filter((c) => c.instance_id);
   const saveMutation = useSaveDepartmentWhatsApp(departmentId);
+
+  // A lista só traz conexões `connected`. Se o número ligado ao departamento está
+  // desconectado ou foi removido, o Select não acharia o item e mostraria
+  // "Nenhuma conexão", como se o departamento estivesse sem número. Busca o nome
+  // pela RPC só nesse caso e acrescenta o item ao seletor.
+  const instanceIdSalvo = credentials?.instance_id ?? null;
+  const foraDaLista = !!instanceIdSalvo && conexoes !== undefined
+    && !conexoesLigaveis.some((c) => c.instance_id === instanceIdSalvo);
+  const nomeAtual = useDepartmentWhatsAppConnectionName(foraDaLista ? instanceIdSalvo : null);
+  const rotuloForaDaLista = nomeAtual.isError
+    ? (instanceIdSalvo as string)
+    : nomeAtual.isLoading
+      ? 'Carregando…'
+      : nomeAtual.data
+        ? `${nomeAtual.data} (desconectada)`
+        : `Conexão removida (${instanceIdSalvo})`;
 
   useEffect(() => {
     if (!credentials) return;
@@ -137,8 +157,16 @@ export function DepartmentWhatsAppView({ departmentId, currentUserName, isAdmin 
                 {conexoesLigaveis.map((c) => (
                   <SelectItem key={c.id} value={c.instance_id as string}>{c.name}</SelectItem>
                 ))}
+                {foraDaLista && (
+                  <SelectItem value={instanceIdSalvo as string}>{rotuloForaDaLista}</SelectItem>
+                )}
               </SelectContent>
             </Select>
+            {foraDaLista && nomeAtual.isError && (
+              <p role="alert" className="text-xs text-destructive">
+                Não foi possível identificar a conexão atual.
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               É o número que atende este departamento. Sem conexão, as conversas usam o roteamento geral.
             </p>
