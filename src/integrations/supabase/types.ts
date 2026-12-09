@@ -373,6 +373,54 @@ export type Database = {
           },
         ]
       }
+      ai_alert_thresholds: {
+        Row: {
+          alvo_id: string
+          escopo: string
+          habilitado: boolean
+          limiar: number
+          min_samples: number
+          sinal: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          alvo_id?: string
+          escopo: string
+          habilitado?: boolean
+          limiar: number
+          min_samples?: number
+          sinal: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          alvo_id?: string
+          escopo?: string
+          habilitado?: boolean
+          limiar?: number
+          min_samples?: number
+          sinal?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_alert_thresholds_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_alert_thresholds_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_budget_reservations: {
         Row: {
           actual_tokens: number | null
@@ -411,6 +459,81 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      ai_capability_blocks: {
+        Row: {
+          bloqueado_em: string
+          bloqueado_por: string | null
+          incident_id: string | null
+          liberado_em: string | null
+          liberado_por: string | null
+          modality: string
+          motivo: string | null
+          pause_reason: string
+          purpose: string
+          status: string
+        }
+        Insert: {
+          bloqueado_em?: string
+          bloqueado_por?: string | null
+          incident_id?: string | null
+          liberado_em?: string | null
+          liberado_por?: string | null
+          modality: string
+          motivo?: string | null
+          pause_reason?: string
+          purpose: string
+          status?: string
+        }
+        Update: {
+          bloqueado_em?: string
+          bloqueado_por?: string | null
+          incident_id?: string | null
+          liberado_em?: string | null
+          liberado_por?: string | null
+          modality?: string
+          motivo?: string | null
+          pause_reason?: string
+          purpose?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_capability_blocks_bloqueado_por_fkey"
+            columns: ["bloqueado_por"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_capability_blocks_bloqueado_por_fkey"
+            columns: ["bloqueado_por"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_capability_blocks_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "ai_usage_incidents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_capability_blocks_liberado_por_fkey"
+            columns: ["liberado_por"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_capability_blocks_liberado_por_fkey"
+            columns: ["liberado_por"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ai_conversation_tags: {
         Row: {
@@ -641,6 +764,87 @@ export type Database = {
           {
             foreignKeyName: "ai_providers_created_by_fkey"
             columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_usage_incidents: {
+        Row: {
+          alvo_id: string
+          created_at: string
+          detalhe: Json
+          escopo: string
+          id: string
+          janela: string
+          limiar: number
+          modality: string | null
+          ocorrencias: number
+          purpose: string | null
+          reconhecido_em: string | null
+          reconhecido_por: string | null
+          resolvido_em: string | null
+          samples: number
+          severidade: string
+          sinal: string
+          status: string
+          ultima_deteccao: string
+          valor: number
+        }
+        Insert: {
+          alvo_id: string
+          created_at?: string
+          detalhe?: Json
+          escopo: string
+          id?: string
+          janela: string
+          limiar: number
+          modality?: string | null
+          ocorrencias?: number
+          purpose?: string | null
+          reconhecido_em?: string | null
+          reconhecido_por?: string | null
+          resolvido_em?: string | null
+          samples?: number
+          severidade?: string
+          sinal: string
+          status?: string
+          ultima_deteccao?: string
+          valor: number
+        }
+        Update: {
+          alvo_id?: string
+          created_at?: string
+          detalhe?: Json
+          escopo?: string
+          id?: string
+          janela?: string
+          limiar?: number
+          modality?: string | null
+          ocorrencias?: number
+          purpose?: string | null
+          reconhecido_em?: string | null
+          reconhecido_por?: string | null
+          resolvido_em?: string | null
+          samples?: number
+          severidade?: string
+          sinal?: string
+          status?: string
+          ultima_deteccao?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_usage_incidents_reconhecido_por_fkey"
+            columns: ["reconhecido_por"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_usage_incidents_reconhecido_por_fkey"
+            columns: ["reconhecido_por"]
             isOneToOne: false
             referencedRelation: "profiles_public"
             referencedColumns: ["id"]
@@ -963,6 +1167,63 @@ export type Database = {
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      automation_executions: {
+        Row: {
+          actions_applied: Json
+          actions_planned: Json
+          actions_skipped: Json
+          automation_id: string
+          contact_id: string | null
+          created_at: string
+          error: string | null
+          event_key: string
+          id: string
+          matched_keyword: string | null
+          trigger_type: string
+        }
+        Insert: {
+          actions_applied?: Json
+          actions_planned?: Json
+          actions_skipped?: Json
+          automation_id: string
+          contact_id?: string | null
+          created_at?: string
+          error?: string | null
+          event_key: string
+          id?: string
+          matched_keyword?: string | null
+          trigger_type: string
+        }
+        Update: {
+          actions_applied?: Json
+          actions_planned?: Json
+          actions_skipped?: Json
+          automation_id?: string
+          contact_id?: string | null
+          created_at?: string
+          error?: string | null
+          event_key?: string
+          id?: string
+          matched_keyword?: string | null
+          trigger_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "automation_executions_automation_id_fkey"
+            columns: ["automation_id"]
+            isOneToOne: false
+            referencedRelation: "automations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "automation_executions_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
             referencedColumns: ["id"]
           },
         ]
@@ -2501,6 +2762,20 @@ export type Database = {
             columns: ["contact_id"]
             isOneToOne: false
             referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_notes_promise_owner_id_fkey"
+            columns: ["promise_owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_notes_promise_owner_id_fkey"
+            columns: ["promise_owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
             referencedColumns: ["id"]
           },
         ]
@@ -4410,7 +4685,7 @@ export type Database = {
           is_active: boolean
           name: string
           updated_at: string
-          whatsapp_api_key: string | null
+          whatsapp_api_key_vault_id: string | null
           whatsapp_instance_id: string | null
           whatsapp_mode: string
         }
@@ -4420,7 +4695,7 @@ export type Database = {
           is_active?: boolean
           name: string
           updated_at?: string
-          whatsapp_api_key?: string | null
+          whatsapp_api_key_vault_id?: string | null
           whatsapp_instance_id?: string | null
           whatsapp_mode?: string
         }
@@ -4430,7 +4705,7 @@ export type Database = {
           is_active?: boolean
           name?: string
           updated_at?: string
-          whatsapp_api_key?: string | null
+          whatsapp_api_key_vault_id?: string | null
           whatsapp_instance_id?: string | null
           whatsapp_mode?: string
         }
@@ -5447,39 +5722,48 @@ export type Database = {
       knowledge_base_articles: {
         Row: {
           category: string | null
+          chunk_count: number
           content: string
+          content_sha256: string | null
           created_at: string | null
           created_by: string | null
           embedding_status: string | null
           id: string
           is_published: boolean | null
           search_vector: unknown
+          source_origin: string | null
           tags: string[] | null
           title: string
           updated_at: string | null
         }
         Insert: {
           category?: string | null
+          chunk_count?: number
           content: string
+          content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
           search_vector?: unknown
+          source_origin?: string | null
           tags?: string[] | null
           title: string
           updated_at?: string | null
         }
         Update: {
           category?: string | null
+          chunk_count?: number
           content?: string
+          content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
           search_vector?: unknown
+          source_origin?: string | null
           tags?: string[] | null
           title?: string
           updated_at?: string | null
@@ -5497,6 +5781,44 @@ export type Database = {
             columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      knowledge_base_chunks: {
+        Row: {
+          article_id: string
+          char_end: number
+          char_start: number
+          chunk_index: number
+          content: string
+          created_at: string
+          id: string
+        }
+        Insert: {
+          article_id: string
+          char_end: number
+          char_start: number
+          chunk_index: number
+          content: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          article_id?: string
+          char_end?: number
+          char_start?: number
+          chunk_index?: number
+          content?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_base_chunks_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_base_articles"
             referencedColumns: ["id"]
           },
         ]
@@ -6161,6 +6483,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      mfa_backup_codes: {
+        Row: {
+          code_hash: string
+          created_at: string
+          id: string
+          revoked_at: string | null
+          used_at: string | null
+          user_id: string
+        }
+        Insert: {
+          code_hash: string
+          created_at?: string
+          id?: string
+          revoked_at?: string | null
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          code_hash?: string
+          created_at?: string
+          id?: string
+          revoked_at?: string | null
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       mfa_sessions: {
         Row: {
@@ -6969,6 +7318,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      ops_alert_thresholds: {
+        Row: {
+          descricao: string
+          habilitado: boolean
+          limiar: number
+          sinal: string
+          unidade: string
+          updated_at: string
+        }
+        Insert: {
+          descricao: string
+          habilitado?: boolean
+          limiar: number
+          sinal: string
+          unidade: string
+          updated_at?: string
+        }
+        Update: {
+          descricao?: string
+          habilitado?: boolean
+          limiar?: number
+          sinal?: string
+          unidade?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       outbox_events: {
         Row: {
@@ -8329,6 +8705,7 @@ export type Database = {
           name: string
           next_send_at: string | null
           occurrence_key: string | null
+          owner_user_id: string | null
           recipients: string[]
           report_type: string
           updated_at: string
@@ -8354,6 +8731,7 @@ export type Database = {
           name: string
           next_send_at?: string | null
           occurrence_key?: string | null
+          owner_user_id?: string | null
           recipients?: string[]
           report_type?: string
           updated_at?: string
@@ -8371,11 +8749,15 @@ export type Database = {
           last_attempt_at?: string | null
           last_attempt_error?: string | null
           last_attempt_status?: string | null
+          last_delivery_at?: string | null
+          last_delivery_error?: string | null
+          last_delivery_status?: string | null
           last_occurrence_key?: string | null
           last_sent_at?: string | null
           name?: string
           next_send_at?: string | null
           occurrence_key?: string | null
+          owner_user_id?: string | null
           recipients?: string[]
           report_type?: string
           updated_at?: string
@@ -8405,9 +8787,6 @@ export type Database = {
           frequency: string
           id: string
           is_active: boolean | null
-          last_delivery_at: string | null
-          last_delivery_error: string | null
-          last_delivery_status: string | null
           last_sent_at: string | null
           name: string
           next_send_at: string | null
@@ -8422,9 +8801,6 @@ export type Database = {
           frequency?: string
           id?: string
           is_active?: boolean | null
-          last_delivery_at?: string | null
-          last_delivery_error?: string | null
-          last_delivery_status?: string | null
           last_sent_at?: string | null
           name: string
           next_send_at?: string | null
@@ -9982,6 +10358,44 @@ export type Database = {
           },
         ]
       }
+      talkx_crm_link_issues: {
+        Row: {
+          attempts: number
+          contact_id: string
+          detail: string | null
+          external_contact_id: string | null
+          first_seen_at: string
+          last_seen_at: string
+          status: string
+        }
+        Insert: {
+          attempts?: number
+          contact_id: string
+          detail?: string | null
+          external_contact_id?: string | null
+          first_seen_at?: string
+          last_seen_at?: string
+          status: string
+        }
+        Update: {
+          attempts?: number
+          contact_id?: string
+          detail?: string | null
+          external_contact_id?: string | null
+          first_seen_at?: string
+          last_seen_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "talkx_crm_link_issues_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: true
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       talkx_data_jobs: {
         Row: {
           created_at: string
@@ -10420,6 +10834,41 @@ export type Database = {
           },
         ]
       }
+      talkx_segment_count_history: {
+        Row: {
+          captured_at: string
+          contact_count: number
+          counted_on: string
+          id: string
+          revision: number | null
+          segment_id: string
+        }
+        Insert: {
+          captured_at?: string
+          contact_count?: number
+          counted_on: string
+          id?: string
+          revision?: number | null
+          segment_id: string
+        }
+        Update: {
+          captured_at?: string
+          contact_count?: number
+          counted_on?: string
+          id?: string
+          revision?: number | null
+          segment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "talkx_segment_count_history_segment_id_fkey"
+            columns: ["segment_id"]
+            isOneToOne: false
+            referencedRelation: "talkx_segments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       talkx_segment_fields: {
         Row: {
           category: string
@@ -10848,6 +11297,8 @@ export type Database = {
       }
       talkx_templates: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           archived_at: string | null
           category: string
           channel: string
@@ -10867,12 +11318,15 @@ export type Database = {
           media_url: string | null
           media_width: number | null
           name: string
+          rejection_reason: string | null
           status: string
           tags: string[]
           updated_at: string
           use_count: number
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           archived_at?: string | null
           category?: string
           channel?: string
@@ -10892,12 +11346,15 @@ export type Database = {
           media_url?: string | null
           media_width?: number | null
           name: string
+          rejection_reason?: string | null
           status?: string
           tags?: string[]
           updated_at?: string
           use_count?: number
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           archived_at?: string | null
           category?: string
           channel?: string
@@ -10917,12 +11374,27 @@ export type Database = {
           media_url?: string | null
           media_width?: number | null
           name?: string
+          rejection_reason?: string | null
           status?: string
           tags?: string[]
           updated_at?: string
           use_count?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "talkx_templates_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talkx_templates_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "talkx_templates_created_by_fkey"
             columns: ["created_by"]
@@ -13071,6 +13543,7 @@ export type Database = {
           waiting_chats: number
         }[]
       }
+      ai_alert_tick: { Args: { p_janela_minutos?: number }; Returns: Json }
       ai_budget_reconcile: { Args: never; Returns: number }
       ai_budget_release: {
         Args: { p_id: string; p_reason: string }
@@ -13096,6 +13569,14 @@ export type Database = {
         Args: { p_actual_tokens: number; p_id: string }
         Returns: undefined
       }
+      ai_capability_blocked: {
+        Args: { p_modality: string; p_purpose: string }
+        Returns: boolean
+      }
+      ai_capability_unblock: {
+        Args: { p_modality: string; p_motivo: string; p_purpose: string }
+        Returns: Json
+      }
       ai_is_canonical_churn_risk: {
         Args: { p_value: string }
         Returns: boolean
@@ -13103,10 +13584,7 @@ export type Database = {
       ai_is_canonical_priority: { Args: { p_value: string }; Returns: boolean }
       ai_is_canonical_sentiment: { Args: { p_value: string }; Returns: boolean }
       ai_is_canonical_urgency: { Args: { p_value: string }; Returns: boolean }
-      ai_jobs_health: {
-        Args: { p_window_hours?: number }
-        Returns: Json
-      }
+      ai_jobs_health: { Args: { p_window_hours?: number }; Returns: Json }
       ai_provider_endpoint_is_safe: {
         Args: { endpoint: string }
         Returns: boolean
@@ -13122,8 +13600,36 @@ export type Database = {
       ai_rate_limit_purge: { Args: { p_older_than: string }; Returns: number }
       ai_sentiment_summary: { Args: { p_days?: number }; Returns: Json }
       ai_text_array: { Args: { p_value: Json }; Returns: string[] }
+      ai_usage_capability_key: {
+        Args: { p_function_name: string; p_metadata: Json }
+        Returns: Json
+      }
       ai_usage_cost_summary: {
         Args: { p_since: string; p_top_functions?: number; p_until: string }
+        Returns: Json
+      }
+      ai_usage_incident_ack: {
+        Args: { p_incident_id: string; p_motivo?: string }
+        Returns: Json
+      }
+      ai_usage_incident_register: {
+        Args: {
+          p_alvo_id: string
+          p_detalhe?: Json
+          p_escopo: string
+          p_janela: string
+          p_samples?: number
+          p_sinal: string
+          p_valor: number
+        }
+        Returns: Json
+      }
+      ai_usage_incident_resolve: {
+        Args: { p_incident_id: string }
+        Returns: Json
+      }
+      ai_usage_snapshot: {
+        Args: { p_since: string; p_top?: number; p_until: string }
         Returns: Json
       }
       ai_usage_summary: {
@@ -13143,6 +13649,7 @@ export type Database = {
         Returns: number
       }
       apply_zapp_cron_secrets_l5: { Args: never; Returns: undefined }
+      archive_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       archive_talkx_template: {
         Args: { p_archived?: boolean; p_template_id: string }
         Returns: Json
@@ -13163,6 +13670,17 @@ export type Database = {
       auto_pause_instance: {
         Args: { p_instance: string; p_minutes: number; p_reason: string }
         Returns: Json
+      }
+      automation_trigger_matches: {
+        Args: {
+          p_at: string
+          p_connection_id: string
+          p_contact_id: string
+          p_content: string
+          p_trigger_config: Json
+          p_trigger_type: string
+        }
+        Returns: boolean
       }
       backfill_reminders_to_conversation_tasks: { Args: never; Returns: number }
       backoff_scheduled_report: {
@@ -13214,6 +13732,8 @@ export type Database = {
         }
         Returns: boolean
       }
+      check_sla_alert_events: { Args: never; Returns: number }
+      check_sla_alert_events_tick: { Args: never; Returns: number }
       check_sla_violations: { Args: never; Returns: number }
       claim_ai_jobs: {
         Args: { p_lease_seconds?: number; p_limit?: number; p_worker: string }
@@ -13718,23 +14238,6 @@ export type Database = {
           id: string
         }[]
       }
-      multiplix_pressao_de_contato: {
-        Args: { p_company_ids: string[]; p_dias?: number }
-        Returns: {
-          acionamentos: number
-          canal_marketing: number
-          canal_operacional: number
-          company_id: string
-          em_conversa: boolean
-          empresa: string
-          origens: string[]
-          ultimo_acionamento: string
-        }[]
-      }
-      sla_first_response_metrics: {
-        Args: { p_since?: string | null }
-        Returns: Json
-      }
       decide_talkx_ab_winner: {
         Args: { p_campaign_id: string; p_variant_id?: string }
         Returns: Json
@@ -13765,6 +14268,10 @@ export type Database = {
           name: string
           queue_count: number
         }[]
+      }
+      discard_talkx_segment_draft: {
+        Args: { p_segment_id: string }
+        Returns: Json
       }
       dispatch_scheduled_messages: {
         Args: { p_limit?: number }
@@ -14134,6 +14641,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      enroll_followup_sequence: {
+        Args: { p_contact_id: string; p_trigger_event: string }
+        Returns: Json
+      }
       evaluate_feature_flags: { Args: never; Returns: string[] }
       expire_orphan_user_sessions: { Args: never; Returns: number }
       expire_stale_agent_presence: { Args: never; Returns: undefined }
@@ -14301,6 +14812,10 @@ export type Database = {
           instance_id: string
           mode: string
         }[]
+      }
+      get_department_whatsapp_connection_name: {
+        Args: { p_instance_id: string }
+        Returns: string
       }
       get_department_whatsapp_credentials: {
         Args: { p_department_id: string }
@@ -14667,23 +15182,6 @@ export type Database = {
         Returns: undefined
       }
       leave_team_group: { Args: { p_conversation_id: string }; Returns: Json }
-      managerial_shift_window: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          opens_at: string
-          closes_at: string
-          is_open_now: boolean
-        }[]
-      }
-      mfa_backup_restantes: { Args: Record<PropertyKey, never>; Returns: number }
-      mfa_consumir_codigo_backup: {
-        Args: { p_codigo: string }
-        Returns: { ok: boolean; restantes: number }[]
-      }
-      mfa_gerar_codigos_backup: {
-        Args: { p_codigos: string[] }
-        Returns: { gerados: number; restantes: number }[]
-      }
       lgpd_purge_por_prazo: { Args: { p_limit?: number }; Returns: Json }
       link_email_crm_contact_guarded: {
         Args: {
@@ -14795,6 +15293,14 @@ export type Database = {
       log_unauthorized_inbox_scope: {
         Args: { p_scope: string }
         Returns: undefined
+      }
+      managerial_shift_window: {
+        Args: never
+        Returns: {
+          closes_at: string
+          is_open_now: boolean
+          opens_at: string
+        }[]
       }
       mark_ai_job_effect_started: {
         Args: { p_id: string; p_lease_token: string }
@@ -14912,6 +15418,21 @@ export type Database = {
           total: number
         }[]
       }
+      mfa_backup_restantes: { Args: never; Returns: number }
+      mfa_consumir_codigo_backup: {
+        Args: { p_codigo: string }
+        Returns: {
+          ok: boolean
+          restantes: number
+        }[]
+      }
+      mfa_gerar_codigos_backup: {
+        Args: { p_codigos: string[] }
+        Returns: {
+          gerados: number
+          restantes: number
+        }[]
+      }
       multiplix_confirm_dispatch: {
         Args: {
           p_actor_id: string
@@ -14967,6 +15488,19 @@ export type Database = {
           items_total: number
         }[]
       }
+      multiplix_pressao_de_contato: {
+        Args: { p_company_ids: string[]; p_dias?: number }
+        Returns: {
+          acionamentos: number
+          canal_marketing: number
+          canal_operacional: number
+          company_id: string
+          em_conversa: boolean
+          empresa: string
+          origens: string[]
+          ultimo_acionamento: string
+        }[]
+      }
       my_active_sessions: {
         Args: never
         Returns: {
@@ -15018,6 +15552,8 @@ export type Database = {
           total_responses: number
         }[]
       }
+      ops_alert_check: { Args: never; Returns: Json }
+      ops_health_snapshot: { Args: never; Returns: Json }
       ops_metrics: { Args: { p_window_hours?: number }; Returns: Json }
       pause_dispatches_for_connection: {
         Args: { p_connection_id: string; p_reason: string }
@@ -15086,6 +15622,14 @@ export type Database = {
       }
       phone_variants: { Args: { p_phone: string }; Returns: string[] }
       pin_message: { Args: { p_message_id: string }; Returns: string }
+      publish_talkx_segment: {
+        Args: {
+          p_expected_revision: number
+          p_note?: string
+          p_segment_id: string
+        }
+        Returns: Json
+      }
       purge_gmail_account_data: {
         Args: { p_account_id: string; p_confirm: string }
         Returns: Json
@@ -15104,6 +15648,17 @@ export type Database = {
       queue_pick_agent: {
         Args: { p_contact_id: string; p_queue_id: string }
         Returns: string
+      }
+      queue_rebalance_cron_runs: {
+        Args: { p_limit?: number }
+        Returns: {
+          end_time: string
+          jobid: number
+          return_message: string
+          runid: number
+          start_time: string
+          status: string
+        }[]
       }
       reap_ai_jobs: { Args: never; Returns: number }
       reassign_absent_agents: {
@@ -15443,6 +15998,7 @@ export type Database = {
         Args: { p_message_id: string; p_outcome: string }
         Returns: string
       }
+      restore_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       resume_instance: { Args: { p_instance: string }; Returns: number }
       resumo_orcamento_ia: { Args: { p_dias?: number }; Returns: Json }
       retry_talkx_recipient: {
@@ -15486,6 +16042,19 @@ export type Database = {
           waiting_contacts: number
         }[]
       }
+      run_automation_time_inactive: { Args: never; Returns: Json }
+      run_automation_time_inactive_tick: { Args: never; Returns: Json }
+      run_automations: {
+        Args: {
+          p_agent_id?: string
+          p_connection_id?: string
+          p_contact_id: string
+          p_content?: string
+          p_event: string
+          p_event_key?: string
+        }
+        Returns: Json
+      }
       run_copilot_retention: {
         Args: { p_target_date?: string }
         Returns: undefined
@@ -15498,7 +16067,10 @@ export type Database = {
         }
         Returns: number
       }
+      run_followup_sequences: { Args: { p_limit?: number }; Returns: Json }
+      run_followup_sequences_tick: { Args: { p_limit?: number }; Returns: Json }
       run_queue_rebalance: { Args: never; Returns: Json }
+      run_queue_rebalance_tick: { Args: never; Returns: Json }
       save_talkx_campaign_draft: {
         Args: {
           p_campaign_id: string
@@ -15512,13 +16084,21 @@ export type Database = {
           revision: number
         }[]
       }
+      save_talkx_segment_draft: {
+        Args: {
+          p_expected_revision: number
+          p_payload: Json
+          p_segment_id: string
+        }
+        Returns: Json
+      }
       save_talkx_template: {
         Args: {
           p_category: string
           p_content: string
           p_custom_variables: string[]
           p_expected_updated_at: string
-          p_interactive?: Json | null
+          p_interactive?: Json
           p_media_type: string
           p_media_url: string
           p_name: string
@@ -15759,7 +16339,19 @@ export type Database = {
         Args: { p_connection_id: string; p_contact_id: string }
         Returns: string
       }
+      sincronizar_promessas_da_memoria: {
+        Args: { p_autor_id?: string; p_contact_id: string }
+        Returns: number
+      }
       skill_based_assign: { Args: { p_queue_id: string }; Returns: string }
+      sla_alert_severity: {
+        Args: {
+          p_inicio: string
+          p_pct_para_risco?: number
+          p_target_minutes: number
+        }
+        Returns: string
+      }
       sla_first_response_by_actor: {
         Args: { p_since?: string }
         Returns: {
@@ -15771,6 +16363,12 @@ export type Database = {
           queue_id: string
         }[]
       }
+      sla_first_response_metrics: { Args: { p_since?: string }; Returns: Json }
+      sla_hex32: { Args: { p_valor: number }; Returns: string }
+      sla_incident_key: { Args: { p_ids: string[] }; Returns: string }
+      sla_mon_resolve_answered: { Args: never; Returns: number }
+      sla_mon_run: { Args: { p_window_hours?: number }; Returns: number }
+      sla_monitor_check: { Args: never; Returns: string }
       sla_violation_upsert: {
         Args: {
           p_assigned_to: string
@@ -15908,6 +16506,10 @@ export type Database = {
       talkx_assign_variant: {
         Args: { p_contact_id: string; p_template_id: string }
         Returns: string
+      }
+      talkx_attribute_purchases: {
+        Args: { p_limit?: number; p_since?: string }
+        Returns: Json
       }
       talkx_audience_query: {
         Args: {
@@ -16067,20 +16669,18 @@ export type Database = {
           updated_at: string
         }[]
       }
+      talkx_crm360_contact_count: { Args: never; Returns: number }
+      talkx_crm360_contact_eligible: {
+        Args: { p_contact_id: string }
+        Returns: boolean
+      }
+      talkx_crm360_contact_ids: {
+        Args: { p_after?: string; p_limit?: number }
+        Returns: Json
+      }
       talkx_current_profile_id: { Args: never; Returns: string }
       talkx_delete_link: { Args: { p_link_id: string }; Returns: Json }
       talkx_engine_alerts: { Args: never; Returns: Json }
-      queue_rebalance_cron_runs: {
-        Args: { p_limit?: number }
-        Returns: {
-          end_time: string
-          jobid: number
-          return_message: string
-          runid: number
-          start_time: string
-          status: string
-        }[]
-      }
       talkx_engine_cron_runs: {
         Args: { p_limit?: number }
         Returns: {
@@ -16108,12 +16708,7 @@ export type Database = {
         Args: { p_campaign_id: string }
         Returns: undefined
       }
-      // X075: dicas da tela 07 calculadas no servidor (migration
-      // 20261011003014_talkx_v4_insights_rules.sql).
-      talkx_insights: {
-        Args: { p_from: string; p_to: string }
-        Returns: Json
-      }
+      talkx_insights: { Args: { p_from: string; p_to: string }; Returns: Json }
       talkx_interactive_is_valid: { Args: { p_value: Json }; Returns: boolean }
       talkx_interactive_reserve_text: {
         Args: { p_body: string; p_value: Json }
@@ -16166,6 +16761,14 @@ export type Database = {
         Args: { p_contact_id: string; p_phone: string }
         Returns: boolean
       }
+      talkx_recompute_purchase_metrics: {
+        Args: { p_limit?: number }
+        Returns: number
+      }
+      talkx_record_crm_link_batch_result: {
+        Args: { p_rows: Json }
+        Returns: Json
+      }
       talkx_refresh_segment_library_history: {
         Args: { p_months?: number; p_timezone?: string }
         Returns: number
@@ -16197,6 +16800,12 @@ export type Database = {
           typing_delay_min: number
         }[]
       }
+      talkx_run_crm_link_batch: { Args: { p_limit?: number }; Returns: Json }
+      talkx_run_data_job_sync_contact_attributes: {
+        Args: never
+        Returns: undefined
+      }
+      talkx_run_data_jobs: { Args: { p_force?: boolean }; Returns: Json }
       talkx_segment_bulk_action: {
         Args: { p_action: string; p_segment_ids: string[]; p_tag?: string }
         Returns: {
@@ -16209,6 +16818,10 @@ export type Database = {
           succeeded: boolean
           tags: string[]
         }[]
+      }
+      talkx_segment_count_history: {
+        Args: { p_days?: number; p_segment_id: string }
+        Returns: Json
       }
       talkx_segment_library_month: {
         Args: { p_month_start: string; p_timezone?: string }
@@ -16230,8 +16843,12 @@ export type Database = {
         Returns: Json
       }
       talkx_set_template_status: {
-        Args: { p_reason?: string | null; p_status: string; p_template_id: string }
+        Args: { p_reason?: string; p_status: string; p_template_id: string }
         Returns: Json
+      }
+      talkx_snapshot_segment_counts: {
+        Args: { p_lookback_days?: number }
+        Returns: number
       }
       talkx_suppress_contact: {
         Args: {
@@ -16269,6 +16886,10 @@ export type Database = {
       talkx_sync_campaign_segments: {
         Args: { p_campaign_id: string; p_segment_ids: string[] }
         Returns: undefined
+      }
+      talkx_template_interactive_valid: {
+        Args: { p_interactive: Json }
+        Returns: boolean
       }
       talkx_template_library_kpis: { Args: never; Returns: Json }
       talkx_template_library_stats: {
@@ -16348,8 +16969,8 @@ export type Database = {
           previous_status: string
         }[]
       }
-      trigger_auto_close_conversations: { Args: never; Returns: undefined }
       trigger_ai_jobs_tick: { Args: never; Returns: undefined }
+      trigger_auto_close_conversations: { Args: never; Returns: undefined }
       trigger_crm_sync_outbox: { Args: never; Returns: number }
       trigger_due_scheduled_report_configs: { Args: never; Returns: undefined }
       trigger_pending_multiplix_dispatches: { Args: never; Returns: undefined }
@@ -16387,7 +17008,7 @@ export type Database = {
           p_custom_variables: string[]
           p_description: string
           p_expected_updated_at: string
-          p_interactive?: Json | null
+          p_interactive?: Json
           p_media_type: string
           p_media_url: string
           p_name: string

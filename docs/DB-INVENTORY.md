@@ -40,13 +40,13 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 
 | Objeto | Quantidade |
 |---|---|
-| Tabelas (`tables`) | 221 |
+| Tabelas (`tables`) | 230 |
 | Views (`views`) | 14 |
-| Colunas (`columns`) | 2488 |
-| Funções (`functions`) | 444 |
-| Assinaturas de função (`function_signatures`) | 446 |
-| Funções de gatilho (`trigger_functions`) | 107 |
-| Restrições de verificação (`check_constraints`) | 278 |
+| Colunas (`columns`) | 2581 |
+| Funções (`functions`) | 499 |
+| Assinaturas de função (`function_signatures`) | 501 |
+| Funções de gatilho (`trigger_functions`) | 111 |
+| Restrições de verificação (`check_constraints`) | 295 |
 
 As tabelas estão inventariadas uma a uma na seção seguinte. Views, funções, colunas e restrições
 têm o inventário completo no catálogo (`supabase/schema-catalog.json`) e o manifesto com hash de
@@ -276,6 +276,15 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `whatsapp_groups` | Grupos de WhatsApp conhecidos, com participantes | ativo | `src/components/groups/__tests__/GroupsView.a11y.test.tsx`, `src/hooks/chat/__tests__/useForwardMessage.test.ts`, `src/hooks/chat/useForwardMedia.ts` … |
 | `whatsapp_templates` | Modelos de mensagem do WhatsApp (categoria, idioma e conteúdo) | ativo | `src/components/catalog/__tests__/WhatsAppTemplatesManager.adminGate.test.tsx`, `src/hooks/integrations/useWhatsAppTemplates.ts` |
 | `whisper_messages` | Mensagens sussurradas entre agentes dentro de uma conversa | ativo | `src/components/inbox/WhisperAudioPlayer.tsx`, `src/components/inbox/WhisperMode.tsx`, `src/components/inbox/__tests__/WhisperMode.contador.test.tsx` … |
+| `ai_alert_thresholds` | Limiares por escopo do alerta de consumo anômalo de IA (IA-058), ajustáveis por UPDATE sem deploy | roadmap | — |
+| `ai_capability_blocks` | Bloqueio por capacidade de IA: pausa com motivo e retomada manual (IA-058) | ativo | `src/hooks/analytics/useAIAnomalias.ts`, `tests/contracts/ia058-runtime.contract.test.ts` |
+| `ai_usage_incidents` | Incidentes de consumo anômalo de IA, com dedup por escopo, alvo, sinal e janela (IA-058) | ativo | `src/hooks/analytics/useAIAnomalias.ts`, `src/components/admin/__tests__/AIAnomaliasTab.ia058.test.tsx`, `tests/contracts/ia058-runtime.contract.test.ts` |
+| `automation_executions` | Execuções de automação com chave de idempotência por evento (L-05/L-06) | roadmap | — |
+| `knowledge_base_chunks` | Trechos vetorizados dos artigos da base de conhecimento, gravados pela ingestão | ativo | `supabase/functions/ai-kb-ingest/index.test.ts`, `supabase/functions/ai-kb-ingest/index.ts` |
+| `mfa_backup_codes` | Códigos de backup do segundo fator (MFA), guardados com hash (L-39) | ativo | `src/components/mfa/MFABackupCodes.tsx`, `scripts/db-audit/l39-codigos-backup-mfa.test.mjs` |
+| `ops_alert_thresholds` | Limiares dos alertas operacionais calculados no servidor (CE-35) | parcial | `scripts/db-audit/ce35-ops-alertas.test.sh` |
+| `talkx_crm_link_issues` | Pendências do vínculo em lote Talk X ↔ CRM 360 (contato sem par ou ambíguo) | ativo | `src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx`, `src/hooks/integrations/useTalkXCrmLinkBatch.ts`, `supabase/functions/crm-integration/index.test.ts` … |
+| `talkx_segment_count_history` | Ponto diário da contagem de contatos por segmento (X103) | ativo | `src/hooks/integrations/useTalkXSegmentCountHistory.ts`, `scripts/db-audit/talkx-segment-count-history.test.mjs` |
 
 ## Nota histórica
 
