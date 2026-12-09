@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, cleanup } from '@testing-library/react';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
 import { NotesTab } from '../NotesTab';
 import type { ContactNote } from '@/hooks/crm/useContactNotes';
@@ -12,6 +12,7 @@ const mockDeleteNote = vi.fn();
 const mockToggleNoteDone = vi.fn();
 const mockCreateTask = vi.fn();
 const mockOnTabChange = vi.fn();
+const mockBanner = vi.fn((_props: { contactId: string; promessasRegistradas: string[] }) => null);
 
 vi.mock('@/hooks/crm/useContactNotes', async () => {
   const actual = await vi.importActual<typeof import('@/hooks/crm/useContactNotes')>('@/hooks/crm/useContactNotes');
@@ -27,14 +28,23 @@ vi.mock('@/hooks/crm/useContactSummaryNote', () => ({
   useContactSummaryNote: (...args: unknown[]) => mockUseContactSummaryNote(...args),
 }));
 
+vi.mock('@/components/inbox/contact-details/ImportarPromessasBanner', () => ({
+  ImportarPromessasBanner: (props: { contactId: string; promessasRegistradas: string[] }) => mockBanner(props),
+}));
+
 const NOTES: ContactNote[] = [
   { id: 'n1', contact_id: 'c1', author_id: 'me', content: 'nota qualquer', category: 'note', is_done: false, due_date: null, created_at: '2026-09-01T10:00:00Z', updated_at: '2026-09-01T10:00:00Z' },
   { id: 'n2', contact_id: 'c1', author_id: 'me', content: '[Preço] acha caro', category: 'objection', is_done: false, due_date: null, created_at: '2026-09-02T10:00:00Z', updated_at: '2026-09-02T10:00:00Z' },
 ];
 
-function renderTab(notes: ContactNote[] = NOTES, openTasks: Array<{ id: string; title: string; due_date: string | null }> = []) {
+function renderTab(
+  notes: ContactNote[] = NOTES,
+  openTasks: Array<{ id: string; title: string; due_date: string | null }> = [],
+  estado: { isLoading?: boolean; error?: Error | null } = {},
+) {
   mockUseContactNotes.mockReturnValue({
     allNotes: notes, addNote: mockAddNote, deleteNote: mockDeleteNote, toggleNoteDone: mockToggleNoteDone, currentProfileId: 'me',
+    ...estado, refetch: vi.fn(),
   });
   mockUseMyWorkItems.mockReturnValue({
     byDue: { overdue: openTasks, today: [], tomorrow: [], upcoming: [], noDue: [], done7d: [], doneOlder: [] },
@@ -56,6 +66,20 @@ describe('NotesTab', () => {
   it('mostra a nota na categoria correta', () => {
     renderTab();
     expect(screen.getByText('nota qualquer')).toBeInTheDocument();
+  });
+
+  it('entrega ao banner de importação o contato e os textos das promessas já registradas (IA-093)', () => {
+    const promise: ContactNote = { id: 'n9', contact_id: 'c1', author_id: 'me', content: 'Enviar catálogo', category: 'promise', is_done: false, due_date: null, created_at: '2026-09-03T10:00:00Z', updated_at: '2026-09-03T10:00:00Z' };
+    renderTab([...NOTES, promise]);
+    expect(mockBanner).toHaveBeenCalledWith({ contactId: 'c1', promessasRegistradas: ['Enviar catálogo'] });
+  });
+
+  it('não monta o banner de importação enquanto as notas carregam nem quando a leitura falhou', () => {
+    renderTab([], [], { isLoading: true });
+    expect(mockBanner).not.toHaveBeenCalled();
+    cleanup();
+    renderTab([], [], { error: new Error('falhou') });
+    expect(mockBanner).not.toHaveBeenCalled();
   });
 
   it('extrai a tag entre colchetes de uma objeção', () => {

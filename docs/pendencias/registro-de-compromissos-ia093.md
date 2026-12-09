@@ -78,3 +78,21 @@ promessas e devolveu 0 na segunda chamada; `useContactNotes.compromissos.test.ts
 suíte de notas/CRM/inbox 235/235; `tsc -b --noEmit` e `eslint` limpos; drift 1209 arquivos.
 
 **Fora de escopo (permanece para IA-094)**: transformar compromisso confirmado em tarefa.
+
+## Importação da memória pelo atendente (2026-12-09)
+
+A `sincronizar_promessas_da_memoria` estava só no banco (executava apenas como `service_role`) e nenhum código
+a chamava: `promises_made` era gravada por `src/hooks/crm/useSalvarConversationMemory.ts` e nunca virava
+`contact_notes`. "Entregue" passa a valer com o chamador:
+
+- **UI**: `src/components/inbox/contact-details/ImportarPromessasBanner.tsx`, no topo da aba Notas
+  (`NotesTab.tsx`). Só aparece quando a memória tem promessa que ainda não está registrada (texto com `btrim`
+  igual, regra do banco); carregando = botão desabilitado com spinner; erro = toast e "Tentar novamente";
+  resposta 0 = toast "Nenhuma promessa nova".
+- **Hook**: `src/hooks/crm/useSincronizarPromessas.ts` (`supabase.rpc('sincronizar_promessas_da_memoria', { p_contact_id })`,
+  invalida `contactNotesKey` e `conversationTabCountsKey`).
+- **Banco (DDL pendente de apply)**: `supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql`
+  — mesma assinatura, com guarda `is_contact_visible_to_user` (42501), autor forçado ao `current_profile_id()`
+  quando há JWT de usuário (`p_autor_id` do cliente é ignorado) e `GRANT EXECUTE` a `authenticated`.
+  Até o apply, o botão recebe 42501 (permissão negada) e mostra o toast de erro (nada é gravado).
+
