@@ -43,6 +43,6 @@ Admin do Supabase (Joaquim)
 A tabela `public.sicoob_contact_mapping` (0 linhas, RLS admin/supervisor) é mantida **sem drop e sem tela**: ela
 pertence à integração desligada pela D2 e criar UI reabriria o tipo de contato `sicoob_gifts`, que a Fase 2 de
 contatos fechou. Está registrada como inativa em `docs/DB-INVENTORY.md` e comentada em
-`supabase/migrations/20261209030200_comment_sicoob_contact_mapping.sql`. A pendência real continua sendo apagar as
+`supabase/migrations/20261209032220_comment_sicoob_contact_mapping.sql`. A pendência real continua sendo apagar as
 edges `sicoob-bridge` e `sicoob-bridge-reply` do remoto e tirá-las da `orphan_allowlist` (passo de admin do
 Supabase, fora do C12). Religar a integração exige decisão do dono, edge nova e tipo de contato definido antes.

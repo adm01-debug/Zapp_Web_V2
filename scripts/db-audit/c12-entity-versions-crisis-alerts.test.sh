@@ -2,8 +2,8 @@
 #
 # C12 (tabelas sem consumidor): prova, em PostgreSQL 17 descartável, o contrato das duas
 # migrations que dão consumidor a tabelas órfãs:
-#   - 20261209030100_entity_versions_playbooks.sql  (gatilho entity_versions_snapshot)
-#   - 20261209030000_crisis_room_alerts_dedupe.sql  (1 alerta ATIVO por métrica)
+#   - 20261209032210_entity_versions_playbooks.sql  (gatilho entity_versions_snapshot)
+#   - 20261209032200_crisis_room_alerts_dedupe.sql  (1 alerta ATIVO por métrica)
 #
 # Cenários que o teste obriga a valer (papéis reais: authenticated + claim `sub`, nunca postgres):
 #   1. INSERT/UPDATE/DELETE em playbooks geram versões 1..3 ('Criado', 'Editado: nome', 'Excluído');
@@ -19,8 +19,8 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-mig_versions="$repo_root/supabase/migrations/20261209030100_entity_versions_playbooks.sql"
-mig_crisis="$repo_root/supabase/migrations/20261209030000_crisis_room_alerts_dedupe.sql"
+mig_versions="$repo_root/supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+mig_crisis="$repo_root/supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql"
 postgres_image="${C12_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-c12-entity-versions-test-$$"
 passed=0
