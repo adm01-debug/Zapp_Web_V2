@@ -10,6 +10,9 @@ import {
   replaceTalkXRoute,
   replaceTalkXOpenRouteCleanup,
   screenForStatus,
+  formatTalkXPausedTabRoute,
+  parseTalkXPausedTabRoute,
+  replaceTalkXPausedTabRoute,
   type TalkXRoute,
 } from '@/components/talkx/talkxRoute';
 
@@ -244,5 +247,38 @@ describe('Talk X screen routing (TL-152)', () => {
     expect(screenForStatus(null)).toBe('monitor');
     expect(screenForStatus(undefined)).toBe('monitor');
     expect(screenForStatus('unknown')).toBe('monitor');
+  });
+});
+
+describe('Talk X abas da Tela 13 (X157)', () => {
+  it('sem ptab abre a Visão Geral e não normaliza nada', () => {
+    expect(parseTalkXPausedTabRoute('')).toEqual({ tab: 'overview', needsNormalization: false });
+  });
+
+  it('lê cada uma das 8 abas', () => {
+    const abas = ['segments', 'recipients', 'messages', 'schedule', 'analytics', 'history', 'config'];
+    for (const aba of abas) {
+      expect(parseTalkXPausedTabRoute(`?ptab=${aba}`)).toEqual({ tab: aba, needsNormalization: false });
+    }
+    expect(parseTalkXPausedTabRoute('?ptab=overview').tab).toBe('overview');
+  });
+
+  it('aba desconhecida ou duplicada cai na Visão Geral e pede normalização', () => {
+    expect(parseTalkXPausedTabRoute('?ptab=resumo-do-dia')).toEqual({ tab: 'overview', needsNormalization: true });
+    expect(parseTalkXPausedTabRoute('?ptab=history&ptab=config')).toEqual({ tab: 'overview', needsNormalization: true });
+  });
+
+  it('format escreve ptab e omite a aba canônica', () => {
+    const source = new URL('https://zapp.example/talkx?campaign=cmp_1&screen=paused');
+    expect(formatTalkXPausedTabRoute(source, 'history')).toBe('/talkx?campaign=cmp_1&screen=paused&ptab=history');
+    expect(formatTalkXPausedTabRoute(source, 'overview')).toBe('/talkx?campaign=cmp_1&screen=paused');
+  });
+
+  it('replace grava a aba sem perder a campanha aberta', () => {
+    window.history.replaceState(null, '', '/talkx?campaign=cmp_1&screen=paused&ptab=history');
+    replaceTalkXPausedTabRoute('schedule');
+    expect(window.location.search).toBe('?campaign=cmp_1&screen=paused&ptab=schedule');
+    replaceTalkXPausedTabRoute('overview');
+    expect(window.location.search).toBe('?campaign=cmp_1&screen=paused');
   });
 });
