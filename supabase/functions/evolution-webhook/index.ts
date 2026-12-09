@@ -23,6 +23,7 @@ import {
 } from "../_shared/evolution-webhook-messages.ts";
 import { WebhookSecurityService, timingSafeEqual } from "../_shared/hmac-validation.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
+import { recordQrAttempt, type QrAttemptsDb } from "../_shared/qr-attempts.ts";
 
 // ---------------------------------------------------------------------------
 // Gate de autenticidade (R2-API-021 — fail-closed por padrão)
@@ -231,9 +232,16 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
           .update({ qr_code: qrCode, status: 'qr_pending', updated_at: new Date().toISOString() })
           .eq('instance_id', instance);
       } else if (!isRecord(baseData.qrcode)) {
+        // Histórico de QR: expiração real só conta se a conexão estava em
+        // qr_pending (evita duplicar em evento repetido da GO).
+        const { data: prevQr } = await supabase.from('whatsapp_connections')
+          .select('id, status').eq('instance_id', instance).maybeSingle();
         await supabase.from('whatsapp_connections')
           .update({ qr_code: null, status: 'disconnected', updated_at: new Date().toISOString() })
           .eq('instance_id', instance);
+        if (prevQr?.status === 'qr_pending' && typeof prevQr.id === 'string') {
+          await recordQrAttempt(db as unknown as QrAttemptsDb, prevQr.id, 'expired');
+        }
       }
     }
 

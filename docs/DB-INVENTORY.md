@@ -137,13 +137,13 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `deal_activities` | Atividades registradas em uma negociação do CRM | ativo | `src/hooks/chat/__tests__/useConversationHistoryTimeline.paginacao.test.tsx`, `src/hooks/chat/useConversationHistoryTimeline.ts`, `src/hooks/crm/useContactCrm360.ts` … |
 | `department_audit_logs` | Auditoria de alterações em departamento do chat interno | ativo | `src/hooks/team-chat/README.md`, `src/hooks/team-chat/useDepartmentManagement.ts`, `scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh` … |
 | `department_invitations` | Convites de departamento (código, e-mail, papel e validade) | ativo | `src/hooks/team-chat/useRedeemDepartmentInvite.ts`, `scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh`, `scripts/db-audit/migration-evidence.json` |
-| `department_invites` | Convites de departamento por código, com validade | ativo | `src/hooks/team-chat/__tests__/rls-contract.test.ts`, `src/hooks/team-chat/useDepartmentManagement.ts` … |
+| `department_invites` | Legada, substituída por `department_invitations`: o app não lê nem escreve nela (só comentários, contrato de RLS e guardas) | ativo | `src/hooks/team-chat/__tests__/rls-contract.test.ts`, `src/hooks/team-chat/useDepartmentManagement.ts` … |
 | `departments` | Departamentos do chat interno e o modo de WhatsApp de cada um | ativo | `src/components/dashboard/SentimentTrendChart.tsx`, `src/components/talkx/TalkXAnalytics.tsx`, `src/components/team-chat/NewConversationDialog.tsx` … |
 | `edge_rate_limits` | Contador de requisições por chave nas Edge Functions, em janela | ativo | `supabase/functions/_shared/ai-circuit.test.ts`, `supabase/functions/_shared/ai-circuit.ts`, `supabase/functions/_shared/ai-generate.ts` … |
 | `email_attachments` | Anexos de e-mail (arquivo, MIME, tamanho e origem no Gmail) | ativo | `src/components/integrations/GmailIntegrationCard.tsx`, `src/components/integrations/__tests__/GmailIntegrationCard.apagar-dados.test.tsx`, `src/hooks/integrations/__tests__/useGmail.historicoPaginacao.test.tsx` … |
 | `email_labels` | Etiquetas das contas de e-mail conectadas | ativo | `src/components/gmail/GmailInboxView.tsx`, `src/components/gmail/GmailLabelSidebar.tsx`, `src/hooks/integrations/useGmail.ts` … |
 | `email_messages` | Mensagens de e-mail (remetente, destinatários, corpo e estado) | ativo | `src/components/email/__tests__/EmailVolumeMedicao.test.tsx`, `src/components/gmail/__tests__/EmailThreadView.test.tsx`, `src/components/integrations/GmailIntegrationCard.tsx` … |
-| `email_signatures` | Assinaturas de e-mail por conta conectada | parcial | `scripts/db-audit/email-signatures-rls.test.sh` |
+| `email_signatures` | Assinaturas de e-mail do próprio usuário (nome, HTML e no máximo uma padrão) | ativo | `src/components/settings/SettingsView.tsx`, `src/hooks/integrations/useEmailSignatures.ts`, `scripts/db-audit/email-signatures-rls.test.sh` |
 | `email_threads` | Conversas de e-mail, vinculadas ao contato quando identificado | ativo | `src/components/admin/GmailWebhookMonitor.tsx`, `src/components/admin/__tests__/GmailWebhookMonitor.falha-consulta.test.tsx`, `src/components/email/__tests__/EmailVolumeMedicao.test.tsx` … |
 | `entity_versions` | Versionamento genérico de entidades (tipo, id e cópia dos dados) | roadmap | — |
 | `favorite_contacts` | Contatos favoritados por usuário | ativo | `src/components/inbox/chat/useChatPanelHandlers.ts`, `src/hooks/chat/__tests__/useConversationActions.test.ts`, `src/hooks/chat/useConversationActions.ts` … |
@@ -172,7 +172,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `message_templates` | Modelos de mensagem e atalhos do usuário | ativo | `src/components/onboarding/checklistSteps.ts`, `src/hooks/__tests__/useOnboardingChecklist.test.tsx`, `src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx` … |
 | `messages` | Mensagens de conversa (contato, conexão, remetente, conteúdo e tipo) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/__tests__/smoke.test.ts`, `src/adapters/__tests__/evolutionAdapter.unsupported-message-types.test.ts` … |
 | `meta_capi_events` | Eventos enviados à Meta Conversions API (nome, hora e origem) | ativo | `src/hooks/integrations/useMetaCAPIData.ts` |
-| `mfa_sessions` | Sessões com segundo fator verificado | roadmap | — |
+| `mfa_sessions` | Sessões com segundo fator verificado (legado: o 2FA usa o AAL2 nativo do Supabase Auth + `mfa_backup_codes`; não usar como portão de segurança) | roadmap | — |
 | `multiplix_audience_members` | Membros de audiência Multiplix (empresa e contato do Singu) | ativo | `supabase/functions/multiplix-dispatch/actions/audience.ts`, `scripts/db-audit/multiplix-delivery-leases.test.sh`, `scripts/db-audit/multiplix-drain-enum-cast.test.sh` … |
 | `multiplix_audiences` | Audiências Multiplix (definição, dono e compartilhamento por papel) | ativo | `supabase/functions/multiplix-dispatch/actions/audience.ts`, `scripts/db-audit/higiene-grants-public-policies.test.sh`, `scripts/db-audit/multiplix-delivery-leases.test.sh` … |
 | `multiplix_blocks` | Blocos de um disparo Multiplix (ordem, tipo e conteúdo) | ativo | `supabase/functions/_shared/multiplix-content.ts`, `supabase/functions/multiplix-dispatch/actions/__tests__/blocks.test.ts`, `supabase/functions/multiplix-dispatch/actions/__tests__/inspect.test.ts` … |
@@ -194,7 +194,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `playbooks` | Playbooks de atendimento (categoria, passos e publicação) | ativo | `src/components/admin/PlaybooksManager.tsx`, `src/components/admin/SupervisaoView.tsx`, `src/components/admin/__tests__/SupervisaoView.test.tsx` … |
 | `products` | Produtos do catálogo interno (preço, imagem e estado) | ativo | `src/components/catalog/CatalogBulkSendDialog.tsx`, `src/components/catalog/CatalogProductCard.tsx`, `src/components/catalog/CatalogRail.tsx` … |
 | `profiles` | Perfis dos usuários e agentes (nome, papel e papel no atendimento) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/__tests__/Y29_gateDownloadOutros.test.tsx`, `src/components/__tests__/y17Selos.contraste.test.tsx` … |
-| `qr_attempts` | Tentativas de leitura de QR Code (instância, carimbo e desfecho) | roadmap | — |
+| `qr_attempts` | Tentativas de leitura de QR Code (instância, carimbo e desfecho) | ativo | `src/components/connections/ConnectionAuditDialog.tsx`, `src/hooks/inbox/useQrAttempts.ts`, `supabase/functions/_shared/qr-attempts.ts` … |
 | `query_telemetry` | Telemetria das operações de banco feitas pelo app (operação, tabela e duração) | ativo | `src/pages/AdminTelemetriaPage.tsx`, `src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx`, `supabase/functions/_shared/observability.ts` … |
 | `queue_goals` | Metas por fila (espera máxima, média de espera e taxa de atribuição) | ativo | `src/components/queues/__tests__/QueueGoalsDialog.salvarMetas.test.tsx`, `src/components/queues/__tests__/QueuesView.editar.test.tsx`, `src/components/queues/__tests__/QueuesView.metricasRpc.test.tsx` … |
 | `queue_members` | Agentes vinculados a cada fila | ativo | `src/components/agents/__tests__/AgentsView.capacidade.test.tsx`, `src/components/queues/__tests__/QueuesView.editar.test.tsx`, `src/components/queues/__tests__/QueuesView.metricasRpc.test.tsx` … |
@@ -265,7 +265,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `user_sessions` | Sessões do usuário (dispositivo, IP, agente e estado) | ativo | `src/hooks/__tests__/useDeviceDetection.test.tsx`, `src/hooks/ui/useDeviceDetection.ts`, `supabase/functions/detect-new-device/index.test.ts` … |
 | `user_settings` | Preferências do usuário (horário de trabalho, notificações e canais) | ativo | `src/components/monitoring/hooks/useMonitoringNotifications.ts`, `src/components/notifications/SoundVolumeControl.tsx`, `src/components/onboarding/__tests__/OnboardingChecklist.test.tsx` … |
 | `voice_command_logs` | Comandos de voz registrados (transcrição, ação e resposta) | ativo | `src/hooks/voice/logVoiceCommand.ts` |
-| `voip_profile_credentials` | Credenciais de ramal VoIP por usuário (SIP e autenticação) | roadmap | — |
+| `voip_profile_credentials` | Credenciais de ramal VoIP por usuário (SIP e autenticação) | ativo | `supabase/functions/get-sip-password/index.ts` |
 | `warroom_alerts` | Alertas do war-room (tipo, origem e leitura) | ativo | `src/components/dashboard/__tests__/WarRoomDashboard.estado-a11y.test.tsx`, `src/hooks/__tests__/useWarRoomAlerts.test.tsx`, `src/hooks/business/useWarRoomAlerts.ts` … |
 | `webauthn_challenges` | Desafios WebAuthn pendentes, com validade | ativo | `supabase/functions/webauthn/index.test.ts`, `supabase/functions/webauthn/index.ts` |
 | `webhook_failures` | Falhas de webhook registradas (endpoint, evento e payload truncado) | ativo | `supabase/functions/_shared/webhook-dead-letter.ts`, `supabase/functions/evolution-webhook/index.ts`, `supabase/functions/webhook-replay/index.ts` |
@@ -300,6 +300,12 @@ inventário apura hoje:
 - `link_preview_cache_metrics` e `mfa_sessions` (§8.2, "via de escrita ausente ou acoplamento
   mínimo") também estão como `roadmap`: nenhum arquivo do repositório as cita — o efeito que a
   auditoria descrevia (limpeza por cron, policy esperando o produtor) vive no banco, não aqui.
+  `mfa_sessions` é legado superado: o portão do 2FA é o nível AAL2 da sessão do Supabase Auth
+  (`ProtectedRoute.tsx`, `useReauthentication.ts`) e a contingência são os códigos de backup
+  (`mfa_backup_codes`). A policy FOR ALL da tabela deixaria o próprio usuário gravar `verified_at`,
+  então ela NÃO pode virar portão de segurança; se um dia houver desafio por ação sensível, valide
+  o AAL2/`amr` do JWT. Nada foi removido; revogar INSERT/UPDATE/DELETE de `authenticated` é
+  endurecimento opcional (DDL, decisão do dono).
 - `ai_budget_reservations` é `parcial`: só o ferramental (`scripts/db-audit/`,
   `scripts/qa/`, `.github/workflows/`) a cita. `talkx_alerts` saiu dessa lista e virou
   `ativo`: o card "Alertas do motor" lê os alertas abertos no acompanhamento da campanha

@@ -14,6 +14,8 @@ import { fileToEmailAttachment, formatEmailFileSize, validateEmailAttachments } 
 import { invalidEmailTokens, parseEmailAddressList, prefixEmailSubject, resolveReplyRecipients } from '@/lib/emailRecipients';
 import { formatEmailComposerHtml } from '@/lib/emailComposeFormat';
 import { emailHtmlToText } from '@/lib/emailRichText';
+import { sanitizeEmailHtml } from '@/lib/emailHtml';
+import { useEmailSignatures } from '@/hooks/integrations/useEmailSignatures';
 import { EmailRichTextEditor } from './EmailRichTextEditor';
 import {
   emailDraftSessionKey,
@@ -39,6 +41,9 @@ interface EmailComposerProps {
    */
   autoFocus?: boolean;
 }
+
+/** Valor da opcao "Sem assinatura" no seletor (string vazia nao e confiavel em select controlado). */
+const NO_SIGNATURE = '__none__';
 
 export function EmailComposer({
   accountId,
@@ -103,6 +108,34 @@ export function EmailComposer({
   const [body, setBody] = useState(initialBody.html);
   const [bodyText, setBodyText] = useState(initialBody.text);
 
+  // Assinatura: fica fora do editor e e anexada ao final no envio/rascunho. `undefined` =
+  // nenhuma escolha do usuario ainda; `null` = sem assinatura; id = assinatura escolhida.
+  const { signatures, defaultSignature } = useEmailSignatures();
+  const [signatureChoice, setSignatureChoice] = useState<string | null | undefined>(undefined);
+  const [defaultSignatureDecided, setDefaultSignatureDecided] = useState(false);
+  const [draftDirty, setDraftDirty] = useState(false);
+  const selectedSignature = useMemo(
+    () => (signatureChoice ? signatures.find(signature => signature.id === signatureChoice) ?? null : null),
+    [signatureChoice, signatures],
+  );
+  const signatureHtml = useMemo(() => (selectedSignature ? sanitizeEmailHtml(selectedSignature.html) : ''), [selectedSignature]);
+  const bodyWithSignature = useMemo(
+    () => (signatureHtml ? `${body}<div><br>-- <br>${signatureHtml}</div>` : body),
+    [body, signatureHtml],
+  );
+  const bodyTextWithSignature = useMemo(() => {
+    const signatureText = signatureHtml ? emailHtmlToText(signatureHtml).trim() : '';
+    return signatureText ? `${bodyText}\n\n-- \n${signatureText}` : bodyText;
+  }, [bodyText, signatureHtml]);
+
+  // A padrao chega depois do primeiro render: aplica uma unica vez, e so se o corpo ainda
+  // esta intocado e nao veio de rascunho restaurado (nao mexe no que o usuario ja decidiu).
+  // Ajuste de estado durante o render (padrao oficial do React), sem efeito.
+  if (!defaultSignatureDecided && defaultSignature) {
+    setDefaultSignatureDecided(true);
+    if (!restoredDraft && !draftDirty && signatureChoice === undefined) setSignatureChoice(defaultSignature.id);
+  }
+
   const [showCcBcc, setShowCcBcc] = useState(cc !== '' || bcc !== '');
   const [isMinimized, setIsMinimized] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -129,7 +162,6 @@ export function EmailComposer({
       return next;
     });
   }, [forwardAttachments]);
-  const [draftDirty, setDraftDirty] = useState(false);
   const [draftStatus, setDraftStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [discardConfirmationOpen, setDiscardConfirmationOpen] = useState(false);
   const [discardError, setDiscardError] = useState<string | null>(null);
@@ -202,7 +234,7 @@ export function EmailComposer({
             draft_id: draftIdRef.current,
             thread_id: threadId,
             to: parseEmailAddressList(to), cc: parseEmailAddressList(cc), bcc: parseEmailAddressList(bcc),
-            subject, text_body: bodyText, html_body: body,
+            subject, text_body: bodyTextWithSignature, html_body: bodyWithSignature,
             attachments: preparedAttachments.length ? preparedAttachments : undefined,
           });
           const remoteDraftId = response?.draft_id as string | undefined;
@@ -220,7 +252,7 @@ export function EmailComposer({
     }, 1200);
     draftTimerRef.current = timer;
     return () => { if (!queued) window.clearTimeout(timer); };
-  }, [attachments.length, bcc, body, bodyText, cc, draftDirty, prepareAttachments, saveDraftMutateAsync, subject, threadId, to]);
+  }, [attachments.length, bcc, body, bodyText, bodyTextWithSignature, bodyWithSignature, cc, draftDirty, prepareAttachments, saveDraftMutateAsync, subject, threadId, to]);
 
   const handleSend = async () => {
     if (sendLockRef.current || !to.trim()) return;
@@ -271,8 +303,8 @@ export function EmailComposer({
           cc: ccList,
           bcc: bccList,
           subject,
-          text_body: bodyText,
-          html_body: body,
+          text_body: bodyTextWithSignature,
+          html_body: bodyWithSignature,
           attachments: preparedAttachments.length ? preparedAttachments : undefined,
         });
       } else {
@@ -281,8 +313,8 @@ export function EmailComposer({
           cc: ccList,
           bcc: bccList,
           subject,
-          text_body: bodyText,
-          html_body: body,
+          text_body: bodyTextWithSignature,
+          html_body: bodyWithSignature,
           attachments: preparedAttachments.length ? preparedAttachments : undefined,
         });
       }
@@ -350,6 +382,7 @@ export function EmailComposer({
   // N-177: id único por instância — duas vistas podem montar um compositor
   // cada (novo + resposta), e id fixo duplicaria o alvo do aria-labelledby.
   const composerTitleId = useId();
+  const signatureSelectId = useId();
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const toInputRef = useRef<HTMLInputElement>(null);
 
@@ -468,6 +501,31 @@ export function EmailComposer({
                   onChange={(html, text) => { setBody(html); setBodyText(text); markDraftDirty(); }}
                   onSubmit={() => void handleSend()}
                 />
+
+                {signatures.length > 0 && (
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <Label htmlFor={signatureSelectId} className="text-xs text-muted-foreground w-12 shrink-0">Assinatura:</Label>
+                      <select
+                        id={signatureSelectId}
+                        aria-label="Assinatura"
+                        value={selectedSignature?.id ?? NO_SIGNATURE}
+                        onChange={(e) => { setSignatureChoice(e.target.value === NO_SIGNATURE ? null : e.target.value); markDraftDirty(); }}
+                        className="h-8 flex-1 rounded-md border border-input bg-input px-2 text-sm"
+                      >
+                        <option value={NO_SIGNATURE}>Sem assinatura</option>
+                        {signatures.map(signature => <option key={signature.id} value={signature.id}>{signature.name}</option>)}
+                      </select>
+                    </div>
+                    {signatureHtml && (
+                      <div
+                        data-testid="email-composer-signature"
+                        className="max-h-32 overflow-auto rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground"
+                        dangerouslySetInnerHTML={{ __html: signatureHtml }}
+                      />
+                    )}
+                  </div>
+                )}
 
                 <div className="flex items-center justify-end border-b border-border pb-1">
                   <Button
