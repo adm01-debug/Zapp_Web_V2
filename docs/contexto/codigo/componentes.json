@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 978,
+ "total": 979,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -4294,10 +4294,11 @@
     "ScheduledReportsManager"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 405,
    "dominio": "components/dashboard",
    "hooks_locais": [
-    "useScheduledReportConfigs"
+    "useScheduledReportConfigs",
+    "useUserRole"
    ],
    "tabelas": [],
    "edges": [],
@@ -6679,6 +6680,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
+   "exports": [
+    "ImportarPromessasBanner"
+   ],
+   "export_default": null,
+   "linhas": 62,
+   "dominio": "components/inbox",
+   "hooks_locais": [
+    "useConversationMemory",
+    "useSincronizarPromessas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
    "exports": [
     "LeadRiskScorePanel"
@@ -8590,7 +8608,7 @@
     "NotesTab"
    ],
    "export_default": null,
-   "linhas": 457,
+   "linhas": 463,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactNotes",
@@ -14267,7 +14285,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 446,
+   "usado_por": 447,
    "orfao": false
   },
   {
@@ -15699,7 +15717,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "orfao": false
   },
   {

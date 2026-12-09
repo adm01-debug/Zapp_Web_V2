@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 597,
+ "total": 598,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2892,7 +2892,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -4069,7 +4069,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/inbox/RealtimeCollaboration.tsx",
     "src/components/inbox/RealtimeInboxView.tsx",
@@ -4077,9 +4077,10 @@
     "src/components/inbox/collaboration/InternalNotesPanel.tsx",
     "src/hooks/chat/useFilesActions.ts",
     "src/hooks/chat/useMessages.ts",
-    "src/hooks/crm/useContactNotes.ts"
+    "src/hooks/crm/useContactNotes.ts",
+    "src/hooks/crm/useSincronizarPromessas.ts"
    ],
-   "coberto_por_testes": 11
+   "coberto_por_testes": 12
   },
   {
    "arquivo": "src/hooks/chat/useExclusiveAudio.ts",
@@ -7547,15 +7548,16 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/contacts/ContactNotes.tsx",
     "src/components/email/EmailContactPanel.tsx",
     "src/components/inbox/collaboration/InternalNotesPanel.tsx",
     "src/components/inbox/tabs/NotesTab.tsx",
-    "src/hooks/crm/index.ts"
+    "src/hooks/crm/index.ts",
+    "src/hooks/crm/useSincronizarPromessas.ts"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/crm/useContactSidebar.ts",
@@ -7681,7 +7683,7 @@
    "hooks_exportados": [
     "useConversationMemory"
    ],
-   "linhas": 189,
+   "linhas": 211,
    "dominio": "hooks/crm",
    "tabelas": [
     "conversation_memory"
@@ -7694,16 +7696,17 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/inbox/TransferDialog.tsx",
     "src/components/inbox/collaboration/HandoffDialog.tsx",
     "src/components/inbox/collaboration/handoffBriefing.ts",
     "src/components/inbox/contact-details/ConversationMemorySection.tsx",
+    "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
     "src/hooks/chat/useNextBestAction.ts",
     "src/hooks/crm/useSalvarConversationMemory.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/crm/useCRMAdminAccess.ts",
@@ -7895,6 +7898,30 @@
     "src/components/inbox/contact-details/ConversationMemorySection.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/crm/useSincronizarPromessas.ts",
+   "hooks_exportados": [
+    "useSincronizarPromessas"
+   ],
+   "linhas": 54,
+   "dominio": "hooks/crm",
+   "tabelas": [],
+   "rpcs": [
+    "sincronizar_promessas_da_memoria"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/contact-details/ImportarPromessasBanner.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/crm/useTeamProfiles.ts",
@@ -8094,12 +8121,14 @@
    "hooks_exportados": [
     "useScheduledReportConfigs"
    ],
-   "linhas": 148,
+   "linhas": 167,
    "dominio": "hooks/dashboard",
    "tabelas": [
     "scheduled_report_configs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "release_scheduled_report_claim"
+   ],
    "edges": [
     "send-scheduled-report"
    ],
@@ -13494,7 +13523,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -13514,6 +13543,7 @@
     "src/components/contacts/ContactsView.tsx",
     "src/components/crm360/CRM360ExplorerView.tsx",
     "src/components/dashboard/DashboardView.tsx",
+    "src/components/dashboard/ScheduledReportsManager.tsx",
     "src/components/email/EmailContactPanel.tsx",
     "src/components/inbox/AdvancedMessageMenu.tsx",
     "src/components/inbox/chat/UnconfirmedMessagesPanel.tsx",
@@ -13524,8 +13554,7 @@
     "src/components/integrations/GmailIntegrationCard.tsx",
     "src/components/layout/Sidebar.tsx",
     "src/components/layout/SidebarUserPill.tsx",
-    "src/components/mobile/MobileDrawerMenu.tsx",
-    "src/components/operacao/OperacaoView.tsx"
+    "src/components/mobile/MobileDrawerMenu.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -14120,7 +14149,7 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "usado_por_arquivos": [
     "src/components/connections/ConnectionCapabilitiesDialog.tsx",
     "src/components/connections/ConnectionCard.tsx",

@@ -2451,6 +2451,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/dashboard/useScheduledReportConfigs.ts",
+   "src/hooks/system/useUserRole.ts",
    "src/lib/scheduledReportValidation.ts",
    "src/lib/utils.ts"
   ],
@@ -4505,6 +4506,11 @@
    "src/hooks/crm/useExternalContact360.ts",
    "src/types/contact360.ts"
   ],
+  "src/components/inbox/contact-details/ImportarPromessasBanner.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/crm/useConversationMemory.ts",
+   "src/hooks/crm/useSincronizarPromessas.ts"
+  ],
   "src/components/inbox/contact-details/LeadRiskScorePanel.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",
@@ -5071,6 +5077,7 @@
   ],
   "src/components/inbox/tabs/NotesTab.tsx": [
    "src/components/inbox/chat/ConversationTabs.tsx",
+   "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
    "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
    "src/components/inbox/hoverActions.ts",
    "src/components/inbox/tabs/KpiStrip.tsx",
@@ -9687,6 +9694,14 @@
   ],
   "src/hooks/crm/useSalvarConversationMemory.ts": [
    "src/hooks/crm/useConversationMemory.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/crm/useSincronizarPromessas.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/chat/useConversationTabCounts.ts",
+   "src/hooks/crm/useContactNotes.ts",
+   "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],

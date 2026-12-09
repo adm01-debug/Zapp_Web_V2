@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "feed9d7cc8e5a4a2999fd1bba2f0682d24927b07",
+  "sha": "bada3fac7e58ced7a19adf8a8e45ef3013d9db8b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 16:22 UTC",
-  "files_total": 15195,
-  "code_files": 8687,
-  "code_lines": 1312833
+  "generated_at": "2026-12-09 23:06 UTC",
+  "files_total": 15202,
+  "code_files": 8692,
+  "code_lines": 1313438
  },
  "version": "1.3.2",
- "facts_hash": "d2b88993cb386217",
+ "facts_hash": "4aa077b8ac57eab7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3166,
-   ".tsx": 2671,
-   ".ts": 2214,
+   ".sql": 3167,
+   ".tsx": 2674,
+   ".ts": 2215,
    ".mjs": 509,
    ".py": 125,
    ".cjs": 19,
@@ -38138,11 +38138,14 @@
     "args": "p_contact_id uuid, p_autor_id uuid DEFAULT NULL",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205191000_ia093_compromissos_estados.sql",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_texto text; v_criadas int := 0; v_memoria jsonb; v_tipo text; BEGIN SELECT promises_made INTO v_memoria FROM public.conversation_memory WHERE contact_id = p_contact_id LIMIT 1; IF v_memoria IS NULL OR jsonb_typeof(v_memoria) <> 'array' THEN RETURN 0; END IF; FOR v_item IN SELECT jsonb_array_elements(v_memoria) LOOP IF jsonb_typeof(v_item) = 'string' THEN v_texto := btrim(v_item #>> '{}'); ELSE v_texto := btrim(coalesce(v_item ->> 'texto', v_item ->> 'text', '')); END IF; IF v_texto = '' OR length(v_texto) > 2000 THEN CONTINUE; END IF; IF EXISTS ( SELECT 1 FROM public.contact_notes n WHERE n.contact_id = p_contact_id AND n.category = 'promise' AND btrim(n.content) = v_ …",
-    "raises": [],
+    "body": "DECLARE v_item jsonb; v_texto text; v_criadas int := 0; v_memoria jsonb; v_tipo text; v_user uuid := auth.uid(); v_autor uuid := p_autor_id; BEGIN IF v_user IS NOT NULL THEN v_autor := public.current_profile_id(); IF v_autor IS NULL THEN RAISE EXCEPTION 'sincronizar_promessas_da_memoria: perfil não encontrado' USING ERRCODE = '42501'; END IF; IF NOT public.is_contact_visible_to_user(p_contact_id, v_user) THEN RAISE EXCEPTION 'sincronizar_promessas_da_memoria: contato fora do escopo do usuário' USING ERRCODE = '42501'; END IF; END IF; SELECT promises_made INTO v_memoria FROM public.conversation_memory WHERE contact_id = p_contact_id LIMIT 1; IF v_memoria IS NULL OR jsonb_typeof(v_memoria) <> …",
+    "raises": [
+     "sincronizar_promessas_da_memoria: perfil não encontrado",
+     "sincronizar_promessas_da_memoria: contato fora do escopo do usuário"
+    ],
     "tables": [
      "contact_notes",
      "contacts",
@@ -52038,6 +52041,7 @@
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+   "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
@@ -69577,6 +69581,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "sincronizar_promessas_da_memoria",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sincronizar_promessas_da_memoria",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sincronizar_promessas_da_memoria",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "credit_agent_mini_game_xp",
     "objkind": "function",
@@ -75450,6 +75478,16 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "function": "sincronizar_promessas_da_memoria",
+    "msg": "sincronizar_promessas_da_memoria: perfil não encontrado",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "function": "sincronizar_promessas_da_memoria",
+    "msg": "sincronizar_promessas_da_memoria: contato fora do escopo do usuário",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
     "function": "espera_contem",
     "msg": "LA FALHOU [%]: \"%\" nao contem \"%\"",
     "src": "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -79583,7 +79621,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2468,
+  "components_count": 2470,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -80940,6 +80978,10 @@
    {
     "name": "useSalvarConversationMemory",
     "file": "src/hooks/crm/useSalvarConversationMemory.ts"
+   },
+   {
+    "name": "useSincronizarPromessas",
+    "file": "src/hooks/crm/useSincronizarPromessas.ts"
    },
    {
     "name": "useTeamProfiles",
@@ -83321,8 +83363,8 @@
   },
   {
    "module": "src/components",
-   "files": 2466,
-   "lines": 416796,
+   "files": 2468,
+   "lines": 417071,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83669,8 +83711,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1180,
-   "lines": 187381,
+   "files": 1182,
+   "lines": 187596,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -84768,7 +84810,7 @@
   {
    "module": "supabase/functions",
    "files": 471,
-   "lines": 142589,
+   "lines": 142600,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -85012,8 +85054,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1259,
-   "lines": 132167,
+   "files": 1260,
+   "lines": 132271,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -91135,6 +91177,9 @@
    "release_multiplix_item_claim": [
     "supabase/functions/multiplix-send/index.ts"
    ],
+   "release_scheduled_report_claim": [
+    "src/hooks/dashboard/useScheduledReportConfigs.ts"
+   ],
    "release_talkx_campaign_worker": [
     "supabase/functions/talkx-send/index.ts"
    ],
@@ -91271,6 +91316,9 @@
     "docs/contexto/supabase/migrations/20261113170200_away_message_rpcs.sql",
     "supabase/functions/_shared/evolution-webhook-messages.ts",
     "supabase/migrations/20261113170200_away_message_rpcs.sql"
+   ],
+   "sincronizar_promessas_da_memoria": [
+    "src/hooks/crm/useSincronizarPromessas.ts"
    ],
    "skill_based_assign": [
     "src/components/settings/SkillBasedRoutingSettings.tsx",
@@ -102152,6 +102200,10 @@
     "msg": "CRM returned an invalid email company context"
    },
    {
+    "file": "src/hooks/crm/useSincronizarPromessas.ts",
+    "msg": "Erro ao importar promessas"
+   },
+   {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
     "msg": "Enviado para ${result.delivered ?? 0} de ${result.total ?? 0} destinatários"
    },
@@ -102162,6 +102214,10 @@
    {
     "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
     "msg": "Relatório não encontrado ou sem permissão para excluir"
+   },
+   {
+    "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+    "msg": "Relatório não encontrado; nada foi liberado"
    },
    {
     "file": "src/hooks/gmail/gmailApi.ts",
@@ -106828,6 +106884,10 @@
     "text": "E-mail e sites aparecem como texto, sem link (regra: nenhuma informação sai"
    },
    {
+    "file": "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
+    "text": "mesma regra do banco (texto com `btrim` igual) — e só aparece quando há algum."
+   },
+   {
     "file": "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
     "text": "- o Salvar grava apenas o que mudou e invalida o `contact-lead-score` que a"
    },
@@ -109146,6 +109206,14 @@
    {
     "file": "src/hooks/crm/useContactsSearch.ts",
     "text": "id ausente numa resposta bem-sucedida = não pode excluir (`false`)."
+   },
+   {
+    "file": "src/hooks/crm/useConversationMemory.ts",
+    "text": "* `soTexto` espelha a regra do banco em `sincronizar_promessas_da_memoria`"
+   },
+   {
+    "file": "src/hooks/crm/useConversationMemory.ts",
+    "text": "(contador do banner \"Importar promessas\" não pode divergir do que o banco"
    },
    {
     "file": "src/hooks/crm/useConversationMemory.ts",
@@ -131830,6 +131898,12 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/dashboard/ScheduledReportsManager.tsx",
+    "field": "last_attempt_status",
+    "value": "failed",
+    "kind": "compara"
    },
    {
     "file": "src/components/dashboard/WarRoomDashboard.tsx",
@@ -165538,6 +165612,26 @@
     "name": "envio OK mostra a data e o próximo agendamento"
    },
    {
+    "file": "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
+    "name": "falha seguida e ciclo preso (DASH-084)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
+    "name": "mostra as falhas seguidas e o motivo da última tentativa"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
+    "name": "sem falha nada aparece, nem o botão"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
+    "name": "não oferece liberar quando não há ciclo preso ou o relatório está pausado"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
+    "name": "lease já vencido não oferece liberar (o ciclo já está livre)"
+   },
+   {
     "file": "src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx",
     "name": "ScheduledReportsManager — frequência "
    },
@@ -177662,6 +177756,26 @@
     "name": "buildJidVariants cobre com/sem DDI e os dois sufixos"
    },
    {
+    "file": "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
+    "name": "ImportarPromessasBanner (IA-093)"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
+    "name": "aparece só com promessa da memória que ainda não está registrada e importa ao clicar"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
+    "name": "some quando todas as promessas da memória já estão registradas"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
+    "name": "não aparece sem memória (vazio ou erro de leitura)"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
+    "name": "desabilita o botão enquanto importa e oferece nova tentativa após erro"
+   },
+   {
     "file": "src/components/inbox/contact-details/__tests__/LeadRiskScorePanel.test.tsx",
     "name": "LeadRiskScorePanel — score e LGPD"
    },
@@ -180800,6 +180914,14 @@
    {
     "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
     "name": "mostra a nota na categoria correta"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "entrega ao banner de importação o contato e os textos das promessas já registradas (IA-093)"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+    "name": "não monta o banner de importação enquanto as notas carregam nem quando a leitura falhou"
    },
    {
     "file": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
@@ -212131,6 +212253,18 @@
    },
    {
     "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "chave "
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "soTexto espelha o banco: ignora número, booleano, array e objeto sem texto"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+    "name": "promises_made usa soTexto (contador do banner = o que o banco importa); as outras listas seguem sem perder dado"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
     "name": "parseConversationMemory aceita listas mistas (legado + objeto)"
    },
    {
@@ -212682,6 +212816,22 @@
     "name": "erro de leitura vira estado de erro, não "
    },
    {
+    "file": "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx",
+    "name": "useSincronizarPromessas (IA-093)"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx",
+    "name": "chama a RPC só com o contact_id e invalida notas e contadores das abas"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx",
+    "name": "resposta 0 avisa "
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx",
+    "name": "erro da RPC mostra toast destrutivo e não invalida o cache"
+   },
+   {
     "file": "src/hooks/crm/__tests__/useVisibleAgents.test.tsx",
     "name": "useVisibleAgents"
    },
@@ -212988,6 +213138,22 @@
    {
     "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
     "name": "excluir que removeu a linha confirma a remoção"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "useScheduledReportConfigs.releaseClaim (DASH-084)"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "chama a RPC com o config id, invalida a lista e avisa o sucesso"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "config inexistente (released:false) vira erro, não sucesso"
+   },
+   {
+    "file": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+    "name": "erro da RPC (sem permissão) mostra a mensagem do banco"
    },
    {
     "file": "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx",
@@ -268012,11 +268178,14 @@
     "args": "p_contact_id uuid, p_autor_id uuid DEFAULT NULL",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205191000_ia093_compromissos_estados.sql",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_texto text; v_criadas int := 0; v_memoria jsonb; v_tipo text; BEGIN SELECT promises_made INTO v_memoria FROM public.conversation_memory WHERE contact_id = p_contact_id LIMIT 1; IF v_memoria IS NULL OR jsonb_typeof(v_memoria) <> 'array' THEN RETURN 0; END IF; FOR v_item IN SELECT jsonb_array_elements(v_memoria) LOOP IF jsonb_typeof(v_item) = 'string' THEN v_texto := btrim(v_item #>> '{}'); ELSE v_texto := btrim(coalesce(v_item ->> 'texto', v_item ->> 'text', '')); END IF; IF v_texto = '' OR length(v_texto) > 2000 THEN CONTINUE; END IF; IF EXISTS ( SELECT 1 FROM public.contact_notes n WHERE n.contact_id = p_contact_id AND n.category = 'promise' AND btrim(n.content) = v_ …",
-    "raises": [],
+    "body": "DECLARE v_item jsonb; v_texto text; v_criadas int := 0; v_memoria jsonb; v_tipo text; v_user uuid := auth.uid(); v_autor uuid := p_autor_id; BEGIN IF v_user IS NOT NULL THEN v_autor := public.current_profile_id(); IF v_autor IS NULL THEN RAISE EXCEPTION 'sincronizar_promessas_da_memoria: perfil não encontrado' USING ERRCODE = '42501'; END IF; IF NOT public.is_contact_visible_to_user(p_contact_id, v_user) THEN RAISE EXCEPTION 'sincronizar_promessas_da_memoria: contato fora do escopo do usuário' USING ERRCODE = '42501'; END IF; END IF; SELECT promises_made INTO v_memoria FROM public.conversation_memory WHERE contact_id = p_contact_id LIMIT 1; IF v_memoria IS NULL OR jsonb_typeof(v_memoria) <> …",
+    "raises": [
+     "sincronizar_promessas_da_memoria: perfil não encontrado",
+     "sincronizar_promessas_da_memoria: contato fora do escopo do usuário"
+    ],
     "tables": [
      "contact_notes",
      "contacts",
@@ -274661,6 +274830,16 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "function": "sincronizar_promessas_da_memoria",
+    "msg": "sincronizar_promessas_da_memoria: perfil não encontrado",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "function": "sincronizar_promessas_da_memoria",
+    "msg": "sincronizar_promessas_da_memoria: contato fora do escopo do usuário",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
     "function": "espera_contem",
     "msg": "LA FALHOU [%]: \"%\" nao contem \"%\"",
     "src": "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -279256,6 +279435,11 @@
       "compara:src/components/connections/NumberReputationMonitor.tsx"
      ]
     },
+    "last_attempt_status": {
+     "failed": [
+      "compara:src/components/dashboard/ScheduledReportsManager.tsx"
+     ]
+    },
     "presence_status": {
      "online": [
       "compara:src/components/inbox/chat/contactPresence.ts",
@@ -283229,6 +283413,7 @@
    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
    "src/components/talkx/tracking/talkxDataJobs.ts",
    "src/hooks/admin/useFilaIa.ts",
+   "src/hooks/dashboard/useScheduledReportConfigs.ts",
    "src/hooks/gamification/__tests__/gamificacaoSemEscritaNoCliente.test.ts",
    "src/hooks/gamification/useAgentGamification.ts",
    "src/hooks/integrations/__tests__/useTalkXCampaignPace.test.ts",
@@ -283919,6 +284104,7 @@
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+   "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
@@ -301733,6 +301919,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sincronizar_promessas_da_memoria",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sincronizar_promessas_da_memoria",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sincronizar_promessas_da_memoria",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
    },
    {
     "kind": "revoke",
@@ -340790,12 +341000,19 @@
   },
   "src/components/dashboard/ScheduledReportsManager.tsx": {
    "path": "src/components/dashboard/ScheduledReportsManager.tsx",
-   "lines": 370,
+   "lines": 405,
    "exports": [
     "function ScheduledReportsManager"
    ],
    "errors": [
     " className="
+   ],
+   "status_values": [
+    {
+     "field": "last_attempt_status",
+     "value": "failed",
+     "kind": "compara"
+    }
    ],
    "rule_comments": [
     "que falhava no Resend (ou cujo dono perdeu permissão) parecia saudável. O",
@@ -341711,7 +341928,7 @@
   },
   "src/components/dashboard/__tests__/ScheduledReportsManager.a11y.test.tsx": {
    "path": "src/components/dashboard/__tests__/ScheduledReportsManager.a11y.test.tsx",
-   "lines": 48,
+   "lines": 52,
    "is_test": true,
    "tests": [
     "a11y: ScheduledReportsManager (nome nos seletores e no interruptor)",
@@ -341721,7 +341938,7 @@
   },
   "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx": {
    "path": "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
-   "lines": 86,
+   "lines": 151,
    "is_test": true,
    "rule_comments": [
     "metade ou foi bloqueado (dono sem permissão) — a config parecia saudável."
@@ -341731,12 +341948,17 @@
     "config nunca enviada diz ",
     "envio parcial aparece como parcial, com o motivo",
     "bloqueio por permissão do dono não se confunde com sucesso",
-    "envio OK mostra a data e o próximo agendamento"
+    "envio OK mostra a data e o próximo agendamento",
+    "falha seguida e ciclo preso (DASH-084)",
+    "mostra as falhas seguidas e o motivo da última tentativa",
+    "sem falha nada aparece, nem o botão",
+    "não oferece liberar quando não há ciclo preso ou o relatório está pausado",
+    "lease já vencido não oferece liberar (o ciclo já está livre)"
    ]
   },
   "src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx": {
    "path": "src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx",
-   "lines": 109,
+   "lines": 113,
    "is_test": true,
    "tests": [
     "ScheduledReportsManager — frequência ",
@@ -353280,6 +353502,17 @@
    ],
    "doc": "ExternalContact360Panel — 360° CRM view of a contact"
   },
+  "src/components/inbox/contact-details/ImportarPromessasBanner.tsx": {
+   "path": "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
+   "lines": 62,
+   "exports": [
+    "function ImportarPromessasBanner"
+   ],
+   "rule_comments": [
+    "mesma regra do banco (texto com `btrim` igual) — e só aparece quando há algum."
+   ],
+   "doc": "IA-093 / IA-074 — banner \"Importar N promessa(s) da memória da conversa\". `conversation_memory.promises_made` (gravada pelo painel de memória) só vira registro de compromisso quando alguém importa. O banner conta os itens da memória que ainda não existem entre as promessas registradas do contato — m …"
+  },
   "src/components/inbox/contact-details/LeadRiskScorePanel.tsx": {
    "path": "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
    "lines": 226,
@@ -353833,6 +354066,18 @@
     "VPS não configurada é dita como tal",
     "erro do proxy não vira ",
     "buildJidVariants cobre com/sem DDI e os dois sufixos"
+   ]
+  },
+  "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx": {
+   "path": "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "ImportarPromessasBanner (IA-093)",
+    "aparece só com promessa da memória que ainda não está registrada e importa ao clicar",
+    "some quando todas as promessas da memória já estão registradas",
+    "não aparece sem memória (vazio ou erro de leitura)",
+    "desabilita o botão enquanto importa e oferece nova tentativa após erro"
    ]
   },
   "src/components/inbox/contact-details/__tests__/LeadRiskScorePanel.test.tsx": {
@@ -356291,7 +356536,7 @@
   },
   "src/components/inbox/tabs/NotesTab.error-save.test.tsx": {
    "path": "src/components/inbox/tabs/NotesTab.error-save.test.tsx",
-   "lines": 214,
+   "lines": 218,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n  });\n});\n\ndescribe(",
@@ -356316,7 +356561,7 @@
   },
   "src/components/inbox/tabs/NotesTab.tsx": {
    "path": "src/components/inbox/tabs/NotesTab.tsx",
-   "lines": 457,
+   "lines": 463,
    "exports": [
     "function NotesTab"
    ],
@@ -357173,7 +357418,7 @@
   },
   "src/components/inbox/tabs/__tests__/NotesTab.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
-   "lines": 171,
+   "lines": 195,
    "is_test": true,
    "rule_comments": [
     "\"useAuth must be used within an AuthProvider\" nos 6 testes."
@@ -357181,6 +357426,8 @@
    "tests": [
     "NotesTab",
     "mostra a nota na categoria correta",
+    "entrega ao banner de importação o contato e os textos das promessas já registradas (IA-093)",
+    "não monta o banner de importação enquanto as notas carregam nem quando a leitura falhou",
     "extrai a tag entre colchetes de uma objeção",
     "adicionar um ",
     "marcar uma promessa como feita chama toggleNoteDone",
@@ -394648,7 +394895,7 @@
   },
   "src/hooks/crm/useConversationMemory.ts": {
    "path": "src/hooks/crm/useConversationMemory.ts",
-   "lines": 189,
+   "lines": 211,
    "exports": [
     "type MemoryItemOrigem",
     "type MemoryItemNatureza",
@@ -394702,6 +394949,8 @@
     }
    ],
    "rule_comments": [
+    "* `soTexto` espelha a regra do banco em `sincronizar_promessas_da_memoria`",
+    "(contador do banner \"Importar promessas\" não pode divergir do que o banco",
     "na regra react-hooks/set-state-in-effect."
    ],
    "hooks": [
@@ -394872,6 +395121,23 @@
     "useSalvarConversationMemory"
    ]
   },
+  "src/hooks/crm/useSincronizarPromessas.ts": {
+   "path": "src/hooks/crm/useSincronizarPromessas.ts",
+   "lines": 54,
+   "exports": [
+    "function useSincronizarPromessas"
+   ],
+   "rpc": [
+    "sincronizar_promessas_da_memoria"
+   ],
+   "errors": [
+    "Erro ao importar promessas"
+   ],
+   "doc": "useSincronizarPromessas — importa as promessas da memória da conversa para o registro de compromissos do contato (IA-093 / IA-074). `conversation_memory.promises_made` é jsonb solto; a RPC `sincronizar_promessas_da_memoria` converte cada item novo em `contact_notes` (category 'promise'): promessa de …",
+   "hooks": [
+    "useSincronizarPromessas"
+   ]
+  },
   "src/hooks/crm/useTeamProfiles.ts": {
    "path": "src/hooks/crm/useTeamProfiles.ts",
    "lines": 20,
@@ -394927,7 +395193,7 @@
   },
   "src/hooks/crm/__tests__/conversationMemoryItens.test.ts": {
    "path": "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
-   "lines": 51,
+   "lines": 68,
    "is_test": true,
    "doc": "IA-091 — itens da memória da conversa com origem (autoria, fato/hipótese).",
    "tests": [
@@ -394936,6 +395202,9 @@
     "objeto com origem é lido com autor e data",
     "valor desconhecido cai no padrão seguro; item da IA sem natureza é hipótese, nunca confirmado",
     "objeto sem texto não some: vira JSON, como antes",
+    "chave ",
+    "soTexto espelha o banco: ignora número, booleano, array e objeto sem texto",
+    "promises_made usa soTexto (contador do banner = o que o banco importa); as outras listas seguem sem perder dado",
     "parseConversationMemory aceita listas mistas (legado + objeto)",
     "memoryItemText",
     "lê string legada e objeto com texto"
@@ -395246,6 +395515,17 @@
     "erro de leitura vira estado de erro, não "
    ]
   },
+  "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx": {
+   "path": "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "useSincronizarPromessas (IA-093)",
+    "chama a RPC só com o contact_id e invalida notas e contadores das abas",
+    "resposta 0 avisa ",
+    "erro da RPC mostra toast destrutivo e não invalida o cache"
+   ]
+  },
   "src/hooks/crm/__tests__/useVisibleAgents.test.tsx": {
    "path": "src/hooks/crm/__tests__/useVisibleAgents.test.tsx",
    "lines": 87,
@@ -395451,7 +395731,7 @@
   },
   "src/hooks/dashboard/useScheduledReportConfigs.ts": {
    "path": "src/hooks/dashboard/useScheduledReportConfigs.ts",
-   "lines": 148,
+   "lines": 167,
    "exports": [
     "interface ScheduledReportForm",
     "const scheduledReportsQueryKey",
@@ -395480,13 +395760,17 @@
      "id"
     ]
    },
+   "rpc": [
+    "release_scheduled_report_claim"
+   ],
    "invokes": [
     "send-scheduled-report"
    ],
    "errors": [
     "Enviado para ${result.delivered ?? 0} de ${result.total ?? 0} destinatários",
     "Relatório inativo ou inexistente; nada foi enviado",
-    "Relatório não encontrado ou sem permissão para excluir"
+    "Relatório não encontrado ou sem permissão para excluir",
+    "Relatório não encontrado; nada foi liberado"
    ],
    "status_values": [
     {
@@ -395539,7 +395823,8 @@
    ],
    "side_effects": [
     "invoke("
-   ]
+   ],
+   "uses_service_role": true
   },
   "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts": {
    "path": "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts",
@@ -395733,7 +396018,7 @@
   },
   "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx": {
    "path": "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-   "lines": 260,
+   "lines": 299,
    "is_test": true,
    "rule_comments": [
     "dono sem permissão, em vez de anunciar \"Relatório enviado\" para tudo.",
@@ -395756,7 +396041,11 @@
     "reativar grava novo next_send_at (o antigo mandaria o cron disparar na hora)",
     "pausar não reescreve a data do próximo envio",
     "excluir que não removeu linha (RLS/id inexistente) vira erro, não sucesso",
-    "excluir que removeu a linha confirma a remoção"
+    "excluir que removeu a linha confirma a remoção",
+    "useScheduledReportConfigs.releaseClaim (DASH-084)",
+    "chama a RPC com o config id, invalida a lista e avisa o sucesso",
+    "config inexistente (released:false) vira erro, não sucesso",
+    "erro da RPC (sem permissão) mostra a mensagem do banco"
    ]
   },
   "src/hooks/dashboard/__tests__/useSentimentTrend.rpc.test.tsx": {
@@ -446720,7 +447009,7 @@
   },
   "supabase/functions/send-scheduled-report/index.test.ts": {
    "path": "supabase/functions/send-scheduled-report/index.test.ts",
-   "lines": 1450,
+   "lines": 1460,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -446833,7 +447122,7 @@
   },
   "supabase/functions/send-scheduled-report/index.ts": {
    "path": "supabase/functions/send-scheduled-report/index.ts",
-   "lines": 1125,
+   "lines": 1126,
    "exports": [
     "const CLAIM_LEASE_SECONDS",
     "type ReportAttemptStatus",
@@ -456335,6 +456624,11 @@
    "lines": 157,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql": {
+   "path": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
+   "lines": 104,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql": {
    "path": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "lines": 20,
@@ -460399,10 +460693,56 @@
   }
  },
  "git": {
-  "sha": "feed9d7cc8e5a4a2999fd1bba2f0682d24927b07",
+  "sha": "bada3fac7e58ced7a19adf8a8e45ef3013d9db8b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bada3fac",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "docs/DB-INVENTORY.md",
+     "docs/agentes/banco.md",
+     "docs/pendencias/disputa-bot-a-atendente-ia108.md",
+     "docs/pendencias/execua-a-o-idempotente-dash084.md",
+     "docs/pendencias/metas-versionadas-dash056.md",
+     "docs/pendencias/registro-de-compromissos-ia093.md",
+     "scripts/automation.config.json",
+     "scripts/db-audit/README.md",
+     "scripts/db-audit/sincronizar-promessas-atendente.test.sh",
+     "src/components/dashboard/ScheduledReportsManager.tsx",
+     "src/components/dashboard/__tests__/ScheduledReportsManager.a11y.test.tsx",
+     "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
+     "src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx",
+     "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
+     "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
+     "src/components/inbox/tabs/NotesTab.error-save.test.tsx",
+     "src/components/inbox/tabs/NotesTab.tsx",
+     "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
+     "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
+     "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx",
+     "src/hooks/crm/useConversationMemory.ts",
+     "src/hooks/crm/useSincronizarPromessas.ts",
+     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
+     "src/hooks/dashboard/useScheduledReportConfigs.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/send-scheduled-report/index.test.ts",
+     "supabase/functions/send-scheduled-report/index.ts",
+     "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+    ]
+   },
+   {
+    "sha": "120900b4",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registro da medição das 4.455 branches locais (#3765)",
+    "files": [
+     "analise-prs/AUDITORIA-BRANCHES-261209.md"
+    ]
+   },
    {
     "sha": "feed9d7c",
     "date": "2026-12-09",
@@ -461420,26 +461760,6 @@
      "supabase/deployment-manifest.json",
      "supabase/functions/_shared/copilot-tick.ts"
     ]
-   },
-   {
-    "sha": "4de1ef35",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Fila do CRM: recusa definitiva do CRM virava 5 tentativas por item (#3732)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/crm-integration-contract.ts",
-     "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
-    ]
-   },
-   {
-    "sha": "0fa5432b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Sincronização com o CRM: o cron dizia \"sucesso\" a cada 2 min sem nunca processar os 474 itens da fila (#3730)",
-    "files": [
-     "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -461448,16 +461768,24 @@
     7
    ],
    [
+    "docs/DB-INVENTORY.md",
+    5
+   ],
+   [
     "docs/talkx/ESTADOS.md",
     5
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "supabase/functions/_shared/copilot-tick.ts",
     4
    ],
    [
-    "supabase/functions/_shared/copilot-tick.ts",
-    4
+    "docs/agentes/banco.md",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "scripts/db-audit/grants-baseline.json",
@@ -461476,51 +461804,43 @@
     3
    ],
    [
+    ".github/workflows/db-guard.yml",
+    2
+   ],
+   [
+    "docs/pendencias/registro-de-compromissos-ia093.md",
+    2
+   ],
+   [
+    "scripts/db-audit/README.md",
+    2
+   ],
+   [
+    "src/components/dashboard/ScheduledReportsManager.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/tabs/NotesTab.tsx",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.ts",
+    2
+   ],
+   [
     ".impeccable/hook.cache.json",
-    2
-   ],
-   [
-    "src/components/talkx/TalkXLiveMonitor.tsx",
-    2
-   ],
-   [
-    "ESTADO.md",
-    2
-   ],
-   [
-    "docs/agentes/banco.md",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "docs/pendencias/departamento-a-conexa-o-e37.md",
-    2
-   ],
-   [
-    "src/components/team-chat/department-management/DepartmentWhatsAppView.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/department-management/__tests__/DepartmentWhatsAppView.erro-vs-nenhum.test.tsx",
-    2
-   ],
-   [
-    "src/components/team-chat/department-management/__tests__/DepartmentWhatsAppView.retorno-de-erro.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/team-chat/README.md",
-    2
-   ],
-   [
-    "src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/team-chat/useDepartmentManagement.ts",
     2
    ]
   ]

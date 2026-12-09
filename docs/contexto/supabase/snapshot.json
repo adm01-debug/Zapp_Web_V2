@@ -57779,7 +57779,7 @@
         ],
         "definition": null,
         "definition_sha": "2383358f0ffadd45",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -58008,7 +58008,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 62,
+          "code_total_files": 63,
           "cron": [],
           "db": [
             "public.accept_department_invite",
@@ -58030,6 +58030,7 @@
             "public.search_team_messages",
             "public.set_department_whatsapp_config",
             "public.set_team_member_pref",
+            "public.sincronizar_promessas_da_memoria",
             "public.team_messages_edit_guard",
             "public.toggle_team_reaction",
             "public.transfer_team_conversation_department",
@@ -60885,8 +60886,13 @@
       {
         "args": "p_instance_id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/team-chat/useDepartmentManagement.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62220,8 +62226,13 @@
       {
         "args": "p_profile_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/get-sip-password/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64402,7 +64413,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 65,
+          "code_total_files": 66,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -64430,6 +64441,7 @@
             "public.reopen_conversation",
             "public.replace_talkx_draft_recipients",
             "public.report_message",
+            "public.sincronizar_promessas_da_memoria",
             "public.talkx_audience_query",
             "public.talkx_contact_attributes_batch",
             "public.toggle_message_favorite",
@@ -65584,8 +65596,13 @@
       {
         "args": "p_scope text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -69533,11 +69550,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/dashboard/useScheduledReportConfigs.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261203200000_dash084_registro_de_falha_e_backoff.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72648,8 +72669,17 @@
       {
         "args": "p_contact_id uuid, p_autor_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/crm/useSincronizarPromessas.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72660,8 +72690,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f63f0c03c32c90ba",
-        "execute_api_roles": "service_role",
+        "definition_sha": "3d025706d76e56f3",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -78889,6 +78919,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/inbox/useInboxScopePermissions.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/system/usePermissions.ts",
               "hits": 1
             },
@@ -78977,7 +79011,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 22,
+          "code_total_files": 23,
           "cron": [],
           "db": [
             "public.app_bootstrap",
@@ -99612,6 +99646,18 @@
         "statements": 13,
         "statements_sha": "dffd0998a4934d97",
         "version": "20261208141500"
+      },
+      {
+        "name": "ia093_sincronizar_promessas_para_atendente",
+        "statements": 5,
+        "statements_sha": "2a744aab0fb7e97e",
+        "version": "20261209031600"
+      },
+      {
+        "name": "revoke_credit_agent_mini_game_xp",
+        "statements": 3,
+        "statements_sha": "1e88ba3e367910f6",
+        "version": "20261209033000"
       }
     ],
     "policies": [

@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (933)",
+   "src/components (934)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (510)",
+   "src/hooks (511)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,14 +22,14 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2308)",
+   "co-localizado (__tests__) (2310)",
    "outro (264)",
    "co-localizado (*.test) (220)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (316)",
+   "scripts/db-audit (317)",
    "scripts/ci (43)",
    "scripts/e2e-isolated (41)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 76,
  "extensao_componentes": [
-  ".tsx (978)"
+  ".tsx (979)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)",
+   "docs(auditoria): registro da medição das 4.455 branches locais (#3765)",
    "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)",
    "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)",
-   "chore(db): sincronizar artefatos derivados do banco (#3769)",
-   "fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)",
-   "feat(voip): integrar ramal por atendente e histórico de QR (#3757)"
+   "chore(db): sincronizar artefatos derivados do banco (#3769)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 466,
+ "total": 467,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2561,6 +2561,17 @@
    "arquivo": "scripts/db-audit/send-messages-permission-authorization.test.sh",
    "descricao": "Contrato de autorizacao do envio: a permissao send_messages imposta no banco (L9 da matriz docs/ia/IA-004-matriz-autorizacao.md).",
    "linhas": 471,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/sincronizar-promessas-atendente.test.sh",
+   "descricao": "Contrato de public.sincronizar_promessas_da_memoria(uuid, uuid) aberta ao atendente (IA-093 / IA-074, migration 20261209031600_ia093_sincronizar_promessas_para_atendente.sql).",
+   "linhas": 319,
    "env": [],
    "npm_scripts": [],
    "workflows": [

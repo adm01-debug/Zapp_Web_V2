@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 23:07 UTC
+
+- **functions** alterado (9): `public.credit_agent_mini_game_xp(p_profile_id uuid, p_game_id text, p_xp integer)`, `public.current_profile_id()`, `public.get_department_whatsapp_connection_name(p_instance_id text)`, `public.get_voip_profile_credentials(p_profile_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.log_unauthorized_inbox_scope(p_scope text)`, `public.release_scheduled_report_claim(p_config_id uuid)`, `public.sincronizar_promessas_da_memoria(p_contact_id uuid, p_autor_id uuid)`, `public.user_has_permission(_user_id uuid, _permission_name text)`
+- **migrations** adicionado (2): `20261209031600_ia093_sincronizar_promessas_para_atendente`, `20261209033000_revoke_credit_agent_mini_game_xp`
+
 ## 2026-12-09 06:44 UTC
 
 - **functions** adicionado (3): `public.check_sla_alert_events_tick()`, `public.run_automation_time_inactive_tick()`, `public.run_followup_sequences_tick(p_limit integer)`
