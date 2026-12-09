@@ -326,7 +326,7 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
               benchmarks: panels?.benchmarks ?? { ...KEY_METRICS_NO_BASELINE },
             }}
           />
-          />
+
           {/* Ações */}
           <div className="rounded-2xl bg-card border border-border/70 p-4">
             <p className="text-[13px] font-bold text-foreground mb-3">Ações da Campanha</p>

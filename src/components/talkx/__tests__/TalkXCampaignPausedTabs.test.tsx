@@ -181,7 +181,7 @@ describe('Tela 13 — 8 abas endereçáveis (X157)', () => {
 
     const historico = within(tablist()).getByRole('tab', { name: TALKX_PAUSED_TAB_LABELS.historico });
     expect(historico.getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByText('Linha do Tempo Operacional')).toBeTruthy();
+    expect(screen.getByText('Linha do Tempo da Campanha')).toBeTruthy();
   });
 
   it('a aba Agendamentos de campanha sem recorrência mostra "Envio único"', () => {
@@ -199,7 +199,7 @@ describe('Tela 13 — 8 abas endereçáveis (X157)', () => {
       mensagens: 'Mensagens por destinatário',
       agendamentos: 'Agendamentos da Campanha',
       analises: 'Total de destinatários',
-      historico: 'Linha do Tempo Operacional',
+      historico: 'Linha do Tempo da Campanha',
       configuracoes: 'Configurações da Campanha',
     };
 

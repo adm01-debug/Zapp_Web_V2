@@ -67,7 +67,9 @@ function useSegmentIndex() {
   return { list, resolve, byId };
 }
 
-export function TalkXPausedTabsPanel({ tab, campaign, onTab, summary, metrics }: Props) {
+export function TalkXPausedTabsPanel({
+  tab, campaign, onTab, summary, metrics, overview, timelineTitle, timelineKinds,
+}: Props) {
   const segments = useSegmentIndex();
   const progress = useTalkXSegmentProgress(campaign.id);
   const checklist = useTalkXResumeChecklist(campaign);
@@ -137,6 +139,12 @@ export function TalkXPausedTabsPanel({ tab, campaign, onTab, summary, metrics }:
         disabled={checklist.isSaving}
       />
       {overview}
+      {/* X160 aprovado na main: o ciclo de vida resume o que aconteceu */}
+      <TalkXOperationalTimeline
+        campaignId={campaign.id}
+        title={timelineTitle}
+        kinds={timelineKinds}
+      />
       <TalkXSentSummaryChart {...summary} />
       <TalkXKeyMetricsCard {...metrics} />
       <TalkXSegmentProgressTable
