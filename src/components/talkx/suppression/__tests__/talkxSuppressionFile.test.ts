@@ -77,7 +77,7 @@ describe('serializeSuppressionCsv', () => {
 
   it('protege célula com ponto e vírgula e achata quebra de linha', () => {
     const csv = serializeSuppressionCsv([
-      { telefone: '11988887777', motivo: 'opt-out; pedido direto', observacao: undefined, nome: 'A\nB' },
+      { telefone: '11988887777', motivo: 'opt-out; pedido direto', nome: 'A\nB' },
     ]);
     expect(csv).toContain('"opt-out; pedido direto"');
     expect(csv).toContain('A B');
