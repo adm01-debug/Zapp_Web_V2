@@ -142,6 +142,13 @@ async function montarChat(page: Page, registro: Registro, cenario: Cenario) {
   await installFakeSession(page);
   await mockAppShell(page, registro);
 
+  // O aviso "digitando…" (useTeamTyping) usa `channel.send({ type: 'broadcast' })`; sem o
+  // websocket do Realtime no E2E o realtime-js cai no POST REST de broadcast. É tráfego
+  // legítimo do app e o backend real responde 202: aceita aqui para não cair na guarda de rede.
+  await page.route(/\/realtime\/v1\/api\/broadcast/, (route) =>
+    route.fulfill({ status: 202, contentType: 'application/json', body: '{}' }),
+  );
+
   // ── Lista/inbox ────────────────────────────────────────────────────────────
   await page.route(/\/rest\/v1\/rpc\/get_team_inbox/, (route) =>
     json(route, [
