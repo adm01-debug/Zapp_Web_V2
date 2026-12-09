@@ -31,6 +31,7 @@ container. Etapa 98 do plano: publicar aqui para nao perder de novo.
 | `gmail-cas-postgrest.test.sh` | Docker + Deno locais | Executa 7 casos de cursor e 1 de reset Gmail por HTTP real no PostgREST descartavel, com migrations reais e respostas Gmail sinteticas |
 | `sla-mon-servidor.test.sh` | Docker local | Prova o SLA-MON no PostgreSQL 17: conversa estourada vira alerta (warning/breached), rodar de novo nao duplica, conversa ja respondida nao alerta, a resposta fecha o alerta e anon/authenticated nao executam |
 | `talkx-engine-provider.test.sh` | Docker + Deno locais | Executa os 8 casos X034 do motor real contra PostgreSQL/PostgREST e o Evolution falso versionado |
+| `sincronizar-promessas-atendente.test.sh` | Docker local | Prova em PostgreSQL 17 a sincronizacao das promessas do atendente (compromissos) com as tarefas do CRM e o SLA derivado |
 
 ## Uso
 
