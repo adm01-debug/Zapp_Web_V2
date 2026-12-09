@@ -403,6 +403,7 @@ export function ConversationListSidebar({
                 filters={inboxFilters.filters}
                 onFiltersChange={inboxFilters.setFilters}
                 showAll={inboxFilters.showAll}
+                canViewAll={inboxFilters.canViewAll}
                 onShowAllChange={inboxFilters.setShowAll}
                 selectedContactType={inboxFilters.selectedContactType}
                 onContactTypeChange={inboxFilters.handleContactTypeChange}
@@ -449,6 +450,7 @@ export function ConversationListSidebar({
               filters={inboxFilters.filters}
               onFiltersChange={inboxFilters.setFilters}
               showAll={inboxFilters.showAll}
+              canViewAll={inboxFilters.canViewAll}
               onShowAllChange={inboxFilters.setShowAll}
               selectedContactType={inboxFilters.selectedContactType}
               onContactTypeChange={inboxFilters.handleContactTypeChange}
@@ -540,7 +542,8 @@ export function ConversationListSidebar({
             const canShowUnread =
               filtersHideAll && inboxFilters.chipTab !== 'unread' && countUnread > 0;
             const canShowAllAgents =
-              filtersHideAll && inboxFilters.chipTab === 'attending' && !inboxFilters.showAll;
+              filtersHideAll && inboxFilters.chipTab === 'attending' && !inboxFilters.showAll &&
+              inboxFilters.canViewAll === true;
             const canClearTypeFilter = filtersHideAll && hasActiveTypeFilter;
             const hasShortcuts =
               canShowWaiting || canShowAttending || canShowUnread || canShowAllAgents || canClearTypeFilter;

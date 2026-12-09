@@ -24,6 +24,12 @@ const mocks = vi.hoisted(() => ({
   } as QueueState,
 }));
 
+vi.mock('@/hooks/inbox/useInboxScopePermissions', () => ({
+  useInboxScopePermissions: () => ({
+    canViewAll: false, canViewDepartment: false, loading: false, error: false, settled: true,
+    reportUnauthorized: vi.fn(),
+  }),
+}));
 vi.mock('@/hooks/inbox/useRealtimeInbox', () => ({ useRealtimeInbox: () => mocks.inbox }));
 vi.mock('@/hooks/system/useFeatureFlag', () => ({ useFeatureFlag: () => mocks.enabled }));
 vi.mock('@/features/talk-me/useTalkMeQueue', () => ({ useTalkMeQueue: () => mocks.queue }));
