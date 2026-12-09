@@ -117,6 +117,7 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.departments.invites(departmentId)`
 - `queryKeys.departments.audit(departmentId)`
 - `queryKeys.departments.whatsapp(departmentId)`
+- `queryKeys.departments.whatsappConexao(instanceId)`
 
 ## Upload de mídia
 
