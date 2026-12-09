@@ -44,6 +44,7 @@ const h = vi.hoisted(() => ({
   updateCampaign: { mutateAsync: vi.fn() },
   onBack: vi.fn(),
   onStatusChange: vi.fn(),
+  checklistToggle: vi.fn(),
 }));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
@@ -58,6 +59,25 @@ vi.mock('@/hooks/integrations/useTalkX', () => ({
     pauseCampaign: h.pauseCampaign,
     cancelCampaign: h.cancelCampaign,
     updateCampaign: h.updateCampaign,
+  }),
+}));
+
+// X159 — o checklist vem do hook; o teste da tela só confere que ele é montado e
+// que marcar um item chama a gravação com a chave do item.
+vi.mock('@/hooks/integrations/useTalkXResumeChecklist', () => ({
+  useTalkXResumeChecklist: () => ({
+    items: [
+      { key: 'segments', title: 'Revisar segmentação dos públicos', subtitle: '1 segmento pendente', verification: 'manual', status: 'pending' },
+      { key: 'templates', title: 'Confirmar mensagens e templates', subtitle: 'Template aguardando aprovação', verification: 'auto', status: 'attention' },
+      { key: 'limits', title: 'Verificar limites e janelas de envio', subtitle: 'Dentro do limite da conta', verification: 'auto', status: 'ok' },
+      { key: 'schedule', title: 'Validar agendamentos', subtitle: 'Próximo envio em 12 min', verification: 'auto', status: 'ok' },
+      { key: 'autoresponse', title: 'Revisar respostas automáticas', subtitle: 'Autoresposta de opt-out ativa', verification: 'manual', status: 'pending' },
+    ],
+    isLoading: false,
+    isError: false,
+    isSaving: false,
+    openCount: 3,
+    toggle: h.checklistToggle,
   }),
 }));
 
@@ -263,5 +283,28 @@ describe('TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)', () =>
 
     await waitFor(() => expect(h.onStatusChange).toHaveBeenCalledTimes(1));
     expect(h.onStatusChange.mock.calls[0][0].status).toBe('sending');
+  });
+});
+
+describe('TalkXCampaignPaused — checklist para retomar (X159)', () => {
+  beforeEach(() => {
+    h.checklistToggle.mockClear();
+  });
+
+  it('a Visão Geral da tela 13 monta o checklist com os cinco itens', () => {
+    setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
+    render(view());
+
+    expect(screen.getByText('Checklist para retomar')).toBeTruthy();
+    expect(screen.getByText('Revisar segmentação dos públicos')).toBeTruthy();
+    expect(screen.getByText('Revisar respostas automáticas')).toBeTruthy();
+  });
+
+  it('marcar um item manual chama a gravação com a chave do item', async () => {
+    setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
+    render(view());
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Revisar segmentação dos públicos' }));
+    await waitFor(() => expect(h.checklistToggle).toHaveBeenCalledWith('segments', true));
   });
 });
