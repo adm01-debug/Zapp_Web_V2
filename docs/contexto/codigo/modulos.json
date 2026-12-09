@@ -1562,7 +1562,7 @@
    "modulo": "components/contacts",
    "arquivos": 59,
    "testes": 69,
-   "linhas": 11211,
+   "linhas": 11213,
    "itens_menu": [
     "Contatos"
    ],
@@ -7986,9 +7986,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 133,
-   "testes": 208,
-   "linhas": 31387,
+   "arquivos": 135,
+   "testes": 210,
+   "linhas": 31916,
    "itens_menu": [
     "Campanhas"
    ],
@@ -7997,7 +7997,7 @@
     "talkx-kit"
    ],
    "rotas_http": [],
-   "componentes": 87,
+   "componentes": 88,
    "hooks_locais": [
     "useActiveDepartments",
     "useAnimationFrame",

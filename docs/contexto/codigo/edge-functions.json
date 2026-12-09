@@ -3046,7 +3046,7 @@
    "nome": "talkx-data-jobs",
    "entrada": "supabase/functions/talkx-data-jobs/index.ts",
    "arquivos": 1,
-   "linhas": 266,
+   "linhas": 268,
    "verify_jwt": true,
    "metodos": [
     "POST"

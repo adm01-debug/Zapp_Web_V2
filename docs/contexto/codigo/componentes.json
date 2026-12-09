@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 969,
+ "total": 970,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -2408,7 +2408,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -2435,7 +2435,7 @@
     "ContactDetailPanel"
    ],
    "export_default": null,
-   "linhas": 956,
+   "linhas": 958,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useCatalogSendHistory",
@@ -3941,7 +3941,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -12100,7 +12100,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -12508,6 +12508,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+   "exports": [
+    "SuppressionImportDialog",
+    "SuppressionImportPayload"
+   ],
+   "export_default": null,
+   "linhas": 273,
+   "dominio": "components/talkx",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
    "exports": [
     "SuppressionReasonsDialog"
@@ -12866,7 +12881,7 @@
     "TalkXSuppression"
    ],
    "export_default": null,
-   "linhas": 934,
+   "linhas": 1029,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAuth",
@@ -14601,7 +14616,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -14930,7 +14945,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 121,
+   "usado_por": 122,
    "orfao": false
   },
   {

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3049,
+ "total": 3051,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2744
+  "unit": 2746
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2294
+   "arquivos": 2296
   },
   {
    "padrao": "outro",
@@ -5540,7 +5540,7 @@
   {
    "arquivo": "src/components/contacts/__tests__/ContactDetailPanel.activity.test.tsx",
    "tipo": "unit",
-   "linhas": 169,
+   "linhas": 174,
    "testa": [
     "src/components/contacts/ContactDetailPanel.tsx"
    ],
@@ -5549,7 +5549,7 @@
   {
    "arquivo": "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 72,
    "testa": [
     "src/components/contacts/ContactDetailPanel.tsx"
    ],
@@ -5558,16 +5558,16 @@
   {
    "arquivo": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 199,
    "testa": [
     "src/components/contacts/ContactDetailPanel.tsx"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
    "tipo": "unit",
-   "linhas": 175,
+   "linhas": 180,
    "testa": [
     "src/components/contacts/ContactDetailPanel.tsx"
    ],
@@ -14547,16 +14547,16 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
    "tipo": "unit",
-   "linhas": 559,
+   "linhas": 568,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
-   "casos": 17
+   "casos": 18
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
    "tipo": "unit",
-   "linhas": 363,
+   "linhas": 362,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
@@ -14593,6 +14593,15 @@
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.editReasonVazio.test.tsx",
    "tipo": "unit",
    "linhas": 321,
+   "testa": [
+    "src/components/talkx/TalkXSuppression.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+   "tipo": "unit",
+   "linhas": 222,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
@@ -15376,6 +15385,15 @@
     "src/hooks/integrations/useTalkXSegments.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/components/talkx/suppression/talkxSuppressionFile.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts",
@@ -26585,11 +26603,11 @@
   {
    "arquivo": "supabase/functions/talkx-data-jobs/index.test.ts",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 223,
    "testa": [
     "supabase/functions/talkx-data-jobs/index.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/talkx-link/index.test.ts",
@@ -28575,7 +28593,7 @@
   "src/components/talkx/TalkXScheduleTimeline.tsx": 1,
   "src/components/talkx/TalkXSegments.tsx": 21,
   "src/components/talkx/TalkXSettings.tsx": 3,
-  "src/components/talkx/TalkXSuppression.tsx": 17,
+  "src/components/talkx/TalkXSuppression.tsx": 18,
   "src/components/talkx/TalkXTemplateEditor.tsx": 12,
   "src/components/talkx/TalkXTemplateImportDialog.tsx": 1,
   "src/components/talkx/TalkXTemplates.tsx": 14,
@@ -28626,6 +28644,7 @@
   "src/components/talkx/segments/segmentValidation.ts": 2,
   "src/components/talkx/segments/talkxSegmentsRoute.ts": 1,
   "src/components/talkx/suppression/TalkXSuppressionLedgerDialog.tsx": 1,
+  "src/components/talkx/suppression/talkxSuppressionFile.ts": 1,
   "src/components/talkx/suppression/talkxSuppressionLedger.ts": 1,
   "src/components/talkx/talkxAnalyticsFilters.ts": 1,
   "src/components/talkx/talkxInteractive.ts": 2,

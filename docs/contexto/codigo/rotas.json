@@ -1736,7 +1736,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1761
+   "arquivos_puxados": 1763
   },
   {
    "protegida": false,
@@ -4816,6 +4816,7 @@
     "useCatalogStats",
     "useContactActivity",
     "useContactConsentHistory",
+    "useContactCrmAttributes",
     "useContactFormValidation",
     "useContactNotes",
     "useContactSearch",
@@ -4907,6 +4908,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useContactConsentHistory",
+    "useContactCrmAttributes",
     "useContactFormValidation",
     "useContactNotes",
     "useContactSearch",
@@ -5046,7 +5048,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 258
   },
   {
    "id": "copilot-retention",
@@ -9181,7 +9183,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 321
+   "arquivos_puxados": 323
   },
   {
    "id": "talkx-kit",
@@ -10924,7 +10926,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1664
+   "arquivos_puxados": 1666
   },
   {
    "id": "team-chat",

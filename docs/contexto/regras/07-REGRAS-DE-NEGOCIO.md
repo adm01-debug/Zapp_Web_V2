@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5fc6b85ef` · branch `main` · 2026-12-09 04:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1985fcd373` · branch `main` · 2026-12-09 05:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2899,6 +2899,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const errors: SegmentValidationErrors = {}; const name = validateSegmentName(input.name, input.existingNames ?? []); const description = validateSegmentDescription(input.description); const rules = validateSegmentRules(input.rules); if (name) errors.name = name; if (description) errors.description = description; if (rules) errors.rules = rules; return errors;
   ```
+- **telefoneValido(valor: string)** — `src/components/talkx/suppression/talkxSuppressionFile.ts`
+  ```
+  const d = valor.replace(/\D/g, ''); return d.length >= SUPPRESSION_PHONE_MIN_DIGITS && d.length <= SUPPRESSION_PHONE_MAX_DIGITS;
+  ```
 - **canRetry(recipient: { status: string; manual_retry_count: number | null })** — `src/components/talkx/tracking/TalkXRecipientRowActions.tsx`
   ```
   return (recipient.status === 'failed' || recipient.status === 'skipped') && (recipient.manual_retry_count ?? 0) < 3;
@@ -3976,6 +3980,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `PHONE_MAX_DIGITS` | `15` | `src/components/talkx/TalkXSuppression.tsx` |
 | `ACTIVITY_RAIL_LIMIT` | `5` | `src/components/talkx/TalkXSuppression.tsx` |
 | `ACTIVITY_HISTORY_PAGE_SIZE` | `20` | `src/components/talkx/TalkXSuppression.tsx` |
+| `LOTE` | `100` | `src/components/talkx/TalkXSuppression.tsx` |
 | `CONSULTA_PAINEL_LARGO` | `'(min-width: 1280px)'` | `src/components/talkx/TalkXTemplateEditor.tsx` |
 | `REVIEW_STALE_DAYS` | `3` | `src/components/talkx/TalkXTemplates.tsx` |
 | `FORECAST_MIN_CAMPAIGNS` | `5` | `src/components/talkx/TalkXWizardDelivery.tsx` |
@@ -4027,6 +4032,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SEGMENT_DESCRIPTION_MAX` | `160` | `src/components/talkx/segments/segmentValidation.ts` |
 | `GAUGE_RADIUS` | `34` | `src/components/talkx/suppression/ProtectionGauge.tsx` |
 | `GAUGE_CIRCUMFERENCE` | `2` | `src/components/talkx/suppression/ProtectionGauge.tsx` |
+| `PROBLEMAS_VISIVEIS` | `5` | `src/components/talkx/suppression/SuppressionImportDialog.tsx` |
+| `SUPPRESSION_FILE_MAX_BYTES` | `2` | `src/components/talkx/suppression/talkxSuppressionFile.ts` |
+| `SUPPRESSION_FILE_MAX_ROWS` | `500` | `src/components/talkx/suppression/talkxSuppressionFile.ts` |
+| `SUPPRESSION_PHONE_MIN_DIGITS` | `10` | `src/components/talkx/suppression/talkxSuppressionFile.ts` |
+| `SUPPRESSION_PHONE_MAX_DIGITS` | `15` | `src/components/talkx/suppression/talkxSuppressionFile.ts` |
 | `NOTA` | `'text-2xs text-foreground-secondary'` | `src/components/talkx/tracking/TalkXAbTestResults.tsx` |
 | `TODOS` | `'all'` | `src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx` |
 | `BATCH_LIMIT` | `100` | `src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx` |
@@ -4049,13 +4059,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CHAT_FONT_SIZE_VAR` | `'--chat-font-size'` | `src/components/theme/useChatTextSize.ts` |
 | `DEFAULT_CHAT_TEXT_SIZE` | `'padrao'` | `src/components/theme/useChatTextSize.ts` |
 | `MAX_DURATION` | `0.4` | `src/components/transitions/transitionVariants.ts` |
-| `ARCO_GRAUS` | `270` | `src/components/ui/VolumeDial.tsx` |
-| `INICIO_GRAUS` | `135` | `src/components/ui/VolumeDial.tsx` |
-| `RAIO` | `42` | `src/components/ui/VolumeDial.tsx` |
-| `ESPESSURA` | `8` | `src/components/ui/VolumeDial.tsx` |
-| `DURACAO_CONTAGEM` | `0.25` | `src/components/ui/VolumeDial.tsx` |
-| `TAMANHO_BASE` | `96` | `src/components/ui/VolumeDial.tsx` |
-| … +816 linhas — lista completa em `context.json` | | |
+| … +822 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4811,7 +4815,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1971 linhas — lista completa em `context.json` | |
+| … +1973 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4890,7 +4894,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24592 testes em 2652 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24612 testes em 2654 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5194,7 +5198,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/communication/__tests__/mediaVolume.players.test.tsx` | 17 | S41 — MediaPreviewDialog (janela do arquivo) obedece o volume das mídias · o vídeo do visualizador obedece ao volume global (S41) · o áudio do visualizador obedece ao volume global (S41) · S42 — AudioMessagePlayer (via useAudioPlayer) obedece … |
 | `src/hooks/contacts/__tests__/useContactSearchV2.test.tsx` | 17 | useContactSearchV2 — busca na primeira letra, no debounce curto · consulta a RPC local no debounce (≤ 300 ms) e devolve o resultado · espaço em volta não vira busca e o campo vazio não consulta · useContactSearchV2 — corrida entre buscas … |
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
-| … +2352 linhas — lista completa em `context.json` | | |
+| … +2354 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5723,4 +5727,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não deve ler `conversation_memory` a cada abertura do painel. O hook sai | `src/components/inbox/collaboration/HandoffDialog.tsx` |
 | Falha real (ID inválido, permissão negada, nada gravado): o diálogo | `src/components/inbox/collaboration/HandoffDialog.tsx` |
 | apenas com quem casa o termo digitado, sem corte pela amostra de 20. | `src/components/inbox/collaboration/MentionInput.tsx` |
-| … +1954 linhas — lista completa em `context.json` | |
+| … +1956 linhas — lista completa em `context.json` | |

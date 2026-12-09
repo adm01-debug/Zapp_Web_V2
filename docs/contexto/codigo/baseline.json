@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5fc6b85ef7a105e08ca176aecc5bcab844fac26",
+  "commit": "1985fcd37348fa2398b3b7b7f59f94774088453e",
   "branch": "main",
-  "data_commit": "2026-12-09T01:42:25-03:00",
+  "data_commit": "2026-12-09T02:33:03-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1985fcd3",
+    "data": "2026-12-09",
+    "assunto": "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)"
+   },
    {
     "sha": "d5fc6b85",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "7b86c92d",
     "data": "2026-12-07",
     "assunto": "Palavras de saída ganham tela: o dono passa a ver e corrigir o que tira alguém das campanhas (#3727)"
-   },
-   {
-    "sha": "a1b77906",
-    "data": "2026-12-07",
-    "assunto": "feat(admin): aba Saúde do sistema (edges status, health e metrics) (#3721)"
    }
   ],
-  "arquivos_mudados_7d": 1341,
+  "arquivos_mudados_7d": 1339,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 555
+    "mudancas": 563
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 173
+    "mudancas": 178
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "ESTADO.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15313,
-  "arquivos_codigo": 5517,
-  "linhas_codigo": 1014653,
+  "arquivos_total": 15317,
+  "arquivos_codigo": 5521,
+  "linhas_codigo": 1015564,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 969,
+  "componentes": 970,
   "hooks": 593,
   "edge_functions": 95,
   "tabelas": 238,
   "migrations": 1258,
   "cron_jobs": 49,
-  "testes": 3049,
+  "testes": 3051,
   "workflows": 26,
   "scripts": 466,
   "docs_md": 4015
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2445,
-   "linhas": 413312
+   "arquivos": 2449,
+   "linhas": 414196
   },
   "src/config": {
    "arquivos": 3,
@@ -832,7 +832,7 @@
   },
   "supabase/functions": {
    "arquivos": 468,
-   "linhas": 142177
+   "linhas": 142204
   },
   "tailwind.config.ts": {
    "arquivos": 1,

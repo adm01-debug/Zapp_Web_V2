@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5fc6b85ef7a105e08ca176aecc5bcab844fac26",
+  "sha": "1985fcd37348fa2398b3b7b7f59f94774088453e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 04:50 UTC",
-  "files_total": 15162,
-  "code_files": 8655,
-  "code_lines": 1307998
+  "generated_at": "2026-12-09 05:40 UTC",
+  "files_total": 15166,
+  "code_files": 8659,
+  "code_lines": 1308909
  },
  "version": "1.3.2",
- "facts_hash": "1b2857c93a93dcd3",
+ "facts_hash": "482f127621bd0960",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3165,
-   ".tsx": 2652,
-   ".ts": 2203,
+   ".tsx": 2654,
+   ".ts": 2205,
    ".mjs": 508,
    ".py": 125,
    ".cjs": 19,
@@ -79559,7 +79559,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2447,
+  "components_count": 2451,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -83277,8 +83277,8 @@
   },
   {
    "module": "src/components",
-   "files": 2445,
-   "lines": 413312,
+   "files": 2449,
+   "lines": 414196,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -84721,7 +84721,7 @@
   {
    "module": "supabase/functions",
    "files": 468,
-   "lines": 142177,
+   "lines": 142204,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -88242,8 +88242,8 @@
     "profile_id"
    ],
    "crm_contact_links": [
-    "created_at",
     "external_contact_id",
+    "linked_at",
     "normalized_phone",
     "zapp_contact_id"
    ],
@@ -92358,10 +92358,6 @@
    {
     "table": "contacts",
     "column": "source"
-   },
-   {
-    "table": "crm_contact_links",
-    "column": "created_at"
    },
    {
     "table": "products",
@@ -101061,6 +101057,10 @@
    },
    {
     "file": "src/components/talkx/TalkXSuppression.tsx",
+    "msg": "Não há contatos suprimidos para exportar"
+   },
+   {
+    "file": "src/components/talkx/TalkXSuppression.tsx",
     "msg": "Opt-out/LGPD não pode ser afrouxado pela edição; remova com a confirmação obrigatória."
    },
    {
@@ -101217,6 +101217,10 @@
    },
    {
     "file": "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/talkx/suppression/SuppressionImportDialog.tsx",
     "msg": " className="
    },
    {
@@ -107406,6 +107410,10 @@
    {
     "file": "src/components/talkx/TalkXSuppression.tsx",
     "text": "Reativar vale para Removido e Expirado: volta a ativo sem prazo (nunca expira)."
+   },
+   {
+    "file": "src/components/talkx/TalkXSuppression.tsx",
+    "text": "X176 — \"Saiba mais\": explicação do comportamento real da lista (origens, prazo e estado) */}"
    },
    {
     "file": "src/components/talkx/TalkXTemplateEditor.tsx",
@@ -114094,6 +114102,10 @@
    {
     "file": "supabase/functions/talkx-data-jobs/index.ts",
     "text": "* Tetos de segurança de uma invocação: varredura enorme para no prazo do cron. */"
+   },
+   {
+    "file": "supabase/functions/talkx-data-jobs/index.ts",
+    "text": "O filtro do cursor precisa entrar ANTES do `limit`, que fecha a promise."
    },
    {
     "file": "supabase/functions/talkx-link/index.ts",
@@ -124789,6 +124801,11 @@
     "value": "20"
    },
    {
+    "file": "src/components/talkx/TalkXSuppression.tsx",
+    "name": "LOTE",
+    "value": "100"
+   },
+   {
     "file": "src/components/talkx/TalkXTemplateEditor.tsx",
     "name": "CONSULTA_PAINEL_LARGO",
     "value": "'(min-width: 1280px)'"
@@ -125042,6 +125059,31 @@
     "file": "src/components/talkx/suppression/ProtectionGauge.tsx",
     "name": "GAUGE_CIRCUMFERENCE",
     "value": "2"
+   },
+   {
+    "file": "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+    "name": "PROBLEMAS_VISIVEIS",
+    "value": "5"
+   },
+   {
+    "file": "src/components/talkx/suppression/talkxSuppressionFile.ts",
+    "name": "SUPPRESSION_FILE_MAX_BYTES",
+    "value": "2"
+   },
+   {
+    "file": "src/components/talkx/suppression/talkxSuppressionFile.ts",
+    "name": "SUPPRESSION_FILE_MAX_ROWS",
+    "value": "500"
+   },
+   {
+    "file": "src/components/talkx/suppression/talkxSuppressionFile.ts",
+    "name": "SUPPRESSION_PHONE_MIN_DIGITS",
+    "value": "10"
+   },
+   {
+    "file": "src/components/talkx/suppression/talkxSuppressionFile.ts",
+    "name": "SUPPRESSION_PHONE_MAX_DIGITS",
+    "value": "15"
    },
    {
     "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
@@ -146572,6 +146614,12 @@
     "body": "const errors: SegmentValidationErrors = {}; const name = validateSegmentName(input.name, input.existingNames ?? []); const description = validateSegmentDescription(input.description); const rules = validateSegmentRules(input.rules); if (name) errors.name = name; if (description) errors.description = description; if (rules) errors.rules = rules; return errors;"
    },
    {
+    "file": "src/components/talkx/suppression/talkxSuppressionFile.ts",
+    "name": "telefoneValido",
+    "params": "valor: string",
+    "body": "const d = valor.replace(/\\D/g, ''); return d.length >= SUPPRESSION_PHONE_MIN_DIGITS && d.length <= SUPPRESSION_PHONE_MAX_DIGITS;"
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
     "name": "canRetry",
     "params": "recipient: { status: string; manual_retry_count: number | null }",
@@ -162032,6 +162080,10 @@
    {
     "file": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
     "name": "não renderiza grupo de redes sociais quando não há link"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
+    "name": "liga o card de atributos do CRM na visão geral (X037)"
    },
    {
     "file": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
@@ -191763,11 +191815,11 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-    "name": "não promete importar nem exportar em nenhum ponto do card"
+    "name": "importar e exportar são ações vivas do card (E53 implementado)"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-    "name": "não oferece nenhuma ação de arquivo no card, nem desabilitada (regra: nada entra nem sai por arquivo)"
+    "name": "o card não promete nada além das cinco ações que existem"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
@@ -191884,6 +191936,26 @@
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.editReasonVazio.test.tsx",
     "name": "linha com motivo real: a lista traz os motivos, o atual é o marcado e a troca é gravada"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "E53 — importar lista de supressão"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "recusa arquivo que não é CSV antes de qualquer gravação"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "E53 — exportar lista de supressão"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx",
@@ -195768,6 +195840,58 @@
    {
     "file": "src/components/talkx/suppression/__tests__/TalkXSuppressionLedgerDialog.test.tsx",
     "name": "fechado não consulta o banco"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "parseSuppressionFile"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "lê o cabeçalho em português e normaliza o telefone formatado"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "aceita cabeçalho em inglês e planilha separada por vírgula"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "aceita lista crua, uma linha por número, sem cabeçalho"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "marca telefone curto como inválido em vez de importar"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "marca o número repetido no próprio arquivo"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "ignora linha em branco e devolve lista vazia para arquivo vazio"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "serializeSuppressionCsv"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "exporta com cabeçalho, "
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "protege célula com ponto e vírgula e achata quebra de linha"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "telefoneValido / chaveDoTelefone"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "exige 10 a 15 dígitos"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "compara pelo DDD + número, com ou sem o 55 na frente"
    },
    {
     "file": "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts",
@@ -242476,6 +242600,10 @@
    {
     "file": "supabase/functions/talkx-data-jobs/index.test.ts",
     "name": "job vencido varre os vinculos e grava atributos na projecao"
+   },
+   {
+    "file": "supabase/functions/talkx-data-jobs/index.test.ts",
+    "name": "pagina crm_contact_links pela coluna real (linked_at, nao created_at)"
    },
    {
     "file": "supabase/functions/talkx-data-jobs/index.test.ts",
@@ -303164,11 +303292,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `created_at` usada no código não existe no schema de `crm_contact_links`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `is_new` usada no código não existe no schema de `products`",
     "where": []
    },
@@ -336713,7 +336836,7 @@
   },
   "src/components/contacts/ContactDetailPanel.tsx": {
    "path": "src/components/contacts/ContactDetailPanel.tsx",
-   "lines": 956,
+   "lines": 958,
    "exports": [
     "interface ContactActivity",
     "function ContactCatalogSendHistory",
@@ -337757,7 +337880,7 @@
   },
   "src/components/contacts/__tests__/ContactDetailPanel.activity.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactDetailPanel.activity.test.tsx",
-   "lines": 169,
+   "lines": 174,
    "is_test": true,
    "tests": [
     "#253 — atividade do contato no painel de detalhe",
@@ -337770,7 +337893,7 @@
   },
   "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx",
-   "lines": 67,
+   "lines": 72,
    "is_test": true,
    "doc": "#CT: o painel de detalhe tinha um listener próprio de `Escape` no `document`. Com um diálogo Radix aberto por cima (ex.: editar contato), um único `Esc` fechava o diálogo E o painel — duas camadas de uma vez. O `Esc` agora é só do handler central (`useContactsViewState`), que fecha a camada de topo. …",
    "tests": [
@@ -337781,7 +337904,7 @@
   },
   "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
-   "lines": 189,
+   "lines": 199,
    "is_test": true,
    "doc": "ZD-071..080 — ficha do contato do redesign (Fase G). Contratos verificados aqui, todos medidos no design (`docs/design/contatos-redesign-2026-10-12/comportamento`): - casca: header com breadcrumb, navegação anterior/próximo só quando há recorte com mais de um contato, e o rótulo de fechar que o app …",
    "tests": [
@@ -337799,12 +337922,13 @@
     "setas do teclado ciclam as abas e movem o foco",
     "ficha do contato — visão geral (ZD-074)",
     "mostra só o que existe: nada de ",
-    "não renderiza grupo de redes sociais quando não há link"
+    "não renderiza grupo de redes sociais quando não há link",
+    "liga o card de atributos do CRM na visão geral (X037)"
    ]
   },
   "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
-   "lines": 175,
+   "lines": 180,
    "is_test": true,
    "rule_comments": [
     "* Renderiza o painel REAL e prova: a ação só aparece com permissão e com o",
@@ -366650,7 +366774,7 @@
   },
   "src/components/talkx/TalkXSuppression.tsx": {
    "path": "src/components/talkx/TalkXSuppression.tsx",
-   "lines": 934,
+   "lines": 1029,
    "exports": [
     "function TalkXSuppression"
    ],
@@ -366672,6 +366796,7 @@
     " className=",
     "Erro: ${e.message}",
     "Escolha uma data de expiração de hoje em diante.",
+    "Não há contatos suprimidos para exportar",
     "Opt-out/LGPD não pode ser afrouxado pela edição; remova com a confirmação obrigatória."
    ],
    "params": [
@@ -366702,6 +366827,10 @@
     {
      "name": "ACTIVITY_HISTORY_PAGE_SIZE",
      "value": "20"
+    },
+    {
+     "name": "LOTE",
+     "value": "100"
     }
    ],
    "status_values": [
@@ -366718,7 +366847,8 @@
    ],
    "rule_comments": [
     "* Expiração escolhida no modal → valor de `expires_at` (null = nunca expira). */",
-    "Reativar vale para Removido e Expirado: volta a ativo sem prazo (nunca expira)."
+    "Reativar vale para Removido e Expirado: volta a ativo sem prazo (nunca expira).",
+    "X176 — \"Saiba mais\": explicação do comportamento real da lista (origens, prazo e estado) */}"
    ],
    "calc_fns": [
     {
@@ -367328,6 +367458,7 @@
     "function serializarTags",
     "function desserializarTags",
     "const TEMPLATE_FILE_MAX_ROWS",
+    "function parseCsvRecords",
     "interface TemplateImportRow",
     "type ConflictAction",
     "interface TemplateRowIssue",
@@ -369915,7 +370046,7 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
-   "lines": 559,
+   "lines": 568,
    "is_test": true,
    "params": [
     {
@@ -369946,7 +370077,7 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-   "lines": 363,
+   "lines": 362,
    "is_test": true,
    "rule_comments": [
     "telefone avulso, nem máscara, nem mínimo de 10 dígitos;"
@@ -369954,8 +370085,8 @@
    "tests": [
     "TalkXSuppression · Ações da lista no rail (X182/T06-053)",
     "mostra o card ",
-    "não promete importar nem exportar em nenhum ponto do card",
-    "não oferece nenhuma ação de arquivo no card, nem desabilitada (regra: nada entra nem sai por arquivo)",
+    "importar e exportar são ações vivas do card (E53 implementado)",
+    "o card não promete nada além das cinco ações que existem",
     "tira o ",
     "TalkXSuppression · modal Adicionar contato com duas abas (X182/T06-063)",
     "abre com as abas ",
@@ -370030,6 +370161,22 @@
     "linha com reason null: abre o modal e a lista de motivos sem item vazio",
     "linha sem a chave reason (undefined) também não produz item vazio e salva o motivo escolhido",
     "linha com motivo real: a lista traz os motivos, o atual é o marcado e a troca é gravada"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+   "lines": 222,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "doc": "E53 — importar e exportar a lista de supressão em CSV. O inventário do Talk X marcava a importação como parcial: a tela 06 só tinha \"Adicionar contato\" um por vez e nenhuma saída para a lista. O teste passa pelo caminho do usuário: escolhe o arquivo, confere o resumo (entram / já na lista / inválida …",
+   "tests": [
+    "E53 — importar lista de supressão",
+    "mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo",
+    "recusa arquivo que não é CSV antes de qualquer gravação",
+    "E53 — exportar lista de supressão",
+    "entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem"
    ]
   },
   "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx": {
@@ -373328,6 +373475,24 @@
     }
    ]
   },
+  "src/components/talkx/suppression/SuppressionImportDialog.tsx": {
+   "path": "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+   "lines": 273,
+   "exports": [
+    "interface SuppressionImportPayload",
+    "function SuppressionImportDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "PROBLEMAS_VISIVEIS",
+     "value": "5"
+    }
+   ],
+   "doc": "E53 — importar a lista de supressão de uma planilha. A tela 06 só tinha \"Adicionar contato\" um por vez. Quem recebe a lista de opt-outs de um evento, de outro sistema ou do comercial precisa colar centenas de números. O arquivo é lido aqui (`talkxSuppressionFile`), o resumo é mostrado ANTES de grava …"
+  },
   "src/components/talkx/suppression/SuppressionReasonsDialog.tsx": {
    "path": "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
    "lines": 144,
@@ -373351,6 +373516,47 @@
     "function TalkXSuppressionLedgerDialog"
    ],
    "doc": "TalkXSuppressionLedgerDialog.tsx — \"Histórico da supressão\" (RPC talkx_suppression_list). A lista principal da tela mostra só quem ESTÁ na lista (`removed_at IS NULL`) e pagina no navegador. Este modal mostra os quatro recortes que o banco já sabe separar — na lista, expirados, removidos e todos — c …"
+  },
+  "src/components/talkx/suppression/talkxSuppressionFile.ts": {
+   "path": "src/components/talkx/suppression/talkxSuppressionFile.ts",
+   "lines": 161,
+   "exports": [
+    "const SUPPRESSION_FILE_MAX_BYTES",
+    "const SUPPRESSION_FILE_MAX_ROWS",
+    "interface SuppressionImportRow",
+    "function telefoneValido",
+    "function chaveDoTelefone",
+    "function parseSuppressionFile",
+    "interface SuppressionExportRow",
+    "function serializeSuppressionCsv",
+    "function baixarListaDeSupressao",
+    "function baixarModeloDeSupressao"
+   ],
+   "params": [
+    {
+     "name": "SUPPRESSION_FILE_MAX_BYTES",
+     "value": "2"
+    },
+    {
+     "name": "SUPPRESSION_FILE_MAX_ROWS",
+     "value": "500"
+    },
+    {
+     "name": "SUPPRESSION_PHONE_MIN_DIGITS",
+     "value": "10"
+    },
+    {
+     "name": "SUPPRESSION_PHONE_MAX_DIGITS",
+     "value": "15"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "telefoneValido",
+     "params": "valor: string",
+     "body": "const d = valor.replace(/\\D/g, ''); return d.length >= SUPPRESSION_PHONE_MIN_DIGITS && d.length <= SUPPRESSION_PHONE_MAX_DIGITS;"
+    }
+   ]
   },
   "src/components/talkx/suppression/talkxSuppressionLedger.ts": {
    "path": "src/components/talkx/suppression/talkxSuppressionLedger.ts",
@@ -373396,6 +373602,27 @@
     "recorte sem ninguém mostra o vazio, não a lista",
     "banco negando (42501) manda falar com o administrador",
     "fechado não consulta o banco"
+   ]
+  },
+  "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts": {
+   "path": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "doc": "E53 — planilha da lista de supressão. O que o inventário cobrava: a importação em massa só existia um contato por vez, e não havia como tirar a lista da tela. Aqui fica travado o contrato do arquivo: cabeçalho em português ou inglês, separador do Excel pt-BR (`;`) e do americano (`,`), telefone com …",
+   "tests": [
+    "parseSuppressionFile",
+    "lê o cabeçalho em português e normaliza o telefone formatado",
+    "aceita cabeçalho em inglês e planilha separada por vírgula",
+    "aceita lista crua, uma linha por número, sem cabeçalho",
+    "marca telefone curto como inválido em vez de importar",
+    "marca o número repetido no próprio arquivo",
+    "ignora linha em branco e devolve lista vazia para arquivo vazio",
+    "serializeSuppressionCsv",
+    "exporta com cabeçalho, ",
+    "protege célula com ponto e vírgula e achata quebra de linha",
+    "telefoneValido / chaveDoTelefone",
+    "exige 10 a 15 dígitos",
+    "compara pelo DDD + número, com ou sem o 55 na frente"
    ]
   },
   "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts": {
@@ -445716,7 +445943,7 @@
   },
   "supabase/functions/talkx-data-jobs/index.test.ts": {
    "path": "supabase/functions/talkx-data-jobs/index.test.ts",
-   "lines": 198,
+   "lines": 223,
    "is_test": true,
    "rule_comments": [
     "* Fake mínimo do client Supabase: só os métodos usados pelo handler. */"
@@ -445729,6 +445956,7 @@
     "job desativado nao varre nada",
     "job dentro do intervalo devolve not_due sem tocar o banco",
     "job vencido varre os vinculos e grava atributos na projecao",
+    "pagina crm_contact_links pela coluna real (linked_at, nao created_at)",
     "sem configuracao do CRM externo nao grava e nao falha",
     "isJobDue: nunca executou roda; dentro do ciclo nao",
     "buildAttributeRows: vinculo quebrado no CRM nao derruba o lote",
@@ -445737,7 +445965,7 @@
   },
   "supabase/functions/talkx-data-jobs/index.ts": {
    "path": "supabase/functions/talkx-data-jobs/index.ts",
-   "lines": 266,
+   "lines": 268,
    "exports": [
     "const SYNC_BATCH_SIZE",
     "const MAX_BATCHES",
@@ -445779,8 +446007,8 @@
      "last_finished_at"
     ],
     "crm_contact_links": [
-     "created_at",
      "external_contact_id",
+     "linked_at",
      "zapp_contact_id"
     ],
     "contacts": [
@@ -445813,7 +446041,8 @@
     }
    ],
    "rule_comments": [
-    "* Tetos de segurança de uma invocação: varredura enorme para no prazo do cron. */"
+    "* Tetos de segurança de uma invocação: varredura enorme para no prazo do cron. */",
+    "O filtro do cursor precisa entrar ANTES do `limit`, que fecha a promise."
    ],
    "uses_service_role": true
   },
@@ -458644,10 +458873,39 @@
   }
  },
  "git": {
-  "sha": "d5fc6b85ef7a105e08ca176aecc5bcab844fac26",
+  "sha": "1985fcd37348fa2398b3b7b7f59f94774088453e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1985fcd3",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)",
+    "files": [
+     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
+     "docs/pendencias/ca-digo-morto-de-ui-c16.md",
+     "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
+     "docs/talkx/ESTADOS.md",
+     "docs/talkx/PARIDADE.md",
+     "src/components/contacts/ContactDetailPanel.tsx",
+     "src/components/contacts/__tests__/ContactDetailPanel.activity.test.tsx",
+     "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx",
+     "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
+     "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
+     "src/components/talkx/TalkXSuppression.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+     "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+     "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+     "src/components/talkx/suppression/talkxSuppressionFile.ts",
+     "src/components/talkx/talkxTemplateFile.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/talkx-data-jobs/index.test.ts",
+     "supabase/functions/talkx-data-jobs/index.ts"
+    ]
+   },
    {
     "sha": "d5fc6b85",
     "date": "2026-12-09",
@@ -459611,228 +459869,20 @@
      "src/pages/admin-telemetria/AudioRepairPanel.tsx",
      "src/pages/admin-telemetria/__tests__/AudioRepairPanel.test.tsx"
     ]
-   },
-   {
-    "sha": "8e05fae2",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Tarefas passa a usar a cópia versionada do promo-tarefas, sem mudar comportamento (RB-007) (#3717)",
-    "files": [
-     ".promo-tarefas.lock",
-     "FEATURE_REGISTRY.md",
-     "bun.lock",
-     "docs/COMPLETE_SYSTEM_FEATURES.md",
-     "inventario/estado/rotas.json",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/check-promo-tarefas.mjs",
-     "scripts/ci/docs-design-drift.unit.mjs",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/promo-tarefas-vendor.unit.mjs",
-     "src/components/contacts/ContactCard.tsx",
-     "src/components/contacts/ContactListItem.tsx",
-     "src/components/contacts/ContactsTable.tsx",
-     "src/components/inbox/__tests__/ChatPanel.atalhos-busca.test.tsx",
-     "src/components/inbox/__tests__/ChatPanelHandlers.localizacao.test.tsx",
-     "src/components/inbox/__tests__/arquivos-ver-na-conversa.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatInputArea.limite-enter.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
-     "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx",
-     "src/components/inbox/chat/__tests__/handlers-audio-contrato-retorno-350a.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.assinatura-retry.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.audio.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.edicao-rejeitada.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.fila-serial.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.r2-inb-003.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.reply.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.sussurro.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
-     "src/components/inbox/chat/useChatPanelHandlers.ts",
-     "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
-     "src/components/inbox/contact-details/__tests__/PromessaTarefaRascunho.test.tsx",
-     "src/components/inbox/tabs/Crm360Tab.tsx",
-     "src/components/inbox/tabs/NotesTab.error-save.test.tsx",
-     "src/components/inbox/tabs/NotesTab.tsx",
-     "src/components/inbox/tabs/TasksTab.tsx",
-     "src/components/inbox/tabs/__tests__/Crm360Tab.test.tsx",
-     "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
-     "src/components/inbox/tabs/__tests__/TasksTab.test.tsx",
-     "src/components/inbox/tabs/__tests__/fileActionButton.test.tsx",
-     "src/components/layout/Sidebar.tsx",
-     "src/components/layout/__tests__/Sidebar.test.tsx",
-     "src/components/layout/__tests__/idsMortosNaNavegacao.test.tsx",
-     "src/components/notifications/ReminderNotification.tsx",
-     "src/components/notifications/__tests__/NotificationItem.test.tsx",
-     "src/components/onboarding/__tests__/OnboardingChecklist.a11y.test.tsx",
-     "src/components/onboarding/__tests__/defaultTourSteps.alvos.test.tsx",
-     "src/hooks/assistant/useContactAgenda.ts",
-     "src/hooks/chat/useNextBestAction.ts",
-     "src/hooks/system/__tests__/useDocumentBadge.formato.test.ts",
-     "src/integrations/promo-tarefas/__tests__/TasksModule.atalhosDeModo.test.tsx",
-     "src/integrations/promo-tarefas/__tests__/zen.tarefas.test.tsx",
-     "src/integrations/promo-tarefas/index.ts",
-     "src/pages/__tests__/SLADashboard.sidebar-navegacao.test.tsx",
-     "src/pages/lazyViews.ts",
-     "src/vendor/promo-tarefas/adapter.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseConversationTasks.ts",
-     "src/vendor/promo-tarefas/components/tasks/TasksEmptyState.tsx",
-     "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.coerencia.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.criacao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.descarte.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.destino.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.integracao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.lembrete.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.otimista.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.prazo.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.previa.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.responsivo.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.responsivoEQuickAdd.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.rodape.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/QuickAdd.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/QuickAddCompacto.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksAgendaMode.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksBoardMode.a11y.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksBoardMode.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksListMode.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.entrada.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.gutter.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemCard.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.fuso.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.integracao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.painel.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.planejamento.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.rodape.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/agendaGroups.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/barraCapturaDisposicao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/cabecalhoNovaTarefa.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/cardAcoes.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/contagensReaisVsFiltradas.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/contratosVisiveis.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/etapa100FaixaCompactaAbasD3.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/kpiDependencias.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/kpiStripTarefas.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/movimentoEContraste.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/newTaskDialog.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/prazoCompleto.test.ts",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/primitivosCompartilhados.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroArrastarTecladoRolagem.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroCapturaConcluidoToggleVazios.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroResponsivoAbas.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/taskComponents.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/agenda/TasksAgendaMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/BoardColumn.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/MoveToMenu.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/TasksBoardMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/BoardColumn.politica-coluna.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/BoardColumn.subtitulo-limite.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/resolveDragEnd.limites.test.ts",
-     "src/vendor/promo-tarefas/components/tasks/board/boardInteracao.ts",
-     "src/vendor/promo-tarefas/components/tasks/board/resolveDragEnd.ts",
-     "src/vendor/promo-tarefas/components/tasks/list/TasksListMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/list/prazoCompleto.ts",
-     "src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/AgingDot.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/BoardColumnSkeleton.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactAvatar.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactCombobox.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/DateLabel.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/DueChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ModeSwitcher.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/NewTaskDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/PriorityChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/PriorityPill.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/QuickAdd.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/RemindChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/StatusPill.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TaskCheckbox.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksFilterBar.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksHeaderMenu.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksKpiStrip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksUiContext.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemCard.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemCardSkeleton.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemSheet.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/cardActions.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/localDateTime.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/CoerenciaLembrete.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/DestinationBlock.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/InfoBox.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/NewTaskFooter.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/PrazoField.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/PrioritySegment.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/RemindField.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/TaskPreview.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/TaskTitleField.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/rascunhoDaCaptura.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PainelRodape.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PlanejamentoSection.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/painel.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/planejamento.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/rodape.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/tasksUi.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useMyWorkItems.idempotencia.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useMyWorkItems.paginacao.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useMyWorkItems.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useTasksFilters.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useWorkItemDraft.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useWorkItemNotifications.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemAggregates.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemBoardGroups.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemFilters.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemFormat.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemMachine.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemPresets.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useMyTasks.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useMyWorkItems.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useTasksFilters.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useWorkItemDraft.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useWorkItemNotifications.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItem.types.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemAggregates.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemBoardGroups.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemFilters.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemFormat.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemLabels.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemMachine.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemPresets.ts",
-     "src/vendor/promo-tarefas/hospedeiro/PageHeader.tsx",
-     "src/vendor/promo-tarefas/hospedeiro/contactService.ts",
-     "src/vendor/promo-tarefas/hospedeiro/logger.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useContactsSearch.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useNavigationHistory.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useNotifications.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useSendProduct.ts",
-     "src/vendor/promo-tarefas/index.ts",
-     "src/vendor/promo-tarefas/lib/avatar-colors.ts",
-     "src/vendor/promo-tarefas/lib/calls/phone.ts",
-     "src/vendor/promo-tarefas/lib/fetchAllRows.ts",
-     "src/vendor/promo-tarefas/lib/formatters.ts",
-     "src/vendor/promo-tarefas/lib/localDay.ts",
-     "src/vendor/promo-tarefas/lib/motion.ts",
-     "src/vendor/promo-tarefas/lib/secureRandom.ts",
-     "src/vendor/promo-tarefas/lib/undoToast.ts",
-     "src/vendor/promo-tarefas/test/cssDoHospedeiro.ts",
-     "src/vendor/promo-tarefas/test/mocks/supabase.ts",
-     "src/vendor/promo-tarefas/test/mocks/tarefas.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    6
+   ],
    [
     "supabase/schema-catalog.json",
     5
    ],
    [
-    "supabase/deployment-manifest.json",
-    5
+    "docs/talkx/ESTADOS.md",
+    4
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -459855,12 +459905,32 @@
     4
    ],
    [
-    "docs/talkx/ESTADOS.md",
+    ".github/workflows/ci.yml",
     3
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "docs/pendencias/ca-digo-morto-de-ui-c16.md",
+    2
+   ],
+   [
+    "src/components/talkx/TalkXSuppression.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/talkx-data-jobs/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/talkx-data-jobs/index.ts",
+    2
    ],
    [
     "src/components/talkx/TalkXCampaignPaused.tsx",
@@ -459880,30 +459950,6 @@
    ],
    [
     "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
-    2
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
-    2
-   ],
-   [
-    "scripts/db-audit/known-violations.json",
-    2
-   ],
-   [
-    "supabase/schema-manifest.json",
-    2
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    2
-   ],
-   [
-    "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
-    2
-   ],
-   [
-    "docs/agentes/vercel-deploy.md",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5fc6b85ef` · branch `main` · 2026-12-09 04:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1985fcd373` · branch `main` · 2026-12-09 05:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -405,7 +405,6 @@
 | coluna | coluna `relationship_stage` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `sentiment` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `source` usada no código não existe no schema de `contacts` |  |
-| coluna | coluna `created_at` usada no código não existe no schema de `crm_contact_links` |  |
 | coluna | coluna `is_new` usada no código não existe no schema de `products` |  |
 | coluna | coluna `novelty_expires_at` usada no código não existe no schema de `products` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
