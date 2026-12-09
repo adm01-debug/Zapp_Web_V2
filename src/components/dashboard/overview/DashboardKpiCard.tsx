@@ -62,7 +62,9 @@ interface KpiBarsProps {
   size?: KpiSize;
 }
 
-function KpiBars({ bars, color, size = 'compact' }: KpiBarsProps) {
+// Exportado para as telas que montam os próprios cartões (Relatório da Campanha)
+// desenharem o mesmo sparkline sem duplicar a geometria.
+export function KpiBars({ bars, color, size = 'compact' }: KpiBarsProps) {
   const reducedMotion = useReducedMotion();
   const dims = chartDims[size];
   if (!bars) return <div style={{ width: dims.w, height: dims.h }} className="shrink-0" data-testid="kpi-bars-empty" />;

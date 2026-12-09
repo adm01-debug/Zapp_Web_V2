@@ -8,6 +8,8 @@ import { ChevronLeft, Pause, Play, RefreshCw, Square } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useTalkX, type TalkXCampaign } from '@/hooks/integrations/useTalkX';
+import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
+import { useTalkXSegmentProgress } from '@/hooks/integrations/useTalkXSegmentProgress';
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
 import {
   AlertCard, IconTile, TalkXEmptyState, TalkXQueryBoundary, TalkXSkeletonRows,
@@ -21,6 +23,7 @@ import {
 } from './useTalkXLifecycle';
 import { TalkXSentSummaryChart } from './tracking/TalkXSentSummaryChart';
 import { TalkXKeyMetricsCard } from './tracking/TalkXKeyMetricsCard';
+import { TalkXCampaignPausedOverview } from './tracking/TalkXCampaignPausedOverview';
 import {
   SUMMARY_WINDOWS,
   buildSentSummaryPoints,
@@ -98,6 +101,29 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
   // Best-effort por fonte: o painel nunca apaga o cabeçalho nem as ações; fonte
   // indisponível vira série vazia / métricas da linha / valores sem comparativo.
   const [summaryWindow, setSummaryWindow] = useState<TalkXSummaryWindow>('24h');
+  // X158 — filtro de público da Visão Geral. `null` = "Todos os segmentos" (o
+  // painel recebe `p_segment_id = NULL`, a campanha inteira).
+  const [segmentId, setSegmentId] = useState<string | null>(null);
+  const overviewPanel = useTalkXMonitorPanel(campaign?.id, { segmentId, refetchInterval: false });
+  const segmentProgress = useTalkXSegmentProgress(campaign?.id);
+  const segmentNamesQuery = useQuery({
+    queryKey: ['talkx-paused-queue-segment', campaign?.id ?? null],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('talkx_campaign_queue_by_segment', {
+        p_campaign_id: campaign?.id ?? '',
+      });
+      if (error) throw error;
+      const rows = (data as unknown as { by_segment?: Array<{ segment_id: string | null; segment_name: string }> } | null)
+        ?.by_segment ?? [];
+      return Object.fromEntries(
+        rows
+          .filter((row) => row.segment_id && row.segment_name)
+          .map((row) => [row.segment_id as string, row.segment_name]),
+      );
+    },
+    enabled: !!campaign,
+    staleTime: 60_000,
+  });
   const panelsQuery = useQuery({
     queryKey: ['talkx-paused-panels', campaign?.id ?? null, summaryWindow],
     queryFn: async () => {
@@ -214,6 +240,19 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
                 : campaign.paused_at ? `Pausada em ${fmtDateTime(campaign.paused_at)}` : 'Pausada sem data registrada'}
             </p>
           </AlertCard>
+
+          {/* Visão Geral (X158): 4 KPIs por audiência, anel de 3 fatias e card de segmentos */}
+          <TalkXCampaignPausedOverview
+            campaign={campaign}
+            spark={overviewPanel.panel?.spark ?? null}
+            segments={segmentProgress.data}
+            segmentNames={segmentNamesQuery.data}
+            segmentsLoading={segmentProgress.isLoading}
+            segmentsError={segmentProgress.isError}
+            onRetrySegments={() => { void segmentProgress.refetch(); }}
+            segmentId={segmentId}
+            onSegmentChange={setSegmentId}
+          />
 
           {/* Painéis de acompanhamento (X160): série real do painel + benchmarks */}
           <TalkXSentSummaryChart

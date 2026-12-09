@@ -10,7 +10,7 @@
 // desenha linha (nas geometrias menores a mesma ausência aparece como "—").
 import type { ReactNode } from 'react';
 import {
-  AlertTriangle, CheckCircle2, Clock, MessageSquareReply, ShieldOff, Zap,
+  AlertTriangle, CheckCircle2, Clock, ListOrdered, MessageSquareReply, ShieldOff, Users, Zap,
 } from 'lucide-react';
 import { DashboardKpiCard, type KpiDelta } from '@/components/dashboard/overview/DashboardKpiCard';
 import { fmtInt } from '../talkxShared';
@@ -51,12 +51,17 @@ export interface TalkXLiveKpiPanel {
   /** Tempo decorrido da campanha — a tela 12 já mostrava "N min decorridos" no cartão Restantes. */
   elapsed_minutes?: number | null;
   spark?: TalkXLiveKpiSpark;
+  /**
+   * X158 — segmentos da campanha (RPC X142: `total_segments` / `pending_segments`).
+   * Sem o bloco, o cartão "Segmentos Pendentes" não entra na faixa (A9).
+   */
+  segments?: { total: number; pending: number } | null;
 }
 
 export interface TalkXLiveKpiRowProps {
   panel: TalkXLiveKpiPanel;
-  /** tela11 = Monitor ao Vivo; tela12 = Campanha em Andamento. */
-  variant: 'tela11' | 'tela12';
+  /** tela11 = Monitor ao Vivo; tela12 = Campanha em Andamento; tela13 = Campanha Pausada. */
+  variant: 'tela11' | 'tela12' | 'tela13';
   /** Tela 11: clique na linha "N a confirmar" filtra a tabela de destinatários. */
   onFilterOutcomeUnknown?: () => void;
 }
@@ -101,7 +106,102 @@ function neutral(text: string | null): KpiDelta {
   return text === null ? null : { text, tone: 'muted' };
 }
 
+/**
+ * "67% da audiência" — processados sobre a audiência. Sem audiência conhecida não
+ * existe porcentagem: a linha do cartão simplesmente não é desenhada (regra A9).
+ */
+function audienceText(count: number, audience: number | null): string | null {
+  if (audience === null || audience <= 0) return null;
+  return `${Math.round((count / audience) * 100)}% da audiência`;
+}
+
+// X158 — a tela 13 (Campanha Pausada) conta por audiência, não por fluxo ao vivo:
+// os quatro cartões mostram quanto da base já foi processado e quantos públicos
+// ainda não começaram. A série de mini-barras continua sendo a do painel.
+function pausedCards(panel: TalkXLiveKpiPanel): ReactNode[] {
+  const audience = panel.audience ?? null;
+  const outcomeUnknown = panel.outcome_unknown ?? 0;
+  const processed = panel.sent + panel.failed + outcomeUnknown;
+  const remaining = audience === null ? 0 : Math.max(0, audience - processed);
+
+  const cards: ReactNode[] = [
+    <DashboardKpiCard
+      key="audiencia"
+      testid="talkx-kpi-audiencia"
+      size="hero"
+      index={0}
+      label="Destinatários Totais"
+      value={audience === null ? '—' : fmtInt(audience)}
+      delta={audience === null ? null : { text: '100% da audiência', tone: 'muted' }}
+      tile="blue"
+      icon={Users}
+      bars={sparkOf(panel.spark?.sent)}
+      barsColor="blue"
+    />,
+    <DashboardKpiCard
+      key="processados"
+      testid="talkx-kpi-processados"
+      size="hero"
+      index={1}
+      label="Processados (Concluídos)"
+      value={audience === null ? '—' : fmtInt(processed)}
+      delta={neutral(audienceText(processed, audience))}
+      tile="green"
+      icon={CheckCircle2}
+      bars={sparkOf(panel.spark?.delivered)}
+      barsColor="green"
+    />,
+    <DashboardKpiCard
+      key="restantes"
+      testid="talkx-kpi-restantes"
+      size="hero"
+      index={2}
+      label="Restantes na Fila"
+      value={audience === null ? '—' : fmtInt(remaining)}
+      delta={neutral(audienceText(remaining, audience))}
+      tile="amber"
+      icon={Clock}
+      bars={sparkOf(panel.spark?.remaining)}
+      barsColor="amber"
+      footer={audience !== null && audience > 0 ? (
+        <RemainingBar processed={processed} audience={audience} />
+      ) : undefined}
+    />,
+  ];
+
+  if (panel.segments) {
+    cards.push(
+      <DashboardKpiCard
+        key="segmentos-pendentes"
+        testid="talkx-kpi-segmentos-pendentes"
+        size="hero"
+        index={3}
+        label="Segmentos Pendentes"
+        value={fmtInt(panel.segments.pending)}
+        delta={neutral(`de ${fmtInt(panel.segments.total)} segmentos`)}
+        tile="violet"
+        icon={ListOrdered}
+        bars={null}
+        barsColor="violet"
+      />,
+    );
+  }
+
+  return cards;
+}
+
 export function TalkXLiveKpiRow({ panel, variant, onFilterOutcomeUnknown }: TalkXLiveKpiRowProps) {
+  if (variant === 'tela13') {
+    return (
+      <div
+        data-testid="talkx-live-kpi-row"
+        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"
+      >
+        {pausedCards(panel)}
+      </div>
+    );
+  }
+
   const tela12 = variant === 'tela12';
   const audience = panel.audience ?? null;
   const optOuts = panel.opt_outs ?? null;
