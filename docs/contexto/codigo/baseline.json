@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9993eebe7114b1bb1059d3339da54f9650563f3",
+  "commit": "60a56ade8b24bf6a31c88a7716a9c347a75f4bdf",
   "branch": "main",
-  "data_commit": "2026-12-10T09:20:47Z",
+  "data_commit": "2026-12-10T09:38:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "60a56ade",
+    "data": "2026-12-10",
+    "assunto": "fix(talkx): sync automático passa a propagar city/state (X056) (#3795)"
+   },
    {
     "sha": "f9993eeb",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "6cfedcff",
     "data": "2026-12-09",
     "assunto": "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)"
-   },
-   {
-    "sha": "1985fcd3",
-    "data": "2026-12-09",
-    "assunto": "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)"
    }
   ],
   "arquivos_mudados_7d": 1325,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15372,
   "arquivos_codigo": 5570,
-  "linhas_codigo": 1022555,
+  "linhas_codigo": 1022576,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -832,7 +832,7 @@
   },
   "supabase/functions": {
    "arquivos": 471,
-   "linhas": 142679
+   "linhas": 142700
   },
   "tailwind.config.ts": {
    "arquivos": 1,

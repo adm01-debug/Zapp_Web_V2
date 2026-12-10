@@ -26819,11 +26819,11 @@
   {
    "arquivo": "supabase/functions/talkx-data-jobs/index.test.ts",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 320,
    "testa": [
     "supabase/functions/talkx-data-jobs/index.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "supabase/functions/talkx-link/index.test.ts",

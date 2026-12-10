@@ -3053,7 +3053,7 @@
    "nome": "talkx-data-jobs",
    "entrada": "supabase/functions/talkx-data-jobs/index.ts",
    "arquivos": 1,
-   "linhas": 269,
+   "linhas": 271,
    "verify_jwt": true,
    "metodos": [
     "POST"

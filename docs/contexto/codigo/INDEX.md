@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9993eebe7114b1bb1059d3339da54f9650563f3` (2026-12-10T09:20:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `60a56ade8b24bf6a31c88a7716a9c347a75f4bdf` (2026-12-10T09:38:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15372 |
 | arquivos_codigo | 5570 |
-| linhas_codigo | 1022555 |
+| linhas_codigo | 1022576 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -427,15 +427,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102070 nós · 173824 arestas · 9311 comunidades · grafo do commit `f9993eeb`
+- 102070 nós · 173824 arestas · 9311 comunidades · grafo do commit `60a56ade`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), cn (1374), lucide-react (1280), react (1134), TalkXCampaignWizard.tsx (1086), TalkXSuppression.tsx (968), vitest (868), ref_node_fs (557), ref_https (522), validation.ts (450), DashboardView.tsx (419), inspect.ts (334)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (37)
+- supabase/deployment-manifest.json (38)
 - docs/DB-INVENTORY.md (35)
-- ESTADO.md (31)
+- ESTADO.md (30)
 - docs/talkx/ESTADOS.md (29)
 - docs/pendencias/_ordem.md (21)
 - src/integrations/supabase/types.ts (16)
@@ -572,6 +572,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `60a56ade` fix(talkx): sync automático passa a propagar city/state (X056) (#3795)
 - 2026-12-10 `f9993eeb` feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)
 - 2026-12-10 `56288497` fix(talkx): paginação do sync de atributos não perde vínculos empatados (#3786)
 - 2026-12-10 `79e29fbc` test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)
@@ -586,7 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `dee4d1fe` fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)
 - 2026-12-09 `bada3fac` feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)
 - 2026-12-09 `120900b4` docs(auditoria): registro da medição das 4.455 branches locais (#3765)
-- 2026-12-09 `feed9d7c` fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
