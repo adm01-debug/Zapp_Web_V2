@@ -15,7 +15,7 @@ Lote Singu com campos novos.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Cargo, depto, apelido, último pedido, ativo
 - **Existe hoje** (evidência da auditoria): contactLookupBatch devolve 8 campos (useExternalContact360Batch.ts)
-- **Falta**: Campos novos no lote
+- **Falta**: Campos novos no lote (reverificado 10/12/2026 — item duplicado de CT-023, mesmo texto. `CRMBatchResult` só tem 8 campos vindos do Singu; os planejados não existem na origem externa. Decisão do dono: pedido formal ao Singu (CT-111).)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

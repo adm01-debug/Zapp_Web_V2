@@ -1,6 +1,6 @@
 # IA-122 — Limites de áudio
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Limites de áudio.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: MIME, tamanho, duração
 - **Existe hoje** (evidência da auditoria): 5 MiB inline (_shared/ai-audio-input.ts:38), 25 MiB STT
-- **Falta**: Duração/canais
+- **Falta**: ~~Duração/canais~~ — `ai-audio-metadata.ts` lê duração/canais/taxa direto dos bytes (WAV/MP3); `ai-audio-input.ts` recusa `AUDIO_TOO_LONG` (>10min) e `AUDIO_FORMAT_UNSUPPORTED` (>2 canais) antes de pagar o provedor. 9/9 testes passando (`ai-audio-metadata.test.ts`, rodado nesta sessão).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -13,6 +13,8 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | Auditoria A11Y Dashboard (Y16) | 14 | 3 | 0 | 2 | 0 | 9 | 0 |
 | **Total** | **245** | **135** | **45** | **39** | **7** | **19** | **0** |
 
+> Nota 09/12/2026: as linhas marcadas "conferido 09/12" foram reconferidas contra a `main`; o placar acima não foi recalculado.
+
 ## Pendências (não implementadas ou parciais, bloqueadas, não verificáveis)
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |
 |---|---|---|---|---|---|---|
@@ -39,7 +41,7 @@ Observação: o plano WIDE, o Navy e os STATUS do redesign não foram relidos li
 | DASH-008 | Períodos padronizados (SP) | PARCIAL | PARCIAL | Os hooks ainda usam o relógio local: `useAIStats.ts:66-68` (`subDays`) e `useSLAMetrics.ts:61-63` (`startOfDay`). | Fuso único `America/Sao_Paulo`. | P2 |
 | DASH-027/028/029 | Instante de referência, filtros, média × mediana | PARCIAL (3) | PARCIAL | O fim do período agora chega à KPI (`DashboardView.tsx:118-121`) e existe a assinatura `dashboard_kpi(p_from,p_until,…)` ao vivo (`dashboard_kpi__37292448b58a30e5.sql:1`). Os demais cards seguem sem um corte único. | Completar nos outros cards. | P2 |
 | DASH-026/030 | Limites de dashboard_kpi; integridade temporal | NÃO VERIFICÁVEL (2) | NÃO VERIFICÁVEL | Há migration nova `20261026210000_dashboard_kpi_periodo_aditivo.sql`; os limites não foram auditados. | Auditar `p_from`/`p_until` extremos. | P3 |
-| DASH-031 | SLA agregado no servidor | PARCIAL | PARCIAL | Ainda é leitura paginada no cliente (`useSLAMetrics.ts:87-97`). | RPC de agregação. | P2 |
+| DASH-031 | SLA agregado no servidor | IMPLEMENTADO (conferido 09/12) | PARCIAL | `useSLAMetrics` não pagina mais no cliente: chama a RPC `sla_first_response_metrics` (`src/hooks/sla/useSLAMetrics.ts:102-104`), criada em `supabase/migrations/20261204091000_dash031_sla_metricas_agregadas.sql`; só `profiles` é lido à parte, para nome/avatar (`:104`). RPC presente no banco oficial (consulta a `pg_proc` em 09/12) | — | P2 |
 | DASH-033 | Análises/sentimento agregados | PARCIAL | PARCIAL | A aba Sentimento usa a RPC `sentiment_trend` (`src/hooks/dashboard/useSentimentTrend.ts`). A aba IA lê linhas sem paginação (`src/hooks/analytics/useAIStats.ts:70-83`): o total trava em 1.000. | RPC também para `useAIStats`/`useAIInsights`. | P2 |
 | DASH-034 | NPS sem teto de 500 | PARCIAL (rótulo honesto, teto mantido) | NÃO IMPLEMENTADO | `NPS_SURVEY_LIMIT = 500` (`src/hooks/business/useNPSSurveys.ts:34,68`). Agora avisa "baseado nas últimas 500 respostas" (`SatisfactionMetrics.tsx:111`). | Agregação no servidor. | P2 |
 | DASH-035 | Heatmaps agregados no banco | PARCIAL (sem corte em 1.000, mas lê tudo no cliente) | NÃO IMPLEMENTADO | `fetchAllRows` paginado sobre `messages` de até 365 dias (`ActivityHeatmap.tsx:68-74`; trava em 100 mil linhas sem aviso, `src/lib/fetchAllRows.ts:37-48`). | RPC de buckets dia/hora. | P2 |

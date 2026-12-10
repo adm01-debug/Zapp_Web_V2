@@ -3,22 +3,11 @@ import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { TestQueryWrapper } from '@/test/mocks/queryClient';
 
-const mockThen = vi.fn();
-const mockOrder = vi.fn().mockReturnThis();
-const mockSelect = vi.fn().mockReturnThis();
+const mockRpc = vi.fn();
+const mockFrom = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    from: vi.fn(() => ({
-      select: mockSelect,
-      gte: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
-      limit: vi.fn().mockReturnThis(),
-      order: mockOrder,
-      range: vi.fn().mockReturnThis(),
-      then: mockThen,
-    })),
-  },
+  supabase: { rpc: (...args: unknown[]) => mockRpc(...args), from: (...args: unknown[]) => mockFrom(...args) },
 }));
 
 import { ConversationHeatmap } from '../ConversationHeatmap';
@@ -26,9 +15,7 @@ import { ConversationHeatmap } from '../ConversationHeatmap';
 describe('ConversationHeatmap — acessibilidade do filtro (N-091)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockThen.mockImplementation((resolve: unknown) =>
-      Promise.resolve((resolve as (v: { data: unknown[]; error: null }) => unknown)({ data: [], error: null })),
-    );
+    mockRpc.mockResolvedValue({ data: [], error: null });
   });
 
   it('getByRole acha o combobox Período pelo nome acessível', async () => {

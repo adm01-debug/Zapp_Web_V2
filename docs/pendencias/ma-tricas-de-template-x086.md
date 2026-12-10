@@ -1,6 +1,6 @@
 # X086 — Métricas de template
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -15,7 +15,7 @@ Métricas de template.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Desempenho/usos/KPIs/sugestões
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: 4 RPCs
+- **Falta**: ~~4 RPCs~~ — `talkx_template_metrics`/`talkx_template_library_kpis` (PR #2833) e `talkx_template_stats`/`talkx_template_library_stats` (PR #3254) existem e estão aplicadas em produção, confirmado ao vivo via `pg_proc`. Integração ponta a ponta: `useTalkXTemplateStats.ts` → `TalkXTemplates.tsx`/`TalkXTemplateEditor.tsx`.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
