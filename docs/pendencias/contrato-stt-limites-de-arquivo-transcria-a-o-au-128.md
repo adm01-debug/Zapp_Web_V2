@@ -1,6 +1,6 @@
 # 128 — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (10/12/2026) — reverificado nesta sessão
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.3 Voz / ElevenLabs (fronteira com a área IA — dono principal: IA)
 
@@ -15,7 +15,7 @@ Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálo
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: —
 - **Existe hoje** (evidência da auditoria): Não auditado em profundidade nesta área
-- **Falta**: —
+- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): Tudo em `main` (HEAD bada3fac7e5, 2026-12-09), não em PR aberta — busca em PRs por "stt|transcri|eleven|diariz|audio.event|sts" não achou nada recente, ou seja isto não é entrega recém-mergeada, é código já existente que a auditoria de 12/10 não tinha olhado a fundo ("Não…
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
