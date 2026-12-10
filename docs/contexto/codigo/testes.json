@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3073,
+ "total": 3074,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2768
+  "unit": 2769
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 264
+   "arquivos": 265
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1101,6 +1101,13 @@
     "supabase/functions/_shared/crm-integration-contract.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/dashboard-readme-drift.unit.mjs",

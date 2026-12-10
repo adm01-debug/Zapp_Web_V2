@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "60a56ade8b24bf6a31c88a7716a9c347a75f4bdf",
+  "commit": "0a3b2a768b45bb745e32ff109b8a96566ae5a0cb",
   "branch": "main",
-  "data_commit": "2026-12-10T09:38:56Z",
+  "data_commit": "2026-12-10T09:53:43Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a3b2a76",
+    "data": "2026-12-10",
+    "assunto": "fix(dashboard): restaura myActive = open em dashboard_contact_counts (#3774)"
+   },
    {
     "sha": "60a56ade",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "ad53e004",
     "data": "2026-12-09",
     "assunto": "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)"
-   },
-   {
-    "sha": "6cfedcff",
-    "data": "2026-12-09",
-    "assunto": "feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)"
    }
   ],
-  "arquivos_mudados_7d": 1325,
+  "arquivos_mudados_7d": 1327,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 294
+    "mudancas": 292
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-catalog.json",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
+    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15372,
-  "arquivos_codigo": 5570,
-  "linhas_codigo": 1022576,
+  "arquivos_total": 15374,
+  "arquivos_codigo": 5571,
+  "linhas_codigo": 1022636,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,9 +326,9 @@
   "hooks": 604,
   "edge_functions": 95,
   "tabelas": 238,
-  "migrations": 1261,
+  "migrations": 1262,
   "cron_jobs": 49,
-  "testes": 3073,
+  "testes": 3074,
   "workflows": 26,
   "scripts": 467,
   "docs_md": 4017
@@ -647,8 +647,8 @@
    "linhas": 89
   },
   "scripts/ci": {
-   "arquivos": 234,
-   "linhas": 50936
+   "arquivos": 235,
+   "linhas": 50996
   },
   "scripts/db": {
    "arquivos": 2,

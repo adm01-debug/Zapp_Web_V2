@@ -5,9 +5,9 @@
   "linguagens": [
    "TypeScript (4912)",
    "Markdown (4017)",
-   "SQL (3168)",
+   "SQL (3169)",
    "JSON (1940)",
-   "JavaScript (537)",
+   "JavaScript (538)",
    "Shell (264)",
    "Python (125)",
    "YAML (43)"
@@ -1341,7 +1341,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Zapp_Web_V2",
-   "linhas": 714
+   "linhas": 715
   },
   {
    "arquivo": "docs/BACKUP-RECOVERY-STRATEGY.md",

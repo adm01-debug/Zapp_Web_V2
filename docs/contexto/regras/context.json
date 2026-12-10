@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "60a56ade8b24bf6a31c88a7716a9c347a75f4bdf",
+  "sha": "0a3b2a768b45bb745e32ff109b8a96566ae5a0cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 09:40 UTC",
-  "files_total": 15221,
-  "code_files": 8711,
-  "code_lines": 1316339
+  "generated_at": "2026-12-10 09:55 UTC",
+  "files_total": 15223,
+  "code_files": 8713,
+  "code_lines": 1316513
  },
  "version": "1.3.2",
- "facts_hash": "909f582f9ad11164",
+ "facts_hash": "af90288eed0f4551",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,10 +368,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3168,
+   ".sql": 3169,
    ".tsx": 2686,
    ".ts": 2221,
-   ".mjs": 509,
+   ".mjs": 510,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -29246,7 +29246,7 @@
     "args": "p_since timestamptz DEFAULT NULL, p_until timestamptz DEFAULT NULL, p_queue uuid DEFAULT NULL, p_agent uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261206235500_dash013_dash051_contagens_convivem.sql",
+    "src": "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH effective AS MATERIALIZED ( SELECT public.is_admin_or_supervisor(auth.uid()) AS is_staff, CASE WHEN public.is_admin_or_supervisor(auth.uid()) THEN p_agent ELSE public.get_profile_id_for_user(auth.uid()) END AS agent ), fila AS MATERIALIZED ( SELECT c.queue_id FROM contacts c WHERE c.deleted_at IS NULL AND c.assigned_to IS NULL AND c.queue_id IS NOT NULL AND c.conversation_status NOT IN ('resolved', 'archived') AND (p_queue IS NULL OR c.queue_id = p_queue) ), estoque AS MATERIALIZED ( SELECT c.id, c.queue_id, c.assigned_to, c.conversation_status FROM contacts c, effective e WHERE (p_queue IS NULL OR c.queue_id = p_queue) AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent) A …",
@@ -52134,6 +52134,7 @@
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
+   "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
    "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
@@ -83173,8 +83174,8 @@
   },
   {
    "module": "scripts",
-   "files": 519,
-   "lines": 109920,
+   "files": 520,
+   "lines": 109980,
    "tables": [
     "a",
     "alem_do_limite",
@@ -83392,9 +83393,9 @@
     "scripts/ci/contexto-indice.unit.mjs",
     "scripts/ci/contexto-publicacao.unit.mjs",
     "scripts/ci/crm-integration-contract.unit.mjs",
+    "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
     "scripts/ci/dashboard-readme-drift.unit.mjs",
-    "scripts/ci/db-guard-confiabilidade.unit.mjs",
-    "scripts/ci/db-inventory-doc.unit.mjs"
+    "scripts/ci/db-guard-confiabilidade.unit.mjs"
    ]
   },
   {
@@ -85208,8 +85209,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1261,
-   "lines": 132558,
+   "files": 1262,
+   "lines": 132672,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -259987,7 +259988,7 @@
     "args": "p_since timestamptz DEFAULT NULL, p_until timestamptz DEFAULT NULL, p_queue uuid DEFAULT NULL, p_agent uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261206235500_dash013_dash051_contagens_convivem.sql",
+    "src": "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH effective AS MATERIALIZED ( SELECT public.is_admin_or_supervisor(auth.uid()) AS is_staff, CASE WHEN public.is_admin_or_supervisor(auth.uid()) THEN p_agent ELSE public.get_profile_id_for_user(auth.uid()) END AS agent ), fila AS MATERIALIZED ( SELECT c.queue_id FROM contacts c WHERE c.deleted_at IS NULL AND c.assigned_to IS NULL AND c.queue_id IS NOT NULL AND c.conversation_status NOT IN ('resolved', 'archived') AND (p_queue IS NULL OR c.queue_id = p_queue) ), estoque AS MATERIALIZED ( SELECT c.id, c.queue_id, c.assigned_to, c.conversation_status FROM contacts c, effective e WHERE (p_queue IS NULL OR c.queue_id = p_queue) AND ((e.is_staff AND e.agent IS NULL) OR c.assigned_to = e.agent) A …",
@@ -320859,6 +320860,15 @@
     "sync_interaction_from_zapp"
    ],
    "uses_service_role": true
+  },
+  "scripts/ci/dashboard-contact-counts-myactive.unit.mjs": {
+   "path": "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
+   "lines": 60,
+   "rule_comments": [
+    "=\\s*'open'/, `${arquivo}: myActive deve exigir conversation_status = 'open'`);",
+    "\\(SELECT count\\(\\*\\) FROM fila\\)/, `${arquivo}: pending deve sair da CTE fila`);"
+   ],
+   "doc": "!/usr/bin/env node Guarda de vigência do DASH-025: a última migration que define `public.dashboard_contact_counts` tem de manter `myActive` = só conversa aberta. Histórico do problema: 20261206235500 (DASH-013 x DASH-051) refez a função de uma base anterior ao DASH-025 e voltou `myActive` para `NOT …"
   },
   "scripts/ci/dashboard-readme-drift.unit.mjs": {
    "path": "scripts/ci/dashboard-readme-drift.unit.mjs",
@@ -458042,6 +458052,10 @@
    "lines": 20,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql": {
+   "path": "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
+   "lines": 114
+  },
   "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql": {
    "path": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "lines": 287,
@@ -462108,10 +462122,23 @@
   }
  },
  "git": {
-  "sha": "60a56ade8b24bf6a31c88a7716a9c347a75f4bdf",
+  "sha": "0a3b2a768b45bb745e32ff109b8a96566ae5a0cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0a3b2a76",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): restaura myActive = open em dashboard_contact_counts (#3774)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "scripts/automation.config.json",
+     "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
+     "scripts/db-audit/dashboard-rls-authorization.test.sh",
+     "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql"
+    ]
+   },
    {
     "sha": "60a56ade",
     "date": "2026-12-10",
@@ -462609,20 +462636,6 @@
      "e2e/talk-me.spec.ts",
      "e2e/team-chat.spec.ts"
     ]
-   },
-   {
-    "sha": "bbca101a",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(db): sync de types/catálogo com o banco + inventário das 9 tabelas novas (#3748)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "scripts/db-audit/grants-baseline.json",
-     "scripts/db-audit/known-violations.json",
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -462632,11 +462645,15 @@
    ],
    [
     "docs/DB-INVENTORY.md",
-    5
+    4
    ],
    [
     "docs/talkx/ESTADOS.md",
     4
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "supabase/functions/talkx-data-jobs/index.test.ts",
@@ -462649,10 +462666,6 @@
    [
     "docs/agentes/banco.md",
     3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
    ],
    [
     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
@@ -462671,20 +462684,24 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
-    2
-   ],
-   [
-    "supabase/schema-manifest.json",
-    2
-   ],
-   [
     "src/components/talkx/TalkXCampaignPaused.tsx",
     2
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
+    1
+   ],
+   [
+    "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    1
+   ],
+   [
+    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
+    1
    ],
    [
     "src/components/admin/CopilotHelpQueue.tsx",
@@ -462700,10 +462717,6 @@
    ],
    [
     "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/SupervisaoView.test.tsx",
     1
    ]
   ]

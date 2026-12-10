@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (2317)",
-   "outro (264)",
+   "outro (265)",
    "co-localizado (*.test) (220)"
   ],
   "edge_functions": "supabase/functions",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dashboard): restaura myActive = open em dashboard_contact_counts (#3774)",
    "fix(talkx): sync automático passa a propagar city/state (X056) (#3795)",
    "feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)",
    "fix(talkx): paginação do sync de atributos não perde vínculos empatados (#3786)",
-   "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)",
-   "docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)"
+   "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
