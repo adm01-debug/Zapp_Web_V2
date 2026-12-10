@@ -22,6 +22,7 @@ import { useWizardAudienceSummary, wizardDurationLabel, type WizardAudienceSumma
 import { useCampaignEditor, explainDraftSaveError, VARIABLES, MORE_VARIABLES, MESSAGE_LIMIT, MESSAGE_TEMPLATES, MEDIA_TYPES, CAMPAIGN_NAME_MIN_LENGTH, CAMPAIGN_NAME_MAX_LENGTH, type WizardStep } from './useCampaignEditor';
 import { TalkXContactSelector } from './TalkXContactSelector';
 import { TalkXAudienceFilters } from './TalkXAudienceFilters';
+import { TalkXCrm360UniversePreview } from './TalkXCrm360UniversePreview';
 import { TalkXWizardDelivery, TalkXWizardReview } from './TalkXWizardDelivery';
 import { TalkXMessageEditor, type TalkXMessageEditorHandle } from './TalkXMessageEditor';
 import { TalkXLinksManager } from './links/TalkXLinksManager';
@@ -457,6 +458,7 @@ function StepAudience({ ed }: { ed: WizardState }) {
           <SourceCard icon={Bookmark} title="Segmento salvo" desc="Utilize um segmento de audiência já salvo." active={ed.audienceSource === 'segment'} onClick={() => ed.setAudienceSource('segment')} disabled={activeSegments.length === 0} badge={activeSegments.length === 0 ? 'Nenhum segmento salvo' : `${activeSegments.length} segmentos`} />
           <SourceCard icon={Database} title="CRM 360°" desc="Selecione contatos do seu CRM com base em negócios e estágios." active={ed.audienceSource === 'crm360'} onClick={() => ed.setAudienceSource('crm360')} disabled={ed.crm360Connected === 0} badge={ed.crm360Connected === 0 ? 'Vinculação CRM 360° não configurada' : `${ed.crm360Connected} contatos vinculados`} />
         </div>
+        <TalkXCrm360UniversePreview audienceSource={ed.audienceSource} total={ed.audienceTotal} />
         {ed.audienceSource === 'segment' && (
           <>
             <div className="mt-4 mb-2">

@@ -19,8 +19,9 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `222` | `219` | `215` | — | — | — |
 | `src/components/talkx/TalkXCampaignRunning.tsx` | — | `182`, `476`, `589`, `873` | `176`, `309`, `472`, `583`, `869` | — | — | — |
 | `src/components/talkx/TalkXCampaignScheduled.tsx` | `121` | `118` | `114` | — | — | — |
-| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `440` | — |
+| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `441` | — |
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
+| `src/components/talkx/TalkXCrm360UniversePreview.tsx` | `55` | `53` | `49` | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXLiveMonitor.tsx` | `224` | `222`, `290` | `218`, `286` | — | — | — |
@@ -42,12 +43,12 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 
 ## Resumo
 
-- **Vazio**: 9 de 25 telas
-- **Carregando (esqueleto)**: 12 de 25 telas
-- **Erro de consulta**: 12 de 25 telas
-- **CRM 360 indisponível**: 1 de 25 telas
-- **WhatsApp desconectado**: 3 de 25 telas
-- **Sem permissão**: 0 de 25 telas
+- **Vazio**: 10 de 26 telas
+- **Carregando (esqueleto)**: 13 de 26 telas
+- **Erro de consulta**: 13 de 26 telas
+- **CRM 360 indisponível**: 1 de 26 telas
+- **WhatsApp desconectado**: 3 de 26 telas
+- **Sem permissão**: 0 de 26 telas
 
 ## Como usar
 
