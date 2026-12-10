@@ -15,7 +15,7 @@ Matriz de permissões com atendente real.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Atendente real
 - **Existe hoje** (evidência da auditoria): 403/404 com atendente sintético (crm-integration/index.test.ts)
-- **Falta**: Teste real
+- **Falta**: Teste real (reverificado 10/12/2026 — confirmado real: `crm-integration/index.test.ts` já testa o handler real com status HTTP corretos, mas com atendente SINTÉTICO e rede dublada, não um usuário autenticado de verdade batendo na function implantada. Nenhum fixture e2e cria/revoga a permissão "link CRM companies" num atendente de teste real. Não é diff de 1-3 arquivos: exigiria infraestrutura de teste e2e nova com usuário real + toggle de permissão real no banco.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
