@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-11-22`. 95 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-11-22`. 96 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -23,10 +23,10 @@ partir do código e falha quando:
 |---|---|
 | A | 65 |
 | B | 2 |
-| C | 5 |
+| C | 6 |
 | D | 6 |
 | E | 17 |
-| **total** | **95** |
+| **total** | **96** |
 
 ## Tabela
 
@@ -67,6 +67,7 @@ partir do código e falha quando:
 | `copilot-live` | E | — sem chamador no repositório — |
 | `create-user` | A | `src/components/admin/useAdminData.ts:496` |
 | `crm-integration` | A | `src/lib/crmIntegration.ts:20` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:55` |
+| `csat-dispatch` | C | `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql:264` |
 | `csp-report` | D | `supabase/config.toml:58` |
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |

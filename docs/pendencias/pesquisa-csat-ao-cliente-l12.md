@@ -18,6 +18,8 @@ Pesquisa CSAT ao cliente.
 - **Planejado**: CSF 12.1–12.2 ✅ (CSATSurveyDialog), README "CSAT (pesquisa de satisfação)"
 - **Existe hoje** (evidência da auditoria): Dialog removido; submitSurvey sem chamador (src/hooks/business/useCSAT.ts:87); config automática salva (src/components/settings/CSATAutoConfig.tsx:32,71) mas nenhuma Edge envia pesquisa nem lê resposta
 - **Falta**: envio da pesquisa no encerramento + captura da nota no webhook
+- **Atualização 09/12/2026 (PR do ciclo CSAT)**: a migration `20261209031000_csat_enfileirar_e_despachar.sql` enfileira o convite no encerramento (trigger em `conversation_closures`, lendo `csat_auto_config`) e agenda o tick `csat-dispatch-tick`, que chama a edge `supabase/functions/csat-dispatch` (claim + envio + registro em `messages`). A captura segue em `fn_capture_csat_replies`. O funil (agendadas/enviadas/respondidas/falhas) aparece em `CSATDashboard`. **Só fecha o item depois que o dono aplicar a migration e a edge estiver implantada.**
+- **Decisão de negócio em aberto (dono)**: a resposta "1"–"5" do cliente é uma mensagem de entrada e `trg_conversation_reopen_on_inbound` reabre a conversa encerrada. Não alterado aqui; decidir se a nota deve reabrir o atendimento.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
