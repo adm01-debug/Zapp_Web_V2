@@ -779,7 +779,10 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
       const rpc = supabase.rpc.bind(supabase) as unknown as (name: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
       const { data, error } = await rpc('talkx_crm360_contact_count', {});
       if (error) throw new Error(error.message);
-      return Number(data ?? 0);
+      // O jsonb pode voltar com shape inesperado (ex.: payload de outra RPC):
+      // nunca deixe a contagem chegar à tela como NaN.
+      const parsed = Number(data ?? 0);
+      return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
     },
   });
 
