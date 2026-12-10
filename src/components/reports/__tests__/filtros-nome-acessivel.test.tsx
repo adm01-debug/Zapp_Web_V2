@@ -31,7 +31,7 @@ const h = vi.hoisted(() => {
 });
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: () => h.makeQuery() },
+  supabase: { from: () => h.makeQuery(), rpc: () => h.makeQuery() },
 }));
 
 // useAgents fala com o banco por conta própria; aqui só precisa existir.
