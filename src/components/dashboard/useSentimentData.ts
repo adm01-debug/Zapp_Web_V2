@@ -25,12 +25,17 @@ function sentimentOf(raw: unknown) {
   return normalizeSentiment(raw).value;
 }
 
+/**
+ * DASH-020 — só o que a tela mostra.
+ *
+ * `contact_phone` SAIU: `SentimentAlertsDashboard` e `SentimentTabContent` nunca o
+ * renderizam, e o `details` do `audit_logs` traz telefone do cliente.
+ */
 export interface SentimentAlert {
   id: string;
   contactId: string | null;
   createdAt: string;
   contact_name?: string;
-  contact_phone?: string;
   sentiment_score?: number;
   consecutive_low?: number;
   agent_name?: string;
