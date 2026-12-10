@@ -15,7 +15,7 @@ Lixeira 30 dias + telas de lixeira/higiene de legados.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Admin restaura/apaga de vez
 - **Existe hoje** (evidência da auditoria): Soft delete existe; restauração só por SQL (runbook); grep restore_contact = 0
-- **Falta**: RPC + tela
+- **Falta**: RPC + tela (reverificado 10/12/2026 — confirmado real: só soft-delete existe (`delete_contact`), zero RPC de restauração/expurgo, zero tela de lixeira. 1022 contatos com `deleted_at` hoje sem caminho de restauração fora de SQL manual. Item duplicado de CT-087, mesmo texto. Decisão do dono: desenho da retenção de 30 dias — quem pode restaurar, prazo exato de expurgo definitivo.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

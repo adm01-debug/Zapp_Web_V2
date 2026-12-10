@@ -1,6 +1,8 @@
 # IA-108 — Disputa bot × atendente
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: PARCIAL (reverificado em 09/12/2026)
+- **Reverificado (09/12/2026)**: lease de posse entregue e aplicado (`supabase/migrations/20261129160000_ia108_lease_de_posse_bot_atendente.sql`, `20261129161000`, `20261129162000`, `20261204150000`); `supabase/functions/chatbot-l1/index.ts:158-166` consulta `conversation_owner` (fail-closed) e `src/components/inbox/chat/ChatPanelHeader.tsx:328,338,354` expõe Assumir/Devolver/Pausar o robô. "NÃO IMPLEMENTADO" e "migrations não aplicadas" abaixo estão desatualizados.
+  Furo: a posse só nasce de ação explícita (assumir, transferir, "Pausar o robô"); humano que responde sem assumir, em conversa sem `assigned_to`, não pausa o bot (`supabase/functions/_shared/evolution-webhook-messages.ts:885` só barra por `assigned_to`; `docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md:104`). Coberto por outra PR. Testes não reexecutados.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

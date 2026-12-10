@@ -15,7 +15,7 @@ Operações longas em fila durável.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Jobs com lease/heartbeat para tarefas longas
 - **Existe hoje** (evidência da auditoria): ai_jobs + ai-jobs-worker existem; handler ai.generate desligado por flag (ai-jobs-worker/index.ts:84,187); ninguém enfileira geração (só _shared/effect-reconcile.ts:200)
-- **Falta**: Migrar análise/resumo longos para a fila e ligar a flag
+- **Falta**: Migrar análise/resumo longos para a fila e ligar a flag (reverificado 10/12/2026 — confirmado real: `AI_JOBS_ENABLE_AI_GENERATE` segue desligada por padrão, zero chamador enfileira `ai.generate` em produção (0 linhas em `ai_jobs` com esse kind). Decisão do dono: quais operações migrar para a fila e quando ligar a flag — risco de mudar comportamento síncrono→assíncrono em produção.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
