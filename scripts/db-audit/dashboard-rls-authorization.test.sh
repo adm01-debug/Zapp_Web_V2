@@ -188,11 +188,13 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 # CTE `fila` da DASH-013 por cima da DASH-051 e passa a ser a definicao vigente.
 # A versao vigente e a que junta DASH-013 + DASH-051
 # (20261206235500); as duas migrations de origem ficam antes dela no historico.
+# 20261209040000 restaura o myActive = 'open' da DASH-025, que a 20261206235500 regrediu,
+# e passa a ser a definicao vigente (guarda offline: scripts/ci/dashboard-contact-counts-myactive.unit.mjs).
 # DASH-024, DASH-013 e DASH-051 sao autocontidas (so o CREATE OR REPLACE de
 # dashboard_contact_counts) e entram na cadeia aplicada abaixo, para o teste
 # provar o contrato de hoje. Todas preservam a trava E33.
 assert_last_definer 'RPC dashboard_contact_counts' \
-  '20261206235500_dash013_dash051_contagens_convivem.sql' \
+  '20261209040000_dash025_myactive_open_restaurar.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
 
 # DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de
