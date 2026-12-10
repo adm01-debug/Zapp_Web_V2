@@ -40,6 +40,11 @@ vi.mock('@/hooks/chat/useTeamChat', () => ({
 vi.mock('@/hooks/chat/useTeamChatNotifications', () => ({
   useActiveTeamChatConversation: () => undefined,
 }));
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ user: { id: 'perfil-1' }, profile: { name: 'Ana' } }),
+}));
+// TC-005: o TeamChatView consulta o banco quem pode gerenciar departamentos.
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 vi.mock('../TeamConversationList', () => ({
   TeamConversationList: ({ conversations, onSelect, loading }: { conversations: Array<{ id: string }>; onSelect: (id: string) => void; loading?: boolean }) => (
     <div data-testid="lista" data-loading={loading ? 'sim' : 'nao'}>

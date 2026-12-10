@@ -51,6 +51,11 @@ vi.mock('@/components/gmail/EmailComposer', () => ({ EmailComposer: () => <div d
 // ── Teams: hooks/colunas pesadas; só o vazio importa ─────────────────────
 vi.mock('@/hooks/chat/useTeamChat', () => ({ useTeamConversations: () => ({ data: [] }) }));
 vi.mock('@/hooks/chat/useTeamChatNotifications', () => ({ useActiveTeamChatConversation: vi.fn() }));
+// TC-005: a view passou a ler o usuário logado e o acesso de gestão pelo banco.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ user: { id: 'usuario-teste' }, profile: { id: 'usuario-teste', full_name: 'Teste' } }),
+}));
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => null }));
 vi.mock('@/components/team-chat/TeamConversationList', () => ({ TeamConversationList: () => <div data-testid="team-list" /> }));
 vi.mock('@/components/team-chat/TeamChatPanel', () => ({ TeamChatPanel: () => <div data-testid="team-panel" /> }));
 vi.mock('@/components/team-chat/TeamMemberDetails', () => ({ TeamMemberDetails: () => <div data-testid="team-details" /> }));

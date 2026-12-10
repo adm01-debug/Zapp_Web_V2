@@ -1,6 +1,6 @@
 # A06B — Nome acessível do play com nome do arquivo
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.3 Miniaturas/figurinhas, filtro de data, janela, play, A06b/A07
 
@@ -15,7 +15,7 @@ Nome acessível do play com nome do arquivo.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: aria-label "Tocar áudio audio-a1.wav"
 - **Existe hoje** (evidência da auditoria): AudioPlayButton.tsx:212 'Pausar áudio' : 'Tocar áudio'; :234 "Progresso do áudio" genéricos
-- **Falta**: Incluir nome + teste
+- **Falta**: ~~Incluir nome + teste~~ — `AudioPlayButton.tsx` já cita o nome do arquivo no `aria-label` ("Tocar áudio recado.ogg"). 20/20 testes passando (`AudioPlayButton.test.tsx`, rodado nesta sessão).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

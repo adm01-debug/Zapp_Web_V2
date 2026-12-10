@@ -15,7 +15,7 @@ Modelo v2 no front.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: segmentRules.ts v2
 - **Existe hoje** (evidência da auditoria): Modelo legado
-- **Falta**: Migrar
+- **Falta**: Migrar (reverificado 10/12/2026 — confirmado real e já registrado de forma independente pela reauditoria de 05/12/2026: `segmentRules.ts` (v2 tipado) é código órfão, sem nenhum import em produção; `RuleValueInput.tsx` tem comentário explícito de uma decisão ANTERIOR de NÃO migrar o valor para tipado. Migrar exige reverter essa decisão prévia — decisão de produto/arquitetura do dono, não um fix pontual.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
