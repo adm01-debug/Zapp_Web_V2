@@ -1,6 +1,6 @@
 # X038 — Atualizar projeção pelo CRM 360 em lotes
 
-- **Estado**: ⚠️ NÃO IMPLEMENTADO (reaberto em 02/12/2026, atualizado em 09/12/2026) — a ação da edge existe e nunca foi chamada, mas os jobs já rodam por cron
+- **Estado**: ✅ IMPLEMENTADO no código (09/12/2026) — os jobs rodam por cron via `talkx-data-jobs`; o defeito de paginação por empate de `linked_at` (a página seguinte descartava os vínculos empatados do `linkBatch`) foi corrigido com cursor composto `(linked_at, zapp_contact_id)`. **Verificação em produção pendente**: deploy da edge pós-correção e projeção alimentada sem confirmação; a action `attributesBatch` segue sem chamador no front.
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 

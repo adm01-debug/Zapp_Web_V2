@@ -911,8 +911,8 @@
     },
     {
       "path": "supabase/functions/send-scheduled-report/index.ts",
-      "bytes": 50675,
-      "sha256": "7c5dd4c2e3abd1c095056f26a624a6d444ce7cc5c373003360e24f01816658e2"
+      "bytes": 50841,
+      "sha256": "730702049fbd2c88bc6900618131907ae9b1fd900fc979a5168b1ba805e641ba"
     },
     {
       "path": "supabase/functions/sentiment-alert/index.ts",
@@ -936,8 +936,8 @@
     },
     {
       "path": "supabase/functions/talkx-data-jobs/index.ts",
-      "bytes": 12065,
-      "sha256": "6d299e478c4815dcff5aa1e914660083c9100c595d99777fa5783a9d2228616b"
+      "bytes": 12324,
+      "sha256": "baf3f37bb876f5eada6431fdbe6b161d92d5f3a0862fd814fdefe97763507c33"
     },
     {
       "path": "supabase/functions/talkx-link/index.ts",
@@ -2776,7 +2776,7 @@
       "name": "send-scheduled-report",
       "entrypoint": "supabase/functions/send-scheduled-report/index.ts",
       "verify_jwt": false,
-      "source_sha256": "b1861474e2c7d39921ac52dc2f215d9b6d71606f880a1b0dabe9ed335d53497c",
+      "source_sha256": "b1d17e09ab39e9e8ba7676635d8750beaa15a20aed799691c7835ee51005274a",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/email-font-stack.ts",
@@ -2863,7 +2863,7 @@
       "name": "talkx-data-jobs",
       "entrypoint": "supabase/functions/talkx-data-jobs/index.ts",
       "verify_jwt": true,
-      "source_sha256": "3b63ba3ce0d2a26c76c12cdc0f526d0578786470b94f0a4d7040a92a9f91309d",
+      "source_sha256": "4a52a84e2285c20160b76fc3a33bca12afba7ae2a748ccc3eac9ec8a94286ecc",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3129,5 +3129,5 @@
       ]
     }
   ],
-  "manifest_sha256": "3144215da943a9d03f697cf38c533402a214a3386cc5acd0c4d71ff2a306cf80"
+  "manifest_sha256": "5f99aa50d111a1c4449ab8819f094f0a90d160bf774d7a4d4218e3519753ec7c"
 }

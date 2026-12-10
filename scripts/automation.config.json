@@ -5971,6 +5971,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-3f9c2a1b7d5e84c0",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sincronizar-promessas-atendente.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sincronizar-promessas-atendente.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-f440b32e8c323651",
       "kind": "legacy",
       "files": [

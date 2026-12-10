@@ -1,6 +1,6 @@
 # DASH-007 — Matriz de acesso aprovada
 
-- **Estado**: PARCIAL
+- **Estado**: OBSOLETO (reverificado 10/12/2026 — premissa invertida por decisão do dono)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -15,7 +15,7 @@ Matriz de acesso aprovada.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Incluir special_agent e perda de papel
 - **Existe hoje** (evidência da auditoria): Matriz no README
-- **Falta**: Aprovação + perda de papel
+- **Falta**: ~~Aprovação + perda de papel~~ — a "aprovação" que de fato ocorreu (03/11/2026) foi REMOVER `special_agent`, não incluí-lo como pedia a auditoria. Enum `app_role` em produção hoje só tem `admin,supervisor,agent` (confirmado via SELECT). `PermissionMatrix.tsx` já reflete esse estado. Item ficou sem objeto.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

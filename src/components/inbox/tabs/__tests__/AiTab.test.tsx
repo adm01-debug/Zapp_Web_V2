@@ -8,6 +8,7 @@ const mockUseLatestAnalysis = vi.fn();
 const mockUseNextBestAction = vi.fn();
 const mockUseContactLeadScore = vi.fn();
 const mockFrom = vi.fn();
+const radar = vi.hoisted(() => ({ optedIn: true }));
 
 vi.mock('@/hooks/chat/useLatestAnalysis', () => ({
   useLatestAnalysis: (...args: unknown[]) => mockUseLatestAnalysis(...args),
@@ -25,6 +26,15 @@ vi.mock('../../AISuggestions', () => ({
   AISuggestions: ({ onSelectSuggestion }: { onSelectSuggestion: (text: string) => void }) => (
     <button onClick={() => onSelectSuggestion('sugestão de teste')}>mock-ai-suggestions</button>
   ),
+}));
+vi.mock('@/hooks/copilot/useCopilotSellerSettings', () => ({
+  useCopilotSellerSettings: () => ({ optedIn: radar.optedIn, isLoading: false, isError: false, isSaving: false, setOptedIn: vi.fn() }),
+}));
+vi.mock('../../copilot/SupervisorReviewCard', () => ({
+  SupervisorReviewCard: ({ contactId }: { contactId: string }) => <div>mock-supervisor-review {contactId}</div>,
+}));
+vi.mock('../../copilot/ConversationOutcomeCard', () => ({
+  ConversationOutcomeCard: ({ contactId }: { contactId: string }) => <div>mock-outcome {contactId}</div>,
 }));
 vi.mock('../AssistantAgendaCard', () => ({
   AssistantAgendaCard: () => <div>mock-assistant-agenda</div>,
@@ -77,7 +87,7 @@ function renderTab(overrides: { latestAnalysis?: unknown; actions?: unknown[]; l
 }
 
 describe('AiTab', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => { vi.clearAllMocks(); radar.optedIn = true; });
 
   it('mostra "Sem análise ainda" quando não há análise recente', () => {
     renderTab();
@@ -128,5 +138,19 @@ describe('AiTab', () => {
     const { onUseSuggestion } = renderTab();
     fireEvent.click(screen.getByText('mock-kb-usar'));
     expect(onUseSuggestion).toHaveBeenCalledWith('artigo da base');
+  });
+
+  it('monta a avaliação do supervisor e o desfecho da venda para o contato', () => {
+    renderTab();
+    expect(screen.getByText('mock-supervisor-review contact-1')).toBeInTheDocument();
+    expect(screen.getByText('mock-outcome contact-1')).toBeInTheDocument();
+  });
+
+  it('opt-out do vendedor esconde o copiloto RADAR e avisa onde religar', () => {
+    radar.optedIn = false;
+    renderTab();
+    expect(screen.getByTestId('radar-desligado')).toBeInTheDocument();
+    expect(screen.queryByText('Plays em tempo real')).not.toBeInTheDocument();
+    expect(screen.queryByText('Copiloto B·R·I·N·D·E')).not.toBeInTheDocument();
   });
 });
