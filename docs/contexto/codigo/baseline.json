@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "622be10ca78d891735f33cf54e8cc846b079d46f",
+  "commit": "0b516e1669f21406f22b72572b00f88adfbbf65d",
   "branch": "main",
-  "data_commit": "2026-12-10T10:51:15Z",
+  "data_commit": "2026-12-10T15:45:44Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0b516e16",
+    "data": "2026-12-10",
+    "assunto": "test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)"
+   },
    {
     "sha": "622be10c",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "10a6bbdd",
     "data": "2026-12-09",
     "assunto": "feat(voip): integrar ramal por atendente e histórico de QR (#3757)"
-   },
-   {
-    "sha": "d87e6d83",
-    "data": "2026-12-09",
-    "assunto": "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)"
    }
   ],
-  "arquivos_mudados_7d": 1347,
+  "arquivos_mudados_7d": 1348,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -219,22 +219,18 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 12
    },
    {
@@ -243,7 +239,11 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 11
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15378,
+  "arquivos_total": 15379,
   "arquivos_codigo": 5572,
   "linhas_codigo": 1022698,
   "rotas": 21,
@@ -330,7 +330,7 @@
   "cron_jobs": 50,
   "testes": 3075,
   "workflows": 26,
-  "scripts": 468,
+  "scripts": 469,
   "docs_md": 4017
  },
  "por_pasta": {

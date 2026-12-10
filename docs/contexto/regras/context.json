@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "622be10ca78d891735f33cf54e8cc846b079d46f",
+  "sha": "0b516e1669f21406f22b72572b00f88adfbbf65d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 11:08 UTC",
-  "files_total": 15227,
+  "generated_at": "2026-12-10 16:24 UTC",
+  "files_total": 15228,
   "code_files": 8716,
   "code_lines": 1316776
  },
@@ -462258,10 +462258,21 @@
   }
  },
  "git": {
-  "sha": "622be10ca78d891735f33cf54e8cc846b079d46f",
+  "sha": "0b516e1669f21406f22b72572b00f88adfbbf65d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0b516e16",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/automation.config.json",
+     "scripts/db-audit/sla-alert-events-servidor.test.sh"
+    ]
+   },
    {
     "sha": "622be10c",
     "date": "2026-12-10",
@@ -462748,56 +462759,23 @@
      "src/components/talkx/tracking/TalkXScheduleTab.tsx",
      "src/components/talkx/tracking/talkxScheduleTab.ts"
     ]
-   },
-   {
-    "sha": "1985fcd3",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)",
-    "files": [
-     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
-     "docs/pendencias/ca-digo-morto-de-ui-c16.md",
-     "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
-     "docs/talkx/ESTADOS.md",
-     "docs/talkx/PARIDADE.md",
-     "src/components/contacts/ContactDetailPanel.tsx",
-     "src/components/contacts/__tests__/ContactDetailPanel.activity.test.tsx",
-     "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx",
-     "src/components/contacts/__tests__/ContactDetailPanel.redesign.test.tsx",
-     "src/components/contacts/__tests__/ContactDetailPanel.trocarResponsavel.test.tsx",
-     "src/components/talkx/TalkXSuppression.tsx",
-     "src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx",
-     "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-     "src/components/talkx/suppression/SuppressionImportDialog.tsx",
-     "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
-     "src/components/talkx/suppression/talkxSuppressionFile.ts",
-     "src/components/talkx/talkxTemplateFile.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/talkx-data-jobs/index.test.ts",
-     "supabase/functions/talkx-data-jobs/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    5
+    6
    ],
    [
     "supabase/deployment-manifest.json",
-    5
+    4
    ],
    [
     "docs/DB-INVENTORY.md",
     4
    ],
    [
-    "supabase/functions/talkx-data-jobs/index.test.ts",
-    3
-   ],
-   [
-    "supabase/functions/talkx-data-jobs/index.ts",
+    ".github/workflows/db-guard.yml",
     3
    ],
    [
@@ -462805,19 +462783,11 @@
     3
    ],
    [
-    "docs/talkx/ESTADOS.md",
-    3
-   ],
-   [
-    ".github/workflows/db-guard.yml",
+    "supabase/functions/talkx-data-jobs/index.test.ts",
     2
    ],
    [
-    "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
-    2
-   ],
-   [
-    "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
+    "supabase/functions/talkx-data-jobs/index.ts",
     2
    ],
    [
@@ -462827,6 +462797,14 @@
    [
     "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
     2
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    2
+   ],
+   [
+    "scripts/db-audit/sla-alert-events-servidor.test.sh",
+    1
    ],
    [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
@@ -462858,6 +462836,10 @@
    ],
    [
     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
+    1
+   ],
+   [
+    "docs/pendencias/conversa-direta-sem-duplicar-f29.md",
     1
    ]
   ]

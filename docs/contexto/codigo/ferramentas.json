@@ -8,7 +8,7 @@
    "SQL (3171)",
    "JSON (1940)",
    "JavaScript (539)",
-   "Shell (265)",
+   "Shell (266)",
    "Python (125)",
    "YAML (43)"
   ],
@@ -555,6 +555,7 @@
     "scripts/db-audit/send-messages-permission-authorization.test.sh",
     "scripts/db-audit/sincronizar-promessas-atendente.test.sh",
     "scripts/db-audit/sl062-department-whatsapp-vault.test.sh",
+    "scripts/db-audit/sla-alert-events-servidor.test.sh",
     "scripts/db-audit/sla-mon-servidor.test.sh",
     "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
     "scripts/db-audit/storage-limits-stickers-audio-memes.test.sh",

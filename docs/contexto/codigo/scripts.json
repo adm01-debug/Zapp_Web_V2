@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 468,
+ "total": 469,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2583,6 +2583,17 @@
    "arquivo": "scripts/db-audit/sl062-department-whatsapp-vault.test.sh",
    "descricao": "SL-062 ? departments.whatsapp_api_key ? Vault (docs/audits/funcionalidades-pendentes-2026-10-11/07-infra-ci-banco-governanca.md ? 3.6).",
    "linhas": 356,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/sla-alert-events-servidor.test.sh",
+   "descricao": "SLA-ALERT: contrato de check_sla_alert_events / sla_alert_severity / check_sla_alert_events_tick. O QUE FECHA: o detector de SLA vivia so no navegador (useWarRoomAlerts, setInterval de 60 s).",
+   "linhas": 299,
    "env": [],
    "npm_scripts": [],
    "workflows": [
