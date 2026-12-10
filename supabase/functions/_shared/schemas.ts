@@ -254,6 +254,11 @@ export const AiProductRecommendationSchema = z.object({
   requestId: z.string().uuid().optional(),
 });
 
+export const AiBriefingComercialSchema = z.object({
+  messages: z.array(MessageSchema).max(50),
+  requestId: z.string().uuid().optional(),
+});
+
 export const AiMultimodalAnalysisSchema = z.object({
   imageUrl: z.string().url(),
   context: z.string().max(500).optional(),

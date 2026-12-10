@@ -15,8 +15,8 @@ Conversa → briefing comercial.
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Finalidade, público, quantidade, orçamento
-- **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: —
+- **Existe hoje**: edge `ai-briefing-comercial` (extrai finalidade/público/quantidade/orçamento citados pelo cliente, "não informado" quando ausente — nunca inventa número), hook `useBriefingComercial` e card `BriefingComercialCard` integrados ao `RadarPhase8to15Panel` (sob demanda, mesmo padrão do CV-105/ProductRecommendationCard).
+- **Falta**: nada — item autocontido (sem dependência registrada), sem tabela nova.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -39,3 +39,8 @@ Nenhuma registrada.
 
 - Finalidade, público, quantidade, orçamento
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3807 --> - **Estado**: IMPLEMENTADO (10/12/2026)
