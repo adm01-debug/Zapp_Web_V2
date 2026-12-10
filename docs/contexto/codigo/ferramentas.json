@@ -5,10 +5,10 @@
   "linguagens": [
    "TypeScript (4912)",
    "Markdown (4017)",
-   "SQL (3170)",
+   "SQL (3171)",
    "JSON (1940)",
    "JavaScript (539)",
-   "Shell (264)",
+   "Shell (265)",
    "Python (125)",
    "YAML (43)"
   ],
@@ -556,6 +556,7 @@
     "scripts/db-audit/sincronizar-promessas-atendente.test.sh",
     "scripts/db-audit/sl062-department-whatsapp-vault.test.sh",
     "scripts/db-audit/sla-mon-servidor.test.sh",
+    "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
     "scripts/db-audit/storage-limits-stickers-audio-memes.test.sh",
     "scripts/db-audit/storage-limits-whatsapp-audio-multiplix.test.sh",
     "scripts/db-audit/supabase-snapshot-stats.test.sh",

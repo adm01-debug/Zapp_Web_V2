@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5afb14ca63` · branch `main` · 2026-12-10 10:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ad37836d9` · branch `main` · 2026-12-10 10:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -189,7 +189,7 @@
 | `sla_alert_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sla_configurations` | Configuracoes de SLA (minutos para primeira resposta e resolucao, prioridade, default). | 9 colunas | migration |
 | `sla_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `sla_violations` | SLA-ESC: violações de SLA com faixa de escalonamento (150/200/300%% do prazo). Uma ativa por contato+tipo. | 11 colunas | migration |
+| `sla_violations` | SLA-ESC: violações de SLA com faixa de escalonamento (150/200/300%% do prazo). Uma ativa por contato+tipo. | 12 colunas | migration |
 | `stickers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `storage.buckets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |

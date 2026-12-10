@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5afb14ca639fdd87fd0eff95f9a938c043342a88",
+  "commit": "9ad37836d99b3d3fb4ce5ff9302b2f94ce151b21",
   "branch": "main",
-  "data_commit": "2026-12-10T10:06:12Z",
+  "data_commit": "2026-12-10T10:19:08Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ad37836",
+    "data": "2026-12-10",
+    "assunto": "feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)"
+   },
    {
     "sha": "5afb14ca",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "87097988",
     "data": "2026-12-09",
     "assunto": "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)"
-   },
-   {
-    "sha": "15a534ac",
-    "data": "2026-12-09",
-    "assunto": "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)"
    }
   ],
-  "arquivos_mudados_7d": 1329,
+  "arquivos_mudados_7d": 1331,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15376,
+  "arquivos_total": 15378,
   "arquivos_codigo": 5572,
   "linhas_codigo": 1022698,
   "rotas": 21,
@@ -326,11 +326,11 @@
   "hooks": 604,
   "edge_functions": 95,
   "tabelas": 238,
-  "migrations": 1263,
-  "cron_jobs": 49,
+  "migrations": 1264,
+  "cron_jobs": 50,
   "testes": 3075,
   "workflows": 26,
-  "scripts": 467,
+  "scripts": 468,
   "docs_md": 4017
  },
  "por_pasta": {
@@ -1347,6 +1347,7 @@
    "edge_rate_limits",
    "feature_flags",
    "global_settings",
+   "sla_violations",
    "talkx_contact_attributes",
    "talkx_settings"
   ],

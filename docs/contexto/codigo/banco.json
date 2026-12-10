@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1263,
+ "migrations": 1264,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -438,6 +438,7 @@
   "notify_due_reminders",
   "notify_due_tasks",
   "notify_searchbox_budget",
+  "notify_sla_violations",
   "nps_metrics",
   "ops_alert_check",
   "ops_health_snapshot",
@@ -2152,6 +2153,11 @@
    "nome": "sla-escalation-5min",
    "agenda": "*/5 * * * *",
    "migration": "20261129120000_slaesc_escalonamento_automatico.sql"
+  },
+  {
+   "nome": "sla-escalation-notify",
+   "agenda": "2-59/5 * * * *",
+   "migration": "20261209110500_slaesc_aviso_ao_escalonar.sql"
   },
   {
    "nome": "sla-mon-servidor",
@@ -25717,6 +25723,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "notified_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "queue_id": {
      "tipo": "uuid",
      "nn": false,
@@ -25772,6 +25785,11 @@
      "nome": "sla_violations_fila_ativa_idx",
      "colunas": "queue_id, escalation_pct, detected_at DESC",
      "unico": false
+    },
+    {
+     "nome": "sla_violations_sem_aviso_idx",
+     "colunas": "detected_at",
+     "unico": false
     }
    ],
    "fks": [
@@ -25795,7 +25813,9 @@
     "violation_type": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "notified_at"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5afb14ca639fdd87fd0eff95f9a938c043342a88` (2026-12-10T10:06:12Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9ad37836d99b3d3fb4ce5ff9302b2f94ce151b21` (2026-12-10T10:19:08Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4912), Markdown (4017), SQL (3170), JSON (1940), JavaScript (539), Shell (264), Python (125), YAML (43)
+- linguagens: TypeScript (4912), Markdown (4017), SQL (3171), JSON (1940), JavaScript (539), Shell (265), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15376 |
+| arquivos_total | 15378 |
 | arquivos_codigo | 5572 |
 | linhas_codigo | 1022698 |
 | rotas | 21 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 604 |
 | edge_functions | 95 |
 | tabelas | 238 |
-| migrations | 1263 |
-| cron_jobs | 49 |
+| migrations | 1264 |
+| cron_jobs | 50 |
 | testes | 3075 |
 | workflows | 26 |
-| scripts | 467 |
+| scripts | 468 |
 | docs_md | 4017 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (__tests__) (2317), outro (266), co-localizado (*.test) (220)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-audit (317), scripts/ci (43), scripts/e2e-isolated (41)
+- scripts: scripts/db-audit (318), scripts/ci (43), scripts/e2e-isolated (41)
 - docs: docs (34), (raiz) (16), .github (1)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -386,6 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `security-acl-score` 23 * * * * (20261013230008_security_acl_alerts_monitor.sql)
 - `send-scheduled-report-trigger` */2 * * * * (20261120080000_scheduled_report_cron.sql)
 - `sla-escalation-5min` */5 * * * * (20261129120000_slaesc_escalonamento_automatico.sql)
+- `sla-escalation-notify` 2-59/5 * * * * (20261209110500_slaesc_aviso_ao_escalonar.sql)
 - `sla-mon-servidor` */5 * * * * (20261204121000_sla_mon_cron_servidor.sql)
 - `sla-monitor-alerts-2min` */2 * * * * (20261203190500_sla_mon_alerta_estouro.sql)
 - `slamon-monitor` */15 * * * * (20261203190000_slamon_monitor_no_servidor.sql)
@@ -417,7 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 10 — ex.: avatars, carriers, categories
-- tabelas_com_drift_migration_vs_types: 7 — ex.: app_settings, contacts, edge_rate_limits
+- tabelas_com_drift_migration_vs_types: 8 — ex.: app_settings, contacts, edge_rate_limits
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 17 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx
 - componentes_com_nome_duplicado: 41 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
@@ -427,8 +428,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102089 nós · 173851 arestas · 9142 comunidades · grafo do commit `5afb14ca`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), lucide-react (1247), react (1000), vitest (810), DashboardView.tsx (808), utils.ts (694), ref_node_fs (659), cn (619), @tanstack/react-query (566), react-router-dom (480), e2e-isolated-runtime.unit.mjs (461), validation.ts (431)
+- 102105 nós · 173882 arestas · 9294 comunidades · grafo do commit `9ad37836`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), lucide-react (1552), react (1423), TalkXSuppression.tsx (1170), tooltip.tsx (986), vitest (977), ref_node_fs (677), cn (630), DashboardView.tsx (578), ref_https (477), validation.ts (439), TeamMessageItem.tsx (415)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -438,13 +439,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ESTADO.md (28)
 - docs/talkx/ESTADOS.md (28)
 - docs/pendencias/_ordem.md (21)
-- scripts/automation.config.json (16)
+- scripts/automation.config.json (17)
 - src/integrations/supabase/types.ts (16)
 - supabase/schema-catalog.json (14)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - supabase/schema-manifest.json (12)
 - .github/workflows/ci.yml (11)
-- .github/workflows/db-guard.yml (9)
+- .github/workflows/db-guard.yml (10)
 - scripts/db-audit/grants-baseline.json (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - supabase/functions/send-scheduled-report/index.ts (9)
@@ -572,6 +573,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `9ad37836` feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)
 - 2026-12-10 `5afb14ca` fix(csat): nota 1 a 5 do cliente não reabre a conversa encerrada (#3782)
 - 2026-12-10 `0a3b2a76` fix(dashboard): restaura myActive = open em dashboard_contact_counts (#3774)
 - 2026-12-10 `60a56ade` fix(talkx): sync automático passa a propagar city/state (X056) (#3795)
@@ -586,7 +588,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `ceaa8ab1` fix(conexoes): aba ativa e aviso notSupported ao salvar config GO (#3771)
 - 2026-12-10 `15d25e5c` fix(dashboard): remove contact_phone do tipo SentimentAlert (#3770)
 - 2026-12-10 `609af4ed` docs(pendencias): reverificação de 09/12 corrige o estado de 7 itens (#3788)
-- 2026-12-09 `dee4d1fe` fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

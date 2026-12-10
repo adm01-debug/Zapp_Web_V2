@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5afb14ca639fdd87fd0eff95f9a938c043342a88",
+  "sha": "9ad37836d99b3d3fb4ce5ff9302b2f94ce151b21",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 10:07 UTC",
-  "files_total": 15225,
-  "code_files": 8715,
-  "code_lines": 1316635
+  "generated_at": "2026-12-10 10:21 UTC",
+  "files_total": 15227,
+  "code_files": 8716,
+  "code_lines": 1316776
  },
  "version": "1.3.2",
- "facts_hash": "e6ad065f455fdfd6",
+ "facts_hash": "9196eb16c979fbff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3170,
+   ".sql": 3171,
    ".tsx": 2686,
    ".ts": 2221,
    ".mjs": 511,
@@ -18711,6 +18711,13 @@
       "fk": "profiles.id ON DELETE SET NULL",
       "generated": "",
       "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "notified_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
      }
     ],
     "constraints": [],
@@ -38669,6 +38676,21 @@
     "raises": [],
     "tables": []
    },
+   "notify_sla_violations": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_agora timestamptz := now(); v_avisadas integer := 0; v_severidade text; r record; BEGIN FOR r IN SELECT v.id, v.contact_id, v.violation_type, v.escalation_pct, v.queue_id FROM public.sla_violations v WHERE v.notified_at IS NULL AND v.resolved_at IS NULL ORDER BY v.detected_at FOR UPDATE SKIP LOCKED LOOP v_severidade := CASE WHEN r.escalation_pct >= 200 THEN 'breached' ELSE 'warning' END; INSERT INTO public.sla_alert_events (contact_id, alert_type, severity, queue_id) VALUES (r.contact_id, r.violation_type, v_severidade, r.queue_id) ON CONFLICT (contact_id, alert_type, severity) WHERE resolved_at IS NULL DO NOTHING; IF v_severidade = 'breached' THEN UPDATE public.sla_alert_events SE …",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "sla_alert_events",
+     "sla_violations"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -49322,6 +49344,14 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "name": "sla_violations_sem_aviso_idx",
+    "table": "sla_violations",
+    "columns": "detected_at",
+    "unique": false,
+    "where": "WHERE notified_at IS NULL AND resolved_at IS NULL",
+    "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
+   },
+   {
     "name": "copilot_help_requests_open_per_conversation",
     "table": "copilot_help_requests",
     "columns": "conversation_id",
@@ -52136,6 +52166,7 @@
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
+   "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
    "supabase/tests/admin_inbox_silence.sql",
@@ -69716,6 +69747,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "notify_sla_violations",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_sla_violations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "update",
     "object": "copilot_help_requests",
     "objkind": "table",
@@ -76057,7 +76104,8 @@
    "column:talkx_segment_count_history.contact_count": "Talk X (X103): contatos elegiveis do segmento no dia (mesmo criterio do snapshot de campanha: fora deletados/legado, telefone invalido e suprimidos).",
    "column:talkx_segment_count_history.revision": "Talk X (X103): revisao publicada do segmento no dia da medicao (null quando ainda nao havia publicacao).",
    "column:talkx_segment_count_history.captured_at": "Talk X (X103): instante em que a medicao rodou (o dia e o de counted_on, fuso America/Sao_Paulo).",
-   "table:mfa_backup_codes": "L-39: codigos de backup do 2FA (bcrypt). Acesso somente pelas RPCs mfa_gerar_codigos_backup / mfa_consumir_codigo_backup / mfa_backup_restantes."
+   "table:mfa_backup_codes": "L-39: codigos de backup do 2FA (bcrypt). Acesso somente pelas RPCs mfa_gerar_codigos_backup / mfa_consumir_codigo_backup / mfa_backup_restantes.",
+   "column:sla_violations.notified_at": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -85219,8 +85267,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1263,
-   "lines": 132732,
+   "files": 1264,
+   "lines": 132873,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -251044,6 +251092,14 @@
     "call": "notify"
    },
    {
+    "file": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+    "call": "notify"
+   },
+   {
+    "file": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+    "call": "notify_sla_violations"
+   },
+   {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
     "call": "notify_sicoob_on_reply"
    },
@@ -269425,6 +269481,21 @@
     "raises": [],
     "tables": []
    },
+   "notify_sla_violations": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_agora timestamptz := now(); v_avisadas integer := 0; v_severidade text; r record; BEGIN FOR r IN SELECT v.id, v.contact_id, v.violation_type, v.escalation_pct, v.queue_id FROM public.sla_violations v WHERE v.notified_at IS NULL AND v.resolved_at IS NULL ORDER BY v.detected_at FOR UPDATE SKIP LOCKED LOOP v_severidade := CASE WHEN r.escalation_pct >= 200 THEN 'breached' ELSE 'warning' END; INSERT INTO public.sla_alert_events (contact_id, alert_type, severity, queue_id) VALUES (r.contact_id, r.violation_type, v_severidade, r.queue_id) ON CONFLICT (contact_id, alert_type, severity) WHERE resolved_at IS NULL DO NOTHING; IF v_severidade = 'breached' THEN UPDATE public.sla_alert_events SE …",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "sla_alert_events",
+     "sla_violations"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -284927,6 +284998,7 @@
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
+   "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -285271,6 +285343,7 @@
    "notify_due_reminders",
    "notify_due_tasks",
    "notify_searchbox_budget",
+   "notify_sla_violations",
    "ops_alert_check",
    "ops_health_snapshot",
    "ops_metrics",
@@ -302780,6 +302853,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notify_sla_violations",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_sla_violations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
    },
    {
     "kind": "revoke",
@@ -458087,6 +458176,15 @@
    "path": "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
    "lines": 114
   },
+  "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql": {
+   "path": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+   "lines": 141,
+   "side_effects": [
+    "notify",
+    "notify_sla_violations"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql": {
    "path": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "lines": 287,
@@ -462160,10 +462258,22 @@
   }
  },
  "git": {
-  "sha": "5afb14ca639fdd87fd0eff95f9a938c043342a88",
+  "sha": "9ad37836d99b3d3fb4ce5ff9302b2f94ce151b21",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9ad37836",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/automation.config.json",
+     "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
+     "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
+    ]
+   },
    {
     "sha": "5afb14ca",
     "date": "2026-12-10",
@@ -462649,47 +462759,19 @@
     "files": [
      "src/components/inbox/chat/ChatMessagesArea.tsx"
     ]
-   },
-   {
-    "sha": "93b226b5",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): Tela 13 — visão geral, checklist e linha do tempo (X158 + X159 + X160) (#3750)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/dashboard/overview/DashboardKpiCard.tsx",
-     "src/components/talkx/TalkXCampaignPaused.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignPausedOverview.test.tsx",
-     "src/components/talkx/__tests__/TalkXOperationalTimeline.test.tsx",
-     "src/components/talkx/report/TalkXCampaignReport.tsx",
-     "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-     "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
-     "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
-     "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
-     "src/components/talkx/tracking/TalkXProgressRing.tsx",
-     "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
-     "src/components/talkx/tracking/talkxProgressRing.ts",
-     "src/components/talkx/tracking/talkxSegmentProgress.ts",
-     "src/components/talkx/tracking/talkxTimelineCopy.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/automation.config.json",
+    5
+   ],
    [
     "supabase/deployment-manifest.json",
     5
    ],
    [
-    "scripts/automation.config.json",
-    4
-   ],
-   [
     "docs/DB-INVENTORY.md",
-    4
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
     4
    ],
    [
@@ -462703,6 +462785,14 @@
    [
     "docs/agentes/banco.md",
     3
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    3
+   ],
+   [
+    ".github/workflows/db-guard.yml",
+    2
    ],
    [
     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
@@ -462721,8 +462811,12 @@
     2
    ],
    [
-    "src/components/talkx/TalkXCampaignPaused.tsx",
-    2
+    "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
+    1
+   ],
+   [
+    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+    1
    ],
    [
     "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
@@ -462746,14 +462840,6 @@
    ],
    [
     "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
-    1
-   ],
-   [
-    "src/components/admin/CopilotHelpQueue.tsx",
-    1
-   ],
-   [
-    "src/components/admin/ObjectionCatalogReview.tsx",
     1
    ]
   ]

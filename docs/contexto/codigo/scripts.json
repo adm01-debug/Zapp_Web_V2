@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 467,
+ "total": 468,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2594,6 +2594,17 @@
    "arquivo": "scripts/db-audit/sla-mon-servidor.test.sh",
    "descricao": "SLA-MON: o monitor de SLA passa a ter batida no servidor. DEFEITO FECHADO: o detector de SLA violado vivia so no navegador",
    "linhas": 269,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
+   "descricao": "SLA-ESC (parte 2): a faixa de escalonamento vira AVISO persistente. DEFEITO FECHADO: a 20261129120000 registrava as faixas 150/200/300% em",
+   "linhas": 311,
    "env": [],
    "npm_scripts": [],
    "workflows": [
