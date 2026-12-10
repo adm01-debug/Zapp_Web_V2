@@ -7326,7 +7326,7 @@
    "modulo": "components/reports",
    "arquivos": 10,
    "testes": 11,
-   "linhas": 1735,
+   "linhas": 1746,
    "itens_menu": [
     "Relatórios"
    ],
@@ -7378,7 +7378,8 @@
    "rpcs": [
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
+    "get_inbox_contact_summaries",
+    "messages_heatmap_day_hour"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -7400,7 +7401,9 @@
      "conversation_closures",
      "messages"
     ],
-    "rpcs": []
+    "rpcs": [
+     "messages_heatmap_day_hour"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/performance",

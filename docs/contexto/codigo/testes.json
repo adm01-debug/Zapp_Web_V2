@@ -12467,18 +12467,18 @@
    "casos": 5
   },
   {
-   "arquivo": "src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx",
+   "arquivo": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 94,
    "testa": [
     "src/components/reports/ConversationHeatmap.tsx"
    ],
-   "casos": 1
+   "casos": 5
   },
   {
    "arquivo": "src/components/reports/__tests__/ConversationHeatmap.test.tsx",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 31,
    "testa": [
     "src/components/reports/ConversationHeatmap.tsx"
    ],

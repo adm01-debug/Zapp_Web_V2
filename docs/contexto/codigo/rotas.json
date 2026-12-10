@@ -293,6 +293,7 @@
     "useGuardrails",
     "useHasVerifiedTotp",
     "useHeatmapData",
+    "useHeatmapDiaHora",
     "useHighContrast",
     "useHonestUrgency",
     "useId",
@@ -8130,6 +8131,7 @@
     "useCallback",
     "useContext",
     "useEffect",
+    "useHeatmapDiaHora",
     "useMemo",
     "useMessageUpdateBatcher",
     "useMutation",
@@ -8188,7 +8190,8 @@
    "rpcs": [
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
+    "get_inbox_contact_summaries",
+    "messages_heatmap_day_hour"
    ],
    "edges": [
     "auth-login",
@@ -9600,6 +9603,7 @@
     "useGuardrails",
     "useHasVerifiedTotp",
     "useHeatmapData",
+    "useHeatmapDiaHora",
     "useHonestUrgency",
     "useId",
     "useIdleCallback",

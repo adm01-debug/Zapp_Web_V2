@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bada3fac7e58ced7a19adf8a8e45ef3013d9db8b",
+  "commit": "dee4d1fe92b5d6754016625c9f628b0503ad1bcb",
   "branch": "main",
-  "data_commit": "2026-12-09T20:32:18Z",
+  "data_commit": "2026-12-09T23:06:27Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "dee4d1fe",
+    "data": "2026-12-09",
+    "assunto": "fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)"
+   },
    {
     "sha": "bada3fac",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "3fae5263",
     "data": "2026-12-08",
     "assunto": "fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)"
-   },
-   {
-    "sha": "3e00b136",
-    "data": "2026-12-08",
-    "assunto": "infra(ci): job de E2E passa a 45 min de teto para a instalação a frio do Playwright (#3739)"
    }
   ],
-  "arquivos_mudados_7d": 1254,
+  "arquivos_mudados_7d": 1260,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 299
+    "mudancas": 298
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15353,
   "arquivos_codigo": 5552,
-  "linhas_codigo": 1019962,
+  "linhas_codigo": 1019989,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2468,
-   "linhas": 417071
+   "linhas": 417098
   },
   "src/config": {
    "arquivos": 3,

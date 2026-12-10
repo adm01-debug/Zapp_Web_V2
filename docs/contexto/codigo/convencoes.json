@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)",
    "feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)",
    "docs(auditoria): registro da medição das 4.455 branches locais (#3765)",
    "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)",
-   "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)",
-   "chore(db): sincronizar artefatos derivados do banco (#3769)"
+   "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

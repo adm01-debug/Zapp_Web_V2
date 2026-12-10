@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bada3fac7e58ced7a19adf8a8e45ef3013d9db8b",
+  "sha": "dee4d1fe92b5d6754016625c9f628b0503ad1bcb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-09 23:06 UTC",
+  "generated_at": "2026-12-10 00:37 UTC",
   "files_total": 15202,
   "code_files": 8692,
-  "code_lines": 1313438
+  "code_lines": 1313465
  },
  "version": "1.3.2",
- "facts_hash": "4aa077b8ac57eab7",
+ "facts_hash": "6c6cae1c53cfec30",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83364,7 +83364,7 @@
   {
    "module": "src/components",
    "files": 2468,
-   "lines": 417071,
+   "lines": 417098,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -86622,7 +86622,6 @@
      "src/components/monitoring/hooks/useMonitoringActions.ts",
      "src/components/monitoring/hooks/useMonitoringData.ts",
      "src/components/omnichannel/OmnichannelInbox.tsx",
-     "src/components/reports/ConversationHeatmap.tsx",
      "src/components/reports/DemandForecast.tsx",
      "src/components/reports/PeriodComparison.tsx",
      "src/components/reports/useReportsData.ts",
@@ -91017,7 +91016,8 @@
     "src/components/dashboard/ActivityHeatmap.tsx"
    ],
    "messages_heatmap_day_hour": [
-    "src/components/dashboard/ConversationHeatmap.tsx"
+    "src/components/dashboard/ConversationHeatmap.tsx",
+    "src/components/reports/ConversationHeatmap.tsx"
    ],
    "mfa_backup_restantes": [
     "src/hooks/auth/useBackupCodes.ts"
@@ -100878,6 +100878,10 @@
    {
     "file": "src/components/queues/EditQueueDialog.tsx",
     "msg": " : undefined}>\n            {availableQueues === undefined\n              ? "
+   },
+   {
+    "file": "src/components/reports/ConversationHeatmap.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/reports/ReportsIntegrityNotice.tsx",
@@ -148272,6 +148276,14 @@
     "line": "const from = subDays(now, 6);"
    },
    {
+    "file": "src/components/reports/ConversationHeatmap.tsx",
+    "line": "const p_from = new Date(p_to.getTime() - Number.parseInt(period, 10) * 24 * 60 * 60 * 1000);"
+   },
+   {
+    "file": "src/components/reports/ConversationHeatmap.tsx",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/components/reports/DemandForecast.tsx",
     "line": "const since = subDays(new Date(), 28);"
    },
@@ -185736,12 +185748,28 @@
     "name": "axe button-name zerado nos filtros de período e agente"
    },
    {
-    "file": "src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx",
-    "name": "ConversationHeatmap (reports) — leitura paginada de "
+    "file": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+    "name": "ConversationHeatmap (reports) — contagem agregada no banco (DASH-035)"
    },
    {
-    "file": "src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx",
-    "name": "célula com mais de 1 000 mensagens no período conta todas, não só a 1ª página"
+    "file": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+    "name": "consulta a RPC com o intervalo do período (30 dias) e nunca lê a tabela messages"
+   },
+   {
+    "file": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+    "name": "célula com mais de 1.000 mensagens mostra o total da RPC, sem truncar"
+   },
+   {
+    "file": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+    "name": "trocar o período refaz a RPC com o novo intervalo"
+   },
+   {
+    "file": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+    "name": "mostra erro (e não um mapa zerado) quando a RPC falha, com nova tentativa"
+   },
+   {
+    "file": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+    "name": "mostra estado vazio quando o período não tem mensagens"
    },
    {
     "file": "src/components/reports/__tests__/ConversationHeatmap.test.tsx",
@@ -363284,22 +363312,20 @@
   },
   "src/components/reports/ConversationHeatmap.tsx": {
    "path": "src/components/reports/ConversationHeatmap.tsx",
-   "lines": 160,
+   "lines": 171,
    "exports": [
     "function ConversationHeatmap"
    ],
-   "tables": [
-    {
-     "table": "messages",
-     "op": "select"
-    }
+   "rpc": [
+    "messages_heatmap_day_hour"
    ],
-   "table_cols": {
-    "messages": [
-     "created_at",
-     "sender"
-    ]
-   }
+   "errors": [
+    " className="
+   ],
+   "temporal": [
+    "const p_from = new Date(p_to.getTime() - Number.parseInt(period, 10) * 24 * 60 * 60 * 1000);",
+    "staleTime: 5 * 60 * 1000,"
+   ]
   },
   "src/components/reports/DemandForecast.tsx": {
    "path": "src/components/reports/DemandForecast.tsx",
@@ -363517,25 +363543,35 @@
     "axe button-name zerado nos filtros de período e agente"
    ]
   },
-  "src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx": {
-   "path": "src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx",
-   "lines": 65,
+  "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx": {
+   "path": "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+   "lines": 94,
    "is_test": true,
-   "rule_comments": [
-    "R3-QA — o Heatmap de Volume dos Relatórios lia `messages` com `.limit(1000)`",
-    "Baseline (`.limit(1000)` sem `range`): só a primeira página volta."
+   "errors": [
+    ")).not.toBeInTheDocument();\n  });\n\n  it(",
+    ")).toHaveTextContent("
+   ],
+   "params": [
+    {
+     "name": "DIA_MS",
+     "value": "24"
+    }
+   ],
+   "temporal": [
+    "const DIA_MS = 24 * 60 * 60 * 1000;"
    ],
    "tests": [
-    "ConversationHeatmap (reports) — leitura paginada de ",
-    "célula com mais de 1 000 mensagens no período conta todas, não só a 1ª página"
-   ],
-   "pagination": [
-    "1000"
+    "ConversationHeatmap (reports) — contagem agregada no banco (DASH-035)",
+    "consulta a RPC com o intervalo do período (30 dias) e nunca lê a tabela messages",
+    "célula com mais de 1.000 mensagens mostra o total da RPC, sem truncar",
+    "trocar o período refaz a RPC com o novo intervalo",
+    "mostra erro (e não um mapa zerado) quando a RPC falha, com nova tentativa",
+    "mostra estado vazio quando o período não tem mensagens"
    ]
   },
   "src/components/reports/__tests__/ConversationHeatmap.test.tsx": {
    "path": "src/components/reports/__tests__/ConversationHeatmap.test.tsx",
-   "lines": 44,
+   "lines": 31,
    "is_test": true,
    "tests": [
     "ConversationHeatmap — acessibilidade do filtro (N-091)",
@@ -460693,10 +460729,24 @@
   }
  },
  "git": {
-  "sha": "bada3fac7e58ced7a19adf8a8e45ef3013d9db8b",
+  "sha": "dee4d1fe92b5d6754016625c9f628b0503ad1bcb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "dee4d1fe",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)",
+    "files": [
+     "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
+     "src/components/reports/ConversationHeatmap.tsx",
+     "src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx",
+     "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
+     "src/components/reports/__tests__/ConversationHeatmap.test.tsx",
+     "src/components/reports/__tests__/filtros-nome-acessivel.test.tsx"
+    ]
+   },
    {
     "sha": "bada3fac",
     "date": "2026-12-09",
@@ -461750,22 +461800,12 @@
      "supabase/deployment-manifest.json",
      "supabase/functions/_shared/copilot-tick.ts"
     ]
-   },
-   {
-    "sha": "18ac8b5c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Copiloto: teto de orcamento bloqueava 151 analises por dia sem chamar o modelo (#3734)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/copilot-tick.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    7
+    6
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -461774,10 +461814,6 @@
    [
     "docs/talkx/ESTADOS.md",
     5
-   ],
-   [
-    "supabase/functions/_shared/copilot-tick.ts",
-    4
    ],
    [
     "docs/agentes/banco.md",
@@ -461801,6 +461837,10 @@
    ],
    [
     ".github/workflows/ci.yml",
+    3
+   ],
+   [
+    "supabase/functions/_shared/copilot-tick.ts",
     3
    ],
    [

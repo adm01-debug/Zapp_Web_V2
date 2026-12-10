@@ -10653,12 +10653,10 @@
     "ConversationHeatmap"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 171,
    "dominio": "components/reports",
    "hooks_locais": [],
-   "tabelas": [
-    "messages"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -14285,7 +14283,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 447,
+   "usado_por": 448,
    "orfao": false
   },
   {

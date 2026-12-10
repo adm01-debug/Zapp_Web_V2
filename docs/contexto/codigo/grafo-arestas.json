@@ -6172,10 +6172,10 @@
   ],
   "src/components/reports/ConversationHeatmap.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/reports/DemandForecast.tsx": [
    "src/components/ui/badge.tsx",
