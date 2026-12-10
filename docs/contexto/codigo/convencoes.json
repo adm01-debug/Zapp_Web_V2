@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (934)",
+   "src/components (939)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (511)",
+   "src/hooks (517)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2312)",
+   "co-localizado (__tests__) (2317)",
    "outro (264)",
    "co-localizado (*.test) (220)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 76,
  "extensao_componentes": [
-  ".tsx (979)"
+  ".tsx (984)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)",
    "fix(talkx): paginação do sync de atributos não perde vínculos empatados (#3786)",
    "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)",
    "docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)",
-   "test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)",
-   "fix(team-chat): gestao de departamento volta a aparecer para admin (TC-005) (#3777)"
+   "test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

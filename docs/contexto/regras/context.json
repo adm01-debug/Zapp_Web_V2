@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "56288497eba6a2cd42c4f520ac149f9f13a98e4f",
+  "sha": "f9993eebe7114b1bb1059d3339da54f9650563f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 09:10 UTC",
-  "files_total": 15204,
-  "code_files": 8694,
-  "code_lines": 1313957
+  "generated_at": "2026-12-10 09:22 UTC",
+  "files_total": 15221,
+  "code_files": 8711,
+  "code_lines": 1316318
  },
  "version": "1.3.2",
- "facts_hash": "0ccc4e401c2ab2aa",
+ "facts_hash": "d6a414aa6b202c87",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3167,
-   ".tsx": 2676,
-   ".ts": 2215,
+   ".sql": 3168,
+   ".tsx": 2686,
+   ".ts": 2221,
    ".mjs": 509,
    ".py": 125,
    ".cjs": 19,
@@ -18287,6 +18287,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261031100000_copilot_fases13_15_tabelas.sql"
+     },
+     {
+      "name": "reviewed_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+     },
+     {
+      "name": "reviewed_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -18416,6 +18430,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261031100000_copilot_fases13_15_tabelas.sql"
+     },
+     {
+      "name": "resolved_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+     },
+     {
+      "name": "resolved_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -25332,16 +25360,6 @@
     "src": "supabase/migrations/20261030160000_tcm_insert_member_conversation_authorization.sql"
    },
    {
-    "name": "copilot_objection_catalog_select",
-    "table": "copilot_objection_catalog",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261031100000_copilot_fases13_15_tabelas.sql"
-   },
-   {
     "name": "department_invitations_select_admin_supervisor",
     "table": "department_invitations",
     "cmd": "SELECT",
@@ -25402,16 +25420,6 @@
     "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
    },
    {
-    "name": "copilot_outcomes_select",
-    "table": "copilot_outcomes",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "seller_id = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
     "name": "copilot_outcomes_insert",
     "table": "copilot_outcomes",
     "cmd": "INSERT",
@@ -25469,16 +25477,6 @@
     "mode": "permissive",
     "using": "",
     "check": "seller_id = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
-    "name": "copilot_objection_catalog_insert",
-    "table": "copilot_objection_catalog",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "submitted_by = auth.uid()",
     "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
    },
    {
@@ -26230,6 +26228,76 @@
     "using": "exists ( select 1 from public.talkx_segments s where s.id = talkx_segment_count_history.segment_id and ( s.created_by = (select p.id from public.profiles p where p.user_id = auth.uid() limit 1) or public.is_admin_or_supervisor(auth.uid()) ) )",
     "check": "",
     "src": "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql"
+   },
+   {
+    "name": "copilot_sessions_supervisor_select",
+    "table": "copilot_sessions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_insights_supervisor_select",
+    "table": "copilot_insights",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_help_requests_update",
+    "table": "copilot_help_requests",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid()) AND resolved_by = auth.uid()",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_objection_catalog_insert",
+    "table": "copilot_objection_catalog",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "submitted_by = auth.uid() AND status = 'pending_review' AND reviewed_by IS NULL",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_objection_catalog_select",
+    "table": "copilot_objection_catalog",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "status = 'approved' OR submitted_by = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_objection_catalog_update",
+    "table": "copilot_objection_catalog",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid()) AND reviewed_by = auth.uid()",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_outcomes_select",
+    "table": "copilot_outcomes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -27868,15 +27936,16 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; INSERT …",
+    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; IF EXI …",
     "raises": [],
     "tables": [
      "SET",
      "ai_jobs",
      "contacts",
+     "copilot_seller_settings",
      "copilot_sessions",
      "feature_flags",
      "now",
@@ -29686,7 +29755,7 @@
     "args": "p_id uuid",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_id uuid; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; UPDATE public.contacts c SET deleted_at = now() WHERE c.id = p_id AND c.deleted_at IS NULL AND public.can_edit_contact(c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(auth.uid()) v), (SELECT public.get_profile_id_for_user(auth.uid())), (SELECT public.is_admin_or_supervisor(auth.uid()))) RETURNING c.id INTO v_id; IF v_id IS NULL THEN RAISE EXCEPTION 'Contato nao encontrado ou sem permissao para excluir.' USING ERRCODE = 'insufficient_privilege'; END IF; DELETE FROM public.copilot_sessions WHERE contact_id = v_id; DELE …",
@@ -29696,8 +29765,11 @@
     ],
     "tables": [
      "contacts",
+     "copilot_conversation_scores",
      "copilot_feedback",
      "copilot_help_requests",
+     "copilot_learning_moments",
+     "copilot_objection_catalog",
      "copilot_outcomes",
      "copilot_sessions",
      "get_visible_agent_ids",
@@ -31967,7 +32039,7 @@
     "args": "p_ids uuid[]",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_count integer; v_ids uuid[]; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; IF p_ids IS NULL OR array_length(p_ids, 1) IS NULL THEN RETURN 0; END IF; WITH excluidos AS ( UPDATE public.contacts c SET deleted_at = now() WHERE c.id = ANY(p_ids) AND c.deleted_at IS NULL AND public.can_edit_contact(c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(auth.uid()) v), (SELECT public.get_profile_id_for_user(auth.uid())), (SELECT public.is_admin_or_supervisor(auth.uid()))) RETURNING c.id ) SELECT array_agg(id), count(*) INTO v_ids, v_count FROM excluidos; v_count := coalesce(v_count, 0 …",
@@ -31977,8 +32049,11 @@
     ],
     "tables": [
      "contacts",
+     "copilot_conversation_scores",
      "copilot_feedback",
      "copilot_help_requests",
+     "copilot_learning_moments",
+     "copilot_objection_catalog",
      "copilot_outcomes",
      "copilot_sessions",
      "excluidos",
@@ -49246,6 +49321,22 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "name": "copilot_help_requests_open_per_conversation",
+    "table": "copilot_help_requests",
+    "columns": "conversation_id",
+    "unique": true,
+    "where": "WHERE resolved_at IS NULL",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_objection_catalog_status_created_idx",
+    "table": "copilot_objection_catalog",
+    "columns": "status, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
     "name": "idx_ai_conversation_tags_contact_id",
     "table": "ai_conversation_tags",
     "columns": "contact_id",
@@ -52043,6 +52134,7 @@
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
+   "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -69620,6 +69712,30 @@
     "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "copilot_help_requests",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "copilot_objection_catalog",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_copilot_tick_on_contact_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -74843,26 +74959,6 @@
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
    },
    {
-    "function": "delete_contact",
-    "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
-    "function": "delete_contact",
-    "msg": "Contato nao encontrado ou sem permissao para excluir.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
-    "function": "delete_contacts",
-    "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
-    "function": "delete_contacts",
-    "msg": "Nenhum contato excluido: sem permissao ou ja excluido.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
     "function": "prevent_profile_privilege_escalation",
     "msg": "Only administrators can modify role, permissions, or access_level",
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
@@ -75486,6 +75582,26 @@
     "function": "sincronizar_promessas_da_memoria",
     "msg": "sincronizar_promessas_da_memoria: contato fora do escopo do usuário",
     "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "function": "delete_contact",
+    "msg": "Sem sessao autenticada.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "function": "delete_contact",
+    "msg": "Contato nao encontrado ou sem permissao para excluir.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "function": "delete_contacts",
+    "msg": "Sem sessao autenticada.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "function": "delete_contacts",
+    "msg": "Nenhum contato excluido: sem permissao ou ja excluido.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
     "function": "espera_contem",
@@ -79621,7 +79737,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2471,
+  "components_count": 2480,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -80620,6 +80736,10 @@
     "file": "src/hooks/copilot/useConversationScore.ts"
    },
    {
+    "name": "useConversationScoreRecord",
+    "file": "src/hooks/copilot/useConversationScoreRecord.ts"
+   },
+   {
     "name": "useConversionFunnelAnalysis",
     "file": "src/hooks/copilot/useConversionFunnelAnalysis.ts"
    },
@@ -80628,12 +80748,28 @@
     "file": "src/hooks/copilot/useCopilotFeedback.ts"
    },
    {
+    "name": "useRequestHelp",
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts"
+   },
+   {
+    "name": "useHelpRequestQueue",
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts"
+   },
+   {
     "name": "useCopilotLearning",
     "file": "src/hooks/copilot/useCopilotLearning.ts"
    },
    {
+    "name": "useCopilotOutcome",
+    "file": "src/hooks/copilot/useCopilotOutcome.ts"
+   },
+   {
     "name": "useCopilotRetention",
     "file": "src/hooks/copilot/useCopilotRetention.ts"
+   },
+   {
+    "name": "useCopilotSellerSettings",
+    "file": "src/hooks/copilot/useCopilotSellerSettings.ts"
    },
    {
     "name": "useCopilotSession",
@@ -80704,6 +80840,10 @@
     "file": "src/hooks/copilot/useLearningMoment.ts"
    },
    {
+    "name": "useLearningMoments",
+    "file": "src/hooks/copilot/useLearningMoments.ts"
+   },
+   {
     "name": "useLgpdFilter",
     "file": "src/hooks/copilot/useLgpdFilter.ts"
    },
@@ -80746,6 +80886,14 @@
    {
     "name": "useNonAnnoyingFollowUp",
     "file": "src/hooks/copilot/useNonAnnoyingFollowUp.ts"
+   },
+   {
+    "name": "useObjectionCatalog",
+    "file": "src/hooks/copilot/useObjectionCatalog.ts"
+   },
+   {
+    "name": "useSubmitObjectionSuggestion",
+    "file": "src/hooks/copilot/useObjectionCatalog.ts"
    },
    {
     "name": "useObjectionHandler",
@@ -83363,8 +83511,8 @@
   },
   {
    "module": "src/components",
-   "files": 2469,
-   "lines": 417315,
+   "files": 2478,
+   "lines": 418432,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83438,6 +83586,7 @@
     "AdminUsersTable.tsx: AdminUsersTable",
     "AdminView.tsx: AdminView",
     "AiKillSwitchTab.tsx: AiKillSwitchTab",
+    "CopilotHelpQueue.tsx: CopilotHelpQueue",
     "CopilotRetentionPanel.tsx: CopilotRetentionPanel",
     "CrisisRoom.tsx: CrisisRoom",
     "CronJobsTab.tsx: CronJobsTab",
@@ -83448,6 +83597,7 @@
     "IdentidadesTab.tsx: IdentidadesTab",
     "LinkPreviewCachePanel.tsx: LinkPreviewCachePanel",
     "MediaMigrationTool.tsx: MediaMigrationTool",
+    "ObjectionCatalogReview.tsx: ObjectionCatalogReview",
     "PlaybooksManager.tsx: PlaybooksManager",
     "PublicApiDashboard.tsx: PublicApiDashboard",
     "RetencaoLgpdCard.tsx: RetencaoLgpdCard",
@@ -83460,9 +83610,7 @@
     "VisibilityGrantsManager.tsx: VisibilityGrantsManager",
     "VoipRamalField.tsx: VoipRamalField",
     "dedupeEntreAbas.ts: MAX_ACOES_DISPUTADAS, MAX_ROTULOS, AcaoDisputada, ehReivindicacaoRival, rotular",
-    "useAdminData.ts: UserWithRole, AuditLog, roleConfig, roleChangeErrorMessage, accessLevelConfig, MIN_PASSWORD_LENGTH",
-    "useBloqueiosDeLogin.ts: TentativaDeLogin, LIMITE_TENTATIVAS, CHAVE_BLOQUEIOS_DE_LOGIN, estaBloqueado, useBloqueiosDeLogin",
-    "useRetencaoLgpd.ts: RetencaoLgpd, CHAVE_RETENCAO_LGPD, useRetencaoLgpd"
+    "useAdminData.ts: UserWithRole, AuditLog, roleConfig, roleChangeErrorMessage, accessLevelConfig, MIN_PASSWORD_LENGTH"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -83546,6 +83694,7 @@
     "src/components/admin/AdminUsersTable.tsx",
     "src/components/admin/AdminView.tsx",
     "src/components/admin/AiKillSwitchTab.tsx",
+    "src/components/admin/CopilotHelpQueue.tsx",
     "src/components/admin/CopilotRetentionPanel.tsx",
     "src/components/admin/CrisisRoom.tsx",
     "src/components/admin/CronJobsTab.tsx",
@@ -83556,6 +83705,7 @@
     "src/components/admin/IdentidadesTab.tsx",
     "src/components/admin/LinkPreviewCachePanel.tsx",
     "src/components/admin/MediaMigrationTool.tsx",
+    "src/components/admin/ObjectionCatalogReview.tsx",
     "src/components/admin/PlaybooksManager.tsx",
     "src/components/admin/PublicApiDashboard.tsx",
     "src/components/admin/RetencaoLgpdCard.tsx",
@@ -83592,14 +83742,12 @@
     "src/components/admin/__tests__/AdminView.servicosGoogle.test.tsx",
     "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
     "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
     "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
     "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
     "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
     "src/components/admin/__tests__/CrossTabDedupePanel.test.tsx",
-    "src/components/admin/__tests__/DepartamentosTab.test.tsx",
-    "src/components/admin/__tests__/ForceLogoutButton.test.tsx",
-    "src/components/admin/__tests__/GmailWebhookMonitor.falha-consulta.test.tsx",
-    "src/components/admin/__tests__/IdentidadesTab.test.tsx"
+    "src/components/admin/__tests__/DepartamentosTab.test.tsx"
    ]
   },
   {
@@ -83711,8 +83859,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1183,
-   "lines": 187792,
+   "files": 1190,
+   "lines": 188737,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -83745,8 +83893,14 @@
     "conversation_sla",
     "conversation_snoozes",
     "conversation_tasks",
+    "copilot_conversation_scores",
     "copilot_feedback",
+    "copilot_help_requests",
     "copilot_insights",
+    "copilot_learning_moments",
+    "copilot_objection_catalog",
+    "copilot_outcomes",
+    "copilot_seller_settings",
     "copilot_sessions",
     "csat_surveys",
     "custom_emojis",
@@ -84020,7 +84174,7 @@
   {
    "module": "src/integrations",
    "files": 7,
-   "lines": 17821,
+   "lines": 17833,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -85054,8 +85208,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1260,
-   "lines": 132271,
+   "files": 1261,
+   "lines": 132558,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -85895,6 +86049,7 @@
      "src/hooks/communication/useIncomingCallListener.ts",
      "src/hooks/communication/useSipClient.ts",
      "src/hooks/communication/useTranscriptionNotifications.ts",
+     "src/hooks/copilot/useCopilotHelpRequests.ts",
      "src/hooks/crm/useAgents.ts",
      "src/hooks/crm/useContactCrm360.ts",
      "src/hooks/crm/useContactLeadRisk.ts",
@@ -86095,9 +86250,28 @@
      "src/hooks/assistant/useContactAgenda.ts"
     ]
    },
+   "copilot_conversation_scores": {
+    "select": [
+     "src/hooks/copilot/useConversationScoreRecord.ts"
+    ],
+    "upsert": [
+     "src/hooks/copilot/useConversationScoreRecord.ts"
+    ]
+   },
    "copilot_feedback": {
     "insert": [
      "src/hooks/copilot/useCopilotFeedback.ts"
+    ]
+   },
+   "copilot_help_requests": {
+    "select": [
+     "src/hooks/copilot/useCopilotHelpRequests.ts"
+    ],
+    "insert": [
+     "src/hooks/copilot/useCopilotHelpRequests.ts"
+    ],
+    "update": [
+     "src/hooks/copilot/useCopilotHelpRequests.ts"
     ]
    },
    "copilot_insights": {
@@ -86111,8 +86285,44 @@
      "supabase/functions/copilot-live/index.ts"
     ]
    },
+   "copilot_learning_moments": {
+    "select": [
+     "src/hooks/copilot/useLearningMoments.ts"
+    ],
+    "insert": [
+     "src/hooks/copilot/useLearningMoments.ts"
+    ]
+   },
+   "copilot_objection_catalog": {
+    "select": [
+     "src/hooks/copilot/useObjectionCatalog.ts"
+    ],
+    "update": [
+     "src/hooks/copilot/useObjectionCatalog.ts"
+    ],
+    "insert": [
+     "src/hooks/copilot/useObjectionCatalog.ts"
+    ]
+   },
+   "copilot_outcomes": {
+    "select": [
+     "src/hooks/copilot/useCopilotOutcome.ts"
+    ],
+    "insert": [
+     "src/hooks/copilot/useCopilotOutcome.ts"
+    ]
+   },
+   "copilot_seller_settings": {
+    "select": [
+     "src/hooks/copilot/useCopilotSellerSettings.ts"
+    ],
+    "upsert": [
+     "src/hooks/copilot/useCopilotSellerSettings.ts"
+    ]
+   },
    "copilot_sessions": {
     "select": [
+     "src/hooks/copilot/useCopilotHelpRequests.ts",
      "src/hooks/copilot/useCopilotSession.ts",
      "supabase/functions/_shared/copilot-tick.ts",
      "supabase/functions/copilot-live/index.ts"
@@ -87006,7 +87216,9 @@
      "src/hooks/chat/useMessageSignature.ts",
      "src/hooks/chat/useScheduledMessages.ts",
      "src/hooks/chat/useWhisperMessagesMutation.ts",
+     "src/hooks/copilot/useCopilotHelpRequests.ts",
      "src/hooks/copilot/useCopilotRetention.ts",
+     "src/hooks/copilot/useObjectionCatalog.ts",
      "src/hooks/crm/useAgents.ts",
      "src/hooks/crm/useAgentsLite.ts",
      "src/hooks/crm/useContactConsentHistory.ts",
@@ -88339,6 +88551,20 @@
     "status",
     "title"
    ],
+   "copilot_conversation_scores": [
+    "conversation_id",
+    "score",
+    "scored_by",
+    "updated_at"
+   ],
+   "copilot_help_requests": [
+    "contact_id",
+    "conversation_id",
+    "created_at",
+    "id",
+    "resolved_at",
+    "seller_id"
+   ],
    "copilot_insights": [
     "content",
     "created_at",
@@ -88349,11 +88575,38 @@
     "session_id",
     "state_version"
    ],
+   "copilot_learning_moments": [
+    "conversation_id",
+    "created_at",
+    "id",
+    "message_id",
+    "notes",
+    "tag",
+    "tagged_by"
+   ],
+   "copilot_objection_catalog": [
+    "id"
+   ],
+   "copilot_outcomes": [
+    "contact_id",
+    "created_at",
+    "deal_value",
+    "id",
+    "outcome",
+    "segment",
+    "seller_id"
+   ],
+   "copilot_seller_settings": [
+    "opted_in",
+    "seller_id"
+   ],
    "copilot_sessions": [
     "contact_id",
     "conversation_id",
     "id",
-    "profile_id"
+    "profile_id",
+    "sale_stage",
+    "temperature"
    ],
    "crm_contact_links": [
     "external_contact_id",
@@ -92425,15 +92678,9 @@
    "contact_consent_history",
    "contact_deletion_audit",
    "conversation_ownership",
-   "copilot_conversation_scores",
-   "copilot_help_requests",
    "copilot_insight_feedback",
-   "copilot_learning_moments",
-   "copilot_objection_catalog",
-   "copilot_outcomes",
    "copilot_presence",
    "copilot_retention_aggregates",
-   "copilot_seller_settings",
    "copilot_usage",
    "crisis_room_alerts",
    "decrypted_secrets",
@@ -94633,9 +94880,19 @@
     "values": "errou_fato | tom_errado | fora_de_hora | generica"
    },
    {
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts",
+    "name": "HELP_QUEUE_KEY",
+    "values": "'copilot-help-queue'"
+   },
+   {
     "file": "src/hooks/copilot/useCopilotLearning.ts",
     "name": "SuggestionOutcome",
     "values": "accepted | edited | rejected | ignored"
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotOutcome.ts",
+    "name": "OutcomeKind",
+    "values": "closed | lost"
    },
    {
     "file": "src/hooks/copilot/useCopilotRetention.ts",
@@ -94673,6 +94930,11 @@
     "values": "new_objection | unknown_product | successful_close | missed_upsell | price_negotiation_won | customer_escalation"
    },
    {
+    "file": "src/hooks/copilot/useLearningMoments.ts",
+    "name": "LearningTag",
+    "values": "exemplar | anti_pattern | objection_win | closing_technique"
+   },
+   {
     "file": "src/hooks/copilot/useLiveSuggestions.ts",
     "name": "SuggestionPath",
     "values": "avancar | descobrir | relacionar"
@@ -94696,6 +94958,11 @@
     "file": "src/hooks/copilot/useMediaPrivacy.ts",
     "name": "PrivacyRisk",
     "values": "none | low | medium | high"
+   },
+   {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "name": "ObjectionCatalogStatus",
+    "values": "pending_review | approved | rejected"
    },
    {
     "file": "src/hooks/copilot/useObjectionHandler.ts",
@@ -99204,6 +99471,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/admin/CopilotHelpQueue.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/admin/CopilotRetentionPanel.tsx",
     "msg": ";\nimport { Button } from "
    },
@@ -99234,6 +99505,10 @@
    {
     "file": "src/components/admin/LinkPreviewCachePanel.tsx",
     "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/components/admin/ObjectionCatalogReview.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/PlaybooksManager.tsx",
@@ -100496,6 +100771,14 @@
     "msg": " className="
    },
    {
+    "file": "src/components/inbox/copilot/ConversationOutcomeCard.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/inbox/copilot/SupervisorReviewCard.tsx",
+    "msg": " data-testid="
+   },
+   {
     "file": "src/components/inbox/interactive-builder/useInteractiveMessage.ts",
     "msg": "Adicione botões"
    },
@@ -101013,6 +101296,10 @@
    },
    {
     "file": "src/components/settings/ConnectionAlertPreferences.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/settings/CopilotOptInSwitch.tsx",
     "msg": " className="
    },
    {
@@ -102120,12 +102407,72 @@
     "msg": "HTTP ${res.status}"
    },
    {
+    "file": "src/hooks/copilot/useConversationScoreRecord.ts",
+    "msg": "Não foi possível salvar a nota. Só supervisor ou admin pode avaliar."
+   },
+   {
+    "file": "src/hooks/copilot/useConversationScoreRecord.ts",
+    "msg": "Sem sessão autenticada."
+   },
+   {
     "file": "src/hooks/copilot/useConversionFunnelAnalysis.ts",
     "msg": "HTTP ${res.status}"
    },
    {
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts",
+    "msg": "Não foi possível chamar o gestor. Tente novamente."
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts",
+    "msg": "Não foi possível marcar como atendido. Só supervisor ou admin pode atender."
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts",
+    "msg": "Sem sessão autenticada."
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotOutcome.ts",
+    "msg": "Sem sessão autenticada."
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotOutcome.ts",
+    "msg": "Valor do pedido inválido."
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotSellerSettings.ts",
+    "msg": "Não foi possível salvar sua preferência do copiloto. Tente novamente."
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotSellerSettings.ts",
+    "msg": "Sem sessão autenticada."
+   },
+   {
+    "file": "src/hooks/copilot/useLearningMoments.ts",
+    "msg": "Não foi possível marcar o momento. Só supervisor ou admin pode marcar."
+   },
+   {
+    "file": "src/hooks/copilot/useLearningMoments.ts",
+    "msg": "Sem sessão autenticada."
+   },
+   {
     "file": "src/hooks/copilot/useLiveSuggestions.ts",
     "msg": "])\n        .is("
+   },
+   {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "msg": "Descreva o tratamento."
+   },
+   {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "msg": "Não foi possível enviar a sugestão. Tente novamente."
+   },
+   {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "msg": "Não foi possível registrar a revisão. Só supervisor ou admin pode revisar."
+   },
+   {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "msg": "Sem sessão autenticada."
    },
    {
     "file": "src/hooks/copilot/useRolePlaySimulator.ts",
@@ -109090,6 +109437,10 @@
    {
     "file": "src/hooks/copilot/useBiasChecker.ts",
     "text": "h/i, /\\b100%\\s+certeza\\b/i, /nunca\\s+atrasa/i], suggestion: 'Evite promessas de prazo sem confirmar com a produção.' },"
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotOutcome.ts",
+    "text": "valor e segmento opcionais; o supervisor lê todos. Não é meta nem comissão: serve para"
    },
    {
     "file": "src/hooks/copilot/useDataMasking.ts",
@@ -124590,6 +124941,11 @@
     "value": "8000"
    },
    {
+    "file": "src/components/inbox/copilot/SupervisorReviewCard.tsx",
+    "name": "MAX_MENSAGENS",
+    "value": "15"
+   },
+   {
     "file": "src/components/inbox/location-picker/useAddressAutocomplete.ts",
     "name": "DEBOUNCE_MS",
     "value": "300"
@@ -126008,6 +126364,11 @@
     "file": "src/hooks/contacts/useContainerColumns.ts",
     "name": "COLUMNS_PREFERENCE_DEFAULT",
     "value": "2"
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts",
+    "name": "UNIQUE_VIOLATION",
+    "value": "'23505'"
    },
    {
     "file": "src/hooks/copilot/useCopilotRetention.ts",
@@ -130245,6 +130606,24 @@
     "file": "src/components/admin/MediaMigrationTool.tsx",
     "field": "status",
     "value": "ready",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/ObjectionCatalogReview.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/ObjectionCatalogReview.tsx",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/ObjectionCatalogReview.tsx",
+    "field": "status",
+    "value": "pending_review",
     "kind": "compara"
    },
    {
@@ -138954,6 +139333,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "field": "status",
+    "value": "pending_review",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/copilot/usePIIDetector.ts",
     "field": "type",
     "value": "cpf",
@@ -147140,6 +147531,12 @@
     "body": "const dropped: DisconnectEvent[] = []; for (const row of rows) { if (!row.healthy && previousStatuses.get(row.id) === HEALTHY_STATUS) { dropped.push({ connectionId: row.id, instanceId: row.instanceId, name: row.name, at: now(), }); } } previousStatuses = new Map(rows.map((row) => [row.id, row.status])); if (dropped.length > 0) { history = [...dropped, ...history].slice(0, HISTORY_MAX_ENTRIES); } setState({ connections: rows, history });"
    },
    {
+    "file": "src/hooks/copilot/useConversationScoreRecord.ts",
+    "name": "conversationScoreRecordKey",
+    "params": "contactId: string",
+    "body": ""
+   },
+   {
     "file": "src/hooks/copilot/usePriceAnchoring.ts",
     "name": "usePriceAnchoring",
     "params": "{ clientText, messages, }: { clientText: string; messages?: Array<{ content: string; sender: string; created_at?: string",
@@ -149730,6 +150127,10 @@
    {
     "file": "supabase/migrations/20261206200000_x146_forecast_estimativa.sql",
     "line": "v_yesterday := date_trunc('day', v_today - interval '12 hours', v_tz);"
+   },
+   {
+    "file": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
+    "line": "now() + interval '4 seconds',"
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -155168,6 +155569,42 @@
     "name": "estados vazios por grupo"
    },
    {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "CopilotHelpQueue"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "sem pedidos mostra o estado vazio"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "lista o pedido com o briefing, abre a conversa e marca atendido"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "mostra o tempo de resposta dos atendidos"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "erro de leitura aparece com opção de tentar de novo"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "ObjectionCatalogReview"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "abre filtrando pendentes e mostra o estado vazio"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "aprova e rejeita uma sugestão pendente"
+   },
+   {
+    "file": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "name": "entrada já revisada não oferece aprovar de novo"
+   },
+   {
     "file": "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
     "name": "CrisisRoom — canais de WhatsApp ativos (PJ-06)"
    },
@@ -155649,7 +156086,7 @@
    },
    {
     "file": "src/components/admin/__tests__/SupervisaoView.test.tsx",
-    "name": "mostra as seis abas para o supervisor e abre na Fila"
+    "name": "mostra as abas para o supervisor e abre na Fila"
    },
    {
     "file": "src/components/admin/__tests__/SupervisaoView.test.tsx",
@@ -164286,6 +164723,18 @@
    {
     "file": "src/components/contacts/__tests__/useContactsViewState.test.tsx",
     "name": "Ctrl+A dentro de contentEditable fica com o campo (não seleciona contatos)"
+   },
+   {
+    "file": "src/components/copilot/__tests__/ObjectionHandlerCard.sugerir.test.tsx",
+    "name": "ObjectionHandlerCard — sugerir tratamento"
+   },
+   {
+    "file": "src/components/copilot/__tests__/ObjectionHandlerCard.sugerir.test.tsx",
+    "name": "sem contactId não oferece a sugestão"
+   },
+   {
+    "file": "src/components/copilot/__tests__/ObjectionHandlerCard.sugerir.test.tsx",
+    "name": "envia o tipo detectado e o texto digitado"
    },
    {
     "file": "src/components/copilot/__tests__/ProductRecommendationCard.test.tsx",
@@ -178468,6 +178917,26 @@
     "name": "exibe botao de justificativa quando ha sources"
    },
    {
+    "file": "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
+    "name": "ConversationOutcomeCard"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
+    "name": "sem desfecho mostra o estado vazio e as duas ações"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
+    "name": "fechou envia valor e segmento"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
+    "name": "perdeu não pede valor do pedido"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
+    "name": "lista os desfechos já registrados"
+   },
+   {
     "file": "src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx",
     "name": "LiveSuggestions CV-041"
    },
@@ -178586,6 +179055,14 @@
    {
     "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
     "name": "acha a sessao criada apos a mensagem recebida, sem reabrir a conversa"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
+    "name": "opt-out do vendedor nao renderiza o painel mesmo com sessao"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
+    "name": "mostra o botao Chamar gestor para o vendedor"
    },
    {
     "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
@@ -178746,6 +179223,30 @@
    {
     "file": "src/components/inbox/copilot/__tests__/RadarPanel.test.tsx",
     "name": "DecisionMakerCard mostra badge do papel e stakeholders"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+    "name": "SupervisorReviewCard"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+    "name": "vendedor sem nota e sem marcação não vê o card"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+    "name": "vendedor com nota vê a nota e a marcação, sem botão de salvar nem formulário"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+    "name": "supervisor sem nota vê o estado vazio e salva a nota escolhida"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+    "name": "supervisor não consegue marcar sem escolher mensagem e etiqueta"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+    "name": "mostra erro de leitura com opção de tentar de novo"
    },
    {
     "file": "src/components/inbox/location-picker/__tests__/LocationPicker.gpsAtrasado.test.tsx",
@@ -179598,6 +180099,14 @@
    {
     "file": "src/components/inbox/tabs/__tests__/AiTab.test.tsx",
     "name": "mostra os cards restaurados "
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/AiTab.test.tsx",
+    "name": "monta a avaliação do supervisor e o desfecho da venda para o contato"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/AiTab.test.tsx",
+    "name": "opt-out do vendedor esconde o copiloto RADAR e avisa onde religar"
    },
    {
     "file": "src/components/inbox/tabs/__tests__/AssistantAgendaCard.test.tsx",
@@ -211630,6 +212139,126 @@
    {
     "file": "src/hooks/contacts/__tests__/useContainerColumns.test.ts",
     "name": "sem localStorage (acesso lançando) a tela funciona igual"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "useCopilotSellerSettings (CV-116)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "sem linha o copiloto fica ligado"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "linha com opted_in=false desliga"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "desligar faz upsert da própria linha por seller_id"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "erro ao salvar avisa e devolve o valor anterior"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "useConversationScoreRecord (CV-124)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "lê a nota atual do contato"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "sem nota devolve vazio"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "salvar faz upsert com onConflict conversation_id e scored_by do usuário"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "erro de RLS vira toast em português"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "useLearningMoments (CV-125)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "lista vazia sem marcações"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "marcar insere com tagged_by do usuário, message_id como texto e nota aparada"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "erro ao marcar rejeita e avisa"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "useObjectionCatalog (CV-006 / CV-139)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "lista por status e resolve o nome do autor pela ponte user_id"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "aprovar grava status, reviewed_by e reviewed_at"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "sugestão do vendedor nasce pending_review com submitted_by do usuário"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "sugestão vazia não chega ao banco"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "pedido de ajuda (CV-123)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "minutosEntre mede o tempo de resposta e rejeita datas inválidas"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "com pedido aberto o vendedor não pode chamar de novo"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "chamar gestor insere o pedido com seller_id do usuário"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "pedido duplicado (índice único) não vira erro para o vendedor"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "a fila do supervisor separa abertos de atendidos e mede o tempo de resposta"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "marcar atendido grava resolved_at e resolved_by só do pedido ainda aberto"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "useCopilotOutcome (CV-137)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "registrar fechou grava valor e segmento com seller_id do usuário"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "perdeu nunca grava valor de pedido"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+    "name": "valor negativo é recusado antes de ir ao banco"
    },
    {
     "file": "src/hooks/copilot/__tests__/radar-hooks-unificados.test.ts",
@@ -255464,16 +256093,6 @@
     "src": "supabase/migrations/20261030160000_tcm_insert_member_conversation_authorization.sql"
    },
    {
-    "name": "copilot_objection_catalog_select",
-    "table": "copilot_objection_catalog",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261031100000_copilot_fases13_15_tabelas.sql"
-   },
-   {
     "name": "department_invitations_select_admin_supervisor",
     "table": "department_invitations",
     "cmd": "SELECT",
@@ -255534,16 +256153,6 @@
     "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
    },
    {
-    "name": "copilot_outcomes_select",
-    "table": "copilot_outcomes",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "seller_id = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
     "name": "copilot_outcomes_insert",
     "table": "copilot_outcomes",
     "cmd": "INSERT",
@@ -255601,16 +256210,6 @@
     "mode": "permissive",
     "using": "",
     "check": "seller_id = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
-    "name": "copilot_objection_catalog_insert",
-    "table": "copilot_objection_catalog",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "submitted_by = auth.uid()",
     "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
    },
    {
@@ -256362,6 +256961,76 @@
     "using": "exists ( select 1 from public.talkx_segments s where s.id = talkx_segment_count_history.segment_id and ( s.created_by = (select p.id from public.profiles p where p.user_id = auth.uid() limit 1) or public.is_admin_or_supervisor(auth.uid()) ) )",
     "check": "",
     "src": "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql"
+   },
+   {
+    "name": "copilot_sessions_supervisor_select",
+    "table": "copilot_sessions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_insights_supervisor_select",
+    "table": "copilot_insights",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_help_requests_update",
+    "table": "copilot_help_requests",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid()) AND resolved_by = auth.uid()",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_objection_catalog_insert",
+    "table": "copilot_objection_catalog",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "submitted_by = auth.uid() AND status = 'pending_review' AND reviewed_by IS NULL",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_objection_catalog_select",
+    "table": "copilot_objection_catalog",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "status = 'approved' OR submitted_by = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_objection_catalog_update",
+    "table": "copilot_objection_catalog",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid()) AND reviewed_by = auth.uid()",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "copilot_outcomes_select",
+    "table": "copilot_outcomes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -258000,15 +258669,16 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; INSERT …",
+    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; IF EXI …",
     "raises": [],
     "tables": [
      "SET",
      "ai_jobs",
      "contacts",
+     "copilot_seller_settings",
      "copilot_sessions",
      "feature_flags",
      "now",
@@ -259818,7 +260488,7 @@
     "args": "p_id uuid",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_id uuid; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; UPDATE public.contacts c SET deleted_at = now() WHERE c.id = p_id AND c.deleted_at IS NULL AND public.can_edit_contact(c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(auth.uid()) v), (SELECT public.get_profile_id_for_user(auth.uid())), (SELECT public.is_admin_or_supervisor(auth.uid()))) RETURNING c.id INTO v_id; IF v_id IS NULL THEN RAISE EXCEPTION 'Contato nao encontrado ou sem permissao para excluir.' USING ERRCODE = 'insufficient_privilege'; END IF; DELETE FROM public.copilot_sessions WHERE contact_id = v_id; DELE …",
@@ -259828,8 +260498,11 @@
     ],
     "tables": [
      "contacts",
+     "copilot_conversation_scores",
      "copilot_feedback",
      "copilot_help_requests",
+     "copilot_learning_moments",
+     "copilot_objection_catalog",
      "copilot_outcomes",
      "copilot_sessions",
      "get_visible_agent_ids",
@@ -262099,7 +262772,7 @@
     "args": "p_ids uuid[]",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_count integer; v_ids uuid[]; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; IF p_ids IS NULL OR array_length(p_ids, 1) IS NULL THEN RETURN 0; END IF; WITH excluidos AS ( UPDATE public.contacts c SET deleted_at = now() WHERE c.id = ANY(p_ids) AND c.deleted_at IS NULL AND public.can_edit_contact(c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(auth.uid()) v), (SELECT public.get_profile_id_for_user(auth.uid())), (SELECT public.is_admin_or_supervisor(auth.uid()))) RETURNING c.id ) SELECT array_agg(id), count(*) INTO v_ids, v_count FROM excluidos; v_count := coalesce(v_count, 0 …",
@@ -262109,8 +262782,11 @@
     ],
     "tables": [
      "contacts",
+     "copilot_conversation_scores",
      "copilot_feedback",
      "copilot_help_requests",
+     "copilot_learning_moments",
+     "copilot_objection_catalog",
      "copilot_outcomes",
      "copilot_sessions",
      "excluidos",
@@ -274287,26 +274963,6 @@
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
    },
    {
-    "function": "delete_contact",
-    "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
-    "function": "delete_contact",
-    "msg": "Contato nao encontrado ou sem permissao para excluir.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
-    "function": "delete_contacts",
-    "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
-    "function": "delete_contacts",
-    "msg": "Nenhum contato excluido: sem permissao ou ja excluido.",
-    "src": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql"
-   },
-   {
     "function": "prevent_profile_privilege_escalation",
     "msg": "Only administrators can modify role, permissions, or access_level",
     "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
@@ -274932,6 +275588,26 @@
     "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
    },
    {
+    "function": "delete_contact",
+    "msg": "Sem sessao autenticada.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "function": "delete_contact",
+    "msg": "Contato nao encontrado ou sem permissao para excluir.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "function": "delete_contacts",
+    "msg": "Sem sessao autenticada.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "function": "delete_contacts",
+    "msg": "Nenhum contato excluido: sem permissao ou ja excluido.",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
     "function": "espera_contem",
     "msg": "LA FALHOU [%]: \"%\" nao contem \"%\"",
     "src": "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -275362,8 +276038,24 @@
     "limit": "5"
    },
    {
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts",
+    "limit": "1"
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotHelpRequests.ts",
+    "limit": "100"
+   },
+   {
+    "file": "src/hooks/copilot/useCopilotOutcome.ts",
+    "limit": "10"
+   },
+   {
     "file": "src/hooks/copilot/useCopilotSession.ts",
     "limit": "1"
+   },
+   {
+    "file": "src/hooks/copilot/useObjectionCatalog.ts",
+    "limit": "200"
    },
    {
     "file": "src/hooks/crm/useContactConsentHistory.ts",
@@ -278424,6 +279116,29 @@
       "escreve:src/components/admin/MediaMigrationTool.tsx",
       "escreve:src/features/talk-me/TalkMeView.tsx"
      ],
+     "approved": [
+      "compara:src/components/admin/ObjectionCatalogReview.tsx",
+      "compara:src/components/catalog/WhatsAppTemplatesManager.tsx",
+      "compara:src/components/security/PasswordResetRequestsPanel.tsx",
+      "compara:src/components/talkx/TalkXCampaignWizard.tsx",
+      "compara:src/components/talkx/TalkXTemplateApprovalControl.tsx",
+      "compara:src/components/talkx/TalkXTemplates.tsx",
+      "compara:src/components/talkx/TalkXWizardDelivery.tsx",
+      "compara:src/components/talkx/templateActionsMenu.ts",
+      "compara:src/hooks/integrations/useTalkXTemplates.ts",
+      "escreve:src/components/talkx/TalkXTemplateApprovalControl.tsx",
+      "escreve:supabase/functions/approve-password-reset/index.ts"
+     ],
+     "rejected": [
+      "compara:src/components/admin/ObjectionCatalogReview.tsx",
+      "compara:src/components/security/PasswordResetRequestsPanel.tsx",
+      "compara:src/hooks/integrations/useTalkXSegments.ts",
+      "escreve:supabase/functions/approve-password-reset/index.ts"
+     ],
+     "pending_review": [
+      "compara:src/components/admin/ObjectionCatalogReview.tsx",
+      "escreve:src/hooks/copilot/useObjectionCatalog.ts"
+     ],
      "in_progress": [
       "escreve:src/components/admin/TrainingMode.tsx"
      ],
@@ -278632,18 +279347,6 @@
       "escreve:supabase/functions/_shared/effect-reconcile.ts",
       "escreve:supabase/functions/ai-jobs-worker/index.ts",
       "escreve:supabase/functions/send-scheduled-report/index.ts"
-     ],
-     "approved": [
-      "compara:src/components/catalog/WhatsAppTemplatesManager.tsx",
-      "compara:src/components/security/PasswordResetRequestsPanel.tsx",
-      "compara:src/components/talkx/TalkXCampaignWizard.tsx",
-      "compara:src/components/talkx/TalkXTemplateApprovalControl.tsx",
-      "compara:src/components/talkx/TalkXTemplates.tsx",
-      "compara:src/components/talkx/TalkXWizardDelivery.tsx",
-      "compara:src/components/talkx/templateActionsMenu.ts",
-      "compara:src/hooks/integrations/useTalkXTemplates.ts",
-      "escreve:src/components/talkx/TalkXTemplateApprovalControl.tsx",
-      "escreve:supabase/functions/approve-password-reset/index.ts"
      ],
      "running": [
       "compara:src/components/chatbot/ChatbotExecutionsDashboard.tsx"
@@ -279009,11 +279712,6 @@
      "critical": [
       "compara:src/components/performance/PerformanceMonitor.tsx"
      ],
-     "rejected": [
-      "compara:src/components/security/PasswordResetRequestsPanel.tsx",
-      "compara:src/hooks/integrations/useTalkXSegments.ts",
-      "escreve:supabase/functions/approve-password-reset/index.ts"
-     ],
      "unmeasured": [
       "escreve:src/components/security/SecurityOverview.tsx"
      ],
@@ -279068,6 +279766,7 @@
       "compara:src/components/talkx/TalkXOverview.tsx",
       "compara:src/components/talkx/segments/SegmentSideList.tsx",
       "compara:src/components/talkx/tracking/TalkXMonitorHeader.tsx",
+      "compara:src/hooks/copilot/useObjectionCatalog.ts",
       "compara:src/hooks/integrations/useTalkXRecipientsPage.ts",
       "escreve:src/hooks/integrations/useTalkXSegments.ts"
      ],
@@ -280633,7 +281332,9 @@
     "INSERT": [
      "authenticated: seller_id = auth.uid()"
     ],
-    "UPDATE": [],
+    "UPDATE": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
     "DELETE": []
    },
    "copilot_insight_feedback": {
@@ -280661,7 +281362,8 @@
      "authenticated: session_id IN ( SELECT id FROM public.copilot_sessions WHERE profile_id IN (SELECT id FROM public.profiles WHERE user_id = au",
      "service_role: true",
      "public: profile_id = auth.uid()",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
     ],
     "INSERT": [
      "service_role: true",
@@ -280693,18 +281395,20 @@
    "copilot_objection_catalog": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: status = 'approved' OR submitted_by = auth.uid() OR public.is_admin_or_supervisor(auth.uid())"
     ],
     "INSERT": [
-     "authenticated: submitted_by = auth.uid()"
+     "authenticated: submitted_by = auth.uid() AND status = 'pending_review' AND reviewed_by IS NULL"
     ],
-    "UPDATE": [],
+    "UPDATE": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
     "DELETE": []
    },
    "copilot_outcomes": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: seller_id = auth.uid()"
+     "authenticated: seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())"
     ],
     "INSERT": [
      "authenticated: seller_id = auth.uid()"
@@ -280771,7 +281475,8 @@
      "authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )",
      "service_role: true",
      "public: profile_id = auth.uid()",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
     ],
     "INSERT": [
      "authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )",
@@ -302053,6 +302758,30 @@
     "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "copilot_help_requests",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "copilot_objection_catalog",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_copilot_tick_on_contact_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -304139,14 +304868,6 @@
     "where": [
      "compara:src/hooks/chat/useConversationHistoryTimeline.ts",
      "compara:src/hooks/crm/useContactCrm360.ts",
-     "compara:src/lib/journey/mappers.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `lost` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/chat/useConversationHistoryTimeline.ts",
      "compara:src/lib/journey/mappers.ts"
     ]
    },
@@ -330058,6 +330779,16 @@
     " className="
    ]
   },
+  "src/components/admin/CopilotHelpQueue.tsx": {
+   "path": "src/components/admin/CopilotHelpQueue.tsx",
+   "lines": 99,
+   "exports": [
+    "function CopilotHelpQueue"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/admin/CopilotRetentionPanel.tsx": {
    "path": "src/components/admin/CopilotRetentionPanel.tsx",
    "lines": 231,
@@ -330321,6 +331052,33 @@
     }
    ]
   },
+  "src/components/admin/ObjectionCatalogReview.tsx": {
+   "path": "src/components/admin/ObjectionCatalogReview.tsx",
+   "lines": 99,
+   "exports": [
+    "function ObjectionCatalogReview"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending_review",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/admin/PlaybooksManager.tsx": {
    "path": "src/components/admin/PlaybooksManager.tsx",
    "lines": 405,
@@ -330419,7 +331177,7 @@
   },
   "src/components/admin/SupervisaoView.tsx": {
    "path": "src/components/admin/SupervisaoView.tsx",
-   "lines": 127,
+   "lines": 143,
    "exports": [
     "function SupervisaoView"
    ]
@@ -331355,6 +332113,26 @@
     "estados vazios por grupo"
    ]
   },
+  "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx": {
+   "path": "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+   "lines": 142,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument();\n    fireEvent.click(screen.getByRole("
+   ],
+   "doc": "Painéis do supervisor do Copiloto RADAR: fila de pedidos de ajuda (CV-123) e revisão do catálogo de objeções (CV-006/CV-139). Os hooks são dublados; o que se prova é a UI.",
+   "tests": [
+    "CopilotHelpQueue",
+    "sem pedidos mostra o estado vazio",
+    "lista o pedido com o briefing, abre a conversa e marca atendido",
+    "mostra o tempo de resposta dos atendidos",
+    "erro de leitura aparece com opção de tentar de novo",
+    "ObjectionCatalogReview",
+    "abre filtrando pendentes e mostra o estado vazio",
+    "aprova e rejeita uma sugestão pendente",
+    "entrada já revisada não oferece aprovar de novo"
+   ]
+  },
   "src/components/admin/__tests__/CrisisRoom.canais.test.tsx": {
    "path": "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
    "lines": 145,
@@ -331657,11 +332435,11 @@
   },
   "src/components/admin/__tests__/SupervisaoView.test.tsx": {
    "path": "src/components/admin/__tests__/SupervisaoView.test.tsx",
-   "lines": 122,
+   "lines": 130,
    "is_test": true,
    "tests": [
     "SupervisaoView — ferramentas do supervisor",
-    "mostra as seis abas para o supervisor e abre na Fila",
+    "mostra as abas para o supervisor e abre na Fila",
     "cada aba entrega a ferramenta correspondente (supervisor alcanca todas)",
     "Acessos recebe isAdmin: supervisor sem desbloqueio, admin com desbloqueio",
     "nao mostra a tela de CRM do admin: a visao e so das ferramentas de supervisao",
@@ -340135,7 +340913,7 @@
   },
   "src/components/copilot/ObjectionHandlerCard.tsx": {
    "path": "src/components/copilot/ObjectionHandlerCard.tsx",
-   "lines": 82,
+   "lines": 139,
    "exports": [
     "function ObjectionHandlerCard"
    ],
@@ -340232,7 +341010,7 @@
   },
   "src/components/copilot/RadarPhase8to15Panel.tsx": {
    "path": "src/components/copilot/RadarPhase8to15Panel.tsx",
-   "lines": 313,
+   "lines": 317,
    "exports": [
     "function RadarPhase8to15Panel"
    ],
@@ -340365,6 +341143,17 @@
     "CV-081-090 — Fase 9: catálogo, prazo, orçamento"
    ],
    "doc": "Barrel de componentes do Copiloto de Vendas (RADAR) — Fases 7–13."
+  },
+  "src/components/copilot/__tests__/ObjectionHandlerCard.sugerir.test.tsx": {
+   "path": "src/components/copilot/__tests__/ObjectionHandlerCard.sugerir.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "doc": "CV-139 — \"Sugerir tratamento ao catálogo\": só aparece com a conversa de origem e envia a sugestão para revisão (nasce pendente, nunca direto no catálogo).",
+   "tests": [
+    "ObjectionHandlerCard — sugerir tratamento",
+    "sem contactId não oferece a sugestão",
+    "envia o tipo detectado e o texto digitado"
+   ]
   },
   "src/components/copilot/__tests__/ProductRecommendationCard.test.tsx": {
    "path": "src/components/copilot/__tests__/ProductRecommendationCard.test.tsx",
@@ -350559,7 +351348,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 467,
+   "lines": 468,
    "exports": [
     "function ChatInputArea"
    ],
@@ -354751,6 +355540,17 @@
    ],
    "doc": "CV-032 — Medidor B·R·I·N·D·E do painel RADAR. 6 casinhas que acendem em cinza/amarelo/verde conforme o preenchimento. Clique em uma casinha leva à mensagem de origem (se disponível)."
   },
+  "src/components/inbox/copilot/ConversationOutcomeCard.tsx": {
+   "path": "src/components/inbox/copilot/ConversationOutcomeCard.tsx",
+   "lines": 117,
+   "exports": [
+    "function ConversationOutcomeCard"
+   ],
+   "errors": [
+    " className="
+   ],
+   "doc": "CV-137 — Registrar o desfecho da venda (fechou / perdeu) na aba IA da Inbox. Grava em `copilot_outcomes` com o vendedor logado (RLS: `seller_id = auth.uid()`); o supervisor lê todos. Valor do pedido só para \"Fechou\"; segmento é opcional."
+  },
   "src/components/inbox/copilot/CopilotPanel.tsx": {
    "path": "src/components/inbox/copilot/CopilotPanel.tsx",
    "lines": 182,
@@ -354855,7 +355655,7 @@
   },
   "src/components/inbox/copilot/RadarLive.tsx": {
    "path": "src/components/inbox/copilot/RadarLive.tsx",
-   "lines": 110,
+   "lines": 122,
    "exports": [
     "interface RadarLiveProps",
     "function RadarLive"
@@ -354863,7 +355663,7 @@
   },
   "src/components/inbox/copilot/RadarPanel.tsx": {
    "path": "src/components/inbox/copilot/RadarPanel.tsx",
-   "lines": 516,
+   "lines": 538,
    "exports": [
     "interface RadarPanelProps",
     "function RadarPanel"
@@ -354892,6 +355692,23 @@
    ],
    "doc": "CV-039 — Mapa de múltiplos interessados mencionados na conversa."
   },
+  "src/components/inbox/copilot/SupervisorReviewCard.tsx": {
+   "path": "src/components/inbox/copilot/SupervisorReviewCard.tsx",
+   "lines": 208,
+   "exports": [
+    "function SupervisorReviewCard"
+   ],
+   "errors": [
+    " data-testid="
+   ],
+   "params": [
+    {
+     "name": "MAX_MENSAGENS",
+     "value": "15"
+    }
+   ],
+   "doc": "CV-124 / CV-125 — Avaliação do supervisor na aba IA da Inbox. Supervisor/admin dá a nota (1 a 5) da conversa e marca momentos de aprendizado numa mensagem específica. O vendedor dono da conversa só lê: nota, quem avaliou e o que foi marcado (coaching sem reler o histórico inteiro). Sem nota e sem ma …"
+  },
   "src/components/inbox/copilot/__tests__/BrindeMeter.test.tsx": {
    "path": "src/components/inbox/copilot/__tests__/BrindeMeter.test.tsx",
    "lines": 92,
@@ -354912,6 +355729,19 @@
     "InsightCard CV-040",
     "exibe aviso quando sources vazio",
     "exibe botao de justificativa quando ha sources"
+   ]
+  },
+  "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx": {
+   "path": "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "doc": "CV-137 — registrar o desfecho (fechou/perdeu) da conversa na aba IA.",
+   "tests": [
+    "ConversationOutcomeCard",
+    "sem desfecho mostra o estado vazio e as duas ações",
+    "fechou envia valor e segmento",
+    "perdeu não pede valor do pedido",
+    "lista os desfechos já registrados"
    ]
   },
   "src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx": {
@@ -354956,7 +355786,7 @@
   },
   "src/components/inbox/copilot/__tests__/RadarLive.test.tsx": {
    "path": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
-   "lines": 136,
+   "lines": 164,
    "is_test": true,
    "errors": [
     ", content: "
@@ -354972,6 +355802,8 @@
     "sem sessão (motor desligado) não renderiza nada",
     "com sessão mostra o painel com a etapa real",
     "acha a sessao criada apos a mensagem recebida, sem reabrir a conversa",
+    "opt-out do vendedor nao renderiza o painel mesmo com sessao",
+    "mostra o botao Chamar gestor para o vendedor",
     "atalhos do RadarPanel",
     "Ctrl+Shift+L recolhe e Ctrl+Alt+1 usa a sugestão; Ctrl+1 fica com o navegador",
     "etapas reais",
@@ -355020,6 +355852,20 @@
     "Resgate CV orfaos no Radar (DecisionMakerBadge, StakeholdersCard, OccasionAlert)",
     "mini-mode renderiza OccasionAlert com a ocasião da sessão",
     "DecisionMakerCard mostra badge do papel e stakeholders"
+   ]
+  },
+  "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx": {
+   "path": "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "doc": "CV-124 / CV-125 — avaliação do supervisor na aba IA: o supervisor grava nota e marca momentos; o vendedor só lê; sem nada para mostrar o vendedor não vê o card.",
+   "tests": [
+    "SupervisorReviewCard",
+    "vendedor sem nota e sem marcação não vê o card",
+    "vendedor com nota vê a nota e a marcação, sem botão de salvar nem formulário",
+    "supervisor sem nota vê o estado vazio e salva a nota escolhida",
+    "supervisor não consegue marcar sem escolher mensagem e etiqueta",
+    "mostra erro de leitura com opção de tentar de novo"
    ]
   },
   "src/components/inbox/interactive-builder/ButtonTypeHelpers.tsx": {
@@ -356230,7 +357076,7 @@
   },
   "src/components/inbox/tabs/AiTab.tsx": {
    "path": "src/components/inbox/tabs/AiTab.tsx",
-   "lines": 271,
+   "lines": 289,
    "exports": [
     "function AiTab"
    ],
@@ -356819,7 +357665,7 @@
   },
   "src/components/inbox/tabs/__tests__/AiTab.erroAnalise.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/AiTab.erroAnalise.test.tsx",
-   "lines": 102,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "AiTab — falha ao carregar a análise",
@@ -356829,7 +357675,7 @@
   },
   "src/components/inbox/tabs/__tests__/AiTab.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/AiTab.test.tsx",
-   "lines": 133,
+   "lines": 157,
    "is_test": true,
    "tests": [
     "AiTab",
@@ -356839,7 +357685,9 @@
     "sem sentimento registrado mostra ",
     "produtos vazios mostra o empty state honesto",
     "monta a Ajuda dos universitários ao lado do detector de objeções (C16)",
-    "mostra os cards restaurados "
+    "mostra os cards restaurados ",
+    "monta a avaliação do supervisor e o desfecho da venda para o contato",
+    "opt-out do vendedor esconde o copiloto RADAR e avisa onde religar"
    ]
   },
   "src/components/inbox/tabs/__tests__/AssistantAgendaCard.test.tsx": {
@@ -365069,7 +365917,7 @@
   },
   "src/components/settings/AssistantProfileSettings.tsx": {
    "path": "src/components/settings/AssistantProfileSettings.tsx",
-   "lines": 173,
+   "lines": 178,
    "exports": [
     "function AssistantProfileSettings"
    ],
@@ -365243,6 +366091,16 @@
    "lines": 167,
    "exports": [
     "function ConnectionAlertPreferences"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
+  "src/components/settings/CopilotOptInSwitch.tsx": {
+   "path": "src/components/settings/CopilotOptInSwitch.tsx",
+   "lines": 43,
+   "exports": [
+    "function CopilotOptInSwitch"
    ],
    "errors": [
     " className="
@@ -392658,6 +393516,48 @@
     "useConversationScore"
    ]
   },
+  "src/hooks/copilot/useConversationScoreRecord.ts": {
+   "path": "src/hooks/copilot/useConversationScoreRecord.ts",
+   "lines": 69,
+   "exports": [
+    "interface ConversationScoreRecord",
+    "const conversationScoreRecordKey",
+    "function useConversationScoreRecord"
+   ],
+   "tables": [
+    {
+     "table": "copilot_conversation_scores",
+     "op": "select"
+    },
+    {
+     "table": "copilot_conversation_scores",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "copilot_conversation_scores": [
+     "conversation_id",
+     "score",
+     "scored_by",
+     "updated_at"
+    ]
+   },
+   "errors": [
+    "Não foi possível salvar a nota. Só supervisor ou admin pode avaliar.",
+    "Sem sessão autenticada."
+   ],
+   "doc": "CV-124 — Nota da conversa pelo supervisor (`copilot_conversation_scores`). Uma nota atual por contato (`conversation_id` = contact_id, PK). Só admin/supervisor grava (RLS); o vendedor dono da conversa lê. Não confundir com `useConversationScore` (score B·R·I·N·D·E calculado no cliente, sem banco).",
+   "hooks": [
+    "useConversationScoreRecord"
+   ],
+   "calc_fns": [
+    {
+     "name": "conversationScoreRecordKey",
+     "params": "contactId: string",
+     "body": ""
+    }
+   ]
+  },
   "src/hooks/copilot/useConversionFunnelAnalysis.ts": {
    "path": "src/hooks/copilot/useConversionFunnelAnalysis.ts",
    "lines": 86,
@@ -392715,6 +393615,97 @@
     "useCopilotFeedback"
    ]
   },
+  "src/hooks/copilot/useCopilotHelpRequests.ts": {
+   "path": "src/hooks/copilot/useCopilotHelpRequests.ts",
+   "lines": 167,
+   "exports": [
+    "const helpRequestKey",
+    "const HELP_QUEUE_KEY",
+    "function useRequestHelp",
+    "interface HelpRequestRow",
+    "function minutosEntre",
+    "function useHelpRequestQueue"
+   ],
+   "tables": [
+    {
+     "table": "copilot_help_requests",
+     "op": "select"
+    },
+    {
+     "table": "copilot_help_requests",
+     "op": "insert"
+    },
+    {
+     "table": "copilot_help_requests",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "copilot_sessions",
+     "op": "select"
+    },
+    {
+     "table": "copilot_help_requests",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "copilot_help_requests": [
+     "contact_id",
+     "conversation_id",
+     "created_at",
+     "id",
+     "resolved_at",
+     "seller_id"
+    ],
+    "profiles": [
+     "name",
+     "user_id"
+    ],
+    "contacts": [
+     "id",
+     "name"
+    ],
+    "copilot_sessions": [
+     "conversation_id",
+     "sale_stage",
+     "temperature"
+    ]
+   },
+   "errors": [
+    "Não foi possível chamar o gestor. Tente novamente.",
+    "Não foi possível marcar como atendido. Só supervisor ou admin pode atender.",
+    "Sem sessão autenticada."
+   ],
+   "enums": [
+    {
+     "name": "HELP_QUEUE_KEY",
+     "values": "'copilot-help-queue'"
+    }
+   ],
+   "params": [
+    {
+     "name": "UNIQUE_VIOLATION",
+     "value": "'23505'"
+    }
+   ],
+   "doc": "CV-123 — Pedido de ajuda ao supervisor (`copilot_help_requests`). Vendedor: `useRequestHelp(contactId)` abre um pedido na conversa (um aberto por conversa, garantido por índice único parcial). Supervisor: `useHelpRequestQueue()` lê a fila inteira (RLS), marca como atendido (`resolved_at/resolved_by` …",
+   "hooks": [
+    "useRequestHelp",
+    "useHelpRequestQueue"
+   ],
+   "pagination": [
+    "1",
+    "100"
+   ]
+  },
   "src/hooks/copilot/useCopilotLearning.ts": {
    "path": "src/hooks/copilot/useCopilotLearning.ts",
    "lines": 26,
@@ -392732,6 +393723,58 @@
    "doc": "CV-131 — Aprendizado do copiloto (stub Phase 14).",
    "hooks": [
     "useCopilotLearning"
+   ]
+  },
+  "src/hooks/copilot/useCopilotOutcome.ts": {
+   "path": "src/hooks/copilot/useCopilotOutcome.ts",
+   "lines": 91,
+   "exports": [
+    "type OutcomeKind",
+    "const OUTCOME_LABELS",
+    "interface OutcomeRecord",
+    "const copilotOutcomesKey",
+    "function useCopilotOutcome"
+   ],
+   "tables": [
+    {
+     "table": "copilot_outcomes",
+     "op": "select"
+    },
+    {
+     "table": "copilot_outcomes",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "copilot_outcomes": [
+     "contact_id",
+     "created_at",
+     "deal_value",
+     "id",
+     "outcome",
+     "segment",
+     "seller_id"
+    ]
+   },
+   "errors": [
+    "Sem sessão autenticada.",
+    "Valor do pedido inválido."
+   ],
+   "enums": [
+    {
+     "name": "OutcomeKind",
+     "values": "closed | lost"
+    }
+   ],
+   "rule_comments": [
+    "valor e segmento opcionais; o supervisor lê todos. Não é meta nem comissão: serve para"
+   ],
+   "doc": "CV-137 — Desfecho da venda (`copilot_outcomes`): a conversa fechou ou perdeu. O vendedor registra o desfecho da própria conversa (RLS: `seller_id = auth.uid()`) com valor e segmento opcionais; o supervisor lê todos. Não é meta nem comissão: serve para comparar conversas vencedoras e perdidas. Pode h …",
+   "hooks": [
+    "useCopilotOutcome"
+   ],
+   "pagination": [
+    "10"
    ]
   },
   "src/hooks/copilot/useCopilotRetention.ts": {
@@ -392785,6 +393828,38 @@
    ],
    "hooks": [
     "useCopilotRetention"
+   ]
+  },
+  "src/hooks/copilot/useCopilotSellerSettings.ts": {
+   "path": "src/hooks/copilot/useCopilotSellerSettings.ts",
+   "lines": 77,
+   "exports": [
+    "const copilotSellerSettingsKey",
+    "function useCopilotSellerSettings"
+   ],
+   "tables": [
+    {
+     "table": "copilot_seller_settings",
+     "op": "select"
+    },
+    {
+     "table": "copilot_seller_settings",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "copilot_seller_settings": [
+     "opted_in",
+     "seller_id"
+    ]
+   },
+   "errors": [
+    "Não foi possível salvar sua preferência do copiloto. Tente novamente.",
+    "Sem sessão autenticada."
+   ],
+   "doc": "CV-116 — Opt-in do vendedor ao Copiloto RADAR (`copilot_seller_settings`). Sem linha = ligado (default da tabela é `opted_in = true`). Desligado: o gatilho `enqueue_copilot_tick_on_contact_message` não agenda mais tick de IA para os contatos do vendedor e a Inbox esconde o painel RADAR. RLS: só a pr …",
+   "hooks": [
+    "useCopilotSellerSettings"
    ]
   },
   "src/hooks/copilot/useCopilotSession.ts": {
@@ -393171,6 +394246,52 @@
     ".map((t) => ({ type: t.type, description: t.description, actionSuggestion: t.action, relevance: Math.min(t.patterns.filter((p) => p.test(lower)).length * 0.4, 1 …"
    ]
   },
+  "src/hooks/copilot/useLearningMoments.ts": {
+   "path": "src/hooks/copilot/useLearningMoments.ts",
+   "lines": 84,
+   "exports": [
+    "type LearningTag",
+    "const LEARNING_TAG_LABELS",
+    "interface LearningMomentRecord",
+    "const learningMomentsKey",
+    "function useLearningMoments"
+   ],
+   "tables": [
+    {
+     "table": "copilot_learning_moments",
+     "op": "select"
+    },
+    {
+     "table": "copilot_learning_moments",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "copilot_learning_moments": [
+     "conversation_id",
+     "created_at",
+     "id",
+     "message_id",
+     "notes",
+     "tag",
+     "tagged_by"
+    ]
+   },
+   "errors": [
+    "Não foi possível marcar o momento. Só supervisor ou admin pode marcar.",
+    "Sem sessão autenticada."
+   ],
+   "enums": [
+    {
+     "name": "LearningTag",
+     "values": "exemplar | anti_pattern | objection_win | closing_technique"
+    }
+   ],
+   "doc": "CV-125 — Momentos de aprendizado marcados pelo supervisor (`copilot_learning_moments`). Marca uma mensagem da conversa com uma etiqueta e nota opcional. Registro imutável (sem UPDATE/DELETE na RLS): corrigir = nova marcação. Só admin/supervisor insere; o vendedor dono da conversa lê. `message_id` é …",
+   "hooks": [
+    "useLearningMoments"
+   ]
+  },
   "src/hooks/copilot/useLgpdFilter.ts": {
    "path": "src/hooks/copilot/useLgpdFilter.ts",
    "lines": 28,
@@ -393396,6 +394517,77 @@
    "doc": "CV-097 — Follow-up não-irritante. Limita a frequência de follow-ups para não virar spam. Backoff exponencial: 1d → 3d → 7d → 14d → 30d.",
    "hooks": [
     "useNonAnnoyingFollowUp"
+   ]
+  },
+  "src/hooks/copilot/useObjectionCatalog.ts": {
+   "path": "src/hooks/copilot/useObjectionCatalog.ts",
+   "lines": 140,
+   "exports": [
+    "type ObjectionCatalogStatus",
+    "const OBJECTION_STATUS_LABELS",
+    "interface ObjectionCatalogEntry",
+    "const objectionCatalogKey",
+    "function useObjectionCatalog",
+    "function useSubmitObjectionSuggestion"
+   ],
+   "tables": [
+    {
+     "table": "copilot_objection_catalog",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "copilot_objection_catalog",
+     "op": "update"
+    },
+    {
+     "table": "copilot_objection_catalog",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "name",
+     "user_id"
+    ],
+    "copilot_objection_catalog": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Descreva o tratamento.",
+    "Não foi possível enviar a sugestão. Tente novamente.",
+    "Não foi possível registrar a revisão. Só supervisor ou admin pode revisar.",
+    "Sem sessão autenticada."
+   ],
+   "enums": [
+    {
+     "name": "ObjectionCatalogStatus",
+     "values": "pending_review | approved | rejected"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending_review",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    }
+   ],
+   "doc": "CV-006 / CV-139 — Catálogo de objeções com revisão humana (`copilot_objection_catalog`). O vendedor propõe um tratamento (nasce `pending_review`); só admin/supervisor aprova ou rejeita, registrando quem e quando. Só o aprovado fica visível ao time (RLS): pendente e rejeitado ficam com o autor e o su …",
+   "hooks": [
+    "useObjectionCatalog",
+    "useSubmitObjectionSuggestion"
+   ],
+   "pagination": [
+    "200"
    ]
   },
   "src/hooks/copilot/useObjectionHandler.ts": {
@@ -393995,6 +395187,44 @@
    ],
    "temporal": [
     "const cutoff = Date.now() - 5 * 60 * 1000;"
+   ]
+  },
+  "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx": {
+   "path": "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+   "lines": 317,
+   "is_test": true,
+   "doc": "Cluster C1 do Copiloto RADAR: hooks das tabelas copilot_* que antes eram órfãs. Supabase é dublado por uma cadeia que registra as chamadas e devolve o resultado definido por tabela; a RLS real é coberta pela migration, não aqui.",
+   "tests": [
+    "useCopilotSellerSettings (CV-116)",
+    "sem linha o copiloto fica ligado",
+    "linha com opted_in=false desliga",
+    "desligar faz upsert da própria linha por seller_id",
+    "erro ao salvar avisa e devolve o valor anterior",
+    "useConversationScoreRecord (CV-124)",
+    "lê a nota atual do contato",
+    "sem nota devolve vazio",
+    "salvar faz upsert com onConflict conversation_id e scored_by do usuário",
+    "erro de RLS vira toast em português",
+    "useLearningMoments (CV-125)",
+    "lista vazia sem marcações",
+    "marcar insere com tagged_by do usuário, message_id como texto e nota aparada",
+    "erro ao marcar rejeita e avisa",
+    "useObjectionCatalog (CV-006 / CV-139)",
+    "lista por status e resolve o nome do autor pela ponte user_id",
+    "aprovar grava status, reviewed_by e reviewed_at",
+    "sugestão do vendedor nasce pending_review com submitted_by do usuário",
+    "sugestão vazia não chega ao banco",
+    "pedido de ajuda (CV-123)",
+    "minutosEntre mede o tempo de resposta e rejeita datas inválidas",
+    "com pedido aberto o vendedor não pode chamar de novo",
+    "chamar gestor insere o pedido com seller_id do usuário",
+    "pedido duplicado (índice único) não vira erro para o vendedor",
+    "a fila do supervisor separa abertos de atendidos e mede o tempo de resposta",
+    "marcar atendido grava resolved_at e resolved_by só do pedido ainda aberto",
+    "useCopilotOutcome (CV-137)",
+    "registrar fechou grava valor e segmento com seller_id do usuário",
+    "perdeu nunca grava valor de pedido",
+    "valor negativo é recusado antes de ir ao banco"
    ]
   },
   "src/hooks/copilot/__tests__/radar-hooks-unificados.test.ts": {
@@ -413351,7 +414581,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 17331,
+   "lines": 17343,
    "exports": [
     "type Json",
     "type Database",
@@ -456800,6 +458030,13 @@
    "lines": 20,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql": {
+   "path": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
+   "lines": 287,
+   "temporal": [
+    "now() + interval '4 seconds',"
+   ]
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -460859,10 +462096,49 @@
   }
  },
  "git": {
-  "sha": "56288497eba6a2cd42c4f520ac149f9f13a98e4f",
+  "sha": "f9993eebe7114b1bb1059d3339da54f9650563f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f9993eeb",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "src/components/admin/CopilotHelpQueue.tsx",
+     "src/components/admin/ObjectionCatalogReview.tsx",
+     "src/components/admin/SupervisaoView.tsx",
+     "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+     "src/components/admin/__tests__/SupervisaoView.test.tsx",
+     "src/components/copilot/ObjectionHandlerCard.tsx",
+     "src/components/copilot/RadarPhase8to15Panel.tsx",
+     "src/components/copilot/__tests__/ObjectionHandlerCard.sugerir.test.tsx",
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/inbox/copilot/ConversationOutcomeCard.tsx",
+     "src/components/inbox/copilot/RadarLive.tsx",
+     "src/components/inbox/copilot/RadarPanel.tsx",
+     "src/components/inbox/copilot/SupervisorReviewCard.tsx",
+     "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
+     "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
+     "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
+     "src/components/inbox/tabs/AiTab.tsx",
+     "src/components/inbox/tabs/__tests__/AiTab.erroAnalise.test.tsx",
+     "src/components/inbox/tabs/__tests__/AiTab.test.tsx",
+     "src/components/settings/AssistantProfileSettings.tsx",
+     "src/components/settings/CopilotOptInSwitch.tsx",
+     "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
+     "src/hooks/copilot/useConversationScoreRecord.ts",
+     "src/hooks/copilot/useCopilotHelpRequests.ts",
+     "src/hooks/copilot/useCopilotOutcome.ts",
+     "src/hooks/copilot/useCopilotSellerSettings.ts",
+     "src/hooks/copilot/useLearningMoments.ts",
+     "src/hooks/copilot/useObjectionCatalog.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+    ]
+   },
    {
     "sha": "56288497",
     "date": "2026-12-10",
@@ -461334,24 +462610,15 @@
      "docs/pendencias/_ordem.md",
      "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md"
     ]
-   },
-   {
-    "sha": "c57272ef",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)",
-    "files": [
-     "supabase/migrations/20261208141500_crons_service_role_claim.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/deployment-manifest.json",
-    4
+    "docs/DB-INVENTORY.md",
+    5
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "supabase/deployment-manifest.json",
     4
    ],
    [
@@ -461361,6 +462628,10 @@
    [
     "docs/agentes/banco.md",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
@@ -461403,27 +462674,23 @@
     2
    ],
    [
-    "src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx",
+    "src/components/admin/CopilotHelpQueue.tsx",
     1
    ],
    [
-    "docs/agentes/vercel-deploy.md",
+    "src/components/admin/ObjectionCatalogReview.tsx",
     1
    ],
    [
-    "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    "src/components/admin/SupervisaoView.tsx",
     1
    ],
    [
-    "src/components/shared/__tests__/ConversationEmptyState.test.tsx",
+    "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
     1
    ],
    [
-    "src/components/team-chat/TeamChatView.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/TeamChatView.deeplink-react-query.test.tsx",
+    "src/components/admin/__tests__/SupervisaoView.test.tsx",
     1
    ]
   ]

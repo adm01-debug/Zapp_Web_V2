@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56288497eb` · branch `main` · 2026-12-10 09:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9993eebe7` · branch `main` · 2026-12-10 09:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -76,11 +76,11 @@
 | `conversation_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `copilot_conversation_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `copilot_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `copilot_help_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `copilot_help_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `copilot_insight_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `copilot_insights` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `copilot_learning_moments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `copilot_objection_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `copilot_objection_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `copilot_outcomes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `copilot_presence` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `copilot_retention_aggregates` | CV-143 — agregados diários de uso do copiloto RADAR por atendente. | 10 colunas | migration |
@@ -307,7 +307,7 @@
 | `StoryMediaKind` (TS) | image \| video \| text |  | `src/components/inbox/contact-details/storyUtils.ts` |
 | `SidebarSectionTone` (TS) | blue \| purple \| green |  | `src/components/inbox/contact-details/sidebar/SidebarSection.tsx` |
 | `SinguDetailKind` (TS) | metaprograms \| fears \| decision \| budget \| influencers \| rapport \| objections |  | `src/components/inbox/contact-details/sidebar/SinguProfileDetailSheet.tsx` |
-| … +454 linhas — lista completa em `context.json` | | | |
+| … +458 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -369,7 +369,6 @@
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/analytics/useGoalNotifications.ts`<br>`compara:src/hooks/integrations/useWhatsAppStatus.ts`<br>`compara:src/lib/commandPaletteSearch.ts`<br>`compara:supabase/functions/gmail-cron-sync/index.ts` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/auth/useMFA.ts` |
 | status | valor `won` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/chat/useConversationHistoryTimeline.ts`<br>`compara:src/hooks/crm/useContactCrm360.ts`<br>`compara:src/lib/journey/mappers.ts` |
-| status | valor `lost` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/chat/useConversationHistoryTimeline.ts`<br>`compara:src/lib/journey/mappers.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useAudioMemes.ts`<br>`compara:src/hooks/realtime/useSupabaseRealtime.ts`<br>`compara:src/hooks/team-chat/useTeamConversations.ts`<br>`compara:src/hooks/team-chat/useTeamMessageReactions.ts` |
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useAudioMemes.ts`<br>`compara:src/hooks/realtime/useSupabaseRealtime.ts`<br>`compara:src/hooks/team-chat/useTeamConversations.ts`<br>`compara:src/hooks/team-chat/useTeamMessageReactions.ts` |
 | status | valor `offer` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useIncomingCallListener.ts`<br>`compara:supabase/functions/_shared/notification-events.ts` |

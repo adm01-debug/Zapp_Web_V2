@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 598,
+ "total": 604,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2892,7 +2892,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 120,
+   "usado_por": 126,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -5940,6 +5940,31 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/copilot/useConversationScoreRecord.ts",
+   "hooks_exportados": [
+    "useConversationScoreRecord"
+   ],
+   "linhas": 69,
+   "dominio": "hooks/copilot",
+   "tabelas": [
+    "copilot_conversation_scores"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/copilot/SupervisorReviewCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/copilot/useConversionFunnelAnalysis.ts",
    "hooks_exportados": [
     "useConversionFunnelAnalysis"
@@ -5988,6 +6013,36 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/copilot/useCopilotHelpRequests.ts",
+   "hooks_exportados": [
+    "useHelpRequestQueue",
+    "useRequestHelp"
+   ],
+   "linhas": 167,
+   "dominio": "hooks/copilot",
+   "tabelas": [
+    "contacts",
+    "copilot_help_requests",
+    "copilot_sessions",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/CopilotHelpQueue.tsx",
+    "src/components/inbox/copilot/RadarLive.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/copilot/useCopilotLearning.ts",
    "hooks_exportados": [
     "useCopilotLearning"
@@ -6006,6 +6061,31 @@
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/copilot/useCopilotOutcome.ts",
+   "hooks_exportados": [
+    "useCopilotOutcome"
+   ],
+   "linhas": 91,
+   "dominio": "hooks/copilot",
+   "tabelas": [
+    "copilot_outcomes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/copilot/ConversationOutcomeCard.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/copilot/useCopilotRetention.ts",
@@ -6029,6 +6109,33 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/admin/CopilotRetentionPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/copilot/useCopilotSellerSettings.ts",
+   "hooks_exportados": [
+    "useCopilotSellerSettings"
+   ],
+   "linhas": 77,
+   "dominio": "hooks/copilot",
+   "tabelas": [
+    "copilot_seller_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/inbox/copilot/RadarLive.tsx",
+    "src/components/inbox/tabs/AiTab.tsx",
+    "src/components/settings/CopilotOptInSwitch.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -6405,6 +6512,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/copilot/useLearningMoments.ts",
+   "hooks_exportados": [
+    "useLearningMoments"
+   ],
+   "linhas": 84,
+   "dominio": "hooks/copilot",
+   "tabelas": [
+    "copilot_learning_moments"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/copilot/SupervisorReviewCard.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/copilot/useLgpdFilter.ts",
    "hooks_exportados": [
     "useLgpdFilter"
@@ -6640,6 +6772,34 @@
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/copilot/useObjectionCatalog.ts",
+   "hooks_exportados": [
+    "useObjectionCatalog",
+    "useSubmitObjectionSuggestion"
+   ],
+   "linhas": 140,
+   "dominio": "hooks/copilot",
+   "tabelas": [
+    "copilot_objection_catalog",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/ObjectionCatalogReview.tsx",
+    "src/components/copilot/ObjectionHandlerCard.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/copilot/useObjectionHandler.ts",
@@ -13524,7 +13684,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 53,
+   "usado_por": 55,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -13551,11 +13711,11 @@
     "src/components/inbox/contact-details/EvolutionContactProfileSection.tsx",
     "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
     "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",
+    "src/components/inbox/copilot/RadarLive.tsx",
+    "src/components/inbox/copilot/SupervisorReviewCard.tsx",
     "src/components/inbox/useGlobalSearchData.ts",
     "src/components/integrations/GmailIntegrationCard.tsx",
-    "src/components/layout/Sidebar.tsx",
-    "src/components/layout/SidebarUserPill.tsx",
-    "src/components/mobile/MobileDrawerMenu.tsx"
+    "src/components/layout/Sidebar.tsx"
    ],
    "coberto_por_testes": 6
   },

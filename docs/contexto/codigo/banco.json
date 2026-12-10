@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1260,
+ "migrations": 1261,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -9441,7 +9441,7 @@
      "consent_status"
     ]
    },
-   "usada_no_front": 63,
+   "usada_no_front": 64,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -10914,11 +10914,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "copilot_feedback": {
    "colunas": {
@@ -11087,6 +11087,20 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "resolved_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolved_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "seller_id": {
      "tipo": "uuid",
      "nn": true,
@@ -11108,9 +11122,21 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "copilot_help_requests_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "copilot_help_requests_open_per_conversation",
+     "colunas": "conversation_id",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": "20261030145126_copilot_fases13_15_tabelas.sql",
    "colunas_types": {
@@ -11118,17 +11144,19 @@
     "conversation_id": "string",
     "created_at": "string",
     "id": "string",
+    "resolved_at": "string | null",
+    "resolved_by": "string | null",
     "seller_id": "string"
    },
    "drift": {
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "copilot_insights": {
    "colunas": {
@@ -11240,6 +11268,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "copilot_insights_supervisor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "service_role_insights",
      "comando": "all",
@@ -11387,11 +11421,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "copilot_objection_catalog": {
    "colunas": {
@@ -11419,6 +11453,20 @@
     "objection_type": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reviewed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reviewed_by": {
+     "tipo": "uuid",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -11458,9 +11506,21 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "copilot_objection_catalog_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "copilot_objection_catalog_status_created_idx",
+     "colunas": "status, created_at DESC",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": "20261030145126_copilot_fases13_15_tabelas.sql",
    "colunas_types": {
@@ -11468,6 +11528,8 @@
     "created_at": "string",
     "id": "string",
     "objection_type": "string",
+    "reviewed_at": "string | null",
+    "reviewed_by": "string | null",
     "status": "string",
     "submitted_by": "string",
     "treatment_text": "string"
@@ -11476,11 +11538,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "copilot_outcomes": {
    "colunas": {
@@ -11573,11 +11635,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "copilot_retention_aggregates": {
    "colunas": {
@@ -11763,11 +11825,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "copilot_sessions": {
    "colunas": {
@@ -11978,6 +12040,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "copilot_sessions_supervisor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "service_role_sessions",
      "comando": "all",
      "para": "service_role",
@@ -12041,7 +12109,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "_shared",
     "copilot-live"
@@ -21883,7 +21951,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 65,
+   "usada_no_front": 67,
    "usada_em_edges": [
     "_shared",
     "actions",

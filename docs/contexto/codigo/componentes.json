@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 979,
+ "total": 984,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -406,6 +406,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/CopilotHelpQueue.tsx",
+   "exports": [
+    "CopilotHelpQueue"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useHelpRequestQueue"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/CopilotRetentionPanel.tsx",
    "exports": [
     "CopilotRetentionPanel"
@@ -565,6 +581,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/ObjectionCatalogReview.tsx",
+   "exports": [
+    "ObjectionCatalogReview"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useObjectionCatalog"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/PlaybooksManager.tsx",
    "exports": [
     "PlaybooksManager"
@@ -648,7 +680,7 @@
     "SupervisaoView"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 143,
    "dominio": "components/admin",
    "hooks_locais": [
     "useUserRole"
@@ -3100,9 +3132,11 @@
     "ObjectionHandlerCard"
    ],
    "export_default": null,
-   "linhas": 82,
+   "linhas": 139,
    "dominio": "components/copilot",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSubmitObjectionSuggestion"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -3238,7 +3272,7 @@
     "RadarPhase8to15Panel"
    ],
    "export_default": null,
-   "linhas": 313,
+   "linhas": 317,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useBattleCard",
@@ -5612,7 +5646,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 468,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
@@ -7082,6 +7116,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/inbox/copilot/ConversationOutcomeCard.tsx",
+   "exports": [
+    "ConversationOutcomeCard"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "dominio": "components/inbox",
+   "hooks_locais": [
+    "useCopilotOutcome"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/inbox/copilot/CopilotPanel.tsx",
    "exports": [
     "CopilotPanel"
@@ -7198,13 +7248,16 @@
     "RadarLiveProps"
    ],
    "export_default": "RadarLive",
-   "linhas": 110,
+   "linhas": 122,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",
+    "useCopilotSellerSettings",
     "useCopilotSession",
     "useLiveSuggestions",
-    "useRadarPanel"
+    "useRadarPanel",
+    "useRequestHelp",
+    "useUserRole"
    ],
    "tabelas": [],
    "edges": [],
@@ -7218,7 +7271,7 @@
     "RadarPanelProps"
    ],
    "export_default": null,
-   "linhas": 516,
+   "linhas": 538,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -7249,6 +7302,24 @@
    "linhas": 48,
    "dominio": "components/inbox",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/inbox/copilot/SupervisorReviewCard.tsx",
+   "exports": [
+    "SupervisorReviewCard"
+   ],
+   "export_default": null,
+   "linhas": 208,
+   "dominio": "components/inbox",
+   "hooks_locais": [
+    "useConversationScoreRecord",
+    "useLearningMoments",
+    "useUserRole"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8121,10 +8192,11 @@
     "AiTab"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 289,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactLeadScore",
+    "useCopilotSellerSettings",
     "useCopilotSession",
     "useLatestAnalysis",
     "useLiveSuggestions",
@@ -8661,7 +8733,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -11333,7 +11405,7 @@
     "AssistantProfileSettings"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 178,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAssistantProfile"
@@ -11431,6 +11503,22 @@
    "edges": [],
    "usado_por": 0,
    "orfao": true
+  },
+  {
+   "arquivo": "src/components/settings/CopilotOptInSwitch.tsx",
+   "exports": [
+    "CopilotOptInSwitch"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useCopilotSellerSettings"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/settings/CSATAutoConfig.tsx",
@@ -14248,7 +14336,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 248,
+   "usado_por": 250,
    "orfao": false
   },
   {
@@ -14285,7 +14373,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 448,
+   "usado_por": 453,
    "orfao": false
   },
   {
@@ -14320,7 +14408,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 222,
+   "usado_por": 224,
    "orfao": false
   },
   {
@@ -14569,7 +14657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -14751,7 +14839,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 184,
+   "usado_por": 185,
    "orfao": false
   },
   {
@@ -14765,7 +14853,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 118,
    "orfao": false
   },
   {
@@ -15094,7 +15182,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 122,
+   "usado_por": 124,
    "orfao": false
   },
   {
@@ -15272,7 +15360,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -15325,7 +15413,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 48,
    "orfao": false
   },
   {
@@ -15717,7 +15805,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 126,
    "orfao": false
   },
   {

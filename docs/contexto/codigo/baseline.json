@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56288497eba6a2cd42c4f520ac149f9f13a98e4f",
+  "commit": "f9993eebe7114b1bb1059d3339da54f9650563f3",
   "branch": "main",
-  "data_commit": "2026-12-10T09:09:26Z",
+  "data_commit": "2026-12-10T09:20:47Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9993eeb",
+    "data": "2026-12-10",
+    "assunto": "feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)"
+   },
    {
     "sha": "56288497",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "1985fcd3",
     "data": "2026-12-09",
     "assunto": "fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)"
-   },
-   {
-    "sha": "d5fc6b85",
-    "data": "2026-12-09",
-    "assunto": "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)"
    }
   ],
-  "arquivos_mudados_7d": 1303,
+  "arquivos_mudados_7d": 1325,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 848
+    "mudancas": 859
    },
    {
     "pasta": "src/components/talkx",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/eslint-baseline.json",
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15355,
-  "arquivos_codigo": 5554,
-  "linhas_codigo": 1020481,
+  "arquivos_total": 15372,
+  "arquivos_codigo": 5570,
+  "linhas_codigo": 1022555,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 979,
-  "hooks": 598,
+  "componentes": 984,
+  "hooks": 604,
   "edge_functions": 95,
   "tabelas": 238,
-  "migrations": 1260,
+  "migrations": 1261,
   "cron_jobs": 49,
-  "testes": 3068,
+  "testes": 3073,
   "workflows": 26,
   "scripts": 467,
   "docs_md": 4017
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2469,
-   "linhas": 417315
+   "arquivos": 2478,
+   "linhas": 418432
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1183,
-   "linhas": 187792
+   "arquivos": 1190,
+   "linhas": 188737
   },
   "src/i18n": {
    "arquivos": 2,
@@ -784,7 +784,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 17821
+   "linhas": 17833
   },
   "src/lib": {
    "arquivos": 325,
@@ -858,7 +858,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 17331
+   "linhas": 17343
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

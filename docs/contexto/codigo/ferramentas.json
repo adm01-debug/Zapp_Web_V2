@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4896)",
+   "TypeScript (4912)",
    "Markdown (4017)",
-   "SQL (3167)",
+   "SQL (3168)",
    "JSON (1940)",
    "JavaScript (537)",
    "Shell (264)",
@@ -2991,7 +2991,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 167
+    "ocorrencias": 172
    },
    {
     "papel": "status",
@@ -3055,7 +3055,7 @@
    },
    {
     "papel": "radiogroup",
-    "ocorrencias": 12
+    "ocorrencias": 13
    },
    {
     "papel": "menuitem",
@@ -3070,15 +3070,15 @@
     "ocorrencias": 11
    },
    {
+    "papel": "radio",
+    "ocorrencias": 11
+   },
+   {
     "papel": "anon",
     "ocorrencias": 10
    },
    {
     "papel": "note",
-    "ocorrencias": 10
-   },
-   {
-    "papel": "radio",
     "ocorrencias": 10
    },
    {
