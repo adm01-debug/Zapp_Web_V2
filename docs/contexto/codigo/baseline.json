@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b516e1669f21406f22b72572b00f88adfbbf65d",
+  "commit": "118cbf336a3e80169008283e2430256afb024561",
   "branch": "main",
-  "data_commit": "2026-12-10T15:45:44Z",
+  "data_commit": "2026-12-10T16:40:04Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "118cbf33",
+    "data": "2026-12-10",
+    "assunto": "feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)"
+   },
    {
     "sha": "0b516e16",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "b6392e5d",
     "data": "2026-12-09",
     "assunto": "fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)"
-   },
-   {
-    "sha": "10a6bbdd",
-    "data": "2026-12-09",
-    "assunto": "feat(voip): integrar ramal por atendente e histórico de QR (#3757)"
    }
   ],
-  "arquivos_mudados_7d": 1348,
+  "arquivos_mudados_7d": 1356,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 566
+    "mudancas": 569
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 208
+    "mudancas": 210
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -203,14 +203,14 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 34
-   },
-   {
-    "arquivo": "ESTADO.md",
-    "mudancas": 28
+    "mudancas": 35
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 29
+   },
+   {
+    "arquivo": "ESTADO.md",
     "mudancas": 28
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/scorecard.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/db-audit/known-violations.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15379,
-  "arquivos_codigo": 5572,
-  "linhas_codigo": 1022698,
+  "arquivos_total": 15384,
+  "arquivos_codigo": 5576,
+  "linhas_codigo": 1023050,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 984,
-  "hooks": 604,
+  "componentes": 985,
+  "hooks": 605,
   "edge_functions": 95,
   "tabelas": 238,
-  "migrations": 1264,
-  "cron_jobs": 50,
-  "testes": 3075,
+  "migrations": 1265,
+  "cron_jobs": 51,
+  "testes": 3077,
   "workflows": 26,
   "scripts": 469,
   "docs_md": 4017
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2478,
-   "linhas": 418432
+   "arquivos": 2480,
+   "linhas": 418629
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1190,
-   "linhas": 188737
+   "arquivos": 1192,
+   "linhas": 188892
   },
   "src/i18n": {
    "arquivos": 2,

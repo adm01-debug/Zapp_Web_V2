@@ -3359,7 +3359,7 @@
   {
    "arquivo": "scripts/db-audit/talkx-segment-library-stats.test.sh",
    "descricao": "X103 (Fase 9 · telas 02/03 · banco + testes · DDL: sim) — estatisticas da biblioteca de segmentos (talkx_segment_library_stats).",
-   "linhas": 650,
+   "linhas": 676,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

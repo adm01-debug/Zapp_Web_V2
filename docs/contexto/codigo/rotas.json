@@ -594,6 +594,7 @@
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXCrm360Universe",
     "useTalkXCrmLinkIssues",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
@@ -1227,6 +1228,7 @@
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXCrm360Universe",
     "useTalkXCrmLinkIssues",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
@@ -1779,7 +1781,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1789
+   "arquivos_puxados": 1791
   },
   {
    "protegida": false,
@@ -9056,6 +9058,7 @@
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXCrm360Universe",
     "useTalkXCrmLinkIssues",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
@@ -9166,6 +9169,7 @@
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXCrm360Universe",
     "useTalkXCrmLinkIssues",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
@@ -9323,7 +9327,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 329
+   "arquivos_puxados": 331
   },
   {
    "id": "talkx-kit",
@@ -9975,6 +9979,7 @@
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXCrm360Universe",
     "useTalkXCrmLinkIssues",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
@@ -10574,6 +10579,7 @@
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXCrm360Universe",
     "useTalkXCrmLinkIssues",
     "useTalkXDataJobs",
     "useTalkXEngineAlerts",
@@ -11109,7 +11115,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1692
+   "arquivos_puxados": 1694
   },
   {
    "id": "team-chat",

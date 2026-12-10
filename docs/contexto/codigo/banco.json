@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1264,
+ "migrations": 1265,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -2193,6 +2193,11 @@
    "nome": "talkx-segment-counts-daily",
    "agenda": "37 7 * * *",
    "migration": "20261208120000_x103_historico_contagem_segmento.sql"
+  },
+  {
+   "nome": "talkx-segment-library-history-daily",
+   "agenda": "47 7 * * *",
+   "migration": "20261209031400_talkx_segment_library_history_cron.sql"
   },
   {
    "nome": "tasks-notify-due",
@@ -9447,7 +9452,7 @@
      "consent_status"
     ]
    },
-   "usada_no_front": 64,
+   "usada_no_front": 65,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",

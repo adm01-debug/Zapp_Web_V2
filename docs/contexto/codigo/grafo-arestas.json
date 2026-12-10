@@ -7098,6 +7098,7 @@
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/TalkXAudienceFilters.tsx",
    "src/components/talkx/TalkXContactSelector.tsx",
+   "src/components/talkx/TalkXCrm360UniversePreview.tsx",
    "src/components/talkx/TalkXInteractiveEditor.tsx",
    "src/components/talkx/TalkXMediaDropzone.tsx",
    "src/components/talkx/TalkXMessageEditor.tsx",
@@ -7135,6 +7136,11 @@
    "src/hooks/crm/useExternalContact360Batch.ts",
    "src/hooks/system/useCRMIntegrationEnabled.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/talkx/TalkXCrm360UniversePreview.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/states.tsx",
+   "src/hooks/integrations/useTalkXCrm360Universe.ts"
   ],
   "src/components/talkx/TalkXHelp.tsx": [
    "src/components/talkx/help/recordTalkXHelpView.ts",
@@ -10327,6 +10333,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXConnectionStatus.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useTalkXCrm360Universe.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXCrmLinkBatch.ts": [

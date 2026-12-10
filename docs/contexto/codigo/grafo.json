@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2589,
- "arestas": 9058,
+ "nos": 2591,
+ "arestas": 9063,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 506
+   "importado_por": 507
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -97,12 +97,12 @@
    "importado_por": 58
   },
   {
-   "arquivo": "src/lib/localDay.ts",
+   "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
    "importado_por": 57
   },
   {
-   "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
-   "importado_por": 56
+   "arquivo": "src/lib/localDay.ts",
+   "importado_por": 57
   },
   {
    "arquivo": "src/hooks/integrations/useTalkX.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 984,
+ "total": 985,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -4007,7 +4007,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -12397,7 +12397,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -12814,7 +12814,7 @@
     "WizardState"
    ],
    "export_default": null,
-   "linhas": 897,
+   "linhas": 899,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",
@@ -12842,6 +12842,22 @@
    "hooks_locais": [
     "useCRMIntegrationEnabled",
     "useExternalContact360Batch"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/TalkXCrm360UniversePreview.tsx",
+   "exports": [
+    "TalkXCrm360UniversePreview"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "dominio": "components/talkx",
+   "hooks_locais": [
+    "useTalkXCrm360Universe"
    ],
    "tabelas": [],
    "edges": [],
