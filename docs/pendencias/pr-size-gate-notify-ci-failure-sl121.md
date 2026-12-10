@@ -1,6 +1,6 @@
 # SL-121 — PR Size Gate + Notify CI Failure
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: PARCIAL (reverificado 10/12/2026 — PR size gate implementado nesta data; WhatsApp depende do dono)
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -15,7 +15,7 @@ PR Size Gate + Notify CI Failure.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Workflows dedicados + WhatsApp <2 min
 - **Existe hoje** (evidência da auditoria): nenhum pr-size-gate/notify-ci-failure
-- **Falta**: Implementar
+- **Falta**: ~~Implementar~~ — PR size gate (label `size/XL` advisory em PRs >800 linhas) implementado em `.github/workflows/pr-size-gate.yml` (reverificado 10/12/2026, PR nova). Resta só a fração "Notify CI failure via WhatsApp": já existe substituto funcional hoje (`.github/workflows/notifica-falha-main.yml` abre issue no GitHub em falha na main), e o upgrade para WhatsApp é especificamente o item E90 (`docs/pendencias/notificar-falha-da-main-por-whatsapp-e90.md`), que já está BLOQUEADO aguardando decisão do dono (destino N8N vs Evolution GO, secret `CI_ALERT_WHATSAPP_JID`).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
