@@ -328,6 +328,10 @@ jobs:
       - name: Simular contrato de acesso da auto-reconexao de conexoes
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/auto-reconnect-logs.test.sh
 
+      # IA-108c: o bot pausa quando um atendente RESPONDE numa conversa sem posse.
+      - name: Simular posse ao responder sem atribuicao (IA-108c)
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/bot-pausa-humano.test.sh
+
       # Exclusao de conexao: a policy de DELETE exigia so is_admin_or_supervisor,
       # entao o SUPERVISOR apagava a conexao pela tabela e a Edge (service_role,
       # que ignora RLS) apagava a instancia no provedor em nome dele. O harness
