@@ -38,6 +38,11 @@ vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError, in
 
 vi.mock('@/components/catalog/useSendProduct', () => ({ openContactChat: vi.fn() }));
 
+// X183 — "Exportar lista" expõe telefones; a tela só a mostra com can_download.
+vi.mock('@/hooks/system/useDownloadPermission', () => ({
+  useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
+}));
+
 vi.mock('@/hooks/integrations/useTalkXSuppressionReasons', () => ({
   useTalkXSuppressionReasons: () => ({
     reasons: [
