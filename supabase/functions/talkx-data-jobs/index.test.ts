@@ -292,6 +292,25 @@ Deno.test('buildAttributeRows: vinculo quebrado no CRM nao derruba o lote', () =
   assertEquals(rows[0].crm_sentiment, 'negativo');
 });
 
+Deno.test('buildAttributeRows: X056 propaga city/state do CRM externo', () => {
+  const rows = buildAttributeRows(
+    [{ zapp_contact_id: 'c1', external_contact_id: 'e1' }],
+    [{ id: 'e1', relationship_stage: 'cliente', relationship_score: 7, sentiment: 'negative', source: 'evento', city: 'Curitiba', state: 'PR' }],
+  );
+  assertEquals(rows.length, 1);
+  assertEquals(rows[0].city, 'Curitiba');
+  assertEquals(rows[0].state, 'PR');
+});
+
+Deno.test('buildAttributeRows: city/state ausentes no CRM viram null, nao quebram', () => {
+  const rows = buildAttributeRows(
+    [{ zapp_contact_id: 'c1', external_contact_id: 'e1' }],
+    [{ id: 'e1', relationship_stage: 'cliente', relationship_score: 7, sentiment: 'negative', source: 'evento' }],
+  );
+  assertEquals(rows[0].city, null);
+  assertEquals(rows[0].state, null);
+});
+
 Deno.test('sentimentForExternalCrm traduz vocabulario do CRM', () => {
   assertEquals(sentimentForExternalCrm('positive'), 'positivo');
   assertEquals(sentimentForExternalCrm('negative'), 'negativo');
