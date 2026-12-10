@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Save, Loader2, AlertCircle, UserRound, Sparkles, Shield, MessageSquareText } from 'lucide-react';
 import { motion } from '@/components/ui/motion';
+import { CopilotOptInSwitch } from '@/components/settings/CopilotOptInSwitch';
 import { toast } from '@/hooks/ui/use-toast';
 import {
   useAssistantProfile,
@@ -150,6 +151,10 @@ export function AssistantProfileSettings() {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <CopilotOptInSwitch />
           </div>
 
           <div className="pt-4 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

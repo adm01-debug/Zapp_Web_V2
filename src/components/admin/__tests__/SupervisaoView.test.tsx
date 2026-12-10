@@ -33,13 +33,19 @@ vi.mock('../PlaybooksManager', () => ({
 vi.mock('../TrainingMode', () => ({
   TrainingMode: () => <div data-testid="training-ok" />,
 }));
+vi.mock('../CopilotHelpQueue', () => ({
+  CopilotHelpQueue: () => <div data-testid="ajuda-ok" />,
+}));
+vi.mock('../ObjectionCatalogReview', () => ({
+  ObjectionCatalogReview: () => <div data-testid="objecoes-ok" />,
+}));
 vi.mock('../AcessosTab', () => ({
   AcessosTab: ({ isAdmin }: { isAdmin: boolean }) => <div data-testid="acessos-ok" data-admin={String(isAdmin)} />,
 }));
 
 import { SupervisaoView } from '@/components/admin/SupervisaoView';
 
-const ABAS = ['Filas', 'Copiloto IA', 'Sala de Crise', 'Playbooks', 'Treinamento', 'Acessos'] as const;
+const ABAS = ['Filas', 'Copiloto IA', 'Pedidos de ajuda', 'Catálogo de objeções', 'Sala de Crise', 'Playbooks', 'Treinamento', 'Acessos'] as const;
 
 afterEach(() => {
   cleanup();
@@ -49,7 +55,7 @@ afterEach(() => {
 });
 
 describe('SupervisaoView — ferramentas do supervisor', () => {
-  it('mostra as seis abas para o supervisor e abre na Fila', () => {
+  it('mostra as abas para o supervisor e abre na Fila', () => {
     render(<SupervisaoView />);
 
     for (const aba of ABAS) {
@@ -63,6 +69,8 @@ describe('SupervisaoView — ferramentas do supervisor', () => {
 
     const provas: [string, string][] = [
       ['Copiloto IA', 'copilot-ok'],
+      ['Pedidos de ajuda', 'ajuda-ok'],
+      ['Catálogo de objeções', 'objecoes-ok'],
       ['Sala de Crise', 'crisis-ok'],
       ['Playbooks', 'playbooks-ok'],
       ['Treinamento', 'training-ok'],

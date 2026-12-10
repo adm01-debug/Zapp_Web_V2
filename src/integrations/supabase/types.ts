@@ -3727,6 +3727,8 @@ export type Database = {
           conversation_id: string
           created_at: string
           id: string
+          resolved_at: string | null
+          resolved_by: string | null
           seller_id: string
         }
         Insert: {
@@ -3734,6 +3736,8 @@ export type Database = {
           conversation_id: string
           created_at?: string
           id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
           seller_id: string
         }
         Update: {
@@ -3741,6 +3745,8 @@ export type Database = {
           conversation_id?: string
           created_at?: string
           id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
           seller_id?: string
         }
         Relationships: []
@@ -3843,6 +3849,8 @@ export type Database = {
           created_at: string
           id: string
           objection_type: string
+          reviewed_at: string | null
+          reviewed_by: string | null
           status: string
           submitted_by: string
           treatment_text: string
@@ -3852,6 +3860,8 @@ export type Database = {
           created_at?: string
           id?: string
           objection_type: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: string
           submitted_by: string
           treatment_text: string
@@ -3861,6 +3871,8 @@ export type Database = {
           created_at?: string
           id?: string
           objection_type?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: string
           submitted_by?: string
           treatment_text?: string
