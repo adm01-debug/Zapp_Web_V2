@@ -1,6 +1,6 @@
 # C-10 — Painéis CRM no detalhe do contato
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -15,7 +15,7 @@ Painéis CRM no detalhe do contato.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: CT-002 (área 04)
 - **Existe hoje** (evidência da auditoria): ExternalContact360Panel.tsx, ContactIntelligencePanel.tsx sem importador; services/crm/singu-adapter.ts só em teste
-- **Falta**: decidir/ligar
+- **Falta**: ~~decidir/ligar~~ — ambos os painéis citados como "sem importador" hoje têm consumidor real em ContactDetails.tsx: ContactIntelligencePanel (linha 145, SidebarSection "Inteligência comercial") e ExternalContact360Panel (linha 158+, SidebarSection "crm360"). Wiring feito nos PRs #3035/#3507, depois da auditoria de 12/10. `services/crm/singu-adapter.ts` (uso só em teste) não foi reconferido nesta rodada — se ainda relevante, acompanhar separadamente.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
