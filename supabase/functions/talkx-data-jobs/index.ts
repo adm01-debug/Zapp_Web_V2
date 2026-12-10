@@ -106,6 +106,8 @@ export function buildAttributeRows(
       relationship_score: typeof origem.relationship_score === 'number' ? origem.relationship_score : null,
       crm_sentiment: sentimentForExternalCrm(origem.sentiment),
       lead_source: nonEmptyText(origem.source),
+      city: nonEmptyText(origem.city),
+      state: nonEmptyText(origem.state),
     }];
   });
 }
@@ -235,7 +237,7 @@ export async function handleTalkxDataJobs(
       if (external) {
         const externalIds = [...new Set(fresh.map((row: LinkRow) => row.external_contact_id))];
         const { data: origem, error: origemError } = await external.from('contacts')
-          .select('id,relationship_stage,relationship_score,sentiment,source')
+          .select('id,relationship_stage,relationship_score,sentiment,source,city,state')
           .in('id', externalIds);
         if (origemError) throw new Error(`CRM_ATTR_READ:${origemError.code ?? 'unknown'}`);
         const rows = buildAttributeRows(fresh, (origem ?? []) as Record<string, unknown>[]);
