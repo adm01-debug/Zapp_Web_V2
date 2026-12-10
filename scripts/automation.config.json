@@ -1408,6 +1408,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-7541245a23ecc454",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/dashboard-contact-counts-myactive.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/dashboard-contact-counts-myactive.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-2d3409317753ccf7",
       "kind": "legacy",
       "files": [
