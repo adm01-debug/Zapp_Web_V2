@@ -1,6 +1,6 @@
 # F94 — E2E Team Chat
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (10/12/2026) — reverificado nesta sessão
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -15,7 +15,7 @@ E2E Team Chat.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: e2e/team-chat.spec.ts
 - **Existe hoje** (evidência da auditoria): Não existe
-- **Falta**: Escrever
+- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): e2e/team-chat.spec.ts existe em origin/main (399 linhas, commit HEAD dee4d1fe92b5d6754016625c9f628b0503ad1bcb) com 5 testes reais (`test(`): abre grupo e lista mensagens, envia mensagem e confere que o backend mockado recebeu conversation_id/sender_id/content, reage com emoji…
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

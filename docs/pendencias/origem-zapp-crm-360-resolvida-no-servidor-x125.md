@@ -1,6 +1,6 @@
 # X125 — Origem ZAPP / CRM 360 resolvida no servidor
 
-- **Estado**: IMPLEMENTADO
+- **Estado**: PARCIAL (revisto em 10/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -15,7 +15,7 @@ Origem ZAPP / CRM 360 resolvida no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Ambas as origens
 - **Existe hoje** (evidência da auditoria): ZAPP via talkx_resolve_audience; CRM 360 sem dado
-- **Falta**: CRM 360
+- **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

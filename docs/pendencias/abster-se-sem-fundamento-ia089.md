@@ -1,6 +1,6 @@
 # IA-089 — Abster-se sem fundamento
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3486
+- **Estado**: PARCIAL (revisto em 10/12/2026)
   - `chatbot-l1` separa falha da busca na base (`handled:false`, `reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo relevante (`reason:'no_kb_match'`, `transfer_reason:'no_grounding'`).
   - Removido o fallback que injetava 5 artigos publicados quaisquer como "mais relevantes"; sem artigo, só saudação/despedida (`detected_intent`) é respondida, e citar artigo não recuperado também abstém.
   - Consulta da base: a RPC `search_knowledge_base` usa `websearch_to_tsquery` (AND de todas as palavras) — com o fallback removido, "Oi, qual o prazo de entrega para São Paulo?" não achava o artigo e o bot se absteria quase sempre. A edge (`buildKbSearchQuery`) agora envia só os termos significativos (minúsculas, sem pontuação, sem saudação/palavra de função PT-BR, ≥3 letras, até 12) unidos por ` or ` → `'praz' | 'entreg' | 'paul'` (conferido só-leitura em produção). Mensagem sem termo (ex.: "Oi, bom dia") não chama a RPC.
@@ -20,7 +20,7 @@ Abster-se sem fundamento.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Distinguir ausência de dado e falha
 - **Existe hoje** (evidência da auditoria): Chatbot cai em 5 artigos sem relevância (chatbot-l1/index.ts:115-116); transfere por baixa confiança (:259-263)
-- **Falta**: Abstenção explícita
+- **Falta**: (revisto 10/12/2026) PR #3486 realmente mergeou em main (merge_commit b5060e067, merged_at 2026-12-01T05:18:51Z, base.ref=main, `git merge-base --is-ancestor b5060e067 origin/main` = true, HEAD atual dee4d1fe92). As linhas citadas existem em main (index.ts:182 `{handled:false,…
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

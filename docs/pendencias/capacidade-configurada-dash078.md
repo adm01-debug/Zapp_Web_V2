@@ -1,6 +1,6 @@
 # DASH-078 — Capacidade configurada
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (10/12/2026) — reverificado nesta sessão
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -15,7 +15,7 @@ Capacidade configurada.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Capacidade operacional real
 - **Existe hoje** (evidência da auditoria): Fixo 35 (DemandPrediction.tsx:24, useDemandPrediction.ts:52)
-- **Falta**: Configuração
+- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): Auditoria de 12/10/2026 citava "Fixo 35" em DemandPrediction.tsx:24 e useDemandPrediction.ts:52 — isso já não existe. Hoje: src/hooks/business/useOnlineCapacity.ts (hook novo) conta atendentes com role agent/supervisor ativos em `profiles` cruzado com presença real-time de…
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

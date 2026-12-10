@@ -1,6 +1,6 @@
 # C-17 — Documentação dentro do app
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3520
+- **Estado**: PARCIAL (revisto em 10/12/2026)
   - "Carrinho de compras" e "Hook do carrinho" saíram do catálogo (`featuresSectionsData.ts`, seção 13): não existem no app.
   - Mantidos por existirem: CSAT 1-5 (`useCSAT.ts`) e "Agendar mensagem" — cron `dispatch-scheduled-messages` ativo em produção (SELECT em `cron.job`, 01/12/2026).
   - Fora: o envio automático da pesquisa CSAT ao cliente não tem emissor (nenhuma edge chama `claim_due_csat_surveys`); o catálogo não anuncia esse envio, então não foi mexido.
@@ -18,7 +18,7 @@ Documentação dentro do app.
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: —
 - **Existe hoje** (evidência da auditoria): Ver divergência 18 (featuresSectionsData.ts:143-155,220,382-399)
-- **Falta**: gates por estado real (já existe o padrão para push)
+- **Falta**: (revisto 10/12/2026) A fusão em main do PR #3520 (commit d8956015c5, confirmado via `gh api repos/adm01-debug/Zapp_Web_V2/pulls/3520` → merged=true, merged_at=2026-12-02T05:32:11Z, base.ref=main) e a remoção de "Carrinho de compras"/"Hook do carrinho" da seção 13…
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
