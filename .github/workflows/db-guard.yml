@@ -345,6 +345,21 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/profiles-is-active-authorization.test.sh
 
+      # R9/F12: nenhuma RPC/policy decide admin lendo profiles.role direto. Estes dois
+      # contratos provam, por papel, o cenario em que profiles.role e user_roles divergem
+      # (era exatamente ai que o supervisor indevido passava).
+      - name: Simular autorizacao admin/supervisor do modo WhatsApp do departamento
+        env:
+          DEPT_WA_MODE_ADMIN_OR_SUP_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh
+
+      - name: Simular autorizacao admin-only de transferencia de departamento
+        env:
+          TRANSFER_DEPT_AUDIT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh
+
       # Harness descartavel na mesma major do banco oficial. Exercita o SQL real e
       # prova que cada regressao de ACL/contrato encerra com codigo nao zero.
       - name: Simular regressões do contrato mcp_exec
