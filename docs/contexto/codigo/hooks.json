@@ -2669,7 +2669,7 @@
     "src/components/dashboard/overview/NowPanel.tsx",
     "src/hooks/analytics/index.ts"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/hooks/analytics/useRecentAnalyses.ts",

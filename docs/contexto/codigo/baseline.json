@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8dd90b2ae80982b91f50e2e934bfb3f7d528f80",
+  "commit": "0e437b635ac804e757e01a5cd56b6f116a34fb42",
   "branch": "main",
-  "data_commit": "2026-12-10T07:18:24Z",
+  "data_commit": "2026-12-10T07:54:00Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0e437b63",
+    "data": "2026-12-10",
+    "assunto": "test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)"
+   },
    {
     "sha": "a8dd90b2",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "bbca101a",
     "data": "2026-12-08",
     "assunto": "chore(db): sync de types/catálogo com o banco + inventário das 9 tabelas novas (#3748)"
-   },
-   {
-    "sha": "94d399c9",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): PAR-078 fechado — cron de rebalanceamento comprovado em producao (#3746)"
    }
   ],
-  "arquivos_mudados_7d": 1301,
+  "arquivos_mudados_7d": 1302,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -222,19 +222,19 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 15
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 13
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15354,
-  "arquivos_codigo": 5553,
-  "linhas_codigo": 1020161,
+  "arquivos_total": 15355,
+  "arquivos_codigo": 5554,
+  "linhas_codigo": 1020357,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 238,
   "migrations": 1260,
   "cron_jobs": 49,
-  "testes": 3067,
+  "testes": 3068,
   "workflows": 26,
   "scripts": 467,
   "docs_md": 4017
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1182,
-   "linhas": 187596
+   "arquivos": 1183,
+   "linhas": 187792
   },
   "src/i18n": {
    "arquivos": 2,

@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2311)",
+   "co-localizado (__tests__) (2312)",
    "outro (264)",
    "co-localizado (*.test) (220)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)",
    "fix(team-chat): gestao de departamento volta a aparecer para admin (TC-005) (#3777)",
    "docs(pendencias): reverifica 29 itens P2 do lote4 (#3812)",
    "docs(auditoria): atualiza status defasado de X066, X120, DIST, SLA-MON, EVO-3, DASH-031 e source das conversões (#3773)",
-   "fix(conexoes): aba ativa e aviso notSupported ao salvar config GO (#3771)",
-   "fix(dashboard): remove contact_phone do tipo SentimentAlert (#3770)"
+   "fix(conexoes): aba ativa e aviso notSupported ao salvar config GO (#3771)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

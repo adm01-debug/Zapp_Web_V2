@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8dd90b2ae80982b91f50e2e934bfb3f7d528f80",
+  "sha": "0e437b635ac804e757e01a5cd56b6f116a34fb42",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 07:20 UTC",
-  "files_total": 15203,
-  "code_files": 8693,
-  "code_lines": 1313637
+  "generated_at": "2026-12-10 08:03 UTC",
+  "files_total": 15204,
+  "code_files": 8694,
+  "code_lines": 1313833
  },
  "version": "1.3.2",
- "facts_hash": "3bd6edc0b2c50132",
+ "facts_hash": "fcf36af2f9aa00ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3167,
-   ".tsx": 2675,
+   ".tsx": 2676,
    ".ts": 2215,
    ".mjs": 509,
    ".py": 125,
@@ -83711,8 +83711,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1182,
-   "lines": 187596,
+   "files": 1183,
+   "lines": 187792,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -207326,6 +207326,30 @@
    {
     "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.reconciliacao.test.tsx",
     "name": "conversas ativas: contadas no servidor, sem baixar mensagens"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    "name": "useRealtimeDashboard — snapshot de 5 min só com aba visível e online"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    "name": "aba oculta: nenhuma consulta, nem na montagem nem ao longo de 10 min"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    "name": "voltar ao foco (visibilitychange) refaz o snapshot uma única vez"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    "name": "voltar à rede (online) refaz o snapshot uma única vez"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    "name": "aba visível e online: o snapshot continua de 5 em 5 min"
+   },
+   {
+    "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    "name": "ficar oculta entre duas rodadas não gera leitura extra e o foco retoma"
    },
    {
     "file": "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
@@ -385423,6 +385447,34 @@
     "5000"
    ]
   },
+  "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx": {
+   "path": "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+   "lines": 196,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CONSULTAS_POR_RODADA",
+     "value": "5"
+    },
+    {
+     "name": "CINCO_MIN",
+     "value": "5"
+    }
+   ],
+   "temporal": [
+    "// `setInterval(fetchInitialData, 5 * 60 * 1000)` que ignorava",
+    "await avancar(10 * 60 * 1000);",
+    "const CINCO_MIN = 5 * 60 * 1000;"
+   ],
+   "tests": [
+    "useRealtimeDashboard — snapshot de 5 min só com aba visível e online",
+    "aba oculta: nenhuma consulta, nem na montagem nem ao longo de 10 min",
+    "voltar ao foco (visibilitychange) refaz o snapshot uma única vez",
+    "voltar à rede (online) refaz o snapshot uma única vez",
+    "aba visível e online: o snapshot continua de 5 em 5 min",
+    "ficar oculta entre duas rodadas não gera leitura extra e o foco retoma"
+   ]
+  },
   "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx": {
    "path": "src/hooks/analytics/__tests__/useRealtimeDashboard.visibilidade.test.tsx",
    "lines": 175,
@@ -460776,10 +460828,19 @@
   }
  },
  "git": {
-  "sha": "a8dd90b2ae80982b91f50e2e934bfb3f7d528f80",
+  "sha": "0e437b635ac804e757e01a5cd56b6f116a34fb42",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0e437b63",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)",
+    "files": [
+     "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx"
+    ]
+   },
    {
     "sha": "a8dd90b2",
     "date": "2026-12-10",
@@ -461245,15 +461306,6 @@
     "author": "adm01-debug",
     "subject": "Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)",
     "files": []
-   },
-   {
-    "sha": "d77a1a03",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)",
-    "files": [
-     "scripts/db-audit/talkx-campanha-no-chat.test.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -461302,6 +461354,10 @@
     2
    ],
    [
+    "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
+    1
+   ],
+   [
     "src/components/shared/__tests__/ConversationEmptyState.test.tsx",
     1
    ],
@@ -461331,10 +461387,6 @@
    ],
    [
     "docs/pendencias/limites-de-a-udio-ia122.md",
-    1
-   ],
-   [
-    "docs/pendencias/links-de-pagamento-l26.md",
     1
    ]
   ]
