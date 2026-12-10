@@ -5336,12 +5336,12 @@
   {
    "arquivo": "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
    "tipo": "unit",
-   "linhas": 78,
+   "linhas": 123,
    "testa": [
     "src/components/connections/InstanceSettingsDialog.tsx",
     "src/hooks/evolution/useUnsupportedActions.ts"
    ],
-   "casos": 4
+   "casos": 8
   },
   {
    "arquivo": "src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx",

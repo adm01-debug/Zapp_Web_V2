@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15d25e5c5c8ac9870a5b17ee34cf867506ae0789",
+  "commit": "ceaa8ab15fb3e9c5d908b91572e1800640ba3a22",
   "branch": "main",
-  "data_commit": "2026-12-10T02:58:05Z",
+  "data_commit": "2026-12-10T04:02:54Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ceaa8ab1",
+    "data": "2026-12-10",
+    "assunto": "fix(conexoes): aba ativa e aviso notSupported ao salvar config GO (#3771)"
+   },
    {
     "sha": "15d25e5c",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "8a0437a4",
     "data": "2026-12-08",
     "assunto": "docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)"
-   },
-   {
-    "sha": "2b1e585d",
-    "data": "2026-12-08",
-    "assunto": "Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)"
    }
   ],
   "arquivos_mudados_7d": 1265,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 296
+    "mudancas": 294
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15353,
   "arquivos_codigo": 5552,
-  "linhas_codigo": 1019994,
+  "linhas_codigo": 1020047,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2468,
-   "linhas": 417103
+   "linhas": 417156
   },
   "src/config": {
    "arquivos": 3,

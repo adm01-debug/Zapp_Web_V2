@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15d25e5c5c8ac9870a5b17ee34cf867506ae0789",
+  "sha": "ceaa8ab15fb3e9c5d908b91572e1800640ba3a22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 03:00 UTC",
+  "generated_at": "2026-12-10 04:49 UTC",
   "files_total": 15202,
   "code_files": 8692,
-  "code_lines": 1313470
+  "code_lines": 1313523
  },
  "version": "1.3.2",
- "facts_hash": "bbc4639e7c21fc37",
+ "facts_hash": "a21ac7808b1cd3c8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83364,7 +83364,7 @@
   {
    "module": "src/components",
    "files": 2468,
-   "lines": 417103,
+   "lines": 417156,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -161730,6 +161730,22 @@
    {
     "file": "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
     "name": "falha comum mantém a aba e o "
+   },
+   {
+    "file": "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
+    "name": "com a marca já existente, o Perfil abre como aba ativa"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
+    "name": "sem a marca, a Config abre como aba ativa"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
+    "name": "notSupported ao salvar vira aviso em português e esconde a aba"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
+    "name": "falha comum ao salvar continua sendo erro e mantém a aba"
    },
    {
     "file": "src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx",
@@ -337136,7 +337152,7 @@
   },
   "src/components/connections/InstanceSettingsDialog.tsx": {
    "path": "src/components/connections/InstanceSettingsDialog.tsx",
-   "lines": 266,
+   "lines": 274,
    "exports": [
     "function InstanceSettingsDialog"
    ],
@@ -337605,14 +337621,18 @@
   },
   "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx": {
    "path": "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
-   "lines": 78,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "InstanceSettingsDialog — aba Config na Evolution GO",
     "mostra a aba enquanto a Edge não respondeu notSupported",
     "esconde a aba depois do notSupported, sem depender de recarregar a página",
     "esconde a aba numa próxima abertura depois da marca",
-    "falha comum mantém a aba e o "
+    "falha comum mantém a aba e o ",
+    "com a marca já existente, o Perfil abre como aba ativa",
+    "sem a marca, a Config abre como aba ativa",
+    "notSupported ao salvar vira aviso em português e esconde a aba",
+    "falha comum ao salvar continua sendo erro e mantém a aba"
    ]
   },
   "src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx": {
@@ -460729,10 +460749,20 @@
   }
  },
  "git": {
-  "sha": "15d25e5c5c8ac9870a5b17ee34cf867506ae0789",
+  "sha": "ceaa8ab15fb3e9c5d908b91572e1800640ba3a22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ceaa8ab1",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(conexoes): aba ativa e aviso notSupported ao salvar config GO (#3771)",
+    "files": [
+     "src/components/connections/InstanceSettingsDialog.tsx",
+     "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx"
+    ]
+   },
    {
     "sha": "15d25e5c",
     "date": "2026-12-09",
@@ -461795,15 +461825,6 @@
      "tests/contracts/ia131-audio-meme-conteudo.contract.test.ts",
      "tests/contracts/tarefas-modos-e-wip.contract.test.ts"
     ]
-   },
-   {
-    "sha": "a90ecf58",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "ci: shard de testes cancelado no limite de 12 min reprovava PR com suite verde (#3735)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -461840,8 +461861,12 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "src/components/connections/InstanceSettingsDialog.tsx",
+    2
+   ],
+   [
+    "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx",
+    2
    ],
    [
     "src/components/dashboard/useSentimentData.ts",
@@ -461881,10 +461906,6 @@
    ],
    [
     "src/components/inbox/tabs/NotesTab.tsx",
-    2
-   ],
-   [
-    "supabase/functions/send-scheduled-report/index.test.ts",
     2
    ]
   ]

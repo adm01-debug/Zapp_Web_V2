@@ -2180,7 +2180,7 @@
     "InstanceSettingsDialog"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 274,
    "dominio": "components/connections",
    "hooks_locais": [
     "useEvolutionApi",
