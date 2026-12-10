@@ -26764,11 +26764,11 @@
   {
    "arquivo": "supabase/functions/talkx-data-jobs/index.test.ts",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 301,
    "testa": [
     "supabase/functions/talkx-data-jobs/index.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/talkx-link/index.test.ts",

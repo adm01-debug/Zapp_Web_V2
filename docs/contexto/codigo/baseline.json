@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "79e29fbc516c0b33f87874db18a3a0da0d3f0610",
+  "commit": "56288497eba6a2cd42c4f520ac149f9f13a98e4f",
   "branch": "main",
-  "data_commit": "2026-12-10T08:55:17Z",
+  "data_commit": "2026-12-10T09:09:26Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "56288497",
+    "data": "2026-12-10",
+    "assunto": "fix(talkx): paginação do sync de atributos não perde vínculos empatados (#3786)"
+   },
    {
     "sha": "79e29fbc",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "d5fc6b85",
     "data": "2026-12-09",
     "assunto": "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)"
-   },
-   {
-    "sha": "93b226b5",
-    "data": "2026-12-09",
-    "assunto": "feat(talkx): Tela 13 — visão geral, checklist e linha do tempo (X158 + X159 + X160) (#3750)"
    }
   ],
   "arquivos_mudados_7d": 1303,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15355,
   "arquivos_codigo": 5554,
-  "linhas_codigo": 1020402,
+  "linhas_codigo": 1020481,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -832,7 +832,7 @@
   },
   "supabase/functions": {
    "arquivos": 471,
-   "linhas": 142600
+   "linhas": 142679
   },
   "tailwind.config.ts": {
    "arquivos": 1,
