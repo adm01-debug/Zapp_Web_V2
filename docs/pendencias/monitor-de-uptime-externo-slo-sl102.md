@@ -1,6 +1,8 @@
 # SL-102 — Monitor de uptime externo + SLO
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: PARCIAL (reverificado em 09/12/2026)
+- **Reverificado (09/12/2026)**: duplicata de SL-003 (`monitor-de-uptime-externo-slo-sl003.md`). Já existe monitor externo de `/version.json` na main: `.github/workflows/front-release-targets.yml:13` (cron horário), `scripts/vercel/verify-release-targets.mjs:158-167` (HTTP 200 + JSON válido) e alerta por issue via `.github/workflows/notifica-falha-main.yml:8-24` (lista de workflows monitorados no gatilho `workflow_run`); `docs/runbooks/slo.md:64` registra PARCIAL.
+  Falta: SLO 99,9% com amostragem a cada 1 min, histórico de disponibilidade, alerta para pessoa e página de status (`docs/runbooks/slo.md:50,95`). Depende do dono: conta no monitor externo (UptimeRobot/BetterStack) e canal de alerta. Não verificado se a issue notifica alguém.
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.6 Pendências do Dono (08/10) — itens da área
 

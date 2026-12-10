@@ -1,6 +1,6 @@
 # 077 — Observado × estimado; metodologia
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria, item duplicado de DASH-076)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -15,7 +15,7 @@ Observado × estimado; metodologia.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: "Dados reais" = volumes reais; backtest
 - **Existe hoje** (evidência da auditoria): "Real" = média de 7 dias (useDemandPrediction.ts:30-35)
-- **Falta**: Séries reais + validação
+- **Falta**: ~~Séries reais + validação~~ — item duplicado de DASH-076 (mesmo texto), já corrigido via PR #3529: `useDemandPrediction.ts` separa `actual` (observado real) de `predicted` (média/estimado 7 dias) com faixa empírica e backtest MAE/MAPE. Doc gêmeo já marcado IMPLEMENTADO (01/12/2026).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

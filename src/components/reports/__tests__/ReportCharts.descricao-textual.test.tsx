@@ -9,12 +9,22 @@ import {
   ContactsCharts,
 } from '@/components/reports/ReportCharts';
 
-// N-092 (refazer 1) — o jsdom não dispara ResizeObserver de verdade e o
-// ResponsiveContainer do recharts só pinta o <svg> com dimensão positiva.
-// O setup global instala um ResizeObserver no-op; aqui ele é trocado por um
-// stub funcional (configurable: true no setup permite a troca) que entrega
-// 800x600, igual ao que o navegador entregaria. Sem isso nenhum <svg> de
-// gráfico existe e o teste afirmaria sobre o vazio.
+// N-092 (refazer 1) — o jsdom não faz layout nem dispara ResizeObserver, e o
+// ResponsiveContainer do recharts só pinta o <svg> com dimensão positiva. O
+// container mede de DUAS formas, conforme a versão do recharts:
+//   - até 3.11.2: lê o `contentRect` da entrada do ResizeObserver;
+//   - de 3.11.3 em diante (`useElementSize` com `measureWithoutResizeObserver:
+//     false`): lê o próprio elemento por `clientWidth`/`clientHeight` e usa o
+//     observer só como gatilho para medir de novo.
+// No jsdom `clientWidth`/`clientHeight` são 0, então um shim que só entrega
+// `contentRect` deixa de funcionar no 3.11.3 e todos os <svg> desaparecem (foi o
+// que reprovou o bump recharts 3.11.2 -> 3.11.3). O shim abaixo cobre as duas
+// formas: ResizeObserver funcional (configurable: true no setup global permite a
+// troca) e o elemento declarando 800x600, igual ao que o navegador entregaria.
+// Sem isso nenhum <svg> de gráfico existe e o teste afirmaria sobre o vazio.
+const LARGURA_SHIM = 800;
+const ALTURA_SHIM = 600;
+
 class ResizeObserverFuncional {
   cb: ResizeObserverCallback;
 
@@ -24,7 +34,11 @@ class ResizeObserverFuncional {
 
   observe = vi.fn(() => {
     this.cb(
-      [{ contentRect: { width: 800, height: 600 } } as unknown as ResizeObserverEntry],
+      [
+        {
+          contentRect: { width: LARGURA_SHIM, height: ALTURA_SHIM },
+        } as unknown as ResizeObserverEntry,
+      ],
       this as unknown as ResizeObserver,
     );
   });
@@ -32,6 +46,35 @@ class ResizeObserverFuncional {
   unobserve = vi.fn();
 
   disconnect = vi.fn();
+}
+
+// Medidas do elemento (o que o recharts >= 3.11.3 lê). Guarda o descritor
+// original de cada propriedade para devolver o jsdom ao estado dele no afterEach.
+const MEDIDAS_SHIM: ReadonlyArray<readonly [keyof HTMLElement, number]> = [
+  ['clientWidth', LARGURA_SHIM],
+  ['clientHeight', ALTURA_SHIM],
+];
+const descritoresOriginais: Array<[keyof HTMLElement, PropertyDescriptor | undefined]> = [];
+
+function instalarMedidas() {
+  for (const [prop, valor] of MEDIDAS_SHIM) {
+    descritoresOriginais.push([prop, Object.getOwnPropertyDescriptor(HTMLElement.prototype, prop)]);
+    Object.defineProperty(HTMLElement.prototype, prop, {
+      configurable: true,
+      get: () => valor,
+    });
+  }
+}
+
+function restaurarMedidas() {
+  while (descritoresOriginais.length > 0) {
+    const [prop, descritor] = descritoresOriginais.pop()!;
+    if (descritor) {
+      Object.defineProperty(HTMLElement.prototype, prop, descritor);
+    } else {
+      delete (HTMLElement.prototype as unknown as Record<string, unknown>)[prop as string];
+    }
+  }
 }
 
 function instalarRO() {
@@ -45,10 +88,12 @@ function instalarRO() {
     configurable: true,
     value: ResizeObserverFuncional,
   });
+  instalarMedidas();
 }
 
 afterEach(() => {
   cleanup();
+  restaurarMedidas();
 });
 
 const mockDaily = [

@@ -15,7 +15,7 @@ NPS periódico.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: FORGOTTEN 3.12
 - **Existe hoje** (evidência da auditoria): NPS só manual pelo agente (src/hooks/business/useNPSSurveys.ts:64-85, survey_type: 'manual')
-- **Falta**: disparo periódico ao cliente
+- **Falta**: disparo periódico ao cliente (reverificado 10/12/2026 — confirmado real: `createSurvey` não tem chamador, zero cron/edge dispara NPS, tabela `nps_surveys` vazia em produção. Decisão de produto/custo: periodicidade, canal (WhatsApp via Evolution GO) e consentimento do cliente — não é diff seguro de aplicar sozinho.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

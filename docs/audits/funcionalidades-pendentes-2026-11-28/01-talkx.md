@@ -13,6 +13,8 @@ Fontes lidas: `docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multipl
 
 Comparação com 11/10 (Talk X V4): concluídas 37 → 77 (+40); parciais 114 → 97; não iniciadas 42 → 19; bloqueadas 7 → 7. O placar oficial `docs/talkx/v4/STATUS.md` continua dizendo 2/200 (ver X002).
 
+> Nota 09/12/2026: as linhas marcadas "conferido 09/12" foram reconferidas contra a `main`; o placar acima não foi recalculado.
+
 ## Pendências (não implementadas ou parciais, bloqueadas, não verificáveis)
 
 ### Talk X V4 — Fase 0 · Régua e governança
@@ -55,7 +57,7 @@ Comparação com 11/10 (Talk X V4): concluídas 37 → 77 (+40); parciais 114 �
 | X062 | Assinar mídia do bucket no envio | CONCLUÍDO (04/12) | PARCIAL | `TALKX_MEDIA_BUCKETS = ["whatsapp-media", "audio-messages", "talkx-media"]` (`process-recipient.ts:49`) e `mediaFileNameFromReference` (linha 121) já assinam e mandam o nome do arquivo; teste `X062 resolveTalkxMediaUrl` em `index.test.ts:1301` | — | P1 |
 | X063 | Modelo de mensagem interativa | PARCIAL | NÃO IMPLEMENTADO | Coluna `interactive` viva em `talkx_templates`; `talkx_campaigns` não tem; `TalkXInteractiveEditor.tsx` sem nenhum import | Coluna na campanha + montar o editor | P2 |
 | X064 | Envio interativo com fallback | NÃO IMPLEMENTADO | NÃO IMPLEMENTADO | `talkx-send/index.ts`: grep `interactive|buttons|poll` = 0 | Envio com botões/lista e fallback texto | P2 |
-| X066 | Aprovação interna de template | PARCIAL | PARCIAL | `talkx_campaign_launch_checks` (vivo) confere `approved`, mas nada o chama (grep em `src/` e `supabase/functions/` = 0) | Ligar a checagem no lançamento | P2 |
+| X066 | Aprovação interna de template | PARCIAL (avançou; conferido 09/12) | PARCIAL | `talkx_campaign_launch_checks` confere `template_approved` (`supabase/migrations/20261010042500_talkx_campaign_launch_checks.sql:93-100`) e agora tem consumidor (RPC presente no banco oficial, `pg_proc` em 09/12): `useTalkXLaunchChecks` (`src/hooks/integrations/useTalkXLaunchChecks.ts`) chamado em `TalkXWizardDelivery.tsx:428`, que desabilita o lançamento se houver `block` (`:433`). Nenhuma edge/RPC de envio chama a checagem (grep em `supabase/functions/` = 0): o bloqueio vale só na tela. Não existe fluxo de aprovar template | Aplicar a checagem também no servidor ao lançar; fluxo de aprovação interna | P2 |
 | X068 | Previsões no servidor (ETA, risco, sobreposição) | PARCIAL | NÃO IMPLEMENTADO | `talkx_monitor_panel` vivo devolve `forecast`/`estimated_end`, mas o front não chama; sobreposição/risco inexistentes | RPC de sobreposição/risco e consumo no front | P2 |
 | X069 | Escala, realtime, eco no Chat, auditoria | PARCIAL | PARCIAL | `talkx-send/index.ts`: nenhum insert em `messages` (eco no Chat ausente) | Eco no histórico da conversa + medição de escala | P2 |
 | X075 | Benchmarks e insights no servidor | PARCIAL | PARCIAL | `talkx_benchmarks` vivo e chamado; **RPC `talkx_insights` ausente no banco** (migration `20261011003014` aplica verde no replay, nunca promovida); insights calculados no cliente (`hooks/integrations/useTalkXInsights.ts:228-310`) | Promover a migration e trocar a fonte | P2 |
@@ -101,7 +103,7 @@ Comparação com 11/10 (Talk X V4): concluídas 37 → 77 (+40); parciais 114 �
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |
 |---|---|---|---|---|---|---|
 | X119 | Rascunho com segmentos, mídia, botões, dias | PARCIAL | PARCIAL | `save_talkx_campaign_draft` vivo aceita `send_weekdays`/`respect_dnd`/`media_url`, não aceita `segment_ids`/interativo/recorrência (`docs/contexto/supabase/functions/public/save_talkx_campaign_draft__*.sql`) | Campos restantes | P1 |
-| X120 | Checagens de lançamento no servidor | PARCIAL | NÃO IMPLEMENTADO | `talkx_campaign_launch_checks` vivo no banco; nenhum consumidor em `src/` | Chamar no passo Revisão e no lançamento | P1 |
+| X120 | Checagens de lançamento no servidor | PARCIAL (avançou; conferido 09/12) | NÃO IMPLEMENTADO | O passo Revisão chama a RPC via `useTalkXLaunchChecks` (`TalkXWizardDelivery.tsx:23,428`) e bloqueia o botão com `block` (`:433`); `warn` é listado (`:429-432`). A RPC só cobre `connection_ready`, `audience_not_empty`, `message_present`, `template_approved` e `schedule_reachable`; o próprio cabeçalho da migration lista o restante como NÃO FEITO (`variables_resolved`, `suppression_applied`, `consent`, `daily_limit`, `connection_busy`, `20261010042500_talkx_campaign_launch_checks.sql:12-13`). Sem chamada no servidor ao lançar | Checagens restantes + chamar a RPC no lançamento (edge) | P1 |
 | X121 | 3 confirmações gravadas + quem lançou | PARCIAL | PARCIAL | Colunas `launch_confirmations`/`launch_confirmed_by` e `confirm_talkx_campaign_launch` vivos; front não grava (grep `launch_confirmations` em `src/` = 0) | Gravar via RPC | P2 |
 | X122 | Wizard no shell (teclado, saída com pendência) | PARCIAL | PARCIAL | Breadcrumb no wizard; correções de saída/autosave (#3073, #3087); stepper com teclado não conferido | Stepper teclado/rodapé fixo | P3 |
 | X123 | Restaurar rascunho inteiro | PARCIAL | PARCIAL | Autosave não remonta mais (#3073); campos de X119 faltam | Depende de X119 | P2 |
@@ -115,7 +117,7 @@ Comparação com 11/10 (Talk X V4): concluídas 37 → 77 (+40); parciais 114 �
 | X132 | Prévia em moldura de celular com contato real | PARCIAL | PARCIAL | grep "Ver no celular" = 0 | Botão e contato de amostra | P3 |
 | X133 | Passo Entrega completo | PARCIAL | PARCIAL | Dias/DND sem campo (ver X060) | Dias, DND, limites | P2 |
 | X134 | Revisão com dados reais e "Editar" | PARCIAL | PARCIAL | Sem evidência nova | Checagens do servidor | P2 |
-| X135 | "Tudo pronto" por checagens | PARCIAL | PARCIAL | Depende de X120 (RPC viva sem consumidor) | Ligar checagens | P2 |
+| X135 | "Tudo pronto" por checagens | PARCIAL | PARCIAL | Depende de X120 (RPC já consumida na Revisão, mas com cobertura parcial; ver X120) | Completar checagens | P2 |
 | X136 | Modal "Confirmar disparo" com 3 confirmações | PARCIAL | PARCIAL | Ver X121 | Persistir as 3 | P2 |
 | X137 | Tela 10: repetição, janela, throttle, supressão | PARCIAL | PARCIAL | Repetição entregue (`TalkXCampaignScheduled.tsx:193-200,381`); throttle (`max_per_minute`) não editável na tela | Throttle | P2 |
 | X139 | Tela 10: cabeçalho, resumo, "pronta para envio" | PARCIAL | PARCIAL | Sem evidência nova | Resumo com dados reais | P2 |

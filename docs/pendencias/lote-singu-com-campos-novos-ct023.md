@@ -15,7 +15,7 @@ Lote Singu com campos novos.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Cargo, depto, apelido, último pedido, ativo
 - **Existe hoje** (evidência da auditoria): contactLookupBatch devolve 8 campos (useExternalContact360Batch.ts)
-- **Falta**: Campos novos no lote
+- **Falta**: Campos novos no lote (reverificado 10/12/2026 — não é bug do Zapp Web V2: os campos (cargo, departamento, apelido, último pedido) simplesmente não existem na resposta da RPC externa do Singu (`get_companies_by_phones_batch`, banco externo só-leitura `pgxfvjmuubtbowutlide`). Dependência CT-111 (pedido formal ao Singu) ainda NÃO IMPLEMENTADO. Item duplicado de CT-024. Decisão do dono: enviar o pedido formal ao fornecedor Singu para ampliar o contrato do lote.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
