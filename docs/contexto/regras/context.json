@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a3b2a768b45bb745e32ff109b8a96566ae5a0cb",
+  "sha": "5afb14ca639fdd87fd0eff95f9a938c043342a88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 09:55 UTC",
-  "files_total": 15223,
-  "code_files": 8713,
-  "code_lines": 1316513
+  "generated_at": "2026-12-10 10:07 UTC",
+  "files_total": 15225,
+  "code_files": 8715,
+  "code_lines": 1316635
  },
  "version": "1.3.2",
- "facts_hash": "af90288eed0f4551",
+ "facts_hash": "e6ad065f455fdfd6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,10 +368,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3169,
+   ".sql": 3170,
    ".tsx": 2686,
    ".ts": 2221,
-   ".mjs": 510,
+   ".mjs": 511,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -35730,13 +35730,14 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261013210003_reabre_conversa_com_nova_mensagem.sql",
+    "src": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_status text; v_deleted timestamptz; begin select contact.conversation_status, contact.deleted_at into v_status, v_deleted from public.contacts as contact where contact.id = new.contact_id; if not found or v_deleted is not null or v_status not in ('resolved', 'archived') then return new; end if; perform * from public.reopen_conversation_core(new.contact_id, null); return new; end;",
+    "body": "declare v_status text; v_deleted timestamptz; begin select contact.conversation_status, contact.deleted_at into v_status, v_deleted from public.contacts as contact where contact.id = new.contact_id; if not found or v_deleted is not null or v_status not in ('resolved', 'archived') then return new; end if; if btrim(coalesce(new.content, '')) ~ '^[1-5]$' and exists ( select 1 from public.csat_surveys as survey where survey.contact_id = new.contact_id and survey.status = 'sent' and survey.rating is null and survey.responded_at is null and new.created_at >= survey.send_at and new.created_at <= survey.send_at + interval '72 hours' ) then return new; end if; perform * from public.reopen_conversatio …",
     "raises": [],
     "tables": [
      "contacts",
+     "csat_surveys",
      "reopen_conversation_core",
      "v_status"
     ]
@@ -52136,6 +52137,7 @@
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
    "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
+   "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -69737,6 +69739,14 @@
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "handle_inbound_message_reopen",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -83174,8 +83184,8 @@
   },
   {
    "module": "scripts",
-   "files": 520,
-   "lines": 109980,
+   "files": 521,
+   "lines": 110042,
    "tables": [
     "a",
     "alem_do_limite",
@@ -83393,9 +83403,9 @@
     "scripts/ci/contexto-indice.unit.mjs",
     "scripts/ci/contexto-publicacao.unit.mjs",
     "scripts/ci/crm-integration-contract.unit.mjs",
+    "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
     "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
-    "scripts/ci/dashboard-readme-drift.unit.mjs",
-    "scripts/ci/db-guard-confiabilidade.unit.mjs"
+    "scripts/ci/dashboard-readme-drift.unit.mjs"
    ]
   },
   {
@@ -85209,8 +85219,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1262,
-   "lines": 132672,
+   "files": 1263,
+   "lines": 132732,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -150132,6 +150142,10 @@
    {
     "file": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
     "line": "now() + interval '4 seconds',"
+   },
+   {
+    "file": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+    "line": "and new.created_at <= survey.send_at + interval '72 hours'"
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -266472,13 +266486,14 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261013210003_reabre_conversa_com_nova_mensagem.sql",
+    "src": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_status text; v_deleted timestamptz; begin select contact.conversation_status, contact.deleted_at into v_status, v_deleted from public.contacts as contact where contact.id = new.contact_id; if not found or v_deleted is not null or v_status not in ('resolved', 'archived') then return new; end if; perform * from public.reopen_conversation_core(new.contact_id, null); return new; end;",
+    "body": "declare v_status text; v_deleted timestamptz; begin select contact.conversation_status, contact.deleted_at into v_status, v_deleted from public.contacts as contact where contact.id = new.contact_id; if not found or v_deleted is not null or v_status not in ('resolved', 'archived') then return new; end if; if btrim(coalesce(new.content, '')) ~ '^[1-5]$' and exists ( select 1 from public.csat_surveys as survey where survey.contact_id = new.contact_id and survey.status = 'sent' and survey.rating is null and survey.responded_at is null and new.created_at >= survey.send_at and new.created_at <= survey.send_at + interval '72 hours' ) then return new; end if; perform * from public.reopen_conversatio …",
     "raises": [],
     "tables": [
      "contacts",
+     "csat_surveys",
      "reopen_conversation_core",
      "v_status"
     ]
@@ -302791,6 +302806,14 @@
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "handle_inbound_message_reopen",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -320860,6 +320883,14 @@
     "sync_interaction_from_zapp"
    ],
    "uses_service_role": true
+  },
+  "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs": {
+   "path": "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
+   "lines": 62,
+   "doc": "!/usr/bin/env node Guarda de vigência: a última migration que define `public.handle_inbound_message_reopen` tem de manter o desvio da resposta de CSAT (nota 1..5 a convite 'sent' não reabre a conversa) e continuar chamando o núcleo de reabertura para o resto. Quem redefinir o gatilho de novo precisa …",
+   "temporal": [
+    "assert.match(captura, /interval '72 hours'/);"
+   ]
   },
   "scripts/ci/dashboard-contact-counts-myactive.unit.mjs": {
    "path": "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
@@ -458063,6 +458094,13 @@
     "now() + interval '4 seconds',"
    ]
   },
+  "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql": {
+   "path": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+   "lines": 60,
+   "temporal": [
+    "and new.created_at <= survey.send_at + interval '72 hours'"
+   ]
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -462122,10 +462160,21 @@
   }
  },
  "git": {
-  "sha": "0a3b2a768b45bb745e32ff109b8a96566ae5a0cb",
+  "sha": "5afb14ca639fdd87fd0eff95f9a938c043342a88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5afb14ca",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(csat): nota 1 a 5 do cliente não reabre a conversa encerrada (#3782)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
+     "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql"
+    ]
+   },
    {
     "sha": "0a3b2a76",
     "date": "2026-12-10",
@@ -462624,18 +462673,6 @@
      "src/components/talkx/tracking/talkxSegmentProgress.ts",
      "src/components/talkx/tracking/talkxTimelineCopy.ts"
     ]
-   },
-   {
-    "sha": "d0802d9e",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): suíte logada volta a ligar a flag do TALK ME e aceita o broadcast do digitando (#3749)",
-    "files": [
-     "e2e/fixtures/email-navy.ts",
-     "e2e/inbox-contact-sidebar.spec.ts",
-     "e2e/talk-me.spec.ts",
-     "e2e/team-chat.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -462644,16 +462681,16 @@
     5
    ],
    [
+    "scripts/automation.config.json",
+    4
+   ],
+   [
     "docs/DB-INVENTORY.md",
     4
    ],
    [
     "docs/talkx/ESTADOS.md",
     4
-   ],
-   [
-    "scripts/automation.config.json",
-    3
    ],
    [
     "supabase/functions/talkx-data-jobs/index.test.ts",
@@ -462688,6 +462725,14 @@
     2
    ],
    [
+    "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
+    1
+   ],
+   [
+    "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+    1
+   ],
+   [
     "docs/AUTOMACAO_LOCAL.md",
     1
    ],
@@ -462709,14 +462754,6 @@
    ],
    [
     "src/components/admin/ObjectionCatalogReview.tsx",
-    1
-   ],
-   [
-    "src/components/admin/SupervisaoView.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
     1
    ]
   ]

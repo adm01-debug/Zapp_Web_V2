@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a3b2a768b45bb745e32ff109b8a96566ae5a0cb",
+  "commit": "5afb14ca639fdd87fd0eff95f9a938c043342a88",
   "branch": "main",
-  "data_commit": "2026-12-10T09:53:43Z",
+  "data_commit": "2026-12-10T10:06:12Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5afb14ca",
+    "data": "2026-12-10",
+    "assunto": "fix(csat): nota 1 a 5 do cliente não reabre a conversa encerrada (#3782)"
+   },
    {
     "sha": "0a3b2a76",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "15a534ac",
     "data": "2026-12-09",
     "assunto": "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)"
-   },
-   {
-    "sha": "ad53e004",
-    "data": "2026-12-09",
-    "assunto": "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)"
    }
   ],
-  "arquivos_mudados_7d": 1327,
+  "arquivos_mudados_7d": 1329,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 572
+    "mudancas": 570
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -207,23 +207,23 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 21
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/schema-catalog.json",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15374,
-  "arquivos_codigo": 5571,
-  "linhas_codigo": 1022636,
+  "arquivos_total": 15376,
+  "arquivos_codigo": 5572,
+  "linhas_codigo": 1022698,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,9 +326,9 @@
   "hooks": 604,
   "edge_functions": 95,
   "tabelas": 238,
-  "migrations": 1262,
+  "migrations": 1263,
   "cron_jobs": 49,
-  "testes": 3074,
+  "testes": 3075,
   "workflows": 26,
   "scripts": 467,
   "docs_md": 4017
@@ -647,8 +647,8 @@
    "linhas": 89
   },
   "scripts/ci": {
-   "arquivos": 235,
-   "linhas": 50996
+   "arquivos": 236,
+   "linhas": 51058
   },
   "scripts/db": {
    "arquivos": 2,

@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3074,
+ "total": 3075,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2769
+  "unit": 2770
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 265
+   "arquivos": 266
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1100,6 +1100,13 @@
    "testa": [
     "supabase/functions/_shared/crm-integration-contract.ts"
    ],
+   "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [],
    "casos": 5
   },
   {
