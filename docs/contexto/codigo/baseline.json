@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dee4d1fe92b5d6754016625c9f628b0503ad1bcb",
+  "commit": "15d25e5c5c8ac9870a5b17ee34cf867506ae0789",
   "branch": "main",
-  "data_commit": "2026-12-09T23:06:27Z",
+  "data_commit": "2026-12-10T02:58:05Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "15d25e5c",
+    "data": "2026-12-10",
+    "assunto": "fix(dashboard): remove contact_phone do tipo SentimentAlert (#3770)"
+   },
+   {
+    "sha": "609af4ed",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): reverificação de 09/12 corrige o estado de 7 itens (#3788)"
+   },
    {
     "sha": "dee4d1fe",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "2b1e585d",
     "data": "2026-12-08",
     "assunto": "Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)"
-   },
-   {
-    "sha": "d77a1a03",
-    "data": "2026-12-08",
-    "assunto": "test(db-audit): teste da campanha no chat deixa de falhar por acaso no DB Guard (#3742)"
-   },
-   {
-    "sha": "3fae5263",
-    "data": "2026-12-08",
-    "assunto": "fix(talkx): p_reason aceita o tipo gerado (destrava types-sync) (#3741)"
    }
   ],
-  "arquivos_mudados_7d": 1260,
+  "arquivos_mudados_7d": 1265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 298
+    "mudancas": 296
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 224
+    "mudancas": 225
    },
    {
     "pasta": "src/hooks/integrations",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 283
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 10
+    "commits": 9
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15353,
   "arquivos_codigo": 5552,
-  "linhas_codigo": 1019989,
+  "linhas_codigo": 1019994,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2468,
-   "linhas": 417098
+   "linhas": 417103
   },
   "src/config": {
    "arquivos": 3,

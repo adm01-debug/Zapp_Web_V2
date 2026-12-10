@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dee4d1fe92b5d6754016625c9f628b0503ad1bcb` (2026-12-09T23:06:27Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15d25e5c5c8ac9870a5b17ee34cf867506ae0789` (2026-12-10T02:58:05Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15353 |
 | arquivos_codigo | 5552 |
-| linhas_codigo | 1019989 |
+| linhas_codigo | 1019994 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -427,21 +427,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 101960 nós · 173466 arestas · 9182 comunidades · grafo do commit `dee4d1fe`
+- 101960 nós · 173467 arestas · 9182 comunidades · grafo do commit `15d25e5c`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), cn (1448), lucide-react (1423), TalkXSuppression.tsx (1351), react (1319), vitest (1063), ExternalProductManagement.tsx (712), ref_node_fs (687), validation.ts (520), ref_https (509), DashboardView.tsx (502), e2e-isolated-runtime.unit.mjs (434)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (38)
-- docs/DB-INVENTORY.md (35)
+- supabase/deployment-manifest.json (37)
+- docs/DB-INVENTORY.md (34)
 - ESTADO.md (32)
 - docs/talkx/ESTADOS.md (29)
 - docs/pendencias/_ordem.md (21)
-- src/integrations/supabase/types.ts (16)
-- supabase/schema-catalog.json (16)
+- src/integrations/supabase/types.ts (15)
+- supabase/schema-catalog.json (15)
 - scripts/automation.config.json (14)
-- supabase/schema-manifest.json (14)
+- supabase/schema-manifest.json (13)
 - .github/workflows/ci.yml (11)
 - .github/workflows/db-guard.yml (11)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (11)
@@ -572,6 +572,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `15d25e5c` fix(dashboard): remove contact_phone do tipo SentimentAlert (#3770)
+- 2026-12-10 `609af4ed` docs(pendencias): reverificação de 09/12 corrige o estado de 7 itens (#3788)
 - 2026-12-09 `dee4d1fe` fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)
 - 2026-12-09 `bada3fac` feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)
 - 2026-12-09 `120900b4` docs(auditoria): registro da medição das 4.455 branches locais (#3765)
@@ -585,8 +587,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `15a534ac` feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)
 - 2026-12-09 `ad53e004` feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)
 - 2026-12-09 `6cfedcff` feat(talkx): 8 abas com endereco proprio na Tela 13 (X157) (#3752)
-- 2026-12-09 `1985fcd3` fix(talkx): varredura de atributos volta a gravar — vinculho usa linked_at, nao created_at (#3747)
-- 2026-12-09 `d5fc6b85` fix(inbox): rótulo "Início do histórico" não bloqueia mais o hover da mensagem (#3753)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dee4d1fe92b5d6754016625c9f628b0503ad1bcb",
+  "sha": "15d25e5c5c8ac9870a5b17ee34cf867506ae0789",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 00:37 UTC",
+  "generated_at": "2026-12-10 03:00 UTC",
   "files_total": 15202,
   "code_files": 8692,
-  "code_lines": 1313465
+  "code_lines": 1313470
  },
  "version": "1.3.2",
- "facts_hash": "6c6cae1c53cfec30",
+ "facts_hash": "bbc4639e7c21fc37",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83364,7 +83364,7 @@
   {
    "module": "src/components",
    "files": 2468,
-   "lines": 417098,
+   "lines": 417103,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -341256,7 +341256,7 @@
   },
   "src/components/dashboard/useSentimentData.ts": {
    "path": "src/components/dashboard/useSentimentData.ts",
-   "lines": 285,
+   "lines": 290,
    "exports": [
     "interface SentimentAlert",
     "interface ConversationAnalysis",
@@ -460729,10 +460729,34 @@
   }
  },
  "git": {
-  "sha": "dee4d1fe92b5d6754016625c9f628b0503ad1bcb",
+  "sha": "15d25e5c5c8ac9870a5b17ee34cf867506ae0789",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "15d25e5c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): remove contact_phone do tipo SentimentAlert (#3770)",
+    "files": [
+     "src/components/dashboard/useSentimentData.ts"
+    ]
+   },
+   {
+    "sha": "609af4ed",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reverificação de 09/12 corrige o estado de 7 itens (#3788)",
+    "files": [
+     "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
+     "docs/pendencias/disputa-bot-a-atendente-ia108.md",
+     "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
+     "docs/pendencias/monitor-de-uptime-externo-slo-sl003.md",
+     "docs/pendencias/monitor-de-uptime-externo-slo-sl102.md",
+     "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
+     "docs/pendencias/settings-guard-e13.md"
+    ]
+   },
    {
     "sha": "dee4d1fe",
     "date": "2026-12-09",
@@ -461780,33 +461804,9 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "33b14cd5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(copilot): campo torto do modelo nao descarta a analise inteira (#3737)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/copilot-tick.ts"
-    ]
-   },
-   {
-    "sha": "ae1776eb",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "Copiloto: analise descartada quando o modelo devolve o JSON dentro de cerca (#3736)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/copilot-tick.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/deployment-manifest.json",
-    6
-   ],
    [
     "docs/DB-INVENTORY.md",
     5
@@ -461814,6 +461814,10 @@
    [
     "docs/talkx/ESTADOS.md",
     5
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    4
    ],
    [
     "docs/agentes/banco.md",
@@ -461840,8 +461844,16 @@
     3
    ],
    [
-    "supabase/functions/_shared/copilot-tick.ts",
-    3
+    "src/components/dashboard/useSentimentData.ts",
+    2
+   ],
+   [
+    "docs/pendencias/disputa-bot-a-atendente-ia108.md",
+    2
+   ],
+   [
+    "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
+    2
    ],
    [
     ".github/workflows/db-guard.yml",
@@ -461873,14 +461885,6 @@
    ],
    [
     "supabase/functions/send-scheduled-report/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/send-scheduled-report/index.ts",
-    2
-   ],
-   [
-    ".impeccable/hook.cache.json",
     2
    ]
   ]
