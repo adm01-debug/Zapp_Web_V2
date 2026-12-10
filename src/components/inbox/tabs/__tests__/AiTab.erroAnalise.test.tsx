@@ -28,6 +28,11 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('../../AISuggestions', () => ({
   AISuggestions: () => <div>mock-ai-suggestions</div>,
 }));
+vi.mock('@/hooks/copilot/useCopilotSellerSettings', () => ({
+  useCopilotSellerSettings: () => ({ optedIn: true, isLoading: false, isError: false, isSaving: false, setOptedIn: vi.fn() }),
+}));
+vi.mock('../../copilot/SupervisorReviewCard', () => ({ SupervisorReviewCard: () => <div>mock-supervisor-review</div> }));
+vi.mock('../../copilot/ConversationOutcomeCard', () => ({ ConversationOutcomeCard: () => <div>mock-outcome</div> }));
 vi.mock('../AssistantAgendaCard', () => ({
   AssistantAgendaCard: () => <div>mock-assistant-agenda</div>,
 }));

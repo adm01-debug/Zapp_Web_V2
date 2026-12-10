@@ -6,7 +6,10 @@
 import { AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import type { ObjectionResult } from '@/hooks/copilot/useObjectionHandler';
+import { useSubmitObjectionSuggestion } from '@/hooks/copilot/useObjectionCatalog';
 
 const OBJECTION_LABELS: Record<string, string> = {
   preco: 'Preço',
@@ -23,11 +26,47 @@ interface ObjectionHandlerCardProps {
   result: ObjectionResult;
   onUseSuggestion: (text: string) => void;
   onDismiss: () => void;
+  /** CV-139 — conversa de origem; sem ela o botão "Sugerir tratamento" não aparece. */
+  contactId?: string;
   className?: string;
 }
 
-export function ObjectionHandlerCard({ result, onUseSuggestion, onDismiss, className }: ObjectionHandlerCardProps) {
+/** CV-006 / CV-139 — o vendedor propõe um tratamento; entra no catálogo só depois da revisão do comercial. */
+function SuggestTreatmentForm({ contactId, objectionType, onDone }: { contactId: string; objectionType: string; onDone: () => void }) {
+  const [texto, setTexto] = useState('');
+  const enviar = useSubmitObjectionSuggestion(contactId);
+
+  return (
+    <div className="mt-2 flex flex-col gap-1.5" data-testid="suggest-treatment-form">
+      <Textarea
+        aria-label="Tratamento sugerido"
+        placeholder="Como você tratou essa objeção?"
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        rows={3}
+        maxLength={1000}
+        className="text-xs"
+      />
+      <div className="flex gap-2">
+        <Button
+          type="button"
+          size="sm"
+          disabled={enviar.isPending || texto.trim() === ''}
+          onClick={() => enviar.mutate({ objectionType, treatmentText: texto }, { onSuccess: onDone })}
+        >
+          {enviar.isPending ? 'Enviando...' : 'Enviar para revisão'}
+        </Button>
+        <Button type="button" size="sm" variant="ghost" disabled={enviar.isPending} onClick={onDone}>
+          Cancelar
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function ObjectionHandlerCard({ result, onUseSuggestion, onDismiss, contactId, className }: ObjectionHandlerCardProps) {
   const [expanded, setExpanded] = useState(false);
+  const [sugerindo, setSugerindo] = useState(false);
   if (!result.detected) return null;
 
   return (
@@ -75,6 +114,24 @@ export function ObjectionHandlerCard({ result, onUseSuggestion, onDismiss, class
             Usar sugestão
           </button>
         </div>
+      )}
+
+      {contactId && (
+        sugerindo ? (
+          <SuggestTreatmentForm
+            contactId={contactId}
+            objectionType={result.type ?? 'generica'}
+            onDone={() => setSugerindo(false)}
+          />
+        ) : (
+          <button
+            type="button"
+            className="mt-2 text-xs text-primary hover:underline"
+            onClick={() => setSugerindo(true)}
+          >
+            Sugerir tratamento ao catálogo
+          </button>
+        )
       )}
     </div>
   );

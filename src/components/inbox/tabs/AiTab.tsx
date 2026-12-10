@@ -23,6 +23,9 @@ import { KnowledgeBaseSearchPanel } from '../KnowledgeBaseSearchPanel';
 import { AIInsightsWidget } from '../contact-details/AIInsightsWidget';
 import { useCopilotSession } from '@/hooks/copilot/useCopilotSession';
 import { useLiveSuggestions } from '@/hooks/copilot/useLiveSuggestions';
+import { useCopilotSellerSettings } from '@/hooks/copilot/useCopilotSellerSettings';
+import { SupervisorReviewCard } from '../copilot/SupervisorReviewCard';
+import { ConversationOutcomeCard } from '../copilot/ConversationOutcomeCard';
 import { EmptyState } from '@/components/ui/empty-state';
 import { markAiDraftOrigin } from '@/lib/aiDraftOrigin';
 import type { Conversation, Message } from '@/types/chat';
@@ -58,6 +61,9 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
 
   const { session, refresh: refreshSession } = useCopilotSession(contactId);
   const live = useLiveSuggestions(session?.id ?? null, refreshSession);
+  // CV-116: vendedor que desligou o RADAR não vê o painel do motor (o gatilho do banco
+  // também deixou de gerar tick para os contatos dele).
+  const { optedIn: radarLigado } = useCopilotSellerSettings();
 
   const interesses = useMemo(() => conversation.contact.tags ?? [], [conversation.contact.tags]);
   const { data: products = [], isLoading: productsLoading } = useRecommendedProducts(contactId, interesses);
@@ -118,22 +124,34 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
         )}
       </div>
 
-      <SectionCard icon={Brain} title="Copiloto B·R·I·N·D·E" tone="purple">
-        <CopilotPanel conversation={conversation} messages={messages} />
-      </SectionCard>
+      {radarLigado ? (
+        <>
+          <SectionCard icon={Brain} title="Copiloto B·R·I·N·D·E" tone="purple">
+            <CopilotPanel conversation={conversation} messages={messages} />
+          </SectionCard>
 
-      <SectionCard icon={Lightbulb} title="Plays em tempo real" tone="purple">
-        <LiveSuggestions
-          suggestions={live.suggestions}
-          loading={live.loading}
-          onUse={usarSugestaoIA}
-          onUseSplit={(parts) => usarSugestaoIA(parts.join('\n'))}
-          onRefresh={() => {
-            refreshSession();
-            live.refresh();
-          }}
-        />
-      </SectionCard>
+          <SectionCard icon={Lightbulb} title="Plays em tempo real" tone="purple">
+            <LiveSuggestions
+              suggestions={live.suggestions}
+              loading={live.loading}
+              onUse={usarSugestaoIA}
+              onUseSplit={(parts) => usarSugestaoIA(parts.join('\n'))}
+              onRefresh={() => {
+                refreshSession();
+                live.refresh();
+              }}
+            />
+          </SectionCard>
+        </>
+      ) : (
+        <p data-testid="radar-desligado" className="text-xs text-muted-foreground rounded-lg border border-border bg-muted/20 p-3">
+          Copiloto RADAR desligado nas suas preferências (Configurações &gt; Assistente).
+        </p>
+      )}
+
+      <SupervisorReviewCard contactId={contactId} messages={messages} />
+
+      <ConversationOutcomeCard contactId={contactId} />
 
       <AssistantAskCard contactId={contactId} contactName={contactName} />
 

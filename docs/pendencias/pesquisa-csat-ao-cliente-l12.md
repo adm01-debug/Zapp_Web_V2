@@ -1,6 +1,8 @@
 # L-12 — Pesquisa CSAT ao cliente
 
-- **Estado**: DIVERGENTE
+- **Estado**: PARCIAL (reverificado em 09/12/2026)
+- **Reverificado (09/12/2026)**: em `origin/main` só a captura da nota existe (`supabase/migrations/20261015210626_csat_pipeline.sql:115,185,255`: `claim_due_csat_surveys`, `fn_capture_csat_replies`, cron `csat-reply-capture-tick`) e a tela `src/components/settings/CSATAutoConfig.tsx` (`SettingsView.tsx:283`); nada agenda o convite ao encerrar a conversa nem envia a mensagem (nenhuma edge chama `claim_due_csat_surveys`).
+  O ciclo ponta a ponta (enfileirar, enviar e capturar) está em PR aberta (#3761 e #3782): não conta como entregue até o merge, o deploy e a verificação em produção. `csat_auto_config.is_enabled` continua dependendo do dono. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.3 Satisfação (CSAT/NPS)
 
