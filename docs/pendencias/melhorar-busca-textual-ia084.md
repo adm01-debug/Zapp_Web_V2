@@ -15,7 +15,7 @@ Melhorar busca textual.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: PT-BR, siglas, SKU
 - **Existe hoje** (evidência da auditoria): search_knowledge_base inalterada
-- **Falta**: Ajuste + conjunto de consultas
+- **Falta**: Ajuste + conjunto de consultas (reverificado 10/12/2026 — `search_knowledge_base` nunca mudou de lógica. A única melhoria (PR #3486/IA-089) foi feita FORA da RPC, só em `chatbot-l1`, não cobre siglas/SKU com hífen e não é compartilhada com `ai-suggest-reply`/`automation-suggest-reply` (mesmo bug reproduzido nos dois). `knowledge_base_articles` tem 0 linhas em produção hoje. Decisão de arquitetura: consolidar o pré-processamento de busca num lugar compartilhado (ligado a IA-081, pendência separada).)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

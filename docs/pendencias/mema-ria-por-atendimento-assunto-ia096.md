@@ -15,7 +15,7 @@ Memória por atendimento/assunto.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Episódios separados
 - **Existe hoje** (evidência da auditoria): Memória só por contact_id
-- **Falta**: Segmentação
+- **Falta**: Segmentação (reverificado 10/12/2026 — confirmado: `conversation_memory` tem `UNIQUE(contact_id)`, uma linha por contato, sem episódio/assunto/ticket. Vários consumidores dependem desse formato hoje. Decisão de produto antes de qualquer migration: o que delimita um novo "episódio" (ticket fechado/reaberto, gap de inatividade, ou troca de assunto por IA) e como migrar o dado existente sem perder histórico.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

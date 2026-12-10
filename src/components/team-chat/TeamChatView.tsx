@@ -7,6 +7,10 @@ import { NewConversationDialog } from './NewConversationDialog';
 import { Users, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useActiveTeamChatConversation } from '@/hooks/chat/useTeamChatNotifications';
+import { useAuth } from '@/hooks/auth/useAuth';
+// TC-005: quem vê o botão de gestão é decisão do banco (`is_admin_or_supervisor`),
+// o mesmo guard das RPCs de departamento — não um campo do perfil no navegador.
+import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { Button } from '@/components/ui/button';
 import { ConversationEmptyState } from '@/components/shared/ConversationEmptyState';
 
@@ -25,6 +29,10 @@ function stripCidParam(): void {
 }
 
 export function TeamChatView() {
+  const { user, profile } = useAuth();
+  // `null` enquanto o RPC não responde: o botão de gestão aparece quando o banco
+  // confirma, em vez de nunca aparecer (antes a prop nunca era passada).
+  const adminDepartamentos = useCRMAdminAccess();
   const {
     data: conversations = [],
     isLoading,
@@ -125,6 +133,9 @@ export function TeamChatView() {
           onSelect={(id) => { setSelectedId(id); setShowDetails(false); }}
           onNewConversation={() => setShowNewDialog(true)}
           loading={conversationsLoading}
+          currentUserId={user?.id}
+          canManageDepartments={adminDepartamentos === true}
+          currentUserName={profile?.name ?? ''}
         />
       </div>
 
