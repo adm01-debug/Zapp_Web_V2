@@ -35,7 +35,7 @@ function fakeDb(opts: {
 } = {}) {
   const upserts: Record<string, unknown>[] = [];
   const rpcCalls: { name: string; args: unknown }[] = [];
-  const linkQueries: { select?: string; orders: string[]; gte: string[] } = { orders: [], gte: [] };
+  const linkQueries: { select?: string; orders: string[]; or: string[] } = { orders: [], or: [] };
   const db = {
     from(table: string) {
       if (table === 'talkx_data_jobs') {
@@ -49,13 +49,28 @@ function fakeDb(opts: {
         Object.assign(chain, builder);
         return builder;
       }
-      const builder: Record<string, unknown> = {};
+      // Simula o PostgREST: ordena por (linked_at, zapp_contact_id), aplica o keyset do `.or()` e corta no `limit`.
+      let keyset: { at: string; id: string } | null = null;
       const self = {
         select: (cols: string) => { linkQueries.select = cols; return self; },
         order: (col: string) => { linkQueries.orders.push(col); return self; },
         not: () => self,
-        limit: async () => ({ data: opts.links ?? [], error: null }),
-        gte: (col: string) => { linkQueries.gte.push(col); return self; },
+        or: (filter: string) => {
+          linkQueries.or.push(filter);
+          const m = filter.match(/^linked_at\.gt\."([^"]+)",and\(linked_at\.eq\."([^"]+)",zapp_contact_id\.gt\.([^)]+)\)$/);
+          if (!m || m[1] !== m[2]) throw new Error(`filtro or() inesperado: ${filter}`);
+          keyset = { at: m[1], id: m[3] };
+          return self;
+        },
+        limit: async (n: number) => {
+          const sorted = [...(opts.links ?? [])].sort((a, b) =>
+            String(a.linked_at).localeCompare(String(b.linked_at)) ||
+            String(a.zapp_contact_id).localeCompare(String(b.zapp_contact_id)));
+          const after = keyset === null ? sorted : sorted.filter((r) =>
+            String(r.linked_at) > keyset!.at ||
+            (String(r.linked_at) === keyset!.at && String(r.zapp_contact_id) > keyset!.id));
+          return { data: after.slice(0, n), error: null };
+        },
       };
       return self;
     },
@@ -176,8 +191,71 @@ Deno.test('pagina crm_contact_links pela coluna real (linked_at, nao created_at)
   assertEquals(linkQueries.select?.includes('linked_at'), true);
   assertEquals(linkQueries.select?.includes('created_at'), false);
   assertEquals(linkQueries.orders.includes('linked_at'), true);
-  // virou o cursor: segunda volta do lote filtra por linked_at
-  assertEquals(linkQueries.gte.includes('linked_at'), true);
+  // desempate determinístico e keyset composto na segunda volta do lote
+  assertEquals(linkQueries.orders, ['linked_at', 'zapp_contact_id', 'linked_at', 'zapp_contact_id']);
+  assertEquals(linkQueries.or.length, 1);
+});
+
+/** Gera vínculos com ids ordenáveis (`c-000`...) e `linked_at` dado. */
+function gerarLinks(qtd: number, linkedAt: string, inicio: number) {
+  return Array.from({ length: qtd }, (_, i) => {
+    const n = String(inicio + i).padStart(4, '0');
+    return { zapp_contact_id: `c-${n}`, external_contact_id: `e-${n}`, linked_at: linkedAt };
+  });
+}
+
+/** Roda a varredura com lote de 100 e devolve os ids enviados à RPC de escrita, na ordem. */
+async function varrer(links: Record<string, unknown>[]) {
+  const { db, rpcCalls } = fakeDb({
+    jobRow: { job: SYNC_JOB, enabled: true, interval_minutes: 360, last_finished_at: null },
+    links,
+    rpcResult: 1,
+  });
+  // O CRM externo devolve um registro para cada id pedido, assim cada vínculo vira uma linha gravada.
+  const external = {
+    from: () => ({
+      select: () => ({
+        in: async (_col: string, ids: string[]) => ({
+          data: ids.map((id) => ({ id, relationship_stage: 'cliente', relationship_score: 1, sentiment: 'neutral', source: 'site' })),
+          error: null,
+        }),
+      }),
+    }),
+  };
+  const res = await handleTalkxDataJobs(req(), { supabase: db, external, credential: SERVICE_KEY, batchSize: 100 });
+  const body = await res.json();
+  const gravados = rpcCalls
+    .filter((c) => c.name === 'talkx_apply_contact_attributes_batch')
+    .flatMap((c) => (c.args as { p_rows: { contact_id: string }[] }).p_rows.map((r) => r.contact_id));
+  return { body, gravados };
+}
+
+Deno.test('empate de linked_at (A): 100 vinculos em T1 + posteriores nao perdem nenhuma linha nem repetem', async () => {
+  // linkBatch grava 100 vinculos na mesma transacao (linked_at identico); depois chegam mais 30.
+  const links = [
+    ...gerarLinks(100, '2026-12-01T00:00:00.000000+00:00', 0),
+    ...gerarLinks(30, '2026-12-02T00:00:00.000000+00:00', 100),
+  ];
+  const { body, gravados } = await varrer(links);
+  assertEquals(body.data.error, null);
+  assertEquals(body.data.processed, 130);
+  assertEquals(gravados.length, 130);
+  assertEquals(new Set(gravados).size, 130);
+  assertEquals(gravados, links.map((l) => l.zapp_contact_id));
+});
+
+Deno.test('empate de linked_at (B): 60 em T1 e 100 em T2 cruzando a fronteira do lote', async () => {
+  // A pagina 1 pega 60 de T1 + 40 de T2; as 60 restantes de T2 precisam vir na pagina 2.
+  const links = [
+    ...gerarLinks(60, '2026-12-01T00:00:00.000000+00:00', 0),
+    ...gerarLinks(100, '2026-12-02T00:00:00.000000+00:00', 60),
+  ];
+  const { body, gravados } = await varrer(links);
+  assertEquals(body.data.error, null);
+  assertEquals(body.data.processed, 160);
+  assertEquals(gravados.length, 160);
+  assertEquals(new Set(gravados).size, 160);
+  assertEquals(gravados, links.map((l) => l.zapp_contact_id));
 });
 
 Deno.test('sem configuracao do CRM externo nao grava e nao falha', async () => {
@@ -212,6 +290,25 @@ Deno.test('buildAttributeRows: vinculo quebrado no CRM nao derruba o lote', () =
   assertEquals(rows.length, 1);
   assertEquals(rows[0].contact_id, 'c1');
   assertEquals(rows[0].crm_sentiment, 'negativo');
+});
+
+Deno.test('buildAttributeRows: X056 propaga city/state do CRM externo', () => {
+  const rows = buildAttributeRows(
+    [{ zapp_contact_id: 'c1', external_contact_id: 'e1' }],
+    [{ id: 'e1', relationship_stage: 'cliente', relationship_score: 7, sentiment: 'negative', source: 'evento', city: 'Curitiba', state: 'PR' }],
+  );
+  assertEquals(rows.length, 1);
+  assertEquals(rows[0].city, 'Curitiba');
+  assertEquals(rows[0].state, 'PR');
+});
+
+Deno.test('buildAttributeRows: city/state ausentes no CRM viram null, nao quebram', () => {
+  const rows = buildAttributeRows(
+    [{ zapp_contact_id: 'c1', external_contact_id: 'e1' }],
+    [{ id: 'e1', relationship_stage: 'cliente', relationship_score: 7, sentiment: 'negative', source: 'evento' }],
+  );
+  assertEquals(rows[0].city, null);
+  assertEquals(rows[0].state, null);
 });
 
 Deno.test('sentimentForExternalCrm traduz vocabulario do CRM', () => {

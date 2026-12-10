@@ -1,6 +1,6 @@
 # X037 — Projeção talkx_contact_attributes
 
-- **Estado**: ⚠️ NÃO IMPLEMENTADO (reaberto em 02/12/2026; causa raiz encontrada em 08/12/2026) — a projeção existe e continua vazia porque a varredura que a alimenta **falhava em 100% das execuções** por dois bugs na edge `talkx-data-jobs` (ver "Causa raiz (08/12/2026)")
+- **Estado**: ✅ IMPLEMENTADO no código (09/12/2026) — RPC, hook, card e a varredura `talkx-data-jobs` estão ligados ponta a ponta; o defeito de paginação por empate de `linked_at` (perdia vínculos gravados na mesma transação) foi corrigido com cursor composto `(linked_at, zapp_contact_id)`. **Verificação em produção pendente**: deploy da edge pós-correção e projeção alimentada (`crm_synced_at` ainda 0) sem confirmação.
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 

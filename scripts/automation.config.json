@@ -49,6 +49,21 @@
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-a8de42714ed33753",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/slaesc-aviso-escalonar.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/slaesc-aviso-escalonar.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "rb007-promo-tarefas-vendor",
       "kind": "test",
       "files": [
@@ -81,6 +96,22 @@
         "manual"
       ],
       "reason": "Guarda do legado F32 do Multiplix; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "csat-nota-nao-reabre-conversa",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda da regra do CSAT: a nota 1..5 a um convite aberto nao reabre a conversa; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
     },
     {
       "id": "x051-guarda-kit",
@@ -1401,6 +1432,22 @@
         "node",
         "--test",
         "scripts/ci/tailwind-classes-de-token.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-7541245a23ecc454",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/dashboard-contact-counts-myactive.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/dashboard-contact-counts-myactive.unit.mjs"
       ],
       "triggers": [
         "manual"

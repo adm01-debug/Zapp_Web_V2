@@ -11,8 +11,10 @@ import { PlaybooksManager } from './PlaybooksManager';
 import { TrainingMode } from './TrainingMode';
 import { AcessosTab } from './AcessosTab';
 import { SendHealthPanel } from './SendHealthPanel';
+import { CopilotHelpQueue } from './CopilotHelpQueue';
+import { ObjectionCatalogReview } from './ObjectionCatalogReview';
 
-type SupervisorTab = 'priority' | 'queue' | 'copilot' | 'crisis' | 'playbooks' | 'training' | 'acessos' | 'envio';
+type SupervisorTab = 'priority' | 'queue' | 'copilot' | 'ajuda' | 'objecoes' | 'crisis' | 'playbooks' | 'training' | 'acessos' | 'envio';
 
 /**
  * SupervisaoView — ferramentas do supervisor (supervisor e admin).
@@ -66,6 +68,8 @@ export function SupervisaoView() {
           <TabsTrigger value="queue">Filas</TabsTrigger>
           <TabsTrigger value="priority">Prioridades</TabsTrigger>
           <TabsTrigger value="copilot">Copiloto IA</TabsTrigger>
+          <TabsTrigger value="ajuda">Pedidos de ajuda</TabsTrigger>
+          <TabsTrigger value="objecoes">Catálogo de objeções</TabsTrigger>
           <TabsTrigger value="crisis">Sala de Crise</TabsTrigger>
           <TabsTrigger value="playbooks">Playbooks</TabsTrigger>
           <TabsTrigger value="training">Treinamento</TabsTrigger>
@@ -88,6 +92,18 @@ export function SupervisaoView() {
         <TabsContent value="copilot" className="mt-4">
           <SectionErrorBoundary key="copilot" sectionName="Copiloto">
             <SupervisorCopilot />
+          </SectionErrorBoundary>
+        </TabsContent>
+
+        <TabsContent value="ajuda" className="mt-4">
+          <SectionErrorBoundary key="ajuda" sectionName="Pedidos de ajuda">
+            <CopilotHelpQueue />
+          </SectionErrorBoundary>
+        </TabsContent>
+
+        <TabsContent value="objecoes" className="mt-4">
+          <SectionErrorBoundary key="objecoes" sectionName="Catálogo de objeções">
+            <ObjectionCatalogReview />
           </SectionErrorBoundary>
         </TabsContent>
 

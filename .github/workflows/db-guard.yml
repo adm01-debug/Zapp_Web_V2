@@ -898,11 +898,20 @@ jobs:
       - name: Simular monitor de SLA varrendo no servidor (SLA-MON)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sla-mon-servidor.test.sh
 
+
       - name: Simular retry manual de destinatário terminal (V19)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-v19-retry-recipient.test.sh
 
       - name: Simular flags de lançamento persistidas (V21)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-v21-launch-flags.test.sh
+
+      # SLA-ESC (parte 2): a varredura registrava as faixas 150/200/300% do prazo em
+      # sla_violations e ninguem era avisado — o aviso vivia so no canal Realtime de
+      # conversa aberta. Aqui o SQL roda de verdade: faixa 300% vira alerta 'breached',
+      # 150% vira 'warning', reexecutar nao reavisa (notified_at) e subir de faixa
+      # gera severidade maior fechando o 'warning' obsoleto.
+      - name: Simular aviso persistente da faixa de escalonamento (SLA-ESC)
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/slaesc-aviso-escalonar.test.sh
 
       - name: Simular supressão de contato idempotente nos eixos phone e contact_id (V07b)
         env:

@@ -106,6 +106,8 @@ export function buildAttributeRows(
       relationship_score: typeof origem.relationship_score === 'number' ? origem.relationship_score : null,
       crm_sentiment: sentimentForExternalCrm(origem.sentiment),
       lead_source: nonEmptyText(origem.source),
+      city: nonEmptyText(origem.city),
+      state: nonEmptyText(origem.state),
     }];
   });
 }
@@ -205,37 +207,37 @@ export async function handleTalkxDataJobs(
   }
 
   const summary: SyncSummary = { job: SYNC_JOB, processed: 0, updated: 0, batches: 0, failed: 0, error: null };
-  let cursorAt: string | null = null;
+  // Cursor composto (linked_at, zapp_contact_id): o `linkBatch` do CRM grava até 100 vínculos na mesma
+  // transação, todos com o mesmo `linked_at` (now()). Só por data o empate seria perdido; `zapp_contact_id`
+  // é UNIQUE e desempata de forma determinística.
+  let cursor: { at: string; id: string } | null = null;
 
   for (let batch = 0; batch < maxBatches; batch++) {
-    // Paginação por (linked_at, id): estável mesmo se a projeção mudar no meio.
     // `crm_contact_links` não tem `created_at` — a data do vínculo é `linked_at`.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let base: any = db.from('crm_contact_links')
       .select('zapp_contact_id,external_contact_id,linked_at')
       .order('linked_at', { ascending: true })
-      .order('external_contact_id', { ascending: true })
+      .order('zapp_contact_id', { ascending: true })
       .not('zapp_contact_id', 'is', null)
       .not('external_contact_id', 'is', null);
-    // O filtro do cursor precisa entrar ANTES do `limit`, que fecha a promise.
-    if (cursorAt !== null) base = base.gte('linked_at', cursorAt);
+    // Keyset: (linked_at > c) OU (linked_at = c E zapp_contact_id > id). Entra ANTES do `limit`, que fecha a promise.
+    if (cursor !== null) {
+      base = base.or(`linked_at.gt."${cursor.at}",and(linked_at.eq."${cursor.at}",zapp_contact_id.gt.${cursor.id})`);
+    }
     const { data: links, error: linksError } = await base.limit(batchSize);
     if (linksError) {
       summary.error = `CRM_ATTR_LINKS:${linksError.code ?? 'unknown'}`;
       break;
     }
-    const page = (links ?? []) as LinkRow[];
-    // Evita reprocessar o último registro da página anterior na virada de cursor.
-    const fresh: LinkRow[] = cursorAt === null
-      ? page
-      : page.filter((row: LinkRow) => row.linked_at > cursorAt!);
+    const fresh = (links ?? []) as LinkRow[];
     if (fresh.length === 0) break;
 
     try {
       if (external) {
         const externalIds = [...new Set(fresh.map((row: LinkRow) => row.external_contact_id))];
         const { data: origem, error: origemError } = await external.from('contacts')
-          .select('id,relationship_stage,relationship_score,sentiment,source')
+          .select('id,relationship_stage,relationship_score,sentiment,source,city,state')
           .in('id', externalIds);
         if (origemError) throw new Error(`CRM_ATTR_READ:${origemError.code ?? 'unknown'}`);
         const rows = buildAttributeRows(fresh, (origem ?? []) as Record<string, unknown>[]);
@@ -252,8 +254,9 @@ export async function handleTalkxDataJobs(
 
     summary.processed += fresh.length;
     summary.batches += 1;
-    cursorAt = fresh[fresh.length - 1].linked_at;
-    if (page.length < batchSize) break;
+    const last = fresh[fresh.length - 1];
+    cursor = { at: last.linked_at, id: last.zapp_contact_id };
+    if (fresh.length < batchSize) break;
   }
 
   // 4) Fim: grava o término mesmo com falha parcial, senão o job fica "em execução".

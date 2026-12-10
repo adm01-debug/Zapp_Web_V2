@@ -288,6 +288,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           firstClientMessageAt={primeiraDoClienteEm}
           lastAgentMessageAt={ultimaDoAtendenteEm}
           clientName={contactName}
+          contactId={contactId}
           onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
         />
       )}
