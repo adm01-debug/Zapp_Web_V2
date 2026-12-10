@@ -35,7 +35,6 @@ export const PASSOS = [
   { id: 'acl-talkx-metrics', nome: 'Verificar security_invoker da view de metricas Talk X', log: '/tmp/step-acl-talkx-metrics.log' },
   // E85: os tres fixtures de E2E vivem em producao. Faltando um, o sintoma nao e
   // "fixture sumiu": e um spec logado vermelho que parece bug de aplicacao.
-  { id: 'e2e-fixtures', nome: 'Fixtures de E2E em producao (E85)', log: '/tmp/step-e2e-fixtures.log' },
   { id: 'contract-talkx-transition', nome: 'Verificar contrato de transicao de campanha do Talk X', log: '/tmp/step-contract-talkx-transition.log' },
   // Guarda geral de invariantes do banco vivo (RLS, security_invoker, matview exposta,
   // search_path de SECURITY DEFINER, policy de escrita aberta, referencia pendurada).
@@ -45,6 +44,7 @@ export const PASSOS = [
   { id: 'types', nome: 'Verificar frescor do types.ts', log: '/tmp/step-types.log' },
   { id: 'triple-parity', nome: 'Paridade tripla (migrations, edges, grants)', log: '/tmp/step-triple-parity.log' },
   { id: 'runtime-config', nome: 'Auditar configuracao runtime sem dados de clientes', log: '/tmp/step-runtime-config.log' },
+  { id: 'e2e-fixtures', nome: 'Fixtures de E2E em producao (E85)', log: '/tmp/step-e2e-fixtures.log' },
 ];
 
 // E44: CAUSA = sha256 do passo mais a esquerda nesta ordem canonica — hash estavel
