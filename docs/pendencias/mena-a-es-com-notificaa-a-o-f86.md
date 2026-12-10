@@ -15,7 +15,7 @@ Menções com notificação.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Autocomplete de membros + notify_team_mentions
 - **Existe hoje** (evidência da auditoria): TeamChatInputArea.tsx:10,136 usa o MentionAutocomplete do inbox; RPC de notificação inexistente
-- **Falta**: RPC + lista de membros
+- **Falta**: RPC + lista de membros (reverificado 10/12/2026 — confirmado real: `notify_team_mentions` não existe em produção, o autocomplete só insere texto "@Nome" sem persistir o `profile_id` mencionado, e lista TODOS os perfis do time, não os membros da conversa. Item duplicado de TC-79. Decisão de arquitetura: convenção de captura/persistência do mencionado antes de qualquer RPC de notificação ter como saber quem notificar.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
