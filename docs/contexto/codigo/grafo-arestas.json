@@ -8042,8 +8042,10 @@
    "src/components/team-chat/TeamConversationList.tsx",
    "src/components/team-chat/TeamMemberDetails.tsx",
    "src/components/ui/button.tsx",
+   "src/hooks/auth/useAuth.tsx",
    "src/hooks/chat/useTeamChat.ts",
    "src/hooks/chat/useTeamChatNotifications.ts",
+   "src/hooks/crm/useCRMAdminAccess.ts",
    "src/lib/utils.ts"
   ],
   "src/components/team-chat/TeamConversationList.tsx": [

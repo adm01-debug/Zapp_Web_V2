@@ -2892,7 +2892,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -7725,7 +7725,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/contacts/AdvancedCRMSearch.tsx",
     "src/components/contacts/ContactsView.tsx",
@@ -7733,6 +7733,7 @@
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/analytics/TalkXCampaignLogsCard.tsx",
     "src/components/talkx/analytics/TalkXCampaignRevenueCard.tsx",
+    "src/components/team-chat/TeamChatView.tsx",
     "src/hooks/dashboard/useDailyMetricsKpis.ts"
    ],
    "coberto_por_testes": 0

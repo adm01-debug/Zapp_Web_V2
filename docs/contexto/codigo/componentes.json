@@ -13888,10 +13888,12 @@
     "TeamChatView"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 192,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useActiveTeamChatConversation",
+    "useAuth",
+    "useCRMAdminAccess",
     "useTeamConversations"
    ],
    "tabelas": [],
@@ -15715,7 +15717,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "orfao": false
   },
   {

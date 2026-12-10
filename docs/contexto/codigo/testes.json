@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3066,
+ "total": 3067,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2761
+  "unit": 2762
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2310
+   "arquivos": 2311
   },
   {
    "padrao": "outro",
@@ -13334,7 +13334,7 @@
   {
    "arquivo": "src/components/shared/__tests__/ConversationEmptyState.test.tsx",
    "tipo": "unit",
-   "linhas": 124,
+   "linhas": 129,
    "testa": [
     "src/components/email/EmailChatInbox.tsx",
     "src/components/inbox/InboxEmptyChat.tsx",
@@ -15578,7 +15578,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/team-chat-notifications-mount.test.ts",
    "tipo": "unit",
-   "linhas": 116,
+   "linhas": 121,
    "testa": [
     "src/App.tsx",
     "src/components/team-chat/TeamChatView.tsx"
@@ -15697,7 +15697,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/TeamChatView.deeplink-react-query.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 154,
    "testa": [
     "src/components/team-chat/TeamChatView.tsx"
    ],
@@ -15706,11 +15706,20 @@
   {
    "arquivo": "src/components/team-chat/__tests__/TeamChatView.deeplink.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 162,
    "testa": [
     "src/components/team-chat/TeamChatView.tsx"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/components/team-chat/__tests__/TeamChatView.gestao-departamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "src/components/team-chat/TeamChatView.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/team-chat/__tests__/TeamConversationList.estados.test.tsx",
@@ -28852,7 +28861,7 @@
   "src/components/team-chat/TeamChatInputArea.tsx": 1,
   "src/components/team-chat/TeamChatNotificationsListener.tsx": 1,
   "src/components/team-chat/TeamChatPanel.tsx": 7,
-  "src/components/team-chat/TeamChatView.tsx": 4,
+  "src/components/team-chat/TeamChatView.tsx": 5,
   "src/components/team-chat/TeamConversationList.tsx": 5,
   "src/components/team-chat/TeamFileUploader.tsx": 2,
   "src/components/team-chat/TeamFilesPanel.tsx": 1,

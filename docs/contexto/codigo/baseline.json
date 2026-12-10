@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ceaa8ab15fb3e9c5d908b91572e1800640ba3a22",
+  "commit": "a8dd90b2ae80982b91f50e2e934bfb3f7d528f80",
   "branch": "main",
-  "data_commit": "2026-12-10T04:02:54Z",
+  "data_commit": "2026-12-10T07:18:24Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8dd90b2",
+    "data": "2026-12-10",
+    "assunto": "fix(team-chat): gestao de departamento volta a aparecer para admin (TC-005) (#3777)"
+   },
+   {
+    "sha": "78bae3fb",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): reverifica 29 itens P2 do lote4 (#3812)"
+   },
+   {
+    "sha": "2b6c10e7",
+    "data": "2026-12-10",
+    "assunto": "docs(auditoria): atualiza status defasado de X066, X120, DIST, SLA-MON, EVO-3, DASH-031 e source das conversões (#3773)"
+   },
    {
     "sha": "ceaa8ab1",
     "data": "2026-12-10",
@@ -116,24 +131,9 @@
     "sha": "94d399c9",
     "data": "2026-12-09",
     "assunto": "chore(docs): PAR-078 fechado — cron de rebalanceamento comprovado em producao (#3746)"
-   },
-   {
-    "sha": "c57272ef",
-    "data": "2026-12-08",
-    "assunto": "fix(cron): crons de SLA, inatividade e follow-up deixam de falhar em 100% (#3745)"
-   },
-   {
-    "sha": "f1a762e1",
-    "data": "2026-12-08",
-    "assunto": "docs: projeto V2 esta na conta juca1, nao na tipromos-projects (#3744)"
-   },
-   {
-    "sha": "8a0437a4",
-    "data": "2026-12-08",
-    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)"
    }
   ],
-  "arquivos_mudados_7d": 1265,
+  "arquivos_mudados_7d": 1301,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -188,12 +188,12 @@
     "mudancas": 208
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 178
-   },
-   {
     "pasta": "src/hooks/__tests__",
     "mudancas": 161
+   },
+   {
+    "pasta": "src/components/contacts",
+    "mudancas": 151
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -234,15 +234,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15353,
-  "arquivos_codigo": 5552,
-  "linhas_codigo": 1020047,
+  "arquivos_total": 15354,
+  "arquivos_codigo": 5553,
+  "linhas_codigo": 1020161,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 238,
   "migrations": 1260,
   "cron_jobs": 49,
-  "testes": 3066,
+  "testes": 3067,
   "workflows": 26,
   "scripts": 467,
   "docs_md": 4017
@@ -755,8 +755,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2468,
-   "linhas": 417156
+   "arquivos": 2469,
+   "linhas": 417270
   },
   "src/config": {
    "arquivos": 3,

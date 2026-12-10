@@ -8347,8 +8347,8 @@
   {
    "modulo": "components/team-chat",
    "arquivos": 30,
-   "testes": 38,
-   "linhas": 5063,
+   "testes": 39,
+   "linhas": 5074,
    "itens_menu": [
     "Teams"
    ],
@@ -8369,6 +8369,7 @@
     "useAudioMemes",
     "useAudioRecorder",
     "useAuth",
+    "useCRMAdminAccess",
     "useCreateDepartmentInvite",
     "useCreateTeamConversation",
     "useCustomEmojis",

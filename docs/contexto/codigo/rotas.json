@@ -11018,6 +11018,7 @@
     "useAudioMemes",
     "useAudioRecorder",
     "useAuth",
+    "useCRMAdminAccess",
     "useCallback",
     "useContext",
     "useCreateDepartmentInvite",
@@ -11112,6 +11113,7 @@
     "useAudioMemes",
     "useAudioRecorder",
     "useAuth",
+    "useCRMAdminAccess",
     "useCreateDepartmentInvite",
     "useCreateTeamConversation",
     "useCustomEmojis",
@@ -11273,7 +11275,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 181
   },
   {
    "id": "telemetry",
