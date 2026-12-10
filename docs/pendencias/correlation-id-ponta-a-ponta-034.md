@@ -15,7 +15,7 @@ Correlation ID ponta a ponta.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: x-request-id do clique ao webhook
 - **Existe hoje** (evidência da auditoria): _shared/observability.ts (withRequestId) usado em health/status/metrics; docs/runbooks/slo.md (F91) diz que o id não atravessa os 3 saltos
-- **Falta**: Propagar
+- **Falta**: Propagar (reverificado 10/12/2026 — programa de trabalho cruzando front/~30 edges/banco, não 1-3 arquivos: ~70 arquivos/~184 ocorrências ainda chamam `supabase.functions.invoke(` direto, sem passar por `invokeEdge` — não enviam header de correlação; `evolution-webhook/index.ts` tem ZERO ocorrência de correlationId, usa `console.log` cru; `query_telemetry` não tem coluna `request_id`. `invokeEdge` (PE-16) já injeta os headers onde é usado — a lacuna é cobertura, não desenho.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
