@@ -12517,7 +12517,7 @@
   {
    "arquivo": "src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx",
    "tipo": "unit",
-   "linhas": 213,
+   "linhas": 258,
    "testa": [
     "src/components/reports/ReportCharts.tsx"
    ],

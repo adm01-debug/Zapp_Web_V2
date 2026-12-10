@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0e437b635ac804e757e01a5cd56b6f116a34fb42",
+  "commit": "79e29fbc516c0b33f87874db18a3a0da0d3f0610",
   "branch": "main",
-  "data_commit": "2026-12-10T07:54:00Z",
+  "data_commit": "2026-12-10T08:55:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "79e29fbc",
+    "data": "2026-12-10",
+    "assunto": "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)"
+   },
+   {
+    "sha": "c58eaed7",
+    "data": "2026-12-10",
+    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)"
+   },
    {
     "sha": "0e437b63",
     "data": "2026-12-10",
@@ -121,19 +131,9 @@
     "sha": "93b226b5",
     "data": "2026-12-09",
     "assunto": "feat(talkx): Tela 13 — visão geral, checklist e linha do tempo (X158 + X159 + X160) (#3750)"
-   },
-   {
-    "sha": "d0802d9e",
-    "data": "2026-12-08",
-    "assunto": "fix(e2e): suíte logada volta a ligar a flag do TALK ME e aceita o broadcast do digitando (#3749)"
-   },
-   {
-    "sha": "bbca101a",
-    "data": "2026-12-08",
-    "assunto": "chore(db): sync de types/catálogo com o banco + inventário das 9 tabelas novas (#3748)"
    }
   ],
-  "arquivos_mudados_7d": 1302,
+  "arquivos_mudados_7d": 1303,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 573
+    "mudancas": 572
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -301,14 +301,14 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
-   },
-   {
-    "autor": "github-actions[bot]",
-    "commits": 9
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
+    "commits": 8
+   },
+   {
+    "autor": "github-actions[bot]",
     "commits": 8
    }
   ]
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15355,
   "arquivos_codigo": 5554,
-  "linhas_codigo": 1020357,
+  "linhas_codigo": 1020402,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2469,
-   "linhas": 417270
+   "linhas": 417315
   },
   "src/config": {
    "arquivos": 3,

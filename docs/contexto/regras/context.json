@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0e437b635ac804e757e01a5cd56b6f116a34fb42",
+  "sha": "79e29fbc516c0b33f87874db18a3a0da0d3f0610",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 08:03 UTC",
+  "generated_at": "2026-12-10 08:56 UTC",
   "files_total": 15204,
   "code_files": 8694,
-  "code_lines": 1313833
+  "code_lines": 1313878
  },
  "version": "1.3.2",
- "facts_hash": "fcf36af2f9aa00ad",
+ "facts_hash": "37dc27638d67a6c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83364,7 +83364,7 @@
   {
    "module": "src/components",
    "files": 2469,
-   "lines": 417270,
+   "lines": 417315,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -363670,8 +363670,18 @@
   },
   "src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx": {
    "path": "src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx",
-   "lines": 213,
+   "lines": 258,
    "is_test": true,
+   "params": [
+    {
+     "name": "LARGURA_SHIM",
+     "value": "800"
+    },
+    {
+     "name": "ALTURA_SHIM",
+     "value": "600"
+    }
+   ],
    "tests": [
     "ReportCharts — descrição textual acessível no SVG",
     "ComparisonSummaryChart: svg tem aria-label e filhos <title> e <desc>",
@@ -460828,10 +460838,28 @@
   }
  },
  "git": {
-  "sha": "0e437b635ac804e757e01a5cd56b6f116a34fb42",
+  "sha": "79e29fbc516c0b33f87874db18a3a0da0d3f0610",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "79e29fbc",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)",
+    "files": [
+     "src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx"
+    ]
+   },
+   {
+    "sha": "c58eaed7",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)",
+    "files": [
+     "docs/agentes/vercel-deploy.md"
+    ]
+   },
    {
     "sha": "0e437b63",
     "date": "2026-12-10",
@@ -461290,22 +461318,6 @@
     "files": [
      "docs/agentes/vercel-deploy.md"
     ]
-   },
-   {
-    "sha": "8a0437a4",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs: instruções dos agentes apontam para a equipe Vercel nova (#3740)",
-    "files": [
-     "docs/agentes/vercel-deploy.md"
-    ]
-   },
-   {
-    "sha": "2b1e585d",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "Worker de IA: tick deixa de ser cancelado em 30 s no meio do lote (#3738)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -461324,6 +461336,10 @@
    [
     "supabase/deployment-manifest.json",
     3
+   ],
+   [
+    "docs/agentes/vercel-deploy.md",
+    2
    ],
    [
     "docs/pendencias/disputa-bot-a-atendente-ia108.md",
@@ -461350,8 +461366,8 @@
     2
    ],
    [
-    "docs/agentes/vercel-deploy.md",
-    2
+    "src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx",
+    1
    ],
    [
     "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx",
@@ -461383,10 +461399,6 @@
    ],
    [
     "docs/pendencias/lighthouse-a-90-e-cls-0-05-ct74.md",
-    1
-   ],
-   [
-    "docs/pendencias/limites-de-a-udio-ia122.md",
     1
    ]
   ]
