@@ -55637,9 +55637,13 @@
             {
               "file": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 17,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -55745,9 +55749,13 @@
             {
               "file": "supabase/migrations/20261129200100_cv115_delete_contact_apaga_radar.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 17,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -55986,9 +55994,13 @@
             {
               "file": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60219,9 +60231,13 @@
             {
               "file": "supabase/migrations/20261015210626_csat_pipeline.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61513,7 +61529,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 86,
+          "code_total_files": 88,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -62186,7 +62202,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 36,
+          "code_total_files": 37,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -62998,9 +63014,13 @@
             {
               "file": "supabase/migrations/20261013210003_reabre_conversa_com_nova_mensagem.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -64108,7 +64128,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 459,
+          "code_total_files": 461,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -66290,9 +66310,13 @@
             {
               "file": "src/components/dashboard/ConversationHeatmap.tsx",
               "hits": 1
+            },
+            {
+              "file": "src/components/reports/ConversationHeatmap.tsx",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -69921,9 +69945,13 @@
             {
               "file": "supabase/migrations/20261013210003_reabre_conversa_com_nova_mensagem.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.handle_inbound_message_reopen",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ad37836d99b3d3fb4ce5ff9302b2f94ce151b21",
+  "commit": "622be10ca78d891735f33cf54e8cc846b079d46f",
   "branch": "main",
-  "data_commit": "2026-12-10T10:19:08Z",
+  "data_commit": "2026-12-10T10:51:15Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "622be10c",
+    "data": "2026-12-10",
+    "assunto": "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)"
+   },
    {
     "sha": "9ad37836",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "d87e6d83",
     "data": "2026-12-09",
     "assunto": "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)"
-   },
-   {
-    "sha": "87097988",
-    "data": "2026-12-09",
-    "assunto": "docs(banco): registra funções órfãs superadas e guarda do legado Multiplix F32 (#3764)"
    }
   ],
-  "arquivos_mudados_7d": 1331,
+  "arquivos_mudados_7d": 1347,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 570
+    "mudancas": 566
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/TalkXAnalytics.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 6
    }
   ],

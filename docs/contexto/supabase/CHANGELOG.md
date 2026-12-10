@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-10 11:08 UTC
+
+- **functions** alterado (10): `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid)`, `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid, p_visible_agent_ids uuid[], p_profile_id uuid, p_is_admin boolean)`, `public.check_sla_violations()`, `public.fn_capture_csat_replies(p_limit integer)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.handle_inbound_message_reopen()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.messages_heatmap_day_hour(p_from timestamp with time zone, p_to timestamp with time zone)`, `public.reopen_conversation_core(p_contact_id uuid, p_performed_by uuid)`
+
 ## 2026-12-09 23:07 UTC
 
 - **functions** alterado (9): `public.credit_agent_mini_game_xp(p_profile_id uuid, p_game_id text, p_xp integer)`, `public.current_profile_id()`, `public.get_department_whatsapp_connection_name(p_instance_id text)`, `public.get_voip_profile_credentials(p_profile_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.log_unauthorized_inbox_scope(p_scope text)`, `public.release_scheduled_report_claim(p_config_id uuid)`, `public.sincronizar_promessas_da_memoria(p_contact_id uuid, p_autor_id uuid)`, `public.user_has_permission(_user_id uuid, _permission_name text)`

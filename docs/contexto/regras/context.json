@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9ad37836d99b3d3fb4ce5ff9302b2f94ce151b21",
+  "sha": "622be10ca78d891735f33cf54e8cc846b079d46f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 10:21 UTC",
+  "generated_at": "2026-12-10 11:08 UTC",
   "files_total": 15227,
   "code_files": 8716,
   "code_lines": 1316776
@@ -462258,10 +462258,37 @@
   }
  },
  "git": {
-  "sha": "9ad37836d99b3d3fb4ce5ff9302b2f94ce151b21",
+  "sha": "622be10ca78d891735f33cf54e8cc846b079d46f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "622be10c",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)",
+    "files": [
+     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
+     "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
+     "docs/pendencias/bota-es-enquete-no-template-x096.md",
+     "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
+     "docs/pendencias/capacidade-configurada-dash078.md",
+     "docs/pendencias/checagens-de-lana-amento-no-servidor-x120.md",
+     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
+     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
+     "docs/pendencias/conversa-direta-sem-duplicar-f29.md",
+     "docs/pendencias/conversa-direta-sem-duplicar-tc002.md",
+     "docs/pendencias/departments-whatsapp-api-key-em-texto-puro-l11.md",
+     "docs/pendencias/detalhes-do-arquivo-apa-s-trocar-de-item-r2inb060.md",
+     "docs/pendencias/documentaa-a-o-dentro-do-app-c17.md",
+     "docs/pendencias/e2e-fluxo-de-mensagens-runbook-sl149.md",
+     "docs/pendencias/e2e-team-chat-f94.md",
+     "docs/pendencias/e2e-team-chat-tc88.md",
+     "docs/pendencias/e2e-telefonia-y11.md",
+     "docs/pendencias/e2e-wizard-advances-to-step-2-vermelho-tl001.md",
+     "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md"
+    ]
+   },
    {
     "sha": "9ad37836",
     "date": "2026-12-10",
@@ -462750,15 +462777,6 @@
      "supabase/functions/talkx-data-jobs/index.test.ts",
      "supabase/functions/talkx-data-jobs/index.ts"
     ]
-   },
-   {
-    "sha": "d5fc6b85",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): rótulo \"Início do histórico\" não bloqueia mais o hover da mensagem (#3753)",
-    "files": [
-     "src/components/inbox/chat/ChatMessagesArea.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -462811,35 +462829,35 @@
     2
    ],
    [
-    "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
+    "docs/pendencias/abster-se-sem-fundamento-ia089.md",
     1
    ],
    [
-    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+    "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     1
    ],
    [
-    "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
+    "docs/pendencias/bota-es-enquete-no-template-x096.md",
     1
    ],
    [
-    "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+    "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
     1
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
+    "docs/pendencias/capacidade-configurada-dash078.md",
     1
    ],
    [
-    "scripts/ci/dashboard-contact-counts-myactive.unit.mjs",
+    "docs/pendencias/checagens-de-lana-amento-no-servidor-x120.md",
     1
    ],
    [
-    "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
     1
    ],
    [
-    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
+    "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
     1
    ]
   ]
