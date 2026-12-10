@@ -55,6 +55,11 @@ vi.mock('@/hooks/ui/useScreenProtection', () => ({ useScreenProtection: vi.fn() 
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ profile: null }),
 }));
+// TC-005: TeamChatView consulta o guard de administração para liberar a gestão de
+// departamento; sem QueryClientProvider no passthrough de AppProviders, neutralizamos.
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({
+  useCRMAdminAccess: () => false,
+}));
 vi.mock('@/hooks/realtime/useGlobalIncomingMessageAlerts', () => ({
   useGlobalIncomingMessageAlerts: vi.fn(),
 }));

@@ -11,6 +11,7 @@ import { getLogger } from '@/lib/logger';
 import { SettingsTabContent, PrivacyTabContent } from './InstanceSettingsTabContent';
 import { PresenceTabContent } from './InstancePresenceTab';
 import { markUnsupported, useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
+import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNotSupported';
 
 const log = getLogger('InstanceSettingsDialog');
 
@@ -162,7 +163,14 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
     const dados = { ...settingsData };
     for (const campo of camposIndisponiveis) delete dados[campo];
     try { await setSettings({ instanceName, ...dados }); toast.success('Configurações salvas!'); }
-    catch { toast.error('Erro ao salvar'); }
+    catch (err) {
+      if (isEvolutionNotSupported(err)) {
+        markUnsupported('get-settings');
+        toast.warning(mensagemNaoSuportado('A troca de configurações da instância'));
+        return;
+      }
+      toast.error('Erro ao salvar');
+    }
   };
 
   const salvarPerfil = async () => {
@@ -209,7 +217,7 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
           <DialogTitle className="flex items-center gap-2"><Settings className="w-5 h-5 text-primary" />Configurações — {connectionName}</DialogTitle>
           <DialogDescription>Gerencie configurações, perfil, privacidade e presença da instância</DialogDescription>
         </DialogHeader>
-        <Tabs defaultValue="settings">
+        <Tabs defaultValue={configIndisponivel ? 'profile' : 'settings'}>
           <TabsList className="flex w-full justify-start overflow-x-auto">
             {!configIndisponivel && <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>}
             <TabsTrigger value="profile" className="shrink-0"><User className="w-4 h-4 mr-1" /> Perfil</TabsTrigger>

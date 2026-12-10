@@ -20,6 +20,8 @@ Fontes lidas:
 | Extras do anexo 08 (C-12, C-13, I-1267) | 3 | 0 | 2 | 0 | 0 | 1 | 0 |
 | **Soma (sem contar duas vezes os TL)** | **115** | **80** | **12** | **11** | **8** | **2** | **2** |
 
+> Nota 09/12/2026: as linhas marcadas "conferido 09/12" foram reconferidas contra a `main`; o placar acima não foi recalculado.
+
 Dois esclarecimentos sobre o placar:
 - Os 54 itens F dados como concluídos em 11/10 não foram reconferidos, porque não há sinal de regressão.
 - Os cartões TL de F25, F43, F46, F50, F54, F56 e F57 estavam "PARCIAL" no TSV, mas herdam o estado CONCLUÍDO do F correspondente.
@@ -62,7 +64,7 @@ Dois esclarecimentos sobre o placar:
 |---|---|---|---|---|---|---|
 | EVO-1 | Público por linguagem natural | IMPLEMENTADO | CONCLUÍDO | Especificação §12 (`docs/design/Multiplix_ZAPP_V2_Especificacao (1).md:297`). `src/lib/multiplix-frase.ts` interpreta a frase em `roles`/`ramo`/`uf`/`search`; bloco "Descrever o público" no Painel 01 de `MultiplixView.tsx` mostra os chips do que foi entendido e não consulta nem dispara nada | — | P3 |
 | EVO-2 | Pressão de contato (alertar contato já acionado) | IMPLEMENTADO | CONCLUÍDO | Especificação `:299`. RPC `multiplix_pressao_de_contato` (migration `20261204170000`) agrega `multiplix_recipients` + `campaign_contacts` numa regra só, separando marketing de operacional; `useMultiplixPressao` + aviso no diálogo "Iniciar agora" (`MultiplixView.tsx`) listam as empresas já acionadas na janela | — | P2 |
-| EVO-3 | Resposta vira tarefa | NÃO IMPLEMENTADO | NÃO INICIADO | A Sala de retornos só tem "Abrir conversa" (`MultiplixMonitor.tsx:148-155`). Grep `tarefa` sem resultado. | Botão "Criar tarefa" na linha do retorno. | P3 |
+| EVO-3 | Resposta vira tarefa | IMPLEMENTADO (conferido 09/12) | NÃO INICIADO | A Sala de retornos tem o botão "Criar tarefa" por linha com contato (`MultiplixMonitor.tsx:177-189`): `criarTarefaDaResposta` (`:115-131`) cria o item via `useMyWorkItems().create` (título "Retornar para <empresa>", `contactId`, prioridade alta, status `todo`), com trava contra clique duplo (`criandoTarefa`, `:112`). Linha sem contato único não mostra o botão | — | P3 |
 
 ### Extras do Multiplix (anexo 08)
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |

@@ -1,6 +1,8 @@
 # E13 — Settings guard
 
-- **Estado**: DIVERGENTE
+- **Estado**: PARCIAL (reverificado em 09/12/2026)
+- **Reverificado (09/12/2026)**: o alarme falso foi eliminado (`scripts/ci/github-settings-guard.mjs:212-229` trata campo `null` como ponto cego; `node --test scripts/ci/github-settings-guard.unit.mjs`: 24/24) e o PAT `SETTINGS_GUARD_TOKEN` está ativo (`.github/workflows/settings-guard.yml:62`; log do run 48142486729 de 08/12: "Leitura administrativa: SETTINGS_GUARD_TOKEN", branch protection OK).
+  Lacuna: `merge/repo` segue ponto cego, pois o token não lê esses campos (`github-settings-guard.mjs:226-227 (a mensagem está na linha 227)`: "o token nao tem permissao push/admin para le-los"); uma regressão de squash only ou auto-merge (baseline em `scripts/ci/github-settings-baseline.json`, chave `merge`) não é detectada. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
