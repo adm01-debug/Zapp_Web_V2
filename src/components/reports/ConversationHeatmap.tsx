@@ -10,7 +10,9 @@
  *  - Zero props — fully self-contained, no external data injection
  *  - Period selector dropdown: 7 / 30 / 90 days  ← UNIQUE TO THIS FILE
  *  - Single metric: volume only (no response_time / satisfaction tabs)
- *  - useState + useEffect (no TanStack Query / no cache)
+ *  - TanStack Query (staleTime 5 min) chamando a RPC `messages_heatmap_day_hour`
+ *    (DASH-035): a contagem dia x hora é feita no banco (máx. 168 linhas, fuso
+ *    America/Sao_Paulo) — não lê `messages` cru nem trunca no teto do PostgREST
  *  - Simple Tailwind opacity classes for color (bg-primary/25 …/60, bg-warning/80, bg-destructive/80)
  *  - No animations (no framer-motion dependency)
  *  - No onCellClick callback
@@ -20,12 +22,13 @@
  * configurable, prop-driven widget with multi-metric tabs, Framer Motion
  * and TanStack Query caching. Both serve distinct UI contexts.
  */
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { fetchAllRows } from '@/lib/fetchAllRows';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
 import { Flame } from 'lucide-react';
 
 interface HeatmapCell {
@@ -37,47 +40,44 @@ interface HeatmapCell {
 const DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 
-export function ConversationHeatmap() {
-  const [data, setData] = useState<HeatmapCell[]>([]);
-  const [period, setPeriod] = useState('30');
-  const [loading, setLoading] = useState(true);
+// DASH-035: mesma RPC e mesmo parseamento do dashboard/ConversationHeatmap
+// (`dia_semana` 0=Dom, `hora` 0-23 em America/Sao_Paulo), agora com o intervalo
+// do filtro de período dos relatórios (`p_from`/`p_to`).
+function useHeatmapDiaHora(period: string) {
+  return useQuery({
+    queryKey: ['reports-conversation-heatmap', period],
+    queryFn: async (): Promise<HeatmapCell[]> => {
+      const p_to = new Date();
+      const p_from = new Date(p_to.getTime() - Number.parseInt(period, 10) * 24 * 60 * 60 * 1000);
+      const { data, error } = await supabase.rpc('messages_heatmap_day_hour', {
+        p_from: p_from.toISOString(),
+        p_to: p_to.toISOString(),
+      });
+      if (error) throw error;
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    const since = new Date();
-    since.setDate(since.getDate() - Number.parseInt(period));
+      const counts = new Map<string, number>();
+      ((data || []) as Array<{ dia_semana: number; hora: number; total: number }>).forEach((r) => {
+        const key = `${r.dia_semana}-${r.hora}`;
+        counts.set(key, (counts.get(key) || 0) + Number(r.total ?? 0));
+      });
 
-    const result = await fetchAllRows<{ created_at: string }>((from, to) =>
-      supabase
-        .from('messages')
-        .select('created_at')
-        .gte('created_at', since.toISOString())
-        .eq('sender', 'contact')
-        .order('id')
-        .range(from, to),
-    );
-
-    const heatmap: Record<string, number> = {};
-    result.rows.forEach((m) => {
-      const date = new Date(m.created_at);
-      const key = `${date.getDay()}-${date.getHours()}`;
-      heatmap[key] = (heatmap[key] || 0) + 1;
-    });
-
-    const cells: HeatmapCell[] = [];
-    for (let d = 0; d < 7; d++) {
-      for (let h = 0; h < 24; h++) {
-        cells.push({ day: d, hour: h, count: heatmap[`${d}-${h}`] || 0 });
+      const cells: HeatmapCell[] = [];
+      for (let d = 0; d < 7; d++) {
+        for (let h = 0; h < 24; h++) {
+          cells.push({ day: d, hour: h, count: counts.get(`${d}-${h}`) || 0 });
+        }
       }
-    }
-    setData(cells);
-    setLoading(false);
-  }, [period]);
+      return cells;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+}
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount/troca-de-período padrão, sem estado derivado de props para sincronizar.
-    loadData();
-  }, [loadData]);
+export function ConversationHeatmap() {
+  const [period, setPeriod] = useState('30');
+  const { data: cells, isPending: loading, isError, refetch } = useHeatmapDiaHora(period);
+  const data = useMemo(() => cells ?? [], [cells]);
+  const isEmpty = data.length > 0 && data.every(c => c.count === 0);
 
   const maxCount = useMemo(() => Math.max(1, ...data.map(c => c.count)), [data]);
 
@@ -113,6 +113,17 @@ export function ConversationHeatmap() {
       <CardContent>
         {loading ? (
           <div className="h-40 bg-muted/20 rounded-xl animate-pulse" />
+        ) : isError ? (
+          <div role="alert" className="flex flex-col items-center gap-2 py-8 text-center">
+            <p className="text-sm text-muted-foreground">Não foi possível carregar o mapa de calor.</p>
+            <Button variant="outline" size="sm" onClick={() => refetch()}>
+              Tentar novamente
+            </Button>
+          </div>
+        ) : isEmpty ? (
+          <p className="py-8 text-center text-sm text-muted-foreground">
+            Sem mensagens no período selecionado.
+          </p>
         ) : (
           <div className="space-y-1">
             {/* Header: hours */}

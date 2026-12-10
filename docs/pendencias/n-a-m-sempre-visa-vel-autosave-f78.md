@@ -15,7 +15,7 @@ N × M sempre visível + autosave.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Contagem + autosave no servidor
 - **Existe hoje** (evidência da auditoria): Contagem (MultiplixComposerDialog.tsx:123); sem autosave
-- **Falta**: Autosave
+- **Falta**: Autosave (reverificado 10/12/2026 — contagem N×M já existe; autosave de fato não existe, só salvamento manual via botão. O diálogo citado pelo doc foi removido e absorvido pela tela inline `MultiplixView.tsx` (adjudicação registrada). Decisão de produto: desenhar a cadência de autosave — intervalo, o que acontece se falhar, UX de "salvando…".)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

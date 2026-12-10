@@ -1,6 +1,6 @@
 # EN-025 — Lista só por página no servidor
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.7 E-mail NAVY (100 EN / 80 AC)
 
@@ -15,7 +15,7 @@ Lista só por página no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Filtro no servidor + cursor
 - **Existe hoje** (evidência da auditoria): email-chat paginado; rota legada gmail (ViewRouter.tsx:89) usa full: true e baixa a caixa inteira (GmailInboxView.tsx:24, emailPagination.ts)
-- **Falta**: Migrar/remover tela legada
+- **Falta**: ~~Migrar/remover tela legada~~ — `GmailInboxView.tsx` já foi corrigida NO LUGAR (sem tela nova a migrar): paginação real no servidor (`useGmail.ts` → `.range()`), sem `full: true`. Item duplicado de OTH-005 (mesmo texto). 5/5 testes de regressão passando (`GmailInboxView.paginacao.test.tsx`, rodado nesta sessão).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
