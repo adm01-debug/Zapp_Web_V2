@@ -7,9 +7,9 @@
     "sha256": "e281325190a78e3b5972633a9a4b5ff8c332abfba4d7a4066c8d7e3fd89c7a18"
   },
   "summary": {
-    "function_count": 95,
-    "source_file_count": 199,
-    "verify_jwt_true": 79,
+    "function_count": 96,
+    "source_file_count": 200,
+    "verify_jwt_true": 80,
     "verify_jwt_false": 16
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
@@ -663,6 +663,11 @@
       "path": "supabase/functions/crm-integration/index.ts",
       "bytes": 63356,
       "sha256": "ba45a2d82b6b2d292760f56f802a7741adb2bfa93f33aa6f475361609ddd0e3b"
+    },
+    {
+      "path": "supabase/functions/csat-dispatch/index.ts",
+      "bytes": 11852,
+      "sha256": "f940b5b48e7fc5212b3e6ecce53811091994b544cb1f31e560d21167151dbc02"
     },
     {
       "path": "supabase/functions/csp-report/index.ts",
@@ -1936,6 +1941,27 @@
       ]
     },
     {
+      "name": "csat-dispatch",
+      "entrypoint": "supabase/functions/csat-dispatch/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "db2ff7de59a2af0aa9947c4f8f352f26e6f725023334933b1ab91312cae2d597",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/edge-boot.ts",
+        "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-instance-token.ts",
+        "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/instance_pause.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/csat-dispatch/index.ts"
+      ]
+    },
+    {
       "name": "csp-report",
       "entrypoint": "supabase/functions/csp-report/index.ts",
       "verify_jwt": false,
@@ -3129,5 +3155,5 @@
       ]
     }
   ],
-  "manifest_sha256": "5f99aa50d111a1c4449ab8819f094f0a90d160bf774d7a4d4218e3519753ec7c"
+  "manifest_sha256": "f63b3b2c34ce588f7c02cc0e303e2033d930f03286c2e3b4f67239ccb4e7b165"
 }
