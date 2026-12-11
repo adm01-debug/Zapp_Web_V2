@@ -15,7 +15,7 @@ Cobertura com ratchet por pasta/arquivo.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Baseline + aperto semanal
 - **Existe hoje** (evidência da auditoria): vitest.config.ts:13-42 pisos fixos em src/lib/src/services; perFile explicitamente não ligado (comentário linha 42)
-- **Falta**: Ratchet por escopo
+- **Falta**: ~~Ratchet por escopo~~ — já existe (`vitest.config.ts:44-61`, comentário citando "SL-123" na linha 47, PR #1911). Falta real (reverificado 10/12/2026, item duplicado de 016 — mesmo texto, mesma lacuna): o ratchet nunca é APLICADO no CI (shards de `unit-tests` sem `--coverage`; agregação nunca implementada, `ci.yml:353-355`). Decisão do dono: arquitetura de coverage agregado + se bloqueia merge.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

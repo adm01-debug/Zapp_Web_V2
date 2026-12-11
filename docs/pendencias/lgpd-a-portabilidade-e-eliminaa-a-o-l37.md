@@ -15,7 +15,7 @@ LGPD — portabilidade e eliminação.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: FORGOTTEN #7, CSF 41
 - **Existe hoje** (evidência da auditoria): Exportação bloqueada (src/components/compliance/LGPDComplianceView.tsx:22); pedido de exclusão vira só log_audit_event (:35-49) "um administrador irá processar" — não há fila/tela que processe gdpr_deletion_request
-- **Falta**: fila de atendimento + execução da eliminação
+- **Falta**: fila de atendimento + execução da eliminação (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: handleExportData só mostra toast de erro, handleDeleteRequest só grava log de auditoria (nenhuma eliminação real). 0 pedidos pendentes em produção hoje, mas o mecanismo de atendimento não existe. Exige decidir escopo de dados pessoais a exportar/apagar sem vazar dado de terceiros, exclusão física vs anonimização, exceções de retenção legal — o próprio doc já lista "Dependências: jurídico". Item-gêmeo LGPD-2 (mesma lacuna, P1).)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
