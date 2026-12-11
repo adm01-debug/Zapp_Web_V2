@@ -4,6 +4,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { DashboardKpiCard } from './overview/DashboardKpiCard';
 import { ProgressBar } from './overview/DashboardCard';
+import { KpiDefinitionHelp } from './KpiDefinitionHelp';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { GoalsTable } from './goals/GoalsTable';
@@ -120,6 +121,7 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
             <DashboardKpiCard
               index={0} size="hero" chart="none"
               label="Progresso Geral"
+              labelAdornment={<KpiDefinitionHelp label="Progresso Geral" groupId="metas" />}
               value={`${overallProgress}%`}
               delta={null}
               tile="blue" icon={Trophy} bars={null} barsColor="blue"
@@ -133,6 +135,7 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
             <DashboardKpiCard
               index={1} size="hero"
               label="Metas Concluídas"
+              labelAdornment={<KpiDefinitionHelp label="Metas Concluídas" groupId="metas" />}
               value={String(completedGoals)}
               delta={{ text: `de ${goals.length} metas`, tone: 'muted' }}
               tile="green" icon={CheckCircle2} bars={doneBars} barsColor="green"
@@ -140,6 +143,7 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
             <DashboardKpiCard
               index={2} size="hero"
               label="Em Andamento"
+              labelAdornment={<KpiDefinitionHelp label="Em Andamento" groupId="metas" />}
               value={String(inProgressCount)}
               delta={{ text: 'metas ativas', tone: 'muted' }}
               tile="blue" icon={Clock} bars={progressBars} barsColor="blue"
