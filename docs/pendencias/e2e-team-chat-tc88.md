@@ -15,7 +15,7 @@ E2E Team Chat.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: e2e/team-chat.spec.ts
 - **Existe hoje** (evidência da auditoria): Não existe
-- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): e2e/team-chat.spec.ts existe em origin/main (399 linhas, 6 `test(` reais: linhas 279, 292, 320, 343, 369, 384) desde o commit 9c0a82cf42 (16/10/2026, "lote 880 cartões"), ou seja já estava em main quando a auditoria citada no doc (12/10/2026) não — o doc ficou desatualizado.…
+- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): e2e/team-chat.spec.ts existe em origin/main (399 linhas, 6 `test(` reais: linhas 279, 292, 320, 343, 369, 384) desde o commit 9c0a82cf42 (16/10/2026, "lote 880 cartões"), ou seja já estava em main quando a auditoria citada no doc (12/10/2026) não — o doc ficou desatualizado.… — Duplicata de F94.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

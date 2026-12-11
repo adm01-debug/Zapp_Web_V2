@@ -15,7 +15,7 @@ CSP enforce + headers.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: CSP aplicado
 - **Existe hoje** (evidência da auditoria): validation.ts:116-125 Content-Security-Policy-Report-Only nas edges; front em report-only
-- **Falta**: Promover a enforce
+- **Falta**: Promover a enforce (reverificado 10/12/2026 — confirmado ainda Report-Only nos 3 pontos (vercel.json, _shared/validation.ts, _shared/schemas.ts) — mesma lacuna de MIG-71/060. csp-report/index.ts:3-6 nunca persiste os relatórios (nem tabela, nem log consultável por SQL) — sem calibração verificável, promover é toggle de produção que pode quebrar recursos para todo visitante sem aviso. Decisão de risco do dono.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
