@@ -1,6 +1,6 @@
 # DASH-010 — Conjunto de aceitação
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -15,7 +15,7 @@ Conjunto de aceitação.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Cenários de transferência/reabertura/fila vazia
 - **Existe hoje** (evidência da auditoria): Fixtures de 1.200 contatos no teste RLS
-- **Falta**: Cenários de transferência/reabertura
+- **Falta**: ~~Cenários de transferência/reabertura~~ — reabertura já estava coberta (scripts/db-audit/dashboard-rls-authorization.test.sh, seed de duas closures no mesmo dia-SP); transferência e fila vazia fechados com o Bloco F (8 novos asserts F1-F8), rodado contra Postgres 17 descartável real — 48/48 asserts passando (40 pré-existentes + 8 novos).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
