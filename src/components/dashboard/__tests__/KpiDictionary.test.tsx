@@ -15,6 +15,22 @@ describe('DASH-006 — ajuda e dicionário de indicadores na UI', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('cobre os KPIs de Metas (GoalsDashboard, DASH-006)', () => {
+    for (const label of ['Progresso Geral', 'Metas Concluídas', 'Em Andamento']) {
+      const { container, unmount } = render(<KpiDefinitionHelp label={label} groupId="metas" />);
+      expect(container.querySelector('[data-testid^="kpi-help-"]')).not.toBeNull();
+      unmount();
+    }
+  });
+
+  it('cobre os KPIs de Sentimento pelo rótulo da tela (SentimentAlertsDashboard, DASH-006)', () => {
+    for (const label of ['Total de Alertas', 'Sentimento Médio', 'Taxa de Negativos']) {
+      const { container, unmount } = render(<KpiDefinitionHelp label={label} groupId="sentimento" />);
+      expect(container.querySelector('[data-testid^="kpi-help-"]')).not.toBeNull();
+      unmount();
+    }
+  });
+
   it('o dicionário abre pelo botão e lista grupo, unidade, numerador e denominador', () => {
     render(<KpiDictionaryDialog />);
     fireEvent.click(screen.getByRole('button', { name: 'Dicionário de indicadores' }));
