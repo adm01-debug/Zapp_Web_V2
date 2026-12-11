@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f9b6349fcc3f2175d8b4bdb828880138ec7cb336",
+  "sha": "f8b3a710498d532c137c6dd6312bd967c8ce51f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-11 07:59 UTC",
+  "generated_at": "2026-12-11 15:04 UTC",
   "files_total": 15241,
   "code_files": 8728,
   "code_lines": 1319103
@@ -463269,10 +463269,29 @@
   }
  },
  "git": {
-  "sha": "f9b6349fcc3f2175d8b4bdb828880138ec7cb336",
+  "sha": "f8b3a710498d532c137c6dd6312bd967c8ce51f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f8b3a710",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(ci): fila de merge parada — remove o gatilho workflow_run do auto-update (#3828)",
+    "files": [
+     ".github/workflows/auto-update-pr-branch.yml",
+     "docs/ci/README.md"
+    ]
+   },
+   {
+    "sha": "ee835bfb",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): registra varredura das 15 tabelas sem caller (#3815)",
+    "files": [
+     "docs/agentes/funcoes-orfas-superadas.md"
+    ]
+   },
    {
     "sha": "f9b6349f",
     "date": "2026-12-11",
@@ -463752,24 +463771,6 @@
      "supabase/functions/talkx-data-jobs/index.test.ts",
      "supabase/functions/talkx-data-jobs/index.ts"
     ]
-   },
-   {
-    "sha": "79e29fbc",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)",
-    "files": [
-     "src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx"
-    ]
-   },
-   {
-    "sha": "c58eaed7",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)",
-    "files": [
-     "docs/agentes/vercel-deploy.md"
-    ]
    }
   ],
   "hot_files": [
@@ -463784,6 +463785,10 @@
    [
     "docs/DB-INVENTORY.md",
     3
+   ],
+   [
+    "docs/agentes/funcoes-orfas-superadas.md",
+    2
    ],
    [
     "docs/talkx/ESTADOS.md",
@@ -463818,6 +463823,14 @@
     2
    ],
    [
+    ".github/workflows/auto-update-pr-branch.yml",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
+   ],
+   [
     "scripts/ci/e2e-auth-diagnostics.unit.mjs",
     1
    ],
@@ -463839,18 +463852,6 @@
    ],
    [
     "docs/pendencias/escala-realtime-eco-no-chat-auditoria-x069.md",
-    1
-   ],
-   [
-    "docs/pendencias/game-day-exerca-cio-de-dr-restore-provado-e05.md",
-    1
-   ],
-   [
-    "docs/pendencias/hardening-de-ssh-e-firewall-da-vps-hostinger-fec-mig16.md",
-    1
-   ],
-   [
-    "docs/pendencias/homologaa-a-o-visual-relata-rio-final-arq50.md",
     1
    ]
   ]

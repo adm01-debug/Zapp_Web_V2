@@ -150,8 +150,7 @@
    "gatilhos": [
     "push",
     "schedule",
-    "workflow_dispatch",
-    "workflow_run"
+    "workflow_dispatch"
    ],
    "crons": [
     "7,37 * * * *"

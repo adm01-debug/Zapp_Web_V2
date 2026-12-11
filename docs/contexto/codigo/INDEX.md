@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9b6349fcc3f2175d8b4bdb828880138ec7cb336` (2026-12-11T07:54:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8b3a710498d532c137c6dd6312bd967c8ce51f4` (2026-12-11T14:17:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,30 +431,30 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102217 nós · 174149 arestas · 9136 comunidades · grafo do commit `f9b6349f`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), react (1616), vitest (1563), lucide-react (1487), cn (1450), ExternalProductManagement.tsx (786), ref_node_fs (710), AiTab.tsx (637), DashboardView.tsx (634), validation.ts (572), ref_https (554), useTalkXSegments.ts (535)
+- 102218 nós · 174151 arestas · 9261 comunidades · grafo do commit `f8b3a710`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), lucide-react (1465), react (1321), cn (1099), TalkXSuppression.tsx (1010), vitest (922), chat.ts (708), ref_node_fs (697), validation.ts (665), DashboardView.tsx (556), ref_https (525), framer-motion (498)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (38)
-- docs/DB-INVENTORY.md (36)
+- docs/DB-INVENTORY.md (35)
 - docs/talkx/ESTADOS.md (30)
 - ESTADO.md (29)
 - docs/pendencias/_ordem.md (21)
 - scripts/automation.config.json (18)
-- src/integrations/supabase/types.ts (15)
-- supabase/schema-catalog.json (13)
+- src/integrations/supabase/types.ts (14)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
+- supabase/schema-catalog.json (12)
 - .github/workflows/db-guard.yml (11)
-- supabase/schema-manifest.json (10)
-- scripts/db-audit/grants-baseline.json (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - supabase/functions/send-scheduled-report/index.ts (9)
+- supabase/schema-manifest.json (9)
 - .github/workflows/ci.yml (8)
+- scripts/db-audit/grants-baseline.json (8)
 
 ## Workflows
-- `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
+- `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
 - `check-talkx-pr-body.yml` — Talk X PR body check (pull_request)
@@ -576,6 +576,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `f8b3a710` fix(ci): fila de merge parada — remove o gatilho workflow_run do auto-update (#3828)
+- 2026-12-11 `ee835bfb` docs(agentes): registra varredura das 15 tabelas sem caller (#3815)
 - 2026-12-11 `f9b6349f` fix(edge): CORS aceita prévias da equipe Vercel promo-brindes-2027 em vez de juca1 (#3790)
 - 2026-12-11 `3f5e389c` docs(pendencias): registra o fix da volta dos segmentos (X057/X127) (#3826)
 - 2026-12-11 `c3e440fa` fix(talkx): gate de LGPD no export da lista de supressão (X183) + reverifica 10 itens P2 do lote9 (#3825)
@@ -589,8 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `0fcda9df` test(dashboard): cobre transferência e fila vazia no RLS do DASH-010 (#3805)
 - 2026-12-11 `7aec57f9` fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)
 - 2026-12-11 `2e6be5d6` docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)
-- 2026-12-11 `4178ba96` fix(dashboard): ícone de ajuda de KPI chega em Metas e Sentimento (DASH-006) (#3800)
-- 2026-12-11 `dbaef6a7` fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
