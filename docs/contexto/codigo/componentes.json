@@ -12903,7 +12903,7 @@
     "TalkXLiveMonitor"
    ],
    "export_default": null,
-   "linhas": 367,
+   "linhas": 371,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXConnectionStatus",
@@ -13324,7 +13324,7 @@
     "TalkXHealthCardProps"
    ],
    "export_default": null,
-   "linhas": 84,
+   "linhas": 94,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],

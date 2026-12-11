@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4920)",
-   "Markdown (4017)",
+   "TypeScript (4921)",
+   "Markdown (4018)",
    "SQL (3174)",
    "JSON (1940)",
    "JavaScript (539)",
@@ -1558,7 +1558,7 @@
   },
   {
    "pasta": "docs/runbooks",
-   "arquivos_md": 14
+   "arquivos_md": 15
   },
   {
    "pasta": "docs/multiplix",

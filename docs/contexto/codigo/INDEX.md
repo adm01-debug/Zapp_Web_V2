@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e6be5d6c3e8c9400fc9ee58e765d04ee189950c` (2026-12-11T05:13:18Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6a88d42d42a9d4b9b4b7a4d45d7ef3c0e77e4a74` (2026-12-11T06:57:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4920), Markdown (4017), SQL (3174), JSON (1940), JavaScript (539), Shell (266), Python (125), YAML (43)
+- linguagens: TypeScript (4921), Markdown (4018), SQL (3174), JSON (1940), JavaScript (539), Shell (266), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15390 |
-| arquivos_codigo | 5580 |
-| linhas_codigo | 1024138 |
+| arquivos_total | 15392 |
+| arquivos_codigo | 5581 |
+| linhas_codigo | 1024327 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,10 +48,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 238 |
 | migrations | 1266 |
 | cron_jobs | 52 |
-| testes | 3080 |
+| testes | 3081 |
 | workflows | 26 |
 | scripts | 469 |
-| docs_md | 4017 |
+| docs_md | 4018 |
 
 ## Onde ficam as coisas
 - telas: src/components (54), src/pages (23)
@@ -431,8 +431,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102196 nós · 174091 arestas · 9156 comunidades · grafo do commit `2e6be5d6`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), cn (1415), TalkXSuppression.tsx (1315), lucide-react (1283), react (1259), vitest (921), @tanstack/react-query (600), DashboardView.tsx (593), validation.ts (564), ref_node_assert (549), ref_node_fs (546), ExternalProductManagement.tsx (529)
+- 102215 nós · 174140 arestas · 9113 comunidades · grafo do commit `6a88d42d`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), vitest (1665), cn (1500), @tanstack/react-query (1392), lucide-react (1337), react-router-dom (875), react (828), ref_node_fs (550), FilesTab.tsx (545), RealtimeInboxView.tsx (495), validation.ts (458), ExternalProductManagement.tsx (434)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -447,8 +447,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/schema-catalog.json (13)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - .github/workflows/db-guard.yml (11)
-- supabase/schema-manifest.json (11)
-- .github/workflows/ci.yml (10)
+- supabase/schema-manifest.json (10)
+- .github/workflows/ci.yml (9)
 - scripts/db-audit/grants-baseline.json (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - supabase/functions/send-scheduled-report/index.ts (9)
@@ -572,10 +572,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contracts.md` — Contratos das Edge Functions (51 linhas)
 - `docs/crm-external-grants.md` — GRANTs Externos — CRM pgxfvjmuubtbowutlide (111 linhas)
 - `docs/prod-readiness.md` — Prontidão de produção — Zapp Web V2 (main @ `ab657aa34`) (1858 linhas)
-- subpastas de docs/: docs/pendencias (1094), docs/_arquivo (593), docs/contexto (263), docs/audits (200), docs/reconciliation (134), docs/design (65), docs/plans (59), docs/talkx (52), docs/ia (19), docs/adr (17), docs/catalogo (15), docs/runbooks (14), docs/multiplix (12), docs/mapa (10), docs/copiloto (9), docs/ci (8), docs/decisions (8), docs/handoffs (8), docs/agentes (7), docs/migration (6), docs/qa (6), docs/tipografia (6), docs/evidencias (5), docs/telefonia (3), docs/architecture (2), docs/dashboard (2), docs/security (2), docs/team-chat (2), docs/crm-integration (1), docs/design-system (1), docs/edge-functions-recovered (1), docs/hermes (1), docs/integracoes (1), docs/ops (1), docs/resgate (1)
+- subpastas de docs/: docs/pendencias (1094), docs/_arquivo (593), docs/contexto (263), docs/audits (200), docs/reconciliation (134), docs/design (65), docs/plans (59), docs/talkx (52), docs/ia (19), docs/adr (17), docs/catalogo (15), docs/runbooks (15), docs/multiplix (12), docs/mapa (10), docs/copiloto (9), docs/ci (8), docs/decisions (8), docs/handoffs (8), docs/agentes (7), docs/migration (6), docs/qa (6), docs/tipografia (6), docs/evidencias (5), docs/telefonia (3), docs/architecture (2), docs/dashboard (2), docs/security (2), docs/team-chat (2), docs/crm-integration (1), docs/design-system (1), docs/edge-functions-recovered (1), docs/hermes (1), docs/integracoes (1), docs/ops (1), docs/resgate (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `6a88d42d` feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)
+- 2026-12-11 `b24d53d9` docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)
+- 2026-12-11 `d0797482` docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)
+- 2026-12-11 `b04e1a65` docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)
+- 2026-12-11 `564698a6` docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)
+- 2026-12-11 `a717b840` test(e2e): axe na tela ociosa de Telefonia (T84) (#3806)
+- 2026-12-11 `0fcda9df` test(dashboard): cobre transferência e fila vazia no RLS do DASH-010 (#3805)
+- 2026-12-11 `7aec57f9` fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)
 - 2026-12-11 `2e6be5d6` docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)
 - 2026-12-11 `4178ba96` fix(dashboard): ícone de ajuda de KPI chega em Metas e Sentimento (DASH-006) (#3800)
 - 2026-12-11 `dbaef6a7` fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)
@@ -583,14 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `cf6689c6` fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)
 - 2026-12-11 `4ed26daf` fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)
 - 2026-12-10 `00b1ec15` feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)
-- 2026-12-10 `118cbf33` feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)
-- 2026-12-10 `0b516e16` test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)
-- 2026-12-10 `622be10c` chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)
-- 2026-12-10 `9ad37836` feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)
-- 2026-12-10 `5afb14ca` fix(csat): nota 1 a 5 do cliente não reabre a conversa encerrada (#3782)
-- 2026-12-10 `0a3b2a76` fix(dashboard): restaura myActive = open em dashboard_contact_counts (#3774)
-- 2026-12-10 `60a56ade` fix(talkx): sync automático passa a propagar city/state (X056) (#3795)
-- 2026-12-10 `f9993eeb` feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

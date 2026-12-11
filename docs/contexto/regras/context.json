@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2e6be5d6c3e8c9400fc9ee58e765d04ee189950c",
+  "sha": "6a88d42d42a9d4b9b4b7a4d45d7ef3c0e77e4a74",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-11 05:24 UTC",
-  "files_total": 15239,
-  "code_files": 8727,
-  "code_lines": 1318899
+  "generated_at": "2026-12-11 06:59 UTC",
+  "files_total": 15241,
+  "code_files": 8728,
+  "code_lines": 1319088
  },
  "version": "1.3.2",
- "facts_hash": "ea8bc7d92a44eb35",
+ "facts_hash": "c40a0fcb0c0136b7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3174,
    ".tsx": 2689,
-   ".ts": 2226,
+   ".ts": 2227,
    ".mjs": 511,
    ".py": 125,
    ".cjs": 19,
@@ -82916,7 +82916,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1300,
+   "lines": 1302,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -83244,8 +83244,8 @@
   },
   {
    "module": "e2e",
-   "files": 82,
-   "lines": 19426,
+   "files": 83,
+   "lines": 19599,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -83274,9 +83274,9 @@
     "a11y-contraste.spec.ts: E98 - frente a11y. O vão de contraste que nenhuma camada mede (ver docstring do teste).",
     "a11y-fab-cabecalho.spec.ts: Toque no FAB de Contatos + geometria da pilha flutuante (390x844). Sessão FALSA, backend mockado, rede real barrada. Sem login, sem secrets. Fecha duas lacunas dos fixtures antigos: 1. RPC `app_bootstrap` (src/hooks/system/useAppBootstrap.ts) — sem ela o ProtectedRoute fica em \"Verificando permissõe …",
     "a11y-tarefas-dashboard.spec.ts: N-079 — E2E a11y: button-name e aria-progressbar-name em ?view=tasks e ?view=dashboard em 390 e 1280. Spec mockada (sessão falsa, app shell mockado, rede real bloqueada). O teste falha sem a correção (Y16: aria-label em botões e progressbar) e passa com ela (zero violações).",
+    "a11y-telefonia.spec.ts: T84 — a11y: contraste e nome acessível na tela OCIOSA de Telefonia. Mesmo padrão deslogado/mockado de `e2e/a11y-contraste.spec.ts` e `e2e/telefonia.spec.ts` (sessão FALSA, backend mockado, SIP sem provedor via 503). Mede só a tela OCIOSA (KPIs, toolbar, teclado do painel de nova ligação e histórico …",
     "inbox-contraste.spec.ts: E100-2 · contraste do inbox, medido no NAVEGADOR REAL. O teste de a11y do banner (`EvolutionDisconnectBanner.a11y.test.tsx`) roda em jsdom, que nao tem layout e portanto nao calcula contraste — a regra `color-contrast` fica de fora por limitacao tecnica. Resultado: o banner era testado em tudo, meno …",
-    "talkx-kit.spec.ts: X055 — Prancha de referência TalkXKit: smoke E2E. Requer `VITE_TALKX_KIT=1` no ambiente de build (já definido no CI via `e2e-talkx.yml` para runs de E2E). Em DEV a trava abre automaticamente.",
-    "catalog.ts: Fixtures E2E do módulo Catálogo (`?view=catalog`) — CT-81. Contato: NÃO duplicar o id. O contato fixo de produção já está versionado em `./e2e-contact` (`E2E_FIXTURE_CONTACT_ID`, `[E2E] Contato de teste`) e é reaproveitado aqui por import/re-export. Produto: o plano CT-81 citava o produto fixo `PO-1 …"
+    "talkx-kit.spec.ts: X055 — Prancha de referência TalkXKit: smoke E2E. Requer `VITE_TALKX_KIT=1` no ambiente de build (já definido no CI via `e2e-talkx.yml` para runs de E2E). Em DEV a trava abre automaticamente."
    ],
    "deps": [
     "@playwright/test",
@@ -83306,6 +83306,7 @@
     "e2e/a11y-fab-cabecalho.spec.ts",
     "e2e/a11y-inbox-teams.spec.ts",
     "e2e/a11y-tarefas-dashboard.spec.ts",
+    "e2e/a11y-telefonia.spec.ts",
     "e2e/a11y-toque-44px.spec.ts",
     "e2e/auth-diagnostics.ts",
     "e2e/auth.setup.ts",
@@ -83379,8 +83380,7 @@
     "e2e/fixtures/seed-talkx-segment.sql",
     "e2e/fixtures/supabase-env.ts",
     "e2e/fixtures/talkx-demo.ts",
-    "e2e/fixtures/arquivos-local/dados.ts",
-    "e2e/fixtures/arquivos-local/seed.ts"
+    "e2e/fixtures/arquivos-local/dados.ts"
    ]
   },
   {
@@ -83740,7 +83740,7 @@
   {
    "module": "src/components",
    "files": 2480,
-   "lines": 418858,
+   "lines": 418872,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -108658,6 +108658,10 @@
    {
     "file": "src/components/talkx/tracking/TalkXHealthCard.tsx",
     "text": "// Apresentação apenas: a regra (estado do worker, pausa automática × manual, taxa medida)"
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXHealthCard.tsx",
+    "text": "linha não é desenhada (regra A9 — nunca um horário inventado)."
    },
    {
     "file": "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
@@ -151398,6 +151402,22 @@
    {
     "file": "e2e/a11y-tarefas-dashboard.spec.ts",
     "name": "button-name e aria-progressbar-name zeram em ${vp.name}"
+   },
+   {
+    "file": "e2e/a11y-telefonia.spec.ts",
+    "name": "T84 - a11y: tela ociosa de Telefonia"
+   },
+   {
+    "file": "e2e/a11y-telefonia.spec.ts",
+    "name": "nenhuma violação color-contrast/button-name na tela ociosa (desktop 1280x900)"
+   },
+   {
+    "file": "e2e/a11y-telefonia.spec.ts",
+    "name": "viewport móvel 390x844"
+   },
+   {
+    "file": "e2e/a11y-telefonia.spec.ts",
+    "name": "nenhuma violação color-contrast/button-name na tela ociosa (mobile)"
    },
    {
     "file": "e2e/a11y-toque-44px.spec.ts",
@@ -307081,7 +307101,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 422,
+   "lines": 424,
    "exports": [
     "default defineConfig"
    ],
@@ -317630,6 +317650,32 @@
     "button-name e aria-progressbar-name zeram em ${vp.name}",
     "?view=dashboard",
     "button-name e aria-progressbar-name zeram em ${vp.name}"
+   ]
+  },
+  "e2e/a11y-telefonia.spec.ts": {
+   "path": "e2e/a11y-telefonia.spec.ts",
+   "lines": 173,
+   "is_test": true,
+   "errors": [
+    "axe: @axe-core/react bloqueando apos 10 tentativas (GR-016)"
+   ],
+   "params": [
+    {
+     "name": "NOW",
+     "value": "'2026-10-02T12:00:00.000Z'"
+    }
+   ],
+   "doc": "T84 — a11y: contraste e nome acessível na tela OCIOSA de Telefonia. Mesmo padrão deslogado/mockado de `e2e/a11y-contraste.spec.ts` e `e2e/telefonia.spec.ts` (sessão FALSA, backend mockado, SIP sem provedor via 503). Mede só a tela OCIOSA (KPIs, toolbar, teclado do painel de nova ligação e histórico …",
+   "temporal": [
+    "await expect(aviso).toBeVisible({ timeout: 30_000 });",
+    "await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, { timeout: 15_000 });",
+    "await expect(telView).toBeVisible({ timeout: 30_000 });"
+   ],
+   "tests": [
+    "T84 - a11y: tela ociosa de Telefonia",
+    "nenhuma violação color-contrast/button-name na tela ociosa (desktop 1280x900)",
+    "viewport móvel 390x844",
+    "nenhuma violação color-contrast/button-name na tela ociosa (mobile)"
    ]
   },
   "e2e/a11y-toque-44px.spec.ts": {
@@ -369467,7 +369513,7 @@
   },
   "src/components/talkx/TalkXLiveMonitor.tsx": {
    "path": "src/components/talkx/TalkXLiveMonitor.tsx",
-   "lines": 367,
+   "lines": 371,
    "exports": [
     "function TalkXLiveMonitor"
    ],
@@ -376868,7 +376914,7 @@
   },
   "src/components/talkx/tracking/TalkXHealthCard.tsx": {
    "path": "src/components/talkx/tracking/TalkXHealthCard.tsx",
-   "lines": 84,
+   "lines": 94,
    "exports": [
     "interface TalkXHealthCardProps",
     "function TalkXHealthCard"
@@ -376886,7 +376932,8 @@
     }
    ],
    "rule_comments": [
-    "// Apresentação apenas: a regra (estado do worker, pausa automática × manual, taxa medida)"
+    "// Apresentação apenas: a regra (estado do worker, pausa automática × manual, taxa medida)",
+    "linha não é desenhada (regra A9 — nunca um horário inventado)."
    ],
    "doc": "TalkXHealthCard.tsx — X148: card \"Saúde da Campanha\" (acompanhamento da campanha). Apresentação apenas: a regra (estado do worker, pausa automática × manual, taxa medida) está em ./talkxHealth.ts, porque o lint só admite componente exportado em arquivo .tsx. Nenhum token/cor novo: só classes que já …"
   },
@@ -463222,10 +463269,169 @@
   }
  },
  "git": {
-  "sha": "2e6be5d6c3e8c9400fc9ee58e765d04ee189950c",
+  "sha": "6a88d42d42a9d4b9b4b7a4d45d7ef3c0e77e4a74",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6a88d42d",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)",
+    "files": [
+     "docs/agentes/evolution-go.md",
+     "docs/pendencias/ritmo-previsto-e-ta-rmino-x147.md",
+     "docs/pendencias/rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md",
+     "docs/runbooks/evolution-go.md",
+     "docs/runbooks/secret-rotation.md",
+     "src/components/talkx/TalkXLiveMonitor.tsx",
+     "src/components/talkx/tracking/TalkXHealthCard.tsx"
+    ]
+   },
+   {
+    "sha": "b24d53d9",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)",
+    "files": [
+     "docs/pendencias/limpeza-de-a-rfa-os-sb98.md",
+     "docs/pendencias/paina-is-crm-no-detalhe-do-contato-c10.md",
+     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-145.md",
+     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-146.md",
+     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-147.md",
+     "docs/pendencias/painel-de-monitoramento-da-distribuia-a-o-e-aler-dist6.md",
+     "docs/pendencias/painel-inteliga-ncia-comercial-briefing-disc-gat-t1.md",
+     "docs/pendencias/payload-de-list-products-30-kb-por-pa-gina-ct73.md",
+     "docs/pendencias/perfil-somente-leitura-sl058.md",
+     "docs/pendencias/pola-tica-d2-sa-dentro-do-zapp-nas-bolhas-do-cha-arqnp3.md",
+     "docs/pendencias/ponderar-por-amostra-dash067.md",
+     "docs/pendencias/pressa-o-de-contato-evo2.md",
+     "docs/pendencias/previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md",
+     "docs/pendencias/prova-de-som-real-audio-volume-em-5-players-e45.md",
+     "docs/pendencias/prova-de-som-real-audio-volume-em-5-players-sl074.md",
+     "docs/pendencias/provedor-whatsapp-cloud-api-oficial-l32.md",
+     "docs/pendencias/quarentena-e2e-formal-e87.md",
+     "docs/pendencias/rail-envios-hoje-7-dias-ct49.md",
+     "docs/pendencias/rate-limit-do-webhook-por-insta-ncia-e33.md",
+     "docs/pendencias/react-hooks-f3.md",
+     "docs/pendencias/recalcular-pa-blico-agendado-f59.md",
+     "docs/pendencias/recomendar-produtos-com-restria-a-es-reais-ia152.md",
+     "docs/pendencias/recuperaa-a-o-de-conhecimento-compartilhada-ia081.md",
+     "docs/pendencias/registrar-envio-como-interaa-a-o-no-singu-f85.md",
+     "docs/pendencias/relata-rio-dashboard-dash086.md",
+     "docs/pendencias/relata-rios-agendados-por-e-mail-l19.md",
+     "docs/pendencias/relata-rios-personalizada-fase7.md",
+     "docs/pendencias/remover-principal-fixo-dos-fluxos-e20.md",
+     "docs/pendencias/replay-integral-verde-ce20.md",
+     "docs/pendencias/replay-integral-verde-me24.md",
+     "docs/pendencias/resumo-de-interaa-a-es-briefing-ct037.md",
+     "docs/pendencias/resumo-de-interaa-a-es-briefing-ct038.md"
+    ]
+   },
+   {
+    "sha": "d0797482",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)",
+    "files": [
+     "docs/pendencias/breadcrumbs-catalog-alerta-no-sentry-ct93.md",
+     "docs/pendencias/canais-instagram-telegram-messenger-webchat-l34.md",
+     "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
+     "docs/pendencias/contraste-no-inbox-7-achados-serious-e98b.md",
+     "docs/pendencias/decisa-o-ta-cnica-de-liberaa-a-o-ia190.md",
+     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+     "docs/pendencias/edges-health-status-metrics-035.md",
+     "docs/pendencias/edges-health-status-metrics-sl051.md",
+     "docs/pendencias/elegibilidade-a-nica-de-sla-dash051.md",
+     "docs/pendencias/encaminhar-para-grupos-arqnp4.md",
+     "docs/pendencias/ensaio-de-carga-e-ora-amento-ia189.md",
+     "docs/pendencias/escalonamento-e-retorno-ia103.md",
+     "docs/pendencias/espera-transfera-ncia-confera-ncia-sl018.md",
+     "docs/pendencias/estados-contados-unificados-dash025.md",
+     "docs/pendencias/evitar-loops-ia109.md",
+     "docs/pendencias/exportar-pdf-csv-x168.md",
+     "docs/pendencias/extrair-fatos-como-propostas-ia092.md",
+     "docs/pendencias/favoritar-fixar-mensagem-responder-depois-report-r2inb021.md",
+     "docs/pendencias/fechar-escrita-em-department-invites-f35.md",
+     "docs/pendencias/fila-offline-indexeddb-e-throttle-com-dedupe-ent-sl070.md",
+     "docs/pendencias/fila-por-segmento-e-lista-paginada-x058.md",
+     "docs/pendencias/governar-etiquetas-ia101.md",
+     "docs/pendencias/haspermission-no-servidor-l9.md",
+     "docs/pendencias/hista-rico-por-autoria-a-rls-dash014.md",
+     "docs/pendencias/href-sem-validaa-a-o-xss-no-clique-secfrontend02.md",
+     "docs/pendencias/identidades-de-servia-o-pra-prias-ia012.md",
+     "docs/pendencias/ler-hista-rico-antes-de-aceitar-037.md",
+     "docs/pendencias/ler-hista-rico-antes-de-aceitar-046.md",
+     "docs/pendencias/ler-hista-rico-antes-de-aceitar-074.md"
+    ]
+   },
+   {
+    "sha": "b04e1a65",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)",
+    "files": [
+     "docs/pendencias/ciclo-de-atendimento-e-recomposia-a-o-hista-rica-023.md",
+     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
+     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
+     "docs/pendencias/e2e-no-e2e-logado-yml-f90.md"
+    ]
+   },
+   {
+    "sha": "564698a6",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)",
+    "files": [
+     "docs/pendencias/ativos-e-permissa-es-de-voz-f64.md",
+     "docs/pendencias/blocos-de-voz-ia-gravaa-a-o-arquivo-f77.md",
+     "docs/pendencias/ciclo-de-atendimento-e-recomposia-a-o-hista-rica-dash021.md",
+     "docs/pendencias/cobertura-com-ratchet-por-pasta-arquivo-016.md",
+     "docs/pendencias/cobertura-com-ratchet-por-pasta-arquivo-sl123.md",
+     "docs/pendencias/comandos-de-voz-autenticados-e-por-papel-ia129.md",
+     "docs/pendencias/conclusa-es-ligadas-a-s-mensagens-ia067.md",
+     "docs/pendencias/conversas-200-mensagens-ia063.md",
+     "docs/pendencias/correlation-id-ponta-a-ponta-034.md",
+     "docs/pendencias/delegar-tarefa-a-outra-pessoa-assigned-to-res1.md",
+     "docs/pendencias/deploy-smoke-da-edge-sb92.md",
+     "docs/pendencias/documentos-com-versa-o-e-validade-ia082.md",
+     "docs/pendencias/e2e-logado-da-aba-arquivos-no-ci-arq49.md"
+    ]
+   },
+   {
+    "sha": "a717b840",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "test(e2e): axe na tela ociosa de Telefonia (T84) (#3806)",
+    "files": [
+     "docs/pendencias/acessibilidade-axe-0-serious-critical-t76.md",
+     "docs/pendencias/acessibilidade-axe-0-serious-critical-t84.md",
+     "e2e/a11y-telefonia.spec.ts",
+     "playwright.config.ts"
+    ]
+   },
+   {
+    "sha": "0fcda9df",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "test(dashboard): cobre transferência e fila vazia no RLS do DASH-010 (#3805)",
+    "files": [
+     "docs/pendencias/conjunto-de-aceitaa-a-o-dash010.md",
+     "scripts/db-audit/dashboard-rls-authorization.test.sh"
+    ]
+   },
+   {
+    "sha": "7aec57f9",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)",
+    "files": [
+     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y09.md",
+     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y10.md",
+     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md",
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "2e6be5d6",
     "date": "2026-12-11",
@@ -463559,160 +463765,39 @@
      "docs/audits/funcionalidades-pendentes-2026-11-28/07-tarefas-catalogo-go-filas.md",
      "docs/talkx/CONVERSOES.md"
     ]
-   },
-   {
-    "sha": "ceaa8ab1",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(conexoes): aba ativa e aviso notSupported ao salvar config GO (#3771)",
-    "files": [
-     "src/components/connections/InstanceSettingsDialog.tsx",
-     "src/components/connections/__tests__/InstanceSettingsDialog.config-go.test.tsx"
-    ]
-   },
-   {
-    "sha": "15d25e5c",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): remove contact_phone do tipo SentimentAlert (#3770)",
-    "files": [
-     "src/components/dashboard/useSentimentData.ts"
-    ]
-   },
-   {
-    "sha": "609af4ed",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverificação de 09/12 corrige o estado de 7 itens (#3788)",
-    "files": [
-     "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
-     "docs/pendencias/disputa-bot-a-atendente-ia108.md",
-     "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
-     "docs/pendencias/monitor-de-uptime-externo-slo-sl003.md",
-     "docs/pendencias/monitor-de-uptime-externo-slo-sl102.md",
-     "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
-     "docs/pendencias/settings-guard-e13.md"
-    ]
-   },
-   {
-    "sha": "dee4d1fe",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)",
-    "files": [
-     "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
-     "src/components/reports/ConversationHeatmap.tsx",
-     "src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx",
-     "src/components/reports/__tests__/ConversationHeatmap.rpc-dia-hora.test.tsx",
-     "src/components/reports/__tests__/ConversationHeatmap.test.tsx",
-     "src/components/reports/__tests__/filtros-nome-acessivel.test.tsx"
-    ]
-   },
-   {
-    "sha": "bada3fac",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "docs/DB-INVENTORY.md",
-     "docs/agentes/banco.md",
-     "docs/pendencias/disputa-bot-a-atendente-ia108.md",
-     "docs/pendencias/execua-a-o-idempotente-dash084.md",
-     "docs/pendencias/metas-versionadas-dash056.md",
-     "docs/pendencias/registro-de-compromissos-ia093.md",
-     "scripts/automation.config.json",
-     "scripts/db-audit/README.md",
-     "scripts/db-audit/sincronizar-promessas-atendente.test.sh",
-     "src/components/dashboard/ScheduledReportsManager.tsx",
-     "src/components/dashboard/__tests__/ScheduledReportsManager.a11y.test.tsx",
-     "src/components/dashboard/__tests__/ScheduledReportsManager.entrega.test.tsx",
-     "src/components/dashboard/__tests__/ScheduledReportsManager.test.tsx",
-     "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
-     "src/components/inbox/contact-details/__tests__/ImportarPromessasBanner.test.tsx",
-     "src/components/inbox/tabs/NotesTab.error-save.test.tsx",
-     "src/components/inbox/tabs/NotesTab.tsx",
-     "src/components/inbox/tabs/__tests__/NotesTab.test.tsx",
-     "src/hooks/crm/__tests__/conversationMemoryItens.test.ts",
-     "src/hooks/crm/__tests__/useSincronizarPromessas.test.tsx",
-     "src/hooks/crm/useConversationMemory.ts",
-     "src/hooks/crm/useSincronizarPromessas.ts",
-     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/send-scheduled-report/index.test.ts",
-     "supabase/functions/send-scheduled-report/index.ts",
-     "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
-    ]
-   },
-   {
-    "sha": "120900b4",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): registro da medição das 4.455 branches locais (#3765)",
-    "files": [
-     "analise-prs/AUDITORIA-BRANCHES-261209.md"
-    ]
-   },
-   {
-    "sha": "feed9d7c",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXLiveMonitor.tsx",
-     "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx"
-    ]
-   },
-   {
-    "sha": "3f8f2d10",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/agentes/regras-dominio.md",
-     "src/components/gmail/EmailComposer.tsx",
-     "src/components/gmail/__tests__/EmailComposer.atalhoAssunto.test.tsx",
-     "src/components/gmail/__tests__/EmailComposer.test.tsx",
-     "src/components/settings/EmailSignaturesSettings.tsx",
-     "src/components/settings/SettingsView.tsx",
-     "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
-     "src/components/settings/__tests__/SettingsView.test.tsx",
-     "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
-     "src/hooks/integrations/useEmailSignatures.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/DB-INVENTORY.md",
-    5
-   ],
-   [
     "scripts/automation.config.json",
-    5
-   ],
-   [
-    "supabase/deployment-manifest.json",
     4
    ],
    [
-    ".github/workflows/db-guard.yml",
+    "docs/DB-INVENTORY.md",
     3
    ],
    [
-    "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
+    "supabase/deployment-manifest.json",
+    3
+   ],
+   [
+    "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
     2
    ],
    [
-    "docs/agentes/regras-dominio.md",
+    "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
     2
    ],
    [
-    "docs/talkx/ESTADOS.md",
+    "playwright.config.ts",
+    2
+   ],
+   [
+    "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    2
+   ],
+   [
+    ".github/workflows/db-guard.yml",
     2
    ],
    [
@@ -463724,47 +463809,43 @@
     2
    ],
    [
-    "docs/pendencias/disputa-bot-a-atendente-ia108.md",
-    2
-   ],
-   [
-    "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
-    2
-   ],
-   [
-    "docs/dashboard/README.md",
+    "docs/agentes/evolution-go.md",
     1
    ],
    [
-    "docs/pendencias/controle-no-servidor-das-abas-gerenciais-dash012.md",
+    "docs/pendencias/ritmo-previsto-e-ta-rmino-x147.md",
     1
    ],
    [
-    "src/components/dashboard/GoalsDashboard.tsx",
+    "docs/pendencias/rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md",
     1
    ],
    [
-    "src/components/dashboard/KpiDefinitionHelp.tsx",
+    "docs/runbooks/evolution-go.md",
     1
    ],
    [
-    "src/components/dashboard/SentimentAlertsDashboard.tsx",
+    "docs/runbooks/secret-rotation.md",
     1
    ],
    [
-    "src/components/dashboard/__tests__/KpiDictionary.test.tsx",
+    "src/components/talkx/TalkXLiveMonitor.tsx",
     1
    ],
    [
-    "src/lib/dashboard-kpi-dictionary.ts",
+    "src/components/talkx/tracking/TalkXHealthCard.tsx",
     1
    ],
    [
-    "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "docs/pendencias/limpeza-de-a-rfa-os-sb98.md",
     1
    ],
    [
-    "src/components/talkx/useCampaignEditor.ts",
+    "docs/pendencias/paina-is-crm-no-detalhe-do-contato-c10.md",
+    1
+   ],
+   [
+    "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-145.md",
     1
    ]
   ]

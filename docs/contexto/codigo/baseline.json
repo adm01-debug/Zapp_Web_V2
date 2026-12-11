@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2e6be5d6c3e8c9400fc9ee58e765d04ee189950c",
+  "commit": "6a88d42d42a9d4b9b4b7a4d45d7ef3c0e77e4a74",
   "branch": "main",
-  "data_commit": "2026-12-11T05:13:18Z",
+  "data_commit": "2026-12-11T06:57:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a88d42d",
+    "data": "2026-12-11",
+    "assunto": "feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)"
+   },
+   {
+    "sha": "b24d53d9",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)"
+   },
+   {
+    "sha": "d0797482",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)"
+   },
+   {
+    "sha": "b04e1a65",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)"
+   },
+   {
+    "sha": "564698a6",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)"
+   },
+   {
+    "sha": "a717b840",
+    "data": "2026-12-11",
+    "assunto": "test(e2e): axe na tela ociosa de Telefonia (T84) (#3806)"
+   },
+   {
+    "sha": "0fcda9df",
+    "data": "2026-12-11",
+    "assunto": "test(dashboard): cobre transferência e fila vazia no RLS do DASH-010 (#3805)"
+   },
+   {
+    "sha": "7aec57f9",
+    "data": "2026-12-11",
+    "assunto": "fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)"
+   },
    {
     "sha": "2e6be5d6",
     "data": "2026-12-11",
@@ -91,49 +131,9 @@
     "sha": "79e29fbc",
     "data": "2026-12-10",
     "assunto": "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)"
-   },
-   {
-    "sha": "c58eaed7",
-    "data": "2026-12-10",
-    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)"
-   },
-   {
-    "sha": "0e437b63",
-    "data": "2026-12-10",
-    "assunto": "test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)"
-   },
-   {
-    "sha": "a8dd90b2",
-    "data": "2026-12-10",
-    "assunto": "fix(team-chat): gestao de departamento volta a aparecer para admin (TC-005) (#3777)"
-   },
-   {
-    "sha": "78bae3fb",
-    "data": "2026-12-10",
-    "assunto": "docs(pendencias): reverifica 29 itens P2 do lote4 (#3812)"
-   },
-   {
-    "sha": "2b6c10e7",
-    "data": "2026-12-10",
-    "assunto": "docs(auditoria): atualiza status defasado de X066, X120, DIST, SLA-MON, EVO-3, DASH-031 e source das conversões (#3773)"
-   },
-   {
-    "sha": "ceaa8ab1",
-    "data": "2026-12-10",
-    "assunto": "fix(conexoes): aba ativa e aviso notSupported ao salvar config GO (#3771)"
-   },
-   {
-    "sha": "15d25e5c",
-    "data": "2026-12-10",
-    "assunto": "fix(dashboard): remove contact_phone do tipo SentimentAlert (#3770)"
-   },
-   {
-    "sha": "609af4ed",
-    "data": "2026-12-10",
-    "assunto": "docs(pendencias): reverificação de 09/12 corrige o estado de 7 itens (#3788)"
    }
   ],
-  "arquivos_mudados_7d": 1323,
+  "arquivos_mudados_7d": 1410,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 571
+    "mudancas": 573
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -239,11 +239,11 @@
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -258,6 +258,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
     "mudancas": 8
    },
@@ -266,7 +270,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
+    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 7
    },
    {
@@ -284,10 +288,6 @@
    {
     "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    "mudancas": 6
    },
    {
     "arquivo": "scripts/db-audit/known-violations.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15390,
-  "arquivos_codigo": 5580,
-  "linhas_codigo": 1024138,
+  "arquivos_total": 15392,
+  "arquivos_codigo": 5581,
+  "linhas_codigo": 1024327,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,10 +328,10 @@
   "tabelas": 238,
   "migrations": 1266,
   "cron_jobs": 52,
-  "testes": 3080,
+  "testes": 3081,
   "workflows": 26,
   "scripts": 469,
-  "docs_md": 4017
+  "docs_md": 4018
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -385,6 +385,10 @@
   "e2e/a11y-tarefas-dashboard.spec.ts": {
    "arquivos": 1,
    "linhas": 137
+  },
+  "e2e/a11y-telefonia.spec.ts": {
+   "arquivos": 1,
+   "linhas": 173
   },
   "e2e/a11y-toque-44px.spec.ts": {
    "arquivos": 1,
@@ -620,7 +624,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 422
+   "linhas": 424
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -756,7 +760,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418858
+   "linhas": 418872
   },
   "src/config": {
    "arquivos": 3,

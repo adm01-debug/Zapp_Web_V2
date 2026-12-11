@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)",
-   "fix(dashboard): ícone de ajuda de KPI chega em Metas e Sentimento (DASH-006) (#3800)",
-   "fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)",
-   "docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)",
-   "fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)"
+   "feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)",
+   "docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)",
+   "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)",
+   "docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)",
+   "docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1353,7 +1353,7 @@
   {
    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
    "descricao": "Fronteira real de autorização das RPCs do Dashboard (DASH-ACCEPTANCE-001, aceites DASH-091/DASH-092: testes executáveis no código produtivo, com JWT",
-   "linhas": 828,
+   "linhas": 883,
    "env": [],
    "npm_scripts": [],
    "workflows": [

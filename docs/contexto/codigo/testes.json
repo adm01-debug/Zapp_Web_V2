@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 3080,
+ "total": 3081,
  "por_tipo": {
   "contrato": 121,
-  "e2e": 79,
+  "e2e": 80,
   "pytest": 3,
   "qa": 10,
   "unit": 2774
@@ -32,7 +32,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 79
+   "arquivos": 80
   }
  ],
  "arquivos": [
@@ -165,6 +165,13 @@
    "arquivo": "e2e/a11y-tarefas-dashboard.spec.ts",
    "tipo": "e2e",
    "linhas": 137,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "e2e/a11y-telefonia.spec.ts",
+   "tipo": "e2e",
+   "linhas": 173,
    "testa": [],
    "casos": 2
   },
