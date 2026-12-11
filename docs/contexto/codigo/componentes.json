@@ -3796,7 +3796,7 @@
     "GoalsDashboard"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 171,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useGoalsDashboard"
@@ -3828,12 +3828,12 @@
     "KpiDefinitionHelp"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 47,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -4347,7 +4347,7 @@
     "SentimentAlertsDashboard"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 97,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useSentimentData"

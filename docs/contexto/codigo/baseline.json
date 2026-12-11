@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbaef6a73c8095c5f9ef80f109c8b686a8128cbc",
+  "commit": "4178ba96edb3e4a653287a8d373d2363cc196fed",
   "branch": "main",
-  "data_commit": "2026-12-11T04:48:53Z",
+  "data_commit": "2026-12-11T05:03:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4178ba96",
+    "data": "2026-12-11",
+    "assunto": "fix(dashboard): ícone de ajuda de KPI chega em Metas e Sentimento (DASH-006) (#3800)"
+   },
    {
     "sha": "dbaef6a7",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "dee4d1fe",
     "data": "2026-12-09",
     "assunto": "fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)"
-   },
-   {
-    "sha": "bada3fac",
-    "data": "2026-12-09",
-    "assunto": "feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)"
    }
   ],
-  "arquivos_mudados_7d": 1321,
+  "arquivos_mudados_7d": 1322,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 225
+    "mudancas": 229
    },
    {
     "pasta": "src/hooks/integrations",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15390,
   "arquivos_codigo": 5580,
-  "linhas_codigo": 1024113,
+  "linhas_codigo": 1024138,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418835
+   "linhas": 418858
   },
   "src/config": {
    "arquivos": 3,
@@ -788,7 +788,7 @@
   },
   "src/lib": {
    "arquivos": 325,
-   "linhas": 42647
+   "linhas": 42649
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -2401,6 +2401,7 @@
   ],
   "src/components/dashboard/GoalsDashboard.tsx": [
    "src/components/dashboard/GoalsConfigDialog.tsx",
+   "src/components/dashboard/KpiDefinitionHelp.tsx",
    "src/components/dashboard/goals/GoalsRail.tsx",
    "src/components/dashboard/goals/GoalsTable.tsx",
    "src/components/dashboard/goals/goalsStatus.ts",
@@ -2481,6 +2482,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/SentimentAlertsDashboard.tsx": [
+   "src/components/dashboard/KpiDefinitionHelp.tsx",
    "src/components/dashboard/SentimentSummaryCard.tsx",
    "src/components/dashboard/SentimentTabContent.tsx",
    "src/components/dashboard/useSentimentData.ts",

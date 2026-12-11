@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dashboard): ícone de ajuda de KPI chega em Metas e Sentimento (DASH-006) (#3800)",
    "fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)",
    "docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)",
    "fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)",
-   "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)",
-   "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)"
+   "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

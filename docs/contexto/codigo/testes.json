@@ -6564,12 +6564,12 @@
   {
    "arquivo": "src/components/dashboard/__tests__/KpiDictionary.test.tsx",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 62,
    "testa": [
     "src/components/dashboard/KpiDefinitionHelp.tsx",
     "src/components/dashboard/KpiDictionaryDialog.tsx"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/components/dashboard/__tests__/NowPanel.test.tsx",

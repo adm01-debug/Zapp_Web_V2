@@ -2100,7 +2100,7 @@
    "modulo": "components/dashboard",
    "arquivos": 82,
    "testes": 66,
-   "linhas": 10920,
+   "linhas": 10927,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -15814,7 +15814,7 @@
    "modulo": "lib",
    "arquivos": 127,
    "testes": 0,
-   "linhas": 12123,
+   "linhas": 12125,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
