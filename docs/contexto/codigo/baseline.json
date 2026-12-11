@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f8b3a710498d532c137c6dd6312bd967c8ce51f4",
+  "commit": "822520593bbbcf52c8b93b168b8f5a3d60b9b19b",
   "branch": "main",
-  "data_commit": "2026-12-11T14:17:22Z",
+  "data_commit": "2026-12-11T15:42:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "82252059",
+    "data": "2026-12-11",
+    "assunto": "test(dashboard): axe color-contrast nas 9 abas em claro/escuro (DASH-089) (#3809)"
+   },
    {
     "sha": "f8b3a710",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "622be10c",
     "data": "2026-12-10",
     "assunto": "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)"
-   },
-   {
-    "sha": "9ad37836",
-    "data": "2026-12-10",
-    "assunto": "feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)"
    }
   ],
-  "arquivos_mudados_7d": 1426,
+  "arquivos_mudados_7d": 1422,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 860
+    "mudancas": 859
    },
    {
     "pasta": "src/components/talkx",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 229
+    "mudancas": 230
    },
    {
     "pasta": "src/hooks/integrations",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -290,22 +290,22 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
+    "arquivo": "playwright.config.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/ai/ChurnPredictionDashboard.tsx",
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15392,
-  "arquivos_codigo": 5581,
-  "linhas_codigo": 1024342,
+  "arquivos_total": 15394,
+  "arquivos_codigo": 5582,
+  "linhas_codigo": 1024507,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,10 +328,10 @@
   "tabelas": 238,
   "migrations": 1266,
   "cron_jobs": 52,
-  "testes": 3081,
+  "testes": 3082,
   "workflows": 26,
   "scripts": 469,
-  "docs_md": 4018
+  "docs_md": 4019
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -373,6 +373,10 @@
   "e2e/a11y-contraste.spec.ts": {
    "arquivos": 1,
    "linhas": 273
+  },
+  "e2e/a11y-dashboard-abas.spec.ts": {
+   "arquivos": 1,
+   "linhas": 165
   },
   "e2e/a11y-fab-cabecalho.spec.ts": {
    "arquivos": 1,

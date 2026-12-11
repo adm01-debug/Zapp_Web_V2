@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 3081,
+ "total": 3082,
  "por_tipo": {
   "contrato": 121,
-  "e2e": 80,
+  "e2e": 81,
   "pytest": 3,
   "qa": 10,
   "unit": 2774
@@ -32,7 +32,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 80
+   "arquivos": 81
   }
  ],
  "arquivos": [
@@ -146,6 +146,13 @@
    "linhas": 273,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "e2e/a11y-dashboard-abas.spec.ts",
+   "tipo": "e2e",
+   "linhas": 165,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "e2e/a11y-fab-cabecalho.spec.ts",

@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(dashboard): axe color-contrast nas 9 abas em claro/escuro (DASH-089) (#3809)",
    "fix(ci): fila de merge parada — remove o gatilho workflow_run do auto-update (#3828)",
    "docs(agentes): registra varredura das 15 tabelas sem caller (#3815)",
    "fix(edge): CORS aceita prévias da equipe Vercel promo-brindes-2027 em vez de juca1 (#3790)",
-   "docs(pendencias): registra o fix da volta dos segmentos (X057/X127) (#3826)",
-   "fix(talkx): gate de LGPD no export da lista de supressão (X183) + reverifica 10 itens P2 do lote9 (#3825)"
+   "docs(pendencias): registra o fix da volta dos segmentos (X057/X127) (#3826)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
