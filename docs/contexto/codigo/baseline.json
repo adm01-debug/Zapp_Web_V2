@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3e440fadc1b0fc08dd4a3dadadc8b5cfda37e32",
+  "commit": "f9b6349fcc3f2175d8b4bdb828880138ec7cb336",
   "branch": "main",
-  "data_commit": "2026-12-11T07:29:18Z",
+  "data_commit": "2026-12-11T07:54:25Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9b6349f",
+    "data": "2026-12-11",
+    "assunto": "fix(edge): CORS aceita prévias da equipe Vercel promo-brindes-2027 em vez de juca1 (#3790)"
+   },
+   {
+    "sha": "3f5e389c",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): registra o fix da volta dos segmentos (X057/X127) (#3826)"
+   },
    {
     "sha": "c3e440fa",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "0a3b2a76",
     "data": "2026-12-10",
     "assunto": "fix(dashboard): restaura myActive = open em dashboard_contact_counts (#3774)"
-   },
-   {
-    "sha": "60a56ade",
-    "data": "2026-12-10",
-    "assunto": "fix(talkx): sync automático passa a propagar city/state (X056) (#3795)"
-   },
-   {
-    "sha": "f9993eeb",
-    "data": "2026-12-10",
-    "assunto": "feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)"
    }
   ],
-  "arquivos_mudados_7d": 1444,
+  "arquivos_mudados_7d": 1448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 292
+    "mudancas": 293
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15392,
   "arquivos_codigo": 5581,
-  "linhas_codigo": 1024343,
+  "linhas_codigo": 1024342,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -652,7 +652,7 @@
   },
   "scripts/ci": {
    "arquivos": 236,
-   "linhas": 51058
+   "linhas": 51057
   },
   "scripts/db": {
    "arquivos": 2,

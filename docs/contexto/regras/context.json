@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c3e440fadc1b0fc08dd4a3dadadc8b5cfda37e32",
+  "sha": "f9b6349fcc3f2175d8b4bdb828880138ec7cb336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-11 07:30 UTC",
+  "generated_at": "2026-12-11 07:59 UTC",
   "files_total": 15241,
   "code_files": 8728,
-  "code_lines": 1319104
+  "code_lines": 1319103
  },
  "version": "1.3.2",
- "facts_hash": "2e0b05ceb09c708b",
+ "facts_hash": "2ef92c8ac42361bf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83402,7 +83402,7 @@
   {
    "module": "scripts",
    "files": 521,
-   "lines": 110057,
+   "lines": 110056,
    "tables": [
     "a",
     "alem_do_limite",
@@ -321935,7 +321935,7 @@
   },
   "scripts/ci/e2e-auth-diagnostics.unit.mjs": {
    "path": "scripts/ci/e2e-auth-diagnostics.unit.mjs",
-   "lines": 165,
+   "lines": 164,
    "env": [
     "E2E_EXPECTED_COMMIT_SHA"
    ],
@@ -463269,10 +463269,32 @@
   }
  },
  "git": {
-  "sha": "c3e440fadc1b0fc08dd4a3dadadc8b5cfda37e32",
+  "sha": "f9b6349fcc3f2175d8b4bdb828880138ec7cb336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f9b6349f",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(edge): CORS aceita prévias da equipe Vercel promo-brindes-2027 em vez de juca1 (#3790)",
+    "files": [
+     "scripts/ci/e2e-auth-diagnostics.unit.mjs",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/cors-origins.ts",
+     "tests/contracts/cors-origins.contract.test.ts"
+    ]
+   },
+   {
+    "sha": "3f5e389c",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra o fix da volta dos segmentos (X057/X127) (#3826)",
+    "files": [
+     "docs/pendencias/va-rios-segmentos-no-wizard-x127.md",
+     "docs/pendencias/va-rios-segmentos-por-campanha-x057.md"
+    ]
+   },
    {
     "sha": "c3e440fa",
     "date": "2026-12-11",
@@ -463748,42 +463770,19 @@
     "files": [
      "docs/agentes/vercel-deploy.md"
     ]
-   },
-   {
-    "sha": "0e437b63",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)",
-    "files": [
-     "src/hooks/analytics/__tests__/useRealtimeDashboard.snapshot-visibilidade.test.tsx"
-    ]
-   },
-   {
-    "sha": "a8dd90b2",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(team-chat): gestao de departamento volta a aparecer para admin (TC-005) (#3777)",
-    "files": [
-     "src/components/shared/__tests__/ConversationEmptyState.test.tsx",
-     "src/components/team-chat/TeamChatView.tsx",
-     "src/components/team-chat/__tests__/TeamChatView.deeplink-react-query.test.tsx",
-     "src/components/team-chat/__tests__/TeamChatView.deeplink.test.tsx",
-     "src/components/team-chat/__tests__/TeamChatView.gestao-departamento.test.tsx",
-     "src/components/team-chat/__tests__/team-chat-notifications-mount.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    4
+   ],
    [
     "scripts/automation.config.json",
     4
    ],
    [
     "docs/DB-INVENTORY.md",
-    3
-   ],
-   [
-    "supabase/deployment-manifest.json",
     3
    ],
    [
@@ -463819,6 +463818,26 @@
     2
    ],
    [
+    "scripts/ci/e2e-auth-diagnostics.unit.mjs",
+    1
+   ],
+   [
+    "supabase/functions/_shared/cors-origins.ts",
+    1
+   ],
+   [
+    "tests/contracts/cors-origins.contract.test.ts",
+    1
+   ],
+   [
+    "docs/pendencias/va-rios-segmentos-no-wizard-x127.md",
+    1
+   ],
+   [
+    "docs/pendencias/va-rios-segmentos-por-campanha-x057.md",
+    1
+   ],
+   [
     "docs/pendencias/escala-realtime-eco-no-chat-auditoria-x069.md",
     1
    ],
@@ -463832,26 +463851,6 @@
    ],
    [
     "docs/pendencias/homologaa-a-o-visual-relata-rio-final-arq50.md",
-    1
-   ],
-   [
-    "docs/pendencias/impacto-de-ligar-a-flag-sb93.md",
-    1
-   ],
-   [
-    "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
-    1
-   ],
-   [
-    "docs/pendencias/importar-exportar-em-lote-rpc-x177.md",
-    1
-   ],
-   [
-    "docs/pendencias/initial-js-a-300-kb-sl103.md",
-    1
-   ],
-   [
-    "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--dash027.md",
     1
    ]
   ]

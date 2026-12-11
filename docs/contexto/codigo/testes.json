@@ -1228,7 +1228,7 @@
   {
    "arquivo": "scripts/ci/e2e-auth-diagnostics.unit.mjs",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 164,
    "testa": [],
    "casos": 12
   },
