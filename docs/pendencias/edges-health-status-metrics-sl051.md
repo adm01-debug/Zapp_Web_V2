@@ -15,7 +15,7 @@ Edges health/status/metrics.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Endpoints + scrape externo
 - **Existe hoje** (evidência da auditoria): supabase/functions/{health,status,metrics} (lote #1911, Prometheus com auth); sem scraper/monitor configurado
-- **Falta**: Ligar monitor externo
+- **Falta**: Ligar monitor externo (reverificado 10/12/2026 — item duplicado da mesma lacuna de 035. PR #3721 já fechou a integração ponta a ponta/UI. O scrape externo é explicitamente fora do escopo deste repo — `PLANO_100_ETAPAS_PARIDADE_V1_V3:579` diz que é o Prometheus/Grafana da VPS AtomicaBR que deve scrapear, e esta sessão não tem SSH/credencial para ela nem para nenhum serviço de monitoramento externo.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

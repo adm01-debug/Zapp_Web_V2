@@ -2,7 +2,7 @@ import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useTalkX, TalkXCampaign } from '@/hooks/integrations/useTalkX';
-import { useTalkXSegments, useSegmentLibraryStats, resolveAudience, countAudience, RULE_FIELDS, RULE_OPS, emptyRules, type SegmentRules, type SegmentRule, type SegmentRuleGroup, type RuleField, type RuleOp } from '@/hooks/integrations/useTalkXSegments';
+import { useTalkXSegments, resolveAudience, countAudience, RULE_FIELDS, RULE_OPS, emptyRules, type SegmentRules, type SegmentRule, type SegmentRuleGroup, type RuleField, type RuleOp } from '@/hooks/integrations/useTalkXSegments';
 import { useTalkXTemplates } from '@/hooks/integrations/useTalkXTemplates';
 import { fromTable } from '@/lib/supabaseHelpers';
 import { fetchAllRows } from '@/lib/fetchAllRows';
@@ -442,9 +442,6 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     refetch: refetchSegments,
   } = useTalkXSegments();
   const { templates } = useTalkXTemplates();
-  // X125 — "CRM 360° conectados" decide se a origem CRM 360 pode ser escolhida.
-  const { data: libraryStats } = useSegmentLibraryStats();
-  const crm360Connected = libraryStats?.crm360_connected ?? 0;
   const { profile } = useAuth();
 
   const [step, setStep] = useState<WizardStep>(() => initial?.step ?? initialWizardStep(campaign?.draft_step));
@@ -771,16 +768,21 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   });
   const { data: segmentUnionTotal } = segmentUnionQuery;
 
-  // X125 — público CRM 360: o servidor devolve o universo dos contatos vinculados
-  // (talkx_crm360_contact_count), não mais "?" sem saída.
+  // X125 — público CRM 360: o servidor devolve o universo real dos contatos
+  // vinculados (talkx_crm360_contact_count). Roda desde o início (não só depois
+  // de escolher a origem): é essa contagem que decide se o cartão "CRM 360°"
+  // pode ser clicado, não "segmentos salvos com origin=crm360" (métrica errada,
+  // ficava sempre zerada mesmo com contato elegível vinculado — X125).
   const crm360CountQuery = useQuery({
-    queryKey: ['talkx-crm360-contact-count', crm360Connected],
-    enabled: audienceSource === 'crm360',
+    queryKey: ['talkx-crm360-contact-count'],
     queryFn: async () => {
       const rpc = supabase.rpc.bind(supabase) as unknown as (name: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
       const { data, error } = await rpc('talkx_crm360_contact_count', {});
       if (error) throw new Error(error.message);
-      return Number(data ?? 0);
+      // O jsonb pode voltar com shape inesperado (ex.: payload de outra RPC):
+      // nunca deixe a contagem chegar à tela como NaN.
+      const parsed = Number(data ?? 0);
+      return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
     },
   });
 
@@ -1371,7 +1373,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   return {
     step, setStep, canProceed, draftCampaignId, draftRevision,
     name, setName, description, setDescription, objective, setObjective,
-    audienceSource, setAudienceSource, crm360Connected, segmentIds, setSegmentIds, segmentSearch, setSegmentSearch, toggleSegmentId, segments, selectedSegments, segmentEstimates, segmentUnionTotal,
+    audienceSource, setAudienceSource, crm360Connected: crm360CountQuery.data ?? 0, segmentIds, setSegmentIds, segmentSearch, setSegmentSearch, toggleSegmentId, segments, selectedSegments, segmentEstimates, segmentUnionTotal,
     templateId, applyTemplate, templates, selectedTemplate,
     // V26 — versão do template aplicada (talkx_template_versions.id do conteúdo
     // vivo, via current_version_id); nula quando o template não tem versão corrente.
