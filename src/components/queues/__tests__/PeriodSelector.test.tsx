@@ -8,17 +8,22 @@
  * funcionando.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { PeriodSelector } from '../PeriodSelector';
 
 // Relógio fixo: 15/10/2026, para o calendário ser determinístico.
 const HOJE = new Date(2026, 9, 15);
 
-function openCustomPopover() {
+async function openCustomPopover() {
   const trigger = screen.getByRole('button', { name: /Últimos 7 dias/ });
   fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false });
   fireEvent.click(trigger);
   fireEvent.click(screen.getAllByText(/Período personalizado/)[0]);
+  // O componente adia a abertura do Popover para o próximo tick (ver
+  // PeriodSelector.tsx), para não ser fechado pelo mesmo clique que o abriu.
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
 }
 
 function openField(label: string) {
@@ -55,10 +60,10 @@ describe('PeriodSelector — período personalizado', () => {
     vi.useRealTimers();
   });
 
-  it('não aceita início posterior ao fim', () => {
+  it('não aceita início posterior ao fim', async () => {
     const onChange = vi.fn();
     renderSelector(onChange);
-    openCustomPopover();
+    await openCustomPopover();
 
     // Define o FIM em 12/10.
     openField('15/10/2026');
@@ -80,10 +85,10 @@ describe('PeriodSelector — período personalizado', () => {
     expect(onChange).toHaveBeenCalledWith('custom', { from: new Date(2026, 9, 10), to: new Date(2026, 9, 12) });
   });
 
-  it('continua aceitando início anterior ao fim', () => {
+  it('continua aceitando início anterior ao fim', async () => {
     const onChange = vi.fn();
     renderSelector(onChange);
-    openCustomPopover();
+    await openCustomPopover();
 
     // Fim em 12/10, início em 08/10 (válido).
     openField('15/10/2026');
