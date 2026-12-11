@@ -2219,6 +2219,8 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/toggle-group.tsx",
    "src/hooks/business/useCSAT.ts",
+   "src/hooks/business/useCSATDispatchStats.ts",
+   "src/hooks/system/useUserRole.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/AIQuickAccess.tsx": [
@@ -8981,6 +8983,9 @@
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/business/useCSATDispatchStats.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/business/useClientWallet.ts": [
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts"
@@ -12546,6 +12551,14 @@
   "supabase/functions/crm-integration/index.ts": [
    "supabase/functions/_shared/ai-vocabulary.ts",
    "supabase/functions/_shared/crm-integration-contract.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/csat-dispatch/index.ts": [
+   "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/edge-boot.ts",
+   "supabase/functions/_shared/evolution-instance-token.ts",
+   "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/csp-report/index.ts": [

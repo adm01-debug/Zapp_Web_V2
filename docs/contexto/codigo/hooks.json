@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 605,
+ "total": 606,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -3222,7 +3222,7 @@
     "useCSAT",
     "useSatisfactionBreakdown"
    ],
-   "linhas": 366,
+   "linhas": 372,
    "dominio": "hooks/business",
    "tabelas": [
     "csat_surveys",
@@ -3243,6 +3243,28 @@
     "src/hooks/business/index.ts"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/business/useCSATDispatchStats.ts",
+   "hooks_exportados": [
+    "useCSATDispatchStats"
+   ],
+   "linhas": 81,
+   "dominio": "hooks/business",
+   "tabelas": [
+    "csat_surveys"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/csat/CSATDashboard.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/business/useDemandPrediction.ts",
@@ -13706,7 +13728,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -13725,6 +13747,7 @@
     "src/components/contacts/ContactConsentPanel.tsx",
     "src/components/contacts/ContactsView.tsx",
     "src/components/crm360/CRM360ExplorerView.tsx",
+    "src/components/csat/CSATDashboard.tsx",
     "src/components/dashboard/DashboardView.tsx",
     "src/components/dashboard/ScheduledReportsManager.tsx",
     "src/components/email/EmailContactPanel.tsx",
@@ -13736,10 +13759,9 @@
     "src/components/inbox/copilot/RadarLive.tsx",
     "src/components/inbox/copilot/SupervisorReviewCard.tsx",
     "src/components/inbox/useGlobalSearchData.ts",
-    "src/components/integrations/GmailIntegrationCard.tsx",
-    "src/components/layout/Sidebar.tsx"
+    "src/components/integrations/GmailIntegrationCard.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/system/useUserSettings.ts",
@@ -14365,7 +14387,7 @@
     "src/components/ui/use-toast.ts",
     "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx"
    ],
-   "coberto_por_testes": 13
+   "coberto_por_testes": 14
   },
   {
    "arquivo": "src/hooks/ui/useActionFeedback.ts",

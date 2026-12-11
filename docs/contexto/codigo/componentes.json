@@ -3477,10 +3477,12 @@
     "CSATDashboard"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 163,
    "dominio": "components/csat",
    "hooks_locais": [
-    "useCSAT"
+    "useCSAT",
+    "useCSATDispatchStats",
+    "useUserRole"
    ],
    "tabelas": [],
    "edges": [],
@@ -11526,7 +11528,7 @@
     "CSATAutoConfig"
    ],
    "export_default": null,
-   "linhas": 184,
+   "linhas": 198,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAuth"

@@ -2020,28 +2020,63 @@
    "modulo": "components/csat",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 122,
+   "linhas": 163,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useAppBootstrap",
+    "useAuth",
     "useCSAT",
+    "useCSATDispatchStats",
+    "useMessageUpdateBatcher",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
     "useSatisfactionBreakdown",
-    "useToast"
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
    ],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [
-    "csat_surveys",
-    "queues"
+   "edges": [
+    "auth-login",
+    "detect-new-device"
    ],
-   "rpcs": [],
+   "tabelas": [
+    "contacts",
+    "csat_surveys",
+    "messages",
+    "profiles",
+    "queues",
+    "user_roles",
+    "user_settings"
+   ],
+   "rpcs": [
+    "app_bootstrap",
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "user_has_permission"
+   ],
    "buckets": [],
-   "canais_realtime": [],
-   "env": [],
+   "canais_realtime": [
+    "chat-reactions:${messageId}"
+   ],
+   "env": [
+    "DEV"
+   ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin",
+    "alert",
+    "supervisor"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2053,6 +2088,7 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks/business",
+    "hooks/system",
     "lib"
    ],
    "pacotes_externos": [
@@ -2092,6 +2128,7 @@
     "useAuth",
     "useCRMAdminAccess",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCelebration",
     "useDailyBrief",
     "useDailyMetricsKpis",
@@ -3950,6 +3987,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",
@@ -6433,6 +6471,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCatalogFavorites",
     "useCatalogRecentSends",
     "useCatalogSendHistory",
@@ -7732,7 +7771,7 @@
    "modulo": "components/settings",
    "arquivos": 47,
    "testes": 48,
-   "linhas": 8303,
+   "linhas": 8317,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -10075,9 +10114,9 @@
   },
   {
    "modulo": "hooks/business",
-   "arquivos": 16,
-   "testes": 10,
-   "linhas": 3102,
+   "arquivos": 17,
+   "testes": 11,
+   "linhas": 3189,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10090,6 +10129,7 @@
     "useBusinessHours",
     "useBusinessHoursCheck",
     "useCSAT",
+    "useCSATDispatchStats",
     "useClientWallet",
     "useCrisisRoomMetrics",
     "useDemandPrediction",
@@ -10127,6 +10167,7 @@
     "useCrisisRoomMetrics",
     "useCSAT",
     "useSatisfactionBreakdown",
+    "useCSATDispatchStats",
     "useDemandPrediction",
     "useNPSMetrics",
     "useNPSSurveys",
@@ -13757,6 +13798,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",
@@ -14919,6 +14961,7 @@
     "components/connections",
     "components/contacts",
     "components/crm360",
+    "components/csat",
     "components/dashboard",
     "components/diagnostics",
     "components/email",
@@ -16617,6 +16660,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",
@@ -18226,6 +18270,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",

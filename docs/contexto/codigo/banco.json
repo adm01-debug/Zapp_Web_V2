@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1265,
+ "migrations": 1266,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -292,6 +292,7 @@
   "find_or_create_direct_conversation",
   "finish_ai_job",
   "fn_capture_csat_replies",
+  "fn_enqueue_csat_on_closure",
   "fn_list_audio_meme_categories",
   "fn_list_audio_memes_for_user",
   "fn_send_audio_meme",
@@ -308,6 +309,7 @@
   "get_connection_qr_code",
   "get_conversation_tab_counts",
   "get_crm_sync_health",
+  "get_csat_dispatch_cron_secret",
   "get_department_whatsapp_api_key",
   "get_department_whatsapp_config",
   "get_department_whatsapp_connection_name",
@@ -716,6 +718,7 @@
   "trigger_ai_jobs_tick",
   "trigger_auto_close_conversations",
   "trigger_crm_sync_outbox",
+  "trigger_csat_dispatch",
   "trigger_due_scheduled_report_configs",
   "trigger_pending_multiplix_dispatches",
   "trigger_talkx_engine_tick",
@@ -1012,6 +1015,13 @@
    "evento": "insert",
    "tabela": "conversation_closures",
    "funcao": "enqueue_crm_sync_from_closure"
+  },
+  {
+   "nome": "trg_enqueue_csat_on_closure",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "conversation_closures",
+   "funcao": "fn_enqueue_csat_on_closure"
   },
   {
    "nome": "trg_enroll_followup_on_close",
@@ -2031,6 +2041,11 @@
    "nome": "cron-historico-retencao-7d",
    "agenda": "17 3 * * *",
    "migration": "20261102022200_cron_historico_retencao_7d.sql"
+  },
+  {
+   "nome": "csat-dispatch-tick",
+   "agenda": "* * * * *",
+   "migration": "20261209031000_csat_enfileirar_e_despachar.sql"
   },
   {
    "nome": "csat-reply-capture-tick",
@@ -9906,6 +9921,7 @@
    "triggers": [
     "trg_conversation_closures_force_author",
     "trg_enqueue_crm_sync_from_closure",
+    "trg_enqueue_csat_on_closure",
     "trg_enroll_followup_on_close",
     "trg_gamification_on_closure",
     "trg_guard_conversation_closure_request_id",
@@ -12813,7 +12829,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "csat-dispatch"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -12981,8 +12999,10 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
-   "usada_em_edges": [],
+   "usada_no_front": 3,
+   "usada_em_edges": [
+    "csat-dispatch"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -17989,6 +18009,7 @@
     "automation-suggest-reply",
     "chatbot-l1",
     "connection-health-check",
+    "csat-dispatch",
     "evolution-api",
     "message-delivery",
     "migrate-media-storage",
@@ -33945,6 +33966,7 @@
     "_shared",
     "batch-fetch-avatars",
     "connection-health-check",
+    "csat-dispatch",
     "evolution-api",
     "evolution-webhook",
     "health",
@@ -34723,6 +34745,11 @@
    "usada_em": 1
   },
   {
+   "nome": "claim_due_csat_surveys",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "claim_multiplix_item",
    "definida": true,
    "usada_em": 1
@@ -35018,6 +35045,11 @@
    "usada_em": 2
   },
   {
+   "nome": "get_csat_dispatch_cron_secret",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_department_whatsapp_config",
    "definida": true,
    "usada_em": 1
@@ -35175,7 +35207,7 @@
   {
    "nome": "is_admin_or_supervisor",
    "definida": true,
-   "usada_em": 28
+   "usada_em": 29
   },
   {
    "nome": "is_contact_visible_to_user",

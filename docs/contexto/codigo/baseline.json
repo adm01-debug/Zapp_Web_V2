@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "118cbf336a3e80169008283e2430256afb024561",
+  "commit": "00b1ec156a67485617a495d02c8133ff1f7f0243",
   "branch": "main",
-  "data_commit": "2026-12-10T16:40:04Z",
+  "data_commit": "2026-12-10T19:22:26-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "00b1ec15",
+    "data": "2026-12-10",
+    "assunto": "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)"
+   },
    {
     "sha": "118cbf33",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "c69e92c6",
     "data": "2026-12-09",
     "assunto": "chore(db): sincronizar artefatos derivados do banco (#3769)"
-   },
-   {
-    "sha": "b6392e5d",
-    "data": "2026-12-09",
-    "assunto": "fix(db): fecha EXECUTE de authenticated em credit_agent_mini_game_xp (D4) (#3766)"
    }
   ],
-  "arquivos_mudados_7d": 1356,
+  "arquivos_mudados_7d": 1319,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 35
+    "mudancas": 36
+   },
+   {
+    "arquivo": "ESTADO.md",
+    "mudancas": 29
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 29
-   },
-   {
-    "arquivo": "ESTADO.md",
-    "mudancas": 28
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -301,34 +301,34 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 285
    },
    {
     "autor": "github-actions[bot]",
     "commits": 8
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 7
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 15384,
-  "arquivos_codigo": 5576,
-  "linhas_codigo": 1023050,
+  "arquivos_total": 15390,
+  "arquivos_codigo": 5580,
+  "linhas_codigo": 1024081,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
   "componentes": 985,
-  "hooks": 605,
-  "edge_functions": 95,
+  "hooks": 606,
+  "edge_functions": 96,
   "tabelas": 238,
-  "migrations": 1265,
-  "cron_jobs": 51,
-  "testes": 3077,
+  "migrations": 1266,
+  "cron_jobs": 52,
+  "testes": 3080,
   "workflows": 26,
   "scripts": 469,
   "docs_md": 4017
@@ -656,7 +656,7 @@
   },
   "scripts/db-audit": {
    "arquivos": 103,
-   "linhas": 20232
+   "linhas": 20243
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -668,7 +668,7 @@
   },
   "scripts/e2e-isolated": {
    "arquivos": 40,
-   "linhas": 6534
+   "linhas": 6538
   },
   "scripts/edge-deploy": {
    "arquivos": 32,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418629
+   "linhas": 418803
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1192,
-   "linhas": 188892
+   "arquivos": 1194,
+   "linhas": 189083
   },
   "src/i18n": {
    "arquivos": 2,
@@ -831,8 +831,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 471,
-   "linhas": 142700
+   "arquivos": 473,
+   "linhas": 143351
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -958,7 +958,7 @@
   }
  ],
  "qualidade": {
-  "any": 430,
+  "any": 431,
   "console_log": 515,
   "ts_ignore": 0,
   "eslint_disable": 1,

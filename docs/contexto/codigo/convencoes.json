@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (518)",
+   "src/hooks (519)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,9 +22,9 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2319)",
+   "co-localizado (__tests__) (2320)",
    "outro (266)",
-   "co-localizado (*.test) (220)"
+   "co-localizado (*.test) (221)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 76,
+ "barrels_index": 77,
  "extensao_componentes": [
   ".tsx (985)"
  ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)",
    "feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)",
    "test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)",
    "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)",
-   "feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)",
-   "fix(csat): nota 1 a 5 do cliente não reabre a conversa encerrada (#3782)"
+   "feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

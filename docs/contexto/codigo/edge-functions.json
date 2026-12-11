@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 95,
+ "total": 96,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -1455,6 +1455,42 @@
    "chamada_pelo_front": [
     "src/lib/crmIntegration.ts"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "csat-dispatch",
+   "entrada": "supabase/functions/csat-dispatch/index.ts",
+   "arquivos": 1,
+   "linhas": 260,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "csat_auto_config",
+    "csat_surveys",
+    "messages",
+    "whatsapp_connections"
+   ],
+   "rpcs": [
+    "claim_due_csat_surveys",
+    "get_csat_dispatch_cron_secret",
+    "is_admin_or_supervisor"
+   ],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cron-secret-auth.ts",
+    "edge-boot.ts",
+    "evolution-instance-token.ts",
+    "evolution-send.ts",
+    "instance_pause.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,

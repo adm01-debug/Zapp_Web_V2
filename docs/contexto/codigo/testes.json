@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3077,
+ "total": 3080,
  "por_tipo": {
   "contrato": 121,
   "e2e": 79,
   "pytest": 3,
   "qa": 10,
-  "unit": 2772
+  "unit": 2774
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2319
+   "arquivos": 2320
   },
   {
    "padrao": "outro",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 220
+   "arquivos": 221
   },
   {
    "padrao": "tests/",
@@ -2629,7 +2629,7 @@
   {
    "arquivo": "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
    "tipo": "contrato",
-   "linhas": 355,
+   "linhas": 366,
    "testa": [],
    "casos": 7
   },
@@ -6251,12 +6251,14 @@
   {
    "arquivo": "src/components/csat/__tests__/CSATDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 167,
    "testa": [
     "src/components/csat/CSATDashboard.tsx",
-    "src/hooks/business/useCSAT.ts"
+    "src/hooks/business/useCSAT.ts",
+    "src/hooks/business/useCSATDispatchStats.ts",
+    "src/hooks/system/useUserRole.ts"
    ],
-   "casos": 6
+   "casos": 12
   },
   {
    "arquivo": "src/components/dashboard/__tests__/ActivityHeatmap.paginacao.test.tsx",
@@ -13015,11 +13017,12 @@
   {
    "arquivo": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 192,
    "testa": [
-    "src/components/settings/CSATAutoConfig.tsx"
+    "src/components/settings/CSATAutoConfig.tsx",
+    "src/hooks/ui/use-toast.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
@@ -18372,6 +18375,15 @@
     "src/hooks/business/useCrisisRoomMetrics.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/hooks/business/useCSATDispatchStats.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/business/__tests__/useDemandPrediction.test.ts",
@@ -26201,6 +26213,16 @@
    "casos": 65
   },
   {
+   "arquivo": "supabase/functions/csat-dispatch/index.test.ts",
+   "tipo": "unit",
+   "linhas": 391,
+   "testa": [
+    "supabase/functions/_shared/evolution-instance-token.ts",
+    "supabase/functions/csat-dispatch/index.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "supabase/functions/csp-report/index.test.ts",
    "tipo": "unit",
    "linhas": 184,
@@ -27987,6 +28009,7 @@
   "supabase/tests/contact_protection_policy_rls.sql",
   "supabase/tests/contacts_consent_status_guard.sql",
   "supabase/tests/crm_sync_outbox_cron.sql",
+  "supabase/tests/csat_enfileirar.sql",
   "supabase/tests/csat_pipeline.sql",
   "supabase/tests/custom_emoji_use_rpc_increment.sql",
   "supabase/tests/dashboard_kpi_edge_cases.sql",
@@ -29084,6 +29107,7 @@
   "src/hooks/business/useBusinessHours.ts": 2,
   "src/hooks/business/useBusinessHoursCheck.ts": 1,
   "src/hooks/business/useCSAT.ts": 3,
+  "src/hooks/business/useCSATDispatchStats.ts": 2,
   "src/hooks/business/useClientWallet.ts": 1,
   "src/hooks/business/useCrisisRoomMetrics.ts": 3,
   "src/hooks/business/useDemandPrediction.ts": 2,
@@ -29426,7 +29450,7 @@
   "src/hooks/system/useSystemHealthSignals.ts": 1,
   "src/hooks/system/useUndoableAction.ts": 2,
   "src/hooks/system/useUrlFilters.ts": 1,
-  "src/hooks/system/useUserRole.ts": 6,
+  "src/hooks/system/useUserRole.ts": 7,
   "src/hooks/system/useUserSettings.ts": 3,
   "src/hooks/talkx/paginacao.ts": 1,
   "src/hooks/talkx/talkxAiSuggestions.ts": 1,
@@ -29451,7 +29475,7 @@
   "src/hooks/team-chat/useTeamUnreadTotal.ts": 1,
   "src/hooks/ui/ctrlKLocal.ts": 1,
   "src/hooks/ui/use-mobile.tsx": 2,
-  "src/hooks/ui/use-toast.ts": 13,
+  "src/hooks/ui/use-toast.ts": 14,
   "src/hooks/ui/useActionFeedback.ts": 1,
   "src/hooks/ui/useAmbientColor.ts": 1,
   "src/hooks/ui/useAriaAnnouncer.ts": 1,
@@ -29752,7 +29776,7 @@
   "supabase/functions/_shared/evolution-go-routes.ts": 2,
   "supabase/functions/_shared/evolution-go-token-sync.ts": 1,
   "supabase/functions/_shared/evolution-helpers.ts": 17,
-  "supabase/functions/_shared/evolution-instance-token.ts": 6,
+  "supabase/functions/_shared/evolution-instance-token.ts": 7,
   "supabase/functions/_shared/evolution-media.ts": 2,
   "supabase/functions/_shared/evolution-send.ts": 4,
   "supabase/functions/_shared/evolution-session-routes.ts": 1,
@@ -29837,6 +29861,7 @@
   "supabase/functions/copilot-live/index.ts": 1,
   "supabase/functions/create-user/index.ts": 1,
   "supabase/functions/crm-integration/index.ts": 2,
+  "supabase/functions/csat-dispatch/index.ts": 1,
   "supabase/functions/csp-report/index.ts": 1,
   "supabase/functions/detect-new-device/index.ts": 1,
   "supabase/functions/elevenlabs-dialogue/index.ts": 1,

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4916)",
+   "TypeScript (4920)",
    "Markdown (4017)",
-   "SQL (3172)",
+   "SQL (3174)",
    "JSON (1940)",
    "JavaScript (539)",
    "Shell (266)",
@@ -1288,7 +1288,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 151
+   "linhas": 152
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1874,12 +1874,12 @@
   ],
   "hosts_externos": [
    {
-    "host": "stub.supabase.co",
+    "host": "edge.invalid",
     "arquivos": 38
    },
    {
-    "host": "edge.invalid",
-    "arquivos": 37
+    "host": "stub.supabase.co",
+    "arquivos": 38
    },
    {
     "host": "cdn.test",
@@ -2222,6 +2222,10 @@
     "arquivos": 2
    },
    {
+    "host": "evolution.stub.test",
+    "arquivos": 2
+   },
+   {
     "host": "exemplo.invalido",
     "arquivos": 2
    },
@@ -2487,10 +2491,6 @@
    },
    {
     "host": "evolution.example",
-    "arquivos": 1
-   },
-   {
-    "host": "evolution.stub.test",
     "arquivos": 1
    },
    {
@@ -2993,7 +2993,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 173
+    "ocorrencias": 175
    },
    {
     "papel": "status",

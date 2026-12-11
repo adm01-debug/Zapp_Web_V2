@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "118cbf336a3e80169008283e2430256afb024561",
+  "sha": "00b1ec156a67485617a495d02c8133ff1f7f0243",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 16:52 UTC",
-  "files_total": 15233,
-  "code_files": 8721,
-  "code_lines": 1317166
+  "generated_at": "2026-12-10 23:42 UTC",
+  "files_total": 15239,
+  "code_files": 8727,
+  "code_lines": 1318842
  },
  "version": "1.3.2",
- "facts_hash": "ab7be1220167fb59",
+ "facts_hash": "c523cdf21fd5cf68",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3172,
-   ".tsx": 2688,
-   ".ts": 2223,
+   ".sql": 3174,
+   ".tsx": 2689,
+   ".ts": 2226,
    ".mjs": 511,
    ".py": 125,
    ".cjs": 19,
@@ -27893,6 +27893,15 @@
     "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
    },
    {
+    "name": "trg_enqueue_csat_on_closure",
+    "when": "AFTER INSERT",
+    "table": "conversation_closures",
+    "function": "fn_enqueue_csat_on_closure",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
     "name": "update_queues_updated_at",
     "when": "BEFORE UPDATE",
     "table": "queues",
@@ -28961,12 +28970,14 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261006211248_sla_first_response_delivery_timestamp.sql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN PERFORM public.register_first_response_internal( NEW.contact_id, coalesce(NEW.status_updated_at, NEW.created_at), NEW.created_at ); RETURN NULL; END;",
+    "body": "BEGIN IF NEW.agent_id IS NULL AND EXISTS ( SELECT 1 FROM public.csat_surveys cs WHERE cs.contact_id = NEW.contact_id AND cs.status = 'sent' AND btrim(cs.message_text) = btrim(NEW.content) ) THEN RETURN NULL; END IF; PERFORM public.register_first_response_internal( NEW.contact_id, coalesce(NEW.status_updated_at, NEW.created_at), NEW.created_at ); RETURN NULL; END;",
     "raises": [],
-    "tables": []
+    "tables": [
+     "csat_surveys"
+    ]
    },
    "phone_variants": {
     "args": "p_phone text",
@@ -38675,6 +38686,60 @@
     "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_followup_sequences(greatest(1, least(coalesce(p_limit, 100), 1000))); END;",
     "raises": [],
     "tables": []
+   },
+   "get_csat_dispatch_cron_secret": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_secret text; BEGIN IF to_regclass('vault.decrypted_secrets') IS NULL THEN RETURN NULL; END IF; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name = 'csat_dispatch_cron_secret' LIMIT 1; RETURN v_secret; END;",
+    "raises": [],
+    "tables": [
+     "v_secret",
+     "vault"
+    ]
+   },
+   "fn_enqueue_csat_on_closure": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cfg public.csat_auto_config%ROWTYPE; v_contact RECORD; v_agent_id uuid; v_agent_name text; v_queue_name text; v_template text; v_delay integer; BEGIN IF NEW.close_reason IN ('spam', 'duplicate', 'transferred', 'no_response', 'inactivity') THEN RETURN NEW; END IF; SELECT * INTO v_cfg FROM public.csat_auto_config ORDER BY updated_at DESC NULLS LAST, created_at DESC NULLS LAST LIMIT 1; IF NOT FOUND OR COALESCE(v_cfg.is_enabled, false) IS NOT TRUE THEN RETURN NEW; END IF; SELECT c.name, c.assigned_to, c.queue_id INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id AND c.deleted_at IS NULL; IF NOT FOUND THEN RETURN NEW; END IF; v_agent_id := COALESCE(v_contact.assigned_to, …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "csat_auto_config",
+     "csat_surveys",
+     "profiles",
+     "queues",
+     "v_agent_name",
+     "v_cfg",
+     "v_contact",
+     "v_queue_name"
+    ]
+   },
+   "trigger_csat_dispatch": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cron_secret text; v_anon_key text; BEGIN UPDATE public.csat_surveys SET status = 'failed' WHERE status = 'scheduled' AND send_at < now() - interval '72 hours'; IF NOT EXISTS ( SELECT 1 FROM public.csat_surveys WHERE status = 'scheduled' AND send_at <= now() ) THEN RETURN; END IF; SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'csat_dispatch_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'csat_dispatch: segredo dedicado ausente no Vault'; END IF; SELECT decrypted_secret INTO v_anon_key FROM vault.decrypted_secrets WHERE name = 'zapp_anon_key' LIMIT 1; IF v_anon_key IS NULL THEN RAISE EXCEPTION 'csat_dispatch: zapp_anon_key a …",
+    "raises": [
+     "csat_dispatch: segredo dedicado ausente no Vault",
+     "csat_dispatch: zapp_anon_key ausente no Vault (gateway recusaria o POST)"
+    ],
+    "tables": [
+     "csat_surveys",
+     "v_anon_key",
+     "v_cron_secret",
+     "vault"
+    ]
    },
    "notify_sla_violations": {
     "args": "",
@@ -49664,6 +49729,12 @@
     "src": "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql"
    },
    {
+    "job": "csat-dispatch-tick",
+    "schedule": "* * * * *",
+    "body": "SELECT public.trigger_csat_dispatch()",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
     "job": "talkx-segment-library-history-daily",
     "schedule": "47 7 * * *",
     "body": "select public.talkx_refresh_segment_library_history(2)",
@@ -52169,6 +52240,7 @@
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+   "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
    "supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql",
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
@@ -52197,6 +52269,7 @@
    "supabase/tests/contact_protection_policy_rls.sql",
    "supabase/tests/contacts_consent_status_guard.sql",
    "supabase/tests/crm_sync_outbox_cron.sql",
+   "supabase/tests/csat_enfileirar.sql",
    "supabase/tests/csat_pipeline.sql",
    "supabase/tests/custom_emoji_use_rpc_increment.sql",
    "supabase/tests/dashboard_kpi_edge_cases.sql",
@@ -69715,6 +69788,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "get_csat_dispatch_cron_secret",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_csat_dispatch_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trigger_csat_dispatch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trigger_csat_dispatch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "sincronizar_promessas_da_memoria",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -75639,6 +75760,16 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "function": "trigger_csat_dispatch",
+    "msg": "csat_dispatch: segredo dedicado ausente no Vault",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "function": "trigger_csat_dispatch",
+    "msg": "csat_dispatch: zapp_anon_key ausente no Vault (gateway recusaria o POST)",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
     "function": "sincronizar_promessas_da_memoria",
     "msg": "sincronizar_promessas_da_memoria: perfil não encontrado",
     "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
@@ -77411,6 +77542,29 @@
      "CRM_CONTACT_DELETED",
      "CRM_EMAIL_LOOKUP:${candidateResult.error.code || "
     ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
+    "name": "csat-dispatch",
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "csat_auto_config",
+     "csat_surveys",
+     "messages",
+     "profiles",
+     "whatsapp_connections"
+    ],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": true
@@ -80370,6 +80524,10 @@
     "file": "src/hooks/business/useCSAT.ts"
    },
    {
+    "name": "useCSATDispatchStats",
+    "file": "src/hooks/business/useCSATDispatchStats.ts"
+   },
+   {
     "name": "useClientWallet",
     "file": "src/hooks/business/useClientWallet.ts"
    },
@@ -83244,7 +83402,7 @@
   {
    "module": "scripts",
    "files": 521,
-   "lines": 110042,
+   "lines": 110057,
    "tables": [
     "a",
     "alem_do_limite",
@@ -83582,7 +83740,7 @@
   {
    "module": "src/components",
    "files": 2480,
-   "lines": 418629,
+   "lines": 418803,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83929,8 +84087,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1192,
-   "lines": 188892,
+   "files": 1194,
+   "lines": 189083,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -85033,8 +85191,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 471,
-   "lines": 142700,
+   "files": 473,
+   "lines": 143351,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -85070,6 +85228,8 @@
     "copilot_sessions",
     "crm_contact_links",
     "crm_sync_outbox",
+    "csat_auto_config",
+    "csat_surveys",
     "customers",
     "email_attachments",
     "email_labels",
@@ -85278,8 +85438,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1265,
-   "lines": 132911,
+   "files": 1266,
+   "lines": 133205,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -85375,8 +85535,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 92,
-   "lines": 28173,
+   "files": 93,
+   "lines": 28524,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -85404,6 +85564,7 @@
     "supabase/tests/contact_protection_policy_rls.sql",
     "supabase/tests/contacts_consent_status_guard.sql",
     "supabase/tests/crm_sync_outbox_cron.sql",
+    "supabase/tests/csat_enfileirar.sql",
     "supabase/tests/csat_pipeline.sql",
     "supabase/tests/custom_emoji_use_rpc_increment.sql",
     "supabase/tests/dashboard_kpi_edge_cases.sql",
@@ -85461,8 +85622,7 @@
     "supabase/tests/talkx_segment_bulk_actions.sql",
     "supabase/tests/talkx_segment_lifecycle.sql",
     "supabase/tests/tasks_contact_visibility.sql",
-    "supabase/tests/tc002_find_or_create_direct_pair.sql",
-    "supabase/tests/team_chat_files_bucket_limit.sql"
+    "supabase/tests/tc002_find_or_create_direct_pair.sql"
    ]
   },
   {
@@ -86422,7 +86582,8 @@
    },
    "csat_auto_config": {
     "select": [
-     "src/components/settings/CSATAutoConfig.tsx"
+     "src/components/settings/CSATAutoConfig.tsx",
+     "supabase/functions/csat-dispatch/index.ts"
     ],
     "update": [
      "src/components/settings/CSATAutoConfig.tsx"
@@ -86434,10 +86595,14 @@
    "csat_surveys": {
     "select": [
      "src/hooks/business/useCSAT.ts",
+     "src/hooks/business/useCSATDispatchStats.ts",
      "src/services/contact.service.ts"
     ],
-    "insert": [
+    "ref": [
      "src/hooks/business/useCSAT.ts"
+    ],
+    "update": [
+     "supabase/functions/csat-dispatch/index.ts"
     ]
    },
    "custom_emojis": {
@@ -86986,7 +87151,8 @@
     "insert": [
      "supabase/functions/_shared/evolution-sync-actions.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
-     "supabase/functions/auto-close-conversations/index.ts"
+     "supabase/functions/auto-close-conversations/index.ts",
+     "supabase/functions/csat-dispatch/index.ts"
     ],
     "upsert": [
      "supabase/functions/_shared/evolution-webhook-messages.ts",
@@ -88164,6 +88330,7 @@
      "supabase/functions/_shared/qr-attempts.ts",
      "supabase/functions/batch-fetch-avatars/index.ts",
      "supabase/functions/connection-health-check/index.ts",
+     "supabase/functions/csat-dispatch/index.ts",
      "supabase/functions/evolution-api/index.ts",
      "supabase/functions/evolution-webhook/index.ts",
      "supabase/functions/health/index.ts",
@@ -88694,14 +88861,17 @@
     "status"
    ],
    "csat_auto_config": [
-    "id"
+    "id",
+    "is_enabled",
+    "whatsapp_connection_id"
    ],
    "csat_surveys": [
     "agent_id",
     "contact_id",
     "created_at",
     "id",
-    "rating"
+    "rating",
+    "status"
    ],
    "custom_emojis": [
     "id"
@@ -90881,6 +91051,9 @@
    "claim_crm_sync_outbox_by_id": [
     "supabase/functions/crm-integration/index.ts"
    ],
+   "claim_due_csat_surveys": [
+    "supabase/functions/csat-dispatch/index.ts"
+   ],
    "claim_multiplix_item": [
     "supabase/functions/multiplix-send/index.ts"
    ],
@@ -91103,6 +91276,9 @@
     "src/hooks/admin/useCrmSyncHealth.ts",
     "supabase/functions/crm-integration/index.ts"
    ],
+   "get_csat_dispatch_cron_secret": [
+    "supabase/functions/csat-dispatch/index.ts"
+   ],
    "get_department_whatsapp_config": [
     "src/hooks/team-chat/useDepartmentManagement.ts"
    ],
@@ -91240,6 +91416,7 @@
     "supabase/functions/cleanup-rate-limit-logs/index.ts",
     "supabase/functions/connection-health-check/index.ts",
     "supabase/functions/crm-integration/index.ts",
+    "supabase/functions/csat-dispatch/index.ts",
     "supabase/functions/elevenlabs-voice-design/index.ts",
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/evolution-sync/index.ts",
@@ -94749,6 +94926,11 @@
     "file": "src/hooks/auth/useReauthentication.ts",
     "name": "ReauthMotivo",
     "values": "senha_incorreta | conta_bloqueada | indisponivel | rede | codigo_necessario | codigo_incorreto"
+   },
+   {
+    "file": "src/hooks/business/useCSATDispatchStats.ts",
+    "name": "CSATPeriod",
+    "values": "today | week | month"
    },
    {
     "file": "src/hooks/business/useCrisisRoomMetrics.ts",
@@ -100118,6 +100300,10 @@
     "msg": "O primeiro nome é obrigatório."
    },
    {
+    "file": "src/components/csat/CSATDashboard.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/dashboard/AIQuickAccess.tsx",
     "msg": " className="
    },
@@ -101356,6 +101542,14 @@
    {
     "file": "src/components/settings/AutomationSettings.tsx",
     "msg": "Não foi possível salvar a transcrição automática. Tente novamente."
+   },
+   {
+    "file": "src/components/settings/CSATAutoConfig.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/settings/CSATAutoConfig.tsx",
+    "msg": "Conexão obrigatória para ativar o CSAT automático."
    },
    {
     "file": "src/components/settings/CSATAutoConfig.tsx",
@@ -113976,6 +114170,22 @@
    {
     "file": "supabase/functions/crm-integration/index.ts",
     "text": "X048: qualquer operador autenticado (requireAuth + rate limit acima)."
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "text": "1. config `csat_auto_config` (limit 1): desligada ou sem conexão -> não reivindica;"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "text": "-> senão não reivindica (os convites esperam, sem se perder; o tick expira o que"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "text": "o cooldown e nunca é reenviado. Sem retry: um POST ambíguo não pode virar duplicata."
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "text": "Fica abaixo do limite de execução da edge, descontado o pior envio (SEND_TIMEOUT_MS)."
    },
    {
     "file": "supabase/functions/csp-report/index.ts",
@@ -129435,6 +129645,21 @@
     "value": "10"
    },
    {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "name": "CSAT_BATCH_LIMIT",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "name": "SEND_TIMEOUT_MS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "name": "CSAT_WALL_BUDGET_MS",
+    "value": "90"
+   },
+   {
     "file": "supabase/functions/csp-report/index.ts",
     "name": "MAX_BODY",
     "value": "8"
@@ -138883,6 +139108,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/business/useCSAT.ts",
+    "field": "status",
+    "value": "responded",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/business/useOnlineCapacity.ts",
     "field": "role",
     "value": "agent",
@@ -145471,6 +145702,42 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "field": "status",
+    "value": "scheduled",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "field": "status",
+    "value": "connected",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/csp-report/index.ts",
     "field": "type",
     "value": "csp-violation",
@@ -150211,6 +150478,10 @@
    {
     "file": "supabase/migrations/20261206200000_x146_forecast_estimativa.sql",
     "line": "v_yesterday := date_trunc('day', v_today - interval '12 hours', v_tz);"
+   },
+   {
+    "file": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "line": "AND send_at < now() - interval '72 hours';"
    },
    {
     "file": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
@@ -165147,6 +165418,34 @@
    {
     "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
     "name": "nenhum aria-controls aponta para id inexistente"
+   },
+   {
+    "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
+    "name": "funil da pesquisa"
+   },
+   {
+    "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
+    "name": "mostra agendadas, enviadas, respondidas, taxa de resposta e falhas"
+   },
+   {
+    "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
+    "name": "sem pesquisa no período mostra o estado vazio"
+   },
+   {
+    "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
+    "name": "taxa de resposta sem envios aparece como traço, não como 0%"
+   },
+   {
+    "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
+    "name": "falha de leitura do funil vira alerta, não zeros"
+   },
+   {
+    "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
+    "name": "carregando mostra o esqueleto do funil"
+   },
+   {
+    "file": "src/components/csat/__tests__/CSATDashboard.test.tsx",
+    "name": "o aviso de falhas só aparece para admin/supervisor"
    },
    {
     "file": "src/components/dashboard/__tests__/AIQuickAccess.erro.test.tsx",
@@ -187658,6 +187957,18 @@
    },
    {
     "file": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
+    "name": "ligado sem conexão: mostra "
+   },
+   {
+    "file": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
+    "name": "desligado sem conexão: não exige conexão e salva"
+   },
+   {
+    "file": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
+    "name": "o aviso do toast reflete se o envio automático está ligado"
+   },
+   {
+    "file": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
     "name": "o seletor de conexão WhatsApp é alcançável por nome"
    },
    {
@@ -208375,6 +208686,42 @@
    {
     "file": "src/hooks/business/__tests__/useBusinessHoursCheck.test.tsx",
     "name": "sem connectionId não lê a tabela nem chama a RPC"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "useCSATDispatchStats"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "monta o funil e a taxa de resposta a partir das contagens por status"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "consulta os quatro status com o mesmo início de período"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "sem nenhum envio a taxa é nula (nunca 0%)"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "erro de leitura vira isError e não passa como funil vazio"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "csatPeriodStart"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "today começa à meia-noite local"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "week volta 7 dias"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+    "name": "month volta 1 mês"
    },
    {
     "file": "src/hooks/business/__tests__/useClientWallet.test.tsx",
@@ -240809,6 +241156,62 @@
     "name": "X036 linkBatch: CRM com um contato gera vínculo e leva o resultado à trilha"
    },
    {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: preflight OPTIONS responde CORS sem tocar o banco"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: sem credencial devolve 401 e não toca tabela nem claim"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: cron secret errado devolve 401"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: usuário autenticado sem papel admin/supervisor recebe 403"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: admin/supervisor autenticado é autorizado"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: ${nome} não reivindica convite e não envia"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: claim vazio responde 200 sem envio"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: falha do claim devolve 500 e não envia"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: envio ok manda um POST por convite e grava a saída em messages"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: HTTP 500 do provedor reverte só o convite que falhou e segue o lote"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: exceção de rede no envio reverte para failed sem retry"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: telefone inválido e texto vazio viram failed sem chamar o provedor"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: falha ao gravar o histórico não reverte o convite já enviado"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.test.ts",
+    "name": "csat-dispatch: orçamento de tempo esgotado devolve a "
+   },
+   {
     "file": "supabase/functions/csp-report/index.test.ts",
     "name": "csp-report: preflight OPTIONS responde CORS sem consumir limite"
    },
@@ -258779,6 +259182,15 @@
     "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
    },
    {
+    "name": "trg_enqueue_csat_on_closure",
+    "when": "AFTER INSERT",
+    "table": "conversation_closures",
+    "function": "fn_enqueue_csat_on_closure",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
     "name": "update_queues_updated_at",
     "when": "BEFORE UPDATE",
     "table": "queues",
@@ -259847,12 +260259,14 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261006211248_sla_first_response_delivery_timestamp.sql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN PERFORM public.register_first_response_internal( NEW.contact_id, coalesce(NEW.status_updated_at, NEW.created_at), NEW.created_at ); RETURN NULL; END;",
+    "body": "BEGIN IF NEW.agent_id IS NULL AND EXISTS ( SELECT 1 FROM public.csat_surveys cs WHERE cs.contact_id = NEW.contact_id AND cs.status = 'sent' AND btrim(cs.message_text) = btrim(NEW.content) ) THEN RETURN NULL; END IF; PERFORM public.register_first_response_internal( NEW.contact_id, coalesce(NEW.status_updated_at, NEW.created_at), NEW.created_at ); RETURN NULL; END;",
     "raises": [],
-    "tables": []
+    "tables": [
+     "csat_surveys"
+    ]
    },
    "phone_variants": {
     "args": "p_phone text",
@@ -269562,6 +269976,60 @@
     "raises": [],
     "tables": []
    },
+   "get_csat_dispatch_cron_secret": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_secret text; BEGIN IF to_regclass('vault.decrypted_secrets') IS NULL THEN RETURN NULL; END IF; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name = 'csat_dispatch_cron_secret' LIMIT 1; RETURN v_secret; END;",
+    "raises": [],
+    "tables": [
+     "v_secret",
+     "vault"
+    ]
+   },
+   "fn_enqueue_csat_on_closure": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cfg public.csat_auto_config%ROWTYPE; v_contact RECORD; v_agent_id uuid; v_agent_name text; v_queue_name text; v_template text; v_delay integer; BEGIN IF NEW.close_reason IN ('spam', 'duplicate', 'transferred', 'no_response', 'inactivity') THEN RETURN NEW; END IF; SELECT * INTO v_cfg FROM public.csat_auto_config ORDER BY updated_at DESC NULLS LAST, created_at DESC NULLS LAST LIMIT 1; IF NOT FOUND OR COALESCE(v_cfg.is_enabled, false) IS NOT TRUE THEN RETURN NEW; END IF; SELECT c.name, c.assigned_to, c.queue_id INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id AND c.deleted_at IS NULL; IF NOT FOUND THEN RETURN NEW; END IF; v_agent_id := COALESCE(v_contact.assigned_to, …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "csat_auto_config",
+     "csat_surveys",
+     "profiles",
+     "queues",
+     "v_agent_name",
+     "v_cfg",
+     "v_contact",
+     "v_queue_name"
+    ]
+   },
+   "trigger_csat_dispatch": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cron_secret text; v_anon_key text; BEGIN UPDATE public.csat_surveys SET status = 'failed' WHERE status = 'scheduled' AND send_at < now() - interval '72 hours'; IF NOT EXISTS ( SELECT 1 FROM public.csat_surveys WHERE status = 'scheduled' AND send_at <= now() ) THEN RETURN; END IF; SELECT decrypted_secret INTO v_cron_secret FROM vault.decrypted_secrets WHERE name = 'csat_dispatch_cron_secret' LIMIT 1; IF v_cron_secret IS NULL THEN RAISE EXCEPTION 'csat_dispatch: segredo dedicado ausente no Vault'; END IF; SELECT decrypted_secret INTO v_anon_key FROM vault.decrypted_secrets WHERE name = 'zapp_anon_key' LIMIT 1; IF v_anon_key IS NULL THEN RAISE EXCEPTION 'csat_dispatch: zapp_anon_key a …",
+    "raises": [
+     "csat_dispatch: segredo dedicado ausente no Vault",
+     "csat_dispatch: zapp_anon_key ausente no Vault (gateway recusaria o POST)"
+    ],
+    "tables": [
+     "csat_surveys",
+     "v_anon_key",
+     "v_cron_secret",
+     "vault"
+    ]
+   },
    "notify_sla_violations": {
     "args": "",
     "returns": "integer",
@@ -275754,6 +276222,16 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "function": "trigger_csat_dispatch",
+    "msg": "csat_dispatch: segredo dedicado ausente no Vault",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "function": "trigger_csat_dispatch",
+    "msg": "csat_dispatch: zapp_anon_key ausente no Vault (gateway recusaria o POST)",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
     "function": "sincronizar_promessas_da_memoria",
     "msg": "sincronizar_promessas_da_memoria: perfil não encontrado",
     "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
@@ -276492,6 +276970,10 @@
    {
     "file": "supabase/functions/crm-integration/index.ts",
     "limit": "3"
+   },
+   {
+    "file": "supabase/functions/csat-dispatch/index.ts",
+    "limit": "1"
    },
    {
     "file": "supabase/functions/evolution-api/index.ts",
@@ -279113,6 +279595,7 @@
       "escreve:src/hooks/groups/actions.ts",
       "escreve:supabase/functions/ai-jobs-worker/index.ts",
       "escreve:supabase/functions/ai-transcribe-audio/index.ts",
+      "escreve:supabase/functions/csat-dispatch/index.ts",
       "escreve:supabase/functions/send-scheduled-report/index.ts",
       "filtra:src/hooks/system/useDiagnosticsData.ts",
       "filtra:src/hooks/system/useSystemHealthSignals.ts"
@@ -279509,10 +279992,12 @@
       "escreve:supabase/functions/_shared/effect-reconcile.ts",
       "escreve:supabase/functions/_shared/evolution-webhook-messages.ts",
       "escreve:supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
+      "escreve:supabase/functions/csat-dispatch/index.ts",
       "escreve:supabase/functions/send-scheduled-report/index.ts",
       "escreve:supabase/functions/talkx-send/index.ts",
       "filtra:src/components/talkx/TalkXAnalytics.tsx",
-      "filtra:src/hooks/system/useDiagnosticsData.ts"
+      "filtra:src/hooks/system/useDiagnosticsData.ts",
+      "filtra:supabase/functions/csat-dispatch/index.ts"
      ],
      "partial": [
       "compara:src/components/catalog/CatalogBulkSendDialog.tsx",
@@ -279556,6 +280041,7 @@
       "compara:supabase/functions/_shared/talkx-delivery-connection.ts",
       "compara:supabase/functions/_shared/talkx-resume-policy.ts",
       "compara:supabase/functions/connection-health-check/index.ts",
+      "compara:supabase/functions/csat-dispatch/index.ts",
       "compara:supabase/functions/evolution-api/index.ts",
       "compara:supabase/functions/message-delivery/index.ts",
       "compara:supabase/functions/talkx-send/index.ts",
@@ -279864,6 +280350,7 @@
       "escreve:src/components/talkx/__dev__/TalkXKit.tsx",
       "escreve:src/components/talkx/useCampaignEditor.ts",
       "escreve:src/components/talkx/useTalkXLifecycle.tsx",
+      "escreve:supabase/functions/csat-dispatch/index.ts",
       "filtra:supabase/functions/talkx-scheduler/index.ts"
      ],
      "pending_setup": [
@@ -280000,6 +280487,9 @@
      ],
      "unverified": [
       "compara:src/hooks/auth/useMFA.ts"
+     ],
+     "responded": [
+      "escreve:src/hooks/business/useCSAT.ts"
      ],
      "busy": [
       "compara:src/hooks/business/useWarRoomData.ts",
@@ -284495,6 +284985,7 @@
    "supabase/functions/create-user/index.ts",
    "supabase/functions/crm-integration/index.test.ts",
    "supabase/functions/crm-integration/index.ts",
+   "supabase/functions/csat-dispatch/index.ts",
    "supabase/functions/csp-report/index.test.ts",
    "supabase/functions/detect-new-device/index.test.ts",
    "supabase/functions/detect-new-device/index.ts",
@@ -285077,6 +285568,7 @@
    "supabase/migrations/20261208130000_ia118_expediente_gerencial.sql",
    "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql",
    "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+   "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
@@ -285101,6 +285593,7 @@
    "supabase/tests/contact_protection_policy_rls.sql",
    "supabase/tests/contacts_consent_status_guard.sql",
    "supabase/tests/crm_sync_outbox_cron.sql",
+   "supabase/tests/csat_enfileirar.sql",
    "supabase/tests/csat_pipeline.sql",
    "supabase/tests/custom_emoji_use_rpc_increment.sql",
    "supabase/tests/dashboard_kpi_edge_cases.sql",
@@ -285306,6 +285799,7 @@
    "fail_outbound_message",
    "find_or_create_direct_conversation",
    "finish_ai_job",
+   "fn_enqueue_csat_on_closure",
    "fn_list_audio_meme_categories",
    "fn_list_audio_memes_for_user",
    "fn_send_audio_meme",
@@ -285322,6 +285816,7 @@
    "get_connection_qr_code",
    "get_conversation_tab_counts",
    "get_crm_sync_health",
+   "get_csat_dispatch_cron_secret",
    "get_department_whatsapp_api_key",
    "get_department_whatsapp_config",
    "get_department_whatsapp_connection_name",
@@ -285653,6 +286148,7 @@
    "trigger_ai_jobs_tick",
    "trigger_auto_close_conversations",
    "trigger_crm_sync_outbox",
+   "trigger_csat_dispatch",
    "trigger_due_scheduled_report_configs",
    "trigger_pending_multiplix_dispatches",
    "trigger_talkx_engine_tick",
@@ -302894,6 +303390,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_csat_dispatch_cron_secret",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_csat_dispatch_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trigger_csat_dispatch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trigger_csat_dispatch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
    },
    {
     "kind": "revoke",
@@ -326080,7 +326624,7 @@
   },
   "scripts/db-audit/sla-first-response-delivery-contract.test.mjs": {
    "path": "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
-   "lines": 355,
+   "lines": 366,
    "is_test": true,
    "env": [
     "CATALOG_TEST_POSTGRES_IMAGE",
@@ -326121,9 +326665,9 @@
     "o que nao pode regredir"
    ],
    "temporal": [
-    "('${C_DIRETO}', 'agent', 'sent', '${T}'::timestamptz + interval '1 minute', '${T}'::timestamptz + interval '3 minutes');",
-    "('${C_PENDENTE}', 'agent', 'sending', '${T}'::timestamptz + interval '4 minutes', '${T}'::timestamptz + interval '4 minutes');",
-    "('${C_RETENTATIVA}', 'agent', 'sending', '${T}'::timestamptz + interval '2 minutes', '${T}'::timestamptz + interval '2 minutes');",
+    "('${C_DIRETO}', 'agent', '44444444-4444-4444-4444-444444444444', 'sent', '${T}'::timestamptz + interval '1 minute', '${T}'::timestamptz + interval '3 minutes');",
+    "('${C_PENDENTE}', 'agent', '44444444-4444-4444-4444-444444444444', 'sending', '${T}'::timestamptz + interval '4 minutes', '${T}'::timestamptz + interval '4 minu …",
+    "('${C_RETENTATIVA}', 'agent', '44444444-4444-4444-4444-444444444444', 'sending', '${T}'::timestamptz + interval '2 minutes', '${T}'::timestamptz + interval '2 m …",
     "UPDATE public.messages SET status = 'failed', status_updated_at = '${T}'::timestamptz + interval '2 minutes'",
     "UPDATE public.messages SET status = 'sending', status_updated_at = '${T}'::timestamptz + interval '2 minutes'",
     "UPDATE public.messages SET status = 'sent', status_updated_at = '${T}'::timestamptz + interval '10 minutes'",
@@ -327239,7 +327783,7 @@
   },
   "scripts/e2e-isolated/migrations.mjs": {
    "path": "scripts/e2e-isolated/migrations.mjs",
-   "lines": 101,
+   "lines": 105,
    "exports": [
     "function gitBlob",
     "function prepareMigration",
@@ -341690,15 +342234,21 @@
   },
   "src/components/csat/CSATDashboard.tsx": {
    "path": "src/components/csat/CSATDashboard.tsx",
-   "lines": 122,
+   "lines": 163,
    "exports": [
     "function CSATDashboard"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/csat/__tests__/CSATDashboard.test.tsx": {
    "path": "src/components/csat/__tests__/CSATDashboard.test.tsx",
-   "lines": 95,
+   "lines": 167,
    "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
    "tests": [
     "CSATDashboard",
     "ToggleGroup tem 3 botões de período (hoje, semana, mês)",
@@ -341706,7 +342256,14 @@
     "sem violações de acessibilidade",
     "clicar no item ativo não desmarca nem quebra a tela",
     "clicar em outro item não quebra a tela",
-    "nenhum aria-controls aponta para id inexistente"
+    "nenhum aria-controls aponta para id inexistente",
+    "funil da pesquisa",
+    "mostra agendadas, enviadas, respondidas, taxa de resposta e falhas",
+    "sem pesquisa no período mostra o estado vazio",
+    "taxa de resposta sem envios aparece como traço, não como 0%",
+    "falha de leitura do funil vira alerta, não zeros",
+    "carregando mostra o esqueleto do funil",
+    "o aviso de falhas só aparece para admin/supervisor"
    ]
   },
   "src/components/dashboard/AIQuickAccess.tsx": {
@@ -366216,7 +366773,7 @@
   },
   "src/components/settings/CSATAutoConfig.tsx": {
    "path": "src/components/settings/CSATAutoConfig.tsx",
-   "lines": 184,
+   "lines": 198,
    "exports": [
     "function CSATAutoConfig"
    ],
@@ -366249,6 +366806,8 @@
     ]
    },
    "errors": [
+    " className=",
+    "Conexão obrigatória para ativar o CSAT automático.",
     "Erro ao salvar"
    ],
    "rule_comments": [
@@ -366744,13 +367303,20 @@
   },
   "src/components/settings/__tests__/CSATAutoConfig.test.tsx": {
    "path": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
-   "lines": 145,
+   "lines": 192,
    "is_test": true,
+   "errors": [
+    ")).not.toBeInTheDocument();\n  });\n\n  it(",
+    ")).toHaveTextContent("
+   ],
    "tests": [
     "CSATAutoConfig — sincronização do formulário com a configuração carregada",
     "mostra no formulário os valores da configuração carregada",
     "salva os valores carregados em vez dos padrões",
     "mantém os padrões quando ainda não existe configuração salva",
+    "ligado sem conexão: mostra ",
+    "desligado sem conexão: não exige conexão e salva",
+    "o aviso do toast reflete se o envio automático está ligado",
     "o seletor de conexão WhatsApp é alcançável por nome",
     "o axe não acusa violações de label na tela"
    ]
@@ -387395,7 +387961,7 @@
   },
   "src/hooks/business/useCSAT.ts": {
    "path": "src/hooks/business/useCSAT.ts",
-   "lines": 366,
+   "lines": 372,
    "exports": [
     "interface CSATSurvey",
     "interface CSATStats",
@@ -387413,7 +387979,7 @@
     },
     {
      "table": "csat_surveys",
-     "op": "insert"
+     "op": "ref"
     },
     {
      "table": "csat_surveys",
@@ -387450,6 +388016,13 @@
      "value": "50"
     }
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "responded",
+     "kind": "escreve"
+    }
+   ],
    "rule_comments": [
     "paginar, uma janela com mais surveys que o teto devolveria apenas as linhas",
     "Mesma regra do hook de lista: a janela so contabiliza pesquisa respondida."
@@ -387457,6 +388030,38 @@
    "hooks": [
     "useCSAT",
     "useSatisfactionBreakdown"
+   ]
+  },
+  "src/hooks/business/useCSATDispatchStats.ts": {
+   "path": "src/hooks/business/useCSATDispatchStats.ts",
+   "lines": 81,
+   "exports": [
+    "type CSATPeriod",
+    "interface CSATFunnel",
+    "function csatPeriodStart",
+    "function useCSATDispatchStats"
+   ],
+   "tables": [
+    {
+     "table": "csat_surveys",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "csat_surveys": [
+     "created_at",
+     "id",
+     "status"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CSATPeriod",
+     "values": "today | week | month"
+    }
+   ],
+   "hooks": [
+    "useCSATDispatchStats"
    ]
   },
   "src/hooks/business/useClientWallet.ts": {
@@ -388166,6 +388771,22 @@
     "erro da RPC vira isError, NÃO ",
     "erro ao ler business_hours vira isError, NÃO ",
     "sem connectionId não lê a tabela nem chama a RPC"
+   ]
+  },
+  "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx": {
+   "path": "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "useCSATDispatchStats",
+    "monta o funil e a taxa de resposta a partir das contagens por status",
+    "consulta os quatro status com o mesmo início de período",
+    "sem nenhum envio a taxa é nula (nunca 0%)",
+    "erro de leitura vira isError e não passa como funil vazio",
+    "csatPeriodStart",
+    "today começa à meia-noite local",
+    "week volta 7 dias",
+    "month volta 1 mês"
    ]
   },
   "src/hooks/business/__tests__/useClientWallet.test.tsx": {
@@ -442101,6 +442722,152 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/csat-dispatch/index.test.ts": {
+   "path": "supabase/functions/csat-dispatch/index.test.ts",
+   "lines": 391,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO_CRON",
+     "value": "\"segredo-cron-csat-sintetico\""
+    },
+    {
+     "name": "EVOLUTION",
+     "value": "\"https://evolution.stub.test\""
+    },
+    {
+     "name": "INSTANCIA",
+     "value": "\"PRINCIPAL\""
+    },
+    {
+     "name": "CONEXAO",
+     "value": "\"conn-csat-1\""
+    }
+   ],
+   "tests": [
+    "csat-dispatch: preflight OPTIONS responde CORS sem tocar o banco",
+    "csat-dispatch: sem credencial devolve 401 e não toca tabela nem claim",
+    "csat-dispatch: cron secret errado devolve 401",
+    "csat-dispatch: usuário autenticado sem papel admin/supervisor recebe 403",
+    "csat-dispatch: admin/supervisor autenticado é autorizado",
+    "csat-dispatch: ${nome} não reivindica convite e não envia",
+    "csat-dispatch: claim vazio responde 200 sem envio",
+    "csat-dispatch: falha do claim devolve 500 e não envia",
+    "csat-dispatch: envio ok manda um POST por convite e grava a saída em messages",
+    "csat-dispatch: HTTP 500 do provedor reverte só o convite que falhou e segue o lote",
+    "csat-dispatch: exceção de rede no envio reverte para failed sem retry",
+    "csat-dispatch: telefone inválido e texto vazio viram failed sem chamar o provedor",
+    "csat-dispatch: falha ao gravar o histórico não reverte o convite já enviado",
+    "csat-dispatch: orçamento de tempo esgotado devolve a "
+   ]
+  },
+  "supabase/functions/csat-dispatch/index.ts": {
+   "path": "supabase/functions/csat-dispatch/index.ts",
+   "lines": 260,
+   "exports": [
+    "const CSAT_BATCH_LIMIT",
+    "const CSAT_WALL_BUDGET_MS",
+    "function handleCsatDispatch"
+   ],
+   "tables": [
+    {
+     "table": "csat_auto_config",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "csat_surveys",
+     "op": "update"
+    },
+    {
+     "table": "csat_surveys",
+     "op": "update"
+    },
+    {
+     "table": "messages",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "csat_auto_config": [
+     "is_enabled",
+     "whatsapp_connection_id"
+    ],
+    "whatsapp_connections": [
+     "id",
+     "instance_id",
+     "status"
+    ],
+    "csat_surveys": [
+     "id",
+     "status"
+    ]
+   },
+   "rpc": [
+    "claim_due_csat_surveys",
+    "get_csat_dispatch_cron_secret",
+    "is_admin_or_supervisor"
+   ],
+   "params": [
+    {
+     "name": "CSAT_BATCH_LIMIT",
+     "value": "10"
+    },
+    {
+     "name": "SEND_TIMEOUT_MS",
+     "value": "10"
+    },
+    {
+     "name": "CSAT_WALL_BUDGET_MS",
+     "value": "90"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "scheduled",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "connected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "1. config `csat_auto_config` (limit 1): desligada ou sem conexão -> não reivindica;",
+    "-> senão não reivindica (os convites esperam, sem se perder; o tick expira o que",
+    "o cooldown e nunca é reenviado. Sem retry: um POST ambíguo não pode virar duplicata.",
+    "Fica abaixo do limite de execução da edge, descontado o pior envio (SEND_TIMEOUT_MS)."
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/csp-report/index.test.ts": {
    "path": "supabase/functions/csp-report/index.test.ts",
    "lines": 184,
@@ -458319,6 +459086,14 @@
    "lines": 157,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql": {
+   "path": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+   "lines": 294,
+   "temporal": [
+    "AND send_at < now() - interval '72 hours';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql": {
    "path": "supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql",
    "lines": 38
@@ -458540,6 +459315,24 @@
     "now() - interval '1 day', now() - interval '1 hour', 'ext-2', 'ext-co-2');",
     "now() - interval '300 days', now() - interval '200 days', 'ext-1', 'ext-co-1'),",
     "now() - interval '400 days', now() - interval '400 days');"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/tests/csat_enfileirar.sql": {
+   "path": "supabase/tests/csat_enfileirar.sql",
+   "lines": 351,
+   "is_test": true,
+   "temporal": [
+    "'a0000000-0000-0000-0000-0000000000a1', now() - interval '5 minutes');",
+    "('c0000000-0000-0000-0000-0000000000a4', 'contact', 'Preciso de ajuda', 'text', 'received', now() - interval '10 minutes'),",
+    "('c0000000-0000-0000-0000-0000000000a5', 'contact', 'Preciso de ajuda', 'text', 'received', now() - interval '10 minutes');",
+    "('d0000000-0000-0000-0000-0000000000a1', 'c0000000-0000-0000-0000-0000000000a4', 'scheduled', now() - interval '80 hours', 'e0000000-0000-0000-0000-0000000000f9 …",
+    "('d0000000-0000-0000-0000-0000000000a2', 'c0000000-0000-0000-0000-0000000000a5', 'scheduled', now() + interval '2 hours', 'e0000000-0000-0000-0000-0000000000fa' …",
+    "('d0000000-0000-0000-0000-0000000000b1', 'c0000000-0000-0000-0000-0000000000a4', 'sent', now() - interval '1 minute',",
+    "IF r.send_at IS DISTINCT FROM v_at + interval '1440 minutes' THEN",
+    "IF r.send_at IS DISTINCT FROM v_closure_at + interval '30 minutes' THEN",
+    "UPDATE public.csat_surveys SET send_at = now() - interval '1 minute'",
+    "VALUES ('c0000000-0000-0000-0000-0000000000a4', 'agent', ' Ola Davi! Avalie de 1 a 5. ', 'text', 'sent', true, now() - interval '5 minutes');"
    ],
    "uses_service_role": true
   },
@@ -462419,10 +463212,35 @@
   }
  },
  "git": {
-  "sha": "118cbf336a3e80169008283e2430256afb024561",
+  "sha": "00b1ec156a67485617a495d02c8133ff1f7f0243",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "00b1ec15",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)",
+    "files": [
+     "ESTADO.md",
+     "docs/DB-INVENTORY.md",
+     "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
+     "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
+     "scripts/e2e-isolated/migrations.mjs",
+     "src/components/csat/CSATDashboard.tsx",
+     "src/components/csat/__tests__/CSATDashboard.test.tsx",
+     "src/components/settings/CSATAutoConfig.tsx",
+     "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
+     "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
+     "src/hooks/business/useCSAT.ts",
+     "src/hooks/business/useCSATDispatchStats.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/csat-dispatch/index.test.ts",
+     "supabase/functions/csat-dispatch/index.ts",
+     "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+     "supabase/tests/csat_enfileirar.sql"
+    ]
+   },
    {
     "sha": "118cbf33",
     "date": "2026-12-10",
@@ -462888,59 +463706,32 @@
      "src/hooks/team-chat/queryKeys.ts",
      "src/hooks/team-chat/useDepartmentManagement.ts"
     ]
-   },
-   {
-    "sha": "ad53e004",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(inbox): escopo da caixa de entrada por permissão com auditoria de tentativa indevida (#3755)",
-    "files": [
-     "docs/agentes/banco.md",
-     "src/components/inbox/ConversationListSidebar.tsx",
-     "src/components/inbox/InboxFilters.tsx",
-     "src/components/inbox/RealtimeInboxView.tsx",
-     "src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx",
-     "src/components/inbox/__tests__/InboxFilters.nomes-seletores.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.aria-novas-mensagens.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.atalhos-teclado.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.contato-fora-lista.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.empty-chat-nova-conversa.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.mobile-nova-conversa.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.offline-cache.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.pagination.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.selectedMessagesError.test.tsx",
-     "src/components/inbox/__tests__/RealtimeInboxView.talk-me-entry.test.tsx",
-     "src/components/security/AuditLogDashboard.tsx",
-     "src/components/security/__tests__/AuditLogDashboard.test.tsx",
-     "src/hooks/inbox/__tests__/chipCounts.test.ts",
-     "src/hooks/inbox/__tests__/useInboxFilters.escopo-permissao.test.tsx",
-     "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
-     "src/hooks/inbox/useInboxFilters.ts",
-     "src/hooks/inbox/useInboxScopePermissions.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/DB-INVENTORY.md",
+    6
+   ],
    [
     "scripts/automation.config.json",
     6
    ],
    [
-    "docs/DB-INVENTORY.md",
-    5
-   ],
-   [
     "supabase/deployment-manifest.json",
-    4
+    5
    ],
    [
     ".github/workflows/db-guard.yml",
     3
    ],
    [
-    "docs/agentes/banco.md",
-    3
+    "ESTADO.md",
+    2
+   ],
+   [
+    "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
+    2
    ],
    [
     "docs/agentes/regras-dominio.md",
@@ -462967,39 +463758,35 @@
     2
    ],
    [
-    "docs/talkx/ARQUITETURA.md",
+    "docs/agentes/banco.md",
+    2
+   ],
+   [
+    "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
     1
    ],
    [
-    "docs/talkx/CHANGELOG_TALKX.md",
+    "scripts/e2e-isolated/migrations.mjs",
     1
    ],
    [
-    "scripts/db-audit/talkx-segment-library-stats.test.sh",
+    "src/components/csat/CSATDashboard.tsx",
     1
    ],
    [
-    "src/components/talkx/TalkXCampaignWizard.tsx",
+    "src/components/csat/__tests__/CSATDashboard.test.tsx",
     1
    ],
    [
-    "src/components/talkx/TalkXCrm360UniversePreview.tsx",
+    "src/components/settings/CSATAutoConfig.tsx",
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXCrm360UniversePreview.test.tsx",
+    "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
     1
    ],
    [
-    "src/hooks/integrations/__tests__/useTalkXCrm360Universe.test.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXCrm360Universe.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql",
+    "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
     1
    ]
   ]

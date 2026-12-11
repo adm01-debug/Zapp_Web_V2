@@ -89,6 +89,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",
@@ -770,6 +771,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",
@@ -1781,7 +1783,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1791
+   "arquivos_puxados": 1792
   },
   {
    "protegida": false,
@@ -5312,6 +5314,7 @@
     "useAuth",
     "useCRMAdminAccess",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallback",
     "useCelebration",
     "useChart",
@@ -5399,6 +5402,7 @@
     "useAuth",
     "useCRMAdminAccess",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCelebration",
     "useDailyBrief",
     "useDailyMetricsKpis",
@@ -5527,7 +5531,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 225
+   "arquivos_puxados": 226
   },
   {
    "id": "diagnostics",
@@ -9497,6 +9501,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",
@@ -10144,6 +10149,7 @@
     "useCRMAdminAccess",
     "useCRMIntegrationEnabled",
     "useCSAT",
+    "useCSATDispatchStats",
     "useCallChannels",
     "useCallEngineSink",
     "useCallRecording",
@@ -11115,7 +11121,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1694
+   "arquivos_puxados": 1695
   },
   {
    "id": "team-chat",
