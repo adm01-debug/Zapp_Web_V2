@@ -15,7 +15,7 @@ set_profile_department, request_department_access, notify_team_mentions.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: 3 RPCs
 - **Existe hoje** (evidência da auditoria): Nenhuma existe (grep 0 em migrations)
-- **Falta**: Criar
+- **Falta**: Criar (reverificado 10/12/2026 — 2 de 3 RPCs já resolvidas (falso negativo parcial): request_department_access existe em produção com hook/UI/teste; set_profile_department não existe com esse nome mas a capacidade já existe via useAddDepartmentMember/useRemoveDepartmentMember (RLS + trigger prevent_profile_privilege_escalation). notify_team_mentions continua inexistente — depende de decidir a convenção de captura/persistência do perfil mencionado no autocomplete (TeamChatInputArea.tsx insere "@Nome" como texto puro, sem profile_id), mesma conclusão já registrada nos itens-gêmeos TC-79/F86 (PR #3812, mergeada).)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

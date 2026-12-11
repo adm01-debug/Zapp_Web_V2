@@ -1,6 +1,6 @@
 # DASH-067 — Ponderar por amostra
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -15,7 +15,7 @@ Ponderar por amostra.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Somas, não média de percentuais
 - **Existe hoje** (evidência da auditoria): Média simples por dia (SentimentTrendChart.tsx:40-42)
-- **Falta**: Ponderação
+- **Falta**: ~~Ponderação~~ — useSentimentTrend.ts:101-119 (summarizeWindow) já pondera por soma de contagens/totais (positivePct=Σpositives/Σtotal, score ponderado pelo total do dia), não média simples de percentuais — exatamente o critério de aceite. Reverificado independentemente em docs/audits/backlog-reverificado-2026-12-05.md:1958-1959 com a mesma evidência.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

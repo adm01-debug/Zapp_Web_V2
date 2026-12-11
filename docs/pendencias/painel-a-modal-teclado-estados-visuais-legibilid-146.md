@@ -1,6 +1,6 @@
 # 146 — Painel × modal, teclado, estados visuais, legibilidade
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Painel × modal, teclado, estados visuais, legibilidade.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: A11y e estados padronizados
 - **Existe hoje** (evidência da auditoria): Estados de job padronizados; auditoria A11Y aponta botões sem nome
-- **Falta**: Correções de a11y
+- **Falta**: ~~Correções de a11y~~ — mesmo achado de IA-144 (já IMPLEMENTADO, PR #3503) sob outro ID — ToolPanel.tsx com dialog modal, foco preso, Suspense dentro do dialog, botões com aria-label. Testes: `npx vitest run src/components/inbox/__tests__/ToolPanel.accessibility.test.tsx src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx` — 2 arquivos, 8 testes, 0 falhas.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

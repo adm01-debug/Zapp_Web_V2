@@ -1,6 +1,6 @@
 # T1 — Painel "Inteligência Comercial" (briefing, DISC, gatilhos, rapport, horários, churn)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.3 Prompt Lovable — Painel de Inteligência Comercial
 
@@ -15,7 +15,7 @@ Painel "Inteligência Comercial" (briefing, DISC, gatilhos, rapport, horários, 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Accordion no ContactDetails, polido
 - **Existe hoje** (evidência da auditoria): src/components/inbox/contact-details/ContactIntelligencePanel.tsx existe mas não é importado em lugar nenhum
-- **Falta**: Montar no painel do contato
+- **Falta**: ~~Montar no painel do contato~~ — ContactIntelligencePanel já é importado e renderizado em ContactDetails.tsx:145 (SidebarSection "Inteligência comercial"), com hook real useContactIntelligence, estados loading/vazio e teste dedicado ContactIntelligencePanel.test.tsx. Wiring feito nos PRs #3035 (13/11) e #3507 (01/12), ambos depois da auditoria de 12/10.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

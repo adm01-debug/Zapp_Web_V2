@@ -1,6 +1,6 @@
 # F35 — Fechar escrita em department_invites
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -15,7 +15,7 @@ Fechar escrita em department_invites.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: REVOKE + SELECT só admin
 - **Existe hoje** (evidência da auditoria): Só TRUNCATE/anon revogados (20260928450000:20, 460000:20)
-- **Falta**: Revogar após migrar front
+- **Falta**: ~~Revogar após migrar front~~ — 3 migrations mergeadas depois da auditoria (`20261102012200`/`20261107143000`/`20261114121000`) já fecharam INSERT/UPDATE/DELETE/SELECT para admin-only. Confirmado ao vivo: só 3 policies hoje em `department_invites`, todas `is_admin(auth.uid())`. Front não usa mais a tabela direto (só comentários legados).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

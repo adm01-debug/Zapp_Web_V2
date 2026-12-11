@@ -15,7 +15,7 @@ Recomendar produtos com restrições reais.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Quantidade mínima, estoque, técnica, prazo
 - **Existe hoje** (evidência da auditoria): Filtra estoque > 0 (src/hooks/chat/useRecommendedProducts.ts:52-58)
-- **Falta**: Preço, prazo, quantidade mínima
+- **Falta**: Preço, prazo, quantidade mínima (reverificado 10/12/2026 — filtro de estoque já implementado e correto (useRecommendedProducts.ts:47-63, PR #1911, antes da auditoria). Confirmado no banco oficial (describe_table products, SELECT-only): não existe coluna de quantidade mínima, técnica de impressão nem prazo — o filtro completo do critério de aceite é tecnicamente impossível sem migration no catálogo PromoGifts (banco externo, MCP sem autenticação nesta sessão). Depende de decisão/acesso do dono: priorizar as colunas novas no catálogo externo (fora do nosso banco oficial) antes de poder filtrar por elas.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
