@@ -15,7 +15,7 @@ Edges health/status/metrics.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Endpoints + scrape externo
 - **Existe hoje** (evidência da auditoria): supabase/functions/{health,status,metrics} (lote #1911, Prometheus com auth); sem scraper/monitor configurado
-- **Falta**: Ligar monitor externo
+- **Falta**: Ligar monitor externo (reverificado 10/12/2026 — a parte "functions, UI" já está pronta: PR #3721, 07/12/2026, ligou as 3 edges em /admin/telemetria. Só "jobs"/scrape externo falta, e é decisão do dono: escolher e pagar um serviço de uptime externo — UptimeRobot/BetterStack/Grafana Cloud — e definir o canal de alerta; nenhum workflow do repo chama essas edges hoje.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -57,12 +57,14 @@ export default defineConfig({
   },
   projects: [
     {
-      // Casos Chromium deslogados: auth.spec.ts, tarefas-quadro.spec.ts e
-      // dashboard-smoke.spec.ts (E46/DASH-094, sessão falsa + backend mockado).
+      // Casos Chromium deslogados: auth.spec.ts, tarefas-quadro.spec.ts,
+      // dashboard-smoke.spec.ts (E46/DASH-094, sessão falsa + backend mockado) e
+      // busca-global-paleta.spec.ts (Y09/Y10/Y12: installFakeSession + mockAppShell,
+      // mesmo desenho deslogado — ver testIgnore de chromium-authenticated abaixo).
       // Tarefas usa sessão falsa e a guarda R1 exige coletor sem storageState
       // nem setup. Todos continuam executáveis no CI público sem credenciais.
       name: 'chromium',
-      testMatch: [/auth\.spec\.ts/, /tarefas-quadro\.spec\.ts/, /dashboard-smoke\.spec\.ts/],
+      testMatch: [/auth\.spec\.ts/, /tarefas-quadro\.spec\.ts/, /dashboard-smoke\.spec\.ts/, /busca-global-paleta\.spec\.ts/],
       use: { ...devices['Desktop Chrome'] },
     },
     {
@@ -132,7 +134,7 @@ export default defineConfig({
       // As specs do módulo MAPA (E71-E74) ficam de fora: usam sessão FALSA e não
       // podem depender do login real — ver o projeto `chromium-mapa` abaixo.
       name: 'chromium-authenticated',
-      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts|contatos-linha-de-base-jornada1\.spec\.ts|dashboard-smoke\.spec\.ts/,
+      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts|contatos-linha-de-base-jornada1\.spec\.ts|dashboard-smoke\.spec\.ts|busca-global-paleta\.spec\.ts/,
       retries: RETRIES_LOGADOS,
       dependencies: ['setup'],
       use: {
@@ -184,7 +186,7 @@ export default defineConfig({
       // e backend mockado — DESLOGADO (sem setup, sem secrets), mesmo padrao de
       // chromium-contacts-visual. Roda no job e2e do ci.yml.
       name: 'chromium-a11y',
-      testMatch: /a11y-(contraste|config-admin|toque-44px|fab-cabecalho)\.spec\.ts/,
+      testMatch: /a11y-(contraste|config-admin|toque-44px|fab-cabecalho|telefonia)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
     },
     {
