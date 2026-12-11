@@ -15,7 +15,7 @@ Ciclo de atendimento e recomposição histórica.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Atendimento ≠ contato; backfill
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: —
+- **Falta**: Item duplicado de DASH-021 (mesmo texto). Backfill é impossível com o dado atual (reverificado 10/12/2026 — `conversation_ownership` só guarda posse ATUAL, 0 linhas em produção; `audit_logs` tem 21 ações, nenhuma de assign/transfer com granularidade histórica; nenhuma fonte da qual reconstruir ciclos passados. PR #3780 ("DASH-021" no título) é sobre outra coisa — grava `resolved_at` de SLA, não posse histórica). Decisão do dono: criar log de eventos de atendimento daqui para frente (sem backfill do passado) ou aceitar a lacuna.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
