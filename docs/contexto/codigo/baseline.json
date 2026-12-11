@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "00b1ec156a67485617a495d02c8133ff1f7f0243",
+  "commit": "4ed26daf0eeef778f8b256afc032bb13484c3197",
   "branch": "main",
-  "data_commit": "2026-12-10T19:22:26-03:00",
+  "data_commit": "2026-12-11T02:30:31Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4ed26daf",
+    "data": "2026-12-11",
+    "assunto": "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)"
+   },
    {
     "sha": "00b1ec15",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "3f8f2d10",
     "data": "2026-12-09",
     "assunto": "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)"
-   },
-   {
-    "sha": "c69e92c6",
-    "data": "2026-12-09",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3769)"
    }
   ],
-  "arquivos_mudados_7d": 1319,
+  "arquivos_mudados_7d": 1321,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",

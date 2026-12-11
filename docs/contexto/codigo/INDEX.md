@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00b1ec156a67485617a495d02c8133ff1f7f0243` (2026-12-10T19:22:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ed26daf0eeef778f8b256afc032bb13484c3197` (2026-12-11T02:30:31Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102189 nós · 174076 arestas · 9166 comunidades · grafo do commit `00b1ec15`
+- 102189 nós · 174076 arestas · 9166 comunidades · grafo do commit `4ed26daf`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), lucide-react (1277), TalkXSuppression.tsx (1115), cn (1012), react (991), vitest (849), ref_node_fs (544), @tanstack/react-query (515), ExternalProductManagement.tsx (462), ai-generate.ts (443), validation.ts (428), chat.ts (389)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `4ed26daf` fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)
 - 2026-12-10 `00b1ec15` feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)
 - 2026-12-10 `118cbf33` feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)
 - 2026-12-10 `0b516e16` test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `c58eaed7` docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)
 - 2026-12-10 `0e437b63` test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)
 - 2026-12-10 `a8dd90b2` fix(team-chat): gestao de departamento volta a aparecer para admin (TC-005) (#3777)
-- 2026-12-10 `78bae3fb` docs(pendencias): reverifica 29 itens P2 do lote4 (#3812)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

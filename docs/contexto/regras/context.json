@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "00b1ec156a67485617a495d02c8133ff1f7f0243",
+  "sha": "4ed26daf0eeef778f8b256afc032bb13484c3197",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-10 23:42 UTC",
+  "generated_at": "2026-12-11 03:12 UTC",
   "files_total": 15239,
   "code_files": 8727,
   "code_lines": 1318842
@@ -463212,10 +463212,20 @@
   }
  },
  "git": {
-  "sha": "00b1ec156a67485617a495d02c8133ff1f7f0243",
+  "sha": "4ed26daf0eeef778f8b256afc032bb13484c3197",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4ed26daf",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)",
+    "files": [
+     "src/components/admin/AIUsageLogsTab.tsx",
+     "src/hooks/analytics/useAIUsageDashboard.ts"
+    ]
+   },
    {
     "sha": "00b1ec15",
     "date": "2026-12-10",
@@ -463686,26 +463696,6 @@
      "scripts/automation.config.json",
      "scripts/ci/multiplix-fila-legado.unit.mjs"
     ]
-   },
-   {
-    "sha": "15a534ac",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(team-chat): mostrar conexão WhatsApp ligada ao departamento fora da lista (#3756)",
-    "files": [
-     "docs/CONEXOES_WHATSAPP_RUNBOOK.md",
-     "docs/agentes/evolution-go.md",
-     "docs/pendencias/configuraa-a-o-whatsapp-por-departamento-c18.md",
-     "docs/pendencias/departamento-a-conexa-o-e37.md",
-     "src/components/team-chat/department-management/DepartmentWhatsAppView.tsx",
-     "src/components/team-chat/department-management/__tests__/DepartmentWhatsAppView.conexao-atual.test.tsx",
-     "src/components/team-chat/department-management/__tests__/DepartmentWhatsAppView.erro-vs-nenhum.test.tsx",
-     "src/components/team-chat/department-management/__tests__/DepartmentWhatsAppView.retorno-de-erro.test.tsx",
-     "src/hooks/team-chat/README.md",
-     "src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx",
-     "src/hooks/team-chat/queryKeys.ts",
-     "src/hooks/team-chat/useDepartmentManagement.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -463762,6 +463752,14 @@
     2
    ],
    [
+    "src/components/admin/AIUsageLogsTab.tsx",
+    1
+   ],
+   [
+    "src/hooks/analytics/useAIUsageDashboard.ts",
+    1
+   ],
+   [
     "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
     1
    ],
@@ -463779,14 +463777,6 @@
    ],
    [
     "src/components/settings/CSATAutoConfig.tsx",
-    1
-   ],
-   [
-    "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
     1
    ]
   ]

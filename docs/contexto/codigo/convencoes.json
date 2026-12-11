@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)",
    "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)",
    "feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)",
    "test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)",
-   "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)",
-   "feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)"
+   "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
