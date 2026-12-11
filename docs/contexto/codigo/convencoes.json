@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(talkx): gate de LGPD no export da lista de supressão (X183) + reverifica 10 itens P2 do lote9 (#3825)",
+   "docs(pendencias): reverifica 25 itens P2 do lote8 (#3822)",
    "feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)",
    "docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)",
-   "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)",
-   "docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)",
-   "docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)"
+   "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

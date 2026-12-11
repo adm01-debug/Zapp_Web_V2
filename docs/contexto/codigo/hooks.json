@@ -12870,12 +12870,13 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/catalog/SendProductDialog.tsx",
     "src/components/inbox/ImagePreview.tsx",
     "src/components/inbox/MediaPreview.tsx",
     "src/components/inbox/tabs/FilesTab.tsx",
+    "src/components/talkx/TalkXSuppression.tsx",
     "src/components/talkx/TalkXTemplates.tsx",
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/hooks/integrations/useGmail.ts",

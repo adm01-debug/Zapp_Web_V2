@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a88d42d42a9d4b9b4b7a4d45d7ef3c0e77e4a74",
+  "commit": "c3e440fadc1b0fc08dd4a3dadadc8b5cfda37e32",
   "branch": "main",
-  "data_commit": "2026-12-11T06:57:55Z",
+  "data_commit": "2026-12-11T07:29:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c3e440fa",
+    "data": "2026-12-11",
+    "assunto": "fix(talkx): gate de LGPD no export da lista de supressão (X183) + reverifica 10 itens P2 do lote9 (#3825)"
+   },
+   {
+    "sha": "85733f34",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): reverifica 25 itens P2 do lote8 (#3822)"
+   },
    {
     "sha": "6a88d42d",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "f9993eeb",
     "data": "2026-12-10",
     "assunto": "feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)"
-   },
-   {
-    "sha": "56288497",
-    "data": "2026-12-10",
-    "assunto": "fix(talkx): paginação do sync de atributos não perde vínculos empatados (#3786)"
-   },
-   {
-    "sha": "79e29fbc",
-    "data": "2026-12-10",
-    "assunto": "test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)"
    }
   ],
-  "arquivos_mudados_7d": 1410,
+  "arquivos_mudados_7d": 1444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 573
+    "mudancas": 576
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -206,11 +206,11 @@
     "mudancas": 36
    },
    {
-    "arquivo": "ESTADO.md",
-    "mudancas": 29
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 30
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": "ESTADO.md",
     "mudancas": 29
    },
    {
@@ -242,10 +242,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 9
    },
@@ -256,6 +252,10 @@
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 289
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 8
+    "commits": 7
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15392,
   "arquivos_codigo": 5581,
-  "linhas_codigo": 1024327,
+  "linhas_codigo": 1024343,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -760,7 +760,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418872
+   "linhas": 418888
   },
   "src/config": {
    "arquivos": 3,

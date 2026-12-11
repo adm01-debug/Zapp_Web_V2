@@ -13052,11 +13052,12 @@
     "TalkXSuppression"
    ],
    "export_default": null,
-   "linhas": 1029,
+   "linhas": 1035,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAuth",
     "useDebounce",
+    "useDownloadPermission",
     "useTalkXFilterState",
     "useTalkXSuppressionActivity",
     "useTalkXSuppressionList",

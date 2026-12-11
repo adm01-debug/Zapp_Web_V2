@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a88d42d42a9d4b9b4b7a4d45d7ef3c0e77e4a74",
+  "sha": "c3e440fadc1b0fc08dd4a3dadadc8b5cfda37e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-11 06:59 UTC",
+  "generated_at": "2026-12-11 07:30 UTC",
   "files_total": 15241,
   "code_files": 8728,
-  "code_lines": 1319088
+  "code_lines": 1319104
  },
  "version": "1.3.2",
- "facts_hash": "c40a0fcb0c0136b7",
+ "facts_hash": "2e0b05ceb09c708b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83740,7 +83740,7 @@
   {
    "module": "src/components",
    "files": 2480,
-   "lines": 418872,
+   "lines": 418888,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -369837,7 +369837,7 @@
   },
   "src/components/talkx/TalkXSuppression.tsx": {
    "path": "src/components/talkx/TalkXSuppression.tsx",
-   "lines": 1029,
+   "lines": 1035,
    "exports": [
     "function TalkXSuppression"
    ],
@@ -373194,7 +373194,7 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-   "lines": 362,
+   "lines": 367,
    "is_test": true,
    "rule_comments": [
     "telefone avulso, nem máscara, nem mínimo de 10 dígitos;"
@@ -373282,7 +373282,7 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-   "lines": 222,
+   "lines": 227,
    "is_test": true,
    "errors": [
     ").textContent).toContain("
@@ -463269,10 +463269,66 @@
   }
  },
  "git": {
-  "sha": "6a88d42d42a9d4b9b4b7a4d45d7ef3c0e77e4a74",
+  "sha": "c3e440fadc1b0fc08dd4a3dadadc8b5cfda37e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c3e440fa",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): gate de LGPD no export da lista de supressão (X183) + reverifica 10 itens P2 do lote9 (#3825)",
+    "files": [
+     "docs/pendencias/escala-realtime-eco-no-chat-auditoria-x069.md",
+     "docs/pendencias/game-day-exerca-cio-de-dr-restore-provado-e05.md",
+     "docs/pendencias/hardening-de-ssh-e-firewall-da-vps-hostinger-fec-mig16.md",
+     "docs/pendencias/homologaa-a-o-visual-relata-rio-final-arq50.md",
+     "docs/pendencias/impacto-de-ligar-a-flag-sb93.md",
+     "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
+     "docs/pendencias/importar-exportar-em-lote-rpc-x177.md",
+     "docs/pendencias/initial-js-a-300-kb-sl103.md",
+     "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--dash027.md",
+     "docs/pendencias/lgpd-a-portabilidade-e-eliminaa-a-o-l37.md",
+     "docs/pendencias/zod-no-corpo-do-evolution-api-sl050.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXSuppression.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx"
+    ]
+   },
+   {
+    "sha": "85733f34",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reverifica 25 itens P2 do lote8 (#3822)",
+    "files": [
+     "docs/pendencias/rascunho-de-campanha-por-ia-ia161.md",
+     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md",
+     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md",
+     "docs/pendencias/resolver-identidades-com-cautela-ia098.md",
+     "docs/pendencias/retirar-edia-a-o-em-massa-selea-a-o-limitada-a-3-ct088.md",
+     "docs/pendencias/retirar-edia-a-o-em-massa-selea-a-o-limitada-a-3-ct089.md",
+     "docs/pendencias/rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md",
+     "docs/pendencias/rotaa-a-o-do-token-de-insta-ncia-e14.md",
+     "docs/pendencias/rpc-save-talkx-template-versa-o-nota-restauraa-a-x084.md",
+     "docs/pendencias/sentimento-com-o-mesmo-significado-em-todo-lugar-ia021.md",
+     "docs/pendencias/sentry-monitoramento-de-erros-l30.md",
+     "docs/pendencias/set-profile-department-request-department-access-f47.md",
+     "docs/pendencias/sla-agregado-no-servidor-dash031.md",
+     "docs/pendencias/slo-sli-e-alertas-aciona-veis-e04.md",
+     "docs/pendencias/tarifas-versionadas-e-custo-conciliado-ia055.md",
+     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-183.md",
+     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-ia181.md",
+     "docs/pendencias/tile-personalizada-respersonalizada.md",
+     "docs/pendencias/transcria-a-o-revisa-vel-original-correa-a-o-ia123.md",
+     "docs/pendencias/ui-de-criaa-a-o-por-chamada-a-nica-e-monitoring--e28.md",
+     "docs/pendencias/update-marcar-como-lido-551-ms-sl104.md",
+     "docs/pendencias/votos-e-resultado-de-enquete-go05.md",
+     "docs/pendencias/webhook-call-completo-mapa-de-motivos-e051.md",
+     "docs/pendencias/webhook-call-completo-mapa-de-motivos-e052.md",
+     "docs/pendencias/whitelist-de-ip-ip-bloqueado-bloqueio-por-paa-s-l38.md"
+    ]
+   },
    {
     "sha": "6a88d42d",
     "date": "2026-12-11",
@@ -463715,56 +463771,6 @@
      "src/components/team-chat/__tests__/TeamChatView.gestao-departamento.test.tsx",
      "src/components/team-chat/__tests__/team-chat-notifications-mount.test.ts"
     ]
-   },
-   {
-    "sha": "78bae3fb",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverifica 29 itens P2 do lote4 (#3812)",
-    "files": [
-     "docs/pendencias/lighthouse-a-90-e-cls-0-05-ct74.md",
-     "docs/pendencias/limites-de-a-udio-ia122.md",
-     "docs/pendencias/links-de-pagamento-l26.md",
-     "docs/pendencias/lista-sa-por-pa-gina-no-servidor-en025.md",
-     "docs/pendencias/lista-sa-por-pa-gina-no-servidor-oth005.md",
-     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
-     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
-     "docs/pendencias/lote-singu-com-campos-novos-ct023.md",
-     "docs/pendencias/lote-singu-com-campos-novos-ct024.md",
-     "docs/pendencias/ma-tricas-de-satisfaa-a-o-l14.md",
-     "docs/pendencias/ma-tricas-de-template-x086.md",
-     "docs/pendencias/matriz-de-acesso-aprovada-dash007.md",
-     "docs/pendencias/matriz-de-permissa-es-com-atendente-real-es04.md",
-     "docs/pendencias/medir-utilidade-da-ia-ia060.md",
-     "docs/pendencias/melhorar-busca-textual-ia084.md",
-     "docs/pendencias/mema-ria-por-atendimento-assunto-ia096.md",
-     "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
-     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
-     "docs/pendencias/mensagens-automa-ticas-de-boas-vindas-e-encerram-l08.md",
-     "docs/pendencias/mensagens-interativas-bota-es-listas-r2inb003.md",
-     "docs/pendencias/modelo-v2-no-front-x104.md",
-     "docs/pendencias/multiplix-vozes-retornos-e-fila-de-falhas-c12.md",
-     "docs/pendencias/n-a-m-sempre-visa-vel-autosave-f78.md",
-     "docs/pendencias/nome-acessa-vel-do-play-com-nome-do-arquivo-a06b.md",
-     "docs/pendencias/nps-peria-dico-l13.md",
-     "docs/pendencias/observado-a-estimado-metodologia-077.md",
-     "docs/pendencias/operaa-a-es-longas-em-fila-dura-vel-ia045.md",
-     "docs/pendencias/ordenaa-a-o-por-a-ltimo-pedido-tempo-sem-comprar-ct019.md",
-     "docs/pendencias/painel-01-completo-f73.md"
-    ]
-   },
-   {
-    "sha": "2b6c10e7",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): atualiza status defasado de X066, X120, DIST, SLA-MON, EVO-3, DASH-031 e source das conversões (#3773)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/02-multiplix.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/07-tarefas-catalogo-go-filas.md",
-     "docs/talkx/CONVERSOES.md"
-    ]
    }
   ],
   "hot_files": [
@@ -463779,6 +463785,10 @@
    [
     "supabase/deployment-manifest.json",
     3
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    2
    ],
    [
     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
@@ -463809,43 +463819,39 @@
     2
    ],
    [
-    "docs/agentes/evolution-go.md",
+    "docs/pendencias/escala-realtime-eco-no-chat-auditoria-x069.md",
     1
    ],
    [
-    "docs/pendencias/ritmo-previsto-e-ta-rmino-x147.md",
+    "docs/pendencias/game-day-exerca-cio-de-dr-restore-provado-e05.md",
     1
    ],
    [
-    "docs/pendencias/rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md",
+    "docs/pendencias/hardening-de-ssh-e-firewall-da-vps-hostinger-fec-mig16.md",
     1
    ],
    [
-    "docs/runbooks/evolution-go.md",
+    "docs/pendencias/homologaa-a-o-visual-relata-rio-final-arq50.md",
     1
    ],
    [
-    "docs/runbooks/secret-rotation.md",
+    "docs/pendencias/impacto-de-ligar-a-flag-sb93.md",
     1
    ],
    [
-    "src/components/talkx/TalkXLiveMonitor.tsx",
+    "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
     1
    ],
    [
-    "src/components/talkx/tracking/TalkXHealthCard.tsx",
+    "docs/pendencias/importar-exportar-em-lote-rpc-x177.md",
     1
    ],
    [
-    "docs/pendencias/limpeza-de-a-rfa-os-sb98.md",
+    "docs/pendencias/initial-js-a-300-kb-sl103.md",
     1
    ],
    [
-    "docs/pendencias/paina-is-crm-no-detalhe-do-contato-c10.md",
-    1
-   ],
-   [
-    "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-145.md",
+    "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--dash027.md",
     1
    ]
   ]

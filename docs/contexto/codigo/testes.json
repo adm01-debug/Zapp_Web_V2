@@ -14707,7 +14707,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
    "tipo": "unit",
-   "linhas": 362,
+   "linhas": 367,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
@@ -14752,7 +14752,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 227,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
