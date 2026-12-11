@@ -30,7 +30,7 @@ postgres_image="${WHATSAPP_MEDIA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="whatsapp-media-policies-$$"
 test_password="whatsapp_media_test_only"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
 psql_test() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }

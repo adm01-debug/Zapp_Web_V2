@@ -12,7 +12,7 @@ test_password='talkx_v15_test_only'
 cid="talkx-v15-$RANDOM$RANDOM"
 cleanup() {
   if [[ "$cid" =~ ^talkx-v15-[0-9]+$ ]]; then
-    docker rm -f "$cid" >/dev/null 2>&1 || true
+    docker rm -f -v "$cid" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM
