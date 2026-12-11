@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf6689c63b83de9463c38ba33358a5688a2665f0` (2026-12-11T03:49:36Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dbaef6a73c8095c5f9ef80f109c8b686a8128cbc` (2026-12-11T04:48:53Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15390 |
 | arquivos_codigo | 5580 |
-| linhas_codigo | 1024084 |
+| linhas_codigo | 1024113 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -431,8 +431,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102189 nós · 174076 arestas · 9166 comunidades · grafo do commit `cf6689c6`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), lucide-react (1277), TalkXSuppression.tsx (1115), cn (1012), react (991), vitest (849), ref_node_fs (544), @tanstack/react-query (515), ExternalProductManagement.tsx (462), ai-generate.ts (443), validation.ts (428), chat.ts (389)
+- 102195 nós · 174080 arestas · 9137 comunidades · grafo do commit `dbaef6a7`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1268), lucide-react (1264), TalkXSuppression.tsx (1137), cn (1059), vitest (710), ref_node_assert (700), chat.ts (651), schemas.ts (639), validation.ts (612), ExternalProductManagement.tsx (574), ref_https (554)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -446,9 +446,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (15)
 - supabase/schema-catalog.json (13)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
-- .github/workflows/ci.yml (11)
 - .github/workflows/db-guard.yml (11)
 - supabase/schema-manifest.json (11)
+- .github/workflows/ci.yml (10)
 - scripts/db-audit/grants-baseline.json (9)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - supabase/functions/send-scheduled-report/index.ts (9)
@@ -576,6 +576,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `dbaef6a7` fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)
+- 2026-12-11 `8f0ffce5` docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)
 - 2026-12-11 `cf6689c6` fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)
 - 2026-12-11 `4ed26daf` fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)
 - 2026-12-10 `00b1ec15` feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)
@@ -589,8 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `f9993eeb` feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)
 - 2026-12-10 `56288497` fix(talkx): paginação do sync de atributos não perde vínculos empatados (#3786)
 - 2026-12-10 `79e29fbc` test(relatorios): shim de medida do ReportCharts cobre recharts >= 3.11.3 (#3772)
-- 2026-12-10 `c58eaed7` docs: instruções dos agentes apontam para a equipe Vercel tipromos-projects (#3783)
-- 2026-12-10 `0e437b63` test(dashboard): cobre snapshot do realtime só com aba visível e online (#3779)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

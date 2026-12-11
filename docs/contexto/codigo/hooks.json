@@ -1465,7 +1465,7 @@
    "hooks_exportados": [
     "useCampaignEditor"
    ],
-   "linhas": 1410,
+   "linhas": 1412,
    "dominio": "components/talkx",
    "tabelas": [
     "profiles",
@@ -1484,7 +1484,6 @@
     "useMemo",
     "useQuery",
     "useRef",
-    "useSegmentLibraryStats",
     "useState",
     "useTalkX",
     "useTalkXSegments",

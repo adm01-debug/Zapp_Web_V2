@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cf6689c63b83de9463c38ba33358a5688a2665f0",
+  "commit": "dbaef6a73c8095c5f9ef80f109c8b686a8128cbc",
   "branch": "main",
-  "data_commit": "2026-12-11T03:49:36Z",
+  "data_commit": "2026-12-11T04:48:53Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "dbaef6a7",
+    "data": "2026-12-11",
+    "assunto": "fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)"
+   },
+   {
+    "sha": "8f0ffce5",
+    "data": "2026-12-11",
+    "assunto": "docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)"
+   },
    {
     "sha": "cf6689c6",
     "data": "2026-12-11",
@@ -121,16 +131,6 @@
     "sha": "bada3fac",
     "data": "2026-12-09",
     "assunto": "feat(compromissos): importar promessas da memória e liberar ciclo de relatório preso (#3762)"
-   },
-   {
-    "sha": "120900b4",
-    "data": "2026-12-09",
-    "assunto": "docs(auditoria): registro da medição das 4.455 branches locais (#3765)"
-   },
-   {
-    "sha": "feed9d7c",
-    "data": "2026-12-09",
-    "assunto": "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)"
    }
   ],
   "arquivos_mudados_7d": 1321,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 569
+    "mudancas": 571
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -234,16 +234,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 288
    },
    {
     "autor": "github-actions[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 4
    }
   ]
  },
  "contagens": {
   "arquivos_total": 15390,
   "arquivos_codigo": 5580,
-  "linhas_codigo": 1024084,
+  "linhas_codigo": 1024113,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418806
+   "linhas": 418835
   },
   "src/config": {
    "arquivos": 3,
@@ -890,7 +890,7 @@
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1410
+   "linhas": 1412
   },
   {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cf6689c63b83de9463c38ba33358a5688a2665f0",
+  "sha": "dbaef6a73c8095c5f9ef80f109c8b686a8128cbc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-11 04:17 UTC",
+  "generated_at": "2026-12-11 04:50 UTC",
   "files_total": 15239,
   "code_files": 8727,
-  "code_lines": 1318845
+  "code_lines": 1318874
  },
  "version": "1.3.2",
- "facts_hash": "7191c12cf8348d95",
+ "facts_hash": "de8592cc9c696b3d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83740,7 +83740,7 @@
   {
    "module": "src/components",
    "files": 2480,
-   "lines": 418806,
+   "lines": 418835,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -196189,6 +196189,14 @@
    },
    {
     "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "o gate do CRM 360 le a contagem real de contatos vinculados, nao segmentos salvos (X125)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "o gate do CRM 360 fica fechado (0) sem contato vinculado, nao undefined/NaN"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
     "name": "does not offer a stale or instance-less WhatsApp connection for campaign delivery"
    },
    {
@@ -196470,14 +196478,6 @@
    {
     "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
     "name": "mensagem só com texto continua liberando o passo 2"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "aplicar um template grava a versão do conteúdo VIVO (current_version_id), não o histórico"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "template sem versão corrente (current_version_id nulo/ausente) grava template_version_id nulo"
    },
    {
     "file": "src/components/talkx/__tests__/useCampaignRowActions.test.tsx",
@@ -370602,7 +370602,7 @@
   },
   "src/components/talkx/useCampaignEditor.ts": {
    "path": "src/components/talkx/useCampaignEditor.ts",
-   "lines": 1410,
+   "lines": 1412,
    "exports": [
     "const VARIABLES",
     "const MORE_VARIABLES",
@@ -374603,7 +374603,7 @@
   },
   "src/components/talkx/__tests__/useCampaignEditor.test.tsx": {
    "path": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-   "lines": 1871,
+   "lines": 1898,
    "is_test": true,
    "errors": [
     "a consulta de audiência precisa expor queryFn",
@@ -374649,6 +374649,8 @@
     "uses the requested valid wizard step and rejects an invalid value",
     "uses a real disabled control while the current step is invalid",
     "oferece os filtros do passo 1 pelo catálogo de regras e consulta o motor (V24)",
+    "o gate do CRM 360 le a contagem real de contatos vinculados, nao segmentos salvos (X125)",
+    "o gate do CRM 360 fica fechado (0) sem contato vinculado, nao undefined/NaN",
     "does not offer a stale or instance-less WhatsApp connection for campaign delivery",
     "não manda os campos A/B no payload do rascunho",
     "grava a configuração A/B pela RPC própria, com a revisão do rascunho",
@@ -374719,9 +374721,7 @@
     "X128 — chips de variável na ordem do mock 08 e as demais em ",
     "texto vazio + mídia passa do passo 2; sem mídia não passa",
     "tipo de mídia sem URL não libera o passo 2 (a RPC exige media_url e media_type juntos)",
-    "mensagem só com texto continua liberando o passo 2",
-    "aplicar um template grava a versão do conteúdo VIVO (current_version_id), não o histórico",
-    "template sem versão corrente (current_version_id nulo/ausente) grava template_version_id nulo"
+    "mensagem só com texto continua liberando o passo 2"
    ]
   },
   "src/components/talkx/__tests__/useCampaignRowActions.test.tsx": {
@@ -463212,10 +463212,29 @@
   }
  },
  "git": {
-  "sha": "cf6689c63b83de9463c38ba33358a5688a2665f0",
+  "sha": "dbaef6a73c8095c5f9ef80f109c8b686a8128cbc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "dbaef6a7",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)",
+    "files": [
+     "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+     "src/components/talkx/useCampaignEditor.ts"
+    ]
+   },
+   {
+    "sha": "8f0ffce5",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)",
+    "files": [
+     "docs/agentes/funcoes-orfas-superadas.md"
+    ]
+   },
    {
     "sha": "cf6689c6",
     "date": "2026-12-11",
@@ -463653,55 +463672,11 @@
      "supabase/tests/gamification_revoke_client_rpcs.sql",
      "supabase/tests/mini_game_xp_daily_limit.sql"
     ]
-   },
-   {
-    "sha": "10a6bbdd",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(voip): integrar ramal por atendente e histórico de QR (#3757)",
-    "files": [
-     "ESTADO.md",
-     "docs/DB-INVENTORY.md",
-     "src/components/connections/ConnectionAuditDialog.tsx",
-     "src/components/connections/ConnectionCard.tsx",
-     "src/components/connections/ConnectionQrAttemptsTab.tsx",
-     "src/components/connections/__tests__/ConnectionAuditDialog.qr-attempts.test.tsx",
-     "src/hooks/inbox/useQrAttempts.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
-     "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
-     "supabase/functions/_shared/evolution-webhook-handlers.ts",
-     "supabase/functions/_shared/qr-attempts.ts",
-     "supabase/functions/evolution-api/connect-go-token.test.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/functions/evolution-webhook/index.ts",
-     "supabase/functions/get-sip-password/index.test.ts",
-     "supabase/functions/get-sip-password/index.ts"
-    ]
-   },
-   {
-    "sha": "d87e6d83",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(admin): card de retenção LGPD em Tarefas agendadas (#3759)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/ops/runbook-pg-cron-capacidade.md",
-     "docs/pendencias/purge-anonimizaa-a-o-por-prazo-lgpd1.md",
-     "src/components/admin/CronJobsTab.tsx",
-     "src/components/admin/RetencaoLgpdCard.tsx",
-     "src/components/admin/__tests__/RetencaoLgpdCard.test.tsx",
-     "src/components/admin/useRetencaoLgpd.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    6
-   ],
-   [
-    "supabase/deployment-manifest.json",
     5
    ],
    [
@@ -463709,12 +463684,12 @@
     5
    ],
    [
-    ".github/workflows/db-guard.yml",
-    3
+    "supabase/deployment-manifest.json",
+    4
    ],
    [
-    "ESTADO.md",
-    2
+    ".github/workflows/db-guard.yml",
+    3
    ],
    [
     "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
@@ -463745,8 +463720,16 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
-    2
+    "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/useCampaignEditor.ts",
+    1
+   ],
+   [
+    "docs/agentes/funcoes-orfas-superadas.md",
+    1
    ],
    [
     "src/components/inbox/__tests__/arquivos-ver-na-conversa.test.tsx",
@@ -463761,19 +463744,15 @@
     1
    ],
    [
+    "ESTADO.md",
+    1
+   ],
+   [
     "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
     1
    ],
    [
     "scripts/e2e-isolated/migrations.mjs",
-    1
-   ],
-   [
-    "src/components/csat/CSATDashboard.tsx",
-    1
-   ],
-   [
-    "src/components/csat/__tests__/CSATDashboard.test.tsx",
     1
    ]
   ]
