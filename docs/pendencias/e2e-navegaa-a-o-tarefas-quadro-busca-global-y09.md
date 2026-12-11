@@ -15,7 +15,7 @@ E2E navegação, tarefas/quadro, busca global.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Rodar no CI
 - **Existe hoje** (evidência da auditoria): specs existem, mas caem no catch-all chromium-authenticated do e2e-logado (que não conclui)
-- **Falta**: Projeto próprio deslogado no ci.yml
+- **Falta**: ~~Projeto próprio deslogado no ci.yml~~ — fechado para tarefas/quadro (já tinha projeto `chromium` deslogado em ci.yml) e para busca global (`busca-global-paleta.spec.ts` somado ao `testMatch` do projeto `chromium`, que já roda em ci.yml:575, e excluído do catch-all `chromium-authenticated`). Falta real remanescente: `e2e/navegacao-modulos.spec.ts` exige Supabase local via Docker (scripts/e2e-isolated) e só roda por dispatch manual (e2e-logado-isolado.yml) — decisão de custo/arquitetura de rodar backend descartável em todo PR, fora do escopo de diff mínimo.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

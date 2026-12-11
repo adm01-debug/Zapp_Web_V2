@@ -15,7 +15,7 @@ Blocos de voz IA / gravação / arquivo.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Player com asset real
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: Tudo
+- **Falta**: Tudo (reverificado 10/12/2026 — `blockCount` fixo em 0/1 em `MultiplixView.tsx:419`, `blocks.upsert` sem chamador no front; depende de F65/F66, e F66 está 🔒 bloqueado por decisão de custo do dono — `docs/audits/backlog-reverificado-2026-12-05.md:1422-1424`)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

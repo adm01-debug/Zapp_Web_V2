@@ -1,6 +1,6 @@
 # F59 — Recalcular público agendado
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 
@@ -15,7 +15,7 @@ Recalcular público agendado.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Recalcular elegibilidade no disparo
 - **Existe hoje** (evidência da auditoria): Política documentada
-- **Falta**: Implementação completa
+- **Falta**: ~~Implementação completa~~ — escopo definido pelo dono em ADR-007 D5 (recalcular ELEGIBILIDADE no disparo, não re-resolver a lista) e já implementado: multiplix-send/index.ts:607 e :935 conferem opt-out no claim e de novo antes do POST (F09). Cron multiplix-send-trigger ativo em produção, últimas execuções com status succeeded. Reverificado também em docs/audits/backlog-reverificado-2026-12-05.md:2000-2001.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
