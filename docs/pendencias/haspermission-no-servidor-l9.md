@@ -15,7 +15,7 @@ hasPermission no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Policy server
 - **Existe hoje** (evidência da auditoria): src/hooks/system/usePermissions.ts client-side
-- **Falta**: RPC/policy
+- **Falta**: RPC/policy (reverificado 10/12/2026 — a RPC `user_has_permission` já existe e já gateia a ROTA real em `ProtectedRoute.tsx` via `RoleService.checkPermission`. O gap real é outro: o hook genérico `usePermissions.ts.hasPermission` usado para proteger AÇÕES/botões só checa uma lista carregada no navegador, nunca chama o servidor — `checkPermissionServer` existe mas só é referenciado no mock de teste, nenhum componente de produção o usa. Decisão do dono: quais ações/botões específicos precisam de gate server-backed (risco de bypass client-side) vs. os que já são protegidos por RLS na escrita final.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

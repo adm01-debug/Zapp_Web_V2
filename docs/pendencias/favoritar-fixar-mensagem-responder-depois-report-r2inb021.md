@@ -1,6 +1,6 @@
 # R2-INB-021 — Favoritar/Fixar mensagem, Responder depois, Reportar, "Adicionar tag" no header, /note e /tag
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria, parte central do item)
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.11 Reauditoria Inbox R2-INB (64 achados, 03/10) — funcionalidades que viraram "retirada honesta"
 
@@ -15,7 +15,7 @@ Favoritar/Fixar mensagem, Responder depois, Reportar, "Adicionar tag" no header,
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Itens existiam sem handler; foram removidos
 - **Existe hoje** (evidência da auditoria): MessageHoverToolbar.tsx:160-166; ChatPanelHeader.tsx:186; slashCommandsData.ts:22; nenhuma tabela/hook de mensagem fixada/favorita
-- **Falta**: Backend + UI se o negócio quiser
+- **Falta**: ~~Backend + UI se o negócio quiser~~ — PR #3395 (26/11/2026) entregou as 4 ações centrais (favoritar, fixar, responder depois, reportar) ponta a ponta: tabelas+RLS (`message_favorites`/`message_pins`/`message_reports`), RPCs, hooks e UI real em `MessageActionMenuItems.tsx`. Continua pendente, por decisão de produto (não falso negativo): "Adicionar tag" no header e os comandos `/note`/`/tag` seguem deliberadamente removidos.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
