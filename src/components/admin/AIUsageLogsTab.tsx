@@ -7,7 +7,7 @@ import { FUNCTION_COLORS, FUNCTION_LABELS, LOGS_PER_PAGE } from '@/hooks/analyti
 
 interface LogEntry {
   id: string; created_at: string; user_id: string | null; function_name: string;
-  model: string | null; total_tokens: number; duration_ms: number | null; status: string;
+  model: string | null; total_tokens: number | null; duration_ms: number | null; status: string;
 }
 
 interface AIUsageLogsTabProps {
@@ -67,7 +67,7 @@ export function AIUsageLogsTab({ logs, logsTotal, logsPage, setLogsPage, isLoadi
                       </Badge>
                     </td>
                     <td className="px-3 py-2 text-muted-foreground text-xs">{l.model?.replace('google/', '').replace('openai/', '') || '-'}</td>
-                    <td className="px-3 py-2 text-right font-mono text-foreground">{l.total_tokens.toLocaleString()}</td>
+                    <td className="px-3 py-2 text-right font-mono text-foreground">{(l.total_tokens ?? 0).toLocaleString()}</td>
                     <td className="px-3 py-2 text-right text-muted-foreground">{l.duration_ms ? `${l.duration_ms}ms` : '-'}</td>
                     <td className="px-3 py-2 text-center">
                       <Badge variant={l.status === 'success' ? 'default' : 'destructive'} className="text-3xs">
