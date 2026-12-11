@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 05:23 UTC
+
+- **functions** alterado (5): `public.claim_due_csat_surveys(p_limit integer)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.messages_sla_first_response_trigger()`, `public.register_first_response_internal(p_contact_id uuid, p_responded_at timestamp with time zone, p_before_created_at timestamp with time zone)`, `public.talkx_refresh_segment_library_history(p_months integer, p_timezone text)`
+
 ## 2026-12-10 11:08 UTC
 
 - **functions** alterado (10): `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid)`, `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid, p_visible_agent_ids uuid[], p_profile_id uuid, p_is_admin boolean)`, `public.check_sla_violations()`, `public.fn_capture_csat_replies(p_limit integer)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.handle_inbound_message_reopen()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.messages_heatmap_day_hour(p_from timestamp with time zone, p_to timestamp with time zone)`, `public.reopen_conversation_core(p_contact_id uuid, p_performed_by uuid)`

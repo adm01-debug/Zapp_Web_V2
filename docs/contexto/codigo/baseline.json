@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4178ba96edb3e4a653287a8d373d2363cc196fed",
+  "commit": "2e6be5d6c3e8c9400fc9ee58e765d04ee189950c",
   "branch": "main",
-  "data_commit": "2026-12-11T05:03:06Z",
+  "data_commit": "2026-12-11T05:13:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2e6be5d6",
+    "data": "2026-12-11",
+    "assunto": "docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)"
+   },
    {
     "sha": "4178ba96",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "609af4ed",
     "data": "2026-12-10",
     "assunto": "docs(pendencias): reverificação de 09/12 corrige o estado de 7 itens (#3788)"
-   },
-   {
-    "sha": "dee4d1fe",
-    "data": "2026-12-09",
-    "assunto": "fix(relatorios): heatmap agregado no banco em vez de ler mensagens cruas (#3785)"
    }
   ],
-  "arquivos_mudados_7d": 1322,
+  "arquivos_mudados_7d": 1323,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",

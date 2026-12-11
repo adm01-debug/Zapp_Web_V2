@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4178ba96edb3e4a653287a8d373d2363cc196fed` (2026-12-11T05:03:06Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e6be5d6c3e8c9400fc9ee58e765d04ee189950c` (2026-12-11T05:13:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,8 +431,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102195 nós · 174084 arestas · 9117 comunidades · grafo do commit `4178ba96`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1203), lucide-react (1084), cn (909), supabase (882), vitest (729), ExternalProductManagement.tsx (654), sonner (632), react (618), validation.ts (611), DashboardView.tsx (574), useTeamChatPanel.ts (554)
+- 102196 nós · 174091 arestas · 9156 comunidades · grafo do commit `2e6be5d6`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), cn (1415), TalkXSuppression.tsx (1315), lucide-react (1283), react (1259), vitest (921), @tanstack/react-query (600), DashboardView.tsx (593), validation.ts (564), ref_node_assert (549), ref_node_fs (546), ExternalProductManagement.tsx (529)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `2e6be5d6` docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)
 - 2026-12-11 `4178ba96` fix(dashboard): ícone de ajuda de KPI chega em Metas e Sentimento (DASH-006) (#3800)
 - 2026-12-11 `dbaef6a7` fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)
 - 2026-12-11 `8f0ffce5` docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `0a3b2a76` fix(dashboard): restaura myActive = open em dashboard_contact_counts (#3774)
 - 2026-12-10 `60a56ade` fix(talkx): sync automático passa a propagar city/state (X056) (#3795)
 - 2026-12-10 `f9993eeb` feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)
-- 2026-12-10 `56288497` fix(talkx): paginação do sync de atributos não perde vínculos empatados (#3786)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

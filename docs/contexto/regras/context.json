@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4178ba96edb3e4a653287a8d373d2363cc196fed",
+  "sha": "2e6be5d6c3e8c9400fc9ee58e765d04ee189950c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-11 05:04 UTC",
+  "generated_at": "2026-12-11 05:24 UTC",
   "files_total": 15239,
   "code_files": 8727,
   "code_lines": 1318899
@@ -463222,10 +463222,20 @@
   }
  },
  "git": {
-  "sha": "4178ba96edb3e4a653287a8d373d2363cc196fed",
+  "sha": "2e6be5d6c3e8c9400fc9ee58e765d04ee189950c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2e6be5d6",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)",
+    "files": [
+     "docs/dashboard/README.md",
+     "docs/pendencias/controle-no-servidor-das-abas-gerenciais-dash012.md"
+    ]
+   },
    {
     "sha": "4178ba96",
     "date": "2026-12-11",
@@ -463674,16 +463684,6 @@
      "src/hooks/integrations/__tests__/useEmailSignatures.test.tsx",
      "src/hooks/integrations/useEmailSignatures.ts"
     ]
-   },
-   {
-    "sha": "c69e92c6",
-    "date": "2026-12-09",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#3769)",
-    "files": [
-     "scripts/db-audit/grants-baseline.json",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -463732,6 +463732,14 @@
     2
    ],
    [
+    "docs/dashboard/README.md",
+    1
+   ],
+   [
+    "docs/pendencias/controle-no-servidor-das-abas-gerenciais-dash012.md",
+    1
+   ],
+   [
     "src/components/dashboard/GoalsDashboard.tsx",
     1
    ],
@@ -463757,14 +463765,6 @@
    ],
    [
     "src/components/talkx/useCampaignEditor.ts",
-    1
-   ],
-   [
-    "docs/agentes/funcoes-orfas-superadas.md",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/arquivos-ver-na-conversa.test.tsx",
     1
    ]
   ]
