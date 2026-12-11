@@ -7503,7 +7503,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/arquivos-ver-na-conversa.test.tsx",
    "tipo": "unit",
-   "linhas": 279,
+   "linhas": 282,
    "testa": [
     "src/components/inbox/ChatPanel.tsx",
     "src/components/inbox/chat/ConversationTabContent.tsx",

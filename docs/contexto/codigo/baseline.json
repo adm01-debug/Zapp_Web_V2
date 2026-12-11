@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ed26daf0eeef778f8b256afc032bb13484c3197",
+  "commit": "cf6689c63b83de9463c38ba33358a5688a2665f0",
   "branch": "main",
-  "data_commit": "2026-12-11T02:30:31Z",
+  "data_commit": "2026-12-11T03:49:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "cf6689c6",
+    "data": "2026-12-11",
+    "assunto": "fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)"
+   },
    {
     "sha": "4ed26daf",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "feed9d7c",
     "data": "2026-12-09",
     "assunto": "fix(talkx): linha do tempo do monitor le a leitura paginada (X141) (#3776)"
-   },
-   {
-    "sha": "3f8f2d10",
-    "data": "2026-12-09",
-    "assunto": "feat(email): assinatura de e-mail por usuário nas configurações e no compositor (#3760)"
    }
   ],
   "arquivos_mudados_7d": 1321,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 859
+    "mudancas": 860
    },
    {
     "pasta": "src/components/talkx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 286
    },
    {
     "autor": "github-actions[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 6
    }
   ]
  },
  "contagens": {
   "arquivos_total": 15390,
   "arquivos_codigo": 5580,
-  "linhas_codigo": 1024081,
+  "linhas_codigo": 1024084,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -756,7 +756,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418803
+   "linhas": 418806
   },
   "src/config": {
    "arquivos": 3,
