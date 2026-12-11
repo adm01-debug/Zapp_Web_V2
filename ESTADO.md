@@ -21,7 +21,7 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 65 |
+| A | 66 |
 | B | 2 |
 | C | 7 |
 | D | 6 |
@@ -33,6 +33,7 @@ partir do código e falha quando:
 | Edge | Grupo | Âncora do chamador (arquivo:linha) |
 |---|---|---|
 | `ai-auto-tag` | B | `supabase/functions/assistant-gateway/index.ts:48` |
+| `ai-briefing-comercial` | A | `src/hooks/copilot/useBriefingComercial.ts:41` |
 | `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:34` |
 | `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:131` |
 | `ai-classify-tickets` | A | `src/components/ai/AutoTicketClassifier.tsx:146` |
