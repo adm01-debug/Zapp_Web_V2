@@ -15,7 +15,7 @@ Registrar envio como interação no Singu.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: sync_interaction_from_zapp
 - **Existe hoje** (evidência da auditoria): 0 ocorrências
-- **Falta**: Integração
+- **Falta**: Integração (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: multiplix-send/index.ts não chama sync_interaction_from_zapp/crm-integration. A RPC existe e funciona (fila crm_sync_outbox drenando via PRs #3730/#3732), mas ligar o Multiplix a ela é decisão de negócio: campanha em massa pode gerar milhares de interações no Singu de uma vez, sem desfazer, e não há "resumo"/"assunto" humano definido para esse caso (como existe no fechamento de conversa). Mesma categoria de risco documentada nos itens-irmãos X037/X038 ("decisão de negócio e de autorização, não de engenharia").)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

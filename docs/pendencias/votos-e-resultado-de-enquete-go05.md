@@ -15,7 +15,7 @@ Votos e resultado de enquete.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: GO tem /polls/{id}/results (não usado); pollUpdateMessage não é processado no webhook (só pollCreationMessage, evolution-media.ts:264)
 - **Existe hoje** (evidência da auditoria): Envio de enquete sim (AdvancedMessageMenu.tsx:92-117); resultado não
-- **Falta**: —
+- **Falta**: — (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: webhook só trata pollCreationMessage (criação), nunca pollUpdateMessage (voto) — grep 0 ocorrências. 0 tabelas de voto/resultado em produção. Votos de enquete do WhatsApp chegam criptografados (dependem do algoritmo do Baileys/WhatsApp) ou do endpoint /polls/{id}/results da Evolution GO (serviço separado na VPS, fora deste sandbox) — sem inspecionar esse contrato não há como escolher schema/decodificação com segurança. Decisão de arquitetura + acesso a serviço externo.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

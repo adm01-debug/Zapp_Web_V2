@@ -15,7 +15,7 @@ Perfil somente-leitura.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Novo papel + RLS
 - **Existe hoje** (evidência da auditoria): app_role = admin, supervisor, agent, special_agent (20251215025014…sql:2, 20260329175853…sql:2)
-- **Falta**: Papel + policies
+- **Falta**: Papel + policies (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: `app_role` em produção só tem admin/supervisor/agent, sem papel leitor. Decisão do dono: quais módulos/tabelas o papel leitor pode ver (dashboard só ou tudo, incl. dados de clientes/financeiro), se esconde ou só desabilita escrita na UI, e como estender ~230 tabelas com RLS já granular por módulo. Gêmeo docs/pendencias/perfil-somente-leitura-b10.md já tem o mesmo veredito (BLOQUEADO/Dono).)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
