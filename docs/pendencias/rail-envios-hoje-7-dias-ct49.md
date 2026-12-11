@@ -1,6 +1,6 @@
 # CT-49 — Rail "Envios hoje / 7 dias"
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.3 Catálogo — Finalização (CT-01..CT-100)
 
@@ -15,7 +15,7 @@ Rail "Envios hoje / 7 dias".
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Rail lendo a view catalog_send_stats
 - **Existe hoje** (evidência da auditoria): A view existe (20260930740000; types.ts:9974), mas nenhum consumidor no front (grep send_stats em src = 0)
-- **Falta**: Componente que leia a view
+- **Falta**: ~~Componente que leia a view~~ — implementado ponta a ponta depois da auditoria (PR #3475, commit 72a27b52f4, 30/11/2026): view catalog_send_stats em produção, hook useCatalogSendCounts.ts, card no CatalogRail.tsx (mobile e desktop via ExternalProductManagement.tsx). Teste: `npx vitest run src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx` — 4/4 passaram.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

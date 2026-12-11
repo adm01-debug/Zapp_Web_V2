@@ -47,9 +47,9 @@ done
 
 IMAGE="${CONVERSAS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 CID="conversas-p0p1-test-$$"
-docker rm -f "$CID" >/dev/null 2>&1 || true
+docker rm -f -v "$CID" >/dev/null 2>&1 || true
 docker run -d --name "$CID" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/null || fail "subir postgres ($IMAGE)"
-trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
+trap 'docker rm -f -v "$CID" >/dev/null 2>&1 || true' EXIT
 for _ in $(seq 1 120); do docker exec "$CID" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
 sleep 3
 for _ in $(seq 1 60); do docker exec "$CID" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done

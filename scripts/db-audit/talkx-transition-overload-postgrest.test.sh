@@ -42,10 +42,10 @@ passed=0
 
 cleanup() {
   if [[ "$pg_name" =~ ^zapp-talkx-transition-pg-[0-9]+$ ]]; then
-    docker rm -f "$pg_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$pg_name" >/dev/null 2>&1 || true
   fi
   if [[ "$pgrst_name" =~ ^zapp-talkx-transition-pgrst-[0-9]+$ ]]; then
-    docker rm -f "$pgrst_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$pgrst_name" >/dev/null 2>&1 || true
   fi
   if [[ "$net_name" =~ ^zapp-talkx-transition-net-[0-9]+$ ]]; then
     docker network rm "$net_name" >/dev/null 2>&1 || true
