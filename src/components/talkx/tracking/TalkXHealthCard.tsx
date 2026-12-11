@@ -17,6 +17,13 @@ export interface TalkXHealthCardProps extends TalkXHealthInput {
   connectionLabel?: string | null;
   /** Taxa medida (msgs/min); null = sem envio para medir. */
   ratePerMinute?: number | null;
+  /**
+   * X147 — `forecast.estimated_end` da RPC `talkx_monitor_panel` (X146): quando o
+   * motor está enviando e há ritmo medido o suficiente, o servidor projeta o fim.
+   * Sem base (campanha parada/concluída, sem teto ou sem amostra) vem `null` e a
+   * linha não é desenhada (regra A9 — nunca um horário inventado).
+   */
+  estimatedEnd?: string | null;
   /** Início da campanha (a tela já mostrava esta linha). */
   startedAt?: string | null;
   /** Abre a ajuda do módulo. */
@@ -32,6 +39,7 @@ export interface TalkXHealthCardProps extends TalkXHealthInput {
 export function TalkXHealthCard({
   connectionLabel,
   ratePerMinute,
+  estimatedEnd,
   startedAt,
   onOpenHelp,
   motor,
@@ -64,6 +72,8 @@ export function TalkXHealthCard({
         )}
         <MetaRow label="Conexão WhatsApp" value={connectionLabel ?? '—'} />
         <MetaRow label="Taxa de envio (por minuto)" value={fmtRatePerMinute(ratePerMinute)} />
+        {/* X147: previsão de término — só com base real do servidor (sem fallback "—"). */}
+        {estimatedEnd && <MetaRow label="Previsão de término" value={fmtDateTime(estimatedEnd)} />}
         {/* X148: o veredito do motor, quando ele existe. Sem sinal (null) a linha não
             aparece — nunca "—" fingindo medição. */}
         {motor && (
