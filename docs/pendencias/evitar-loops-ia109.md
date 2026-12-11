@@ -1,6 +1,6 @@
 # IA-109 — Evitar loops
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Evitar loops.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Filtrar ecos/duplicatas
 - **Existe hoje** (evidência da auditoria): Rate limit por IP (chatbot-l1/index.ts:39)
-- **Falta**: Dedupe de entrada
+- **Falta**: ~~Dedupe de entrada~~ — já existia ANTES da auditoria, só não foi visto porque mora em `evolution-webhook-messages.ts` (camada acima do `chatbot-l1`): índice único `ux_messages_dedup`, função `ingest_inbound_message`, outcome `duplicate` nunca dispara o chatbot L1 nem webhook duplicado nem eco da própria mensagem do bot (`!key.fromMe` checado). Teste de contrato confirma ("F3-2: idempotência... NÃO dispara downstream").
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -25,6 +25,8 @@ export function KpiDefinitionHelp({ label, groupId }: KpiDefinitionHelpProps) {
       <Tooltip>
       <TooltipTrigger asChild>
         <span
+          role="img"
+          tabIndex={0}
           className="inline-flex cursor-help text-muted-foreground/70 hover:text-foreground"
           aria-label={`Definição do indicador ${def.label}`}
           data-testid={`kpi-help-${def.key}`}
