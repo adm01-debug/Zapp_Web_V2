@@ -39,7 +39,7 @@ passed=0
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-sla-mon-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
   case "$tmp_dir" in
     */zapp-v2-sla-mon-test.*) rm -rf -- "$tmp_dir" ;;
@@ -223,7 +223,7 @@ mutation() { # nome sed-expr
   local nome="$1" expr="$2" alvo="$tmp_dir/$1.sql"
   sed "$expr" "$migration" > "$alvo"
   if cmp -s "$migration" "$alvo"; then fail "$nome: a mutacao nao alterou o arquivo"; fi
-  docker rm -f "$container_name" >/dev/null 2>&1 || true
+  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   docker run -d --rm --name "$container_name" -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
     "$postgres_image" >/dev/null
   # Mesma espera do primeiro container: init concluido + definitivo aceitando conexao.
