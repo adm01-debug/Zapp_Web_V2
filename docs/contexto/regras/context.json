@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "822520593bbbcf52c8b93b168b8f5a3d60b9b19b",
+  "sha": "1f247fac297859eb889968bb06267346f25d288c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-11 16:28 UTC",
+  "generated_at": "2026-12-11 23:30 UTC",
   "files_total": 15243,
   "code_files": 8729,
   "code_lines": 1319268
@@ -463292,10 +463292,44 @@
   }
  },
  "git": {
-  "sha": "822520593bbbcf52c8b93b168b8f5a3d60b9b19b",
+  "sha": "1f247fac297859eb889968bb06267346f25d288c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1f247fac",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)",
+    "files": [
+     "docs/pendencias/csp-aplicada-mig71.md",
+     "docs/pendencias/csp-enforce-headers-060.md",
+     "docs/pendencias/csp-enforce-headers-091.md",
+     "docs/pendencias/delegar-tarefa-a-outra-pessoa-assigned-to-res1.md",
+     "docs/pendencias/departments-whatsapp-api-key-em-texto-puro-l11.md",
+     "docs/pendencias/e2e-das-9-abas-dash094.md",
+     "docs/pendencias/e2e-team-chat-f94.md",
+     "docs/pendencias/e2e-team-chat-tc88.md",
+     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+     "docs/pendencias/e2e-telefonia-y11.md",
+     "docs/pendencias/edge-multiplix-prepare-voice-f65.md"
+    ]
+   },
+   {
+    "sha": "41463c82",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)",
+    "files": [
+     "docs/pendencias/18-22-checks-funcionais-por-clique-36054.md",
+     "docs/pendencias/18-22-checks-funcionais-por-clique-fid53.md",
+     "docs/pendencias/18-22-checks-funcionais-por-clique-sl077.md",
+     "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+     "docs/pendencias/banco-limpo-replay-ledger-permissa-es-x196.md",
+     "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
+     "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md"
+    ]
+   },
    {
     "sha": "82252059",
     "date": "2026-12-11",
@@ -463744,56 +463778,6 @@
      "scripts/db-audit/dashboard-rls-authorization.test.sh",
      "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql"
     ]
-   },
-   {
-    "sha": "60a56ade",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): sync automático passa a propagar city/state (X056) (#3795)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/talkx-data-jobs/index.test.ts",
-     "supabase/functions/talkx-data-jobs/index.ts"
-    ]
-   },
-   {
-    "sha": "f9993eeb",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(copilot): liga tabelas orfas do RADAR a supervisão, catálogo e opt-in (#3754)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/components/admin/CopilotHelpQueue.tsx",
-     "src/components/admin/ObjectionCatalogReview.tsx",
-     "src/components/admin/SupervisaoView.tsx",
-     "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
-     "src/components/admin/__tests__/SupervisaoView.test.tsx",
-     "src/components/copilot/ObjectionHandlerCard.tsx",
-     "src/components/copilot/RadarPhase8to15Panel.tsx",
-     "src/components/copilot/__tests__/ObjectionHandlerCard.sugerir.test.tsx",
-     "src/components/inbox/chat/ChatInputArea.tsx",
-     "src/components/inbox/copilot/ConversationOutcomeCard.tsx",
-     "src/components/inbox/copilot/RadarLive.tsx",
-     "src/components/inbox/copilot/RadarPanel.tsx",
-     "src/components/inbox/copilot/SupervisorReviewCard.tsx",
-     "src/components/inbox/copilot/__tests__/ConversationOutcomeCard.test.tsx",
-     "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
-     "src/components/inbox/copilot/__tests__/SupervisorReviewCard.test.tsx",
-     "src/components/inbox/tabs/AiTab.tsx",
-     "src/components/inbox/tabs/__tests__/AiTab.erroAnalise.test.tsx",
-     "src/components/inbox/tabs/__tests__/AiTab.test.tsx",
-     "src/components/settings/AssistantProfileSettings.tsx",
-     "src/components/settings/CopilotOptInSwitch.tsx",
-     "src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx",
-     "src/hooks/copilot/useConversationScoreRecord.ts",
-     "src/hooks/copilot/useCopilotHelpRequests.ts",
-     "src/hooks/copilot/useCopilotOutcome.ts",
-     "src/hooks/copilot/useCopilotSellerSettings.ts",
-     "src/hooks/copilot/useLearningMoments.ts",
-     "src/hooks/copilot/useObjectionCatalog.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -463806,15 +463790,39 @@
     3
    ],
    [
-    "supabase/deployment-manifest.json",
-    3
+    "docs/pendencias/delegar-tarefa-a-outra-pessoa-assigned-to-res1.md",
+    2
    ],
    [
-    "docs/DB-INVENTORY.md",
-    3
+    "docs/pendencias/departments-whatsapp-api-key-em-texto-puro-l11.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-team-chat-f94.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-team-chat-tc88.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-telefonia-y11.md",
+    2
+   ],
+   [
+    "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
+    2
    ],
    [
     "docs/agentes/funcoes-orfas-superadas.md",
+    2
+   ],
+   [
+    "supabase/deployment-manifest.json",
     2
    ],
    [
@@ -463834,47 +463842,23 @@
     2
    ],
    [
+    "docs/DB-INVENTORY.md",
+    2
+   ],
+   [
     ".github/workflows/db-guard.yml",
     2
    ],
    [
-    "docs/pendencias/acessibilidade-das-9-abas-dash089.md",
+    "docs/pendencias/csp-aplicada-mig71.md",
     1
    ],
    [
-    "docs/pendencias/contraste-tokens-primary-dash-green-dash089b.md",
+    "docs/pendencias/csp-enforce-headers-060.md",
     1
    ],
    [
-    "e2e/a11y-dashboard-abas.spec.ts",
-    1
-   ],
-   [
-    "src/components/dashboard/SatisfactionMetrics.tsx",
-    1
-   ],
-   [
-    ".github/workflows/auto-update-pr-branch.yml",
-    1
-   ],
-   [
-    "docs/ci/README.md",
-    1
-   ],
-   [
-    "scripts/ci/e2e-auth-diagnostics.unit.mjs",
-    1
-   ],
-   [
-    "supabase/functions/_shared/cors-origins.ts",
-    1
-   ],
-   [
-    "tests/contracts/cors-origins.contract.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/va-rios-segmentos-no-wizard-x127.md",
+    "docs/pendencias/csp-enforce-headers-091.md",
     1
    ]
   ]

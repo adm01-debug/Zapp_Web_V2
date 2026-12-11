@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `822520593bbbcf52c8b93b168b8f5a3d60b9b19b` (2026-12-11T15:42:18Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1f247fac297859eb889968bb06267346f25d288c` (2026-12-11T22:45:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102233 nós · 174175 arestas · 9208 comunidades · grafo do commit `82252059`
+- 102233 nós · 174175 arestas · 9208 comunidades · grafo do commit `1f247fac`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), react (1388), lucide-react (1042), framer-motion (1000), cn (894), vitest (884), chat.ts (729), DashboardView.tsx (620), ref_node_assert (541), validation.ts (502), ref_node_fs (484), message-delivery/index.ts (467)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -440,7 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/deployment-manifest.json (38)
 - docs/DB-INVENTORY.md (35)
 - docs/talkx/ESTADOS.md (30)
-- ESTADO.md (28)
+- ESTADO.md (27)
 - docs/pendencias/_ordem.md (21)
 - scripts/automation.config.json (18)
 - src/integrations/supabase/types.ts (14)
@@ -576,6 +576,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `1f247fac` docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)
+- 2026-12-11 `41463c82` docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)
 - 2026-12-11 `82252059` test(dashboard): axe color-contrast nas 9 abas em claro/escuro (DASH-089) (#3809)
 - 2026-12-11 `f8b3a710` fix(ci): fila de merge parada — remove o gatilho workflow_run do auto-update (#3828)
 - 2026-12-11 `ee835bfb` docs(agentes): registra varredura das 15 tabelas sem caller (#3815)
@@ -589,8 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `b04e1a65` docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)
 - 2026-12-11 `564698a6` docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)
 - 2026-12-11 `a717b840` test(e2e): axe na tela ociosa de Telefonia (T84) (#3806)
-- 2026-12-11 `0fcda9df` test(dashboard): cobre transferência e fila vazia no RLS do DASH-010 (#3805)
-- 2026-12-11 `7aec57f9` fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

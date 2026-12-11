@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "822520593bbbcf52c8b93b168b8f5a3d60b9b19b",
+  "commit": "1f247fac297859eb889968bb06267346f25d288c",
   "branch": "main",
-  "data_commit": "2026-12-11T15:42:18Z",
+  "data_commit": "2026-12-11T22:45:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1f247fac",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)"
+   },
+   {
+    "sha": "41463c82",
+    "data": "2026-12-11",
+    "assunto": "docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)"
+   },
    {
     "sha": "82252059",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "118cbf33",
     "data": "2026-12-10",
     "assunto": "feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)"
-   },
-   {
-    "sha": "0b516e16",
-    "data": "2026-12-10",
-    "assunto": "test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)"
-   },
-   {
-    "sha": "622be10c",
-    "data": "2026-12-10",
-    "assunto": "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)"
    }
   ],
-  "arquivos_mudados_7d": 1422,
+  "arquivos_mudados_7d": 1409,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
