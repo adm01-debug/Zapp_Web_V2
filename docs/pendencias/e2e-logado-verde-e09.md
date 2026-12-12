@@ -2,6 +2,18 @@
 
 - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
 
+- **Atualização 12/12/2026 — a causa das vermelhas intermitentes foi medida**: os runs
+  [48941148835](https://github.com/adm01-debug/Zapp_Web_V2/actions/runs/48941148835),
+  [48909664603](https://github.com/adm01-debug/Zapp_Web_V2/actions/runs/48909664603) e
+  [48898447704](https://github.com/adm01-debug/Zapp_Web_V2/actions/runs/48898447704) morriam com
+  `##[error]Process completed with exit code 100` no passo *Preparar ferramentas TLS* — antes de
+  rodar qualquer spec — porque o `apt-get update` cru retornava 100 quando
+  `packages.microsoft.com` respondia `403 Forbidden`. Shard diferente a cada run, alerta abrindo
+  issue de "0 teste quebrado". Correção na **PR #3867** (update tolerante com retries, install
+  bloqueante e `command -v openssl certutil` como garantia). Contagem na `main` antes da correção:
+  9 verdes e 3 vermelhas em 12 runs (11→12/12), todas de infraestrutura. O critério "5 verdes
+  seguidos" segue valendo depois do merge da #3867.
+
 - **Causa raiz da falha contínua (07/12/2026)**: além da #3535, os **cinco shards** do run
   `47748732831` falhavam **antes de rodar qualquer teste**. O artefato
   `playwright-report-logado-deslogado-principal` traz o veredito:
