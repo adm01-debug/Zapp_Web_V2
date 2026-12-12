@@ -1,6 +1,6 @@
 # IA-151 — Conversa → briefing comercial
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (10/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -14,8 +14,8 @@ Conversa → briefing comercial.
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Finalidade, público, quantidade, orçamento
-- **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: —
+- **Existe hoje**: edge `ai-briefing-comercial` (extrai finalidade/público/quantidade/orçamento citados pelo cliente, "não informado" quando ausente — nunca inventa número), hook `useBriefingComercial` e card `BriefingComercialCard` integrados ao `RadarPhase8to15Panel` (sob demanda, mesmo padrão do CV-105/ProductRecommendationCard).
+- **Falta**: nada — item autocontido (sem dependência registrada), sem tabela nova.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

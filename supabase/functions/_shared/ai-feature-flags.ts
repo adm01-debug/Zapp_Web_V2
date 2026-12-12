@@ -82,6 +82,7 @@ export const AI_CAPABILITY_BY_FUNCTION: Readonly<Record<string, AiCapability>> =
   "ai-price-anchor": "copilot_live",
   "ai-loss-risk": "copilot_live",
   "ai-product-recommendation": "copilot_live",
+  "ai-briefing-comercial": "copilot_live",
   "ai-deadline-calculator": "copilot_live",
   "ai-lead-temperature": "copilot_live",
   "ai-multimodal-analysis": "copilot_live",
