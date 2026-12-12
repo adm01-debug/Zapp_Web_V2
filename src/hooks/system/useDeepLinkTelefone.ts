@@ -17,10 +17,19 @@ import { log } from '@/lib/logger';
  *
  * O número chega no formato do sistema de origem (com `+`, pontuação, com ou
  * sem o `55`) e é normalizado para a chave de `contacts.phone`
- * (`normalizarTelefoneBR`). `origem` e `ref` são aceitos e apenas registrados
- * em log — a atribuição do atendimento à ordem/pedido de origem depende do
- * evento `conversa.aberta` do kit de eventos, que ainda não está neste repo.
+ * (`normalizarTelefoneBR`).
+ *
+ * `texto` (opcional) cai no input da conversa, para o sistema de origem mandar
+ * a mensagem pronta (a cobrança do Finance, a abordagem de negociação do
+ * Supply) sem o atendente redigitar.
+ *
+ * `origem` e `ref` são aceitos e apenas registrados em log — a atribuição do
+ * atendimento à ordem/pedido de origem depende do evento `conversa.aberta` do
+ * kit de eventos, que ainda não está neste repo.
  */
+
+/** Teto do texto pré-preenchido: a URL não é lugar para uma mensagem longa. */
+const TEXTO_MAX = 2000;
 
 const MENSAGEM_INVALIDO: Record<MotivoTelefoneInvalido, string> = {
   vazio: 'O link não trouxe nenhum telefone.',
@@ -31,13 +40,11 @@ const MENSAGEM_INVALIDO: Record<MotivoTelefoneInvalido, string> = {
   longo: 'O telefone do link tem dígitos demais.',
 };
 
-/** Tira `telefone`, `origem` e `ref` da URL sem empilhar histórico. */
+/** Tira os parâmetros do deep link da URL sem empilhar histórico. */
 function limparParams(): void {
   const url = new URL(window.location.href);
   if (!url.searchParams.has('telefone')) return;
-  url.searchParams.delete('telefone');
-  url.searchParams.delete('origem');
-  url.searchParams.delete('ref');
+  for (const chave of ['telefone', 'origem', 'ref', 'texto']) url.searchParams.delete(chave);
   window.history.replaceState(window.history.state, '', url.href);
 }
 
@@ -55,6 +62,9 @@ export function useDeepLinkTelefone(): void {
 
     const origem = new URLSearchParams(window.location.search).get('origem') ?? 'desconhecida';
     const ref = new URLSearchParams(window.location.search).get('ref') ?? null;
+    const texto = (new URLSearchParams(window.location.search).get('texto') ?? '')
+      .slice(0, TEXTO_MAX)
+      .trim() || null;
     limparParams();
 
     const normalizado = normalizarTelefoneBR(bruto);
@@ -88,8 +98,13 @@ export function useDeepLinkTelefone(): void {
         toast.warning('Nenhum contato com este telefone. Cadastre o contato para abrir a conversa.');
         return;
       }
-      log.info('[deep-link-telefone] abrindo conversa', { contactId: exato.id, origem, ref });
-      openContactChat(exato.id);
+      log.info('[deep-link-telefone] abrindo conversa', {
+        contactId: exato.id,
+        origem,
+        ref,
+        comTexto: texto !== null,
+      });
+      openContactChat(exato.id, texto);
     })();
 
     return () => {

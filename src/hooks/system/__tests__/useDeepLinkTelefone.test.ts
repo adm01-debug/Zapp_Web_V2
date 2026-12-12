@@ -66,7 +66,7 @@ describe('useDeepLinkTelefone — contato encontrado', () => {
     });
     irPara('?view=inbox&telefone=%2B55%20(11)%2098765-4321&origem=supply&ref=OC-9');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1'));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', null));
     expect(searchContacts).toHaveBeenCalledWith(
       expect.objectContaining({ search_term: '5511987654321' }),
     );
@@ -116,5 +116,58 @@ describe('useDeepLinkTelefone — reentrância', () => {
     rerender();
     await waitFor(() => expect(openContactChat).toHaveBeenCalledTimes(1));
     expect(searchContacts).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('useDeepLinkTelefone — texto pré-preenchido', () => {
+  it('leva o texto do link para openContactChat', async () => {
+    searchContacts.mockResolvedValue({
+      data: [{ id: 'c-1', phone: '5511987654321' }],
+      error: null,
+    });
+    irPara('?view=inbox&telefone=11987654321&texto=Ol%C3%A1%2C%20seu%20t%C3%ADtulo%20venceu');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() =>
+      expect(openContactChat).toHaveBeenCalledWith('c-1', 'Olá, seu título venceu'),
+    );
+  });
+
+  it('passa null quando o link não traz texto', async () => {
+    searchContacts.mockResolvedValue({
+      data: [{ id: 'c-1', phone: '5511987654321' }],
+      error: null,
+    });
+    irPara('?view=inbox&telefone=11987654321');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', null));
+  });
+
+  it('texto só com espaços vale como ausente', async () => {
+    searchContacts.mockResolvedValue({
+      data: [{ id: 'c-1', phone: '5511987654321' }],
+      error: null,
+    });
+    irPara('?view=inbox&telefone=11987654321&texto=%20%20%20');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', null));
+  });
+
+  it('corta texto acima de 2000 caracteres', async () => {
+    searchContacts.mockResolvedValue({
+      data: [{ id: 'c-1', phone: '5511987654321' }],
+      error: null,
+    });
+    irPara(`?view=inbox&telefone=11987654321&texto=${'a'.repeat(2500)}`);
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() => expect(openContactChat).toHaveBeenCalled());
+    expect(openContactChat.mock.calls[0][1]).toHaveLength(2000);
+  });
+
+  it('tira ?texto= da URL junto com os outros parâmetros', async () => {
+    searchContacts.mockResolvedValue({ data: [], error: null });
+    irPara('?view=inbox&telefone=11987654321&texto=oi');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() => expect(toastMock.warning).toHaveBeenCalled());
+    expect(new URLSearchParams(window.location.search).get('texto')).toBeNull();
   });
 });
