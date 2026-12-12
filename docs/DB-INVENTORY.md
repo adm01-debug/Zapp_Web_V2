@@ -128,7 +128,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `conversation_sla` | Marcos de SLA por conversa (primeira mensagem, primeira resposta, resolução) | ativo | `src/adapters/inboxAdapter.ts`, `src/components/inbox/ContactDetails.tsx`, `src/components/inbox/VirtualizedRealtimeList.tsx` … |
 | `conversation_snoozes` | Adiamentos de conversa (até quando e por quem) | ativo | `src/components/inbox/chat/useChatPanelHandlers.ts`, `src/hooks/chat/__tests__/useConversationActions.snooze.test.ts`, `src/hooks/chat/__tests__/useConversationActions.test.ts` … |
 | `conversation_tasks` | Tarefas ligadas à conversa (título, responsável e prazo) | ativo | `src/components/inbox/tabs/Crm360Tab.tsx`, `src/hooks/chat/__tests__/useConversationHistoryTimeline.janela.test.tsx`, `src/hooks/chat/__tests__/useConversationHistoryTimeline.test.ts` … |
-| `crisis_room_alerts` | Alertas de sala de crise (severidade, métrica, valor e limite) | roadmap | — |
+| `crisis_room_alerts` | Alertas de sala de crise (severidade, métrica, valor e limite): painel "Alertas de crise" da aba Sala de Crise da Supervisão, 1 ativo por métrica | ativo | `src/components/admin/CrisisAlertsPanel.tsx`, `src/components/admin/CrisisRoom.tsx`, `src/components/admin/__tests__/CrisisAlertsPanel.test.tsx` … |
 | `crm_contact_links` | Vínculo entre o contato do Zapp e contato/empresa do CRM externo | ativo | `src/components/inbox/__tests__/GlobalSearch.r2-inb-020.test.tsx`, `src/components/inbox/contact-details/sidebar/ContactSidebarSections.tsx`, `src/components/inbox/useGlobalSearchData.ts` … |
 | `crm_sync_outbox` | Fila de saída da sincronização com o CRM (payload e idempotência) | ativo | `supabase/functions/crm-integration/index.ts`, `.github/workflows/crm-sync-worker.yml`, `.github/workflows/db-migrate.yml` … |
 | `csat_auto_config` | Disparo automático de CSAT (liga/desliga, espera, modelo e conexão); lida pelo gatilho que enfileira o convite e pela edge `csat-dispatch` | ativo | `src/components/settings/CSATAutoConfig.tsx`, `src/components/settings/__tests__/CSATAutoConfig.test.tsx`, `supabase/functions/csat-dispatch/index.ts` |
@@ -145,7 +145,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `email_messages` | Mensagens de e-mail (remetente, destinatários, corpo e estado) | ativo | `src/components/email/__tests__/EmailVolumeMedicao.test.tsx`, `src/components/gmail/__tests__/EmailThreadView.test.tsx`, `src/components/integrations/GmailIntegrationCard.tsx` … |
 | `email_signatures` | Assinaturas de e-mail do próprio usuário (nome, HTML e no máximo uma padrão) | ativo | `src/components/settings/SettingsView.tsx`, `src/hooks/integrations/useEmailSignatures.ts`, `scripts/db-audit/email-signatures-rls.test.sh` |
 | `email_threads` | Conversas de e-mail, vinculadas ao contato quando identificado | ativo | `src/components/admin/GmailWebhookMonitor.tsx`, `src/components/admin/__tests__/GmailWebhookMonitor.falha-consulta.test.tsx`, `src/components/email/__tests__/EmailVolumeMedicao.test.tsx` … |
-| `entity_versions` | Versionamento genérico de entidades (tipo, id e cópia dos dados) | roadmap | — |
+| `entity_versions` | Versionamento genérico de entidades (tipo, id e cópia dos dados): gravado por gatilho em `playbooks`, lido no histórico do PlaybooksManager | ativo | `src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx`, `src/components/admin/__tests__/PlaybooksManager.historico.test.tsx`, `src/hooks/admin/__tests__/useEntityVersions.test.tsx` … |
 | `favorite_contacts` | Contatos favoritados por usuário | ativo | `src/components/inbox/chat/useChatPanelHandlers.ts`, `src/hooks/chat/__tests__/useConversationActions.test.ts`, `src/hooks/chat/useConversationActions.ts` … |
 | `feature_flags` | Chaves de funcionalidade ligadas/desligadas | ativo | `src/hooks/contacts/__tests__/ContactsView.v2Flags.test.tsx`, `src/hooks/contacts/__tests__/useContactsV2Flags.test.tsx`, `src/hooks/contacts/useContactsV2Flags.ts` … |
 | `followup_executions` | Execuções de sequência de follow-up, com passo atual e estado | ativo | `src/components/settings/FollowUpExecutionsHistory.tsx` |
@@ -218,7 +218,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `searchbox_budget_alert_emails` | E-mails de alerta de orçamento do Searchbox enviados | parcial | `scripts/db-audit/searchbox-budget-alert-monthly-idempotency.test.sh` |
 | `security_acl_alerts` | Alertas de ACL de segurança (violação de política e IP) | ativo | `src/components/security/AclAlertsPanel.tsx` |
 | `security_alerts` | Alertas de segurança (tipo, severidade e IP de origem) | ativo | `src/components/security/RateLimitRealtimeAlerts.tsx`, `src/components/security/SecurityOverview.tsx`, `src/hooks/system/__tests__/useSecurityPushNotifications.test.ts` … |
-| `sicoob_contact_mapping` | Mapeamento entre contato do Zapp, usuário Sicoob e agente | parcial | `scripts/db-audit/anon-privileges-contact-messages.test.sh`, `scripts/db-audit/inbox-contact-authorization.test.sh`, `scripts/db-audit/profiles-can-download-authorization.test.sh` |
+| `sicoob_contact_mapping` | Mapeamento entre contato do Zapp, usuário Sicoob e agente. Inativa por decisão D2 (29/09/2026): integração Sicoob desligada, vazia e mantida sem drop | parcial | `scripts/db-audit/anon-privileges-contact-messages.test.sh`, `scripts/db-audit/inbox-contact-authorization.test.sh`, `scripts/db-audit/profiles-can-download-authorization.test.sh` |
 | `sla_alert_events` | Eventos de alerta de SLA disparados por violação | ativo | `src/components/sla/SLAAlertHistoryPanel.tsx`, `src/hooks/sla/__tests__/useSlaAlertEvents.test.tsx`, `src/hooks/sla/slaAlertPreferences.ts` … |
 | `sla_alert_preferences` | Preferências de recebimento de alertas de SLA por usuário | ativo | `src/components/sla/SLAAlertPreferencesCard.tsx`, `src/hooks/sla/__tests__/useSlaAlertPreferences.test.tsx`, `src/hooks/sla/slaAlertPreferences.ts` … |
 | `sla_configurations` | Configurações de SLA (tempo de primeira resposta e de resolução) | ativo | `src/hooks/__tests__/helpers/alertBehaviorTestKit.ts`, `src/hooks/sla/__tests__/useSLAConfigurations.test.tsx`, `src/hooks/sla/useApplicableSLA.ts` … |
@@ -252,7 +252,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `talkx_templates` | Templates de mensagem do TalkX (categoria, conteúdo e mídia) | ativo | `src/components/talkx/__tests__/TalkXCampaignRunning.checklist.test.tsx`, `src/components/talkx/__tests__/TalkXResumeChecklist.test.tsx`, `src/components/talkx/__tests__/useCampaignEditor.test.tsx` … |
 | `talkx_test_send_claims` | Reservas de envio de teste do TalkX, por chave de requisição | ativo | `supabase/functions/talkx-send/index.test.ts`, `supabase/functions/talkx-send/index.ts`, `scripts/db-audit/talkx-expurgo-escopo-ai-jobs.test.sh` … |
 | `talkx_test_sends` | Envios de teste de campanha TalkX (disparo manual de validação) | ativo | `supabase/functions/talkx-send/index.ts` |
-| `team_chat_media_acl_r2_db_020_rb` | ACL de mídia do chat interno (permissões R2/DB, revisão 020) | parcial | `scripts/db-audit/team-chat-media-acl-r2-db-020.test.sh` |
+| `team_chat_media_acl_r2_db_020_rb` | Infra de rollback da R2-DB-020 (ACL de mídia do chat interno): guarda o `media_bucket` original; sem policy de propósito, só service_role | parcial | `scripts/db-audit/team-chat-media-acl-r2-db-020.test.sh` |
 | `team_conversation_members` | Participantes das conversas do chat interno, com leitura e silêncio | ativo | `src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx`, `src/components/team-chat/useTeamChatPanel.ts`, `src/hooks/__tests__/useTeamChatNotifications.behavior.test.ts` … |
 | `team_conversations` | Conversas do chat interno (tipo, nome e criador) | ativo | `src/components/team-chat/__tests__/team-chat-comprehensive.test.ts`, `src/hooks/team-chat/README.md`, `src/hooks/team-chat/__tests__/useTeamConversations.inbox.test.tsx` … |
 | `team_message_reactions` | Reações nas mensagens do chat interno | ativo | `src/hooks/team-chat/README.md`, `src/hooks/team-chat/__tests__/useTeamMessageReactions.toggle-rpc.test.tsx`, `src/hooks/team-chat/teamChatTypes.ts` … |
@@ -292,9 +292,8 @@ A auditoria de 28/08/2026 (§8) mediu o mesmo tipo de acoplamento. Cruzando com 
 inventário apura hoje:
 
 - `crisis_room_alerts` e `webhook_rate_limits` (§8.1, "sem NENHUMA referência de código") não estão
-  na mesma situação hoje: `crisis_room_alerts` continua `roadmap` e as decisões das etapas 71–72 da
-  auditoria seguem abertas (`docs/audits/INVENTARIO_MELHORIAS_2026-10-07.tsv:73`); já
-  `webhook_rate_limits` passou a `ativo` — a Edge `metrics` a consulta
+  na mesma situação hoje: `crisis_room_alerts` passou a `ativo` (painel "Alertas de crise" da Sala de
+  Crise, `src/components/admin/CrisisAlertsPanel.tsx`); já `webhook_rate_limits` passou a `ativo` — a Edge `metrics` a consulta
   (`supabase/functions/metrics/index.ts:67`) e o teste dela a inclui no mock
   (`supabase/functions/metrics/index.test.ts:53`).
 - `link_preview_cache_metrics` e `mfa_sessions` (§8.2, "via de escrita ausente ou acoplamento
