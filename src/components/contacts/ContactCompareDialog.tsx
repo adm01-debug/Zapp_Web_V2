@@ -11,12 +11,13 @@ import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { getAvatarColor, getInitials } from '@/lib/avatar-colors';
 import type { Contact } from './types';
+import { MAX_CONTATOS_COMPARACAO } from './contactSelectionLimits';
 
 /**
  * Comparar é uma leitura lado a lado: no máximo 3 contatos (a CT-089 aplica o
  * mesmo limite na seleção do módulo). Menos de 2 não é comparação.
+ * CT-084: o mesmo teto vale para mesclar — fonte única em `contactSelectionLimits.ts`.
  */
-const MAX_CONTATOS = 3;
 
 interface ContactCompareDialogProps {
   open: boolean;
@@ -53,7 +54,7 @@ export function ContactCompareDialog({ open, onOpenChange, contacts }: ContactCo
 
   if (contacts.length < 2) return null;
 
-  const colunas = contacts.slice(0, MAX_CONTATOS);
+  const colunas = contacts.slice(0, MAX_CONTATOS_COMPARACAO);
   const criadoEm = colunas.map((c) => format(new Date(c.created_at), 'dd/MM/yyyy', { locale: ptBR }));
   const criadoDifere = criadoEm.some((v) => v !== criadoEm[0]);
 
