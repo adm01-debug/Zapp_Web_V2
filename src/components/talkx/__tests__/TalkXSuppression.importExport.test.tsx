@@ -19,11 +19,23 @@ beforeAll(() => {
   if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 });
 
-const h = vi.hoisted(() => ({
-  rows: [] as Array<Record<string, unknown>>,
-  inserts: [] as Array<Array<Record<string, unknown>>>,
-  insertError: null as (Error & { code?: string }) | null,
-}));
+// `vi.mock` é hoisted acima dos imports, então a função tem de nascer DENTRO do
+// hoisted: atribuí-la depois deixaria o mock com `null` no primeiro import.
+const h = vi.hoisted(() => {
+  const estado = {
+    rows: [] as Array<Record<string, unknown>>,
+    inserts: [] as Array<Array<Record<string, unknown>>>,
+    insertError: null as (Error & { code?: string }) | null,
+    /** X183 — fonte do export completo; `rows` acima é só a página aberta na tela. */
+    todos: [] as Array<Record<string, unknown>>,
+    fetchList: null as null | ((opts: { limite?: number; offset?: number }) => Promise<{ rows: Array<Record<string, unknown>>; total: number }>),
+  };
+  estado.fetchList = async ({ limite = 25, offset = 0 } = {}) => ({
+    rows: estado.todos.slice(offset, offset + limite),
+    total: estado.todos.length,
+  });
+  return estado;
+});
 
 const baixarLista = vi.hoisted(() => vi.fn());
 vi.mock('@/components/talkx/suppression/talkxSuppressionFile', async (importOriginal) => ({
@@ -67,6 +79,8 @@ vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
   useTalkXSuppressionList: () => ({
     rows: h.rows, total: h.rows.length, isLoading: false, isError: false, error: null, refetch: vi.fn(),
   }),
+  // X183 — o export percorre as páginas da RPC; o mock devolve o lote pedido.
+  fetchTalkXSuppressionList: h.fetchList,
   useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: vi.fn() }),
   useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
 }));
@@ -139,6 +153,7 @@ const arquivo = (conteudo: string) => new File([conteudo], 'supressao.csv', { ty
 
 beforeEach(() => {
   h.rows = [];
+  h.todos = [];
   h.inserts = [];
   h.insertError = null;
   baixarLista.mockReset();
@@ -207,20 +222,38 @@ describe('E53 — importar lista de supressão', () => {
 
 describe('E53 — exportar lista de supressão', () => {
   it('entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem', async () => {
-    h.rows = [
+    const linhas = [
       linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' }),
       linhaRpc({ id: 'bl-2', origin: 'manual', phone: '5511911112222' }),
       // Expirado não conta como supressão ativa — não vai para a planilha.
       linhaRpc({ id: 'bl-3', phone: '5511933334444', expires_at: '2026-09-01T00:00:00.000Z' }),
     ];
+    h.rows = linhas;
+    h.todos = linhas;
     renderView();
 
     fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
 
     await waitFor(() => expect(baixarLista).toHaveBeenCalledTimes(1));
-    const linhas = baixarLista.mock.calls[0][0] as Array<Record<string, unknown>>;
-    expect(linhas).toHaveLength(2);
-    expect(linhas.map((l) => l.telefone)).toEqual(['5511987654321', '5511911112222']);
-    expect(linhas[0].origem).toBe('Opt-out solicitado');
+    const linhasCsv = baixarLista.mock.calls[0][0] as Array<Record<string, unknown>>;
+    expect(linhasCsv).toHaveLength(2);
+    expect(linhasCsv.map((l) => l.telefone)).toEqual(['5511987654321', '5511911112222']);
+    expect(linhasCsv[0].origem).toBe('Opt-out solicitado');
+  });
+
+  it('X183 — exporta a lista inteira do recorte, não só a página aberta', async () => {
+    // A tela mostra 1 linha (página 10 de 10), mas o recorte tem 250 suprimidos.
+    h.rows = [linhaRpc({ id: 'bl-pagina', phone: '5511900000001' })];
+    h.todos = Array.from({ length: 250 }, (_, i) =>
+      linhaRpc({ id: `bl-${i}`, phone: `55119${String(i).padStart(8, '0')}` }));
+    renderView();
+
+    fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
+
+    await waitFor(() => expect(baixarLista).toHaveBeenCalledTimes(1));
+    const linhasCsv = baixarLista.mock.calls[0][0] as Array<Record<string, unknown>>;
+    // 250 = 200 (primeira chamada) + 50 (segunda) — o teto da RPC é 200 por vez.
+    expect(linhasCsv).toHaveLength(250);
+    expect(toastSuccess).toHaveBeenCalledWith('250 contato(s) exportado(s)');
   });
 });
