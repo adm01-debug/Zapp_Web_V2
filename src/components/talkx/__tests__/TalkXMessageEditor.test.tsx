@@ -2,6 +2,7 @@ import { createRef } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { TalkXMessageEditor, type TalkXMessageEditorHandle } from '../TalkXMessageEditor';
+import { VARIABLE_KEYS } from '../kit/constants';
 
 describe('TalkXMessageEditor (V26)', () => {
   it('insere negrito, itálico e lista na posição do cursor', () => {
@@ -112,5 +113,17 @@ describe('TalkXMessageEditor (V26)', () => {
   it('marca em âmbar a variável desconhecida no overlay', () => {
     const { container } = render(<TalkXMessageEditor value="{{cargo}}" onChange={() => {}} knownVariables={['{{nome}}']} />);
     expect(container.querySelector('pre')?.innerHTML).toContain('text-dash-amber');
+  });
+
+  it('X087: {{telefone}} e {{data}} resolvem no envio, então não são acusadas como desconhecidas', () => {
+    render(<TalkXMessageEditor value="Oi {{nome}}, falo no {{telefone}} em {{data}}" onChange={() => {}} knownVariables={VARIABLE_KEYS} />);
+    expect(screen.queryByText(/Variáveis desconhecidas/)).not.toBeInTheDocument();
+  });
+
+  it('X087: a lista de conhecidas não engole variável inventada', () => {
+    render(<TalkXMessageEditor value="{{telefone}} {{foo}}" onChange={() => {}} knownVariables={VARIABLE_KEYS} />);
+    const aviso = screen.getByText(/Variáveis desconhecidas/);
+    expect(aviso).toHaveTextContent('{{foo}}');
+    expect(aviso).not.toHaveTextContent('{{telefone}}');
   });
 });
