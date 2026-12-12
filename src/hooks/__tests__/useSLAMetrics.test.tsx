@@ -17,6 +17,11 @@ const h = vi.hoisted(() => ({
   metricsError: null as { message: string; code?: string } | null,
   pending: false,
   rpcCalls: [] as Array<{ fn: string; args: Record<string, unknown> }>,
+  /** DASH-022 (eixo fila): linhas de `sla_first_response_by_actor`. */
+  actors: [] as Array<Record<string, unknown>>,
+  actorsError: null as { message: string } | null,
+  /** Filas cadastradas (nome exibido na tabela por fila). */
+  queues: [] as Array<{ id: string; name: string }>,
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -30,6 +35,9 @@ vi.mock('@/integrations/supabase/client', () => ({
         onRejected?: (e: unknown) => unknown
       ) => {
         if (h.pending) return new Promise(() => {});
+        if (table === 'queues') {
+          return Promise.resolve({ data: h.queues, error: null }).then(onFulfilled, onRejected);
+        }
         if (table !== 'profiles') {
           return Promise.resolve({ data: [], error: null }).then(onFulfilled, onRejected);
         }
@@ -42,6 +50,10 @@ vi.mock('@/integrations/supabase/client', () => ({
     },
     rpc: (fn: string, args: Record<string, unknown>) => {
       h.rpcCalls.push({ fn, args });
+      if (fn === 'sla_first_response_by_actor') {
+        if (h.actorsError) return Promise.resolve({ data: null, error: h.actorsError });
+        return Promise.resolve({ data: h.actors, error: null });
+      }
       if (h.metricsError) {
         return Promise.resolve({ data: null, error: h.metricsError });
       }
@@ -81,6 +93,9 @@ describe('useSLAMetrics (DASH-031 — totais agregados no servidor)', () => {
     h.metricsError = null;
     h.pending = false;
     h.rpcCalls = [];
+    h.actors = [];
+    h.actorsError = null;
+    h.queues = [];
   });
 
   it('usa os contadores da RPC e calcula a taxa sobre as avaliadas', async () => {
@@ -205,6 +220,46 @@ describe('useSLAMetrics (DASH-031 — totais agregados no servidor)', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.data?.overall.totalConversations).toBe(50000);
-    expect(h.rpcCalls.map((c) => c.fn)).not.toContain('sla_first_response_by_actor');
+    // A tela não baixa linha de `conversation_sla`: só RPCs agregadas no servidor.
+    expect(h.rpcCalls.map((c) => c.fn)).not.toContain('from:conversation_sla');
+  });
+
+  it('DASH-022 fila: agrupa por queue_id do fato, soma as linhas e resolve o nome da fila', async () => {
+    h.queues = [
+      { id: 'q1', name: 'Comercial' },
+      { id: 'q2', name: 'Vendas' },
+    ];
+    h.actors = [
+      { agent_id: 'a1', queue_id: 'q1', evaluated: 2, on_time: 2, breached: 0, pending: 0 },
+      { agent_id: 'a2', queue_id: 'q1', evaluated: 2, on_time: 0, breached: 2, pending: 1 },
+      { agent_id: 'a2', queue_id: 'q2', evaluated: 4, on_time: 1, breached: 3, pending: 0 },
+      { agent_id: 'a1', queue_id: null, evaluated: 1, on_time: 1, breached: 0, pending: 0 },
+    ];
+
+    const { result } = renderHook(() => useSLAMetrics('all'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    const filas = result.current.data?.byQueue ?? [];
+    // Ordem por taxa: sem fila 1/1 = 100%, Comercial 2/4 = 50%, Vendas 1/4 = 25%.
+    expect(filas.map((f) => f.queueName)).toEqual(['Sem fila', 'Comercial', 'Vendas']);
+    expect(filas[1]).toMatchObject({ queueId: 'q1', overallRate: 50 });
+    expect(filas[1].firstResponse).toMatchObject({ total: 4, onTime: 2, breached: 2, pending: 1 });
+    expect(filas[2].overallRate).toBe(25);
+    // mesma janela pedida para as duas RPCs
+    const ator = h.rpcCalls.filter((c) => c.fn === 'sla_first_response_by_actor');
+    expect(ator).toHaveLength(1);
+    expect(ator[0].args.p_since ?? null).toBeNull();
+  });
+
+  it('DASH-022 fila: falha da RPC por ator nao derruba o total de SLA', async () => {
+    h.metrics = resposta({ totalConversations: 3, evaluated: 3, onTime: 1, breached: 2, pending: 0 });
+    h.actorsError = { message: 'function does not exist' };
+
+    const { result } = renderHook(() => useSLAMetrics('today'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.isError).toBe(false);
+    expect(result.current.data?.overall.totalConversations).toBe(3);
+    expect(result.current.data?.byQueue).toEqual([]);
   });
 });
