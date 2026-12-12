@@ -42,3 +42,21 @@ Nenhuma registrada.
 
 - CSF 12.1–12.2 ✅ (CSATSurveyDialog), README "CSAT (pesquisa de satisfação)"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Aplicado em produção (12/12/2026)
+
+As duas migrations do ciclo estavam mergeadas na `main` mas **nunca aplicadas** no projeto oficial
+(`tnnnlkbymytvtqngbbqh`) — a produção parava em `20261209160000`. Aplicadas via MCP e registradas em
+`supabase_migrations.schema_migrations`:
+
+- `20261209031000_csat_enfileirar_e_despachar.sql` — trigger `trg_enqueue_csat_on_closure`, RPCs
+  `get_csat_dispatch_cron_secret` / `fn_enqueue_csat_on_closure` / `trigger_csat_dispatch`, cron
+  `csat-dispatch-tick` (1 min) e `csat-reply-capture-tick` (2 min).
+- `20261209170000_csat_nota_nao_reabre_conversa.sql` — a nota "1".."5" do CSAT não reabre a conversa.
+
+Verificado depois do apply: os 3 runs mais recentes do `csat-dispatch-tick` terminaram `succeeded`, e
+o tick **não chama a edge** enquanto `csat_auto_config` está vazio (nenhum disparo acidental). A edge
+`csat-dispatch` está publicada (HTTP 401 sem header de auth, não 404). `csat_auto_config` = 0 linhas,
+`csat_surveys` = 0 linhas.
+
+Falta só **ligar** a configuração (qualquer linha em `csat_auto_config` passa a enviar mensagem real ao
+cliente) e um ensaio com um contato de teste — decisão de negócio, não de código.
