@@ -1,6 +1,6 @@
 # SL-070 — Fila offline (IndexedDB) e throttle com dedupe entre abas
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.12 Segunda leva (cartões SL do recorte Inbox/Design System/Acessibilidade)
 
@@ -15,7 +15,7 @@ Fila offline (IndexedDB) e throttle com dedupe entre abas.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: envio resiliente offline
 - **Existe hoje** (evidência da auditoria): nenhum IndexedDB em src
-- **Falta**: ~~Implementar~~ — `src/lib/offlineQueue.ts` (fila IndexedDB com fallback em memória, drain idempotente), `crossTabDrainLock.ts` (trava entre abas), `sendThrottle.ts`/`crossTabSendDedupe.ts` (throttle+dedupe) e `useOfflineSendQueueDrain.ts` já existem e estão integrados em `outbound-message.service.ts`. Verificado nesta sessão: 5 arquivos de teste, 35 testes passando.
+- **Falta**: Implementar
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

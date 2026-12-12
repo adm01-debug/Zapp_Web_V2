@@ -60,10 +60,10 @@ ok "migrations reais presentes e rollback extraido"
 # --- postgres descartavel ------------------------------------------------------
 IMAGE="${TALKX_BLACKLIST_RECONCILIA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 CID="talkx-blacklist-reconcilia-test-$$"
-docker rm -f -v "$CID" >/dev/null 2>&1 || true
+docker rm -f "$CID" >/dev/null 2>&1 || true
 docker run -d --name "$CID" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/null \
   || fail "subir postgres descartavel ($IMAGE)"
-trap 'docker rm -f -v "$CID" >/dev/null 2>&1 || true' EXIT
+trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
 ready=false
 for _ in $(seq 1 120); do
   if docker exec "$CID" pg_isready -U postgres >/dev/null 2>&1; then ready=true; break; fi

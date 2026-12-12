@@ -75,12 +75,12 @@ const psql = (entrada, argumentosExtras = []) =>
   );
 
 function removerContainer() {
-  dockerStatus(['rm', '-f', '-v', container]);
+  dockerStatus(['rm', '-f', container]);
   rmSync(tempDir, { recursive: true, force: true });
 }
 
 try {
-  dockerStatus(['rm', '-f', '-v', container]);
+  dockerStatus(['rm', '-f', container]);
   dockerOk(['run', '--rm', '-d', '--name', container, '--network', 'none',
     '--env', 'POSTGRES_HOST_AUTH_METHOD=trust', imagem]);
 

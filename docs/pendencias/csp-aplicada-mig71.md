@@ -15,7 +15,7 @@ CSP aplicada.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: CSP com allowlist
 - **Existe hoje** (evidência da auditoria): Só Content-Security-Policy-Report-Only (vercel.json:28)
-- **Falta**: Passar para enforce (reverificado 10/12/2026 — confirmado ainda Report-Only (vercel.json:50, nenhum header Content-Security-Policy enforce em lugar nenhum do repo). O próprio código (csp-report/index.ts:1-6) condiciona o enforce à revisão prévia dos relatórios de violação reais — que NUNCA são persistidos (0 tabelas csp_* em produção, só log efêmero de runtime da edge, sem ferramenta de acesso neste sandbox). Risco alto se aplicado sem essa calibração (CSP errada derruba a aplicação inteira para todos os usuários) — docs/qa/04-PLANO.md:916-937 já classifica como risco alto. Duplicata de 060/091.)
+- **Falta**: Passar para enforce
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

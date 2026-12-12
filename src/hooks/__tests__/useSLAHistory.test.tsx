@@ -71,15 +71,10 @@ function createWrapper() {
 /** Chave do dia civil do processo (mesmo eixo que o recorte da janela). */
 const dia = (valor: Date) => format(valor, 'yyyy-MM-dd');
 
-const registro = (
-  createdAt: Date,
-  breached = false,
-  resolucaoEstourada = false
-): Record<string, unknown> => ({
-  id: `r-${createdAt.toISOString()}-${breached}-${resolucaoEstourada}`,
+const registro = (createdAt: Date, breached = false): Record<string, unknown> => ({
+  id: `r-${createdAt.toISOString()}`,
   created_at: createdAt.toISOString(),
   first_response_breached: breached,
-  resolution_breached: resolucaoEstourada,
 });
 
 const gteDeSla = () => h.gte.filter((f) => f.table === 'conversation_sla');
@@ -132,40 +127,9 @@ describe('useSLAHistory', () => {
     const { result } = renderHook(() => useSLAHistory('7d'), { wrapper: createWrapper() });
     await waitFor(() => expect(result.current.loading).toBe(false));
 
+    // Só SLA de 1ª resposta conta agora (resolution_breached é ignorado)
     expect(result.current.data?.totals.firstResponseBreaches).toBe(2);
-    expect(result.current.data?.totals.resolutionBreaches).toBe(0);
     expect(result.current.data?.totals.totalBreaches).toBe(2);
-  });
-
-  it('soma a violação de resolução ao total do período (DASH-021)', async () => {
-    const now = new Date();
-    h.rows = [
-      registro(now, false, true),
-      registro(new Date(now.getTime() - 1_000), true, false),
-      registro(new Date(now.getTime() - 2_000), false, false),
-    ];
-
-    const { result } = renderHook(() => useSLAHistory('7d'), { wrapper: createWrapper() });
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    expect(result.current.data?.totals.firstResponseBreaches).toBe(1);
-    expect(result.current.data?.totals.resolutionBreaches).toBe(1);
-    expect(result.current.data?.totals.totalBreaches).toBe(2);
-    const hoje = result.current.data?.dailyData.find((d) => d.date === dia(now));
-    expect(hoje?.resolutionBreaches).toBe(1);
-    expect(hoje?.totalBreaches).toBe(2);
-  });
-
-  it('linha sem desfecho de resolução não vira violação de resolução', async () => {
-    const now = new Date();
-    h.rows = [
-      { id: 'sem-desfecho', created_at: now.toISOString(), first_response_breached: false, resolution_breached: null },
-    ];
-
-    const { result } = renderHook(() => useSLAHistory('7d'), { wrapper: createWrapper() });
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    expect(result.current.data?.totals.resolutionBreaches).toBe(0);
   });
 
   it('handles fetch error gracefully', async () => {

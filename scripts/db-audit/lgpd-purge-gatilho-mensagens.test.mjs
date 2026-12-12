@@ -388,7 +388,7 @@ FOR EACH ROW EXECUTE FUNCTION public.guard_message_immutable_columns();`);
       `SELECT content FROM public.messages WHERE id='${MSG_VENCIDA}'`,
     );
   } finally {
-    spawnSync(DOCKER, ['rm', '-f', '-v', CONTAINER], { encoding: 'utf8' });
+    spawnSync(DOCKER, ['rm', '-f', CONTAINER], { encoding: 'utf8' });
     rmSync(tmp, { recursive: true, force: true });
   }
 });

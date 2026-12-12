@@ -15,7 +15,7 @@ CSP enforce + headers.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: CSP aplicado
 - **Existe hoje** (evidência da auditoria): validation.ts:116-125 Content-Security-Policy-Report-Only nas edges; front em report-only
-- **Falta**: Promover a enforce (reverificado 10/12/2026 — confirmado ainda Report-Only nos 2 pontos (edges: _shared/validation.ts:116; front: vercel.json) — mesma lacuna de MIG-71/091. Relatórios de violação não são persistidos em nenhum lugar consultável (só log efêmero da edge). Promover para enforce sem esse histórico pode bloquear silenciosamente OAuth/mapas/mídia do WhatsApp/widgets para todos os usuários — decisão de risco de produção do dono.)
+- **Falta**: Promover a enforce
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

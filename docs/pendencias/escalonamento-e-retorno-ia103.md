@@ -15,7 +15,7 @@ Escalonamento e retorno.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Motivos, limites, ciclo
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: Limites/cooldown (reverificado 10/12/2026 — Motivos e Ciclo já existem via outros itens: `chatbot-l1/index.ts:371-385` grava `transfer_reason`; IA-107/IA-108 já implementam escalar→humano→devolver com posse (`conversation_ownership`). O que falta de fato: nenhum teto de quantas vezes uma conversa pode ser escalada nem cooldown anti-ping-pong — grep por `escalation_count`/`max transfer`/cooldown não encontra nada. Definir o número do teto e o tempo de cooldown é decisão de produto, não código.)
+- **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

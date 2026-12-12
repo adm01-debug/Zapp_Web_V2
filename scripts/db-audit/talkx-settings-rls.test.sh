@@ -20,7 +20,7 @@ agent_uid='30000000-0000-0000-0000-000000000002'
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-talkx-settings-rls-[0-9]+-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT
@@ -30,7 +30,7 @@ psql_test() { docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U pos
 [[ -f "$migration_file" ]] || fail 'migration da V06 nao existe'
 
 for attempt in 1 2 3; do
-  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+  docker rm -f "$container_name" >/dev/null 2>&1 || true
   if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null; then
     printf 'WARN: container falhou (%s/3)\n' "$attempt" >&2; continue
   fi

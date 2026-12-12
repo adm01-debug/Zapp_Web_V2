@@ -15,7 +15,7 @@ Conversas > 200 mensagens.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Lotes/seleção explícita e consolidação
 - **Existe hoje** (evidência da auditoria): Schema recusa > 200 (_shared/schemas.ts:34,121)
-- **Falta**: Processar em lotes (reverificado 10/12/2026 — gap real e não é pequeno: teto segue 200/120000 chars em `CONTEXT_LIMITS`; ao ultrapassar, `loadPeriodMessages` DESCARTA as mensagens mais antigas — truncamento silencioso, não lotes/consolidação. Zero ocorrência de "lote"/"batch"/"consolida" no pipeline de IA de conversa; zero UI de seleção explícita de lote. Decisão do dono: desenho da consolidação multi-lote, inclusive custo de N chamadas de IA por conversa longa.)
+- **Falta**: Processar em lotes
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

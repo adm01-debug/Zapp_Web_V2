@@ -13,7 +13,7 @@ concurrency_dir=""
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-talkx-history-[0-9]+-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
   if [[ "$concurrency_dir" == /tmp/zapp-talkx-history.* ]]; then
     rm -rf -- "$concurrency_dir"

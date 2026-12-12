@@ -14,7 +14,7 @@ CNAME="usess-expire-$$-$(date +%s)"
 PG_IMG="${N008_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 PSQL=(docker exec -i "$CNAME" psql -v ON_ERROR_STOP=1 -q -U postgres -d postgres)
 
-cleanup() { docker rm -f -v "$CNAME" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$CNAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 [ -f "$MIGRATION" ] || { echo "[FALHOU] migration nao encontrada: $MIGRATION"; exit 1; }

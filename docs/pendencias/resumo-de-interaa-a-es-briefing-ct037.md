@@ -1,6 +1,6 @@
 # CT-037 — Resumo de interações + briefing
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -15,7 +15,7 @@ Resumo de interações + briefing.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Últimas conversas/ligações/e-mails; briefing
 - **Existe hoje** (evidência da auditoria): ContactIntelligencePanel.tsx órfão (0 consumidores)
-- **Falta**: ~~Ligar~~ — ContactIntelligencePanel.tsx deixou de ser órfão — importado e renderizado em ContactDetails.tsx:145 (SidebarSection "Inteligência comercial"), hook real useContactIntelligence, teste dedicado ContactIntelligencePanel.test.tsx. Wiring feito nos PRs #3035/#3507, depois da auditoria de 12/10. Duplicata de CT-038.
+- **Falta**: Ligar
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

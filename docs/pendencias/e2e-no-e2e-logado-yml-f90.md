@@ -15,7 +15,7 @@ E2E no e2e-logado.yml.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Seleção, prévia, confirmação bloqueada
 - **Existe hoje** (evidência da auditoria): e2e/multiplix.spec.ts hermético (mocks devolvem sucesso no confirm); e2e-logado na main cancela 96,8% (PENDENCIAS_DO_DONO…:31)
-- **Falta**: Teste com fluxo real; ~~CI que conclua~~ — reverificado 10/12/2026: os ~30 runs mais recentes de `e2e-logado.yml` na main (07/12 a 10/12) são só success/failure/skipped, nenhum "cancelled" — o workflow conclui normalmente hoje. `e2e/multiplix.spec.ts` (hermético) já roda nas 3 matrizes `authenticated-*-of-3` do e2e-logado.yml, coletado pelo catch-all `chromium-authenticated`. Falta real remanescente: "fluxo real" de verdade (banco de fato, Edge Functions de fato) exigiria subir `scripts/e2e-isolated/` (Postgres+Auth+PostgREST+Storage+Realtime+Edge Runtime) e escrever o spec com seed de empresas de teste e verificação de `multiplix_dispatches`/`multiplix_delivery_items` reais — não é diff de 1-3 arquivos.
+- **Falta**: Teste com fluxo real; CI que conclua
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

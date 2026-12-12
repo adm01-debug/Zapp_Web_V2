@@ -6,7 +6,7 @@ postgres_image="${CRM_OUTBOX_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="crm-outbox-test-$RANDOM-$$"
 test_password="crm_outbox_test_only"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null

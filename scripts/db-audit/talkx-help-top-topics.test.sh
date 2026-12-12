@@ -13,7 +13,7 @@ up="$repo_root/supabase/migrations/20261010071304_talkx_help_views_top_topics.sq
 # Extrai o rollback inline da migration (linha 2: "-- Rollback: <sql>").
 rollback_sql="$(sed -n '2s/^-- Rollback: //p' "$up")"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT INT TERM
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
 psql_test() { docker exec -i "$container_name" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }

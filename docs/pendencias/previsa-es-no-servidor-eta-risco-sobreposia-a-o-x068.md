@@ -15,7 +15,7 @@ Previsões no servidor (ETA, risco, sobreposição).
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: talkx_campaign_forecast
 - **Existe hoje** (evidência da auditoria): Nada; monitor passa forecast: null (TalkXLiveMonitor.tsx:176)
-- **Falta**: RPC (reverificado 10/12/2026 — `talkx_campaign_forecast`/`talkx_segment_overlap`/`talkx_audience_risk` confirmadas ausentes no banco oficial (0 linhas em pg_proc). Parte de overlap já resolvida por outro caminho em X109 (talkx_resolve_audience); ritmo/ETA parcialmente coberto por X146. Produção tem 0 campanhas completed e 0 envios nos últimos 90 dias — construir as 2 RPCs restantes (DDL, SECURITY DEFINER) sempre devolveria 'sem base' por falta de histórico real. Decisão do dono: priorizar agora mesmo sem dado para validar, ou esperar volume de campanhas.)
+- **Falta**: RPC
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

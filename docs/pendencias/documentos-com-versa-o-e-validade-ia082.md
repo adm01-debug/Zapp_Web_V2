@@ -15,7 +15,7 @@ Documentos com versão e validade.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Dono, versão, vigência, aprovação
 - **Existe hoje** (evidência da auditoria): knowledge_base_articles só tem title/content/category/tags/is_published (schema-catalog)
-- **Falta**: Colunas + fluxo de aprovação (reverificado 10/12/2026 — confirmado real via schema: `knowledge_base_articles` não tem versão, vigência (`valid_from`/`valid_until`) nem aprovação; `search_knowledge_base` só filtra `is_published`, consumida por 3 edge functions que respondem clientes de verdade. Implementar exige decisões do dono: máquina de estados de aprovação, comportamento de expiração, e se histórico de versões é mantido (IA-087 depende disso) — migration + propagação em 3 edges + UI, não é diff pequeno.)
+- **Falta**: Colunas + fluxo de aprovação
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

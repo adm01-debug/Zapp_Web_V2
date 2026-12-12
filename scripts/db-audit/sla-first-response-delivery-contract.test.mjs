@@ -151,7 +151,7 @@ function lastFileMatching(pattern) {
 
 before(() => {
   try {
-    docker(['rm', '-f', '-v', CONTAINER]); // limpa resto de uma execucao anterior, se houver
+    docker(['rm', '-f', CONTAINER]); // limpa resto de uma execucao anterior, se houver
   } catch {
     // container inexistente
   }
@@ -173,20 +173,9 @@ CREATE TABLE public.messages (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   contact_id uuid,
   sender text,
-  agent_id uuid,
   status text,
-  content text,
   created_at timestamptz NOT NULL,
   status_updated_at timestamptz
-);
--- A ultima definicao do trigger (20261209031000) pula o convite do CSAT, que e
--- gravado como mensagem 'agent' sem agente; por isso ele consulta estas duas
--- colunas e csat_surveys.
-CREATE TABLE public.csat_surveys (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  contact_id uuid,
-  status text,
-  message_text text
 );
 CREATE TABLE public.sla_rules (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -253,7 +242,7 @@ CREATE TRIGGER trg_messages_sla_first_response
 
 after(() => {
   try {
-    docker(['rm', '-f', '-v', CONTAINER]);
+    docker(['rm', '-f', CONTAINER]);
   } catch {
     // container ja removido
   }
@@ -289,9 +278,9 @@ const C_DIRETO = '33333333-3333-3333-3333-333333333333';
 test('envio pendente confirmado depois usa o instante da confirmacao (created 4min, sent 10min)', () => {
   const rows = runScenario(`
 INSERT INTO public.contacts (id) VALUES ('${C_PENDENTE}');
-INSERT INTO public.messages (contact_id, sender, agent_id, status, created_at, status_updated_at) VALUES
-  ('${C_PENDENTE}', 'contact', NULL, 'delivered', '${T}'::timestamptz, '${T}'::timestamptz),
-  ('${C_PENDENTE}', 'agent', '44444444-4444-4444-4444-444444444444', 'sending', '${T}'::timestamptz + interval '4 minutes', '${T}'::timestamptz + interval '4 minutes');
+INSERT INTO public.messages (contact_id, sender, status, created_at, status_updated_at) VALUES
+  ('${C_PENDENTE}', 'contact', 'delivered', '${T}'::timestamptz, '${T}'::timestamptz),
+  ('${C_PENDENTE}', 'agent', 'sending', '${T}'::timestamptz + interval '4 minutes', '${T}'::timestamptz + interval '4 minutes');
 UPDATE public.messages SET status = 'sent', status_updated_at = '${T}'::timestamptz + interval '10 minutes'
   WHERE contact_id = '${C_PENDENTE}' AND sender = 'agent';
 ${probe('pendente', C_PENDENTE)}
@@ -305,9 +294,9 @@ ${probe('pendente', C_PENDENTE)}
 test('retentativa apos falha mede o tempo real ate a entrega (created 2min, failed, sent 11min)', () => {
   const rows = runScenario(`
 INSERT INTO public.contacts (id) VALUES ('${C_RETENTATIVA}');
-INSERT INTO public.messages (contact_id, sender, agent_id, status, created_at, status_updated_at) VALUES
-  ('${C_RETENTATIVA}', 'contact', NULL, 'delivered', '${T}'::timestamptz, '${T}'::timestamptz),
-  ('${C_RETENTATIVA}', 'agent', '44444444-4444-4444-4444-444444444444', 'sending', '${T}'::timestamptz + interval '2 minutes', '${T}'::timestamptz + interval '2 minutes');
+INSERT INTO public.messages (contact_id, sender, status, created_at, status_updated_at) VALUES
+  ('${C_RETENTATIVA}', 'contact', 'delivered', '${T}'::timestamptz, '${T}'::timestamptz),
+  ('${C_RETENTATIVA}', 'agent', 'sending', '${T}'::timestamptz + interval '2 minutes', '${T}'::timestamptz + interval '2 minutes');
 UPDATE public.messages SET status = 'failed', status_updated_at = '${T}'::timestamptz + interval '2 minutes'
   WHERE contact_id = '${C_RETENTATIVA}' AND sender = 'agent';
 UPDATE public.messages SET status = 'sending', status_updated_at = '${T}'::timestamptz + interval '2 minutes'
@@ -325,9 +314,9 @@ ${probe('retentativa', C_RETENTATIVA)}
 test('resposta dentro do prazo continua dentro do prazo (created 1min, sent 3min)', () => {
   const rows = runScenario(`
 INSERT INTO public.contacts (id) VALUES ('${C_DIRETO}');
-INSERT INTO public.messages (contact_id, sender, agent_id, status, created_at, status_updated_at) VALUES
-  ('${C_DIRETO}', 'contact', NULL, 'delivered', '${T}'::timestamptz, '${T}'::timestamptz),
-  ('${C_DIRETO}', 'agent', '44444444-4444-4444-4444-444444444444', 'sent', '${T}'::timestamptz + interval '1 minute', '${T}'::timestamptz + interval '3 minutes');
+INSERT INTO public.messages (contact_id, sender, status, created_at, status_updated_at) VALUES
+  ('${C_DIRETO}', 'contact', 'delivered', '${T}'::timestamptz, '${T}'::timestamptz),
+  ('${C_DIRETO}', 'agent', 'sent', '${T}'::timestamptz + interval '1 minute', '${T}'::timestamptz + interval '3 minutes');
 ${probe('direto', C_DIRETO)}
   `);
   assert.equal(rows.get('direto_at'), '2026-10-06 12:03:00',

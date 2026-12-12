@@ -30,7 +30,7 @@ container_name="zapp-talkx-e27-replay-$RANDOM-$$"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-talkx-e27-replay-[0-9]+-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM
@@ -83,7 +83,7 @@ psql_test --single-transaction < "$segunda" >/dev/null \
   || fail 'A: 20260927570000 sozinha nao aplicou (esperava aplicar: a falha depende da irma)'
 [[ "$(tabelas_na_publicacao)" == 'talkx_campaign_events,talkx_segments,talkx_templates' ]] \
   || fail "A: publicacao inesperada apos a segunda sozinha: $(tabelas_na_publicacao)"
-docker rm -f -v "$container_name" >/dev/null
+docker rm -f "$container_name" >/dev/null
 
 # ---- B) as duas em ordem: a segunda falha em 42710 --------------------------------
 subir_pg
@@ -102,7 +102,7 @@ alvos() { grep -oE 'ADD TABLE public\.[a-z_]+' "$1" | sed 's/ADD TABLE //' | sor
 publicadas="$(tabelas_na_publicacao)"
 [[ "$publicadas" == 'talkx_campaign_events,talkx_segments,talkx_templates' ]] \
   || fail "C: publicacao incompleta apos os dois arquivos: $publicadas"
-docker rm -f -v "$container_name" >/dev/null
+docker rm -f "$container_name" >/dev/null
 
 # ---- D) arquivo arquivado fora do allowlist + classificador do replay --------------
 python3 - "$allowlist" "$segunda" <<'PY'

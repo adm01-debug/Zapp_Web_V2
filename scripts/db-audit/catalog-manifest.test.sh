@@ -8,7 +8,7 @@ TMP_DIR="$(mktemp -d /tmp/zapp-v2-catalog-manifest-test.XXXXXX)"
 cleanup() {
   case "$CONTAINER" in
     zapp-v2-catalog-manifest-test-[0-9]*)
-      docker rm -f -v -- "$CONTAINER" >/dev/null 2>&1 || true
+      docker rm -f -- "$CONTAINER" >/dev/null 2>&1 || true
       ;;
   esac
   case "$TMP_DIR" in

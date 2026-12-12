@@ -181,4 +181,3 @@ Procedimento:
 - [ ] `DEPLOY_FUNCTIONS_TOKEN` — se criado, ainda tem escopo mínimo (`contents:write` apenas)?
 - [ ] `DOCKERHUB_TOKEN` / `DOCKERHUB_USER` — token ativo no Docker Hub?
 - [ ] Secrets listados em `github_list_actions_secrets` vs. secrets referenciados nos workflows — há orfãos?
-- [ ] `EVOLUTION_API_KEY`/`EVOLUTION_INSTANCE_TOKEN` — ver `docs/runbooks/evolution-go.md` (procedimento e cadência trimestral, fora deste arquivo por envolver a VPS Hostinger, não só o Actions)

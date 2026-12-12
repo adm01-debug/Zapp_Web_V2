@@ -652,7 +652,7 @@ if (a[0] === 'run') {
   assert.equal(final.find((c) => c.id === 'c1').img, 'paralelo-de-outra-sessao');
   const destrutivas = chamadas.filter((l) => /^(stop|rm|kill)\b/.test(l));
   assert.ok(
-    destrutivas.some((l) => /^rm -f -v c2$/.test(l)),
+    destrutivas.some((l) => /^rm -f c2$/.test(l)),
     chamadas.join('\n')
   );
   assert.ok(

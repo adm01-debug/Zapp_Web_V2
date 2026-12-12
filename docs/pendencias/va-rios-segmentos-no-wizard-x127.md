@@ -28,14 +28,6 @@ Vários segmentos no wizard.
 
 Falta nada de UI ou banco; o que estava pendente era o CTA, que entrou no X119.
 
-## Correção de 02/12/2026 — a volta não estava ligada
-
-A leitura ao reabrir uma campanha também tinha bug: `public.talkx_campaigns` não tem coluna `segment_ids`,
-então `useCampaignEditor.ts:471` caía sempre no `segment_id` singular e reabrir uma campanha de 3 segmentos
-mostrava 1 — salvar de novo apagava os outros 2. Fechado junto com o X057: a query de campanhas
-(`src/hooks/integrations/useTalkX.ts:284`) passou a pedir o embed `talkx_campaign_segments(segment_id, position)`
-e `comSegmentIdsDoEmbed` (`useTalkX.ts:128`) deriva a lista na ordem de `position`. Prova e testes no doc do X057.
-
 ## Camadas afetadas
 
 UI

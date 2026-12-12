@@ -20,7 +20,7 @@ migration_x074="$repo_root/supabase/migrations/20261205231000_x074_heatmap_hora_
 postgres_image="${X074_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="x074-heatmap-test-$$"
 
-cleanup() { if [ -n "${X074_KEEP:-}" ]; then docker rename "$container_name" x074dbg 2>/dev/null || true; else docker rm -f -v "$container_name" >/dev/null 2>&1 || true; fi; }
+cleanup() { if [ -n "${X074_KEEP:-}" ]; then docker rename "$container_name" x074dbg 2>/dev/null || true; else docker rm -f "$container_name" >/dev/null 2>&1 || true; fi; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 pass() { printf 'PASS: %s\n' "$1"; }

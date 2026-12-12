@@ -20,7 +20,7 @@ tmp_dir="$(mktemp -d)"
 cleanup() {
   rm -rf "$tmp_dir"
   if [[ "$container_name" =~ ^zapp-v2-queues-dist-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

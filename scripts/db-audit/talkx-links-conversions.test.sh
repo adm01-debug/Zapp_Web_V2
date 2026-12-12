@@ -40,7 +40,7 @@ CAMPAIGN_OTHER="cccccccc-0000-4000-8000-000000000003"      # draft, dono AGENT
 
 cleanup() {
   if [[ "$pg_name" =~ ^zapp-talkx-links-conv-[0-9]+$ ]]; then
-    docker rm -f -v "$pg_name" >/dev/null 2>&1 || true
+    docker rm -f "$pg_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

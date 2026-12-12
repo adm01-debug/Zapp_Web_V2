@@ -11,7 +11,7 @@ psql_q() { psql_test -Atqc "$1"; }
 
 test_password='ti_test_only'
 cid="ti-$RANDOM$RANDOM"
-cleanup() { if [[ "$cid" =~ ^ti-[0-9]+$ ]]; then docker rm -f -v "$cid" >/dev/null 2>&1 || true; fi; }
+cleanup() { if [[ "$cid" =~ ^ti-[0-9]+$ ]]; then docker rm -f "$cid" >/dev/null 2>&1 || true; fi; }
 trap cleanup EXIT INT TERM
 
 command -v docker >/dev/null 2>&1 || fail 'sem docker'

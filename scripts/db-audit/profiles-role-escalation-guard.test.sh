@@ -34,7 +34,7 @@ scope_migration="$migrations/20261011003025_fecha_get_profile_role_for_check.sql
 postgres_image="${PROFILES_ESCALATION_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="profiles-escalation-test-$$"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 pass() { printf 'PASS: %s\n' "$1"; }
@@ -67,7 +67,7 @@ start_postgres() {
   # O runner pode reportar o PostgreSQL pronto um instante antes do container reiniciar.
   # Exige duas sondagens boas e repete SO o bootstrap descartavel; falha de SQL nunca repete.
   for attempt in 1 2 3; do
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_image" >/dev/null; then
       printf 'WARN: container PostgreSQL nao subiu (tentativa %s/3)\n' "$attempt" >&2
       continue

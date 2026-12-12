@@ -54,7 +54,7 @@ pass() { printf '[PASS] %s\n' "$1"; }
 cid="talkx-x031-$RANDOM$RANDOM"
 cleanup() {
   if [[ "$cid" =~ ^talkx-x031-[0-9]+$ ]]; then
-    docker rm -f -v "$cid" >/dev/null 2>&1 || true
+    docker rm -f "$cid" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

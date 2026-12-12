@@ -49,51 +49,6 @@
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-a8de42714ed33753",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/slaesc-aviso-escalonar.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/slaesc-aviso-escalonar.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-1c1403253d2ec2cd",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/sla-alert-events-servidor.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/sla-alert-events-servidor.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-a10908d650b0201d",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/dash021-desfecho-resolucao.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/dash021-desfecho-resolucao.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "rb007-promo-tarefas-vendor",
       "kind": "test",
       "files": [
@@ -126,38 +81,6 @@
         "manual"
       ],
       "reason": "Guarda do legado F32 do Multiplix; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
-    },
-    {
-      "id": "csat-nota-nao-reabre-conversa",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Guarda da regra do CSAT: a nota 1..5 a um convite aberto nao reabre a conversa; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
-    },
-    {
-      "id": "sla-autoria-evento",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/sla-autoria-evento.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/sla-autoria-evento.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Guarda do DASH-022: a última migration das RPCs de SLA de 1ª resposta mantém a autoria pelo evento de atribuição; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
     },
     {
       "id": "x051-guarda-kit",
@@ -1478,22 +1401,6 @@
         "node",
         "--test",
         "scripts/ci/tailwind-classes-de-token.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-7541245a23ecc454",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/dashboard-contact-counts-myactive.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/dashboard-contact-counts-myactive.unit.mjs"
       ],
       "triggers": [
         "manual"
@@ -6048,21 +5955,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-3f9c2a1b7d5e84c0",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/sincronizar-promessas-atendente.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/sincronizar-promessas-atendente.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-7f774c7b14034aa5",
       "kind": "legacy",
       "files": [
@@ -6071,6 +5963,21 @@
       "manual": [
         "sh",
         "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-3f9c2a1b7d5e84c0",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sincronizar-promessas-atendente.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sincronizar-promessas-atendente.test.sh"
       ],
       "triggers": [
         "manual"

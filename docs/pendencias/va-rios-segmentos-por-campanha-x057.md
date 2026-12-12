@@ -57,13 +57,3 @@ depois dela:
 Provas: `scripts/db-audit/talkx-campaign-segments.test.sh` (X057a estrutural) e
 `scripts/db-audit/talkx-campaign-segments-rpc.test.sh` (X057b: ordem, teto de 10, dedupe com 19
 destinatarios e primeiro segmento por contato) ? ambos 7/7 verdes.
-
-## Correção de 02/12/2026 — a volta não estava ligada
-
-A entrega de 05/12 acima cobre a **ida** (salvar vários segmentos). Faltava a **volta**: `public.talkx_campaigns`
-não tem coluna `segment_ids`, então reabrir uma campanha de 3 segmentos mostrava 1 — salvar de novo apagava
-os outros 2 (`useCampaignEditor.ts:471` caía no `segment_id` singular). Fechado junto com este item: a query
-de campanhas (`src/hooks/integrations/useTalkX.ts:284`) passou a pedir o embed
-`talkx_campaign_segments(segment_id, position)` e `comSegmentIdsDoEmbed` (`useTalkX.ts:128`) deriva a lista
-na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids ?? ...`. Prova:
-`src/hooks/integrations/__tests__/useTalkX.segmentosDaCampanha.test.tsx`.

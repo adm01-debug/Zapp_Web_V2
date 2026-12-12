@@ -1,8 +1,6 @@
 # Evolution GO (WhatsApp) — referência para agentes
 
 Ler quando mexer em conexão WhatsApp, QR Code, edge `evolution-api` ou na VPS da Evolution.
-Rotação de `EVOLUTION_API_KEY`/`EVOLUTION_INSTANCE_TOKEN` e restart dos containers (com
-checklist pós-restart): `docs/runbooks/evolution-go.md` (issue #380).
 
 | O que | Valor |
 |---|---|

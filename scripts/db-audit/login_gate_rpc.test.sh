@@ -35,7 +35,7 @@ fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-login-gate-test-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

@@ -15,7 +15,7 @@ Webhook CALL completo + mapa de motivos.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: offer/accept/terminate idempotente; mapa → end_reason
 - **Existe hoje** (evidência da auditoria): T25/T26 feitos: _shared/evolution-webhook-handlers.ts + migration 20261002531230 (direção) + 20261004172554 (fecha overload)
-- **Falta**: Completar motivos de término e reenvio (reverificado 10/12/2026 — confirmado: handleCallEvent nunca passa p_end_reason à RPC record_incoming_call_event; CALL_STATUS_MAP colapsa reject/timeout em 'missed' e ended/terminate em 'ended', perdendo a distinção antes de chegar ao banco. As 12 linhas whatsapp/timeout em produção vêm do varredor de manutenção close_stale_calls, não do evento real. Mapear ended/terminate para completed/cancelled/cancelled_remote é ambíguo (o provedor não diz quem desligou) — decisão de negócio que afeta métricas de Telefonia WhatsApp se errada. Duplicata byte-a-byte de E051.)
+- **Falta**: Completar motivos de término e reenvio
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

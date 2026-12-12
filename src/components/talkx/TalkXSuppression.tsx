@@ -6,7 +6,6 @@ import { fromTable } from '@/lib/supabaseHelpers';
 import { escapeOrFilterValue } from '@/lib/postgrestFilters';
 import { useDebounce } from '@/hooks/performance/useTimingHooks';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 // X181: "Ver contato" usa o mesmo mecanismo de produto que as Tarefas e o
 // Catálogo já usam (evento `open-contact-chat` + view do inbox). O TalkXView
 // pode sobrescrever passando `onOpenContact`.
@@ -343,9 +342,6 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // E53 — importar/exportar a lista em CSV (o inventário marcava só o "Adicionar"
   // individual; quem chega com planilha de opt-outs não tinha por onde entrar).
   const [showImport, setShowImport] = useState(false);
-  // X183 — exportar a lista expõe telefones; mesma guarda de LGPD que os outros
-  // exports do Talk X (TalkXTemplates, TalkXCampaignReport).
-  const { canDownload } = useDownloadPermission();
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
@@ -781,9 +777,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             <RailAction icon={History} color="blue" title="Histórico da supressão" subtitle="Expirados e quem saiu da lista" onClick={() => setShowLedger(true)} />
             {/* E53 — planilha: importar em massa e levar a lista para auditar. */}
             <RailAction icon={FileInput} color="blue" title="Importar lista" subtitle="Planilha CSV de telefones" onClick={() => setShowImport(true)} />
-            {canDownload && (
-              <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV dos suprimidos de hoje" onClick={exportarLista} />
-            )}
+            <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV dos suprimidos de hoje" onClick={exportarLista} />
           </div>
         </RailCard>
 

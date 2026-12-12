@@ -15,7 +15,7 @@ Hardening de SSH e firewall da VPS Hostinger (fechar 32771/48592).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Gate
 - **Existe hoje** (evidência da auditoria): —
-- **Falta**: Conferência na VPS (reverificado 10/12/2026 — 100% infraestrutura da VPS Hostinger (SSH/firewall, fechar portas 32771/48592) — não há MCP HOSTINGER disponível nesta sessão para conferir ou corrigir, e seria ação destrutiva em infra de produção (hospeda a Evolution GO) sem o dono. Reauditoria de 05/12/2026 confirma o mesmo bloqueio.)
+- **Falta**: Conferência na VPS
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

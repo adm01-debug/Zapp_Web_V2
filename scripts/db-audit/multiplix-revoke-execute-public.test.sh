@@ -24,7 +24,7 @@ container_name="zapp-v2-multiplix-revoke-test-$$"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-multiplix-revoke-test-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM
@@ -93,7 +93,7 @@ expect_perm_denied() {
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
     if ! docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null; then
       printf 'WARN: PostgreSQL container failed to start (attempt %s/3)\n' "$attempt" >&2
       continue

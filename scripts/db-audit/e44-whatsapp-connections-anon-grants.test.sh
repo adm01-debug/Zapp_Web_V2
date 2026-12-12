@@ -27,7 +27,7 @@ passed=0
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-e44-grants-test-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

@@ -170,7 +170,7 @@ function fixture(t, { previous = ['postgres', 'existing_role'], current = [...pr
   const calls = () => fs.existsSync(callsFile) ? fs.readFileSync(callsFile, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line)) : [];
   return { dir, stateDir, marker, rolesFile, executable, run, calls,
     state: () => JSON.parse(fs.readFileSync(stateFile, 'utf8')),
-    cleanup: () => run(SHIM, ['rm', '-f', '-v', 'fixture']),
+    cleanup: () => run(SHIM, ['rm', '-f', 'fixture']),
   };
 }
 
@@ -209,7 +209,7 @@ test('shim não repete remoção de roles quando cleanup é chamado novamente', 
   f.cleanup(); // Sem estado, mantém o fallback já existente para o Docker real (aqui simulado).
   assert.equal(f.calls().filter(c => c.sql).length, sqlBefore);
   assert.deepEqual(f.state().roles, ['postgres', 'existing_role']);
-  assert.deepEqual(f.calls().at(-1).docker, ['rm', '-f', '-v', 'fixture']);
+  assert.deepEqual(f.calls().at(-1).docker, ['rm', '-f', 'fixture']);
 });
 
 test('shim sem roles novos preserva todos os roles anteriores', t => {
@@ -240,7 +240,7 @@ test('shim não cria banco nem snapshot enganoso quando a consulta inicial de ro
 
 test('shim preserva estado e roles se a listagem atual falha, permitindo nova limpeza', t => {
   const f = fixture(t);
-  const result = f.run(SHIM, ['rm', '-f', '-v', 'fixture'], { REVIEW_FAIL_ROLE_QUERY: '1' });
+  const result = f.run(SHIM, ['rm', '-f', 'fixture'], { REVIEW_FAIL_ROLE_QUERY: '1' });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /falha.*listar.*roles/i);
   assert.deepEqual(f.state().roles, ['postgres', 'existing_role', 'new_role']);
@@ -256,7 +256,7 @@ test('shim captura e usa o snapshot da mesma invocação sem atingir outro banco
   const before = f.state();
   assert.equal(f.run(SHIM, ['run', '--name', 'fixture-next']).status, 0);
   assert.deepEqual(fs.readFileSync(path.join(f.stateDir, 'fixture-next.roles'), 'utf8').trim().split('\n').sort(), [...before.roles].sort());
-  assert.equal(f.run(SHIM, ['rm', '-f', '-v', 'fixture-next']).status, 0);
+  assert.equal(f.run(SHIM, ['rm', '-f', 'fixture-next']).status, 0);
   assert.deepEqual(f.state(), before);
 });
 
@@ -270,7 +270,7 @@ test('shim propaga falha do CREATE DATABASE sem shimid e preserva estado para li
   assert.deepEqual(f.state(), before);
   assert.equal(fs.readFileSync(path.join(f.stateDir, 'fixture-next.db'), 'utf8'), 'shim_fixture_next');
   assert.deepEqual(fs.readFileSync(path.join(f.stateDir, 'fixture-next.roles'), 'utf8').trim().split('\n').sort(), [...before.roles].sort());
-  assert.equal(f.run(SHIM, ['rm', '-f', '-v', 'fixture-next']).status, 0);
+  assert.equal(f.run(SHIM, ['rm', '-f', 'fixture-next']).status, 0);
   assert.deepEqual(f.state(), before);
 });
 

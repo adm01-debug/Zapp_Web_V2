@@ -15,7 +15,7 @@
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: E2E
 - **Existe hoje** (evidência da auditoria): verificados "por leitura de código"
-- **Falta**: E2E (reverificado 10/12/2026 — gap real confirmado — mesma lacuna de FID-53/360-54. Bloqueio adicional de ambiente: o conjunto local seedado (`VITE_ZAPP_LOCAL_SUPABASE_*` + `supabase start` + fixtures nas 8 abas) não existe neste sandbox (`supabase` CLI não instalada) nem no CI (e2e-logado.yml não sobe esse stack) — sem ele, qualquer E2E novo quebraria na autenticação antes do primeiro clique. Duplicata de 360-54/FID-53.)
+- **Falta**: E2E
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -34,7 +34,7 @@ M_COLEGA='20000000-0000-0000-0000-0000000000d2'   # mensagem do contato C_COLEGA
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-message-reactions-autoria-[0-9]+-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT
@@ -115,7 +115,7 @@ PY
 
 # ── container descartavel ─────────────────────────────────────────────────────────────
 for attempt in 1 2 3; do
-  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+  docker rm -f "$container_name" >/dev/null 2>&1 || true
   if docker run -d --name "$container_name" -e POSTGRES_PASSWORD=autoria_test_only "$postgres_image" >/dev/null 2>&1; then
     ready=false
     ready_checks=0

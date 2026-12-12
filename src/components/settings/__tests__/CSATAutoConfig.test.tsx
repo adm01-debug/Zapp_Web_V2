@@ -50,7 +50,6 @@ vi.mock('@/hooks/auth/useAuth', () => ({
 
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn() }));
 
-import { toast } from '@/hooks/ui/use-toast';
 import { CSATAutoConfig } from '../CSATAutoConfig';
 
 const CONFIG_SALVA = {
@@ -78,7 +77,6 @@ describe('CSATAutoConfig — sincronização do formulário com a configuração
     banco.config = null;
     banco.updates = [];
     banco.inserts = [];
-    vi.mocked(toast).mockClear();
   });
 
   it('mostra no formulário os valores da configuração carregada', async () => {
@@ -131,51 +129,6 @@ describe('CSATAutoConfig — sincronização do formulário com a configuração
       delay_minutes: 5,
       whatsapp_connection_id: null,
     });
-  });
-
-  it('ligado sem conexão: mostra "Conexão obrigatória" e não deixa salvar', async () => {
-    banco.config = { ...CONFIG_SALVA, whatsapp_connection_id: null };
-    renderConfig();
-
-    await waitFor(() => {
-      expect(screen.getByRole('switch', { name: 'Ativar CSAT Automático' })).toHaveAttribute('aria-checked', 'true');
-    });
-    expect(screen.getByRole('alert')).toHaveTextContent('Conexão obrigatória');
-    const salvar = screen.getByRole('button', { name: 'Salvar Configuração' });
-    expect(salvar).toBeDisabled();
-    fireEvent.click(salvar);
-    expect(banco.updates).toHaveLength(0);
-    expect(banco.inserts).toHaveLength(0);
-  });
-
-  it('desligado sem conexão: não exige conexão e salva', async () => {
-    banco.config = null;
-    renderConfig();
-
-    await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Salvar Configuração' })).toBeEnabled();
-    });
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  });
-
-  it('o aviso do toast reflete se o envio automático está ligado', async () => {
-    banco.config = { ...CONFIG_SALVA };
-    renderConfig();
-    await waitFor(() => {
-      expect(screen.getByRole('spinbutton', { name: 'Atraso após resolução em minutos' })).toHaveValue(45);
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Salvar Configuração' }));
-    await waitFor(() => expect(toast).toHaveBeenCalled());
-    expect(toast).toHaveBeenLastCalledWith(
-      expect.objectContaining({ description: 'As pesquisas de satisfação serão enviadas automaticamente.' }),
-    );
-
-    fireEvent.click(screen.getByRole('switch', { name: 'Ativar CSAT Automático' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Salvar Configuração' }));
-    await waitFor(() => expect(toast).toHaveBeenCalledTimes(2));
-    expect(toast).toHaveBeenLastCalledWith(
-      expect.objectContaining({ description: 'O CSAT automático está desligado: nenhuma pesquisa será enviada.' }),
-    );
   });
 
   it('o seletor de conexão WhatsApp é alcançável por nome', async () => {

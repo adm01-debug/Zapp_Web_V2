@@ -100,14 +100,8 @@ export function useCSAT(period: 'today' | 'week' | 'month' = 'month') {
 
   const submitSurvey = useMutation<void, Error, { contact_id: string; agent_id?: string; rating: number; feedback?: string }>({
     mutationFn: async (data) => {
-      const agora = new Date().toISOString();
       const { error } = await supabase.from('csat_surveys').insert({
         contact_id: data.contact_id,
-        // Nota digitada ja nasce respondida: sem isto o default do banco ('scheduled',
-        // send_at = now()) a poria na fila do csat-dispatch como convite devido.
-        status: 'responded',
-        send_at: agora,
-        responded_at: agora,
         // agent_id e anulavel no banco (convite sem agente definido): sem cast.
         agent_id: data.agent_id ?? null,
         rating: data.rating,

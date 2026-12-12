@@ -28,7 +28,7 @@ tmp_dir="$(mktemp -d "$tmp_parent/zapp-v2-sched-whisper-rls.XXXXXX")"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-sched-whisper-rls-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
   case "$tmp_dir" in
     "$repo_root"/.tmp/zapp-v2-sched-whisper-rls.*) rm -rf -- "$tmp_dir" ;;

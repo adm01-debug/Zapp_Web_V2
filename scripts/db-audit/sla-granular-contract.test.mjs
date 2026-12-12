@@ -143,7 +143,7 @@ function lastDefiningFile(name) {
 
 before(() => {
   try {
-    docker(['rm', '-f', '-v', CONTAINER]); // limpa resto de uma execucao anterior, se houver
+    docker(['rm', '-f', CONTAINER]); // limpa resto de uma execucao anterior, se houver
   } catch {
     // container inexistente
   }
@@ -219,7 +219,7 @@ CREATE UNIQUE INDEX ux_conversation_sla_open_per_contact
 
 after(() => {
   try {
-    docker(['rm', '-f', '-v', CONTAINER]);
+    docker(['rm', '-f', CONTAINER]);
   } catch {
     // container ja removido
   }

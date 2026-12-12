@@ -15,7 +15,7 @@ Painel de monitoramento da distribuição e alertas de fallback.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Dashboard + alertas (% fila manual, % round-robin)
 - **Existe hoje** (evidência da auditoria): nada
-- **Falta**: Tudo (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: nenhum log/coluna grava qual algoritmo de atribuição (manual vs round-robin) venceu por conversa; `queues.distribution` só tem round_robin/least_busy/skill, sem 'manual'. Decisão do dono: (1) definir métrica de "fila manual" sem dado de log hoje (proxy vs. nova coluna/tabela — DDL de produção) e (2) escolher o(s) limiar(es) que disparam alerta.)
+- **Falta**: Tudo
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

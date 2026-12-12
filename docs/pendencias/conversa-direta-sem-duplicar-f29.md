@@ -1,6 +1,6 @@
 # F29 — Conversa direta sem duplicar
 
-- **Estado**: IMPLEMENTADO (10/12/2026) — reverificado nesta sessão
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -15,7 +15,7 @@ Conversa direta sem duplicar.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Par ordenado + ON CONFLICT
 - **Existe hoje** (evidência da auditoria): find_or_create_direct_conversation insere sem par (20261003272707:607-610); corrida possível
-- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): DB oficial (tnnnlkbymytvtqngbbqh), pg_get_functiondef(public.find_or_create_direct_conversation) ao vivo = grava par ordenado direct_member_a/b + "INSERT ... ON CONFLICT (direct_member_a, direct_member_b) WHERE type='direct' DO NOTHING"; índice único…
+- **Falta**: Restaurar par/UPSERT
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

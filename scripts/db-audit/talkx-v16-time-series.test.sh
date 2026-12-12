@@ -10,7 +10,7 @@ psql_test() { docker exec -i "$cid" psql -X -q -v ON_ERROR_STOP=0 -U postgres -d
 
 test_password='talkx_v16_test_only'
 cid="talkx-v16-$RANDOM$RANDOM"
-cleanup() { if [[ "$cid" =~ ^talkx-v16-[0-9]+$ ]]; then docker rm -f -v "$cid" >/dev/null 2>&1 || true; fi; }
+cleanup() { if [[ "$cid" =~ ^talkx-v16-[0-9]+$ ]]; then docker rm -f "$cid" >/dev/null 2>&1 || true; fi; }
 trap cleanup EXIT INT TERM
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'

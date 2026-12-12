@@ -14,7 +14,7 @@ postgres_image="${TALKX_SEGMENT_HEALTH_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="seghealth-$$"
 test_password="seghealth"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 pass() { printf 'PASS: %s\n' "$1"; }
@@ -35,7 +35,7 @@ expect_error() {
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
     docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null || continue
     for _ in $(seq 1 20); do
       docker exec "$container_name" psql -X -U postgres -d postgres -Atqc 'SELECT 1' >/dev/null 2>&1 && return 0

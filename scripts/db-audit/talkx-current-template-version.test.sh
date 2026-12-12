@@ -65,7 +65,7 @@ containers=()
 cleanup() {
   local c
   for c in "${containers[@]:-}"; do
-    if [[ "$c" =~ ^talkx-ctv-[0-9]+$ ]]; then docker rm -f -v "$c" >/dev/null 2>&1 || true; fi
+    if [[ "$c" =~ ^talkx-ctv-[0-9]+$ ]]; then docker rm -f "$c" >/dev/null 2>&1 || true; fi
   done
   if [[ -n "$work_dir" && "$work_dir" == "$tmp_dir"/talkx-ctv-mut.* ]]; then
     rm -rf -- "$work_dir"

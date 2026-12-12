@@ -1,6 +1,6 @@
 # ARQ-49 — E2E logado da aba Arquivos no CI
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.1 Arquivos — redesign 50 etapas (01/10) e "Próximos passos"
 
@@ -15,7 +15,7 @@ E2E logado da aba Arquivos no CI.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Spec no e2e-logado.yml com contato E2E seedado
 - **Existe hoje** (evidência da auditoria): e2e/files-tab.spec.ts:113-120 test.skip(!CONJUNTO_LOCAL) — só roda com banco local; fixture de produção (migration 20261003182707) não é usada
-- **Falta**: ~~Decidir: prova local obrigatória no portão (zapp-verify) ou job dedicado~~ — já roda hoje: `e2e/files-tab.spec.ts` tem uma 2ª suíte ("prova local autenticada", gate `CONJUNTO_LOCAL`) que fica sempre `true` no backend descartável do e2e-isolated (`scripts/e2e-isolated/stack.mjs` seta as envs sem condição); os 3 shards `authenticated-N-of-3` de `.github/workflows/e2e-logado.yml` semeiam o fixture e rodam a spec dentro do projeto `chromium-authenticated`. Confirmado em produção: run do workflow "E2E logado" (main, 09/12/2026, conclusion=success) com artefato do shard 2 cobrindo a aba Arquivos.
+- **Falta**: Decidir: prova local obrigatória no portão (zapp-verify) ou job dedicado
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

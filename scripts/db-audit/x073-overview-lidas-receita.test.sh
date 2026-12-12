@@ -21,7 +21,7 @@ migration_x073="$repo_root/supabase/migrations/20261205230000_x073_overview_lida
 postgres_image="${X073_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="x073-overview-test-$$"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 pass() { printf 'PASS: %s\n' "$1"; }

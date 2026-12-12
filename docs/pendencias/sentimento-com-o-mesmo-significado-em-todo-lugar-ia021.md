@@ -1,6 +1,6 @@
 # IA-021 — Sentimento com o mesmo significado em todo lugar
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Sentimento com o mesmo significado em todo lugar.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Vocabulário canônico em análise, contato, churn, alerta e CRM
 - **Existe hoje** (evidência da auditoria): Normalização em useAIStats.ts:84-95, useRecentSentimentAlerts.ts:35-60; CRMAutoSync manda ao CRM positive/negative/neutral por palavra-chave (src/components/inbox/CRMAutoSync.tsx:29-44) e neutral fixo (:110)
-- **Falta**: ~~Sync do CRM usar a análise canônica~~ — código citado pela auditoria (CRMAutoSync.tsx keyword matching + neutral fixo) não existe mais (PR #2156, 21/10) — quem enfileira é o trigger trg_enqueue_crm_sync_from_closure, sem fabricar default. ai_sentiment só é escrito via normalizeSentiment() canônico; sentimentForExternalCrm() traduz pt-BR→EN só na fronteira. Testes: 11/11 passaram.
+- **Falta**: Sync do CRM usar a análise canônica
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

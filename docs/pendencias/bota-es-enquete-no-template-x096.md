@@ -1,6 +1,6 @@
 # X096 — Botões/enquete no template
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: CONCLUÍDO (06/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -31,7 +31,7 @@ Botões/enquete no template.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Editor interativo
 - **Existe hoje** (evidência da auditoria): TalkXInteractiveEditor.tsx:26-28 sem import
-- **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação) / 3 (escopo). A evidência do outro agente está correta quanto a UI do editor de template, às RPCs e à migration (confirmado em origin/main, HEAD dee4d1fe92, que contém bada3fac7e como ancestral): TalkXTemplateEditor.tsx:15,818-820 e…
+- **Falta**: Montar + coluna
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

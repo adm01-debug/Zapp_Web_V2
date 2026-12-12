@@ -1,6 +1,6 @@
 # SL-149 — E2E fluxo de mensagens + runbook
 
-- **Estado**: IMPLEMENTADO (10/12/2026) — reverificado nesta sessão
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.7 Segunda leva — CI/DevOps, Performance e seleção infra/segurança (status do TSV é de 07/10; abaixo o estado no código)
 
@@ -15,7 +15,7 @@ E2E fluxo de mensagens + runbook.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: —
 - **Existe hoje** (evidência da auditoria): specs existem, mas só no e2e-logado (não conclui)
-- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): Doc de pendência (base 12/10) está defasado — diz "specs existem, mas só no e2e-logado (não conclui)", mas hoje isso já se resolveu em dois eixos: (1) E2E de UI real — e2e/messaging.spec.ts:40-62 e e2e/conversation.spec.ts abrem a conversa fixture, digitam e enviam via Enter,…
+- **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

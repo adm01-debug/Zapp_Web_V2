@@ -195,7 +195,7 @@ before(() => {
 });
 
 after(() => {
-  docker(['rm', '-f', '-v', CONTAINER]);
+  docker(['rm', '-f', CONTAINER]);
 });
 
 // O `pg_isready` responde durante o initdb, no socket temporario que o proprio

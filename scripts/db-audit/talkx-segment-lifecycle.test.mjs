@@ -197,7 +197,7 @@ before(() => {
 });
 
 after(() => {
-  docker(['rm', '-f', '-v', CONTAINER]);
+  docker(['rm', '-f', CONTAINER]);
 });
 
 const comoDono = (sql) => psqlOk(sql, { comoUsuario: DONO });

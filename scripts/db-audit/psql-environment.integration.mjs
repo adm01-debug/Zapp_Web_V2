@@ -122,6 +122,6 @@ process.exit(r.status ?? 1);
   console.error(`FAIL: disposable libpq integration at ${stage} (sensitive client diagnostics omitted)`);
   process.exitCode = 1;
 } finally {
-  if (started) spawnSync(resolverExecutavel('docker'), ['rm', '-f', '-v', container], { ...options, stdio: 'ignore' });
+  if (started) spawnSync(resolverExecutavel('docker'), ['rm', '-f', container], { ...options, stdio: 'ignore' });
   // Non-secret fixtures remain outside the repo. Every temporary pgpass was cleaned.
 }

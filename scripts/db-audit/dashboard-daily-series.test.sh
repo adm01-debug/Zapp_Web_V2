@@ -38,7 +38,7 @@ pass() { printf '[PASS] %s\n' "$1"; }
 cid="dashboard-daily-series-$RANDOM$RANDOM"
 cleanup() {
   if [[ "$cid" =~ ^dashboard-daily-series-[0-9]+$ ]]; then
-    docker rm -f -v "$cid" >/dev/null 2>&1 || true
+    docker rm -f "$cid" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

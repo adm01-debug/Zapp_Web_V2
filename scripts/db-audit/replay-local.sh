@@ -51,7 +51,7 @@ remover_nosso() {
   local dono
   dono=$(docker inspect --format "{{ index .Config.Labels \"$ROTULO_CHAVE\" }}" "$NOME" 2>/dev/null || true)
   if [ "$dono" = "$ROTULO_VALOR" ]; then
-    docker rm -f -v "$NOME" >/dev/null 2>&1 || true
+    docker rm -f "$NOME" >/dev/null 2>&1 || true
   fi
 }
 trap 'remover_nosso' EXIT

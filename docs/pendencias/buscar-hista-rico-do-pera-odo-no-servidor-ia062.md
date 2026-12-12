@@ -1,6 +1,6 @@
 # IA-062 — Buscar histórico do período no servidor
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3493
   - A edge `ai-conversation-analysis` busca no banco as mensagens do contato no período (cliente do usuário, RLS), em páginas de 100 até 200, sem apagadas, com os tetos de contexto (5000 por mensagem, 120000 no total, descartando as mais antigas) e CPF/CNPJ/cartão mascarados (`loadPeriodMessages` em `_shared/ai-conversation-pipeline.ts`).
   - O front, com período em dias (Hoje…90 dias) e contato, manda só `periodDays` + `periodStart` (meia-noite local, mesmo corte da tela); o botão não trava mais em "mínimo de 5" pelo que está carregado. Menos de 5 no período → 422 com mensagem em PT-BR.
   - Fora: "Qualquer data", "Última interação" e "Personalizado" continuam usando as mensagens carregadas na tela (o servidor não resolve esses recortes). Sem ensaio real em produção nesta entrega.
@@ -18,7 +18,7 @@ Buscar histórico do período no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Mensagens do período resolvidas no servidor com paginação
 - **Existe hoje** (evidência da auditoria): AIConversationAssistant filtra o array já carregado no chat; schema recebe mensagens do cliente (_shared/schemas.ts:121)
-- **Falta**: (revisto 10/12/2026) As duas primeiras lentes resistiram (depois de corrigir um falso negativo por clone shallow): PR #3493 merged_at=2026-12-01T06:17:13Z, base=main, merge_commit 676f3154bf... — `git merge-base --is-ancestor` confirma SIM contra origin/main (HEAD atual dee4d1fe92, após `git fetch…
+- **Falta**: Busca server-side por período
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

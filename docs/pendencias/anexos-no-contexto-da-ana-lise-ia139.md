@@ -22,7 +22,7 @@ Anexos no contexto da análise.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Incluir transcrições/extrações
 - **Existe hoje** (evidência da auditoria): MessageSchema preserva type/mediaUrl
-- **Falta**: Conteúdo extraído no contexto (reverificado 10/12/2026 — gap real confirmado em produção (SELECT ao vivo: 5365 áudios, 0 com transcrição; 1048 documentos, 0 com media_filename; 3 com caption — praticamente idêntico a 01/12/2026). PR #3613 (fechada sem merge, nunca revisada) já tentou a parte do webhook/transcrição. Decisão do dono: (a) extração de PDF exige coluna/pipeline novos (item 4 do próprio doc) e (b) sequenciar entre corrigir a transcrição automática (100% failed/pending) e o webhook de entrada da Evolution (caminho crítico de toda mensagem recebida) — nenhum dos dois isolado muda algo observável hoje.)
+- **Falta**: Conteúdo extraído no contexto
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

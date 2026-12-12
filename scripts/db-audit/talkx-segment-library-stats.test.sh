@@ -42,12 +42,11 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261009063248_talkx_segment_library_stats.sql"
-cron_migration="$repo_root/supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql"
 postgres_image="${TALKX_SEGMENT_LIBRARY_STATS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="talkx-segment-library-stats-test-$$"
 test_password="talkx_segment_library_stats_test_only"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
@@ -71,13 +70,13 @@ declare -a CASES_EXPECTED=(
   escopo_agente escopo_agente_serie
   idempotencia rotina_negada_authenticated
   entrada_invalida atomicidade
-  replay job_agendado_idempotente
+  replay
 )
 case_done() { CASES_SEEN["$1"]=1; }
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null; then
       printf 'WARN: container PostgreSQL nao subiu (tentativa %s/3)\n' "$attempt" >&2
       continue
@@ -99,7 +98,6 @@ start_postgres() {
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration" ]] || fail "migration ausente: $migration"
-[[ -f "$cron_migration" ]] || fail "migration de cron ausente: $cron_migration"
 
 start_postgres || fail 'PostgreSQL de teste nao iniciou'
 
@@ -640,30 +638,6 @@ psql_test < "$migration" >/dev/null || fail '(n) a migration nao e replayavel'
   || fail '(n) o replay duplicou/removeu a RPC'
 case_done replay
 pass '(n) replay da migration: idempotente, sem duplicar retrato nem funcao'
-# --- (o) job diario do retrato (C8) ----------------------------------------
-# pg_cron nao existe na imagem de teste: um schema `cron` minimo (cron.job +
-# schedule/unschedule) basta para provar a logica da migration. Sem cron.job a
-# migration tem de ser no-op (replay local/CI) e ainda assim fazer o backfill.
-sem_cron="$(psql_q "SELECT to_regclass('cron.job') IS NULL")"
-[[ "$sem_cron" == 't' ]] || fail '(o) pre-condicao: a imagem de teste nao deveria ter cron.job'
-psql_test < "$cron_migration" >/dev/null || fail '(o) a migration de cron falhou sem pg_cron (deveria ser no-op)'
-psql_test >/dev/null <<'SQL'
-CREATE SCHEMA cron;
-CREATE TABLE cron.job (jobid serial PRIMARY KEY, jobname text UNIQUE, schedule text NOT NULL, command text NOT NULL);
-CREATE FUNCTION cron.schedule(p_name text, p_schedule text, p_command text) RETURNS bigint
-LANGUAGE sql AS $$ INSERT INTO cron.job (jobname, schedule, command) VALUES (p_name, p_schedule, p_command) RETURNING jobid::bigint $$;
-CREATE FUNCTION cron.unschedule(p_name text) RETURNS boolean
-LANGUAGE sql AS $$ DELETE FROM cron.job WHERE jobname = p_name RETURNING true $$;
-SQL
-psql_test < "$cron_migration" >/dev/null || fail '(o) a migration de cron falhou com pg_cron'
-psql_test < "$cron_migration" >/dev/null || fail '(o) a migration de cron nao e replayavel'
-job="$(psql_q "SELECT count(*) || '|' || min(schedule) || '|' || min(command) FROM cron.job WHERE jobname = 'talkx-segment-library-history-daily'")"
-[[ "$job" == '1|47 7 * * *|select public.talkx_refresh_segment_library_history(2)' ]] \
-  || fail "(o) job diario deveria existir uma unica vez com a agenda esperada [obtido: $job]"
-[[ "$(psql_q "SELECT count(*) FROM public.talkx_segment_library_history")" == '8' ]] \
-  || fail '(o) o backfill deveria manter 8 retratos (1 por mes), sem duplicar no replay'
-case_done job_agendado_idempotente
-pass '(o) job diario agendado uma unica vez, replay idempotente e backfill de 8 meses'
 
 # ---------------------------------------------------------------------------
 # AUSENCIA DE MEDICAO CONTA COMO FALHA

@@ -30,7 +30,7 @@ function EmptyBlock({ icon: Icon, title, sub, action }: { icon: React.ElementTyp
 /** Lado direito do KPI hero quando não há dado: ícone + rótulo (mockup Satisfação). */
 function KpiEmptyAside({ icon: Icon, label }: { icon: React.ElementType; label: string }) {
   return (
-    <div className="flex flex-col items-center gap-1 w-[100px] text-muted-foreground">
+    <div className="flex flex-col items-center gap-1 w-[100px] text-muted-foreground/70">
       <Icon className="w-6 h-6" strokeWidth={1.6} />
       <span className="text-2xs text-center leading-tight">{label}</span>
     </div>

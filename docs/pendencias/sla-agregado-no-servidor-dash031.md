@@ -1,6 +1,6 @@
 # DASH-031 — SLA agregado no servidor
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -15,7 +15,7 @@ SLA agregado no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: RPC de agregação
 - **Existe hoje** (evidência da auditoria): Leitura paginada no cliente (useSLAMetrics.ts:84-110)
-- **Falta**: ~~RPC~~ — RPC sla_first_response_metrics já existe em produção (SECURITY INVOKER, agrega overall+byAgent no servidor); useSLAMetrics.ts já chama via RPC, sem paginação no cliente. Implementado via PR #3713 (migration 20261204091000), depois da auditoria. Testes: 8/8 passaram.
+- **Falta**: RPC
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -1,6 +1,6 @@
 # E28 — UI de criação por chamada única e monitoring por instância
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 
@@ -15,7 +15,7 @@ UI de criação por chamada única e monitoring por instância.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: QR, polling, badge
 - **Existe hoje** (evidência da auditoria): create-connection existe; falta badge/estado sem credencial e prova com 2 instâncias
-- **Falta**: ~~—~~ — criação por chamada única (reserva nome + cria na GO + persiste token no Vault, com rollback) já implementada; polling isolado por instância (generation+connectionId, R2-API-039); badge "Sem credencial" já renderizado (ConnectionCard.tsx) com estado gravado por connection-health-check (cron ativo a cada 5min). 2 conexões reais em produção com monitoramento ativo. Testes: 10/11 passaram (1 todo documentado).
+- **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

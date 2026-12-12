@@ -9,12 +9,6 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
   `04dff4dc-c6b1-4283-ac22-bd8639804759` ("[E2E] Contato de teste - nao apagar"). Sem eles,
   `talkx.spec.ts`, `conversation.spec.ts` e `messaging.spec.ts` falham.
 - A conexão `[E2E] Conexão WhatsApp Teste` (`instance_id = E2E_FIXTURE`) também é fixture — não apagar.
-- `talkx_campaigns.delivered_count` só muda por `record_talkx_recipient_receipt` (recibo `delivered`, mesma
-  transação do destinatário). Não chame `talkx_increment_delivered` (legada, não idempotente).
-- Texto de reserva de mensagem interativa: vale o helper TS da edge `talkx-send`; `talkx_campaign_send_payload`
-  é só espelho SQL. Ranking e KPIs de template: `talkx_template_library_stats`/`talkx_template_stats` (X091).
-- Histórico mensal dos KPIs da biblioteca de segmentos (`talkx_segment_library_history`): job diário
-  `talkx-segment-library-history-daily` (migration `20261209031400`).
 
 ## Contatos — critério de contato visível (decisão D4)
 

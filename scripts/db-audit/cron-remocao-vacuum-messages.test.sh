@@ -36,9 +36,9 @@ command -v docker >/dev/null || { echo "docker ausente"; exit 2; }
 [[ -f "$MIG" ]] || { echo "migration nao encontrada: $MIG"; exit 2; }
 [[ -f "$MIG_ESC" ]] || { echo "migration do escalonamento nao encontrada: $MIG_ESC"; exit 2; }
 
-docker rm -f -v "$NAME" >/dev/null 2>&1 || true
+docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" -e POSTGRES_PASSWORD=teste -e POSTGRES_DB=teste "$IMG" >/dev/null
-trap 'docker rm -f -v "$NAME" >/dev/null 2>&1 || true' EXIT
+trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
 
 # A imagem oficial sobe um servidor TEMPORARIO (so socket) e o derruba antes do
 # definitivo: `pg_isready` passa no temporario e o primeiro psql cai no shutdown ou no

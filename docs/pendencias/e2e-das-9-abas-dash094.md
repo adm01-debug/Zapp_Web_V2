@@ -17,7 +17,7 @@ E2E das 9 abas.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Fluxos por papel
 - **Existe hoje** (evidência da auditoria): Nenhum spec de dashboard em e2e/
-- **Falta**: Specs (reverificado 10/12/2026 — confirmado: suíte logada hoje loga só 1 usuário real por execução (role=supervisor, seed-suite.mjs:75-77) — não há login real de agente/admin para provar RLS por papel nas 9 abas. Estender para múltiplos logins reais toca fixtures compartilhadas por vários outros specs de RLS (conversation/messaging/DASH-010/navegacao-modulos) — risco de regressão nesses specs e de estourar o teto de 75min dos 3 shards. Decisão de arquitetura/custo de CI do dono, não bug de 3 linhas.)
+- **Falta**: Specs
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

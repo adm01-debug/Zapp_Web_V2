@@ -1,6 +1,6 @@
 # R2-INB-060 — Detalhes do arquivo após trocar de item
 
-- **Estado**: IMPLEMENTADO (10/12/2026) — reverificado nesta sessão
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.11 Reauditoria Inbox R2-INB (64 achados, 03/10) — funcionalidades que viraram "retirada honesta"
 
@@ -15,7 +15,7 @@ Detalhes do arquivo após trocar de item.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Reset do erro de imagem por item
 - **Existe hoje** (evidência da auditoria): FileDetailPanel.tsx:26 useState(false) sem reset; FilesTab.tsx:448 e :456 sem key por item
-- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): src/components/inbox/tabs/FileDetailPanel.tsx:65-70 — comentário cita literalmente "R2-INB-060" e troca o antigo `useState(false)` solto por `const [failedUrl, setFailedUrl] = useState&lt;string | null&gt;(null); const hasError = displayUrl !== '' &amp;&amp; failedUrl ===…
+- **Falta**: key={item.id}
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

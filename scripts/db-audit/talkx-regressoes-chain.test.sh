@@ -51,7 +51,7 @@ chain=(
   "20261002421230_talkx_audience_snapshot.sql"
 )
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 pass() { printf 'PASS: %s\n' "$1"; }
@@ -60,7 +60,7 @@ psql_q() { psql_test -Atqc "$1"; }
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null; then
       printf 'WARN: PostgreSQL container failed to start (attempt %s/3)\n' "$attempt" >&2
       continue

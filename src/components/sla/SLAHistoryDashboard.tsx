@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, RefreshCw, Target, Clock, Calendar, CheckCircle } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, RefreshCw, Target, Clock, Calendar } from 'lucide-react';
 import { useSLAHistory, HistoryPeriod } from '@/hooks/sla/useSLAHistory';
 import { cn } from '@/lib/utils';
 import { SLARateChart, SLAViolationsChart, SLABestWorstDays } from './SLACharts';
@@ -74,8 +74,6 @@ export const SLAHistoryDashboard = () => {
   const summaryCards = [
     { icon: Target, color: 'primary', label: 'Taxa SLA Geral', value: `${data.totals.overallSLARate.toFixed(1)}%`, extra: <TrendIndicator trend={data.trends.overall} label="vs período anterior" /> },
     { icon: Clock, color: 'warning', label: 'Violações 1ª Resposta', value: data.totals.firstResponseBreaches, extra: <TrendIndicator trend={data.trends.firstResponse} inverse label="vs período anterior" /> },
-    // DASH-021: o desfecho de resolução passou a ser gravado no fechamento da conversa.
-    { icon: CheckCircle, color: 'destructive', label: 'Violações Resolução', value: data.totals.resolutionBreaches, extra: <p className="text-sm text-muted-foreground mt-1">fechamentos fora do prazo</p> },
     { icon: Calendar, color: 'info', label: 'Total Conversas', value: data.totals.totalConversations, extra: <p className="text-sm text-muted-foreground mt-1">{data.totals.totalBreaches} violações totais</p> },
   ];
 

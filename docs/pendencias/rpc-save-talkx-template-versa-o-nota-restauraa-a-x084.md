@@ -1,6 +1,6 @@
 # X084 — RPC save_talkx_template (versão, nota, restauração)
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -15,7 +15,7 @@ RPC save_talkx_template (versão, nota, restauração).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: RPC única
 - **Existe hoje** (evidência da auditoria): Salvamento legado V26; RPC = 0
-- **Falta**: ~~RPC~~ — RPC save_talkx_template já existe em produção (SECURITY DEFINER, grava versão+nota e atualiza template na mesma transação, sem GRANT a anon); useTalkXTemplates.ts já chama via hook; nota exibida no histórico. Item-gêmeo X098 (dependente) já ✅ ENTREGUE. Testes: 47/49 passaram (2 expected fail documentados); tsc limpo.
+- **Falta**: RPC
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

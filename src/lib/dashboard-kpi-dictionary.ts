@@ -287,7 +287,6 @@ export const KPI_DICTIONARY: readonly KpiGroup[] = [
       {
         key: 'negativo-pct',
         label: '% Negativo',
-        aliases: ['Taxa de Negativos'],
         unit: 'percentual',
         unitLabel: '%',
         numerator: 'Mensagens classificadas com sentimento negativo.',
@@ -304,7 +303,6 @@ export const KPI_DICTIONARY: readonly KpiGroup[] = [
       {
         key: 'alertas-sentimento',
         label: 'Alertas de Sentimento',
-        aliases: ['Total de Alertas'],
         unit: 'contagem',
         unitLabel: 'alertas',
         numerator: 'Alertas de sentimento negativo disparados no período.',

@@ -15,7 +15,7 @@ Retirar edição em massa; seleção limitada a 3.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Decisão do dono
 - **Existe hoje** (evidência da auditoria): Edição em massa (tags/atribuir/tipo) ainda existe em BulkActionsBar.tsx
-- **Falta**: Remover (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: BulkActionsBar.tsx continua com tag/atribuir/tipo/excluir em massa, sem limite de 3, testado por 3 suites dedicadas. O próprio item diz "Contraria decisão 'nada de edição em massa'" — decisão do dono sobre qual comportamento prevalece (remover tudo? manter algumas ações? limitar a 3?) antes de qualquer diff. Duplicata de CT-089.)
+- **Falta**: Remover
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

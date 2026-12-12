@@ -20,7 +20,7 @@ postgres_image="${MULTIPLIX_COMPLETION_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="multiplix-completion-test-$$"
 test_password="multiplix_completion_test_only"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 ok() { printf 'ok     %s\n' "$1" >&2; }
@@ -35,7 +35,7 @@ migration() {
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null; then
       printf 'WARN: PostgreSQL container failed to start (attempt %s/3)\n' "$attempt" >&2
       continue

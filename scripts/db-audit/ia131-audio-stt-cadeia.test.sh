@@ -34,7 +34,7 @@ tmp_dir="$repo_root/.tmp/ia131-cadeia-test-$$"
 cleanup() {
   rm -rf "$tmp_dir" >/dev/null 2>&1 || true
   if [[ "$container_name" =~ ^zapp-v2-ia131-cadeia-test-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

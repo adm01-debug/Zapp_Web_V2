@@ -9,7 +9,7 @@ test_password="talkx_fk_test_only"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-talkx-fk-[0-9]+-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

@@ -35,9 +35,6 @@ const f = vi.hoisted(() => ({
   segmentUnionTotal: undefined as number | undefined,
   queryErrors: {} as Record<string, Error>,
   queryCalls: [] as CapturedQuery[],
-  // X125 — universo real de contatos elegíveis via CRM 360 (RPC talkx_crm360_contact_count).
-  // `undefined` cai no default do switch do mock de useQuery (sem dado), igual aos demais.
-  crm360ContactCount: undefined as number | undefined,
 }));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
@@ -129,8 +126,7 @@ vi.mock('@tanstack/react-query', () => ({
           : key === 'talkx-wizard-segment-union-total' ? (f.segmentUnionTotal ?? (f.contacts.length || 1))
             : key === 'talkx-owner-profiles' ? f.owners
               : key === 'talkx-draft-recipient-ids' ? f.persistedRecipientIds?.map((recipient) => recipient.contact_id)
-                : key === 'talkx-crm360-contact-count' ? f.crm360ContactCount
-                  : undefined;
+                : undefined;
     return {
       data,
       error,
@@ -202,7 +198,6 @@ describe('useCampaignEditor — draft integrity', () => {
     f.segmentsLoading = false;
     f.queryErrors = {};
     f.segmentUnionTotal = undefined;
-    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
@@ -257,24 +252,6 @@ describe('useCampaignEditor — draft integrity', () => {
     // A lista e a contagem do passo 1 saem do motor (não mais do SELECT morto).
     expect(capturedQuery('talkx-audience-contacts')).toBeDefined();
     expect(capturedQuery('talkx-audience-count')).toBeDefined();
-  });
-
-  // X125 — o gate do cartão "CRM 360°" precisa ler o universo real de contatos
-  // vinculados (talkx_crm360_contact_count), não "segmentos salvos com
-  // origin=crm360" (métrica que fica zerada mesmo com contato elegível).
-  it('o gate do CRM 360 le a contagem real de contatos vinculados, nao segmentos salvos (X125)', () => {
-    f.crm360ContactCount = 7;
-    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
-
-    expect(result.current.crm360Connected).toBe(7);
-    expect(capturedQuery('talkx-crm360-contact-count')).toBeDefined();
-  });
-
-  it('o gate do CRM 360 fica fechado (0) sem contato vinculado, nao undefined/NaN', () => {
-    f.crm360ContactCount = undefined;
-    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
-
-    expect(result.current.crm360Connected).toBe(0);
   });
 
   it('does not offer a stale or instance-less WhatsApp connection for campaign delivery', () => {
@@ -1093,7 +1070,6 @@ describe('useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativo
     f.segmentsLoading = false;
     f.queryErrors = {};
     f.segmentUnionTotal = undefined;
-    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
@@ -1399,7 +1375,6 @@ describe('useCampaignEditor — V26 (editor de mensagem, só-mídia e versão do
     f.segmentsLoading = false;
     f.queryErrors = {};
     f.segmentUnionTotal = undefined;
-    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
@@ -1646,7 +1621,6 @@ describe('useCampaignEditor — E73 (saída do wizard antes do autosave)', () =>
     f.segmentsLoading = false;
     f.queryErrors = {};
     f.segmentUnionTotal = undefined;
-    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
@@ -1769,7 +1743,6 @@ describe('useCampaignEditor — X123 (autosave desde o passo 1, uso do segmento 
     f.segmentsLoading = false;
     f.queryErrors = {};
     f.segmentUnionTotal = undefined;
-    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);

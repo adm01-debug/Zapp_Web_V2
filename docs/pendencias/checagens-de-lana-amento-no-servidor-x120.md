@@ -1,6 +1,6 @@
 # X120 — Checagens de lançamento no servidor
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -15,7 +15,7 @@ Checagens de lançamento no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: talkx_campaign_launch_checks
 - **Existe hoje** (evidência da auditoria): Nada (0)
-- **Falta**: (revisto 10/12/2026) As duas primeiras lentes NÃO refutam (RPC está em main — PR #3441 merged=true, merged_at 2026-11-28, base.ref=main, merge_commit f5373f7c76; confirmado em produção via db_query: proc existe, prosecdef=true, anon_can_exec=false, auth_can_exec=true; hook e UI realmente ligados —…
+- **Falta**: RPC
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Implementado (verificado no código — o doc estava defasado)

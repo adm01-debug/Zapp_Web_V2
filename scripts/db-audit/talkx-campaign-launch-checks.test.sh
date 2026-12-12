@@ -7,14 +7,14 @@ container_name="talkx-launch-checks-test-$$"
 test_password="talkx_launch_checks_test_only"
 migration="$repo_root/supabase/migrations/20261010042500_talkx_campaign_launch_checks.sql"
 
-cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 psql_test() { docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
 
 started=0
 for attempt in 1 2 3; do
-  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+  docker rm -f "$container_name" >/dev/null 2>&1 || true
   docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null || continue
   for _ in $(seq 1 15); do
     if docker exec "$container_name" psql -X -U postgres -d postgres -Atqc 'SELECT 1' >/dev/null 2>&1; then

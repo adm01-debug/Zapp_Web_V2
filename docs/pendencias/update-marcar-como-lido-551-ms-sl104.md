@@ -15,7 +15,7 @@ UPDATE "marcar como lido" 551 ms.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Remover REPLICA IDENTITY FULL de messages
 - **Existe hoje** (evidência da auditoria): nenhuma migration altera messages (só email_messages/whisper/team_messages)
-- **Falta**: Avaliar e ajustar (reverificado 10/12/2026 — confirmado: messages continua REPLICA IDENTITY FULL em produção. Decisão já foi tomada e fechada formalmente em 26/09/2026 (PR #814, docs/audits/slow-queries-2026-09.md) — manter FULL é necessário hoje porque o filtro server-side do Realtime (contact_id=eq... em useMessages.ts:350, sobre evento DELETE) só funciona com contact_id na replica identity, e contact_id não é a PK. Existe um 3º caminho técnico (REPLICA IDENTITY USING INDEX) não validado contra o Realtime real da Supabase (sandbox sem stack Realtime) — reverter a decisão de 26/09 sem essa validação arrisca quebrar a sincronização de exclusão de mensagens em produção. Caminho técnico documentado no diff_proposto desta investigação, não aplicado.)
+- **Falta**: Avaliar e ajustar
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

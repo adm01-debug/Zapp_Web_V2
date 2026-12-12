@@ -43,9 +43,9 @@ grep -q '^-- Rollback (SQL executavel' "$F_NEW" || fail 'cabecalho de rollback a
 
 IMAGE="${MULTIPLIX_START_CONFIRM_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 CID="multiplix-start-confirm-test-$$"
-cleanup() { docker rm -f -v "$CID" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$CID" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
-docker rm -f -v "$CID" >/dev/null 2>&1 || true
+docker rm -f "$CID" >/dev/null 2>&1 || true
 docker run -d --name "$CID" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/null \
   || fail "subir postgres descartavel ($IMAGE)"
 ready=false

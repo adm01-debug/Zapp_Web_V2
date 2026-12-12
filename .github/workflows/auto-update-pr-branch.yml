@@ -1,5 +1,5 @@
 # docs:
-#   gatilho: push na main (um passo por merge), agendado (a cada 30 min) e dispatch
+#   gatilho: push na main, fim de CI/DB Guard, agendado (a cada 30 min) e dispatch
 #   prova: fila de merge serial — so a proxima PR com auto-merge e atualizada; as demais esperam sem gastar CI
 #   falha: a fila para e as PRs com auto-merge ficam BEHIND ate o proximo evento
 #   avisa: Job Summary com a fila (em voo, proxima, esperando, bloqueadas)
@@ -19,17 +19,10 @@ name: Auto Update PR Branches
 # Sem o passo de liberacao abaixo, o PR atualizado fica esperando alguem aprovar
 # na aba Actions e o auto-merge nunca dispara (25/09/2026, PRs #725 e #754).
 #
-# Gatilhos: push na main (cada merge abre a vez da proxima PR), agendamento de
-# seguranca (30 min: cobre PR em voo que ficou vermelha e libera a fila; cobre
-# tambem auto-merge ligado sem nenhum outro evento) e dispatch manual.
-#
-# SEM workflow_run. Medido em 11/12/2026: CI/CD e DB Guard terminam a cada poucos
-# minutos com ~24 PRs abertas, cada conclusao criava um run novo neste mesmo grupo
-# de concorrencia, e o GitHub mantem so UM run pendente por grupo — o novo cancelava
-# o pendente anterior (48703627768, 48703331579, 48703257478, 48703127690...). Com
-# os eventos chegando mais rapido do que um runner pega a fila, nenhum run comecava
-# e nenhuma PR saia de BEHIND. O cron de 30 min cumpre a mesma funcao de destravar
-# sem inundar o grupo.
+# Gatilhos: push na main (a vez abriu), fim de CI/DB Guard (a PR em voo pode ter
+# ficado vermelha e liberado a vez) e um agendamento de seguranca para o caso de
+# o auto-merge ser ligado sem nenhum outro evento. O workflow_run nao executa
+# codigo de PR: roda o checkout da main e so chama a API.
 on:
 # Esteve DESLIGADO de 18/10/2026 ate 24/11/2026 (achado da auditoria e2e,
 # PLANO_CI_MAIN_REVISADO.md F1b): o secret SETTINGS_GUARD_TOKEN ja existia, mas a main
@@ -43,6 +36,11 @@ on:
     branches: [main]
   schedule:
     - cron: '7,37 * * * *'
+  workflow_run:  # zizmor: ignore[dangerous-triggers]
+    workflows:
+      - 'CI/CD Pipeline'
+      - 'DB Guard (offline)'
+    types: [completed]
   workflow_dispatch: {}
 
 
@@ -55,6 +53,9 @@ concurrency:
 
 jobs:
   update-behind-branches:
+    # Run de CI vindo de fork nao aciona a fila (defesa extra: o checkout abaixo e
+    # sempre da main e o job so chama a API; nenhum codigo de PR e executado).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:  # zizmor: ignore[excessive-permissions]

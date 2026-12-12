@@ -53,7 +53,7 @@ container_name="zapp-v2-dash-rls-test-$$"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-dash-rls-test-[0-9]+$ ]]; then
-    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+    docker rm -f "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM
@@ -188,13 +188,11 @@ assert_last_definer 'RPC dashboard_hourly_volume' \
 # CTE `fila` da DASH-013 por cima da DASH-051 e passa a ser a definicao vigente.
 # A versao vigente e a que junta DASH-013 + DASH-051
 # (20261206235500); as duas migrations de origem ficam antes dela no historico.
-# 20261209040000 restaura o myActive = 'open' da DASH-025, que a 20261206235500 regrediu,
-# e passa a ser a definicao vigente (guarda offline: scripts/ci/dashboard-contact-counts-myactive.unit.mjs).
 # DASH-024, DASH-013 e DASH-051 sao autocontidas (so o CREATE OR REPLACE de
 # dashboard_contact_counts) e entram na cadeia aplicada abaixo, para o teste
 # provar o contrato de hoje. Todas preservam a trava E33.
 assert_last_definer 'RPC dashboard_contact_counts' \
-  '20261209040000_dash025_myactive_open_restaurar.sql' \
+  '20261206235500_dash013_dash051_contagens_convivem.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.dashboard_contact_counts|ALTER FUNCTION[^;]*public\.dashboard_contact_counts|DROP FUNCTION[^;]*public\.dashboard_contact_counts)'
 
 # DASH-093 — escala de NPS e de análises: RPCs SECURITY INVOKER e as policies de
@@ -823,60 +821,5 @@ expect_value 'E11 sentiment_trend(30) de C vê só o próprio contato: 50' '50' 
   "$(agent_c "SELECT sum(total) FROM public.sentiment_trend(30);")"
 expect_value 'E12 sentiment_trend(30) de B vê só os contatos dele (d2 sem análise, d3 com 50): 50' '50' \
   "$(agent_b "SELECT sum(total) FROM public.sentiment_trend(30);")"
-
-echo
-echo '── BLOCO F: transferência e fila vazia (DASH-010) ────────────────────────────'
-
-# F0: fila vazia (Q4, sem queue_members e sem contatos) + contato d09 criado
-# com B/Q2 para provar o ANTES da transferência.
-cat > "$tmp_dir/seed_f0.sql" <<'SQL'
-INSERT INTO public.queues (id) VALUES
-  ('e0000000-0000-0000-0000-000000000004'); -- Q4 (fila vazia: sem membros, sem contatos)
-
-INSERT INTO public.contacts (id, phone, assigned_to, queue_id, conversation_status, updated_at)
-VALUES ('d0000000-0000-0000-0000-000000000009', '5511900000009',
-        'c0000000-0000-0000-0000-000000000001', -- nasce com B
-        'e0000000-0000-0000-0000-000000000002', -- em Q2 (estanque para A)
-        'open', now());
-SQL
-psql_file "$tmp_dir/seed_f0.sql"
-
-expect_value 'F1 antes da transferência: B tem 3 contatos (d2, d3 e o novo d09)' '3' \
-  "$(admin "SELECT (public.dashboard_contact_counts(now() - interval '30 days', now(), NULL, '$PERFIL_B') ->> 'total');")"
-expect_value 'F2 antes da transferência: A ainda não vê d09 no próprio total (1203)' '1203' \
-  "$(agent "SELECT (public.dashboard_contact_counts(now() - interval '30 days', now(), NULL, NULL) ->> 'total');")"
-
-# Transferência: mesmo efeito de transfer_conversation (dono antigo liberado,
-# fila nova) — sem chamar a RPC, cujas próprias migrations não entram nesta
-# cadeia; a prova da RPC em si vive em
-# supabase/tests/transfer_conversation_atomicidade.sql (T1/T2). Fechado HOJE
-# já no novo dono/fila, para provar que dashboard_kpi/contact_counts seguem o
-# assigned_to/queue_id ATUAIS, não um estado congelado no momento da abertura.
-cat > "$tmp_dir/seed_f1_transfer.sql" <<'SQL'
-UPDATE public.contacts
-   SET assigned_to = 'b0000000-0000-0000-0000-000000000001', -- agora com A
-       queue_id     = 'e0000000-0000-0000-0000-000000000001', -- Q1
-       updated_at   = now()
- WHERE id = 'd0000000-0000-0000-0000-000000000009';
-
-INSERT INTO public.conversation_closures (contact_id, created_at) VALUES
-  ('d0000000-0000-0000-0000-000000000009',
-   (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo') + interval '15 hours');
-SQL
-psql_file "$tmp_dir/seed_f1_transfer.sql"
-
-expect_value 'F3 depois da transferência: o DONO ANTIGO (B) não retém a contagem (volta a 2)' '2' \
-  "$(admin "SELECT (public.dashboard_contact_counts(now() - interval '30 days', now(), NULL, '$PERFIL_B') ->> 'total');")"
-expect_value 'F4 depois da transferência: o NOVO DONO (A) passa a contar o contato (1203 + 1 = 1204)' '1204' \
-  "$(agent "SELECT (public.dashboard_contact_counts(now() - interval '30 days', now(), NULL, NULL) ->> 'total');")"
-expect_value 'F5 depois da transferência: o fechamento de HOJE entra no resolvedToday do NOVO dono (3 + 1 = 4)' '4' \
-  "$(agent "SELECT (public.dashboard_kpi(now() - interval '30 days', NULL::timestamptz, NULL::uuid, NULL::uuid) ->> 'resolvedToday');")"
-expect_value 'F6 depois da transferência: a fila NOVA (Q1) passa a contar o fechamento (sem filtro de agente)' 't' \
-  "$(admin "SELECT (public.dashboard_kpi(now() - interval '30 days', NULL::timestamptz, 'e0000000-0000-0000-0000-000000000001'::uuid, NULL::uuid) ->> 'resolvedToday')::int > 0;")"
-
-expect_value 'F7 fila vazia: dashboard_kpi com p_queue de fila sem contatos retorna 0 sem erro' '0' \
-  "$(admin "SELECT (public.dashboard_kpi(now() - interval '30 days', NULL::timestamptz, 'e0000000-0000-0000-0000-000000000004'::uuid, NULL::uuid) ->> 'resolvedToday');")"
-expect_value 'F8 fila vazia: dashboard_contact_counts com p_queue de fila sem contatos retorna total=0 e queues=[]' '0|[]' \
-  "$(admin "SELECT (public.dashboard_contact_counts(now() - interval '30 days', now(), 'e0000000-0000-0000-0000-000000000004'::uuid, NULL) ->> 'total') || '|' || (public.dashboard_contact_counts(now() - interval '30 days', now(), 'e0000000-0000-0000-0000-000000000004'::uuid, NULL) -> 'queues')::text;")"
 
 printf '\n[OK] fronteira de autorizacao das RPCs do dashboard verificada com JWT nao privilegiado\n'

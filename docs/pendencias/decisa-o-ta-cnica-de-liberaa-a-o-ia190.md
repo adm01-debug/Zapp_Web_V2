@@ -15,7 +15,7 @@ Decisão técnica de liberação.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Liberar/bloquear por capacidade
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: Decisão de risco por capacidade de IA (reverificado 10/12/2026 — doc NÃO está desatualizado, confirmado pela reauditoria de 05/12/2026: ainda bloqueado pelo Bloco 19, IA-188/189 continuam abertos). Não é diff de código: exige terminar o golden-set de 200 casos (IA-188) + ensaio de carga/orçamento (IA-189), e então o dono decidir, por capacidade de IA, liberar ou bloquear com exceções aceitas registradas — nenhum agente deve tomar essa decisão de risco/produto sozinho.
+- **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
