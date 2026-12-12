@@ -149,6 +149,17 @@ function kindIcon(kind: SlaMilestoneKind) {
   }
 }
 
+/**
+ * IA-089 — motivo da transferência em linguagem de tela. O bot grava o código
+ * (`no_grounding`, `low_confidence`); motivo desconhecido aparece cru, nunca some.
+ */
+const MOTIVO_LABEL: Record<string, string> = {
+  no_grounding: 'bot sem base para responder',
+  low_confidence: 'bot com baixa confiança',
+  kb_unavailable: 'base de conhecimento indisponível',
+  human_took_over: 'atendente já estava com a conversa',
+};
+
 function shortDateTime(iso: string): string {
   const at = new Date(iso);
   return Number.isFinite(at.getTime()) ? DT_FORMAT.format(at) : '—';
@@ -405,6 +416,14 @@ export function SlaTimelineSection({ contactId, index }: SlaTimelineSectionProps
                       )}
                     </div>
                     <div className="truncate text-3xs text-muted-foreground">{`${shortDateTime(milestone.at)} · ${detailLine(milestone)}`}</div>
+                    {milestone.note && (
+                      <div
+                        data-testid={`sla-note-${milestone.id}`}
+                        className="truncate text-3xs text-muted-foreground"
+                      >
+                        {`Motivo: ${MOTIVO_LABEL[milestone.note] ?? milestone.note}`}
+                      </div>
+                    )}
                   </div>
                 </motion.li>
               ))}

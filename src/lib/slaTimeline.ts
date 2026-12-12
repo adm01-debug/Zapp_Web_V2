@@ -64,6 +64,12 @@ export interface SlaMilestone {
   limitMinutes: number | null;
   /** Quem atendeu, quando o evento real de atribuição existe; null fora da 1ª resposta. */
   answeredBy: SlaAttribution | null;
+  /**
+   * IA-089 — motivo gravado no evento de transferência (`conversation_events.metadata.note`).
+   * O bot grava ali por que se absteve (`no_grounding`, `low_confidence`); a linha do
+   * tempo mostrava a transferência sem a explicação. `undefined` nos marcos de SLA.
+   */
+  note?: string | null;
 }
 
 /** Responsável por um marco: agente e/ou fila do evento real que atribuiu a conversa. */
@@ -111,6 +117,8 @@ export interface SlaTimelineEvent {
   to_agent?: { id?: string | null; name?: string | null } | null;
   /** `queues` embutido pelo PostgREST quando há `to_queue_id`. */
   to_queue?: { id?: string | null; name?: string | null } | null;
+  /** `metadata` cru do evento (`Json`) — a transferência grava o motivo em `metadata.note`. */
+  metadata?: unknown;
 }
 
 export interface SlaTimelineLimits {
@@ -205,6 +213,18 @@ function firstResponseAttribution(
  * - `resolution`: só quando há `resolved_at`, com o prazo medido a partir da abertura.
  * - `transfer`: um por evento de transferência do TR1, sem prazo e sem situação.
  */
+/**
+ * IA-089 — texto do motivo de uma transferência, ou `null` quando o evento não
+ * guardou nada. Só aceita texto não vazio: motivo em branco não vira aviso.
+ */
+function notaDoEvento(metadata: unknown): string | null {
+  if (!metadata || typeof metadata !== 'object') return null;
+  const nota = (metadata as { note?: unknown }).note;
+  if (typeof nota !== 'string') return null;
+  const limpa = nota.trim();
+  return limpa.length > 0 ? limpa : null;
+}
+
 export function buildSlaMilestones(
   rows: SlaTimelineRow[],
   events: SlaTimelineEvent[],
@@ -325,6 +345,7 @@ export function buildSlaMilestones(
       status: 'na',
       limitMinutes: null,
       answeredBy: null,
+      note: notaDoEvento(event.metadata),
     });
   }
 

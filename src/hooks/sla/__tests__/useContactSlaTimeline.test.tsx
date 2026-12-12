@@ -341,6 +341,8 @@ describe('useContactSlaTimeline — quem respondeu', () => {
     expect(select).toContain('to_queue_id');
     expect(select).toContain('profiles!conversation_events_to_agent_id_fkey');
     expect(select).toContain('queues!conversation_events_to_queue_id_fkey');
+    // IA-089: sem `metadata` a tela não teria o motivo da transferência.
+    expect(select).toContain('metadata');
 
     const eventoIn = filtros.find((f) => f[0] === 'in');
     expect(eventoIn?.[2]).toEqual(expect.arrayContaining(['assign']));
