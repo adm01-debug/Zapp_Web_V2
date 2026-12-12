@@ -257,6 +257,30 @@ export function RealtimeInboxView() {
     setActiveTab('chat');
   }, [setActiveTab]);
 
+  // Deep link `?view=inbox&telefone=...&texto=...`: o texto pronto do sistema de
+  // origem (cobranca do Finance, abordagem do Supply) cai no input da conversa
+  // pelo mesmo caminho do "Usar resposta". O rascunho viaja junto do contactId
+  // em `openContactChat`, e e descartado se o par nao for o que abriu.
+  useEffect(() => {
+    const appWindow = window as Window & {
+      __pendingOpenContactDraft?: { contactId: string; texto: string };
+    };
+    const aplicar = (contactId: string | undefined, texto: string | null | undefined) => {
+      if (!contactId || !texto) return;
+      appWindow.__pendingOpenContactDraft = undefined;
+      setPendingDraft(texto);
+      setActiveTab('chat');
+    };
+    const pendente = appWindow.__pendingOpenContactDraft;
+    if (pendente) aplicar(pendente.contactId, pendente.texto);
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail as { contactId?: string; texto?: string | null };
+      aplicar(detail?.contactId, detail?.texto);
+    };
+    window.addEventListener('open-contact-chat', handler);
+    return () => window.removeEventListener('open-contact-chat', handler);
+  }, [setActiveTab]);
+
   useGlobalSearchShortcut({ onOpen: () => inbox.setGlobalSearchOpen(true) });
 
   useEffect(() => {

@@ -14,6 +14,7 @@ import { logAudit } from '@/lib/audit';
 import { useKeyboardNavigation } from '@/hooks/ui/useKeyboardNavigation';
 import { useGmailOAuth } from '@/hooks/integrations/useGmailOAuth';
 import { useInboxUnreadTotal } from '@/hooks/inbox/useInboxUnreadTotal';
+import { useDeepLinkTelefone } from '@/hooks/system/useDeepLinkTelefone';
 import { Sparkles } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { toast } from 'sonner';
@@ -100,6 +101,10 @@ const IndexContent = forwardRef<HTMLDivElement>(function IndexContent(_props, _r
   // (lateral e do celular) e o título da aba; sem sessão ele não consulta nem
   // abre canal (`enabled`).
   const unreadTotal = useInboxUnreadTotal(!!user);
+
+  // Deep link `?view=inbox&telefone=<numero>`: o link de WhatsApp dos outros
+  // sistemas aponta para cá, e a conversa abre na inbox da equipe.
+  useDeepLinkTelefone();
 
   const showWelcome = !welcomeDismissed && !loadingOnboarding
     && hasCompletedOnboarding === false && !!user;
