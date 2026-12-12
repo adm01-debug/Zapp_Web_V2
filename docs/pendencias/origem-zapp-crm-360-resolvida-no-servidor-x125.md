@@ -58,3 +58,9 @@ X036, X038
   origem `contacts` continua com 2 destinatários; crm360 **com** filtro restringe dentro do universo
   (1 destinatário); revisão errada continua barrada. UI: 9/9 no teste do resumo.
 - **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
+
+## Promovido a produção (12/12/2026)
+
+A nota "pendente de produção" deste item estava **obsoleta**: `20261205181000_x125_origem_crm360_no_servidor.sql`
+já está em `supabase_migrations.schema_migrations` no projeto oficial. Conferido no audit completo de
+drift em 12/12/2026: **0 migrations da `main` fora de produção** (1268 = 1268).

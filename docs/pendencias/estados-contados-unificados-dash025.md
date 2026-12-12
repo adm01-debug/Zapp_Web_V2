@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - myActive só ativos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Aplicado em produção (12/12/2026)
+
+`20261209040000_dash025_myactive_open_restaurar.sql` estava mergeada na `main` e **não aplicada** em
+`tnnnlkbymytvtqngbbqh` (drift: produção parava em `20261209160000`). Aplicada via MCP e registrada em
+`supabase_migrations.schema_migrations`. Verificado no `pg_get_functiondef` de
+`public.dashboard_contact_counts`: `myActive` voltou a exigir `conversation_status = 'open'`.
