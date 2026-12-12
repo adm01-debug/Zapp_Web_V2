@@ -5,10 +5,10 @@
   "linguagens": [
    "TypeScript (4922)",
    "Markdown (4019)",
-   "SQL (3174)",
+   "SQL (3175)",
    "JSON (1940)",
    "JavaScript (539)",
-   "Shell (266)",
+   "Shell (267)",
    "Python (125)",
    "YAML (43)"
   ],
@@ -479,6 +479,7 @@
     "scripts/db-audit/crm-sync-outbox-behavior.test.sh",
     "scripts/db-audit/cron-remocao-vacuum-messages.test.sh",
     "scripts/db-audit/cron-secret-l5-contract.test.sh",
+    "scripts/db-audit/dash021-desfecho-resolucao.test.sh",
     "scripts/db-audit/dashboard-daily-series.test.sh",
     "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh",

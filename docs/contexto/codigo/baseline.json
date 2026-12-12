@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ebbb3203d75a66e874944e0d3ae741ce63642052",
+  "commit": "6250b082c5e9085a8e510b418b1f337250159fff",
   "branch": "main",
-  "data_commit": "2026-12-11T23:30:49Z",
+  "data_commit": "2026-12-12T01:01:33Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6250b082",
+    "data": "2026-12-12",
+    "assunto": "feat(sla): grava o desfecho do SLA de resolução no fechamento da conversa (DASH-021) (#3780)"
+   },
    {
     "sha": "ebbb3203",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "4ed26daf",
     "data": "2026-12-11",
     "assunto": "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)"
-   },
-   {
-    "sha": "00b1ec15",
-    "data": "2026-12-10",
-    "assunto": "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)"
    }
   ],
-  "arquivos_mudados_7d": 1634,
+  "arquivos_mudados_7d": 1638,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 230
+    "mudancas": 231
    },
    {
     "pasta": "src/hooks/integrations",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 161
+    "mudancas": 162
    },
    {
     "pasta": "src/components/contacts",
@@ -219,11 +219,15 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -232,10 +236,6 @@
    {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 12
-   },
-   {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15394,
+  "arquivos_total": 15396,
   "arquivos_codigo": 5582,
-  "linhas_codigo": 1024507,
+  "linhas_codigo": 1024564,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,11 +326,11 @@
   "hooks": 606,
   "edge_functions": 96,
   "tabelas": 238,
-  "migrations": 1266,
+  "migrations": 1267,
   "cron_jobs": 52,
   "testes": 3082,
   "workflows": 26,
-  "scripts": 469,
+  "scripts": 470,
   "docs_md": 4019
  },
  "por_pasta": {
@@ -764,7 +764,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418888
+   "linhas": 418895
   },
   "src/config": {
    "arquivos": 3,
@@ -784,7 +784,7 @@
   },
   "src/hooks": {
    "arquivos": 1194,
-   "linhas": 189083
+   "linhas": 189133
   },
   "src/i18n": {
    "arquivos": 2,

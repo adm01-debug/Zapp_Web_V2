@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 469,
+ "total": 470,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1332,6 +1332,17 @@
    "arquivo": "scripts/db-audit/cron-secret-l5-contract.test.sh",
    "descricao": "L5 da matriz docs/ia/IA-004-matriz-autorizacao.md: credencial DEDICADA de cron. Contrato A/B/C/D em PostgreSQL descartavel (docker), no mesmo formato dos testes",
    "linhas": 883,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/dash021-desfecho-resolucao.test.sh",
+   "descricao": "DASH-021: o SLA de RESOLUCAO passa a ter desfecho gravado. DEFEITO FECHADO: conversation_sla.resolved_at e resolution_breached nunca eram",
+   "linhas": 291,
    "env": [],
    "npm_scripts": [],
    "workflows": [

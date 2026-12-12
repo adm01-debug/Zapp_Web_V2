@@ -4491,7 +4491,7 @@
     "SLAMetricsDashboard"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 146,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useSLAHistory",
@@ -12013,7 +12013,7 @@
     "SLAViolationsChart"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 132,
    "dominio": "components/sla",
    "hooks_locais": [],
    "tabelas": [],
@@ -12045,7 +12045,7 @@
     "SLAHistoryDashboard"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 135,
    "dominio": "components/sla",
    "hooks_locais": [
     "useSLAHistory"

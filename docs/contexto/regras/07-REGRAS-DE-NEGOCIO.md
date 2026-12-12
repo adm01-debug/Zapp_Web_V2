@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ebbb3203d7` · branch `main` · 2026-12-12 01:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6250b082c5` · branch `main` · 2026-12-12 02:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -902,6 +902,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_run_automations_on_tag_added | AFTER UPDATE OF TAGS | `contacts` | `trg_run_automations_on_tag_added` |  |
 | trg_enroll_followup_on_close | AFTER INSERT | `conversation_closures` | `trg_enroll_followup_on_close` |  |
 | trg_enqueue_csat_on_closure | AFTER INSERT | `conversation_closures` | `fn_enqueue_csat_on_closure` |  |
+| trg_sla_desfecho_resolucao | AFTER UPDATE OF CONVERSATION_STATUS | `contacts` | `trg_sla_desfecho_resolucao` |  |
 | update_queues_updated_at | BEFORE UPDATE | `queues` | `update_updated_at_column` |  |
 | update_rate_limit_configs_updated_at | BEFORE UPDATE | `rate_limit_configs` | `update_updated_at_column` |  |
 | update_messages_updated_at | BEFORE UPDATE | `messages` | `update_updated_at_column` |  |
@@ -4379,7 +4380,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `AND created_at > now() - interval '1 hour';` | `supabase/migrations/20261006221242_recuperacao_anonima_pedido_reset.sql` |
 | `-- Rollback: IF p_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261006222007_talkx_conversion_defaults_webhook.sql` |
 | `IF v_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261006222007_talkx_conversion_defaults_webhook.sql` |
-| … +137 linhas — lista completa em `context.json` | |
+| … +138 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4914,7 +4915,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24885 testes em 2681 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24887 testes em 2681 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5214,10 +5215,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useAudioRecorder.test.ts` | 17 | useAudioRecorder · initializes with isRecording false · initializes with duration 0 · initializes with audioUrl null … |
 | `src/hooks/__tests__/useDeviceDetection.test.tsx` | 17 | useDeviceDetection · reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device) · initializes with loading=true · returns empty devices initially … |
 | `src/hooks/__tests__/useParallax.test.ts` | 17 | useParallax · initializes with zero offset · initializes scrollProgress at zero · getTransform returns translateY by default … |
+| `src/hooks/__tests__/useSLAHistory.test.tsx` | 17 | useSLAHistory · initializes with loading state · fetches data for 7d period · fetches data for 30d period … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
 | `src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts` | 17 | normalizarResumo · devolve estrutura vazia quando a RPC não retorna nada · converte números em texto e ignora itens inválidos · ordena funções por reservado e dias por data … |
 | `src/hooks/chat/__tests__/useForwardMedia.test.ts` | 17 | forwardMediaMessages — etapa 36: copia por par e locator do path copiado · 2 arquivos x 2 destinos = 4 copias e 4 envios, mediaUrl = getPublicUrl do path copiado · item de áudio copia e gera locator no bucket audio-messages · item não resolvível é marcado como não encaminhável e NÃO tenta copiar … |
-| `src/hooks/communication/__tests__/mediaVolume.players.test.tsx` | 17 | S41 — MediaPreviewDialog (janela do arquivo) obedece o volume das mídias · o vídeo do visualizador obedece ao volume global (S41) · o áudio do visualizador obedece ao volume global (S41) · S42 — AudioMessagePlayer (via useAudioPlayer) obedece … |
 | … +2381 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -5641,6 +5642,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Alvo de cada desafio = regra do jogo (o que a tela NÃO pode inventar é o | `src/components/dashboard/DashboardWidgetRenderer.tsx` |
 | * R2-SLA-001 — "no prazo" no dia: o denominador é a conversa avaliada; a pendente NÃO é sucesso. */ | `src/components/dashboard/SLAMetricsDashboard.tsx` |
 | `totalConversations - totalBreaches`, que contava a pendente como "no prazo". | `src/components/dashboard/SLAMetricsDashboard.tsx` |
+| por isso o "no prazo" usa só a 1ª resposta, senão conversa de outro dia vazaria aqui. | `src/components/dashboard/SLAMetricsDashboard.tsx` |
 | Em 'Somente CSAT' só o CSAT conta: NPS sozinho não pode trocar o vazio por gráfico vazio. | `src/components/dashboard/SatisfactionMetrics.tsx` |
 | que falhava no Resend (ou cujo dono perdeu permissão) parecia saudável. O | `src/components/dashboard/ScheduledReportsManager.tsx` |
 | DASH-081: valida formato/domínio/limite antes de salvar — a edge só recusa | `src/components/dashboard/ScheduledReportsManager.tsx` |
@@ -5748,5 +5750,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Prazo da celebração, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/PopBurst.tsx` |
 | O atraso de cada item sai de `zappStaggerDelaySeconds` (a regra, com o teto, | `src/components/inbox/chat/motion/StaggerList.tsx` |
 | * Regra do dono (11/10/2026): só as cores que o sistema já tem. Toda cor sai | `src/components/inbox/chat/motion/tone.ts` |
-| não deve ler `conversation_memory` a cada abertura do painel. O hook sai | `src/components/inbox/collaboration/HandoffDialog.tsx` |
-| … +1981 linhas — lista completa em `context.json` | |
+| … +1986 linhas — lista completa em `context.json` | |

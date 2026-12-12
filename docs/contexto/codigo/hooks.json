@@ -12330,7 +12330,7 @@
    "hooks_exportados": [
     "useSLAHistory"
    ],
-   "linhas": 216,
+   "linhas": 230,
    "dominio": "hooks/sla",
    "tabelas": [
     "conversation_sla"

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1266,
+ "migrations": 1267,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -484,6 +484,7 @@
   "record_multiplix_recipient_sent",
   "record_scheduled_report_attempt",
   "record_sla_alert",
+  "record_sla_resolution_outcome",
   "record_talkx_campaign_lifecycle_event",
   "record_talkx_conversion",
   "record_talkx_link_click",
@@ -711,6 +712,7 @@
   "trg_revoke_sessions_on_profile_deactivate",
   "trg_run_automations_on_inbound",
   "trg_run_automations_on_tag_added",
+  "trg_sla_desfecho_resolucao",
   "trg_talkx_increment_replied_count",
   "trg_talkx_increment_template_use_count",
   "trg_talkx_recipients_failed_at",
@@ -994,6 +996,13 @@
    "evento": "update of tags",
    "tabela": "contacts",
    "funcao": "trg_run_automations_on_tag_added"
+  },
+  {
+   "nome": "trg_sla_desfecho_resolucao",
+   "quando": "after",
+   "evento": "update of conversation_status",
+   "tabela": "contacts",
+   "funcao": "trg_sla_desfecho_resolucao"
   },
   {
    "nome": "update_contacts_updated_at",
@@ -9504,6 +9513,7 @@
     "trg_prevent_contact_queue_hijack",
     "trg_redact_crm_sync_on_contact_delete",
     "trg_run_automations_on_tag_added",
+    "trg_sla_desfecho_resolucao",
     "update_contacts_updated_at"
    ],
    "sem_rls": false,

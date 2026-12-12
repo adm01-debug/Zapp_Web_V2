@@ -17586,11 +17586,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSLAHistory.test.tsx",
    "tipo": "unit",
-   "linhas": 233,
+   "linhas": 269,
    "testa": [
     "src/hooks/sla/useSLAHistory.ts"
    ],
-   "casos": 15
+   "casos": 17
   },
   {
    "arquivo": "src/hooks/__tests__/useSLAMetrics.test.tsx",
