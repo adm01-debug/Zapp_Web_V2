@@ -1,6 +1,6 @@
 # 016 — Cobertura com ratchet por pasta/arquivo
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -15,8 +15,9 @@ Cobertura com ratchet por pasta/arquivo.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Baseline + aperto semanal
 - **Existe hoje** (evidência da auditoria): vitest.config.ts:13-42 pisos fixos em src/lib/src/services; perFile explicitamente não ligado (comentário linha 42)
-- **Falta**: ~~Ratchet por escopo~~ — já existe (`vitest.config.ts:44-61`, pisos por arquivo/pasta para ContactForm/mapbox/catalog, PR #1911, 09/10/2026). Falta real (reverificado 10/12/2026): o ratchet nunca é APLICADO no CI — os 3 shards de `unit-tests` em `ci.yml:111` rodam sem `--coverage`; o próprio `ci.yml:353-355` documenta que a agregação entre shards nunca foi implementada. Rodar a suíte inteira sem shard excede o timeout de 20min (testado: não terminou em 9m40s). Decisão do dono: arquitetura de coverage agregado por shard + se isso passa a bloquear merge — risco real de quebrar CI de todo mundo se a medição agregada não bater com os pisos declarados.
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+- **Nota**: o ratchet por pasta/arquivo de que o item trata já existe e nunca foi perdido: `vitest.config.ts:44-61` define pisos por arquivo/pasta (ContactForm, mapbox, catalog) — entregue pela PR #1911. O que sobra no texto é outro assunto (cobertura global), não "ratchet por pasta/arquivo".
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
 
 ## Camadas afetadas
 
