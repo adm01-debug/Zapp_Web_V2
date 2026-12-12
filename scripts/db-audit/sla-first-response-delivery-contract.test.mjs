@@ -151,7 +151,7 @@ function lastFileMatching(pattern) {
 
 before(() => {
   try {
-    docker(['rm', '-f', CONTAINER]); // limpa resto de uma execucao anterior, se houver
+    docker(['rm', '-f', '-v', CONTAINER]); // limpa resto de uma execucao anterior, se houver
   } catch {
     // container inexistente
   }
@@ -253,7 +253,7 @@ CREATE TRIGGER trg_messages_sla_first_response
 
 after(() => {
   try {
-    docker(['rm', '-f', CONTAINER]);
+    docker(['rm', '-f', '-v', CONTAINER]);
   } catch {
     // container ja removido
   }
