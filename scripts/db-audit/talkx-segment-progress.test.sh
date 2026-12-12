@@ -21,7 +21,7 @@ pass() { printf '[PASS] %s\n' "$1"; }
 [[ -f "$segments_migration" ]] || fail 'migration X057 ausente'
 
 cid="talkx-segprog-$RANDOM$RANDOM"
-cleanup() { docker rm -f "$cid" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$cid" >/dev/null 2>&1 || true; }
 trap cleanup EXIT INT TERM
 psql_exec() { docker exec -i "$cid" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
 psql_val()  { docker exec "$cid" psql -X -Atq -v ON_ERROR_STOP=0 -U postgres -d postgres -c "$1" 2>&1 || true; }

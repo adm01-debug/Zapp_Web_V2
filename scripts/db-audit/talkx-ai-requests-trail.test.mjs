@@ -111,7 +111,7 @@ before(() => {
 });
 
 after(() => {
-  docker(['rm', '-f', CONTAINER]);
+  docker(['rm', '-f', '-v', CONTAINER]);
 });
 
 // ── BLOCO A: o defeito existe antes da migration ─────────────────────────────

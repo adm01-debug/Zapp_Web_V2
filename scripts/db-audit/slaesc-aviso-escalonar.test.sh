@@ -42,7 +42,7 @@ passed=0
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-slaesc-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
   case "$tmp_dir" in
     */zapp-v2-slaesc-test.*) rm -rf -- "$tmp_dir" ;;
@@ -145,7 +145,7 @@ SQL
 }
 
 start_pg() {
-  docker rm -f "$container_name" >/dev/null 2>&1 || true
+  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   docker run -d --rm --name "$container_name" -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
     "$postgres_image" >/dev/null
   # A imagem oficial sobe um servidor TEMPORARIO (so socket) e o derruba antes do

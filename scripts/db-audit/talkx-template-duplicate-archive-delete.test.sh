@@ -51,7 +51,7 @@ pass() { printf '[PASS] %s\n' "$1"; }
 cid="talkx-n127-$RANDOM$RANDOM"
 cleanup() {
   if [[ "$cid" =~ ^talkx-n127-[0-9]+$ ]]; then
-    docker rm -f "$cid" >/dev/null 2>&1 || true
+    docker rm -f -v "$cid" >/dev/null 2>&1 || true
   fi
   rm -f "$repo_root"/.tmp/n127-race-*.fifo "$repo_root"/.tmp/n127-race-*.log 2>/dev/null || true
 }
