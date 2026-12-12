@@ -125,7 +125,9 @@ describe('TalkXRecipientRowActions', () => {
       expect(dispatchSpy).toHaveBeenCalledWith(
         expect.objectContaining({
           type: 'open-contact-chat',
-          detail: { contactId: 'ct1' },
+          // `texto` entra no detail desde o deep link `?texto=` (openContactChat):
+          // sem rascunho viaja como null.
+          detail: { contactId: 'ct1', texto: null },
         }),
       );
     });
