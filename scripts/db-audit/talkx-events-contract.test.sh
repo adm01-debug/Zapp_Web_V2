@@ -43,7 +43,7 @@ CAMPAIGN="cccccccc-0000-4000-8000-000000000001"
 
 cleanup() {
   if [[ "$pg_name" =~ ^zapp-talkx-events-contract-[0-9]+$ ]]; then
-    docker rm -f "$pg_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$pg_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

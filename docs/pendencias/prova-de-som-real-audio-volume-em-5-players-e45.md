@@ -1,6 +1,6 @@
 # E45 — Prova de som real (audio.volume em 5 players)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.5 Controles de volume da sidebar (S01–S50) e Volume de mídia (E01–E50)
 
@@ -15,7 +15,7 @@ Prova de som real (audio.volume em 5 players).
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Semear áudio/vídeo sintético e medir
 - **Existe hoje** (evidência da auditoria): e2e/media-volume.spec.ts:159 test.fixme; contrato estático tests/contracts/media-volume-surfaces.contract.test.ts
-- **Falta**: Fazer no banco local (dono recusou fixture em produção)
+- **Falta**: ~~Fazer no banco local (dono recusou fixture em produção)~~ — `test.fixme` em e2e/media-volume.spec.ts virou teste ativo (PR #2719, 04/11/2026, depois da auditoria) usando fixture local (PR #2755) — mede audio.volume real contra Storage assinado, esperando 0.16 (curva perceptual 40%). Guarda de CI `scripts/ci/volume-e2e-evidence-honesty.unit.mjs` — rodei agora: 9/9 passaram. Duplicata de SL-074.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

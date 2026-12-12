@@ -1,6 +1,6 @@
 # L-42 — Rotação de credenciais Evolution GO + runbook
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.8 Segurança, LGPD e IA
 
@@ -15,7 +15,7 @@ Rotação de credenciais Evolution GO + runbook.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Issue #380
 - **Existe hoje** (evidência da auditoria): Restart da VPS documentado (docs/runbooks/deploy.md:123-124); nenhum procedimento de rotação de EVOLUTION_API_KEY/EVOLUTION_INSTANCE_TOKEN
-- **Falta**: runbook + agenda
+- **Falta**: ~~runbook + agenda~~ — docs/runbooks/evolution-go.md criado (issue #380): rotação de EVOLUTION_API_KEY (cadência trimestral, procedimento sem dual-key) + checklist de restart dos containers da VPS Hostinger. Cross-referenciado em docs/agentes/evolution-go.md e no checklist semestral de docs/runbooks/secret-rotation.md. A ROTAÇÃO EM SI (trocar o valor em produção) segue decisão do dono (item-gêmeo SEC-ROT, Classe D) — este item cobria só documentar o procedimento/cadência.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
