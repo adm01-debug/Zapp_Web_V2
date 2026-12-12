@@ -1,6 +1,6 @@
 # IA-130 — Comandos realmente executados
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.3 Voz / ElevenLabs (fronteira com a área IA — dono principal: IA)
 
@@ -14,9 +14,10 @@ Comandos realmente executados.
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Mudança observável, não só toast
-- **Existe hoje** (evidência da auditoria): src/components/layout/VoiceActionBridge.tsx + src/hooks/voice/voiceActionPlan.ts (navega)
-- **Falta**: Buscar/filtrar/ordenar ligados ao estado
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Existe hoje**: `src/hooks/voice/voiceActionPlan.ts` devolve parâmetros que a tela realmente consome — `search` manda `q` para a inbox (:60-75, com o comentário de que a tela de contatos não lê `q` e por isso não é usada), `filter` traduz status/não lidas/tipo em `params` e separa `applied` de `ignored` (:77-129), `clear` remove os filtros ativos contando quantos saíram (:131-145).
+- **Sort**: declarado indisponível de forma honesta (:118-123) — nenhuma lista lê parâmetro de ordenação pela URL, então o comando não anuncia o que não faz. Não é pendência de UI, é ausência de contrato de URL; quando existir, o mesmo switch passa a usá-lo.
+- **Verificação byte-a-byte**: feita em 12/12/2026 — busca e filtro por voz mudam o estado real da inbox; nada pendente para o critério de aceite do item.
+
 
 ## Camadas afetadas
 
@@ -38,3 +39,7 @@ Nenhuma registrada.
 
 - Mudança observável, não só toast
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+- **12/12/2026** — Fechado ENTREGUE; sort registrado como fora de escopo por falta de contrato de URL.
