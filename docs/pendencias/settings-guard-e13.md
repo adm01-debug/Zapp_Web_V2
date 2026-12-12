@@ -1,6 +1,17 @@
 # E13 — Settings guard
 
-- **Estado**: PARCIAL (reverificado em 09/12/2026)
+- **Estado**: ENTREGUE (reverificado em 12/12/2026) — funcional e verde; resta um ponto cego de permissão, não de código
+- **Reverificado (12/12/2026)**: `settings-guard.yml` está **verde desde 04/12/2026** — 8 runs seguidos com
+  `conclusion=success` (47369791721, 47541269340, 47672317663, 47914576046, 48142486729, 48677846847,
+  48905736103 e o de 12/12). O alarme falso de "7 divergências" morreu com a #W04
+  (`scripts/ci/github-settings-guard.mjs:212-229`: campo `null`/ausente é ponto cego, nunca divergência) e o
+  contrato `node --test scripts/ci/github-settings-guard.unit.mjs` cobre o caso.
+- **Gap que sobra (decisão de dono, não de engenharia)**: `merge.*` (`allow_squash_merge`,
+  `allow_merge_commit`, `allow_rebase_merge`, `allow_auto_merge`, `delete_branch_on_merge`) continua ponto
+  cego: o `GET /repos` só devolve esses campos para token com permissão **push/admin**, e o
+  `SETTINGS_GUARD_TOKEN` é `administration: read`. Enquanto o PAT não ganhar `administration: write` (ou um
+  GitHub App entrar no lugar), uma regressão de "squash only" não é detectada pelo guard. O baseline já
+  declara esses campos em `nao_verificavel_automaticamente` — a cobertura não é fingida.
 - **Reverificado (09/12/2026)**: o alarme falso foi eliminado (`scripts/ci/github-settings-guard.mjs:212-229` trata campo `null` como ponto cego; `node --test scripts/ci/github-settings-guard.unit.mjs`: 24/24) e o PAT `SETTINGS_GUARD_TOKEN` está ativo (`.github/workflows/settings-guard.yml:62`; log do run 48142486729 de 08/12: "Leitura administrativa: SETTINGS_GUARD_TOKEN", branch protection OK).
   Lacuna: `merge/repo` segue ponto cego, pois o token não lê esses campos (`github-settings-guard.mjs:226-227 (a mensagem está na linha 227)`: "o token nao tem permissao push/admin para le-los"); uma regressão de squash only ou auto-merge (baseline em `scripts/ci/github-settings-baseline.json`, chave `merge`) não é detectada. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
 - **Prioridade**: P1
