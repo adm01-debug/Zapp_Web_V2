@@ -1,11 +1,13 @@
 # IA-089 — Abster-se sem fundamento
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: IMPLEMENTADO (12/12/2026 — o motivo da abstenção chega à tela; falta só uma fonte de estoque/prazo/desconto para o IA-074 confirmar promessa)
   - `chatbot-l1` separa falha da busca na base (`handled:false`, `reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo relevante (`reason:'no_kb_match'`, `transfer_reason:'no_grounding'`).
   - Removido o fallback que injetava 5 artigos publicados quaisquer como "mais relevantes"; sem artigo, só saudação/despedida (`detected_intent`) é respondida, e citar artigo não recuperado também abstém.
   - Consulta da base: a RPC `search_knowledge_base` usa `websearch_to_tsquery` (AND de todas as palavras) — com o fallback removido, "Oi, qual o prazo de entrega para São Paulo?" não achava o artigo e o bot se absteria quase sempre. A edge (`buildKbSearchQuery`) agora envia só os termos significativos (minúsculas, sem pontuação, sem saudação/palavra de função PT-BR, ≥3 letras, até 12) unidos por ` or ` → `'praz' | 'entreg' | 'paul'` (conferido só-leitura em produção). Mensagem sem termo (ex.: "Oi, bom dia") não chama a RPC.
   - Limitação (sem DDL): o `ILIKE '%texto%'` da RPC recebe a consulta com " or " e quase nunca casa — o acerto vem só do FTS; OR aumenta o recall (um termo basta) e a ordenação por `ts_rank` decide; artigo com termo comum à pergunta mas assunto diferente pode entrar no contexto. Em 01/12/2026 a base de produção tinha 0 artigos publicados — enquanto isso o bot se abstém em tudo que não for saudação.
-  - Provado por `supabase/functions/chatbot-l1/index.test.ts` (casos IA-089). Fora: UI não exibe o motivo (nenhum front lê `reason` do chatbot-l1) e o volume de respostas automáticas deve cair onde a busca não acha artigo — medir pelos logs.
+  - Provado por `supabase/functions/chatbot-l1/index.test.ts` (casos IA-089).
+  - **Tela (12/12/2026)**: o motivo que faltava já era gravado — o IA-107 passa o `transfer_reason` como `p_note` e o RPC `transfer_conversation` grava `metadata.note` no evento. A linha do tempo de SLA lia `to_agent_id`/`to_queue_id` e descartava `metadata`, então a transferência aparecia sem explicação. Agora o select traz `metadata`, o marco ganha `note` e a seção mostra `Motivo: …` com o código traduzido (`no_grounding` → "bot sem base para responder"); motivo desconhecido aparece cru, nunca some. Provado por `src/lib/__tests__/slaTimeline.test.ts`, `src/hooks/sla/__tests__/useContactSlaTimeline.test.tsx` e `src/components/inbox/contact-details/__tests__/SlaTimelineSection.test.tsx`.
+  - Fora do escopo deste item: o volume de respostas automáticas deve cair onde a busca não acha artigo — medir pelos logs.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
