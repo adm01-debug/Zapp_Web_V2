@@ -1,6 +1,6 @@
 # X054 — Busca ⌘K do módulo
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (reverificado em 12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -16,7 +16,7 @@ Busca ⌘K do módulo.
 - **Planejado**: Itens que abrem o item certo
 - **Existe hoje** (evidência da auditoria): useTalkXCommandItems.ts em CommandPaletteHost
 - **Falta**: Abrir campanha/segmento/template direto
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — `useTalkXCommandItems.ts:25` (`openTalkXItem`) grava o endereço do item antes de trocar de módulo e dispara `popstate` quando o Talk X já está aberto. Campanha: `:98-99` (`replaceTalkXRoute({ campaignId })`, limpando `segment/mode/template/ttab` obsoletos). Segmento: `:119-120` e template: `:137-138` (`replaceTalkXOpenRoute`). O item certo abre direto, sem passar pela Visão geral.
 
 ## Camadas afetadas
 
@@ -38,3 +38,7 @@ X052
 
 - Itens que abrem o item certo
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+- 12/12/2026 — busca global abrindo campanha/segmento/template direto conferida (item já estava pronto).
