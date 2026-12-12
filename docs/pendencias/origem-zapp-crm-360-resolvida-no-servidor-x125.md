@@ -1,6 +1,6 @@
 # X125 — Origem ZAPP / CRM 360 resolvida no servidor
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: ENTREGUE (verificado em produção em 12/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -57,4 +57,4 @@ X036, X038
   `{"eligible":2,"suppressed":1}` com 2 destinatários; `anon` barrado por GRANT. Não-regressão:
   origem `contacts` continua com 2 destinatários; crm360 **com** filtro restringe dentro do universo
   (1 destinatário); revisão errada continua barrada. UI: 9/9 no teste do resumo.
-- **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
+- **Promovida e conferida em produção (12/12/2026)**: `talkx_crm360_contact_count`, `talkx_crm360_contact_ids` e `talkx_crm360_contact_eligible` existem em `pg_proc` com `prosecdef=true`; migration `20261205181000_x125_origem_crm360_no_servidor.sql` em `origin/main`. O item fecha.
