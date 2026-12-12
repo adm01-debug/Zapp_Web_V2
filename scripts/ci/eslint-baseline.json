@@ -709,16 +709,8 @@
       "sha256": "6f6eee5047c32865b3e8e7fbe8e3caaed295046749501529783aac70842915ed"
     },
     {
-      "path": "src/components/team-chat/DepartmentManagementDialog.tsx",
-      "sha256": "327b93ac2174f9e845f2729662af3a92b311cc5b16f6602da414deb2093ce7ac"
-    },
-    {
       "path": "src/components/team-chat/TeamChatInputArea.tsx",
       "sha256": "737d36f9bc1e9593c418a58ec7afff41ac35d072647b5c48dbf0d01989124f48"
-    },
-    {
-      "path": "src/components/team-chat/TeamConversationList.tsx",
-      "sha256": "37cde94b5e6431c9f8fdd645865db90e067a8647d66705bd2336ab9bd762c980"
     },
     {
       "path": "src/components/team-chat/TeamMemberProfileHeader.tsx",
@@ -5493,34 +5485,6 @@
       "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
     },
     {
-      "file": "src/components/team-chat/DepartmentManagementDialog.tsx",
-      "line": 42,
-      "column": 30,
-      "endLine": 42,
-      "endColumn": 43,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "e2bad3cc70563e32e66751b6c8a9a7c54ff8a26bba236c776d5545201f7db1e5",
-      "lineHash": "7835a275f7e28213b0392578c5e6e800cb2459bc6779154103ce1180df53cb43",
-      "contextHash": "bd65c96100fcf1c06409c9127c80cecba123df4dadb15c36e1916d3155fc62e8"
-    },
-    {
-      "file": "src/components/team-chat/DepartmentManagementDialog.tsx",
-      "line": 46,
-      "column": 17,
-      "endLine": 46,
-      "endColumn": 30,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "e2bad3cc70563e32e66751b6c8a9a7c54ff8a26bba236c776d5545201f7db1e5",
-      "lineHash": "e2bad3cc70563e32e66751b6c8a9a7c54ff8a26bba236c776d5545201f7db1e5",
-      "contextHash": "29e938aa72bcbe38cb52699ec2be06ab6cb8f738384d0cde9ad9610126c2ab78"
-    },
-    {
       "file": "src/components/team-chat/TeamChatInputArea.tsx",
       "line": 76,
       "column": 6,
@@ -5533,34 +5497,6 @@
       "spanHash": "a7691a4f8077397d7a7dd2a1ad1caad8cbfde6525251fe0b3776f3ad600a4cad",
       "lineHash": "7115c04e59ea4e643d51edef3480c89572e11fafc964bdd0b20f28bb3569ba99",
       "contextHash": "a7e8a8f2ce0a6549873ea66c900fd3b9c82e7ea18b04a5b9f0791e976b824e38"
-    },
-    {
-      "file": "src/components/team-chat/TeamConversationList.tsx",
-      "line": 121,
-      "column": 28,
-      "endLine": 121,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "d2f7c800d8f41ea25a0dda8228b2f450f56e2db5992af1669de316e123acde01",
-      "lineHash": "9a4b471a9cc2f96181e01e902c465d8af1e597ef239198996eafdb8a870315b3",
-      "contextHash": "824e6c43965f9850961f30337ecad3e127b9eb73304530bbc74515d10d69a8c5"
-    },
-    {
-      "file": "src/components/team-chat/TeamConversationList.tsx",
-      "line": 125,
-      "column": 15,
-      "endLine": 125,
-      "endColumn": 37,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "d2f7c800d8f41ea25a0dda8228b2f450f56e2db5992af1669de316e123acde01",
-      "lineHash": "d2f7c800d8f41ea25a0dda8228b2f450f56e2db5992af1669de316e123acde01",
-      "contextHash": "08baf1a5ef8155e320d6af64b978c49fac9c432662c49adce9f9641718b7b109"
     },
     {
       "file": "src/components/team-chat/TeamMemberProfileHeader.tsx",
