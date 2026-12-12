@@ -8,6 +8,8 @@ registro por sessão aberta — nunca por `/suggest`; ver E35). **Sem PII**: o r
 deve usar no dia a dia; as queries manuais que ela substitui ficam no **Apendice A**, para
 conferencia independente. Colunas da view: `dia`, `sessoes`, `degradacoes`, `ultimo_evento_em`.
 
+**Na tela (E53):** painel admin de telemetria → aba **Search Box** (`src/pages/admin-telemetria/SearchboxUsagePanel.tsx`). Mostra sessões do mês contra o teto grátis de 500, sessões dos últimos 30 dias, avisos de teto do mês e o consumo por dia — mesmos números desta view, sem query manual. A view tem RLS de admin/supervisor (`20261213100000_e53_searchbox_usage_admin_only.sql`).
+
 **Teto grátis da Mapbox:** 500 sessões/mês. Acima disso, US$ 3,00/1.000 sessões — e é isso que
 `src/lib/mapboxCostGuard.ts` (E37) monitora via a RPC `count_searchbox_sessions_this_month()`,
 degradando para `/forward` silenciosamente a partir de 450 sessões no mês (10% de folga).
