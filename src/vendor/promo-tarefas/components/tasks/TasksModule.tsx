@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Filter, AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { PageHeader } from '../../hospedeiro/PageHeader';
 import { Switch } from '@/components/ui/switch';
 import { useMyWorkItems }   from '../../hooks/tasks/useMyWorkItems';
