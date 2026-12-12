@@ -1,6 +1,6 @@
 # X082 — Painel lateral (3 números, dica do dia)
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (reverificado em 12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.8 Talk X — Fase 7 · Visão geral (X077–X082: 0 concluídos)
 
@@ -16,7 +16,7 @@ Painel lateral (3 números, dica do dia).
 - **Planejado**: Rail com números reais
 - **Existe hoje** (evidência da auditoria): Ações rápidas/últimas campanhas (TalkXOverview.tsx:391-405)
 - **Falta**: 3 números + dica
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — o rail mostra números reais no `KpiCard` (`TalkXOverview.tsx:636-642`: campanhas, mensagens enviadas, taxa de sucesso, segmentos salvos) e a dica do dia em `:124-128` + `:660` (`TipCard` com `TIPS[tipIndex]`, índice por dia e seta "›" avançando o offset).
 
 ## Camadas afetadas
 
@@ -38,3 +38,7 @@ X072–X075
 
 - Rail com números reais
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+- 12/12/2026 — números do rail e dica do dia com avanço conferidos (item já estava pronto).
