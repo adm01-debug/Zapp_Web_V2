@@ -16,6 +16,7 @@ import {
 } from "../_shared/ai-generate.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { parseJsonObject } from "../_shared/ai-json.ts";
+import { buildKbSearchQuery } from "../_shared/kb-search.ts";
 
 /**
  * `automation-suggest-reply` — sugestões para a barra de automação do chat.
@@ -226,11 +227,19 @@ export async function handleAutomationSuggestReply(
 
     // 2) Base de conhecimento por relevância (FTS). Sem artigo aplicável, a
     //    sugestão sai sem fonte — o modelo não é obrigado a citar nada.
+    //    IA-084: a mensagem bruta só casava artigo se todas as palavras
+    //    estivessem nele (`websearch_to_tsquery` liga com AND); a consulta vai
+    //    com os termos significativos unidos por OR, igual ao `chatbot-l1`.
+    //    Sem termo significativo (ex.: "Oi, bom dia") não há o que buscar:
+    //    chamar a RPC com "" faria o ILIKE '%%' casar tudo.
     let artigos: Array<{ id: string; title: string; content: string }> = [];
-    const busca = await client.rpc("search_knowledge_base", {
-      search_query: ultimaRecebida,
-      max_results: ARTIGOS_LIMITE,
-    });
+    const kbQuery = buildKbSearchQuery(ultimaRecebida);
+    const busca = kbQuery
+      ? await client.rpc("search_knowledge_base", {
+        search_query: kbQuery,
+        max_results: ARTIGOS_LIMITE,
+      })
+      : { data: [], error: null };
     if (busca.error) {
       log.warn("Falha na busca da base de conhecimento", { erro: busca.error.message ? 1 : 0 });
     } else if (Array.isArray(busca.data)) {
