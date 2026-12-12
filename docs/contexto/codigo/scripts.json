@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 470,
+ "total": 471,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -692,6 +692,17 @@
    "arquivo": "scripts/db-audit/buckets-stickers-team-chat-files.test.sh",
    "descricao": "SEC-DEFINER_GRANTS_STORAGE-06/08 (docs/audits/SEGURANCA_DEFINER_GRANTS_STORAGE_2026-10-07.md). Prova, em PostgreSQL descartavel, a migration",
    "linhas": 287,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
+   "descricao": "C12 (tabelas sem consumidor): prova, em PostgreSQL 17 descartável, o contrato das duas migrations que dão consumidor a tabelas órfãs:",
+   "linhas": 289,
    "env": [],
    "npm_scripts": [],
    "workflows": [

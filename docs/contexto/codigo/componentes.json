@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 985,
+ "total": 987,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -438,12 +438,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/CrisisAlertsPanel.tsx",
+   "exports": [
+    "CrisisAlertsPanel"
+   ],
+   "export_default": null,
+   "linhas": 152,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useCrisisAlertSync",
+    "useCrisisRoomAlerts",
+    "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/CrisisRoom.tsx",
    "exports": [
     "CrisisRoom"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 226,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnectionsHealth",
@@ -597,12 +615,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/PlaybookHistoryDialog.tsx",
+   "exports": [
+    "PlaybookHistoryDialog"
+   ],
+   "export_default": null,
+   "linhas": 250,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useDeletedEntities",
+    "useEntityVersions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/PlaybooksManager.tsx",
    "exports": [
     "PlaybooksManager"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 448,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -14305,7 +14340,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -14355,7 +14390,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 250,
+   "usado_por": 252,
    "orfao": false
   },
   {
@@ -14392,7 +14427,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 453,
+   "usado_por": 455,
    "orfao": false
   },
   {
@@ -14427,7 +14462,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 224,
+   "usado_por": 225,
    "orfao": false
   },
   {
@@ -14567,7 +14602,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "orfao": false
   },
   {
@@ -15258,7 +15293,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 94,
+   "usado_por": 96,
    "orfao": false
   },
   {
@@ -15824,7 +15859,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 126,
+   "usado_por": 127,
    "orfao": false
   },
   {

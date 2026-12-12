@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `99bb93555e` · branch `main` · 2026-12-12 13:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a000ed147` · branch `main` · 2026-12-12 18:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -902,6 +902,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_run_automations_on_tag_added | AFTER UPDATE OF TAGS | `contacts` | `trg_run_automations_on_tag_added` |  |
 | trg_enroll_followup_on_close | AFTER INSERT | `conversation_closures` | `trg_enroll_followup_on_close` |  |
 | trg_enqueue_csat_on_closure | AFTER INSERT | `conversation_closures` | `fn_enqueue_csat_on_closure` |  |
+| trg_playbooks_entity_versions | AFTER INSERT OR UPDATE OR DELETE | `playbooks` | `entity_versions_snapshot` |  |
 | trg_sla_desfecho_resolucao | AFTER UPDATE OF CONVERSATION_STATUS | `contacts` | `trg_sla_desfecho_resolucao` |  |
 | update_queues_updated_at | BEFORE UPDATE | `queues` | `update_updated_at_column` |  |
 | update_rate_limit_configs_updated_at | BEFORE UPDATE | `rate_limit_configs` | `update_updated_at_column` |  |
@@ -1213,7 +1214,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transfer_team_conversation_department` | not_authorized | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | conversation_not_found | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | not_a_department_conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +818 linhas — lista completa em `context.json` | | |
+| … +819 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1800,6 +1801,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MFA_TOTP_QUERY_KEY | 'mfa-verified-totp' | `src/hooks/auth/useMFA.ts` |
 | ReauthMotivo | senha_incorreta \| conta_bloqueada \| indisponivel \| rede \| codigo_necessario \| codigo_incorreto | `src/hooks/auth/useReauthentication.ts` |
 | CSATPeriod | today \| week \| month | `src/hooks/business/useCSATDispatchStats.ts` |
+| CRISIS_ALERTS_QUERY_KEY | 'crisis-room-alerts' | `src/hooks/business/useCrisisRoomAlerts.ts` |
 | CrisisMetricKey | unanswered_messages \| queue_ratio \| sla_breached \| online_agents | `src/hooks/business/useCrisisRoomMetrics.ts` |
 | CrisisSeverity | ok \| warning \| critical \| unknown | `src/hooks/business/useCrisisRoomMetrics.ts` |
 | CRISIS_ROOM_QUERY_KEY | 'crisis-room-snapshot' | `src/hooks/business/useCrisisRoomMetrics.ts` |
@@ -1948,8 +1950,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ContactProtectionOrigin | papel \| global \| padrao | `src/hooks/security/useContactProtectionPolicy.ts` |
 | CONTACT_PROTECTION_QUERY_KEY | 'contact-protection-policies' | `src/hooks/security/useContactProtectionPolicy.ts` |
 | MY_CONTACT_PROTECTION_QUERY_KEY | 'my-contact-protection-policy' | `src/hooks/security/useContactProtectionPolicy.ts` |
-| SipStatus | idle \| connecting \| registered \| reconnecting \| unavailable | `src/hooks/sip/useSipConnection.ts` |
-| … +216 linhas — lista completa em `context.json` | | |
+| … +217 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2974,6 +2975,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const byContact = new Map<string, AbandonmentMessage[]>(); for (const message of messages) { if (!message.contact_id || !message.created_at) continue; const list = byContact.get(message.contact_id); if (list) list.push(message); else byContact.set(message.contact_id, [message]); } let responded = 0; let abandoned = 0; let waiting = 0; for (const contactMessages of byContact.values()) { for (const session of sessionsOf(contactMessages)) { const clientMessages = session.filter(m => m.sender === 'c …
   ```
+- **crisisAlertMessage(signal: CrisisAlertSignal)** — `src/hooks/business/useCrisisRoomAlerts.ts`
+  ```
+  const nivel = signal.severity === 'critical' ? 'crítico' : 'atenção'; return `${signal.label}: ${signal.value ?? '—'} ${signal.unit} (limite de ${nivel}: ${signal.threshold})`;
+  ```
 - **crisisSeverity(key: CrisisMetricKey, value: number | null)** — `src/hooks/business/useCrisisRoomMetrics.ts`
   ```
   if (value == null || !Number.isFinite(value)) return 'unknown'; const { attention, critical, lowerIsWorse } = CRISIS_THRESHOLDS[key]; if (lowerIsWorse) { if (value < critical) return 'critical'; if (value < attention) return 'warning'; return 'ok'; } if (value > critical) return 'critical'; if (value > attention) return 'warning'; return 'ok';
@@ -3784,6 +3789,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `LIMITE_CHATS_MIN` | `1` | `src/components/admin/AdminView.tsx` |
 | `LIMITE_CHATS_MAX` | `50` | `src/components/admin/AdminView.tsx` |
 | `LIMITE_CHATS_PADRAO` | `5` | `src/components/admin/AdminView.tsx` |
+| `ENTIDADE` | `'playbooks'` | `src/components/admin/PlaybookHistoryDialog.tsx` |
 | `ERRO_CARGA` | `'Não foi possível carregar os playbooks. Tente novamente.'` | `src/components/admin/PlaybooksManager.tsx` |
 | `DIAS_PARA_SEMPRE` | `36500` | `src/components/admin/RetencaoLgpdCard.tsx` |
 | `CONTEXT_MAX_QUEUES` | `20` | `src/components/admin/SupervisorCopilot.tsx` |
@@ -4073,8 +4079,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SUMMARY_BUCKET` | `'hour'` | `src/components/talkx/tracking/talkxSentSummary.ts` |
 | `HOUR_MS` | `3` | `src/components/talkx/tracking/talkxSentSummary.ts` |
 | `BUSCA_DEBOUNCE_MS` | `300` | `src/components/team-chat/TeamFilesPanel.tsx` |
-| `MIN_SEARCH_CHARS` | `2` | `src/components/team-chat/useTeamChatPanel.ts` |
-| … +838 linhas — lista completa em `context.json` | | |
+| … +842 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4835,7 +4840,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2005 linhas — lista completa em `context.json` | |
+| … +2010 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4915,7 +4920,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24890 testes em 2681 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24953 testes em 2686 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5019,6 +5024,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/promogifts-catalog/index.actions.test.ts` | 31 | CT-77 sem Authorization devolve 401 e nem toca no client externo · CT-77 ação desconhecida devolve 400 Invalid request · CT-77 sem secrets do catálogo (e sem client injetado) devolve 503 CATALOG_NOT_CONFIGURED · CT-77 list_products devolve data + meta.total e aplica busca sem acento e OR de cores … |
 | `src/components/inbox/chat/motion/__tests__/chat-motion.test.tsx` | 30 | AnimatedNumber · (1) com movimento reduzido entrega o valor final na hora, em pt-BR · (2) sem redução conta de 0 até o valor EXATO (não para em  · ShimmerSkeleton … |
 | `src/components/inbox/tabs/__tests__/FileCard.test.tsx` | 30 | FileCard — layout do mockup (R04, S28–S31) · S28: a linha 1 e o nome; o nome completo/tecnico fica na dica · S29: a linha 2 e so tipo · tamanho, com virgula no decimal · S30: a linha 3 e a data curta do cartao … |
+| `src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx` | 30 | planCrisisAlertSync · abre alerta quando a métrica cruza o limiar e não há ativo · não duplica: já há ativo da mesma métrica e severidade · escalada warning -> critical fecha o ativo e abre outro … |
 | `src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx` | 30 | useCopilotSellerSettings (CV-116) · sem linha o copiloto fica ligado · linha com opted_in=false desliga · desligar faz upsert da própria linha por seller_id … |
 | `src/lib/__tests__/supervisorPriority.test.ts` | 30 | computePriority (regras P1-P4) · P1: sem atendente há exatamente 30 min (fronteira) · P1: 29 min sem atendente NÃO é P1 (fronteira abaixo) · P1: com atendente, 30 min de espera não dispara a regra de  … |
 | `supabase/functions/ai-transcribe-audio/index.test.ts` | 30 | SL-195a: magic bytes vencem metadado divergente — OGG servido como audio/mpeg vai como audio/ogg · SL-195a: magic bytes vencem metadado divergente — MPEG servido como audio/ogg vai como audio/mpeg · SL-195a: assinatura não reconhecida mantém o fallback do metadado declarado (não regride) · SL-195a: resolveTranscriptionAudioFormat marca a fonte da decisão … |
@@ -5218,8 +5224,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useSLAHistory.test.tsx` | 17 | useSLAHistory · initializes with loading state · fetches data for 7d period · fetches data for 30d period … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
 | `src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts` | 17 | normalizarResumo · devolve estrutura vazia quando a RPC não retorna nada · converte números em texto e ignora itens inválidos · ordena funções por reservado e dias por data … |
-| `src/hooks/chat/__tests__/useForwardMedia.test.ts` | 17 | forwardMediaMessages — etapa 36: copia por par e locator do path copiado · 2 arquivos x 2 destinos = 4 copias e 4 envios, mediaUrl = getPublicUrl do path copiado · item de áudio copia e gera locator no bucket audio-messages · item não resolvível é marcado como não encaminhável e NÃO tenta copiar … |
-| … +2381 linhas — lista completa em `context.json` | | |
+| … +2386 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5482,6 +5487,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | supervisor não deve nem ver a aba (evita abrir uma tela que só daria acesso negado). | `src/components/admin/AdminView.tsx` |
 | `profiles.access_level` está DEPRECATED: o campo é registro, não permissão. */} | `src/components/admin/AdminView.tsx` |
 | * Cartões em "não medido" — enquanto não há agregado bom (primeira carga, permissão | `src/components/admin/CrisisRoom.tsx` |
+| Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais. | `src/components/admin/CrisisRoom.tsx` |
 | TODAS as sessões do usuário alvo. NUNCA atualizar apenas | `src/components/admin/ForceLogoutButton.tsx` |
 | qualquer uma delas nao pode sobrescrever o ultimo dado bom com zero. | `src/components/admin/GmailWebhookMonitor.tsx` |
 | * Status somente leitura do expurgo LGPD por prazo. Sem botão e sem interruptor: | `src/components/admin/RetencaoLgpdCard.tsx` |
@@ -5749,5 +5755,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Prazo do realce (ms) — encurtado nos testes. */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
 | * Prazo da celebração, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/PopBurst.tsx` |
 | O atraso de cada item sai de `zappStaggerDelaySeconds` (a regra, com o teto, | `src/components/inbox/chat/motion/StaggerList.tsx` |
-| * Regra do dono (11/10/2026): só as cores que o sistema já tem. Toda cor sai | `src/components/inbox/chat/motion/tone.ts` |
-| … +1986 linhas — lista completa em `context.json` | |
+| … +1988 linhas — lista completa em `context.json` | |

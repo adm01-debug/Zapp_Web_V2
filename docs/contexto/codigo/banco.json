@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1269,
+ "migrations": 1272,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -283,6 +283,7 @@
   "enroll_followup_sequence",
   "ensure_single_default_ai_provider",
   "ensure_single_default_filter",
+  "entity_versions_snapshot",
   "evaluate_feature_flags",
   "expire_orphan_user_sessions",
   "expire_stale_agent_presence",
@@ -1416,6 +1417,13 @@
    "evento": "update",
    "tabela": "payment_links",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_playbooks_entity_versions",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "playbooks",
+   "funcao": "entity_versions_snapshot"
   },
   {
    "nome": "update_playbooks_updated_at",
@@ -12351,6 +12359,11 @@
      "nome": "idx_crisis_room_alerts_acknowledged_by",
      "colunas": "acknowledged_by",
      "unico": false
+    },
+    {
+     "nome": "ux_crisis_room_alerts_active_metric",
+     "colunas": "metric_name",
+     "unico": true
     }
    ],
    "fks": [
@@ -12373,11 +12386,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "crm_contact_links": {
    "colunas": {
@@ -14666,11 +14679,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "favorite_contacts": {
    "colunas": {
@@ -21579,9 +21592,10 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
+    "trg_playbooks_entity_versions",
     "update_playbooks_updated_at"
    ],
    "sem_rls": false,
@@ -21993,7 +22007,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 67,
+   "usada_no_front": 69,
    "usada_em_edges": [
     "_shared",
     "actions",

@@ -913,7 +913,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 462,
+   "usado_por": 464,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -1037,7 +1037,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 33,
+   "usado_por": 36,
    "usado_por_modulos": [
     "components/admin",
     "components/automations",
@@ -1046,7 +1046,9 @@
     "components/omnichannel",
     "components/settings",
     "components/whatsapp-flows",
+    "hooks/admin",
     "hooks/analytics",
+    "hooks/business",
     "hooks/calls",
     "hooks/chat",
     "hooks/connections",

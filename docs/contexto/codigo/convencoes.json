@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (940)",
+   "src/components (942)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (519)",
+   "src/hooks (521)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,14 +22,14 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2320)",
+   "co-localizado (__tests__) (2325)",
    "outro (267)",
    "co-localizado (*.test) (221)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (320)",
+   "scripts/db-audit (321)",
    "scripts/ci (43)",
    "scripts/e2e-isolated (41)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 77,
  "extensao_componentes": [
-  ".tsx (985)"
+  ".tsx (987)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(supervisao): dar consumidor a crisis_room_alerts e entity_versions (#3763)",
+   "fix(build): reabre folga do budget total-assets para 4280 KB (destrava a fila de merge) (#3865)",
    "feat(multiplix): filtros por nome e status no histórico de disparos (F81) (#3861)",
    "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)",
-   "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)",
-   "feat(sla): grava o desfecho do SLA de resolução no fechamento da conversa (DASH-021) (#3780)",
-   "fix(scripts): testes removem o banco junto com o container (#3831)"
+   "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

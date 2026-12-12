@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "99bb93555eeac1ec5d8ff1f2e41864b7e3121cf1",
+  "commit": "4a000ed14743214d275feb140947ea6b92e34500",
   "branch": "main",
-  "data_commit": "2026-12-12T12:19:12Z",
+  "data_commit": "2026-12-12T18:01:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a000ed1",
+    "data": "2026-12-12",
+    "assunto": "feat(supervisao): dar consumidor a crisis_room_alerts e entity_versions (#3763)"
+   },
+   {
+    "sha": "c4ed5b2c",
+    "data": "2026-12-12",
+    "assunto": "fix(build): reabre folga do budget total-assets para 4280 KB (destrava a fila de merge) (#3865)"
+   },
    {
     "sha": "99bb9355",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "2e6be5d6",
     "data": "2026-12-11",
     "assunto": "docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)"
-   },
-   {
-    "sha": "4178ba96",
-    "data": "2026-12-11",
-    "assunto": "fix(dashboard): ícone de ajuda de KPI chega em Metas e Sentimento (DASH-006) (#3800)"
-   },
-   {
-    "sha": "dbaef6a7",
-    "data": "2026-12-11",
-    "assunto": "fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)"
    }
   ],
-  "arquivos_mudados_7d": 1637,
+  "arquivos_mudados_7d": 1630,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 2210
+    "mudancas": 1964
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -188,12 +188,12 @@
     "mudancas": 148
    },
    {
-    "pasta": "src/components/team-chat",
-    "mudancas": 132
+    "pasta": "src/components/admin",
+    "mudancas": 139
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 130
+    "pasta": "src/components/team-chat",
+    "mudancas": 132
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15399,
-  "arquivos_codigo": 5583,
-  "linhas_codigo": 1024722,
+  "arquivos_total": 15412,
+  "arquivos_codigo": 5592,
+  "linhas_codigo": 1026564,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 985,
-  "hooks": 606,
+  "componentes": 987,
+  "hooks": 608,
   "edge_functions": 96,
   "tabelas": 238,
-  "migrations": 1269,
+  "migrations": 1272,
   "cron_jobs": 52,
-  "testes": 3083,
+  "testes": 3088,
   "workflows": 26,
-  "scripts": 470,
+  "scripts": 471,
   "docs_md": 4019
  },
  "por_pasta": {
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2480,
-   "linhas": 418979
+   "arquivos": 2485,
+   "linhas": 419850
   },
   "src/config": {
    "arquivos": 3,
@@ -783,8 +783,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1194,
-   "linhas": 189133
+   "arquivos": 1198,
+   "linhas": 190104
   },
   "src/i18n": {
    "arquivos": 2,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 606,
+ "total": 608,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2034,6 +2034,29 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/admin/useEntityVersions.ts",
+   "hooks_exportados": [
+    "useDeletedEntities",
+    "useEntityVersions"
+   ],
+   "linhas": 171,
+   "dominio": "hooks/admin",
+   "tabelas": [
+    "entity_versions",
+    "playbooks",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/PlaybookHistoryDialog.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/admin/useFilaIa.ts",
    "hooks_exportados": [
     "useFilaIa"
@@ -2891,7 +2914,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 126,
+   "usado_por": 127,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -3192,6 +3215,36 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/business/useCrisisRoomAlerts.ts",
+   "hooks_exportados": [
+    "useCrisisAlertSync",
+    "useCrisisRoomAlerts"
+   ],
+   "linhas": 277,
+   "dominio": "hooks/business",
+   "tabelas": [
+    "crisis_room_alerts",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEffect",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/CrisisAlertsPanel.tsx",
+    "src/components/admin/CrisisRoom.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/business/useCrisisRoomMetrics.ts",
    "hooks_exportados": [
     "useCrisisRoomMetrics"
@@ -3209,9 +3262,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/admin/CrisisRoom.tsx"
+    "src/components/admin/CrisisRoom.tsx",
+    "src/hooks/business/useCrisisRoomAlerts.ts"
    ],
    "coberto_por_testes": 3
   },
@@ -13728,11 +13782,12 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
     "src/components/admin/AdminView.tsx",
+    "src/components/admin/CrisisAlertsPanel.tsx",
     "src/components/admin/SupervisaoView.tsx",
     "src/components/admin/useAdminData.ts",
     "src/components/agents/InviteAgentDialog.tsx",
@@ -13758,8 +13813,7 @@
     "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",
     "src/components/inbox/copilot/RadarLive.tsx",
     "src/components/inbox/copilot/SupervisorReviewCard.tsx",
-    "src/components/inbox/useGlobalSearchData.ts",
-    "src/components/integrations/GmailIntegrationCard.tsx"
+    "src/components/inbox/useGlobalSearchData.ts"
    ],
    "coberto_por_testes": 7
   },

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "99bb93555eeac1ec5d8ff1f2e41864b7e3121cf1",
+  "sha": "4a000ed14743214d275feb140947ea6b92e34500",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-12 13:49 UTC",
-  "files_total": 15248,
-  "code_files": 8733,
-  "code_lines": 1319834
+  "generated_at": "2026-12-12 18:34 UTC",
+  "files_total": 15261,
+  "code_files": 8745,
+  "code_lines": 1321789
  },
  "version": "1.3.2",
- "facts_hash": "ebc0e735ab3601c4",
+ "facts_hash": "949db872704b5a9b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3177,
-   ".tsx": 2689,
-   ".ts": 2228,
+   ".sql": 3180,
+   ".tsx": 2696,
+   ".ts": 2230,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -6101,7 +6101,7 @@
      "UNIQUE(entity_type, entity_id, version_number)"
     ],
     "src": "supabase/migrations/20260315172343_620fdf49-ed46-4dd2-a33e-d1cd4bd89870.sql",
-    "comment": "",
+    "comment": "Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated.",
     "origin": "migration"
    },
    "contact_custom_fields": {
@@ -8275,7 +8275,7 @@
     ],
     "constraints": [],
     "src": "supabase/tests/custom_emoji_use_rpc_increment.sql",
-    "comment": "",
+    "comment": "[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]",
     "origin": "migration"
    },
    "query_telemetry": {
@@ -27902,6 +27902,15 @@
     "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
    },
    {
+    "name": "trg_playbooks_entity_versions",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "playbooks",
+    "function": "entity_versions_snapshot",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+   },
+   {
     "name": "trg_sla_desfecho_resolucao",
     "when": "AFTER UPDATE OF CONVERSATION_STATUS",
     "table": "contacts",
@@ -38750,6 +38759,24 @@
      "vault"
     ]
    },
+   "entity_versions_snapshot": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_type text := TG_ARGV[0]; v_row jsonb; v_id uuid; v_next integer; v_summary text; v_campos text; BEGIN IF v_type IS NULL OR v_type = '' THEN RAISE EXCEPTION 'entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]'; END IF; IF TG_OP = 'DELETE' THEN v_row := to_jsonb(OLD); ELSE v_row := to_jsonb(NEW); END IF; v_id := (v_row ->> 'id')::uuid; IF TG_OP = 'INSERT' THEN v_summary := 'Criado'; ELSIF TG_OP = 'DELETE' THEN v_summary := 'Excluído'; ELSE IF (to_jsonb(NEW) - 'updated_at') = (to_jsonb(OLD) - 'updated_at') THEN RETURN NEW; END IF; SELECT string_agg( CASE k WHEN 'name' THEN 'nome' WHEN 'description' THEN 'descrição' WHEN 'category' THEN 'categoria' WHEN 'steps' THEN 'pa …",
+    "raises": [
+     "entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]"
+    ],
+    "tables": [
+     "entity_versions",
+     "jsonb_object_keys",
+     "v_campos",
+     "v_next"
+    ]
+   },
    "notify_sla_violations": {
     "args": "",
     "returns": "integer",
@@ -49445,6 +49472,14 @@
     "src": "supabase/migrations/20261208140000_l39_codigos_backup_mfa.sql"
    },
    {
+    "name": "ux_crisis_room_alerts_active_metric",
+    "table": "crisis_room_alerts",
+    "columns": "metric_name",
+    "unique": true,
+    "where": "WHERE is_active",
+    "src": "supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql"
+   },
+   {
     "name": "sla_violations_sem_aviso_idx",
     "table": "sla_violations",
     "columns": "detected_at",
@@ -52279,6 +52314,9 @@
    "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
    "supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql",
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
+   "supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql",
+   "supabase/migrations/20261209032210_entity_versions_playbooks.sql",
+   "supabase/migrations/20261209032220_comment_sicoob_contact_mapping.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
    "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
@@ -69898,6 +69936,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "entity_versions_snapshot",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "credit_agent_mini_game_xp",
     "objkind": "function",
@@ -75867,6 +75913,11 @@
     "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
    },
    {
+    "function": "entity_versions_snapshot",
+    "msg": "entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+   },
+   {
     "function": "delete_contact",
     "msg": "Sem sessao autenticada.",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
@@ -76330,6 +76381,8 @@
    "column:talkx_segment_count_history.revision": "Talk X (X103): revisao publicada do segmento no dia da medicao (null quando ainda nao havia publicacao).",
    "column:talkx_segment_count_history.captured_at": "Talk X (X103): instante em que a medicao rodou (o dia e o de counted_on, fuso America/Sao_Paulo).",
    "table:mfa_backup_codes": "L-39: codigos de backup do 2FA (bcrypt). Acesso somente pelas RPCs mfa_gerar_codigos_backup / mfa_consumir_codigo_backup / mfa_backup_restantes.",
+   "table:entity_versions": "Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated.",
+   "table:sicoob_contact_mapping": "[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]",
    "column:sla_violations.notified_at": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada."
   },
   "types_file": "src/integrations/supabase/types.ts"
@@ -80044,7 +80097,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2482,
+  "components_count": 2487,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -80387,6 +80440,14 @@
     "file": "src/hooks/admin/useCrmSyncHealth.ts"
    },
    {
+    "name": "useEntityVersions",
+    "file": "src/hooks/admin/useEntityVersions.ts"
+   },
+   {
+    "name": "useDeletedEntities",
+    "file": "src/hooks/admin/useEntityVersions.ts"
+   },
+   {
     "name": "useFilaIa",
     "file": "src/hooks/admin/useFilaIa.ts"
    },
@@ -80617,6 +80678,14 @@
    {
     "name": "useClientWallet",
     "file": "src/hooks/business/useClientWallet.ts"
+   },
+   {
+    "name": "useCrisisRoomAlerts",
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts"
+   },
+   {
+    "name": "useCrisisAlertSync",
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts"
    },
    {
     "name": "useCrisisRoomMetrics",
@@ -83826,8 +83895,8 @@
   },
   {
    "module": "src/components",
-   "files": 2480,
-   "lines": 418979,
+   "files": 2485,
+   "lines": 419850,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83903,6 +83972,7 @@
     "AiKillSwitchTab.tsx: AiKillSwitchTab",
     "CopilotHelpQueue.tsx: CopilotHelpQueue",
     "CopilotRetentionPanel.tsx: CopilotRetentionPanel",
+    "CrisisAlertsPanel.tsx: CrisisAlertsPanel",
     "CrisisRoom.tsx: CrisisRoom",
     "CronJobsTab.tsx: CronJobsTab",
     "CrossTabDedupePanel.tsx: CrossTabDedupePanel",
@@ -83913,6 +83983,7 @@
     "LinkPreviewCachePanel.tsx: LinkPreviewCachePanel",
     "MediaMigrationTool.tsx: MediaMigrationTool",
     "ObjectionCatalogReview.tsx: ObjectionCatalogReview",
+    "PlaybookHistoryDialog.tsx: PlaybookHistoryDialog",
     "PlaybooksManager.tsx: PlaybooksManager",
     "PublicApiDashboard.tsx: PublicApiDashboard",
     "RetencaoLgpdCard.tsx: RetencaoLgpdCard",
@@ -83923,9 +83994,7 @@
     "SupervisorQueueBoard.tsx: SupervisorQueueBoard",
     "TrainingMode.tsx: TrainingMode",
     "VisibilityGrantsManager.tsx: VisibilityGrantsManager",
-    "VoipRamalField.tsx: VoipRamalField",
-    "dedupeEntreAbas.ts: MAX_ACOES_DISPUTADAS, MAX_ROTULOS, AcaoDisputada, ehReivindicacaoRival, rotular",
-    "useAdminData.ts: UserWithRole, AuditLog, roleConfig, roleChangeErrorMessage, accessLevelConfig, MIN_PASSWORD_LENGTH"
+    "VoipRamalField.tsx: VoipRamalField"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -84011,6 +84080,7 @@
     "src/components/admin/AiKillSwitchTab.tsx",
     "src/components/admin/CopilotHelpQueue.tsx",
     "src/components/admin/CopilotRetentionPanel.tsx",
+    "src/components/admin/CrisisAlertsPanel.tsx",
     "src/components/admin/CrisisRoom.tsx",
     "src/components/admin/CronJobsTab.tsx",
     "src/components/admin/CrossTabDedupePanel.tsx",
@@ -84021,6 +84091,7 @@
     "src/components/admin/LinkPreviewCachePanel.tsx",
     "src/components/admin/MediaMigrationTool.tsx",
     "src/components/admin/ObjectionCatalogReview.tsx",
+    "src/components/admin/PlaybookHistoryDialog.tsx",
     "src/components/admin/PlaybooksManager.tsx",
     "src/components/admin/PublicApiDashboard.tsx",
     "src/components/admin/RetencaoLgpdCard.tsx",
@@ -84058,11 +84129,9 @@
     "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
     "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
     "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
+    "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
     "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
-    "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
-    "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
-    "src/components/admin/__tests__/CrossTabDedupePanel.test.tsx",
-    "src/components/admin/__tests__/DepartamentosTab.test.tsx"
+    "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx"
    ]
   },
   {
@@ -84174,8 +84243,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1194,
-   "lines": 189133,
+   "files": 1198,
+   "lines": 190104,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -84217,6 +84286,7 @@
     "copilot_outcomes",
     "copilot_seller_settings",
     "copilot_sessions",
+    "crisis_room_alerts",
     "csat_surveys",
     "custom_emojis",
     "deal_activities",
@@ -84228,6 +84298,7 @@
     "email_messages",
     "email_signatures",
     "email_threads",
+    "entity_versions",
     "favorite_contacts",
     "feature_flags",
     "geo_blocking_settings",
@@ -84251,6 +84322,7 @@
     "performance_snapshots",
     "permissions",
     "pinned_conversations",
+    "playbooks",
     "products",
     "profiles",
     "qr_attempts",
@@ -84306,6 +84378,7 @@
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
+    "useEntityVersions.ts: EntityVersionRow, ENTITY_VERSIONS_LIMIT, RESUMO_EXCLUIDO, entityVersionsKey, deletedEntitiesKey, EntityVersionsData",
     "useFilaIa.ts: JanelaFilaIa, JANELAS_FILA_IA, TotaisFilaIa, FalhaAgrupada, EstadoDaFila, FalhaRecente",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useMetricasOperacao.ts: JanelaMetricas, JANELAS, EnvioPorStatus, EnvioPorConexao, MetricasEnvio, OperacaoConexao",
@@ -84339,8 +84412,7 @@
     "useAssistantProfile.ts: Atividade, AjudaPreferida, TomPreferido, AssistantProfile, DEFAULT_ASSISTANT_PROFILE, useAssistantProfile",
     "useContactAgenda.ts: AgendaItem, CreateReminderInput, useContactAgenda",
     "useDailyBrief.ts: useDailyBrief",
-    "useReminderOffer.ts: ReminderOffer, useReminderOffer",
-    "useAuth.tsx: useAuth"
+    "useReminderOffer.ts: ReminderOffer, useReminderOffer"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -85525,8 +85597,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1269,
-   "lines": 133556,
+   "files": 1272,
+   "lines": 133669,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -86652,6 +86724,17 @@
      "supabase/functions/copilot-live/index.ts"
     ]
    },
+   "crisis_room_alerts": {
+    "select": [
+     "src/hooks/business/useCrisisRoomAlerts.ts"
+    ],
+    "update": [
+     "src/hooks/business/useCrisisRoomAlerts.ts"
+    ],
+    "insert": [
+     "src/hooks/business/useCrisisRoomAlerts.ts"
+    ]
+   },
    "crm_contact_links": {
     "select": [
      "src/components/inbox/useGlobalSearchData.ts",
@@ -86861,6 +86944,11 @@
    "emails": {
     "insert": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   "entity_versions": {
+    "select": [
+     "src/hooks/admin/useEntityVersions.ts"
     ]
    },
    "fantasma": {
@@ -87470,13 +87558,16 @@
     "select": [
      "scripts/ci/check-remocoes-destrutivas.unit.mjs",
      "scripts/ci/supabase-usage-guard-forward-projection.unit.mjs",
-     "src/components/admin/PlaybooksManager.tsx"
+     "src/components/admin/PlaybooksManager.tsx",
+     "src/hooks/admin/useEntityVersions.ts"
     ],
     "update": [
-     "src/components/admin/PlaybooksManager.tsx"
+     "src/components/admin/PlaybooksManager.tsx",
+     "src/hooks/admin/useEntityVersions.ts"
     ],
     "insert": [
-     "src/components/admin/PlaybooksManager.tsx"
+     "src/components/admin/PlaybooksManager.tsx",
+     "src/hooks/admin/useEntityVersions.ts"
     ],
     "delete": [
      "src/components/admin/PlaybooksManager.tsx"
@@ -87523,11 +87614,13 @@
      "src/components/settings/sla/SLARuleFormDialog.tsx",
      "src/components/talkx/useCampaignEditor.ts",
      "src/components/team-chat/TransferConversationDialog.tsx",
+     "src/hooks/admin/useEntityVersions.ts",
      "src/hooks/admin/useSupervisorQueue.ts",
      "src/hooks/analytics/useAIUsageDashboard.ts",
      "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/analytics/useGoalsDashboard.ts",
      "src/hooks/business/useClientWallet.ts",
+     "src/hooks/business/useCrisisRoomAlerts.ts",
      "src/hooks/business/useNPSSurveys.ts",
      "src/hooks/business/useOnlineCapacity.ts",
      "src/hooks/business/useQueueAnalytics.ts",
@@ -88933,6 +89026,10 @@
     "sale_stage",
     "temperature"
    ],
+   "crisis_room_alerts": [
+    "id",
+    "is_active"
+   ],
    "crm_contact_links": [
     "external_contact_id",
     "linked_at",
@@ -89031,6 +89128,11 @@
     "gmail_thread_id",
     "id",
     "is_unread"
+   ],
+   "entity_versions": [
+    "change_summary",
+    "entity_id",
+    "entity_type"
    ],
    "favorite_contacts": [
     "contact_id",
@@ -93017,10 +93119,8 @@
    "copilot_presence",
    "copilot_retention_aggregates",
    "copilot_usage",
-   "crisis_room_alerts",
    "decrypted_secrets",
    "edge_rate_limits",
-   "entity_versions",
    "hermes_change_log",
    "link_preview_cache_metrics",
    "message_attempts",
@@ -95018,6 +95118,11 @@
     "file": "src/hooks/business/useCSATDispatchStats.ts",
     "name": "CSATPeriod",
     "values": "today | week | month"
+   },
+   {
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts",
+    "name": "CRISIS_ALERTS_QUERY_KEY",
+    "values": "'crisis-room-alerts'"
    },
    {
     "file": "src/hooks/business/useCrisisRoomMetrics.ts",
@@ -99819,6 +99924,10 @@
     "msg": ";\nimport { Button } from "
    },
    {
+    "file": "src/components/admin/CrisisAlertsPanel.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/admin/CrisisRoom.tsx",
     "msg": " className="
    },
@@ -99848,6 +99957,10 @@
    },
    {
     "file": "src/components/admin/ObjectionCatalogReview.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/PlaybookHistoryDialog.tsx",
     "msg": " className="
    },
    {
@@ -102231,6 +102344,10 @@
     "msg": "Não foi possível assumir o atendimento. Tente novamente."
    },
    {
+    "file": "src/hooks/admin/useEntityVersions.ts",
+    "msg": "Playbook não encontrado ou sem permissão para editar"
+   },
+   {
     "file": "src/hooks/admin/useFilaIa.ts",
     "msg": "A fila de IA respondeu fora do formato esperado."
    },
@@ -102381,6 +102498,14 @@
    {
     "file": "src/hooks/business/useClientWallet.ts",
     "msg": "Preencha o nome e selecione um vendedor."
+   },
+   {
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts",
+    "msg": "Perfil do usuário não encontrado."
+   },
+   {
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts",
+    "msg": "Sessão expirada. Entre novamente para reconhecer o alerta."
    },
    {
     "file": "src/hooks/business/useCrisisRoomMetrics.ts",
@@ -106491,6 +106616,10 @@
     "text": "* Cartões em \"não medido\" — enquanto não há agregado bom (primeira carga, permissão"
    },
    {
+    "file": "src/components/admin/CrisisRoom.tsx",
+    "text": "Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais."
+   },
+   {
     "file": "src/components/admin/ForceLogoutButton.tsx",
     "text": "TODAS as sessões do usuário alvo. NUNCA atualizar apenas"
    },
@@ -109233,6 +109362,10 @@
    {
     "file": "src/hooks/business/useCSAT.ts",
     "text": "Mesma regra do hook de lista: a janela so contabiliza pesquisa respondida."
+   },
+   {
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts",
+    "text": "* Regra de negócio: uma linha por métrica que saiu de \"ok\" para atenção/crítico, com o"
    },
    {
     "file": "src/hooks/business/useCrisisRoomMetrics.ts",
@@ -124781,6 +124914,11 @@
     "value": "5"
    },
    {
+    "file": "src/components/admin/PlaybookHistoryDialog.tsx",
+    "name": "ENTIDADE",
+    "value": "'playbooks'"
+   },
+   {
     "file": "src/components/admin/PlaybooksManager.tsx",
     "name": "ERRO_CARGA",
     "value": "'Não foi possível carregar os playbooks. Tente novamente.'"
@@ -126376,6 +126514,16 @@
     "value": "'Este atendimento já foi resolvido'"
    },
    {
+    "file": "src/hooks/admin/useEntityVersions.ts",
+    "name": "ENTITY_VERSIONS_LIMIT",
+    "value": "50"
+   },
+   {
+    "file": "src/hooks/admin/useEntityVersions.ts",
+    "name": "RESUMO_EXCLUIDO",
+    "value": "'Excluído'"
+   },
+   {
     "file": "src/hooks/admin/useMetricasOperacao.ts",
     "name": "HORA_MS",
     "value": "3"
@@ -126484,6 +126632,11 @@
     "file": "src/hooks/business/useCSAT.ts",
     "name": "CSAT_MAX_PAGES",
     "value": "50"
+   },
+   {
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts",
+    "name": "CRISIS_ALERTS_HISTORY_LIMIT",
+    "value": "20"
    },
    {
     "file": "src/hooks/business/useCrisisRoomMetrics.ts",
@@ -147957,6 +148110,12 @@
     "body": "const byContact = new Map<string, AbandonmentMessage[]>(); for (const message of messages) { if (!message.contact_id || !message.created_at) continue; const list = byContact.get(message.contact_id); if (list) list.push(message); else byContact.set(message.contact_id, [message]); } let responded = 0; let abandoned = 0; let waiting = 0; for (const contactMessages of byContact.values()) { for (const session of sessionsOf(contactMessages)) { const clientMessages = session.filter(m => m.sender === 'c …"
    },
    {
+    "file": "src/hooks/business/useCrisisRoomAlerts.ts",
+    "name": "crisisAlertMessage",
+    "params": "signal: CrisisAlertSignal",
+    "body": "const nivel = signal.severity === 'critical' ? 'crítico' : 'atenção'; return `${signal.label}: ${signal.value ?? '—'} ${signal.unit} (limite de ${nivel}: ${signal.threshold})`;"
+   },
+   {
     "file": "src/hooks/business/useCrisisRoomMetrics.ts",
     "name": "crisisSeverity",
     "params": "key: CrisisMetricKey, value: number | null",
@@ -156103,6 +156262,38 @@
     "name": "entrada já revisada não oferece aprovar de novo"
    },
    {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "CrisisAlertsPanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "carregando mostra esqueleto, nunca "
+   },
+   {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "erro mostra alerta e "
+   },
+   {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "vazio mostra a mensagem de estado vazio"
+   },
+   {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "lista ativos com severidade, "
+   },
+   {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "falha ao reconhecer mostra o erro"
+   },
+   {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "quem não é supervisor não vê o botão e o registro fica desligado"
+   },
+   {
+    "file": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "name": "supervisor com a leitura pronta liga o registro com os sinais recebidos"
+   },
+   {
     "file": "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
     "name": "CrisisRoom — canais de WhatsApp ativos (PJ-06)"
    },
@@ -156453,6 +156644,58 @@
    {
     "file": "src/components/admin/__tests__/MediaMigrationTool.test.tsx",
     "name": "estados da tela passam no axe e geram a captura do DOM"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "compararComAtual"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "marca o que mudou e conta os passos diferentes"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "PlaybookHistoryDialog — histórico"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "carregando mostra esqueleto"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "vazio mostra a mensagem de próximas edições"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "erro mostra alerta e "
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "lista versões com resumo e autor; escolher uma mostra a comparação com a atual"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "restaurar pede confirmação e depois faz UPDATE com o data da versão"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "PlaybookHistoryDialog — excluídos"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "name": "vazio mostra "
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybooksManager.historico.test.tsx",
+    "name": "PlaybooksManager — histórico"
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybooksManager.historico.test.tsx",
+    "name": "o botão "
+   },
+   {
+    "file": "src/components/admin/__tests__/PlaybooksManager.historico.test.tsx",
+    "name": "o diálogo de edição tem "
    },
    {
     "file": "src/components/admin/__tests__/PublicApiDashboard.disabled.test.tsx",
@@ -207411,6 +207654,54 @@
     "name": "motor pronto e fila com falha = atenção; fila limpa = ok"
    },
    {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "useEntityVersions"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "lê as versões do playbook, da mais nova para a mais antiga, e resolve o autor pelo user_id"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "sem id não consulta nada"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "erro de leitura vira erro (nunca lista vazia)"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "useDeletedEntities"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "lista só versões de exclusão, uma por entidade, sem os playbooks que existem hoje"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "restauração"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "playbookDaVersao ignora campos de controle e aplica padrões seguros"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "restaurar faz UPDATE em playbooks com o data da versão (sem id nem created_*)"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "restaurar com 0 linhas afetadas (RLS) falha em vez de fingir sucesso"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "recriar excluído faz INSERT com o MESMO id"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+    "name": "erro do banco na escrita sobe"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useFilaIa.test.ts",
     "name": "mapSaudeFilaIa"
    },
@@ -208973,6 +209264,126 @@
    {
     "file": "src/hooks/business/__tests__/useClientWallet.test.tsx",
     "name": "exclusão negada pelo RLS repõe a regra na posição original e avisa o usuário"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "planCrisisAlertSync"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "abre alerta quando a métrica cruza o limiar e não há ativo"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "não duplica: já há ativo da mesma métrica e severidade"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "escalada warning -> critical fecha o ativo e abre outro"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "queda critical -> warning mantém o alerta ativo"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "métrica volta a ok: resolve os ativos dela e só os dela"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "unknown (não medido) nunca abre nem resolve (PF-02)"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "reconhecido e ainda ruim: não reabre o alerta"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "reconhecido como critical e a métrica cai para warning: não reabre"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "reconhecido como warning e a métrica escala para critical: abre o crítico"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "reconhecido, mas a métrica passou por ok desde então: abre de novo"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "alerta mais recente fechado sem reconhecimento (resolvido/escalado) não suprime"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "o reconhecimento de OUTRA métrica não suprime"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "mensagem em PT-BR traz valor e limite do nível cruzado"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "useCrisisAlertSync"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "insere o alerta quando a métrica está em warning e não há ativo"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "desligado (não supervisor) não escreve nada"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "sem sinais (sem medição) não escreve nada"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "com ativo da mesma métrica não insere de novo"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "escalada fecha o ativo (sem acknowledged_by) e abre o crítico"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "métrica em ok resolve o ativo sem inserir"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "unknown com ativo existente não fecha nada"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "23505 (outro supervisor abriu antes) é engolido: sem laço de repetição"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "ciclo reconhecer -> sync"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "reconhecer com a métrica ainda ruim NÃO insere um alerta novo"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "depois de reconhecido, passar por ok e piorar de novo abre um alerta novo"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "useCrisisRoomAlerts"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "separa ativos e histórico e resolve o nome de quem reconheceu"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "reconhecer grava acknowledged_by do PERFIL (profiles.id), não o auth.uid()"
+   },
+   {
+    "file": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+    "name": "sem perfil do usuário, reconhecer falha e não grava"
    },
    {
     "file": "src/hooks/business/__tests__/useCrisisRoomMetrics.test.tsx",
@@ -259358,6 +259769,15 @@
     "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
    },
    {
+    "name": "trg_playbooks_entity_versions",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "playbooks",
+    "function": "entity_versions_snapshot",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+   },
+   {
     "name": "trg_sla_desfecho_resolucao",
     "when": "AFTER UPDATE OF CONVERSATION_STATUS",
     "table": "contacts",
@@ -270206,6 +270626,24 @@
      "vault"
     ]
    },
+   "entity_versions_snapshot": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_type text := TG_ARGV[0]; v_row jsonb; v_id uuid; v_next integer; v_summary text; v_campos text; BEGIN IF v_type IS NULL OR v_type = '' THEN RAISE EXCEPTION 'entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]'; END IF; IF TG_OP = 'DELETE' THEN v_row := to_jsonb(OLD); ELSE v_row := to_jsonb(NEW); END IF; v_id := (v_row ->> 'id')::uuid; IF TG_OP = 'INSERT' THEN v_summary := 'Criado'; ELSIF TG_OP = 'DELETE' THEN v_summary := 'Excluído'; ELSE IF (to_jsonb(NEW) - 'updated_at') = (to_jsonb(OLD) - 'updated_at') THEN RETURN NEW; END IF; SELECT string_agg( CASE k WHEN 'name' THEN 'nome' WHEN 'description' THEN 'descrição' WHEN 'category' THEN 'categoria' WHEN 'steps' THEN 'pa …",
+    "raises": [
+     "entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]"
+    ],
+    "tables": [
+     "entity_versions",
+     "jsonb_object_keys",
+     "v_campos",
+     "v_next"
+    ]
+   },
    "notify_sla_violations": {
     "args": "",
     "returns": "integer",
@@ -276443,6 +276881,11 @@
     "function": "sincronizar_promessas_da_memoria",
     "msg": "sincronizar_promessas_da_memoria: contato fora do escopo do usuário",
     "src": "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql"
+   },
+   {
+    "function": "entity_versions_snapshot",
+    "msg": "entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
    },
    {
     "function": "delete_contact",
@@ -285996,6 +286439,7 @@
    "enroll_followup_sequence",
    "ensure_single_default_ai_provider",
    "ensure_single_default_filter",
+   "entity_versions_snapshot",
    "evaluate_feature_flags",
    "expire_orphan_user_sessions",
    "expire_stale_agent_presence",
@@ -303672,6 +304116,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "entity_versions_snapshot",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "credit_agent_mini_game_xp",
     "objkind": "function",
@@ -307296,7 +307748,7 @@
    "`copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`scheduled_report_attempts.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "168/243 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "166/243 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -331866,9 +332318,19 @@
     ";\nimport { Button } from "
    ]
   },
+  "src/components/admin/CrisisAlertsPanel.tsx": {
+   "path": "src/components/admin/CrisisAlertsPanel.tsx",
+   "lines": 152,
+   "exports": [
+    "function CrisisAlertsPanel"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/admin/CrisisRoom.tsx": {
    "path": "src/components/admin/CrisisRoom.tsx",
-   "lines": 197,
+   "lines": 226,
    "exports": [
     "function CrisisRoom"
    ],
@@ -331876,7 +332338,8 @@
     " className="
    ],
    "rule_comments": [
-    "* Cartões em \"não medido\" — enquanto não há agregado bom (primeira carga, permissão"
+    "* Cartões em \"não medido\" — enquanto não há agregado bom (primeira carga, permissão",
+    "Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais."
    ]
   },
   "src/components/admin/CronJobsTab.tsx": {
@@ -332146,9 +332609,25 @@
     }
    ]
   },
+  "src/components/admin/PlaybookHistoryDialog.tsx": {
+   "path": "src/components/admin/PlaybookHistoryDialog.tsx",
+   "lines": 250,
+   "exports": [
+    "function PlaybookHistoryDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "ENTIDADE",
+     "value": "'playbooks'"
+    }
+   ]
+  },
   "src/components/admin/PlaybooksManager.tsx": {
    "path": "src/components/admin/PlaybooksManager.tsx",
-   "lines": 405,
+   "lines": 448,
    "exports": [
     "function PlaybooksManager"
    ],
@@ -333200,10 +333679,32 @@
     "entrada já revisada não oferece aprovar de novo"
    ]
   },
+  "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx": {
+   "path": "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+   "lines": 131,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain(",
+    "Perfil do usuário não encontrado."
+   ],
+   "tests": [
+    "CrisisAlertsPanel",
+    "carregando mostra esqueleto, nunca ",
+    "erro mostra alerta e ",
+    "vazio mostra a mensagem de estado vazio",
+    "lista ativos com severidade, ",
+    "falha ao reconhecer mostra o erro",
+    "quem não é supervisor não vê o botão e o registro fica desligado",
+    "supervisor com a leitura pronta liga o registro com os sinais recebidos"
+   ]
+  },
   "src/components/admin/__tests__/CrisisRoom.canais.test.tsx": {
    "path": "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
-   "lines": 145,
+   "lines": 158,
    "is_test": true,
+   "rule_comments": [
+    "O alerta grava o limite cruzado (0 online), não o total de canais."
+   ],
    "tests": [
     "CrisisRoom — canais de WhatsApp ativos (PJ-06)",
     "conta as conexões conectadas e mantém a operação normal com todas no ar",
@@ -333216,7 +333717,7 @@
   },
   "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx": {
    "path": "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
-   "lines": 183,
+   "lines": 189,
    "is_test": true,
    "errors": [
     ").textContent).toContain("
@@ -333423,6 +333924,36 @@
     "histórico vem de audit_logs, com autor e contagens de cada execução",
     "sem execuções registradas, o histórico diz isso — não fica em branco",
     "estados da tela passam no axe e geram a captura do DOM"
+   ]
+  },
+  "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx": {
+   "path": "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+   "lines": 187,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "compararComAtual",
+    "marca o que mudou e conta os passos diferentes",
+    "PlaybookHistoryDialog — histórico",
+    "carregando mostra esqueleto",
+    "vazio mostra a mensagem de próximas edições",
+    "erro mostra alerta e ",
+    "lista versões com resumo e autor; escolher uma mostra a comparação com a atual",
+    "restaurar pede confirmação e depois faz UPDATE com o data da versão",
+    "PlaybookHistoryDialog — excluídos",
+    "vazio mostra "
+   ]
+  },
+  "src/components/admin/__tests__/PlaybooksManager.historico.test.tsx": {
+   "path": "src/components/admin/__tests__/PlaybooksManager.historico.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "PlaybooksManager — histórico",
+    "o botão ",
+    "o diálogo de edição tem "
    ]
   },
   "src/components/admin/__tests__/PublicApiDashboard.disabled.test.tsx": {
@@ -385466,6 +385997,80 @@
     "useCrmSyncHealth"
    ]
   },
+  "src/hooks/admin/useEntityVersions.ts": {
+   "path": "src/hooks/admin/useEntityVersions.ts",
+   "lines": 171,
+   "exports": [
+    "type EntityVersionRow",
+    "const ENTITY_VERSIONS_LIMIT",
+    "const RESUMO_EXCLUIDO",
+    "const entityVersionsKey",
+    "const deletedEntitiesKey",
+    "interface EntityVersionsData",
+    "function useEntityVersions",
+    "function useDeletedEntities",
+    "interface PlaybookSnapshot",
+    "function playbookDaVersao",
+    "function restaurarVersaoDePlaybook",
+    "function recriarPlaybookExcluido",
+    "interface PlaybookAtual",
+    "interface Diferenca",
+    "function compararComAtual"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "entity_versions",
+     "op": "select"
+    },
+    {
+     "table": "entity_versions",
+     "op": "select"
+    },
+    {
+     "table": "playbooks",
+     "op": "select,update"
+    },
+    {
+     "table": "playbooks",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "name",
+     "user_id"
+    ],
+    "entity_versions": [
+     "change_summary",
+     "entity_id",
+     "entity_type"
+    ],
+    "playbooks": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Playbook não encontrado ou sem permissão para editar"
+   ],
+   "params": [
+    {
+     "name": "ENTITY_VERSIONS_LIMIT",
+     "value": "50"
+    },
+    {
+     "name": "RESUMO_EXCLUIDO",
+     "value": "'Excluído'"
+    }
+   ],
+   "hooks": [
+    "useEntityVersions",
+    "useDeletedEntities"
+   ]
+  },
   "src/hooks/admin/useFilaIa.ts": {
    "path": "src/hooks/admin/useFilaIa.ts",
    "lines": 194,
@@ -385899,6 +386504,26 @@
     "integração desligada é estado, não defeito — e conta o que ficou guardado",
     "tarefa automática desativada aparece como parado",
     "motor pronto e fila com falha = atenção; fila limpa = ok"
+   ]
+  },
+  "src/hooks/admin/__tests__/useEntityVersions.test.tsx": {
+   "path": "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+   "lines": 176,
+   "is_test": true,
+   "doc": "`entity_versions` existia no banco sem consumidor. Este teste trava a leitura do histórico de playbooks (filtros e ordem), a lista de excluídos (só a última versão = DELETE, sem os já recriados) e a restauração (UPDATE/INSERT normal em `playbooks`, com o mesmo id).",
+   "tests": [
+    "useEntityVersions",
+    "lê as versões do playbook, da mais nova para a mais antiga, e resolve o autor pelo user_id",
+    "sem id não consulta nada",
+    "erro de leitura vira erro (nunca lista vazia)",
+    "useDeletedEntities",
+    "lista só versões de exclusão, uma por entidade, sem os playbooks que existem hoje",
+    "restauração",
+    "playbookDaVersao ignora campos de controle e aplica padrões seguros",
+    "restaurar faz UPDATE em playbooks com o data da versão (sem id nem created_*)",
+    "restaurar com 0 linhas afetadas (RLS) falha em vez de fingir sucesso",
+    "recriar excluído faz INSERT com o MESMO id",
+    "erro do banco na escrita sobe"
    ]
   },
   "src/hooks/admin/__tests__/useFilaIa.test.ts": {
@@ -388445,6 +389070,94 @@
     "useClientWallet"
    ]
   },
+  "src/hooks/business/useCrisisRoomAlerts.ts": {
+   "path": "src/hooks/business/useCrisisRoomAlerts.ts",
+   "lines": 277,
+   "exports": [
+    "type CrisisAlertRow",
+    "const CRISIS_ALERTS_QUERY_KEY",
+    "const CRISIS_ALERTS_HISTORY_LIMIT",
+    "interface CrisisAlertSignal",
+    "interface CrisisAlertsData",
+    "function crisisAlertMessage",
+    "interface CrisisAlertSyncPlan",
+    "function planCrisisAlertSync",
+    "interface UseCrisisRoomAlertsOptions",
+    "function useCrisisRoomAlerts",
+    "function useCrisisAlertSync"
+   ],
+   "tables": [
+    {
+     "table": "crisis_room_alerts",
+     "op": "select"
+    },
+    {
+     "table": "crisis_room_alerts",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "crisis_room_alerts",
+     "op": "select,update"
+    },
+    {
+     "table": "crisis_room_alerts",
+     "op": "update"
+    },
+    {
+     "table": "crisis_room_alerts",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "crisis_room_alerts": [
+     "id",
+     "is_active"
+    ],
+    "profiles": [
+     "id",
+     "name",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Perfil do usuário não encontrado.",
+    "Sessão expirada. Entre novamente para reconhecer o alerta."
+   ],
+   "enums": [
+    {
+     "name": "CRISIS_ALERTS_QUERY_KEY",
+     "values": "'crisis-room-alerts'"
+    }
+   ],
+   "params": [
+    {
+     "name": "CRISIS_ALERTS_HISTORY_LIMIT",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "* Regra de negócio: uma linha por métrica que saiu de \"ok\" para atenção/crítico, com o"
+   ],
+   "hooks": [
+    "useCrisisRoomAlerts",
+    "useCrisisAlertSync"
+   ],
+   "calc_fns": [
+    {
+     "name": "crisisAlertMessage",
+     "params": "signal: CrisisAlertSignal",
+     "body": "const nivel = signal.severity === 'critical' ? 'crítico' : 'atenção'; return `${signal.label}: ${signal.value ?? '—'} ${signal.unit} (limite de ${nivel}: ${signal.threshold})`;"
+    }
+   ]
+  },
   "src/hooks/business/useCrisisRoomMetrics.ts": {
    "path": "src/hooks/business/useCrisisRoomMetrics.ts",
    "lines": 283,
@@ -389135,6 +389848,44 @@
     "exclui no banco, tira da lista e avisa",
     "exclusão negada pelo RLS mantém a lista intacta",
     "exclusão negada pelo RLS repõe a regra na posição original e avisa o usuário"
+   ]
+  },
+  "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx": {
+   "path": "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+   "lines": 347,
+   "is_test": true,
+   "doc": "`crisis_room_alerts` existia no banco sem nenhum consumidor. Este teste trava o contrato do registro: 1 alerta ativo por métrica; escalada fecha e reabre; \"ok\" resolve; \"unknown\" (não medido) nunca escreve; 23505 (outro supervisor abriu antes) é engolido; reconhecer grava o `profiles.id` do usuário …",
+   "tests": [
+    "planCrisisAlertSync",
+    "abre alerta quando a métrica cruza o limiar e não há ativo",
+    "não duplica: já há ativo da mesma métrica e severidade",
+    "escalada warning -> critical fecha o ativo e abre outro",
+    "queda critical -> warning mantém o alerta ativo",
+    "métrica volta a ok: resolve os ativos dela e só os dela",
+    "unknown (não medido) nunca abre nem resolve (PF-02)",
+    "reconhecido e ainda ruim: não reabre o alerta",
+    "reconhecido como critical e a métrica cai para warning: não reabre",
+    "reconhecido como warning e a métrica escala para critical: abre o crítico",
+    "reconhecido, mas a métrica passou por ok desde então: abre de novo",
+    "alerta mais recente fechado sem reconhecimento (resolvido/escalado) não suprime",
+    "o reconhecimento de OUTRA métrica não suprime",
+    "mensagem em PT-BR traz valor e limite do nível cruzado",
+    "useCrisisAlertSync",
+    "insere o alerta quando a métrica está em warning e não há ativo",
+    "desligado (não supervisor) não escreve nada",
+    "sem sinais (sem medição) não escreve nada",
+    "com ativo da mesma métrica não insere de novo",
+    "escalada fecha o ativo (sem acknowledged_by) e abre o crítico",
+    "métrica em ok resolve o ativo sem inserir",
+    "unknown com ativo existente não fecha nada",
+    "23505 (outro supervisor abriu antes) é engolido: sem laço de repetição",
+    "ciclo reconhecer -> sync",
+    "reconhecer com a métrica ainda ruim NÃO insere um alerta novo",
+    "depois de reconhecido, passar por ok e piorar de novo abre um alerta novo",
+    "useCrisisRoomAlerts",
+    "separa ativos e histórico e resolve o nome de quem reconheceu",
+    "reconhecer grava acknowledged_by do PERFIL (profiles.id), não o auth.uid()",
+    "sem perfil do usuário, reconhecer falha e não grava"
    ]
   },
   "src/hooks/business/__tests__/useCrisisRoomMetrics.test.tsx": {
@@ -459423,6 +460174,18 @@
    "lines": 104,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql": {
+   "path": "supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql",
+   "lines": 12
+  },
+  "supabase/migrations/20261209032210_entity_versions_playbooks.sql": {
+   "path": "supabase/migrations/20261209032210_entity_versions_playbooks.sql",
+   "lines": 95
+  },
+  "supabase/migrations/20261209032220_comment_sicoob_contact_mapping.sql": {
+   "path": "supabase/migrations/20261209032220_comment_sicoob_contact_mapping.sql",
+   "lines": 6
+  },
   "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql": {
    "path": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "lines": 20,
@@ -463549,10 +464312,49 @@
   }
  },
  "git": {
-  "sha": "99bb93555eeac1ec5d8ff1f2e41864b7e3121cf1",
+  "sha": "4a000ed14743214d275feb140947ea6b92e34500",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4a000ed1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(supervisao): dar consumidor a crisis_room_alerts e entity_versions (#3763)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "docs/DB-INVENTORY.md",
+     "docs/pendencias/desligar-sicoob-bridge-d2-c10011.md",
+     "scripts/automation.config.json",
+     "scripts/db-audit/README.md",
+     "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
+     "src/components/admin/CrisisAlertsPanel.tsx",
+     "src/components/admin/CrisisRoom.tsx",
+     "src/components/admin/PlaybookHistoryDialog.tsx",
+     "src/components/admin/PlaybooksManager.tsx",
+     "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+     "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
+     "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
+     "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+     "src/components/admin/__tests__/PlaybooksManager.historico.test.tsx",
+     "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
+     "src/hooks/admin/useEntityVersions.ts",
+     "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
+     "src/hooks/business/useCrisisRoomAlerts.ts",
+     "supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql",
+     "supabase/migrations/20261209032210_entity_versions_playbooks.sql",
+     "supabase/migrations/20261209032220_comment_sicoob_contact_mapping.sql"
+    ]
+   },
+   {
+    "sha": "c4ed5b2c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(build): reabre folga do budget total-assets para 4280 KB (destrava a fila de merge) (#3865)",
+    "files": [
+     "performance-budget.json"
+    ]
+   },
    {
     "sha": "99bb9355",
     "date": "2026-12-12",
@@ -464220,72 +465022,23 @@
      "src/components/admin/AIUsageLogsTab.tsx",
      "src/hooks/analytics/useAIUsageDashboard.ts"
     ]
-   },
-   {
-    "sha": "00b1ec15",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)",
-    "files": [
-     "ESTADO.md",
-     "docs/DB-INVENTORY.md",
-     "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
-     "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
-     "scripts/e2e-isolated/migrations.mjs",
-     "src/components/csat/CSATDashboard.tsx",
-     "src/components/csat/__tests__/CSATDashboard.test.tsx",
-     "src/components/settings/CSATAutoConfig.tsx",
-     "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
-     "src/hooks/business/__tests__/useCSATDispatchStats.test.tsx",
-     "src/hooks/business/useCSAT.ts",
-     "src/hooks/business/useCSATDispatchStats.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/csat-dispatch/index.test.ts",
-     "supabase/functions/csat-dispatch/index.ts",
-     "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
-     "supabase/tests/csat_enfileirar.sql"
-    ]
-   },
-   {
-    "sha": "118cbf33",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/agentes/regras-dominio.md",
-     "docs/talkx/ARQUITETURA.md",
-     "docs/talkx/CHANGELOG_TALKX.md",
-     "docs/talkx/ESTADOS.md",
-     "scripts/db-audit/talkx-segment-library-stats.test.sh",
-     "src/components/talkx/TalkXCampaignWizard.tsx",
-     "src/components/talkx/TalkXCrm360UniversePreview.tsx",
-     "src/components/talkx/__tests__/TalkXCrm360UniversePreview.test.tsx",
-     "src/hooks/integrations/__tests__/useTalkXCrm360Universe.test.ts",
-     "src/hooks/integrations/useTalkXCrm360Universe.ts",
-     "supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/automation.config.json",
+    3
+   ],
    [
     "playwright.config.ts",
     3
    ],
    [
-    "scripts/automation.config.json",
+    ".github/workflows/db-guard.yml",
     2
    ],
    [
     "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    2
-   ],
-   [
-    "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
-    2
-   ],
-   [
-    "scripts/db-audit/talkx-segment-library-stats.test.sh",
     2
    ],
    [
@@ -464305,47 +465058,51 @@
     2
    ],
    [
-    "supabase/deployment-manifest.json",
-    2
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
     "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
-    "docs/pendencias/detalhe-por-bloco-hista-rico-com-filtros-f81.md",
     1
    ],
    [
-    "src/components/multiplix/MultiplixView.tsx",
+    "docs/pendencias/desligar-sicoob-bridge-d2-c10011.md",
     1
    ],
    [
-    "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
+    "scripts/db-audit/README.md",
     1
    ],
    [
-    "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
+    "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
     1
    ],
    [
-    "scripts/ci/sla-autoria-evento.unit.mjs",
+    "src/components/admin/CrisisAlertsPanel.tsx",
     1
    ],
    [
-    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+    "src/components/admin/CrisisRoom.tsx",
     1
    ],
    [
-    ".github/workflows/db-guard.yml",
+    "src/components/admin/PlaybookHistoryDialog.tsx",
     1
    ],
    [
-    "scripts/db-audit/dash021-desfecho-resolucao.test.sh",
+    "src/components/admin/PlaybooksManager.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
     1
    ]
   ]

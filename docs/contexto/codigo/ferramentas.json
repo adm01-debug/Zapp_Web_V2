@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4922)",
+   "TypeScript (4931)",
    "Markdown (4019)",
-   "SQL (3177)",
+   "SQL (3180)",
    "JSON (1940)",
    "JavaScript (540)",
-   "Shell (267)",
+   "Shell (268)",
    "Python (125)",
    "YAML (43)"
   ],
@@ -453,6 +453,7 @@
     "scripts/db-audit/assume-return-conversation.test.sh",
     "scripts/db-audit/auto-reconnect-logs.test.sh",
     "scripts/db-audit/buckets-stickers-team-chat-files.test.sh",
+    "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
     "scripts/db-audit/calls-telefonia-contract.test.sh",
     "scripts/db-audit/catalog-manifest.test.sh",
     "scripts/db-audit/catalog-rate-limit-policy-pinned.test.sh",
@@ -1373,7 +1374,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 319
+   "linhas": 318
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -2993,7 +2994,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 175
+    "ocorrencias": 177
    },
    {
     "papel": "status",

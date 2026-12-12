@@ -523,10 +523,20 @@
    "src/components/ui/card.tsx",
    "src/hooks/copilot/useCopilotRetention.ts"
   ],
-  "src/components/admin/CrisisRoom.tsx": [
+  "src/components/admin/CrisisAlertsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/business/useCrisisRoomAlerts.ts",
+   "src/hooks/system/useUserRole.ts"
+  ],
+  "src/components/admin/CrisisRoom.tsx": [
+   "src/components/admin/CrisisAlertsPanel.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/business/useCrisisRoomAlerts.ts",
    "src/hooks/business/useCrisisRoomMetrics.ts",
    "src/hooks/connections/useConnectionsHealth.ts"
   ],
@@ -602,7 +612,17 @@
    "src/components/ui/select.tsx",
    "src/hooks/copilot/useObjectionCatalog.ts"
   ],
+  "src/components/admin/PlaybookHistoryDialog.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/admin/useEntityVersions.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/components/admin/PlaybooksManager.tsx": [
+   "src/components/admin/PlaybookHistoryDialog.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -8730,6 +8750,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
   ],
+  "src/hooks/admin/useEntityVersions.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/admin/useFilaIa.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
@@ -8992,6 +9016,12 @@
   "src/hooks/business/useClientWallet.ts": [
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/business/useCrisisRoomAlerts.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/business/useCrisisRoomMetrics.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/business/useCrisisRoomMetrics.ts": [
    "src/integrations/supabase/client.ts"
