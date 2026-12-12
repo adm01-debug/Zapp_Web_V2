@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53d86e6bbc3793403a9900a57571e78befe3c98e",
+  "commit": "99bb93555eeac1ec5d8ff1f2e41864b7e3121cf1",
   "branch": "main",
-  "data_commit": "2026-12-12T08:28:40Z",
+  "data_commit": "2026-12-12T12:19:12Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "99bb9355",
+    "data": "2026-12-12",
+    "assunto": "feat(multiplix): filtros por nome e status no histórico de disparos (F81) (#3861)"
+   },
    {
     "sha": "53d86e6b",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "dbaef6a7",
     "data": "2026-12-11",
     "assunto": "fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)"
-   },
-   {
-    "sha": "8f0ffce5",
-    "data": "2026-12-11",
-    "assunto": "docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)"
    }
   ],
-  "arquivos_mudados_7d": 1638,
+  "arquivos_mudados_7d": 1637,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -142,10 +142,6 @@
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
     "mudancas": 1635
-   },
-   {
-    "pasta": "analise-prs/resgate-261118-lote3/claude",
-    "mudancas": 1022
    },
    {
     "pasta": "src/components/inbox",
@@ -164,20 +160,12 @@
     "mudancas": 429
    },
    {
-    "pasta": "analise-prs/resgate-261118-lote3/fix",
-    "mudancas": 424
-   },
-   {
     "pasta": "analise-prs/resgate-261115/dossies",
     "mudancas": 329
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 293
-   },
-   {
-    "pasta": "analise-prs/resgate-261118-lote3/hermes",
-    "mudancas": 232
    },
    {
     "pasta": "src/components/dashboard",
@@ -194,6 +182,18 @@
    {
     "pasta": "src/components/contacts",
     "mudancas": 151
+   },
+   {
+    "pasta": "src/vendor/promo-tarefas",
+    "mudancas": 148
+   },
+   {
+    "pasta": "src/components/team-chat",
+    "mudancas": 132
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 130
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/multiplix/MultiplixView.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "playwright.config.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15399,
   "arquivos_codigo": 5583,
-  "linhas_codigo": 1024638,
+  "linhas_codigo": 1024722,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -764,7 +764,7 @@
   },
   "src/components": {
    "arquivos": 2480,
-   "linhas": 418895
+   "linhas": 418979
   },
   "src/config": {
    "arquivos": 3,
@@ -901,12 +901,12 @@
    "linhas": 1412
   },
   {
-   "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
-   "linhas": 1298
+   "arquivo": "src/components/multiplix/MultiplixView.tsx",
+   "linhas": 1335
   },
   {
-   "arquivo": "src/components/multiplix/MultiplixView.tsx",
-   "linhas": 1285
+   "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
+   "linhas": 1298
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",

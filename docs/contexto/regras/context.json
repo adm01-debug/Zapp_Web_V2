@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "53d86e6bbc3793403a9900a57571e78befe3c98e",
+  "sha": "99bb93555eeac1ec5d8ff1f2e41864b7e3121cf1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-12 12:20 UTC",
+  "generated_at": "2026-12-12 13:49 UTC",
   "files_total": 15248,
   "code_files": 8733,
-  "code_lines": 1319750
+  "code_lines": 1319834
  },
  "version": "1.3.2",
- "facts_hash": "d03eb2de0a30e71e",
+ "facts_hash": "ebc0e735ab3601c4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83827,7 +83827,7 @@
   {
    "module": "src/components",
    "files": 2480,
-   "lines": 418895,
+   "lines": 418979,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -185045,6 +185045,18 @@
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
     "name": "loadOlder não duplica id já carregado quando a página antiga repete a linha"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
+    "name": "MultiplixView — filtros do histórico (F81)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
+    "name": "filtra por nome e mostra a contagem do recorte"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
+    "name": "filtra por status e avisa quando nada carregado combina"
    },
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.lista-virtualizada.test.tsx",
@@ -362862,7 +362874,7 @@
   },
   "src/components/multiplix/MultiplixView.tsx": {
    "path": "src/components/multiplix/MultiplixView.tsx",
-   "lines": 1285,
+   "lines": 1335,
    "exports": [
     "function MultiplixView"
    ],
@@ -363195,7 +363207,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
-   "lines": 214,
+   "lines": 248,
    "is_test": true,
    "params": [
     {
@@ -363212,7 +363224,10 @@
     "MultiplixView — histórico parcial (",
     "mostra o total do servidor (caso parcial visível) em vez de lista que parece completa",
     "a página 0 (mais nova) vence o dedup quando o mesmo id volta numa página antiga",
-    "loadOlder não duplica id já carregado quando a página antiga repete a linha"
+    "loadOlder não duplica id já carregado quando a página antiga repete a linha",
+    "MultiplixView — filtros do histórico (F81)",
+    "filtra por nome e mostra a contagem do recorte",
+    "filtra por status e avisa quando nada carregado combina"
    ],
    "side_effects": [
     "invoke("
@@ -463534,10 +463549,21 @@
   }
  },
  "git": {
-  "sha": "53d86e6bbc3793403a9900a57571e78befe3c98e",
+  "sha": "99bb93555eeac1ec5d8ff1f2e41864b7e3121cf1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "99bb9355",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(multiplix): filtros por nome e status no histórico de disparos (F81) (#3861)",
+    "files": [
+     "docs/pendencias/detalhe-por-bloco-hista-rico-com-filtros-f81.md",
+     "src/components/multiplix/MultiplixView.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx"
+    ]
+   },
    {
     "sha": "53d86e6b",
     "date": "2026-12-12",
@@ -464239,38 +464265,19 @@
      "src/hooks/integrations/useTalkXCrm360Universe.ts",
      "supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql"
     ]
-   },
-   {
-    "sha": "0b516e16",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "test(sla): contrato em Postgres descartável para alertas de SLA e tick do cron (#3775)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "scripts/automation.config.json",
-     "scripts/db-audit/sla-alert-events-servidor.test.sh"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/automation.config.json",
-    3
-   ],
    [
     "playwright.config.ts",
     3
    ],
    [
-    ".github/workflows/db-guard.yml",
+    "scripts/automation.config.json",
     2
    ],
    [
     "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    2
-   ],
-   [
-    "scripts/db-audit/sla-alert-events-servidor.test.sh",
     2
    ],
    [
@@ -464310,6 +464317,18 @@
     2
    ],
    [
+    "docs/pendencias/detalhe-por-bloco-hista-rico-com-filtros-f81.md",
+    1
+   ],
+   [
+    "src/components/multiplix/MultiplixView.tsx",
+    1
+   ],
+   [
+    "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
+    1
+   ],
+   [
     "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
     1
    ],
@@ -464322,15 +464341,11 @@
     1
    ],
    [
+    ".github/workflows/db-guard.yml",
+    1
+   ],
+   [
     "scripts/db-audit/dash021-desfecho-resolucao.test.sh",
-    1
-   ],
-   [
-    "src/components/dashboard/SLAMetricsDashboard.tsx",
-    1
-   ],
-   [
-    "src/components/sla/SLACharts.tsx",
     1
    ]
   ]

@@ -11978,11 +11978,11 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx",
    "tipo": "unit",
-   "linhas": 214,
+   "linhas": 248,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.lista-virtualizada.test.tsx",
