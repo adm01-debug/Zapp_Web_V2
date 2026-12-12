@@ -41,7 +41,7 @@ fix_migration="$migrations/20261011000019_n011_storage_drop_duplicate_avatar_pol
 postgres_image="${N011_AVATAR_DEDUP_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="n011-avatar-dedup-test-$$"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 pass() { printf 'PASS: %s\n' "$1"; }
@@ -76,7 +76,7 @@ expect_error_as() {
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_image" >/dev/null; then
       printf 'WARN: container PostgreSQL nao subiu (tentativa %s/3)\n' "$attempt" >&2
       continue

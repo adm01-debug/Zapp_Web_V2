@@ -375,7 +375,7 @@ test('LGPD-1: a guarda do expurgo por prazo aceita o pg_cron (Postgres descartav
       `SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='lgpd_purge_por_prazo'`,
     );
   } finally {
-    spawnSync(DOCKER, ['rm', '-f', CONTAINER], { encoding: 'utf8' });
+    spawnSync(DOCKER, ['rm', '-f', '-v', CONTAINER], { encoding: 'utf8' });
     rmSync(tmp, { recursive: true, force: true });
   }
 });

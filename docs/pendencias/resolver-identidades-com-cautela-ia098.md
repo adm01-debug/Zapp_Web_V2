@@ -1,6 +1,6 @@
 # IA-098 — Resolver identidades com cautela
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Resolver identidades com cautela.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Ambiguidade explícita
 - **Existe hoje** (evidência da auditoria): Normalizações no contrato CRM
-- **Falta**: Tratamento de ambiguidade
+- **Falta**: ~~Tratamento de ambiguidade~~ — crm-integration/index.ts já retorna status ambiguous+candidates no fluxo de e-mail e descarta telefone com dono externo ambíguo no lote (PRs #1846/#1897, antes da auditoria); EmailContactPanel.tsx exige escolha explícita; banco tem UNIQUE em zapp_contact_id/external_contact_id (bloqueio estrutural a fusão indevida). Testes: 170/170 passaram.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

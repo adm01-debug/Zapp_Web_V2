@@ -15,7 +15,7 @@ Rotação do token de instância.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Ação rotate-instance-token
 - **Existe hoje** (evidência da auditoria): Só existe bootstrap-instance-token (evolution-api/index.ts:255)
-- **Falta**: Rotação
+- **Falta**: Rotação (reverificado 10/12/2026 — confirmado: evolution-api/index.ts só tem bootstrap-instance-token (migra secret legado) e sync-instance-token (copia token já existente da GO) — nenhuma action gera credencial nova. Não está confirmado se a Evolution GO (fork Go) expõe algum endpoint de rotação, e tentar sem essa confirmação arrisca 404/405 em produção ou, pior, deslogar a sessão WhatsApp ativa. AGENTS.md: rotação de credencial é decisão do dono.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

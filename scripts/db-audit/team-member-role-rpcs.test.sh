@@ -36,7 +36,7 @@ mig_fix="20261006170426_fix_member_role_leave_remove_rpcs.sql"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-team-member-role-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

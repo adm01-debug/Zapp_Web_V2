@@ -15,7 +15,7 @@ Rate limit do webhook por instância.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Chave por instância
 - **Existe hoje** (evidência da auditoria): checkRateLimit(\evowh:${ip}\, 200, 60_000) (evolution-webhook/index.ts:107)
-- **Falta**: Chave por instância
+- **Falta**: Chave por instância (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: evolution-webhook/index.ts:115 segue com chave só por IP. Implementei e testei chave adicional por-instância (4/4 testes OK), mas o gate por-IP compartilhado continua esgotável por qualquer instância no mesmo IP — não resolve o cenário do Raio de Impacto sozinho. Decisão do dono: subir o teto por-IP (quantas instâncias por IP ele pretende operar — não documentado em evolution-go.md) ou trocar o gate principal para por-instância (abre superfície de abuso por IP forjando nomes de instância). Edição experimental revertida, working tree limpo.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
