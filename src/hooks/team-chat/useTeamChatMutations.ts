@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { toast } from '@/hooks/ui/use-toast';
+import { log } from '@/lib/logger';
 import { queryKeys } from './queryKeys';
 import type { TeamMemberRole } from './teamChatTypes';
 
@@ -10,7 +11,7 @@ export function useSendTeamMessage() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ conversationId, content, replyToId, mediaUrl, mediaType, mediaBucket, mediaPath }: {
+    mutationFn: async ({ conversationId, content, replyToId, mediaUrl, mediaType, mediaBucket, mediaPath, mentionedProfileIds }: {
       conversationId: string;
       content: string;
       replyToId?: string;
@@ -18,8 +19,13 @@ export function useSendTeamMessage() {
       mediaType?: string;
       mediaBucket?: string;
       mediaPath?: string;
+      /** F-86/TC-79: ids escolhidos no autocomplete de mencao. */
+      mentionedProfileIds?: string[];
     }) => {
       if (!profile) throw new Error('Not authenticated');
+      const mencoes = mentionedProfileIds && mentionedProfileIds.length > 0
+        ? { mentioned_profile_ids: Array.from(new Set(mentionedProfileIds)) }
+        : null;
       const { data, error } = await supabase.from('team_messages').insert({
         conversation_id: conversationId,
         sender_id: profile.id,
@@ -29,8 +35,14 @@ export function useSendTeamMessage() {
         media_type: mediaType || null,
         media_bucket: mediaBucket || null,
         media_path: mediaPath || null,
+        metadata: mencoes,
       }).select().single();
       if (error) throw error;
+      if (data && mencoes) {
+        // A mensagem ja foi enviada: falha ao avisar nao pode derrubar o envio nem sumir em silencio.
+        const { error: erroAviso } = await supabase.rpc('notify_team_mentions', { p_message_id: data.id });
+        if (erroAviso) log.error('Falha ao notificar mencoes do Team Chat', erroAviso);
+      }
       await supabase.from('team_conversations').update({ updated_at: new Date().toISOString() }).eq('id', conversationId);
       return data;
     },

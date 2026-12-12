@@ -417,7 +417,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     }
   }, []);
 
-  const handleSend = useCallback(async () => {
+  const handleSend = useCallback(async (mentionedProfileIds: string[] = []) => {
     const content = text.trim();
     if (!content || !profile?.id) return;
     setText('');
@@ -428,6 +428,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
         conversationId: conversation.id,
         content,
         replyToId: reply?.id,
+        mentionedProfileIds,
       });
     } catch (err) {
       log.error('Erro ao enviar mensagem', err);
