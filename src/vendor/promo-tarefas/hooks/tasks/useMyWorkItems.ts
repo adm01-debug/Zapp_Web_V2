@@ -105,6 +105,14 @@ export interface WorkItemInput {
   clientTaskId?: string | null;
 }
 
+/**
+ * RES-4: o `status` não é editável por patch. Quem muda de coluna é a máquina de
+ * estados (`move`), que valida destino, motivo de espera e limite de WIP. Tipar
+ * o patch sem `status` impede que um chamador futuro o envie e a mudança
+ * desapareça em silêncio (resíduo registrado na auditoria de 12/10).
+ */
+export type UpdatePatch = Omit<Partial<WorkItemInput>, 'status'>;
+
 export interface MoveOpts {
   /** Posicao de destino (drag & drop). Persiste a ordem das duas colunas. */
   index?: number;
@@ -142,7 +150,7 @@ export function generateClientTaskId(): string | null {
 }
 
 /** Patch de `update` no vocabulario do banco (sem `status`: quem move e `move`). */
-function toDbPatch(patch: Partial<WorkItemInput>): TaskUpdate {
+function toDbPatch(patch: UpdatePatch): TaskUpdate {
   const out: TaskUpdate = {};
   if (patch.title !== undefined)         out.title = patch.title;
   if (patch.description !== undefined)   out.description = patch.description;
@@ -155,7 +163,7 @@ function toDbPatch(patch: Partial<WorkItemInput>): TaskUpdate {
 }
 
 /** Patch equivalente no tipo do front (para o update otimista). */
-function toItemPatch(patch: Partial<WorkItemInput>): Partial<WorkItem> {
+function toItemPatch(patch: UpdatePatch): Partial<WorkItem> {
   const out: Partial<WorkItem> = {};
   if (patch.title !== undefined)         out.title = patch.title;
   if (patch.description !== undefined)   out.description = patch.description;
@@ -319,7 +327,7 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
 
   // update (otimista)
   const updateMutation = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Partial<WorkItemInput> }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: UpdatePatch }) => {
       if (patch.remindAt !== undefined) assertRemindNotInPast(patch.remindAt);
       await fonte.atualizar(id, toDbPatch(patch));
     },
@@ -546,7 +554,7 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
     // IA-047: as duas passam por `createOnce`, que deduplica pelo `clientTaskId`.
     create:   async (input: WorkItemInput) => { await createOnce(input); },
     createAndGetId: (input: WorkItemInput) => createOnce(input),
-    update:   (id: string, patch: Partial<WorkItemInput>) => updateMutation.mutateAsync({ id, patch }),
+    update:   (id: string, patch: UpdatePatch) => updateMutation.mutateAsync({ id, patch }),
     move:     (item: WorkItem, to: WorkItemStatus, opts?: MoveOpts) =>
                 moveMutation.mutateAsync({ item, to, opts }),
     reorder:  (positions: Array<{ id: string; position: number }>) =>
