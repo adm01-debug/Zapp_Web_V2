@@ -253,6 +253,19 @@ export default function MultiplixView() {
     return [...byId.values()];
   }, [recentRows, olderRows]);
   const hasMoreHistory = historyTotal !== null && historyRows.length < historyTotal;
+  // F81 — filtros do histórico. Recortam as linhas JÁ carregadas (a lista é
+  // paginada no servidor), então o rodapé diz isso e "Carregar mais antigos"
+  // continua valendo para trazer mais disparos ao recorte.
+  const [historySearch, setHistorySearch] = useState('');
+  const [historyStatus, setHistoryStatus] = useState('all');
+  const historyFiltrados = useMemo(() => {
+    const termo = historySearch.trim().toLowerCase();
+    return historyRows.filter((d) => {
+      if (historyStatus !== 'all' && d.status !== historyStatus) return false;
+      if (!termo) return true;
+      return d.name.toLowerCase().includes(termo);
+    });
+  }, [historyRows, historySearch, historyStatus]);
 
   const loadOlder = async () => {
     setLoadingOlder(true);
@@ -681,22 +694,59 @@ export default function MultiplixView() {
 
       {historyRows.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">
-          <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
-            <ListChecks className="w-4 h-4" />
-            <span>Disparos recentes</span>
-            {/* TL-043/F81: sem o total do servidor ao lado, a página de 50 se
-                passava pela história inteira. */}
-            {historyTotal !== null && (
-              <span className="text-xs font-normal text-muted-foreground tabular-nums">
-                {fmtInt(historyRows.length)} de {fmtInt(historyTotal)}
-              </span>
-            )}
-          </p>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+              <ListChecks className="w-4 h-4" />
+              <span>Disparos recentes</span>
+              {/* TL-043/F81: sem o total do servidor ao lado, a página de 50 se
+                  passava pela história inteira. */}
+              {historyTotal !== null && (
+                <span className="text-xs font-normal text-muted-foreground tabular-nums">
+                  {fmtInt(historyRows.length)} de {fmtInt(historyTotal)}
+                </span>
+              )}
+            </p>
+            {/* F81 — filtro por nome e por status do disparo. */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  value={historySearch}
+                  onChange={(e) => setHistorySearch(e.target.value)}
+                  aria-label="Filtrar disparos por nome"
+                  placeholder="Filtrar por nome..."
+                  className="h-8 w-[10rem] pl-7 text-xs"
+                />
+              </div>
+              <Select value={historyStatus} onValueChange={setHistoryStatus}>
+                <SelectTrigger aria-label="Filtrar disparos por status" className="h-8 w-auto bg-input/40 border-border/70 text-xs min-w-[8rem]">
+                  <SelectValue placeholder="Todos" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os status</SelectItem>
+                  {Object.entries(DISPATCH_STATUS).map(([valor, cfg]) => (
+                    <SelectItem key={valor} value={valor}>{cfg.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {(historySearch.trim() !== '' || historyStatus !== 'all') && (
+                <span className="text-2xs text-muted-foreground tabular-nums" data-testid="historico-filtrado-contagem">
+                  {fmtInt(historyFiltrados.length)} de {fmtInt(historyRows.length)} carregados
+                </span>
+              )}
+            </div>
+          </div>
           {/* Lista todos os disparos carregados, com rolagem. Antes o `slice(0, 8)`
               escondia do 9o em diante: o dado vinha do servidor e nao tinha
               nenhum caminho de clique para o monitor. */}
           <div className="divide-y divide-border/40 max-h-[22.5rem] overflow-auto">
-            {historyRows.map((d) => (
+            {historyFiltrados.length === 0 && (
+              <p className="py-4 text-center text-xs text-muted-foreground">
+                Nenhum disparo carregado combina com o filtro
+                {hasMoreHistory ? ' — carregue mais antigos para ampliar a busca.' : '.'}
+              </p>
+            )}
+            {historyFiltrados.map((d) => (
               <button
                 key={d.id}
                 type="button"
