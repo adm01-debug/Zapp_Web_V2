@@ -32,6 +32,7 @@ container. Etapa 98 do plano: publicar aqui para nao perder de novo.
 | `sla-mon-servidor.test.sh` | Docker local | Prova o SLA-MON no PostgreSQL 17: conversa estourada vira alerta (warning/breached), rodar de novo nao duplica, conversa ja respondida nao alerta, a resposta fecha o alerta e anon/authenticated nao executam |
 | `talkx-engine-provider.test.sh` | Docker + Deno locais | Executa os 8 casos X034 do motor real contra PostgreSQL/PostgREST e o Evolution falso versionado |
 | `sincronizar-promessas-atendente.test.sh` | Docker local | Prova em PostgreSQL 17 a sincronizacao das promessas do atendente (compromissos) com as tarefas do CRM e o SLA derivado |
+| `c12-entity-versions-crisis-alerts.test.sh` | Docker local | Prova em PostgreSQL 17 o gatilho de versoes de playbook (Criado/Editado/Excluido, retencao de 50, RLS por papel) e o alerta ATIVO unico por metrica em crisis_room_alerts |
 
 ## Uso
 
