@@ -482,6 +482,16 @@ interface Ocorrencia {
    * resposta EXATA que a produziu (endpoint + status), em vez de com o status solto.
    */
   url?: string;
+  /**
+   * Texto complementar de uma mensagem de console escrita com substituição (`%s`):
+   * o `msg.text()` do Playwright entrega o FORMATO, não os argumentos, então o
+   * relato dizia "component (`%s`)" sem nomear o culpado (foi o que aconteceu com
+   * o aviso de setState no render, medido em 12/12). Aqui ficam os argumentos
+   * já resolvidos, curtos e legíveis, para o veredito nomear a peça.
+   */
+  detalhe?: string;
+  /** argumentos ainda sendo lidos; `julgar` espera antes de relatar */
+  detalhePendente?: Promise<string | undefined>;
   /** prova da tolerância: só entra aqui com status e corpo medidos na resposta */
   tolerada?: OcorrenciaTolerada;
 }
@@ -510,7 +520,20 @@ function observar(page: Page): Trafego {
     if (msg.type() !== 'error') return;
     const localizacao = msg.location();
     const url = localizacao.url ? localizacao.url.split('?')[0] : undefined;
-    trafego.ruido.push({ tipo: 'console', texto: msg.text(), ...(url ? { url } : {}) });
+    const ocorrencia: Ocorrencia = { tipo: 'console', texto: msg.text(), ...(url ? { url } : {}) };
+    // `console.error('... %s ...', a, b)` sai com o FORMATO no texto: os nomes
+    // vivem nos argumentos. Sem eles, o relato de um aviso como o "Cannot update
+    // a component while rendering a different component" (12/12) não diz QUAL
+    // par de peças disparou e o culpado fica por descobrir a cada rodada.
+    if (ocorrencia.texto.includes('%s') && msg.args().length > 0) {
+      ocorrencia.detalhePendente = Promise.all(msg.args().map((arg) => arg.jsonValue().catch(() => undefined)))
+        .then((valores) => {
+          const legiveis = valores.filter((valor): valor is string => typeof valor === 'string' && valor.length > 0);
+          return legiveis.length > 0 ? legiveis.join(' › ').slice(0, 160) : undefined;
+        })
+        .catch(() => undefined);
+    }
+    trafego.ruido.push(ocorrencia);
   });
   page.on('pageerror', (err) => {
     trafego.ruido.push({ tipo: 'pageerror', texto: err.message });
@@ -549,11 +572,14 @@ function statusDaOcorrencia(texto: string): number {
 }
 
 /** Agrupa por tipo + início do texto, para o relato caber na tela. */
-function resumir(itens: { tipo?: string; texto?: string; motivo?: string; url?: string; metodo?: string }[]): string[] {
+function resumir(
+  itens: { tipo?: string; texto?: string; motivo?: string; url?: string; metodo?: string; detalhe?: string }[],
+): string[] {
   const contagem = new Map<string, number>();
   for (const item of itens) {
     const texto = item.texto ?? `${item.metodo} ${item.url} — ${item.motivo}`;
-    const chave = `${item.tipo ?? 'cancelada'} :: ${texto.replace(/[?&][^ ]*/g, '').slice(0, 140)}`;
+    const detalhe = item.detalhe ? ` ‹${item.detalhe}›` : '';
+    const chave = `${item.tipo ?? 'cancelada'} :: ${texto.replace(/[?&][^ ]*/g, '').slice(0, 140)}${detalhe}`;
     contagem.set(chave, (contagem.get(chave) ?? 0) + 1);
   }
   return Array.from(contagem.entries())
@@ -620,7 +646,16 @@ async function julgar(
   }
 
   const medidas = await lacunasMedidas(page);
-  return classificar(fatia, medidas, respostasJustificadas(trafego.ruido, medidas), trafego.ruido);
+  const resultado = classificar(fatia, medidas, respostasJustificadas(trafego.ruido, medidas), trafego.ruido);
+  // Os argumentos da mensagem são lidos de forma assíncrona; o veredito já está
+  // fechado, então só o RELATO espera por eles (nunca o julgamento).
+  for (const ocorrencia of [...resultado.reprovam, ...resultado.lacunas, ...resultado.defeitos]) {
+    if (!ocorrencia.detalhePendente) continue;
+    const detalhe = await ocorrencia.detalhePendente;
+    ocorrencia.detalhePendente = undefined;
+    if (detalhe) ocorrencia.detalhe = detalhe;
+  }
+  return resultado;
 }
 
 /** URL da ocorrência: do próprio texto (resposta) ou da localização da mensagem (console). */
