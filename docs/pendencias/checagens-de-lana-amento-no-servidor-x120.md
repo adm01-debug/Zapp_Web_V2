@@ -1,6 +1,6 @@
 # X120 — Checagens de lançamento no servidor
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: ENTREGUE (verificado em produção em 12/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -44,3 +44,12 @@ X119
 
 - talkx_campaign_launch_checks
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Encerramento (12/12/2026)
+
+Fechado com evidência de produção, não só de código:
+
+- **Banco**: `talkx_campaign_launch_checks` responde em produção (`pg_proc`, `prosecdef=true`), migration `20261010042500_talkx_campaign_launch_checks.sql` em `origin/main`.
+- **Hook**: `src/hooks/integrations/useTalkXLaunchChecks.ts` com teste próprio.
+- **Ligação**: `src/components/talkx/TalkXWizardDelivery.tsx:23` (import) e `:428` (chamada); os blockers do servidor travam o lançamento na tela.
+
+O que restava era o registro, não o trabalho.
