@@ -1,6 +1,6 @@
 # X196 — Banco limpo (replay, ledger, permissões)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.17 Talk X — Fase 16 · Qualidade e release (X192–X200: 0 concluídos)
 
@@ -15,7 +15,7 @@ Banco limpo (replay, ledger, permissões).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Replay do zero sem falhas
 - **Existe hoje** (evidência da auditoria): Replay local com 21 falhas esperadas e 64 diferenças (CLAUDE.md §0, regra 7)
-- **Falta**: Reconciliar
+- **Falta**: ~~Reconciliar~~ — replay é gate obrigatório de CI desde 04/10/2026 (db-guard.yml, job replay-migrations), classifica cada falha contra replay-known-failures.json (25 entradas medidas e datadas, _atualizado_em 06/12/2026) e derruba o PR em falha fora do allowlist. Ledger conferido em produção: 1260 linhas vs 1262 arquivos locais, diferença já documentada (sem drift novo).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

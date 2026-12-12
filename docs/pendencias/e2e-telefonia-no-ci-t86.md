@@ -15,7 +15,7 @@ E2E Telefonia no CI.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: e2e/telefonia.spec.ts verde nos 3 navegadores, ligado no e2e-logado.yml
 - **Existe hoje** (evidência da auditoria): Spec existe (mockada, 8 testes, e2e/telefonia.spec.ts:190-371), projeto chromium-telefonia em playwright.config.ts:107-108; não está na lista de projetos de ci.yml:417 nem de e2e-logado.yml:130
-- **Falta**: ~~Incluir no CI~~ — PR #2717 (04/11/2026, depois desta auditoria) já incluiu `chromium-telefonia`/`firefox-telefonia`/`webkit-telefonia` no grupo "deslogado-secundario" de `e2e-logado.yml`. Confirmado rodando verde em produção (run 48460560596, 10/12/2026).
+- **Falta**: ~~Incluir no CI~~ — wiring já está em `e2e-logado.yml:64` (shard deslogado-secundario: chromium/firefox/webkit-telefonia) desde 16/10/2026 (commit 9c0a82cf42), reafirmado pela PR #2717 (04/11/2026). Confirmado rodando verde em produção (runs 48460560596 e 48494242541, 10/12/2026). Duplicata de Y11.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

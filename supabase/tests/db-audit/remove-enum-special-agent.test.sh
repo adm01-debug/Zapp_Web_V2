@@ -62,11 +62,11 @@ S1_PID=""
 cleanup() {
   exec 3>&- 2>/dev/null || true
   [[ -n "$S1_PID" ]] && kill "$S1_PID" 2>/dev/null || true
-  docker rm -f "$CID" >/dev/null 2>&1 || true
+  docker rm -f -v "$CID" >/dev/null 2>&1 || true
   rm -rf "$WORK"
 }
 trap cleanup EXIT
-docker rm -f "$CID" >/dev/null 2>&1 || true
+docker rm -f -v "$CID" >/dev/null 2>&1 || true
 docker run -d --name "$CID" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/null \
   || fail "subir postgres descartavel ($IMAGE)"
 ready=false
