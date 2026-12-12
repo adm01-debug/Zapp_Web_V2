@@ -1,6 +1,6 @@
 # C-E35 — Alertas operacionais (conexões, disco, backup, erro de edge)
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: ENTREGUE — em produção (conferido em 12/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.2 PLANO_MELHORIAS_50_ETAPAS_2026-09-20 e PLANO_CORRECOES_50_ETAPAS_2026-09-16
 
@@ -41,9 +41,13 @@ Evidência: `bash scripts/db-audit/ce35-ops-alertas.test.sh` -> `[OK] C-E35: ale
 no servidor`; `bash scripts/db-audit/replay-local.sh` -> `REPLAY=verde` (1186 ok, 25 falhas
 esperadas, 0 inesperadas).
 
-### O que ainda depende do dono
+### Produção (conferido em 12/12/2026)
 
-- Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
+- `20261205200000` está em `supabase_migrations.schema_migrations`.
+- `public.ops_health_snapshot()` e `public.ops_alert_check()` existem (sem argumentos).
+- Job `ce35-ops-alertas` no pg_cron, `active = true`, `*/10 * * * *`.
+
+Não há mais nada dependendo do dono neste item.
 - Erro de edge como sinal de alerta segue coberto pelo detector do Talk X
   (`20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql`) e pela War Room; um sinal
   `ops:` próprio para edge exigiria tabela de falhas por função, fora do escopo deste item.
