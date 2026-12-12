@@ -2187,9 +2187,13 @@ export type Database = {
           error_message: string | null
           flow_id: string
           id: string
+          resume_at: string | null
           started_at: string
           status: string
+          steps: number
           variables: Json | null
+          warnings: Json
+          whatsapp_connection_id: string | null
         }
         Insert: {
           completed_at?: string | null
@@ -2199,9 +2203,13 @@ export type Database = {
           error_message?: string | null
           flow_id: string
           id?: string
+          resume_at?: string | null
           started_at?: string
           status?: string
+          steps?: number
           variables?: Json | null
+          warnings?: Json
+          whatsapp_connection_id?: string | null
         }
         Update: {
           completed_at?: string | null
@@ -2211,9 +2219,13 @@ export type Database = {
           error_message?: string | null
           flow_id?: string
           id?: string
+          resume_at?: string | null
           started_at?: string
           status?: string
+          steps?: number
           variables?: Json | null
+          warnings?: Json
+          whatsapp_connection_id?: string | null
         }
         Relationships: [
           {
@@ -2228,6 +2240,34 @@ export type Database = {
             columns: ["flow_id"]
             isOneToOne: false
             referencedRelation: "chatbot_flows"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections_agent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections_safe"
             referencedColumns: ["id"]
           },
         ]
@@ -7935,6 +7975,64 @@ export type Database = {
         }
         Relationships: []
       }
+      queue_alert_dismissals: {
+        Row: {
+          alert_type: string
+          created_at: string
+          id: string
+          kind: string
+          metric_value: number | null
+          profile_id: string
+          queue_id: string
+          severity: string
+          threshold_value: number | null
+        }
+        Insert: {
+          alert_type: string
+          created_at?: string
+          id?: string
+          kind?: string
+          metric_value?: number | null
+          profile_id?: string
+          queue_id: string
+          severity?: string
+          threshold_value?: number | null
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          metric_value?: number | null
+          profile_id?: string
+          queue_id?: string
+          severity?: string
+          threshold_value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "queue_alert_dismissals_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "queue_alert_dismissals_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "queue_alert_dismissals_queue_id_fkey"
+            columns: ["queue_id"]
+            isOneToOne: false
+            referencedRelation: "queues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       queue_goals: {
         Row: {
           alerts_enabled: boolean | null
@@ -9281,6 +9379,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id: string
+          notified_at: string | null
           queue_id: string | null
           resolved_at: string | null
           resolved_by: string | null
@@ -9294,6 +9393,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id?: string
+          notified_at?: string | null
           queue_id?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
@@ -9307,6 +9407,7 @@ export type Database = {
           elapsed_minutes?: number
           escalation_pct?: number
           id?: string
+          notified_at?: string | null
           queue_id?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
@@ -11724,6 +11825,66 @@ export type Database = {
           },
         ]
       }
+      team_message_mentions: {
+        Row: {
+          conversation_id: string
+          created_at: string
+          id: string
+          mentioned_profile_id: string
+          message_id: string
+        }
+        Insert: {
+          conversation_id: string
+          created_at?: string
+          id?: string
+          mentioned_profile_id: string
+          message_id: string
+        }
+        Update: {
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          mentioned_profile_id?: string
+          message_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_message_mentions_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "team_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_mentioned_profile_id_fkey"
+            columns: ["mentioned_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_mentioned_profile_id_fkey"
+            columns: ["mentioned_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "team_message_read_state"
+            referencedColumns: ["message_id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "team_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       team_message_reactions: {
         Row: {
           conversation_id: string
@@ -13492,6 +13653,10 @@ export type Database = {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
       }
+      add_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       add_wa_tag_if_not_exists: {
         Args: { p_contact_id: string; p_prefix: string; p_tag: string }
         Returns: undefined
@@ -13655,6 +13820,7 @@ export type Database = {
         Returns: Json
       }
       app_bootstrap: { Args: never; Returns: Json }
+      apply_chatbot_engine_cron: { Args: never; Returns: undefined }
       apply_client_wallet: { Args: { p_contact_id: string }; Returns: string }
       apply_pg_cron_escalonamento: {
         Args: { p_reverter?: boolean }
@@ -13698,6 +13864,10 @@ export type Database = {
       backoff_scheduled_report: {
         Args: { p_config_id: string }
         Returns: string
+      }
+      bump_chatbot_flow_execution: {
+        Args: { p_flow_id: string }
+        Returns: undefined
       }
       calculate_level: { Args: { xp_amount: number }; Returns: number }
       can_access_realtime_topic: { Args: { _topic: string }; Returns: boolean }
@@ -14261,6 +14431,7 @@ export type Database = {
         Args: { p_department_id: string; p_move_to?: string }
         Returns: Json
       }
+      delete_department_invite: { Args: { p_invite_id: string }; Returns: Json }
       delete_talkx_campaign: {
         Args: { p_campaign_id: string }
         Returns: string
@@ -14795,6 +14966,7 @@ export type Database = {
         Args: { p_channel_id: string }
         Returns: Json
       }
+      get_chatbot_engine_cron_secret: { Args: never; Returns: string }
       get_connection_health_check_cron_secret: { Args: never; Returns: string }
       get_connection_instance: {
         Args: { _connection_id: string }
@@ -14813,6 +14985,7 @@ export type Database = {
         }[]
       }
       get_crm_sync_health: { Args: never; Returns: Json }
+      get_csat_dispatch_cron_secret: { Args: never; Returns: string }
       get_department_whatsapp_api_key: {
         Args: { p_department_id: string }
         Returns: string
@@ -15087,6 +15260,15 @@ export type Database = {
       }
       hold_conversation: {
         Args: { p_contact_id: string; p_minutes?: number }
+        Returns: string
+      }
+      hold_conversation_from_device: {
+        Args: {
+          p_connection_id: string
+          p_contact_id: string
+          p_minutes?: number
+          p_owner_user_id?: string
+        }
         Returns: string
       }
       inbox_unread_total: { Args: never; Returns: number }
@@ -15553,6 +15735,8 @@ export type Database = {
       notify_due_reminders: { Args: never; Returns: number }
       notify_due_tasks: { Args: never; Returns: number }
       notify_searchbox_budget: { Args: never; Returns: number }
+      notify_sla_violations: { Args: never; Returns: number }
+      notify_team_mentions: { Args: { p_message_id: string }; Returns: number }
       nps_metrics: {
         Args: { p_from?: string; p_to?: string }
         Returns: {
@@ -15649,11 +15833,19 @@ export type Database = {
       purge_old_search_events: { Args: never; Returns: number }
       purge_qr_attempts: { Args: never; Returns: number }
       purge_talkx_expired_data: { Args: { p_limit?: number }; Returns: Json }
+      purge_talkx_expired_data_tick: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
       purge_voice_changer_tmp: {
         Args: { p_limit?: number; p_ttl_hours?: number }
         Returns: Json
       }
       purge_voice_command_logs: {
+        Args: { p_limit?: number; p_retention_days?: number }
+        Returns: Json
+      }
+      purge_voice_command_logs_tick: {
         Args: { p_limit?: number; p_retention_days?: number }
         Returns: Json
       }
@@ -15756,6 +15948,10 @@ export type Database = {
       record_sla_alert: {
         Args: { p_alert_type: string; p_contact_id: string; p_severity: string }
         Returns: string
+      }
+      record_sla_resolution_outcome: {
+        Args: { p_contact_id: string; p_resolved_at?: string }
+        Returns: boolean
       }
       record_talkx_conversion: {
         Args: {
@@ -15867,6 +16063,10 @@ export type Database = {
       remove_contact_tag: {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
+      }
+      remove_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
       }
       remove_team_member: {
         Args: { p_conversation_id: string; p_profile_id: string }
@@ -16984,6 +17184,7 @@ export type Database = {
       trigger_ai_jobs_tick: { Args: never; Returns: undefined }
       trigger_auto_close_conversations: { Args: never; Returns: undefined }
       trigger_crm_sync_outbox: { Args: never; Returns: number }
+      trigger_csat_dispatch: { Args: never; Returns: undefined }
       trigger_due_scheduled_report_configs: { Args: never; Returns: undefined }
       trigger_pending_multiplix_dispatches: { Args: never; Returns: undefined }
       trigger_talkx_engine_tick: { Args: never; Returns: undefined }
