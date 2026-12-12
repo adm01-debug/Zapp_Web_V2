@@ -1,6 +1,6 @@
 # X087 — Editor único de mensagem
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (editor único já existia; catálogo completado em 12/12/2026) — PR #3862
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -16,7 +16,7 @@ Editor único de mensagem.
 - **Planejado**: Variáveis com padrão, comandos
 - **Existe hoje** (evidência da auditoria): TalkXMessageEditor.tsx compartilhado
 - **Falta**: Catálogo de variáveis completo
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — o editor compartilhado (`TalkXMessageEditor.tsx`) já fazia contador, aviso de desconhecida e inserção no cursor. O que faltava era o catálogo bater com o motor: `kit/constants.ts:73` (`VARIABLE_KEYS`) não tinha `{{telefone}}` nem `{{data}}`, que `supabase/functions/_shared/messaging/personalize.ts:94-95` e `:131` resolvem de verdade — o operador que escrevia `{{telefone}}` via "Variáveis desconhecidas" e não tinha chip para inserir. As duas entraram na lista e em "Mais variáveis" (`useCampaignEditor.ts`). Testes: `TalkXMessageEditor.test.tsx` 14 verdes (2 novos); suíte `src/components/talkx`: 214 arquivos / 1830 testes verdes; tsc e lint limpos.
 
 ## Camadas afetadas
 
@@ -38,3 +38,7 @@ X020
 
 - Variáveis com padrão, comandos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+- 12/12/2026 — catálogo alinhado ao kernel de personalização (`{{telefone}}`, `{{data}}`).
