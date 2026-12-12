@@ -30,6 +30,7 @@ import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
 import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
+import { useMultiplixDraftAutosave } from '@/hooks/integrations/useMultiplixDraftAutosave';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
 
 const DISPATCH_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'warning' | 'info' | 'violet' | 'muted' }> = {
@@ -536,6 +537,20 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
+
+  // F78: depois que o rascunho existe, título/texto/conexão salvam sozinhos.
+  // A criação continua explícita (mexe em audiência) e o autosave nunca roda
+  // durante o salvamento/início manual.
+  const autosave = useMultiplixDraftAutosave({
+    draftId,
+    name: tituloEfetivo,
+    text: messageTemplate,
+    whatsappConnectionId,
+    blockId: draftBlockId,
+    enabled: !busy,
+    onBlockSaved: setDraftBlockId,
+    onSaved: () => setReviewVersion((version) => version + 1),
+  });
   // F76/F60: o teto do texto é o da CONEXÃO escolhida quando ele é menor que o
   // do Multiplix — a conexão com `max_chars` declarado recusa o item no worker, e
   // o compositor não pode deixar isso passar só no disparo. Sem conexão escolhida
@@ -1194,7 +1209,18 @@ export default function MultiplixView() {
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
           {draftId && (
-            <p className="text-2xs text-muted-foreground">Rascunho salvo · as alterações atualizam este disparo</p>
+            <p
+              className={autosave.status === 'error' ? 'text-2xs text-destructive' : 'text-2xs text-muted-foreground'}
+              data-testid="multiplix-autosave-estado"
+            >
+              {autosave.status === 'saving'
+                ? 'Salvando…'
+                : autosave.status === 'error'
+                  ? `Não salvamos automaticamente: ${autosave.error ?? 'falha desconhecida'}. Use “Atualizar rascunho”.`
+                  : autosave.dirty
+                    ? 'Alterações ainda não salvas — salvando em instantes'
+                    : 'Salvo automaticamente · as alterações atualizam este disparo'}
+            </p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
