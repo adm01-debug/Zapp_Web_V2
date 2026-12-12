@@ -1,6 +1,6 @@
 # X054 — Busca ⌘K do módulo
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -15,8 +15,14 @@ Busca ⌘K do módulo.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Itens que abrem o item certo
 - **Existe hoje** (evidência da auditoria): useTalkXCommandItems.ts em CommandPaletteHost
-- **Falta**: Abrir campanha/segmento/template direto
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — implementado na PR #2793 (verificado em 12/12/2026).
+- **Nota**: `useTalkXCommandItems` (`src/hooks/integrations/useTalkXCommandItems.ts`) abre o item certo: cada ação
+  grava o endereço antes de trocar de módulo (`openTalkXItem` → `replaceTalkXRoute({ campaignId })` ou
+  `replaceTalkXOpenRoute({ kind, id })` + `replaceTalkXTabRoute`) e limpa os parâmetros do item anterior, para o
+  TalkXView montar direto no item. Já dentro do Talk X dispara `popstate` para a tela reler o endereço. Coberto por
+  `src/hooks/integrations/__tests__/useTalkXCommandItems.test.ts` (campanha grava `?campaign=`, segmento grava
+  `?segment=` + `?tab=segments`).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — a rota é gravada ANTES da troca de módulo e os parâmetros concorrentes são removidos (`segment`, `mode`, `template`, `ttab`), que era o defeito real de abrir o módulo em vez do item.
 
 ## Camadas afetadas
 
