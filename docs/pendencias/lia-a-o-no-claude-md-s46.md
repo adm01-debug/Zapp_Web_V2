@@ -1,6 +1,6 @@
 # S46 — Lição no CLAUDE.md
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.4 SalesView + Journey 50 (02/10)
 
@@ -15,8 +15,23 @@ Lição no CLAUDE.md.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Lição correta
 - **Existe hoje** (evidência da auditoria): CLAUDE.md "Lição de UI (2026-10-02)" diz "sem série histórica — não reintroduzir %", mas #1640 já usa % real
-- **Falta**: Atualizar texto
+- **Falta**: nada
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Entrega (12/12/2026)
+
+- `CLAUDE.md` hoje tem 11 bytes, conteúdo `@AGENTS.md`: a "Lição de UI (2026-10-02)" não existe mais
+  nesse arquivo, ela vive em `docs/agentes/regras-dominio.md` (seção `## UI`), que o `AGENTS.md` cita e
+  que o guard `scripts/ci/check-claude-md-integrity.mjs` valida (seções obrigatórias + proibição de
+  encolhimento >30%). Não há arquivo protegido do dono no caminho: a dependência "Joaquim (arquivo
+  protegido)" citada na auditoria deixou de existir.
+- Texto corrigido em `docs/agentes/regras-dominio.md`: a lição antiga ("estatísticas de contato não têm
+  série histórica — não reintroduzir % de variação sem query real") virou falso-negativo depois da
+  #1640 (SalesView/Journey passou a mostrar % real por janelas). O texto novo mantém a proibição do que
+  era o problema real — derivar % de série inexistente ou hardcodar o número — e autoriza o % quando a
+  janela anterior vier de query real no banco, citando `#1640` como precedente.
+- Efeito: o agente que lê `AGENTS.md` → `docs/agentes/regras-dominio.md` não remove mais variação
+  legítima do painel; e não reintroduz variação inventada.
 
 ## Camadas afetadas
 
