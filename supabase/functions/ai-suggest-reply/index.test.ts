@@ -326,7 +326,13 @@ Deno.test("o RPC é chamado com a última mensagem do cliente como query", async
     // Com o código anterior (tabela direta) este array é vazio: o teste falha.
     assertEquals(rpc.length, 1, `esperava 1 chamada ao RPC, vi: ${JSON.stringify(banco.chamadas)}`);
     const params = rpc[0].corpo as Record<string, unknown>;
-    assertEquals(params["search_query"], ULTIMA_DO_CLIENTE);
+    // IA-084: a consulta vai pré-processada (termos significativos unidos por OR),
+    // não a mensagem bruta — a RPC liga os termos com AND e perdia a pergunta.
+    assertEquals(
+      params["search_query"],
+      'última or "pergunta-mentira-7f3a" or entrega',
+      `query enviada ao RPC: ${JSON.stringify(params["search_query"])}`,
+    );
     assertEquals(params["max_results"], 5);
   } finally {
     banco.desligar();
@@ -489,7 +495,7 @@ Deno.test("com 12 artigos publicados, só os devolvidos por search_knowledge_bas
     );
     assertEquals(res.status, 200);
     assertEquals(chamadas.length, 1, "search_knowledge_base foi chamada uma vez");
-    assertEquals(chamadas[0].query, "Bom dia, cadê meu pedido?");
+    assertEquals(chamadas[0].query, "cadê or pedido");
     const systemPrompt = seen[0].system ?? "";
     assert(systemPrompt.includes("Como rastrear seu pedido"), "artigo 1 no prompt");
     assert(systemPrompt.includes("Política de devolução"), "artigo 2 no prompt");
