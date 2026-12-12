@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3082,
+ "total": 3083,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2774
+  "unit": 2775
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 266
+   "arquivos": 267
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2106,6 +2106,13 @@
    "linhas": 186,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "scripts/ci/sla-autoria-evento.unit.mjs",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",

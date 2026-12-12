@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6250b082c5e9085a8e510b418b1f337250159fff",
+  "sha": "5958e7b1cfbcb33d1a6c9b26d64690ed2f1a4218",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-12 02:24 UTC",
-  "files_total": 15245,
-  "code_files": 8730,
-  "code_lines": 1319485
+  "generated_at": "2026-12-12 07:13 UTC",
+  "files_total": 15247,
+  "code_files": 8732,
+  "code_lines": 1319719
  },
  "version": "1.3.2",
- "facts_hash": "77d7356207236669",
+ "facts_hash": "8d650009302f9eca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,10 +368,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3175,
+   ".sql": 3176,
    ".tsx": 2689,
    ".ts": 2228,
-   ".mjs": 511,
+   ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -37309,10 +37309,10 @@
     "args": "p_since timestamptz DEFAULT NULL",
     "returns": "table (\n  agent_id uuid,\n  queue_id uuid,\n  evaluated integer,\n  on_time integer,\n  breached integer,\n  pending integer\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261206234500_dash022_violacao_sem_carimbo.sql",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "with base as ( select s.id, s.contact_id, s.first_message_at, s.first_response_at, coalesce(s.first_response_breached, false) as breached, c.assigned_to as current_agent, c.queue_id as current_queue from public.conversation_sla s left join public.contacts c on c.id = s.contact_id where p_since is null or s.created_at >= p_since ), fato as ( select b.id, b.first_response_at, b.breached, (select coalesce(ev.to_agent_id, ev.from_agent_id) from public.conversation_events ev where ev.contact_id = b.contact_id and ev.event_type in ('agent', 'transfer', 'queue_transfer', 'transfer_to_human') and ev.created_at <= coalesce(b.first_response_at, now()) order by ev.created_at desc limit 1) as agent_no_f …",
+    "body": "with base as ( select s.id, s.contact_id, s.first_message_at, s.first_response_at, coalesce(s.first_response_breached, false) as breached, c.assigned_to as current_agent, c.queue_id as current_queue from public.conversation_sla s left join public.contacts c on c.id = s.contact_id where p_since is null or s.created_at >= p_since ), fato as ( select b.id, b.first_response_at, b.breached, (select ev.to_agent_id from public.conversation_events ev where ev.contact_id = b.contact_id and ev.event_type in ('assign', 'transfer', 'overload_reassign', 'absence_reassign', 'agent', 'transfer_to_human') and ev.to_agent_id is not null and ev.created_at <= coalesce(b.first_response_at, now()) order by ev.cr …",
     "raises": [],
     "tables": [
      "base",
@@ -37668,10 +37668,10 @@
     "args": "p_since timestamptz DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261204091000_dash031_sla_metricas_agregadas.sql",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "WITH base AS MATERIALIZED ( SELECT s.id, s.contact_id, s.first_response_at, coalesce(s.first_response_breached, false) AS breached, s.first_response_at IS NOT NULL OR s.first_response_breached IS TRUE AS avaliada, c.assigned_to AS current_agent FROM public.conversation_sla s LEFT JOIN public.contacts c ON c.id = s.contact_id WHERE p_since IS NULL OR s.created_at >= p_since ), fato AS ( SELECT b.id, b.avaliada, b.first_response_at, b.breached, COALESCE(( SELECT coalesce(ev.to_agent_id, ev.from_agent_id) FROM public.conversation_events ev WHERE ev.contact_id = b.contact_id AND ev.event_type IN ('agent', 'transfer', 'queue_transfer', 'transfer_to_human') AND ev.created_at <= coalesce(b.first_re …",
+    "body": "WITH base AS MATERIALIZED ( SELECT s.id, s.contact_id, s.first_response_at, coalesce(s.first_response_breached, false) AS breached, s.first_response_at IS NOT NULL OR s.first_response_breached IS TRUE AS avaliada, c.assigned_to AS current_agent FROM public.conversation_sla s LEFT JOIN public.contacts c ON c.id = s.contact_id WHERE p_since IS NULL OR s.created_at >= p_since ), fato AS ( SELECT b.id, b.avaliada, b.first_response_at, b.breached, COALESCE(( SELECT ev.to_agent_id FROM public.conversation_events ev WHERE ev.contact_id = b.contact_id AND ev.event_type IN ('assign', 'transfer', 'overload_reassign', 'absence_reassign', 'agent', 'transfer_to_human') AND ev.to_agent_id IS NOT NULL AND …",
     "raises": [],
     "tables": [
      "base",
@@ -52285,6 +52285,7 @@
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
    "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
+   "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -69975,6 +69976,38 @@
     "src": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -83454,8 +83487,8 @@
   },
   {
    "module": "scripts",
-   "files": 521,
-   "lines": 110056,
+   "files": 522,
+   "lines": 110130,
    "tables": [
     "a",
     "alem_do_limite",
@@ -85491,8 +85524,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1267,
-   "lines": 133365,
+   "files": 1268,
+   "lines": 133525,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -268719,10 +268752,10 @@
     "args": "p_since timestamptz DEFAULT NULL",
     "returns": "table (\n  agent_id uuid,\n  queue_id uuid,\n  evaluated integer,\n  on_time integer,\n  breached integer,\n  pending integer\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261206234500_dash022_violacao_sem_carimbo.sql",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "with base as ( select s.id, s.contact_id, s.first_message_at, s.first_response_at, coalesce(s.first_response_breached, false) as breached, c.assigned_to as current_agent, c.queue_id as current_queue from public.conversation_sla s left join public.contacts c on c.id = s.contact_id where p_since is null or s.created_at >= p_since ), fato as ( select b.id, b.first_response_at, b.breached, (select coalesce(ev.to_agent_id, ev.from_agent_id) from public.conversation_events ev where ev.contact_id = b.contact_id and ev.event_type in ('agent', 'transfer', 'queue_transfer', 'transfer_to_human') and ev.created_at <= coalesce(b.first_response_at, now()) order by ev.created_at desc limit 1) as agent_no_f …",
+    "body": "with base as ( select s.id, s.contact_id, s.first_message_at, s.first_response_at, coalesce(s.first_response_breached, false) as breached, c.assigned_to as current_agent, c.queue_id as current_queue from public.conversation_sla s left join public.contacts c on c.id = s.contact_id where p_since is null or s.created_at >= p_since ), fato as ( select b.id, b.first_response_at, b.breached, (select ev.to_agent_id from public.conversation_events ev where ev.contact_id = b.contact_id and ev.event_type in ('assign', 'transfer', 'overload_reassign', 'absence_reassign', 'agent', 'transfer_to_human') and ev.to_agent_id is not null and ev.created_at <= coalesce(b.first_response_at, now()) order by ev.cr …",
     "raises": [],
     "tables": [
      "base",
@@ -269078,10 +269111,10 @@
     "args": "p_since timestamptz DEFAULT NULL",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261204091000_dash031_sla_metricas_agregadas.sql",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "WITH base AS MATERIALIZED ( SELECT s.id, s.contact_id, s.first_response_at, coalesce(s.first_response_breached, false) AS breached, s.first_response_at IS NOT NULL OR s.first_response_breached IS TRUE AS avaliada, c.assigned_to AS current_agent FROM public.conversation_sla s LEFT JOIN public.contacts c ON c.id = s.contact_id WHERE p_since IS NULL OR s.created_at >= p_since ), fato AS ( SELECT b.id, b.avaliada, b.first_response_at, b.breached, COALESCE(( SELECT coalesce(ev.to_agent_id, ev.from_agent_id) FROM public.conversation_events ev WHERE ev.contact_id = b.contact_id AND ev.event_type IN ('agent', 'transfer', 'queue_transfer', 'transfer_to_human') AND ev.created_at <= coalesce(b.first_re …",
+    "body": "WITH base AS MATERIALIZED ( SELECT s.id, s.contact_id, s.first_response_at, coalesce(s.first_response_breached, false) AS breached, s.first_response_at IS NOT NULL OR s.first_response_breached IS TRUE AS avaliada, c.assigned_to AS current_agent FROM public.conversation_sla s LEFT JOIN public.contacts c ON c.id = s.contact_id WHERE p_since IS NULL OR s.created_at >= p_since ), fato AS ( SELECT b.id, b.avaliada, b.first_response_at, b.breached, COALESCE(( SELECT ev.to_agent_id FROM public.conversation_events ev WHERE ev.contact_id = b.contact_id AND ev.event_type IN ('assign', 'transfer', 'overload_reassign', 'absence_reassign', 'agent', 'transfer_to_human') AND ev.to_agent_id IS NOT NULL AND …",
     "raises": [],
     "tables": [
      "base",
@@ -285730,6 +285763,7 @@
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+   "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -303702,6 +303736,38 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_first_response_by_actor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
    },
    {
     "kind": "grant",
@@ -324214,6 +324280,14 @@
    "temporal": [
     "timeout: 3_000,"
    ]
+  },
+  "scripts/ci/sla-autoria-evento.unit.mjs": {
+   "path": "scripts/ci/sla-autoria-evento.unit.mjs",
+   "lines": 74,
+   "rule_comments": [
+    "\\(([^)]*'assign'[^)]*)\\)([\\s\\S]*?)limit\\s+1/i);"
+   ],
+   "doc": "!/usr/bin/env node Guarda de vigência do DASH-022: a última migration que define cada RPC de SLA de 1ª resposta tem de resolver a autoria pelo evento de ATRIBUIÇÃO do momento. Histórico do problema: as RPCs filtravam event_type IN ('agent','transfer', 'queue_transfer','transfer_to_human'), mas o gat …"
   },
   "scripts/ci/sla-code-scanning.mjs": {
    "path": "scripts/ci/sla-code-scanning.mjs",
@@ -459373,6 +459447,11 @@
     "and new.created_at <= survey.send_at + interval '72 hours'"
    ]
   },
+  "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql": {
+   "path": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+   "lines": 160,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -463450,10 +463529,21 @@
   }
  },
  "git": {
-  "sha": "6250b082c5e9085a8e510b418b1f337250159fff",
+  "sha": "5958e7b1cfbcb33d1a6c9b26d64690ed2f1a4218",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5958e7b1",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/ci/sla-autoria-evento.unit.mjs",
+     "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
+    ]
+   },
    {
     "sha": "6250b082",
     "date": "2026-12-11",
@@ -464173,25 +464263,9 @@
      "docs/pendencias/e2e-wizard-advances-to-step-2-vermelho-tl001.md",
      "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md"
     ]
-   },
-   {
-    "sha": "9ad37836",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(sla): faixa de escalonamento vira aviso persistente (SLA-ESC) (#3778)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "scripts/automation.config.json",
-     "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
-     "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    ".github/workflows/db-guard.yml",
-    3
-   ],
    [
     "scripts/automation.config.json",
     3
@@ -464199,6 +464273,10 @@
    [
     "playwright.config.ts",
     3
+   ],
+   [
+    ".github/workflows/db-guard.yml",
+    2
    ],
    [
     "scripts/db-audit/dashboard-rls-authorization.test.sh",
@@ -464210,10 +464288,6 @@
    ],
    [
     "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
-    2
-   ],
-   [
-    "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
     2
    ],
    [
@@ -464266,6 +464340,10 @@
    ],
    [
     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
+    2
+   ],
+   [
+    "docs/DB-INVENTORY.md",
     2
    ]
   ]

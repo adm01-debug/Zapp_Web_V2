@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6250b082c5e9085a8e510b418b1f337250159fff",
+  "commit": "5958e7b1cfbcb33d1a6c9b26d64690ed2f1a4218",
   "branch": "main",
-  "data_commit": "2026-12-12T01:01:33Z",
+  "data_commit": "2026-12-12T02:27:03Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5958e7b1",
+    "data": "2026-12-12",
+    "assunto": "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)"
+   },
    {
     "sha": "6250b082",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "cf6689c6",
     "data": "2026-12-11",
     "assunto": "fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)"
-   },
-   {
-    "sha": "4ed26daf",
-    "data": "2026-12-11",
-    "assunto": "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)"
    }
   ],
-  "arquivos_mudados_7d": 1638,
+  "arquivos_mudados_7d": 1640,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15396,
-  "arquivos_codigo": 5582,
-  "linhas_codigo": 1024564,
+  "arquivos_total": 15398,
+  "arquivos_codigo": 5583,
+  "linhas_codigo": 1024638,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,9 +326,9 @@
   "hooks": 606,
   "edge_functions": 96,
   "tabelas": 238,
-  "migrations": 1267,
+  "migrations": 1268,
   "cron_jobs": 52,
-  "testes": 3082,
+  "testes": 3083,
   "workflows": 26,
   "scripts": 470,
   "docs_md": 4019
@@ -655,8 +655,8 @@
    "linhas": 89
   },
   "scripts/ci": {
-   "arquivos": 236,
-   "linhas": 51057
+   "arquivos": 237,
+   "linhas": 51131
   },
   "scripts/db": {
    "arquivos": 2,
