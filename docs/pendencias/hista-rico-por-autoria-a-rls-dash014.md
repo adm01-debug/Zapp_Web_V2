@@ -15,7 +15,7 @@ Histórico por autoria × RLS.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Atribuição histórica sem vazar
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: —
+- **Falta**: RLS por autor histórico (reverificado 10/12/2026 — o candidato mais próximo (RPCs do DASH-022, `sla_first_response_by_actor`/`sla_first_response_metrics`) é SECURITY INVOKER e depende 100% da RLS de base, que escopa por DONO ATUAL do contato (`get_visible_agent_ids`), não por quem foi o autor histórico — gap real confirmado via `pg_get_functiondef`/`db_list_policies` em produção. DASH-022 (dependência deste item) ainda está PARCIAL, com PR #3787 aberta não mergeada. Depende de DASH-022 fechar primeiro.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

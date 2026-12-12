@@ -1,6 +1,6 @@
 # 145 — Painel × modal, teclado, estados visuais, legibilidade
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Painel × modal, teclado, estados visuais, legibilidade.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: A11y e estados padronizados
 - **Existe hoje** (evidência da auditoria): Estados de job padronizados; auditoria A11Y aponta botões sem nome
-- **Falta**: Correções de a11y
+- **Falta**: ~~Correções de a11y~~ — já implementado antes da auditoria (PR #3503, commit 9ca99b5d59): ToolPanel.tsx é dialog modal com foco preso/Esc, UniversityHelp.tsx restringe o atalho ao dialog ativo (IA-145). Testes: `npx vitest run src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx` — 2 arquivos, 13 testes, 0 falhas. Duplicata de IA-144 (já IMPLEMENTADO) e -146/-147 (idem).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

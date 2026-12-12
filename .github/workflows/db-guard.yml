@@ -918,6 +918,10 @@ jobs:
       # gera severidade maior fechando o 'warning' obsoleto.
       - name: Simular aviso persistente da faixa de escalonamento (SLA-ESC)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/slaesc-aviso-escalonar.test.sh
+      - name: Simular desfecho do SLA de resolução gravado no fechamento (DASH-021)
+        env:
+          DASH021_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/dash021-desfecho-resolucao.test.sh
 
       - name: Simular supressão de contato idempotente nos eixos phone e contact_id (V07b)
         env:

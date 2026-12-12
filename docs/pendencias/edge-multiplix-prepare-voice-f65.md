@@ -15,7 +15,7 @@ Edge multiplix-prepare-voice.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Fila de TTS por roteiro distinto
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: Edge
+- **Falta**: Edge (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: supabase/functions/ não tem multiplix-prepare-voice; multiplix-voices/index.ts:10 (F64) já aponta para esse worker inexistente; multiplix_delivery_items.voice_asset_id fica sempre NULL. Depende de F66 (teto de gasto de voz IA por envio/departamento) — 🔒 bloqueado por decisão de custo do dono (docs/audits/backlog-reverificado-2026-12-05.md:1422-1424). Gerar voz por roteiro distinto significa N chamadas pagas de TTS por disparo sem limite definido.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
