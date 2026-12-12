@@ -1,6 +1,6 @@
 # CT-112 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: BLOQUEADO (12/12/2026 — decisão do dono)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - Pedido formal ao Singu
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+Idêntico ao CT-111 e no mesmo bloqueio: é o pedido comercial ao fornecedor Singu, com o material técnico já levantado em `docs/multiplix/` e `docs/handoffs/HANDOFF_MULTIPLIX_2026-10-08.md`.
+
+**Falta**: interlocutor e escopo definidos pelo dono.

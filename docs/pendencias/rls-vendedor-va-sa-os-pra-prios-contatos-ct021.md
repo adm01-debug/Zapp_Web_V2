@@ -1,6 +1,6 @@
 # CT-021 — RLS: vendedor vê só os próprios contatos
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: BLOQUEADO (12/12/2026 — decisão de negócio)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -38,3 +38,9 @@ Decisão do dono (carteiras, departamentos); só local até autorização
 
 - Regra Q21/Q26 decidida pelo dono
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+A parte técnica foi entregue: `supabase/migrations/20260929810000_contacts_can_edit_contact_hoisted_params.sql:54-68` traz `can_edit_contact` com os parâmetros içados, que é a base da carteira por vendedor.
+
+**Falta**: decidir o que acontece com os **318 contatos sem dono** e com os vendedores sem departamento. Ligar a RLS antes dessa decisão esconde conversa de quem está atendendo hoje.
