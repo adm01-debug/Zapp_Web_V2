@@ -1,6 +1,6 @@
 # F64 — Ativos e permissões de voz
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 
@@ -15,7 +15,7 @@ Ativos e permissões de voz.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Tabelas + preparação
 - **Existe hoje** (evidência da auditoria): Tabelas (20261003132707_f64…, 20261003252707_f65…)
-- **Falta**: Preparação/revogação
+- **Falta**: ~~Preparação/revogação~~ — revogação já estava pronta ANTES desta auditoria (PR #1857, 03/10/2026): `supabase/functions/multiplix-voices/index.ts` checa `revoked_at`/`invalidated_at` e grants vivos, migration `20261003132707_f64_voz_assets_e_grants.sql` tem tabelas+RLS+bucket, `index.test.ts` tem 13 testes cobrindo revogação/invalidação. "Preparação" (TTS) é F65 (`docs/pendencias/edge-multiplix-prepare-voice-f65.md`), item separado, continua NÃO_INICIADO — não faz parte do escopo real do F64.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -28,7 +28,7 @@ postgres_image="${TALKX_CAMPAIGN_RECURRENCE_TEST_POSTGRES_IMAGE:-postgres:17-alp
 container_name="talkx-campaign-recurrence-test-$$"
 test_password="talkx_campaign_recurrence_test_only"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
@@ -46,7 +46,7 @@ case_done() { CASES_SEEN["$1"]=1; }
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null; then
       printf 'WARN: PostgreSQL container failed to start (attempt %s/3)\n' "$attempt" >&2
       continue

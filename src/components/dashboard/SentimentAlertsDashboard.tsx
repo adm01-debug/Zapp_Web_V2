@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useSentimentData, getSentimentColor, getSentimentBg } from './useSentimentData';
 import { OverviewTab, AgentsTab, AlertsTab, DistributionTab } from './SentimentTabContent';
 import { SentimentSummaryCard } from './SentimentSummaryCard';
+import { KpiDefinitionHelp } from './KpiDefinitionHelp';
 
 export function SentimentAlertsDashboard() {
   const [period, setPeriod] = useState('7');
@@ -66,7 +67,7 @@ export function SentimentAlertsDashboard() {
             <Card className="border-border/50">
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
-                  <div><p className="text-sm text-muted-foreground">{stat.title}</p><p className="text-3xl font-bold">{stat.value}</p></div>
+                  <div><p className="flex items-center gap-1 text-sm text-muted-foreground">{stat.title}<KpiDefinitionHelp label={stat.title} groupId="sentimento" /></p><p className="text-3xl font-bold">{stat.value}</p></div>
                   <div className={`h-12 w-12 rounded-full ${stat.iconBg} flex items-center justify-center`}><stat.icon className={`h-6 w-6 ${stat.iconColor}`} /></div>
                 </div>
                 <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">{stat.sub}</div>

@@ -15,7 +15,7 @@ IMAGE="${TALKX_N102B_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 SKIP_FIX="${TALKX_N102B_SKIP_FIX:-0}"
 CNAME="talkx-n102b-test-$$"
 
-cleanup() { docker rm -f "$CNAME" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$CNAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 docker run -d --name "$CNAME" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/null
