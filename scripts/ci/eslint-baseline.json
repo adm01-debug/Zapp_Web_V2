@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "command": "eslint . --format json",
-  "eslintVersion": "9.32.0",
+  "eslintVersion": "9.39.5",
   "eslintConfigSha256": "1b0f91f2eabf8c2f6dfab3d38eb0bab8af66f642a404ef0d1b55b67f39e6c0c0",
   "files": [
     {
@@ -18,15 +18,11 @@
     },
     {
       "path": "src/components/admin/AIUsageDashboard.tsx",
-      "sha256": "b36a607e87245e15ec63275041d6a0dd40997d379c8d93cd40aa01c3f0aa9d88"
+      "sha256": "739f1aae13a04b3f539878268358a5f9fbf0475ead053eb4fe6190b176b37e75"
     },
     {
       "path": "src/components/admin/AIUsageUsersTab.tsx",
       "sha256": "655fbd14ee3cbd1bea0f324d926dd7ed074c605209a248e0d2a2a4375ded866f"
-    },
-    {
-      "path": "src/components/admin/CrisisRoom.tsx",
-      "sha256": "079c259a8147a2108bbcc682549a99b9712cef02ed63fba29f3c7b15444fd502"
     },
     {
       "path": "src/components/admin/ForceLogoutButton.tsx",
@@ -38,11 +34,11 @@
     },
     {
       "path": "src/components/admin/PlaybooksManager.tsx",
-      "sha256": "df6654d8d87794cd920388bf332401ca6c83c011d07b620ad7473cb794bc3983"
+      "sha256": "5e6efa9c24df8bc161aee5e890e6c09f0124bf47bf58965bd7a322313c20f66c"
     },
     {
       "path": "src/components/admin/SupervisorCopilot.tsx",
-      "sha256": "5141edf660b0a0e6fd0e526f0c169a1caa62b7c69961c4308d295924aa0c8091"
+      "sha256": "c411619d55dbfd241a72a12dc1ebe18c560e8307aa86af64bd6c2f99f0f6c02f"
     },
     {
       "path": "src/components/admin/TrainingMode.tsx",
@@ -66,11 +62,11 @@
     },
     {
       "path": "src/components/ai/ChurnPredictionDashboard.tsx",
-      "sha256": "6bc89c0a4480ad3c0d94837d726dc107f85e8938d23984367d60a2e7050587a7"
+      "sha256": "6101e3044d19726200b76da125e41bc6531d62df445a26b2070a2e3f8b6798f7"
     },
     {
       "path": "src/components/alerts/EvolutionDisconnectBanner.tsx",
-      "sha256": "6518c18336191077554578f2c7556494fbb699667b13bcaaded603840b3384c8"
+      "sha256": "f6ca0d36d04914c9a7f6074f00129cc676ce86d26e5644098d7d567f05f626aa"
     },
     {
       "path": "src/components/auth/PasswordStrengthMeter.tsx",
@@ -90,11 +86,11 @@
     },
     {
       "path": "src/components/catalog/ExternalProductManagement.tsx",
-      "sha256": "62d93eb421dc006486af9ecfee80c69aa258412651966c5b3624da712e8c1f04"
+      "sha256": "5dae40b1ad1b462fdf58ead89aeb92a058551efe6648ae35aaefb839b707929b"
     },
     {
       "path": "src/components/catalog/ProductDetailDialog.tsx",
-      "sha256": "5fb42b6e08f71d985609e4d286c0ee826e410bd738bdcb59ceb597724de68f12"
+      "sha256": "f23992c1bcdc5fdc6c0bd82215276829b465c9c64e63ce6ce494fb7503075a35"
     },
     {
       "path": "src/components/catalog/SendProductDialog.tsx",
@@ -130,7 +126,7 @@
     },
     {
       "path": "src/components/connections/ConnectionCard.tsx",
-      "sha256": "d8d584b492f4b42bf13041acc320ad36caa0b63815cc5a509e783f3c920b951b"
+      "sha256": "ae1fc525b818025777e28a441e8fc14f319a8d6199a0ee7347ccdbf9a548b056"
     },
     {
       "path": "src/components/connections/ConnectionsView.tsx",
@@ -182,27 +178,27 @@
     },
     {
       "path": "src/components/crm360/DataExplorerTable.tsx",
-      "sha256": "73938004aed74e6b4a5ee425155036f9e42724005b56fd0f8a9f7ff3d155099d"
+      "sha256": "585bc84e0b85da997069a0be632e26d0550a1b527b2bcad4c980e926560ecaad"
     },
     {
       "path": "src/components/dashboard/ActivityHeatmap.tsx",
-      "sha256": "db83c2a58cc0b2410f512e48a51c87cbbd32dae667778dd5398781f46885c815"
+      "sha256": "0db8c868c8e929686c9a839550c5701d127a8580b0280cd729809205586cf345"
     },
     {
       "path": "src/components/dashboard/ConversationHeatmap.tsx",
-      "sha256": "d7eb84026436d2a41cbaebcbe4d3c8c41eaa9a5a9d52c12312fcadae3c5e2acc"
+      "sha256": "84315eb68a67e96a9f47849ca2b4f0d854d23c8bf4c1a6ae71d6ae3dc46929cc"
     },
     {
       "path": "src/components/dashboard/DashboardWidgetRenderer.tsx",
-      "sha256": "35b73681ff29ff2ddf3cd43a4b2035802c820c6b58202f981c6b449afeb44da4"
+      "sha256": "a2697c418f99caa3e97f5dd3b377c97b925918cc43ba949b824ee719462dc04d"
     },
     {
       "path": "src/components/dashboard/DemandPrediction.tsx",
-      "sha256": "a34457870d3d203536df5c793d68d0fe4b898aafcc0ad5f1310889a829d08367"
+      "sha256": "6a7bf5667714d1fac9a263bb276d6a3a8bfd43189306a4b411651cec81ebe675"
     },
     {
       "path": "src/components/dashboard/GoalsConfigDialog.tsx",
-      "sha256": "e9b8a3134e15589bb0dedaaac29e794b928ba42e224e6ad026ccfc96facd9137"
+      "sha256": "f1cecf7f84ecf86d5d5fa2040cb7b850b1a7de23872c90f2c908711bb70d7369"
     },
     {
       "path": "src/components/dashboard/metrics/AnimatedMetricCard.tsx",
@@ -210,7 +206,7 @@
     },
     {
       "path": "src/components/dashboard/useSentimentData.ts",
-      "sha256": "817b5a57bbf9b2cfd29862070ee4ce4a662e62a1d2804db8d00bebbb49280286"
+      "sha256": "a795ea985a8a86b9cb177d44f8fcb247af4f4826b8fad0026180ee502730a63b"
     },
     {
       "path": "src/components/dashboard/WidgetConfigSheet.tsx",
@@ -242,7 +238,7 @@
     },
     {
       "path": "src/components/gamification/AchievementsStats.tsx",
-      "sha256": "39d85899cf082cf4c15d28431b1baba4b194b5084ba672e9c5c23e161185f444"
+      "sha256": "44796335dcffc86e790dd8a53d4cdb458a1ff9dd52030f406d0d119600d4152b"
     },
     {
       "path": "src/components/gamification/AchievementToast.tsx",
@@ -250,7 +246,7 @@
     },
     {
       "path": "src/components/gamification/MiniGameDialogs.tsx",
-      "sha256": "6598ff0a6c393ebd8299b12d63f76822ad89bde162557a09963d0ac81e06e43f"
+      "sha256": "bc2e89978f00960e7d7089808bb7b341011ea0cd8a086b14e1c34dda89e7d427"
     },
     {
       "path": "src/components/gmail/EmailThreadView.tsx",
@@ -258,7 +254,7 @@
     },
     {
       "path": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-      "sha256": "05cf4eb25733378833a9139124606b1325ef3f5a293836f25f2bf4fdcaa6c877"
+      "sha256": "1e3601cce786782276626067dc08be0f51467b2e1c5ca9ad4b0431fe00ad625c"
     },
     {
       "path": "src/components/inbox/ai-tools/ToneSelector.tsx",
@@ -270,27 +266,27 @@
     },
     {
       "path": "src/components/inbox/AIConversationAssistant.tsx",
-      "sha256": "a8432bd61c4d693b0d13c5a4f25bdfb3fd5c0b8b240914e01923407b4d0884c3"
+      "sha256": "728d710eff69f8ca8c9c698f05ccf75a6f51d7e20e8d59912b35d1bedf117fcf"
     },
     {
       "path": "src/components/inbox/AISuggestions.tsx",
-      "sha256": "613f26a3e63f93c40aded72ef1a76b6b262674df2f407f253cb2f06db0148836"
+      "sha256": "78b479571feea94a5276f057414a286e8b4591b2854c3709adc1ad5f08983c8f"
     },
     {
       "path": "src/components/inbox/AudioMessagePlayer.tsx",
-      "sha256": "7c65c2cae687cdd8338194d447ffe74f65a1f10e55b99524bc245fec41afd209"
+      "sha256": "00169ed53ee2695f5f727b84904e803984086fc8c67b1f58454271b0c66442aa"
     },
     {
       "path": "src/components/inbox/chat/AIEnhanceButton.tsx",
-      "sha256": "4b5134f044d73b4fc97f4f462a70fa162cec60f80dbbc361241bd594a236e7db"
+      "sha256": "8e75368c13db3962499e5b9c7855450011a857a5cb3ae45f8ddf83a233c32770"
     },
     {
       "path": "src/components/inbox/chat/AIRewriteButton.tsx",
-      "sha256": "48ca1ba8510b4f7191dcda29b67f22415025921a9cd54112a9ce06c66887e6d1"
+      "sha256": "0ef203698228782f1c729e83cf2558404a4262f3b485b05f2db6ad280f015042"
     },
     {
       "path": "src/components/inbox/chat/ChatMessagesArea.tsx",
-      "sha256": "f0c8f73b08fa3eaa4e922534895d5a1c0bb8136217afa84f904bf9f8a6c1f732"
+      "sha256": "f2518b2694f41d7a7b63b5b3625f4b3f7f511bb477c49aff1dfa92bc3784b337"
     },
     {
       "path": "src/components/inbox/chat/ChatSearchFilters.tsx",
@@ -310,11 +306,11 @@
     },
     {
       "path": "src/components/inbox/chat/MessageBubble.tsx",
-      "sha256": "06dd5b7a7b5ce40b1dd9c3c6e7a0d47a31e71d2aa0b3665c842433023c313963"
+      "sha256": "819c6f21e0c8aa4db0516da4ae36f27f683174e054718fda9c2ba8b12ad1c681"
     },
     {
       "path": "src/components/inbox/chat/MessageHoverToolbar.tsx",
-      "sha256": "5cc85837ca3eaca8ccdba085b8db29df8b2f55e4b263828d6ba7c5051d88d67e"
+      "sha256": "4a470d0dc59259af341c8d04bbb16f4a69d334fe45c41903cb0cdd8ee0f8e6ae"
     },
     {
       "path": "src/components/inbox/chat/messageUtils.tsx",
@@ -330,11 +326,11 @@
     },
     {
       "path": "src/components/inbox/chat/useChatPanelHandlers.ts",
-      "sha256": "11acdaae021fc0eee4a3db44537c03ec91b3b111deb6605f222407e9174625d3"
+      "sha256": "836388451f79d58f5f948fd4d290f89df1e3af476b91d5f0ee3c06dde503ce72"
     },
     {
       "path": "src/components/inbox/ChatPanel.tsx",
-      "sha256": "08dde083c45e821e091da0bc35153a959c2314a69a3bf39d2c1c86788af2de61"
+      "sha256": "d39e0950e613976a17af211cf5ea0ff29197dc4a81f515022f2514a2c0ef5c4b"
     },
     {
       "path": "src/components/inbox/CloseConversationDialog.tsx",
@@ -342,7 +338,7 @@
     },
     {
       "path": "src/components/inbox/collaboration/InternalNotesPanel.tsx",
-      "sha256": "82c901209e676665bc8daec829e1892e7a29c4c4c956b62e7e4e442f365a363b"
+      "sha256": "13028b04bd2cb80e54c09c057cc47184a35a816a2fc2f94e9a6997f2af13f4c3"
     },
     {
       "path": "src/components/inbox/collaboration/ViewersIndicator.tsx",
@@ -378,11 +374,11 @@
     },
     {
       "path": "src/components/inbox/RealtimeCollaboration.tsx",
-      "sha256": "7c83c9a9e92a45b3ebb663a30b0394f6de54076e2d3b86b2911d70fb5847843c"
+      "sha256": "f5f0980411bda8b42105ddae58ef2c1264d8bbcb55a94502a47000b2958d22c6"
     },
     {
       "path": "src/components/inbox/RealtimeInboxView.tsx",
-      "sha256": "c579f273959d396ad321d354bde55d37432189fa42893ae435f3100178204da8"
+      "sha256": "32cb1b160c29be7c998fbd0f76de6ed2551580e2ba9fff2812314901c7f7d553"
     },
     {
       "path": "src/components/inbox/RealtimeTranscription.tsx",
@@ -410,11 +406,11 @@
     },
     {
       "path": "src/components/inbox/TemplatesWithVariables.tsx",
-      "sha256": "638262dd454d6cf6df9415e6743c541cdc311af7f012877243bf1d420ac28213"
+      "sha256": "beb6fb64b55ce512005cf5cd8c0c7bad3d90ef8a3bd9afd2d629a09b03c4262f"
     },
     {
       "path": "src/components/inbox/TextToAudioButton.tsx",
-      "sha256": "4c7688793408536f4f64c2bd51002257a2144fa67565d7ee30b7c72198c321af"
+      "sha256": "83e7dd46e717a492bd5d9ae78322b9807f98a8b8b7e9c036a19ed14d9a768d2e"
     },
     {
       "path": "src/components/inbox/useChatMediaSending.ts",
@@ -450,7 +446,7 @@
     },
     {
       "path": "src/components/integrations/BitrixIntegrationView.tsx",
-      "sha256": "6e3700d44ed305789226bc317cbe2af246510804d14787d4cff0f39e726fcb3d"
+      "sha256": "779a003ab196c18d7a740cc3c04f9e3d32b85d5e9b55931aaf2c11ba29eeb93f"
     },
     {
       "path": "src/components/keyboard/GlobalKeyboardProvider.tsx",
@@ -466,7 +462,7 @@
     },
     {
       "path": "src/components/mfa/MFAVerify.tsx",
-      "sha256": "052e9fe5edb1f657b5446076a6708806327774d65004cdca02f9556e15803bba"
+      "sha256": "7dc189df879f06b9c79f0a6511304ccff3602116bfe770b49dcdef0e5dfbaa30"
     },
     {
       "path": "src/components/monitoring/hooks/useEvolutionMonitoring.ts",
@@ -521,10 +517,6 @@
       "sha256": "6189e341e8b280035ffc4efb30be9bd0052b366640194aca208c90be2fc20e2c"
     },
     {
-      "path": "src/components/performance/Prefetcher.tsx",
-      "sha256": "7f25dc06c1c196cb55101add0f1a93c841e267240190909271b4f506e0ebce37"
-    },
-    {
       "path": "src/components/performance/VirtualizedList.tsx",
       "sha256": "8fdff5ec13e797224e68f2aa8f9099e67f2f123a1e50d87e13c1db24e28febfd"
     },
@@ -550,7 +542,7 @@
     },
     {
       "path": "src/components/reports/ConversationHeatmap.tsx",
-      "sha256": "16f3f38090da2a763390a2a62343238e5455834195b4e5d862e5b2d124d7580b"
+      "sha256": "c60bfde4b54f89cfb0e9c4900374decd8503982a2ffe19df2bf7f7dcf5c4d6e4"
     },
     {
       "path": "src/components/reports/DemandForecast.tsx",
@@ -559,10 +551,6 @@
     {
       "path": "src/components/reports/PeriodComparison.tsx",
       "sha256": "d73cd50ab4f4ac909ebb31498aa2bd16858bd35bb21d6f4aa3a019b9c06c2ca2"
-    },
-    {
-      "path": "src/components/reports/ScheduledReportConfigs.tsx",
-      "sha256": "e646e02afb35b3107f3507038a000302823bed4d7f49fee9e865040313345d3e"
     },
     {
       "path": "src/components/reports/useReportsData.ts",
@@ -622,7 +610,7 @@
     },
     {
       "path": "src/components/settings/CSATAutoConfig.tsx",
-      "sha256": "ba8d28807eeb28ea0b6fb959742ea53d08ce71ad24da6d899686ee7f8a2abd57"
+      "sha256": "f4a567b57e80ebb726f293377675b7f85d658b1b1e6e5a599d4aff007f68d336"
     },
     {
       "path": "src/components/settings/FollowUpExecutionsHistory.tsx",
@@ -650,7 +638,7 @@
     },
     {
       "path": "src/components/settings/media-library/useMediaUpload.ts",
-      "sha256": "3be6d7ad35ecb95f1898d4defa94281b7e248ec3a90bea32b6013628f852a1ec"
+      "sha256": "3cd444ed4f420e461b3fdd7698f3ac5eb494248eef1f358e9878acc502779530"
     },
     {
       "path": "src/components/settings/MediaLibraryAdmin.tsx",
@@ -658,7 +646,7 @@
     },
     {
       "path": "src/components/settings/SkillBasedRoutingSettings.tsx",
-      "sha256": "cf68027a81b491efa2825a83c6e937d2b7cc6f360137732c5a173d3e512e0718"
+      "sha256": "792c2df76614d01d8d20277a50e3e312e898089e3175db3ea2f12f53e1c05c28"
     },
     {
       "path": "src/components/settings/sla/SLARuleFormDialog.tsx",
@@ -666,11 +654,11 @@
     },
     {
       "path": "src/components/sla/SLACharts.tsx",
-      "sha256": "9669e415c577d59c17c7069fcde0dfceb7b674731f40aea4735d92b0ffdf4dd6"
+      "sha256": "d42f13d8774be7a1cdfaa4c781916a8d7802aac471dcbf480d0100ef26e72e5c"
     },
     {
       "path": "src/components/talkx/kit/personalize.ts",
-      "sha256": "34a1b5570bd528d242ab3cb0b8740d38a56d969fc19f2fb4268721f386037927"
+      "sha256": "a12b96eb12fee5e64bbc7bc5d1ef1536ed55fe5290cf587e7f66d0be811c795f"
     },
     {
       "path": "src/components/talkx/kit/table.tsx",
@@ -682,31 +670,27 @@
     },
     {
       "path": "src/components/talkx/TalkXAudienceFilters.tsx",
-      "sha256": "55514553bcdbd0fe4e48e4093cedff9dcbb65f44d2d5ab24b34e611de4f8556c"
+      "sha256": "613330b48d71ce20f6ddb7ee065503fc6431de7a6dce88ff6785a2977cb1fb67"
     },
     {
       "path": "src/components/talkx/TalkXCampaignRunning.tsx",
-      "sha256": "2e0e942759be0c0d5a709d72115fe9540452bee7a48c2bd4c51f3c72ffffbcb8"
+      "sha256": "5632ba291da37a10f9c721edaa6ff811fc83e9211eb49a0a06a45ce03004a306"
     },
     {
       "path": "src/components/talkx/TalkXOverview.tsx",
-      "sha256": "fb248c7680123d354c0c950b373ca9ef386515aa70c7ffaa7a4bcd64e50c4180"
+      "sha256": "a9794deb1af602fca542fd88887ca643829de9c2f4297bff3cdbd8068f678183"
     },
     {
       "path": "src/components/talkx/TalkXSettings.tsx",
-      "sha256": "518c2502d2f2943f76edbd5bde2d80744262c2d4ceb2fa12ef6d7ab081b6b284"
+      "sha256": "2fe1c8bdb0246c0349be77573a9056637b72674ad6b22ac5534e65ebefb1d6b0"
     },
     {
       "path": "src/components/talkx/TalkXSuppression.tsx",
-      "sha256": "8c96c3d74dcca95d0585bc35045cc61fc3835e5a4288b32b5b80dd8033157554"
+      "sha256": "0b709c26547b6010d75859a7b2c68c3298597995cf2a601e5624adaefa77bbf4"
     },
     {
       "path": "src/components/talkx/useCampaignEditor.ts",
-      "sha256": "fad7e22cb3b9404838fb7458c2952187004a8cb155c9aa9b96bdf1df30e74dd5"
-    },
-    {
-      "path": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-      "sha256": "6f6eee5047c32865b3e8e7fbe8e3caaed295046749501529783aac70842915ed"
+      "sha256": "1329620b32881fe08dd3bce3d87db8a9084f937726995e1ab689d352f6a3f36f"
     },
     {
       "path": "src/components/team-chat/DepartmentManagementDialog.tsx",
@@ -718,11 +702,11 @@
     },
     {
       "path": "src/components/team-chat/TeamConversationList.tsx",
-      "sha256": "37cde94b5e6431c9f8fdd645865db90e067a8647d66705bd2336ab9bd762c980"
+      "sha256": "62c17cdc34ee0f718228cf00f0382cdc324e0d81304678328209579c808a37bf"
     },
     {
       "path": "src/components/team-chat/TeamMemberProfileHeader.tsx",
-      "sha256": "e93a6e92523ae67275635217f8f470f936860fa6586162a5647c29e389069f59"
+      "sha256": "224bf4e85eaa4af82c0e6ee18b8f02c39ffb41bebf92b7f9458752d131f10b18"
     },
     {
       "path": "src/components/ThemeInitializer.tsx",
@@ -850,7 +834,7 @@
     },
     {
       "path": "src/hooks/auth/useAuth.tsx",
-      "sha256": "ce177def06ffebe3cdb17b0ae968946f1adebae0cd2ca2663b4fe3982057ec35"
+      "sha256": "d839bc47ec1c9faf6b5c7795f835e40322f0608efb784fe03670bf294a034e11"
     },
     {
       "path": "src/hooks/auth/useAuthForm.ts",
@@ -862,11 +846,11 @@
     },
     {
       "path": "src/hooks/business/useNPSSurveys.ts",
-      "sha256": "7ff5685132371c9d388a6600743c890247c7f469e1c8848dd533fac8028bf90a"
+      "sha256": "ca8d339f1e4783d61625aafa2a4e203dd33e42f36a6b4cab9c7d6dbcf61f9b35"
     },
     {
       "path": "src/hooks/business/useQueues.ts",
-      "sha256": "9a18141a9c7cd0504517aadfee874e984b8ce97cb1010b317e282a6411a2e6ce"
+      "sha256": "9a7536ba5a6ab829da9336de92595a17e04ceb0f886fd492259f554c98bdc9db"
     },
     {
       "path": "src/hooks/chat/useChatKeyboardNavigation.ts",
@@ -878,7 +862,7 @@
     },
     {
       "path": "src/hooks/chat/useConversationAnalyses.ts",
-      "sha256": "ea6f0869db804891ba4449b468bfe270ae233e438b91a95033ebedeb00b9e8d4"
+      "sha256": "b01f70352aa70c6fe63ab342816f6adf8392704ff1422d618e9eb0aafb2cb6aa"
     },
     {
       "path": "src/hooks/chat/useFilesSelection.ts",
@@ -898,7 +882,7 @@
     },
     {
       "path": "src/hooks/chat/useScheduledReports.ts",
-      "sha256": "b4a62dc6de1d9075d33d4eb473f70c9d258ad0a9acf8e1bc4b7997c1ed00842c"
+      "sha256": "28bb474858d4c80684caf4dae15e646fc551ebde47ea627db2ba61ad7dee7eae"
     },
     {
       "path": "src/hooks/chat/useTypingPresence.ts",
@@ -910,7 +894,7 @@
     },
     {
       "path": "src/hooks/crm/useContactCustomFields.ts",
-      "sha256": "beeef62fe7a2437656a241e1d4dce3612a2f58d2ce299530520b8c9c99341409"
+      "sha256": "7b288af267d6e53feb69327063d453f7587c7901fc54b1d865970a97413eec93"
     },
     {
       "path": "src/hooks/dashboard/useTodayHourlyVolume.ts",
@@ -942,7 +926,7 @@
     },
     {
       "path": "src/hooks/inbox/useObjectionDetector.ts",
-      "sha256": "39949ecb97307162aa243bbac93d03ec8ce0ae0135fbcee15e14b399961f94ec"
+      "sha256": "bc13a7f4606b98d323161a6159bca4727fe3ae539329f6d2592e6eea3cc7b748"
     },
     {
       "path": "src/hooks/integrations/useMetaCAPIData.ts",
@@ -954,7 +938,7 @@
     },
     {
       "path": "src/hooks/integrations/useTalkXCampaignList.ts",
-      "sha256": "229655b6c2d6aa57190b2e7a086ba403732994d178fd58b15ba01375a65c6f91"
+      "sha256": "20578f0f5c2ac584b1d0e9621b622fea6b47edb5510ce0c3c0e1868be039cd5e"
     },
     {
       "path": "src/hooks/integrations/useTalkXLiveChannel.ts",
@@ -994,7 +978,7 @@
     },
     {
       "path": "src/hooks/system/useFeatureFlag.ts",
-      "sha256": "f8192de03e4e3e717aa137404c9471428c9a2922f0d4344329bf5635b2cd54b0"
+      "sha256": "35fcae5870f017f91668e0b7f37b8618ccf3b02c39171831cb47f15517eb6bfa"
     },
     {
       "path": "src/hooks/system/useGlobalSettings.ts",
@@ -1014,15 +998,15 @@
     },
     {
       "path": "src/hooks/system/useUserSettings.ts",
-      "sha256": "8917cf138ebc64bd994a964a79632f752458fbf02e0262e69ab56e3a59f85ce3"
+      "sha256": "6b4cf3cf124e70e01ee184f6d279ef1bd6c6c12859e191e28590c6e3e1692069"
     },
     {
       "path": "src/hooks/team-chat/queryKeys.ts",
-      "sha256": "5a69f41b0d720138a9c64d35d2612e0404a13c1a7277e1438ccbf9e43ed3900c"
+      "sha256": "684fae8cf41734d78de298b7fbe7fb7ad244a4ed19c7a58867fdd3a3ce308354"
     },
     {
       "path": "src/hooks/team-chat/useTeamMessages.ts",
-      "sha256": "6524d80429ac8c3f551d569b314c2ec53fe197380bee98a07e937394b3b57823"
+      "sha256": "81f0989b1f0561830eb3257f34964353020e75bb386c710c62e0c64144ffcf48"
     },
     {
       "path": "src/hooks/ui/use-mobile.tsx",
@@ -1034,7 +1018,7 @@
     },
     {
       "path": "src/hooks/ui/useDeviceDetection.ts",
-      "sha256": "1fdf9a142da085426c77495f1e88340b4c17ea96c847de7fb94e5eeaa064233d"
+      "sha256": "57922a60bb4964dc4a50149cde09effbfcc9b0a323623bb59eb27444bc7421f0"
     },
     {
       "path": "src/hooks/ui/useKeyboardShortcuts.ts",
@@ -1082,7 +1066,7 @@
     },
     {
       "path": "src/lib/journey/stats.ts",
-      "sha256": "51d6ef93e08903ae125156711d8319dc54662bae6e8791a707b5bb4c25922c0f"
+      "sha256": "4068ce8a9a5bc66f15151bfd0db92e53698d60bab5340b52ad19b92499d54331"
     },
     {
       "path": "src/lib/lazyWithRetry.ts",
@@ -1102,7 +1086,7 @@
     },
     {
       "path": "src/pages/AdminTelemetriaPage.tsx",
-      "sha256": "53477ff3774b8c7f7fd93cc895916b2e95a9ebfd1a0acec3c269f7e7818a31a9"
+      "sha256": "13a57bb1a5eb9cf60bd7840df24405ea7d80cab466e53c3cddac1d67c9424ff0"
     },
     {
       "path": "src/pages/Auth.tsx",
@@ -1153,16 +1137,20 @@
       "sha256": "1169412a0fa30ef18aed892f26133a491bed97a3a78c4612925dc690a06c2122"
     },
     {
+      "path": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
+      "sha256": "6f6eee5047c32865b3e8e7fbe8e3caaed295046749501529783aac70842915ed"
+    },
+    {
       "path": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
       "sha256": "deec09d02b1bd513b43bd835c633f2bdcbaf6d0f6b0c395fe2c21a426aa67a0d"
     },
     {
       "path": "supabase/functions/_shared/ai-feature-flags.ts",
-      "sha256": "f11c927365185008becbef38e7eba72716d969c475c02bde5b4e8c69b708f697"
+      "sha256": "21c3d1d3741e49599f31c202d1086eab716f1009ed9b53e777d1325f48463e08"
     },
     {
       "path": "supabase/functions/_shared/ai-usage.ts",
-      "sha256": "4128c1c3d16505d1511a06b579d99846404d51ff5d35f6c8416a1a298a370942"
+      "sha256": "fd9912119c99cd1e294d0d65a015a8abc250c0c11a44faaa4cbd29e4eab551df"
     },
     {
       "path": "supabase/functions/_shared/ai-vocabulary.ts",
@@ -1170,7 +1158,7 @@
     },
     {
       "path": "supabase/functions/_shared/crm-integration-contract.ts",
-      "sha256": "d0055bd610bd0389e240db2d3e7346bc4f7430fd57672cf06e8566f87d2d8b03"
+      "sha256": "7c5ea866167b43a99a206b2b20d69ac7365e8e41f3807b7acdbe18b2e7f58e2d"
     },
     {
       "path": "supabase/functions/_shared/cron-secret-auth.ts",
@@ -1178,7 +1166,7 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-control-authz.ts",
-      "sha256": "38aacb19e9ce2469c5823618ef237617062e0caf9060ae1572718aef330e3835"
+      "sha256": "13c14ce9fdf389cf172479c5f6dab813ed26aea1beaa53a8bbcecad14febad24"
     },
     {
       "path": "supabase/functions/_shared/hmac-validation.ts",
@@ -1210,7 +1198,7 @@
     },
     {
       "path": "supabase/functions/auto-close-conversations/index.ts",
-      "sha256": "bfc6a12f3e5f4a4f95e4749b2f5d32f6337014bc75d67a79c8e8ce14b9e4e5b5"
+      "sha256": "04b716556f9bb84dc3fb18507f2e9e8d80305a6249ac71bb6cbd795a84d52e48"
     },
     {
       "path": "supabase/functions/cleanup-rate-limit-logs/index.ts",
@@ -1218,7 +1206,7 @@
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
-      "sha256": "6b2f7e0eea76e602c1141c1cf74bf5e709f31bdc34d873d09dad8a88c15d048b"
+      "sha256": "7b2cfc554544dea9d8237fa5a55fb2c7e0d2b4cfab6c2218c56e0820d67bde23"
     },
     {
       "path": "supabase/functions/external-db-bridge/index.ts",
@@ -1226,7 +1214,7 @@
     },
     {
       "path": "supabase/functions/get-sip-password/index.ts",
-      "sha256": "7b98d59d49bfa3bc14c8138b47697a69f009d009c6bb25953ab90af379b8074f"
+      "sha256": "ce6838eff3ec3a84b78171005d22bb7ec37aba36feb3fb9d5ae5777314e279f5"
     },
     {
       "path": "supabase/functions/gmail-oauth/index.ts",
@@ -1234,15 +1222,15 @@
     },
     {
       "path": "supabase/functions/gmail-webhook/index.ts",
-      "sha256": "a2d0ac0a4482564427ec850ae5905d5992b6018f9904856adeb191e098363063"
+      "sha256": "5b7bf3a088befc44691ede63a02b25ffd00042f5a17dc98b854d79bed3c0b7bc"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-      "sha256": "2a9b6de3d99c98b377dd51604ab830c92a45ed471c357ce73755ad78b49654d8"
+      "sha256": "06e96c999628e86e438c195b499b1bbfb9ca1551c0b022d95a9f982fcdac019b"
     },
     {
       "path": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
-      "sha256": "ddde54b3b264d11d5d78c1191baa55a99e211a3d2fdae3e77c04cf3d988705b6"
+      "sha256": "37f64e07308dc98bf4a879ebab3941954d3625e0924aa19291ecdcd45b3055ed"
     },
     {
       "path": "supabase/functions/multiplix-send/index.ts",
@@ -1254,7 +1242,7 @@
     },
     {
       "path": "supabase/functions/send-scheduled-report/index.ts",
-      "sha256": "79d53f9f6a79d10c9083d27e9249915f5174717c6dfe4b53d697f573ab52008c"
+      "sha256": "730702049fbd2c88bc6900618131907ae9b1fd900fc979a5168b1ba805e641ba"
     },
     {
       "path": "supabase/functions/talkx-ai/index.ts",
@@ -1392,9 +1380,9 @@
     },
     {
       "file": "src/components/admin/AIUsageDashboard.tsx",
-      "line": 136,
+      "line": 140,
       "column": 275,
-      "endLine": 136,
+      "endLine": 140,
       "endColumn": 278,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -1417,20 +1405,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "96cc119f75b6e1dcf81b79b3c3db8cccfc8a6fd201d2de39364efccd08a927e9",
       "contextHash": "c6aaae7e3b87808b28320cc0de64e1ca13024b976c3eeb7013cead43ea41770e"
-    },
-    {
-      "file": "src/components/admin/CrisisRoom.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 59,
-      "severity": 1,
-      "ruleId": "no-restricted-imports",
-      "messageId": "patternWithCustomMessage",
-      "message": "'@/integrations/supabase/client' import is restricted from being used by a pattern. Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook em src/hooks ou um service em src/services.",
-      "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "1eb8f5b10319f98186a6bc8ed5523a7707df9daa153724f2fa332a03d09f546f"
     },
     {
       "file": "src/components/admin/ForceLogoutButton.tsx",
@@ -1500,7 +1474,7 @@
       "message": "'@/integrations/supabase/client' import is restricted from being used by a pattern. Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook em src/hooks ou um service em src/services.",
       "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "dc86bc4007cbc859357027dff22a49ad2a9c366da1e4675f7d59d40cac4963fa"
+      "contextHash": "3433061f3ac311359343b81475b5b07b205173af5cf776c7d153a5a495a753b9"
     },
     {
       "file": "src/components/admin/SupervisorCopilot.tsx",
@@ -1654,21 +1628,7 @@
       "message": "'@/integrations/supabase/client' import is restricted from being used by a pattern. Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook em src/hooks ou um service em src/services.",
       "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "cb0f3809bee83dc95dc33880d2b306a58bfc4ff5949d94f3257dacbd54430f43"
-    },
-    {
-      "file": "src/components/alerts/EvolutionDisconnectBanner.tsx",
-      "line": 42,
-      "column": 10,
-      "endLine": 42,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/alerts/EvolutionDisconnectBanner.tsx:42:10 40 | 41 | useEffect(() => { > 42 | void fetchStatus(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 43 | 44 | // Real-time updates on connection status changes 45 | const channel = supabase",
-      "spanHash": "07e6e1a22962d86be973fc80799227db28949555c8413207059355880d592584",
-      "lineHash": "0190dd8f082cec6ae605e9ab1ec9cf294782efadde248b75af1428b1092697a9",
-      "contextHash": "1bffe9523377bada2656c8e4ee35140f8a9df831c1711c40e263d9b527d3afe8"
+      "contextHash": "06e899d9fbb61e2381af3e7bb449f06c02fe789b1e131a0eb0ff4dc745ccb6e7"
     },
     {
       "file": "src/components/auth/PasswordStrengthMeter.tsx",
@@ -1770,9 +1730,9 @@
     },
     {
       "file": "src/components/catalog/ExternalProductManagement.tsx",
-      "line": 574,
+      "line": 577,
       "column": 42,
-      "endLine": 574,
+      "endLine": 577,
       "endColumn": 88,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -1784,9 +1744,9 @@
     },
     {
       "file": "src/components/catalog/ExternalProductManagement.tsx",
-      "line": 591,
+      "line": 594,
       "column": 9,
-      "endLine": 591,
+      "endLine": 594,
       "endColumn": 27,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -1798,9 +1758,9 @@
     },
     {
       "file": "src/components/catalog/ExternalProductManagement.tsx",
-      "line": 592,
+      "line": 595,
       "column": 14,
-      "endLine": 592,
+      "endLine": 595,
       "endColumn": 32,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -1812,9 +1772,9 @@
     },
     {
       "file": "src/components/catalog/ExternalProductManagement.tsx",
-      "line": 593,
+      "line": 596,
       "column": 14,
-      "endLine": 593,
+      "endLine": 596,
       "endColumn": 31,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -1826,9 +1786,9 @@
     },
     {
       "file": "src/components/catalog/ExternalProductManagement.tsx",
-      "line": 597,
+      "line": 600,
       "column": 14,
-      "endLine": 597,
+      "endLine": 600,
       "endColumn": 33,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -2176,9 +2136,9 @@
     },
     {
       "file": "src/components/crm360/DataExplorerTable.tsx",
-      "line": 129,
+      "line": 147,
       "column": 32,
-      "endLine": 129,
+      "endLine": 147,
       "endColumn": 65,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -2190,9 +2150,9 @@
     },
     {
       "file": "src/components/crm360/DataExplorerTable.tsx",
-      "line": 134,
+      "line": 152,
       "column": 24,
-      "endLine": 134,
+      "endLine": 152,
       "endColumn": 57,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -2204,9 +2164,9 @@
     },
     {
       "file": "src/components/crm360/DataExplorerTable.tsx",
-      "line": 158,
+      "line": 176,
       "column": 26,
-      "endLine": 158,
+      "endLine": 176,
       "endColumn": 52,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -2260,28 +2220,28 @@
     },
     {
       "file": "src/components/dashboard/DemandPrediction.tsx",
-      "line": 119,
+      "line": 147,
       "column": 42,
-      "endLine": 119,
+      "endLine": 147,
       "endColumn": 55,
       "severity": 2,
       "ruleId": "react-hooks/static-components",
       "messageId": null,
-      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/components/dashboard/DemandPrediction.tsx:119:42 117 | <XAxis dataKey=\"time\" className=\"text-xs\" tick={{ fill: 'hsl(var(--muted-foreground))' }} /> 118 | <YAxis className=\"text-xs\" tick={{ fill: 'hsl(var(--muted-foreground))' }} /> > 119 | <RechartsTooltip content={<CustomTooltip />} /> | ^^^^^^^^^^^^^ This component is created during render 120 | <ReferenceLine y={currentCapacity} stroke=\"hsl(var(--destructive))\" strokeDasharray=\"5 5\" 121 | label={{ value: 'Capacidade', position: 'right', fill: 'hsl(var(--destructive))', fontSize: CHART_LABEL_FONT_SIZE }} /> 122 | <Area type=\"monotone\" dataKey=\"upper\" stroke=\"transparent\" fill=\"url(#confidenceGradient)\" fillOpacity={1} /> <ROOT>/src/components/dashboard/DemandPrediction.tsx:30:25 28 | interface TooltipPayload { payload: PredictionPoint; } 29 | > 30 | const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: TooltipPayload[] }) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 31 | if (!active || !payload?.length) return null; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 32 | const point = payload[0].payload; … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 54 | ); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 55 | }; | ^^^^ The component is created during render here 56 | 57 | return ( 58 | <Card className={className}>",
+      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/components/dashboard/DemandPrediction.tsx:147:42 145 | <XAxis dataKey=\"time\" className=\"text-xs\" tick={{ fill: 'hsl(var(--muted-foreground))' }} /> 146 | <YAxis className=\"text-xs\" tick={{ fill: 'hsl(var(--muted-foreground))' }} /> > 147 | <RechartsTooltip content={<CustomTooltip />} /> | ^^^^^^^^^^^^^ This component is created during render 148 | <ReferenceLine y={currentCapacity} stroke=\"hsl(var(--destructive))\" strokeDasharray=\"5 5\" 149 | label={{ value: 'Capacidade', position: 'right', fill: 'hsl(var(--destructive))', fontSize: CHART_LABEL_FONT_SIZE }} /> 150 | <Area type=\"monotone\" dataKey=\"upper\" stroke=\"transparent\" fill=\"url(#confidenceGradient)\" fillOpacity={1} /> <ROOT>/src/components/dashboard/DemandPrediction.tsx:37:25 35 | interface TooltipPayload { payload: PredictionPoint; } 36 | > 37 | const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: TooltipPayload[] }) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 38 | if (!active || !payload?.length) return null; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 39 | const point = payload[0].payload; … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 57 | ); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 58 | }; | ^^^^ The component is created during render here 59 | 60 | return ( 61 | <Card className={className}>",
       "spanHash": "b624438708aa2c88852986f398053f359607836237ba30640744d96ad24f136c",
       "lineHash": "fc494c29057c9f7c9d1381de32a34b51a4c69fbf2231510374fa02d31f50d4d2",
       "contextHash": "94be603fa95c94f38d89444cb7e82c2c150d17e8017657a0a037c960330c4961"
     },
     {
       "file": "src/components/dashboard/GoalsConfigDialog.tsx",
-      "line": 133,
+      "line": 134,
       "column": 7,
-      "endLine": 133,
+      "endLine": 134,
       "endColumn": 15,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/dashboard/GoalsConfigDialog.tsx:133:7 131 | return defaultGoal; 132 | }); > 133 | setGoals(mergedGoals); | ^^^^^^^^ Avoid calling setState() directly within an effect 134 | } else { 135 | setGoals(DEFAULT_GOALS); 136 | }",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/dashboard/GoalsConfigDialog.tsx:134:7 132 | return defaultGoal; 133 | }); > 134 | setGoals(mergedGoals); | ^^^^^^^^ Avoid calling setState() directly within an effect 135 | } else { 136 | setGoals(DEFAULT_GOALS); 137 | }",
       "spanHash": "5a5f5372e6d7264fb48074306eac48656d138b893906f522a6af74212d15fbec",
       "lineHash": "d0e77461ba83d5ab5f7f76daf9f0815f11659b18ad758b1771110925bde67809",
       "contextHash": "de4c0f3904e6aa61d6d93e2753cbc6edd481680300d1348d4afa33457298e247"
@@ -2624,9 +2584,9 @@
     },
     {
       "file": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-      "line": 104,
+      "line": 102,
       "column": 17,
-      "endLine": 104,
+      "endLine": 102,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -2638,9 +2598,9 @@
     },
     {
       "file": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-      "line": 111,
+      "line": 109,
       "column": 17,
-      "endLine": 111,
+      "endLine": 109,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -2652,9 +2612,9 @@
     },
     {
       "file": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-      "line": 153,
+      "line": 151,
       "column": 44,
-      "endLine": 153,
+      "endLine": 151,
       "endColumn": 60,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -2666,9 +2626,9 @@
     },
     {
       "file": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-      "line": 245,
+      "line": 243,
       "column": 19,
-      "endLine": 245,
+      "endLine": 243,
       "endColumn": 35,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -2680,9 +2640,9 @@
     },
     {
       "file": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-      "line": 51,
+      "line": 52,
       "column": 17,
-      "endLine": 51,
+      "endLine": 52,
       "endColumn": 41,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -2694,9 +2654,9 @@
     },
     {
       "file": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-      "line": 66,
+      "line": 67,
       "column": 17,
-      "endLine": 66,
+      "endLine": 67,
       "endColumn": 39,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -2778,9 +2738,9 @@
     },
     {
       "file": "src/components/inbox/AIConversationAssistant.tsx",
-      "line": 20,
+      "line": 21,
       "column": 1,
-      "endLine": 20,
+      "endLine": 21,
       "endColumn": 59,
       "severity": 1,
       "ruleId": "no-restricted-imports",
@@ -2792,28 +2752,28 @@
     },
     {
       "file": "src/components/inbox/AIConversationAssistant.tsx",
-      "line": 84,
+      "line": 90,
       "column": 5,
-      "endLine": 84,
+      "endLine": 90,
       "endColumn": 16,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/inbox/AIConversationAssistant.tsx:84:5 82 | 83 | useEffect(() => { > 84 | setAnalysis(null); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 85 | setActiveTab('resumo'); 86 | stopTts(); 87 | // Invalida resposta em voo e encerra o spinner do pedido abandonado.",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/inbox/AIConversationAssistant.tsx:90:5 88 | 89 | useEffect(() => { > 90 | setAnalysis(null); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 91 | setActiveTab('resumo'); 92 | stopTts(); 93 | // Invalida resposta em voo e encerra o spinner do pedido abandonado.",
       "spanHash": "3ec94157b33c997bf47cf9c5a2046cf65462662a0466b9ea0642bb0b93ab9fbf",
       "lineHash": "18b5e6791475a5834c5da77417c84936ac7e977f272ce1030feadda23d79ed25",
       "contextHash": "ee3b0e468f25dfb8e54207e7c526f8e44289fb1806804eec1a8cd3cd054087b6"
     },
     {
       "file": "src/components/inbox/AIConversationAssistant.tsx",
-      "line": 92,
+      "line": 98,
       "column": 41,
-      "endLine": 95,
+      "endLine": 101,
       "endColumn": 4,
       "severity": 2,
       "ruleId": "react-hooks/preserve-manual-memoization",
       "messageId": null,
-      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The inferred dependency was `analysis`, but the source dependencies were [analysis?.summary, startTtsPlayback]. Inferred less specific property than source. <ROOT>/src/components/inbox/AIConversationAssistant.tsx:92:41 90 | }, [analysisPeriod, customDateFrom, customDateTo, contactId, stopTts, invalidateRequests]); 91 | > 92 | const handlePlaySummary = useCallback(() => { | ^^^^^^^ > 93 | if (!analysis?.summary) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 94 | startTtsPlayback(analysis.summary); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 95 | }, [analysis?.summary, startTtsPlayback]); | ^^^^ Could not preserve existing manual memoization 96 | 97 | const analyzeConversation = useCallback(async () => { 98 | if (!canAnalyze) {",
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The inferred dependency was `analysis`, but the source dependencies were [analysis?.summary, startTtsPlayback]. Inferred less specific property than source. <ROOT>/src/components/inbox/AIConversationAssistant.tsx:98:41 96 | }, [analysisPeriod, customDateFrom, customDateTo, contactId, stopTts, invalidateRequests]); 97 | > 98 | const handlePlaySummary = useCallback(() => { | ^^^^^^^ > 99 | if (!analysis?.summary) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 100 | startTtsPlayback(analysis.summary); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 101 | }, [analysis?.summary, startTtsPlayback]); | ^^^^ Could not preserve existing manual memoization 102 | 103 | const analyzeConversation = useCallback(async () => { 104 | if (!canAnalyze) {",
       "spanHash": "6126d97ff0b0b2a78c3e7b5edfd82908798dd85dbb39f7eb31cd53b708b5c42a",
       "lineHash": "ce5becdfcbf295288b68ff37ab4cf7f7ef2fc844c553da044eb86c6dd3379bb3",
       "contextHash": "dc2f72bfeaf0dbb261e0a6c39f8f70a42b3aeb63da4fea7dd801d16c979432ce"
@@ -2834,9 +2794,9 @@
     },
     {
       "file": "src/components/inbox/AISuggestions.tsx",
-      "line": 274,
+      "line": 277,
       "column": 36,
-      "endLine": 274,
+      "endLine": 277,
       "endColumn": 59,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -3142,9 +3102,9 @@
     },
     {
       "file": "src/components/inbox/chat/MessageHoverToolbar.tsx",
-      "line": 10,
+      "line": 11,
       "column": 1,
-      "endLine": 10,
+      "endLine": 11,
       "endColumn": 59,
       "severity": 1,
       "ruleId": "no-restricted-imports",
@@ -3156,14 +3116,14 @@
     },
     {
       "file": "src/components/inbox/chat/MessageHoverToolbar.tsx",
-      "line": 140,
+      "line": 141,
       "column": 13,
-      "endLine": 140,
+      "endLine": 141,
       "endColumn": 23,
       "severity": 2,
       "ruleId": "react-hooks/purity",
       "messageId": null,
-      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/inbox/chat/MessageHoverToolbar.tsx:140:13 138 | const canEdit = isSent && message.type === 'text' && onEditStart && (() => { 139 | const ts = message.timestamp instanceof Date ? message.timestamp : new Date(message.created_at || String(message.timestamp)); > 140 | return (Date.now() - ts.getTime()) / 60000 <= 15; | ^^^^^^^^^^ Cannot call impure function 141 | })(); 142 | 143 | return (",
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/inbox/chat/MessageHoverToolbar.tsx:141:13 139 | const canEdit = isSent && message.type === 'text' && onEditStart && (() => { 140 | const ts = message.timestamp instanceof Date ? message.timestamp : new Date(message.created_at || String(message.timestamp)); > 141 | return (Date.now() - ts.getTime()) / 60000 <= 15; | ^^^^^^^^^^ Cannot call impure function 142 | })(); 143 | 144 | return (",
       "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
       "lineHash": "55eeb28b65e5e61c3046801066171b782a763a89991151458ad8a3162a6c557d",
       "contextHash": "d88fcce011a9af04812337ca9d47e94547b7ec8bd244b0fc1898d855d37da37b"
@@ -3254,9 +3214,9 @@
     },
     {
       "file": "src/components/inbox/ChatPanel.tsx",
-      "line": 285,
+      "line": 287,
       "column": 39,
-      "endLine": 285,
+      "endLine": 287,
       "endColumn": 64,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -3534,9 +3494,9 @@
     },
     {
       "file": "src/components/inbox/RealtimeInboxView.tsx",
-      "line": 285,
+      "line": 288,
       "column": 39,
-      "endLine": 285,
+      "endLine": 288,
       "endColumn": 50,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -3548,9 +3508,9 @@
     },
     {
       "file": "src/components/inbox/RealtimeInboxView.tsx",
-      "line": 291,
+      "line": 294,
       "column": 11,
-      "endLine": 291,
+      "endLine": 294,
       "endColumn": 22,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -3786,9 +3746,9 @@
     },
     {
       "file": "src/components/inbox/TemplatesWithVariables.tsx",
-      "line": 124,
+      "line": 144,
       "column": 66,
-      "endLine": 124,
+      "endLine": 144,
       "endColumn": 82,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -3954,9 +3914,9 @@
     },
     {
       "file": "src/components/integrations/BitrixIntegrationView.tsx",
-      "line": 8,
+      "line": 6,
       "column": 1,
-      "endLine": 8,
+      "endLine": 6,
       "endColumn": 59,
       "severity": 1,
       "ruleId": "no-restricted-imports",
@@ -3964,7 +3924,7 @@
       "message": "'@/integrations/supabase/client' import is restricted from being used by a pattern. Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook em src/hooks ou um service em src/services.",
       "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "6fbd8d931fb8448deaef466566a79833688fc32eb7fa827058ba853266f907a4"
+      "contextHash": "226fea6d755a9b46501a56a365d928295b62d6ce0f8e53a54e58aa5ffbf31cbb"
     },
     {
       "file": "src/components/keyboard/GlobalKeyboardProvider.tsx",
@@ -4038,23 +3998,23 @@
     },
     {
       "file": "src/components/mfa/MFAVerify.tsx",
-      "line": 93,
+      "line": 125,
       "column": 12,
-      "endLine": 93,
+      "endLine": 125,
       "endColumn": 24,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/mfa/MFAVerify.tsx:93:12 91 | useEffect(() => { 92 | if (code.length === 6 && !verifying) { > 93 | void handleVerify(); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 94 | } 95 | }, [code]); 96 |",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/mfa/MFAVerify.tsx:125:12 123 | useEffect(() => { 124 | if (code.length === 6 && !verifying) { > 125 | void handleVerify(); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 126 | } 127 | }, [code]); 128 |",
       "spanHash": "a91c36b2004c37cb75e1ea0cded09531ac9d4ee79b54d936629afdc1bafb0db3",
       "lineHash": "1785b9180a00b25fd2ff363fdf6f9aaffa7b2780052d7a5f2c143cb6ea94bd29",
       "contextHash": "ed95176f552fa105d30f908bb7d8ecfb273e432fb7031893dad00cfa5b99d108"
     },
     {
       "file": "src/components/mfa/MFAVerify.tsx",
-      "line": 95,
+      "line": 127,
       "column": 6,
-      "endLine": 95,
+      "endLine": 127,
       "endColumn": 12,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -4289,76 +4249,6 @@
       "contextHash": "907ff680dd6caf61bab4e8fe7c00ed7132d68e6badce54cd22a5640240032a64"
     },
     {
-      "file": "src/components/performance/Prefetcher.tsx",
-      "line": 18,
-      "column": 17,
-      "endLine": 18,
-      "endColumn": 33,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "397a199f8d6301961610d1a0b17a0022e7e9cad9adef89ab53c151169c6affc7",
-      "lineHash": "d6d4a801df7264872fa8cdc1edaa893b1212f497dcc65fa0d1ae312bf8a17d03",
-      "contextHash": "1275a2d7ef99e2a6d7ee31d10ba409274a40bed53b2c0347c2fdeeded16583b7"
-    },
-    {
-      "file": "src/components/performance/Prefetcher.tsx",
-      "line": 180,
-      "column": 17,
-      "endLine": 180,
-      "endColumn": 33,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "3721b55baa1f6e7538c2a7acbe018dfe44f3596522e98b18c948a6857ad03e89",
-      "lineHash": "3b75c80be55573bfde1b22fdcb96470498407a3c14c23b6fa700efb424ab8d6f",
-      "contextHash": "5c05234554bfa957732c78eaa768f58db4bfddeb47b288bcc0ab4502e6b930c1"
-    },
-    {
-      "file": "src/components/performance/Prefetcher.tsx",
-      "line": 32,
-      "column": 17,
-      "endLine": 32,
-      "endColumn": 32,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "3cde5189bcd4b7f0389309e1fc00e3f1b4e2074b443fcbcb175110ba18553ca0",
-      "lineHash": "336746eb0b0ccb963ec0dd0a4953bb50426b4c3e3b5ae3de6a5c00b71564cd7e",
-      "contextHash": "c478aace7390d09360528d48eeced7000b00adfc76f7f9695e8271775e4e0cac"
-    },
-    {
-      "file": "src/components/performance/Prefetcher.tsx",
-      "line": 73,
-      "column": 17,
-      "endLine": 73,
-      "endColumn": 40,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "965cfb11018ef7fdc905d030f8369dda76b557616ae9d746797bc14fbf3545e5",
-      "lineHash": "122c20ba37bb40e0882f5616e614ba50f6b49bf90b1edad4d993c81e62d3b41d",
-      "contextHash": "cc19bd0318a9f136134bd0b7a4ef9f9d2b2f9138fdbbb96e62032cf4e6f6fa59"
-    },
-    {
-      "file": "src/components/performance/Prefetcher.tsx",
-      "line": 89,
-      "column": 17,
-      "endLine": 89,
-      "endColumn": 40,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "f665eae432e9b112af57e063b3d5befcb0b1c9f7d53b9ddf2578186a6f3ea190",
-      "lineHash": "d14e231e1c642e63c0ff76c29108f1fa90b7bc5882ac119c33df7727d8f1fe3b",
-      "contextHash": "2d6a4059f4a066e7eaf449c4a26fb2bf63f818577d112f96a221512238fd5ffc"
-    },
-    {
       "file": "src/components/performance/VirtualizedList.tsx",
       "line": 201,
       "column": 23,
@@ -4472,9 +4362,9 @@
     },
     {
       "file": "src/components/reports/ConversationHeatmap.tsx",
-      "line": 24,
+      "line": 27,
       "column": 1,
-      "endLine": 24,
+      "endLine": 27,
       "endColumn": 59,
       "severity": 1,
       "ruleId": "no-restricted-imports",
@@ -4482,7 +4372,7 @@
       "message": "'@/integrations/supabase/client' import is restricted from being used by a pattern. Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook em src/hooks ou um service em src/services.",
       "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "d45505f517fa9abe19372a8a37b8410c21bfd5bdb812bbcd996021e2e5c213ba"
+      "contextHash": "22398d573661af64f84689f7eed36fd8b5cb65a86721739f125501e96457e9c5"
     },
     {
       "file": "src/components/reports/DemandForecast.tsx",
@@ -4511,20 +4401,6 @@
       "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "contextHash": "dc86bc4007cbc859357027dff22a49ad2a9c366da1e4675f7d59d40cac4963fa"
-    },
-    {
-      "file": "src/components/reports/ScheduledReportConfigs.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 59,
-      "severity": 1,
-      "ruleId": "no-restricted-imports",
-      "messageId": "patternWithCustomMessage",
-      "message": "'@/integrations/supabase/client' import is restricted from being used by a pattern. Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook em src/hooks ou um service em src/services.",
-      "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "7d94a2cee5b75b2e1eca8099f9b58835e020c537289a44dcf5f3c8fbc90d74bc"
     },
     {
       "file": "src/components/reports/useReportsData.ts",
@@ -5130,9 +5006,9 @@
     },
     {
       "file": "src/components/sla/SLACharts.tsx",
-      "line": 43,
+      "line": 45,
       "column": 159,
-      "endLine": 43,
+      "endLine": 45,
       "endColumn": 162,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -5256,9 +5132,9 @@
     },
     {
       "file": "src/components/talkx/TalkXAudienceFilters.tsx",
-      "line": 272,
+      "line": 273,
       "column": 7,
-      "endLine": 272,
+      "endLine": 273,
       "endColumn": 30,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5270,9 +5146,9 @@
     },
     {
       "file": "src/components/talkx/TalkXAudienceFilters.tsx",
-      "line": 283,
+      "line": 284,
       "column": 7,
-      "endLine": 283,
+      "endLine": 284,
       "endColumn": 29,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5284,9 +5160,9 @@
     },
     {
       "file": "src/components/talkx/TalkXAudienceFilters.tsx",
-      "line": 298,
+      "line": 299,
       "column": 7,
-      "endLine": 298,
+      "endLine": 299,
       "endColumn": 28,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5298,9 +5174,9 @@
     },
     {
       "file": "src/components/talkx/TalkXCampaignRunning.tsx",
-      "line": 723,
+      "line": 718,
       "column": 18,
-      "endLine": 723,
+      "endLine": 718,
       "endColumn": 37,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5312,9 +5188,9 @@
     },
     {
       "file": "src/components/talkx/TalkXCampaignRunning.tsx",
-      "line": 723,
+      "line": 718,
       "column": 53,
-      "endLine": 723,
+      "endLine": 718,
       "endColumn": 71,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5326,9 +5202,9 @@
     },
     {
       "file": "src/components/talkx/TalkXOverview.tsx",
-      "line": 136,
+      "line": 161,
       "column": 9,
-      "endLine": 136,
+      "endLine": 161,
       "endColumn": 25,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5340,9 +5216,9 @@
     },
     {
       "file": "src/components/talkx/TalkXOverview.tsx",
-      "line": 137,
+      "line": 162,
       "column": 14,
-      "endLine": 137,
+      "endLine": 162,
       "endColumn": 33,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5354,9 +5230,9 @@
     },
     {
       "file": "src/components/talkx/TalkXOverview.tsx",
-      "line": 138,
+      "line": 163,
       "column": 14,
-      "endLine": 138,
+      "endLine": 163,
       "endColumn": 31,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5368,9 +5244,9 @@
     },
     {
       "file": "src/components/talkx/TalkXOverview.tsx",
-      "line": 139,
+      "line": 164,
       "column": 14,
-      "endLine": 139,
+      "endLine": 164,
       "endColumn": 31,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5382,9 +5258,9 @@
     },
     {
       "file": "src/components/talkx/TalkXOverview.tsx",
-      "line": 140,
+      "line": 165,
       "column": 14,
-      "endLine": 140,
+      "endLine": 165,
       "endColumn": 31,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5396,9 +5272,9 @@
     },
     {
       "file": "src/components/talkx/TalkXSettings.tsx",
-      "line": 82,
+      "line": 86,
       "column": 20,
-      "endLine": 82,
+      "endLine": 86,
       "endColumn": 37,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5410,9 +5286,9 @@
     },
     {
       "file": "src/components/talkx/TalkXSuppression.tsx",
-      "line": 279,
+      "line": 317,
       "column": 41,
-      "endLine": 279,
+      "endLine": 317,
       "endColumn": 71,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5424,9 +5300,9 @@
     },
     {
       "file": "src/components/talkx/TalkXSuppression.tsx",
-      "line": 371,
+      "line": 401,
       "column": 48,
-      "endLine": 371,
+      "endLine": 401,
       "endColumn": 81,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5438,9 +5314,9 @@
     },
     {
       "file": "src/components/talkx/TalkXSuppression.tsx",
-      "line": 371,
+      "line": 401,
       "column": 85,
-      "endLine": 371,
+      "endLine": 401,
       "endColumn": 128,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5463,34 +5339,6 @@
       "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
       "contextHash": "fe1831044ca01bb6938ab6881bdb09e3cfba0cde0ac9adeec94a1c9ed87988b7"
-    },
-    {
-      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-      "line": 272,
-      "column": 15,
-      "endLine": 272,
-      "endColumn": 26,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "6463e98815c00f371f5f401c02dcb748a8b4db719dcdd952a5f08824f63fcaf7",
-      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
-      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
-    },
-    {
-      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-      "line": 272,
-      "column": 39,
-      "endLine": 272,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "f6ee9e22dc8309dbb4971376052a989d3075fff902e9f7663b3af5ec76296d66",
-      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
-      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
     },
     {
       "file": "src/components/team-chat/DepartmentManagementDialog.tsx",
@@ -5536,9 +5384,9 @@
     },
     {
       "file": "src/components/team-chat/TeamConversationList.tsx",
-      "line": 121,
+      "line": 124,
       "column": 28,
-      "endLine": 121,
+      "endLine": 124,
       "endColumn": 50,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5550,9 +5398,9 @@
     },
     {
       "file": "src/components/team-chat/TeamConversationList.tsx",
-      "line": 125,
+      "line": 128,
       "column": 15,
-      "endLine": 125,
+      "endLine": 128,
       "endColumn": 37,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5564,9 +5412,9 @@
     },
     {
       "file": "src/components/team-chat/TeamMemberProfileHeader.tsx",
-      "line": 24,
+      "line": 26,
       "column": 17,
-      "endLine": 24,
+      "endLine": 26,
       "endColumn": 29,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -6390,9 +6238,9 @@
     },
     {
       "file": "src/hooks/auth/useAuth.tsx",
-      "line": 260,
+      "line": 307,
       "column": 17,
-      "endLine": 260,
+      "endLine": 307,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -6432,28 +6280,28 @@
     },
     {
       "file": "src/hooks/business/useNPSSurveys.ts",
-      "line": 92,
+      "line": 150,
       "column": 5,
-      "endLine": 92,
+      "endLine": 150,
       "endColumn": 17,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/business/useNPSSurveys.ts:92:5 90 | 91 | useEffect(() => { > 92 | fetchSurveys(); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 93 | }, [fetchSurveys]); 94 | 95 | const createSurvey = useCallback(async (data: {",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/business/useNPSSurveys.ts:150:5 148 | 149 | useEffect(() => { > 150 | fetchSurveys(); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 151 | }, [fetchSurveys]); 152 | 153 | const createSurvey = useCallback(async (data: {",
       "spanHash": "24dc7497d0cfb56f0772cb639ea3c3677e7f4a665768b65a3a6392a006860f71",
       "lineHash": "01a178f9810dae82ad886aaca01fbde1aac5bcab74731bde18bb8b47d1076001",
       "contextHash": "0c7f0a90b89732a66e0052fd5a422a9ee4e144a1ea43f4d11926d2c4d5659770"
     },
     {
       "file": "src/hooks/business/useQueues.ts",
-      "line": 236,
+      "line": 242,
       "column": 6,
-      "endLine": 236,
+      "endLine": 242,
       "endColumn": 17,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/business/useQueues.ts:236:6 234 | 235 | useEffect(() => { > 236 | fetchQueues(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 237 | }, [fetchQueues]); 238 | 239 | useSupabaseRealtime({",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/business/useQueues.ts:242:6 240 | 241 | useEffect(() => { > 242 | fetchQueues(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 243 | }, [fetchQueues]); 244 | 245 | useSupabaseRealtime({",
       "spanHash": "ba370a39ac6cd76ab462e9c0c92eac0b8637c3d6f5d818821b14d8ee1a07b7d9",
       "lineHash": "1a93bb134d402ded48d31b9369763a25efdb620af3f4b3a82248f3eccfbc9da1",
       "contextHash": "de0c08aef6184557d7ad706268e81cc1a3a12be4ad99d7f22d38544d3bec9761"
@@ -6502,14 +6350,14 @@
     },
     {
       "file": "src/hooks/chat/useConversationAnalyses.ts",
-      "line": 65,
+      "line": 69,
       "column": 5,
-      "endLine": 65,
+      "endLine": 69,
       "endColumn": 18,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/chat/useConversationAnalyses.ts:65:5 63 | 64 | useEffect(() => { > 65 | fetchAnalyses(); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 66 | }, [fetchAnalyses]); 67 | 68 | const saveAnalysis = async (analysis: Omit<ConversationAnalysis, 'id' | 'created_at' | 'analyzed_by'>) => {",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/chat/useConversationAnalyses.ts:69:5 67 | 68 | useEffect(() => { > 69 | fetchAnalyses(); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 70 | }, [fetchAnalyses]); 71 | 72 | const saveAnalysis = async (analysis: Omit<ConversationAnalysis, 'id' | 'created_at' | 'analyzed_by'>) => {",
       "spanHash": "74345791710508151162d57ae946e7b56f57c21db274c86e23a7ba13c9d1883f",
       "lineHash": "0586e80cb9726c2954aac51e801a044759180f34e58c3e4ad48c340774e3ede0",
       "contextHash": "8c2b14949a6f3e8da1d4b51d6521f488c5b27c5f62ac0b65b6d6cb5569cd6298"
@@ -6572,14 +6420,14 @@
     },
     {
       "file": "src/hooks/chat/useScheduledReports.ts",
-      "line": 70,
+      "line": 69,
       "column": 21,
-      "endLine": 70,
+      "endLine": 69,
       "endColumn": 33,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/chat/useScheduledReports.ts:70:21 68 | }, []); 69 | > 70 | useEffect(() => { fetchReports(); }, [fetchReports]); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 71 | 72 | const addRecipient = useCallback(() => { 73 | const email = recipientInput.trim();",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/chat/useScheduledReports.ts:69:21 67 | }, []); 68 | > 69 | useEffect(() => { fetchReports(); }, [fetchReports]); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 70 | 71 | const addRecipient = useCallback(() => { 72 | const email = recipientInput.trim();",
       "spanHash": "98675b911bb668c8f28384d93810a8dad9b49c68622905c455330a44e5419f80",
       "lineHash": "ca3b1d56978f8824d6ccc2450496d4c3563c7378bb8309f898c4d1638dec5140",
       "contextHash": "066d5d09f59e6971944340baeaca16519b0ed5db16f11f30412bfa93b342bd0f"
@@ -6614,14 +6462,14 @@
     },
     {
       "file": "src/hooks/crm/useContactCustomFields.ts",
-      "line": 34,
+      "line": 41,
       "column": 5,
-      "endLine": 34,
+      "endLine": 41,
       "endColumn": 16,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/crm/useContactCustomFields.ts:34:5 32 | 33 | useEffect(() => { > 34 | fetchFields(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 35 | }, [fetchFields]); 36 | 37 | const addField = useCallback(async (fieldName: string, fieldValue: string, fieldType = 'text') => {",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/crm/useContactCustomFields.ts:41:5 39 | 40 | useEffect(() => { > 41 | fetchFields(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 42 | }, [fetchFields]); 43 | 44 | const addField = useCallback(async (fieldName: string, fieldValue: string, fieldType = 'text') => {",
       "spanHash": "0a038d7a7172c0e30750fcd7e0bc7fe175c53d1cc8b92a8421ac9bad64b3e5c5",
       "lineHash": "be1c43bb657c6573effeb619966202de5942551c243f096b16776cf4c72e41a5",
       "contextHash": "ba9ef1cf7af2fffe58d9c19990b12962cd1cfcd605d50ab8456ac5fb5c3fc5f1"
@@ -6768,28 +6616,28 @@
     },
     {
       "file": "src/hooks/inbox/useObjectionDetector.ts",
-      "line": 71,
+      "line": 83,
       "column": 5,
-      "endLine": 71,
+      "endLine": 83,
       "endColumn": 16,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/inbox/useObjectionDetector.ts:71:5 69 | // Troca de contato: descarta resposta em voo e zera o estado do contato anterior. 70 | invalidateRequests(); > 71 | setAnalyzed(false); setObjections([]); setError(null); setRewritingIdx(null); setCopiedIdx(null); setSelectedTone('friendly'); setLoading(false); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 72 | }, [contactId, invalidateRequests]); 73 | 74 | useEffect(() => {",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/inbox/useObjectionDetector.ts:83:5 81 | // Troca de contato: descarta resposta em voo e zera o estado do contato anterior. 82 | invalidateRequests(); > 83 | setAnalyzed(false); setObjections([]); setError(null); setRewritingIdx(null); setCopiedIdx(null); setSelectedTone('friendly'); setLoading(false); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 84 | }, [contactId, invalidateRequests]); 85 | 86 | useEffect(() => {",
       "spanHash": "fd97e0e35e4c1e2d54a188fe6ed9f42464bc4d0816658e9482787c428b4829c7",
       "lineHash": "8a4497d225b230aaae6ad4256a5239a7305905e56e81c9b2d9d7d9a9a3634169",
       "contextHash": "e60ce5f489a50295f4e286d1825a85ff8a3435edd920a962191b2990cf77e40c"
     },
     {
       "file": "src/hooks/inbox/useObjectionDetector.ts",
-      "line": 77,
+      "line": 89,
       "column": 5,
-      "endLine": 77,
+      "endLine": 89,
       "endColumn": 16,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/inbox/useObjectionDetector.ts:77:5 75 | // Troca de período: descarta resposta em voo e zera o resultado do recorte antigo. 76 | invalidateRequests(); > 77 | setAnalyzed(false); setObjections([]); setError(null); setLoading(false); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 78 | }, [objectionPeriod, objectionFrom, objectionTo, invalidateRequests]); 79 | 80 | const analyze = useCallback(async (tone?: ToneKey) => {",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/inbox/useObjectionDetector.ts:89:5 87 | // Troca de período: descarta resposta em voo e zera o resultado do recorte antigo. 88 | invalidateRequests(); > 89 | setAnalyzed(false); setObjections([]); setError(null); setLoading(false); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 90 | }, [objectionPeriod, objectionFrom, objectionTo, invalidateRequests]); 91 | 92 | const analyze = useCallback(async (tone?: ToneKey) => {",
       "spanHash": "fd97e0e35e4c1e2d54a188fe6ed9f42464bc4d0816658e9482787c428b4829c7",
       "lineHash": "4bb8eb20590365d897add2826a818e1d37da0b37e2b37fc0982bbd441fc51c77",
       "contextHash": "027890e6816c0fad90d18b0a532aeb118bf7c0b33d80e4a2823445541192b9dc"
@@ -6838,9 +6686,9 @@
     },
     {
       "file": "src/hooks/integrations/useTalkXCampaignList.ts",
-      "line": 322,
+      "line": 339,
       "column": 25,
-      "endLine": 322,
+      "endLine": 339,
       "endColumn": 58,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -6848,7 +6696,7 @@
       "message": "Comparação direta de credencial \"recorteKey\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
       "spanHash": "e4124fead2e5ffdc2a22a3ee952c5b03819b07abf93709861fe7ae8fac0f9388",
       "lineHash": "b4a40e293fa4f347606de6f8407c37ba2d7013e8dbc574d223276c426af36347",
-      "contextHash": "31cee7e4280e3a1690096e47faa914005e3ebbd5bbd821da408c47062f119475"
+      "contextHash": "34c4e0b7b67ef794fb3b8303e9a9a971a0e9122b68106929f1f0444b6c4c6157"
     },
     {
       "file": "src/hooks/integrations/useTalkXLiveChannel.ts",
@@ -7076,17 +6924,17 @@
     },
     {
       "file": "src/hooks/system/useFeatureFlag.ts",
-      "line": 41,
-      "column": 33,
-      "endLine": 41,
-      "endColumn": 46,
+      "line": 82,
+      "column": 53,
+      "endLine": 82,
+      "endColumn": 66,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
       "messageId": "noSecretCompare",
       "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
       "spanHash": "fb34a72978a589958dbe6ca6afe1f2a470a28ccb9a7e5028b9d177a871f55802",
-      "lineHash": "f82635169cc8f8eee02a5f6edb8927406df571f270ee8128786fad837aabd846",
-      "contextHash": "0686820d5e5447b9c9dfb4b047ba020751318c97a8a7eb353d348a1a61308c0e"
+      "lineHash": "d495c071c4e60f5c605351a2bbcd486651c7818d29973a77157e2fadebe718df",
+      "contextHash": "94e4a47f5feeb057877e98b936a3596b82c26c2bd8318ca208c45551f1750854"
     },
     {
       "file": "src/hooks/system/useGlobalSettings.ts",
@@ -7160,23 +7008,23 @@
     },
     {
       "file": "src/hooks/system/useUserSettings.ts",
-      "line": 101,
+      "line": 99,
       "column": 7,
-      "endLine": 101,
+      "endLine": 99,
       "endColumn": 19,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/system/useUserSettings.ts:101:7 99 | useEffect(() => { 100 | if (!user?.id) { > 101 | setIsLoading(false); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 102 | return; 103 | } 104 |",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/system/useUserSettings.ts:99:7 97 | useEffect(() => { 98 | if (!user?.id) { > 99 | setIsLoading(false); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 100 | return; 101 | } 102 |",
       "spanHash": "f4c53e9c2756b64e09a7b71ace5bcefcf30b9044da81f142b98fba03631870af",
       "lineHash": "ccc30b1e46ad22797a4f9e4f74e554fc8015ff82f9d540703ffaf80f8915caad",
       "contextHash": "5f57432804b0384216dd6fc25b4f66c89ff0514ee92aa3077f43e4f9c44a142d"
     },
     {
       "file": "src/hooks/team-chat/queryKeys.ts",
-      "line": 33,
+      "line": 39,
       "column": 5,
-      "endLine": 33,
+      "endLine": 39,
       "endColumn": 25,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -7244,14 +7092,14 @@
     },
     {
       "file": "src/hooks/ui/useDeviceDetection.ts",
-      "line": 184,
+      "line": 187,
       "column": 7,
-      "endLine": 184,
+      "endLine": 187,
       "endColumn": 17,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/ui/useDeviceDetection.ts:184:7 182 | useEffect(() => { 183 | if (user) { > 184 | setLoading(true); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 185 | void Promise.all([checkDevice(), fetchDevices(), fetchSessions()]) 186 | .finally(() => setLoading(false)); 187 | }",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/ui/useDeviceDetection.ts:187:7 185 | useEffect(() => { 186 | if (user) { > 187 | setLoading(true); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 188 | void Promise.all([checkDevice(), fetchDevices(), fetchSessions()]) 189 | .finally(() => setLoading(false)); 190 | }",
       "spanHash": "83dd6824eb123f163d435fddf83cdc4ec598c3414da08e5f7e5e03baf03f29fc",
       "lineHash": "2450e049a429a737eac784f5cac48c46a0af054c59cfc5198cb47dbc51b6d225",
       "contextHash": "58b933018be51348b911e1dd0409b5fa0e262b84e54a5bde15f6cc28967b05d0"
@@ -7468,9 +7316,9 @@
     },
     {
       "file": "src/lib/journey/stats.ts",
-      "line": 669,
+      "line": 675,
       "column": 9,
-      "endLine": 669,
+      "endLine": 675,
       "endColumn": 21,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -7482,9 +7330,9 @@
     },
     {
       "file": "src/lib/journey/stats.ts",
-      "line": 676,
+      "line": 682,
       "column": 9,
-      "endLine": 676,
+      "endLine": 682,
       "endColumn": 21,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -7901,6 +7749,34 @@
       "contextHash": "1a4178b5e26e59395602d695cec3276350618ccad10fd725467c45857ef3f061"
     },
     {
+      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
+      "line": 272,
+      "column": 15,
+      "endLine": 272,
+      "endColumn": 26,
+      "severity": 2,
+      "ruleId": "local/no-secret-compare",
+      "messageId": "noSecretCompare",
+      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
+      "spanHash": "6463e98815c00f371f5f401c02dcb748a8b4db719dcdd952a5f08824f63fcaf7",
+      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
+      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
+    },
+    {
+      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
+      "line": 272,
+      "column": 39,
+      "endLine": 272,
+      "endColumn": 50,
+      "severity": 2,
+      "ruleId": "local/no-secret-compare",
+      "messageId": "noSecretCompare",
+      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
+      "spanHash": "f6ee9e22dc8309dbb4971376052a989d3075fff902e9f7663b3af5ec76296d66",
+      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
+      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
+    },
+    {
       "file": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
       "line": 12,
       "column": 18,
@@ -8000,9 +7876,9 @@
     },
     {
       "file": "supabase/functions/_shared/crm-integration-contract.ts",
-      "line": 108,
+      "line": 116,
       "column": 30,
-      "endLine": 108,
+      "endLine": 116,
       "endColumn": 49,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8014,9 +7890,9 @@
     },
     {
       "file": "supabase/functions/_shared/crm-integration-contract.ts",
-      "line": 185,
+      "line": 193,
       "column": 11,
-      "endLine": 185,
+      "endLine": 193,
       "endColumn": 31,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8028,9 +7904,9 @@
     },
     {
       "file": "supabase/functions/_shared/crm-integration-contract.ts",
-      "line": 185,
+      "line": 193,
       "column": 35,
-      "endLine": 185,
+      "endLine": 193,
       "endColumn": 50,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8042,9 +7918,9 @@
     },
     {
       "file": "supabase/functions/_shared/crm-integration-contract.ts",
-      "line": 190,
+      "line": 198,
       "column": 11,
-      "endLine": 190,
+      "endLine": 198,
       "endColumn": 31,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8056,9 +7932,9 @@
     },
     {
       "file": "supabase/functions/_shared/crm-integration-contract.ts",
-      "line": 190,
+      "line": 198,
       "column": 35,
-      "endLine": 190,
+      "endLine": 198,
       "endColumn": 50,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8098,9 +7974,9 @@
     },
     {
       "file": "supabase/functions/_shared/evolution-control-authz.ts",
-      "line": 341,
+      "line": 344,
       "column": 29,
-      "endLine": 341,
+      "endLine": 344,
       "endColumn": 47,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8112,9 +7988,9 @@
     },
     {
       "file": "supabase/functions/_shared/evolution-control-authz.ts",
-      "line": 341,
+      "line": 344,
       "column": 51,
-      "endLine": 341,
+      "endLine": 344,
       "endColumn": 73,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8126,9 +8002,9 @@
     },
     {
       "file": "supabase/functions/_shared/evolution-control-authz.ts",
-      "line": 341,
+      "line": 344,
       "column": 9,
-      "endLine": 341,
+      "endLine": 344,
       "endColumn": 25,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8140,9 +8016,9 @@
     },
     {
       "file": "supabase/functions/_shared/evolution-control-authz.ts",
-      "line": 342,
+      "line": 345,
       "column": 9,
-      "endLine": 342,
+      "endLine": 345,
       "endColumn": 32,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8154,9 +8030,9 @@
     },
     {
       "file": "supabase/functions/_shared/evolution-control-authz.ts",
-      "line": 347,
+      "line": 350,
       "column": 9,
-      "endLine": 347,
+      "endLine": 350,
       "endColumn": 26,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8350,23 +8226,9 @@
     },
     {
       "file": "supabase/functions/auto-close-conversations/index.ts",
-      "line": 65,
-      "column": 9,
-      "endLine": 65,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"cronSecret\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "7c0ec8110de726586c0f106d56a8a29d8af70d99bc880a54c5167cae074fb7e0",
-      "lineHash": "24b5929a3ef7a84773297f649375d76eb7fbe7a79ca0e97c775acb2b46c38ecd",
-      "contextHash": "6692df3befde1a7bc0bf353116fb91d427afea7a7d9735138786df32b4aa10a8"
-    },
-    {
-      "file": "supabase/functions/auto-close-conversations/index.ts",
-      "line": 76,
+      "line": 99,
       "column": 7,
-      "endLine": 76,
+      "endLine": 99,
       "endColumn": 19,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8392,9 +8254,9 @@
     },
     {
       "file": "supabase/functions/evolution-api/index.ts",
-      "line": 384,
+      "line": 430,
       "column": 13,
-      "endLine": 384,
+      "endLine": 430,
       "endColumn": 37,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8420,9 +8282,9 @@
     },
     {
       "file": "supabase/functions/get-sip-password/index.ts",
-      "line": 75,
+      "line": 109,
       "column": 22,
-      "endLine": 75,
+      "endLine": 109,
       "endColumn": 46,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8490,9 +8352,9 @@
     },
     {
       "file": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-      "line": 139,
+      "line": 143,
       "column": 10,
-      "endLine": 139,
+      "endLine": 143,
       "endColumn": 25,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8504,9 +8366,9 @@
     },
     {
       "file": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-      "line": 139,
+      "line": 143,
       "column": 29,
-      "endLine": 139,
+      "endLine": 143,
       "endColumn": 44,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8518,9 +8380,9 @@
     },
     {
       "file": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-      "line": 139,
+      "line": 143,
       "column": 48,
-      "endLine": 139,
+      "endLine": 143,
       "endColumn": 63,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8644,9 +8506,9 @@
     },
     {
       "file": "supabase/functions/send-scheduled-report/index.ts",
-      "line": 513,
+      "line": 1087,
       "column": 24,
-      "endLine": 513,
+      "endLine": 1087,
       "endColumn": 39,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8658,9 +8520,9 @@
     },
     {
       "file": "supabase/functions/send-scheduled-report/index.ts",
-      "line": 513,
+      "line": 1087,
       "column": 43,
-      "endLine": 513,
+      "endLine": 1087,
       "endColumn": 59,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -8672,9 +8534,9 @@
     },
     {
       "file": "supabase/functions/send-scheduled-report/index.ts",
-      "line": 513,
+      "line": 1087,
       "column": 63,
-      "endLine": 513,
+      "endLine": 1087,
       "endColumn": 79,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
