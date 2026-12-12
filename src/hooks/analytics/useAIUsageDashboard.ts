@@ -12,9 +12,9 @@ export interface UsageLog {
   profile_id: string | null;
   function_name: string;
   model: string | null;
-  input_tokens: number | null;
-  output_tokens: number | null;
-  total_tokens: number | null;
+  input_tokens: number;
+  output_tokens: number;
+  total_tokens: number;
   duration_ms: number | null;
   status: string;
   created_at: string;

@@ -1,6 +1,6 @@
 # X058 — Fila por segmento e lista paginada
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
@@ -15,7 +15,7 @@ Fila por segmento e lista paginada.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: talkx_campaign_segment_queue
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: ~~RPCs~~ — as 3 RPCs (`talkx_campaign_queue_by_segment`, `talkx_campaign_segment_progress`, `talkx_campaign_recipients_page`) estão vivas em produção (PR #2833, 08/11/2026) e ligadas na UI (PR #3306, 21/11/2026 — `TalkXSegmentProgressTable`/`TalkXRecipientsTable`). O item dependente X149 já está marcado "✅ ENTREGUE" — este doc e `_ordem.md:181` ficaram desatualizados.
+- **Falta**: RPCs
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

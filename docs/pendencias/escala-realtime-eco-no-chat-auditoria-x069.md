@@ -15,7 +15,7 @@ Escala, realtime, eco no Chat, auditoria.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Mensagem da campanha aparece no Chat; 50k/300 ms
 - **Existe hoje** (evidência da auditoria): Suites RLS/leases
-- **Falta**: Inserção em messages e medição (reverificado 10/12/2026 — parte (A) "mensagem da campanha aparece no Chat" e dedupe do eco já em produção (migration 20261207120000, PR #3713). Resta só (B): medir 50k/300ms do Realtime — exige carga sintética de 50k linhas contra o Realtime real do Supabase (sandbox sem CLI local) ou inserir 50k linhas sintéticas em produção (dado em massa, não reversível trivialmente). Decisão do dono: ambiente/método do benchmark.)
+- **Falta**: Inserção em messages e medição
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

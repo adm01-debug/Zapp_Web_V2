@@ -1,6 +1,6 @@
 # DASH-086 — Relatório = Dashboard
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -15,7 +15,7 @@ Relatório = Dashboard.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Mesmos contratos
 - **Existe hoje** (evidência da auditoria): Edge recalcula com `|| 50`/`|| 3` (send-scheduled-report/index.ts:153-154) e leituras sem paginação
-- **Falta**: ~~Reusar RPCs~~ — send-scheduled-report/index.ts foi reescrito (commits b27299c10c/0595f0917c, trazidos ao HEAD via 444ab9a33b) para reusar as RPCs do Dashboard (dashboard_kpi, dashboard_contact_counts, dashboard_leaderboard, sentiment_trend) com janela por frequência via reportWindow() — sem defaults `|| 50`/`|| 3`; falha de RPC cai em "N/A", nunca inventa número. Todas as RPCs confirmadas em produção via SELECT em pg_proc.
+- **Falta**: Reusar RPCs
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

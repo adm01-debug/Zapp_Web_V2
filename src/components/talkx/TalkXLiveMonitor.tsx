@@ -318,10 +318,6 @@ export function TalkXLiveMonitor({
             stalledAfterMs={talkxStallWindowMs(campaign.send_interval_max, campaign.typing_delay_max)}
             connectionLabel={connStatusLabel}
             ratePerMinute={healthMeasured ? (health?.rate_per_minute ?? null) : null}
-            // X147: término previsto vem do mesmo bloco `forecast` que já alimenta
-            // "vs. previsto" no KPI de Enviadas (X146) — aqui só falta o campo
-            // `estimated_end`, que a RPC já calcula e a tela não lia.
-            estimatedEnd={healthMeasured ? (monitorPanel?.forecast?.estimated_end ?? null) : null}
             startedAt={campaign.started_at}
             onOpenHelp={onOpenHelp}
             motor={motorHealth}

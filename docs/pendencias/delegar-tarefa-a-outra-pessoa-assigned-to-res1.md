@@ -15,7 +15,7 @@ Delegar tarefa a outra pessoa (assigned_to).
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Delegação (backlog v2)
 - **Existe hoje** (evidência da auditoria): Trigger força assigned_to := created_by (MODULO_TAREFAS_QUADRO_DASHBOARD.md:286)
-- **Falta**: UI e regra de delegação (reverificado 10/12/2026 — gap maior que só UI: trigger `trg_task_set_assignee` força `assigned_to := created_by` em todo INSERT; a policy `tasks_select_own` só libera SELECT para `created_by` ou admin/supervisor, SEM policy de SELECT por `assigned_to` — mesmo que o front ganhasse um campo de delegação, o destinatário não veria a tarefa pessoal (`contact_id IS NULL`) delegada. `WorkItemSheet.tsx` não tem nenhum controle de responsável. Doc já classifica "Dependências: decisão de produto".)
+- **Falta**: UI e regra de delegação
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

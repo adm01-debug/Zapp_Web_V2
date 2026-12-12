@@ -1,6 +1,6 @@
 # 183 — Testes reais, contratos de provedor, isolamento, concorrência
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Testes reais, contratos de provedor, isolamento, concorrência.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Matriz completa
 - **Existe hoje** (evidência da auditoria): Muitos contratos em tests/contracts/ai-.ts
-- **Falta**: ~~Completar matriz~~ — duplicata de 182 (já IMPLEMENTADO, PR #3509): matriz de contrato dos 3 provedores × 9 status × 3 corpos em tests/contracts/ai-provider-matrix.contract.test.ts e testes de cancelamento/desmontagem com resposta em voo (*.ia048.test.tsx). Reconfirmado: 180/180 + 25/25 passaram; CI já roda a suíte (ci.yml:204-205, required check).
+- **Falta**: Completar matriz
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

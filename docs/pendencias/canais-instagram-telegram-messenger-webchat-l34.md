@@ -15,7 +15,7 @@ Canais Instagram/Telegram/Messenger/Webchat.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: CSF (omnichannel), FORGOTTEN
 - **Existe hoje** (evidência da auditoria): Cadastro "sem executor… não ativa recebimento nem envio" (src/lib/omnichannel/execucaoDeCanais.ts:102-107; OmnichannelManager.tsx:210-214)
-- **Falta**: executores por canal (reverificado 10/12/2026 — confirmado real e honesto no próprio código: `execucaoDeCanais.ts` marca `executor: null` para os 4 canais deliberadamente, com UI que já avisa "Cadastro sem executor". `channel_connections` tem 0 linhas em produção hoje — nenhum cliente cadastrou. Implementar os 4 executores é trabalho de integração grande com 4 APIs externas diferentes, não um diff pequeno — e sem urgência hoje, já que ninguém usa.)
+- **Falta**: executores por canal
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -19,9 +19,8 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `222` | `219` | `215` | — | — | — |
 | `src/components/talkx/TalkXCampaignRunning.tsx` | — | `182`, `476`, `589`, `873` | `176`, `309`, `472`, `583`, `869` | — | — | — |
 | `src/components/talkx/TalkXCampaignScheduled.tsx` | `121` | `118` | `114` | — | — | — |
-| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `441` | — |
+| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `440` | — |
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXCrm360UniversePreview.tsx` | `55` | `53` | `49` | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXLiveMonitor.tsx` | `224` | `222`, `290` | `218`, `286` | — | — | — |
@@ -32,7 +31,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXSegments.tsx` | `670`, `672` | `583`, `668`, `795` | `593`, `664` | `608` | — | — |
 | `src/components/talkx/TalkXSettings.tsx` | — | `36` | `32` | — | — | — |
-| `src/components/talkx/TalkXSuppression.tsx` | `727`, `729` | `725`, `814`, `978` | `721` | — | — | — |
+| `src/components/talkx/TalkXSuppression.tsx` | `723`, `725` | `721`, `808`, `972` | `717` | — | — | — |
 | `src/components/talkx/TalkXTemplateApprovalControl.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateEditor.tsx` | — | `614` | `610` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
@@ -43,12 +42,12 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 
 ## Resumo
 
-- **Vazio**: 10 de 26 telas
-- **Carregando (esqueleto)**: 13 de 26 telas
-- **Erro de consulta**: 13 de 26 telas
-- **CRM 360 indisponível**: 1 de 26 telas
-- **WhatsApp desconectado**: 3 de 26 telas
-- **Sem permissão**: 0 de 26 telas
+- **Vazio**: 9 de 25 telas
+- **Carregando (esqueleto)**: 12 de 25 telas
+- **Erro de consulta**: 12 de 25 telas
+- **CRM 360 indisponível**: 1 de 25 telas
+- **WhatsApp desconectado**: 3 de 25 telas
+- **Sem permissão**: 0 de 25 telas
 
 ## Como usar
 

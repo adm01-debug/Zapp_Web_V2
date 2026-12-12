@@ -5,8 +5,6 @@ import { Progress } from '@/components/ui/progress';
 import { Star, TrendingUp, MessageSquareHeart, BarChart3 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCSAT } from '@/hooks/business/useCSAT';
-import { useCSATDispatchStats } from '@/hooks/business/useCSATDispatchStats';
-import { useUserRole } from '@/hooks/system/useUserRole';
 import { motion } from 'framer-motion';
 
 const ratingColors: Record<number, string> = {
@@ -20,9 +18,6 @@ const ratingColors: Record<number, string> = {
 export function CSATDashboard() {
   const [period, setPeriod] = useState<'today' | 'week' | 'month'>('month');
   const { stats, surveys, isLoading } = useCSAT(period);
-  const { funnel, isLoading: funnelLoading, isError: funnelError } = useCSATDispatchStats(period);
-  const { isAdmin, isSupervisor } = useUserRole();
-  const isStaff = isAdmin || isSupervisor;
 
   if (isLoading) {
     return (
@@ -54,42 +49,6 @@ export function CSATDashboard() {
           <ToggleGroupItem value="week">Semana</ToggleGroupItem>
           <ToggleGroupItem value="month">Mês</ToggleGroupItem>
         </ToggleGroup>
-
-        {/* Funil da pesquisa: agendadas -> enviadas -> respondidas */}
-        <section aria-label="Funil da pesquisa" className="space-y-2">
-          <h4 className="text-sm font-medium text-muted-foreground">Funil da pesquisa</h4>
-          {funnelLoading ? (
-            <div className="animate-pulse h-14 bg-muted rounded" data-testid="csat-funnel-loading" />
-          ) : funnelError || !funnel ? (
-            <p role="alert" className="text-sm text-destructive">
-              Não foi possível carregar o funil da pesquisa.
-            </p>
-          ) : funnel.scheduled + funnel.sent + funnel.failed === 0 ? (
-            <p className="text-sm text-muted-foreground">Nenhuma pesquisa enviada no período</p>
-          ) : (
-            <>
-              <dl className="grid grid-cols-5 gap-2 text-center">
-                {[
-                  { label: 'Agendadas', value: String(funnel.scheduled) },
-                  { label: 'Enviadas', value: String(funnel.sent) },
-                  { label: 'Respondidas', value: String(funnel.responded) },
-                  { label: 'Taxa de resposta', value: funnel.responseRate === null ? '—' : `${funnel.responseRate.toFixed(0)}%` },
-                  { label: 'Falhas', value: String(funnel.failed) },
-                ].map((item) => (
-                  <div key={item.label} className="rounded-lg bg-muted/30 p-2">
-                    <dt className="text-xs text-muted-foreground">{item.label}</dt>
-                    <dd className="text-lg font-semibold text-foreground">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              {isStaff && funnel.failed > 0 && (
-                <p className="text-xs text-muted-foreground">
-                  Falhas: consentimento revogado, conexão indisponível, erro do provedor ou convite expirado (72 h).
-                </p>
-              )}
-            </>
-          )}
-        </section>
 
         {/* Score Overview */}
         <div className="flex items-center gap-6">

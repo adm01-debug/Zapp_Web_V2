@@ -1,6 +1,6 @@
 # ARQ-NP4 — Encaminhar para grupos
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 06 · **Seção**: 3.1 Arquivos — redesign 50 etapas (01/10) e "Próximos passos"
 
@@ -15,7 +15,7 @@ Encaminhar para grupos.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Caminho de envio para whatsapp_groups
 - **Existe hoje** (evidência da auditoria): useChatPanelHandlers.ts:254 falha "ainda não é suportado"; ForwardMessageDialog.tsx:47 targets='all' por padrão e ChatDialogs.tsx:72 não passa targets → aba Grupos aparece no chat
-- **Falta**: ~~Criar transporte ou esconder a aba Grupos no chat~~ — commit 9a1ee76e73 (PR #3456, 29/11/2026) escondeu a aba: `ChatDialogs.tsx`/`FilesTab.tsx` passam `targets="contacts"` a `ForwardMessageDialog`, os únicos 2 call-sites do repo (grep confirmado) — a aba Grupos nunca aparece nesses diálogos. O transporte real para `whatsapp_groups` continua não existindo por design (erro explícito se alcançado, mas a UI não deixa alcançar).
+- **Falta**: Criar transporte ou esconder a aba Grupos no chat
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

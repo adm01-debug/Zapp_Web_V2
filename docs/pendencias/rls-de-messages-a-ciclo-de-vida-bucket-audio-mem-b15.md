@@ -15,7 +15,7 @@ RLS de messages × ciclo de vida; bucket audio-memes público.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Filtrar apagadas; bucket privado
 - **Existe hoje** (evidência da auditoria): Bucket criado público (20260511233306_.sql:4); nenhuma migration posterior altera
-- **Falta**: Bucket privado + filtro (reverificado 10/12/2026 — confirmado: bucket audio-memes continua público em produção por decisão já registrada na migration 20261016001136 ("a decisão de migrar para URL assinada é do dono"), nunca revertida desde então. Tornar privado hoje quebraria a reprodução de todo áudio-meme já enviado (URL pública gravada em audio_memes.audio_url/messages.media_url) sem useResolvedStorageUrl plugado para esse bucket — mudança de arquitetura com dado de produção em jogo, não diff de 1-3 arquivos.)
+- **Falta**: Bucket privado + filtro
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

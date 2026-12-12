@@ -74,30 +74,6 @@ Decisão e referência dos cartões: `docs/adr/ADR-011-paridade-batch1-batch2.md
 - Filtro `p_agent`/`p_queue`: as RPCs que aceitam esses params travam `p_agent` pro próprio `auth.uid()`
   quando quem chama não é staff, independente do valor recebido do client (E33) — não confiar no front.
 
-## Matriz completa — controle no servidor por aba gerencial (DASH-012)
-
-Toda aba fora de `AGENT_TAB_VALUES` (`DashboardView.tsx:94`) e o endpoint real atrás dela, verificado
-contra `pg_proc`/`pg_policies` do banco oficial em 10/12/2026. "nega" = a função devolve vazio/erro pra
-não-staff, independente da tabela; "RLS" = a função não checa papel, mas a tabela por trás só devolve ao
-não-staff a mesma fatia que ele já vê no inbox (`is_contact_visible_to_user`/`get_visible_agent_ids`) —
-nunca a visão global que a aba staff mostra.
-
-| Aba | Componente → hook | Endpoint | Mecanismo | Evidência |
-|---|---|---|---|---|
-| `team` | `AgentPerformancePanel` → `useLeaderboard.ts` | RPC `dashboard_leaderboard` | **nega** (`IF NOT is_admin_or_supervisor THEN RETURN '[]'`) | def. da função |
-| `ai` (alertas) | `AIQuickAccess` → `useAIStats.ts:190` | RPC `dashboard_sentiment_alerts` | **nega** (SECURITY DEFINER, `WHERE is_admin_or_supervisor(auth.uid())`) | def. da função |
-| `ai` (análises/transcrições) | `useAIStats.ts:104-181` | `conversation_analyses`/`messages` (select direto) | RLS (`is_contact_visible_to_user`, visibilidade de fila) | `pg_policies` |
-| `sla` | `SLAMetricsDashboard` → `useSLAMetrics.ts:103` | RPC `sla_first_response_metrics` | RLS (`conversation_sla_select_policy`); função sem checagem própria | def. da função + `pg_policies` |
-| `sentiment` | `SentimentTrendChart` → `useSentimentTrend.ts:162` | RPC `sentiment_trend` | RLS (`conversation_analyses`); função sem checagem própria | def. da função |
-| `analytics` (previsão) | `DemandPrediction` | RPC `dashboard_hourly_volume` | trava `p_agent` pro próprio uid se não-staff (E33) | def. da função |
-| `analytics` (mapas de calor) | `ConversationHeatmap`/`ActivityHeatmap` | RPC `messages_heatmap_day_hour`/`messages_daily_counts` | RLS (`messages_select_policy`); função sem checagem própria | def. da função + `pg_policies` |
-| `reports` | `ScheduledReportsManager` | tabela `scheduled_report_configs` | RLS — INSERT só admin/supervisor; SELECT/UPDATE/DELETE `is_admin() OR created_by=próprio` | `pg_policies` |
-
-Conclusão: nenhum endpoint das abas gerenciais devolve dado fora do escopo de quem chama. Dois
-(`dashboard_leaderboard`, `dashboard_sentiment_alerts`) negam explicitamente; os demais nunca precisaram,
-porque a tabela por trás já tem RLS própria igual à do resto do app. O gate `AGENT_TAB_VALUES` é só UX —
-a segurança real está nas policies/funções desta tabela.
-
 ## Armadilhas de ambiente conhecidas (banco self-hosted, VPS AtomicaBR)
 
 - `db_apply_migration` (MCP Supabase) está bugado neste projeto (referencia coluna `executed_at`

@@ -1,6 +1,6 @@
 # E-04 — SLO/SLI e alertas acionáveis
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.10 Engenharia (100 etapas Cline, REFACTORING_REPORT, ADRs, audit_report)
 
@@ -15,7 +15,7 @@ SLO/SLI e alertas acionáveis.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: etapa 077
 - **Existe hoje** (evidência da auditoria): docs/runbooks/slo.md (próprio doc admite ausência de monitor externo) + issues automáticas do db-live-guard
-- **Falta**: ~~alertas por SLO~~ — monitor operacional C-E35 (ops_alert_thresholds/ops_health_snapshot/ops_alert_check) já em produção, cron ativo a cada 10min, 961 alertas reais gerados (último hoje); view slo_inbound_latency_daily (OBS-2) já existe. UI: useWarRoomAlerts/SLOLatencyCard já consomem. Testes: 18/18 passaram. O que resta (monitor de uptime externo, x-request-id ponta a ponta) já está coberto por outros itens DEPENDE_DO_DONO (SL-003/SL-102).
+- **Falta**: alertas por SLO
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

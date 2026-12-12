@@ -4,7 +4,6 @@
   - Mapa entregue em `docs/design/evidence/sidebar-3-secoes/flag-impacto.md`: gate, 12 hooks + o `health` do painel admin, 8 telas, o que escreve (`enqueueSync`, `linkEmailContactCompany`, `mutate`) e o estado com o CRM fora.
   - Achado: a flag já está `true` em produção desde 13/10/2026 (SELECT em `feature_flags`, 01/12/2026) e a edge só relê a flag nas ações de e-mail.
   - Falta o segundo critério ("nenhum erro conhecido aberto"): SB-91 BLOQUEADO e SB-92 PARCIAL.
-  - Reconferido 10/12/2026: nada mudou (flag ainda `true`, gate ainda só nas ações de e-mail). SB-91 continua BLOQUEADO (dependência "Joaquim", decisão de produto); SB-92 continua PARCIAL (smoke real exige Bearer JWT de produção e RPC do CRM externo/Singu, credenciais que esta sessão não tem). Decisão do dono: fechar SB-91/SB-92 e decidir se a edge deve reler a flag em todas as ações (arquitetura).
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.3 Sidebar "Detalhes do Contato" em 3 seções (02/10)
 

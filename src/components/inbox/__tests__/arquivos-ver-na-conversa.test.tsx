@@ -46,9 +46,6 @@ vi.mock('@/integrations/supabase/client', () => {
     supabase: {
       rpc: () => consulta,
       from: () => consulta,
-      // useAutomationSuggestions invoca a edge 400 ms depois de montar; sem isto o timer dispara
-      // com o teste ainda em andamento e o run acusa rejeição não tratada (flake de tempo).
-      functions: { invoke: async () => ({ data: null, error: null }) },
       storage: { from: () => ({ upload: vi.fn(), getPublicUrl: () => ({ data: null }), remove: vi.fn() }) },
     },
   };

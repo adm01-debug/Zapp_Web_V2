@@ -131,11 +131,6 @@ vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ user: { id: 'auth-user-1' }, profile: { id: 'profile-1' }, session: {}, loading: false }),
 }));
 
-// X183 — "Exportar lista" expõe telefones; a tela só a mostra com can_download.
-vi.mock('@/hooks/system/useDownloadPermission', () => ({
-  useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
-}));
-
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 
 import { TalkXSuppression } from '@/components/talkx/TalkXSuppression';

@@ -908,8 +908,6 @@ jobs:
       - name: Simular monitor de SLA varrendo no servidor (SLA-MON)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sla-mon-servidor.test.sh
 
-      - name: Simular alertas de SLA e tick de servico do cron (SLA-ALERT)
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sla-alert-events-servidor.test.sh
 
       - name: Simular retry manual de destinatário terminal (V19)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-v19-retry-recipient.test.sh

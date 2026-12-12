@@ -1,6 +1,6 @@
 # X177 — Importar/exportar em lote (RPC)
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.15 Talk X — Fase 14 · Supressão e Analytics (X176–X188: 0 concluídos)
 
@@ -15,7 +15,7 @@ Importar/exportar em lote (RPC).
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Prévia e lotes
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: ~~RPCs~~ — feature E53 (commit 8cfd66dc79, 08/12/2026) já cobre o item: SuppressionImportDialog.tsx com prévia (entram/já na lista/inválidas), gravação em lotes de 100 com fallback linha-a-linha em 23505, export dos suprimidos ativos. RLS de talkx_blacklist (INSERT/UPDATE só is_admin_or_supervisor) protege a escrita. Testes: 17/17 passaram.
+- **Falta**: RPCs
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -15,7 +15,7 @@ Governar etiquetas.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Catálogo versionado e protegido
 - **Existe hoje** (evidência da auditoria): RPC atômica preserva humanas (IA-028)
-- **Falta**: Catálogo/alias/revisão (reverificado 10/12/2026 — confirmado ao vivo: `ai_conversation_tags` só tem texto livre, nenhuma tabela de catálogo/alias/revisão existe. `docs/ia/IA-007-reuso-infraestrutura.md:241` já decidiu "estender tabelas existentes", mas não define o schema do catálogo, semântica de alias, quem aprova etiqueta nova nem o que fazer com as etiquetas livres já gravadas — decisões de produto que faltam antes de qualquer migration.)
+- **Falta**: Catálogo/alias/revisão
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

@@ -15,7 +15,7 @@ Extrair fatos como propostas.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Sugestões estruturadas revisáveis
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: Desenho completo (reverificado 10/12/2026 — confirmado "Existe hoje: Nada": `conversation_memory.facts` só é gravado manualmente pelo atendente, nenhuma tabela de propostas/sugestões existe. O item não tem desenho definido (Falta/Raio de impacto/Dependências vazios na auditoria original) — faltam decisões de produto antes de qualquer diff: o que conta como "fato" extraível, onde a proposta fica armazenada (tabela nova com RLS própria vs. extensão de `conversation_memory`) e a UX de revisão/aprovação.)
+- **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
