@@ -46,7 +46,7 @@ tmp_dir="$(mktemp -d /tmp/zapp-v2-contacts-f1-test.XXXXXX)"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-contacts-f1-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
   case "$tmp_dir" in
     /tmp/zapp-v2-contacts-f1-test.*) rm -rf -- "$tmp_dir" ;;

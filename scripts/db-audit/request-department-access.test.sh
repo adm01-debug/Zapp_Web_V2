@@ -16,7 +16,7 @@ tmp_dir="$tmp_base/zapp-v2-request-dept-access-test.$$"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-request-dept-access-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
   case "$tmp_dir" in */zapp-v2-request-dept-access-test.*) rm -rf -- "$tmp_dir" ;; esac
 }
