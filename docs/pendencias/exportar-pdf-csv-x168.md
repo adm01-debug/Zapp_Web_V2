@@ -1,6 +1,6 @@
 # X168 — Exportar PDF/CSV
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.13 Talk X — Fase 12 · Relatório (X161–X169: 0 concluídos)
 
@@ -15,7 +15,7 @@ Exportar PDF/CSV.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Sem window.print, com trilha
 - **Existe hoje** (evidência da auditoria): Só e-mail via talkx-report (TalkXCampaignRunning.tsx:831)
-- **Falta**: Export
+- **Falta**: ~~Export~~ — PR #2550 (08/11/2026, depois desta auditoria) criou `TalkXCampaignReport.tsx` com `handleCsvExport`/`handlePdfExport` client-side (jsPDF, sem `window.print`), passando pelo gate único `downloadFileWithPermission` (fail-closed por `profiles.can_download`). 30 testes passam (`talkxCsv.test.ts`, `TalkXCampaignReport.test.tsx`). Sem log explícito em `audit_logs` de quem exportou — se o dono quiser essa trilha, é item separado.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

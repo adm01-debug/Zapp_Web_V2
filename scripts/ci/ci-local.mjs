@@ -186,7 +186,7 @@ function docker(args, opcoes = {}) {
 function removerContainers(ids) {
   if (!ids.length) return;
   docker(['stop', '--time', String(Math.ceil(GRACA_MS / 1000)), ...ids], { stdio: 'ignore' });
-  docker(['rm', '-f', ...ids], { stdio: 'ignore' });
+  docker(['rm', '-f', '-v', ...ids], { stdio: 'ignore' });
 }
 
 function derrubarContainer(nome) {
@@ -655,7 +655,7 @@ async function subirServicos(job, jobId, ctx, log, res, containersJob) {
       { encoding: 'utf8' }
     );
     if (r.status !== 0) {
-      spawnSync('docker', ['rm', '-f', nome], { stdio: 'ignore' });
+      spawnSync('docker', ['rm', '-f', '-v', nome], { stdio: 'ignore' });
       const msg = (r.stderr || r.error?.message || '').trim().split('\n').filter(Boolean);
       throw new Error(`docker run do serviço ${svc} falhou: ${msg.slice(-3).join(' | ')}`);
     }
