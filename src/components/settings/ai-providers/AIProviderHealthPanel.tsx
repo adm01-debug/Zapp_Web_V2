@@ -45,6 +45,60 @@ function percentil(valores: number[], p: number): number | null {
     : Math.round(ordenados[base] + resto * (proximo - ordenados[base]));
 }
 
+/** Nome do provedor de uma chamada. `lovable_ai` e o padrao historico. */
+export function provedorDe(log: UsageLog): string {
+  const tipo = (log.metadata as Record<string, unknown> | null)?.provider_type;
+  return typeof tipo === 'string' && tipo ? tipo : 'lovable_ai';
+}
+
+export interface DesempenhoDoProvedor {
+  provedor: string;
+  chamadas: number;
+  sucessos: number;
+  falhas: number;
+  fallbacks: number;
+  disponibilidade: number | null;
+  p50: number | null;
+  p95: number | null;
+}
+
+/**
+ * IA-057: a saude agregada esconde qual provedor esta puxando o numero para
+ * baixo. Agrupar por `provider_type` mostra isso; `disponibilidade` usa so as
+ * chamadas com desfecho proprio (sucesso/erro), como no agregado.
+ */
+export function agregarPorProvedor(logs: UsageLog[]): DesempenhoDoProvedor[] {
+  const grupos = new Map<string, UsageLog[]>();
+  for (const log of logs) {
+    const chave = provedorDe(log);
+    const grupo = grupos.get(chave);
+    if (grupo) grupo.push(log);
+    else grupos.set(chave, [log]);
+  }
+
+  return Array.from(grupos.entries())
+    .map(([provedor, doGrupo]) => {
+      const sucessos = doGrupo.filter(l => l.status === 'success').length;
+      const falhas = doGrupo.filter(l => l.status === 'error').length;
+      const fallbacks = doGrupo.filter(l => l.status === 'fallback').length;
+      const duracoes = doGrupo
+        .map(l => l.duration_ms)
+        .filter((d): d is number => typeof d === 'number' && Number.isFinite(d));
+      const comDesfecho = sucessos + falhas;
+      return {
+        provedor,
+        chamadas: doGrupo.length,
+        sucessos,
+        falhas,
+        fallbacks,
+        disponibilidade: comDesfecho > 0 ? Math.round((sucessos / comDesfecho) * 100) : null,
+        p50: percentil(duracoes, 0.5),
+        p95: percentil(duracoes, 0.95),
+      };
+    })
+    .sort((a, b) => b.chamadas - a.chamadas);
+}
+
 export function AIProviderHealthPanel() {
   const desde = subHours(new Date(), HORAS_DA_JANELA).toISOString();
 
@@ -98,6 +152,8 @@ export function AIProviderHealthPanel() {
     : null;
 
   const tokens = recentLogs.reduce((soma, l) => soma + (l.total_tokens || 0), 0);
+
+  const porProvedor = agregarPorProvedor(recentLogs);
 
   const corDaTaxa = (v: number | null) =>
     v === null ? 'text-muted-foreground' : v >= 95 ? 'text-emerald-500' : v >= 80 ? 'text-amber-500' : 'text-destructive';
@@ -288,13 +344,57 @@ export function AIProviderHealthPanel() {
           {recuperadasPorFallback > 0 && <> • {recuperadasPorFallback} atendidas por fallback contam como recuperação, não como erro</>}
         </p>
 
+        {/* IA-057: saude por provedor — o agregado esconde qual origem esta degradada. */}
+        <div className="space-y-1.5">
+          <p className="text-xs text-muted-foreground font-medium flex items-center gap-1.5">
+            <Activity className="w-3 h-3" /> Desempenho por provedor
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-3xs text-muted-foreground/70 text-left">
+                  <th className="font-normal py-1 pr-2">Provedor</th>
+                  <th className="font-normal py-1 px-2 text-right">Chamadas</th>
+                  <th className="font-normal py-1 px-2 text-right">Disponibilidade</th>
+                  <th className="font-normal py-1 px-2 text-right">p50 · p95</th>
+                  <th className="font-normal py-1 pl-2 text-right">Fallbacks</th>
+                </tr>
+              </thead>
+              <tbody>
+                {porProvedor.map(provedor => (
+                  <tr key={provedor.provedor} className="border-t border-border/40">
+                    <td className="py-1.5 pr-2 font-mono text-3xs text-foreground truncate max-w-[160px]">
+                      {provedor.provedor}
+                    </td>
+                    <td className="py-1.5 px-2 text-right text-muted-foreground">
+                      {provedor.chamadas}
+                      {provedor.falhas > 0 && (
+                        <span className="text-destructive"> · {provedor.falhas} falha{provedor.falhas > 1 ? 's' : ''}</span>
+                      )}
+                    </td>
+                    <td className={cn('py-1.5 px-2 text-right', corDaTaxa(provedor.disponibilidade))}>
+                      {provedor.disponibilidade === null ? '—' : `${provedor.disponibilidade}%`}
+                    </td>
+                    <td className="py-1.5 px-2 text-right text-muted-foreground">
+                      {provedor.p50 === null ? 'sem medição' : `${provedor.p50}ms · ${provedor.p95}ms`}
+                    </td>
+                    <td className={cn('py-1.5 pl-2 text-right', provedor.fallbacks > 0 ? 'text-amber-500' : 'text-muted-foreground')}>
+                      {provedor.fallbacks}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         {/* Recent calls log */}
         <div className="space-y-1.5 max-h-48 overflow-y-auto">
           <p className="text-xs text-muted-foreground font-medium flex items-center gap-1.5">
             <TrendingUp className="w-3 h-3" /> Chamadas Recentes
           </p>
           {recentLogs.slice(0, 10).map(log => {
-            const providerType = (log.metadata as Record<string, unknown>)?.provider_type as string || 'lovable_ai';
+            const providerType = provedorDe(log);
             const isFallback = log.status === 'fallback';
             return (
               <div
