@@ -1,6 +1,6 @@
 # LGPD-2 — Exportação/portabilidade e exclusão a pedido do titular
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: PARCIAL (12/12/2026 — implementado no código; aguarda a migration em produção)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.8 LGPD, backup, observabilidade e segurança operacional
 
@@ -38,3 +38,20 @@ Nenhuma registrada.
 
 - Função de exportação + SLA 15 dias
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+Implementado nesta rodada, ponta a ponta:
+
+- Migration `supabase/migrations/20261212180000_lgpd2_portabilidade_e_exclusao_a_pedido.sql`
+  - tabela `contact_data_subject_requests` (pedido, prazo `due_at` de 15 dias, autor, decisão, trilha) com RLS de leitura só para gestão;
+  - `export_contact_data(p_contact_id)` — portabilidade em JSON (dados pessoais, notas e até 2.000 mensagens);
+  - `request_contact_erasure(p_contact_id, p_reason)` — registra o pedido **sem apagar nada**;
+  - `process_contact_data_subject_request(p_request_id, p_decision, p_decision_notes)` — gestor decide; `completed` anonimiza contato e mensagens no mesmo formato do expurgo por prazo da LGPD-1 (preserva FKs, histórico e contadores);
+  - tudo auditado em `audit_logs` (`lgpd.export`, `lgpd.erasure_requested`, `lgpd.erasure_completed`, `lgpd.erasure_rejected`).
+- Serviço `src/lib/lgpd/dataSubjectRequests.ts` (cast confinado porque `types.ts` só conhece a tabela depois da migration aplicada).
+- Hook `src/hooks/crm/useDataSubjectRequests.ts`.
+- Tela `src/components/inbox/contact-details/DataSubjectRequestsSection.tsx`, montada em `ContactDetails.tsx:178` com o valor `lgpd` em `sidebarSections.ts` (recolhida por padrão e fora de `DEFAULT_OPEN_SECTIONS`).
+- Testes `src/lib/lgpd/__tests__/dataSubjectRequests.test.ts` (5 casos: chamada do RPC, erro propagado, motivo da exclusão, decisão e filtro por contato).
+
+**Falta**: aplicar a migration em produção (DDL — regra 8: PR aberta aguardando o dono).
