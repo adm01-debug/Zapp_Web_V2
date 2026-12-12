@@ -51,3 +51,18 @@ Confirmado por evidência negativa explícita, não por ausência de busca:
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3871 --> - **Estado**: PARCIAL (12/12/2026 — implementado no código; aguarda a migration em produção)
+<!-- origem 3871 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+<!-- origem 3871 --> ## Reverificação 12/12/2026
+<!-- origem 3871 --> Implementado nesta rodada, ponta a ponta:
+<!-- origem 3871 --> - Migration `supabase/migrations/20261212180000_lgpd2_portabilidade_e_exclusao_a_pedido.sql`
+<!-- origem 3871 -->   - tabela `contact_data_subject_requests` (pedido, prazo `due_at` de 15 dias, autor, decisão, trilha) com RLS de leitura só para gestão;
+<!-- origem 3871 -->   - `export_contact_data(p_contact_id)` — portabilidade em JSON (dados pessoais, notas e até 2.000 mensagens);
+<!-- origem 3871 -->   - `request_contact_erasure(p_contact_id, p_reason)` — registra o pedido **sem apagar nada**;
+<!-- origem 3871 -->   - `process_contact_data_subject_request(p_request_id, p_decision, p_decision_notes)` — gestor decide; `completed` anonimiza contato e mensagens no mesmo formato do expurgo por prazo da LGPD-1 (preserva FKs, histórico e contadores);
+<!-- origem 3871 -->   - tudo auditado em `audit_logs` (`lgpd.export`, `lgpd.erasure_requested`, `lgpd.erasure_completed`, `lgpd.erasure_rejected`).
+<!-- origem 3871 --> - Serviço `src/lib/lgpd/dataSubjectRequests.ts` (cast confinado porque `types.ts` só conhece a tabela depois da migration aplicada).
+<!-- origem 3871 --> - Hook `src/hooks/crm/useDataSubjectRequests.ts`.
+<!-- origem 3871 --> - Tela `src/components/inbox/contact-details/DataSubjectRequestsSection.tsx`, montada em `ContactDetails.tsx:178` com o valor `lgpd` em `sidebarSections.ts` (recolhida por padrão e fora de `DEFAULT_OPEN_SECTIONS`).
+<!-- origem 3871 --> - Testes `src/lib/lgpd/__tests__/dataSubjectRequests.test.ts` (5 casos: chamada do RPC, erro propagado, motivo da exclusão, decisão e filtro por contato).
+<!-- origem 3871 --> **Falta**: aplicar a migration em produção (DDL — regra 8: PR aberta aguardando o dono).
