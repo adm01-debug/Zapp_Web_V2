@@ -6063,6 +6063,21 @@
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-7f774c7b14034aa5",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-f440b32e8c323651",
       "kind": "legacy",
       "files": [
