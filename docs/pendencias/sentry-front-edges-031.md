@@ -1,6 +1,6 @@
 # 031 — Sentry front + edges
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: BLOQUEADO (12/12/2026 — dependência nova + conta)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -38,3 +38,9 @@ decisão do dono
 
 - SDK, túnel, release tagging, breadcrumbs catalog.
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+Bloqueio técnico medido: **não existe nenhum pacote `@sentry/*` no `package.json`**. Só existe a tela de configuração `SentryIntegrationView.tsx`, que não instrumenta nada.
+
+Instrumentar front e edges de verdade exige dependência nova e um projeto/DSN Sentry (conta + custo) — aviso obrigatório antes de instalar, e regra 8 para o segredo.

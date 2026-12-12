@@ -1,6 +1,6 @@
 # CT-111 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: BLOQUEADO (12/12/2026 — decisão do dono)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - Pedido formal ao Singu
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+O item é documental: o pedido formal ao fornecedor Singu com os dados e filtros de que precisamos. Não há código a escrever. O material técnico que alimenta o pedido já existe em `docs/multiplix/ARQUITETURA.md`, `docs/multiplix/PERMISSOES.md`, `docs/multiplix/COMPONENTES.md` e `docs/handoffs/HANDOFF_MULTIPLIX_2026-10-08.md`.
+
+**Falta**: o dono definir o interlocutor na Singu e o escopo comercial do pedido — engenharia não decide o que pedir a um fornecedor.
