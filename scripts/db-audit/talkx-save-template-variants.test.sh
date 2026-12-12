@@ -20,7 +20,7 @@ psql_test() { docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U pos
 
 test_password='talkx_variants_test_only'
 container_name="talkx-variants-$RANDOM$RANDOM"
-cleanup() { if [[ "$container_name" =~ ^talkx-variants-[0-9]+$ ]]; then docker rm -f "$container_name" >/dev/null 2>&1 || true; fi; }
+cleanup() { if [[ "$container_name" =~ ^talkx-variants-[0-9]+$ ]]; then docker rm -f -v "$container_name" >/dev/null 2>&1 || true; fi; }
 trap cleanup EXIT INT TERM
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'

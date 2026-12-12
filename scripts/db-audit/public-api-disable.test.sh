@@ -9,7 +9,7 @@ postgres_image="${PUBLIC_API_DISABLE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-public-api-disable-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM
