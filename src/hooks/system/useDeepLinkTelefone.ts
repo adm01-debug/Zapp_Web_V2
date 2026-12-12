@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { ContactService } from '@/services/contact.service';
 import { openContactChat } from '@/lib/openContactChat';
 import { normalizarTelefoneBR, type MotivoTelefoneInvalido } from '@/lib/telefoneBR';
+import { criarContatoDoDeepLink } from '@/lib/deepLinkContato';
 import { log } from '@/lib/logger';
 
 /**
@@ -23,6 +24,12 @@ import { log } from '@/lib/logger';
  * a mensagem pronta (a cobrança do Finance, a abordagem de negociação do
  * Supply) sem o atendente redigitar.
  *
+ * `nome` (opcional) é o nome que a origem já conhece (o fornecedor do Supply, o
+ * cliente do Finance, o candidato do DP). Quando o telefone ainda não tem
+ * contato no Zapp, o contato é criado com esse nome — ou com o próprio número,
+ * se a origem não mandar nome — e a conversa abre em seguida. Sem isso o link
+ * morria em "cadastre o contato" para todo cliente ou fornecedor novo.
+ *
  * `origem` e `ref` são aceitos e apenas registrados em log — a atribuição do
  * atendimento à ordem/pedido de origem depende do evento `conversa.aberta` do
  * kit de eventos, que ainda não está neste repo.
@@ -40,11 +47,21 @@ const MENSAGEM_INVALIDO: Record<MotivoTelefoneInvalido, string> = {
   longo: 'O telefone do link tem dígitos demais.',
 };
 
+/** Por que o contato do telefone não pôde ser criado, em português de atendente. */
+const MENSAGEM_SEM_CONTATO: Record<'sem_conexao' | 'sem_perfil' | 'na_lixeira' | 'erro', string> = {
+  sem_conexao:
+    'Nenhuma conexão do WhatsApp está ativa — o contato não foi criado. Avise o admin para reconectar.',
+  sem_perfil: 'Seu perfil não foi encontrado — o contato não foi criado. Entre novamente no Zapp.',
+  na_lixeira:
+    'Este telefone pertence a um contato na lixeira. Restaure o contato para abrir a conversa.',
+  erro: 'Não foi possível criar o contato deste telefone.',
+};
+
 /** Tira os parâmetros do deep link da URL sem empilhar histórico. */
 function limparParams(): void {
   const url = new URL(window.location.href);
   if (!url.searchParams.has('telefone')) return;
-  for (const chave of ['telefone', 'origem', 'ref', 'texto']) url.searchParams.delete(chave);
+  for (const chave of ['telefone', 'origem', 'ref', 'texto', 'nome']) url.searchParams.delete(chave);
   window.history.replaceState(window.history.state, '', url.href);
 }
 
@@ -65,6 +82,7 @@ export function useDeepLinkTelefone(): void {
     const texto = (new URLSearchParams(window.location.search).get('texto') ?? '')
       .slice(0, TEXTO_MAX)
       .trim() || null;
+    const nome = (new URLSearchParams(window.location.search).get('nome') ?? '').trim() || null;
     limparParams();
 
     const normalizado = normalizarTelefoneBR(bruto);
@@ -94,8 +112,23 @@ export function useDeepLinkTelefone(): void {
       // um `5511987654321` de outro DDD que o contenha como sufixo).
       const exato = (data ?? []).find((c) => c.phone === chave);
       if (!exato) {
-        log.info('[deep-link-telefone] telefone sem contato', { chave, origem, ref });
-        toast.warning('Nenhum contato com este telefone. Cadastre o contato para abrir a conversa.');
+        log.info('[deep-link-telefone] telefone sem contato, criando', { chave, origem, ref });
+        const criacao = await criarContatoDoDeepLink(chave, nome);
+        if (!ativo) return;
+        if (!criacao.ok) {
+          log.warn('[deep-link-telefone] contato não criado', { chave, origem, ref, motivo: criacao.motivo });
+          toast.error(MENSAGEM_SEM_CONTATO[criacao.motivo]);
+          return;
+        }
+        if (criacao.criado) toast.success('Contato criado para este telefone.');
+        log.info('[deep-link-telefone] abrindo conversa do contato criado', {
+          contactId: criacao.contactId,
+          origem,
+          ref,
+          criado: criacao.criado,
+          comTexto: texto !== null,
+        });
+        openContactChat(criacao.contactId, texto);
         return;
       }
       log.info('[deep-link-telefone] abrindo conversa', {
