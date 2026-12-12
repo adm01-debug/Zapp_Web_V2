@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5958e7b1cf` · branch `main` · 2026-12-12 07:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53d86e6bbc` · branch `main` · 2026-12-12 12:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -233,7 +233,7 @@
 | `talkx_template_versions` | enabled | authenticated: auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.talkx_templates template WHERE template.id = talkx_template_versions | — | — | — |
 | `talkx_templates` | enabled | public: auth.uid() IS NOT NULL | public: created_by = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1) | public: created_by = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1) OR public.is_admin_or_supervisor(auth.uid()) | public: created_by = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1) OR public.is_admin_or_supervisor(auth.uid()) |
 | `talkx_test_send_claims` | enabled | — | — | — | — |
-| `talkx_test_sends` | enabled | authenticated: auth.uid() = created_by OR auth.uid() IN (SELECT id FROM public.profiles WHERE role = 'admin')<br>service_role: true | service_role: true | service_role: true | service_role: true |
+| `talkx_test_sends` | enabled | service_role: true<br>authenticated: (SELECT auth.uid()) = created_by OR public.is_admin((SELECT auth.uid())) | service_role: true | service_role: true | service_role: true |
 | `team_chat_media_acl_r2_db_020_rb` | enabled | — | — | — | — |
 | `team_conversation_members` | enabled | authenticated: public.is_team_conversation_member(auth.uid(), team_conversation_members.conversation_id) | authenticated: public.can_insert_team_conversation_member( team_conversation_members.conversation_id, team_conversation_members.profile_id,  | authenticated: profile_id = public.current_profile_id() | authenticated: ( profile_id = public.current_profile_id() OR public.is_admin_or_supervisor(auth.uid()) ) AND NOT public.is_last_team_convers |
 | `team_conversations` | enabled | authenticated: public.is_team_conversation_member(auth.uid(), id) OR created_by = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth | authenticated: created_by = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1) | authenticated: created_by = public.current_profile_id() | authenticated: created_by = current_profile_id() OR is_admin_or_supervisor(auth.uid()) |

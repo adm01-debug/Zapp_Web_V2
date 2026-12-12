@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5958e7b1cfbcb33d1a6c9b26d64690ed2f1a4218",
+  "sha": "53d86e6bbc3793403a9900a57571e78befe3c98e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-12 07:13 UTC",
-  "files_total": 15247,
-  "code_files": 8732,
-  "code_lines": 1319719
+  "generated_at": "2026-12-12 12:20 UTC",
+  "files_total": 15248,
+  "code_files": 8733,
+  "code_lines": 1319750
  },
  "version": "1.3.2",
- "facts_hash": "8d650009302f9eca",
+ "facts_hash": "d03eb2de0a30e71e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3176,
+   ".sql": 3177,
    ".tsx": 2689,
    ".ts": 2228,
    ".mjs": 512,
@@ -24467,16 +24467,6 @@
     "src": "supabase/migrations/20261009090603_sec_y25_01_insert_alvo.sql"
    },
    {
-    "name": "talkx_test_sends_owner_admin_read",
-    "table": "talkx_test_sends",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = created_by OR auth.uid() IN (SELECT id FROM public.profiles WHERE role = 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261009120000_talkx_test_sends.sql"
-   },
-   {
     "name": "talkx_test_sends_service_role_write",
     "table": "talkx_test_sends",
     "cmd": "ALL",
@@ -26235,6 +26225,16 @@
     "using": "exists ( select 1 from public.talkx_segments s where s.id = talkx_segment_count_history.segment_id and ( s.created_by = (select p.id from public.profiles p where p.user_id = auth.uid() limit 1) or public.is_admin_or_supervisor(auth.uid()) ) )",
     "check": "",
     "src": "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql"
+   },
+   {
+    "name": "talkx_test_sends_owner_admin_read",
+    "table": "talkx_test_sends",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = created_by OR public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql"
    },
    {
     "name": "copilot_sessions_supervisor_select",
@@ -52281,6 +52281,7 @@
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
+   "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
    "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
@@ -85524,8 +85525,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1268,
-   "lines": 133525,
+   "files": 1269,
+   "lines": 133556,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -255910,16 +255911,6 @@
     "src": "supabase/migrations/20261009090603_sec_y25_01_insert_alvo.sql"
    },
    {
-    "name": "talkx_test_sends_owner_admin_read",
-    "table": "talkx_test_sends",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = created_by OR auth.uid() IN (SELECT id FROM public.profiles WHERE role = 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261009120000_talkx_test_sends.sql"
-   },
-   {
     "name": "talkx_test_sends_service_role_write",
     "table": "talkx_test_sends",
     "cmd": "ALL",
@@ -257678,6 +257669,16 @@
     "using": "exists ( select 1 from public.talkx_segments s where s.id = talkx_segment_count_history.segment_id and ( s.created_by = (select p.id from public.profiles p where p.user_id = auth.uid() limit 1) or public.is_admin_or_supervisor(auth.uid()) ) )",
     "check": "",
     "src": "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql"
+   },
+   {
+    "name": "talkx_test_sends_owner_admin_read",
+    "table": "talkx_test_sends",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = created_by OR public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql"
    },
    {
     "name": "copilot_sessions_supervisor_select",
@@ -284113,8 +284114,8 @@
    "talkx_test_sends": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: auth.uid() = created_by OR auth.uid() IN (SELECT id FROM public.profiles WHERE role = 'admin')",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: (SELECT auth.uid()) = created_by OR public.is_admin((SELECT auth.uid()))"
     ],
     "INSERT": [
      "service_role: true"
@@ -459416,6 +459417,10 @@
    "path": "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
    "lines": 114
   },
+  "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql": {
+   "path": "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
+   "lines": 31
+  },
   "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql": {
    "path": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "lines": 141,
@@ -463529,10 +463534,19 @@
   }
  },
  "git": {
-  "sha": "5958e7b1cfbcb33d1a6c9b26d64690ed2f1a4218",
+  "sha": "53d86e6bbc3793403a9900a57571e78befe3c98e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "53d86e6b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)",
+    "files": [
+     "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql"
+    ]
+   },
    {
     "sha": "5958e7b1",
     "date": "2026-12-11",
@@ -464236,33 +464250,6 @@
      "scripts/automation.config.json",
      "scripts/db-audit/sla-alert-events-servidor.test.sh"
     ]
-   },
-   {
-    "sha": "622be10c",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore(docs): reverifica 143 itens P1/P2 de pendencias, corrige 22 desatualizados (#3796)",
-    "files": [
-     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
-     "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
-     "docs/pendencias/bota-es-enquete-no-template-x096.md",
-     "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
-     "docs/pendencias/capacidade-configurada-dash078.md",
-     "docs/pendencias/checagens-de-lana-amento-no-servidor-x120.md",
-     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
-     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
-     "docs/pendencias/conversa-direta-sem-duplicar-f29.md",
-     "docs/pendencias/conversa-direta-sem-duplicar-tc002.md",
-     "docs/pendencias/departments-whatsapp-api-key-em-texto-puro-l11.md",
-     "docs/pendencias/detalhes-do-arquivo-apa-s-trocar-de-item-r2inb060.md",
-     "docs/pendencias/documentaa-a-o-dentro-do-app-c17.md",
-     "docs/pendencias/e2e-fluxo-de-mensagens-runbook-sl149.md",
-     "docs/pendencias/e2e-team-chat-f94.md",
-     "docs/pendencias/e2e-team-chat-tc88.md",
-     "docs/pendencias/e2e-telefonia-y11.md",
-     "docs/pendencias/e2e-wizard-advances-to-step-2-vermelho-tl001.md",
-     "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md"
-    ]
    }
   ],
   "hot_files": [
@@ -464299,23 +464286,7 @@
     2
    ],
    [
-    "docs/pendencias/departments-whatsapp-api-key-em-texto-puro-l11.md",
-    2
-   ],
-   [
-    "docs/pendencias/e2e-team-chat-f94.md",
-    2
-   ],
-   [
-    "docs/pendencias/e2e-team-chat-tc88.md",
-    2
-   ],
-   [
     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
-    2
-   ],
-   [
-    "docs/pendencias/e2e-telefonia-y11.md",
     2
    ],
    [
@@ -464335,16 +464306,32 @@
     2
    ],
    [
-    "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
-    2
-   ],
-   [
-    "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
-    2
-   ],
-   [
     "docs/DB-INVENTORY.md",
     2
+   ],
+   [
+    "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
+    1
+   ],
+   [
+    "scripts/ci/sla-autoria-evento.unit.mjs",
+    1
+   ],
+   [
+    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+    1
+   ],
+   [
+    "scripts/db-audit/dash021-desfecho-resolucao.test.sh",
+    1
+   ],
+   [
+    "src/components/dashboard/SLAMetricsDashboard.tsx",
+    1
+   ],
+   [
+    "src/components/sla/SLACharts.tsx",
+    1
    ]
   ]
  }

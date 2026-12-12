@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5958e7b1cfbcb33d1a6c9b26d64690ed2f1a4218",
+  "commit": "53d86e6bbc3793403a9900a57571e78befe3c98e",
   "branch": "main",
-  "data_commit": "2026-12-12T02:27:03Z",
+  "data_commit": "2026-12-12T08:28:40Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "53d86e6b",
+    "data": "2026-12-12",
+    "assunto": "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)"
+   },
    {
     "sha": "5958e7b1",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "8f0ffce5",
     "data": "2026-12-11",
     "assunto": "docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)"
-   },
-   {
-    "sha": "cf6689c6",
-    "data": "2026-12-11",
-    "assunto": "fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)"
    }
   ],
-  "arquivos_mudados_7d": 1640,
+  "arquivos_mudados_7d": 1638,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15398,
+  "arquivos_total": 15399,
   "arquivos_codigo": 5583,
   "linhas_codigo": 1024638,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 606,
   "edge_functions": 96,
   "tabelas": 238,
-  "migrations": 1268,
+  "migrations": 1269,
   "cron_jobs": 52,
   "testes": 3083,
   "workflows": 26,
