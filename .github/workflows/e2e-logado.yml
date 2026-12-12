@@ -125,11 +125,18 @@ jobs:
       - name: 📦 Install dependencies
         run: bun install --frozen-lockfile --ignore-scripts
 
+      # `packages.microsoft.com` responde 403 de forma intermitente e reprovava o
+      # `apt-get update` inteiro (exit 100) antes de qualquer teste rodar — 3 dos 12
+      # runs da main em 12/12/2026 caíram assim, com o alerta abrindo issue de 0
+      # teste quebrado. As ferramentas vêm do arquivo Ubuntu; mirror de terceiro não
+      # decide o resultado da suíte. A garantia passa a ser a presença real delas.
       - name: Preparar ferramentas TLS antes de gerar certificados ou credenciais
         run: |
           set -euo pipefail
-          sudo apt-get update
+          sudo apt-get update -o Acquire::Retries=3 ||
+            echo "::warning::apt-get update incompleto (mirror de terceiro); seguindo com o arquivo Ubuntu"
           sudo apt-get install --no-install-recommends -y openssl libnss3-tools
+          command -v openssl certutil
 
       # O GHCR anônimo compartilha cota por IP entre runners hospedados e pode
       # responder toomanyrequests no pull das imagens pinadas. O token do próprio

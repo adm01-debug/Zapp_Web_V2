@@ -186,7 +186,7 @@ for (const [id, job, controllerId] of [['bootstrap-login', login, 'bootstrap'], 
     assert.equal(nestedValue(setup, 'with', 'bun-version'), '1.4.0');
     assert.equal(nestedValue(cache, 'with', 'path'), '~/.bun/install/cache');
     assert.match(runOf(install), /bun install --frozen-lockfile --ignore-scripts/);
-    assert.match(runOf(tls), /sudo apt-get update\n.*sudo apt-get install --no-install-recommends -y openssl libnss3-tools/);
+    assert.match(runOf(tls), /sudo apt-get update -o Acquire::Retries=3[\s\S]*sudo apt-get install --no-install-recommends -y openssl libnss3-tools(?: iproute2)?[\s\S]*command -v openssl certutil/);
     assert.ok(steps.indexOf(setup) < steps.indexOf(cache));
     assert.ok(steps.indexOf(cache) < steps.indexOf(install));
     assert.ok(steps.indexOf(install) < steps.indexOf(controller));
