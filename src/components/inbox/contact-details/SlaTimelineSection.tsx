@@ -165,13 +165,13 @@ function shortDateTime(iso: string): string {
   return Number.isFinite(at.getTime()) ? DT_FORMAT.format(at) : '—';
 }
 
-/** Linha de apoio: duração consumida contra o prazo; sem desfecho, o prazo; sem nada, o instante. */
-function detailLine(milestone: SlaMilestone): string {
+/** Linha de apoio: duração consumida contra o prazo; sem desfecho, o prazo; sem nada, nada. */
+function detailLine(milestone: SlaMilestone): string | null {
   if (milestone.durationMs !== null && milestone.limitMinutes !== null) {
     return `${formatSlaDuration(milestone.durationMs)} de ${milestone.limitMinutes}min`;
   }
   if (milestone.deadlineAt) return `prazo ${shortDateTime(milestone.deadlineAt)}`;
-  return shortDateTime(milestone.at);
+  return null;
 }
 
 export function SlaTimelineSection({ contactId, index }: SlaTimelineSectionProps) {
@@ -386,7 +386,7 @@ export function SlaTimelineSection({ contactId, index }: SlaTimelineSectionProps
                   key={milestone.id}
                   data-testid={`sla-milestone-${milestone.id}`}
                   data-motion={reduceMotion ? 'reduced' : 'full'}
-                  className="relative z-10 flex h-14 items-start gap-2.5"
+                  className="relative z-10 flex min-h-14 items-start gap-2.5"
                   initial={reduceMotion ? false : 'hidden'}
                   animate="visible"
                   variants={ITEM_VARIANTS}
@@ -415,15 +415,15 @@ export function SlaTimelineSection({ contactId, index }: SlaTimelineSectionProps
                         </span>
                       )}
                     </div>
-                    <div className="truncate text-3xs text-muted-foreground">{`${shortDateTime(milestone.at)} · ${detailLine(milestone)}`}</div>
-                    {milestone.note && (
-                      <div
-                        data-testid={`sla-note-${milestone.id}`}
-                        className="truncate text-3xs text-muted-foreground"
-                      >
-                        {`Motivo: ${MOTIVO_LABEL[milestone.note] ?? milestone.note}`}
-                      </div>
-                    )}
+                    <div data-testid={`sla-detail-${milestone.id}`} className="truncate text-3xs text-muted-foreground">
+                      {[
+                        shortDateTime(milestone.at),
+                        detailLine(milestone),
+                        milestone.note ? `Motivo: ${MOTIVO_LABEL[milestone.note] ?? milestone.note}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </div>
                   </div>
                 </motion.li>
               ))}
