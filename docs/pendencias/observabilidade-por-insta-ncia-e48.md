@@ -1,6 +1,6 @@
 # E48 — Observabilidade por instância
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 
@@ -15,8 +15,12 @@ Observabilidade por instância.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Painel de volume/erros
 - **Existe hoje** (evidência da auditoria): Logs por instance_id existem
-- **Falta**: Painel
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — o painel por instância existe (verificado 12/12/2026).
+- **Nota**: `src/components/monitoring/MonitoringHealthLogs.tsx` tem filtro por instância (lista de `instance_id`
+  únicos, linha 36) além de status e busca; `src/components/monitoring/hooks/useMonitoringData.ts` agrupa os logs
+  por `instance_id` (linha 27) e devolve, por instância, `lastError`/uptime (linhas 34-38) para o painel de
+  monitoramento. Volume e erros por instância ficam visíveis na mesma tela.
+- **Verificação byte-a-byte**: feita em 12/12/2026 — os dois arquivos acima existem e estão ligados ao `EvolutionMonitoringDashboard`/`DiagnosticsView`; nenhum agrupamento usa índice posicional, tudo deriva de `instance_id`.
 
 ## Camadas afetadas
 
