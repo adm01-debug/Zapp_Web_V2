@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1f247fac297859eb889968bb06267346f25d288c` (2026-12-11T22:45:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ebbb3203d75a66e874944e0d3ae741ce63642052` (2026-12-11T23:30:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102233 nós · 174175 arestas · 9208 comunidades · grafo do commit `1f247fac`
+- 102233 nós · 174175 arestas · 9208 comunidades · grafo do commit `ebbb3203`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), react (1388), lucide-react (1042), framer-motion (1000), cn (894), vitest (884), chat.ts (729), DashboardView.tsx (620), ref_node_assert (541), validation.ts (502), ref_node_fs (484), message-delivery/index.ts (467)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -451,7 +451,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/send-scheduled-report/index.ts (9)
 - supabase/schema-manifest.json (9)
 - .github/workflows/ci.yml (8)
-- scripts/db-audit/grants-baseline.json (8)
+- scripts/db-audit/dashboard-rls-authorization.test.sh (8)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `ebbb3203` fix(scripts): testes removem o banco junto com o container (#3831)
 - 2026-12-11 `1f247fac` docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)
 - 2026-12-11 `41463c82` docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)
 - 2026-12-11 `82252059` test(dashboard): axe color-contrast nas 9 abas em claro/escuro (DASH-089) (#3809)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `d0797482` docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)
 - 2026-12-11 `b04e1a65` docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)
 - 2026-12-11 `564698a6` docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)
-- 2026-12-11 `a717b840` test(e2e): axe na tela ociosa de Telefonia (T84) (#3806)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

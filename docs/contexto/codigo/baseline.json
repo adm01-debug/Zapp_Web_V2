@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1f247fac297859eb889968bb06267346f25d288c",
+  "commit": "ebbb3203d75a66e874944e0d3ae741ce63642052",
   "branch": "main",
-  "data_commit": "2026-12-11T22:45:22Z",
+  "data_commit": "2026-12-11T23:30:49Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ebbb3203",
+    "data": "2026-12-11",
+    "assunto": "fix(scripts): testes removem o banco junto com o container (#3831)"
+   },
    {
     "sha": "1f247fac",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "00b1ec15",
     "data": "2026-12-10",
     "assunto": "feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil) (#3761)"
-   },
-   {
-    "sha": "118cbf33",
-    "data": "2026-12-10",
-    "assunto": "feat(talkx): agenda histórico da biblioteca e prévia do universo CRM 360 (#3758)"
    }
   ],
-  "arquivos_mudados_7d": 1409,
+  "arquivos_mudados_7d": 1634,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -254,6 +254,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 8
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 7
    },
    {
