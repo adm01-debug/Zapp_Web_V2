@@ -110,6 +110,32 @@ Deno.test("três sugestões válidas continuam sendo o resultado normal (200)", 
   assertEquals(seen[0].functionName, "ai-suggest-reply");
   // IA-048: e volta no corpo, para o cliente descartar resposta de outro contexto.
   assertEquals(body.requestId, REQUEST_ID);
+  // IA-074: a conferência roda para toda sugestão e volta no corpo, uma entrada
+  // por sugestão. Aqui nada é promessa: "saiu para entrega" é fato, não prazo.
+  assertEquals(body.promises.length, 3);
+  assertEquals(body.promises[0].tipo, "direct");
+  assertEquals(body.promises.map((p: { unverified: string[] }) => p.unverified), [[], [], []]);
+});
+
+Deno.test("IA-074: promessa sem fonte autorizada volta marcada como não confirmada (200)", async () => {
+  const { generate } = fakeProvider(JSON.stringify({
+    suggestions: [
+      { type: "direct", text: "João, tenho em estoque e entrego amanhã.", emoji: "✓", source: null },
+      { type: "empathetic", text: "João, entendo a espera.", emoji: "💬", source: null },
+      { type: "followup", text: "João, consigo um desconto para você. Posso fechar?", emoji: "❓", source: null },
+    ],
+  }));
+  const res = await handleAiSuggestReply(
+    pedido(corpo({ requestId: REQUEST_ID })),
+    { ...SEM_DONO, generate },
+  );
+
+  assertEquals(res.status, 200);
+  const body = await res.json();
+  // Sem fonte autorizada para `suggest_reply`, nada de promessa dada como certa.
+  assertEquals(body.promises[0].unverified, ["estoque", "entrega"]);
+  assertEquals(body.promises[1].unverified, []);
+  assertEquals(body.promises[2].unverified, ["desconto"]);
 });
 
 const FORMAS_INVALIDAS: Array<[string, string]> = [
