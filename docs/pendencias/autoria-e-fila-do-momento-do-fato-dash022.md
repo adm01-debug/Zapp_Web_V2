@@ -1,6 +1,6 @@
 # DASH-022 — Autoria e fila do momento do fato
 
-- **Estado**: PARCIAL (reverificado em 09/12/2026)
+- **Estado**: IMPLEMENTADO (reverificado em 12/12/2026)
 - **Reverificado (09/12/2026)**: `src/hooks/sla/useSLAMetrics.ts:103,129` já usa a RPC `sla_first_response_metrics` (`supabase/migrations/20261204091000_dash031_sla_metricas_agregadas.sql`) e não lê mais `contacts.assigned_to`; migrations `20261129170000`, `20261204091000` e `20261206234500` estão no ledger.
   Defeito: o filtro de evento (`20261204091000...sql:53`, `20261129170000...sql:55`, `20261206234500...sql:54`) usa `('agent','transfer','queue_transfer','transfer_to_human')`, mas `trg_log_assignment_change` (`20260409100431_b1be1682-6494-4659-a9f4-6290237840fc.sql:43-60`) grava `assign`, `unassign`, `transfer` e `queue_transfer`; `agent` e `transfer_to_human` não existem e `assign` fica de fora, então a autoria cai no dono atual. Coberto por outra PR.
   Eixo fila: `sla_first_response_by_actor` devolve `queue_id`, mas nenhuma tela o consome. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
@@ -17,8 +17,8 @@ Autoria e fila do momento do fato.
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Não usar assigned_to atual
-- **Existe hoje** (evidência da auditoria): SLA por agente usa contacts.assigned_to atual (useSLAMetrics.ts:93,128)
-- **Falta**: Fatos com autor/fila do evento
+- **Existe hoje** (evidência da auditoria): SLA por agente usa contacts.assigned_to atual (useSLAMetrics.ts:93,128) — **desatualizado**: a tela não lê mais `assigned_to`; `useSLAMetrics.ts:129` documenta que a autoria vem da RPC, resolvida no instante do fato.
+- **Falta**: nada. Autoria pelo evento entregue (`20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql`, aplicada em produção) e o eixo fila tem consumidor na PR #3841 (`useSLAMetrics.byQueue` + `SLAQueueTable`).
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
