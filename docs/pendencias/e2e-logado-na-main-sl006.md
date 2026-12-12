@@ -13,6 +13,12 @@
   cravados em `scripts/e2e-isolated/routine-ownership.mjs`. Corrigido na PR #3535. Este item só
   volta a ser "pronto" com um run verde do `e2e-logado.yml` na `main` depois daquele merge.
 
+- **Atualização 12/12/2026**: o `restore-versioned-routine-owners` não é mais o bloqueio — 9 dos
+  12 runs da `main` em 11–12/12 ficaram verdes. As 3 vermelhas (48941148835, 48909664603,
+  48898447704) caíram no `apt-get update` com 403 do `packages.microsoft.com`, antes de qualquer
+  teste. Correção na **PR #3867**. A suíte agora roda; falta apenas a sequência de 5 verdes que o
+  critério de aceite exige.
+
 
 - **Evidência (28/11/2026)**: o workflow `e2e-logado.yml` acumulou 6+ execuções `success` seguidas na `main` entre 26 e 28/11.
 
