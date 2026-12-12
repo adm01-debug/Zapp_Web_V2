@@ -30,10 +30,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { BookOpen, Plus, Edit, Trash2, AlertCircle } from 'lucide-react';
+import { BookOpen, Plus, Edit, Trash2, AlertCircle, History } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Json } from '@/integrations/supabase/types';
+import { PlaybookHistoryDialog } from './PlaybookHistoryDialog';
 
 interface PlaybookStep {
   order: number;
@@ -71,6 +72,8 @@ export function PlaybooksManager() {
   const [selectedPlaybook, setSelectedPlaybook] = useState<Playbook | null>(null);
   const [viewPlaybook, setViewPlaybook] = useState<Playbook | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Playbook | null>(null);
+  const [historyPlaybook, setHistoryPlaybook] = useState<Playbook | null>(null);
+  const [trashOpen, setTrashOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   // Trava síncrona: o clique duplo dispara dois handlers antes de o React
@@ -275,6 +278,9 @@ export function PlaybooksManager() {
                         </div>
                       </div>
                       <div className="flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
+                        <Button variant="ghost" size="icon" className="w-7 h-7" onClick={() => setHistoryPlaybook(pb)} aria-label="Histórico do playbook">
+                          <History className="w-3 h-3" />
+                        </Button>
                         <Button variant="ghost" size="icon" className="w-7 h-7" onClick={() => openEdit(pb)} aria-label="Editar playbook">
                           <Edit className="w-3 h-3" />
                         </Button>
@@ -290,6 +296,33 @@ export function PlaybooksManager() {
           </div>
         ))
       )}
+
+      {!loading && !loadError && (
+        <button
+          type="button"
+          className="text-xs text-muted-foreground underline-offset-2 hover:underline"
+          onClick={() => setTrashOpen(true)}
+        >
+          Playbooks excluídos
+        </button>
+      )}
+
+      {historyPlaybook && (
+        <PlaybookHistoryDialog
+          mode="historico"
+          open
+          onOpenChange={open => { if (!open) setHistoryPlaybook(null); }}
+          playbook={historyPlaybook}
+          onRestored={loadPlaybooks}
+        />
+      )}
+      <PlaybookHistoryDialog
+        mode="lixeira"
+        open={trashOpen}
+        onOpenChange={setTrashOpen}
+        existingIds={playbooks.map(p => p.id)}
+        onRestored={loadPlaybooks}
+      />
 
       {/* View Playbook Dialog */}
       <Dialog open={!!viewPlaybook} onOpenChange={() => setViewPlaybook(null)}>
@@ -394,6 +427,16 @@ export function PlaybooksManager() {
             </div>
           </div>
           <DialogFooter>
+            {selectedPlaybook && (
+              <Button
+                variant="ghost"
+                className="sm:mr-auto"
+                onClick={() => { setDialogOpen(false); setHistoryPlaybook(selectedPlaybook); }}
+              >
+                <History className="w-4 h-4 mr-2" />
+                Histórico
+              </Button>
+            )}
             <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancelar</Button>
             <Button onClick={save} disabled={saving}>{saving ? 'Salvando...' : 'Salvar'}</Button>
           </DialogFooter>
