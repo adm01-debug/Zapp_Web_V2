@@ -25,7 +25,7 @@ migration_motor="$repo_root/supabase/migrations/20261205220000_x100_motor_le_whi
 postgres_image="${X100_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="x100-motor-whitelist-test-$$"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 pass() { printf 'PASS: %s\n' "$1"; }

@@ -39,7 +39,7 @@ tmp_dir="$(mktemp -d)"
 
 cleanup() {
   local c
-  for c in "${containers[@]}"; do docker rm -f "$c" >/dev/null 2>&1 || true; done
+  for c in "${containers[@]}"; do docker rm -f -v "$c" >/dev/null 2>&1 || true; done
   rm -rf "$tmp_dir"
 }
 trap cleanup EXIT INT TERM
@@ -52,7 +52,7 @@ start_postgres() {
   # container reiniciar. So o bootstrap e retentado; falha de assercao nunca.
   local attempt
   for attempt in 1 2 3; do
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD=talkx_n102_acl_test_only "$postgres_image" >/dev/null; then
       printf 'WARN: PostgreSQL container failed to start (attempt %s/3)\n' "$attempt" >&2
       continue

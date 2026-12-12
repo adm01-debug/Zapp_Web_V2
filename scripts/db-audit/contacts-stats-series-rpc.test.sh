@@ -14,7 +14,7 @@ migration="$(grep -rlF 'contacts_stats_series(boolean)' "$repo_root/supabase/mig
 fail() { printf '[FALHA] %s\n' "$1" >&2; exit 1; }
 pass() { printf '[PASS] %s\n' "$1"; }
 cid="contacts-stats-series-rpc-$RANDOM$RANDOM"
-cleanup() { [[ "$cid" =~ ^contacts-stats-series-rpc-[0-9]+$ ]] && docker rm -f "$cid" >/dev/null 2>&1 || true; }
+cleanup() { [[ "$cid" =~ ^contacts-stats-series-rpc-[0-9]+$ ]] && docker rm -f -v "$cid" >/dev/null 2>&1 || true; }
 trap cleanup EXIT INT TERM
 psql_exec() { docker exec -i "$cid" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
 psql_val()  { docker exec "$cid" psql -X -Atq -v ON_ERROR_STOP=0 -U postgres -d postgres -c "$1" 2>&1 || true; }

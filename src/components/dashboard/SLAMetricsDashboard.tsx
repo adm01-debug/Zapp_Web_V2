@@ -43,7 +43,9 @@ export function SLAMetricsDashboard() {
       rate: days.map((d) => Math.round(d.slaRate)),
       // R2-SLA-001: denominador = conversa com desfecho de 1ª resposta (avaliada). Antes era
       // `totalConversations - totalBreaches`, que contava a pendente como "no prazo".
-      onTime: days.map((d) => Math.max(d.evaluatedConversations - d.totalBreaches, 0)),
+      // DASH-021: a violação de resolução é contada no dia do fechamento, não no da abertura —
+      // por isso o "no prazo" usa só a 1ª resposta, senão conversa de outro dia vazaria aqui.
+      onTime: days.map((d) => Math.max(d.evaluatedConversations - d.firstResponseBreaches, 0)),
       breached: days.map((d) => d.totalBreaches),
       total: days.map((d) => d.totalConversations),
     };

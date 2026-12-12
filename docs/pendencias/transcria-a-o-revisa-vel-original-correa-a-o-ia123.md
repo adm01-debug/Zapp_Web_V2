@@ -15,7 +15,7 @@ Transcrição revisável (original + correção).
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Versão original preservada
 - **Existe hoje** (evidência da auditoria): Nenhuma tabela/coluna de correção (grep vazio)
-- **Falta**: Modelo de dados + UI
+- **Falta**: Modelo de dados + UI (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: messages só tem transcription/transcription_status/transcribed_at, nenhuma coluna/tabela de versão original ou correção; nenhuma UI de edição. Item-gêmeo sob o mesmo ID IA-123 (transcria-a-o-revisa-vel-ia123.md) pede escopo DIFERENTE e mais amplo (original+correções+timestamps) — decisão do dono sobre modelo de dados (histórico versionado?), permissão (quem corrige?) e UX (visível ao contato no WhatsApp ou só interno?), com risco explícito de perda de dado se mal desenhado.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

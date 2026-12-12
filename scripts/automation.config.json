@@ -79,6 +79,21 @@
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-a10908d650b0201d",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/dash021-desfecho-resolucao.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/dash021-desfecho-resolucao.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "rb007-promo-tarefas-vendor",
       "kind": "test",
       "files": [
@@ -127,6 +142,22 @@
         "manual"
       ],
       "reason": "Guarda da regra do CSAT: a nota 1..5 a um convite aberto nao reabre a conversa; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "sla-autoria-evento",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/sla-autoria-evento.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/sla-autoria-evento.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda do DASH-022: a última migration das RPCs de SLA de 1ª resposta mantém a autoria pelo evento de atribuição; roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
     },
     {
       "id": "x051-guarda-kit",

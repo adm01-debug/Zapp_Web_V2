@@ -22,9 +22,9 @@ ruim() { echo "  [FALHOU] $*"; FALHAS=$((FALHAS+1)); }
 command -v docker >/dev/null || { echo "docker ausente"; exit 2; }
 [[ -f "$MIG" ]] || { echo "migration nao encontrada: $MIG"; exit 2; }
 
-docker rm -f "$NAME" >/dev/null 2>&1 || true
+docker rm -f -v "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" -e POSTGRES_PASSWORD=teste -e POSTGRES_DB=teste "$IMG" >/dev/null
-trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
+trap 'docker rm -f -v "$NAME" >/dev/null 2>&1 || true' EXIT
 
 consec=0
 for _ in $(seq 1 90); do
