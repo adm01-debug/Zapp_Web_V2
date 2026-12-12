@@ -38,3 +38,10 @@ Nenhuma registrada.
 
 - -53% a -66%
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+- A definição vigente de `search_contacts` é `supabase/migrations/20260930450000_contacts_include_legacy_filter.sql:54` e **ainda chama `public.can_edit_contact(...)` por linha**.
+- As tentativas anteriores de hoisting (`20260929780000_contacts_single_permission_predicate.sql`, `20260929810000_contacts_can_edit_contact_hoisted_params.sql`) foram sobrescritas pela migration de 30/09 — o ganho de −53% a −66% **não está na `main`**.
+- Implementação aberta: PR #3824 (`perf(banco): inlina predicado de visibilidade em search_contacts`), BEHIND, na fila de merge.
+- Continua **PARCIAL** até a #3824 entrar. Não reimplementar.
