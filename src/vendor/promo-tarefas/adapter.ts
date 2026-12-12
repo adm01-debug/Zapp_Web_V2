@@ -44,6 +44,18 @@ export interface LinhaTarefa {
   created_at: string;
   updated_at: string;
   contact?: WorkItemContact | null;
+  // RB-002 (A-01): colunas que só a fonte da tabela `tarefas` preenche; a de
+  // `conversation_tasks` continua sem elas (undefined == time único, sem SLA).
+  /** Quadro do time (`tarefa_quadros.id`). */
+  quadro_id?: string | null;
+  /** Coluna configurada do time (`tarefa_colunas.id`). */
+  coluna_id?: string | null;
+  /** Time dono da tarefa (`tarefas.time_id`); fila sem responsável quando `assigned_to` é vazio. */
+  time_id?: string | null;
+  /** SLA da regra, em horas úteis (`tarefas.sla_horas_uteis`). */
+  sla_horas_uteis?: number | null;
+  /** Campos que só a regra altera (`tarefas.campos_travados`); a UI trava a edição desses campos. */
+  campos_travados?: string[];
 }
 
 /** Colunas que o badge do menu lê. */

@@ -105,14 +105,6 @@ export interface WorkItemInput {
   clientTaskId?: string | null;
 }
 
-/**
- * RES-4: o `status` não é editável por patch. Quem muda de coluna é a máquina de
- * estados (`move`), que valida destino, motivo de espera e limite de WIP. Tipar
- * o patch sem `status` impede que um chamador futuro o envie e a mudança
- * desapareça em silêncio (resíduo registrado na auditoria de 12/10).
- */
-export type UpdatePatch = Omit<Partial<WorkItemInput>, 'status'>;
-
 export interface MoveOpts {
   /** Posicao de destino (drag & drop). Persiste a ordem das duas colunas. */
   index?: number;
@@ -148,6 +140,15 @@ export function generateClientTaskId(): string | null {
   const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
   return typeof c?.randomUUID === 'function' ? c.randomUUID() : null;
 }
+
+/**
+ * Patch aceito por `update`: tudo do `WorkItemInput` MENOS `status`.
+ *
+ * Mudanca de coluna e exclusiva de `move()` (valida transicao, motivo de espera
+ * e WIP); antes o tipo prometia `status` e `toDbPatch`/`toItemPatch` o
+ * descartavam em silencio — quem passasse `status` achava que tinha movido.
+ */
+export type UpdatePatch = Omit<Partial<WorkItemInput>, 'status'>;
 
 /** Patch de `update` no vocabulario do banco (sem `status`: quem move e `move`). */
 function toDbPatch(patch: UpdatePatch): TaskUpdate {
@@ -337,9 +338,10 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
       patchCache((list) => list.map((i) => (i.id === id ? { ...i, ...itemPatch } : i)));
       return { snapshot };
     },
-    onError: (err: Error & { blocked?: string }, _vars, ctx) => {
+    onError: (err: Error & { blocked?: string; hint?: string }, _vars, ctx) => {
       if (ctx) rollback(ctx.snapshot);
       if (err.blocked === 'remind_in_past') toast.error('O horario do aviso ja passou');
+      else if (err.hint === 'prazo_travado') toast.error('So quem criou a tarefa ou o chefe do responsavel muda o prazo');
       else toast.error('Erro ao atualizar tarefa');
     },
     onSettled: () => invalidate(),

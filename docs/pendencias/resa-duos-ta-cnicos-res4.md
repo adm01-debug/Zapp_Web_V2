@@ -47,4 +47,14 @@ Nenhuma registrada.
 - **WIP não é global**: `countDoing(hook.items)` (`TasksModule.tsx:102`) conta só os itens do próprio usuário, que é o escopo de `useMyWorkItems` — não há contagem da carteira inteira.
 - **Mantido de propósito**: `useMyWorkItemsBadge` (`useMyWorkItems.ts:625`) é alias de compat documentado ("consumidores que só precisam do número") reexportado por `src/vendor/promo-tarefas/index.ts:51` e `useMyTasks.ts:2` — é contrato público do pacote vendorizado, não resíduo.
 - **Caminhos do ledger desatualizados**: o módulo migrou para `src/vendor/promo-tarefas/` na #3717 (RB-007); `Contact360Helpers.tsx` vive em `src/components/inbox/contact-details/`.
-- **Verificado**: `bun run typecheck` exit 0 (`tsc -b --force`); `bunx vitest run src/vendor/promo-tarefas/components/tasks src/vendor/promo-tarefas/hooks/tasks` → 62 arquivos, 686 testes passando.
+- **Verificado**: `bun run typecheck` exit 0 (`tsc -b --force`); `bunx vitest run src/vendor/promo-tarefas` → 71 arquivos, 790 testes passando.
+
+## Correção de curso 12/12/2026 — mudança foi para o repositório-fonte
+
+A primeira versão desta branch editou os três arquivos **dentro** de `src/vendor/promo-tarefas`, o que o contrato `scripts/check-promo-tarefas.mjs` reprova (`TasksModule.tsx: editado`, `WorkItemSheet.tsx: editado`, `useMyWorkItems.ts: editado`) — a cópia vendorizada só muda pelo `vendor-sync`. O `UpdatePatch` e a remoção do import morto foram levados para `adm01-debug/promo-tarefas` (PR #36, versão **0.15.4**) e a branch passou a receber a cópia nova, sem edição local:
+
+- `node scripts/vendor-sync.mjs <worktree> --pastas=src` → `versão 0.15.4 (5384e79)`, 169 arquivos.
+- `node scripts/check-promo-tarefas.mjs` → `ok (versão 0.15.4)`.
+- `bunx tsc -p tsconfig.app.json --noEmit` exit 0; `bunx vitest run src/vendor/promo-tarefas` → 71 arquivos, 790 testes.
+
+O salto 0.3.1 → 0.15.4 também entrega o que a cópia do Zapp não tinha (quadro por time, recorrência, prazo útil, colaboração, exemplo de uso).
