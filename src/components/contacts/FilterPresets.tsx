@@ -1,16 +1,19 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Bookmark, Plus, X, Filter, Check } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Bookmark, Plus, X, Filter, Check, Pencil, RefreshCw, Star, MoreHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 import { VALID_TAB_TYPES } from './contactTypeOrder';
 
 export interface FilterPreset {
   id: string;
   name: string;
+  /** CT-018 — preset aplicado automaticamente ao abrir a lista. */
+  isDefault?: boolean;
   filters: {
     type?: string;
     company?: string;
@@ -31,6 +34,7 @@ function isValidPreset(p: unknown): p is FilterPreset {
   if (!p || typeof p !== 'object' || Array.isArray(p)) return false;
   const o = p as Record<string, unknown>;
   if (typeof o.id !== 'string' || typeof o.name !== 'string') return false;
+  if (o.isDefault !== undefined && typeof o.isDefault !== 'boolean') return false;
   if (!o.filters || typeof o.filters !== 'object' || Array.isArray(o.filters)) return false;
   const f = o.filters as Record<string, unknown>;
   const filterKeys = ['type', 'company', 'jobTitle', 'tag', 'dateRange'] as const;
@@ -68,6 +72,9 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
   }, [initial]);
   const [saving, setSaving] = useState(false);
   const [newName, setNewName] = useState('');
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameName, setRenameName] = useState('');
+  const appliedDefaultRef = useRef(false);
 
   const hasActiveFilters = Object.values(currentFilters).some(v => v && v !== 'all');
 
@@ -92,6 +99,44 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
     savePresets(updated);
     toast.success('Filtro removido');
   };
+
+  /** CT-018 — renomear mantém os filtros; só o rótulo muda. */
+  const handleRename = (id: string, name: string) => {
+    const nome = name.trim();
+    if (!nome) return;
+    const updated = presets.map(p => (p.id === id ? { ...p, name: nome } : p));
+    setPresets(updated);
+    savePresets(updated);
+    setRenamingId(null);
+    setRenameName('');
+    toast.success(`Filtro renomeado para "${nome}"`);
+  };
+
+  /** CT-018 — atualizar grava os filtros atuais por cima dos do preset. */
+  const handleUpdate = (id: string) => {
+    const updated = presets.map(p => (p.id === id ? { ...p, filters: { ...currentFilters } } : p));
+    setPresets(updated);
+    savePresets(updated);
+    const nome = presets.find(p => p.id === id)?.name ?? '';
+    toast.success(`Filtro "${nome}" atualizado com os filtros atuais`);
+  };
+
+  /** CT-018 — só um padrão por vez; marcar o mesmo de novo o desmarca. */
+  const handleToggleDefault = (id: string) => {
+    const atual = presets.find(p => p.id === id)?.isDefault === true;
+    const updated = presets.map(p => ({ ...p, isDefault: p.id === id ? !atual : false }));
+    setPresets(updated);
+    savePresets(updated);
+    toast.success(atual ? 'Filtro padrão removido' : 'Filtro definido como padrão');
+  };
+
+  useEffect(() => {
+    if (appliedDefaultRef.current) return;
+    const padrao = initial.presets.find(p => p.isDefault);
+    if (!padrao) return;
+    appliedDefaultRef.current = true;
+    onApplyPreset(padrao);
+  }, [initial.presets, onApplyPreset]);
 
   return (
     <Popover>
@@ -123,21 +168,94 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
                 exit={{ opacity: 0, height: 0 }}
                 className="flex items-center gap-2"
               >
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="flex-1 justify-start h-7 text-xs"
-                  onClick={() => onApplyPreset(preset)}
-                >
-                  <Filter className="w-3 h-3 mr-1.5 text-primary" />
-                  {preset.name}
-                </Button>
-                <button
-                  onClick={() => handleDelete(preset.id)}
-                  className="p-1 text-muted-foreground hover:text-destructive transition-colors"
-                >
-                  <X className="w-3 h-3" />
-                </button>
+                {renamingId === preset.id ? (
+                  <div className="flex items-center gap-1.5 flex-1">
+                    <Input
+                      value={renameName}
+                      onChange={e => setRenameName(e.target.value)}
+                      onKeyDown={e => {
+                        if (e.key === 'Enter') handleRename(preset.id, renameName);
+                        if (e.key === 'Escape') setRenamingId(null);
+                      }}
+                      aria-label={`Novo nome do filtro ${preset.name}`}
+                      className="h-7 text-xs"
+                      autoFocus
+                    />
+                    <button
+                      onClick={() => handleRename(preset.id, renameName)}
+                      aria-label="Confirmar novo nome"
+                      className="p-1 text-primary hover:text-primary/80"
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => setRenamingId(null)}
+                      aria-label="Cancelar renomeação"
+                      className="p-1 text-muted-foreground hover:text-foreground"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="flex-1 justify-start h-7 text-xs gap-1.5 min-w-0"
+                      onClick={() => onApplyPreset(preset)}
+                    >
+                      {preset.isDefault
+                        ? <Star className="w-3 h-3 shrink-0 fill-current text-primary" />
+                        : <Filter className="w-3 h-3 shrink-0 text-primary" />}
+                      <span className="truncate">{preset.name}</span>
+                      {preset.isDefault && (
+                        <span className="text-[10px] font-normal text-muted-foreground shrink-0">padrão</span>
+                      )}
+                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <button
+                          aria-label={`Ações do filtro ${preset.name}`}
+                          className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                          <MoreHorizontal className="w-3.5 h-3.5" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-44 rounded-[9px]">
+                        <DropdownMenuItem
+                          className="text-xs gap-1.5"
+                          onSelect={() => { setRenamingId(preset.id); setRenameName(preset.name); }}
+                        >
+                          <Pencil className="w-3 h-3" />
+                          Renomear
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-xs gap-1.5"
+                          disabled={!hasActiveFilters}
+                          onSelect={() => handleUpdate(preset.id)}
+                        >
+                          <RefreshCw className="w-3 h-3" />
+                          Atualizar com filtros atuais
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-xs gap-1.5"
+                          onSelect={() => handleToggleDefault(preset.id)}
+                        >
+                          <Star className="w-3 h-3" />
+                          {preset.isDefault ? 'Remover padrão' : 'Definir como padrão'}
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          className="text-xs gap-1.5 text-destructive focus:text-destructive"
+                          onSelect={() => handleDelete(preset.id)}
+                        >
+                          <X className="w-3 h-3" />
+                          Excluir
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </>
+                )}
               </motion.div>
             ))}
           </AnimatePresence>

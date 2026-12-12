@@ -15,8 +15,8 @@ Filtros salvos (renomear/atualizar/padrão).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Gestão completa de presets
 - **Existe hoje** (evidência da auditoria): FilterPresets.tsx:46-54 só localStorage, salvar/aplicar/excluir
-- **Falta**: Renomear, atualizar, padrão, persistência no servidor
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: persistência no servidor (renomear, atualizar e padrão entregues em 12/12/2026; servidor exige tabela nova = migration em produção, regra 8 — decisão do dono)
+- **Verificação byte-a-byte**: feita em 12/12/2026 — os três fluxos estão em FilterPresets.tsx: menu `Ações do filtro` com Renomear (handleRename, mantém os filtros e recusa nome vazio), Atualizar com filtros atuais (handleUpdate, desabilitado sem filtro ativo) e Definir/Remover padrão (handleToggleDefault, um único padrão); o padrão é aplicado sozinho ao abrir a lista (useEffect com useRef, sem loop). Campo `isDefault` validado em isValidPreset. Testes: FilterPresets.test.tsx 10 verdes (6 novos) e 490 verdes em src/components/contacts; tsc limpo; lint novas=0.
 
 ## Camadas afetadas
 
@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - Gestão completa de presets
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+- 12/12/2026 — renomear/atualizar/padrão implementados em `src/components/contacts/FilterPresets.tsx`
+  com menu de ações por preset; persistência continua em `localStorage` (`contact-filter-presets`).
+  Servidor segue pendente por exigir tabela nova (regra 8).
