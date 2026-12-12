@@ -1,6 +1,6 @@
 # IA-053 — Contabilizar streaming e cancelamentos
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Contabilizar streaming e cancelamentos.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Uso registrado em stream parcial/cancelado
 - **Existe hoje** (evidência da auditoria): medirStream (ai-usage.ts:963), contrato tests/contracts/ia053-streaming-registrado.test.ts
-- **Falta**: Reconciliar cancelamento real com cobrança
+- **Falta**: ~~Reconciliar cancelamento real com cobrança~~ — reconciliação cancelamento×cobrança já implementada em contaParaQuota (ai-usage.ts, IA-054, commit 10d694aeaa, 03/10/2026 — antes da auditoria). Teste de contrato `npx vitest run --config vitest.contracts.config.ts tests/contracts/ia053-streaming-registrado.test.ts` — 6/6 passaram.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

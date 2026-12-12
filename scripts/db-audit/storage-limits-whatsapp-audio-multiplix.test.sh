@@ -34,7 +34,7 @@ postgres_image="${STORAGE_LIMITS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-storage-limits-wam-$$"
 test_password="storage_limits_test_only"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 psql_test() { docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }

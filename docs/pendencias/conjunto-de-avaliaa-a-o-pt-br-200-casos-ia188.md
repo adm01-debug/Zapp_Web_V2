@@ -15,7 +15,7 @@ Conjunto de avaliação PT-BR (200 casos).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: ≥ 200 casos revisados por pessoa
 - **Existe hoje** (evidência da auditoria): Golden set inicial anotado por agente (tests/contracts/ai-quality-golden-set.contract.test.ts, 7 casos de teste)
-- **Falta**: 200 casos humanos (reverificado 10/12/2026 — `tests/contracts/ai-quality-golden-set.contract.test.ts` já cresceu de 7 para 32 casos, mas o próprio cabeçalho do arquivo admite que o conjunto de 200 "revisados por PESSOA" segue pendente. Não é tarefa de agente: um golden-set gerado pela própria IA que está sendo medida contradiz o propósito do teste — exige um humano revisar/anotar 200 conversas reais.)
+- **Falta**: 200 casos humanos (reverificado 10/12/2026 — `tests/contracts/ai-quality-golden-set.contract.test.ts` já cresceu de 7 para 32 casos, mas o próprio cabeçalho do arquivo admite que o conjunto de 200 "revisados por PESSOA" segue pendente. Não é tarefa de agente: um golden-set gerado pela própria IA que está sendo medida contradiz o propósito do teste — exige um humano revisar/anotar 200 conversas reais. Gerar artificialmente via outro LLM e chamar de "revisado por pessoa" seria dado fraudulento no golden set de qualidade. Decisão do dono: quem revisa e quando.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
