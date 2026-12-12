@@ -1,7 +1,8 @@
 # TC-005 — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: PARCIAL (reverificado em 12/12/2026)
 - **Prioridade**: P1
+- **Reverificado (12/12/2026)**: a gestão de departamento já está ligada na UI — `src/components/team-chat/TeamChatView.tsx:35,137` passa `canManageDepartments={adminDepartamentos === true}` (PR #3777, conteúdo byte-a-byte na main) e `DepartmentManagementDialog` monta as quatro abas (membros, convites, WhatsApp, auditoria). Convite e entrada por código passam por RPC (`create_department_invite` / `accept_department_invite`, tela `EnterDepartmentByCode.tsx`) e o WhatsApp por `set_department_whatsapp_config`; as três assinaturas foram conferidas em produção e batem com o que o frontend chama. Furo remanescente: as mutations de membro e de revogação de convite ainda escreviam `department_audit_logs` pelo cliente, mas a policy de INSERT foi revogada em `20261107143000_reconciliar_rls_department_policies.sql:27` — o insert era recusado e o erro engolido, então a auditoria de `add_member`/`remove_member`/`delete_invite` nunca era gravada. Corrigido por `20261212000100_tc005_membros_e_convites_por_rpc.sql` (`add_department_member`, `remove_department_member`, `delete_department_invite`), com os verbos canônicos `member_added` / `member_removed` / `invite_revoked`. A migration aguarda autorização de DDL (regra 8).
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
 ## Descrição e origem

@@ -46,7 +46,10 @@ vi.mock('@tanstack/react-query', () => ({
 }));
 
 import {
+  useAddDepartmentMember,
+  useDeleteDepartmentInvite,
   useDepartmentWhatsAppCredentials,
+  useRemoveDepartmentMember,
   useSaveDepartmentWhatsApp,
 } from '@/hooks/team-chat/useDepartmentManagement';
 
@@ -140,5 +143,71 @@ describe('useSaveDepartmentWhatsApp — gravação pela RPC canônica, sem acess
     f.rpc.mockResolvedValueOnce({ data: null, error: { message: 'boom' } });
 
     await expect(runSave({ mode: 'none', config: {}, actorName: 'Ana' })).rejects.toEqual({ message: 'boom' });
+  });
+});
+
+/**
+ * TC-005: membros e convites nao escrevem mais auditoria pelo cliente. A policy de
+ * INSERT em `department_audit_logs` foi revogada (20261107143000) e o insert direto
+ * falhava em silencio — a alteracao era aplicada e o registro sumia. As tres operacoes
+ * passam pelas RPCs de 20261212000100, que fazem operacao + auditoria na mesma transacao.
+ */
+describe('TC-005 — membro e convite gravam auditoria pela RPC, nao pela tabela', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    f.mutation = undefined;
+    f.rpc.mockResolvedValue({ data: { ok: true }, error: null });
+  });
+
+  async function runMutation(render: () => void, vars: unknown): Promise<void> {
+    render();
+    await act(async () => {
+      await f.mutation?.mutationFn(vars);
+    });
+  }
+
+  it('add_department_member move o perfil sem UPDATE direto em profiles', async () => {
+    await runMutation(
+      () => renderHook(() => useAddDepartmentMember('dep-1')),
+      { profileId: 'prof-9', profileName: 'Bia', actorName: 'Ana' },
+    );
+
+    expect(f.from).not.toHaveBeenCalled();
+    expect(f.rpc).toHaveBeenCalledWith('add_department_member', {
+      p_department_id: 'dep-1',
+      p_profile_id: 'prof-9',
+    });
+  });
+
+  it('remove_department_member nao grava auditoria pela tabela', async () => {
+    await runMutation(
+      () => renderHook(() => useRemoveDepartmentMember('dep-1')),
+      { profileId: 'prof-9', profileName: 'Bia', actorName: 'Ana' },
+    );
+
+    expect(f.from).not.toHaveBeenCalled();
+    expect(f.rpc).toHaveBeenCalledWith('remove_department_member', {
+      p_department_id: 'dep-1',
+      p_profile_id: 'prof-9',
+    });
+  });
+
+  it('delete_department_invite revoga o convite pela RPC', async () => {
+    await runMutation(
+      () => renderHook(() => useDeleteDepartmentInvite('dep-1')),
+      { inviteId: 'inv-1', actorName: 'Ana' },
+    );
+
+    expect(f.from).not.toHaveBeenCalled();
+    expect(f.rpc).toHaveBeenCalledWith('delete_department_invite', { p_invite_id: 'inv-1' });
+  });
+
+  it('cannot_remove_self da RPC chega como erro na tela', async () => {
+    f.rpc.mockResolvedValueOnce({ data: { ok: false, error: 'cannot_remove_self' }, error: null });
+
+    await expect(runMutation(
+      () => renderHook(() => useRemoveDepartmentMember('dep-1')),
+      { profileId: 'prof-9', profileName: 'Bia', actorName: 'Ana' },
+    )).rejects.toThrow('cannot_remove_self');
   });
 });

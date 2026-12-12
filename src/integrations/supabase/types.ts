@@ -13492,6 +13492,10 @@ export type Database = {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
       }
+      add_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       add_wa_tag_if_not_exists: {
         Args: { p_contact_id: string; p_prefix: string; p_tag: string }
         Returns: undefined
@@ -14259,6 +14263,10 @@ export type Database = {
       delete_contacts: { Args: { p_ids: string[] }; Returns: number }
       delete_department: {
         Args: { p_department_id: string; p_move_to?: string }
+        Returns: Json
+      }
+      delete_department_invite: {
+        Args: { p_invite_id: string }
         Returns: Json
       }
       delete_talkx_campaign: {
@@ -15867,6 +15875,10 @@ export type Database = {
       remove_contact_tag: {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
+      }
+      remove_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
       }
       remove_team_member: {
         Args: { p_conversation_id: string; p_profile_id: string }
