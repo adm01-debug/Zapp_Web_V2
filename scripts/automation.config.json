@@ -11250,6 +11250,36 @@
         "manual"
       ],
       "reason": "Teste de banco descartavel (postgres proprio) do ciclo de vida do segmento do Talk X (X101). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-be35bb450a83c629",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-c1c63fca7cb6cd58",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     }
   ],
   "ci": [
