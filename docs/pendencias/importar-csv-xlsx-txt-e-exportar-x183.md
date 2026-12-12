@@ -15,7 +15,21 @@ Importar CSV/XLSX/TXT e exportar.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: 4 passos
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: ~~Tudo~~ — import/export de CSV (E53) já em produção (SuppressionImportDialog.tsx, talkxSuppressionFile.ts, lotes de 100 com fallback 23505). Gate de LGPD (can_download) que faltava no "Exportar lista" foi corrigido nesta sessão (mesmo padrão de TalkXTemplates/TalkXCampaignReport). Falta real remanescente, decisão do dono: (1) XLSX/TXT (só CSV hoje, nenhuma lib de planilha instalada); (2) RPCs de lote do X177 completo (talkx_suppression_import_batch/export_page não existem — hoje é INSERT direto protegido por RLS, teto de 500 linhas/2MB em vez de 50k/5MB); (3) export da lista inteira filtrada em vez de só a página atual.
+- **Falta**: ~~Tudo~~ — import/export de CSV (E53) já em produção (SuppressionImportDialog.tsx, talkxSuppressionFile.ts, lotes de 100 com fallback 23505). Gate de LGPD (can_download) no "Exportar lista" corrigido em 10/12/2026 (mesmo padrão de TalkXTemplates/TalkXCampaignReport). Em 12/12/2026 fechamos mais dois pontos: **(3) export da lista inteira filtrada** (antes só a página de 25) e **(1 parcial) TXT** (um telefone por linha). Segue em aberto, por decisão do dono: XLSX (exige biblioteca de planilha — o Excel exporta CSV/TXT, então não há perda operacional) e as RPCs de lote do X177 (talkx_suppression_import_batch/export_page não existem; hoje é INSERT direto protegido por RLS, teto de 500 linhas/2MB em vez de 50k/5MB — DDL, regra 8).
+
+## O que foi feito em 12/12/2026
+
+- **Export completo**: `src/hooks/integrations/talkxSuppressionExport.ts` (`fetchTodasAsSuprimidas`) pagina a RPC `talkx_suppression_list` em blocos de 200 até fechar o `total` do filtro, com teto de 20.000 linhas por arquivo (`TALKX_SUPPRESSION_EXPORT_MAX`). O botão "Exportar lista" passou a usar o recorte da tela (busca, origem, motivo) e o CSV sai com a lista inteira; quando o teto corta, o toast diz "… de … exportados — refine o filtro" em vez de mentir que exportou tudo. Durante a leitura o botão fica em "Exportando…" (desabilitado) e a falha aparece como toast, sem baixar arquivo vazio.
+- **TXT no import**: `parseSuppressionTxt` em `talkxSuppressionFile.ts` — um telefone por linha, aceita `;`, `,` e tab, usa a primeira célula com dígitos, ignora cabeçalho/comentário sem número, marca inválido/repetido igual ao CSV e lê o motivo da segunda coluna. O diálogo aceita `.csv` e `.txt` (mensagem de formato atualizada).
+- Subtítulo do rail corrigido: era "CSV dos suprimidos de hoje", mas a lista não é recortada por dia — agora "CSV de todos os suprimidos do filtro".
+
+## Evidência de verificação
+
+- `src/hooks/integrations/__tests__/talkxSuppressionExport.test.ts` — 4 casos (pagina até o total; página vazia encerra; teto de 20k truncando e somando limites; zero linhas). Rodado: 4/4.
+- `src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts` — +3 casos de TXT (cabeçalho/comentário, tab e `;` com motivo, inválido + repetido). Rodado: 13/13 no arquivo.
+- `src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx` — import/export seguem verdes com o caminho novo (3/3).
+- Regressão `bun run vitest run src/components/talkx` → 214 arquivos / 1831 testes passando.
+- `bun run tsc --noEmit -p tsconfig.app.json` limpo; `bun run lint` (ratchet) → novas = 0.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

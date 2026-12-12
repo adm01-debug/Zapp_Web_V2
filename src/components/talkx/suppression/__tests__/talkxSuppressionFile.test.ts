@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import {
   chaveDoTelefone,
   parseSuppressionFile,
+  parseSuppressionTxt,
   serializeSuppressionCsv,
   telefoneValido,
 } from '../talkxSuppressionFile';
@@ -93,5 +94,31 @@ describe('telefoneValido / chaveDoTelefone', () => {
   it('compara pelo DDD + número, com ou sem o 55 na frente', () => {
     expect(chaveDoTelefone('+55 11 91234-5678')).toBe(chaveDoTelefone('11912345678'));
     expect(chaveDoTelefone('123')).toBeNull();
+  });
+});
+
+describe('parseSuppressionTxt (X183)', () => {
+  it('lê um telefone por linha e ignora cabeçalho/comentário', () => {
+    const rows = parseSuppressionTxt('telefone\n+55 11 91234-5678\n11987654321\n\n# lote de outubro\n');
+
+    expect(rows.map((r) => r.telefone)).toEqual(['+55 11 91234-5678', '11987654321']);
+    expect(rows.every((r) => r.problema === undefined)).toBe(true);
+    expect(rows[0].linha).toBe(2);
+  });
+
+  it('aceita tab e `;`, usa a primeira célula com dígitos e lê o motivo da segunda', () => {
+    const rows = parseSuppressionTxt('5511911112222\topt_out\n5511933334444;manual\n');
+
+    expect(rows.map((r) => r.telefone)).toEqual(['5511911112222', '5511933334444']);
+    expect(rows.map((r) => r.motivo)).toEqual(['opt_out', 'manual']);
+  });
+
+  it('marca telefone inválido e repetido em vez de importar em silêncio', () => {
+    const rows = parseSuppressionTxt('123\n11987654321\n+55 11 98765-4321\n');
+
+    expect(rows).toHaveLength(3);
+    expect(rows[0].problema).toMatch(/inválido/i);
+    expect(rows[1].problema).toBeUndefined();
+    expect(rows[2].problema).toBe('Repetido no arquivo');
   });
 });
