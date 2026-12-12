@@ -1,13 +1,15 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 
-const { searchContacts, openContactChat, toastMock } = vi.hoisted(() => ({
+const { searchContacts, openContactChat, criarContatoDoDeepLink, toastMock } = vi.hoisted(() => ({
   searchContacts: vi.fn(),
   openContactChat: vi.fn(),
+  criarContatoDoDeepLink: vi.fn(),
   toastMock: { error: vi.fn(), warning: vi.fn(), success: vi.fn(), info: vi.fn() },
 }));
 
 vi.mock('@/services/contact.service', () => ({ ContactService: { searchContacts } }));
+vi.mock('@/lib/deepLinkContato', () => ({ criarContatoDoDeepLink }));
 vi.mock('@/lib/openContactChat', () => ({ openContactChat }));
 vi.mock('sonner', () => ({ toast: toastMock }));
 vi.mock('@/lib/logger', () => ({
@@ -24,6 +26,8 @@ function irPara(busca: string) {
 beforeEach(() => {
   searchContacts.mockReset();
   openContactChat.mockReset();
+  criarContatoDoDeepLink.mockReset();
+  criarContatoDoDeepLink.mockResolvedValue({ ok: true, contactId: 'c-novo', criado: true });
   Object.values(toastMock).forEach((f) => f.mockReset());
   irPara('');
 });
@@ -80,18 +84,21 @@ describe('useDeepLinkTelefone — contato encontrado', () => {
     });
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(toastMock.warning).toHaveBeenCalled());
-    expect(openContactChat).not.toHaveBeenCalled();
+    // Não abre a conversa do contato de sufixo: trata como telefone sem contato.
+    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', null));
+    expect(openContactChat).not.toHaveBeenCalledWith('c-outro', expect.anything());
   });
 });
 
 describe('useDeepLinkTelefone — contato ausente ou falha', () => {
-  it('avisa quando nenhum contato tem o telefone', async () => {
+  it('cria o contato quando nenhum tem o telefone e abre a conversa', async () => {
     searchContacts.mockResolvedValue({ data: [], error: null });
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(toastMock.warning).toHaveBeenCalled());
-    expect(openContactChat).not.toHaveBeenCalled();
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', null));
+    expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null);
+    expect(toastMock.success).toHaveBeenCalledWith('Contato criado para este telefone.');
   });
 
   it('avisa quando a busca falha', async () => {
@@ -163,11 +170,93 @@ describe('useDeepLinkTelefone — texto pré-preenchido', () => {
     expect(openContactChat.mock.calls[0][1]).toHaveLength(2000);
   });
 
-  it('tira ?texto= da URL junto com os outros parâmetros', async () => {
+  it('tira ?texto= e ?nome= da URL junto com os outros parâmetros', async () => {
     searchContacts.mockResolvedValue({ data: [], error: null });
-    irPara('?view=inbox&telefone=11987654321&texto=oi');
+    irPara('?view=inbox&telefone=11987654321&texto=oi&nome=Fulano');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(toastMock.warning).toHaveBeenCalled());
-    expect(new URLSearchParams(window.location.search).get('texto')).toBeNull();
+    await waitFor(() => expect(openContactChat).toHaveBeenCalled());
+    const params = new URLSearchParams(window.location.search);
+    expect(params.get('texto')).toBeNull();
+    expect(params.get('nome')).toBeNull();
+  });
+});
+
+describe('useDeepLinkTelefone — criação do contato', () => {
+  beforeEach(() => {
+    searchContacts.mockResolvedValue({ data: [], error: null });
+  });
+
+  it('passa para a criação o nome que a origem mandou', async () => {
+    irPara('?view=inbox&telefone=11987654321&nome=Fornecedor%20Alfa&origem=supply');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() =>
+      expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', 'Fornecedor Alfa'),
+    );
+  });
+
+  it('nome só com espaços vale como ausente', async () => {
+    irPara('?view=inbox&telefone=11987654321&nome=%20%20');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null));
+  });
+
+  it('leva o texto do link para a conversa do contato criado', async () => {
+    irPara('?view=inbox&telefone=11987654321&texto=Ol%C3%A1');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', 'Olá'));
+  });
+
+  it('abre sem anunciar criação quando o contato já existia (corrida)', async () => {
+    criarContatoDoDeepLink.mockResolvedValue({ ok: true, contactId: 'c-ja-existia', criado: false });
+    irPara('?view=inbox&telefone=11987654321');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-ja-existia', null));
+    expect(toastMock.success).not.toHaveBeenCalled();
+  });
+
+  it('não abre nada e explica quando não há conexão do WhatsApp ativa', async () => {
+    criarContatoDoDeepLink.mockResolvedValue({ ok: false, motivo: 'sem_conexao' });
+    irPara('?view=inbox&telefone=11987654321');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith(
+        'Nenhuma conexão do WhatsApp está ativa — o contato não foi criado. Avise o admin para reconectar.',
+      ),
+    );
+    expect(openContactChat).not.toHaveBeenCalled();
+  });
+
+  it('não ressuscita contato da lixeira', async () => {
+    criarContatoDoDeepLink.mockResolvedValue({ ok: false, motivo: 'na_lixeira' });
+    irPara('?view=inbox&telefone=11987654321');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith(
+        'Este telefone pertence a um contato na lixeira. Restaure o contato para abrir a conversa.',
+      ),
+    );
+    expect(openContactChat).not.toHaveBeenCalled();
+  });
+
+  it('explica quando o perfil de quem clicou não foi encontrado', async () => {
+    criarContatoDoDeepLink.mockResolvedValue({ ok: false, motivo: 'sem_perfil' });
+    irPara('?view=inbox&telefone=11987654321');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith(
+        'Seu perfil não foi encontrado — o contato não foi criado. Entre novamente no Zapp.',
+      ),
+    );
+    expect(openContactChat).not.toHaveBeenCalled();
+  });
+
+  it('explica a falha genérica da criação', async () => {
+    criarContatoDoDeepLink.mockResolvedValue({ ok: false, motivo: 'erro' });
+    irPara('?view=inbox&telefone=11987654321');
+    renderHook(() => useDeepLinkTelefone());
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith('Não foi possível criar o contato deste telefone.'),
+    );
+    expect(openContactChat).not.toHaveBeenCalled();
   });
 });
