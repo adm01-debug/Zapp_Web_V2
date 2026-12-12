@@ -101,3 +101,35 @@ com estado de espera e erro preso no menu.
 - `assume_conversation` exige que quem chama pertença à fila do contato
   (`queue_members`). Num contato sem fila, "Assumir" fica indisponível na
   prática — é o contrato original da RPC, preservado de propósito.
+
+## Implementado (12/12/2026) — posse pelo eco do aparelho
+
+**Causa raiz do furo registrado acima.** `handleOutgoingWhatsAppMessage`
+(`supabase/functions/_shared/evolution-webhook-messages.ts`) tratava o eco FROM_ME de
+mensagem digitada no aparelho como mensagem comum do atendente: gravava em `messages` e
+parava. Nada registrava a posse, então `chatbot-l1` (que só lê
+`conversation_owner`, linha 158) continuava respondendo. O guard `if (params.assignedTo) return;`
+do `triggerChatbotL1IfNeeded` não cobre o caso porque a conversa **não tem** atendente atribuído.
+
+**Correção.** A RPC `public.hold_conversation_from_device(contato, conexão, dono, minutos)`
+(migration `20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql`, `SECURITY DEFINER`,
+EXECUTE só para `service_role`) grava a posse do atendente por 30 min — mesmo prazo do
+`hold_conversation` da tela, e nunca encurta uma posse já mais longa. O webhook a chama
+depois de gravar a mensagem.
+
+**Por que não pausa o robô a si mesmo.** O eco de um envio NOSSO sempre encontra a linha
+`'sending'` (ou a linha já gravada com o mesmo `external_id`) e o handler retorna antes
+de inserir. Só chega ao insert — e à posse — o eco de mensagem que o sistema não enviou.
+
+**Provado por** `supabase/functions/_shared/__tests__/ia108c-posse-pelo-aparelho.test.ts`
+(5 casos: posse gravada com dono e sem dono; eco nosso não grava; duplicata não grava;
+falha da RPC não derruba o webhook). Regressão do webhook: 48 testes verdes
+(`evolution-webhook-messages.test.ts`, `-event-coverage`, `-chatbot-l1`, `-inbound-ingest`,
+`client-wallet-inbound`). `deno check` limpo; `deno lint` sem problema novo (o arquivo já
+tinha 8 avisos herdados).
+
+**Pendente.** A migration **não está aplicada** em produção — regra 8 (DDL) exige autorização
+do dono. Até lá a RPC não existe e o webhook apenas registra
+`[FROM_ME] posse da conversa nao registrada: 42883` (fail-open documentado no teste), sem
+perder a mensagem. Falta também o ensaio real: responder pelo aparelho numa conversa sem
+atendente com o fluxo `ai_l1` ligado e conferir que o bot cala por 30 min.
