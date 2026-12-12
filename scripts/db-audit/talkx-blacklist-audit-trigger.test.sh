@@ -62,10 +62,10 @@ ok "migrations reais presentes (create, audit, v2, update-policy, V05, V07, phon
 # --- postgres descartavel ------------------------------------------------------
 IMAGE="${TALKX_BLACKLIST_AUDIT_TEST_POSTGRES_IMAGE:-pgvector/pgvector:0.8.0-pg17}"
 CID="talkx-blacklist-audit-test-$$"
-docker rm -f "$CID" >/dev/null 2>&1 || true
+docker rm -f -v "$CID" >/dev/null 2>&1 || true
 docker run -d --name "$CID" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/null \
   || fail "subir postgres descartavel ($IMAGE)"
-trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
+trap 'docker rm -f -v "$CID" >/dev/null 2>&1 || true' EXIT
 ready=false
 for _ in $(seq 1 120); do
   if docker exec "$CID" pg_isready -U postgres >/dev/null 2>&1; then ready=true; break; fi

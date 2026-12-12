@@ -1,6 +1,6 @@
 # IA-055 — Tarifas versionadas e custo conciliado
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Tarifas versionadas e custo conciliado.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Preço por vigência + conferência com extrato
 - **Existe hoje** (evidência da auditoria): ai_model_prices, ai_usage_cost_summary (20261003082707, …102707)
-- **Falta**: Conciliação com extrato do provedor
+- **Falta**: ~~Conciliação com extrato do provedor~~ — ai_model_prices já tem vigência (valid_from/valid_to) e source (internal/provider_statement); ai_usage_cost_summary já separa custo_interno/custo_reconciliado preferindo provider_statement quando existir (migration 20261122190000, depois da auditoria). UI já exibe os dois valores. Testes: 14/14 passaram. Falta só o insumo externo (fatura real do fornecedor para inserir linha provider_statement) — mecanismo pronto, decisão/ação do dono para popular o dado.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

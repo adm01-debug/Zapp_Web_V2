@@ -15,7 +15,7 @@ Game day / exercício de DR / restore provado.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: etapas 070, 079, 095
 - **Existe hoje** (evidência da auditoria): docs/BACKUP-RECOVERY-STRATEGY.md existe; nenhum registro de exercício
-- **Falta**: exercício com evidência
+- **Falta**: exercício com evidência (reverificado 10/12/2026 — confirmado NÃO INICIADO (reauditoria de 05/12/2026 já chegou à mesma conclusão). Exige ação real de infraestrutura (disparar restore/PITR via painel Supabase, medir RPO/RTO) que depende de decisão de custo/plano e acesso ao painel (billing) que o MCP de banco SELECT-only não oferece — dependência explícita "Joaquim/infra" no próprio cartão. Item-gêmeo de PITR-teste-de-restore (CE33/ME21/SL029), mesma dependência.)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
