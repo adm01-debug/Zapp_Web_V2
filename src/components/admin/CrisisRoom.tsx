@@ -6,6 +6,8 @@ import {
   type CrisisMetricKey,
 } from '@/hooks/business/useCrisisRoomMetrics';
 import { useConnectionsHealth, type ConnectionHealth } from '@/hooks/connections/useConnectionsHealth';
+import type { CrisisAlertSignal } from '@/hooks/business/useCrisisRoomAlerts';
+import { CrisisAlertsPanel } from './CrisisAlertsPanel';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -98,6 +100,31 @@ export function CrisisRoom() {
     ],
     [crisis.metrics, connectionsHealth.connections, connectionsHealth.loading, connectionsHealth.error],
   );
+  // Sinais para o registro de alertas (`crisis_room_alerts`): só com agregado bom — sem
+  // medição não se grava nem se resolve alerta (PF-02). O limiar gravado é o cruzado.
+  const alertSignals = useMemo<CrisisAlertSignal[] | undefined>(() => {
+    if (!crisis.metrics) return undefined;
+    const canais = metrics[metrics.length - 1];
+    return [
+      ...crisis.metrics.map((readout) => ({
+        metricName: readout.key,
+        label: readout.label,
+        unit: readout.unit,
+        value: readout.value,
+        threshold: readout.severity === 'critical' ? readout.critical : readout.attention,
+        severity: readout.severity,
+      })),
+      {
+        metricName: 'whatsapp_channels',
+        label: canais.label,
+        unit: canais.unit,
+        value: canais.value,
+        // Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais.
+        threshold: canais.severity === 'critical' ? 0 : canais.threshold,
+        severity: canais.severity,
+      },
+    ];
+  }, [crisis.metrics, metrics]);
   // Crise = alguma métrica crítica, derivada do que está na tela (inclui os canais).
   const isCrisis = useMemo(() => metrics.some((metric) => metric.severity === 'critical'), [metrics]);
   // Sem agregado bom: nem "Operação normal", nem cartão zerado.
@@ -191,6 +218,8 @@ export function CrisisRoom() {
           🔄 Atualizar métricas
         </Button>
       </div>
+
+      <CrisisAlertsPanel signals={alertSignals} />
     </div>
   );
 }
