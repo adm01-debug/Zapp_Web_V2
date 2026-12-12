@@ -7,6 +7,10 @@
 
 name: Notifica falha na main
 
+concurrency:
+  group: notifica-falha-main-${{ github.event.workflow_run.id }}
+  cancel-in-progress: true
+
 on:
   workflow_run:  # zizmor: ignore[dangerous-triggers]
     workflows:
