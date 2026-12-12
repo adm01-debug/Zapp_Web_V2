@@ -1,9 +1,12 @@
 # IA-062 — Buscar histórico do período no servidor
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: IMPLEMENTADO (fechado em 12/12/2026)
   - A edge `ai-conversation-analysis` busca no banco as mensagens do contato no período (cliente do usuário, RLS), em páginas de 100 até 200, sem apagadas, com os tetos de contexto (5000 por mensagem, 120000 no total, descartando as mais antigas) e CPF/CNPJ/cartão mascarados (`loadPeriodMessages` em `_shared/ai-conversation-pipeline.ts`).
   - O front, com período em dias (Hoje…90 dias) e contato, manda só `periodDays` + `periodStart` (meia-noite local, mesmo corte da tela); o botão não trava mais em "mínimo de 5" pelo que está carregado. Menos de 5 no período → 422 com mensagem em PT-BR.
-  - Fora: "Qualquer data", "Última interação" e "Personalizado" continuam usando as mensagens carregadas na tela (o servidor não resolve esses recortes). Sem ensaio real em produção nesta entrega.
+  - **Fechado (12/12/2026)**: os três recortes que faltavam passaram a ser resolvidos no servidor. O front manda `periodMode` (`all` | `last_interaction` | `custom`, além de `days`) e, no personalizado, `periodStart`/`periodEnd` com o mesmo corte da tela (`buildServerPeriodPayload` em `src/components/inbox/ai-tools/periodCutoff.ts`); o servidor traduz com `resolveMessageWindow` e lê com `loadWindowMessages` (`_shared/ai-conversation-pipeline.ts`), que aceita `since`, `until` e o modo de última interação (para no primeiro intervalo maior que 4h — o mesmo gap da tela). `periodMode` também dispensa o corpo `messages` no schema.
+  - **Sem perda do IA-139**: quando o histórico passa a vir do banco, o enriquecimento de mídia (transcrição de áudio, nome/legenda de documento, legenda de imagem) roda no servidor via `enrichTurnContent`, antes da máscara de PII — antes, "qualquer data" mandava as mensagens da tela e o áudio transcrito entrava na análise; agora o servidor faz o mesmo.
+  - Evidência: `deno test supabase/functions/_shared/periodo-recorte.test.ts` → 11/11; `deno check` do `ai-conversation-analysis/index.ts` limpo; `vitest src/components/inbox` → 2920 passando; `tsc --noEmit` limpo; `lint-ratchet` novas=0.
+  - Fora desta entrega: ensaio real em produção (exige deploy da edge + front).
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
