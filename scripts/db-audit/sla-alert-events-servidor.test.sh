@@ -40,7 +40,7 @@ passed=0
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-sla-alert-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
   case "$tmp_dir" in
     */zapp-v2-sla-alert-test.*) rm -rf -- "$tmp_dir" ;;
@@ -139,7 +139,7 @@ SQL
 # no socket ausente. Pronto = init concluido E o definitivo aceitando conexao.
 start_postgres() { # contexto
   local pronto=false
-  docker rm -f "$container_name" >/dev/null 2>&1 || true
+  docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   sleep 2
   docker run -d --rm --name "$container_name" -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
     "$postgres_image" >/dev/null

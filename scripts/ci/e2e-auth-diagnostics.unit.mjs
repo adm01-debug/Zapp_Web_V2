@@ -14,7 +14,7 @@ function isCode(code) {
 
 const targets = [
   ['alias canônico HTTPS', APP, 'remote'],
-  ['preview do projeto', 'https://zappwebv2-feature-123-juca1.vercel.app', 'remote'],
+  ['preview do projeto', 'https://zappwebv2-feature-123-promo-brindes-2027.vercel.app', 'remote'],
   ['localhost', 'http://localhost:5173', 'local'],
   ['loopback IPv4', 'http://127.0.0.1:5174/', 'local'],
   ['loopback IPv6', 'http://[::1]:5173', 'local'],
@@ -63,7 +63,7 @@ test('setup bloqueia suíte mutadora remota antes de qualquer I/O', () => {
 });
 
 test('setup bloqueia preview remoto, mesmo pertencendo ao projeto', () => {
-  assert.throws(() => assertAuthenticatedTarget('https://zappwebv2-feature-juca1.vercel.app'), isCode('REMOTE_FULL_SUITE_BLOCKED'));
+  assert.throws(() => assertAuthenticatedTarget('https://zappwebv2-feature-promo-brindes-2027.vercel.app'), isCode('REMOTE_FULL_SUITE_BLOCKED'));
 });
 
 test('setup preserva fluxo local sem declarar backend isolado', () => {
@@ -97,7 +97,7 @@ const serverTargets = [
   ['loopback IPv6 HTTP', 'http://[::1]:5173', false],
   ['localhost HTTPS continua local', 'https://localhost:5173', false],
   ['HTTPS canônico público', APP, true],
-  ['HTTPS preview público', 'https://zappwebv2-feature-juca1.vercel.app', true],
+  ['HTTPS preview público', 'https://zappwebv2-feature-promo-brindes-2027.vercel.app', true],
   ['HTTPS externo público preservado', 'https://example.invalid', true],
   ['HTTPS público com caminho preservado', 'https://example.invalid/app/', true],
   ['HTTPS público com porta preservada', 'https://example.invalid:8443', true],
@@ -161,4 +161,3 @@ test('observador só aceita o pathname auth-login completo', () => {
   assert.equal(isAuthLoginRequest(`${BACKEND}/rest/v1/messages`), false);
   assert.equal(isAuthLoginRequest('não é uma URL'), false);
 });
-

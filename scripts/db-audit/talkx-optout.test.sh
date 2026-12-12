@@ -31,7 +31,7 @@ postgres_image="${TALKX_OPTOUT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="talkx-optout-test-$$"
 test_password="talkx_optout_test_only"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
@@ -52,7 +52,7 @@ expect_error() {
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" "$postgres_image" >/dev/null; then
       printf 'WARN: container PostgreSQL nao subiu (tentativa %s/3)\n' "$attempt" >&2
       continue

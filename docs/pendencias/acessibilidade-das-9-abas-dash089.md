@@ -1,8 +1,9 @@
 # DASH-089 — Acessibilidade das 9 abas
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026) — PR #3497 + nova verificação de contraste
   - Feito (A11Y-09): o cabeçalho de seção do `EnhancedProgressiveDisclosure` virou `<button>` real dentro do `CollapsibleTrigger` (foco, Enter/Espaço, `aria-expanded` no botão) e o `onClick` do `SectionHeader` saiu — acabou a alternância dupla que impedia abrir "Gamificação & IA" pelo cabeçalho. Teste: `src/components/dashboard/__tests__/ProgressiveDisclosure.a11y.test.tsx` (os 4 casos falham com o código antigo).
-  - Fora: o E2E das 9 abas com `color-contrast` (claro/escuro, desktop/390px) não foi escrito — sem navegador Playwright na sessão para rodá-lo; os achados A11Y-01/03/05/07/08/10–13 continuam sem reverificação.
+  - Feito (10/12/2026): `e2e/a11y-dashboard-abas.spec.ts` (novo) mede `color-contrast` real (Chromium, axe-core) nas 9 abas × 2 temas em desktop. Achados reais corrigidos: `KpiEmptyAside` (`SatisfactionMetrics.tsx`) usava `text-muted-foreground/70`, abaixo de AA — virou `text-muted-foreground` (opacidade cheia). 18/18 passos verdes após o fix. Dois achados REAIS remanescentes são de token de design compartilhado por muitos componentes (não corrigíveis em diff pequeno) — documentados e isolados em `docs/pendencias/contraste-tokens-primary-dash-green-dash089b.md`, filtrados explicitamente no teste para não bloquear CI com um problema de token.
+  - Mobile (390px): ainda não coberto por este spec (N-079 já cobre button-name/aria-progressbar-name em mobile; color-contrast em mobile por aba fica para um próximo lote).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

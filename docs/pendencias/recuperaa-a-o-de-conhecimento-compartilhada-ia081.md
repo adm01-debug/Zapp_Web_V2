@@ -1,6 +1,6 @@
 # IA-081 — Recuperação de conhecimento compartilhada
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -15,7 +15,7 @@ Recuperação de conhecimento compartilhada.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Camada única com permissões
 - **Existe hoje** (evidência da auditoria): chatbot-l1 usa RPC; ai-suggest-reply monta própria
-- **Falta**: Camada única
+- **Falta**: ~~Camada única~~ — as 3 funções de IA (chatbot-l1, ai-suggest-reply, automation-suggest-reply) já chamam a mesma RPC search_knowledge_base — ai-suggest-reply foi corrigido no commit 9c0a82cf42 (16/10/2026, depois da auditoria), mesmo fix que fechou o item-gêmeo IA-075 (✅ ENTREGUE). A RPC é SECURITY INVOKER (não DEFINER) desde a migration 20261007004545, respeitando a RLS de knowledge_base_articles — permissão única, não uma por ferramenta.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
