@@ -1,6 +1,6 @@
 # Z03 — Dicas uniformes + legenda do ponto azul nos 6 controles
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.4 Consistência de design (Z01–Z03)
 
@@ -15,8 +15,10 @@ Dicas uniformes + legenda do ponto azul nos 6 controles.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: "Nome: estado — ação" e legenda
 - **Existe hoje** (evidência da auditoria): Só volume: VolumeTriggerButton.tsx:30-35; cadeado/sino só "Ativar/Desativar…" (ScreenProtectionToggle.tsx:39-41, PushNotificationToggle.tsx:21-23); tema "Modo claro" (Sidebar.tsx:258); ponto azul do sino/cadeado (= ligado) sem legenda
-- **Falta**: Uniformizar 4 controles
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — os cinco controles rápidos falam o mesmo idioma.
+- **Nota**: cadeado (`ScreenProtectionToggle.tsx`) e sino (`PushNotificationToggle.tsx`) já estavam em "Nome: estado — clique para…", mas o cadeado não explicava o ponto azul: agora mostra "ponto = ligado" na dica, igual ao sino. O tema (`Sidebar.tsx:51`) saiu de "Modo claro/Modo escuro" para "Tema: claro/escuro — clique para…" no `aria-label` e na dica; o volume já trazia estado + legenda (`VolumeTriggerButton.tsx`, D03). Testes: `ScreenProtectionToggle.dica.test.tsx` (novo caso da legenda), `PushNotificationToggle.dica.test.tsx` e `defaultTourSteps.alvos.test.tsx` ajustado ao novo `aria-label`. Verificado em 12/12/2026: 11 testes verdes, `tsc --noEmit` limpo, lint ratchet `novas=0`.
+
+- **Verificação byte-a-byte**: feita em 12/12/2026 — só texto de `aria-label`/dica; nenhum comportamento, permissão ou dado tocado.
 
 ## Camadas afetadas
 
