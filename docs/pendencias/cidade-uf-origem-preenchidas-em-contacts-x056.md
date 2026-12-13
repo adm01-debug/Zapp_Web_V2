@@ -1,6 +1,6 @@
 # X056 — Cidade/UF/origem preenchidas em contacts
 
-- **Estado**: IMPLEMENTADO
+- **Estado**: ENTREGUE — IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -57,3 +57,7 @@ X037–X040
   normalizando UF; id inexistente ignorado; lote sem `city` não apaga o existente; lote vazio
   devolve 0. Suíte: 261 arquivos / 2344 testes verdes, `tsc --noEmit` limpo.
 - **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.

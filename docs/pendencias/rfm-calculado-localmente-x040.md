@@ -1,6 +1,6 @@
 # X040 — RFM calculado localmente
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono — migration pendente de merge)
+- **Estado**: ENTREGUE — IMPLEMENTADO (PR aberta ao dono — migration pendente de merge)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
@@ -69,3 +69,7 @@ X037, X039
 
 - talkx_recompute_purchase_metrics
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.

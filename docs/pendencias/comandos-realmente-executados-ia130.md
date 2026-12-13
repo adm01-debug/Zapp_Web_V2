@@ -1,6 +1,6 @@
 # IA-130 — Comandos realmente executados
 
-- **Estado**: IMPLEMENTADO (reverificado 12/12/2026)
+- **Estado**: ENTREGUE — IMPLEMENTADO (reverificado 12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.3 Voz / ElevenLabs (fronteira com a área IA — dono principal: IA)
 
@@ -42,3 +42,7 @@ Nenhuma registrada.
 ## Reverificação 12/12/2026
 
 **IMPLEMENTADO** — `planVoiceAction` (`src/hooks/voice/voiceActionPlan.ts`) transforma `search` em `?q=`, `filter` em `?status/?tags/?agent/?from/?to/?type` (só os que a inbox consome) e `clear` na remoção desses params; `useVoiceAgent` grava na URL real (`setSearchParams`) antes de navegar. Quando a view não lê o parâmetro, o plano devolve `applied: false` com aviso, em vez de anunciar sucesso. `sort` é declarado indisponível de forma honesta (nenhuma lista ordena por URL). Cobertura: `src/hooks/voice/__tests__/voiceActionPlan.test.ts`.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.

@@ -1,6 +1,6 @@
 # C-08 — Contagem de e-mails não lidos por contato
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -48,3 +48,7 @@ o módulo de E-mail na conversa do contato (`abrirEmailDoContato`, L.226, `navig
 
 Prova: `npx vitest run src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx src/hooks/gmail`
 — **26/26 verdes** (contagem certa no chip, clique levando ao e-mail, e nenhum chip com 0 ou erro).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
