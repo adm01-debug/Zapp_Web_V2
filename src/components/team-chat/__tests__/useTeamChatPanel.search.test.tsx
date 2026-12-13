@@ -157,6 +157,39 @@ describe('useTeamChatPanel — busca server-side (SL-082)', () => {
     expect(result.current.filteredMessages).toEqual([]);
   });
 
+  it('exibe o trecho em volta do termo quando o servidor manda snippet (A7B)', async () => {
+    h.rpc.mockResolvedValue({
+      data: [{
+        id: 'm-longa', sender_id: 'user-3',
+        content: 'reuniao de alinhamento com o cliente sobre o contrato de renovacao anual e os prazos de entrega combinados',
+        snippet: '...cliente sobre o contrato de renovacao anual e os prazos...',
+        created_at: '2026-01-05T09:00:00+00:00', sender_name: 'Ana',
+      }],
+      error: null,
+    });
+
+    const { result } = renderHook(() => useTeamChatPanel(convA));
+    act(() => { result.current.setSearchQuery('contrato'); });
+    await esperarDebounce();
+
+    // Mensagem longa nao cabe na linha: o que aparece e o recorte do servidor.
+    expect(result.current.filteredMessages[0].content).toBe('...cliente sobre o contrato de renovacao anual e os prazos...');
+    expect(result.current.filteredMessages[0].content).not.toBe('reuniao de alinhamento com o cliente sobre o contrato de renovacao anual e os prazos de entrega combinados');
+  });
+
+  it('sem snippet (base sem a migration) cai no conteudo inteiro', async () => {
+    h.rpc.mockResolvedValue({
+      data: [{ id: 'm-antiga', sender_id: 'user-3', content: 'contrato assinado', created_at: '2026-01-05T09:00:00+00:00', sender_name: 'Ana' }],
+      error: null,
+    });
+
+    const { result } = renderHook(() => useTeamChatPanel(convA));
+    act(() => { result.current.setSearchQuery('contrato'); });
+    await esperarDebounce();
+
+    expect(result.current.filteredMessages[0].content).toBe('contrato assinado');
+  });
+
   it('a falha some quando a busca seguinte é bem-sucedida', async () => {
     h.rpc.mockResolvedValue({ data: null, error: { message: 'RPC indisponível' } });
     const { result } = renderHook(() => useTeamChatPanel(convA));
