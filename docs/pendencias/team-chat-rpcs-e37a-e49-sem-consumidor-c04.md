@@ -36,6 +36,8 @@ com `grep -rn "'<rpc>'" src supabase/functions`):
 | `set_team_member_role` | `src/hooks/team-chat/useTeamChatMutations.ts:254` |
 | `transfer_team_conversation_department` | `src/hooks/team-chat/useTeamChatMutations.ts:404` |
 
+- **Testes que provam**: `src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx`,
+  `useTeamChatPanel.search-antigas.test.tsx:144` e `team-chat-exhaustive-audit.test.ts:262-263`.
 O achado que sobrevivia era o inverso do registrado: `useTeamMessageSearch` (a busca
 pronta no servidor) estava escrito e **sem consumidor**, enquanto `useTeamChatPanel`
 mantinha uma copia inline da mesma consulta. As duas ficaram uma so -- o painel passou a
@@ -72,3 +74,12 @@ Nenhuma registrada.
 
 - (plano Team Chat — área 03)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+- **Estado**: ✅ ENTREGUE (13/12/2026 — verificado na main)
+- **Falta**: nada — o front consome as RPCs
+## Verificação (13/12/2026)
+As dez RPCs do team chat deixaram de ser órfãs: `grep` em `src/` e `supabase/functions` (sem `types.ts`) devolve 5 a 31 referências por RPC. Exemplos concretos:
+- `get_team_messages_page` → `src/hooks/team-chat/useTeamMessages.ts:72` (paginação por cursor, F38/SL-016);
+- `search_team_messages` -> `src/hooks/team-chat/useTeamMessageSearch.ts:91` e `src/components/team-chat/useTeamChatPanel.ts:323`;
+- `mark_team_conversation_read` -> `src/hooks/team-chat/useTeamMessages.ts:176`;
+- `get_team_inbox`, `search_team_messages`, `toggle_team_reaction`, `mark_team_conversation_read`, `leave_team_group`, `remove_team_member`, `set_team_member_pref`, `set_team_member_role`, `transfer_team_conversation_department` → hooks/serviços de `src/hooks/team-chat/` e telas de Team Chat.
+O `0 referências` do card descrevia 12/10/2026, antes da migração do front.
