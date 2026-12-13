@@ -139,6 +139,8 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     [quickReplies],
   );
   const lastClientMessage = radarMessages.filter((m) => m.sender === 'contact').slice(-1)[0]?.content;
+  // CV-094 — true quando o cliente só mandou 1 mensagem nesta conversa.
+  const isFirstClientMessage = radarMessages.filter((m) => m.sender === 'contact').length === 1;
   // Id da ultima mensagem do contato: muda a cada mensagem recebida e e o sinal
   // que faz o RADAR procurar a sessao que o motor acabou de criar (RadarLive).
   const lastContactMessageId = useMemo(
@@ -292,6 +294,8 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           lastAgentMessageAt={ultimaDoAtendenteEm}
           clientName={contactName}
           contactId={contactId}
+          messages={radarMessages}
+          isFirstMessage={isFirstClientMessage}
           onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
         />
       )}
