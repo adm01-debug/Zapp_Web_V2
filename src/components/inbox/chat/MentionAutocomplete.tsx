@@ -1,14 +1,8 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
-
-interface AgentMention {
-  id: string;
-  name: string | null;
-  email: string | null;
-  avatar_url?: string | null;
-}
+import { AgentMention, mentionLabel, mentionHaystack } from './mentions';
 
 interface MentionAutocompleteProps {
   inputValue: string;
@@ -16,9 +10,14 @@ interface MentionAutocompleteProps {
   onSelect: (agent: AgentMention, startPos: number) => void;
   onClose: () => void;
   isOpen: boolean;
+  /**
+   * F-86/TC-79: quando informado, sugere apenas quem participa da conversa. Listar todos os
+   * perfis do time oferecia gente que nem veria a mensagem e que, por isso, nunca seria notificada.
+   */
+  conversationId?: string;
 }
 
-export function MentionAutocomplete({ inputValue, cursorPosition, onSelect, onClose, isOpen }: MentionAutocompleteProps) {
+export function MentionAutocomplete({ inputValue, cursorPosition, onSelect, onClose, isOpen, conversationId }: MentionAutocompleteProps) {
   const [agents, setAgents] = useState<AgentMention[]>([]);
   const [filtered, setFiltered] = useState<AgentMention[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -31,9 +30,31 @@ export function MentionAutocomplete({ inputValue, cursorPosition, onSelect, onCl
     return () => { isMountedRef.current = false; };
   }, []);
 
-  // Fetch agents once
+  // Fetch agents once (membros da conversa no Team Chat; todos os perfis do time fora dele)
   useEffect(() => {
     const fetchAgents = async () => {
+      if (conversationId) {
+        const { data: membros } = await supabase
+          .from('team_conversation_members')
+          .select('profile_id')
+          .eq('conversation_id', conversationId);
+        const ids = ((membros ?? []) as Array<{ profile_id: string | null }>)
+          .map((m) => m.profile_id)
+          .filter((id): id is string => Boolean(id));
+        if (!isMountedRef.current) return;
+        if (ids.length > 0) {
+          const { data: perfis } = await supabase
+            .from('profiles')
+            .select('id, name, email, avatar_url')
+            .in('id', ids)
+            .limit(50);
+          if (!isMountedRef.current) return;
+          if (perfis) {
+            setAgents(perfis as AgentMention[]);
+            return;
+          }
+        }
+      }
       const { data } = await supabase
         .rpc('get_team_profiles')
         .select('id, name, email, avatar_url')
@@ -42,7 +63,7 @@ export function MentionAutocomplete({ inputValue, cursorPosition, onSelect, onCl
       if (data) setAgents(data as AgentMention[]);
     };
     void fetchAgents();
-  }, []);
+  }, [conversationId]);
 
   // Detect @ mention
   useEffect(() => {
@@ -122,70 +143,4 @@ export function MentionAutocomplete({ inputValue, cursorPosition, onSelect, onCl
       </motion.div>
     </AnimatePresence>
   );
-}
-
-/**
- * Hook to manage mention state in a textarea
- */
-export function useMentions(inputRef: React.RefObject<HTMLTextAreaElement | null>) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [cursorPos, setCursorPos] = useState(0);
-
-  const checkForMention = useCallback((value: string, position: number) => {
-    const textBefore = value.substring(0, position);
-    const atIndex = textBefore.lastIndexOf('@');
-    if (atIndex >= 0 && (atIndex === 0 || textBefore[atIndex - 1] === ' ' || textBefore[atIndex - 1] === '\n')) {
-      setIsOpen(true);
-      setCursorPos(position);
-    } else {
-      setIsOpen(false);
-    }
-  }, []);
-
-  const handleSelect = useCallback((agent: AgentMention, startPos: number) => {
-    const el = inputRef.current;
-    const label = mentionLabel(agent);
-    if (!el || !label) return;
-    
-    const before = el.value.substring(0, startPos);
-    const after = el.value.substring(cursorPos);
-    const newValue = `${before}@${label} ${after}`;
-    
-    // Update via native setter for React compatibility
-    const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
-    if (nativeSetter) {
-      nativeSetter.call(el, newValue);
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-      const newPos = startPos + label.length + 2;
-      setTimeout(() => {
-        el.focus();
-        el.setSelectionRange(newPos, newPos);
-      }, 0);
-    }
-    
-    setIsOpen(false);
-  }, [inputRef, cursorPos]);
-
-  const close = useCallback(() => setIsOpen(false), []);
-
-  return { isOpen, cursorPos, checkForMention, handleSelect, close };
-}
-
-/**
- * Rótulo exibido e inserido na menção. O nome manda; sem nome, o e-mail serve de
- * rótulo (admin). Perfil sem nome E sem e-mail não é mencionável — não há o que
- * inserir depois do `@`.
- */
-function mentionLabel(agent: AgentMention): string | null {
-  const name = agent.name?.trim();
-  if (name) return name;
-  const email = agent.email?.trim();
-  return email || null;
-}
-
-/** Texto pesquisável da menção; `null` quando o perfil não tem nome nem e-mail. */
-function mentionHaystack(agent: AgentMention): string | null {
-  const label = mentionLabel(agent);
-  if (!label) return null;
-  return `${label} ${agent.email ?? ''}`.toLowerCase();
 }
