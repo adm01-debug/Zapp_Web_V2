@@ -97,3 +97,86 @@ describe('HistoryTab — rótulo do sentimento no histórico (C16)', () => {
     expect(screen.getByText('Resumo salvo')).toBeInTheDocument();
   });
 });
+
+/**
+ * IA-069 — histórico sem nova geração: abrir, filtrar e comparar análises antigas
+ * sem passar pelo botão "Analisar" (que gera e cobra uma análise nova).
+ */
+const analisePositiva = {
+  ...analiseCompleta,
+  id: 'analise-positiva',
+  summary: 'Cliente elogiou o prazo de entrega',
+  sentiment: 'positivo',
+  sentiment_score: 90,
+  status: 'resolvido',
+  key_points: ['prazo cumprido', 'embalagem intacta'],
+  created_at: '2026-10-01T12:00:00Z',
+};
+
+const analiseNegativa = {
+  ...analiseCompleta,
+  id: 'analise-negativa',
+  summary: 'Cliente reclamou do atraso na coleta',
+  sentiment: 'negativo',
+  sentiment_score: 30,
+  status: 'pendente',
+  urgency: 'critica',
+  message_count: 40,
+  key_points: ['atraso na coleta', 'pedido de reembolso'],
+  created_at: '2026-10-03T12:00:00Z',
+};
+
+describe('HistoryTab (IA-069) ? abrir, filtrar e comparar sem gerar', () => {
+  const onLoadHistory = vi.fn();
+
+  it('filtra por sentimento sem chamar a IA e sem abrir a análise', () => {
+    render(
+      <HistoryTab
+        analyses={[analisePositiva, analiseNegativa]}
+        historyLoading={false}
+        onLoadHistory={onLoadHistory}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Negativo/ }));
+
+    expect(screen.getByText('Cliente reclamou do atraso na coleta')).toBeInTheDocument();
+    expect(screen.queryByText('Cliente elogiou o prazo de entrega')).not.toBeInTheDocument();
+    expect(onLoadHistory).not.toHaveBeenCalled();
+  });
+
+  it('busca textual filtra pelo resumo, pelos pontos-chave e pelos tópicos', () => {
+    render(
+      <HistoryTab
+        analyses={[analisePositiva, analiseNegativa]}
+        historyLoading={false}
+        onLoadHistory={onLoadHistory}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText('Buscar no histórico de análises'), { target: { value: 'reembolso' } });
+
+    expect(screen.getByText('Cliente reclamou do atraso na coleta')).toBeInTheDocument();
+    expect(screen.queryByText('Cliente elogiou o prazo de entrega')).not.toBeInTheDocument();
+  });
+
+  it('compara duas análises: mostra a variação do sentimento e os pontos que entraram/saíram', () => {
+    render(
+      <HistoryTab
+        analyses={[analisePositiva, analiseNegativa]}
+        historyLoading={false}
+        onLoadHistory={onLoadHistory}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Comparar análise de 01 de out/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Comparar análise de 03 de out/ }));
+
+    expect(screen.getByTestId('historico-comparacao')).toBeInTheDocument();
+    expect(screen.getByText(/60 p\.p\./)).toBeInTheDocument();
+    expect(screen.getByText(/Entraram:/)).toBeInTheDocument();
+    expect(screen.getByText(/Saíram:/)).toBeInTheDocument();
+    // Comparar é leitura: nada de carregar a análise nem de nova geração.
+    expect(onLoadHistory).not.toHaveBeenCalled();
+  });
+});
