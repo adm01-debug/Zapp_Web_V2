@@ -47,6 +47,54 @@ export interface ConversationTurn {
   created_at?: string;
 }
 
+/** Teto do recorte enriquecido, igual ao do corpo (`MessageSchema.content`). */
+const MAX_CONTEUDO_ANEXO = 5000;
+
+const PLACEHOLDERS_ANEXO = new Set(['[áudio]', '[Áudio]', '[Imagem]', '[Vídeo]', '[Documento]', '[Arquivo]']);
+
+const limpoAnexo = (valor: unknown): string => (typeof valor === 'string' ? valor.trim() : '');
+
+/**
+ * IA-139 (item 1) — o recorte do período tem de chegar à IA com o MESMO
+ * enriquecimento que a tela aplica em `conteudoParaIA`: áudio transcrito, nome
+ * do documento e legenda de imagem/vídeo. Antes, `loadPeriodMessages` lia só
+ * `content` e o período analisado perdia toda a mídia. Texto puro passa
+ * inalterado, e a máscara de PII continua sendo aplicada depois, por quem chama.
+ */
+export function conteudoDoTurno(row: {
+  content?: string | null;
+  message_type?: string | null;
+  transcription?: string | null;
+  caption?: string | null;
+  media_filename?: string | null;
+}): string {
+  const tipo = row.message_type ?? 'text';
+  const content = row.content ?? '';
+  const placeholder = PLACEHOLDERS_ANEXO.has(content.trim());
+
+  if (tipo === 'audio' || tipo === 'ptt') {
+    const transcricao = limpoAnexo(row.transcription);
+    if (!transcricao) return content;
+    return `Áudio transcrito: ${transcricao.slice(0, 1000)}`;
+  }
+
+  if (tipo === 'document' || tipo === 'file') {
+    const nome = limpoAnexo(row.media_filename);
+    if (!nome) return content;
+    const legenda = limpoAnexo(row.caption);
+    const texto = legenda && legenda !== nome ? legenda : !placeholder && content.trim() !== nome ? content.trim() : '';
+    return (texto ? `Documento ${nome}: ${texto}` : `Documento ${nome}`).slice(0, MAX_CONTEUDO_ANEXO);
+  }
+
+  if ((tipo === 'image' || tipo === 'video') && placeholder) {
+    const legenda = limpoAnexo(row.caption);
+    if (!legenda) return content;
+    return `${tipo === 'image' ? 'Imagem' : 'Vídeo'} com legenda: ${legenda}`.slice(0, MAX_CONTEUDO_ANEXO);
+  }
+
+  return content;
+}
+
 /**
  * Checagem de visibilidade do contato (IA-004).
  *
@@ -110,12 +158,21 @@ export async function loadPeriodMessages(
   sinceIso: string,
   cap: number = CONTEXT_LIMITS.maxMessages,
 ): Promise<ConversationTurn[]> {
-  const newestFirst: Array<{ id?: string | null; sender?: string | null; content?: string | null; created_at?: string | null }> = [];
+  const newestFirst: Array<{
+    id?: string | null;
+    sender?: string | null;
+    content?: string | null;
+    created_at?: string | null;
+    message_type?: string | null;
+    transcription?: string | null;
+    caption?: string | null;
+    media_filename?: string | null;
+  }> = [];
   for (let offset = 0; offset < cap; offset += PERIOD_PAGE_SIZE) {
     const end = Math.min(offset + PERIOD_PAGE_SIZE, cap) - 1;
     const { data, error } = await client
       .from('messages')
-      .select('id, sender, content, message_type, created_at')
+      .select('id, sender, content, message_type, transcription, caption, media_filename, created_at')
       .eq('contact_id', contactId)
       .gte('created_at', sinceIso)
       .or('is_deleted.is.null,is_deleted.eq.false')
@@ -132,7 +189,7 @@ export async function loadPeriodMessages(
   const kept: ConversationTurn[] = [];
   let totalChars = 0;
   for (const row of newestFirst) {
-    const content = (typeof row.content === 'string' ? row.content : '').slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    const content = conteudoDoTurno(row).slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
     if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) break;
     totalChars += content.length;
     kept.push({
