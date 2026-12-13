@@ -5149,6 +5149,7 @@
    "src/components/inbox/tabs/journey/JourneyTimeline.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/auth/useAuth.tsx",
+   "src/hooks/chat/journey/useJourneyActors.ts",
    "src/hooks/chat/journey/useJourneyTimeline.ts",
    "src/lib/formatters.ts",
    "src/lib/journey/model.ts",

@@ -3790,8 +3790,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/tabs/JourneyTab.tsx"
+   ],
    "coberto_por_testes": 1
   },
   {
@@ -4416,7 +4418,7 @@
     "src/components/inbox/tabs/FilesTab.tsx",
     "src/hooks/chat/journey/useJourneyActors.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/chat/useMessageFavorites.ts",

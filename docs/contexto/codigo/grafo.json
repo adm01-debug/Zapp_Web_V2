@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2601,
- "arestas": 9112,
+ "arestas": 9113,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -496,7 +496,6 @@
   "src/hooks/auth/index.ts",
   "src/hooks/business/index.ts",
   "src/hooks/chat/index.ts",
-  "src/hooks/chat/journey/useJourneyActors.ts",
   "src/hooks/chat/useConversationHistoryTimeline.ts",
   "src/hooks/chat/useMessageStatus.ts",
   "src/hooks/communication/index.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15c0282040d114174e075203d965975f79060296",
+  "sha": "c99ee033ad7f1d30a7709a2bede09ae42c0e1e92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-13 17:16 UTC",
+  "generated_at": "2026-12-13 17:31 UTC",
   "files_total": 15271,
   "code_files": 8755,
-  "code_lines": 1322918
+  "code_lines": 1323031
  },
  "version": "1.3.2",
- "facts_hash": "1e2f29559955b480",
+ "facts_hash": "0b3ddb1639ac9565",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -84205,7 +84205,7 @@
   {
    "module": "src/components",
    "files": 2489,
-   "lines": 420287,
+   "lines": 420400,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -182647,6 +182647,26 @@
    {
     "file": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
     "name": "sem mais páginas não oferece "
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
+    "name": "JourneyTab — autor do episódio (S063)"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
+    "name": "usa o nome e a foto do perfil no cartão, no lugar do nome cru do evento"
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
+    "name": "o usuário logado aparece como "
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
+    "name": "o filtro de pessoas lista o perfil carregado, não "
+   },
+   {
+    "file": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
+    "name": "perfil ausente cai em "
    },
    {
     "file": "src/components/inbox/tabs/__tests__/KpiStrip.contraste.test.tsx",
@@ -359913,7 +359933,7 @@
   },
   "src/components/inbox/tabs/JourneyTab.tsx": {
    "path": "src/components/inbox/tabs/JourneyTab.tsx",
-   "lines": 246,
+   "lines": 260,
    "exports": [
     "function JourneyTab"
    ],
@@ -360784,7 +360804,7 @@
   },
   "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
-   "lines": 220,
+   "lines": 319,
    "is_test": true,
    "tests": [
     "JourneyTab (montagem J12)",
@@ -360795,7 +360815,12 @@
     "episódio sem tela de destino avisa em vez de abrir nada",
     "erro do carregamento mostra o aviso no lugar da timeline",
     "com mais páginas, ",
-    "sem mais páginas não oferece "
+    "sem mais páginas não oferece ",
+    "JourneyTab — autor do episódio (S063)",
+    "usa o nome e a foto do perfil no cartão, no lugar do nome cru do evento",
+    "o usuário logado aparece como ",
+    "o filtro de pessoas lista o perfil carregado, não ",
+    "perfil ausente cai em "
    ]
   },
   "src/components/inbox/tabs/__tests__/KpiStrip.contraste.test.tsx": {
@@ -465260,10 +465285,20 @@
   }
  },
  "git": {
-  "sha": "15c0282040d114174e075203d965975f79060296",
+  "sha": "c99ee033ad7f1d30a7709a2bede09ae42c0e1e92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c99ee033",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)",
+    "files": [
+     "src/components/inbox/tabs/JourneyTab.tsx",
+     "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx"
+    ]
+   },
    {
     "sha": "15c02820",
     "date": "2026-12-13",
@@ -465984,27 +466019,11 @@
      "docs/pendencias/conjunto-de-aceitaa-a-o-dash010.md",
      "scripts/db-audit/dashboard-rls-authorization.test.sh"
     ]
-   },
-   {
-    "sha": "7aec57f9",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)",
-    "files": [
-     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y09.md",
-     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y10.md",
-     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md",
-     "playwright.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    3
-   ],
-   [
-    "playwright.config.ts",
     3
    ],
    [
@@ -466048,6 +466067,18 @@
     2
    ],
    [
+    "playwright.config.ts",
+    2
+   ],
+   [
+    "src/components/inbox/tabs/JourneyTab.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
+    1
+   ],
+   [
     "src/components/copilot/RadarPhase9Panel.tsx",
     1
    ],
@@ -466069,14 +466100,6 @@
    ],
    [
     "src/components/contacts/ContactsTitleBar.tsx",
-    1
-   ],
-   [
-    "src/components/contacts/ContactsTrashDialog.tsx",
-    1
-   ],
-   [
-    "src/components/contacts/ContactsView.tsx",
     1
    ]
   ]

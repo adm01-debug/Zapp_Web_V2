@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15c0282040d114174e075203d965975f79060296` (2026-12-13T16:37:02Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c99ee033ad7f1d30a7709a2bede09ae42c0e1e92` (2026-12-13T17:26:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15422 |
 | arquivos_codigo | 5600 |
-| linhas_codigo | 1027333 |
+| linhas_codigo | 1027446 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -90,10 +90,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/gamification | 1 | 1 | 10 | 16 | 2 | 6 |
 | components/gmail | 1 | 1 | 6 | 16 | 2 | 9 |
 | components/groups | 1 | 1 | 3 | 12 | 1 | 3 |
-| components/inbox | 1 | 1 | 282 | 281 | 24 | 57 |
+| components/inbox | 1 | 1 | 282 | 282 | 24 | 57 |
 | components/integrations | 2 | 2 | 6 | 20 | 3 | 9 |
 | components/knowledge | 1 | 1 | 1 | 4 | 1 | 2 |
-| components/layout | 0 | 0 | 18 | 618 | 57 | 147 |
+| components/layout | 0 | 0 | 18 | 619 | 57 | 147 |
 | components/meta-capi | 1 | 1 | 1 | 2 | 0 | 2 |
 | components/mobile | 0 | 0 | 9 | 22 | 2 | 11 |
 | components/monitoring | 1 | 1 | 26 | 28 | 7 | 8 |
@@ -103,7 +103,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/omnichannel | 2 | 2 | 4 | 210 | 22 | 57 |
 | components/onboarding | 0 | 0 | 6 | 12 | 2 | 6 |
 | components/operacao | 1 | 1 | 1 | 14 | 2 | 5 |
-| components/performance | 1 | 1 | 8 | 455 | 37 | 114 |
+| components/performance | 1 | 1 | 8 | 456 | 37 | 114 |
 | components/queues | 2 | 2 | 17 | 18 | 0 | 9 |
 | components/reports | 1 | 1 | 10 | 19 | 3 | 9 |
 | components/schedule | 1 | 1 | 1 | 17 | 2 | 7 |
@@ -140,14 +140,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/realtime | 0 | 0 | 12 | 17 | 2 | 5 |
 | hooks/security | 0 | 0 | 6 | 9 | 2 | 7 |
 | hooks/sla | 0 | 0 | 19 | 28 | 2 | 18 |
-| hooks/system | 0 | 0 | 45 | 657 | 58 | 154 |
+| hooks/system | 0 | 0 | 45 | 658 | 58 | 154 |
 | hooks/team-chat | 0 | 0 | 23 | 52 | 2 | 12 |
 | hooks/ui | 0 | 0 | 35 | 51 | 4 | 7 |
 | hooks/voice | 0 | 0 | 9 | 1 | 2 | 0 |
 | lib | 0 | 0 | 127 | 19 | 6 | 17 |
 | lib/calls | 0 | 0 | 22 | 2 | 1 | 0 |
 | lib/journey | 0 | 0 | 6 | 0 | 0 | 0 |
-| pages | 2 | 17 | 18 | 641 | 58 | 150 |
+| pages | 2 | 17 | 18 | 642 | 58 | 150 |
 | pages/admin | 1 | 6 | 11 | 27 | 2 | 15 |
 | pages/admin-telemetria | 0 | 0 | 11 | 6 | 4 | 1 |
 | services | 0 | 0 | 19 | 11 | 5 | 17 |
@@ -403,7 +403,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, i18next, react-query, zod
-- hosts mais citados: edge.invalid, stub.supabase.co, cdn.test, zapp-web-v2.vercel.app, proj.supabase.co, edge.test, example.invalid, tnnnlkbymytvtqngbbqh.supabase.co, projeto.supabase.co, exemplo.test, api.openai.com, example.supabase.co, local.test, supabase-test.example, api.elevenlabs.io
+- hosts mais citados: edge.invalid, stub.supabase.co, cdn.test, zapp-web-v2.vercel.app, proj.supabase.co, edge.test, example.invalid, tnnnlkbymytvtqngbbqh.supabase.co, exemplo.test, projeto.supabase.co, api.openai.com, example.supabase.co, local.test, supabase-test.example, api.elevenlabs.io
 - webhooks recebidos: ai-usage-outbox-drain, auth-login, batch-fetch-avatars, connection-health-check, crm-integration, csp-report, elevenlabs-webhook, evolution-webhook, gmail-cron-sync, gmail-webhook, public-api, searchbox-budget-alert, send-scheduled-report, sync-call-records, talkx-link, whatsapp-webhook
 - env de integração (só nomes): ANTHROPIC_API_KEY, BITRIX_WEBHOOK_URL, CHATBOT_L1_WEBHOOK_SECRET, CRON_SECRET, ELEVENLABS_WEBHOOK_SECRET, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EVOLUTION_VPS_SUPABASE_ANON_KEY, EVOLUTION_VPS_SUPABASE_URL, EVOLUTION_WEBHOOK_ENFORCE, EVOLUTION_WEBHOOK_SECRET, GMAIL_CAS_JWT, GMAIL_CAS_POSTGREST_URL, GMAIL_OIDC_AUDIENCE, GMAIL_OIDC_EMAIL, GMAIL_OIDC_JWKS_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, GROQ_API_KEY, INTERNAL_ALERT_SECRET, MULTIPLIX_SCOPE_HMAC_SECRET, OPENAI_API_KEY, PREVIEW_EGRESS_SHARED_SECRET, RESEND_API_KEY, TALKX_CONVERT_SECRET, VITE_ENABLE_GMAIL_INTEGRATION, VITE_SENTRY_DSN, VITE_SENTRY_ENVIRONMENT, WEBHOOK_SECRET, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN
 
@@ -431,8 +431,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102403 nós · 174626 arestas · 9116 comunidades · grafo do commit `15c02820`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), react (1399), lucide-react (1227), input.tsx (1175), vitest (743), ref_node_fs (699), tooltip.tsx (598), cn (597), chat.ts (572), validation.ts (529), ref_https (512), e2e-isolated-runtime.unit.mjs (440)
+- 102406 nós · 174635 arestas · 9097 comunidades · grafo do commit `c99ee033`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), @tanstack/react-query (1262), vitest (995), react (949), badge.tsx (935), cn (810), ref_node_assert (676), validation.ts (495), framer-motion (494), useUserRole (482), ref_node_fs (447), e2e-isolated-runtime.unit.mjs (442)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `c99ee033` feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)
 - 2026-12-13 `15c02820` feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)
 - 2026-12-13 `4d7d93cb` feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)
 - 2026-12-13 `5d888a62` refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `6250b082` feat(sla): grava o desfecho do SLA de resolução no fechamento da conversa (DASH-021) (#3780)
 - 2026-12-11 `ebbb3203` fix(scripts): testes removem o banco junto com o container (#3831)
 - 2026-12-11 `1f247fac` docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)
-- 2026-12-11 `41463c82` docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

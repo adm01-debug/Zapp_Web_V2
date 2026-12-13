@@ -1907,12 +1907,12 @@
     "arquivos": 18
    },
    {
-    "host": "projeto.supabase.co",
+    "host": "exemplo.test",
     "arquivos": 16
    },
    {
-    "host": "exemplo.test",
-    "arquivos": 15
+    "host": "projeto.supabase.co",
+    "arquivos": 16
    },
    {
     "host": "api.openai.com",

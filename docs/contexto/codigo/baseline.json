@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15c0282040d114174e075203d965975f79060296",
+  "commit": "c99ee033ad7f1d30a7709a2bede09ae42c0e1e92",
   "branch": "main",
-  "data_commit": "2026-12-13T16:37:02Z",
+  "data_commit": "2026-12-13T17:26:00Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c99ee033",
+    "data": "2026-12-13",
+    "assunto": "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)"
+   },
    {
     "sha": "15c02820",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "b24d53d9",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)"
-   },
-   {
-    "sha": "d0797482",
-    "data": "2026-12-11",
-    "assunto": "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)"
    }
   ],
-  "arquivos_mudados_7d": 1544,
+  "arquivos_mudados_7d": 1540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 866
+    "mudancas": 868
    },
    {
     "pasta": "src/components/talkx",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "src/components/team-chat",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15422,
   "arquivos_codigo": 5600,
-  "linhas_codigo": 1027333,
+  "linhas_codigo": 1027446,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -764,7 +764,7 @@
   },
   "src/components": {
    "arquivos": 2489,
-   "linhas": 420287
+   "linhas": 420400
   },
   "src/config": {
    "arquivos": 3,

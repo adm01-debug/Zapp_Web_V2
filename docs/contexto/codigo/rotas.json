@@ -329,6 +329,7 @@
     "useIsMobile",
     "useIsMutating",
     "useIsUnsupported",
+    "useJourneyActors",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -999,6 +1000,7 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useIsUnsupported",
+    "useJourneyActors",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -1803,7 +1805,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1802
+   "arquivos_puxados": 1803
   },
   {
    "protegida": false,
@@ -6226,6 +6228,7 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useIsMutating",
+    "useJourneyActors",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -6529,6 +6532,7 @@
     "useInboxUIState",
     "useInteractiveMessage",
     "useIsMobile",
+    "useJourneyActors",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -6856,7 +6860,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 764
+   "arquivos_puxados": 765
   },
   {
    "id": "integrations",
@@ -9774,6 +9778,7 @@
     "useIsMobile",
     "useIsMutating",
     "useIsUnsupported",
+    "useJourneyActors",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -10410,6 +10415,7 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useIsUnsupported",
+    "useJourneyActors",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -11182,7 +11188,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1705
+   "arquivos_puxados": 1706
   },
   {
    "id": "team-chat",

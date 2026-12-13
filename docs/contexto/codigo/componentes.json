@@ -8701,11 +8701,12 @@
     "JourneyTab"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 260,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",
     "useChatMessageNavigation",
+    "useJourneyActors",
     "useJourneyTimeline"
    ],
    "tabelas": [],

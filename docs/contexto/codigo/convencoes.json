@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)",
    "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)",
    "feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)",
    "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)",
-   "test(e2e): nomeia o componente no ruido de console do render (#3836)",
-   "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)"
+   "test(e2e): nomeia o componente no ruido de console do render (#3836)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
