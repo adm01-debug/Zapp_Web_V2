@@ -18,6 +18,17 @@ Edge contracts.
 - **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
+## Conferência de 13/12/2026 (job existe e roda; estava vermelho)
+
+- **Existe hoje**: job `edge-contracts` em `.github/workflows/ci.yml:267` roda
+  `deno check --config scripts/ci/deno.json --frozen supabase/functions/*/index.ts`
+  + `deno test` de todos os `supabase/functions/**/*.test.ts` (263 arquivos hoje),
+  e é dependência do `CI Gate` (`:475`).
+- **Achado real**: o job estava vermelho — 3 casos do `voice-changer` reprovavam
+  por acúmulo do limiter local (16 chamadas / mesmo `USER_ID` / teto 10-60s).
+  Corrigido na PR #3974 (`resetRateLimitMap()` em `withEnv`).
+- **Medido depois do fix**: 3044 passed, 0 failed, 3 ignored; `deno check` exit 0.
+
 ## Camadas afetadas
 
 functions
