@@ -218,6 +218,15 @@ jobs:
       - name: 🛡️ src/ não lê VITE_SUPABASE_URL/PUBLISHABLE_KEY via import.meta.env
         run: node scripts/ci/check-supabase-url-import-meta.mjs
 
+      # O guard-rail de tipografia (F6/F8) existia desde a etapa 66 mas so rodava
+      # na mao: nenhum workflow chamava `--check`, entao a divida medida nunca
+      # reprovava nada. O budget tambem estava parado em 2026-10-01, o que fazia
+      # o `--check` local reprovar tudo. Entra como PASSO deste job porque
+      # `node-scripts` ja e dependencia do `CI Gate (required check)` — bloqueia
+      # sem mexer em branch protection.
+      - name: 🔤 Guard-rail de tipografia (divida nova reprova)
+        run: node scripts/qa/medir-tipografia.cjs --check
+
   # JOB 3b: Lint ratchet (divida nova de lint nos arquivos alterados)
   # ===========================================
   # O mesmo gate do hook local (.husky/pre-push -> scripts/ci/lint-ratchet.mjs).
