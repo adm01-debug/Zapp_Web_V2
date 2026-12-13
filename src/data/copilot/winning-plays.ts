@@ -3,6 +3,9 @@
  * 12 plays mapeadas por etapa e letra B·R·I·N·D·E.
  */
 
+import type { SaleStage as LiveSaleStage } from './sale-stages';
+import type { BrindeLetter as BrindeStateLetter } from './brinde-questions';
+
 export type PlayCategory = 'descoberta' | 'ancoragem' | 'urgencia' | 'fechamento' | 'relacionamento' | 'objection';
 export type SaleStage = 'E1' | 'E2' | 'E3' | 'E4' | 'E5' | 'E6';
 export type BrindeLetter = 'B' | 'R' | 'I' | 'N' | 'D' | 'E';
@@ -129,4 +132,48 @@ export function getRelevantPlays(stage: SaleStage, missingLetters: BrindeLetter[
     const letterOk = !p.brindeLetter || missingLetters.includes(p.brindeLetter);
     return stageOk && letterOk;
   }).slice(0, 5);
+}
+
+/** Rótulo pt-BR da categoria, usado no chip da jogada no painel RADAR. */
+export const PLAY_CATEGORY_LABEL: Record<PlayCategory, string> = {
+  descoberta: 'Descoberta',
+  ancoragem: 'Ancoragem',
+  urgencia: 'Urgência',
+  fechamento: 'Fechamento',
+  relacionamento: 'Relacionamento',
+  objection: 'Objeção',
+};
+
+/**
+ * De-para entre a etapa gravada em `copilot_sessions.sale_stage`
+ * (`sale-stages.ts`, valores do CHECK da migration 20261030100000) e a
+ * taxonomia E1–E6 em que as jogadas foram etiquetadas
+ * (docs/copiloto/CV-004-taxonomia-etapas-venda.md, tabela da seção 2).
+ * `perdido` não tem jogada: a venda já terminou.
+ */
+export const PLAY_STAGE_BY_SALE_STAGE: Record<LiveSaleStage, SaleStage | null> = {
+  novo_contato: 'E1', // E1 — Recepção
+  qualificando: 'E2', // E2 — Descoberta
+  apresentando: 'E3', // E3 — Proposta
+  negociando: 'E4', // E4 — Negociação
+  fechando: 'E5', // E5 — Fechamento
+  pos_venda: 'E6', // E6 — Pós-venda
+  perdido: null,
+};
+
+/**
+ * Jogadas para a etapa da venda ao vivo. Sem etapa conhecida (ou em `perdido`)
+ * devolve lista vazia — o painel então não mostra o bloco.
+ */
+export function getPlaysForSaleStage(
+  saleStage: LiveSaleStage | null | undefined,
+  brindeState: Record<BrindeStateLetter, string | null> | null | undefined,
+): WinningPlay[] {
+  if (!saleStage) return [];
+  const stage = PLAY_STAGE_BY_SALE_STAGE[saleStage];
+  if (!stage) return [];
+  const missing = brindeState
+    ? (Object.keys(brindeState) as BrindeLetter[]).filter((l) => !brindeState[l])
+    : (['B', 'R', 'I', 'N', 'D', 'E'] as BrindeLetter[]);
+  return getRelevantPlays(stage, missing);
 }

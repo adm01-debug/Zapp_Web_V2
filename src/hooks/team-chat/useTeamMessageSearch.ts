@@ -32,6 +32,8 @@ type TeamMessageSearchRow = {
   content: string | null;
   created_at: string;
   sender_name: string | null;
+  /** Recorte em volta do termo (A7B, migration 20261213120000). */
+  snippet?: string | null;
 };
 
 function toTeamMessage(row: TeamMessageSearchRow, conversationId: string): TeamMessage {
@@ -39,7 +41,10 @@ function toTeamMessage(row: TeamMessageSearchRow, conversationId: string): TeamM
     id: row.id,
     conversation_id: conversationId,
     sender_id: row.sender_id,
-    content: row.content ?? '',
+    // A7B - o servidor manda o trecho em volta do termo (mensagem longa nao
+    // cabe na linha da busca). Base sem a migration: `snippet` vem nulo e o
+    // conteudo inteiro continua valendo.
+    content: row.snippet ?? row.content ?? '',
     message_type: 'text',
     media_url: null,
     media_type: null,

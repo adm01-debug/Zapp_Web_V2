@@ -42,9 +42,45 @@ const SENSITIVE_TEXT_PATTERNS = [
 ];
 
 export interface UseMediaPrivacyOptions {
-  media: MediaInput | null;
+  /** Uma mídia ou a seleção inteira (o risco é o do pior item, os motivos somam sem repetir). */
+  media: MediaInput | MediaInput[] | null;
   /** Modos de ação: 'warn' mostra aviso; 'block' impede reenvio. */
   mode?: 'warn' | 'block';
+}
+
+/** Motivos de risco de UMA mídia (heurística de nome, texto e tipo). */
+function reasonsFor(media: MediaInput): string[] {
+  const reasons: string[] = [];
+  const name = media.filename ?? '';
+  const text = media.captionOrOcr ?? '';
+
+  for (const pattern of SENSITIVE_FILENAME_PATTERNS) {
+    if (pattern.test(name)) {
+      reasons.push(`Nome do arquivo sugere documento sensível ("${name}")`);
+      break;
+    }
+  }
+
+  for (const pattern of SENSITIVE_TEXT_PATTERNS) {
+    if (pattern.test(text)) {
+      reasons.push('Texto contém dado pessoal (CPF, CNPJ, NF ou endereço)');
+      break;
+    }
+  }
+
+  // PDFs e documentos Office têm risco médio por padrão
+  const mime = (media.mimeType ?? '').toLowerCase();
+  const nomeDocumento = /\.(pdf|docx?|xlsx?)$/i.test(name);
+  if (
+    mime === 'application/pdf' ||
+    mime.includes('wordprocessingml') ||
+    mime.includes('spreadsheetml') ||
+    nomeDocumento
+  ) {
+    reasons.push('Tipo de arquivo (PDF/Office) pode conter dados pessoais');
+  }
+
+  return reasons;
 }
 
 export function useMediaPrivacy({
@@ -52,39 +88,21 @@ export function useMediaPrivacy({
   mode = 'warn',
 }: UseMediaPrivacyOptions): MediaPrivacyResult {
   return useMemo(() => {
-    if (!media) return { risk: 'none', reasons: [], requiresConfirmation: false };
+    const lista = (Array.isArray(media) ? media : [media]).filter((item): item is MediaInput => !!item);
+    if (lista.length === 0) return { risk: 'none', reasons: [], requiresConfirmation: false };
 
+    // O risco é o do PIOR item da seleção: um único documento sensível já pede confirmação.
+    let piorQuantidade = 0;
     const reasons: string[] = [];
-    const name = media.filename ?? '';
-    const text = media.captionOrOcr ?? '';
-
-    for (const pattern of SENSITIVE_FILENAME_PATTERNS) {
-      if (pattern.test(name)) {
-        reasons.push(`Nome do arquivo sugere documento sensível ("${name}")`);
-        break;
-      }
-    }
-
-    for (const pattern of SENSITIVE_TEXT_PATTERNS) {
-      if (pattern.test(text)) {
-        reasons.push('Texto contém dado pessoal (CPF, CNPJ, NF ou endereço)');
-        break;
-      }
-    }
-
-    // PDFs e documentos Office têm risco médio por padrão
-    const mime = (media.mimeType ?? '').toLowerCase();
-    if (
-      mime === 'application/pdf' ||
-      mime.includes('wordprocessingml') ||
-      mime.includes('spreadsheetml')
-    ) {
-      reasons.push('Tipo de arquivo (PDF/Office) pode conter dados pessoais');
+    for (const item of lista) {
+      const doItem = reasonsFor(item);
+      piorQuantidade = Math.max(piorQuantidade, doItem.length);
+      for (const motivo of doItem) if (!reasons.includes(motivo)) reasons.push(motivo);
     }
 
     let risk: PrivacyRisk = 'none';
-    if (reasons.length >= 2) risk = 'high';
-    else if (reasons.length === 1) risk = 'medium';
+    if (piorQuantidade >= 2) risk = 'high';
+    else if (piorQuantidade === 1) risk = 'medium';
 
     return {
       risk,

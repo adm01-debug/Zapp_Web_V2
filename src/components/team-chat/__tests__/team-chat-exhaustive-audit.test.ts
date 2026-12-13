@@ -260,8 +260,13 @@ describe('Team Chat — Exhaustive Audit', () => {
     it('should filter messages by search query', () => {
       // A busca deixou de filtrar só as mensagens carregadas: o termo vai ao
       // servidor pela RPC `search_team_messages` (varre a conversa inteira).
-      expect(panelHookSrc).toMatch(/supabase\.rpc\('search_team_messages'/);
-      expect(panelHookSrc).toMatch(/p_query: searchTerm/);
+      // A RPC passou a viver no hook `useTeamMessageSearch` (uma fonte so: o painel
+      // consome o hook, C-04 deixou de ter implementacao sem consumidor). A prova
+      // de COMPORTAMENTO continua em useTeamChatPanel.search-antigas.test.tsx.
+      expect(panelHookSrc).toMatch(/useTeamMessageSearch\(/);
+      const searchHookSrc = readSrc('hooks/team-chat/useTeamMessageSearch.ts');
+      expect(searchHookSrc).toMatch(/supabase\.rpc\('search_team_messages'/);
+      expect(searchHookSrc).toMatch(/p_query: term/);
     });
 
     it('should show result count', () => {
