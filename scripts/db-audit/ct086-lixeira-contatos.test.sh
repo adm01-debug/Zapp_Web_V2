@@ -233,4 +233,23 @@ for fn in "select public.contact_trash_retention_days()" \
 done
 ok "anon nao executa nenhuma RPC da lixeira"
 
+# 11) PUBLIC (grantee 0) tambem perdeu o EXECUTE -- o REVOKE cita PUBLIC, anon, e o
+# `acldefault` de funcao concede EXECUTE a PUBLIC por padrao: se alguem trocar o REVOKE
+# por um GRANT sem revogar, `anon` continua barrado pelo papel mas qualquer papel novo
+# herda o privilegio. Conferido no ACL real, nao no texto da migration.
+pub=$(psql_sql "select count(*) from pg_proc p
+  join aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a on true
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname in ('contact_trash_retention_days','list_deleted_contacts',
+                     'restore_contacts','restore_contact','expire_deleted_contacts')
+   and a.grantee = 0 and a.privilege_type = 'EXECUTE'")
+[[ "$pub" == "0" ]] || fail "PUBLIC ainda tem EXECUTE em $pub funcao(oes) da lixeira"
+ok "PUBLIC nao tem EXECUTE em nenhuma RPC da lixeira"
+
+# 12) A migration e reaplicavel: o replay do repo aplica a cadeia inteira em base nova e
+# uma migration nova pode ser reaplicada em ambiente que ja a recebeu. Tudo aqui e
+# CREATE OR REPLACE + REVOKE/GRANT, entao a segunda passada tem de ser silenciosa.
+psql_file "$migration" >/dev/null 2>&1 || fail "migration nao e reaplicavel (2a passada quebrou)"
+ok "migration reaplicavel sem erro"
+
 printf '\n[CT-086] OK — lixeira lista, restaura dentro do prazo, recusa vencido/expurgado, expurga por anonimizacao.\n'
