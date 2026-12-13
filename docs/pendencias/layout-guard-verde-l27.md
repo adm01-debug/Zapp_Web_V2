@@ -1,6 +1,6 @@
 # L27 — layout-guard verde
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.9 Correção de layout (30) e tipografia (100)
 
@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - 0 violações
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferência de 13/12/2026 — fechado
+
+- `node scripts/ui-audit/layout-guard.mjs` → **`layout-guard: 0 violations across 54 view files`** (exit 0).
+- A violação citada pela auditoria (`TasksModule.tsx` com `flex flex-col h-full gap-4`) não existe mais: `git grep -n "flex flex-col h-full gap-4" origin/main -- src/components/tasks/TasksModule.tsx` → **zero ocorrências**.
+- O critério de aceite ("0 violações") está atendido medido, não estimado.
