@@ -16,6 +16,7 @@ Métricas de satisfação.
 - **Planejado**: IMPROVEMENT P3.5 ✅
 - **Existe hoje** (evidência da auditoria): Telas existem (SatisfactionMetrics.tsx), alimentadas por tabelas sem coleta automática
 - **Falta**: depende de L-12/L-13 (reverificado 10/12/2026 — a tela em si (`SatisfactionMetrics.tsx`) já está pronta ponta a ponta, sem mock. O gap é 100% upstream: L-12 (CSAT automático) tem PRs abertas #3761/#3782 não mergeadas, e mesmo após merge depende do dono ligar `csat_auto_config.is_enabled`; L-13 (NPS periódico) não tem nenhum job/cron — decisão de produto/custo sobre periodicidade e canal.)
+- **Fechamento parcial (13/12/2026)**: na camada de UI nada falta — `SatisfactionMetrics.tsx` consome as tabelas reais. O item segue PARCIAL por dependencia upstream (L-12 com PRs #3761/#3782 abertas e flag `csat_auto_config.is_enabled`; L-13 sem job). Nao reimplementar a tela; seguir pelas PRs de L-12.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
