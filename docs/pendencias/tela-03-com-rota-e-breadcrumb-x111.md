@@ -1,6 +1,6 @@
 # X111 — Tela 03 com rota e breadcrumb
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE em 13/12/2026
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.10 Talk X — Fase 9 · Segmentos (X099–X117: 1 concluído, 18 pendentes)
 
@@ -17,6 +17,12 @@ Tela 03 com rota e breadcrumb.
 - **Existe hoje** (evidência da auditoria): Construtor inline em TalkXSegments.tsx
 - **Falta**: Rota
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Implementação — 13/12/2026
+
+- **Gap da auditoria (12/10)**: "Construtor inline em TalkXSegments.tsx" — sem rota própria, o link do segmento não abria.
+- **Hoje**: `src/components/talkx/segments/talkxSegmentsRoute.ts:38` (`parseTalkXSegmentsRoute`) + `:85`/`:103`/`:107` (formatar/gravar) dão rota ao construtor; `src/components/talkx/TalkXSegments.tsx:90` e `:133` sincronizam a tela com o endereço. O breadcrumb do módulo (`src/components/talkx/TalkXView.tsx`, `moduleTrail`) rotula a trilha a partir de `?tab=segments`.
+- **Teste que prova**: `src/components/talkx/__tests__/talkxSegmentsRoute.test.ts`.
 
 ## Camadas afetadas
 
