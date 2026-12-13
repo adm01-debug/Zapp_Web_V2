@@ -8,6 +8,10 @@ import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRol
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
+import {
+  useTeamMessageSearch,
+  TEAM_MESSAGE_SEARCH_MIN_CHARS,
+} from '@/hooks/team-chat/useTeamMessageSearch';
 // eslint-disable-next-line no-restricted-imports
 import { supabase } from '@/integrations/supabase/client';
 import { uploadTeamMedia, TEAM_CHAT_FILES_BUCKET } from '@/hooks/team-chat/uploadTeamMedia';
@@ -15,9 +19,8 @@ import { toast } from 'sonner';
 
 const log = getLogger('TeamChatPanel');
 
-/** Mínimo de caracteres para a busca ir ao servidor, e teto de linhas que a RPC devolve. */
-const MIN_SEARCH_CHARS = 2;
-const SEARCH_LIMIT = 100;
+/** Mínimo de caracteres para a busca ir ao servidor, (o teto de linhas da RPC vive no hook). */
+const MIN_SEARCH_CHARS = TEAM_MESSAGE_SEARCH_MIN_CHARS;
 
 function useDebounce<T>(value: T, delay: number): T {
   const [debounced, setDebounced] = useState<T>(value);
@@ -290,95 +293,22 @@ export function useTeamChatPanel(conversation: TeamConversation) {
 
   const debouncedSearchQuery = useDebounce(searchQuery, 400);
 
-  // SL-082 (F69) — a busca filtrava SÓ o que já estava carregado (as mensagens
-  // mais novas + as páginas abertas): um termo que existia numa mensagem antiga
-  // nunca era achado, e o contador contava só o subconjunto local. Agora o termo
-  // vai ao servidor pela RPC `search_team_messages` (que varre a conversa
-  // inteira) e a lista exibida durante a busca é o resultado dela.
+  // SL-082 (F69) / SL-016 -- a busca deixou de filtrar so a janela carregada: o
+  // termo vai ao servidor pela RPC `search_team_messages`. A consulta, o recorte
+  // preso a termo+conversa, o erro separado de "nao achou" e o retry ja existiam
+  // prontos em `useTeamMessageSearch`, que ficou sem consumidor (C-04) enquanto o
+  // painel mantinha uma copia inline da mesma logica. Uma fonte so: o hook.
   const searchTerm = debouncedSearchQuery.trim();
-  // O recorte salvo carrega a CONVERSA a que pertence, não só o termo: o painel é
-  // o MESMO componente quando o atendente troca de conversa (não tem `key`) e o
-  // termo digitado continua, então um registro só vale para a tela se a conversa
-  // e o termo atuais forem os que o produziram.
-  const [serverSearch, setServerSearch] = useState<{ conversationId: string; term: string; results: TeamMessage[] } | null>(null);
-  // SL-082 (refazer) — a falha da RPC ficava guardada como `results: []`, ou seja,
-  // o mesmo estado de "a busca não achou nada": a tela anunciava "Nenhuma
-  // mensagem encontrada" quando na verdade o servidor falhou. O erro é um estado
-  // SEPARADO (e preso ao termo que o produziu), para a tela poder dizer a verdade.
-  // A falha também é presa à conversa que a produziu: com o mesmo termo digitado,
-  // a falha da conversa A não pode aparecer na conversa B enquanto a busca de B
-  // ainda estava em voo.
-  const [serverSearchError, setServerSearchError] = useState<{ conversationId: string; term: string; message: string } | null>(null);
 
-  // Tentar de novo: refaz a consulta do MESMO termo.
-  const [retryCount, setRetryCount] = useState(0);
+  const buscaServidor = useTeamMessageSearch(
+    conversation.id,
+    searchTerm,
+    searchTerm.length >= MIN_SEARCH_CHARS,
+  );
 
-  useEffect(() => {
-    if (!searchTerm || searchTerm.length < MIN_SEARCH_CHARS) return;
-    // A conversa da requisição é lida aqui, ao disparar: é ela, junto com o termo,
-    // que diz se a resposta ainda interessa ao que está na tela.
-    const conversationId = conversation.id;
-    let cancelado = false;
-    void (async () => {
-      const { data, error } = await supabase.rpc('search_team_messages', {
-        p_conversation_id: conversationId,
-        p_query: searchTerm,
-        p_limit: SEARCH_LIMIT,
-      });
-      if (cancelado) return;
-      if (error) {
-        log.error('Erro ao buscar mensagens no servidor', error);
-        // Nada de `results: []` aqui: lista vazia é resultado de busca legítimo,
-        // falha do servidor não. Limpar o resultado anterior evita que ele seja
-        // exibido como se fosse a resposta deste termo.
-        setServerSearch(null);
-        setServerSearchError({ conversationId, term: searchTerm, message: 'Não foi possível buscar as mensagens. Tente novamente.' });
-        return;
-      }
-      // Busca que deu certo limpa o erro anterior: o painel é o MESMO componente
-      // quando o atendente troca de conversa (o termo digitado continua), então o
-      // aviso de falha não pode ficar na tela por cima do resultado que chegou.
-      setServerSearchError(null);
-      // A RPC devolve o recorte de busca (id, remetente, conteúdo, data): o
-      // TeamMessageItem compõe a linha a partir daqui, sem mídia/recibo — a
-      // mensagem de resultado é texto puro.
-      const rows = (data ?? []) as {
-        id: string; sender_id: string; content: string; created_at: string; sender_name: string | null;
-        snippet?: string | null;
-      }[];
-      setServerSearch({
-        conversationId,
-        term: searchTerm,
-        results: rows.map(row => ({
-          id: row.id,
-          conversation_id: conversationId,
-          sender_id: row.sender_id,
-          // A7B — o servidor devolve o trecho em volta do termo (mensagem longa
-          // não cabe na linha). `?? content` cobre base sem a migration aplicada.
-          content: row.snippet ?? row.content,
-          message_type: 'text',
-          media_url: null,
-          media_type: null,
-          reply_to_id: null,
-          is_edited: false,
-          status: null,
-          created_at: row.created_at,
-          updated_at: row.created_at,
-          sender: { id: row.sender_id, name: row.sender_name ?? 'Usuário', avatar_url: null },
-        })),
-      });
-    })();
-    return () => { cancelado = true; };
-  }, [searchTerm, conversation.id, retryCount]);
-
-  const retrySearch = useCallback(() => {
-    setServerSearch(null);
-    setServerSearchError(null);
-    setRetryCount(c => c + 1);
-  }, []);
+  const retrySearch = buscaServidor.retry;
 
   const searchActive = searchTerm.length > 0;
-  // Abaixo do mínimo o servidor não é consultado e a lista carregada continua na tela.
   const searchBelowMinChars = searchActive && searchTerm.length < MIN_SEARCH_CHARS;
   // `isSearching` separa "buscando" de "nada encontrado" na tela: mostrar
   // "Nenhuma mensagem encontrada" enquanto a resposta ainda está em voo é
@@ -389,21 +319,18 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   // tela: com o mesmo termo digitado, o aviso e os resultados que a busca da
   // conversa anterior deixou não podem aparecer na conversa atual enquanto a
   // busca dela ainda está pendente.
-  const serverSearchMatches = serverSearch?.conversationId === conversation.id
-    && serverSearch?.term === searchTerm;
-  const searchError = searchActive
-    && !searchBelowMinChars
-    && serverSearchError?.conversationId === conversation.id
-    && serverSearchError.term === searchTerm;
-  const isSearching = searchActive && !searchBelowMinChars && !searchError && !serverSearchMatches;
-  // O servidor devolveu o teto da RPC: há mais do que isto, e o contador diz "100+".
-  const searchIsCapped = serverSearchMatches && (serverSearch?.results.length ?? 0) >= SEARCH_LIMIT;
+  const searchError = searchActive && !searchBelowMinChars && buscaServidor.isError;
+  // O hook marca `isSearching` assim que o pedido do termo atual sai: entre trocar
+  // o termo e a resposta chegar, `results` ainda guarda o termo ANTERIOR e nao
+  // pode ir para a tela como se fosse o resultado deste.
+  const isSearching = searchActive && !searchBelowMinChars && !searchError && buscaServidor.isSearching;
+  const searchIsCapped = buscaServidor.isCapped;
 
   const filteredMessages = useMemo(() => {
     if (!searchActive || searchBelowMinChars) return messages;
-    if (!serverSearchMatches || !serverSearch) return [];
-    return serverSearch.results;
-  }, [messages, searchActive, searchBelowMinChars, serverSearchMatches, serverSearch]);
+    if (isSearching) return [];
+    return buscaServidor.results ?? [];
+  }, [messages, searchActive, searchBelowMinChars, isSearching, buscaServidor.results]);
 
   const checkNearBottom = useCallback(() => {
     const el = scrollRef.current;
