@@ -48,6 +48,12 @@ vi.mock('@/hooks/business/useCrisisRoomMetrics', async (importOriginal) => ({
   useCrisisRoomMetrics: () => HOOK.atual,
 }));
 
+// O registro de alertas (`crisis_room_alerts`) tem teste próprio (CrisisAlertsPanel.test.tsx);
+// aqui ele é isolado para a prova de que a MEDIÇÃO não consulta tabela nenhuma continuar valendo.
+vi.mock('@/components/admin/CrisisAlertsPanel', () => ({
+  CrisisAlertsPanel: () => null,
+}));
+
 import { CrisisRoom } from '@/components/admin/CrisisRoom';
 import {
   parseCrisisRoomSnapshot,
