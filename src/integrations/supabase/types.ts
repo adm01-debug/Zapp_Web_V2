@@ -14657,7 +14657,9 @@ export type Database = {
         Args: { p_contact_id: string; p_trigger_event: string }
         Returns: Json
       }
+      contact_trash_retention_days: { Args: never; Returns: number }
       evaluate_feature_flags: { Args: never; Returns: string[] }
+      expire_deleted_contacts: { Args: { p_limit?: number }; Returns: number }
       expire_orphan_user_sessions: { Args: never; Returns: number }
       expire_stale_agent_presence: { Args: never; Returns: undefined }
       expire_user_sessions: { Args: never; Returns: number }
@@ -15204,6 +15206,19 @@ export type Database = {
           p_zapp_contact_id: string
         }
         Returns: undefined
+      }
+      list_deleted_contacts: {
+        Args: { p_search?: string; p_limit?: number; p_offset?: number }
+        Returns: {
+          id: string
+          name: string
+          phone: string
+          email: string
+          company: string
+          deleted_at: string
+          days_left: number
+          total_count: number
+        }[]
       }
       list_message_attempts: {
         Args: { p_message_id: string }
@@ -16011,6 +16026,8 @@ export type Database = {
         Args: { p_message_id: string; p_outcome: string }
         Returns: string
       }
+      restore_contact: { Args: { p_id: string }; Returns: string }
+      restore_contacts: { Args: { p_ids: string[] }; Returns: number }
       restore_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       resume_instance: { Args: { p_instance: string }; Returns: number }
       resumo_orcamento_ia: { Args: { p_dias?: number }; Returns: Json }

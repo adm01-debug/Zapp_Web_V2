@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useExternalContact360Batch } from '@/hooks/crm/useExternalContact360Batch';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { ScrollToTopButton } from '@/components/ui/scroll-to-top';
@@ -14,6 +14,7 @@ import { ContactMergeDialog } from './ContactMergeDialog';
 import { ContactCompareDialog } from './ContactCompareDialog';
 import { ContactBulkTagDialog } from './ContactBulkTagDialog';
 import { ContactDialogs } from './ContactDialogs';
+import { ContactTrashDialog } from './ContactTrashDialog';
 import { ContactToolbar } from './ContactToolbar';
 import { ContactDetailPanel } from './ContactDetailPanel';
 import { ContactContentArea } from './ContactContentArea';
@@ -22,7 +23,7 @@ import { ContactResultsSummary } from './ContactResultsSummary';
 import { ContactCRMDialog } from './ContactCRMDialog';
 import { useContactsViewState } from './useContactsViewState';
 import { resolvePageSize } from '@/hooks/crm/useContactsSearch';
-import { canChangeSelectedContactsType, canDeleteSelectedContacts, canMergeContacts } from './contactPermissions';
+import { canChangeSelectedContactsType, canDeleteSelectedContacts, canMergeContacts, canOpenContactTrash } from './contactPermissions';
 import { useResolvedMergeContacts } from './resolveMergeContacts';
 
 /** Rótulo da visão corrente no resumo de resultados (design: "Cards de contatos", "Lista", …). */
@@ -177,6 +178,16 @@ export function ContactsView() {
   const canMerge = canMergeContacts(adminAccess);
 
   /**
+   * CT-086 — a lixeira fica no mesmo gate do servidor (`is_admin_or_supervisor`)
+   * e é um painel separado, para o topo do módulo não ganhar cabeçalho duplicado
+   * (contrato de fonte em `ContactsView.contratoFonte.test.ts`).
+   * Restaurar refaz a lista e os agregados, porque o contato volta a contar em
+   * Total/tipo/KPIs.
+   */
+  const canOpenTrash = canOpenContactTrash(adminAccess);
+  const [isTrashOpen, setIsTrashOpen] = useState(false);
+
+  /**
    * "Mesclar" resolve os 2 selecionados PELO ID, não pela página atual:
    * `filteredContacts.filter(...)` perdia quem veio de outra página/filtro
    * (seleção some da lista renderizada) e o diálogo, que exige 2+ contatos,
@@ -201,7 +212,18 @@ export function ContactsView() {
         onAddContact={() => setIsAddDialogOpen(true)}
         onOpenCRM={() => setIsCRMSearchOpen(true)}
         crmIntegrationEnabled={crmIntegrationEnabled}
+        onOpenTrash={canOpenTrash ? () => setIsTrashOpen(true) : undefined}
       />
+
+      {/* CT-086 — lixeira em painel à parte, montada sempre que o usuário tem o
+          gate: fora da lista para não depender de página/carregamento. */}
+      {canOpenTrash && (
+        <ContactTrashDialog
+          open={isTrashOpen}
+          onOpenChange={setIsTrashOpen}
+          onRestored={() => { refetch(); invalidateContactAggregates(); }}
+        />
+      )}
 
       {/* ContactDialogs vive fora de qualquer condição de lista vazia/carregamento:
           uma única instância preserva os quatro diálogos e o gatilho verde flutuante. */}

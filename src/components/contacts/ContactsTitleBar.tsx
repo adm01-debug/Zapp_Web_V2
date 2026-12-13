@@ -1,4 +1,4 @@
-import { Database, ContactRound, UserPlus, Sparkles } from 'lucide-react';
+import { Database, ContactRound, UserPlus, Sparkles, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useContactSource } from '@/hooks/contacts/useContactSource';
 
@@ -6,6 +6,8 @@ interface ContactsTitleBarProps {
   onAddContact: () => void;
   onOpenCRM: () => void;
   crmIntegrationEnabled: boolean;
+  /** CT-086: só é passado para admin/supervisor — sem ele, o botão não existe. */
+  onOpenTrash?: () => void;
 }
 
 /**
@@ -21,7 +23,7 @@ interface ContactsTitleBarProps {
  * único e `sr-only` (o título visual é `aria-hidden`, para não duplicar o anúncio).
  */
 export function ContactsTitleBar({
-  onAddContact, onOpenCRM, crmIntegrationEnabled,
+  onAddContact, onOpenCRM, crmIntegrationEnabled, onOpenTrash,
 }: ContactsTitleBarProps) {
   const source = useContactSource();
 
@@ -58,6 +60,17 @@ export function ContactsTitleBar({
           <UserPlus className="w-[18px] h-[18px]" />
           Novo contato
         </Button>
+
+        {onOpenTrash && (
+          <Button
+            onClick={onOpenTrash}
+            title="Contatos excluídos nos últimos 30 dias"
+            className="h-10 rounded-lg text-sm font-medium gap-2 bg-transparent border border-[hsl(var(--contacts-line))] text-foreground hover:bg-[hsl(var(--contacts-raised))]"
+          >
+            <Trash2 className="w-[18px] h-[18px]" />
+            Lixeira
+          </Button>
+        )}
 
         {crmIntegrationEnabled && (
           <Button
