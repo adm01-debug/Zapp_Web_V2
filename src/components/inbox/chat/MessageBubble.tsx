@@ -131,6 +131,11 @@ interface MessageBubbleProps {
   highlightedMessageIds?: Set<string>;
   activeHighlightId?: string | null;
   searchQuery?: string;
+  /**
+   * C-16: mensagem sob o cursor da navegação por teclado (`useChatKeyboardNavigation`).
+   * Sem destaque o `r` responderia a uma mensagem que o atendente não vê.
+   */
+  keyboardSelected?: boolean;
   onSpeak: (messageId: string, text: string) => void;
   onStop: () => void;
   onReply: (message: Message) => void;
@@ -149,6 +154,7 @@ import { memo } from 'react';
 export const MessageBubble = memo(function MessageBubble({
   message, isFirstInGroup, isLastInGroup, contactAvatar, instanceName, contactJid,
   ttsLoading, ttsPlaying, ttsMessageId, highlightedMessageIds, activeHighlightId, searchQuery,
+  keyboardSelected = false,
   onSpeak, onStop, onReply, onForward, onCopy, onScrollToMessage, onInteractiveButtonClick,
   onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef,
 }: MessageBubbleProps) {
@@ -175,6 +181,7 @@ export const MessageBubble = memo(function MessageBubble({
             highlightedMessageIds?.has(message.id) && 'relative',
             activeHighlightId === message.id && 'ring-2 ring-[hsl(var(--warning))] ring-offset-1 ring-offset-background rounded-2xl animate-[pulse_1.5s_ease-in-out_1]',
             highlightedMessageIds?.has(message.id) && activeHighlightId !== message.id && 'bg-[hsl(var(--warning)/0.08)] rounded-2xl',
+            keyboardSelected && 'ring-2 ring-primary ring-offset-1 ring-offset-background rounded-2xl',
           )}
         >
           {/* Avatar — received */}
