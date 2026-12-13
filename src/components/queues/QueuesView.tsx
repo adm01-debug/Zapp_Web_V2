@@ -27,6 +27,7 @@ import { QueueGoalsDialog } from './QueueGoalsDialog';
 import { QueueAlertsDisplay } from './QueueAlertsDisplay';
 import { QueueCard } from './QueueCard';
 import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
+import { useQueueAlertDismissals, alertDismissKey } from '@/hooks/queues/useQueueAlertDismissals';
 
 /**
  * Texto do alerta por métrica. O valor é sempre o que a RPC mediu (`waiting_contacts`,
@@ -59,7 +60,15 @@ export function QueuesView() {
   const [selectedQueue, setSelectedQueue] = useState<QueueWithMembers | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
-  const [dismissedAlerts, setDismissedAlerts] = useState<Set<string>>(new Set());
+  // FILA-PER — a dispensa vive no banco (histórico de quem dispensou, com a
+  // medição do momento), não no estado da tela: o alerta não volta no reload.
+  const {
+    dismissedKeys: dismissedAlerts,
+    dispensados: dispensadosCount,
+    erro: dismissErro,
+    dismiss: dismissAlert,
+    restoreAll: restaurarAlertas,
+  } = useQueueAlertDismissals();
 
   const alerts = useMemo<QueueAlert[]>(() => {
     const allAlerts: QueueAlert[] = [];
@@ -87,7 +96,7 @@ export function QueuesView() {
         const band = worstCrossedGoalBand(percent, def.direction);
         if (band === null) return;
 
-        const alertKey = `${queue.id}-${def.alertType}`;
+        const alertKey = alertDismissKey(queue.id, def.alertType);
         if (dismissedAlerts.has(alertKey)) return;
 
         allAlerts.push({
@@ -139,8 +148,23 @@ export function QueuesView() {
       {alerts.length > 0 && (
         <div className="space-y-2">
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
-          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => setDismissedAlerts(prev => new Set([...prev, `${a.queueId}-${a.type}`]))} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
+          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => void dismissAlert(a)} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
         </div>
+      )}
+
+      {dispensadosCount > 0 && (
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-border/30 bg-muted/20 px-3 py-2">
+          <p className="text-xs text-muted-foreground">
+            {dispensadosCount === 1 ? '1 alerta dispensado' : `${dispensadosCount} alertas dispensados`} por você. A dispensa fica registrada com o valor medido no momento.
+          </p>
+          <Button variant="ghost" size="sm" className="h-7 shrink-0 text-xs" onClick={() => void restaurarAlertas()}>
+            Mostrar dispensados
+          </Button>
+        </div>
+      )}
+
+      {dismissErro && (
+        <p className="text-xs text-destructive">Não foi possível salvar a dispensa do alerta: {dismissErro}. O alerta continua ativo.</p>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
