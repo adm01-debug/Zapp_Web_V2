@@ -67,6 +67,8 @@ const GRUPO_JID = "120363000000000000@g.us";
  */
 const CASOS: CasoEvento[] = [
   { evento: "connection.update", rota: "evolution-webhook-handlers.ts:handleConnectionUpdate", prova: "toca-banco", data: { status: "open" } },
+  { evento: "status.instance", rota: "evolution-webhook-handlers.ts:handleConnectionUpdate (mesmo handler de connection.update)", prova: "toca-banco", data: { status: "open" } },
+  { evento: "logout.instance", rota: "evolution-webhook-handlers.ts:handleConnectionUpdate (logout: status=close, reason=loggedOut)", prova: "toca-banco", data: {} },
   { evento: "qrcode.updated", rota: "evolution-webhook/index.ts (inline: grava qr_code/status na conexão)", prova: "toca-banco", data: {} },
   {
     evento: "messages.upsert",
