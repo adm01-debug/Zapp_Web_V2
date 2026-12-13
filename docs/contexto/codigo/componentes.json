@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 987,
+ "total": 988,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -2843,10 +2843,28 @@
     "ContactsTitleBar"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 88,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useContactSource"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contacts/ContactsTrashDialog.tsx",
+   "exports": [
+    "ContactsTrashDialog"
+   ],
+   "export_default": null,
+   "linhas": 198,
+   "dominio": "components/contacts",
+   "hooks_locais": [
+    "useContactsTrash",
+    "useContactsTrashActions",
+    "useUserRole"
    ],
    "tabelas": [],
    "edges": [],
@@ -2859,7 +2877,7 @@
     "ContactsView"
    ],
    "export_default": null,
-   "linhas": 384,
+   "linhas": 395,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useCRMAdminAccess",
@@ -14341,7 +14359,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -14428,7 +14446,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 455,
+   "usado_por": 456,
    "orfao": false
   },
   {
@@ -14603,7 +14621,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 103,
    "orfao": false
   },
   {
@@ -14894,7 +14912,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 185,
+   "usado_por": 186,
    "orfao": false
   },
   {

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1273,
+ "migrations": 1274,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -223,8 +223,10 @@
   "consume_gmail_oauth_state",
   "consume_login_gate",
   "consume_rate_limit",
+  "contact_trash_purge_after",
   "contacts_count_by_type",
   "contacts_stats_series",
+  "contacts_trash",
   "conversation_closure_day",
   "conversation_event_assign_performed_by",
   "conversation_events_default_performed_by",
@@ -463,6 +465,7 @@
   "prevent_conversation_task_field_forgery",
   "prevent_profile_privilege_escalation",
   "publish_talkx_segment",
+  "purge_contacts",
   "purge_gmail_account_data",
   "purge_old_search_events",
   "purge_qr_attempts",
@@ -532,6 +535,7 @@
   "resolve_sla_alert",
   "resolve_talkx_outcome_unknown",
   "resolve_unconfirmed_message",
+  "restore_contacts",
   "restore_talkx_segment",
   "resume_instance",
   "resumo_orcamento_ia",
@@ -34946,6 +34950,11 @@
    "usada_em": 1
   },
   {
+   "nome": "contacts_trash",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "conversation_owner",
    "definida": true,
    "usada_em": 2
@@ -35556,6 +35565,11 @@
    "usada_em": 1
   },
   {
+   "nome": "purge_contacts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "purge_gmail_account_data",
    "definida": true,
    "usada_em": 1
@@ -35737,6 +35751,11 @@
   },
   {
    "nome": "resolve_sla_alert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "restore_contacts",
    "definida": true,
    "usada_em": 1
   },

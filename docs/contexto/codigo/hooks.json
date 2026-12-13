@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 608,
+ "total": 609,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -5635,6 +5635,29 @@
     "src/components/contacts/ContactBaseSeriesPanel.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/contacts/useContactsTrash.ts",
+   "hooks_exportados": [
+    "useContactsTrash",
+    "useContactsTrashActions"
+   ],
+   "linhas": 47,
+   "dominio": "hooks/contacts",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contacts/ContactsTrashDialog.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/contacts/useContactsV2Flags.ts",
@@ -13778,7 +13801,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -13796,6 +13819,7 @@
     "src/components/connections/NumberReputationMonitor.tsx",
     "src/components/connections/SyncCredentialAction.tsx",
     "src/components/contacts/ContactConsentPanel.tsx",
+    "src/components/contacts/ContactsTrashDialog.tsx",
     "src/components/contacts/ContactsView.tsx",
     "src/components/crm360/CRM360ExplorerView.tsx",
     "src/components/csat/CSATDashboard.tsx",
@@ -13808,8 +13832,7 @@
     "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
     "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",
     "src/components/inbox/copilot/RadarLive.tsx",
-    "src/components/inbox/copilot/SupervisorReviewCard.tsx",
-    "src/components/inbox/useGlobalSearchData.ts"
+    "src/components/inbox/copilot/SupervisorReviewCard.tsx"
    ],
    "coberto_por_testes": 7
   },

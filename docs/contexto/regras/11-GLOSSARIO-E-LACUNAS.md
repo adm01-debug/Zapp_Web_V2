@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d888a6237` · branch `main` · 2026-12-13 14:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d7d93cb13` · branch `main` · 2026-12-13 16:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `MotionTone` (TS) | info \| primary \| success \| warning \| destructive \| whatsapp |  | `src/components/inbox/chat/motion/tone.ts` |
 | `StoryMediaKind` (TS) | image \| video \| text |  | `src/components/inbox/contact-details/storyUtils.ts` |
 | `SidebarSectionTone` (TS) | blue \| purple \| green |  | `src/components/inbox/contact-details/sidebar/SidebarSection.tsx` |
-| … +461 linhas — lista completa em `context.json` | | | |
+| … +462 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3090,
+ "total": 3091,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2782
+  "unit": 2783
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2327
+   "arquivos": 2328
   },
   {
    "padrao": "outro",
@@ -24430,6 +24430,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/services/__tests__/contactTrash.service.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/services/contactTrash.service.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/services/__tests__/evolution.service.test.ts",
    "tipo": "unit",
    "linhas": 420,
@@ -29805,6 +29814,7 @@
   "src/services/connection-health.service.ts": 1,
   "src/services/contact-bulk.service.ts": 1,
   "src/services/contact.service.ts": 4,
+  "src/services/contactTrash.service.ts": 1,
   "src/services/crm/external-crm.service.ts": 2,
   "src/services/crm/singu-adapter.mock.ts": 1,
   "src/services/crm/singu-adapter.ts": 1,
@@ -30068,6 +30078,7 @@
    "src/hooks/connections/useConnectionOptions.ts",
    "src/hooks/connections/useInstancePauseControls.ts",
    "src/hooks/contacts/useContactSource.ts",
+   "src/hooks/contacts/useContactsTrash.ts",
    "src/hooks/contacts/useContactTags.ts",
    "src/hooks/copilot/index.ts",
    "src/hooks/copilot/useAiJudge.ts",

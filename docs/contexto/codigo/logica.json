@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 230,
+ "total": 231,
  "por_camada": {
   "adapters": 2,
   "config": 2,
@@ -12,7 +12,7 @@
   "providers": 1,
   "python": 15,
   "segments": 1,
-  "services": 21,
+  "services": 22,
   "utils": 8
  },
  "arquivos": [
@@ -913,7 +913,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 464,
+   "usado_por": 465,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -1028,7 +1028,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 17344,
+   "linhas": 17368,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6451,6 +6451,40 @@
     "services"
    ],
    "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/contactTrash.service.ts",
+   "camada": "services",
+   "exports": [
+    "ContactTrashRow",
+    "TrashStatus",
+    "classificarPrazo",
+    "fetchContactsTrash",
+    "mensagemDeErro",
+    "purgeContacts",
+    "restoreContacts"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [
+    "contacts_trash",
+    "purge_contacts",
+    "restore_contacts"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/contacts",
+    "hooks/contacts"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

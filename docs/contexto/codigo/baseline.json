@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d888a6237bb0c8eff5bdb49f102553f69e96da2",
+  "commit": "4d7d93cb13a6f5d3516c6666d1909ca75dab12ae",
   "branch": "main",
-  "data_commit": "2026-12-13T11:52:55Z",
+  "data_commit": "2026-12-13T15:33:15Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d7d93cb",
+    "data": "2026-12-13",
+    "assunto": "feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)"
+   },
    {
     "sha": "5d888a62",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "b04e1a65",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)"
-   },
-   {
-    "sha": "564698a6",
-    "data": "2026-12-11",
-    "assunto": "docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)"
    }
   ],
-  "arquivos_mudados_7d": 1540,
+  "arquivos_mudados_7d": 1542,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 151
+    "mudancas": 154
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15416,
-  "arquivos_codigo": 5595,
-  "linhas_codigo": 1026845,
+  "arquivos_total": 15421,
+  "arquivos_codigo": 5599,
+  "linhas_codigo": 1027228,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 151,
-  "componentes": 987,
-  "hooks": 608,
+  "componentes": 988,
+  "hooks": 609,
   "edge_functions": 96,
   "tabelas": 239,
-  "migrations": 1273,
+  "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3090,
+  "testes": 3091,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4019
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2487,
-   "linhas": 419960
+   "arquivos": 2488,
+   "linhas": 420182
   },
   "src/config": {
    "arquivos": 3,
@@ -783,8 +783,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1199,
-   "linhas": 190239
+   "arquivos": 1200,
+   "linhas": 190286
   },
   "src/i18n": {
    "arquivos": 2,
@@ -792,7 +792,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 17834
+   "linhas": 17858
   },
   "src/lib": {
    "arquivos": 325,
@@ -819,8 +819,8 @@
    "linhas": 393
   },
   "src/services": {
-   "arquivos": 39,
-   "linhas": 6101
+   "arquivos": 41,
+   "linhas": 6191
   },
   "src/styles": {
    "arquivos": 10,
@@ -866,7 +866,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 17344
+   "linhas": 17368
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

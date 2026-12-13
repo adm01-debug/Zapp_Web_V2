@@ -7,22 +7,22 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (942)",
+   "src/components (943)",
    "src/pages (36)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (521)",
+   "src/hooks (522)",
    "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
    "src/lib (169)",
-   "src/services (21)",
+   "src/services (22)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2327)",
+   "co-localizado (__tests__) (2328)",
    "outro (267)",
    "co-localizado (*.test) (221)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 77,
  "extensao_componentes": [
-  ".tsx (987)"
+  ".tsx (988)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)",
    "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)",
    "test(e2e): nomeia o componente no ruido de console do render (#3836)",
    "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)",
-   "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)",
-   "feat(supervisao): dar consumidor a crisis_room_alerts e entity_versions (#3763)"
+   "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

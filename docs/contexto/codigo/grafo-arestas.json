@@ -1926,6 +1926,15 @@
    "src/components/ui/button.tsx",
    "src/hooks/contacts/useContactSource.ts"
   ],
+  "src/components/contacts/ContactsTrashDialog.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/contacts/useContactsTrash.ts",
+   "src/hooks/system/useUserRole.ts",
+   "src/services/contactTrash.service.ts"
+  ],
   "src/components/contacts/ContactsView.tsx": [
    "src/components/contacts/BulkActionsBar.tsx",
    "src/components/contacts/ContactBulkTagDialog.tsx",
@@ -1941,6 +1950,7 @@
    "src/components/contacts/ContactToolbar.tsx",
    "src/components/contacts/ContactTypeTabs.tsx",
    "src/components/contacts/ContactsTitleBar.tsx",
+   "src/components/contacts/ContactsTrashDialog.tsx",
    "src/components/contacts/contactPermissions.ts",
    "src/components/contacts/resolveMergeContacts.ts",
    "src/components/contacts/useContactsViewState.ts",
@@ -9535,6 +9545,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
   ],
+  "src/hooks/contacts/useContactsTrash.ts": [
+   "src/services/contactTrash.service.ts"
+  ],
   "src/hooks/contacts/useContactsV2Flags.ts": [
    "src/hooks/system/useFeatureFlag.ts"
   ],
@@ -11969,6 +11982,9 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/fetchAllRows.ts"
+  ],
+  "src/services/contactTrash.service.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/crm/external-crm.service.ts": [
    "src/lib/crmIntegration.ts",

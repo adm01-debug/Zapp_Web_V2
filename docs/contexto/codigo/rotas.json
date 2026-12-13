@@ -165,6 +165,8 @@
     "useContactsMotion",
     "useContactsSearch",
     "useContactsStatsSeries",
+    "useContactsTrash",
+    "useContactsTrashActions",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContagemAnimada",
@@ -848,6 +850,8 @@
     "useContactsMotion",
     "useContactsSearch",
     "useContactsStatsSeries",
+    "useContactsTrash",
+    "useContactsTrashActions",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -1509,6 +1513,7 @@
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
     "contacts_stats_series",
+    "contacts_trash",
     "conversation_owner",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
@@ -1581,6 +1586,7 @@
     "ops_metrics",
     "pause_instance",
     "pin_message",
+    "purge_contacts",
     "purge_gmail_account_data",
     "queue_rebalance_cron_runs",
     "reassign_absent_agents",
@@ -1593,6 +1599,7 @@
     "reopen_conversation",
     "report_message",
     "request_department_access",
+    "restore_contacts",
     "resume_instance",
     "retry_talkx_recipients",
     "return_conversation_to_queue",
@@ -1796,7 +1803,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1798
+   "arquivos_puxados": 1801
   },
   {
    "protegida": false,
@@ -4909,6 +4916,8 @@
     "useContactsMotion",
     "useContactsSearch",
     "useContactsStatsSeries",
+    "useContactsTrash",
+    "useContactsTrashActions",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -5001,6 +5010,8 @@
     "useContactsMotion",
     "useContactsSearch",
     "useContactsStatsSeries",
+    "useContactsTrash",
+    "useContactsTrashActions",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -5069,6 +5080,7 @@
     "can_delete_contacts",
     "contacts_count_by_type",
     "contacts_stats_series",
+    "contacts_trash",
     "count_searchbox_sessions_this_month",
     "delete_contact",
     "delete_contacts",
@@ -5080,6 +5092,8 @@
     "is_admin_or_supervisor",
     "log_audit_event",
     "merge_contacts_atomic",
+    "purge_contacts",
+    "restore_contacts",
     "search_contacts",
     "user_has_permission"
    ],
@@ -5128,7 +5142,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 258
+   "arquivos_puxados": 261
   },
   {
    "id": "copilot-retention",
@@ -9604,6 +9618,8 @@
     "useContactsMotion",
     "useContactsSearch",
     "useContactsStatsSeries",
+    "useContactsTrash",
+    "useContactsTrashActions",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContagemAnimada",
@@ -10253,6 +10269,8 @@
     "useContactsMotion",
     "useContactsSearch",
     "useContactsStatsSeries",
+    "useContactsTrash",
+    "useContactsTrashActions",
     "useContactsV2Flags",
     "useContactsViewState",
     "useContainerColumns",
@@ -10880,6 +10898,7 @@
     "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
     "contacts_stats_series",
+    "contacts_trash",
     "conversation_owner",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
@@ -10951,6 +10970,7 @@
     "ops_metrics",
     "pause_instance",
     "pin_message",
+    "purge_contacts",
     "purge_gmail_account_data",
     "queue_rebalance_cron_runs",
     "reassign_absent_agents",
@@ -10962,6 +10982,7 @@
     "reopen_conversation",
     "report_message",
     "request_department_access",
+    "restore_contacts",
     "resume_instance",
     "retry_talkx_recipients",
     "return_conversation_to_queue",
@@ -11161,7 +11182,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1701
+   "arquivos_puxados": 1704
   },
   {
    "id": "team-chat",

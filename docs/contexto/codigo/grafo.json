@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2598,
- "arestas": 9102,
+ "nos": 2601,
+ "arestas": 9112,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 510
+   "importado_por": 511
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 459
+   "importado_por": 460
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 185
+   "importado_por": 186
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 107
+   "importado_por": 108
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -78,11 +78,11 @@
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
-   "importado_por": 64
+   "importado_por": 65
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 63
+   "importado_por": 64
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
