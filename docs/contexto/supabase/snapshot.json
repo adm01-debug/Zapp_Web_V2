@@ -8417,6 +8417,58 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Conexão em que o fluxo rodou. O motor só retoma execução da MESMA conexão do contato.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "whatsapp_connection_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "chatbot_executions",
+        "type": "uuid"
+      },
+      {
+        "comment": "Instante em que um nó Aguardar vence. Preenchido só quando status = paused e o nó é delay.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resume_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "chatbot_executions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Nós percorridos nesta execução (guarda contra grafo em laço).",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "steps",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "chatbot_executions",
+        "type": "integer"
+      },
+      {
+        "comment": "Avisos do grafo que não interrompem o fluxo (ação desconhecida, resposta inválida).",
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "warnings",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "chatbot_executions",
+        "type": "jsonb"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -11941,6 +11993,32 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolved_at",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "copilot_help_requests",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolved_by",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "copilot_help_requests",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -12312,6 +12390,32 @@
         "name": "created_at",
         "nullable": false,
         "position": 7,
+        "schema": "public",
+        "table": "copilot_objection_catalog",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reviewed_by",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "copilot_objection_catalog",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reviewed_at",
+        "nullable": true,
+        "position": 9,
         "schema": "public",
         "table": "copilot_objection_catalog",
         "type": "timestamp with time zone"
@@ -23376,6 +23480,123 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "queue_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "alert_type",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'dismiss'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "kind",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'warning'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "severity",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metric_value",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "threshold_value",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "profile_id",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "queue_goals",
         "type": "uuid"
       },
@@ -26966,6 +27187,19 @@
         "schema": "public",
         "table": "sla_violations",
         "type": "uuid"
+      },
+      {
+        "comment": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notified_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -32881,6 +33115,71 @@
         "schema": "public",
         "table": "team_conversations",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "message_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conversation_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mentioned_profile_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -39203,6 +39502,25 @@
       },
       {
         "columns": [
+          "whatsapp_connection_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (whatsapp_connection_id) REFERENCES whatsapp_connections(id) ON DELETE SET NULL",
+        "name": "chatbot_executions_whatsapp_connection_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "whatsapp_connections",
+        "schema": "public",
+        "table": "chatbot_executions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "deferrable": false,
@@ -41218,6 +41536,23 @@
         "schema": "public",
         "table": "copilot_objection_catalog",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pending_review'::text, 'approved'::text, 'rejected'::text]))",
+        "name": "copilot_objection_catalog_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "copilot_objection_catalog",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -46472,6 +46807,112 @@
       },
       {
         "columns": [
+          "alert_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (alert_type = ANY (ARRAY['waiting_contacts'::text, 'wait_time'::text, 'messages_pending'::text, 'assignment_rate'::text]))",
+        "name": "queue_alert_dismissals_alert_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "kind"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (kind = ANY (ARRAY['dismiss'::text, 'restore'::text]))",
+        "name": "queue_alert_dismissals_kind_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "queue_alert_dismissals_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "profile_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "queue_alert_dismissals_profile_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "queue_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (queue_id) REFERENCES queues(id) ON DELETE CASCADE",
+        "name": "queue_alert_dismissals_queue_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "queues",
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "severity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (severity = ANY (ARRAY['warning'::text, 'critical'::text]))",
+        "name": "queue_alert_dismissals_severity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -51483,6 +51924,98 @@
         ],
         "deferrable": false,
         "definition": "FOREIGN KEY (conversation_id) REFERENCES team_conversations(id) ON DELETE CASCADE",
+        "name": "team_message_mentions_conversation_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "team_conversations",
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mentioned_profile_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (mentioned_profile_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "team_message_mentions_mentioned_profile_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "message_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (message_id) REFERENCES team_messages(id) ON DELETE CASCADE",
+        "name": "team_message_mentions_message_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "team_messages",
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "message_id",
+          "mentioned_profile_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (message_id, mentioned_profile_id)",
+        "name": "team_message_mentions_message_id_mentioned_profile_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "team_message_mentions_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "team_message_mentions",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "conversation_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (conversation_id) REFERENCES team_conversations(id) ON DELETE CASCADE",
         "name": "team_message_reactions_conversation_id_fkey",
         "on_delete": "CASCADE",
         "on_update": "NO ACTION",
@@ -53256,6 +53789,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_department_id uuid, p_profile_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4c55804d06ded9fc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "add_department_member",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid, p_prefix text, p_tag text",
         "callers": {
           "code": [
@@ -54573,6 +55136,36 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, cron, vault"
+        ],
+        "definition": null,
+        "definition_sha": "50c60bb686a14278",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "apply_chatbot_engine_cron",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid",
         "callers": {
           "code": [
@@ -55398,6 +55991,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_flow_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "53a0ce636eeeef1b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "bump_chatbot_flow_execution",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -55641,17 +56264,22 @@
             {
               "file": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 19,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
             "public.contacts_stats_series",
+            "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
             "public.require_contact_edit_permission",
-            "public.search_contacts",
+            "public.restore_contacts",
             "public.set_contact_blocked",
             "public.transfer_conversation"
           ],
@@ -55753,17 +56381,22 @@
             {
               "file": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 19,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
             "public.contacts_stats_series",
+            "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
             "public.require_contact_edit_permission",
-            "public.search_contacts",
+            "public.restore_contacts",
             "public.set_contact_blocked",
             "public.transfer_conversation"
           ],
@@ -57239,6 +57872,44 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_deleted_at timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.contacts_trash",
+            "public.purge_contacts"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CT-086: prazo unico de retencao na lixeira de contatos (30 dias apos o deleted_at). UI e expurgo leem daqui; nao recalcular no cliente.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "94c3eea1fea3018e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "contact_trash_purge_after",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "include_legacy boolean",
         "callers": {
           "code": [
@@ -57303,6 +57974,45 @@
         "name": "contacts_stats_series",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_search text, p_limit integer, p_offset integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/contactTrash.service.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CT-086: lista da lixeira de contatos (soft-deleted) que o chamador pode editar, com prazo de expurgo e dias restantes.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b9515ed104ca820f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contacts_trash",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, name text, phone text, company text, deleted_at timestamp with time zone, purge_after timestamp with time zone, days_left integer)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -58029,11 +58739,13 @@
           "cron": [],
           "db": [
             "public.accept_department_invite",
+            "public.add_department_member",
             "public.conversation_event_assign_performed_by",
             "public.conversation_events_default_performed_by",
             "public.create_department_invite",
             "public.create_team_group_conversation",
             "public.delete_department",
+            "public.delete_department_invite",
             "public.find_or_create_direct_conversation",
             "public.get_conversation_tab_counts",
             "public.get_department_whatsapp_mode",
@@ -58042,6 +58754,7 @@
             "public.leave_team_group",
             "public.mark_team_conversation_read",
             "public.remind_me_about_message",
+            "public.remove_department_member",
             "public.remove_team_member",
             "public.request_department_access",
             "public.search_team_messages",
@@ -58139,7 +58852,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7ee4f7d2ba116c93",
+        "definition_sha": "62173dfb41dda99f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58551,7 +59264,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "e2184155c7a38608",
+        "definition_sha": "8a5e8a4a2db4195f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58598,7 +59311,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "92fe60ecb919afc2",
+        "definition_sha": "ec121ca99289ce73",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58641,6 +59354,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "delete_department",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_invite_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4c059194717620d8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delete_department_invite",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -59591,7 +60334,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9710cf2d7202e94e",
+        "definition_sha": "b2010b1bbb947824",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -59907,6 +60650,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "ensure_single_default_filter",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209032210_entity_versions_playbooks.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.playbooks.trg_playbooks_entity_versions"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "00789f7437dc0a10",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "entity_versions_snapshot",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -60263,6 +61043,43 @@
         "name": "fn_capture_csat_replies",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.conversation_closures.trg_enqueue_csat_on_closure"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "7b6425b34ac46609",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_enqueue_csat_on_closure",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -60638,6 +61455,36 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, vault, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "c7e7c8cf9fbb14aa",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_chatbot_engine_cron_secret",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/functions/connection-health-check/index.ts",
@@ -60823,6 +61670,41 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/csat-dispatch/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "c8eb8d97c3ae7dfd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_csat_dispatch_cron_secret",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_department_id uuid",
         "callers": {
           "code": [
@@ -60993,7 +61875,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5706b6ae76b785c7",
+        "definition_sha": "189ad93170b2cfc9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -61534,7 +62416,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 88,
+          "code_total_files": 89,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -61542,6 +62424,7 @@
             "public.can_delete_contacts",
             "public.can_edit_contact",
             "public.contacts_stats_series",
+            "public.contacts_trash",
             "public.dashboard_contact_counts",
             "public.dashboard_hourly_volume",
             "public.dashboard_kpi",
@@ -61558,11 +62441,13 @@
             "public.mark_first_response",
             "public.mark_pause_investigated",
             "public.message_sender_atual",
+            "public.messages_pausa_bot_quando_humano_responde",
             "public.pause_instance",
             "public.prevent_contact_assignee_hijack",
             "public.prevent_contact_queue_hijack",
             "public.require_contact_edit_permission",
             "public.resolve_sla_alert",
+            "public.restore_contacts",
             "public.resume_instance",
             "public.return_conversation_to_queue",
             "public.rpc_queue_goal_metrics",
@@ -62207,18 +63092,20 @@
               "hits": 2
             }
           ],
-          "code_total_files": 37,
+          "code_total_files": 38,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
             "public.can_edit_contact",
             "public.contacts_stats_series",
+            "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
             "public.is_contact_visible_to_user",
             "public.mark_first_response",
             "public.message_sender_atual",
             "public.require_contact_edit_permission",
+            "public.restore_contacts",
             "public.search_contacts"
           ],
           "triggers": [],
@@ -63038,7 +63925,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "fb79d6495e46bdbf",
+        "definition_sha": "1c930fd9b5b39012",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -63462,7 +64349,8 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.assume_conversation"
+            "public.assume_conversation",
+            "public.messages_pausa_bot_quando_humano_responde"
           ],
           "triggers": [],
           "views": []
@@ -63480,6 +64368,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "hold_conversation",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_connection_id uuid, p_owner_user_id uuid, p_minutes integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2439b09fb8102045",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "hold_conversation_from_device",
         "owner": "postgres",
         "returns": "timestamp with time zone",
         "schema": "public",
@@ -63969,7 +64887,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 39,
+          "code_total_files": 40,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -64133,7 +65051,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 462,
+          "code_total_files": 465,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -64157,6 +65075,7 @@
             "public.claim_scheduled_report",
             "public.confirm_talkx_campaign_launch",
             "public.contacts_stats_series",
+            "public.contacts_trash",
             "public.conversation_event_assign_performed_by",
             "public.count_multiplix_dead_letters",
             "public.create_team_group_conversation",
@@ -64185,6 +65104,7 @@
             "public.get_crm_sync_health",
             "public.get_department_whatsapp_config",
             "public.get_department_whatsapp_connection_name",
+            "public.get_department_whatsapp_mode",
             "public.get_identity_matrix",
             "public.get_profile_role_for_check",
             "public.get_send_metrics",
@@ -64210,6 +65130,7 @@
             "public.prevent_conversation_task_field_forgery",
             "public.prevent_profile_privilege_escalation",
             "public.publish_talkx_segment",
+            "public.purge_contacts",
             "public.queue_rebalance_cron_runs",
             "public.reassign_absent_agents",
             "public.reassign_overloaded_agents",
@@ -64223,6 +65144,7 @@
             "public.resolve_sla_alert",
             "public.resolve_talkx_outcome_unknown",
             "public.resolve_unconfirmed_message",
+            "public.restore_contacts",
             "public.restore_talkx_segment",
             "public.resume_instance",
             "public.resumo_orcamento_ia",
@@ -64280,6 +65202,7 @@
             "public.talkx_template_metrics",
             "public.talkx_top_segments",
             "public.talkx_upsert_link",
+            "public.transfer_team_conversation_department",
             "public.transfer_team_conversation_ownership",
             "public.update_agent_streak",
             "public.update_talkx_campaign_limits",
@@ -66350,6 +67273,38 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.messages.trg_messages_pausa_bot_humano"
+          ],
+          "views": []
+        },
+        "comment": "IA-108c: resposta de atendente (sessão com auth.uid()) registra posse de 30 min via hold_conversation. Nunca barra o INSERT.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "79f30ee0a493f782",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "messages_pausa_bot_quando_humano_responde",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/migrations/20260903225000_sla_first_response_v2.sql",
@@ -66370,10 +67325,10 @@
         },
         "comment": null,
         "config": [
-          "search_path=public, pg_temp"
+          "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5397dff835846775",
+        "definition_sha": "aff3ad13236c718b",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -67225,6 +68180,80 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "SLA-ESC: converte cada faixa ativa ainda nao avisada (150/200/300%%) em alerta persistente em sla_alert_events e marca notified_at. Idempotente.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "dce29155a823d2a0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notify_sla_violations",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_message_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "TC-79/F-86: cria a notificação das menções de uma mensagem do Team Chat para os membros mencionados da conversa. Idempotente; só o autor da mensagem pode chamar.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bc1dd8ca18bb8698",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notify_team_mentions",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_from timestamp with time zone, p_to timestamp with time zone",
         "callers": {
           "code": [
@@ -67989,6 +69018,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_ids uuid[]",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/contactTrash.service.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CT-086: expurgo definitivo de contatos da lixeira. Exige admin/supervisor e 30 dias completos de retencao.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b245754cba24b8f2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "purge_contacts",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_account_id uuid, p_confirm text",
         "callers": {
           "code": [
@@ -68133,6 +69201,7 @@
           "code_total_files": 8,
           "cron": [],
           "db": [
+            "public.purge_talkx_expired_data_tick",
             "public.trigger_talkx_engine_tick"
           ],
           "triggers": [],
@@ -68155,6 +69224,36 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tick do expurgo de dados do Talk X (058, 2026-12-10): declara o contexto de serviço (role + request.jwt.claim.role = service_role, locais à transação) e chama public.purge_talkx_expired_data(). Existe porque o pg_cron roda como postgres, sem JWT, e a função original recusa sessão sem service_role.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "c11f74614102cb4a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "purge_talkx_expired_data_tick",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -68204,7 +69303,9 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.purge_voice_command_logs_tick"
+          ],
           "triggers": [],
           "views": []
         },
@@ -68225,6 +69326,36 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_retention_days integer, p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tick do expurgo de logs de comando de voz (058, 2026-12-10): declara o contexto de serviço e chama public.purge_voice_command_logs(), que exige service_role.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "80e95241f7eede7d",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "purge_voice_command_logs_tick",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -68945,6 +70076,43 @@
         "name": "record_sla_alert",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_resolved_at timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.trg_sla_desfecho_resolucao"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-021: grava o desfecho do SLA de resolucao (resolved_at + resolution_breached) no ciclo mais recente do contato. Idempotente.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "15ba63a80e023e86",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "record_sla_resolution_outcome",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -69769,6 +70937,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_department_id uuid, p_profile_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a50cf8c5d2f0c02d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "remove_department_member",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_conversation_id uuid, p_profile_id uuid",
         "callers": {
           "code": [
@@ -70458,13 +71656,18 @@
             {
               "file": "supabase/migrations/20261203190500_sla_mon_alerta_estouro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.check_sla_alert_events",
-            "public.check_sla_violations"
+            "public.check_sla_violations",
+            "public.record_sla_resolution_outcome"
           ],
           "triggers": [],
           "views": []
@@ -70725,6 +71928,45 @@
         "name": "resolve_unconfirmed_message",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_ids uuid[]",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/contactTrash.service.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CT-086: tira contatos da lixeira (deleted_at = NULL) com o mesmo predicado de permissao da exclusao. Retorna quantos foram restaurados.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "71eb800d3a0fc322",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "restore_contacts",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -71737,7 +72979,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "cc5c81bef0333b8b",
+        "definition_sha": "17e8cfcdf87c33fa",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -71921,10 +73163,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/components/team-chat/useTeamChatPanel.ts",
-              "hits": 1
-            },
-            {
               "file": "src/hooks/team-chat/useTeamMessageSearch.ts",
               "hits": 1
             },
@@ -71933,7 +73171,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72845,7 +74083,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "cfd00e45a1a53a21",
+        "definition_sha": "9d253b3f3b10674d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72880,7 +74118,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "1927c59a3047ee96",
+        "definition_sha": "2f8d5b59decaf7f4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -73991,7 +75229,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "fe0f0a02cf5df860",
+        "definition_sha": "bb51392428a4a42b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77567,7 +78805,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "17ff509a43391b5b",
+        "definition_sha": "911ee0dcc40e6e92",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77907,6 +79145,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contacts.trg_sla_desfecho_resolucao"
+          ],
+          "views": []
+        },
+        "comment": "DASH-021: ao fechar a conversa grava o desfecho do SLA de resolucao; ao reabrir libera o desfecho para o proximo fechamento.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "4e43c83109ff9ee8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_sla_desfecho_resolucao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260916140000_talkx_e88_replies.sql",
               "hits": 1
             }
@@ -78166,6 +79441,41 @@
         "name": "trigger_crm_sync_outbox",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "83a3e2930f1049c7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trigger_csat_dispatch",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -81624,6 +82934,21 @@
       },
       {
         "columns": [
+          "contact_id",
+          "whatsapp_connection_id"
+        ],
+        "definition": "CREATE INDEX idx_chatbot_executions_contato_pausada ON public.chatbot_executions USING btree (contact_id, whatsapp_connection_id) WHERE (status = 'paused'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_chatbot_executions_contato_pausada",
+        "predicate": "(status = 'paused'::text)",
+        "schema": "public",
+        "table": "chatbot_executions"
+      },
+      {
+        "columns": [
           "flow_id"
         ],
         "definition": "CREATE INDEX idx_chatbot_executions_flow_id ON public.chatbot_executions USING btree (flow_id)",
@@ -81633,6 +82958,20 @@
         "method": "btree",
         "name": "idx_chatbot_executions_flow_id",
         "predicate": null,
+        "schema": "public",
+        "table": "chatbot_executions"
+      },
+      {
+        "columns": [
+          "resume_at"
+        ],
+        "definition": "CREATE INDEX idx_chatbot_executions_retomada ON public.chatbot_executions USING btree (resume_at) WHERE ((status = 'paused'::text) AND (resume_at IS NOT NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_chatbot_executions_retomada",
+        "predicate": "((status = 'paused'::text) AND (resume_at IS NOT NULL))",
         "schema": "public",
         "table": "chatbot_executions"
       },
@@ -83276,6 +84615,20 @@
       },
       {
         "columns": [
+          "conversation_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX copilot_help_requests_open_per_conversation ON public.copilot_help_requests USING btree (conversation_id) WHERE (resolved_at IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "copilot_help_requests_open_per_conversation",
+        "predicate": "(resolved_at IS NULL)",
+        "schema": "public",
+        "table": "copilot_help_requests"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX copilot_help_requests_pkey ON public.copilot_help_requests USING btree (id)",
@@ -83369,6 +84722,21 @@
         "is_valid": true,
         "method": "btree",
         "name": "copilot_objection_catalog_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "copilot_objection_catalog"
+      },
+      {
+        "columns": [
+          "status",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX copilot_objection_catalog_status_created_idx ON public.copilot_objection_catalog USING btree (status, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "copilot_objection_catalog_status_created_idx",
         "predicate": null,
         "schema": "public",
         "table": "copilot_objection_catalog"
@@ -83540,6 +84908,20 @@
         "method": "btree",
         "name": "idx_crisis_room_alerts_acknowledged_by",
         "predicate": null,
+        "schema": "public",
+        "table": "crisis_room_alerts"
+      },
+      {
+        "columns": [
+          "metric_name"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_crisis_room_alerts_active_metric ON public.crisis_room_alerts USING btree (metric_name) WHERE is_active",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_crisis_room_alerts_active_metric",
+        "predicate": "is_active",
         "schema": "public",
         "table": "crisis_room_alerts"
       },
@@ -87270,6 +88652,37 @@
       },
       {
         "columns": [
+          "queue_id",
+          "alert_type",
+          "profile_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX queue_alert_dismissals_latest_idx ON public.queue_alert_dismissals USING btree (queue_id, alert_type, profile_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "queue_alert_dismissals_latest_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "queue_alert_dismissals"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX queue_alert_dismissals_pkey ON public.queue_alert_dismissals USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "queue_alert_dismissals_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "queue_alert_dismissals"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX queue_goals_pkey ON public.queue_goals USING btree (id)",
@@ -88473,6 +89886,20 @@
         "method": "btree",
         "name": "sla_violations_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "sla_violations"
+      },
+      {
+        "columns": [
+          "detected_at"
+        ],
+        "definition": "CREATE INDEX sla_violations_sem_aviso_idx ON public.sla_violations USING btree (detected_at) WHERE ((notified_at IS NULL) AND (resolved_at IS NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sla_violations_sem_aviso_idx",
+        "predicate": "((notified_at IS NULL) AND (resolved_at IS NULL))",
         "schema": "public",
         "table": "sla_violations"
       },
@@ -90609,6 +92036,50 @@
       },
       {
         "columns": [
+          "message_id",
+          "mentioned_profile_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX team_message_mentions_message_id_mentioned_profile_id_key ON public.team_message_mentions USING btree (message_id, mentioned_profile_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "team_message_mentions_message_id_mentioned_profile_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "team_message_mentions"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX team_message_mentions_pkey ON public.team_message_mentions USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "team_message_mentions_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "team_message_mentions"
+      },
+      {
+        "columns": [
+          "mentioned_profile_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX team_message_mentions_profile_idx ON public.team_message_mentions USING btree (mentioned_profile_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "team_message_mentions_profile_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "team_message_mentions"
+      },
+      {
+        "columns": [
           "conversation_id"
         ],
         "definition": "CREATE INDEX idx_team_message_reactions_conversation_id ON public.team_message_reactions USING btree (conversation_id)",
@@ -91820,6 +93291,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['whatsapp_connection_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.chatbot_executions.chatbot_executions_whatsapp_connection_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.city_whitelist.city_whitelist_created_by_fkey",
         "severity": "BAIXA"
@@ -91856,6 +93333,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['profile_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.queue_alert_dismissals.queue_alert_dismissals_profile_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['assigned_to']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.sla_violations.sla_violations_assigned_to_fkey",
         "severity": "BAIXA"
@@ -91870,6 +93353,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['approved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.talkx_templates.talkx_templates_approved_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['conversation_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.team_message_mentions.team_message_mentions_conversation_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -91941,7 +93430,55 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_help_requests.copilot_help_requests_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_insights.copilot_insights_supervisor_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_objection_catalog.copilot_objection_catalog_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_objection_catalog.copilot_objection_catalog_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_objection_catalog.copilot_objection_catalog_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_outcomes.copilot_outcomes_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.copilot_retention_aggregates.admin_supervisor_retention",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_sessions.copilot_sessions_supervisor_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.department_audit_logs.dept_audit_select_own_dept",
         "severity": "BAIXA"
       },
       {
@@ -92020,6 +93557,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.talkx_segment_count_history.talkx_segment_count_history_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.team_message_mentions.team_message_mentions_membro_ou_mencionado",
         "severity": "BAIXA"
       },
       {
@@ -99693,16 +101236,144 @@
         "version": "20261208141500"
       },
       {
+        "name": "csat_enfileirar_e_despachar",
+        "statements": 1,
+        "statements_sha": "202d5221f8ebf0ad",
+        "version": "20261209031000"
+      },
+      {
+        "name": "talkx_segment_library_history_cron",
+        "statements": 1,
+        "statements_sha": "e41a2c962aff8332",
+        "version": "20261209031400"
+      },
+      {
         "name": "ia093_sincronizar_promessas_para_atendente",
         "statements": 5,
         "statements_sha": "2a744aab0fb7e97e",
         "version": "20261209031600"
       },
       {
+        "name": "crisis_room_alerts_dedupe",
+        "statements": null,
+        "version": "20261209032200"
+      },
+      {
+        "name": "entity_versions_playbooks",
+        "statements": null,
+        "version": "20261209032210"
+      },
+      {
+        "name": "comment_sicoob_contact_mapping",
+        "statements": null,
+        "version": "20261209032220"
+      },
+      {
         "name": "revoke_credit_agent_mini_game_xp",
         "statements": 3,
         "statements_sha": "1e88ba3e367910f6",
         "version": "20261209033000"
+      },
+      {
+        "name": "dash025_myactive_open_restaurar",
+        "statements": 1,
+        "statements_sha": "78c949fc0c752618",
+        "version": "20261209040000"
+      },
+      {
+        "name": "x126_restaura_filtro_consent_revogado",
+        "statements": null,
+        "version": "20261209043000"
+      },
+      {
+        "name": "058_lgpd_purge_cron_service_role_claim",
+        "statements": null,
+        "version": "20261209053000"
+      },
+      {
+        "name": "f12_r9_talkx_test_sends_is_admin",
+        "statements": null,
+        "version": "20261209063000"
+      },
+      {
+        "name": "f12_r9_transfer_dept_dept_audit_is_admin",
+        "statements": null,
+        "version": "20261209073000"
+      },
+      {
+        "name": "slaesc_aviso_ao_escalonar",
+        "statements": 1,
+        "statements_sha": "7061da705d07d8f7",
+        "version": "20261209110500"
+      },
+      {
+        "name": "dash021_desfecho_resolucao_sla",
+        "statements": 1,
+        "statements_sha": "75e1456a07318d27",
+        "version": "20261209120000"
+      },
+      {
+        "name": "l04_motor_de_fluxos_chatbot",
+        "statements": null,
+        "version": "20261209130000"
+      },
+      {
+        "name": "copilot_supervisor_catalogo_optin",
+        "statements": 27,
+        "statements_sha": "799c85eb3020dbcb",
+        "version": "20261209160000"
+      },
+      {
+        "name": "csat_nota_nao_reabre_conversa",
+        "statements": 1,
+        "statements_sha": "46086e1e4d79c005",
+        "version": "20261209170000"
+      },
+      {
+        "name": "sla_autoria_pelo_evento_de_atribuicao",
+        "statements": 1,
+        "statements_sha": "a995ef5deb3fa6d8",
+        "version": "20261209180000"
+      },
+      {
+        "name": "bot_pausa_quando_humano_responde",
+        "statements": null,
+        "version": "20261209181000"
+      },
+      {
+        "name": "r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor",
+        "statements": null,
+        "version": "20261210090000"
+      },
+      {
+        "name": "w41_inline_visibility_predicate_search_contacts",
+        "statements": null,
+        "version": "20261210120000"
+      },
+      {
+        "name": "tc005_membros_e_convites_por_rpc",
+        "statements": null,
+        "version": "20261212000100"
+      },
+      {
+        "name": "filaper_dispensa_alerta_de_fila",
+        "statements": null,
+        "version": "20261212070000"
+      },
+      {
+        "name": "tc79_notify_team_mentions",
+        "statements": null,
+        "version": "20261212090000"
+      },
+      {
+        "name": "ia108c_posse_pelo_eco_do_aparelho",
+        "statements": null,
+        "version": "20261212100000"
+      },
+      {
+        "name": "ct086_lixeira_de_contatos",
+        "statements": null,
+        "version": "20261213173000"
       }
     ],
     "policies": [
@@ -101532,6 +103203,30 @@
         "with_check": null
       },
       {
+        "cmd": "UPDATE",
+        "name": "copilot_help_requests_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "copilot_help_requests",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "(is_admin_or_supervisor(auth.uid()) AND (resolved_by = auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "copilot_insights_supervisor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "copilot_insights",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "service_role_insights",
         "permissive": "PERMISSIVE",
@@ -101589,7 +103284,7 @@
         "schema": "public",
         "table": "copilot_objection_catalog",
         "using": null,
-        "with_check": "(submitted_by = ( SELECT auth.uid() AS uid))"
+        "with_check": "((submitted_by = auth.uid()) AND (status = 'pending_review'::text) AND (reviewed_by IS NULL))"
       },
       {
         "cmd": "SELECT",
@@ -101600,8 +103295,20 @@
         ],
         "schema": "public",
         "table": "copilot_objection_catalog",
-        "using": "true",
+        "using": "((status = 'approved'::text) OR (submitted_by = auth.uid()) OR is_admin_or_supervisor(auth.uid()))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "copilot_objection_catalog_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "copilot_objection_catalog",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "(is_admin_or_supervisor(auth.uid()) AND (reviewed_by = auth.uid()))"
       },
       {
         "cmd": "INSERT",
@@ -101624,7 +103331,7 @@
         ],
         "schema": "public",
         "table": "copilot_outcomes",
-        "using": "(seller_id = ( SELECT auth.uid() AS uid))",
+        "using": "((seller_id = auth.uid()) OR is_admin_or_supervisor(auth.uid()))",
         "with_check": null
       },
       {
@@ -101698,6 +103405,18 @@
         "table": "copilot_seller_settings",
         "using": "(seller_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))",
         "with_check": "(seller_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "copilot_sessions_supervisor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "copilot_sessions",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -101984,7 +103703,7 @@
         ],
         "schema": "public",
         "table": "department_audit_logs",
-        "using": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = current_profile_id()) AND (p.department_id = department_audit_logs.department_id) AND (p.role = ANY (ARRAY['admin'::text, 'supervisor'::text])))))",
+        "using": "((EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = current_profile_id()) AND (p.department_id = department_audit_logs.department_id)))) AND is_admin_or_supervisor(auth.uid()))",
         "with_check": null
       },
       {
@@ -103812,6 +105531,30 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "queue_alert_dismissals_own_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "using": null,
+        "with_check": "((profile_id = ( SELECT auth.uid() AS uid)) AND (is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1\n   FROM queue_members m\n  WHERE ((m.queue_id = queue_alert_dismissals.queue_id) AND (m.profile_id = ( SELECT auth.uid() AS uid)) AND m.is_active)))))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "queue_alert_dismissals_own_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "queue_alert_dismissals",
+        "using": "(profile_id = ( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage queue goals",
         "permissive": "PERMISSIVE",
@@ -105248,7 +106991,7 @@
         ],
         "schema": "public",
         "table": "talkx_test_sends",
-        "using": "((( SELECT auth.uid() AS uid) = created_by) OR (( SELECT auth.uid() AS uid) IN ( SELECT profiles.id\n   FROM profiles\n  WHERE (profiles.role = 'admin'::text))))",
+        "using": "((( SELECT auth.uid() AS uid) = created_by) OR is_admin(( SELECT auth.uid() AS uid)))",
         "with_check": null
       },
       {
@@ -105358,6 +107101,18 @@
         "table": "team_conversations",
         "using": "(created_by = current_profile_id())",
         "with_check": "(created_by = current_profile_id())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "team_message_mentions_membro_ou_mencionado",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "team_message_mentions",
+        "using": "((EXISTS ( SELECT 1\n   FROM (team_conversation_members m\n     JOIN profiles p ON ((p.id = m.profile_id)))\n  WHERE ((m.conversation_id = team_message_mentions.conversation_id) AND (p.user_id = auth.uid())))) OR (EXISTS ( SELECT 1\n   FROM profiles p2\n  WHERE ((p2.id = team_message_mentions.mentioned_profile_id) AND (p2.user_id = auth.uid())))) OR is_admin_or_supervisor(auth.uid()))",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -108833,7 +110588,7 @@
         "schema": "public"
       },
       {
-        "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.entity_versions (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]\n2 entity_type text NOT NULL\n3 entity_id uuid NOT NULL\n4 version_number integer NOT NULL\n5 data jsonb NOT NULL [DEFAULT/EXPRESSION DEFINED]\n6 changed_by uuid NULLABLE\n7 change_summary text NULLABLE\n8 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\nConstraints:\nentity_versions_pkey: PRIMARY KEY (id)\nentity_versions_entity_type_entity_id_version_number_key: UNIQUE (entity_type, entity_id, version_number)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n\"Admins can view entity versions\" [command=SELECT; roles=authenticated; PERMISSIVE]\n\"Block authenticated version inserts\" [command=INSERT; roles=authenticated; PERMISSIVE]",
+        "comment": "Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -109643,6 +111398,21 @@
         "schema": "public"
       },
       {
+        "comment": "FILA-PER: historico de dispensa/reexibicao de alerta de fila por usuario. Append-only.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "queue_alert_dismissals",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.queue_goals (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]\n2 queue_id uuid NOT NULL\n3 max_waiting_contacts integer NULLABLE [DEFAULT/EXPRESSION DEFINED]\n4 max_avg_wait_minutes integer NULLABLE [DEFAULT/EXPRESSION DEFINED]\n5 min_assignment_rate integer NULLABLE [DEFAULT/EXPRESSION DEFINED]\n6 max_messages_pending integer NULLABLE [DEFAULT/EXPRESSION DEFINED]\n7 alerts_enabled boolean NULLABLE [DEFAULT/EXPRESSION DEFINED]\n8 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\n9 updated_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\nConstraints:\nqueue_goals_queue_id_fkey: FOREIGN KEY (queue_id) REFERENCES queues(id) ON DELETE CASCADE\nqueue_goals_pkey: PRIMARY KEY (id)\nqueue_goals_queue_id_key: UNIQUE (queue_id)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n\"Admins can manage queue goals\" [command=ALL; roles=authenticated; PERMISSIVE]\n\"Authenticated users can view queue goals\" [command=SELECT; roles=authenticated; PERMISSIVE]",
         "from_extension": false,
         "is_partition": false,
@@ -109973,7 +111743,7 @@
         "schema": "public"
       },
       {
-        "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.sicoob_contact_mapping (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]\n2 contact_id uuid NOT NULL\n3 sicoob_user_id text NOT NULL\n4 sicoob_vendedor_id text NOT NULL\n5 sicoob_singular_id text NOT NULL\n6 zappweb_agent_id uuid NULLABLE\n7 created_at timestamp with time zone NULLABLE [DEFAULT/EXPRESSION DEFINED]\nConstraints:\nsicoob_contact_mapping_contact_id_fkey: FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE\nsicoob_contact_mapping_zappweb_agent_id_fkey: FOREIGN KEY (zappweb_agent_id) REFERENCES profiles(id)\nsicoob_contact_mapping_pkey: PRIMARY KEY (id)\nsicoob_contact_mapping_sicoob_user_id_sicoob_singular_id_key: UNIQUE (sicoob_user_id, sicoob_singular_id)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n\"Authenticated users can insert sicoob mappings\" [command=INSERT; roles=authenticated; PERMISSIVE]\n\"Only admins can view sicoob mappings\" [command=SELECT; roles=authenticated; PERMISSIVE]",
+        "comment": "[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -110548,6 +112318,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "team_conversations",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "team_message_mentions",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -111282,6 +113067,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_sla_desfecho_resolucao AFTER UPDATE OF conversation_status ON contacts FOR EACH ROW EXECUTE FUNCTION trg_sla_desfecho_resolucao()",
+        "events": "UPDATE",
+        "function": "public.trg_sla_desfecho_resolucao",
+        "level": "ROW",
+        "name": "trg_sla_desfecho_resolucao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contacts",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER update_contacts_updated_at BEFORE UPDATE ON contacts FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -111309,6 +113105,17 @@
         "function": "public.enqueue_crm_sync_from_closure",
         "level": "ROW",
         "name": "trg_enqueue_crm_sync_from_closure",
+        "schema": "public",
+        "status": "enabled",
+        "table": "conversation_closures",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_enqueue_csat_on_closure AFTER INSERT ON conversation_closures FOR EACH ROW EXECUTE FUNCTION fn_enqueue_csat_on_closure()",
+        "events": "INSERT",
+        "function": "public.fn_enqueue_csat_on_closure",
+        "level": "ROW",
+        "name": "trg_enqueue_csat_on_closure",
         "schema": "public",
         "status": "enabled",
         "table": "conversation_closures",
@@ -111733,6 +113540,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_messages_pausa_bot_humano AFTER INSERT ON messages FOR EACH ROW WHEN (new.sender = 'agent'::text AND new.agent_id IS NOT NULL AND new.contact_id IS NOT NULL) EXECUTE FUNCTION messages_pausa_bot_quando_humano_responde()",
+        "events": "INSERT",
+        "function": "public.messages_pausa_bot_quando_humano_responde",
+        "level": "ROW",
+        "name": "trg_messages_pausa_bot_humano",
+        "schema": "public",
+        "status": "enabled",
+        "table": "messages",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_messages_sla_first_response AFTER INSERT OR UPDATE OF status ON messages FOR EACH ROW WHEN (new.contact_id IS NOT NULL AND new.sender = 'agent'::text AND new.status = 'sent'::text) EXECUTE FUNCTION messages_sla_first_response_trigger()",
         "events": "INSERT OR UPDATE",
         "function": "public.messages_sla_first_response_trigger",
@@ -111929,6 +113747,17 @@
         "status": "enabled",
         "table": "password_reset_requests",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_playbooks_entity_versions AFTER INSERT OR DELETE OR UPDATE ON playbooks FOR EACH ROW EXECUTE FUNCTION entity_versions_snapshot('playbooks')",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.entity_versions_snapshot",
+        "level": "ROW",
+        "name": "trg_playbooks_entity_versions",
+        "schema": "public",
+        "status": "enabled",
+        "table": "playbooks",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER update_playbooks_updated_at BEFORE UPDATE ON playbooks FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -113074,6 +114903,11 @@
         "name": "avatars_refresh_cron_secret"
       },
       {
+        "created_at": "2026-12-12T11:30:54.988595+00:00",
+        "description": "L-04 — credencial do cron chatbot-engine-resume (retomada de fluxos pausados em Aguardar)",
+        "name": "chatbot_engine_cron_secret"
+      },
+      {
         "created_at": "2026-09-30T19:08:33.596592+00:00",
         "description": "Credencial de maquina do cron connection-health-check (pg_cron -> edge). Gerada in-db 2026-09-30. NUNCA logar.",
         "name": "connection_health_check_cron_secret"
@@ -113087,6 +114921,11 @@
         "created_at": "2026-12-07T12:39:30.928205+00:00",
         "description": "Endpoint da edge crm-integration chamado por trigger_crm_sync_outbox com action=processOutbox. Registrado 2026-12-07.",
         "name": "crm_sync_outbox_url"
+      },
+      {
+        "created_at": "2026-12-12T04:24:34.490393+00:00",
+        "description": "Credencial de maquina do cron de csat-dispatch (pg_cron -> edge, CSAT L-12). Gerada in-db 2026-12-09. NUNCA logar.",
+        "name": "csat_dispatch_cron_secret"
       },
       {
         "created_at": "2026-08-29T14:37:04.613267+00:00",

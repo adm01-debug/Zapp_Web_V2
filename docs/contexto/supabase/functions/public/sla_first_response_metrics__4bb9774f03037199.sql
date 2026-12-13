@@ -25,10 +25,11 @@ AS $function$
       b.first_response_at,
       b.breached,
       COALESCE((
-        SELECT coalesce(ev.to_agent_id, ev.from_agent_id)
+        SELECT ev.to_agent_id
         FROM public.conversation_events ev
         WHERE ev.contact_id = b.contact_id
-          AND ev.event_type IN ('agent', 'transfer', 'queue_transfer', 'transfer_to_human')
+          AND ev.event_type IN ('assign', 'transfer', 'overload_reassign', 'absence_reassign', 'agent', 'transfer_to_human')
+          AND ev.to_agent_id IS NOT NULL
           AND ev.created_at <= coalesce(b.first_response_at, now())
         ORDER BY ev.created_at DESC
         LIMIT 1

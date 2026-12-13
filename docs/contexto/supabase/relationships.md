@@ -55,6 +55,7 @@
 | public.channel_routing_rules | queue_id | public.queues | id | NO ACTION | NO ACTION |
 | public.chatbot_executions | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.chatbot_executions | flow_id | public.chatbot_flows | id | CASCADE | NO ACTION |
+| public.chatbot_executions | whatsapp_connection_id | public.whatsapp_connections | id | SET NULL | NO ACTION |
 | public.chatbot_flows | created_by | public.profiles | id | NO ACTION | NO ACTION |
 | public.chatbot_flows | whatsapp_connection_id | public.whatsapp_connections | id | NO ACTION | NO ACTION |
 | public.city_whitelist | created_by | auth.users | id | SET NULL | NO ACTION |
@@ -198,6 +199,8 @@
 | public.profiles | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.qr_attempts | connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
 | public.query_telemetry | user_id | auth.users | id | SET NULL | NO ACTION |
+| public.queue_alert_dismissals | profile_id | public.profiles | id | CASCADE | NO ACTION |
+| public.queue_alert_dismissals | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.queue_goals | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.queue_members | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.queue_members | queue_id | public.queues | id | CASCADE | NO ACTION |
@@ -301,6 +304,9 @@
 | public.team_conversations | department_id | public.departments | id | CASCADE | NO ACTION |
 | public.team_conversations | direct_member_a | public.profiles | id | SET NULL | NO ACTION |
 | public.team_conversations | direct_member_b | public.profiles | id | SET NULL | NO ACTION |
+| public.team_message_mentions | conversation_id | public.team_conversations | id | CASCADE | NO ACTION |
+| public.team_message_mentions | mentioned_profile_id | public.profiles | id | CASCADE | NO ACTION |
+| public.team_message_mentions | message_id | public.team_messages | id | CASCADE | NO ACTION |
 | public.team_message_reactions | conversation_id | public.team_conversations | id | CASCADE | NO ACTION |
 | public.team_message_reactions | message_id | public.team_messages | id | CASCADE | NO ACTION |
 | public.team_message_reactions | profile_id | public.profiles | id | CASCADE | NO ACTION |

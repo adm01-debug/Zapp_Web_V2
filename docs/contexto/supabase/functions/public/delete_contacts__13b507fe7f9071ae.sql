@@ -32,11 +32,13 @@ AS $function$ DECLARE v_count integer; v_ids uuid[]; BEGIN
       USING ERRCODE = 'insufficient_privilege';
   END IF;
 
-  -- CV-115: dados do Copiloto RADAR dos contatos de fato excluidos (v_ids), nao de todo p_ids.
   DELETE FROM public.copilot_sessions WHERE contact_id = ANY(v_ids);
   DELETE FROM public.copilot_feedback WHERE contact_id = ANY(v_ids);
   DELETE FROM public.copilot_help_requests WHERE contact_id = ANY(v_ids);
   DELETE FROM public.copilot_outcomes WHERE contact_id = ANY(v_ids);
+  DELETE FROM public.copilot_conversation_scores WHERE conversation_id = ANY(v_ids);
+  DELETE FROM public.copilot_learning_moments WHERE conversation_id = ANY(v_ids);
+  DELETE FROM public.copilot_objection_catalog WHERE conversation_id = ANY(v_ids);
 
   RETURN v_count;
 END;

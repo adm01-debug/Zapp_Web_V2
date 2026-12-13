@@ -73,7 +73,7 @@ AS $function$
     'pending', (SELECT count(*) FROM fila),
     'myActive', (SELECT count(*) FROM estoque
                   WHERE assigned_to = public.get_profile_id_for_user(auth.uid())
-                    AND conversation_status NOT IN ('resolved', 'archived')),
+                    AND conversation_status = 'open'),
     'queues', COALESCE((
       SELECT jsonb_agg(jsonb_build_object(
         'queueId', queue_id,

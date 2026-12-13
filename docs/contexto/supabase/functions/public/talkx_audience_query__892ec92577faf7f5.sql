@@ -27,6 +27,7 @@ DECLARE
   v_threshold timestamptz;
   v_days integer;
   v_respect boolean := COALESCE(p_respect_suppression, true);
+  v_require_granted boolean;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'talkx_audience_authentication_required' USING ERRCODE = '42501';
@@ -36,6 +37,20 @@ BEGIN
 
   IF p_contact_ids IS NOT NULL THEN
     v_where := v_where || format(' AND c.id = ANY(%L::uuid[])', p_contact_ids);
+  END IF;
+
+  -- X032 (N10): quem pediu para sair NUNCA volta a audiencia. O filtro e mandatorio e
+  -- independe das regras do usuario; NULL (desconhecido) continua entrando.
+  v_where := v_where || ' AND c.consent_status IS DISTINCT FROM ''revoked''';
+
+  -- X032: modo estrito opcional. Padrao DESLIGADO — so passou a existir a coluna agora e
+  -- a base inteira esta 'unknown'; ligar por padrao zeraria a audiencia.
+  SELECT COALESCE((settings.value #>> '{}')::boolean, false)
+    INTO v_require_granted
+    FROM public.talkx_settings AS settings
+   WHERE settings.key = 'require_granted_consent';
+  IF v_require_granted IS TRUE THEN
+    v_where := v_where || ' AND c.consent_status = ''granted''';
   END IF;
 
   IF p_rules IS NOT NULL THEN

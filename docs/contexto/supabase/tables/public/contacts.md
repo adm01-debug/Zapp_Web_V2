@@ -294,6 +294,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | trg_prevent_contact_queue_hijack | BEFORE | UPDATE | ROW | enabled | public.prevent_contact_queue_hijack |
 | trg_redact_crm_sync_on_contact_delete | BEFORE | DELETE | ROW | enabled | public.redact_crm_sync_on_contact_delete |
 | trg_run_automations_on_tag_added | AFTER | UPDATE | ROW | enabled | public.trg_run_automations_on_tag_added |
+| trg_sla_desfecho_resolucao | AFTER | UPDATE | ROW | enabled | public.trg_sla_desfecho_resolucao |
 | update_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

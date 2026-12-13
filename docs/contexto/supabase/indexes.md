@@ -139,7 +139,9 @@ Uso e tamanho em `stats.md`.
 | public.channel_routing_rules | idx_channel_routing_rules_queue_id | btree | queue_id | não | sim |  |
 | public.chatbot_executions | chatbot_executions_pkey | btree | id | sim | sim |  |
 | public.chatbot_executions | idx_chatbot_executions_contact_id | btree | contact_id | não | sim |  |
+| public.chatbot_executions | idx_chatbot_executions_contato_pausada | btree | contact_id, whatsapp_connection_id | não | sim | `(status = 'paused'::text)` |
 | public.chatbot_executions | idx_chatbot_executions_flow_id | btree | flow_id | não | sim |  |
+| public.chatbot_executions | idx_chatbot_executions_retomada | btree | resume_at | não | sim | `((status = 'paused'::text) AND (resume_at IS NOT NULL))` |
 | public.chatbot_executions | idx_chatbot_executions_status | btree | status | não | sim |  |
 | public.chatbot_flows | chatbot_flows_ai_l1_one_active_idx | btree | whatsapp_connection_id | sim | sim | `((trigger_type = 'ai_l1'::text) AND (is_active IS TRUE) AND (whatsapp_connection_id IS NOT NULL))` |
 | public.chatbot_flows | chatbot_flows_pkey | btree | id | sim | sim |  |
@@ -255,6 +257,7 @@ Uso e tamanho em `stats.md`.
 | public.copilot_conversation_scores | copilot_conversation_scores_pkey | btree | conversation_id | sim | sim |  |
 | public.copilot_feedback | copilot_feedback_pkey | btree | id | sim | sim |  |
 | public.copilot_feedback | idx_copilot_feedback_created_by | btree | created_by | não | sim |  |
+| public.copilot_help_requests | copilot_help_requests_open_per_conversation | btree | conversation_id | sim | sim | `(resolved_at IS NULL)` |
 | public.copilot_help_requests | copilot_help_requests_pkey | btree | id | sim | sim |  |
 | public.copilot_insights | copilot_insights_pkey | btree | id | sim | sim |  |
 | public.copilot_insights | idx_copilot_insights_created_at | btree | created_at | não | sim |  |
@@ -262,6 +265,7 @@ Uso e tamanho em `stats.md`.
 | public.copilot_insights | idx_copilot_insights_session_time | btree | session_id, created_at | não | sim |  |
 | public.copilot_learning_moments | copilot_learning_moments_pkey | btree | id | sim | sim |  |
 | public.copilot_objection_catalog | copilot_objection_catalog_pkey | btree | id | sim | sim |  |
+| public.copilot_objection_catalog | copilot_objection_catalog_status_created_idx | btree | status, created_at | não | sim |  |
 | public.copilot_outcomes | copilot_outcomes_pkey | btree | id | sim | sim |  |
 | public.copilot_retention_aggregates | copilot_retention_aggregates_pkey | btree | id | sim | sim |  |
 | public.copilot_retention_aggregates | copilot_retention_aggregates_profile_id_agg_date_key | btree | profile_id, agg_date | sim | sim |  |
@@ -274,6 +278,7 @@ Uso e tamanho em `stats.md`.
 | public.copilot_usage | copilot_usage_pkey | btree | id | sim | sim |  |
 | public.crisis_room_alerts | crisis_room_alerts_pkey | btree | id | sim | sim |  |
 | public.crisis_room_alerts | idx_crisis_room_alerts_acknowledged_by | btree | acknowledged_by | não | sim |  |
+| public.crisis_room_alerts | ux_crisis_room_alerts_active_metric | btree | metric_name | sim | sim | `is_active` |
 | public.crm_contact_links | crm_contact_links_external_contact_id_key | btree | external_contact_id | sim | sim |  |
 | public.crm_contact_links | crm_contact_links_pkey | btree | id | sim | sim |  |
 | public.crm_contact_links | crm_contact_links_zapp_contact_id_key | btree | zapp_contact_id | sim | sim |  |
@@ -536,6 +541,8 @@ Uso e tamanho em `stats.md`.
 | public.query_telemetry | idx_query_telemetry_severity | btree | severity | não | sim |  |
 | public.query_telemetry | idx_query_telemetry_user_id | btree | user_id | não | sim |  |
 | public.query_telemetry | query_telemetry_pkey | btree | id | sim | sim |  |
+| public.queue_alert_dismissals | queue_alert_dismissals_latest_idx | btree | queue_id, alert_type, profile_id, created_at | não | sim |  |
+| public.queue_alert_dismissals | queue_alert_dismissals_pkey | btree | id | sim | sim |  |
 | public.queue_goals | queue_goals_pkey | btree | id | sim | sim |  |
 | public.queue_goals | queue_goals_queue_id_key | btree | queue_id | sim | sim |  |
 | public.queue_members | idx_queue_members_profile_id | btree | profile_id | não | sim |  |
@@ -621,6 +628,7 @@ Uso e tamanho em `stats.md`.
 | public.sla_violations | sla_violations_ativos_uidx | btree | contact_id, violation_type | sim | sim | `(resolved_at IS NULL)` |
 | public.sla_violations | sla_violations_fila_ativa_idx | btree | queue_id, escalation_pct, detected_at | não | sim | `(resolved_at IS NULL)` |
 | public.sla_violations | sla_violations_pkey | btree | id | sim | sim |  |
+| public.sla_violations | sla_violations_sem_aviso_idx | btree | detected_at | não | sim | `((notified_at IS NULL) AND (resolved_at IS NULL))` |
 | public.stickers | idx_stickers_owner_id | btree | owner_id | não | sim | `(owner_id IS NOT NULL)` |
 | public.stickers | stickers_pkey | btree | id | sim | sim |  |
 | public.talkx_ai_requests | talkx_ai_requests_cache_idx | btree | input_hash, created_at | não | sim |  |
@@ -771,6 +779,9 @@ Uso e tamanho em `stats.md`.
 | public.team_conversations | idx_team_conversations_direct_member_b | btree | direct_member_b | não | sim |  |
 | public.team_conversations | idx_team_conversations_direct_pair | btree | direct_member_a, direct_member_b | sim | sim | `(type = 'direct'::text)` |
 | public.team_conversations | team_conversations_pkey | btree | id | sim | sim |  |
+| public.team_message_mentions | team_message_mentions_message_id_mentioned_profile_id_key | btree | message_id, mentioned_profile_id | sim | sim |  |
+| public.team_message_mentions | team_message_mentions_pkey | btree | id | sim | sim |  |
+| public.team_message_mentions | team_message_mentions_profile_idx | btree | mentioned_profile_id, created_at | não | sim |  |
 | public.team_message_reactions | idx_team_message_reactions_conversation_id | btree | conversation_id | não | sim |  |
 | public.team_message_reactions | idx_team_message_reactions_profile_id | btree | profile_id | não | sim |  |
 | public.team_message_reactions | team_message_reactions_pkey | btree | id | sim | sim |  |

@@ -29,6 +29,7 @@
 | 9 | `detected_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 10 | `resolved_at` | `timestamp with time zone` | sim |  |  |  |
 | 11 | `resolved_by` | `uuid` | sim |  |  |  |
+| 12 | `notified_at` | `timestamp with time zone` | sim |  |  | SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada. |
 
 
 ## Constraints
@@ -53,6 +54,7 @@
 | sla_violations_ativos_uidx | btree | contact_id, violation_type | sim | sim | `(resolved_at IS NULL)` | `CREATE UNIQUE INDEX sla_violations_ativos_uidx ON public.sla_violations USING btree (contact_id, violation_type) WHERE (resolved_at IS NULL)` |
 | sla_violations_fila_ativa_idx | btree | queue_id, escalation_pct, detected_at | não | sim | `(resolved_at IS NULL)` | `CREATE INDEX sla_violations_fila_ativa_idx ON public.sla_violations USING btree (queue_id, escalation_pct, detected_at DESC) WHERE (resolved_at IS NULL)` |
 | sla_violations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sla_violations_pkey ON public.sla_violations USING btree (id)` |
+| sla_violations_sem_aviso_idx | btree | detected_at | não | sim | `((notified_at IS NULL) AND (resolved_at IS NULL))` | `CREATE INDEX sla_violations_sem_aviso_idx ON public.sla_violations USING btree (detected_at) WHERE ((notified_at IS NULL) AND (resolved_at IS NULL))` |
 
 
 ## Policies (RLS)

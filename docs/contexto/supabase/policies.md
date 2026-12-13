@@ -157,20 +157,24 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.copilot_feedback | copilot_feedback_select | SELECT | PERMISSIVE | authenticated | `(created_by = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |  |
 | public.copilot_help_requests | copilot_help_requests_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = ( SELECT auth.uid() AS uid))` |
 | public.copilot_help_requests | copilot_help_requests_select | SELECT | PERMISSIVE | authenticated | `((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |  |
+| public.copilot_help_requests | copilot_help_requests_update | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `(is_admin_or_supervisor(auth.uid()) AND (resolved_by = auth.uid()))` |
+| public.copilot_insights | copilot_insights_supervisor_select | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
 | public.copilot_insights | service_role_insights | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.copilot_insights | vendor_own_insights | ALL | PERMISSIVE | public | `(profile_id = ( SELECT auth.uid() AS uid))` |  |
 | public.copilot_learning_moments | copilot_learning_moments_insert | INSERT | PERMISSIVE | authenticated |  | `((tagged_by = ( SELECT auth.uid() AS uid)) AND is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |
 | public.copilot_learning_moments | copilot_learning_moments_select | SELECT | PERMISSIVE | authenticated | `((tagged_by = ( SELECT auth.uid() AS uid)) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id    FROM copilot_sessions   WHERE (copilot_sessions.profile_id = ( SELECT auth.uid() AS uid)))) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |  |
-| public.copilot_objection_catalog | copilot_objection_catalog_insert | INSERT | PERMISSIVE | authenticated |  | `(submitted_by = ( SELECT auth.uid() AS uid))` |
-| public.copilot_objection_catalog | copilot_objection_catalog_select | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.copilot_objection_catalog | copilot_objection_catalog_insert | INSERT | PERMISSIVE | authenticated |  | `((submitted_by = auth.uid()) AND (status = 'pending_review'::text) AND (reviewed_by IS NULL))` |
+| public.copilot_objection_catalog | copilot_objection_catalog_select | SELECT | PERMISSIVE | authenticated | `((status = 'approved'::text) OR (submitted_by = auth.uid()) OR is_admin_or_supervisor(auth.uid()))` |  |
+| public.copilot_objection_catalog | copilot_objection_catalog_update | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `(is_admin_or_supervisor(auth.uid()) AND (reviewed_by = auth.uid()))` |
 | public.copilot_outcomes | copilot_outcomes_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = ( SELECT auth.uid() AS uid))` |
-| public.copilot_outcomes | copilot_outcomes_select | SELECT | PERMISSIVE | authenticated | `(seller_id = ( SELECT auth.uid() AS uid))` |  |
+| public.copilot_outcomes | copilot_outcomes_select | SELECT | PERMISSIVE | authenticated | `((seller_id = auth.uid()) OR is_admin_or_supervisor(auth.uid()))` |  |
 | public.copilot_retention_aggregates | admin_supervisor_retention | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
 | public.copilot_retention_aggregates | own_retention | SELECT | PERMISSIVE | authenticated | `(profile_id = ( SELECT auth.uid() AS uid))` |  |
 | public.copilot_retention_aggregates | service_role_retention | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.copilot_seller_settings | copilot_seller_settings_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |
 | public.copilot_seller_settings | copilot_seller_settings_select | SELECT | PERMISSIVE | authenticated | `(seller_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |  |
 | public.copilot_seller_settings | copilot_seller_settings_update | UPDATE | PERMISSIVE | authenticated | `(seller_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` | `(seller_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |
+| public.copilot_sessions | copilot_sessions_supervisor_select | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
 | public.copilot_sessions | service_role_sessions | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.copilot_sessions | vendor_own_sessions | ALL | PERMISSIVE | public | `(profile_id = ( SELECT auth.uid() AS uid))` |  |
 | public.copilot_usage | copilot_usage_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |
@@ -194,7 +198,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.deal_activities | Admins can view deal activities | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.deal_activities | Agents can view activities on their deals | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR (performed_by = get_profile_id_for_user(( SELECT auth.uid() AS uid))) OR (deal_id IN ( SELECT sd.id    FROM sales_deals sd   WHERE (sd.assigned_to = get_profile_id_for_user(( SELECT auth.uid() AS uid))))))` |  |
 | public.deal_activities | Authenticated can insert deal activities | INSERT | PERMISSIVE | authenticated |  | `((performed_by = get_profile_id_for_user(( SELECT auth.uid() AS uid))) AND (is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR (deal_id IN ( SELECT deal.id    FROM sales_deals deal   WHERE (deal.assigned_to = get_profile_id_for_user(( SELECT auth.uid() AS uid)))))))` |
-| public.department_audit_logs | dept_audit_select_own_dept | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.id = current_profile_id()) AND (p.department_id = department_audit_logs.department_id) AND (p.role = ANY (ARRAY['admin'::text, 'supervisor'::text])))))` |  |
+| public.department_audit_logs | dept_audit_select_own_dept | SELECT | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.id = current_profile_id()) AND (p.department_id = department_audit_logs.department_id)))) AND is_admin_or_supervisor(auth.uid()))` |  |
 | public.department_invitations | department_invitations_select_admin_supervisor | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.department_invitations | department_invitations_write_admin | ALL | PERMISSIVE | authenticated | `is_admin(( SELECT auth.uid() AS uid))` | `is_admin(( SELECT auth.uid() AS uid))` |
 | public.department_invites | dept_invites_delete_admin | DELETE | PERMISSIVE | authenticated | `is_admin(( SELECT auth.uid() AS uid))` |  |
@@ -347,6 +351,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.query_telemetry | Admins can delete telemetry | DELETE | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.query_telemetry | Users can insert own telemetry | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.query_telemetry | Users can view own telemetry | SELECT | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |  |
+| public.queue_alert_dismissals | queue_alert_dismissals_own_insert | INSERT | PERMISSIVE | authenticated |  | `((profile_id = ( SELECT auth.uid() AS uid)) AND (is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1    FROM queue_members m   WHERE ((m.queue_id = queue_alert_dismissals.queue_id) AND (m.profile_id = ( SELECT auth.uid() AS uid)) AND m.is_active)))))` |
+| public.queue_alert_dismissals | queue_alert_dismissals_own_read | SELECT | PERMISSIVE | authenticated | `(profile_id = ( SELECT auth.uid() AS uid))` |  |
 | public.queue_goals | Admins can manage queue goals | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.queue_goals | Authenticated users can view queue goals | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.queue_members | Admins can manage queue members | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
@@ -466,7 +472,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.talkx_templates | talkx_templates_insert | INSERT | PERMISSIVE | authenticated |  | `(created_by = ( SELECT p.id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid))  LIMIT 1))` |
 | public.talkx_templates | talkx_templates_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.talkx_templates | talkx_templates_update | UPDATE | PERMISSIVE | authenticated | `((created_by = ( SELECT p.id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid))  LIMIT 1)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` | `((created_by = ( SELECT p.id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid))  LIMIT 1)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |
-| public.talkx_test_sends | talkx_test_sends_owner_admin_read | SELECT | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = created_by) OR (( SELECT auth.uid() AS uid) IN ( SELECT profiles.id    FROM profiles   WHERE (profiles.role = 'admin'::text))))` |  |
+| public.talkx_test_sends | talkx_test_sends_owner_admin_read | SELECT | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = created_by) OR is_admin(( SELECT auth.uid() AS uid)))` |  |
 | public.talkx_test_sends | talkx_test_sends_service_role_write | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.team_conversation_members | tcm_delete_own_or_admin | DELETE | PERMISSIVE | authenticated | `(((profile_id = current_profile_id()) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid))) AND (NOT is_last_team_conversation_owner(conversation_id, profile_id)))` |  |
 | public.team_conversation_members | tcm_insert_member | INSERT | PERMISSIVE | authenticated |  | `can_insert_team_conversation_member(conversation_id, profile_id, member_role)` |
@@ -476,6 +482,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.team_conversations | Conversation creator or admin can delete | DELETE | PERMISSIVE | authenticated | `((created_by = current_profile_id()) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |  |
 | public.team_conversations | Members can view their conversations | SELECT | PERMISSIVE | authenticated | `(is_team_conversation_member(( SELECT auth.uid() AS uid), id) OR (created_by = ( SELECT p.id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid))  LIMIT 1)))` |  |
 | public.team_conversations | team_conversations_update_own | UPDATE | PERMISSIVE | authenticated | `(created_by = current_profile_id())` | `(created_by = current_profile_id())` |
+| public.team_message_mentions | team_message_mentions_membro_ou_mencionado | SELECT | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM (team_conversation_members m      JOIN profiles p ON ((p.id = m.profile_id)))   WHERE ((m.conversation_id = team_message_mentions.conversation_id) AND (p.user_id = auth.uid())))) OR (EXISTS ( SELECT 1    FROM profiles p2   WHERE ((p2.id = team_message_mentions.mentioned_profile_id) AND (p2.user_id = auth.uid())))) OR is_admin_or_supervisor(auth.uid()))` |  |
 | public.team_message_reactions | reactions_delete | DELETE | PERMISSIVE | authenticated | `(profile_id = current_profile_id())` |  |
 | public.team_message_reactions | reactions_select | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM (team_conversation_members tcm      JOIN team_messages tm ON ((tm.id = team_message_reactions.message_id)))   WHERE ((tcm.conversation_id = tm.conversation_id) AND (tcm.profile_id = current_profile_id()))))` |  |
 | public.team_message_reactions | team_message_reactions_delete | DELETE | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.id = team_message_reactions.profile_id) AND (p.user_id = ( SELECT auth.uid() AS uid)))))` |  |

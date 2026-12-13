@@ -20,10 +20,11 @@ AS $function$
     select b.id,
            b.first_response_at,
            b.breached,
-           (select coalesce(ev.to_agent_id, ev.from_agent_id)
+           (select ev.to_agent_id
               from public.conversation_events ev
              where ev.contact_id = b.contact_id
-               and ev.event_type in ('agent', 'transfer', 'queue_transfer', 'transfer_to_human')
+               and ev.event_type in ('assign', 'transfer', 'overload_reassign', 'absence_reassign', 'agent', 'transfer_to_human')
+               and ev.to_agent_id is not null
                and ev.created_at <= coalesce(b.first_response_at, now())
              order by ev.created_at desc
              limit 1) as agent_no_fato,

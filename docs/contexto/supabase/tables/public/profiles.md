@@ -152,6 +152,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.performance_snapshots | performance_snapshots_profile_id_fkey | profile_id | CASCADE |
 | public.pinned_conversations | pinned_conversations_pinned_by_fkey | pinned_by | CASCADE |
 | public.playbooks | playbooks_created_by_fkey | created_by | SET NULL |
+| public.queue_alert_dismissals | queue_alert_dismissals_profile_id_fkey | profile_id | CASCADE |
 | public.queue_members | queue_members_profile_id_fkey | profile_id | CASCADE |
 | public.reminders | reminders_profile_id_fkey | profile_id | CASCADE |
 | public.sales_deals | sales_deals_assigned_to_fkey | assigned_to | SET NULL |
@@ -187,6 +188,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.team_conversations | team_conversations_created_by_fkey | created_by | NO ACTION |
 | public.team_conversations | team_conversations_direct_member_a_fkey | direct_member_a | SET NULL |
 | public.team_conversations | team_conversations_direct_member_b_fkey | direct_member_b | SET NULL |
+| public.team_message_mentions | team_message_mentions_mentioned_profile_id_fkey | mentioned_profile_id | CASCADE |
 | public.team_message_reactions | team_message_reactions_profile_id_fkey | profile_id | CASCADE |
 | public.team_message_receipts | team_message_receipts_profile_id_fkey | profile_id | CASCADE |
 | public.team_messages | team_messages_sender_id_fkey | sender_id | NO ACTION |
