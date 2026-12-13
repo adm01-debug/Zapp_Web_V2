@@ -16,6 +16,7 @@ import {
   type MediaEgressPolicy,
 } from "../_shared/media-egress.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 
 /**
  * R2-API-0XX (P0) — migração de mídia do CDN do WhatsApp para o Storage.
@@ -203,6 +204,9 @@ export async function handleMigrateMediaStorage(
             permanentUrl = await getBase64Fallback(
               supabase, evolutionUrl, evolutionKey, inst,
               msg.external_id, msg.message_type, msg.id, log,
+              // E20: token da instância junto com o nome — a GO seleciona a
+              // conexão pela credencial.
+              await resolveInstanceToken(supabase, inst),
             );
             if (permanentUrl) break;
           }
@@ -300,13 +304,17 @@ async function getBase64Fallback(
   messageType: string,
   messageId: string,
   log: Logger,
+  instanceToken?: string | null,
 ): Promise<string | null> {
   try {
     const baseUrl = evolutionUrl.replace(/\/+$/, "");
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: { id: externalId } }, convertToMp4: false },
-      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+      undefined,
+      undefined,
+      instanceToken ?? undefined);
 
     if (!resp.ok) {
       log.warn(`getBase64 API error for ${messageId}`, { status: resp.status });
