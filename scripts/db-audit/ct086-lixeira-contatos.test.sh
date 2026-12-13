@@ -64,11 +64,23 @@ expect_fail() {
 
 docker run -d --name "$container_name" -e POSTGRES_PASSWORD=x \
   "$postgres_image" >/dev/null
-for _ in $(seq 1 60); do
-  docker exec "$container_name" pg_isready -U postgres >/dev/null 2>&1 && break
+# Prontidao: `pg_isready` sozinho NAO basta. O entrypoint da imagem sobe um servidor
+# TEMPORARIO durante o initdb e o derruba antes do definitivo -- um `pg_isready` verde
+# nessa janela e seguido de "socket nao existe" no primeiro psql (falha intermitente
+# medida em 3 de 6 execucoes locais). Espere uma QUERY REAL responder duas vezes seguidas,
+# padrao dos harnesses irmaos (talkx-template-columns, talkx-n102a-ddl).
+subiu=0
+for _ in $(seq 1 30); do
+  if docker exec "$container_name" psql -X -U postgres -d postgres -Atqc 'SELECT 1' >/dev/null 2>&1; then
+    sleep 1
+    if docker exec "$container_name" psql -X -U postgres -d postgres -Atqc 'SELECT 1' >/dev/null 2>&1; then
+      subiu=1
+      break
+    fi
+  fi
   sleep 1
 done
-docker exec "$container_name" pg_isready -U postgres >/dev/null 2>&1 || fail "postgres nao subiu"
+[ "$subiu" = 1 ] || { docker logs "$container_name" >&2 || true; fail "postgres nao subiu"; }
 
 # ---------------------------------------------------------------------------
 # Cenario: roles do Supabase, auth.uid()/auth.role() por claim, contacts minimo,

@@ -6,7 +6,8 @@
  * defeito original era justamente não existir tela para desfazer a exclusão.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { useState } from 'react';
 
 const estado = vi.hoisted(() => ({
   rows: [] as unknown[],
@@ -97,6 +98,30 @@ describe('ContactTrashDialog', () => {
     abrir();
     expect(screen.getByText('A lixeira está vazia')).toBeInTheDocument();
     expect(screen.getByText(/aparecem aqui por 30 dias/i)).toBeInTheDocument();
+  });
+
+  it('limpa a busca ao fechar, para a proxima abertura comecar do zero', () => {
+    estado.rows = ITENS;
+    estado.total = ITENS.length;
+
+    function Controlado() {
+      const [open, setOpen] = useState(true);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>reabrir</button>
+          <ContactTrashDialog open={open} onOpenChange={setOpen} />
+        </>
+      );
+    }
+
+    render(<Controlado />);
+    fireEvent.change(screen.getByLabelText('Buscar na lixeira'), { target: { value: 'ana' } });
+    expect(screen.getByLabelText('Buscar na lixeira')).toHaveValue('ana');
+
+    act(() => { fireEvent.click(screen.getByRole('button', { name: 'Fechar' })); });
+    act(() => { fireEvent.click(screen.getByRole('button', { name: 'reabrir' })); });
+
+    expect(screen.getByLabelText('Buscar na lixeira')).toHaveValue('');
   });
 
   it('mostra o erro de permissão em vez de lista vazia', () => {

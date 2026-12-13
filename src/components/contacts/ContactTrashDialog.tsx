@@ -52,14 +52,18 @@ export function ContactTrashDialog({ open, onOpenChange, onRestored }: ContactTr
     return () => clearTimeout(timer);
   }, [busca]);
 
-  useEffect(() => {
-    if (!open) {
+  // O reset vive no fechamento, nao num efeito: `setState` dentro de `useEffect` dispara
+  // render em cascata (regra react-hooks/set-state-in-effect do lint ratchet) e o Radix ja
+  // entrega todo fechamento por `onOpenChange` -- Esc, overlay e botao de fechar inclusive.
+  const handleOpenChange = (aberto: boolean) => {
+    if (!aberto) {
       setBusca('');
       setTermo('');
       setSelecionados([]);
       setLimite(CONTACT_TRASH_PAGE_SIZE);
     }
-  }, [open]);
+    onOpenChange(aberto);
+  };
 
   const { rows, total, isLoading, isError, refetch } = useContactTrash(termo, limite);
   const restaurar = useRestoreContacts();
@@ -113,7 +117,7 @@ export function ContactTrashDialog({ open, onOpenChange, onRestored }: ContactTr
   };
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
+    <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetContent side="right" className="w-full sm:max-w-[560px] flex flex-col p-0">
         <SheetHeader className="p-5 pb-3 border-b border-[hsl(var(--contacts-line))]">
           <SheetTitle className="flex items-center gap-2 text-foreground">
