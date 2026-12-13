@@ -45,6 +45,13 @@ achou", o teto de 100 com "+" no contador e o `retry` do botao "Tentar novamente
 Verificado: `bunx vitest run src/components/team-chat src/hooks/team-chat` = 72 arquivos,
 582 testes verdes; `bunx tsc -b --force` sem `error TS`; `lint-ratchet` novas=0.
 
+### A7B entra pela fonte unica
+
+O trecho em volta do termo (A7B, `snippet` da RPC) mapeado no hook em vez de no
+painel: `row.snippet ?? row.content`. Base sem a migration aplicada devolve
+`snippet` nulo e o conteudo inteiro continua valendo -- o mesmo fallback que a
+PR #3923 fazia no bloco inline, agora num lugar so.
+
 ## Camadas afetadas
 
 banco, RLS/permissões, functions
