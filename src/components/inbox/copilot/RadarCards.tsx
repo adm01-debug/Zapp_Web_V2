@@ -3,9 +3,11 @@
  * Cada cartão é recolhível. Reaproveitam componentes existentes.
  */
 import React from 'react';
-import { ChevronDown, ChevronRight, Zap, MapPin, MessageSquare, AlertCircle, Package, User, ArrowRight } from 'lucide-react';
+import { ChevronDown, ChevronRight, Zap, MapPin, MessageSquare, AlertCircle, Package, User, ArrowRight, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SALE_STAGE_META, isSaleStage } from '@/data/copilot/sale-stages';
+import { getPlaysForSaleStage, PLAY_CATEGORY_LABEL } from '@/data/copilot/winning-plays';
+import type { BrindeLetter } from '@/data/copilot/brinde-questions';
 import type { RadarCardId } from '@/hooks/copilot/useRadarPanel';
 import type { CopilotSessionState } from '@/hooks/copilot/useCopilotSession';
 import type { LiveSuggestion } from '@/hooks/copilot/useLiveSuggestions';
@@ -194,15 +196,54 @@ interface NextStepCardProps {
   nextStep: string | null;
   collapsed: boolean;
   onToggle: () => void;
+  /** Etapa da venda ao vivo (`copilot_sessions.sale_stage`), para escolher as jogadas. */
+  stage?: string | null;
+  /** B·R·I·N·D·E já capturado: jogada de descoberta só aparece para letra vazia. */
+  brindeState?: Record<BrindeLetter, string | null> | null;
+  /** Clique na jogada joga o texto de abertura no campo de mensagem. */
+  onUsePlay?: (text: string) => void;
 }
 
-export function NextStepCard({ nextStep, collapsed, onToggle }: NextStepCardProps) {
+export function NextStepCard({ nextStep, collapsed, onToggle, stage, brindeState, onUsePlay }: NextStepCardProps) {
+  // CV-007/CV-042: jogadas vencedoras etiquetadas por etapa e letra B·R·I·N·D·E.
+  const jogadas = onUsePlay
+    ? getPlaysForSaleStage(isSaleStage(stage) ? stage : null, brindeState ?? null).slice(0, 3)
+    : [];
+
   return (
     <CardBase id="next_step" title="Próximo passo" icon={<ArrowRight className="h-3.5 w-3.5" />} collapsed={collapsed} onToggle={onToggle}>
       {nextStep ? (
         <p className="pt-1 text-xs leading-relaxed">{nextStep}</p>
       ) : (
-        <p className="pt-1 text-[10px] text-muted-foreground italic">Aguardando análise...</p>
+        jogadas.length === 0 && <p className="pt-1 text-[10px] text-muted-foreground italic">Aguardando análise...</p>
+      )}
+      {jogadas.length > 0 && onUsePlay && (
+        <div className="mt-2 space-y-1.5" data-testid="radar-jogadas">
+          <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <Sparkles className="h-3 w-3" />
+            Jogadas para esta etapa
+          </p>
+          {jogadas.map((jogada) => (
+            <button
+              key={jogada.id}
+              type="button"
+              onClick={() => onUsePlay(jogada.exampleOpener)}
+              title={jogada.description}
+              aria-label={`Usar jogada ${jogada.name}`}
+              className="w-full rounded-md border border-dashed border-border bg-muted/40 px-2 py-1.5 text-left transition-colors hover:bg-muted"
+            >
+              <span className="flex items-center gap-1.5">
+                <span className="rounded bg-primary/15 px-1 text-[9px] font-bold uppercase text-primary">
+                  {PLAY_CATEGORY_LABEL[jogada.category]}
+                </span>
+                <span className="text-[10px] font-semibold text-foreground">{jogada.name}</span>
+              </span>
+              <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground line-clamp-2">
+                {jogada.exampleOpener}
+              </span>
+            </button>
+          ))}
+        </div>
       )}
     </CardBase>
   );
