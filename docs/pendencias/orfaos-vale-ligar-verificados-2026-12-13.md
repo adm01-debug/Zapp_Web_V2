@@ -50,3 +50,34 @@ pequena e um de infra externa:
 - `tests/contracts/ai-jobs-estados-e-durabilidade.contract.test.ts` + 
   `src/lib/aiJobs`: 28/28.
 - `tsc -b --force`: 0 erros.
+
+## Varredura de orfaos na main de hoje (nao confiar no mapa de outubro)
+
+O mapa de 2026-10-27 dizia 116 arquivos em 69 grupos. Recalculei o mapa de
+imports na `main` deste mes: sobram **19 arquivos sem nenhum importador** (de
+2.114 arquivos em `src/`, sem contar testes). A queda mostra que a maior parte
+ja foi ligada ou apagada.
+
+| Arquivo | Veredito | Motivo |
+| --- | --- | --- |
+| `src/components/inbox/AIToolsPopover.tsx` | DUPLICATA MORTA | Embrulha `ObjectionDetector` + `UniversityHelp` num popover; os dois ja estao ligados em `tabs/AiTab.tsx:18,19,184,194` e em `chat/ChatToolPanels.tsx:9`. Nao religar. |
+| `src/components/dashboard/MetricComponents.tsx` | BARREL MORTO | So re-exporta de `dashboard/metrics/`. |
+| `src/components/a11y/KeyboardNavigation.tsx` | BARREL MORTO | Re-exporta `a11yHooks` e `a11yComponents`; quem consome importa direto. |
+| `src/hooks/team-chat/useTeamPresence.ts` | DUPLICATA MORTA | O `teamPresence.ts` e quem esta ligado (ver tabela acima). |
+| `src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx` | DUPLICATA MORTA | As etapas 056/057/059/060 ("quatro celulas da direita") fecharam dentro do card, com `PriorityChip`/`DueChip`/`RemindChip` (`WorkItemCard.tsx:98,100,220`). Estas celulas sao a tentativa anterior, sem nenhum teste. |
+| `src/vendor/promo-tarefas/hooks/tasks/useMyTasks.ts` | MORTO DECLARADO | O proprio arquivo diz `@deprecated — use useMyWorkItems`. |
+| `src/hooks/ui/usePrefetchOnHover.ts` | OTIMIZACAO MORTA | Prefetch por hover; ninguem chama. Sem efeito de negocio. |
+| `src/components/effects/ParallaxContainer.tsx` | DECORATIVO MORTO | Efeito visual, sem funcao de produto. |
+| `src/components/effects/ScrollEffects.tsx` | DECORATIVO MORTO | Idem. |
+| `src/components/ui/empty-states.tsx` | BIBLIOTECA SEM USO | `EmptyState`, `InboxEmptyState`, `ContactsEmptyState`, `DashboardEmptyState` e mais 4. As telas montam o proprio vazio (ou usam `TalkXEmptyState`). Nao e funcionalidade perdida: e peca pronta. |
+| `src/components/SearchInput.tsx` | BIBLIOTECA SEM USO | Campo de busca generico; as telas usam os seus. |
+| `src/lib/a11y.ts` | BIBLIOTECA SEM USO | `announceStatus`/`announceAlert`; o anuncio acontece pelas live regions do `AppShell`. |
+| `src/components/cognitive/ProgressiveDisclosure.tsx` | BIBLIOTECA SEM USO | `ExpandableSection`, `ShowMore`, `ContextualTooltip`, `DisclosureProvider`. |
+| `src/i18n/team-chat.ts` | PARCIAL (refatoracao) | Catalogo PT-BR do team chat (E96) escrito e nao consumido: o modulo usa texto direto. Ligar e refatorar a tela inteira, nao feature. |
+| `src/components/inbox/chat/dialogKeys.ts` | PARCIAL (refatoracao) | Fonte unica das chaves dos dialogos do painel, nao adotada por `ChatPanel`/`ChatDialogs`. Mesma natureza. |
+| `src/main.tsx` | ENTRADA | Carregado pelo `index.html`. |
+| `src/test/setup.ts`, `src/test/global-setup-tz.ts`, `src/test/volumeControlMocks.ts` | INFRA DE TESTE | Carregados pela config do vitest. |
+
+Nenhum destes foi apagado: a regra e nao perder trabalho. Os 12 primeiros sao
+"nao religar"; os 2 marcados PARCIAL sao refatoracao com valor de manutencao, e
+os 4 ultimos sao entrada/configuracao.
