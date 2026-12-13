@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio } from './fila-merge.mjs';
 
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
@@ -209,4 +209,23 @@ test('lista saturada é recusada: decidir com página cortada quebraria FIFO e s
   assert.equal(listaSaturada(cheia.slice(0, LIMITE_PRS - 1)), false);
   assert.equal(listaSaturada([]), false);
   assert.ok(LIMITE_PRS > 100, 'o limite tem de caber a folga real do repo');
+});
+
+test('5xx de borda do GitHub é transitório e merece retry', () => {
+  // Regressão real: em 13/12/2026 o job "Auto Update PR Branches" morreu com
+  // `HTTP 502: 502 Bad Gateway` no meio do `gh pr list`. Como 502 não casava com
+  // a lista de erros transitórios, o erro propagou e a fila inteira parou de
+  // atualizar qualquer branch — 20+ PRs ficaram BEHIND para sempre.
+  assert.equal(erroTransitorio('HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n'), true);
+  assert.equal(erroTransitorio('HTTP 500: Internal Server Error'), true);
+  assert.equal(erroTransitorio('HTTP 503: Service Unavailable'), true);
+  assert.equal(erroTransitorio('HTTP 504: Gateway Timeout'), true);
+  assert.equal(erroTransitorio('read ECONNRESET'), true);
+});
+
+test('erro permanente não entra em retry', () => {
+  assert.equal(erroTransitorio('HTTP 403: Resource not accessible by integration'), false);
+  assert.equal(erroTransitorio('HTTP 404: Not Found'), false);
+  assert.equal(erroTransitorio('HTTP 422: Validation Failed'), false);
+  assert.equal(erroTransitorio(''), false);
 });

@@ -26,16 +26,23 @@ import { resolverExecutavel } from '../lib/seguranca-processo.mjs';
 
 const RAIZ = new URL('../../', import.meta.url);
 
-// Executa um comando com retry automático para erros transitórios de rede
-// (HTTP 504, Gateway Timeout, ECONNRESET, ETIMEDOUT). Erros permanentes
-// (403, 404, 422, auth) propagam imediatamente sem nenhum retry.
+// Executa um comando com retry para erros transitórios de rede.
+// O GitHub responde 5xx de borda (500/502/503/504) com
+// frequência sob carga e o `gh` devolve a mensagem por stderr. 4xx e erro de
+// autenticação são permanentes e precisam propagar na hora.
+const TRANSITORIOS = /(?:HTTP\s*)?50[0234]\b|Bad Gateway|Service Unavailable|Internal Server Error|Gateway Timeout|timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i;
+
+export function erroTransitorio(stderr) {
+  return TRANSITORIOS.test(String(stderr ?? ''));
+}
+
 function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
   for (let i = 0; ; i++) {
     try {
       return execFileSync(cmd, args, opts);
     } catch (err) {
       const stderr = String(err.stderr ?? '');
-      const transitorio = /504|Gateway Timeout|timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(stderr);
+      const transitorio = erroTransitorio(stderr);
       if (!transitorio || i >= tentativas - 1) throw err;
       const espera = esperas[i] ?? esperas.at(-1);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, espera);
