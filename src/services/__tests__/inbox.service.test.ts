@@ -48,6 +48,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 import { fetchInboxFilterTags } from '../inbox.service';
+import { corDaEtiqueta } from '@/lib/tagColor';
 
 describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
   beforeEach(() => { h.state.fail = null; });
@@ -65,9 +66,12 @@ describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
     const tags = await fetchInboxFilterTags();
 
     expect(tags).toEqual([
-      { id: 'Comum', name: 'Comum', color: '#6366f1' },
-      { id: 'Raro', name: 'Raro', color: '#6366f1' },
+      { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
+      { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
     ]);
+    // E27 ? a cor sai do nome: duas etiquetas diferentes nao podem sair iguais
+    // (era exatamente o defeito: todas nasciam com o mesmo indigo).
+    expect(tags[0].color).not.toBe(tags[1].color);
   });
 
   it('erro no meio da leitura sobe — não devolve lista parcial como se fosse o universo', async () => {
