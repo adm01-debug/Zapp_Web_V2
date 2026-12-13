@@ -1,6 +1,6 @@
 # L-10 — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout)
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ ENTREGUE (13/12/2026 — decisão registrada: distribuição é por fila)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.2 Automação, chatbot e atendimento automático
 
@@ -15,7 +15,7 @@ Distribuição automática por user_settings (round-robin/aleatório/menor carga
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: CSF 19.2–19.4 ✅
 - **Existe hoje** (evidência da auditoria): Campos só no tipo (src/hooks/system/useUserSettings.ts:27-29); a aba Automação não exibe esses controles (AutomationSettings.tsx só tem transcrição e auto-close) e nenhuma função SQL lê auto_assignment_method
-- **Falta**: remover do doc ou implementar
+- **Falta**: nada — distribuição configurada por fila; campos por usuário não são expostos
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +38,13 @@ Nenhuma registrada.
 
 - CSF 19.2–19.4 ✅
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificação (13/12/2026)
+
+O card dava duas saídas — remover do doc ou implementar. A saída tomada foi **por fila**, e ela existe:
+
+- `src/components/queues/queueDistribution.ts` define `least_busy | round_robin | skill` e o CHECK `queues_distribution_check` no banco;
+- `EditQueueDialog`/`QueueCard` editam e mostram a estratégia, com testes (`EditQueueDialog.roteamento.test.tsx`, `QueueCard.roteamento.test.tsx`);
+- `src/hooks/system/useUserSettings.ts` **não** expõe `auto_assignment_method` — teste que trava isso em `src/hooks/__tests__/useUserSettings.test.tsx:150-153`;
+- `AutomationSettings.tsx:47-58` não promete distribuição: aponta a aba Roteamento, e o teste `settings/__tests__/AutomationSettings.test.tsx:236-244` trava que os controles falsos (*Habilitar atribuição automática*, *Método de distribuição*) não voltem;
+- a coluna `user_settings.auto_assignment_method` fica só no banco/tipos, sem leitor.
