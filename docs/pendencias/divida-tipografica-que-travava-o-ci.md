@@ -13,8 +13,13 @@ foi gerado em **2026-10-01** (commit `4d29e0660`) e nunca mais regenerado.
 | `tsxFontSizeInline` | 1 | **2** |
 | `tsxFontFamilyLiteral` | 1 | 1 |
 
-Resultado: **toda** PR, mesmo sem tocar em estilo, rodava o guard contra um teto
-de outubro e reprovava. Quarenta PRs abertas ficaram presas nisso.
+Resultado: rodar `--check` na mao reprovava tudo. **Mas o guard nao rodava no CI**
+— nenhum workflow chamava `--check`; so o teste unitario do parser de pesos roda.
+A divida era medida e ignorada. As PRs abertas estao `BEHIND` (fila de rebase),
+nao vermelhas por tipografia.
+
+As duas coisas foram corrigidas juntas: budget regenerado **e** `--check` ligado
+no job `node-scripts` (dependencia do `CI Gate`).
 
 ## De onde veio a dívida
 
