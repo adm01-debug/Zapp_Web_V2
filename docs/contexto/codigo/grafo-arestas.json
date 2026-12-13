@@ -3395,6 +3395,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/chat/useForwardMedia.ts",
    "src/hooks/chat/useForwardMessage.ts",
+   "src/hooks/copilot/useMediaPrivacy.ts",
    "src/lib/forward-limits.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"

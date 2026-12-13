@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4939)",
+   "TypeScript (4940)",
    "Markdown (4019)",
    "SQL (3182)",
    "JSON (1940)",
@@ -1963,6 +1963,10 @@
     "arquivos": 9
    },
    {
+    "host": "cdn.exemplo",
+    "arquivos": 8
+   },
+   {
     "host": "evil.example",
     "arquivos": 8
    },
@@ -1981,10 +1985,6 @@
    {
     "host": "zappweb.app.br",
     "arquivos": 8
-   },
-   {
-    "host": "cdn.exemplo",
-    "arquivos": 7
    },
    {
     "host": "cdn.exemplo.com",
@@ -2998,7 +2998,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 141
+    "ocorrencias": 142
    },
    {
     "papel": "admin",

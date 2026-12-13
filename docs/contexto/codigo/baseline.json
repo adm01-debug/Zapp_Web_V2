@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c99ee033ad7f1d30a7709a2bede09ae42c0e1e92",
+  "commit": "2390d95ee41aaf88ef73ba8d0dc64a21ba623172",
   "branch": "main",
-  "data_commit": "2026-12-13T17:26:00Z",
+  "data_commit": "2026-12-13T17:49:16Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2390d95e",
+    "data": "2026-12-13",
+    "assunto": "feat(inbox): avisa antes de reenviar documento do cliente (CV-110) (#3914)"
+   },
    {
     "sha": "c99ee033",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "6a88d42d",
     "data": "2026-12-11",
     "assunto": "feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)"
-   },
-   {
-    "sha": "b24d53d9",
-    "data": "2026-12-11",
-    "assunto": "docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)"
    }
   ],
-  "arquivos_mudados_7d": 1540,
+  "arquivos_mudados_7d": 1544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 868
+    "mudancas": 871
    },
    {
     "pasta": "src/components/talkx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15422,
-  "arquivos_codigo": 5600,
-  "linhas_codigo": 1027446,
+  "arquivos_total": 15423,
+  "arquivos_codigo": 5601,
+  "linhas_codigo": 1027659,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 239,
   "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3092,
+  "testes": 3093,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4019
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2489,
-   "linhas": 420400
+   "arquivos": 2490,
+   "linhas": 420595
   },
   "src/config": {
    "arquivos": 3,
@@ -784,7 +784,7 @@
   },
   "src/hooks": {
    "arquivos": 1200,
-   "linhas": 190286
+   "linhas": 190304
   },
   "src/i18n": {
    "arquivos": 2,

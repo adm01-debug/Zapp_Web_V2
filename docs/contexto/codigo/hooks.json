@@ -4315,7 +4315,7 @@
     "src/components/inbox/tabs/FilesTab.tsx",
     "src/hooks/chat/useForwardMessage.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/chat/useForwardMessage.ts",
@@ -6753,7 +6753,7 @@
    "hooks_exportados": [
     "useMediaPrivacy"
    ],
-   "linhas": 96,
+   "linhas": 114,
    "dominio": "hooks/copilot",
    "tabelas": [],
    "rpcs": [],
@@ -6762,8 +6762,9 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/inbox/ForwardMessageDialog.tsx",
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 0

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3092,
+ "total": 3093,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2784
+  "unit": 2785
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2329
+   "arquivos": 2330
   },
   {
    "padrao": "outro",
@@ -7999,6 +7999,16 @@
    "casos": 14
   },
   {
+   "arquivo": "src/components/inbox/__tests__/ForwardMessageDialog.privacidade.test.tsx",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "src/components/inbox/ForwardMessageDialog.tsx",
+    "src/hooks/chat/useForwardMedia.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/inbox/__tests__/GlobalSearch.aria.test.tsx",
    "tipo": "unit",
    "linhas": 121,
@@ -10871,7 +10881,7 @@
   {
    "arquivo": "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
    "tipo": "unit",
-   "linhas": 175,
+   "linhas": 178,
    "testa": [
     "src/components/inbox/tabs/FilesTab.tsx",
     "src/hooks/chat/useContactMedia.ts",
@@ -28603,6 +28613,7 @@
   "src/components/inbox/CustomEmojiPicker.tsx": 1,
   "src/components/inbox/DeletedMessagePlaceholder.tsx": 1,
   "src/components/inbox/FileUploader.tsx": 8,
+  "src/components/inbox/ForwardMessageDialog.tsx": 1,
   "src/components/inbox/GlobalSearch.tsx": 5,
   "src/components/inbox/ImagePreview.tsx": 6,
   "src/components/inbox/InboxEmptyChat.tsx": 4,
@@ -29263,7 +29274,7 @@
   "src/hooks/chat/useFilesInfiniteScroll.ts": 1,
   "src/hooks/chat/useFilesSelection.ts": 1,
   "src/hooks/chat/useFilesViewState.ts": 12,
-  "src/hooks/chat/useForwardMedia.ts": 3,
+  "src/hooks/chat/useForwardMedia.ts": 4,
   "src/hooks/chat/useForwardMessage.ts": 3,
   "src/hooks/chat/useLatestAnalysis.ts": 1,
   "src/hooks/chat/useMediaSenderProfiles.ts": 3,

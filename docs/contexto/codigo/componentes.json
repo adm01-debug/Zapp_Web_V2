@@ -7452,10 +7452,11 @@
     "ForwardMessageDialogProps"
    ],
    "export_default": null,
-   "linhas": 303,
+   "linhas": 377,
    "dominio": "components/inbox",
    "hooks_locais": [
-    "useForwardMessage"
+    "useForwardMessage",
+    "useMediaPrivacy"
    ],
    "tabelas": [],
    "edges": [],
