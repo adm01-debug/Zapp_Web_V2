@@ -17,6 +17,7 @@ import { CRMAutoSync } from './CRMAutoSync';
 import { useAmbientColor } from '@/hooks/ui/useAmbientColor';
 import { ChatToolPanels } from './chat/ChatToolPanels';
 import { ChatDialogs } from './chat/ChatDialogs';
+import type { DialogKey } from './chat/dialogKeys';
 import { ChatPanelHeader } from './chat/ChatPanelHeader';
 import type { PinnedChatItem } from './chat/PinnedConversationsStack';
 import { ChatMessagesArea, ChatMessagesAreaRef } from './chat/ChatMessagesArea';
@@ -189,11 +190,6 @@ function useLoggedAgentIdentity(): { identity: LoggedAgentIdentity | null; resol
 
   return { identity, resolved };
 }
-
-type DialogKey = 'quickReplies' | 'slashCommands' | 'transferDialog' | 'scheduleDialog' | 
-  'callDialog' | 'globalSearch' | 'chatSearch' | 'interactiveBuilder' | 'forwardDialog' | 
-  'locationPicker' | 'aiAssistant' | 'catalogDirect' | 'whisper' | 'templatesWithVars' | 
-  'realtimeTranscription' | 'closeDialog';
 
 type DialogState = Record<DialogKey, boolean>;
 type DialogAction = 
