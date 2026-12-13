@@ -650,6 +650,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -1288,6 +1289,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -1794,7 +1796,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1797
+   "arquivos_puxados": 1798
   },
   {
    "protegida": false,
@@ -10064,6 +10066,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -10668,6 +10671,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -11157,7 +11161,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1700
+   "arquivos_puxados": 1701
   },
   {
    "id": "team-chat",
@@ -11245,6 +11249,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -11326,6 +11331,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -11434,7 +11440,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 182
+   "arquivos_puxados": 183
   },
   {
    "id": "telemetry",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec45c84682` · branch `main` · 2026-12-13 00:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d888a6237` · branch `main` · 2026-12-13 14:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4079,7 +4079,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SUMMARY_BUCKET` | `'hour'` | `src/components/talkx/tracking/talkxSentSummary.ts` |
 | `HOUR_MS` | `3` | `src/components/talkx/tracking/talkxSentSummary.ts` |
 | `BUSCA_DEBOUNCE_MS` | `300` | `src/components/team-chat/TeamFilesPanel.tsx` |
-| … +842 linhas — lista completa em `context.json` | | |
+| … +840 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4920,7 +4920,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (24963 testes em 2688 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (24965 testes em 2688 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5758,4 +5758,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Prazo do realce, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
 | * Prazo do realce (ms) — encurtado nos testes. */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
 | * Prazo da celebração, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/PopBurst.tsx` |
-| … +1990 linhas — lista completa em `context.json` | |
+| … +1987 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ec45c84682b0ef2888a74dd843752e0f9fc56174",
+  "sha": "5d888a6237bb0c8eff5bdb49f102553f69e96da2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-13 00:18 UTC",
+  "generated_at": "2026-12-13 14:55 UTC",
   "files_total": 15265,
   "code_files": 8749,
-  "code_lines": 1322209
+  "code_lines": 1322217
  },
  "version": "1.3.2",
- "facts_hash": "076469b7a048c32b",
+ "facts_hash": "785fc2bcbde49ab3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83532,7 +83532,7 @@
   {
    "module": "e2e",
    "files": 84,
-   "lines": 19764,
+   "lines": 19799,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -84027,7 +84027,7 @@
   {
    "module": "src/components",
    "files": 2487,
-   "lines": 419992,
+   "lines": 419960,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -84376,7 +84376,7 @@
   {
    "module": "src/hooks",
    "files": 1199,
-   "lines": 190234,
+   "lines": 190239,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -92108,7 +92108,6 @@
     "src/hooks/calls/useMyCalls.ts"
    ],
    "search_team_messages": [
-    "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/team-chat/useTeamMessageSearch.ts"
    ],
    "sentiment_trend": [
@@ -109224,23 +109223,11 @@
    },
    {
     "file": "src/components/team-chat/useTeamChatPanel.ts",
-    "text": "* Mínimo de caracteres para a busca ir ao servidor, e teto de linhas que a RPC devolve. */"
+    "text": "* Mínimo de caracteres para a busca ir ao servidor, (o teto de linhas da RPC vive no hook). */"
    },
    {
     "file": "src/components/team-chat/useTeamChatPanel.ts",
     "text": "pode transferir (`canTransfer`, a única regra de papel) E numa conversa de"
-   },
-   {
-    "file": "src/components/team-chat/useTeamChatPanel.ts",
-    "text": "a falha da conversa A não pode aparecer na conversa B enquanto a busca de B"
-   },
-   {
-    "file": "src/components/team-chat/useTeamChatPanel.ts",
-    "text": "aviso de falha não pode ficar na tela por cima do resultado que chegou."
-   },
-   {
-    "file": "src/components/team-chat/useTeamChatPanel.ts",
-    "text": "Abaixo do mínimo o servidor não é consultado e a lista carregada continua na tela."
    },
    {
     "file": "src/components/team-chat/department-management/DepartmentInvitesView.tsx",
@@ -126543,16 +126530,6 @@
     "file": "src/components/team-chat/TeamFilesPanel.tsx",
     "name": "BUSCA_DEBOUNCE_MS",
     "value": "300"
-   },
-   {
-    "file": "src/components/team-chat/useTeamChatPanel.ts",
-    "name": "MIN_SEARCH_CHARS",
-    "value": "2"
-   },
-   {
-    "file": "src/components/team-chat/useTeamChatPanel.ts",
-    "name": "SEARCH_LIMIT",
-    "value": "100"
    },
    {
     "file": "src/components/team-chat/department-management/DepartmentWhatsAppView.tsx",
@@ -199437,6 +199414,14 @@
    {
     "file": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
     "name": "falha da RPC vira estado de erro, não "
+   },
+   {
+    "file": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
+    "name": "exibe o trecho em volta do termo quando o servidor manda snippet (A7B)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
+    "name": "sem snippet (base sem a migration) cai no conteudo inteiro"
    },
    {
     "file": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
@@ -319627,7 +319612,7 @@
   },
   "e2e/navegacao-modulos.spec.ts": {
    "path": "e2e/navegacao-modulos.spec.ts",
-   "lines": 2015,
+   "lines": 2050,
    "is_test": true,
    "env": [
     "E2E_SUPABASE_PUBLISHABLE_KEY_OVERRIDE",
@@ -379237,7 +379222,7 @@
   },
   "src/components/team-chat/useTeamChatPanel.ts": {
    "path": "src/components/team-chat/useTeamChatPanel.ts",
-   "lines": 637,
+   "lines": 567,
    "exports": [
     "function resolveAudioUploadFormat",
     "function useTeamChatPanel"
@@ -379264,24 +379249,11 @@
      "status"
     ]
    },
-   "rpc": [
-    "search_team_messages"
-   ],
    "errors": [
     "Erro ao editar",
     "Erro ao enviar mensagem",
     "Erro ao enviar áudio",
     "Erro ao excluir"
-   ],
-   "params": [
-    {
-     "name": "MIN_SEARCH_CHARS",
-     "value": "2"
-    },
-    {
-     "name": "SEARCH_LIMIT",
-     "value": "100"
-    }
    ],
    "status_values": [
     {
@@ -379304,11 +379276,8 @@
     "owner"
    ],
    "rule_comments": [
-    "* Mínimo de caracteres para a busca ir ao servidor, e teto de linhas que a RPC devolve. */",
-    "pode transferir (`canTransfer`, a única regra de papel) E numa conversa de",
-    "a falha da conversa A não pode aparecer na conversa B enquanto a busca de B",
-    "aviso de falha não pode ficar na tela por cima do resultado que chegou.",
-    "Abaixo do mínimo o servidor não é consultado e a lista carregada continua na tela."
+    "* Mínimo de caracteres para a busca ir ao servidor, (o teto de linhas da RPC vive no hook). */",
+    "pode transferir (`canTransfer`, a única regra de papel) E numa conversa de"
    ],
    "hooks": [
     "useTeamChatPanel"
@@ -379662,7 +379631,7 @@
   },
   "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts": {
    "path": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-   "lines": 748,
+   "lines": 753,
    "is_test": true,
    "errors": [
     "Erro ao enviar arquivo",
@@ -379898,7 +379867,7 @@
   },
   "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx": {
    "path": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
-   "lines": 254,
+   "lines": 287,
    "is_test": true,
    "rule_comments": [
     "conversa nova está EM VOO, o aviso de falha da conversa anterior não pode"
@@ -379909,6 +379878,8 @@
     "sem termo não chama o servidor e mantém as mensagens carregadas",
     "não anuncia resultado antes da resposta: fica ",
     "falha da RPC vira estado de erro, não ",
+    "exibe o trecho em volta do termo quando o servidor manda snippet (A7B)",
+    "sem snippet (base sem a migration) cai no conteudo inteiro",
     "a falha some quando a busca seguinte é bem-sucedida",
     "a mesma busca que falhou não deixa o aviso na tela quando o servidor responde",
     "resultado da conversa anterior não vaza para a conversa nova enquanto a busca dela está pendente"
@@ -414877,7 +414848,7 @@
   },
   "src/hooks/team-chat/useTeamMessageSearch.ts": {
    "path": "src/hooks/team-chat/useTeamMessageSearch.ts",
-   "lines": 134,
+   "lines": 139,
    "exports": [
     "const TEAM_MESSAGE_SEARCH_MIN_CHARS",
     "const TEAM_MESSAGE_SEARCH_LIMIT",
@@ -464711,10 +464682,44 @@
   }
  },
  "git": {
-  "sha": "ec45c84682b0ef2888a74dd843752e0f9fc56174",
+  "sha": "5d888a6237bb0c8eff5bdb49f102553f69e96da2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5d888a62",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)",
+    "files": [
+     "docs/pendencias/team-chat-rpcs-e37a-e49-sem-consumidor-c04.md",
+     "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
+     "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
+     "src/components/team-chat/useTeamChatPanel.ts",
+     "src/hooks/team-chat/useTeamMessageSearch.ts"
+    ]
+   },
+   {
+    "sha": "54f3b43e",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "test(e2e): nomeia o componente no ruido de console do render (#3836)",
+    "files": [
+     "e2e/navegacao-modulos.spec.ts"
+    ]
+   },
+   {
+    "sha": "9cb528e2",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)",
+    "files": [
+     "docs/pendencias/bota-o-sync-crm-com-a-ltimo-sync-sem-crm-t3.md",
+     "docs/pendencias/comandos-realmente-executados-ia130.md",
+     "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md",
+     "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md"
+    ]
+   },
    {
     "sha": "ec45c846",
     "date": "2026-12-12",
@@ -465406,34 +465411,6 @@
      "src/components/dashboard/__tests__/KpiDictionary.test.tsx",
      "src/lib/dashboard-kpi-dictionary.ts"
     ]
-   },
-   {
-    "sha": "dbaef6a7",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): gate do cartão CRM 360 lê a contagem real de contatos (X125) (#3797)",
-    "files": [
-     "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-     "src/components/talkx/useCampaignEditor.ts"
-    ]
-   },
-   {
-    "sha": "8f0ffce5",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): documenta auditoria de 612 funções + 230 tabelas + 14 views (#3798)",
-    "files": [
-     "docs/agentes/funcoes-orfas-superadas.md"
-    ]
-   },
-   {
-    "sha": "cf6689c6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(testes): mock de supabase.functions no teste de arquivos da conversa (#3791)",
-    "files": [
-     "src/components/inbox/__tests__/arquivos-ver-na-conversa.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -465444,6 +465421,14 @@
    [
     "playwright.config.ts",
     3
+   ],
+   [
+    "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
+    2
+   ],
+   [
+    "src/components/team-chat/useTeamChatPanel.ts",
+    2
    ],
    [
     "docs/pendencias/set-profile-department-request-department-access-f47.md",
@@ -465470,8 +465455,36 @@
     2
    ],
    [
-    "docs/agentes/funcoes-orfas-superadas.md",
-    2
+    "docs/pendencias/team-chat-rpcs-e37a-e49-sem-consumidor-c04.md",
+    1
+   ],
+   [
+    "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/useTeamMessageSearch.ts",
+    1
+   ],
+   [
+    "e2e/navegacao-modulos.spec.ts",
+    1
+   ],
+   [
+    "docs/pendencias/bota-o-sync-crm-com-a-ltimo-sync-sem-crm-t3.md",
+    1
+   ],
+   [
+    "docs/pendencias/comandos-realmente-executados-ia130.md",
+    1
+   ],
+   [
+    "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md",
+    1
+   ],
+   [
+    "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md",
+    1
    ],
    [
     "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
@@ -465479,42 +465492,6 @@
    ],
    [
     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatInputArea.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/MentionAutocomplete.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/MentionAutocomplete.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/mentions.ts",
-    1
-   ],
-   [
-    "src/components/team-chat/TeamChatInputArea.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-    1
-   ],
-   [
-    "src/components/team-chat/useTeamChatPanel.ts",
-    1
-   ],
-   [
-    "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
     1
    ]
   ]

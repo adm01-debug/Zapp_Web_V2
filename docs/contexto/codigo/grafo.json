@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2598,
- "arestas": 9101,
+ "arestas": 9102,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -517,7 +517,6 @@
   "src/hooks/sticker-picker/index.ts",
   "src/hooks/system/index.ts",
   "src/hooks/team-chat/index.ts",
-  "src/hooks/team-chat/useTeamMessageSearch.ts",
   "src/hooks/team-chat/useTeamPresence.ts",
   "src/hooks/ui/index.ts",
   "src/hooks/ui/usePrefetchOnHover.ts",

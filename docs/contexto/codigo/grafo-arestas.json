@@ -8268,6 +8268,7 @@
    "src/hooks/team-chat/uploadTeamMedia.ts",
    "src/hooks/team-chat/useTeamChatMutations.ts",
    "src/hooks/team-chat/useTeamMessageReactions.ts",
+   "src/hooks/team-chat/useTeamMessageSearch.ts",
    "src/hooks/team-chat/useTeamMessages.ts",
    "src/hooks/team-chat/useTeamTyping.ts",
    "src/integrations/supabase/client.ts",

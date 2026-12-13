@@ -4496,6 +4496,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -6846,6 +6847,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -8470,7 +8472,7 @@
    "modulo": "components/team-chat",
    "arquivos": 30,
    "testes": 39,
-   "linhas": 5081,
+   "linhas": 5011,
    "itens_menu": [
     "Teams"
    ],
@@ -8546,6 +8548,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -8675,9 +8678,7 @@
      "team_messages",
      "user_settings"
     ],
-    "rpcs": [
-     "search_team_messages"
-    ]
+    "rpcs": []
    },
    "importado_por_outros_modulos": [
     "components/performance",
@@ -14367,6 +14368,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -15138,7 +15140,7 @@
    "modulo": "hooks/team-chat",
    "arquivos": 23,
    "testes": 33,
-   "linhas": 2749,
+   "linhas": 2754,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17223,6 +17225,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",
@@ -18850,6 +18853,7 @@
     "useTeamFiles",
     "useTeamMemberDetails",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamPerformance",
     "useTeamProfiles",

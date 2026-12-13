@@ -1623,15 +1623,13 @@
    "hooks_exportados": [
     "useTeamChatPanel"
    ],
-   "linhas": 637,
+   "linhas": 567,
    "dominio": "components/team-chat",
    "tabelas": [
     "team_messages",
     "user_settings"
    ],
-   "rpcs": [
-    "search_team_messages"
-   ],
+   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAuth",
@@ -1651,6 +1649,7 @@
     "useSetTeamMemberRole",
     "useState",
     "useTeamMessageReactions",
+    "useTeamMessageSearch",
     "useTeamMessages",
     "useTeamTyping",
     "useTextToSpeech",
@@ -14224,7 +14223,7 @@
    "hooks_exportados": [
     "useTeamMessageSearch"
    ],
-   "linhas": 134,
+   "linhas": 139,
    "dominio": "hooks/team-chat",
    "tabelas": [],
    "rpcs": [
@@ -14237,8 +14236,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/team-chat/useTeamChatPanel.ts"
+   ],
    "coberto_por_testes": 0
   },
   {

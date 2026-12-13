@@ -584,7 +584,7 @@
   {
    "arquivo": "e2e/navegacao-modulos.spec.ts",
    "tipo": "e2e",
-   "linhas": 2015,
+   "linhas": 2050,
    "testa": [
     "scripts/e2e-isolated/fixture-access.mjs",
     "src/lib/productName.ts"
@@ -15685,7 +15685,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
    "tipo": "unit",
-   "linhas": 748,
+   "linhas": 753,
    "testa": [],
    "casos": 125
   },
@@ -15954,12 +15954,12 @@
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
    "tipo": "unit",
-   "linhas": 254,
+   "linhas": 287,
    "testa": [
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/chat/useTeamChat.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/components/team-chat/__tests__/useTeamChatPanel.send-draft.test.tsx",

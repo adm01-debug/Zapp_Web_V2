@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec45c84682b0ef2888a74dd843752e0f9fc56174",
+  "commit": "5d888a6237bb0c8eff5bdb49f102553f69e96da2",
   "branch": "main",
-  "data_commit": "2026-12-12T21:28:26Z",
+  "data_commit": "2026-12-13T11:52:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d888a62",
+    "data": "2026-12-13",
+    "assunto": "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)"
+   },
+   {
+    "sha": "54f3b43e",
+    "data": "2026-12-13",
+    "assunto": "test(e2e): nomeia o componente no ruido de console do render (#3836)"
+   },
+   {
+    "sha": "9cb528e2",
+    "data": "2026-12-13",
+    "assunto": "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)"
+   },
    {
     "sha": "ec45c846",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "564698a6",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)"
-   },
-   {
-    "sha": "a717b840",
-    "data": "2026-12-11",
-    "assunto": "test(e2e): axe na tela ociosa de Telefonia (T84) (#3806)"
-   },
-   {
-    "sha": "0fcda9df",
-    "data": "2026-12-11",
-    "assunto": "test(dashboard): cobre transferência e fila vazia no RLS do DASH-010 (#3805)"
-   },
-   {
-    "sha": "7aec57f9",
-    "data": "2026-12-11",
-    "assunto": "fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)"
    }
   ],
-  "arquivos_mudados_7d": 1636,
+  "arquivos_mudados_7d": 1540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/team-chat",
-    "mudancas": 135
+    "mudancas": 138
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -250,10 +250,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 8
    },
@@ -270,6 +266,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
@@ -279,6 +279,10 @@
    },
    {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
     "mudancas": 7
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "playwright.config.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15416,
   "arquivos_codigo": 5595,
-  "linhas_codigo": 1026837,
+  "linhas_codigo": 1026845,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -540,7 +540,7 @@
   },
   "e2e/navegacao-modulos.spec.ts": {
    "arquivos": 1,
-   "linhas": 2015
+   "linhas": 2050
   },
   "e2e/onboarding-dispensar.spec.ts": {
    "arquivos": 1,
@@ -764,7 +764,7 @@
   },
   "src/components": {
    "arquivos": 2487,
-   "linhas": 419992
+   "linhas": 419960
   },
   "src/config": {
    "arquivos": 3,
@@ -784,7 +784,7 @@
   },
   "src/hooks": {
    "arquivos": 1199,
-   "linhas": 190234
+   "linhas": 190239
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1108,7 +1108,7 @@
   },
   {
    "arquivo": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-   "linha": 657,
+   "linha": 662,
    "tipo": "TODO",
    "texto": "handle paste image upload');"
   },
