@@ -6,6 +6,11 @@ import { HELP_EXAMPLE_QUERIES } from '../talkxHelpIndex';
 import { TalkXHelpCenter } from '../TalkXHelpCenter';
 import type { TalkXHelpRoute } from '../talkxHelpRoute';
 
+// A secao "Mais vistos" consulta o banco por `useQuery`; estes testes cuidam da
+// navegacao/busca/atalho da Ajuda, e o render da secao tem teste proprio em
+// src/components/talkx/__tests__/TalkXHelp.test.tsx.
+vi.mock('../../TalkXHelp', () => ({ TalkXHelp: () => <div data-testid="stub-talkx-help" /> }));
+
 const SEARCH_PLACEHOLDER = 'O que você precisa de ajuda hoje?';
 
 function Harness() {
