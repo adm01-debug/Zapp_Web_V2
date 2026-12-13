@@ -8,7 +8,7 @@
 
 import { pathToFileURL } from 'node:url';
 
-export const PROJECT = 'prj_J4wb8egzz8iL1CJnSOXJDtqnbvRp';
+export const PROJECT = 'prj_0YVZzeIOHS1uqWanwzDZ7lpzE1fb';
 
 // Lista de vars a remover — derivada de docs/audits/vercel-snapshot-2026-10-18-antes.json
 // e de docs/plans/PLANO_VERCEL_190_ETAPAS_2026-10-18.execucao.md (V043-V065)
