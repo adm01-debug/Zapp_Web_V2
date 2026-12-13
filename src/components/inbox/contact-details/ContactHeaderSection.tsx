@@ -13,6 +13,8 @@ import { EnrichedContactData } from '@/hooks/crm/useContactEnrichedData';
 import { ImagePreview } from '../ImagePreview';
 import { useExternalContact360 } from '@/hooks/crm/useExternalContact360';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
+import { useContactStats } from '@/hooks/crm/useContactStats';
+import { engagementLevel, engagementScore as calcularEngajamento } from '@/lib/engagementScore';
 import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnabled';
 import type { Conversation } from '@/types/chat';
 import { CompactContactHeader } from './CompactContactHeader';
@@ -121,14 +123,13 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
   const priorityBadge =
     priorityLevel === 'high' || priorityLevel === 'urgent' ? priorityConfig[priorityLevel] : null;
 
-  const engagementScore = (() => {
-    let s = 50;
-    if (sentiment.value === 'positivo') s += 25;
-    if (priority.value === 'high') s += 15;
-    if (enrichedData?.company) s += 5;
-    if (contactType === 'customer') s += 5;
-    return Math.min(s, 100);
-  })();
+  // Engajamento a partir das estatísticas REAIS da conversa (mesma consulta da aba Resumo).
+  // O cálculo antigo partia de 50 fixo e somava bônus de sentimento/prioridade/tipo — número
+  // inventado: quase todo contato aparecia "Médio 50/100", e o bônus de tipo comparava
+  // 'customer', que não é nenhum dos tipos oficiais (CONTACT_TYPE_CONFIG). Sem histórico de
+  // conversa o anel e o selo simplesmente não aparecem.
+  const statsQuery = useContactStats(contact.id);
+  const engagementScore = statsQuery.isError ? null : calcularEngajamento(statsQuery.data);
 
   // Anel SVG: usa tokens do tema (decorativo, sem requisito de contraste de texto).
   const getScoreColor = (s: number) => s >= 80 ? 'hsl(var(--success))' : s >= 50 ? 'hsl(var(--warning))' : 'hsl(var(--destructive))';
@@ -151,9 +152,11 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
             <div className="relative inline-block">
               <svg className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90" viewBox="0 0 108 108">
                 <circle cx="54" cy="54" r="50" fill="none" stroke="hsl(var(--muted))" strokeWidth="2.5" opacity="0.3" />
-                <motion.circle cx="54" cy="54" r="50" fill="none" stroke={getScoreColor(engagementScore)} strokeWidth="2.5" strokeLinecap="round"
-                  strokeDasharray={2 * Math.PI * 50} initial={{ strokeDashoffset: 2 * Math.PI * 50 }}
-                  animate={{ strokeDashoffset: ((100 - engagementScore) / 100) * 2 * Math.PI * 50 }} transition={{ duration: 1, ease: 'easeOut' }} />
+                {engagementScore !== null && (
+                  <motion.circle cx="54" cy="54" r="50" fill="none" stroke={getScoreColor(engagementScore)} strokeWidth="2.5" strokeLinecap="round"
+                    strokeDasharray={2 * Math.PI * 50} initial={{ strokeDashoffset: 2 * Math.PI * 50 }}
+                    animate={{ strokeDashoffset: ((100 - engagementScore) / 100) * 2 * Math.PI * 50 }} transition={{ duration: 1, ease: 'easeOut' }} />
+                )}
               </svg>
               <Avatar data-testid="contact-avatar" className="w-[72px] h-[72px] ring-2 ring-background cursor-pointer hover:ring-primary/50 transition-all"
                 onClick={() => contact.avatar && setShowAvatarPreview(true)}>
@@ -162,17 +165,20 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
                   {getInitials(contact.name)}
                 </AvatarFallback>
               </Avatar>
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div className="absolute -bottom-1 -left-1 w-7 h-7 rounded-full flex items-center justify-center text-3xs font-bold ring-2 ring-background"
-                      style={{ backgroundColor: getScoreBadgeBg(engagementScore), color: 'white' }}>
-                      {engagementScore}
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Engajamento: {engagementScore >= 80 ? 'Alto' : engagementScore >= 50 ? 'Médio' : 'Baixo'} ({engagementScore}/100)</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
+              {engagementScore !== null && (
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div data-testid="contact-engagement-badge"
+                        className="absolute -bottom-1 -left-1 w-7 h-7 rounded-full flex items-center justify-center text-3xs font-bold ring-2 ring-background"
+                        style={{ backgroundColor: getScoreBadgeBg(engagementScore), color: 'white' }}>
+                        {engagementScore}
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>Engajamento: {engagementLevel(engagementScore)} ({engagementScore}/100)</TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              )}
               {crmCompany?.logo_url && (
                 <img src={crmCompany.logo_url} alt={crmCompany.nome_fantasia || ''}
                   className="absolute -top-1 -left-1 w-8 h-8 rounded-md object-contain bg-background border border-border/30 ring-2 ring-background" />

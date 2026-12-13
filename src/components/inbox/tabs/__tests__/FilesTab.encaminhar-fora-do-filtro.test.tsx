@@ -152,6 +152,8 @@ describe('FilesTab — encaminhar N com arquivos fora do filtro (#51 / OTH-001)'
     const dialog = await screen.findByRole('dialog');
     fireEvent.click(await within(dialog).findByText('Bob Destino'));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Encaminhar' }));
+    // CV-110: contrato.pdf é documento sensível, então o reenvio pede confirmação antes de sair.
+    fireEvent.click(await screen.findByRole('button', { name: 'Encaminhar mesmo assim' }));
 
     await waitFor(() => expect(h.forwardMediaMessages).toHaveBeenCalledTimes(1));
     const payloadIds = h.forwardMediaMessages.mock.calls[0][0].map((item: { id: string }) => item.id);
@@ -167,8 +169,9 @@ describe('FilesTab — encaminhar N com arquivos fora do filtro (#51 / OTH-001)'
     const dialog = await screen.findByRole('dialog');
 
     expect(within(dialog).getByText('3 arquivos selecionados')).toBeInTheDocument();
-    expect(within(dialog).getByText(/foto-a\.jpg/)).toBeInTheDocument();
-    expect(within(dialog).getByText(/foto-b\.jpg/)).toBeInTheDocument();
-    expect(within(dialog).getByText(/contrato\.pdf/)).toBeInTheDocument();
+    // Os 3 nomes saem na mesma linha de resumo (o aviso de privacidade também cita o nome).
+    const resumo = within(dialog).getByText(/foto-a\.jpg/);
+    expect(resumo).toHaveTextContent('foto-b.jpg');
+    expect(resumo).toHaveTextContent('contrato.pdf');
   });
 });
