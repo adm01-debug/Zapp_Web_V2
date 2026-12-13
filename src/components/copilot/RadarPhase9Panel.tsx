@@ -1,14 +1,16 @@
 /**
- * CV-081-090 — RadarPhase9Panel
+ * CV-089 / CV-090 — RadarPhase9Panel
  *
- * Painel RADAR da Fase 9: catálogo, prazo reverso, orçamento, frete, upsell, kits, mockup.
+ * Painel RADAR da Fase 9 montado pelo `ChatInputArea`: kit por ocasião (CV-089)
+ * e gatilho de mockup (CV-090). O cartão de upsell NÃO vive aqui — quem o mostra
+ * é o `RadarPhase8to15Panel` (UpsellCard), montado no mesmo input; manter os dois
+ * faria o mesmo cartão aparecer duas vezes.
  */
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useOccasionKits } from '@/hooks/copilot/useOccasionKits';
 import { useMockupTrigger } from '@/hooks/copilot/useMockupTrigger';
-import { useUpsellSuggestion } from '@/hooks/copilot/useUpsellSuggestion';
-import { Gift, Image, TrendingUp } from 'lucide-react';
+import { Gift, Image } from 'lucide-react';
 
 export interface RadarPhase9PanelProps {
   lastClientMessage: string;
@@ -25,17 +27,14 @@ export function RadarPhase9Panel({
 }: RadarPhase9PanelProps) {
   const [kitDismissed, setKitDismissed] = useState(false);
   const [mockupDismissed, setMockupDismissed] = useState(false);
-  const [upsellDismissed, setUpsellDismissed] = useState(false);
 
   const conversationText = messages.map((m) => m.content).join(' ');
   const occasionKit = useOccasionKits({ conversationText });
   const mockupTrigger = useMockupTrigger({ clientText: lastClientMessage });
-  const upsells = useUpsellSuggestion({ productMentioned: lastClientMessage || null });
 
   const hasContent =
     (!kitDismissed && occasionKit) ||
-    (!mockupDismissed && mockupTrigger.shouldTrigger) ||
-    (!upsellDismissed && upsells.length > 0);
+    (!mockupDismissed && mockupTrigger.shouldTrigger);
 
   if (!hasContent) return null;
 
@@ -77,31 +76,6 @@ export function RadarPhase9Panel({
             </button>
           </div>
           <button type="button" onClick={() => setMockupDismissed(true)} className="text-muted-foreground text-3xs">✕</button>
-        </div>
-      )}
-
-      {/* Upsell */}
-      {!upsellDismissed && upsells.length > 0 && (
-        <div className="rounded-lg border border-teal-500/50 bg-teal-50 dark:bg-teal-950/20 p-2.5 text-xs">
-          <div className="flex items-center justify-between mb-1.5">
-            <div className="flex items-center gap-1.5 font-medium">
-              <TrendingUp className="w-3.5 h-3.5 text-teal-500" />
-              <span>Oportunidade de upsell</span>
-            </div>
-            <button type="button" onClick={() => setUpsellDismissed(true)} className="text-muted-foreground text-3xs">✕</button>
-          </div>
-          {upsells.slice(0, 1).map((item) => (
-            <div key={item.productSuggestion}>
-              <p className="text-muted-foreground mb-1">{item.productSuggestion} · {item.reason}</p>
-              <button
-                type="button"
-                onClick={() => onDraftText(item.script)}
-                className="text-3xs text-primary font-medium hover:underline"
-              >
-                Sugerir complemento →
-              </button>
-            </div>
-          ))}
         </div>
       )}
     </div>
