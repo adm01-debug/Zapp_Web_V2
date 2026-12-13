@@ -2991,8 +2991,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 372,
-   "linhas": 49617,
+   "testes": 373,
+   "linhas": 49634,
    "itens_menu": [
     "Chat"
    ],

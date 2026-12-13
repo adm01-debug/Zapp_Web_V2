@@ -6413,7 +6413,7 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 584,
+   "linhas": 601,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",
@@ -6422,6 +6422,7 @@
     "useChatPanelHandlers",
     "useConversationActions",
     "useEvolutionApi",
+    "useGhostText",
     "useMessageSignature",
     "useQuickReplies",
     "useScheduledMessages",

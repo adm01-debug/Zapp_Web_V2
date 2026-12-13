@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2601,
- "arestas": 9114,
+ "arestas": 9115,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 192
+   "importado_por": 193
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/types/chat.ts",
-   "importado_por": 133
+   "importado_por": 134
   },
   {
    "arquivo": "src/components/ui/select.tsx",

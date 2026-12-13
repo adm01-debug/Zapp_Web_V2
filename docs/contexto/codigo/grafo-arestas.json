@@ -3268,6 +3268,7 @@
    "src/hooks/chat/useScheduledMessages.ts",
    "src/hooks/chat/useTypingPresence.ts",
    "src/hooks/communication/useTextToSpeech.ts",
+   "src/hooks/copilot/useGhostText.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/hooks/system/useUserSettings.ts",
    "src/hooks/ui/use-toast.ts",

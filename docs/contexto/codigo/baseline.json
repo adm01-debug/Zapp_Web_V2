@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2390d95ee41aaf88ef73ba8d0dc64a21ba623172",
+  "commit": "ee4e0fbbc97b5534b6b35b7c4a0cf46cd5a4d2e1",
   "branch": "main",
-  "data_commit": "2026-12-13T17:49:16Z",
+  "data_commit": "2026-12-13T18:11:35Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee4e0fbb",
+    "data": "2026-12-13",
+    "assunto": "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)"
+   },
    {
     "sha": "2390d95e",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "85733f34",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): reverifica 25 itens P2 do lote8 (#3822)"
-   },
-   {
-    "sha": "6a88d42d",
-    "data": "2026-12-11",
-    "assunto": "feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)"
    }
   ],
-  "arquivos_mudados_7d": 1544,
+  "arquivos_mudados_7d": 1545,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15423,
-  "arquivos_codigo": 5601,
-  "linhas_codigo": 1027659,
+  "arquivos_total": 15424,
+  "arquivos_codigo": 5602,
+  "linhas_codigo": 1027893,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 239,
   "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3093,
+  "testes": 3094,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4019
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2490,
-   "linhas": 420595
+   "arquivos": 2491,
+   "linhas": 420829
   },
   "src/config": {
    "arquivos": 3,
