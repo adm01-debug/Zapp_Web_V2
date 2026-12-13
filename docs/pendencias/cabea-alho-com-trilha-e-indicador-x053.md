@@ -1,6 +1,6 @@
 # X053 — Cabeçalho com trilha e indicador
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE — PARCIAL
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -38,3 +38,8 @@ X052
 
 - Breadcrumb + indicador
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+O cabecalho do TalkX tem trilha: `src/components/talkx/TalkXView.tsx:661-663` renderiza `<ModuleHeader breadcrumb={moduleTrail(activeTab, activeSub)} .../>`, e o monitor de campanha tem `<ModuleBreadcrumb items={[...]} onItemClick>` em `:642`. Componente e testes vivem em `src/components/talkx/kit/primitives` (`__tests__/ModuleHeader.test.tsx`).
+Nenhuma linha de codigo alterada.
