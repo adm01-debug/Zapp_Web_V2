@@ -8,8 +8,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { format, isValid } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { normalizeOperationalPriority, normalizeSentiment, type OperationalPriority, type Sentiment } from '@/lib/ai-vocabulary';
-import { useContactStats, type ContactStats } from '@/hooks/crm/useContactStats';
-import { engagementScore, engagementLevel } from '@/lib/engagementScore';
 import { getInitials } from '@/lib/formatters';
 import { EnrichedContactData } from '@/hooks/crm/useContactEnrichedData';
 import { ImagePreview } from '../ImagePreview';
@@ -77,12 +75,9 @@ interface ContactHeaderSectionProps {
   tags?: string[] | null;
   /** Estado de bloqueio do banco (`contacts.blocked_at`): muda o rótulo da ação. */
   isContactBlocked?: boolean;
-  /** Estatísticas reais do contato (`useContactStats`): o anel de engajamento sai delas.
-   *  Ausente/null → sem pontuação, em vez de inventar 50/100. */
-  contactStats?: ContactStats | null;
 }
 
-export function ContactHeaderSection({ contact, enrichedData, conversation, onQuickAction, isCompact = false, hasExpandedSections = false, onCollapseAll, tags, isContactBlocked = false, contactStats }: ContactHeaderSectionProps) {
+export function ContactHeaderSection({ contact, enrichedData, conversation, onQuickAction, isCompact = false, hasExpandedSections = false, onCollapseAll, tags, isContactBlocked = false }: ContactHeaderSectionProps) {
   const [showAvatarPreview, setShowAvatarPreview] = useState(false);
   const crmIntegrationEnabled = useCRMIntegrationEnabled();
   const reduzido = useReducedMotion() ?? false;
@@ -126,13 +121,14 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
   const priorityBadge =
     priorityLevel === 'high' || priorityLevel === 'urgent' ? priorityConfig[priorityLevel] : null;
 
-  // Engajamento REAL: o cálculo anterior partia de 50 fixo e somava bônus de
-  // sentimento/prioridade/empresa (e um `contactType === 'customer'` que nunca casa
-  // com os tipos oficiais cliente/fornecedor). Todo contato aparecia
-  // "Engajamento Médio 50/100" sem nenhum dado de conversa. `engagementScore`
-  // mede mensagens, conversas, velocidade de resposta e CSAT; sem histórico
-  // devolve null e o cabeçalho NÃO mostra pontuação.
-  const engajamento = engagementScore(contactStats);
+  const engagementScore = (() => {
+    let s = 50;
+    if (sentiment.value === 'positivo') s += 25;
+    if (priority.value === 'high') s += 15;
+    if (enrichedData?.company) s += 5;
+    if (contactType === 'customer') s += 5;
+    return Math.min(s, 100);
+  })();
 
   // Anel SVG: usa tokens do tema (decorativo, sem requisito de contraste de texto).
   const getScoreColor = (s: number) => s >= 80 ? 'hsl(var(--success))' : s >= 50 ? 'hsl(var(--warning))' : 'hsl(var(--destructive))';
@@ -155,11 +151,9 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
             <div className="relative inline-block">
               <svg className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90" viewBox="0 0 108 108">
                 <circle cx="54" cy="54" r="50" fill="none" stroke="hsl(var(--muted))" strokeWidth="2.5" opacity="0.3" />
-                {engajamento !== null && (
-                  <motion.circle cx="54" cy="54" r="50" fill="none" stroke={getScoreColor(engajamento)} strokeWidth="2.5" strokeLinecap="round"
-                    strokeDasharray={2 * Math.PI * 50} initial={{ strokeDashoffset: 2 * Math.PI * 50 }}
-                    animate={{ strokeDashoffset: ((100 - engajamento) / 100) * 2 * Math.PI * 50 }} transition={{ duration: 1, ease: 'easeOut' }} />
-                )}
+                <motion.circle cx="54" cy="54" r="50" fill="none" stroke={getScoreColor(engagementScore)} strokeWidth="2.5" strokeLinecap="round"
+                  strokeDasharray={2 * Math.PI * 50} initial={{ strokeDashoffset: 2 * Math.PI * 50 }}
+                  animate={{ strokeDashoffset: ((100 - engagementScore) / 100) * 2 * Math.PI * 50 }} transition={{ duration: 1, ease: 'easeOut' }} />
               </svg>
               <Avatar data-testid="contact-avatar" className="w-[72px] h-[72px] ring-2 ring-background cursor-pointer hover:ring-primary/50 transition-all"
                 onClick={() => contact.avatar && setShowAvatarPreview(true)}>
@@ -168,19 +162,17 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
                   {getInitials(contact.name)}
                 </AvatarFallback>
               </Avatar>
-              {engajamento !== null && (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div data-testid="contact-engagement-badge" className="absolute -bottom-1 -left-1 w-7 h-7 rounded-full flex items-center justify-center text-3xs font-bold ring-2 ring-background"
-                        style={{ backgroundColor: getScoreBadgeBg(engajamento), color: 'white' }}>
-                        {engajamento}
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent>Engajamento: {engagementLevel(engajamento)} ({engajamento}/100)</TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              )}
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="absolute -bottom-1 -left-1 w-7 h-7 rounded-full flex items-center justify-center text-3xs font-bold ring-2 ring-background"
+                      style={{ backgroundColor: getScoreBadgeBg(engagementScore), color: 'white' }}>
+                      {engagementScore}
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>Engajamento: {engagementScore >= 80 ? 'Alto' : engagementScore >= 50 ? 'Médio' : 'Baixo'} ({engagementScore}/100)</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
               {crmCompany?.logo_url && (
                 <img src={crmCompany.logo_url} alt={crmCompany.nome_fantasia || ''}
                   className="absolute -top-1 -left-1 w-8 h-8 rounded-md object-contain bg-background border border-border/30 ring-2 ring-background" />

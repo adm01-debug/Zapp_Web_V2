@@ -17,7 +17,6 @@ import { AtendimentoSection } from './contact-details/AtendimentoSection';
 import { SlaTimelineSection } from './contact-details/SlaTimelineSection';
 import { ContactCustomFieldsSection } from './contact-details/ContactCustomFieldsSection';
 import { useContactEnrichedData } from '@/hooks/crm/useContactEnrichedData';
-import { useContactStats } from '@/hooks/crm/useContactStats';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
 import { Accordion } from '@/components/ui/accordion';
@@ -32,9 +31,6 @@ interface ContactDetailsProps {
 export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
   const { contact } = conversation;
   const { enrichedData } = useContactEnrichedData(contact.id);
-  // Mesma chave de cache da faixa de estatísticas do contato (`contactStatsKey`),
-  // então abrir a aba Resumo não dispara uma segunda consulta.
-  const { data: contactStats } = useContactStats(contact.id);
   const { archiveContact } = useConversationActions();
   const panelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -124,7 +120,7 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
       <div className="flex-1 min-h-0 flex flex-col">
         <AnimatePresence>
           {showCompactHeader && (
-            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isContactBlocked={quickActions.isBlocked} isCompact contactStats={contactStats} />
+            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isContactBlocked={quickActions.isBlocked} isCompact />
           )}
         </AnimatePresence>
 
@@ -133,7 +129,6 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
           onQuickAction={handleQuickAction} hasExpandedSections={accordionValue.length > 0}
           isContactBlocked={quickActions.isBlocked}
           onCollapseAll={() => { setAccordionValue([]); saveSidebarState([]); }}
-          contactStats={contactStats}
         />
 
         <div ref={scrollRef} onScroll={handleScroll} className="flex-1 min-h-0 overflow-y-auto scrollbar-thin">
