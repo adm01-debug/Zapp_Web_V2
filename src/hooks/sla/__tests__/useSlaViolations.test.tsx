@@ -36,6 +36,7 @@ const LINHA = {
   target_minutes: 10,
   elapsed_minutes: 25,
   detected_at: '2026-11-29T10:00:00.000Z',
+  notified_at: '2026-11-29T10:05:00.000Z',
 };
 
 describe('useSlaViolations', () => {
@@ -60,7 +61,20 @@ describe('useSlaViolations', () => {
       assignedName: 'Bruno',
       violationType: 'first_response',
       escalationPct: 200,
+      notifiedAt: '2026-11-29T10:05:00.000Z',
     });
+  });
+
+  it('linha ainda sem aviso chega com notifiedAt nulo (não inventa horário)', async () => {
+    mockFrom.mockImplementation((tabela: string) => {
+      if (tabela === 'sla_violations') return builder({ data: [{ ...LINHA, notified_at: null }], error: null });
+      if (tabela === 'contacts') return builder({ data: [{ id: 'c1', name: 'Ana', phone: null }], error: null });
+      return builder({ data: [], error: null });
+    });
+
+    const { result } = renderHook(() => useSlaViolations(), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data?.[0].notifiedAt).toBeNull();
   });
 
   it('descarta linha com faixa fora de 150/200/300 (nunca inventa selo)', async () => {
