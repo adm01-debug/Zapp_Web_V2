@@ -1,6 +1,6 @@
 # CT-025 — Contagem exata + anúncio por leitor de tela
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -15,7 +15,7 @@ Contagem exata + anúncio por leitor de tela.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Contagem e aria-live
 - **Existe hoje** (evidência da auditoria): "Exibindo X de Y" existe; nenhum aria-live em src/components/contacts/ exceto formulário
-- **Falta**: aria-live no resumo
+- **Falta**: ~~aria-live no resumo~~ ? entregue (ver "Reconcilia??o")
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +38,14 @@ Nenhuma registrada.
 
 - Contagem e aria-live
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reconcilia??o (13/12/2026)
+
+O card dizia "nenhum aria-live em `src/components/contacts/` exceto formulario".
+Conferido hoje, **nao e mais verdade**:
+
+- `src/components/contacts/ContactResultsSummary.tsx:64` ? o `<span data-testid="contacts-showing" aria-live="polite">` que anuncia "Exibindo X de Y" a cada mudanca de contagem. E o resumo que o card pedia.
+- `src/components/contacts/ContactsView.tsx:278` ? `<p className="sr-only" role="status" aria-live="polite" data-contacts-live>` para o anuncio de estado da lista.
+- Ja existem testes que travam o atributo: `ContactViewsL.qualidade.test.tsx:58` e `ContactViewsM.contrato.test.tsx:121` esperam `aria-live="polite"`.
+
+Nada a implementar; o item foi entregue por trabalho anterior e o card ficou desatualizado.
