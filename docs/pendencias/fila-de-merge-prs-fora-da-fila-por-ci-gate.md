@@ -27,6 +27,10 @@ Como `ci.yml` usa `cancel-in-progress: true` por PR, todo push no mesmo branch c
 
 **Destrave sem mudar codigo**: atualizar a branch (`gh pr update-branch`) gera novo run limpo, o gate volta a verde e a PR entra na fila.
 
+Nao confundir com o `fila-merge.mjs`: na linha 51 `PASSOU = new Set(['SUCCESS','SKIPPED','NEUTRAL'])` e `ENCERRADO = new Set(['CANCELLED','ACTION_REQUIRED','STALE'])` classificam o check *obrigatorio* lido no rollup, e `CANCELLED` ja cai em `encerrado`, nao em `falhou`. O que envenena a classificacao e o rollup do proprio `CI Gate`: como ele roda com `if: always()` e exige `success` de todos os `needs`, um job cancelado pelo `cancel-in-progress` vira `CI Gate = FAILURE` — e isso o script le como `falhou`, corretamente. Ou seja: **o defeito esta no `ci.yml`, nao no script da fila**; "corrigir" o `fila-merge.mjs` para aceitar `CI Gate = FAILURE` seria liberar merge de commit nao verificado.
+
+Evidencia do destrave (rodada desta auditoria): #3817 tinha os 4 required verdes e estava `BEHIND`; depois de `gh pr update-branch` o head passou a `a3b8100956c` e os 15 checks do novo run entraram na fila, sem nenhuma alteracao de codigo.
+
 ### Causa 2: contrato de workflow desatualizado (falha real)
 
 #3867 falha em `scripts/ci/e2e-isolated-workflow.unit.mjs:189` (e no gemeo `e2e-isolated-legacy-workflow.unit.mjs:150`):
