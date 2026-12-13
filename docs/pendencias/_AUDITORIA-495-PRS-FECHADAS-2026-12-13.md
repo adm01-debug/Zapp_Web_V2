@@ -108,3 +108,31 @@ de considerar qualquer item perdido, aplicar esta ordem:
    mais comum, não a exceção.
 4. Só depois disso o ledger `docs/pendencias/` decide: item marcado IMPLEMENTADO/ENTREGUE/OBSOLETO está
    resolvido; PARCIAL/NÃO IMPLEMENTADO continua pendente.
+
+## Resíduo: 14 arquivos de teste que existiam só em PR fechada
+
+Contagem final de arquivos de teste (`__tests__`, `*.test.*`, `*.test.sh`) criados por PR fechada sem
+merge e **ausentes da `main`**: 14, em 11 PRs. Nenhum deles é a única cópia de uma funcionalidade — cada
+um cobre um assunto que já está na `main` ou numa PR aberta, com testes próprios:
+
+| Teste órfão | PR fechada | Assunto hoje |
+|---|---|---|
+| `src/hooks/queues/__tests__/useQueueAlertDismissals.test.tsx` | #3924 | aberta **#3845** (leva o hook e o teste) |
+| `src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx` | #3915, #3920 | aberta **#3919** |
+| `src/utils/__tests__/csvExport.test.ts` | #3915, #3920 | aberta **#3919** |
+| `src/lib/__tests__/tag-colors.test.ts` | #3854 | aberta **#3941** (E27) |
+| `src/components/contacts/__tests__/ContactTrashDialog.test.tsx` | #3901 | `main` testa a lixeira em `ContactsTrashDialog` |
+| `src/hooks/crm/__tests__/useContactTrash.test.tsx` | #3901 | idem |
+| `scripts/db-audit/ct086-lixeira-contatos.test.sh` | #3901 | `main` tem `20261213173000_ct086_lixeira_de_contatos.sql` + #3956 |
+| `supabase/functions/_shared/__tests__/chatbot-engine.test.ts` | #3895 | abertas **#3952** e **#3781** |
+| `scripts/db-audit/l04-motor-de-fluxos.test.sh` | #3895 | idem |
+| `scripts/db-audit/bot-pausa-humano.test.sh` | #3789 | abertas **#3896** e **#3900** |
+| `src/components/reports/__tests__/ConversationHeatmap.paginacao.test.tsx` | #3102 | **superado**: a leitura truncada deixou de ser paginada no cliente e passou a ser contada no banco (RPC dia×hora, `ConversationHeatmap.rpc-dia-hora.test.tsx` na `main`) |
+| `supabase/functions/_shared/__tests__/send-message-manual-resolution-compat.test.ts` | #2972 | **superado**: ponte temporária de PD-79 antes da migration; a `main` tem `send-message-manual-resolution.test.ts` |
+| `src/components/talkx/report/__tests__/TalkXCampaignReportExport.test.tsx` | #2550 | **já na `main`**: `src/components/talkx/report/TalkXCampaignReport.tsx` exporta CSV |
+| `src/hooks/integrations/__tests__/useTalkXSegments.estimativa.test.tsx` | #2269 | aberta **#3794** (X126) |
+
+Correção de um falso positivo desta própria auditoria: os ~30 arquivos de teste da "onda 3" (#3712,
+#3632, #3709) **não** estão órfãos — eles estão na `main` com blob idêntico (`AIAnomaliasTab.ia058.test.tsx`
+= `0aa9e12d524c` nos dois lados). A busca por nome de símbolo falhava porque o nome do arquivo não é o
+nome do símbolo; a conferência correta é por caminho + blob.
