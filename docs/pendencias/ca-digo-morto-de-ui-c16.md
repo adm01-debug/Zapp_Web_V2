@@ -75,6 +75,10 @@ abertura — agora o clique grava por `recordTalkXHelpView`.
 | `hooks/ui/usePrefetchOnHover.ts` | Desligado de propósito: o teste `layout/__tests__/SidebarNavItem.prefetch.test.tsx` prova que o item de menu **não** deve disparar `prefetchQuery` (6 das 8 chaves não existiam). O prefetch que funciona é de chunk, em `components/performance/hotRoutePrefetch.ts`. |
 | `hooks/team-chat/useTeamPresence.ts` | Presença de equipe já é entregue por `useAgentPresenceMap` (`hooks/crm/useAgentPresence.ts:191`) + `teamPresence.ts`, usados em `TeamMemberProfileHeader.tsx:55` e `TeamMemberDetails.tsx:48`. Um canal de presence por conversa seria um terceiro caminho. |
 | `hooks/team-chat/useTeamMessageSearch.ts` | A busca no histórico completo já está no próprio painel (`components/team-chat/useTeamChatPanel.ts:323`, RPC `search_team_messages`) — o hook é a mesma consulta em paralelo. |
+| `inbox/copilot/InsightCard.tsx` (CV-040) | Explicabilidade já entregue por `inbox/copilot/LiveSuggestions.tsx` ("Por que sugerindo?" + lista de fontes, linhas 67-155) e por `RadarLive.tsx`, consumidores reais de `useLiveSuggestions`. Um segundo cartão criaria UI concorrente para o mesmo insight. |
+| `ui/empty-states.tsx` | Versão anterior da família de empty states, **superada** por `ui/empty-states/` (`ContextualEmptyState` + `contextConfigs` com 11 contextos e mais ações por tela). Ninguém importa o caminho antigo; todos os contextos e mais existem no sucessor. |
+| `ui/SkeletonList.tsx` | Deliberadamente distinto de `SkeletonList` de `ui/skeleton.tsx`: o teste `skeleton-regiao-carregamento.test.tsx:5` importa o layout como `SkeletonListLayout` e prova que ele usa **uma** `SkeletonRegion` para a lista inteira (1 anúncio), contra N anúncios. Não é duplicata. |
+| `components/SearchInput.tsx` | Utilitário de input com debounce sem nenhuma tela usando; o padrão vivo é `Input` + ícone dentro de cada tela. Não há funcionalidade de negócio pendente nele (`value/onChange/isLoading` apenas), então não se liga para não criar um terceiro padrão de busca. |
 
 ## Camadas afetadas
 
