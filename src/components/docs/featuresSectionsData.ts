@@ -57,7 +57,7 @@ export const sections: FeatureSection[] = [
       "Documento (até 100MB)", "Localização", "Mensagens interativas (botões)",
       "Mensagens interativas (lista)", "Mensagens interativas (CTA URL)",
       "Resposta de botão", "Stickers (até 100KB)", "Mensagem encaminhada",
-      "Mensagem de produto", "Mensagem de pagamento"
+      "Mensagem de produto"
     ]
   },
   {
@@ -71,6 +71,8 @@ export const sections: FeatureSection[] = [
     ]
   },
   {
+    // L-22: "Gerador de avatar por IA" saiu da lista -- nao existe componente nem
+    // Edge que gere avatar (AIAvatarGenerator foi removido, sem equivalente em src/).
     id: 5, title: "Inteligência Artificial", icon: Brain, color: "text-destructive",
     items: [
       "Sugestão de respostas contextuais", "Resumo automático de conversa",
@@ -78,7 +80,7 @@ export const sections: FeatureSection[] = [
       "Score de sentimento por conversa", "Tendência de sentimento",
       "Alertas configuráveis por threshold", "Detecção de sentimento consecutivo negativo",
       "Dashboard de alertas de sentimento", "Widget de estatísticas IA",
-      "Acesso rápido IA no dashboard", "Gerador de avatar por IA", "Predição de demanda"
+      "Acesso rápido IA no dashboard", "Predição de demanda"
     ]
   },
   {
@@ -153,7 +155,7 @@ export const sections: FeatureSection[] = [
     // carrinho nem hook de carrinho no app (nenhum useCart/carrinho em src/).
     items: [
       "Catálogo de produtos", "Card de produto", "Gerenciamento de produtos (CRUD)",
-      "Mensagem de produto no chat", "Mensagem de pagamento (PIX, status)",
+      "Mensagem de produto no chat",
       "Gerenciador de templates WhatsApp"
     ]
   },

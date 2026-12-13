@@ -13,6 +13,15 @@ describe('featuresSectionsData — só anuncia o que existe (C-17)', () => {
     expect(todos).not.toContain('Hook do carrinho');
   });
 
+  // L-21/L-22: mesma regra, outros dois itens que o catálogo anunciava sem existir
+  // no app — "Mensagem de pagamento (PIX)" (nenhum PaymentMessage envia cobrança) e
+  // "Gerador de avatar por IA" (AIAvatarGenerator foi removido, sem equivalente).
+  it('não lista mensagem de pagamento nem gerador de avatar por IA', () => {
+    expect(todos).not.toContain('Mensagem de pagamento');
+    expect(todos).not.toContain('Mensagem de pagamento (PIX, status)');
+    expect(todos).not.toContain('Gerador de avatar por IA');
+  });
+
   it('mantém os itens que existem de verdade', () => {
     for (const item of [
       'Pesquisa de satisfação (1-5 estrelas)',
