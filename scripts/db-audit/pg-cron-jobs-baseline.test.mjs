@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -123,4 +123,49 @@ test('CLI: sai 1 quando ha drift', () => {
   const res = runCli(current);
   assert.equal(res.status, 1);
   assert.match(res.stderr, /job removido/);
+});
+
+// GUARD: expurgos desligados pela regra do dono ("nunca apagar dados", 13/12/2026; migration
+// 20261213200000). Os tres testes abaixo impedem que eles voltem sem nova decisao do dono.
+const desligados = baseline.jobs_desligados_pelo_dono;
+
+test('expurgos desligados: nenhum job desligado esta no baseline', () => {
+  assert.ok(desligados, 'pg-cron-jobs-baseline.json sem jobs_desligados_pelo_dono');
+  const nomes = new Set(baseline.cron_jobs.map((j) => j.jobname));
+  for (const nome of desligados.jobnames) {
+    assert.equal(nomes.has(nome), false, `job desligado pelo dono esta no baseline: ${nome}`);
+  }
+});
+
+test('validatePgCronJobs: reprova job de expurgo desligado que volta', () => {
+  const current = [...currentFromBaseline(), makeJob('lgpd-purge-voice-logs', '47 3 * * *')];
+  const result = validatePgCronJobs(current, baseline);
+  assert.equal(result.pass, false);
+  assert.ok(result.failures.some((f) => f.includes('desligado pelo dono voltou: lgpd-purge-voice-logs')));
+});
+
+test('migrations: nenhuma migration nova reagenda expurgo desligado pelo dono', () => {
+  const dir = join(__dirname, '../../supabase/migrations');
+  const alvos = [...desligados.jobnames, ...desligados.funcoes];
+  const permitidas = new Set([
+    desligados.migration_que_desligou,
+    ...Object.keys(desligados.migrations_anteriores_permitidas),
+  ]);
+  const violacoes = [];
+  for (const arquivo of readdirSync(dir).filter((f) => /^\d{14}_.*\.sql$/.test(f))) {
+    const versao = arquivo.slice(0, 14);
+    if (permitidas.has(versao)) continue;
+    const sql = readFileSync(join(dir, arquivo), 'utf-8')
+      .split('\n')
+      .filter((linha) => !/^\s*--/.test(linha))
+      .join('\n');
+    if (!/cron\s*\.\s*(schedule|alter_job)/i.test(sql)) continue;
+    const achados = alvos.filter((alvo) => sql.includes(alvo));
+    if (achados.length) violacoes.push(`${arquivo}: ${achados.join(', ')}`);
+  }
+  assert.deepEqual(
+    violacoes,
+    [],
+    `migration agenda expurgo desligado pelo dono (regra "nunca apagar dados"): ${violacoes.join(' | ')}`
+  );
 });
