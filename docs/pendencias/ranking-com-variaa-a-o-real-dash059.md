@@ -1,6 +1,7 @@
 # DASH-059 — Ranking com variação real
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3943 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

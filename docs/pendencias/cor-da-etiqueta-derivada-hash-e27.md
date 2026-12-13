@@ -1,6 +1,7 @@
 # E27 — Cor da etiqueta derivada (hash)
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3941 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.6 Remoção de Etiquetas (100)
 

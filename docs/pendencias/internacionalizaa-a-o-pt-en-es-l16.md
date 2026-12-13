@@ -1,6 +1,7 @@
 # L-16 — Internacionalização PT/EN/ES
 
 - **Estado**: DIVERGENTE
+- **Em andamento**: PR #3917 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.4 Notificações, PWA e idioma
 

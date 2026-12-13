@@ -1,6 +1,7 @@
 # DASH-025 — Estados contados unificados
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3884 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

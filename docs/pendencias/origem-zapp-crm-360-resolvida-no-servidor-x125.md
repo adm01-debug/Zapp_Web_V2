@@ -1,6 +1,7 @@
 # X125 — Origem ZAPP / CRM 360 resolvida no servidor
 
 - **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Em andamento**: PR #3849 + PR #3902 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 

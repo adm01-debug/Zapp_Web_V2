@@ -8,6 +8,7 @@
     2. Webhook gravar `media_filename` e `caption` das mensagens recebidas (`supabase/functions/_shared/evolution-webhook-messages.ts`).
     3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) — item próprio de transcrição.
     4. Texto extraído de PDF/documento: não existe coluna em `messages` (exige coluna e pipeline novos — decisão do dono).
+- **Em andamento**: PR #3950 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

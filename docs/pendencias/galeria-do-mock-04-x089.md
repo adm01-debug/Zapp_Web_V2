@@ -1,6 +1,7 @@
 # X089 — Galeria do mock 04
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 

@@ -1,6 +1,7 @@
 # X128 — Editor único no wizard (abas, 4096)
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 

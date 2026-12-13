@@ -1,6 +1,7 @@
 # TC-005 — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal)
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3837 + PR #3881 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 

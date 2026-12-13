@@ -6,6 +6,7 @@
   - Consulta da base: a RPC `search_knowledge_base` usa `websearch_to_tsquery` (AND de todas as palavras) — com o fallback removido, "Oi, qual o prazo de entrega para São Paulo?" não achava o artigo e o bot se absteria quase sempre. A edge (`buildKbSearchQuery`) agora envia só os termos significativos (minúsculas, sem pontuação, sem saudação/palavra de função PT-BR, ≥3 letras, até 12) unidos por ` or ` → `'praz' | 'entreg' | 'paul'` (conferido só-leitura em produção). Mensagem sem termo (ex.: "Oi, bom dia") não chama a RPC.
   - Limitação (sem DDL): o `ILIKE '%texto%'` da RPC recebe a consulta com " or " e quase nunca casa — o acerto vem só do FTS; OR aumenta o recall (um termo basta) e a ordenação por `ts_rank` decide; artigo com termo comum à pergunta mas assunto diferente pode entrar no contexto. Em 01/12/2026 a base de produção tinha 0 artigos publicados — enquanto isso o bot se abstém em tudo que não for saudação.
   - Provado por `supabase/functions/chatbot-l1/index.test.ts` (casos IA-089). Fora: UI não exibe o motivo (nenhum front lê `reason` do chatbot-l1) e o volume de respostas automáticas deve cair onde a busca não acha artigo — medir pelos logs.
+- **Em andamento**: PR #3843 + PR #3853 + PR #3902 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

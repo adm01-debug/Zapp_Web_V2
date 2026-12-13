@@ -1,6 +1,7 @@
 # IA-107 — Transferência real para humano
 
 - **Estado**: ✅ ENTREGUE (05/12/2026) — veredicto abaixo; falta so configurar fila e ligar a flag
+- **Em andamento**: PR #3781 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

@@ -4,6 +4,7 @@
   - A edge `ai-conversation-analysis` busca no banco as mensagens do contato no período (cliente do usuário, RLS), em páginas de 100 até 200, sem apagadas, com os tetos de contexto (5000 por mensagem, 120000 no total, descartando as mais antigas) e CPF/CNPJ/cartão mascarados (`loadPeriodMessages` em `_shared/ai-conversation-pipeline.ts`).
   - O front, com período em dias (Hoje…90 dias) e contato, manda só `periodDays` + `periodStart` (meia-noite local, mesmo corte da tela); o botão não trava mais em "mínimo de 5" pelo que está carregado. Menos de 5 no período → 422 com mensagem em PT-BR.
   - Fora: "Qualquer data", "Última interação" e "Personalizado" continuam usando as mensagens carregadas na tela (o servidor não resolve esses recortes). Sem ensaio real em produção nesta entrega.
+- **Em andamento**: PR #3848 + PR #3853 + PR #3902 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

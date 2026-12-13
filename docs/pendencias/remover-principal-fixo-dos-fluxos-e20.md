@@ -1,6 +1,7 @@
 # E20 — Remover 'PRINCIPAL' fixo dos fluxos
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3909 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 

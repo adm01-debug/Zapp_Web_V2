@@ -1,6 +1,7 @@
 # E53 — Geometria; card Search Box
 
 - **Estado**: BLOQUEADO
+- **Em andamento**: PR #3885 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.8 Resíduos/débitos do Dashboard e auditoria A11Y
 

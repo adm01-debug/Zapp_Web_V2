@@ -1,6 +1,7 @@
 # L-03 — Exportar relatórios (wizard, PDF, Excel, CSV, botão rápido)
 
 - **Estado**: DIVERGENTE
+- **Em andamento**: PR #3919 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.5 Relatórios e exportação
 

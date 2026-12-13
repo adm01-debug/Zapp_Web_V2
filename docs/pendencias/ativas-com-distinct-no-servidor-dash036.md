@@ -1,6 +1,7 @@
 # DASH-036 — Ativas com DISTINCT no servidor
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3884 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
