@@ -1580,9 +1580,9 @@
   },
   {
    "modulo": "components/contacts",
-   "arquivos": 60,
+   "arquivos": 61,
    "testes": 69,
-   "linhas": 11435,
+   "linhas": 11452,
    "itens_menu": [
     "Contatos"
    ],

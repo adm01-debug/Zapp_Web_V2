@@ -5996,12 +5996,12 @@
   {
    "arquivo": "src/components/contacts/__tests__/ContactToolbar.test.tsx",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 142,
    "testa": [
     "src/components/contacts/ContactToolbar.tsx",
     "src/components/contacts/ContactViewSwitcher.tsx"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/contacts/__tests__/ContactToolbar.v2Search.test.tsx",

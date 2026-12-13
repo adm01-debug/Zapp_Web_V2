@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7e05125eb4a53aed0cb11e89684d878c7848fc07",
+  "sha": "a21881527aeecb2dc1e622bd7f73b0b7df80a8e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-13 18:48 UTC",
-  "files_total": 15274,
-  "code_files": 8758,
-  "code_lines": 1323676
+  "generated_at": "2026-12-13 20:51 UTC",
+  "files_total": 15275,
+  "code_files": 8759,
+  "code_lines": 1323713
  },
  "version": "1.3.2",
- "facts_hash": "c083684032e8d96c",
+ "facts_hash": "f064c9cc133074aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3182,
    ".tsx": 2703,
-   ".ts": 2234,
+   ".ts": 2235,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -80398,7 +80398,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2494,
+  "components_count": 2495,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84204,8 +84204,8 @@
   },
   {
    "module": "src/components",
-   "files": 2492,
-   "lines": 420979,
+   "files": 2493,
+   "lines": 421016,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -107493,6 +107493,10 @@
     "text": "* Semântica idêntica à série: basta UM selecionado conhecido com permissão para"
    },
    {
+    "file": "src/components/contacts/contactSelectionLimits.ts",
+    "text": "* Limite de contatos numa leitura/ação múltipla do módulo de contatos. */"
+   },
+   {
     "file": "src/components/contacts/resolveMergeContacts.ts",
     "text": "consulta), só quem a página/filtro atual não tem — nunca refaz a regra de"
    },
@@ -125519,11 +125523,6 @@
     "value": "120"
    },
    {
-    "file": "src/components/contacts/ContactCompareDialog.tsx",
-    "name": "MAX_CONTATOS",
-    "value": "3"
-   },
-   {
     "file": "src/components/contacts/ContactForm.tsx",
     "name": "ADDRESS_SEARCH_TYPES",
     "value": "'address,street,place'"
@@ -125532,6 +125531,16 @@
     "file": "src/components/contacts/ContactSearchWithSuggestions.tsx",
     "name": "MAX_RECENT",
     "value": "5"
+   },
+   {
+    "file": "src/components/contacts/contactSelectionLimits.ts",
+    "name": "MAX_CONTATOS_COMPARACAO",
+    "value": "3"
+   },
+   {
+    "file": "src/components/contacts/contactSelectionLimits.ts",
+    "name": "MAX_CONTATOS_MESCLAGEM",
+    "value": "3"
    },
    {
     "file": "src/components/contacts/contactsMotion.ts",
@@ -164969,6 +164978,10 @@
    {
     "file": "src/components/contacts/__tests__/ContactToolbar.test.tsx",
     "name": "oferece os 5 critérios de ordenação"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactToolbar.test.tsx",
+    "name": "Mesclar desabilita acima de 3 selecionados e volta a valer com 3"
    },
    {
     "file": "src/components/contacts/__tests__/ContactToolbar.test.tsx",
@@ -341274,15 +341287,9 @@
   },
   "src/components/contacts/ContactCompareDialog.tsx": {
    "path": "src/components/contacts/ContactCompareDialog.tsx",
-   "lines": 194,
+   "lines": 195,
    "exports": [
     "function ContactCompareDialog"
-   ],
-   "params": [
-    {
-     "name": "MAX_CONTATOS",
-     "value": "3"
-    }
    ],
    "rule_comments": [
     "* Comparar é uma leitura lado a lado: no máximo 3 contatos (a CT-089 aplica o",
@@ -341571,7 +341578,7 @@
   },
   "src/components/contacts/ContactMergeDialog.tsx": {
    "path": "src/components/contacts/ContactMergeDialog.tsx",
-   "lines": 217,
+   "lines": 220,
    "exports": [
     "function ContactMergeDialog"
    ],
@@ -341699,7 +341706,7 @@
   },
   "src/components/contacts/ContactToolbar.tsx": {
    "path": "src/components/contacts/ContactToolbar.tsx",
-   "lines": 408,
+   "lines": 417,
    "exports": [
     "function ContactToolbar"
    ],
@@ -341901,6 +341908,28 @@
     "function regionCoordinates"
    ],
    "doc": "Coordenada aproximada de cada região atendida por um DDD (cidade-sede) e dos países que a lista de contatos reconhece. Fallback para contatos sem coordenada confirmada: `contacts` tem campos de endereço (PR #751) e `latitude`/`longitude` (E42), mas nem todo contato passou pelo autocomplete do cadast …"
+  },
+  "src/components/contacts/contactSelectionLimits.ts": {
+   "path": "src/components/contacts/contactSelectionLimits.ts",
+   "lines": 4,
+   "exports": [
+    "const MAX_CONTATOS_COMPARACAO",
+    "const MAX_CONTATOS_MESCLAGEM"
+   ],
+   "params": [
+    {
+     "name": "MAX_CONTATOS_COMPARACAO",
+     "value": "3"
+    },
+    {
+     "name": "MAX_CONTATOS_MESCLAGEM",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "* Limite de contatos numa leitura/ação múltipla do módulo de contatos. */"
+   ],
+   "doc": "Limite de contatos numa leitura/ação múltipla do módulo de contatos."
   },
   "src/components/contacts/contactTypeConfig.tsx": {
    "path": "src/components/contacts/contactTypeConfig.tsx",
@@ -342891,11 +342920,12 @@
   },
   "src/components/contacts/__tests__/ContactToolbar.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactToolbar.test.tsx",
-   "lines": 122,
+   "lines": 142,
    "is_test": true,
    "tests": [
     "ContactToolbar (etapa 82)",
     "oferece os 5 critérios de ordenação",
+    "Mesclar desabilita acima de 3 selecionados e volta a valer com 3",
     "Comparar só aparece com 2 ou mais selecionados",
     "Filtros alterna o painel e expõe aria-expanded",
     "ContactViewSwitcher (etapa 82)",
@@ -465395,10 +465425,37 @@
   }
  },
  "git": {
-  "sha": "7e05125eb4a53aed0cb11e89684d878c7848fc07",
+  "sha": "a21881527aeecb2dc1e622bd7f73b0b7df80a8e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a2188152",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)",
+    "files": [
+     "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct084.md",
+     "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct085.md",
+     "src/components/contacts/ContactCompareDialog.tsx",
+     "src/components/contacts/ContactMergeDialog.tsx",
+     "src/components/contacts/ContactToolbar.tsx",
+     "src/components/contacts/__tests__/ContactToolbar.test.tsx",
+     "src/components/contacts/contactSelectionLimits.ts"
+    ]
+   },
+   {
+    "sha": "b78c711b",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)",
+    "files": [
+     "docs/pendencias/bundle-secret-guard-pa-s-deploy-092.md",
+     "docs/pendencias/contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md",
+     "docs/pendencias/logs-de-segurana-a-alertas-de-acl-055.md",
+     "docs/pendencias/self-test-hmac-de-webhooks-039.md"
+    ]
+   },
    {
     "sha": "7e05125e",
     "date": "2026-12-13",
@@ -466042,83 +466099,6 @@
      "src/components/talkx/TalkXLiveMonitor.tsx",
      "src/components/talkx/tracking/TalkXHealthCard.tsx"
     ]
-   },
-   {
-    "sha": "b24d53d9",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverifica 29 itens P2 do lote5 (#3814)",
-    "files": [
-     "docs/pendencias/limpeza-de-a-rfa-os-sb98.md",
-     "docs/pendencias/paina-is-crm-no-detalhe-do-contato-c10.md",
-     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-145.md",
-     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-146.md",
-     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-147.md",
-     "docs/pendencias/painel-de-monitoramento-da-distribuia-a-o-e-aler-dist6.md",
-     "docs/pendencias/painel-inteliga-ncia-comercial-briefing-disc-gat-t1.md",
-     "docs/pendencias/payload-de-list-products-30-kb-por-pa-gina-ct73.md",
-     "docs/pendencias/perfil-somente-leitura-sl058.md",
-     "docs/pendencias/pola-tica-d2-sa-dentro-do-zapp-nas-bolhas-do-cha-arqnp3.md",
-     "docs/pendencias/ponderar-por-amostra-dash067.md",
-     "docs/pendencias/pressa-o-de-contato-evo2.md",
-     "docs/pendencias/previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md",
-     "docs/pendencias/prova-de-som-real-audio-volume-em-5-players-e45.md",
-     "docs/pendencias/prova-de-som-real-audio-volume-em-5-players-sl074.md",
-     "docs/pendencias/provedor-whatsapp-cloud-api-oficial-l32.md",
-     "docs/pendencias/quarentena-e2e-formal-e87.md",
-     "docs/pendencias/rail-envios-hoje-7-dias-ct49.md",
-     "docs/pendencias/rate-limit-do-webhook-por-insta-ncia-e33.md",
-     "docs/pendencias/react-hooks-f3.md",
-     "docs/pendencias/recalcular-pa-blico-agendado-f59.md",
-     "docs/pendencias/recomendar-produtos-com-restria-a-es-reais-ia152.md",
-     "docs/pendencias/recuperaa-a-o-de-conhecimento-compartilhada-ia081.md",
-     "docs/pendencias/registrar-envio-como-interaa-a-o-no-singu-f85.md",
-     "docs/pendencias/relata-rio-dashboard-dash086.md",
-     "docs/pendencias/relata-rios-agendados-por-e-mail-l19.md",
-     "docs/pendencias/relata-rios-personalizada-fase7.md",
-     "docs/pendencias/remover-principal-fixo-dos-fluxos-e20.md",
-     "docs/pendencias/replay-integral-verde-ce20.md",
-     "docs/pendencias/replay-integral-verde-me24.md",
-     "docs/pendencias/resumo-de-interaa-a-es-briefing-ct037.md",
-     "docs/pendencias/resumo-de-interaa-a-es-briefing-ct038.md"
-    ]
-   },
-   {
-    "sha": "d0797482",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)",
-    "files": [
-     "docs/pendencias/breadcrumbs-catalog-alerta-no-sentry-ct93.md",
-     "docs/pendencias/canais-instagram-telegram-messenger-webchat-l34.md",
-     "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
-     "docs/pendencias/contraste-no-inbox-7-achados-serious-e98b.md",
-     "docs/pendencias/decisa-o-ta-cnica-de-liberaa-a-o-ia190.md",
-     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
-     "docs/pendencias/edges-health-status-metrics-035.md",
-     "docs/pendencias/edges-health-status-metrics-sl051.md",
-     "docs/pendencias/elegibilidade-a-nica-de-sla-dash051.md",
-     "docs/pendencias/encaminhar-para-grupos-arqnp4.md",
-     "docs/pendencias/ensaio-de-carga-e-ora-amento-ia189.md",
-     "docs/pendencias/escalonamento-e-retorno-ia103.md",
-     "docs/pendencias/espera-transfera-ncia-confera-ncia-sl018.md",
-     "docs/pendencias/estados-contados-unificados-dash025.md",
-     "docs/pendencias/evitar-loops-ia109.md",
-     "docs/pendencias/exportar-pdf-csv-x168.md",
-     "docs/pendencias/extrair-fatos-como-propostas-ia092.md",
-     "docs/pendencias/favoritar-fixar-mensagem-responder-depois-report-r2inb021.md",
-     "docs/pendencias/fechar-escrita-em-department-invites-f35.md",
-     "docs/pendencias/fila-offline-indexeddb-e-throttle-com-dedupe-ent-sl070.md",
-     "docs/pendencias/fila-por-segmento-e-lista-paginada-x058.md",
-     "docs/pendencias/governar-etiquetas-ia101.md",
-     "docs/pendencias/haspermission-no-servidor-l9.md",
-     "docs/pendencias/hista-rico-por-autoria-a-rls-dash014.md",
-     "docs/pendencias/href-sem-validaa-a-o-xss-no-clique-secfrontend02.md",
-     "docs/pendencias/identidades-de-servia-o-pra-prias-ia012.md",
-     "docs/pendencias/ler-hista-rico-antes-de-aceitar-037.md",
-     "docs/pendencias/ler-hista-rico-antes-de-aceitar-046.md",
-     "docs/pendencias/ler-hista-rico-antes-de-aceitar-074.md"
-    ]
    }
   ],
   "hot_files": [
@@ -466151,12 +466131,48 @@
     2
    ],
    [
-    "docs/pendencias/e2e-telefonia-no-ci-t86.md",
-    2
+    "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct084.md",
+    1
    ],
    [
-    "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
-    2
+    "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct085.md",
+    1
+   ],
+   [
+    "src/components/contacts/ContactCompareDialog.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/ContactMergeDialog.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/ContactToolbar.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/__tests__/ContactToolbar.test.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/contactSelectionLimits.ts",
+    1
+   ],
+   [
+    "docs/pendencias/bundle-secret-guard-pa-s-deploy-092.md",
+    1
+   ],
+   [
+    "docs/pendencias/contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md",
+    1
+   ],
+   [
+    "docs/pendencias/logs-de-segurana-a-alertas-de-acl-055.md",
+    1
+   ],
+   [
+    "docs/pendencias/self-test-hmac-de-webhooks-039.md",
+    1
    ],
    [
     "src/components/inbox/copilot/RadarCards.tsx",
@@ -466164,42 +466180,6 @@
    ],
    [
     "src/components/inbox/copilot/RadarPanel.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
-    1
-   ],
-   [
-    "src/data/copilot/winning-plays.ts",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/ChatPanel.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/ForwardMessageDialog.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/ForwardMessageDialog.privacidade.test.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e05125eb4` · branch `main` · 2026-12-13 18:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a21881527a` · branch `main` · 2026-12-13 20:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3835,9 +3835,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ERRO_CONFIG` | `'Não foi possível ler as configurações desta conexão.'` | `src/components/connections/InstanceSettingsDialog.tsx` |
 | `ERRO_PERFIL` | `'Não foi possível ler o perfil desta conexão.'` | `src/components/connections/InstanceSettingsDialog.tsx` |
 | `NOTA_MAX` | `120` | `src/components/contacts/ContactActivityTimeline.tsx` |
-| `MAX_CONTATOS` | `3` | `src/components/contacts/ContactCompareDialog.tsx` |
 | `ADDRESS_SEARCH_TYPES` | `'address,street,place'` | `src/components/contacts/ContactForm.tsx` |
 | `MAX_RECENT` | `5` | `src/components/contacts/ContactSearchWithSuggestions.tsx` |
+| `MAX_CONTATOS_COMPARACAO` | `3` | `src/components/contacts/contactSelectionLimits.ts` |
+| `MAX_CONTATOS_MESCLAGEM` | `3` | `src/components/contacts/contactSelectionLimits.ts` |
 | `CONTACTS_FICHA_DISTANCE` | `12` | `src/components/contacts/contactsMotion.ts` |
 | `COUNT_LABEL` | `'mensagens'` | `src/components/dashboard/ActivityHeatmap.tsx` |
 | `OVERVIEW_TAB` | `'overview'` | `src/components/dashboard/DashboardView.tsx` |
@@ -4078,8 +4079,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MANUAL_SEGMENT_LABEL` | `'Seleção manual'` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
 | `SUMMARY_BUCKET` | `'hour'` | `src/components/talkx/tracking/talkxSentSummary.ts` |
 | `HOUR_MS` | `3` | `src/components/talkx/tracking/talkxSentSummary.ts` |
-| `BUSCA_DEBOUNCE_MS` | `300` | `src/components/team-chat/TeamFilesPanel.tsx` |
-| … +840 linhas — lista completa em `context.json` | | |
+| … +841 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4920,7 +4920,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25011 testes em 2693 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25012 testes em 2693 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5625,6 +5625,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | segunda cópia da regra. Ele devolve `boolean \| null` (`null` = consulta em | `src/components/contacts/contactPermissions.ts` |
 | cópia da regra no cliente (foi assim que "Editar" e "Excluir" divergiram, | `src/components/contacts/contactPermissions.ts` |
 | * Semântica idêntica à série: basta UM selecionado conhecido com permissão para | `src/components/contacts/contactPermissions.ts` |
+| * Limite de contatos numa leitura/ação múltipla do módulo de contatos. */ | `src/components/contacts/contactSelectionLimits.ts` |
 | consulta), só quem a página/filtro atual não tem — nunca refaz a regra de | `src/components/contacts/resolveMergeContacts.ts` |
 | negócio no cliente, só completa o dado que falta. | `src/components/contacts/resolveMergeContacts.ts` |
 | (mesmo predicado de permissão do banco). Contato sem linha na resposta | `src/components/contacts/types.ts` |
@@ -5757,5 +5758,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | `zappMotion` (`deliberate` + `ease.standard`) — o kit não carrega prazo solto. | `src/components/inbox/chat/motion/DrawLine.tsx` |
 | * Prazo do realce, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
-| * Prazo do realce (ms) — encurtado nos testes. */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
-| … +1990 linhas — lista completa em `context.json` | |
+| … +1991 linhas — lista completa em `context.json` | |

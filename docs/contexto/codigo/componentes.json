@@ -2452,7 +2452,7 @@
     "ContactCompareDialog"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 195,
    "dominio": "components/contacts",
    "hooks_locais": [],
    "tabelas": [],
@@ -2705,7 +2705,7 @@
     "ContactMergeDialog"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 220,
    "dominio": "components/contacts",
    "hooks_locais": [],
    "tabelas": [],
@@ -2917,7 +2917,7 @@
     "ContactToolbar"
    ],
    "export_default": null,
-   "linhas": 408,
+   "linhas": 417,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useContactSearchV2",

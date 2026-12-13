@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)",
+   "chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)",
    "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)",
    "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)",
-   "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)",
-   "feat(inbox): avisa antes de reenviar documento do cliente (CV-110) (#3914)",
-   "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)"
+   "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

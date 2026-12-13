@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2601,
- "arestas": 9121,
+ "nos": 2602,
+ "arestas": 9124,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e05125eb4a53aed0cb11e89684d878c7848fc07",
+  "commit": "a21881527aeecb2dc1e622bd7f73b0b7df80a8e3",
   "branch": "main",
-  "data_commit": "2026-12-13T18:46:53Z",
+  "data_commit": "2026-12-13T19:36:04Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a2188152",
+    "data": "2026-12-13",
+    "assunto": "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)"
+   },
+   {
+    "sha": "b78c711b",
+    "data": "2026-12-13",
+    "assunto": "chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)"
+   },
    {
     "sha": "7e05125e",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "ee835bfb",
     "data": "2026-12-11",
     "assunto": "docs(agentes): registra varredura das 15 tabelas sem caller (#3815)"
-   },
-   {
-    "sha": "f9b6349f",
-    "data": "2026-12-11",
-    "assunto": "fix(edge): CORS aceita prévias da equipe Vercel promo-brindes-2027 em vez de juca1 (#3790)"
-   },
-   {
-    "sha": "3f5e389c",
-    "data": "2026-12-11",
-    "assunto": "docs(pendencias): registra o fix da volta dos segmentos (X057/X127) (#3826)"
    }
   ],
-  "arquivos_mudados_7d": 1547,
+  "arquivos_mudados_7d": 1557,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 293
+    "mudancas": 287
    },
    {
     "pasta": "src/components/dashboard",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 154
+    "mudancas": 159
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 36
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "supabase/deployment-manifest.json",
     "mudancas": 36
    },
    {
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15425,
-  "arquivos_codigo": 5603,
-  "linhas_codigo": 1028091,
+  "arquivos_total": 15426,
+  "arquivos_codigo": 5604,
+  "linhas_codigo": 1028128,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2492,
-   "linhas": 420979
+   "arquivos": 2493,
+   "linhas": 421016
   },
   "src/config": {
    "arquivos": 3,
