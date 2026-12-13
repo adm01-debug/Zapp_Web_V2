@@ -1,6 +1,6 @@
 # C-02 — Team Chat: painel de performance
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -38,3 +38,7 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificacao (13/12/2026)
+
+`src/components/team-chat/TeamPerformancePanel.tsx` existe e esta montado no painel: referenciado por `src/components/team-chat/TeamChatPanel.tsx` e coberto por `__tests__/TeamChatPanel.settings-wiring.test.tsx` e `__tests__/TeamChatHeader.performance.test.tsx`. O grafico de participantes vem de `ParticipantStatsGraph.tsx`. Sem mock: as duas pecas leem os dados do painel de time chat em producao.
