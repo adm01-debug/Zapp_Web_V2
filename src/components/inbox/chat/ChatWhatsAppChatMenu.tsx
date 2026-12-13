@@ -34,8 +34,8 @@ export function ChatWhatsAppChatMenu({ instanceName, phone }: ChatWhatsAppChatMe
   const messaging = useEvolutionMessaging(core.callApi, core.withToast);
   const [busy, setBusy] = useState<string | null>(null);
 
-  const run = useCallback(async (key: string, fn: () => Promise<unknown>) => {
-    setBusy(key);
+  const run = useCallback(async (action: string, fn: () => Promise<unknown>) => {
+    setBusy(action);
     try {
       const data = await fn() as { notSupported?: boolean } | null | undefined;
       if (data?.notSupported) {
@@ -46,13 +46,13 @@ export function ChatWhatsAppChatMenu({ instanceName, phone }: ChatWhatsAppChatMe
     } finally {
       setBusy(null);
     }
-  }, [core]);
+  }, []);
 
   const chat = toChatJid(phone);
 
-  const item = (key: string, icon: React.ReactNode, label: string, handler: () => Promise<unknown>) => (
-    <DropdownMenuItem key={key} disabled={busy !== null} onClick={() => void run(key, handler)}>
-      {busy === key ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <span className="mr-2">{icon}</span>}
+  const item = (action: string, icon: React.ReactNode, label: string, handler: () => Promise<unknown>) => (
+    <DropdownMenuItem key={action} disabled={busy !== null} onClick={() => void run(action, handler)}>
+      {busy === action ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <span className="mr-2">{icon}</span>}
       {label}
     </DropdownMenuItem>
   );
