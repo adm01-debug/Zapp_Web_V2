@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useExternalContact360Batch } from '@/hooks/crm/useExternalContact360Batch';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { ScrollToTopButton } from '@/components/ui/scroll-to-top';
@@ -8,6 +8,7 @@ import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnable
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { BulkActionsBar } from '@/components/contacts/BulkActionsBar';
 import { ContactsTitleBar } from './ContactsTitleBar';
+import { ContactsTrashDialog } from './ContactsTrashDialog';
 import { ContactStatsCards } from './ContactStatsCards';
 import { ContactTypeTabs } from './ContactTypeTabs';
 import { ContactMergeDialog } from './ContactMergeDialog';
@@ -62,6 +63,9 @@ export function ContactsView() {
    * vazia = tela atual), para a liberação por partes ser conferida e revertida
    * sem abrir o banco.
    */
+  /** CT-086 — lixeira: restaurar e apagar de vez sem sair do módulo. */
+  const [isTrashOpen, setIsTrashOpen] = useState(false);
+
   const contactsV2 = useContactsV2Flags();
   const areasV2Ligadas = contactsV2AreasLigadas(contactsV2);
 
@@ -201,6 +205,13 @@ export function ContactsView() {
         onAddContact={() => setIsAddDialogOpen(true)}
         onOpenCRM={() => setIsCRMSearchOpen(true)}
         crmIntegrationEnabled={crmIntegrationEnabled}
+        onOpenTrash={() => setIsTrashOpen(true)}
+      />
+
+      <ContactsTrashDialog
+        open={isTrashOpen}
+        onOpenChange={setIsTrashOpen}
+        onChanged={() => { refetch(); invalidateContactAggregates(); }}
       />
 
       {/* ContactDialogs vive fora de qualquer condição de lista vazia/carregamento:
