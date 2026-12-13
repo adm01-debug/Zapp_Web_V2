@@ -1,6 +1,6 @@
 # Q05 — E2E quick-controls-volume.spec.ts (B1–B5)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (reverificado 12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.5 Controles de volume da sidebar (S01–S50) e Volume de mídia (E01–E50)
 
@@ -15,7 +15,7 @@ E2E quick-controls-volume.spec.ts (B1–B5).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Spec novo cobrindo toque, roda, dicas
 - **Existe hoje** (evidência da auditoria): só e2e/media-volume.spec.ts (clique abre painel, persistência)
-- **Falta**: Cobrir toque (B2), roda (B5), dicas (B3)
+- **Falta**: ~~Cobrir toque (B2), roda (B5), dicas (B3)~~ — fechado 12/12/2026: `e2e/quick-controls-volume.spec.ts` tem casos explícitos para B2, B3 e B5.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +38,7 @@ Nenhuma registrada.
 
 - Spec novo cobrindo toque, roda, dicas
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+**IMPLEMENTADO** — `e2e/quick-controls-volume.spec.ts` cobre os cinco bugs: B1 mouse, B2 toque (`page.touchscreen` + `hasTouch`, "B2: no TOQUE o painel abre e NÃO fecha ao soltar o dedo"), B3 dicas nos 6 botões, B4 restauração do volume e B5 roda do mouse ("B5: a roda do mouse só ajusta o volume com o painel ABERTO").
