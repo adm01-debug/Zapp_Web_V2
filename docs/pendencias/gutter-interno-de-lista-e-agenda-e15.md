@@ -1,6 +1,6 @@
 # E15 — Gutter interno de Lista e Agenda
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3517
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3517
   - `src/components/tasks/TasksModule.tsx`: a raiz `tasks-module` aplica o gutter (px-4/pt-2 no celular, `--layout-gutter` a partir de md) e o contêiner rolável dos modos ganhou `pb-4`/`md:pb-[var(--layout-gutter)]`. Cobre cabeçalho, KPIs, toolbar, Lista, Agenda e Quadro (o ViewContainer não envolve views `layout:'full'`).
   - Prova: `src/components/tasks/__tests__/TasksModule.gutter.test.tsx` (falha sem o fix). A linha citada na auditoria (:235) estava defasada; o certo era :321.
   - Fora: conferência visual em navegador (largura do Quadro em 1280/1440 e carrossel em 375px) — NÃO VERIFICADO.
@@ -41,3 +41,7 @@ Nenhuma registrada.
 
 - Com tasks em layout:'full', Lista e Agenda recebem o padding por dentro
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3517) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
