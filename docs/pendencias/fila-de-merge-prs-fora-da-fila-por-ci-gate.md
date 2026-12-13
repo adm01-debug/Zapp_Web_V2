@@ -31,6 +31,22 @@ Nao confundir com o `fila-merge.mjs`: na linha 51 `PASSOU = new Set(['SUCCESS','
 
 Evidencia do destrave (rodada desta auditoria): #3817 tinha os 4 required verdes e estava `BEHIND`; depois de `gh pr update-branch` o head passou a `a3b8100956c` e os 15 checks do novo run entraram na fila, sem nenhuma alteracao de codigo.
 
+### Causa medida, PR por PR (run 49055487806, 04:08 UTC)
+
+As 18 "fora da fila" nao tem uma causa so. Job realmente vermelho dentro do `CI Gate`, lido no run de cada PR:
+
+| PR | Job que derrubou o gate | Causa exata | O que destrava |
+|---|---|---|---|
+| #3882 | `Node CI Scripts` | `Deployment manifest is stale: supabase/deployment-manifest.json` | `node scripts/edge-deploy/generate-manifest.mjs` e commitar no branch da PR |
+| #3873 | `Node CI Scripts` | `docs/talkx/ESTADOS.md` nao bate com o codigo (`assert` do `scripts/talkx/gen-estados.mjs --check`) | `node scripts/talkx/gen-estados.mjs` e commitar |
+| #3852 | `Node CI Scripts` | mesmo `docs/talkx/ESTADOS.md` (linhas de `TalkXSuppression.tsx` 727/729 -> 754/756) | idem |
+| #3876 | `Lint ratchet` | divida nova de lint nos arquivos da PR | corrigir o aviso ou justificar no baseline |
+| #3794 | `Build` (CANCELLED) | run cancelado por push posterior; gate le `cancelled` != `success` | `gh pr update-branch` (run limpo) |
+| #3866 | `Unit Tests (1/3)` e `(3/3)` + `E2E` | falha real de teste, nao cancelamento | ler o teste e corrigir |
+| #3902, #3896, #3895, #3894, #3892, #3869, #3842, #3835, #3832, #3820, #3813, #3807 | nenhum | estavam em voo/aguardando no momento da medicao | nada; a fila processa |
+
+Licao que vale para toda PR de edge ou Talk X: **artefato gerado e check obrigatorio**. Duas das seis falhas sao apenas arquivo gerado desatualizado (`deployment-manifest.json`, `docs/talkx/ESTADOS.md`), e o agente que abriu a PR nao rodou o gerador. Antes de abrir PR que toca `supabase/functions/**` ou `src/components/talkx/**`, rodar os dois geradores.
+
 ### Causa 2: contrato de workflow desatualizado (falha real)
 
 #3867 falha em `scripts/ci/e2e-isolated-workflow.unit.mjs:189` (e no gemeo `e2e-isolated-legacy-workflow.unit.mjs:150`):
