@@ -2,6 +2,7 @@
 
 - **Estado**: NÃO IMPLEMENTADO
 - **Em andamento**: PR #3937 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.2 Fusão Quadro→Tarefas (50)
 
@@ -18,6 +19,19 @@ Preset órfão "Pipeline vazio/Criar Deal" e placeholder da paleta.
 - **Existe hoje** (evidência da auditoria): Preset ainda presente (src/components/ui/EmptyState.tsx:70-76); placeholder "ex: pipeline, chatbot" (src/components/CommandPalette.tsx:97)
 - **Falta**: Remover e trocar
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Entrega (13/12/2026)
+
+- **Preset pipeline**: já tinha saído de emptyStateConfigs antes desta rodada; o contrato de variant tem
+  teste (src/components/ui/__tests__/EmptyState.test.tsx) que impede a volta em tempo de compilação.
+- **Placeholder da paleta**: antes dizia apenas Buscar ou digitar comando ... (⌘K), sem exemplo nenhum,
+  então o usuário nao sabia que podia buscar por módulo. Agora diz
+  Buscar ou digitar comando… (ex: tarefas, chatbot) · ⌘K
+  em src/components/keyboard/CommandPaletteHost.tsx, que é onde o placeholder realmente aparece.
+- O CommandPalette legado (src/components/CommandPalette.tsx) tinha o texto certo mas nunca foi montado;
+  o histórico dos órfãos fica em docs/pendencias/_orfaos-veredictos.md.
+- Guardado de propósito: o prefixo Buscar ou digitar comando e o que paleta-unica, command-palette* e
+  MobileShellSearch usam para localizar o campo nos testes.
 
 ## Camadas afetadas
 
