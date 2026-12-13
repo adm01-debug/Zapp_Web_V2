@@ -81,3 +81,51 @@ conhecida, nao como pendencia.
 - Artefatos: `git cat-file` de cada caminho citado contra `origin/main`.
 - Banco: Management API do projeto `tnnnlkbymytvtqngbbqh` (`pg_proc`, `pg_trigger`, `cron.job`,
   `information_schema.tables`).
+
+## Rodada 13/12/2026 (noite) ? o que estava marcado como aberto e ja estava entregue
+
+### DASH-025 (fechado)
+
+`dashboard_contact_counts.myActive` usa `conversation_status = 'open'` na versao vigente em producao,
+a migration `20261209040000` consta aplicada e o guard `scripts/ci/dashboard-contact-counts-myactive.unit.mjs`
+passa `2/2` na `main`. Rodando o RPC sob claims de staff: 31 com o predicado regredido, 29 com `= 'open'`
+? as exatamente 2 conversas atribuidas com `resolved` que nao devem entrar em "Minhas ativas".
+Card passa a IMPLEMENTADO na PR #3971.
+
+### CE-35 (ja entregue ? prova no card e aqui)
+
+- `cron.job` de producao tem o job `ce35-ops-alertas`;
+- `public.ops_alert_check()` e `public.ops_health_snapshot()` existem em `pg_proc`;
+- 1 linha real em `public.warroom_alerts` com `dedupe_key like 'ops:%'` ? o detector ja disparou;
+- a UI nao precisa de painel novo: a War Room ja le `warroom_alerts`.
+
+O card continua sendo tratado pela PR #3844 (de outro agente); por isso esta prova ficou aqui, e nao no card.
+
+### Os 63 cards abertos com re-verificacao de 10/12/2026
+
+Sao os que o ledger afirma terem sido reconferidos contra a `main` ? sao a lista confiavel de trabalho
+aberto de verdade (58 P2, 5 P1). Cada um traz no proprio card a lente que o re-verificou e o motivo do
+gap. Nenhum deles e "card velho": se o texto diz PARCIAL/N?O IMPLEMENTADO, o gap foi conferido em 10/12.
+
+## Produção: o site canonico esta pausado (achado desta rodada)
+
+- `https://zapp-web-v2.vercel.app` responde **HTTP 503** com `x-vercel-error: DEPLOYMENT_PAUSED`
+  (corpo: `The deployment is currently unavailable / DEPLOYMENT_PAUSED`) ? para a raiz e para `/version.json`.
+- `docs/DEPLOYMENT.md` declara esse dominio como **produção canonica** (branch `main`).
+- O workflow `Front release targets (V2/V3)` falha em **todas** as execucoes recentes exatamente nesse job
+  (`V2 ? alias Vercel`, 30 tentativas a cada 10 s, ultima leitura HTTP 503); o job `V3 ? dominio principal`
+  passa.
+- `https://zappweb.app.br` responde 200, mas o `version.json` dele traz `gitSha 7d08976c` com
+  `builtAt 2026-12-01` ? esse SHA **nao pertence** ao repositorio `Zapp_Web_V2` (`git log` responde
+  "not our ref"), logo e outro app (V3/Lovable), nao a producao canonica.
+
+Consequencia: nada do que foi mergeado depois do pause esta no ar no dominio canonico. Despausar o projeto
+`zapp_web_v2` (team `juca1`) depende da conta da Vercel ? nao ha token Vercel nas credenciais locais.
+
+## Fila do Actions (bloqueia merge de toda PR, inclusive as de documentação)
+
+- `CI/CD Pipeline` fica `queued` por mais de 1h40 por branch; `Contexto para agentes de IA` idem.
+- Jobs leves concluem normalmente no mesmo periodo (`DB Guard (offline)` sucesso, `Automação local` sucesso),
+  ou seja: o problema nao e cota de minutos nem repo privado parado ? e a fila/concorrencia dos jobs pesados.
+- Efeito pratico: os 4 required checks nunca aparecem nas PRs e todas ficam `BLOCKED` mesmo com
+  `mergeable: MERGEABLE`.
