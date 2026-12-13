@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d7d93cb13a6f5d3516c6666d1909ca75dab12ae",
+  "sha": "15c0282040d114174e075203d965975f79060296",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-13 16:31 UTC",
-  "files_total": 15270,
-  "code_files": 8754,
-  "code_lines": 1322813
+  "generated_at": "2026-12-13 17:16 UTC",
+  "files_total": 15271,
+  "code_files": 8755,
+  "code_lines": 1322918
  },
  "version": "1.3.2",
- "facts_hash": "783d76506195e24c",
+ "facts_hash": "1e2f29559955b480",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3182,
-   ".tsx": 2699,
+   ".tsx": 2700,
    ".ts": 2234,
    ".mjs": 512,
    ".py": 125,
@@ -80398,7 +80398,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2490,
+  "components_count": 2491,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84204,8 +84204,8 @@
   },
   {
    "module": "src/components",
-   "files": 2488,
-   "lines": 420182,
+   "files": 2489,
+   "lines": 420287,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -107547,10 +107547,6 @@
    {
     "file": "src/components/copilot/RadarPhase8to15Panel.tsx",
     "text": "Prazo de entrega */}"
-   },
-   {
-    "file": "src/components/copilot/RadarPhase9Panel.tsx",
-    "text": "* Painel RADAR da Fase 9: catálogo, prazo reverso, orçamento, frete, upsell, kits, mockup."
    },
    {
     "file": "src/components/copilot/SpeedToLeadAlert.tsx",
@@ -165993,6 +165989,50 @@
     "name": "falha da edge vira alerta na tela, sem derrubar o painel"
    },
    {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "CV-089 — kit por ocasião"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "sem ocasião nem produto na conversa não mostra o cartão"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "ocasião corporativa mostra o kit e manda o script para o rascunho"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "o ✕ do cartão esconde o kit"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "CV-090 — gatilho de mockup"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "pedido explícito de mockup mostra o cartão e oferece o script"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "conversa sem sinal de visualização não mostra o cartão"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "sem sinal nenhum o painel não ocupa espaço"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "não renderiza nada"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "upsell não vive mais aqui (evita cartão duplicado)"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    "name": "menção a produto não gera cartão de upsell neste painel"
+   },
+   {
     "file": "src/components/crm360/__tests__/CRM360ExplorerView.carregando.test.tsx",
     "name": "CRM360ExplorerView — checagem de permissão"
    },
@@ -176115,6 +176155,26 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
     "name": "sem mensagens do cliente o painel não exibe cards de objeção"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+    "name": "ChatInputArea — painel RADAR fase 9 (CV-089/CV-090)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+    "name": "exibe o kit por ocasião quando a conversa cita o evento (CV-089)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+    "name": "exibe o gatilho de mockup quando o cliente pede para ver como fica (CV-090)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+    "name": "no mobile os dois cartões da fase 9 não aparecem"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+    "name": "o cartão de upsell aparece uma única vez (o da fase 9 saiu)"
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx",
@@ -343351,15 +343411,12 @@
   },
   "src/components/copilot/RadarPhase9Panel.tsx": {
    "path": "src/components/copilot/RadarPhase9Panel.tsx",
-   "lines": 110,
+   "lines": 84,
    "exports": [
     "interface RadarPhase9PanelProps",
     "function RadarPhase9Panel"
    ],
-   "rule_comments": [
-    "* Painel RADAR da Fase 9: catálogo, prazo reverso, orçamento, frete, upsell, kits, mockup."
-   ],
-   "doc": "CV-081-090 — RadarPhase9Panel Painel RADAR da Fase 9: catálogo, prazo reverso, orçamento, frete, upsell, kits, mockup."
+   "doc": "CV-089 / CV-090 — RadarPhase9Panel Painel RADAR da Fase 9 montado pelo `ChatInputArea`: kit por ocasião (CV-089) e gatilho de mockup (CV-090). O cartão de upsell NÃO vive aqui — quem o mostra é o `RadarPhase8to15Panel` (UpsellCard), montado no mesmo input; manter os dois faria o mesmo cartão aparece …"
   },
   "src/components/copilot/SmartTemplates.tsx": {
    "path": "src/components/copilot/SmartTemplates.tsx",
@@ -343563,6 +343620,28 @@
     "com mensagem do cliente o card aparece e NÃO chama a IA sozinho",
     "o clique chama a edge com a mensagem do cliente e o resultado vai para o rascunho",
     "falha da edge vira alerta na tela, sem derrubar o painel"
+   ]
+  },
+  "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx": {
+   "path": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "rule_comments": [
+    "montado em lugar nenhum. Aqui os hooks são os REAIS (regra local, sem rede)."
+   ],
+   "doc": "CV-089 / CV-090 — os dois cartões do `RadarPhase9Panel` (kit por ocasião e gatilho de mockup) existiam no código e não chegavam à tela: o painel não era montado em lugar nenhum. Aqui os hooks são os REAIS (regra local, sem rede).",
+   "tests": [
+    "CV-089 — kit por ocasião",
+    "sem ocasião nem produto na conversa não mostra o cartão",
+    "ocasião corporativa mostra o kit e manda o script para o rascunho",
+    "o ✕ do cartão esconde o kit",
+    "CV-090 — gatilho de mockup",
+    "pedido explícito de mockup mostra o cartão e oferece o script",
+    "conversa sem sinal de visualização não mostra o cartão",
+    "sem sinal nenhum o painel não ocupa espaço",
+    "não renderiza nada",
+    "upsell não vive mais aqui (evita cartão duplicado)",
+    "menção a produto não gera cartão de upsell neste painel"
    ]
   },
   "src/components/crm360/CRM360ExplorerView.tsx": {
@@ -353692,7 +353771,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 469,
+   "lines": 480,
    "exports": [
     "function ChatInputArea"
    ],
@@ -354837,7 +354916,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
-   "lines": 193,
+   "lines": 227,
    "is_test": true,
    "rule_comments": [
     "── Mocks idênticos ao ChatInputArea.limite-enter.test.tsx ──────────────────",
@@ -354848,7 +354927,12 @@
     "ChatInputArea — painel RADAR fases 8-15 (CV-071..150)",
     "exibe card de Objeção quando a última mensagem do cliente contém ",
     "no mobile (< 768 px) o painel não aparece",
-    "sem mensagens do cliente o painel não exibe cards de objeção"
+    "sem mensagens do cliente o painel não exibe cards de objeção",
+    "ChatInputArea — painel RADAR fase 9 (CV-089/CV-090)",
+    "exibe o kit por ocasião quando a conversa cita o evento (CV-089)",
+    "exibe o gatilho de mockup quando o cliente pede para ver como fica (CV-090)",
+    "no mobile os dois cartões da fase 9 não aparecem",
+    "o cartão de upsell aparece uma única vez (o da fase 9 saiu)"
    ]
   },
   "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx": {
@@ -465176,10 +465260,22 @@
   }
  },
  "git": {
-  "sha": "4d7d93cb13a6f5d3516c6666d1909ca75dab12ae",
+  "sha": "15c0282040d114174e075203d965975f79060296",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "15c02820",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)",
+    "files": [
+     "src/components/copilot/RadarPhase9Panel.tsx",
+     "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx"
+    ]
+   },
    {
     "sha": "4d7d93cb",
     "date": "2026-12-13",
@@ -465900,16 +465996,6 @@
      "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md",
      "playwright.config.ts"
     ]
-   },
-   {
-    "sha": "2e6be5d6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)",
-    "files": [
-     "docs/dashboard/README.md",
-     "docs/pendencias/controle-no-servidor-das-abas-gerenciais-dash012.md"
-    ]
    }
   ],
   "hot_files": [
@@ -465920,6 +466006,10 @@
    [
     "playwright.config.ts",
     3
+   ],
+   [
+    "src/components/inbox/chat/ChatInputArea.tsx",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -465958,6 +466048,18 @@
     2
    ],
    [
+    "src/components/copilot/RadarPhase9Panel.tsx",
+    1
+   ],
+   [
+    "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+    1
+   ],
+   [
     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
     1
    ],
@@ -465975,22 +466077,6 @@
    ],
    [
     "src/components/contacts/ContactsView.tsx",
-    1
-   ],
-   [
-    "src/hooks/contacts/useContactsTrash.ts",
-    1
-   ],
-   [
-    "src/services/__tests__/contactTrash.service.test.ts",
-    1
-   ],
-   [
-    "src/services/contactTrash.service.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
     1
    ]
   ]

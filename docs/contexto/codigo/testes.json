@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3091,
+ "total": 3092,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2783
+  "unit": 2784
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2328
+   "arquivos": 2329
   },
   {
    "padrao": "outro",
@@ -6222,6 +6222,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/components/copilot/RadarPhase9Panel.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/components/crm360/__tests__/CompanyFormDialog.cnpj.test.tsx",
    "tipo": "unit",
    "linhas": 129,
@@ -9302,7 +9311,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
    "tipo": "unit",
-   "linhas": 193,
+   "linhas": 227,
    "testa": [
     "src/components/inbox/FileUploader.tsx",
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -9310,7 +9319,7 @@
     "src/components/ui/tooltip.tsx",
     "src/types/chat.ts"
    ],
-   "casos": 3
+   "casos": 7
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx",
@@ -28480,6 +28489,7 @@
   "src/components/copilot/QuoteDraftCard.tsx": 1,
   "src/components/copilot/RadarLearningPanel.tsx": 1,
   "src/components/copilot/RadarPhase8to15Panel.tsx": 2,
+  "src/components/copilot/RadarPhase9Panel.tsx": 1,
   "src/components/crm360/CRM360ExplorerView.tsx": 3,
   "src/components/crm360/CRM360StatsCards.tsx": 1,
   "src/components/crm360/CompanyFormDialog.tsx": 3,

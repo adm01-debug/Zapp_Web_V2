@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2328)",
+   "co-localizado (__tests__) (2329)",
    "outro (267)",
    "co-localizado (*.test) (221)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)",
    "feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)",
    "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)",
    "test(e2e): nomeia o componente no ruido de console do render (#3836)",
-   "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)",
-   "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)"
+   "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

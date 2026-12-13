@@ -3355,16 +3355,15 @@
     "RadarPhase9PanelProps"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 84,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useMockupTrigger",
-    "useOccasionKits",
-    "useUpsellSuggestion"
+    "useOccasionKits"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -5701,7 +5700,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 469,
+   "linhas": 480,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",

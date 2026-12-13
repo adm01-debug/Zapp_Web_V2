@@ -1803,7 +1803,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1801
+   "arquivos_puxados": 1802
   },
   {
    "protegida": false,
@@ -3131,7 +3131,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 532
+   "arquivos_puxados": 533
   },
   {
    "protegida": false,
@@ -6856,7 +6856,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 763
+   "arquivos_puxados": 764
   },
   {
    "id": "integrations",
@@ -7908,7 +7908,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 567
+   "arquivos_puxados": 568
   },
   {
    "id": "omnichannel",
@@ -11182,7 +11182,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1704
+   "arquivos_puxados": 1705
   },
   {
    "id": "team-chat",

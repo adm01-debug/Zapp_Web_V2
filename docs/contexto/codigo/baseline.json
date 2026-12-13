@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d7d93cb13a6f5d3516c6666d1909ca75dab12ae",
+  "commit": "15c0282040d114174e075203d965975f79060296",
   "branch": "main",
-  "data_commit": "2026-12-13T15:33:15Z",
+  "data_commit": "2026-12-13T16:37:02Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "15c02820",
+    "data": "2026-12-13",
+    "assunto": "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)"
+   },
    {
     "sha": "4d7d93cb",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "d0797482",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): reverifica 29 itens P2 do lote3 (#3811)"
-   },
-   {
-    "sha": "b04e1a65",
-    "data": "2026-12-11",
-    "assunto": "docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)"
    }
   ],
-  "arquivos_mudados_7d": 1542,
+  "arquivos_mudados_7d": 1544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 864
+    "mudancas": 866
    },
    {
     "pasta": "src/components/talkx",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/hooks/analytics/useAIStats.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15421,
-  "arquivos_codigo": 5599,
-  "linhas_codigo": 1027228,
+  "arquivos_total": 15422,
+  "arquivos_codigo": 5600,
+  "linhas_codigo": 1027333,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 239,
   "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3091,
+  "testes": 3092,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4019
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2488,
-   "linhas": 420182
+   "arquivos": 2489,
+   "linhas": 420287
   },
   "src/config": {
    "arquivos": 3,
