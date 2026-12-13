@@ -344,6 +344,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
       // mensagem de resultado é texto puro.
       const rows = (data ?? []) as {
         id: string; sender_id: string; content: string; created_at: string; sender_name: string | null;
+        snippet?: string | null;
       }[];
       setServerSearch({
         conversationId,
@@ -352,7 +353,9 @@ export function useTeamChatPanel(conversation: TeamConversation) {
           id: row.id,
           conversation_id: conversationId,
           sender_id: row.sender_id,
-          content: row.content,
+          // A7B — o servidor devolve o trecho em volta do termo (mensagem longa
+          // não cabe na linha). `?? content` cobre base sem a migration aplicada.
+          content: row.snippet ?? row.content,
           message_type: 'text',
           media_url: null,
           media_type: null,
