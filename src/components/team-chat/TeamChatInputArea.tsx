@@ -7,7 +7,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { RichTextToolbar, RichTextToggle } from '@/components/inbox/chat/RichTextToolbar';
 import { AIRewriteButton } from '@/components/inbox/chat/AIRewriteButton';
 import { TextToAudioButton } from '@/components/inbox/TextToAudioButton';
-import { MentionAutocomplete, useMentions } from '@/components/inbox/chat/MentionAutocomplete';
+import { MentionAutocomplete } from '@/components/inbox/chat/MentionAutocomplete';
+import { useMentions, mencionadosNoTexto } from '@/components/inbox/chat/mentions';
 import { MarkdownPreview } from '@/components/inbox/chat/MarkdownPreview';
 import { StickerPicker } from '@/components/inbox/StickerPicker';
 import { AudioMemePicker } from '@/components/inbox/AudioMemePicker';
@@ -28,7 +29,8 @@ interface TeamChatInputAreaProps {
   replyTo: TeamMessage | null;
   isRecordingAudio: boolean;
   isPending: boolean;
-  onSend: () => void;
+  /** Recebe os ids de quem foi mencionado (F-86/TC-79); o rotulo "@Nome" sozinho nao notifica. */
+  onSend: (mentionedProfileIds?: string[]) => void;
   onCancelReply: () => void;
   onRecordToggle: () => void;
   /** Caminho do áudio gravado (bucket privado): o VoiceChangerPicker entrega o
@@ -52,7 +54,7 @@ export function TeamChatInputArea({
   const isMobile = useIsMobile();
 
   const draft = useTeamChatDraft({ conversationId, text, setText, onFileSent });
-  const { isOpen: mentionOpen, cursorPos: mentionCursorPos, checkForMention, handleSelect: handleMentionSelect, close: closeMention } = useMentions(textareaRef);
+  const { isOpen: mentionOpen, cursorPos: mentionCursorPos, checkForMention, handleSelect: handleMentionSelect, close: closeMention, mentioned, resetMentions } = useMentions(textareaRef);
 
   // Auto-grow textarea
   useEffect(() => {
@@ -66,14 +68,18 @@ export function TeamChatInputArea({
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendWithAnimation(); }
   };
 
+  const { hasText: hasDraftText, isOverLimit: isDraftOverLimit, clearDraft } = draft;
+
   const handleSendWithAnimation = useCallback(() => {
-    if (!draft.hasText || draft.isOverLimit || isPending) return;
+    if (!hasDraftText || isDraftOverLimit || isPending) return;
     setSendAnimation(true);
-    draft.clearDraft();
+    clearDraft();
     if (isMobile && navigator.vibrate) navigator.vibrate(50);
-    onSend();
+    // Quem apagou o "@Nome" do texto nao entra: a mencao tem que estar escrita para valer.
+    onSend(mencionadosNoTexto(text, mentioned));
+    resetMentions();
     setTimeout(() => setSendAnimation(false), 400);
-  }, [draft.hasText, draft.isOverLimit, isPending, isMobile, onSend, draft.clearDraft]);
+  }, [hasDraftText, isDraftOverLimit, clearDraft, isPending, isMobile, onSend, text, mentioned, resetMentions]);
 
   const handleVoiceDictation = useCallback((transcript: string) => {
     setText(text ? `${text} ${transcript}` : transcript);
@@ -135,7 +141,7 @@ export function TeamChatInputArea({
           </Popover>
 
           <div className="flex-1 min-w-0 relative">
-            <MentionAutocomplete inputValue={text} cursorPosition={mentionCursorPos} onSelect={handleMentionSelect} onClose={closeMention} isOpen={mentionOpen} />
+            <MentionAutocomplete inputValue={text} cursorPosition={mentionCursorPos} onSelect={handleMentionSelect} onClose={closeMention} isOpen={mentionOpen} conversationId={conversationId} />
             <textarea ref={textareaRef} value={text}
               onChange={(e) => { setText(e.target.value); checkForMention(e.target.value, e.target.selectionStart ?? 0); }}
               onKeyDown={handleKeyDown} onPaste={draft.handlePaste}
