@@ -28,7 +28,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { rpc: rpcMock },
 }));
 
-import { MentionAutocomplete, useMentions } from '../MentionAutocomplete';
+import { MentionAutocomplete } from '../MentionAutocomplete';
+import { useMentions } from '../mentions';
 
 const AGENTS = [
   { id: '1', name: 'Maria Silva', email: 'maria@promobrindes.com.br', avatar_url: null },
