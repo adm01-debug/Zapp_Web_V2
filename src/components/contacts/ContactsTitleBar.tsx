@@ -1,4 +1,4 @@
-import { Database, ContactRound, UserPlus, Sparkles } from 'lucide-react';
+import { Database, ContactRound, UserPlus, Sparkles, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useContactSource } from '@/hooks/contacts/useContactSource';
 
@@ -6,6 +6,8 @@ interface ContactsTitleBarProps {
   onAddContact: () => void;
   onOpenCRM: () => void;
   crmIntegrationEnabled: boolean;
+  /** CT-086 -- abre a lixeira. Ausente para quem nao e admin/supervisor. */
+  onOpenTrash?: () => void;
 }
 
 /**
@@ -21,7 +23,7 @@ interface ContactsTitleBarProps {
  * único e `sr-only` (o título visual é `aria-hidden`, para não duplicar o anúncio).
  */
 export function ContactsTitleBar({
-  onAddContact, onOpenCRM, crmIntegrationEnabled,
+  onAddContact, onOpenCRM, crmIntegrationEnabled, onOpenTrash,
 }: ContactsTitleBarProps) {
   const source = useContactSource();
 
@@ -50,6 +52,18 @@ export function ContactsTitleBar({
             <strong className="text-xs font-medium text-foreground">{source.label}</strong>
           </span>
         </span>
+
+        {onOpenTrash && (
+          <Button
+            onClick={onOpenTrash}
+            variant="outline"
+            className="h-10 rounded-lg text-sm font-medium gap-2"
+            title="Contatos excluidos que podem ser restaurados"
+          >
+            <Trash2 className="w-[18px] h-[18px]" />
+            Lixeira
+          </Button>
+        )}
 
         <Button
           onClick={onAddContact}

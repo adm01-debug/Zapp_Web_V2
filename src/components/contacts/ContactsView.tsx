@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useExternalContact360Batch } from '@/hooks/crm/useExternalContact360Batch';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { ScrollToTopButton } from '@/components/ui/scroll-to-top';
@@ -13,6 +13,7 @@ import { ContactTypeTabs } from './ContactTypeTabs';
 import { ContactMergeDialog } from './ContactMergeDialog';
 import { ContactCompareDialog } from './ContactCompareDialog';
 import { ContactBulkTagDialog } from './ContactBulkTagDialog';
+import { ContactTrashDialog } from './ContactTrashDialog';
 import { ContactDialogs } from './ContactDialogs';
 import { ContactToolbar } from './ContactToolbar';
 import { ContactDetailPanel } from './ContactDetailPanel';
@@ -175,6 +176,8 @@ export function ContactsView() {
    */
   const adminAccess = useCRMAdminAccess();
   const canMerge = canMergeContacts(adminAccess);
+  /** CT-086 -- lixeira de contatos: admin/supervisor restaura o que foi excluido. */
+  const [isTrashOpen, setIsTrashOpen] = useState(false);
 
   /**
    * "Mesclar" resolve os 2 selecionados PELO ID, não pela página atual:
@@ -201,6 +204,7 @@ export function ContactsView() {
         onAddContact={() => setIsAddDialogOpen(true)}
         onOpenCRM={() => setIsCRMSearchOpen(true)}
         crmIntegrationEnabled={crmIntegrationEnabled}
+        onOpenTrash={adminAccess === true ? () => setIsTrashOpen(true) : undefined}
       />
 
       {/* ContactDialogs vive fora de qualquer condição de lista vazia/carregamento:
@@ -226,6 +230,11 @@ export function ContactsView() {
           onMergeComplete={() => { setSelectedIds([]); refetch(); invalidateContactAggregates(); }}
         />
       )}
+      <ContactTrashDialog
+        open={isTrashOpen}
+        onOpenChange={setIsTrashOpen}
+        onRestored={() => { refetch(); invalidateContactAggregates(); }}
+      />
       <ContactCompareDialog
         open={isCompareOpen} onOpenChange={setIsCompareOpen}
         contacts={filteredContacts.filter(c => selectedIds.includes(c.id))}

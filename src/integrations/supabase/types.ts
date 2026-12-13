@@ -14257,6 +14257,23 @@ export type Database = {
       decrypt_gmail_token: { Args: { p_encrypted: string }; Returns: string }
       delete_contact: { Args: { p_id: string }; Returns: string }
       delete_contacts: { Args: { p_ids: string[] }; Returns: number }
+      list_deleted_contacts: {
+        Args: { p_search?: string | null; p_limit?: number; p_offset?: number }
+        Returns: {
+          id: string
+          name: string
+          phone: string
+          email: string | null
+          contact_type: string | null
+          company: string | null
+          assigned_to: string | null
+          queue_id: string | null
+          avatar_url: string | null
+          deleted_at: string
+          deleted_by: string | null
+          deleted_by_name: string | null
+        }[]
+      }
       delete_department: {
         Args: { p_department_id: string; p_move_to?: string }
         Returns: Json
@@ -14266,6 +14283,8 @@ export type Database = {
         Returns: string
       }
       delete_talkx_template: { Args: { p_template_id: string }; Returns: Json }
+      restore_contact: { Args: { p_id: string }; Returns: string }
+      restore_contacts: { Args: { p_ids: string[] }; Returns: number }
       delivery_stats: {
         Args: { p_contact_id: string; p_hours?: number }
         Returns: Json

@@ -1485,6 +1485,16 @@ jobs:
           MAPA_F1_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/mapa-f1-address-contract.test.sh
 
+      # CT-086 (lixeira de contatos): a migration nasce junto com o passo que a prova num
+      # PostgreSQL 17 descartavel -- RED antes do arquivo (funcoes ausentes), GREEN depois,
+      # ACL (anon/PUBLIC fora), teto de paginacao, paridade de permissao com `delete_contact`
+      # e reaplicacao. Sem este passo o teste .test.sh ficaria orfao (check-test-inventory.mjs).
+      - name: Provar restaurar e listar a lixeira de contatos (CT-086)
+        env:
+          CT086_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ct086-contact-trash.test.sh
+
       # E50 (auditoria de GitHub Actions, 2026-10-02): promove 3 testes que estavam
       # na ALLOWLIST de check-test-inventory.mjs para passos efetivos do db-guard.
       # Todos iniciam containers Docker próprios (docker run -d) e são incompatíveis

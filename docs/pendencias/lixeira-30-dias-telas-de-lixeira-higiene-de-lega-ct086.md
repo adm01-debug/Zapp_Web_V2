@@ -1,6 +1,6 @@
 # CT-086 — Lixeira 30 dias + telas de lixeira/higiene de legados
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (restaurar + listar; expurgo de 30 dias segue como decisão do dono)
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -38,3 +38,31 @@ Banco local
 
 - Admin restaura/apaga de vez
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Entrega (13/12/2026)
+
+O que existia: só `delete_contact` / `delete_contacts` (soft delete). Nenhum caminho de volta.
+
+O que foi entregue (`supabase/migrations/20261213120000_ct086_lixeira_restaurar_contato.sql`):
+
+| Peça | O que faz |
+|---|---|
+| `restore_contact(p_id uuid)` | desfaz o soft delete de um contato; recusa contato ativo, inexistente ou fora do alcance |
+| `restore_contacts(p_ids uuid[])` | o mesmo em lote; devolve quantas linhas voltaram |
+| `list_deleted_contacts(p_search, p_limit, p_offset)` | lixeira paginada (admin/supervisor) com `deleted_at` e quem excluiu |
+
+Permissão: **a mesma do delete** — `can_edit_contact` com os parâmetros hoisted da versão vigente. Quem podia excluir pode restaurar; ninguém ganha alcance novo. `list_deleted_contacts` é `SECURITY DEFINER` porque a policy de SELECT de `contacts` esconde `deleted_at IS NOT NULL` (sem isso a lixeira viria sempre vazia). `anon` e `PUBLIC` ficam sem `EXECUTE`.
+
+UI: botão **Lixeira** na barra de título de Contatos (só admin/supervisor), diálogo com busca, seleção múltipla, restaurar por linha e restaurar todos; ao restaurar, a lista de contatos e os agregados são refeitos. Arquivos: `src/hooks/crm/useContactTrash.ts`, `src/components/contacts/ContactTrashDialog.tsx`, `ContactsTitleBar.tsx`, `ContactsView.tsx`, `src/integrations/supabase/types.ts`.
+
+Evidência executada:
+- `bunx vitest run src/hooks/crm/__tests__/useContactTrash.test.tsx` → 5/5 verdes
+- `bunx vitest run src/components/contacts/__tests__/ContactTrashDialog.test.tsx` → 3/3 verdes
+- `bunx vitest run src/components/contacts` → 68 arquivos / 486 testes verdes
+- `bunx tsc -b --force` → sem `error TS`
+- `bash scripts/db-audit/ct086-contact-trash.test.sh` (PostgreSQL 17 descartável, arquivo real da migration) → 31 asserções verdes: RED→GREEN, ACL, teto de paginação, paridade de permissão com o delete, reaplicação
+- `node scripts/ci/lint-ratchet.mjs` → 0 dívida nova; `actionlint` no `db-guard.yml` → OK; `check-test-inventory.mjs` → OK
+
+Nada nesta entrega apaga dado: restaurar apenas zera `deleted_at` (contato, mensagens e histórico ficam). As linhas derivadas de copilot que o delete vigente remove não voltam, são recalculadas pelos jobs.
+
+**Continua como decisão do dono** (não implementado, de propósito): expurgo definitivo aos 30 dias (prazo exato, quem pode apagar de vez, o que fazer com mensagens/arquivos do contato expurgado). Sem esse desenho, qualquer expurgo automático destruiria dado de forma irreversível — por isso a migration não inclui nenhuma rotina de purga.
