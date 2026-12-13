@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4a000ed14743214d275feb140947ea6b92e34500",
+  "sha": "ec45c84682b0ef2888a74dd843752e0f9fc56174",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-12 18:34 UTC",
-  "files_total": 15261,
-  "code_files": 8745,
-  "code_lines": 1321789
+  "generated_at": "2026-12-13 00:18 UTC",
+  "files_total": 15265,
+  "code_files": 8749,
+  "code_lines": 1322209
  },
  "version": "1.3.2",
- "facts_hash": "949db872704b5a9b",
+ "facts_hash": "076469b7a048c32b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3180,
-   ".tsx": 2696,
-   ".ts": 2230,
+   ".sql": 3181,
+   ".tsx": 2698,
+   ".ts": 2231,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -19661,6 +19661,51 @@
     "comment": "L-39: codigos de backup do 2FA (bcrypt). Acesso somente pelas RPCs mfa_gerar_codigos_backup / mfa_consumir_codigo_backup / mfa_backup_restantes.",
     "origin": "migration"
    },
+   "team_message_mentions": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+     },
+     {
+      "name": "message_id",
+      "type": "uuid not null references public.team_messages(id) on delete cascade",
+      "fk": "team_messages.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+     },
+     {
+      "name": "conversation_id",
+      "type": "uuid not null references public.team_conversations(id) on delete cascade",
+      "fk": "team_conversations.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+     },
+     {
+      "name": "mentioned_profile_id",
+      "type": "uuid not null references public.profiles(id) on delete cascade",
+      "fk": "profiles.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+     }
+    ],
+    "constraints": [
+     "unique (message_id, mentioned_profile_id)"
+    ],
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
+    "comment": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída).",
+    "origin": "migration"
+   },
    "auth.users": {
     "columns": [
      {
@@ -26305,6 +26350,16 @@
     "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "team_message_mentions_membro_ou_mencionado",
+    "table": "team_message_mentions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "exists ( select 1 from public.team_conversation_members m join public.profiles p on p.id = m.profile_id where m.conversation_id = team_message_mentions.conversation_id and p.user_id = auth.uid() ) or exists ( select 1 from public.profiles p2 where p2.id = team_message_mentions.mentioned_profile_id a …",
+    "check": "",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -38819,6 +38874,29 @@
      "conversation_sla"
     ]
    },
+   "notify_team_mentions": {
+    "args": "p_message_id uuid",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_msg public.team_messages%rowtype; v_autor uuid; v_autor_nome text; v_ids jsonb; v_alvo uuid; v_destinatario uuid; v_linhas integer; v_criadas integer := 0; begin select * into v_msg from public.team_messages where id = p_message_id; if not found then raise exception 'Mensagem % não encontrada', p_message_id using errcode = 'P0002'; end if; select p.id, coalesce(nullif(btrim(p.name), ''), p.email, 'Alguém') into v_autor, v_autor_nome from public.profiles p where p.user_id = v_uid; if v_autor is null or v_autor <> v_msg.sender_id then raise exception 'Só o autor da mensagem pode notificar as menções' using errcode = '42501'; end if; v_ids := v_msg.metadata - …",
+    "raises": [
+     "Mensagem % não encontrada",
+     "Só o autor da mensagem pode notificar as menções"
+    ],
+    "tables": [
+     "jsonb_array_elements",
+     "notifications",
+     "profiles",
+     "team_conversation_members",
+     "team_message_mentions",
+     "team_messages",
+     "v_autor",
+     "v_msg"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -49504,6 +49582,14 @@
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
+    "name": "team_message_mentions_profile_idx",
+    "table": "team_message_mentions",
+    "columns": "mentioned_profile_id, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
     "name": "idx_ai_conversation_tags_contact_id",
     "table": "ai_conversation_tags",
     "columns": "contact_id",
@@ -52325,6 +52411,7 @@
    "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+   "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -52658,6 +52745,7 @@
    "ops_alert_thresholds": "enabled",
    "talkx_segment_count_history": "enabled",
    "mfa_backup_codes": "enabled",
+   "team_message_mentions": "enabled",
    "zz_prova_sem_rls": "enabled",
    "zz_prova_policy": "enabled"
   },
@@ -70057,6 +70145,38 @@
    {
     "kind": "grant",
     "privs": "select",
+    "object": "team_message_mentions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "team_message_mentions",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notify_team_mentions",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_team_mentions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
     "object": "profiles",
     "objkind": "table",
     "roles": "authenticated, service_role",
@@ -75938,6 +76058,16 @@
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
+    "function": "notify_team_mentions",
+    "msg": "Mensagem % não encontrada",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "function": "notify_team_mentions",
+    "msg": "Só o autor da mensagem pode notificar as menções",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
     "function": "espera_contem",
     "msg": "LA FALHOU [%]: \"%\" nao contem \"%\"",
     "src": "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -76383,7 +76513,8 @@
    "table:mfa_backup_codes": "L-39: codigos de backup do 2FA (bcrypt). Acesso somente pelas RPCs mfa_gerar_codigos_backup / mfa_consumir_codigo_backup / mfa_backup_restantes.",
    "table:entity_versions": "Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated.",
    "table:sicoob_contact_mapping": "[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]",
-   "column:sla_violations.notified_at": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada."
+   "column:sla_violations.notified_at": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada.",
+   "table:team_message_mentions": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -80097,7 +80228,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2487,
+  "components_count": 2489,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -80224,12 +80355,12 @@
     "file": "src/components/inbox/ai-tools/useAnalysisTts.ts"
    },
    {
-    "name": "useMentions",
-    "file": "src/components/inbox/chat/MentionAutocomplete.tsx"
-   },
-   {
     "name": "useChatMessageNavigation",
     "file": "src/components/inbox/chat/chatMessageNavigation.ts"
+   },
+   {
+    "name": "useMentions",
+    "file": "src/components/inbox/chat/mentions.ts"
    },
    {
     "name": "useChatInputLogic",
@@ -83895,8 +84026,8 @@
   },
   {
    "module": "src/components",
-   "files": 2485,
-   "lines": 419850,
+   "files": 2487,
+   "lines": 419992,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -83945,6 +84076,7 @@
     "talkx_campaigns",
     "talkx_recipients",
     "talkx_settings",
+    "team_conversation_members",
     "team_messages",
     "training_sessions",
     "user_roles",
@@ -84243,8 +84375,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1198,
-   "lines": 190104,
+   "files": 1199,
+   "lines": 190234,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -84561,7 +84693,7 @@
   {
    "module": "src/integrations",
    "files": 7,
-   "lines": 17833,
+   "lines": 17834,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -85597,8 +85729,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1272,
-   "lines": 133669,
+   "files": 1273,
+   "lines": 133816,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -87605,6 +87737,7 @@
      "src/components/inbox/ChatPanel.tsx",
      "src/components/inbox/RealtimeCollaboration.tsx",
      "src/components/inbox/WhisperMode.tsx",
+     "src/components/inbox/chat/MentionAutocomplete.tsx",
      "src/components/inbox/collaboration/InternalNotesPanel.tsx",
      "src/components/inbox/collaboration/ViewersIndicator.tsx",
      "src/components/omnichannel/OmnichannelManager.tsx",
@@ -88247,6 +88380,7 @@
    },
    "team_conversation_members": {
     "select": [
+     "src/components/inbox/chat/MentionAutocomplete.tsx",
      "src/hooks/__tests__/useTeamChatNotifications.behavior.test.ts",
      "src/hooks/chat/useTeamChatNotifications.ts",
      "src/hooks/team-chat/useTeamChatMutations.ts",
@@ -91770,6 +91904,9 @@
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
+   "notify_team_mentions": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
+   ],
    "nps_metrics": [
     "src/hooks/business/useNPSSurveys.ts"
    ],
@@ -92867,6 +93004,7 @@
     "team_message_reactions",
     "agent_mini_game_xp_daily",
     "goals_configuration_history",
+    "team_message_mentions",
     "user_sessions",
     "password_reset_requests",
     "saved_filters",
@@ -92907,7 +93045,8 @@
     "team_message_receipts",
     "team_message_reactions",
     "agent_mini_game_xp_daily",
-    "goals_configuration_history"
+    "goals_configuration_history",
+    "team_message_mentions"
    ],
    "whatsapp_connections": [
     "client_wallet_rules",
@@ -92950,6 +93089,7 @@
     "team_messages",
     "team_message_receipts",
     "team_message_reactions",
+    "team_message_mentions",
     "department_audit_logs",
     "department_invitations",
     "department_invites"
@@ -92958,7 +93098,8 @@
     "team_conversation_members",
     "team_messages",
     "team_message_receipts",
-    "team_message_reactions"
+    "team_message_reactions",
+    "team_message_mentions"
    ],
    "gmail_accounts": [
     "email_threads",
@@ -92995,7 +93136,8 @@
    ],
    "team_messages": [
     "team_message_receipts",
-    "team_message_reactions"
+    "team_message_reactions",
+    "team_message_mentions"
    ],
    "multiplix_recipients": [
     "multiplix_delivery_items"
@@ -93155,6 +93297,7 @@
    "talkx_storage_purge_queue",
    "talkx_suppression_reasons",
    "team_chat_media_acl_r2_db_020_rb",
+   "team_message_mentions",
    "team_message_receipts",
    "users",
    "version_reservations",
@@ -107564,6 +107707,10 @@
     "text": "Code blocks (```...```) — must come before inline"
    },
    {
+    "file": "src/components/inbox/chat/MentionAutocomplete.tsx",
+    "text": "* F-86/TC-79: quando informado, sugere apenas quem participa da conversa. Listar todos os"
+   },
+   {
     "file": "src/components/inbox/chat/MessageBubble.tsx",
     "text": "não pode compartilhar o objeto da mensagem: apagar a mensagem/arquivo não pode quebrar o"
    },
@@ -111438,6 +111585,10 @@
    {
     "file": "src/hooks/team-chat/useRequestDepartmentAccess.ts",
     "text": "chama este hook confirma apenas que o PEDIDO foi registrado — nunca afirma que"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+    "text": "A mensagem ja foi enviada: falha ao avisar nao pode derrubar o envio nem sumir em silencio."
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
@@ -124595,6 +124746,36 @@
     "table": "mfa_backup_codes",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "team_message_mentions",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "team_message_mentions",
+    "column": "message_id",
+    "rule": "obrigatório; FK → team_messages.id on delete cascade"
+   },
+   {
+    "table": "team_message_mentions",
+    "column": "conversation_id",
+    "rule": "obrigatório; FK → team_conversations.id on delete cascade"
+   },
+   {
+    "table": "team_message_mentions",
+    "column": "mentioned_profile_id",
+    "rule": "obrigatório; FK → profiles.id on delete cascade"
+   },
+   {
+    "table": "team_message_mentions",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "team_message_mentions",
+    "column": "(tabela)",
+    "rule": "unique (message_id, mentioned_profile_id)"
    },
    {
     "table": "auth.users",
@@ -176738,6 +176919,30 @@
     "name": "página comum não ganha prévia do navegador (segue só o que o servidor trouxe)"
    },
    {
+    "file": "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+    "name": "MentionAutocomplete — TC-79/F-86 (membros da conversa)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+    "name": "com conversa informada, sugere apenas quem e membro dela"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+    "name": "sem conversa informada (inbox), mantem todos os perfis do time"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+    "name": "mencionadosNoTexto — TC-79/F-86"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+    "name": "descarta quem foi apagado do texto antes do envio"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+    "name": "nao deixa o rotulo parcial casar por engano"
+   },
+   {
     "file": "src/components/inbox/chat/__tests__/MentionAutocomplete.test.tsx",
     "name": "MentionAutocomplete — e-mail mascarado (regressão)"
    },
@@ -223342,6 +223547,22 @@
     "name": "erro de transporte do PostgREST também falha (não dá pedido por registrado)"
    },
    {
+    "file": "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
+    "name": "useSendTeamMessage — TC-79/F-86 mencoes"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
+    "name": "grava os ids mencionados e chama notify_team_mentions"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
+    "name": "sem mencoes nao grava metadata nem chama a RPC"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
+    "name": "falha do aviso nao derruba o envio ja gravado"
+   },
+   {
     "file": "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx",
     "name": "useSetTeamMemberFlags"
    },
@@ -251786,6 +252007,10 @@
     "call": "notify"
    },
    {
+    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+    "call": "notify_team_mentions"
+   },
+   {
     "file": "src/hooks/ui/useDeviceDetection.ts",
     "call": "invoke("
    },
@@ -251812,6 +252037,10 @@
    {
     "file": "src/integrations/supabase/types.ts",
     "call": "notify_searchbox_budget"
+   },
+   {
+    "file": "src/integrations/supabase/types.ts",
+    "call": "notify_team_mentions"
    },
    {
     "file": "src/lib/avisoDispositivo.ts",
@@ -252160,6 +252389,10 @@
    {
     "file": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
     "call": "notify_sla_violations"
+   },
+   {
+    "file": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
+    "call": "notify_team_mentions"
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -258172,6 +258405,16 @@
     "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "team_message_mentions_membro_ou_mencionado",
+    "table": "team_message_mentions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "exists ( select 1 from public.team_conversation_members m join public.profiles p on p.id = m.profile_id where m.conversation_id = team_message_mentions.conversation_id and p.user_id = auth.uid() ) or exists ( select 1 from public.profiles p2 where p2.id = team_message_mentions.mentioned_profile_id a …",
+    "check": "",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -270686,6 +270929,29 @@
      "conversation_sla"
     ]
    },
+   "notify_team_mentions": {
+    "args": "p_message_id uuid",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_msg public.team_messages%rowtype; v_autor uuid; v_autor_nome text; v_ids jsonb; v_alvo uuid; v_destinatario uuid; v_linhas integer; v_criadas integer := 0; begin select * into v_msg from public.team_messages where id = p_message_id; if not found then raise exception 'Mensagem % não encontrada', p_message_id using errcode = 'P0002'; end if; select p.id, coalesce(nullif(btrim(p.name), ''), p.email, 'Alguém') into v_autor, v_autor_nome from public.profiles p where p.user_id = v_uid; if v_autor is null or v_autor <> v_msg.sender_id then raise exception 'Só o autor da mensagem pode notificar as menções' using errcode = '42501'; end if; v_ids := v_msg.metadata - …",
+    "raises": [
+     "Mensagem % não encontrada",
+     "Só o autor da mensagem pode notificar as menções"
+    ],
+    "tables": [
+     "jsonb_array_elements",
+     "notifications",
+     "profiles",
+     "team_conversation_members",
+     "team_message_mentions",
+     "team_messages",
+     "v_autor",
+     "v_msg"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -276906,6 +277172,16 @@
     "function": "delete_contacts",
     "msg": "Nenhum contato excluido: sem permissao ou ja excluido.",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "function": "notify_team_mentions",
+    "msg": "Mensagem % não encontrada",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "function": "notify_team_mentions",
+    "msg": "Só o autor da mensagem pode notificar as menções",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
     "function": "espera_contem",
@@ -284619,6 +284895,15 @@
      "authenticated: created_by = current_profile_id() OR is_admin_or_supervisor(auth.uid())"
     ]
    },
+   "team_message_mentions": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: exists ( select 1 from public.team_conversation_members m join public.profiles p on p.id = m.profile_id where m.conversation_"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "team_message_reactions": {
     "rls": "enabled",
     "SELECT": [
@@ -286569,6 +286854,7 @@
    "notify_due_tasks",
    "notify_searchbox_budget",
    "notify_sla_violations",
+   "notify_team_mentions",
    "ops_alert_check",
    "ops_health_snapshot",
    "ops_metrics",
@@ -304237,6 +304523,38 @@
    {
     "kind": "grant",
     "privs": "select",
+    "object": "team_message_mentions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "team_message_mentions",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notify_team_mentions",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_team_mentions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
     "object": "profiles",
     "objkind": "table",
     "roles": "authenticated, service_role",
@@ -305741,6 +306059,9 @@
    ],
    "talkx_segment_count_history": [],
    "mfa_backup_codes": [
+    "created_at"
+   ],
+   "team_message_mentions": [
     "created_at"
    ],
    "auth.users": [],
@@ -307748,7 +308069,7 @@
    "`copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`scheduled_report_attempts.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "166/243 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "166/244 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -352962,7 +353283,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 468,
+   "lines": 469,
    "exports": [
     "function ChatInputArea"
    ],
@@ -353249,16 +353570,37 @@
   },
   "src/components/inbox/chat/MentionAutocomplete.tsx": {
    "path": "src/components/inbox/chat/MentionAutocomplete.tsx",
-   "lines": 192,
+   "lines": 147,
    "exports": [
-    "function MentionAutocomplete",
-    "function useMentions"
+    "function MentionAutocomplete"
    ],
+   "tables": [
+    {
+     "table": "team_conversation_members",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "team_conversation_members": [
+     "conversation_id",
+     "profile_id"
+    ],
+    "profiles": [
+     "avatar_url",
+     "email",
+     "id",
+     "name"
+    ]
+   },
    "rpc": [
     "get_team_profiles"
    ],
-   "hooks": [
-    "useMentions"
+   "rule_comments": [
+    "* F-86/TC-79: quando informado, sugere apenas quem participa da conversa. Listar todos os"
    ],
    "pagination": [
     "50"
@@ -353716,6 +354058,20 @@
   "src/components/inbox/chat/index.ts": {
    "path": "src/components/inbox/chat/index.ts",
    "lines": 9
+  },
+  "src/components/inbox/chat/mentions.ts": {
+   "path": "src/components/inbox/chat/mentions.ts",
+   "lines": 87,
+   "exports": [
+    "interface AgentMention",
+    "function useMentions",
+    "function mencionadosNoTexto",
+    "function mentionLabel",
+    "function mentionHaystack"
+   ],
+   "hooks": [
+    "useMentions"
+   ]
   },
   "src/components/inbox/chat/messageSendTimeline.ts": {
    "path": "src/components/inbox/chat/messageSendTimeline.ts",
@@ -354638,9 +354994,22 @@
     "página comum não ganha prévia do navegador (segue só o que o servidor trouxe)"
    ]
   },
+  "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "MentionAutocomplete — TC-79/F-86 (membros da conversa)",
+    "com conversa informada, sugere apenas quem e membro dela",
+    "sem conversa informada (inbox), mantem todos os perfis do time",
+    "mencionadosNoTexto — TC-79/F-86",
+    "descarta quem foi apagado do texto antes do envio",
+    "nao deixa o rotulo parcial casar por engano"
+   ]
+  },
   "src/components/inbox/chat/__tests__/MentionAutocomplete.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/MentionAutocomplete.test.tsx",
-   "lines": 111,
+   "lines": 112,
    "is_test": true,
    "rule_comments": [
     "* Menções do chat — e-mail mascarado (não-admin) não pode derrubar a tela."
@@ -378600,7 +378969,7 @@
   },
   "src/components/team-chat/TeamChatInputArea.tsx": {
    "path": "src/components/team-chat/TeamChatInputArea.tsx",
-   "lines": 197,
+   "lines": 203,
    "exports": [
     "function TeamChatInputArea"
    ]
@@ -378868,7 +379237,7 @@
   },
   "src/components/team-chat/useTeamChatPanel.ts": {
    "path": "src/components/team-chat/useTeamChatPanel.ts",
-   "lines": 636,
+   "lines": 637,
    "exports": [
     "function resolveAudioUploadFormat",
     "function useTeamChatPanel"
@@ -379293,7 +379662,7 @@
   },
   "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts": {
    "path": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-   "lines": 747,
+   "lines": 748,
    "is_test": true,
    "errors": [
     "Erro ao enviar arquivo",
@@ -414154,7 +414523,7 @@
   },
   "src/hooks/team-chat/useTeamChatMutations.ts": {
    "path": "src/hooks/team-chat/useTeamChatMutations.ts",
-   "lines": 432,
+   "lines": 444,
    "exports": [
     "function useSendTeamMessage",
     "function useDeleteTeamMessage",
@@ -414232,6 +414601,7 @@
     "create_team_group_conversation",
     "find_or_create_direct_conversation",
     "leave_team_group",
+    "notify_team_mentions",
     "remove_team_member",
     "set_team_member_pref",
     "set_team_member_role",
@@ -414275,6 +414645,7 @@
     }
    ],
    "rule_comments": [
+    "A mensagem ja foi enviada: falha ao avisar nao pode derrubar o envio nem sumir em silencio.",
     "aplica a regra de dono/criador e levanta exceção nomeada em cada recusa.",
     "SECURITY DEFINER aplica a regra (dono do grupo ou admin/supervisor) e",
     "Cada um tem a SUA mensagem: erro de permissão e erro de tipo de conversa são"
@@ -414293,6 +414664,9 @@
     "useTransferConversation",
     "useTransferConversationDepartment",
     "useDeleteConversation"
+   ],
+   "side_effects": [
+    "notify_team_mentions"
    ]
   },
   "src/hooks/team-chat/useTeamConversations.ts": {
@@ -414973,6 +415347,23 @@
     "recusa com HTTP 200 NÃO passa como sucesso — vira erro com texto da tela",
     "código de erro desconhecido cai na mensagem genérica, sem vazar o código do banco",
     "erro de transporte do PostgREST também falha (não dá pedido por registrado)"
+   ]
+  },
+  "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx": {
+   "path": "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
+   "lines": 118,
+   "is_test": true,
+   "rule_comments": [
+    "mencionado — o front nao pode inserir em notifications (policy so libera type='goal')."
+   ],
+   "tests": [
+    "useSendTeamMessage — TC-79/F-86 mencoes",
+    "grava os ids mencionados e chama notify_team_mentions",
+    "sem mencoes nao grava metadata nem chama a RPC",
+    "falha do aviso nao derruba o envio ja gravado"
+   ],
+   "side_effects": [
+    "notify_team_mentions"
    ]
   },
   "src/hooks/team-chat/__tests__/useSetTeamMemberFlags.test.tsx": {
@@ -416568,7 +416959,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 17343,
+   "lines": 17344,
    "exports": [
     "type Json",
     "type Database",
@@ -416582,7 +416973,8 @@
    "side_effects": [
     "notify_due_reminders",
     "notify_due_tasks",
-    "notify_searchbox_budget"
+    "notify_searchbox_budget",
+    "notify_team_mentions"
    ]
   },
   "src/integrations/supabase/__tests__/externalClient.test.ts": {
@@ -460235,6 +460627,13 @@
    "lines": 160,
    "uses_service_role": true
   },
+  "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql": {
+   "path": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
+   "lines": 147,
+   "side_effects": [
+    "notify_team_mentions"
+   ]
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -464312,10 +464711,33 @@
   }
  },
  "git": {
-  "sha": "4a000ed14743214d275feb140947ea6b92e34500",
+  "sha": "ec45c84682b0ef2888a74dd843752e0f9fc56174",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ec45c846",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)",
+    "files": [
+     "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
+     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+     "docs/pendencias/set-profile-department-request-department-access-f47.md",
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/inbox/chat/MentionAutocomplete.tsx",
+     "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
+     "src/components/inbox/chat/__tests__/MentionAutocomplete.test.tsx",
+     "src/components/inbox/chat/mentions.ts",
+     "src/components/team-chat/TeamChatInputArea.tsx",
+     "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
+     "src/components/team-chat/useTeamChatPanel.ts",
+     "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
+     "src/hooks/team-chat/useTeamChatMutations.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+    ]
+   },
    {
     "sha": "4a000ed1",
     "date": "2026-12-12",
@@ -465012,16 +465434,6 @@
     "files": [
      "src/components/inbox/__tests__/arquivos-ver-na-conversa.test.tsx"
     ]
-   },
-   {
-    "sha": "4ed26daf",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(admin): evita TypeError na aba Últimas Chamadas com tokens nulos (#3804)",
-    "files": [
-     "src/components/admin/AIUsageLogsTab.tsx",
-     "src/hooks/analytics/useAIUsageDashboard.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -465032,6 +465444,10 @@
    [
     "playwright.config.ts",
     3
+   ],
+   [
+    "docs/pendencias/set-profile-department-request-department-access-f47.md",
+    2
    ],
    [
     ".github/workflows/db-guard.yml",
@@ -465058,51 +465474,47 @@
     2
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
     1
    ],
    [
-    "docs/pendencias/desligar-sicoob-bridge-d2-c10011.md",
+    "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     1
    ],
    [
-    "scripts/db-audit/README.md",
+    "src/components/inbox/chat/ChatInputArea.tsx",
     1
    ],
    [
-    "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
+    "src/components/inbox/chat/MentionAutocomplete.tsx",
     1
    ],
    [
-    "src/components/admin/CrisisAlertsPanel.tsx",
+    "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
     1
    ],
    [
-    "src/components/admin/CrisisRoom.tsx",
+    "src/components/inbox/chat/__tests__/MentionAutocomplete.test.tsx",
     1
    ],
    [
-    "src/components/admin/PlaybookHistoryDialog.tsx",
+    "src/components/inbox/chat/mentions.ts",
     1
    ],
    [
-    "src/components/admin/PlaybooksManager.tsx",
+    "src/components/team-chat/TeamChatInputArea.tsx",
     1
    ],
    [
-    "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
+    "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
     1
    ],
    [
-    "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
+    "src/components/team-chat/useTeamChatPanel.ts",
     1
    ],
    [
-    "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
+    "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
     1
    ]
   ]

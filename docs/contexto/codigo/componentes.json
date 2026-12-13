@@ -5683,7 +5683,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 468,
+   "linhas": 469,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
@@ -6033,12 +6033,13 @@
     "MentionAutocomplete"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 147,
    "dominio": "components/inbox",
-   "hooks_locais": [
-    "useMentions"
+   "hooks_locais": [],
+   "tabelas": [
+    "profiles",
+    "team_conversation_members"
    ],
-   "tabelas": [],
    "edges": [],
    "usado_por": 2,
    "orfao": false
@@ -13977,7 +13978,7 @@
     "TeamChatInputArea"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 203,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useIsMobile",

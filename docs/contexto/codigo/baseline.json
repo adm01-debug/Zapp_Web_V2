@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a000ed14743214d275feb140947ea6b92e34500",
+  "commit": "ec45c84682b0ef2888a74dd843752e0f9fc56174",
   "branch": "main",
-  "data_commit": "2026-12-12T18:01:17Z",
+  "data_commit": "2026-12-12T21:28:26Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec45c846",
+    "data": "2026-12-12",
+    "assunto": "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)"
+   },
    {
     "sha": "4a000ed1",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "7aec57f9",
     "data": "2026-12-11",
     "assunto": "fix(e2e): roda busca-global-paleta.spec.ts no job de PR (Y09/Y10/Y12) (#3803)"
-   },
-   {
-    "sha": "2e6be5d6",
-    "data": "2026-12-11",
-    "assunto": "docs(dashboard): registra matriz de controle no servidor das abas gerenciais (#3802)"
    }
   ],
-  "arquivos_mudados_7d": 1630,
+  "arquivos_mudados_7d": 1636,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 859
+    "mudancas": 864
    },
    {
     "pasta": "src/components/talkx",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/team-chat",
-    "mudancas": 132
+    "mudancas": 135
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15412,
-  "arquivos_codigo": 5592,
-  "linhas_codigo": 1026564,
+  "arquivos_total": 15416,
+  "arquivos_codigo": 5595,
+  "linhas_codigo": 1026837,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -325,10 +325,10 @@
   "componentes": 987,
   "hooks": 608,
   "edge_functions": 96,
-  "tabelas": 238,
-  "migrations": 1272,
+  "tabelas": 239,
+  "migrations": 1273,
   "cron_jobs": 52,
-  "testes": 3088,
+  "testes": 3090,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4019
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2485,
-   "linhas": 419850
+   "arquivos": 2487,
+   "linhas": 419992
   },
   "src/config": {
    "arquivos": 3,
@@ -783,8 +783,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1198,
-   "linhas": 190104
+   "arquivos": 1199,
+   "linhas": 190234
   },
   "src/i18n": {
    "arquivos": 2,
@@ -792,7 +792,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 17833
+   "linhas": 17834
   },
   "src/lib": {
    "arquivos": 325,
@@ -866,7 +866,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 17343
+   "linhas": 17344
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1108,7 +1108,7 @@
   },
   {
    "arquivo": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-   "linha": 656,
+   "linha": 657,
    "tipo": "TODO",
    "texto": "handle paste image upload');"
   },

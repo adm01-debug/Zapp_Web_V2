@@ -1574,6 +1574,7 @@
     "my_active_sessions",
     "my_calls_kpi",
     "my_network_status",
+    "notify_team_mentions",
     "nps_metrics",
     "ops_metrics",
     "pause_instance",
@@ -1793,7 +1794,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1796
+   "arquivos_puxados": 1797
   },
   {
    "protegida": false,
@@ -3001,6 +3002,7 @@
     "sla_rules",
     "stickers",
     "talkx_blacklist",
+    "team_conversation_members",
     "user_roles",
     "user_settings",
     "whatsapp_connections",
@@ -3120,7 +3122,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 531
+   "arquivos_puxados": 532
   },
   {
    "protegida": false,
@@ -6698,6 +6700,7 @@
     "sla_rules",
     "stickers",
     "talkx_blacklist",
+    "team_conversation_members",
     "user_roles",
     "user_settings",
     "whatsapp_connections",
@@ -6837,7 +6840,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 762
+   "arquivos_puxados": 763
   },
   {
    "id": "integrations",
@@ -7765,6 +7768,7 @@
     "sla_rules",
     "stickers",
     "talkx_blacklist",
+    "team_conversation_members",
     "user_roles",
     "user_settings",
     "whatsapp_connections",
@@ -7888,7 +7892,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 566
+   "arquivos_puxados": 567
   },
   {
    "id": "omnichannel",
@@ -10938,6 +10942,7 @@
     "my_active_sessions",
     "my_calls_kpi",
     "my_network_status",
+    "notify_team_mentions",
     "nps_metrics",
     "ops_metrics",
     "pause_instance",
@@ -11152,7 +11157,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1699
+   "arquivos_puxados": 1700
   },
   {
    "id": "team-chat",
@@ -11375,6 +11380,7 @@
     "is_admin_or_supervisor",
     "leave_team_group",
     "mark_team_conversation_read",
+    "notify_team_mentions",
     "remove_team_member",
     "request_department_access",
     "search_team_messages",
@@ -11428,7 +11434,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 182
   },
   {
    "id": "telemetry",

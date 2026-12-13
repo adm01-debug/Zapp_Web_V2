@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a000ed147` · branch `main` · 2026-12-12 18:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec45c84682` · branch `main` · 2026-12-13 00:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -237,6 +237,7 @@
 | `team_chat_media_acl_r2_db_020_rb` | enabled | — | — | — | — |
 | `team_conversation_members` | enabled | authenticated: public.is_team_conversation_member(auth.uid(), team_conversation_members.conversation_id) | authenticated: public.can_insert_team_conversation_member( team_conversation_members.conversation_id, team_conversation_members.profile_id,  | authenticated: profile_id = public.current_profile_id() | authenticated: ( profile_id = public.current_profile_id() OR public.is_admin_or_supervisor(auth.uid()) ) AND NOT public.is_last_team_convers |
 | `team_conversations` | enabled | authenticated: public.is_team_conversation_member(auth.uid(), id) OR created_by = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth | authenticated: created_by = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1) | authenticated: created_by = public.current_profile_id() | authenticated: created_by = current_profile_id() OR is_admin_or_supervisor(auth.uid()) |
+| `team_message_mentions` | enabled | authenticated: exists ( select 1 from public.team_conversation_members m join public.profiles p on p.id = m.profile_id where m.conversation_ | — | — | — |
 | `team_message_reactions` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.team_messages tm JOIN public.team_conversation_members tcm ON tcm.conversation_id = tm.conversa<br>authenticated: EXISTS (SELECT 1 FROM public.team_conversation_members tcm JOIN public.team_messages tm ON tm.id = team_message_reactions.mes | authenticated: EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = team_message_reactions.profile_id AND p.user_id = auth.uid() ) AND EXIS | — | authenticated: EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = team_message_reactions.profile_id AND p.user_id = auth.uid() )<br>authenticated: profile_id = public.current_profile_id() |
 | `team_message_receipts` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid()) OR EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_mes | authenticated: (profile_id = public.current_profile_id()) AND EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_m | authenticated: profile_id = public.current_profile_id() | — |
 | `team_messages` | enabled | authenticated: public.is_team_conversation_member(auth.uid(), conversation_id) | authenticated: public.is_team_conversation_member(auth.uid(), conversation_id) AND sender_id = (SELECT p.id FROM public.profiles p WHERE p.u | authenticated: sender_id = current_profile_id() | authenticated: sender_id = (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1) |
@@ -669,6 +670,7 @@
 - `notify_due_tasks`
 - `notify_searchbox_budget`
 - `notify_sla_violations`
+- `notify_team_mentions`
 - `ops_alert_check`
 - `ops_health_snapshot`
 - `ops_metrics`
@@ -980,11 +982,11 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | all | `talkx_settings` |
 | grant | anon, authenticated, service_role | execute | `multiplix_audiences_validate_shared_roles`, `multiplix_audiences_validate_shared_roles`, `auth.uid`, `auth.uid` |
 | grant | authenticated | delete | `multiplix_recipients` |
-| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +237 |
+| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +238 |
 | grant | authenticated | insert | `search_events` |
 | grant | authenticated | insert, select | `t3_errs` |
 | grant | authenticated | insert, update, delete | `feature_flags` |
-| grant | authenticated | select | `profiles_public`, `password_reset_requests_safe`, `password_reset_requests_safe`, `profiles_public`, `whatsapp_connections_public`, `whatsapp_connections_public`, `login_attempts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `whatsapp_connections_agent`, `channel_connections_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `gmail_accounts_safe`, `gmail_accounts_safe` … +81 |
+| grant | authenticated | select | `profiles_public`, `password_reset_requests_safe`, `password_reset_requests_safe`, `profiles_public`, `whatsapp_connections_public`, `whatsapp_connections_public`, `login_attempts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `whatsapp_connections_agent`, `channel_connections_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `gmail_accounts_safe`, `gmail_accounts_safe` … +82 |
 | grant | authenticated | select, insert | `catalog_send_events`, `talkx_help_views`, `audit_logs` |
 | grant | authenticated | select, insert, delete | `message_favorites` |
 | grant | authenticated | select, insert, update | `sla_alert_preferences`, `connection_alert_preferences`, `notifications`, `messages` |
@@ -1055,13 +1057,14 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | truncate, references, trigger | `multiplix_dispatches`, `multiplix_recipients`, `multiplix_blocks`, `multiplix_audiences`, `multiplix_audience_members`, `talkx_campaign_optouts` |
 | revoke | authenticated | truncate, trigger, references | `whatsapp_connections` |
 | revoke | authenticated | update | `team_conversation_members`, `team_messages`, `storage.objects`, `team_conversations`, `whisper_messages`, `passkey_credentials`, `whisper_messages`, `notifications`, `copilot_help_requests`, `copilot_objection_catalog` |
+| revoke | authenticated, anon | insert, update, delete | `team_message_mentions` |
 | revoke | authenticated, anon | select | `departments`, `departments` |
 | revoke | authenticated, anon | truncate, references | `contacts` |
 | revoke | authenticated, anon, PUBLIC | execute | `mcp_exec`, `mcp_exec_many` |
 | revoke | authenticated, service_role | truncate, references, trigger, maintain | `contact_notes` |
 | revoke | authenticated, service_role | update, delete, truncate | `audit_logs`, `department_audit_logs` |
 | revoke | public | all | `e2e_fixture_message`, `cleanup_link_preview_cache`, `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks` … +10 |
-| revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +15 |
+| revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +16 |
 | revoke | public, anon | execute | `save_talkx_segment_draft`, `publish_talkx_segment`, `discard_talkx_segment_draft`, `archive_talkx_segment`, `restore_talkx_segment` |
 | revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +49 |
 | revoke | public, anon, authenticated | execute | `talkx_segment_versions_trim`, `talkx_segment_block_in_use`, `whisper_messages_valida_audio_path`, `whisper_messages_valida_audio_path` |
@@ -1329,6 +1332,7 @@ Middleware matcher (Next.js): nenhum
 | `knowledge_base_chunks` | `created_at` |
 | `ops_alert_thresholds` | `updated_at` |
 | `mfa_backup_codes` | `created_at` |
+| `team_message_mentions` | `created_at` |
 | `_rb_message_reactions_one_per_agent_20261107121000` | `created_at` |
 | `instance_pauses` | `created_at` |
 | `outbox_events` | `created_at` |

@@ -655,30 +655,27 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/inbox/chat/MentionAutocomplete.tsx",
+   "arquivo": "src/components/inbox/chat/mentions.ts",
    "hooks_exportados": [
     "useMentions"
    ],
-   "linhas": 192,
+   "linhas": 87,
    "dominio": "components/inbox",
    "tabelas": [],
-   "rpcs": [
-    "get_team_profiles"
-   ],
+   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useEffect",
-    "useRef",
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/inbox/chat/ChatInputArea.tsx",
+    "src/components/inbox/chat/MentionAutocomplete.tsx",
     "src/components/team-chat/TeamChatInputArea.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/inbox/chat/useChatInputLogic.ts",
@@ -1626,7 +1623,7 @@
    "hooks_exportados": [
     "useTeamChatPanel"
    ],
-   "linhas": 636,
+   "linhas": 637,
    "dominio": "components/team-chat",
    "tabelas": [
     "team_messages",
@@ -14044,7 +14041,7 @@
     "useTransferConversation",
     "useTransferConversationDepartment"
    ],
-   "linhas": 432,
+   "linhas": 444,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "team_conversation_members",
@@ -14055,6 +14052,7 @@
     "create_team_group_conversation",
     "find_or_create_direct_conversation",
     "leave_team_group",
+    "notify_team_mentions",
     "remove_team_member",
     "set_team_member_pref",
     "set_team_member_role",
@@ -14076,7 +14074,7 @@
     "src/hooks/chat/useTeamChat.ts",
     "src/hooks/team-chat/index.ts"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamConversations.ts",

@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2325)",
+   "co-localizado (__tests__) (2327)",
    "outro (267)",
    "co-localizado (*.test) (221)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)",
    "feat(supervisao): dar consumidor a crisis_room_alerts e entity_versions (#3763)",
    "fix(build): reabre folga do budget total-assets para 4280 KB (destrava a fila de merge) (#3865)",
    "feat(multiplix): filtros por nome e status no histórico de disparos (F81) (#3861)",
-   "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)",
-   "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)"
+   "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

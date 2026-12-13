@@ -4005,6 +4005,7 @@
    "src/components/inbox/chat/MentionAutocomplete.tsx",
    "src/components/inbox/chat/QuickActionChips.tsx",
    "src/components/inbox/chat/RichTextToolbar.tsx",
+   "src/components/inbox/chat/mentions.ts",
    "src/components/inbox/chat/useChatInputLogic.ts",
    "src/components/inbox/copilot/RadarBoundary.tsx",
    "src/components/inbox/copilot/RadarLive.tsx",
@@ -4199,6 +4200,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/MentionAutocomplete.tsx": [
+   "src/components/inbox/chat/mentions.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
@@ -8085,6 +8087,7 @@
    "src/components/inbox/chat/MarkdownPreview.tsx",
    "src/components/inbox/chat/MentionAutocomplete.tsx",
    "src/components/inbox/chat/RichTextToolbar.tsx",
+   "src/components/inbox/chat/mentions.ts",
    "src/components/mobile/VoiceDictationButton.tsx",
    "src/components/team-chat/TeamFileUploader.tsx",
    "src/components/ui/button.tsx",
@@ -11005,7 +11008,8 @@
    "src/hooks/team-chat/queryKeys.ts",
    "src/hooks/team-chat/teamChatTypes.ts",
    "src/hooks/ui/use-toast.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/team-chat/useTeamConversations.ts": [
    "src/hooks/auth/useAuth.tsx",

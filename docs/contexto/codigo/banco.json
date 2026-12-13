@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1272,
+ "migrations": 1273,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -442,6 +442,7 @@
   "notify_due_tasks",
   "notify_searchbox_budget",
   "notify_sla_violations",
+  "notify_team_mentions",
   "nps_metrics",
   "ops_alert_check",
   "ops_health_snapshot",
@@ -22007,7 +22008,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 69,
+   "usada_no_front": 70,
    "usada_em_edges": [
     "_shared",
     "actions",
@@ -31287,7 +31288,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -31463,6 +31464,72 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "team_message_mentions": {
+   "colunas": {
+    "conversation_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "team_conversations"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "mentioned_profile_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "message_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "team_messages"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "team_message_mentions_membro_ou_mencionado",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "team_message_mentions_profile_idx",
+     "colunas": "mentioned_profile_id, created_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "conversation_id->team_conversations",
+    "mentioned_profile_id->profiles",
+    "message_id->team_messages"
+   ],
+   "criada_em": "20261212090000_tc79_notify_team_mentions.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "team_message_reactions": {
    "colunas": {
@@ -35440,6 +35507,11 @@
   },
   {
    "nome": "my_network_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "notify_team_mentions",
    "definida": true,
    "usada_em": 1
   },
