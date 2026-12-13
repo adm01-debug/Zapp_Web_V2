@@ -6672,10 +6672,11 @@
     "ContactHeaderSection"
    ],
    "export_default": null,
-   "linhas": 284,
+   "linhas": 290,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useCRMIntegrationEnabled",
+    "useContactStats",
     "useConversationActions",
     "useExternalContact360",
     "useReducedMotion"

@@ -4520,9 +4520,11 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/chat/useConversationActions.ts",
    "src/hooks/crm/useContactEnrichedData.ts",
+   "src/hooks/crm/useContactStats.ts",
    "src/hooks/crm/useExternalContact360.ts",
    "src/hooks/system/useCRMIntegrationEnabled.ts",
    "src/lib/ai-vocabulary.ts",
+   "src/lib/engagementScore.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"

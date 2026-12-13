@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ee4e0fbbc97b5534b6b35b7c4a0cf46cd5a4d2e1",
+  "sha": "cd8db8ef3e1b8a3aa12c2b1e05db6efa0d0e0a0b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-13 18:16 UTC",
+  "generated_at": "2026-12-13 18:31 UTC",
   "files_total": 15273,
   "code_files": 8757,
-  "code_lines": 1323478
+  "code_lines": 1323496
  },
  "version": "1.3.2",
- "facts_hash": "fd0ee41d56157713",
+ "facts_hash": "161e9ef9ef6f9430",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -84205,7 +84205,7 @@
   {
    "module": "src/components",
    "files": 2491,
-   "lines": 420829,
+   "lines": 420847,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -148091,12 +148091,6 @@
     "body": "v != null ? `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '—';"
    },
    {
-    "file": "src/components/inbox/contact-details/ContactHeaderSection.tsx",
-    "name": "engagementScore",
-    "params": "(",
-    "body": "let s = 50; if (sentiment.value === 'positivo') s += 25; if (priority.value === 'high') s += 15; if (enrichedData?.company) s += 5; if (contactType === 'customer') s += 5; return Math.min(s, 100);"
-   },
-   {
     "file": "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
     "name": "scoreClass",
     "params": "score: number | null | undefined",
@@ -179090,7 +179084,15 @@
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
-    "name": "shows lower engagement for neutral contact"
+    "name": "pontuação menor quando o histórico real do contato é fraco"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
+    "name": "sem histórico de conversa o cabeçalho não mostra pontuação inventada"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
+    "name": "erro ao buscar estatísticas: nenhuma pontuação é exibida"
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
@@ -179182,7 +179184,7 @@
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
-    "name": "score mínimo é 50 — ramo s<50 em getScoreBadgeBg é código defensivo não alcançável"
+    "name": "badge de baixo engajamento usa cor acessível (hsl 0 84% 48%)"
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
@@ -350541,7 +350543,7 @@
   },
   "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx": {
    "path": "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
-   "lines": 321,
+   "lines": 326,
    "is_test": true,
    "errors": [
     "bloco ${cabecalho} ausente",
@@ -356854,19 +356856,12 @@
   },
   "src/components/inbox/contact-details/ContactHeaderSection.tsx": {
    "path": "src/components/inbox/contact-details/ContactHeaderSection.tsx",
-   "lines": 284,
+   "lines": 290,
    "exports": [
     "function ContactHeaderSection"
    ],
    "rule_comments": [
     "mais etiquetas); o selo por etiqueta deve sumir quando a coluna dedicada"
-   ],
-   "calc_fns": [
-    {
-     "name": "engagementScore",
-     "params": "(",
-     "body": "let s = 50; if (sentiment.value === 'positivo') s += 25; if (priority.value === 'high') s += 15; if (enrichedData?.company) s += 5; if (contactType === 'customer') s += 5; return Math.min(s, 100);"
-    }
    ],
    "percents": [
     "// (auditoria 2026-09-26: 22% vs 46% dos nomes comuns testados), então um",
@@ -357343,11 +357338,8 @@
   },
   "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx": {
    "path": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
-   "lines": 519,
+   "lines": 526,
    "is_test": true,
-   "rule_comments": [
-    "score = 50 (base sem bônus — mínimo alcançável pela fórmula atual)"
-   ],
    "tests": [
     "ContactHeaderSection",
     "renders contact first name",
@@ -357368,7 +357360,9 @@
     "does not show collapse button when hasExpandedSections is false",
     "disables email button when no email",
     "shows engagement score badge",
-    "shows lower engagement for neutral contact",
+    "pontuação menor quando o histórico real do contato é fraco",
+    "sem histórico de conversa o cabeçalho não mostra pontuação inventada",
+    "erro ao buscar estatísticas: nenhuma pontuação é exibida",
     "prioriza o apelido (enrichedData.nickname) sobre o primeiro nome quando preenchido",
     "cai no primeiro nome quando o apelido e so espacos",
     "usa o apelido tambem no modo compacto",
@@ -357391,7 +357385,7 @@
     "badge de alto engajamento usa texto branco (necessário para ratio WCAG)",
     "badge usa cor de alto engajamento na fronteira exata score=80",
     "badge de médio engajamento usa cor acessível (hsl 38 90% 32%, ~4.92:1 com branco)",
-    "score mínimo é 50 — ramo s<50 em getScoreBadgeBg é código defensivo não alcançável",
+    "badge de baixo engajamento usa cor acessível (hsl 0 84% 48%)",
     "badge usa cor de médio engajamento na fronteira score=75 (abaixo do limiar hot 80)",
     "presença online recente no painel: mostra ",
     "presença online antiga no painel: nenhuma linha de presença (estado neutro atual)",
@@ -465360,10 +465354,21 @@
   }
  },
  "git": {
-  "sha": "ee4e0fbbc97b5534b6b35b7c4a0cf46cd5a4d2e1",
+  "sha": "cd8db8ef3e1b8a3aa12c2b1e05db6efa0d0e0a0b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "cd8db8ef",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)",
+    "files": [
+     "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
+     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
+     "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx"
+    ]
+   },
    {
     "sha": "ee4e0fbb",
     "date": "2026-12-13",
@@ -466073,27 +466078,6 @@
      "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
      "docs/pendencias/e2e-no-e2e-logado-yml-f90.md"
     ]
-   },
-   {
-    "sha": "564698a6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverifica 13 itens P2 do lote2 acionáveis (#3808)",
-    "files": [
-     "docs/pendencias/ativos-e-permissa-es-de-voz-f64.md",
-     "docs/pendencias/blocos-de-voz-ia-gravaa-a-o-arquivo-f77.md",
-     "docs/pendencias/ciclo-de-atendimento-e-recomposia-a-o-hista-rica-dash021.md",
-     "docs/pendencias/cobertura-com-ratchet-por-pasta-arquivo-016.md",
-     "docs/pendencias/cobertura-com-ratchet-por-pasta-arquivo-sl123.md",
-     "docs/pendencias/comandos-de-voz-autenticados-e-por-papel-ia129.md",
-     "docs/pendencias/conclusa-es-ligadas-a-s-mensagens-ia067.md",
-     "docs/pendencias/conversas-200-mensagens-ia063.md",
-     "docs/pendencias/correlation-id-ponta-a-ponta-034.md",
-     "docs/pendencias/delegar-tarefa-a-outra-pessoa-assigned-to-res1.md",
-     "docs/pendencias/deploy-smoke-da-edge-sb92.md",
-     "docs/pendencias/documentos-com-versa-o-e-validade-ia082.md",
-     "docs/pendencias/e2e-logado-da-aba-arquivos-no-ci-arq49.md"
-    ]
    }
   ],
   "hot_files": [
@@ -466126,16 +466110,24 @@
     2
    ],
    [
-    "docs/pendencias/delegar-tarefa-a-outra-pessoa-assigned-to-res1.md",
-    2
-   ],
-   [
     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
     2
    ],
    [
     "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
     2
+   ],
+   [
+    "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
+    1
    ],
    [
     "src/components/inbox/ChatPanel.tsx",
@@ -466167,14 +466159,6 @@
    ],
    [
     "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/copilot/RadarPhase9Panel.tsx",
-    1
-   ],
-   [
-    "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
     1
    ]
   ]

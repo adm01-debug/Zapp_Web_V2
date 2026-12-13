@@ -7737,7 +7737,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
    "tipo": "unit",
-   "linhas": 321,
+   "linhas": 326,
    "testa": [
     "src/components/inbox/ContactDetailsResponsive.tsx",
     "src/components/inbox/contact-details/CompactContactHeader.tsx",
@@ -10211,12 +10211,12 @@
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx",
    "tipo": "unit",
-   "linhas": 519,
+   "linhas": 526,
    "testa": [
     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
     "src/types/chat.ts"
    ],
-   "casos": 46
+   "casos": 48
   },
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx",

@@ -7900,8 +7900,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
     "src/components/inbox/tabs/ContactStatsStrip.tsx",
     "src/hooks/chat/useConversationPanelInvalidation.ts",
     "src/hooks/crm/index.ts",

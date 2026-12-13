@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2601,
- "arestas": 9115,
+ "arestas": 9117,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -526,7 +526,6 @@
   "src/lib/calls/MediaTransport.ts",
   "src/lib/calls/WhatsAppCallEngine.ts",
   "src/lib/chartColors.ts",
-  "src/lib/engagementScore.ts",
   "src/lib/mentionText.ts",
   "src/lib/runGuard.ts",
   "src/lib/zappSchemas.ts",
