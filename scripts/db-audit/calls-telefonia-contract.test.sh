@@ -8,7 +8,9 @@
 #   - upsert_my_call nunca escreve em chamada de outro agente e calcula talk_seconds;
 #   - set_call_agent_notes separa anotação humana de metadado do provedor e barra terceiros;
 #   - record_incoming_call_event não sobrescreve mais agent_id nem notes e calcula talk_seconds;
-#   - anon não executa nenhuma RPC nova e `calls` entra na publicação supabase_realtime.
+#   - anon não executa nenhuma RPC nova e `calls` entra na publicação supabase_realtime;
+#   - E052: record_incoming_call_event preserva o motivo do fim em calls.end_reason
+#     (reject -> declined, timeout -> no_answer) sem criar overload ambíguo.
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -369,5 +371,57 @@ expect_eq 'segunda aplicação não duplica índices novos' '2' \
   "$(psql_sql "SELECT count(*) FROM pg_indexes WHERE schemaname='public' AND indexname IN ('calls_agent_started_idx','calls_channel_provider_call_unique')")"
 expect_eq 'segunda aplicação preserva as anotações' 'nota do admin' \
   "$(psql_sql "SELECT agent_notes FROM public.calls WHERE id='40000000-0000-0000-0000-000000000001'")"
+
+# ------------------------------- E052: motivo do fim da chamada (end_reason)
+# Em produção o overload de 6 já foi dropado por 20261004172554 e a T26 deixou o de
+# 7. O container herda o de 6 da v2, então ele é dropado aqui para espelhar o estado
+# real antes de aplicar a E052 — sem isso o teste provaria um schema que não existe.
+psql_file "$repo_root/supabase/migrations/20261002531230_t26_record_incoming_call_event_direction.sql" >/dev/null
+psql_sql "DROP FUNCTION public.record_incoming_call_event(uuid,uuid,text,boolean,text,boolean);" >/dev/null
+psql_file "$repo_root/supabase/migrations/20261213130000_e052_end_reason_na_chamada.sql" >/dev/null
+
+ASSIN_E052='uuid,uuid,text,boolean,text,boolean,text,text'
+expect_eq 'E052: sobrevive UM único record_incoming_call_event' '1' \
+  "$(psql_sql "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname='public' AND p.proname='record_incoming_call_event'")"
+expect_eq 'E052: a assinatura viva tem 8 argumentos' '8' \
+  "$(psql_sql "SELECT pronargs FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname='public' AND p.proname='record_incoming_call_event'")"
+expect_eq 'E052: anon não executa' 'false' \
+  "$(psql_sql "SELECT has_function_privilege('anon','public.record_incoming_call_event($ASSIN_E052)','EXECUTE')::text")"
+expect_eq 'E052: authenticated não executa' 'false' \
+  "$(psql_sql "SELECT has_function_privilege('authenticated','public.record_incoming_call_event($ASSIN_E052)','EXECUTE')::text")"
+expect_eq 'E052: service_role executa (o webhook)' 'true' \
+  "$(psql_sql "SELECT has_function_privilege('service_role','public.record_incoming_call_event($ASSIN_E052)','EXECUTE')::text")"
+
+# reject deixa de colapsar em 'missed' puro: o motivo vai para end_reason.
+EV_R="$(psql_sql "SET ROLE service_role; SELECT call_id FROM public.record_incoming_call_event('30000000-0000-0000-0000-000000000001','$W1','missed',false,'evt-e052-reject',false,null,'declined');")"
+expect_eq 'E052 reject: status missed com end_reason declined' 'missed|declined' \
+  "$(psql_sql "SELECT status || '|' || end_reason FROM public.calls WHERE id='$EV_R'")"
+# e o mesmo evento reenviado sem motivo (fim genérico) não apaga o motivo já gravado
+psql_sql "SET ROLE service_role; SELECT call_id FROM public.record_incoming_call_event('30000000-0000-0000-0000-000000000001','$W1','ended',false,'evt-e052-reject',false,null,null);" >/dev/null
+# (o status terminal 'missed' não regride para 'ended' — regra herdada da v2, não da E052)
+expect_eq 'E052: evento posterior sem motivo preserva o end_reason' 'declined' \
+  "$(psql_sql "SELECT end_reason FROM public.calls WHERE id='$EV_R'")"
+
+# timeout do provedor NÃO vira 'timeout' no banco: esse valor é reservado ao varredor
+# close_stale_calls, que o usa para marcar que o fim veio do varredor, não do provedor.
+EV_T="$(psql_sql "SET ROLE service_role; SELECT call_id FROM public.record_incoming_call_event('30000000-0000-0000-0000-000000000001','$W1','missed',false,'evt-e052-timeout',false,null,'no_answer');")"
+expect_eq 'E052 timeout: end_reason no_answer (não timeout)' 'no_answer' \
+  "$(psql_sql "SELECT end_reason FROM public.calls WHERE id='$EV_T'")"
+expect_eq 'E052: nenhuma chamada nasce com end_reason timeout pelo webhook' '0' \
+  "$(psql_sql "SELECT count(*) FROM public.calls WHERE end_reason = 'timeout' AND provider_call_id LIKE 'evt-e052%'")"
+
+# motivo fora do vocabulário do CHECK é recusado na entrada, não no INSERT
+expect_failure 'E052: motivo inválido é recusado com 22023' \
+  "SET ROLE service_role; SELECT public.record_incoming_call_event('30000000-0000-0000-0000-000000000001','$W1','ended',false,'evt-e052-invalido',false,null,'porque-sim');"
+psql_sql "SET ROLE service_role; SELECT public.record_incoming_call_event('30000000-0000-0000-0000-000000000001','$W1','ended',false,'evt-e052-invalido',false,null,'');" >/dev/null
+expect_eq 'E052: motivo vazio é tratado como ausente' '1' \
+  "$(psql_sql "SELECT count(*) FROM public.calls WHERE provider_call_id = 'evt-e052-invalido' AND end_reason IS NULL")"
+
+# a migration é idempotente e não perde o motivo já gravado
+psql_file "$repo_root/supabase/migrations/20261213130000_e052_end_reason_na_chamada.sql" >/dev/null
+expect_eq 'E052: segunda aplicação mantém um único overload' '1' \
+  "$(psql_sql "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname='public' AND p.proname='record_incoming_call_event'")"
+expect_eq 'E052: segunda aplicação preserva o end_reason gravado' 'declined' \
+  "$(psql_sql "SELECT end_reason FROM public.calls WHERE id='$EV_R'")"
 
 printf 'Telefonia v2 data contract (PostgreSQL 17): PASS\n'
