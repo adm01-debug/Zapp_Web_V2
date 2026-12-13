@@ -748,8 +748,12 @@ export function checarMigrationsEditadas(cwd, base, { workingTree = false } = {}
 /** Comandos que pedem root. Cada passo roda com shims deles na frente do PATH. */
 export const COMANDOS_ROOT = ['sudo', 'apt', 'apt-get', 'dpkg', 'su', 'doas', 'pkexec'];
 
+// Escapa TODO metacaractere de regex: os comandos viram alternativa de uma RegExp
+// e hoje só o hífen era tratado (CodeQL js/incomplete-sanitization, alerta #72).
+const escaparRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const RE_COMANDO_ROOT = new RegExp(
-  `(?:^|[\\s;&|(\`]|/s?bin/)(?:${COMANDOS_ROOT.map((c) => c.replace(/-/g, '\\-')).join('|')})(?=[\\s;&|)]|$)`
+  `(?:^|[\\s;&|(\`]|/s?bin/)(?:${COMANDOS_ROOT.map(escaparRegex).join('|')})(?=[\\s;&|)]|$)`
 );
 // Playwright chama `sudo apt-get install` POR CONTA PRÓPRIA em `install --with-deps`
 // e `install-deps`: o texto do passo não tem "sudo", mas a máquina ganharia ~80 pacotes.
