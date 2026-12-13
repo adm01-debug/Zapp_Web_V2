@@ -65,7 +65,8 @@ describe('Team Chat — Exhaustive Audit', () => {
     });
 
     it('should clear draft on send', () => {
-      expect(inputSrc).toContain('draft.clearDraft()');
+      // A limpeza pode vir do destructuring (`clearDraft()`) ou do objeto (`draft.clearDraft()`).
+      expect(inputSrc).toMatch(/\b(?:draft\.)?clearDraft\(\)/);
       expect(draftHookSrc).toContain('localStorage.removeItem(draftKey)');
     });
 

@@ -15553,6 +15553,7 @@ export type Database = {
       notify_due_reminders: { Args: never; Returns: number }
       notify_due_tasks: { Args: never; Returns: number }
       notify_searchbox_budget: { Args: never; Returns: number }
+      notify_team_mentions: { Args: { p_message_id: string }; Returns: Json }
       nps_metrics: {
         Args: { p_from?: string; p_to?: string }
         Returns: {
