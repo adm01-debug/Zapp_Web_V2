@@ -11295,6 +11295,36 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-explicit-any-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "manual": [
+        "bash",
+        "node scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ratchet local de any explicito; roda sob demanda na verificacao de tipos."
+    },
+    {
+      "id": "legacy-explicit-any-ratchet-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "bash",
+        "node scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario do ratchet, executado junto do script principal."
     }
   ],
   "ci": [
