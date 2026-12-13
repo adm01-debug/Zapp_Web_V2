@@ -2991,8 +2991,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 373,
-   "linhas": 49640,
+   "testes": 374,
+   "linhas": 49684,
    "itens_menu": [
     "Chat"
    ],
@@ -9403,7 +9403,7 @@
    "modulo": "data/copilot",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 337,
+   "linhas": 385,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

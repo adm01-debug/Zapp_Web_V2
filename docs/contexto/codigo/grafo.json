@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2601,
- "arestas": 9117,
+ "arestas": 9121,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -489,7 +489,6 @@
   "src/components/ui/empty-states.tsx",
   "src/components/ui/form.tsx",
   "src/components/ui/use-toast.ts",
-  "src/data/copilot/winning-plays.ts",
   "src/hooks/analytics/index.ts",
   "src/hooks/analytics/usePerformanceOptimizations.ts",
   "src/hooks/analytics/useSentimentTrend.ts",

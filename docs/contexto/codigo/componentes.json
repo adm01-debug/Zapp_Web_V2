@@ -7290,7 +7290,7 @@
     "SuggestionsCard"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 332,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -7328,7 +7328,7 @@
     "RadarPanelProps"
    ],
    "export_default": null,
-   "linhas": 538,
+   "linhas": 541,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],

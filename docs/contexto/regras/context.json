@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cd8db8ef3e1b8a3aa12c2b1e05db6efa0d0e0a0b",
+  "sha": "7e05125eb4a53aed0cb11e89684d878c7848fc07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-13 18:31 UTC",
-  "files_total": 15273,
-  "code_files": 8757,
-  "code_lines": 1323496
+  "generated_at": "2026-12-13 18:48 UTC",
+  "files_total": 15274,
+  "code_files": 8758,
+  "code_lines": 1323676
  },
  "version": "1.3.2",
- "facts_hash": "161e9ef9ef6f9430",
+ "facts_hash": "c083684032e8d96c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3182,
-   ".tsx": 2702,
+   ".tsx": 2703,
    ".ts": 2234,
    ".mjs": 512,
    ".py": 125,
@@ -80398,7 +80398,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2493,
+  "components_count": 2494,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84204,8 +84204,8 @@
   },
   {
    "module": "src/components",
-   "files": 2491,
-   "lines": 420847,
+   "files": 2492,
+   "lines": 420979,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -84489,7 +84489,7 @@
   {
    "module": "src/data",
    "files": 5,
-   "lines": 974,
+   "lines": 1022,
    "tables": [],
    "exports": [
     "emojiDatabase.ts: EmojiEntry, EmojiCategoryData, emojiDatabase, getAllEmojis, searchEmojis, EMOJI_CATEGORY_KEYS",
@@ -180309,6 +180309,30 @@
    {
     "file": "src/components/inbox/copilot/__tests__/RadarBoundary.test.tsx",
     "name": "não desenha cartão de erro nem botão de tentar de novo"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+    "name": "NextStepCard — jogadas da etapa"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+    "name": "etapa de descoberta mostra as jogadas e o clique joga a abertura no campo"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+    "name": "não sugere jogada de descoberta sobre letra B·R·I·N·D·E já capturada"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+    "name": "venda perdida não tem jogada — cartão volta ao estado de espera"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+    "name": "sem etapa conhecida não inventa jogada"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+    "name": "com próximo passo analisado, o texto do passo continua visível junto das jogadas"
    },
    {
     "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
@@ -358206,7 +358230,7 @@
   },
   "src/components/inbox/copilot/RadarCards.tsx": {
    "path": "src/components/inbox/copilot/RadarCards.tsx",
-   "lines": 291,
+   "lines": 332,
    "exports": [
     "function StageCard",
     "function BrindeCard",
@@ -358228,7 +358252,7 @@
   },
   "src/components/inbox/copilot/RadarPanel.tsx": {
    "path": "src/components/inbox/copilot/RadarPanel.tsx",
-   "lines": 538,
+   "lines": 541,
    "exports": [
     "interface RadarPanelProps",
     "function RadarPanel"
@@ -358347,6 +358371,20 @@
     "deixa o painel passar quando não há erro",
     "engole o erro do painel e não renderiza nada no lugar",
     "não desenha cartão de erro nem botão de tentar de novo"
+   ]
+  },
+  "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx": {
+   "path": "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "doc": "CV-007/CV-042 — jogadas vencedoras no cartão \"Próximo passo\" do RADAR. A biblioteca `winning-plays` existia sem nenhum consumidor de produção; este teste prova a ligação: etapa da venda → jogadas → texto no campo.",
+   "tests": [
+    "NextStepCard — jogadas da etapa",
+    "etapa de descoberta mostra as jogadas e o clique joga a abertura no campo",
+    "não sugere jogada de descoberta sobre letra B·R·I·N·D·E já capturada",
+    "venda perdida não tem jogada — cartão volta ao estado de espera",
+    "sem etapa conhecida não inventa jogada",
+    "com próximo passo analisado, o texto do passo continua visível junto das jogadas"
    ]
   },
   "src/components/inbox/copilot/__tests__/RadarLive.test.tsx": {
@@ -383550,14 +383588,17 @@
   },
   "src/data/copilot/winning-plays.ts": {
    "path": "src/data/copilot/winning-plays.ts",
-   "lines": 132,
+   "lines": 180,
    "exports": [
     "type PlayCategory",
     "type SaleStage",
     "type BrindeLetter",
     "interface WinningPlay",
     "const WINNING_PLAYS",
-    "function getRelevantPlays"
+    "function getRelevantPlays",
+    "const PLAY_CATEGORY_LABEL",
+    "const PLAY_STAGE_BY_SALE_STAGE",
+    "function getPlaysForSaleStage"
    ],
    "enums": [
     {
@@ -465354,10 +465395,22 @@
   }
  },
  "git": {
-  "sha": "cd8db8ef3e1b8a3aa12c2b1e05db6efa0d0e0a0b",
+  "sha": "7e05125eb4a53aed0cb11e89684d878c7848fc07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7e05125e",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)",
+    "files": [
+     "src/components/inbox/copilot/RadarCards.tsx",
+     "src/components/inbox/copilot/RadarPanel.tsx",
+     "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+     "src/data/copilot/winning-plays.ts"
+    ]
+   },
    {
     "sha": "cd8db8ef",
     "date": "2026-12-13",
@@ -466066,18 +466119,6 @@
      "docs/pendencias/ler-hista-rico-antes-de-aceitar-046.md",
      "docs/pendencias/ler-hista-rico-antes-de-aceitar-074.md"
     ]
-   },
-   {
-    "sha": "b04e1a65",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): espelha duplicatas (023, AU-122, AU-128) e corrige F90 (#3810)",
-    "files": [
-     "docs/pendencias/ciclo-de-atendimento-e-recomposia-a-o-hista-rica-023.md",
-     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-122.md",
-     "docs/pendencias/contrato-stt-limites-de-arquivo-transcria-a-o-au-128.md",
-     "docs/pendencias/e2e-no-e2e-logado-yml-f90.md"
-    ]
    }
   ],
   "hot_files": [
@@ -466118,6 +466159,22 @@
     2
    ],
    [
+    "src/components/inbox/copilot/RadarCards.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/copilot/RadarPanel.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
+    1
+   ],
+   [
+    "src/data/copilot/winning-plays.ts",
+    1
+   ],
+   [
     "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
     1
    ],
@@ -466143,22 +466200,6 @@
    ],
    [
     "src/components/inbox/__tests__/ForwardMessageDialog.privacidade.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/copilot/useMediaPrivacy.ts",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/JourneyTab.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
     1
    ]
   ]

@@ -4761,7 +4761,9 @@
    "src/components/inbox/copilot/MissingQuestions.tsx",
    "src/components/inbox/copilot/StageIndicator.tsx",
    "src/components/inbox/copilot/StakeholdersCard.tsx",
+   "src/data/copilot/brinde-questions.ts",
    "src/data/copilot/sale-stages.ts",
+   "src/data/copilot/winning-plays.ts",
    "src/hooks/copilot/useCopilotSession.ts",
    "src/hooks/copilot/useLiveSuggestions.ts",
    "src/hooks/copilot/useRadarPanel.ts",
@@ -8728,6 +8730,10 @@
    "src/lib/utils.ts"
   ],
   "src/data/copilot/brinde-questions.ts": [
+   "src/data/copilot/sale-stages.ts"
+  ],
+  "src/data/copilot/winning-plays.ts": [
+   "src/data/copilot/brinde-questions.ts",
    "src/data/copilot/sale-stages.ts"
   ],
   "src/features/talk-me/TalkMeMedia.tsx": [

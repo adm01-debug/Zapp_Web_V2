@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd8db8ef3e1b8a3aa12c2b1e05db6efa0d0e0a0b",
+  "commit": "7e05125eb4a53aed0cb11e89684d878c7848fc07",
   "branch": "main",
-  "data_commit": "2026-12-13T18:29:57Z",
+  "data_commit": "2026-12-13T18:46:53Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e05125e",
+    "data": "2026-12-13",
+    "assunto": "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)"
+   },
    {
     "sha": "cd8db8ef",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "3f5e389c",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): registra o fix da volta dos segmentos (X057/X127) (#3826)"
-   },
-   {
-    "sha": "c3e440fa",
-    "data": "2026-12-11",
-    "assunto": "fix(talkx): gate de LGPD no export da lista de supressão (X183) + reverifica 10 itens P2 do lote9 (#3825)"
    }
   ],
-  "arquivos_mudados_7d": 1545,
+  "arquivos_mudados_7d": 1547,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 874
+    "mudancas": 877
    },
    {
     "pasta": "src/components/talkx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15424,
-  "arquivos_codigo": 5602,
-  "linhas_codigo": 1027911,
+  "arquivos_total": 15425,
+  "arquivos_codigo": 5603,
+  "linhas_codigo": 1028091,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 239,
   "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3094,
+  "testes": 3095,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4019
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2491,
-   "linhas": 420847
+   "arquivos": 2492,
+   "linhas": 420979
   },
   "src/config": {
    "arquivos": 3,
@@ -776,7 +776,7 @@
   },
   "src/data": {
    "arquivos": 5,
-   "linhas": 974
+   "linhas": 1022
   },
   "src/features": {
    "arquivos": 6,

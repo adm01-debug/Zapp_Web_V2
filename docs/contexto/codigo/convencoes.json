@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2331)",
+   "co-localizado (__tests__) (2332)",
    "outro (267)",
    "co-localizado (*.test) (221)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)",
    "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)",
    "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)",
    "feat(inbox): avisa antes de reenviar documento do cliente (CV-110) (#3914)",
-   "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)",
-   "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)"
+   "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

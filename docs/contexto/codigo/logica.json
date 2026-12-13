@@ -732,11 +732,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "components/inbox"
+    "components/inbox",
+    "data/copilot"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -785,7 +786,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/admin",
     "components/inbox",
@@ -800,14 +801,17 @@
    "camada": "data",
    "exports": [
     "BrindeLetter",
+    "PLAY_CATEGORY_LABEL",
+    "PLAY_STAGE_BY_SALE_STAGE",
     "PlayCategory",
     "SaleStage",
     "WINNING_PLAYS",
     "WinningPlay",
+    "getPlaysForSaleStage",
     "getRelevantPlays"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 180,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -816,10 +820,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/data/emojiDatabase.ts",
