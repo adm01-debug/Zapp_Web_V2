@@ -11,7 +11,8 @@
  */
 import { afterEach, beforeAll, describe, expect, it, vi, beforeEach } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { JourneyTab } from '../JourneyTab';
 import type { JourneyTimelineState } from '@/hooks/chat/journey/useJourneyTimeline';
 import type { JourneyDay } from '@/lib/journey/model';
@@ -35,6 +36,19 @@ vi.mock('@/hooks/auth/useAuth', () => ({
 
 vi.mock('sonner', () => ({ toast: mockToast }));
 
+// S063: o lote de perfis de `useJourneyActors` é a única parte que iria ao banco. O resto do
+// hook é o real — é ele que a aba passa para a timeline.
+const mockFetchSenderProfiles = vi.fn();
+vi.mock('@/hooks/chat/useMediaSenderProfiles', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/hooks/chat/useMediaSenderProfiles')>();
+  return { ...real, fetchSenderProfiles: (...args: unknown[]) => mockFetchSenderProfiles(...args) };
+});
+
+function renderTab(ui: ReactElement) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+  return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
+}
+
 // Radix: o Popover não abre sob jsdom e o Select precisa dos stubs de ponteiro.
 beforeAll(() => {
   Element.prototype.hasPointerCapture = () => false;
@@ -52,6 +66,7 @@ vi.mock('@/components/ui/popover', () => ({
 afterEach(cleanup);
 beforeEach(() => {
   vi.clearAllMocks();
+  mockFetchSenderProfiles.mockResolvedValue({});
 });
 
 const ENTRADA_VAZIA: StatsInput = {
@@ -105,7 +120,7 @@ function estado(sobrescritas: Partial<JourneyTimelineState> = {}): JourneyTimeli
     days: DIAS,
     counts: { message: 1, task: 1 },
     actorCounts: { contact: 1, maria: 1 },
-    actorIds: ['contact', 'maria'],
+    actorIds: ['maria'],
     statsInput: atuais,
     previousStatsInput: ENTRADA_VAZIA,
     isLoading: false,
@@ -120,7 +135,7 @@ describe('JourneyTab (montagem J12)', () => {
   it('mostra os dias e episódios que o hook entrega', () => {
     mockUseJourneyTimeline.mockReturnValue(estado());
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     expect(mockUseJourneyTimeline).toHaveBeenCalledWith(
       'contato-1',
@@ -137,7 +152,7 @@ describe('JourneyTab (montagem J12)', () => {
   it('troca de período e de tipo refletem no hook', () => {
     mockUseJourneyTimeline.mockReturnValue(estado());
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Hoje' }));
     expect(mockUseJourneyTimeline).toHaveBeenLastCalledWith(
@@ -158,7 +173,7 @@ describe('JourneyTab (montagem J12)', () => {
   it('escolher uma pessoa filtra por ela no hook', () => {
     mockUseJourneyTimeline.mockReturnValue(estado());
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     fireEvent.click(screen.getByRole('checkbox', { name: 'Cliente' }));
     expect(mockUseJourneyTimeline).toHaveBeenLastCalledWith(
@@ -170,7 +185,7 @@ describe('JourneyTab (montagem J12)', () => {
   it('clicar num episódio de mensagem abre a mensagem na conversa', () => {
     mockUseJourneyTimeline.mockReturnValue(estado());
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     const evento = screen.getByText('Primeiro contato pelo WhatsApp').closest('[data-testid="journey-event"]') as HTMLElement;
     fireEvent.click(within(evento).getByTestId('journey-event-card'));
@@ -182,7 +197,7 @@ describe('JourneyTab (montagem J12)', () => {
   it('episódio sem tela de destino avisa em vez de abrir nada', () => {
     mockUseJourneyTimeline.mockReturnValue(estado());
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     const evento = screen.getByText('Tarefa criada: Ligar').closest('[data-testid="journey-event"]') as HTMLElement;
     fireEvent.click(within(evento).getByTestId('journey-event-card'));
@@ -194,7 +209,7 @@ describe('JourneyTab (montagem J12)', () => {
   it('erro do carregamento mostra o aviso no lugar da timeline', () => {
     mockUseJourneyTimeline.mockReturnValue(estado({ isError: true, days: [] }));
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     expect(screen.getByTestId('journey-timeline-error')).toBeInTheDocument();
     expect(screen.queryByTestId('journey-timeline')).toBeNull();
@@ -204,7 +219,7 @@ describe('JourneyTab (montagem J12)', () => {
     const loadMore = vi.fn();
     mockUseJourneyTimeline.mockReturnValue(estado({ hasMore: true, loadMore }));
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Carregar mais' }));
     expect(loadMore).toHaveBeenCalledTimes(1);
@@ -213,8 +228,91 @@ describe('JourneyTab (montagem J12)', () => {
   it('sem mais páginas não oferece "Carregar mais"', () => {
     mockUseJourneyTimeline.mockReturnValue(estado({ hasMore: false }));
 
-    render(<JourneyTab contactId="contato-1" />);
+    renderTab(<JourneyTab contactId="contato-1" />);
 
     expect(screen.queryByRole('button', { name: 'Carregar mais' })).toBeNull();
+  });
+});
+/**
+ * S063 — quem agiu com foto e nome do cadastro. Antes a aba resolvia o autor por conta própria:
+ * só conhecia o usuário logado e chamava todo o resto de "Atendente". Agora o resolvedor é o
+ * `useJourneyActors`, e é ele que a aba passa para a timeline e para o filtro de pessoas.
+ */
+describe('JourneyTab — autor do episódio (S063)', () => {
+  const DIAS_COM_DOIS_ATENDENTES: JourneyDay[] = [
+    {
+      date: '2026-11-26',
+      events: [
+        {
+          id: 'ev-joao', at: '2026-11-26T15:00:00.000Z', category: 'task', kind: 'task_created',
+          title: 'Tarefa criada: Ligar',
+          actor: { id: 'joao', kind: 'user', name: 'Alguém', avatarUrl: null },
+          target: { type: 'task', id: 'task-1' },
+        },
+        {
+          id: 'ev-maria', at: '2026-11-26T14:00:00.000Z', category: 'note', kind: 'note',
+          title: 'Nota interna',
+          actor: { id: 'maria', kind: 'user', name: 'Maria', avatarUrl: null },
+          target: { type: 'note', id: 'note-1' },
+        },
+      ],
+    },
+  ];
+
+  function estadoComAtendentes(): JourneyTimelineState {
+    return estado({
+      days: DIAS_COM_DOIS_ATENDENTES,
+      actorCounts: { joao: 1, maria: 1 },
+      actorIds: ['joao', 'maria'],
+    });
+  }
+
+  it('usa o nome e a foto do perfil no cartão, no lugar do nome cru do evento', async () => {
+    mockFetchSenderProfiles.mockResolvedValue({
+      joao: { id: 'joao', name: 'João Pedro', avatar_url: 'https://exemplo.test/joao.png' },
+    });
+    mockUseJourneyTimeline.mockReturnValue(estadoComAtendentes());
+
+    renderTab(<JourneyTab contactId="contato-1" />);
+
+    const cartao = (await screen.findByText('Tarefa criada: Ligar'))
+      .closest('[data-testid="journey-event"]') as HTMLElement;
+    expect(await within(cartao).findByText('João Pedro')).toBeInTheDocument();
+    expect(within(cartao).queryByText('Alguém')).toBeNull();
+    expect(mockFetchSenderProfiles).toHaveBeenCalled();
+  });
+
+  it('o usuário logado aparece como "Você"', async () => {
+    mockUseJourneyTimeline.mockReturnValue(estadoComAtendentes());
+
+    renderTab(<JourneyTab contactId="contato-1" />);
+
+    const cartao = (await screen.findByText('Nota interna'))
+      .closest('[data-testid="journey-event"]') as HTMLElement;
+    expect(within(cartao).getByText('Você')).toBeInTheDocument();
+  });
+
+  it('o filtro de pessoas lista o perfil carregado, não "Atendente"', async () => {
+    mockFetchSenderProfiles.mockResolvedValue({
+      joao: { id: 'joao', name: 'João Pedro', avatar_url: null },
+    });
+    mockUseJourneyTimeline.mockReturnValue(estadoComAtendentes());
+
+    renderTab(<JourneyTab contactId="contato-1" />);
+
+    const filtros = screen.getByTestId('journey-filters');
+    expect(await within(filtros).findByRole('checkbox', { name: 'João Pedro' })).toBeInTheDocument();
+    expect(within(filtros).queryByRole('checkbox', { name: 'Atendente' })).toBeNull();
+  });
+
+  it('perfil ausente cai em "Atendente" sem inventar nome', async () => {
+    mockFetchSenderProfiles.mockResolvedValue({});
+    mockUseJourneyTimeline.mockReturnValue(estadoComAtendentes());
+
+    renderTab(<JourneyTab contactId="contato-1" />);
+
+    const cartao = (await screen.findByText('Tarefa criada: Ligar'))
+      .closest('[data-testid="journey-event"]') as HTMLElement;
+    expect(within(cartao).getByText('Atendente')).toBeInTheDocument();
   });
 });
