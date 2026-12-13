@@ -51,3 +51,12 @@ Banco local
 
 - Admin restaura/apaga de vez
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+- **Produção (13/12/2026, aplicado)**: as quatro funções existem no banco oficial e foram exercitadas com sessão
+  autenticada de admin — `contacts_trash(null,5,0)` devolveu 5 linhas (das 1022 com `deleted_at`),
+  `restore_contacts('{}')` e `purge_contacts('{}')` devolveram 0, `contact_trash_purge_after(now())` devolveu
+  `now() + 30 dias`. `purge_contacts` recusou um chamador sem papel de admin/supervisor (`42501`) e
+  `contacts_trash` recusou chamada sem sessão — as duas guardas funcionam. Migrations `20261213173000`
+  (CT-086) e `20261209063000` (F12/R9) registradas em `supabase_migrations.schema_migrations`; a policy
+  `talkx_test_sends_owner_admin_read` passou a usar `is_admin()` no lugar de `profiles.role`.
+  Pendente por decisão: não há job de cron chamando o expurgo automático aos 30 dias — hoje o expurgo só
+  acontece pelo botão na tela (admin/supervisor).
