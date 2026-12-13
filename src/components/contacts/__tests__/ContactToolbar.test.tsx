@@ -48,6 +48,26 @@ describe('ContactToolbar (etapa 82)', () => {
     expect(values).toEqual(['name_asc', 'name_desc', 'created_desc', 'created_asc', 'updated_desc']);
   });
 
+  // CT-084 — mesclar é 2 ou 3 contatos: com 4 selecionados o botão existe mas não
+  // dispara (o diálogo também recusa acima de 3, para nenhum caminho mesclar em silêncio).
+  it('Mesclar desabilita acima de 3 selecionados e volta a valer com 3', () => {
+    const onMerge = vi.fn();
+    const props = toolbarProps({ selectedIds: ['a', 'b', 'c', 'd'], onMerge });
+    const { rerender } = render(<ContactToolbar {...props} />);
+
+    const comQuatro = screen.getByRole('button', { name: /Mesclar/ });
+    expect(comQuatro).toBeDisabled();
+    expect(comQuatro).toHaveAttribute('title', expect.stringContaining('2 ou 3 contatos'));
+    fireEvent.click(comQuatro);
+    expect(onMerge).not.toHaveBeenCalled();
+
+    rerender(<ContactToolbar {...toolbarProps({ selectedIds: ['a', 'b', 'c'], onMerge })} />);
+    const comTres = screen.getByRole('button', { name: /Mesclar/ });
+    expect(comTres).toBeEnabled();
+    fireEvent.click(comTres);
+    expect(onMerge).toHaveBeenCalledTimes(1);
+  });
+
   it('Comparar só aparece com 2 ou mais selecionados', () => {
     const { rerender } = render(<ContactToolbar {...toolbarProps({ selectedIds: ['a'] })} />);
     expect(screen.getByRole('button', { name: /Tags \(1\)/ })).toBeInTheDocument();
