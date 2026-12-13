@@ -7,6 +7,21 @@ import type { Conversation } from '@/types/chat';
 // BusinessHoursBadge, CRMSyncButton): devolvem vazio para o teste olhar só o
 // que ele afirma.
 
+// O cabeçalho calcula o engajamento a partir das estatísticas REAIS do contato
+// (useContactStats -> engagementScore). Os testes de badge dirigem a pontuação
+// por aqui; o padrão são estatísticas de contato muito engajado (score 100):
+// volume 200 msg (40) + 10 conversas (25) + resposta em 10 min (20) + CSAT 5 (15).
+type StatsMock = { data: unknown; isLoading: boolean; isError: boolean };
+const STATS_PADRAO: StatsMock = {
+  data: { totalMessages: 200, totalConversations: 10, avgResponseTimeMinutes: 10, csatAverage: 5, csatCount: 3 },
+  isLoading: false,
+  isError: false,
+};
+let statsMock: StatsMock = STATS_PADRAO;
+const comStats = (data: unknown) => { statsMock = { data, isLoading: false, isError: false }; };
+vi.mock('@/hooks/crm/useContactStats', () => ({
+  useContactStats: () => statsMock,
+}));
 vi.mock('@/hooks/chat/useLatestAnalysis', () => ({ useLatestAnalysis: () => ({ data: null }) }));
 vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null }) }));
 
@@ -61,6 +76,7 @@ describe('ContactHeaderSection', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     crm360DataMock = null;
+    statsMock = STATS_PADRAO;
   });
 
   // ========== RENDERING ==========
@@ -213,19 +229,28 @@ describe('ContactHeaderSection', () => {
 
   // ========== ENGAGEMENT SCORE ==========
   it('shows engagement score badge', () => {
+    // STATS_PADRAO = contato muito engajado: 40 + 25 + 20 + 15 = 100
     render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
-    // With positive sentiment (50+25) + high priority (+15) + company (+5) + customer type (+5) = 100 capped
     expect(screen.getByText('100')).toBeInTheDocument();
   });
 
-  it('shows lower engagement for neutral contact', () => {
-    render(
-      <ContactHeaderSection
-        contact={baseContact}
-        enrichedData={{ ...baseEnriched, ai_sentiment: 'neutral', ai_priority: 'low', company: null, contact_type: null }}
-      />
-    );
-    expect(screen.getByText('50')).toBeInTheDocument();
+  it('pontuação menor quando o histórico real do contato é fraco', () => {
+    // 10 msg (2) + 1 conversa (2,5) + nenhuma resposta medida (0) = 4,5 -> 5
+    comStats({ totalMessages: 10, totalConversations: 1, avgResponseTimeMinutes: 0, csatAverage: null, csatCount: 0 });
+    render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
+    expect(screen.getByText('5')).toBeInTheDocument();
+  });
+
+  it('sem histórico de conversa o cabeçalho não mostra pontuação inventada', () => {
+    comStats({ totalMessages: 0, totalConversations: 0, avgResponseTimeMinutes: 0, csatAverage: null, csatCount: 0 });
+    render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
+    expect(screen.queryByTestId('contact-engagement-badge')).not.toBeInTheDocument();
+  });
+
+  it('erro ao buscar estatísticas: nenhuma pontuação é exibida', () => {
+    statsMock = { data: undefined, isLoading: false, isError: true };
+    render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
+    expect(screen.queryByTestId('contact-engagement-badge')).not.toBeInTheDocument();
   });
 
   // ========== APELIDO (paridade com o nome exibido na lista de conversas) ==========
@@ -411,7 +436,7 @@ describe('ContactHeaderSection', () => {
   });
 
   it('badge de alto engajamento usa cor acessível (hsl 160 70% 28%, ~5.35:1 com branco)', () => {
-    // baseEnriched: positive+high+company+customer = 100
+    // STATS_PADRAO -> score 100 (alto)
     render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
     const badge = screen.getByText('100');
     expect(badge).toHaveStyle('background-color: hsl(160 70% 28%)');
@@ -424,53 +449,35 @@ describe('ContactHeaderSection', () => {
   });
 
   it('badge usa cor de alto engajamento na fronteira exata score=80', () => {
-    // positive(+25) + low(nada) + company(+5) + no type(nada) = 50+25+5 = 80
-    render(
-      <ContactHeaderSection
-        contact={baseContact}
-        enrichedData={{ ...baseEnriched, ai_priority: 'low', contact_type: null }}
-      />
-    );
+    // 200 msg (40) + 8 conversas (20) + resposta em 10 min (20) + sem CSAT (0) = 80
+    comStats({ totalMessages: 200, totalConversations: 8, avgResponseTimeMinutes: 10, csatAverage: null, csatCount: 0 });
+    render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
     const badge = screen.getByText('80');
     expect(badge).toHaveStyle('background-color: hsl(160 70% 28%)');
   });
 
   it('badge de médio engajamento usa cor acessível (hsl 38 90% 32%, ~4.92:1 com branco)', () => {
-    render(
-      <ContactHeaderSection
-        contact={baseContact}
-        enrichedData={{ ...baseEnriched, ai_sentiment: 'neutral', ai_priority: 'low', company: null, contact_type: null }}
-      />
-    );
-    // score = 50 (base sem bônus — mínimo alcançável pela fórmula atual)
+    // 200 msg (40) + 4 conversas (10) + nenhuma resposta medida (0) = 50 -> faixa média
+    comStats({ totalMessages: 200, totalConversations: 4, avgResponseTimeMinutes: 0, csatAverage: null, csatCount: 0 });
+    render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
     const badge = screen.getByText('50');
     expect(badge).toHaveStyle('background-color: hsl(38 90% 32%)');
   });
 
-  it('score mínimo é 50 — ramo s<50 em getScoreBadgeBg é código defensivo não alcançável', () => {
-    // A fórmula só faz adições (base 50 + bônus). Sentiment negativo não subtrai.
-    // Logo hsl(0 84% 48%) nunca é ativado com a implementação atual.
-    // Este teste documenta esse invariante: qualquer enrichedData produz score >= 50.
-    render(
-      <ContactHeaderSection
-        contact={baseContact}
-        enrichedData={{ ...baseEnriched, ai_sentiment: 'negative', ai_priority: 'low', company: null, contact_type: null }}
-      />
-    );
-    const badge = screen.getByText('50');
-    expect(badge).toBeInTheDocument();
-    // Confirma que a cor de baixo engajamento NÃO é usada (score está em 50, range médio)
-    expect(badge).not.toHaveStyle('background-color: hsl(0 84% 48%)');
+  it('badge de baixo engajamento usa cor acessível (hsl 0 84% 48%)', () => {
+    // 10 msg (2) + 1 conversa (2,5) = 5 -> faixa baixa (antes da fórmula real,
+    // o cabeçalho partia de 50 fixo e este ramo era inalcançável)
+    comStats({ totalMessages: 10, totalConversations: 1, avgResponseTimeMinutes: 0, csatAverage: null, csatCount: 0 });
+    render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
+    const badge = screen.getByText('5');
+    expect(badge).toHaveStyle('background-color: hsl(0 84% 48%)');
+    expect(badge).not.toHaveStyle('background-color: hsl(38 90% 32%)');
   });
 
   it('badge usa cor de médio engajamento na fronteira score=75 (abaixo do limiar hot 80)', () => {
-    // positive(+25) + low(0) + no company(0) + no type(0) = 50+25 = 75; 75 < 80 → warm
-    render(
-      <ContactHeaderSection
-        contact={baseContact}
-        enrichedData={{ ...baseEnriched, ai_priority: 'low', company: null, contact_type: null }}
-      />
-    );
+    // 200 msg (40) + 6 conversas (15) + resposta em 10 min (20) = 75; 75 < 80 → warm
+    comStats({ totalMessages: 200, totalConversations: 6, avgResponseTimeMinutes: 10, csatAverage: null, csatCount: 0 });
+    render(<ContactHeaderSection contact={baseContact} enrichedData={baseEnriched} />);
     const badge = screen.getByText('75');
     expect(badge).toHaveStyle('background-color: hsl(38 90% 32%)');
     expect(badge).not.toHaveStyle('background-color: hsl(160 70% 28%)');
