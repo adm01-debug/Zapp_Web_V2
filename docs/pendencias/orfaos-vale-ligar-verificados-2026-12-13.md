@@ -13,7 +13,7 @@ pendente se a coluna Estado disser PARCIAL ou NAO IMPLEMENTADO.
 
 | Item | Estado | Evidencia |
 | --- | --- | --- |
-| Selos "fora do horario" e diagnostico da IA | PARCIAL | `useBusinessHours` existe (`src/hooks/business/useBusinessHours.ts`) e alimenta as telas de configuracao (`BusinessHoursDialog`, `ScheduleSettings`, `MessagesSettings`). O selo no cabecalho da conversa nao foi localizado: o arquivo orfao citado no mapa nao existe mais na main. Falta a peca de UI, nao o dado. |
+| Selos "fora do horario" e diagnostico da IA | IMPLEMENTADO | O mapa de outubro apontava o selo como orfao; ele existe e esta ligado: `src/components/inbox/BusinessHoursBadge.tsx` renderiza Aberto/Fechado com tooltip (Sun/Clock, `text-3xs`), e o cabecalho do contato o monta em `src/components/inbox/contact-details/ContactHeaderSection.tsx:265` (`<BusinessHoursBadge connectionId={conversation?.contact?.whatsapp_connection_id} />`). O hook `useBusinessHoursCheck` (`src/hooks/business/useBusinessHoursCheck.ts`) trata os tres estados: `true` aberto, `false` fechado, `null` sem configuracao para o dia (nunca "Aberto" por omissao) e lanca em erro de leitura em vez de fingir ausencia de dado. Nada a criar. |
 | Indicador de sentimento (emoji) | IMPLEMENTADO | `ContactHeaderSection.tsx:257-266` chip `data-testid="contact-sentiment-chip"`; `SentimentEmoji` em uso em `src/components/inbox/tabs/ai-tools/HistoryTab.tsx:7`. |
 | Engajamento real do contato | ENTREGUE (PR #3916) | `ContactHeaderSection` passa a calcular pelo `useContactStats` em vez do 50 fixo; formula em `src/lib/engagementScore.ts:24-44`. Registro: `engajamento-real-do-contato-orfaos.md`. |
 | Sugestoes de resposta da IA no compositor | IMPLEMENTADO (PR #3913) | `GhostText` com 16 consumidores fora do proprio arquivo. |
@@ -32,13 +32,12 @@ pendente se a coluna Estado disser PARCIAL ou NAO IMPLEMENTADO.
 
 ## O que isso muda
 
-Dos 16 itens que o mapa dava como pendentes, 14 nao exigem mais trabalho: ou ja
-estao na main, ou sao obsoletos, ou foram fechados aqui. Restam dois de UI
-pequena e um de infra externa:
+Dos 16 itens que o mapa dava como pendentes, 15 nao exigem mais trabalho: ou ja
+estao na main, ou sao obsoletos, ou foram fechados aqui. Resta um, de infra
+externa:
 
-1. selo "fora do horario" no cabecalho da conversa (o hook e o dado existem);
-2. nada no segundo — os dois que sobravam foram ligados nesta PR;
-3. motor de ligacoes: depende de infra, nao de codigo deste repo.
+1. motor de ligacoes (MeowCaller): depende de Evolution GO + meowcaller, nao
+   de codigo deste repo — contrato E005 mantido por desenho.
 
 ## Verificacao
 
