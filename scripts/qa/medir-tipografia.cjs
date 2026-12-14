@@ -298,7 +298,11 @@ function main() {
   const files = walk(SRC);
   const usage = { named: {}, arbitrary: {} };
   const byFile = {};
-  const violations = { halfStep: [], above16: [], hasExactEquivalent: [] };
+  const violations = { halfStep: [], above16: [], hasExactEquivalent: [], abaixoPiso: [] };
+  // Piso de legibilidade (T90): abaixo de 12px so vale a escala nomeada.
+  // `text-[Npx]` cru herda o line-height e escapa de qualquer token do tema;
+  // a escada so baixa para 11px/10px por classe nomeada, com line-height proprio.
+  const MIN_ARBITRARY_PX = 12;
 
   // px -> classe nomeada equivalente exata
   const pxToNamed = {};
@@ -335,6 +339,9 @@ function main() {
       const where = `${rel}:${line}`;
       if (!Number.isInteger(px)) violations.halfStep.push({ where, px });
       if (px > 16) violations.above16.push({ where, px });
+      if (px < MIN_ARBITRARY_PX) {
+        violations.abaixoPiso.push({ where, px, equivalente: pxToNamed[px] ? `text-${pxToNamed[px]}` : null });
+      }
       if (pxToNamed[px] !== undefined) {
         violations.hasExactEquivalent.push({ where, px, equivalent: `text-${pxToNamed[px]}` });
       }
@@ -386,6 +393,7 @@ function main() {
       meiaMedida: violations.halfStep.length,
       acima16px: violations.above16.length,
       comEquivalenteExato: violations.hasExactEquivalent.length,
+      abaixoPiso: violations.abaixoPiso.length,
       cssMeiaMedida: css.halfStep.length,
       cssFontFamilyLiteral: css.literalFamily.length,
       tsxFontSizeInline: tsxInline.fontSizeInline.length,
@@ -425,6 +433,7 @@ function main() {
   console.log(`  meia-medida (N.5px)      : ${report.violacoes.meiaMedida}`);
   console.log(`  arbitrario > 16px        : ${report.violacoes.acima16px}`);
   console.log(`  tem equivalente na escala: ${report.violacoes.comEquivalenteExato}`);
+  console.log(`  abaixo do piso de 12px   : ${report.violacoes.abaixoPiso}`);
   console.log('\n=== VIOLACOES (F8 — CSS puro, inline, pesos) ===');
   console.log(`  CSS meia-medida           : ${report.violacoes.cssMeiaMedida}`);
   console.log(`  CSS font-family literal   : ${report.violacoes.cssFontFamilyLiteral}`);
@@ -440,7 +449,7 @@ function main() {
     }
     let failed = false;
     const checked = [
-      'meiaMedida', 'acima16px', 'comEquivalenteExato',
+      'meiaMedida', 'acima16px', 'comEquivalenteExato', 'abaixoPiso',
       'cssMeiaMedida', 'cssFontFamilyLiteral',
       'tsxFontSizeInline', 'tsxFontFamilyLiteral',
       'pesoOrfao',

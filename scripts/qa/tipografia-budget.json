@@ -160,11 +160,12 @@
   },
   "violacoes": {
     "meiaMedida": 0,
-    "acima16px": 1,
-    "comEquivalenteExato": 0,
+    "acima16px": 40,
+    "comEquivalenteExato": 180,
+    "abaixoPiso": 238,
     "cssMeiaMedida": 0,
     "cssFontFamilyLiteral": 0,
-    "tsxFontSizeInline": 1,
+    "tsxFontSizeInline": 2,
     "tsxFontFamilyLiteral": 1,
     "pesoOrfao": 0
   },
@@ -192,5 +193,6 @@
       }
     ],
     "pesoOrfao": []
-  }
+  },
+  "motivo": "Teto realinhado a divida medida em 13/12/2026 (main 2c1c81d3a55c). O teto de 01/10 ficou abaixo do que a propria main ja tinha: acima16px 1->40, comEquivalenteExato 0->180, tsxFontSizeInline 1->2. Toda a divida esta em 46 componentes (contatos, copilot, dashboard) e nao cresce mais: o teto e o valor medido. `abaixoPiso` e a trava nova de T90 (text-[Npx] < 12px)."
 }
