@@ -7193,7 +7193,7 @@
   "src/components/talkx/TalkXHelp.tsx": [
    "src/components/talkx/help/recordTalkXHelpView.ts",
    "src/components/talkx/help/talkxHelpIndex.ts",
-   "src/lib/supabaseHelpers.ts"
+   "src/components/talkx/help/talkxTopTopics.ts"
   ],
   "src/components/talkx/TalkXInteractiveEditor.tsx": [
    "src/components/talkx/talkxInteractive.ts",
@@ -7496,8 +7496,10 @@
   ],
   "src/components/talkx/help/TalkXHelpCenter.tsx": [
    "src/components/talkx/help/TalkXHelpArticle.tsx",
+   "src/components/talkx/help/recordTalkXHelpView.ts",
    "src/components/talkx/help/talkxHelpIndex.ts",
    "src/components/talkx/help/talkxHelpRoute.ts",
+   "src/components/talkx/help/talkxTopTopics.ts",
    "src/components/talkx/help/useTalkXHelpSearch.ts",
    "src/components/talkx/kit/primitives.tsx",
    "src/lib/utils.ts"
@@ -7507,6 +7509,9 @@
   ],
   "src/components/talkx/help/talkxHelpRoute.ts": [
    "src/components/talkx/help/talkxHelpIndex.ts"
+  ],
+  "src/components/talkx/help/talkxTopTopics.ts": [
+   "src/lib/supabaseHelpers.ts"
   ],
   "src/components/talkx/help/useTalkXHelpSearch.ts": [
    "src/components/talkx/help/talkxHelpIndex.ts"

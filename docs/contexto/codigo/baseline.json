@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10b54f861b4b3bfeee3c47b53c224f160e9c2585",
+  "commit": "a050fb12d28d421c275ff02f36fba9f7eb91b0bc",
   "branch": "main",
-  "data_commit": "2026-12-14T04:20:23Z",
+  "data_commit": "2026-12-14T04:57:10Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a050fb12",
+    "data": "2026-12-14",
+    "assunto": "feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)"
+   },
    {
     "sha": "10b54f86",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "ebbb3203",
     "data": "2026-12-11",
     "assunto": "fix(scripts): testes removem o banco junto com o container (#3831)"
-   },
-   {
-    "sha": "1f247fac",
-    "data": "2026-12-11",
-    "assunto": "docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)"
    }
   ],
-  "arquivos_mudados_7d": 1382,
+  "arquivos_mudados_7d": 1389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 576
+    "mudancas": 582
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 285
+    "mudancas": 284
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15431,
-  "arquivos_codigo": 5608,
-  "linhas_codigo": 1028456,
+  "arquivos_total": 15433,
+  "arquivos_codigo": 5610,
+  "linhas_codigo": 1028720,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 239,
   "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3098,
+  "testes": 3099,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4020
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2495,
-   "linhas": 421186
+   "arquivos": 2497,
+   "linhas": 421450
   },
   "src/config": {
    "arquivos": 3,

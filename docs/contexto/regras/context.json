@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "10b54f861b4b3bfeee3c47b53c224f160e9c2585",
+  "sha": "a050fb12d28d421c275ff02f36fba9f7eb91b0bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-14 04:54 UTC",
-  "files_total": 15280,
-  "code_files": 8763,
-  "code_lines": 1324041
+  "generated_at": "2026-12-14 05:17 UTC",
+  "files_total": 15282,
+  "code_files": 8765,
+  "code_lines": 1324305
  },
  "version": "1.3.2",
- "facts_hash": "4f7425f277c89d12",
+ "facts_hash": "df3d44b4b2d7962d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3182,
    ".tsx": 2705,
-   ".ts": 2237,
+   ".ts": 2239,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -80398,7 +80398,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2497,
+  "components_count": 2499,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84204,8 +84204,8 @@
   },
   {
    "module": "src/components",
-   "files": 2495,
-   "lines": 421186,
+   "files": 2497,
+   "lines": 421450,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92419,7 +92419,7 @@
     "src/hooks/integrations/useTalkXResumeChecklist.ts"
    ],
    "talkx_help_top_topics": [
-    "src/components/talkx/TalkXHelp.tsx"
+    "src/components/talkx/help/talkxTopTopics.ts"
    ],
    "talkx_insights": [
     "src/hooks/integrations/useTalkXInsights.ts"
@@ -109055,6 +109055,10 @@
    {
     "file": "src/components/talkx/help/talkxHelpRoute.ts",
     "text": "* O chamador deve reescrever o endereço sem criar entrada no histórico. */"
+   },
+   {
+    "file": "src/components/talkx/help/talkxTopTopics.ts",
+    "text": "`article_id` que não existe mais no índice -- artigo removido não pode"
    },
    {
     "file": "src/components/talkx/kit/dialogs.tsx",
@@ -126575,6 +126579,16 @@
     "file": "src/components/talkx/help/talkxHelpRoute.ts",
     "name": "HELP_SCREEN",
     "value": "'help'"
+   },
+   {
+    "file": "src/components/talkx/help/talkxTopTopics.ts",
+    "name": "TALKX_TOP_TOPICS_DAYS",
+    "value": "90"
+   },
+   {
+    "file": "src/components/talkx/help/talkxTopTopics.ts",
+    "name": "TALKX_TOP_TOPICS_MIN_VIEWS",
+    "value": "30"
    },
    {
     "file": "src/components/talkx/kit/ActiveCampaignIndicator.tsx",
@@ -197746,6 +197760,26 @@
     "name": "fora da Ajuda o atalho continua chegando na paleta global"
    },
    {
+    "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
+    "name": "Ajuda do Talk X - ranking de topicos e registro de leitura (X191/N-135)"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
+    "name": "abre o artigo pela busca e registra a visualizacao"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
+    "name": "abaixo de 30 leituras a grade segue sendo "
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
+    "name": "com 30 leituras ou mais a grade vira "
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
+    "name": "com a RPC fora do ar a tela continua util e sem ranking"
+   },
+   {
     "file": "src/components/talkx/help/__tests__/talkxHelpIndex.test.ts",
     "name": "índice da Ajuda (X189)"
    },
@@ -197796,6 +197830,26 @@
    {
     "file": "src/components/talkx/help/__tests__/talkxHelpRoute.test.ts",
     "name": "escreve o endereço preservando o resto da URL"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+    "name": "ranking da grade de topicos da Ajuda (X191)"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+    "name": "abaixo do piso mantem a ordem do indice e o rotulo "
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+    "name": "no piso exato ja ordena pelos artigos mais lidos"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+    "name": "artigo fora do indice nao conta para o piso nem para a ordem"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+    "name": "sem leitura nenhuma a grade fica na ordem do indice"
    },
    {
     "file": "src/components/talkx/help/__tests__/useTalkXHelpSearch.test.ts",
@@ -371368,14 +371422,10 @@
   },
   "src/components/talkx/TalkXHelp.tsx": {
    "path": "src/components/talkx/TalkXHelp.tsx",
-   "lines": 76,
+   "lines": 56,
    "exports": [
-    "interface TalkXHelpTopTopic",
     "interface TalkXHelpProps",
     "function TalkXHelp"
-   ],
-   "rpc": [
-    "talkx_help_top_topics"
    ],
    "doc": "N-135 — Ajuda do Talk X: \"tópicos mais vistos\". Os mais vistos vêm da RPC `talkx_help_top_topics` (só `article_id` e contagens, nunca o usuário). Cada artigo aberto grava uma linha em `talkx_help_views` por `recordTalkXHelpView`."
   },
@@ -376859,7 +376909,7 @@
   },
   "src/components/talkx/help/TalkXHelpCenter.tsx": {
    "path": "src/components/talkx/help/TalkXHelpCenter.tsx",
-   "lines": 416,
+   "lines": 469,
    "exports": [
     "interface TalkXHelpCenterProps",
     "function TalkXHelpCenter"
@@ -376867,7 +376917,7 @@
   },
   "src/components/talkx/help/recordTalkXHelpView.ts": {
    "path": "src/components/talkx/help/recordTalkXHelpView.ts",
-   "lines": 12,
+   "lines": 19,
    "exports": [
     "function recordTalkXHelpView"
    ]
@@ -376967,6 +377017,36 @@
     "* O chamador deve reescrever o endereço sem criar entrada no histórico. */"
    ]
   },
+  "src/components/talkx/help/talkxTopTopics.ts": {
+   "path": "src/components/talkx/help/talkxTopTopics.ts",
+   "lines": 85,
+   "exports": [
+    "interface TalkXHelpTopTopic",
+    "function fetchTalkXTopTopics",
+    "function talkXTopTopicsQueryKey",
+    "const TALKX_TOP_TOPICS_DAYS",
+    "const TALKX_TOP_TOPICS_MIN_VIEWS",
+    "interface RankedHelpTopics",
+    "function rankHelpTopicsByViews"
+   ],
+   "rpc": [
+    "talkx_help_top_topics"
+   ],
+   "params": [
+    {
+     "name": "TALKX_TOP_TOPICS_DAYS",
+     "value": "90"
+    },
+    {
+     "name": "TALKX_TOP_TOPICS_MIN_VIEWS",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "`article_id` que não existe mais no índice -- artigo removido não pode"
+   ],
+   "doc": "N-135 — ranking dos artigos de ajuda mais vistos. A RPC `talkx_help_top_topics` soma as visualizacoes de todos (`SECURITY DEFINER` sobre `talkx_help_views`) e devolve so `article_id` e contagens: nunca `user_id`, nunca nome. Uma visualizacao por artigo aberto vem de `recordTalkXHelpView`."
+  },
   "src/components/talkx/help/useTalkXHelpSearch.ts": {
    "path": "src/components/talkx/help/useTalkXHelpSearch.ts",
    "lines": 204,
@@ -377022,7 +377102,7 @@
   },
   "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx": {
    "path": "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
-   "lines": 144,
+   "lines": 215,
    "is_test": true,
    "params": [
     {
@@ -377038,7 +377118,12 @@
     "avisa quando a busca não acha nada",
     "todo chip de exemplo leva a pelo menos um artigo",
     "⌘K dentro da Ajuda foca a busca e não chega na paleta global",
-    "fora da Ajuda o atalho continua chegando na paleta global"
+    "fora da Ajuda o atalho continua chegando na paleta global",
+    "Ajuda do Talk X - ranking de topicos e registro de leitura (X191/N-135)",
+    "abre o artigo pela busca e registra a visualizacao",
+    "abaixo de 30 leituras a grade segue sendo ",
+    "com 30 leituras ou mais a grade vira ",
+    "com a RPC fora do ar a tela continua util e sem ranking"
    ]
   },
   "src/components/talkx/help/__tests__/talkxHelpIndex.test.ts": {
@@ -377066,6 +377151,18 @@
     "aceita as sentinelas da lista completa e dos guias",
     "fora do Talk X ou com valor repetido não abre a Ajuda",
     "escreve o endereço preservando o resto da URL"
+   ]
+  },
+  "src/components/talkx/help/__tests__/talkxTopTopics.test.ts": {
+   "path": "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "ranking da grade de topicos da Ajuda (X191)",
+    "abaixo do piso mantem a ordem do indice e o rotulo ",
+    "no piso exato ja ordena pelos artigos mais lidos",
+    "artigo fora do indice nao conta para o piso nem para a ordem",
+    "sem leitura nenhuma a grade fica na ordem do indice"
    ]
   },
   "src/components/talkx/help/__tests__/useTalkXHelpSearch.test.ts": {
@@ -465553,10 +465650,25 @@
   }
  },
  "git": {
-  "sha": "10b54f861b4b3bfeee3c47b53c224f160e9c2585",
+  "sha": "a050fb12d28d421c275ff02f36fba9f7eb91b0bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a050fb12",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)",
+    "files": [
+     "docs/pendencias/checklist-suporte-especialista-va-deos-x191.md",
+     "src/components/talkx/TalkXHelp.tsx",
+     "src/components/talkx/help/TalkXHelpCenter.tsx",
+     "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
+     "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+     "src/components/talkx/help/recordTalkXHelpView.ts",
+     "src/components/talkx/help/talkxTopTopics.ts"
+    ]
+   },
    {
     "sha": "10b54f86",
     "date": "2026-12-14",
@@ -466199,18 +466311,6 @@
     "files": [
      "docs/agentes/funcoes-orfas-superadas.md"
     ]
-   },
-   {
-    "sha": "f9b6349f",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(edge): CORS aceita prévias da equipe Vercel promo-brindes-2027 em vez de juca1 (#3790)",
-    "files": [
-     "scripts/ci/e2e-auth-diagnostics.unit.mjs",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/cors-origins.ts",
-     "tests/contracts/cors-origins.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -466239,6 +466339,34 @@
     2
    ],
    [
+    "docs/pendencias/checklist-suporte-especialista-va-deos-x191.md",
+    1
+   ],
+   [
+    "src/components/talkx/TalkXHelp.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/help/TalkXHelpCenter.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
+    1
+   ],
+   [
+    "src/components/talkx/help/recordTalkXHelpView.ts",
+    1
+   ],
+   [
+    "src/components/talkx/help/talkxTopTopics.ts",
+    1
+   ],
+   [
     "src/components/security/DevicesPanel.tsx",
     1
    ],
@@ -466264,34 +466392,6 @@
    ],
    [
     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
-    1
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
-    1
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
-    1
-   ],
-   [
-    "docs/pendencias/atividade-recente-x184.md",
-    1
-   ],
-   [
-    "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
-    1
-   ],
-   [
-    "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
-    1
-   ],
-   [
-    "docs/pendencias/bota-es-sa-a-cone-sem-nome-a11y04.md",
-    1
-   ],
-   [
-    "docs/pendencias/bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md",
     1
    ]
   ]

@@ -668,6 +668,7 @@
     "useTodayHourlyVolume",
     "useToggleMessageFavorite",
     "useToggleMuteConversation",
+    "useTopHelpTopics",
     "useTour",
     "useTradeOffer",
     "useTrainingMode",
@@ -1641,6 +1642,7 @@
     "talkx_delete_link",
     "talkx_engine_cron_runs",
     "talkx_engine_window_open",
+    "talkx_help_top_topics",
     "talkx_insights",
     "talkx_monitor_panel",
     "talkx_overview_stats",
@@ -1805,7 +1807,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1807
+   "arquivos_puxados": 1809
   },
   {
    "protegida": false,
@@ -9153,6 +9155,7 @@
     "useTeamAlertsPreference",
     "useTeamProfiles",
     "useToast",
+    "useTopHelpTopics",
     "useUserRole",
     "useVirtualizer",
     "useVolumeRocker",
@@ -9328,6 +9331,7 @@
     "talkx_delete_link",
     "talkx_engine_cron_runs",
     "talkx_engine_window_open",
+    "talkx_help_top_topics",
     "talkx_insights",
     "talkx_monitor_panel",
     "talkx_overview_stats",
@@ -9377,7 +9381,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 331
+   "arquivos_puxados": 333
   },
   {
    "id": "talkx-kit",
@@ -10102,6 +10106,7 @@
     "useTodayHourlyVolume",
     "useToggleMessageFavorite",
     "useToggleMuteConversation",
+    "useTopHelpTopics",
     "useTradeOffer",
     "useTrainingMode",
     "useTransferConversation",
@@ -11029,6 +11034,7 @@
     "talkx_delete_link",
     "talkx_engine_cron_runs",
     "talkx_engine_window_open",
+    "talkx_help_top_topics",
     "talkx_insights",
     "talkx_monitor_panel",
     "talkx_overview_stats",
@@ -11189,7 +11195,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1710
+   "arquivos_puxados": 1712
   },
   {
    "id": "team-chat",
