@@ -2039,3 +2039,6 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+      # IA-108c: o bot pausa quando um atendente RESPONDE numa conversa sem posse.
+      - name: Simular posse ao responder sem atribuicao (IA-108c)
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/bot-pausa-humano.test.sh
