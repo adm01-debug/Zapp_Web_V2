@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio, mapNoPr, listarPrs } from './fila-merge.mjs';
 
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
@@ -41,6 +41,79 @@ test('erroTransitorio: 5xx e rede valem retry; 4xx permanente propaga na hora', 
     'gh: To get started with GitHub CLI, please run: gh auth login',
     '',
   ]) assert.equal(erroTransitorio(e), false, e);
+});
+
+test('mapNoPr: devolve o mesmo formato do gh pr list (CheckRun e StatusContext)', () => {
+  const no = {
+    number: 42,
+    isDraft: false,
+    isCrossRepository: false,
+    baseRefName: 'main',
+    headRefOid: 'abc123',
+    mergeStateStatus: 'BEHIND',
+    autoMergeRequest: { enabledAt: '2026-12-14T03:00:00Z' },
+    statusCheckRollup: {
+      contexts: {
+        nodes: [
+          { __typename: 'CheckRun', name: 'Unit Tests', status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-12-14T03:10:00Z' },
+          { __typename: 'StatusContext', context: 'Vercel', state: 'FAILURE' },
+        ],
+      },
+    },
+  };
+  const pr = mapNoPr(no);
+  assert.equal(pr.number, 42);
+  assert.equal(pr.mergeStateStatus, 'BEHIND');
+  assert.equal(pr.autoMergeRequest.enabledAt, '2026-12-14T03:00:00Z');
+  assert.deepEqual(pr.statusCheckRollup[0], { __typename: 'CheckRun', name: 'Unit Tests', status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-12-14T03:10:00Z' });
+  assert.deepEqual(pr.statusCheckRollup[1], { __typename: 'StatusContext', context: 'Vercel', state: 'FAILURE' });
+  // sem auto-merge e sem rollup, o contrato continua o do gh pr list
+  const vazia = mapNoPr({ number: 7, autoMergeRequest: null, statusCheckRollup: null });
+  assert.equal(vazia.autoMergeRequest, null);
+  assert.deepEqual(vazia.statusCheckRollup, []);
+});
+
+test('mapNoPr: o rollup mapeado alimenta estadoDoCheck sem mudar de contrato', () => {
+  const pr = mapNoPr({
+    number: 1,
+    statusCheckRollup: { contexts: { nodes: [{ __typename: 'CheckRun', name: 'Unit Tests', status: 'COMPLETED', conclusion: 'FAILURE', startedAt: '2026-12-14T03:10:00Z' }] } },
+  });
+  assert.equal(estadoDoCheck(pr.statusCheckRollup, 'Unit Tests'), 'falhou');
+  assert.equal(estadoDoCheck(pr.statusCheckRollup, 'Outro Check'), 'pendente');
+});
+
+test('listarPrs: pagina ate o fim e concatena, mandando o cursor da pagina anterior', () => {
+  const chamadas = [];
+  const pagina = (numeros, hasNextPage, endCursor) => JSON.stringify({
+    data: { repository: { pullRequests: { pageInfo: { hasNextPage, endCursor }, nodes: numeros.map((n) => ({ number: n, statusCheckRollup: null, autoMergeRequest: null })) } } },
+  });
+  const executar = (cmd, args) => {
+    chamadas.push(args);
+    return chamadas.length === 1 ? pagina([1, 2], true, 'cursor-p2') : pagina([3], false, null);
+  };
+  const lista = listarPrs('adm01-debug/Zapp_Web_V2', executar);
+  assert.deepEqual(lista.map((p) => p.number), [1, 2, 3]);
+  assert.equal(chamadas.length, 2);
+  assert.ok(chamadas[0].includes('owner=adm01-debug'));
+  assert.ok(chamadas[0].includes('name=Zapp_Web_V2'));
+  assert.equal(chamadas[0].some((a) => a.startsWith('cursor=')), false);
+  assert.ok(chamadas[1].some((a) => a === 'cursor=cursor-p2'));
+});
+
+test('listarPrs: para na saturacao e deixa listaSaturada decidir (fail-closed)', () => {
+  const chamadas = [];
+  const executar = (cmd, args) => {
+    chamadas.push(args);
+    const nodes = Array.from({ length: LIMITE_PRS }, (_, i) => ({ number: i + 1, statusCheckRollup: null, autoMergeRequest: null }));
+    return JSON.stringify({ data: { repository: { pullRequests: { pageInfo: { hasNextPage: true, endCursor: 'x' }, nodes } } } });
+  };
+  const lista = listarPrs('a/b', executar);
+  assert.equal(chamadas.length, 1, 'nao pede a proxima pagina depois de atingir o limite');
+  assert.equal(listaSaturada(lista), true);
+});
+
+test('listarPrs: repositorio malformado falha antes de chamar o gh', () => {
+  assert.throws(() => listarPrs('sem-barra', () => { throw new Error('nao deveria chamar'); }), /repositorio invalido/);
 });
 
 test('os checks obrigatórios saem do baseline do settings-guard (fonte única)', () => {

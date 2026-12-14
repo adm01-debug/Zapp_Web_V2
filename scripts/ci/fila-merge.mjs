@@ -48,6 +48,77 @@ export function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000,
   }
 }
 
+// `gh pr list --limit 300 --json statusCheckRollup` monta um payload GraphQL grande
+// demais: desde 13/12/2026 a API responde 502 em TODA execucao da fila (runs
+// 49247429366, 49267898694, 49253937661), nao por carga do runner. A consulta abaixo
+// pagina de PAGINA_PRS em PAGINA_PRS e devolve exatamente os mesmos campos que o
+// `gh pr list` devolvia, para `classificar`/`estadoDoCheck` nao mudarem de contrato.
+export const PAGINA_PRS = 25;
+
+export const CONSULTA_PRS = `query($owner: String!, $name: String!, $cursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(states: OPEN, baseRefName: "main", first: ${PAGINA_PRS}, after: $cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number
+        isDraft
+        isCrossRepository
+        baseRefName
+        headRefOid
+        mergeStateStatus
+        autoMergeRequest { enabledAt }
+        statusCheckRollup {
+          contexts(first: 100) {
+            nodes {
+              __typename
+              ... on CheckRun { name status conclusion startedAt }
+              ... on StatusContext { context state }
+            }
+          }
+        }
+      }
+    }
+  }
+}`;
+
+// No do GraphQL -> formato que o `gh pr list --json` devolvia.
+export function mapNoPr(no) {
+  const contextos = no?.statusCheckRollup?.contexts?.nodes ?? [];
+  return {
+    number: no.number,
+    isDraft: no.isDraft,
+    isCrossRepository: no.isCrossRepository,
+    baseRefName: no.baseRefName,
+    headRefOid: no.headRefOid,
+    autoMergeRequest: no.autoMergeRequest ? { enabledAt: no.autoMergeRequest.enabledAt } : null,
+    mergeStateStatus: no.mergeStateStatus,
+    statusCheckRollup: contextos.map((c) => (c.__typename === 'StatusContext'
+      ? { __typename: 'StatusContext', context: c.context, state: c.state }
+      : { __typename: 'CheckRun', name: c.name, status: c.status, conclusion: c.conclusion, startedAt: c.startedAt })),
+  };
+}
+
+// Le todas as PRs abertas com base na main, uma pagina por chamada.
+// `executar` e injetavel para teste; em producao e o `execComRetry`.
+export function listarPrs(repo, executar = execComRetry) {
+  const [owner, name] = String(repo).split('/');
+  if (!owner || !name) throw new Error(`fila-merge: repositorio invalido "${repo}"`);
+  const saida = [];
+  let cursor = null;
+  for (;;) {
+    const args = ['api', 'graphql', '-f', `query=${CONSULTA_PRS}`, '-f', `owner=${owner}`, '-f', `name=${name}`];
+    if (cursor) args.push('-f', `cursor=${cursor}`);
+    const bruto = executar(resolverExecutavel('gh'), args, { encoding: 'utf8' });
+    const pagina = JSON.parse(bruto)?.data?.repository?.pullRequests;
+    if (!pagina) throw new Error('fila-merge: resposta do GraphQL sem pullRequests');
+    for (const no of pagina.nodes ?? []) saida.push(mapNoPr(no));
+    if (!pagina.pageInfo?.hasNextPage || !pagina.pageInfo?.endCursor) break;
+    if (saida.length >= LIMITE_PRS) break; // saturacao: `listaSaturada` decide o que fazer
+    cursor = pagina.pageInfo.endCursor;
+  }
+  return saida;
+}
+
 export function checksObrigatorios() {
   const baseline = JSON.parse(readFileSync(new URL('scripts/ci/github-settings-baseline.json', RAIZ), 'utf8'));
   return baseline.branch_protection_main.required_status_checks;
@@ -166,14 +237,10 @@ export function listaSaturada(prs, limite = LIMITE_PRS) {
 }
 
 async function decisaoAtual(repo) {
-  const json = execComRetry(resolverExecutavel('gh'), [
-    'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main', '--limit', String(LIMITE_PRS),
-    '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus,statusCheckRollup',
-  ], { encoding: 'utf8' });
+  const lista = listarPrs(repo);
   const behindBy = async (head) => Number(execComRetry(resolverExecutavel('gh'), [
     'api', `repos/${repo}/compare/main...${head}`, '--jq', '.behind_by',
   ], { encoding: 'utf8' }).trim());
-  const lista = JSON.parse(json);
   // Fail-closed: é melhor o job falhar pedindo paginação do que serializar errado
   // (Devin, PR #3231).
   if (listaSaturada(lista)) {
