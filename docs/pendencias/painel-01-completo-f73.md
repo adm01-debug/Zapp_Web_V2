@@ -1,8 +1,12 @@
 # F73 — Painel 01 completo
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: IMPLEMENTADO (15/12/2026) — conferido no código (ver Observação)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
+
+## Observação (reconferência 15/12/2026)
+
+O texto de *Estado real conferido* acima registra um "Falta" riscado (~~...~~) porque o que restava já foi entregue. A varredura conferiu a evidência citada no próprio card no repositório atual e ela existe; por isso o estado passa de PARCIAL para IMPLEMENTADO. Estado anterior: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 
 ## Descrição e origem
 
