@@ -36,6 +36,7 @@ import { fillQuickReplyVariables } from './template-utils';
 import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { markAiDraftOrigin, clearAiDraftOrigin, discardAiDraftOriginUnlessText, type AiDraftSource } from '@/lib/aiDraftOrigin';
+import { useGhostText } from '@/hooks/copilot/useGhostText';
 
 const WhisperMode = lazy(() => import('./WhisperMode').then(m => ({ default: m.WhisperMode })));
 const NextBestActionEngine = lazy(() => import('./NextBestActionEngine').then(m => ({ default: m.NextBestActionEngine })));
@@ -309,6 +310,21 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
   }, [contactIdAtual, handlers]);
   useEffect(() => () => clearAiDraftOrigin(contactIdAtual), [contactIdAtual]);
 
+  // CV-061/CV-062: o texto fantasma na caixa de digitação. O overlay cinza e a dica do Tab já
+  // existem no ChatInputArea (props `ghostSuffix`/`onGhostKeyDown`); faltava quem calculasse o
+  // sufixo. Usa a mesma edge das sugestões do composer (`ai-suggest-reply`, AISuggestions.tsx),
+  // que também não depende do opt-in do motor RADAR.
+  const ghost = useGhostText({
+    inputValue: handlers.inputValue,
+    contactId: conversation.contact.id,
+    contactName: conversation.contact.name,
+    messages,
+    onAccept: (texto) => usarSugestaoIA(texto, 'sugestao_ia'),
+    selectionEnd: handlers.inputRef.current?.selectionEnd ?? undefined,
+    // Esc com o menu de comandos aberto fecha o menu, não o ghost.
+    commandMenuOpen: dialogs.slashCommands,
+  });
+
   useEffect(() => {
     if (!pendingDraft) return;
     substituirRascunho(pendingDraft);
@@ -558,6 +574,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
           signatureEnabled={signatureEnabled} signatureName={agentName} onToggleSignature={toggleSignature}
           onOpenCatalog={() => openDialog('catalogDirect')} onSelectSuggestion={(text) => usarSugestaoIA(text, 'sugestao_ia')} onSelectTemplate={substituirRascunho}
           fileUploaderRef={fileUploaderRef} inputRef={handlers.inputRef}
+          ghostSuffix={ghost.ghostSuffix} onGhostKeyDown={ghost.handleKeyDown}
           onOpenTransfer={() => openDialog('transferDialog')} />
 
         <ChatDialogs
