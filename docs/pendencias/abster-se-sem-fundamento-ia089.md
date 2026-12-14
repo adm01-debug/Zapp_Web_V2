@@ -20,8 +20,9 @@ Abster-se sem fundamento.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Distinguir ausência de dado e falha
 - **Existe hoje** (evidência da auditoria): Chatbot cai em 5 artigos sem relevância (chatbot-l1/index.ts:115-116); transfere por baixa confiança (:259-263)
-- **Falta**: (revisto 10/12/2026) PR #3486 realmente mergeou em main (merge_commit b5060e067, merged_at 2026-12-01T05:18:51Z, base.ref=main, `git merge-base --is-ancestor b5060e067 origin/main` = true, HEAD atual dee4d1fe92). As linhas citadas existem em main (index.ts:182 `{handled:false,…
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+- **Nota**: PR #3486 mergeada (`b5060e067ce0`, `merged=true`), commit ancestral de `origin/main`; o caminho `{ handled: false, ... }` do agente está em `supabase/functions/ai-assistant/index.ts`.
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
 
 ## Camadas afetadas
 

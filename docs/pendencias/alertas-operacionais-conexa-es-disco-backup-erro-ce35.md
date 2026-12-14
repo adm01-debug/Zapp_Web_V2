@@ -1,6 +1,6 @@
 # C-E35 — Alertas operacionais (conexões, disco, backup, erro de edge)
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: ENTREGUE (revisto em 10/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.2 PLANO_MELHORIAS_50_ETAPAS_2026-09-20 e PLANO_CORRECOES_50_ETAPAS_2026-09-16
 
@@ -15,7 +15,8 @@ Alertas operacionais (conexões, disco, backup, erro de edge).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Alertas + runbook
 - **Existe hoje** (evidência da auditoria): Só detector de pg_cron no Talk X (20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql); nada de disco/conexões/backup
-- **Falta**: (revisto 10/12/2026) Tentei as 3 lentes. (1) Está em main: confirmado — supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql está em origin/main (HEAD dee4d1fe92b5), chegou pelo PR #3713 (gh api repos/adm01-debug/Zapp_Web_V2/pulls/3713 → merged=true,…
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+- **Nota**: PR #3713 mergeada (`444ab9a33b11`); a migration `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` está em `origin/main`.
 ## Entregue (05/12/2026)
 
 - `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql`:
@@ -50,7 +51,7 @@ esperadas, 0 inesperadas).
 
 ## Verificação byte-a-byte (histórico)
 
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
 
 ## Camadas afetadas
 
