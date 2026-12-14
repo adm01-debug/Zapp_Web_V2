@@ -74,4 +74,6 @@ ambiente restaurado pela cadeia de migrations, anexar mídia no Talk X falhava c
 - `bash scripts/db-audit/replay-local.sh` → **REPLAY=verde** (1153 ok, 0
   inesperadas).
 
-**Não verificado**: migration não aplicada em produção (`db push` pendente).
+**Conferido em produção (14/12/2026):** o `db push` já ocorreu — `storage.buckets` tem
+`talkx-media` com `public = false` e `file_size_limit = 16777216` (16 MiB). A pendência de
+migration deste card era falsa.

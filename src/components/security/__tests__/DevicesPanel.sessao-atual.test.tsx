@@ -12,6 +12,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 
 const endSession = vi.fn();
 
@@ -86,13 +87,13 @@ describe('DevicesPanel — sessão atual vem do servidor', () => {
   });
 
   it('só a sessão do JWT recebe o selo "Sessão atual"', () => {
-    render(<DevicesPanel />);
+    render(<MemoryRouter><DevicesPanel /></MemoryRouter>);
     expect(screen.getAllByText('Sessão atual')).toHaveLength(1);
     expect(within(cartaoDaSessao('200.0.0.1')).getByText('Sessão atual')).toBeTruthy();
   });
 
   it('a outra sessão do mesmo aparelho pode ser encerrada', () => {
-    render(<DevicesPanel />);
+    render(<MemoryRouter><DevicesPanel /></MemoryRouter>);
     const outra = cartaoDaSessao('200.0.0.2');
     expect(within(outra).getByRole('button', { name: /encerrar/i })).toBeTruthy();
     expect(within(cartaoDaSessao('200.0.0.1')).queryByRole('button', { name: /encerrar/i })).toBeNull();
