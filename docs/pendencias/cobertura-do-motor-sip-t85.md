@@ -38,3 +38,7 @@ SL-111
 
 - 486/480/603, reconexão, DTMF; calls-access.test.ts sem todo; lib/calls 100 % branches
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Dos dois `it.todo`, um virou teste real na PR #3979: o escopo do historico de chamadas (T43/T45) agora prova que o cliente repassa `p_scope` cru e que a RPC `search_my_calls` rebaixa `all` para `mine` quando o usuario nao e admin/supervisor (`supabase/migrations/20260926800000_calls_telefonia_v2.sql:169-171`). Continua aberto o outro todo: `espera, transferencia e conferencia de chamada`.
