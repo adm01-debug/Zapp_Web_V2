@@ -20,6 +20,9 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.f
 vi.mock('@/components/settings/AvatarUpload', () => ({
   AvatarUpload: () => <div data-testid="avatar-upload" />,
 }));
+vi.mock('@/components/settings/ProfileDataSettings', () => ({
+  ProfileDataSettings: () => <div data-testid="profile-data-settings" />,
+}));
 vi.mock('@/components/ui/motion', () => ({
   motion: {
     div: ({ children, ...props }: { children?: ReactNode }) => <div {...props}>{children}</div>,
