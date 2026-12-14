@@ -330,7 +330,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 324. [F59](<recalcular-pa-blico-agendado-f59.md>) — Recalcular público agendado · **P2** · PARCIAL
 325. [F60](<capacidades-da-conexa-o-f60.md>) — Capacidades da conexão · **P2** · IMPLEMENTADO (01/12/2026)
 326. [F64](<ativos-e-permissa-es-de-voz-f64.md>) — Ativos e permissões de voz · **P2** · PARCIAL · depende: F65
-327. [F73](<painel-01-completo-f73.md>) — Painel 01 completo · **P2** · PARCIAL
+327. [F73](<painel-01-completo-f73.md>) — Painel 01 completo · **P2** · IMPLEMENTADO (15/12/2026)
 328. [F75](<exclusa-es-e-pa-blicos-salvos-f75.md>) — Exclusões e públicos salvos · **P2** · IMPLEMENTADO (01/12/2026)
 329. [F78](<n-a-m-sempre-visa-vel-autosave-f78.md>) — N × M sempre visível + autosave · **P2** · ✅ JÁ PRONTO (#3627)
 330. [F80](<monitor-com-erro-lega-vel-e-paginaa-a-o-f80.md>) — Monitor com erro legível e paginação · **P2** · ENTREGUE (06/12/2026)
@@ -346,7 +346,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 340. [IA-021](<sentimento-com-o-mesmo-significado-em-todo-lugar-ia021.md>) — Sentimento com o mesmo significado em todo lugar · **P2** · PARCIAL
 341. [IA-025](<validar-toda-saa-da-de-modelo-ia025.md>) — Validar toda saída de modelo · **P2** · IMPLEMENTADO (01/12/2026)
 342. [IA-045](<operaa-a-es-longas-em-fila-dura-vel-ia045.md>) — Operações longas em fila durável · **P2** · PARCIAL
-343. [IA-053](<contabilizar-streaming-e-cancelamentos-ia053.md>) — Contabilizar streaming e cancelamentos · **P2** · PARCIAL
+343. [IA-053](<contabilizar-streaming-e-cancelamentos-ia053.md>) — Contabilizar streaming e cancelamentos · **P2** · IMPLEMENTADO (15/12/2026)
 344. [IA-055](<tarifas-versionadas-e-custo-conciliado-ia055.md>) — Tarifas versionadas e custo conciliado · **P2** · PARCIAL
 345. [IA-063](<conversas-200-mensagens-ia063.md>) — Conversas > 200 mensagens · **P2** · PARCIAL · depende: IA-062
 346. [IA-065](<delimitar-contexto-profissional-ia065.md>) — Delimitar contexto profissional · **P2** · IMPLEMENTADO (01/12/2026)
@@ -378,9 +378,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 372. [147](<painel-a-modal-teclado-estados-visuais-legibilid-147.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
 373. [IA-149](<separar-administraa-a-o-e-operaa-a-o-ia149.md>) — Separar administração e operação · **P2** · IMPLEMENTADO (01/12/2026)
 374. [IA-152](<recomendar-produtos-com-restria-a-es-reais-ia152.md>) — Recomendar produtos com restrições reais · **P2** · PARCIAL
-375. [IA-181](<testes-reais-contratos-de-provedor-isolamento-co-ia181.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
+375. [IA-181](<testes-reais-contratos-de-provedor-isolamento-co-ia181.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (15/12/2026)
 376. [182](<testes-reais-contratos-de-provedor-isolamento-co-182.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (01/12/2026)
-377. [183](<testes-reais-contratos-de-provedor-isolamento-co-183.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
+377. [183](<testes-reais-contratos-de-provedor-isolamento-co-183.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (15/12/2026)
 378. [185](<testes-reais-contratos-de-provedor-isolamento-co-185.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (01/12/2026)
 379. [IA-188](<conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md>) — Conjunto de avaliação PT-BR (200 casos) · **P2** · PARCIAL
 380. [IA-189](<ensaio-de-carga-e-ora-amento-ia189.md>) — Ensaio de carga e orçamento · **P2** · PARCIAL
@@ -401,7 +401,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 392. [029](<instante-de-refera-ncia-filtros-previsa-veis-ma--029.md>) — Instante de referência, filtros previsíveis, média×mediana · **P2** · IMPLEMENTADO (01/12/2026)
 393. [DASH-031](<sla-agregado-no-servidor-dash031.md>) — SLA agregado no servidor · **P2** · PARCIAL
 394. [DASH-033](<ana-lises-sentimento-agregados-dash033.md>) — Análises/sentimento agregados · **P2** · IMPLEMENTADO (01/12/2026)
-395. [DASH-051](<elegibilidade-a-nica-de-sla-dash051.md>) — Elegibilidade única de SLA · **P2** · PARCIAL
+395. [DASH-051](<elegibilidade-a-nica-de-sla-dash051.md>) — Elegibilidade única de SLA · **P2** · IMPLEMENTADO (15/12/2026)
 396. [DASH-082](<frequa-ncia-apresentada-dash082.md>) — Frequência apresentada · **P2** · IMPLEMENTADO (01/12/2026) · depende: DASH-083
 397. [DASH-088](<estados-de-widget-padronizados-dash088.md>) — Estados de widget padronizados · **P2** · IMPLEMENTADO (01/12/2026)
 398. [DASH-089](<acessibilidade-das-9-abas-dash089.md>) — Acessibilidade das 9 abas · **P2** · IMPLEMENTADO (01/12/2026)
@@ -410,11 +410,11 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 401. [RES-PERSONALIZADA](<tile-personalizada-respersonalizada.md>) — Tile "Personalizada" · **P2** · PARCIAL
 402. [T76](<acessibilidade-axe-0-serious-critical-t76.md>) — Acessibilidade (axe 0 serious/critical) · **P2** · PARCIAL
 403. [T84](<acessibilidade-axe-0-serious-critical-t84.md>) — Acessibilidade (axe 0 serious/critical) · **P2** · PARCIAL
-404. [T86](<e2e-telefonia-no-ci-t86.md>) — E2E Telefonia no CI · **P2** · PARCIAL
+404. [T86](<e2e-telefonia-no-ci-t86.md>) — E2E Telefonia no CI · **P2** · IMPLEMENTADO (15/12/2026)
 405. [E051](<webhook-call-completo-mapa-de-motivos-e051.md>) — Webhook CALL completo + mapa de motivos · **P2** · PARCIAL
 406. [E052](<webhook-call-completo-mapa-de-motivos-e052.md>) — Webhook CALL completo + mapa de motivos · **P2** · PARCIAL
-407. [IA-125](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · PARCIAL
-408. [126](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · PARCIAL
+407. [IA-125](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · IMPLEMENTADO (15/12/2026)
+408. [126](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · IMPLEMENTADO (15/12/2026)
 409. [IA-129](<comandos-de-voz-autenticados-e-por-papel-ia129.md>) — Comandos de voz autenticados e por papel · **P2** · PARCIAL
 410. [F12](<autorizaa-a-o-por-is-admin-or-supervisor-f12.md>) — Autorização por is_admin_or_supervisor · **P2** · PARCIAL
 411. [R9](<autorizaa-a-o-por-is-admin-or-supervisor-r9.md>) — Autorização por is_admin_or_supervisor · **P2** · PARCIAL
@@ -464,8 +464,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 455. [E05](<zero-issues-de-alerta-e05.md>) — Zero issues de alerta · **P2** · PARCIAL
 456. [E22](<auto-merge-do-pr-de-sync-e22.md>) — Auto-merge do PR de sync · **P2** · ENTREGUE (02/12/2026) · depende: E15
 457. [E87](<quarentena-e2e-formal-e87.md>) — Quarentena E2E formal · **P2** · PARCIAL
-458. [M-E24](<replay-integral-verde-me24.md>) — Replay integral verde · **P2** · PARCIAL
-459. [C-E20](<replay-integral-verde-ce20.md>) — Replay integral verde · **P2** · PARCIAL
+458. [M-E24](<replay-integral-verde-me24.md>) — Replay integral verde · **P2** · IMPLEMENTADO (15/12/2026)
+459. [C-E20](<replay-integral-verde-ce20.md>) — Replay integral verde · **P2** · IMPLEMENTADO (15/12/2026)
 460. [M-E30](<rate-limit-nas-edges-expostas-me30.md>) — Rate limit nas edges expostas · **P2** · IMPLEMENTADO (01/12/2026)
 461. [F3](<react-hooks-f3.md>) — react-hooks/ · **P2** · PARCIAL
 462. [016](<cobertura-com-ratchet-por-pasta-arquivo-016.md>) — Cobertura com ratchet por pasta/arquivo · **P2** · PARCIAL
@@ -928,8 +928,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 919. [V02](<verificaa-a-es-visuais-do-claude-v02.md>) — Verificações visuais do Claude · **P3** · PARCIAL
 920. [A07B](<verificaa-a-es-visuais-do-claude-a07b.md>) — Verificações visuais do Claude · **P3** · PARCIAL
 921. [Z03](<dicas-uniformes-legenda-do-ponto-azul-nos-6-cont-z03.md>) — Dicas uniformes + legenda do ponto azul nos 6 controles · **P3** · PARCIAL
-922. [S46](<e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
-923. [Q05](<e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
+922. [S46](<e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · IMPLEMENTADO (15/12/2026)
+923. [Q05](<e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · IMPLEMENTADO (15/12/2026)
 924. [E49](<prova-audiovisual-pa-s-deploy-e49.md>) — Prova audiovisual pós-deploy · **P3** · PARCIAL
 925. [049](<p95-de-leitura-claim-desempenho-049.md>) — p95 de leitura/claim, desempenho · **P3** · IMPLEMENTADO
 926. [088](<p95-de-leitura-claim-desempenho-088.md>) — p95 de leitura/claim, desempenho · **P3** · IMPLEMENTADO
