@@ -76559,7 +76559,7 @@
         "callers": {
           "code": [
             {
-              "file": "src/components/talkx/TalkXHelp.tsx",
+              "file": "src/components/talkx/help/talkxTopTopics.ts",
               "hits": 1
             }
           ],

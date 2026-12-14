@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 05:40 UTC
+
+- **functions** alterado (1): `public.talkx_help_top_topics(p_days integer)`
+
 ## 2026-12-13 22:50 UTC
 
 - **colunas** adicionado (23): `public.chatbot_executions.resume_at`, `public.chatbot_executions.steps`, `public.chatbot_executions.warnings`, `public.chatbot_executions.whatsapp_connection_id`, `public.copilot_help_requests.resolved_at`, `public.copilot_help_requests.resolved_by`, `public.copilot_objection_catalog.reviewed_at`, `public.copilot_objection_catalog.reviewed_by`, `public.queue_alert_dismissals.alert_type`, `public.queue_alert_dismissals.created_at`, `public.queue_alert_dismissals.id`, `public.queue_alert_dismissals.kind`, `public.queue_alert_dismissals.metric_value`, `public.queue_alert_dismissals.profile_id`, `public.queue_alert_dismissals.queue_id`, `public.queue_alert_dismissals.severity`, `public.queue_alert_dismissals.threshold_value`, `public.sla_violations.notified_at`, `public.team_message_mentions.conversation_id`, `public.team_message_mentions.created_at`, `public.team_message_mentions.id`, `public.team_message_mentions.mentioned_profile_id`, `public.team_message_mentions.message_id`
