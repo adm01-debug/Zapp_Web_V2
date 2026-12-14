@@ -17,6 +17,9 @@ import type { Conversation } from '@/types/chat';
 const h = vi.hoisted(() => ({ isMobile: false }));
 
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => h.isMobile }));
+// ChatPanelHeader renderiza o BusinessHoursBadge; sem mock o hook real
+// exigiria QueryClientProvider no wrapper deste arquivo.
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null, isError: false }) }));
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: () => ({ data: undefined }) }));
 vi.mock('@/components/inbox/SLAIndicator', () => ({
   SLAIndicator: () => <div data-testid="sla-indicator" />,

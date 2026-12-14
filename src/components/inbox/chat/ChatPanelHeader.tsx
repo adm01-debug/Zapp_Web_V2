@@ -9,6 +9,7 @@ import { ContactPresenceIndicator } from './ContactPresenceIndicator';
 import type { ContactPresenceFields } from './contactPresence';
 import { useIsMobile } from '@/hooks/ui/use-mobile';
 import { SLAIndicator } from '../SLAIndicator';
+import { BusinessHoursBadge } from '../BusinessHoursBadge';
 import { useApplicableSLA } from '@/hooks/sla/useApplicableSLA';
 import { CONTACT_TYPE_CONFIG } from '@/components/contacts/contactTypeConfig';
 import {
@@ -251,6 +252,9 @@ function ChatPanelHeaderBase({
                 <span className="text-muted-foreground">{typeConfig.label}</span>
               </>
             )}
+            {/* Selo canonico de horario comercial da instancia que atende a conversa:
+                mesma fonte de ContactHeaderSection (useBusinessHoursCheck). */}
+            <BusinessHoursBadge connectionId={conversation.contact?.whatsapp_connection_id} />
             {isHighPriority && <Badge variant="outline" className="h-5 px-2 rounded-full text-2xs font-semibold bg-destructive/15 text-destructive border-destructive/40">Alta prioridade</Badge>}
             {crm360?.found && (
               <CrmBadges
