@@ -41,7 +41,9 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
   fundo preto no light/alto-contraste.
 - Renomear rótulo ≠ renomear id: ids internos de aba (`orders`, `history`) ficam; quem renomear id
   precisa de `TAB_REDIRECTS` em `useInboxUIState.ts` (precedente `reminders → tasks`). Estatísticas de
-  contato não têm série histórica — não reintroduzir % de variação sem query real.
+  contato não têm série histórica própria: só mostre % de variação quando a janela anterior vier de
+  query real no banco (precedente `#1640`, SalesView/Journey) — nunca derive de série inexistente nem
+  hardcode o número. A lição antiga ("não reintroduzir %") virou falso-negativo depois de `#1640`.
 
 ## Assinatura de e-mail
 
