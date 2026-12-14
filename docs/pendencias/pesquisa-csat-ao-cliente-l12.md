@@ -1,8 +1,9 @@
 # L-12 — Pesquisa CSAT ao cliente
 
-- **Estado**: PARCIAL (reverificado em 09/12/2026)
-- **Reverificado (09/12/2026)**: em `origin/main` só a captura da nota existe (`supabase/migrations/20261015210626_csat_pipeline.sql:115,185,255`: `claim_due_csat_surveys`, `fn_capture_csat_replies`, cron `csat-reply-capture-tick`) e a tela `src/components/settings/CSATAutoConfig.tsx` (`SettingsView.tsx:283`); nada agenda o convite ao encerrar a conversa nem envia a mensagem (nenhuma edge chama `claim_due_csat_surveys`).
-  O ciclo ponta a ponta (enfileirar, enviar e capturar) está em PR aberta (#3761 e #3782): não conta como entregue até o merge, o deploy e a verificação em produção. `csat_auto_config.is_enabled` continua dependendo do dono. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
+- **Estado**: IMPLEMENTADO (reverificado em produção em 12/12/2026) — só o liga/desliga é decisão do dono
+- **Reverificado (12/12/2026)**: o ciclo ponta a ponta entrou no `main` — #3761 (`feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil)`, mergeada em 2026-12-10T22:22:27Z) e #3782 (`fix(csat): nota 1 a 5 do cliente não reabre a conversa encerrada`, mergeada em 2026-12-10T10:06:13Z).
+  Conferido no banco de **produção** (`tnnnlkbymytvtqngbbqh`, consultas de leitura em 12/12/2026): `cron.job` tem `csat-dispatch-tick` (`* * * * *`, `active = true`) e `csat-reply-capture-tick` (`*/2 * * * *`, `active = true`); as funções `claim_due_csat_surveys`, `fn_capture_csat_replies`, `fn_enqueue_csat_on_closure`, `trigger_csat_dispatch` e `get_csat_dispatch_cron_secret` existem; o trigger `trg_enqueue_csat_on_closure` está ligado (`tgenabled = 'O'`) em `conversation_closures`.
+  O que falta **não é código**: `csat_auto_config` está vazia e o trigger devolve `NEW` sem enfileirar quando não há linha habilitada (`fn_enqueue_csat_on_closure`, `IF NOT FOUND OR COALESCE(v_cfg.is_enabled, false) IS NOT TRUE`). Por isso `csat_surveys` está com 0 linhas: o funil está armado e desligado. Basta uma linha com `is_enabled = true`, `delay_minutes`, `message_template` e `whatsapp_connection_id` — decisão de custo/operação do dono (cada encerramento passa a disparar uma mensagem).
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.3 Satisfação (CSAT/NPS)
 
