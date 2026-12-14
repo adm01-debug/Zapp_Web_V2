@@ -1,6 +1,6 @@
 # 058 — Jobs LGPD
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
+- **Estado**: IMPLEMENTADO (DDL de expurgo conferida em produção em 14/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -73,4 +73,6 @@ idempotência.
 com as assinaturas reais): 1ª execução cria os 3 jobs com os cronogramas corretos; 2ª execução
 mantém `jobs=3`.
 
-**NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
+**Conferido em produção (14/12/2026):** as três rotinas de expurgo estão em `pg_proc` —
+`ai_rate_limit_purge`, `purge_talkx_expired_data` e `purge_voice_command_logs`. A DDL da regra 8 já
+foi aplicada; a pendência de migration deste card era falsa.

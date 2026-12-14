@@ -58,6 +58,11 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: supabase.from, functions: { invoke: supabase.invoke }, auth: { getUser: vi.fn(async () => ({ data: { user: null }, error: null })) } },
 }));
 vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }) }));
+vi.mock('@/hooks/crm/useContactStats', () => ({
+  // O cabeçalho lê as estatísticas reais da conversa para o engajamento (S-engajamento):
+  // aqui basta um retorno estável, não é o caminho sob prova.
+  useContactStats: () => ({ data: { totalMessages: 40, totalConversations: 3, avgResponseTimeMinutes: 20, csatAverage: null, csatCount: 0 }, isLoading: false, isError: false }),
+}));
 vi.mock('@/hooks/crm/useContactEnrichedData', () => ({ useContactEnrichedData: () => ({ enrichedData: null }) }));
 vi.mock('@/hooks/system/useCRMIntegrationEnabled', () => ({ useCRMIntegrationEnabled: () => false }));
 vi.mock('@/hooks/system/useFeatureFlag', () => ({ useFeatureFlag: (_key: string, fallback = false) => fallback }));

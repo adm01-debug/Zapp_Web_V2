@@ -7,31 +7,11 @@
  */
 import { useQuery } from '@tanstack/react-query';
 
-import { supabase } from '@/lib/supabaseHelpers';
-
 import { findHelpDoc, loadTalkXHelpDocs } from './help/talkxHelpIndex';
+import { fetchTalkXTopTopics, talkXTopTopicsQueryKey, type TalkXHelpTopTopic } from './help/talkxTopTopics';
 import { recordTalkXHelpView } from './help/recordTalkXHelpView';
 
-export interface TalkXHelpTopTopic {
-  article_id: string;
-  views: number;
-  unique_viewers: number;
-}
-
-async function fetchTopTopics(days: number): Promise<TalkXHelpTopTopic[]> {
-  // N-135 r2: chamar como método (supabase.rpc(...)) para preservar o `this`;
-  // extrair para `const rpc = supabase.rpc` perde o receptor e quebra em produção.
-  type TopTopicsRpc = (
-    name: 'talkx_help_top_topics',
-    args: { p_days: number },
-  ) => Promise<{ data: TalkXHelpTopTopic[] | null; error: { message: string } | null }>;
-  const { data, error } = await (supabase as unknown as { rpc: TopTopicsRpc }).rpc(
-    'talkx_help_top_topics',
-    { p_days: days },
-  );
-  if (error) throw new Error(error.message);
-  return data ?? [];
-}
+export type { TalkXHelpTopTopic };
 
 export interface TalkXHelpProps {
   days?: number;
@@ -39,7 +19,7 @@ export interface TalkXHelpProps {
 }
 
 export function TalkXHelp({ days = 30, onOpenArticle }: TalkXHelpProps) {
-  const top = useQuery({ queryKey: ['talkx-help-top-topics', days], queryFn: () => fetchTopTopics(days) });
+  const top = useQuery({ queryKey: talkXTopTopicsQueryKey(days), queryFn: () => fetchTalkXTopTopics(days) });
   const docs = useQuery({ queryKey: ['talkx-help-docs'], queryFn: loadTalkXHelpDocs });
 
   const titleOf = (id: string) => (docs.data ? findHelpDoc(docs.data, id)?.title : undefined) ?? id;
