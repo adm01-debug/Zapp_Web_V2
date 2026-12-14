@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -16,8 +16,6 @@ interface UpdateProfileParams {
  * E-mail de login NAO e aceito aqui: so muda pelo fluxo do Auth (confirmacao por e-mail).
  */
 export function useSecureProfileUpdate() {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: async (params: UpdateProfileParams) => {
       const { data, error } = await supabase.rpc('update_own_profile', {
@@ -31,7 +29,6 @@ export function useSecureProfileUpdate() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['profile'] });
       toast.success('Perfil atualizado com sucesso');
     },
     onError: (err) => {
