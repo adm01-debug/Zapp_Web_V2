@@ -1,86 +1,136 @@
 # Canal de mensagem do ecossistema Promo (Zapp Web)
 
-Mensagem entre sistemas da Promo sai pelo WhatsApp do Zapp. O Bitrix24 deixou de
-ser transporte: a ponte de webhook esta sem endpoint ativo e nenhum evento e
-entregue desde 2026-12-14.
+Toda mensagem aos colaboradores da Promo Brindes sai pelo WhatsApp do Zapp Web —
+no contato individual **e** no grupo de trabalho. O Bitrix24 nao e canal de
+mensagem (DD-02): nao existe mais ponte de mensageria por ele.
+
+## Duas camadas, uma porta cada
+
+| Camada | Edge | Para quem |
+|---|---|---|
+| Transporte | `integration-messages` (#4018) | numero cru: `POST /messages/send-text`, `/messages/send-media`, `GET /health` |
+| Endereco + idempotencia + auditoria | `external-send-message` (esta) | colaborador por e-mail, grupo de trabalho por chave/nome/JID, sem duplicar em retentativa |
+
+As duas usam o **mesmo transporte**: `evoFetch` de `_shared/evolution-send.ts`,
+com o token da conexao (`resolveInstanceToken`). Nao existe segunda chamada a
+Evolution em nenhuma delas — mudar transporte e uma mudanca nos dois de uma vez.
+
+Se voce so tem o numero do WhatsApp, use a camada de transporte. Se voce tem o
+e-mail do colaborador ou o nome do grupo, use esta: ela resolve o endereco,
+garante idempotencia e deixa o registro de envio.
 
 ## Contrato
 
 ```
-POST https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/external-send-message
-x-cron-secret: <EXTERNAL_SEND_SECRET>        (ou Authorization: Bearer <service_role>)
+POST /functions/v1/external-send-message
+x-cron-secret: <EXTERNAL_SEND_SECRET>
 Content-Type: application/json
 ```
 
-`verify_jwt = false` nesta edge de proposito: quem chama e servidor, sem JWT de
-usuario. A guarda interna exige segredo com pelo menos 16 caracteres e falha
-fechada (503) quando ele nao existe — nunca vira relay aberto.
+`EXTERNAL_SEND_SECRET` e o unico segredo aceito de fora (minimo 16 caracteres).
+`CRON_SECRET` e a `service_role` sao credenciais internas do Zapp e **nao** valem
+como credencial de outro sistema. Sem `EXTERNAL_SEND_SECRET` configurado a edge
+responde `503` (falha fechada) e nada e enviado.
 
 ## Enviar para colaborador
 
 ```json
 {
-  "project": "promo_champions",
+  "action": "send",
+  "project": "promo_gifts",
   "audience": "collaborator",
-  "text": "Seu orcamento foi aprovado",
-  "recipients": [{ "email": "comercial09@promobrindes.com.br" }],
-  "request_id": "orcamento-4821-aprovado"
+  "recipients": [{ "email": "fulano@promobrindes.com.br" }],
+  "text": "Ola! ...",
+  "request_id": "gifts-orcamento-1234"
 }
 ```
 
-Colaborador sem telefone cadastrado nao entra na lista de destinos: a linha
-existe, o envio pula. Telefone nunca e inferido a partir do e-mail.
+`recipients[].phone` com numero E.164 ainda funciona, mas o caminho normal e o
+e-mail: o colaborador e **espelho do Departamento Pessoal**. Quem nao tem
+telefone no DP nao recebe — a linha existe, o envio pula esse destinatario.
+Telefone nunca e inferido a partir do e-mail.
 
 ## Enviar para grupo de trabalho
 
 ```json
 {
+  "action": "send",
   "project": "promo_champions",
   "audience": "group",
-  "group_keys": ["COMPRAS - DANYELLE - 2026"],
-  "text": "Fechamento do dia: 12 orcamentos"
+  "group_keys": ["Comercial Promo"],
+  "text": "Fechamento do dia",
+  "request_id": "champions-fechamento-2026-12-15"
 }
 ```
 
-`group_keys` aceita o **apelido** registrado em `external_groups` ou o **nome
-exato** do grupo que ja existe em `whatsapp_groups` (o Zapp e o dono desse
-dado, entao nao ha segundo cadastro). O grupo herda a conexao do proprio grupo:
-mensagem de grupo sai pela instancia que participa dele.
+`group_keys` aceita tres formas, nesta ordem:
 
-Para apontar um JID direto (resultado de `whatsapp_groups.group_id`):
+1. apelido registrado em `external_groups` (`group_key`);
+2. **nome exato do grupo** ja existente no Zapp (`whatsapp_groups.name`) — o
+   grupo de trabalho nao precisa de cadastro novo: a edge herda a conexao do
+   proprio grupo;
+3. `group_jids: ["1203630...@g.us"]` com o JID cru, quando quem chama ja o tem.
 
-```json
-{ "project": "promo_champions", "audience": "group",
-  "group_jids": ["120363425405164363@g.us"], "text": "..." }
-```
+Resposta e log usam `ref` = e-mail (colaborador) ou `group_key`/JID (grupo).
+Telefone nunca entra no log.
+
+## Idempotencia
+
+`external_message_log (request_id, recipient_ref)` e unico: repetir a chamada com
+o mesmo `request_id` devolve `duplicate` para o destinatario e **nao** reenvia.
+Sem `request_id` a edge gera um e a retentativa duplica — mande sempre um id
+estavel (id do orcamento, id do alerta, data do fechamento).
 
 ## Resposta
 
 ```json
-{ "ok": true, "request_id": "...", "delivered": 1, "failed": 0, "duplicate": 0,
-  "results": [{ "ref": "...", "status": "sent", "message_id": "..." }] }
+{
+  "ok": true, "request_id": "...", "project": "promo_gifts",
+  "audience": "collaborator", "instance_id": "PRINCIPAL",
+  "delivered": 1, "failed": 0, "duplicate": 0,
+  "results": [{ "ref": "fulano@promobrindes.com.br", "status": "sent", "message_id": "..." }]
+}
 ```
 
-`duplicate` = mesma `request_id` + destinatario ja tentado. Retry de webhook nao
-manda a mensagem duas vezes.
+Limite de 50 destinatarios por chamada (acima disso, pagine).
+
+## Espelho do colaborador (dono do dado: Departamento Pessoal)
+
+O colaborador e dado do DP (DD-03). Esta edge **espelha**, nao cadastra:
+
+```json
+{
+  "action": "sync_collaborators",
+  "collaborators": [
+    { "dp_colaborador_id": "123", "email": "fulano@promobrindes.com.br",
+      "full_name": "Fulano", "phone": "5511999999999", "active": true }
+  ]
+}
+```
+
+`dp_colaborador_id` e `email` sao obrigatorios; `phone` invalido entra como
+vazio. `colaborador.desligado` do DP chega como `active: false` — nada e apagado.
+Ate 200 linhas por chamada.
 
 ## Administrar o endereco do canal
 
-| action | campos |
-| --- | --- |
-| `upsert_collaborator` | `project`, `email`, `phone`, `full_name`, `wa_jid`, `instance_id`, `active` |
-| `upsert_group` | `project`, `group_key`, `display_name`, `wa_jid` (obrigatorio `@g.us`), `instance_id` |
-| `list` | `project` |
+| Acao | Campos |
+|---|---|
+| `upsert_group` | `project`, `group_key`, `display_name`, `wa_jid` (`...@g.us`), `instance_id`, `active` |
+| `list` | `project` — devolve colaboradores (espelho) e grupos do projeto |
+
+Só admin/supervisor le e edita. Nao existe DELETE: desligar e `active: false`.
 
 ## Tabelas
 
-- `external_collaborators` — e-mail + telefone/JID por projeto
-- `external_groups` — grupo de trabalho (`@g.us`) por projeto
-- `external_channel_routing` — qual instancia Evolution atende cada projeto/audiencia
-- `external_message_log` — auditoria e claim de idempotencia (nunca guarda telefone)
+- `external_collaborators` — espelho do DP (`dp_colaborador_id` unico, e-mail, telefone/JID)
+- `external_groups` — apelido de grupo de trabalho por projeto (JID `@g.us`)
+- `external_channel_routing` — qual instancia atende cada projeto/audiencia
+- `external_message_log` — auditoria + claim de idempotencia (escrita pela edge)
 
-Instancia de envio, em ordem: a da linha do destinatario, a rota
-`external_channel_routing`, a conexao marcada `is_default` em
-`whatsapp_connections`, e por ultimo `EVOLUTION_INSTANCE_NAME`. Sem nenhuma
-delas a edge falha fechada (`instance_unavailable`) em vez de mandar pelo numero
-errado.
+## Ordem de escolha da instancia
+
+instancia da linha (colaborador/grupo) → `external_channel_routing` do
+projeto/audiencia → conexao `is_default` do Zapp → `EVOLUTION_INSTANCE_NAME`
+(reserva). Sem nenhuma delas a edge falha fechada: mandar pela conexao errada
+entregaria mensagem da empresa por um numero que o colaborador nao reconhece.
