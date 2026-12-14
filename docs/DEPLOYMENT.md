@@ -207,6 +207,11 @@ EVOLUTION_API_URL=https://evolution-go-rxj2.srv1481814.hstgr.cloud
 EVOLUTION_API_KEY=xxx
 EVOLUTION_INSTANCE_TOKEN=xxx
 
+# Canal externo de mensagem do ecossistema (edge external-send-message). Quem
+# chama manda `x-cron-secret`; sem este segredo a edge falha fechada em 503.
+# Aceita tambem Bearer service_role (mesmo gate do send-scheduled-report).
+EXTERNAL_SEND_SECRET=xxx
+
 # Catálogo de produtos (usadas apenas pela edge promogifts-catalog — NÃO expostas ao front)
 PROMOGIFTS_SUPABASE_URL=https://doufsxqlfjyuvxuezpln.supabase.co
 PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY=xxx

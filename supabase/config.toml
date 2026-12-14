@@ -102,3 +102,10 @@ verify_jwt = true
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
+
+# Canal externo de mensagem para os sistemas do ecossistema Promo (o Bitrix24
+# era esse transporte e a ponte esta morta). Auth propria: x-cron-secret
+# (EXTERNAL_SEND_SECRET|CRON_SECRET) ou Bearer service_role, sempre em tempo
+# constante; sem segredo configurado falha fechada em 503.
+[functions.external-send-message]
+verify_jwt = false
