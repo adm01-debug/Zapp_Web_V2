@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "507039c1ef46ecf099306ccccc535424174b4005",
+  "sha": "407ae3b6af25506caf24086d79a4212f26a524f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-14 12:09 UTC",
-  "files_total": 15282,
+  "generated_at": "2026-12-14 17:40 UTC",
+  "files_total": 15285,
   "code_files": 8765,
-  "code_lines": 1324305
+  "code_lines": 1324337
  },
  "version": "1.3.2",
- "facts_hash": "df3d44b4b2d7962d",
+ "facts_hash": "34a0c21c442f87b1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83867,7 +83867,7 @@
   {
    "module": "scripts",
    "files": 522,
-   "lines": 110130,
+   "lines": 110162,
    "tables": [
     "a",
     "alem_do_limite",
@@ -325986,7 +325986,7 @@
   },
   "scripts/ci/talk-me-closure-dimensions.unit.mjs": {
    "path": "scripts/ci/talk-me-closure-dimensions.unit.mjs",
-   "lines": 61
+   "lines": 93
   },
   "scripts/ci/talk-me-e2e-traceability.unit.mjs": {
    "path": "scripts/ci/talk-me-e2e-traceability.unit.mjs",
@@ -465650,10 +465650,27 @@
   }
  },
  "git": {
-  "sha": "507039c1ef46ecf099306ccccc535424174b4005",
+  "sha": "407ae3b6af25506caf24086d79a4212f26a524f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "407ae3b6",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)",
+    "files": [
+     "docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md",
+     "docs/design/medicoes/talk-me-p95-claim.json",
+     "docs/design/medicoes/talk-me-p95-leitura.json",
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/p95-de-leitura-claim-desempenho-049.md",
+     "docs/pendencias/p95-de-leitura-claim-desempenho-088.md",
+     "scripts/automation.config.json",
+     "scripts/ci/talk-me-closure-dimensions.unit.mjs",
+     "scripts/perf/talk-me-p95.test.sh"
+    ]
+   },
    {
     "sha": "507039c1",
     "date": "2026-12-14",
@@ -466302,22 +466319,12 @@
      "playwright.config.ts",
      "src/components/dashboard/SatisfactionMetrics.tsx"
     ]
-   },
-   {
-    "sha": "f8b3a710",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(ci): fila de merge parada — remove o gatilho workflow_run do auto-update (#3828)",
-    "files": [
-     ".github/workflows/auto-update-pr-branch.yml",
-     "docs/ci/README.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    3
+    4
    ],
    [
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -466338,6 +466345,38 @@
    [
     ".github/workflows/db-guard.yml",
     2
+   ],
+   [
+    "docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md",
+    1
+   ],
+   [
+    "docs/design/medicoes/talk-me-p95-claim.json",
+    1
+   ],
+   [
+    "docs/design/medicoes/talk-me-p95-leitura.json",
+    1
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    1
+   ],
+   [
+    "docs/pendencias/p95-de-leitura-claim-desempenho-049.md",
+    1
+   ],
+   [
+    "docs/pendencias/p95-de-leitura-claim-desempenho-088.md",
+    1
+   ],
+   [
+    "scripts/ci/talk-me-closure-dimensions.unit.mjs",
+    1
+   ],
+   [
+    "scripts/perf/talk-me-p95.test.sh",
+    1
    ],
    [
     "e2e/__screenshots__/contacts-table-dark-linux.png",
@@ -466361,38 +466400,6 @@
    ],
    [
     "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
-    1
-   ],
-   [
-    "src/components/talkx/help/recordTalkXHelpView.ts",
-    1
-   ],
-   [
-    "src/components/talkx/help/talkxTopTopics.ts",
-    1
-   ],
-   [
-    "src/components/security/DevicesPanel.tsx",
-    1
-   ],
-   [
-    "src/components/security/__tests__/DevicesPanel.instalar-app.test.tsx",
-    1
-   ],
-   [
-    "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
-    1
-   ],
-   [
-    "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
     1
    ]
   ]

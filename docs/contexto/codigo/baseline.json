@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "507039c1ef46ecf099306ccccc535424174b4005",
+  "commit": "407ae3b6af25506caf24086d79a4212f26a524f7",
   "branch": "main",
-  "data_commit": "2026-12-14T11:10:28Z",
+  "data_commit": "2026-12-14T15:19:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "407ae3b6",
+    "data": "2026-12-14",
+    "assunto": "fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)"
+   },
    {
     "sha": "507039c1",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "5958e7b1",
     "data": "2026-12-12",
     "assunto": "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)"
-   },
-   {
-    "sha": "6250b082",
-    "data": "2026-12-12",
-    "assunto": "feat(sla): grava o desfecho do SLA de resolução no fechamento da conversa (DASH-021) (#3780)"
    }
   ],
-  "arquivos_mudados_7d": 1366,
+  "arquivos_mudados_7d": 1371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 210
+    "mudancas": 208
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -226,16 +226,16 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 12
    },
    {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15433,
+  "arquivos_total": 15436,
   "arquivos_codigo": 5610,
-  "linhas_codigo": 1028720,
+  "linhas_codigo": 1028752,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -330,7 +330,7 @@
   "cron_jobs": 52,
   "testes": 3099,
   "workflows": 26,
-  "scripts": 471,
+  "scripts": 472,
   "docs_md": 4020
  },
  "por_pasta": {
@@ -656,7 +656,7 @@
   },
   "scripts/ci": {
    "arquivos": 237,
-   "linhas": 51131
+   "linhas": 51163
   },
   "scripts/db": {
    "arquivos": 2,

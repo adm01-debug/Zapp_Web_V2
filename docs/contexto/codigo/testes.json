@@ -2155,7 +2155,7 @@
   {
    "arquivo": "scripts/ci/talk-me-closure-dimensions.unit.mjs",
    "tipo": "unit",
-   "linhas": 61,
+   "linhas": 93,
    "testa": [],
    "casos": 7
   },
