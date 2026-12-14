@@ -78,7 +78,10 @@ export interface SendPayload {
   text?: string;
   media?: { url?: string; mimetype?: string; fileName?: string };
   recipients?: RecipientInput[];
+  /** Apelido registrado em `external_groups` ou o nome exato do grupo no Zapp. */
   group_keys?: string[];
+  /** JID `...@g.us` do Zapp (`whatsapp_groups.group_id`), para uso direto. */
+  group_jids?: string[];
   request_id?: string;
   metadata?: Record<string, unknown>;
 }
@@ -238,6 +241,41 @@ interface SendCtx {
   req: Request;
 }
 
+/** JIDs crus aceitos no payload: so `@g.us`, o resto e descartado. */
+export function jidsFromPayload(payload: SendPayload): string[] {
+  return (Array.isArray(payload.group_jids) ? payload.group_jids : [])
+    .map((j) => asString(j, 120))
+    .filter((j): j is string => j !== null && j.endsWith("@g.us"));
+}
+
+/** `whatsapp_connections.id -> instance_id`, pulando linha sem instancia. */
+export function instanceByConnectionFor(
+  connections: Array<{ id?: unknown; instance_id?: unknown }>,
+): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const conn of connections) {
+    const id = asString(conn.id, 60);
+    const instanceId = asString(conn.instance_id, 120);
+    if (id !== null && instanceId !== null) map.set(id, instanceId);
+  }
+  return map;
+}
+
+/**
+ * Instancia padrao: a conexao marcada `is_default` no Zapp manda, e a env so
+ * serve de reserva. Ler o banco evita divergir do que o painel mostra.
+ */
+async function defaultInstanceFor(supabase: SupabaseClient): Promise<string | null> {
+  const { data, error } = await supabase
+    .from("whatsapp_connections")
+    .select("instance_id")
+    .eq("is_default", true)
+    .limit(1)
+    .maybeSingle();
+  if (error) console.error("[external-send-message] conexao padrao ilegivel:", error.message);
+  return asString(data?.instance_id, 120);
+}
+
 async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response> {
   const { supabase, req } = ctx;
   const project = parseProject(payload.project);
@@ -249,7 +287,8 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
   if (text === null && mediaUrl === null) return errorResponse("text ou media.url obrigatorio", 400, req);
 
   const requestId = asString(payload.request_id, 120) ?? newCorrelationId();
-  const instanceDefault = asString(Deno.env.get("EVOLUTION_INSTANCE_NAME"), 120);
+  const instanceDefault = await defaultInstanceFor(supabase)
+    ?? asString(Deno.env.get("EVOLUTION_INSTANCE_NAME"), 120);
 
   const routed = await routedInstanceFor(supabase, project, audience);
   const defaultInstance = resolveInstance(null, routed, instanceDefault);
@@ -415,7 +454,11 @@ async function resolveGroups(
   const keys = (Array.isArray(payload.group_keys) ? payload.group_keys : [])
     .map((k) => asString(k, 80))
     .filter((k): k is string => k !== null);
-  if (keys.length === 0) return [];
+  const jids = jidsFromPayload(payload);
+  if (keys.length === 0 && jids.length === 0) return [];
+
+  const out: RecipientRow[] = jids.map((jid) => ({ ref: jid, destination: jid, instanceId: null }));
+  if (keys.length === 0) return out;
 
   const { data, error } = await supabase
     .from("external_groups")
@@ -425,12 +468,48 @@ async function resolveGroups(
     .in("group_key", keys);
   if (error) console.error("[external-send-message] grupos ilegiveis:", error.message);
 
-  const out: RecipientRow[] = [];
+  const resolved = new Set<string>();
   for (const key of keys) {
     const row = (data ?? []).find((r) => r.group_key === key);
     const jid = asString(row?.wa_jid, 120);
     if (jid === null || !jid.endsWith("@g.us")) continue;
     out.push({ ref: key, destination: jid, instanceId: asString(row?.instance_id, 120) });
+    resolved.add(key);
+  }
+
+  // Grupo de trabalho ja vive em `whatsapp_groups` (dono do dado: Zapp). Nao
+  // criar segundo cadastro: chave ausente em `external_groups` e procurada pelo
+  // nome exato do grupo e herda a conexao do proprio grupo.
+  const missing = keys.filter((k) => !resolved.has(k));
+  if (missing.length === 0) return out;
+
+  const { data: groups, error: groupsError } = await supabase
+    .from("whatsapp_groups")
+    .select("name,group_id,whatsapp_connection_id")
+    .in("name", missing);
+  if (groupsError) console.error("[external-send-message] whatsapp_groups ilegiveis:", groupsError.message);
+
+  const rows = (groups ?? []).filter((g) => asString(g.group_id, 120)?.endsWith("@g.us"));
+  const connectionIds = [...new Set(rows.map((g) => asString(g.whatsapp_connection_id, 60)).filter((v): v is string => v !== null))];
+  const instanceByConnection = new Map<string, string>();
+  if (connectionIds.length > 0) {
+    const { data: conns } = await supabase
+      .from("whatsapp_connections")
+      .select("id,instance_id")
+      .in("id", connectionIds);
+    instanceByConnectionFor(conns ?? []).forEach((v, k) => instanceByConnection.set(k, v));
+  }
+
+  for (const key of missing) {
+    const group = rows.find((g) => asString(g.name, 200) === key);
+    const jid = asString(group?.group_id, 120);
+    if (jid === null) continue;
+    const connectionId = asString(group?.whatsapp_connection_id, 60);
+    out.push({
+      ref: key,
+      destination: jid,
+      instanceId: connectionId === null ? null : instanceByConnection.get(connectionId) ?? null,
+    });
   }
   return out;
 }
