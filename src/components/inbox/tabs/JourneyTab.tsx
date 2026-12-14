@@ -4,6 +4,7 @@ import { BarChart3, Route } from 'lucide-react';
 import { formatRelativeTime } from '@/lib/formatters';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useJourneyTimeline } from '@/hooks/chat/journey/useJourneyTimeline';
+import { useJourneyActors } from '@/hooks/chat/journey/useJourneyActors';
 import { ANY_PERIOD_SERIES_DAYS, computeJourneyStats, type StatsUserProfile } from '@/lib/journey/stats';
 import { describePeriod, previousRange, resolveRange, type JourneyPeriod } from '@/lib/journey/periodRange';
 import {
@@ -93,19 +94,27 @@ export function JourneyTab({ contactId }: JourneyTabProps) {
     [timeline.statsInput, range, agora, perfilDoUsuario],
   );
 
-  // Quem agiu no recorte carregado — mesma chave do hook (`contact`, `system` ou id do atendente).
+  // Quem agiu: foto, nome e cor vêm do lote de perfis (S063), não mais do resolvedor
+  // local que só conhecia o usuário logado e chamava todo o resto de "Atendente".
+  const atores = useJourneyActors({
+    actorIds: timeline.actorIds,
+    currentUserId: user?.id ?? null,
+  });
+
+  // Mesma chave do hook da timeline (`contact`, `system` ou id do atendente); o filtro
+  // mostra só quem agiu no recorte carregado, do mais ativo para o menos.
   const usuarios = useMemo<JourneyFilterUser[]>(
-    () => Object.entries(timeline.actorCounts)
-      .filter(([, count]) => count > 0)
-      .map(([id, count]) => ({
-        id,
-        kind: id === 'contact' ? 'contact' as const : id === 'system' ? 'system' as const : 'user' as const,
-        name: id === 'contact' ? 'Cliente' : id === 'system' ? 'Sistema' : (perfilDoUsuario?.[id]?.name ?? 'Atendente'),
-        avatarUrl: perfilDoUsuario?.[id]?.avatarUrl ?? null,
-        count,
+    () => atores.people
+      .map((pessoa) => ({
+        id: pessoa.key,
+        kind: (pessoa.kind === 'self' ? 'user' : pessoa.kind) as JourneyFilterUser['kind'],
+        name: pessoa.name,
+        avatarUrl: pessoa.avatarUrl,
+        count: timeline.actorCounts[pessoa.key] ?? 0,
       }))
+      .filter((pessoa) => pessoa.count > 0)
       .sort((a, b) => b.count - a.count),
-    [timeline.actorCounts, perfilDoUsuario],
+    [atores.people, timeline.actorCounts],
   );
 
   // Mensagem abre na conversa (mesma ponte do "Ver na conversa" da aba Arquivos); os demais
@@ -229,7 +238,12 @@ export function JourneyTab({ contactId }: JourneyTabProps) {
           Não foi possível carregar a jornada. Tente novamente em instantes.
         </p>
       ) : (
-        <JourneyTimeline days={timeline.days} onOpen={onOpen} loading={carregando} />
+        <JourneyTimeline
+          days={timeline.days}
+          resolve={(actor) => atores.resolve(actor)}
+          onOpen={onOpen}
+          loading={carregando}
+        />
       )}
 
       {timeline.hasMore && (

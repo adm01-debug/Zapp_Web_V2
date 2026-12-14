@@ -23,9 +23,11 @@ import {
 import {
   BarChart3, TrendingUp, Users, MessageSquare, Tag, Calendar,
   ArrowUpRight, ArrowDownRight, Clock, GitCompare, Flame, GitPullRequest,
-  UserX, Gauge, Mail,
+  UserX, Gauge, Mail, Download,
 } from 'lucide-react';
 import { format } from 'date-fns';
+import { baixarCsv } from '@/utils/csvExport';
+import { Button } from '@/components/ui/button';
 
 const PERIOD_OPTIONS = [
   { value: '7', label: 'Últimos 7 dias' },
@@ -73,6 +75,19 @@ export function AdvancedReportsView() {
               {PERIOD_OPTIONS.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}
             </SelectContent>
           </Select>
+          {/* L-03: `getExportData()` era montado pelo hook e nunca consumido — o
+              relatório não saía do app. Exporta só contagem por dia (sem dado pessoal). */}
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-2"
+            onClick={() => baixarCsv(getExportData())}
+            disabled={isLoading || isError || chartData.daily.length === 0}
+            aria-label="Exportar relatório em CSV"
+          >
+            <Download className="w-4 h-4" />
+            Exportar CSV
+          </Button>
           <Select value={selectedAgent} onValueChange={setSelectedAgent}>
             <SelectTrigger aria-label="Agente" className="w-40"><Users className="w-4 h-4 mr-2" /><SelectValue placeholder="Agente" /></SelectTrigger>
             <SelectContent>
