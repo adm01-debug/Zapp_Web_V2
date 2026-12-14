@@ -21,6 +21,9 @@ const crm360 = {
   rfm: { segment_code: 'Champions' },
 };
 
+// ChatPanelHeader renderiza o BusinessHoursBadge; sem mock o hook real
+// exigiria QueryClientProvider no wrapper deste arquivo.
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null, isError: false }) }));
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: () => ({ data: null }) }));
 vi.mock('@/hooks/inbox/useConversationHold', () => ({
   useConversationHold: () => ({

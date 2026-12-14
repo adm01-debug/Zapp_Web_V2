@@ -6,6 +6,8 @@ import { GhostTextOverlay, GhostTextHint } from '@/components/copilot/GhostTextO
 // CV-063..070 — painel RADAR da Fase 7 (respostas sugeridas, ditado, sugestão de anexo)
 import { RadarPhase7Panel } from '@/components/copilot/RadarPhase7Panel';
 import { RadarPhase8to15Panel } from '@/components/copilot/RadarPhase8to15Panel';
+// CV-089/CV-090 — kit por ocasião e gatilho de mockup (cartões que faltavam na tela)
+import { RadarPhase9Panel } from '@/components/copilot/RadarPhase9Panel';
 // CV-125-140 — treino, role-play, funil e melhoria continua
 import { RadarLearningPanel } from '@/components/copilot/RadarLearningPanel';
 import type { QuickReplyTemplate } from '@/hooks/chat/useQuickReplies';
@@ -291,6 +293,15 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           clientName={contactName}
           contactId={contactId}
           onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
+        />
+      )}
+
+      {!logic.isMobile && !editingMessage && (
+        <RadarPhase9Panel
+          className="px-4 pt-2"
+          lastClientMessage={lastClientMessage ?? ''}
+          messages={radarMessages}
+          onDraftText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
         />
       )}
 

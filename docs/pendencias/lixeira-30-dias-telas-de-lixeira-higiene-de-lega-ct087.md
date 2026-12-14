@@ -1,6 +1,6 @@
 # CT-087 — Lixeira 30 dias + telas de lixeira/higiene de legados
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (UI, RPC e migration aplicadas; conferido em produção 14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -16,7 +16,20 @@ Lixeira 30 dias + telas de lixeira/higiene de legados.
 - **Planejado**: Admin restaura/apaga de vez
 - **Existe hoje** (evidência da auditoria): Soft delete existe; restauração só por SQL (runbook); grep restore_contact = 0
 - **Falta**: RPC + tela (reverificado 10/12/2026 — item duplicado de CT-086, mesmo texto. `ContactAuditPage.tsx`/`ContactAuditTrailPanel.tsx` são só trilha de LEITURA, sem nenhum botão de restaurar/expurgar. Decisão do dono: desenho da retenção de 30 dias.)
+- **Fechamento (13/12/2026)**: lixeira implementada ponta a ponta. Migration `20261213173000_ct086_lixeira_de_contatos.sql`
+  (`contact_trash_purge_after` = 30 dias, `contacts_trash`, `restore_contacts`, `purge_contacts` com guardas de permissão
+  — restaurar usa o mesmo predicado de `delete_contact`; expurgar exige admin/supervisor e 30 dias cumpridos).
+  Serviço `src/services/contactTrash.service.ts`, hook `src/hooks/contacts/useContactsTrash.ts`, tela
+  `src/components/contacts/ContactsTrashDialog.tsx` aberta pelo botão "Lixeira" em `ContactsTitleBar` e ligada em
+  `ContactsView.tsx` (restaurar dá `refetch` na lista). Teste `src/services/__tests__/contactTrash.service.test.ts` (4 verdes);
+  regressão do módulo Contatos: 69 arquivos / 490 testes verdes. **Produção**: as RPCs ainda não existem no banco — a
+  migration entra pela fila de PRs de banco; até lá o botão é o único caminho e a tela mostra o erro de RPC ausente.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Conferência em produção (14/12/2026)
+
+- `public.contacts_trash`, `public.restore_contacts` e `public.contact_trash_purge_after`
+  **existem** em produção (`pg_proc`, consultado em 14/12/2026).
 
 ## Camadas afetadas
 

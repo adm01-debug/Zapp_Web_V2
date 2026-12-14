@@ -14142,6 +14142,30 @@ export type Database = {
           remaining: number
         }[]
       }
+      contact_trash_purge_after: {
+        Args: { p_deleted_at: string }
+        Returns: string
+      }
+      contacts_trash: {
+        Args: { p_search?: string | null; p_limit?: number | null; p_offset?: number | null }
+        Returns: {
+          id: string
+          name: string
+          phone: string | null
+          company: string | null
+          deleted_at: string
+          purge_after: string
+          days_left: number
+        }[]
+      }
+      restore_contacts: {
+        Args: { p_ids: string[] }
+        Returns: number
+      }
+      purge_contacts: {
+        Args: { p_ids: string[] }
+        Returns: number
+      }
       contacts_count_by_type: {
         Args: { include_legacy?: boolean }
         Returns: {
