@@ -191,3 +191,8 @@ Deno.test("sem token de conexao a chamada de outra instancia morre antes da rede
     if (tokenAnterior !== undefined) Deno.env.set("EVOLUTION_INSTANCE_TOKEN", tokenAnterior);
   }
 });
+
+Deno.test("supply entra no mesmo canal (projeto finalizado de outro agente)", () => {
+  assertEquals(parseProject("promo_supply"), "promo_supply");
+  assertEquals(parseProject("promo_gifts"), "promo_gifts");
+});
