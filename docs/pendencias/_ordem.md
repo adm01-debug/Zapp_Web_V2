@@ -863,9 +863,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 848. [T92](<capacidades-contrato-revisados-t92.md>) — CAPACIDADES/CONTRATO revisados · **P3** · PARCIAL
 849. [IA-130](<comandos-realmente-executados-ia130.md>) — Comandos realmente executados · **P3** · IMPLEMENTADO (card, 10/12/2026)
 850. [TC](<funcionalidade-tc.md>) — Funcionalidade · **P3** · PARCIAL
-851. [F09](<vocabula-rio-a-nico-de-auditoria-de-departamento-f09.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
-852. [TC-18](<vocabula-rio-a-nico-de-auditoria-de-departamento-tc18.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
-853. [R5](<vocabula-rio-a-nico-de-auditoria-de-departamento-r5.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
+851. [F09](<vocabula-rio-a-nico-de-auditoria-de-departamento-f09.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
+852. [TC-18](<vocabula-rio-a-nico-de-auditoria-de-departamento-tc18.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
+853. [R5](<vocabula-rio-a-nico-de-auditoria-de-departamento-r5.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
 854. [TC-009](<recibos-e-reaa-a-es-com-conversation-id-fora-ado-tc009.md>) — Recibos e reações com conversation_id forçado · **P3** · PARCIAL
 855. [A7C](<recibos-e-reaa-a-es-com-conversation-id-fora-ado-a7c.md>) — Recibos e reações com conversation_id forçado · **P3** · PARCIAL
 856. [A7A](<a-ndice-keyset-pa-gina-por-cursor-leitura-em-lot-a7a.md>) — Índice keyset, página por cursor, leitura em lote, view de leitura, busca com trecho · **P3** · PARCIAL
