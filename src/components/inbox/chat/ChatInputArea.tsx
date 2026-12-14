@@ -340,7 +340,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
 
         <div className="flex items-end gap-2" role="toolbar" aria-label="Barra de mensagem">
           <div className={cn(
-            "flex-1 min-w-0 relative flex items-end gap-1 rounded-xl bg-input border border-border",
+            "flex-1 min-w-0 relative flex items-end gap-1 rounded-xl bg-input border border-border transition-colors focus-within:border-primary/60",
             logic.isMobile ? "pl-3 pr-1 py-1" : "min-h-[52px] pl-4 pr-2"
           )}>
             <MentionAutocomplete inputValue={inputValue} cursorPosition={mentionCursorPos} onSelect={handleMentionSelect} onClose={closeMention} isOpen={mentionOpen} />
@@ -385,9 +385,9 @@ export function ChatInputArea(props: ChatInputAreaProps) {
                 placeholder={editingMessage ? "Editar mensagem..." : replyToMessage ? "Digite sua resposta..." : connectionBanner.level !== 'ok' ? "Sem conexão com o WhatsApp — o envio vai falhar até voltar" : "Digite uma mensagem… (/ para comandos, @ para mencionar)"}
                 rows={1}
                 className={cn(
-                  "w-full bg-transparent border-0 outline-none text-sm text-foreground",
+                  "w-full bg-transparent border-0 text-sm text-foreground",
                   "placeholder:text-muted-foreground resize-none transition-all",
-                  "focus:ring-0 relative z-10",
+                  "focus:ring-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/40 relative z-10",
                   logic.isMobile ? "px-1 py-2.5 text-base min-h-[42px] max-h-[200px]" : "py-3.5 min-h-[52px] max-h-[200px]",
                 )}
                 aria-label={editingMessage ? "Editar mensagem" : replyToMessage ? "Responder mensagem" : "Digite sua mensagem"}
