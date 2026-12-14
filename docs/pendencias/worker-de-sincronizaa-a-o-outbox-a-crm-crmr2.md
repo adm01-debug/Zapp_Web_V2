@@ -1,6 +1,6 @@
 # CRM-R2 — Worker de sincronização (outbox → CRM)
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
+- **Estado**: IMPLEMENTADO (DDL e cron do outbox conferidos em produção em 14/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.6 CRM externo (Singu) — integração, sincronização e segurança
 
@@ -64,4 +64,6 @@ conferido listava como pendente.
 e os 474 itens continuam na fila — nada é perdido, o claim só marca `em_processamento` com lease
 de 5 min.
 
-**NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
+**Conferido em produção (14/12/2026):** `public.crm_sync_outbox_cron_enabled`, `public.trigger_crm_sync_outbox`
+e o job `crm-sync-outbox` do `cron.job` estão ativos. A DDL da regra 8 já foi aplicada; a pendência
+de migration deste card era falsa.

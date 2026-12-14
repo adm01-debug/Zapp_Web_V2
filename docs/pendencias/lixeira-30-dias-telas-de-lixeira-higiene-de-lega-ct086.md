@@ -1,6 +1,6 @@
 # CT-086 — Lixeira 30 dias + telas de lixeira/higiene de legados
 
-- **Estado**: IMPLEMENTADO (UI e RPC prontas; migration aguardando a fila de banco)
+- **Estado**: IMPLEMENTADO (UI, RPC e migration aplicadas; conferido em produção 14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -25,6 +25,14 @@ Lixeira 30 dias + telas de lixeira/higiene de legados.
   regressão do módulo Contatos: 69 arquivos / 490 testes verdes. **Produção**: as RPCs ainda não existem no banco — a
   migration entra pela fila de PRs de banco; até lá o botão é o único caminho e a tela mostra o erro de RPC ausente.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Conferência em produção (14/12/2026)
+
+- `public.contacts_trash(p_search text, p_limit integer, p_offset integer)` **existe**.
+- `public.restore_contacts(p_ids uuid[])` **existe**.
+- `public.contact_trash_purge_after(p_deleted_at timestamptz)` **existe**.
+- Consulta a `pg_proc` em 14/12/2026. As RPCs da Lixeira já estão no banco de produção;
+  o aviso "migration aguardando a fila de banco" ficou obsoleto.
 
 ## Camadas afetadas
 
