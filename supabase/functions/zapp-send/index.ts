@@ -420,7 +420,8 @@ export async function handleZappSend(req: Request, deps: ZappSendDeps = {}): Pro
     }
 
     // 3) Provedor — token da instância da PRÓPRIA conexão (fail-closed).
-    const evolutionUrl = (deps.env?.evolutionUrl ?? Deno.env.get("EVOLUTION_API_URL") ?? "").replace(/\/+$/, "");
+    let evolutionUrl = deps.env?.evolutionUrl ?? Deno.env.get("EVOLUTION_API_URL") ?? "";
+    while (evolutionUrl.endsWith("/")) evolutionUrl = evolutionUrl.slice(0, -1);
     const evolutionKey = deps.env?.evolutionKey ?? Deno.env.get("EVOLUTION_API_KEY") ?? "";
     if (!evolutionUrl || !evolutionKey) {
       console.error("[zapp-send] EVOLUTION_API_URL/KEY ausentes");

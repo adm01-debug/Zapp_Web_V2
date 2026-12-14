@@ -1016,8 +1016,8 @@
     },
     {
       "path": "supabase/functions/zapp-send/index.ts",
-      "bytes": 20760,
-      "sha256": "ddc18a8bd793c0467c2d123ce7cb7b6083d3b9de33bf73d2e43554e4abd28920"
+      "bytes": 20817,
+      "sha256": "4de52250a154272b10400e5f69e6940bf0195f328e6279e46318044e15f095e4"
     }
   ],
   "functions": [
@@ -3163,7 +3163,7 @@
       "name": "zapp-send",
       "entrypoint": "supabase/functions/zapp-send/index.ts",
       "verify_jwt": false,
-      "source_sha256": "f0b237c15bcb7131ac781e9873668aa401b5687d7d4513070916187426780515",
+      "source_sha256": "1481a6c65cfd40b3fe80cae3f17b995eeac7af16d9f390fb6097c26b24dd3693",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3180,5 +3180,5 @@
       ]
     }
   ],
-  "manifest_sha256": "f0c0443e397d8004bc219def18129b1bba35dab5150dc91613308d90f4dd41a4"
+  "manifest_sha256": "5146b7fbe3a5e2399ac2013e42b045849f49545478e09a2ffb513c8da2ec8937"
 }
