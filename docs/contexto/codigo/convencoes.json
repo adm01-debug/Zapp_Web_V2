@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)",
    "feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)",
    "feat(dispositivos): entrada para instalar o app (#3984)",
    "docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)",
-   "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)",
-   "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)"
+   "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

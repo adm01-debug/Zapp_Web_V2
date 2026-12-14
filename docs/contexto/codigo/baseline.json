@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a050fb12d28d421c275ff02f36fba9f7eb91b0bc",
+  "commit": "507039c1ef46ecf099306ccccc535424174b4005",
   "branch": "main",
-  "data_commit": "2026-12-14T04:57:10Z",
+  "data_commit": "2026-12-14T11:10:28Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "507039c1",
+    "data": "2026-12-14",
+    "assunto": "test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)"
+   },
    {
     "sha": "a050fb12",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "6250b082",
     "data": "2026-12-12",
     "assunto": "feat(sla): grava o desfecho do SLA de resolução no fechamento da conversa (DASH-021) (#3780)"
-   },
-   {
-    "sha": "ebbb3203",
-    "data": "2026-12-11",
-    "assunto": "fix(scripts): testes removem o banco junto com o container (#3831)"
    }
   ],
-  "arquivos_mudados_7d": 1389,
+  "arquivos_mudados_7d": 1366,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 877
+    "mudancas": 872
    },
    {
     "pasta": "src/components/talkx",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "supabase/deployment-manifest.json",

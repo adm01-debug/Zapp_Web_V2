@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a050fb12d28d421c275ff02f36fba9f7eb91b0bc",
+  "sha": "507039c1ef46ecf099306ccccc535424174b4005",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-14 05:17 UTC",
+  "generated_at": "2026-12-14 12:09 UTC",
   "files_total": 15282,
   "code_files": 8765,
   "code_lines": 1324305
@@ -465650,10 +465650,20 @@
   }
  },
  "git": {
-  "sha": "a050fb12d28d421c275ff02f36fba9f7eb91b0bc",
+  "sha": "507039c1ef46ecf099306ccccc535424174b4005",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "507039c1",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)",
+    "files": [
+     "e2e/__screenshots__/contacts-table-dark-linux.png",
+     "e2e/__screenshots__/contacts-table-light-linux.png"
+    ]
+   },
    {
     "sha": "a050fb12",
     "date": "2026-12-14",
@@ -466302,15 +466312,6 @@
      ".github/workflows/auto-update-pr-branch.yml",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "ee835bfb",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): registra varredura das 15 tabelas sem caller (#3815)",
-    "files": [
-     "docs/agentes/funcoes-orfas-superadas.md"
-    ]
    }
   ],
   "hot_files": [
@@ -466337,6 +466338,14 @@
    [
     ".github/workflows/db-guard.yml",
     2
+   ],
+   [
+    "e2e/__screenshots__/contacts-table-dark-linux.png",
+    1
+   ],
+   [
+    "e2e/__screenshots__/contacts-table-light-linux.png",
+    1
    ],
    [
     "docs/pendencias/checklist-suporte-especialista-va-deos-x191.md",
@@ -466384,14 +466393,6 @@
    ],
    [
     "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
-    1
-   ],
-   [
-    "docs/pendencias/alertas-de-fila-persistidos-filaper.md",
-    1
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
     1
    ]
   ]
