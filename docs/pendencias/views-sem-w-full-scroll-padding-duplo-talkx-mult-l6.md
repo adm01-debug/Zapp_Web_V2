@@ -51,7 +51,7 @@ Escopo do card conferido item a item em 14/12/2026 (as 7 fatias L6–L30 sao o m
   com `talkx` em `COMPACT_GUTTER_VIEWS`. Nenhuma raiz TalkX/Multiplix tem padding proprio.
 - **Header/rodape sticky**: `src/components/talkx/TalkXCampaignWizard.tsx:241` (barra de acao),
   `src/components/multiplix/MultiplixView.tsx:990` (cabecalho de tabela) e `:1243` (barra de acao).
-- **Guard de outline (o item que faltava)**: criado `scripts/ci/a11y-focus-outline-ratchet.mjs` com
+- **Guard de outline (o item que faltava)**: criado em PR irma (branch `guard-foco-outline`, aguardando autorizacao do dono porque muda o CI) o guard `scripts/ci/a11y-focus-outline-ratchet.mjs` com
   baseline `scripts/ci/a11y-focus-outline-baseline.json` (0 violacoes) e teste
   `a11y-focus-outline-ratchet.unit.mjs` (9 casos), que entra no CI pela descoberta automatica de
   `scripts/ci/*.unit.mjs` em `.github/workflows/ci.yml:169`. No caminho, 5 elementos interativos
