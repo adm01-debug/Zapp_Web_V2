@@ -42,7 +42,20 @@ import { newCorrelationId, normalizePhone } from "../_shared/messaging/index.ts"
 
 type Project = (typeof PROJECTS)[number];
 
-const PROJECTS = ["promo_gifts", "promo_champions", "promo_zapp", "promo_supply"] as const;
+/** Um por sistema consumidor; o CHECK das tabelas external_* lista exatamente
+ * estes valores e o teste percorre a lista para os dois nao divergirem. */
+export const PROJECTS = [
+  "promo_gifts",
+  "promo_champions",
+  "promo_zapp",
+  "promo_supply",
+  "departamento_pessoal",
+  "fator_x",
+  "singu",
+  "lalamove",
+  "promo_finance",
+  "loggi_flow",
+] as const;
 
 const AUDIENCES = ["collaborator", "group"] as const;
 type Audience = (typeof AUDIENCES)[number];
