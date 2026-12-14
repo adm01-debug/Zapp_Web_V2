@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a21881527aeecb2dc1e622bd7f73b0b7df80a8e3",
+  "sha": "744af02d8b0eec389944cedadc9e681048166a70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-13 20:51 UTC",
-  "files_total": 15275,
+  "generated_at": "2026-12-14 00:58 UTC",
+  "files_total": 15276,
   "code_files": 8759,
   "code_lines": 1323713
  },
@@ -465425,10 +465425,19 @@
   }
  },
  "git": {
-  "sha": "a21881527aeecb2dc1e622bd7f73b0b7df80a8e3",
+  "sha": "744af02d8b0eec389944cedadc9e681048166a70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "744af02d",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)",
+    "files": [
+     "docs/pendencias/_RECENSO-2026-12-13.md"
+    ]
+   },
    {
     "sha": "a2188152",
     "date": "2026-12-13",
@@ -466084,21 +466093,6 @@
      "docs/pendencias/webhook-call-completo-mapa-de-motivos-e052.md",
      "docs/pendencias/whitelist-de-ip-ip-bloqueado-bloqueio-por-paa-s-l38.md"
     ]
-   },
-   {
-    "sha": "6a88d42d",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): liga previsão de término ao card de saúde (X147) + runbook Evolution GO (L-42) (#3821)",
-    "files": [
-     "docs/agentes/evolution-go.md",
-     "docs/pendencias/ritmo-previsto-e-ta-rmino-x147.md",
-     "docs/pendencias/rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md",
-     "docs/runbooks/evolution-go.md",
-     "docs/runbooks/secret-rotation.md",
-     "src/components/talkx/TalkXLiveMonitor.tsx",
-     "src/components/talkx/tracking/TalkXHealthCard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -466129,6 +466123,10 @@
    [
     ".github/workflows/db-guard.yml",
     2
+   ],
+   [
+    "docs/pendencias/_RECENSO-2026-12-13.md",
+    1
    ],
    [
     "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct084.md",
@@ -466176,10 +466174,6 @@
    ],
    [
     "src/components/inbox/copilot/RadarCards.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/copilot/RadarPanel.tsx",
     1
    ]
   ]

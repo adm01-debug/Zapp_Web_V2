@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a21881527aeecb2dc1e622bd7f73b0b7df80a8e3",
+  "commit": "744af02d8b0eec389944cedadc9e681048166a70",
   "branch": "main",
-  "data_commit": "2026-12-13T19:36:04Z",
+  "data_commit": "2026-12-13T22:08:41Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "744af02d",
+    "data": "2026-12-13",
+    "assunto": "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)"
+   },
    {
     "sha": "a2188152",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "f8b3a710",
     "data": "2026-12-11",
     "assunto": "fix(ci): fila de merge parada — remove o gatilho workflow_run do auto-update (#3828)"
-   },
-   {
-    "sha": "ee835bfb",
-    "data": "2026-12-11",
-    "assunto": "docs(agentes): registra varredura das 15 tabelas sem caller (#3815)"
    }
   ],
   "arquivos_mudados_7d": 1557,
@@ -188,12 +188,12 @@
     "mudancas": 148
    },
    {
-    "pasta": "src/components/admin",
+    "pasta": "src/components/team-chat",
     "mudancas": 138
    },
    {
-    "pasta": "src/components/team-chat",
-    "mudancas": 138
+    "pasta": "src/components/admin",
+    "mudancas": 137
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15426,
+  "arquivos_total": 15427,
   "arquivos_codigo": 5604,
   "linhas_codigo": 1028128,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3095,
   "workflows": 26,
   "scripts": 471,
-  "docs_md": 4019
+  "docs_md": 4020
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

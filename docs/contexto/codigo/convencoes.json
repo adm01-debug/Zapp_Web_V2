@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)",
    "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)",
    "chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)",
    "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)",
-   "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)",
-   "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)"
+   "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
