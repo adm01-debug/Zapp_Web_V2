@@ -1,6 +1,6 @@
 # C-15 — external-db-bridge
 
-- **Estado**: PARCIAL
+- **Estado**: OBSOLETO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -38,3 +38,21 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Decisao ? 14/12/2026: mantida, nao removida
+
+O card pedia "remover ou usar". Decidido: **manter**.
+
+- `supabase/functions/external-db-bridge/index.ts` existe com `index.test.ts` e
+  `filters-validation.test.ts`, e esta declarada em
+  `supabase/deployment-manifest.json:748` e `:2272`.
+- Nao e codigo morto esquecido: recebeu dois hardenings de seguranca de outros agentes ?
+  PR #2877 (valida coluna e operador antes de executar filtro) e PR #2879 (fecha SQL
+  injection em coluna/operador livres). Remover apagaria trabalho de outro agente e a
+  unica API de leitura do banco externo fora do proxy do front.
+- O front usa `src/lib/externalProxy.ts` (external-db-proxy) por design: a bridge atende
+  consumidores fora do app (scripts/integracoes), nao a UI. Ausencia de chamador no
+  `src/` e esperada.
+
+Pendencia encerrada: premissa do card ("sem nenhum chamador" = descartavel) nao se
+sustenta; a bridge fica como API suportada e testada.
