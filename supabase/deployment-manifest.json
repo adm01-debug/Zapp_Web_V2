@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "e281325190a78e3b5972633a9a4b5ff8c332abfba4d7a4066c8d7e3fd89c7a18"
+    "sha256": "5703b5f1a78dd9d39afd691293779117f4890e15b7cf0ff62ed370004c6f13f4"
   },
   "summary": {
-    "function_count": 96,
-    "source_file_count": 200,
+    "function_count": 97,
+    "source_file_count": 201,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 16
+    "verify_jwt_false": 17
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -1003,6 +1003,11 @@
       "path": "supabase/functions/webhook-diagnostic/index.ts",
       "bytes": 18106,
       "sha256": "1a992164c90f6b009652a849c18c430a3122656334d93462d4281569a530b13a"
+    },
+    {
+      "path": "supabase/functions/webhook-dispatch/index.ts",
+      "bytes": 9163,
+      "sha256": "0b84524596f6b9e63cdf72e586d787beae1e8c1772ea716c2bbe904162083a4a"
     },
     {
       "path": "supabase/functions/webhook-replay/index.ts",
@@ -3115,6 +3120,21 @@
       ]
     },
     {
+      "name": "webhook-dispatch",
+      "entrypoint": "supabase/functions/webhook-dispatch/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "7fa5c5d68a23ddf446ad41d1dcbdfef54daf7022d3b317647fe07df737a07b84",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/webhook-dispatch/index.ts"
+      ]
+    },
+    {
       "name": "webhook-replay",
       "entrypoint": "supabase/functions/webhook-replay/index.ts",
       "verify_jwt": true,
@@ -3155,5 +3175,5 @@
       ]
     }
   ],
-  "manifest_sha256": "6ae669eaac0231c97e53b6f641f6f1c54df519421dd8d2faeb93a2a875d1e355"
+  "manifest_sha256": "46d6323dc359f6be987bd729da50cb64cf9fdd588427c4a066514e272f5b1b76"
 }

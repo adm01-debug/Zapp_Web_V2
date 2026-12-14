@@ -102,3 +102,9 @@ verify_jwt = true
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
+
+# Webhooks de SAIDA da API de integracao (migration 20261216210000). Chamada pelo pg_cron
+# (job webhook-dispatch-tick) e por admin; a propria funcao exige x-cron-secret do Vault ou
+# Authorization de service_role.
+[functions.webhook-dispatch]
+verify_jwt = false
