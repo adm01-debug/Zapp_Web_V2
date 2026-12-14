@@ -1,0 +1,90 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, waitFor } from '@testing-library/react';
+import { EntradaDeepLinkZapp } from '@/components/system/EntradaDeepLinkZapp';
+import { consumirBroadcastPendente, limparBroadcastPendente } from '@/lib/broadcastPendente';
+import { openContactChat } from '@/lib/openContactChat';
+
+/**
+ * Consumo do link externo (Promo Finance → Zapp).
+ *
+ * Caso que este teste protege: o link precisa (1) abrir a conversa do contato
+ * certo com o texto pronto, (2) abrir o broadcast quando traz grupos e (3) sair
+ * da URL: se ficar, F5 e o botão voltar reaplicam a mensagem já usada.
+ */
+
+const GRUPO = '11111111-1111-4111-8111-111111111111';
+const CONTATO = 'contato-1';
+
+let linhas: Array<{ id: string; phone: string | null }> = [];
+
+vi.mock('@/integrations/supabase/client', () => {
+  const chain: Record<string, unknown> = {};
+  chain.select = () => chain;
+  chain.eq = () => chain;
+  chain.ilike = () => chain;
+  chain.limit = () => Promise.resolve({ data: linhas, error: null });
+  return { supabase: { from: () => chain } };
+});
+
+vi.mock('@/lib/openContactChat', () => ({ openContactChat: vi.fn() }));
+
+vi.mock('@/lib/logger', () => ({
+  log: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
+}));
+
+function irPara(search: string) {
+  window.history.replaceState({}, '', `/${search}`);
+}
+
+describe('EntradaDeepLinkZapp', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    linhas = [];
+    limparBroadcastPendente();
+    irPara('');
+  });
+
+  it('abre a conversa do contato do link com o texto pronto', async () => {
+    linhas = [{ id: CONTATO, phone: '5564999991234' }];
+    irPara('?view=inbox&telefone=(64)%2099999-1234&texto=Segue%20a%20cobran%C3%A7a&origem=finance');
+
+    const onNavigate = vi.fn();
+    render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);
+
+    await waitFor(() =>
+      expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: 'Segue a cobrança' }),
+    );
+    expect(window.location.search).not.toContain('telefone');
+    expect(window.location.search).not.toContain('texto');
+    expect(window.location.search).toContain('view=inbox');
+  });
+
+  it('não abre nada quando o telefone não é de nenhum contato', async () => {
+    irPara('?view=inbox&telefone=64999991234&texto=oi');
+    const onNavigate = vi.fn();
+    render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);
+
+    await waitFor(() => expect(window.location.search).not.toContain('telefone'));
+    expect(openContactChat).not.toHaveBeenCalled();
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('leva os grupos do link para o broadcast', async () => {
+    irPara(`?view=groups&grupos=${GRUPO}&texto=Aviso%20geral`);
+    const onNavigate = vi.fn();
+    render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);
+
+    await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('groups'));
+    expect(consumirBroadcastPendente()).toEqual({ grupos: [GRUPO], texto: 'Aviso geral' });
+  });
+
+  it('ignora link sem destinatário', async () => {
+    irPara('?view=inbox');
+    const onNavigate = vi.fn();
+    render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);
+
+    await Promise.resolve();
+    expect(openContactChat).not.toHaveBeenCalled();
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+});
