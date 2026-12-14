@@ -166,6 +166,7 @@ GitHub → Actions → deploy-functions.yml → Run workflow (rollback ou opera�
 | `elevenlabs-tts` | Text-to-speech | `ELEVENLABS_API_KEY` |
 | `send-email` | Envio email | `RESEND_API_KEY` |
 | `gmail-oauth` | OAuth Gmail | `GMAIL_CLIENT_*` |
+| `integration-messages` | API de mensageria para sistemas internos (colaborador + grupo) | `ZAPP_INTEGRATION_API_KEY`, `EVOLUTION_API_URL`, `EVOLUTION_API_KEY` |
 
 ### Configurar secrets
 
@@ -206,6 +207,11 @@ VITE_SENTRY_DSN=xxx
 EVOLUTION_API_URL=https://evolution-go-rxj2.srv1481814.hstgr.cloud
 EVOLUTION_API_KEY=xxx
 EVOLUTION_INSTANCE_TOKEN=xxx
+
+# API de mensageria do Zapp (edge integration-messages). Contrato publicado em
+# docs/integracoes/zapp-messaging-api.yaml. Mesma chave vai no secret
+# ZAPP_API_KEY do sistema consumidor e no ZAPP_API_URL apontando para esta edge.
+ZAPP_INTEGRATION_API_KEY=xxx
 
 # Catálogo de produtos (usadas apenas pela edge promogifts-catalog — NÃO expostas ao front)
 PROMOGIFTS_SUPABASE_URL=https://doufsxqlfjyuvxuezpln.supabase.co
