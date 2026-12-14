@@ -7,7 +7,9 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   authorize,
   destinationFor,
+  instanceByConnectionFor,
   isDeliverableNumber,
+  jidsFromPayload,
   parseAudience,
   parseProject,
   resolveInstance,
@@ -83,4 +85,26 @@ Deno.test("resolveInstance respeita linha > rota > padrao e devolve null sem nen
   assertEquals(resolveInstance(null, "rota", "padrao"), "rota");
   assertEquals(resolveInstance(null, null, "padrao"), "padrao");
   assertEquals(resolveInstance(null, "  ", null), null);
+});
+
+Deno.test("group_jids so aceita JID @g.us e ignora lixo", () => {
+  assertEquals(
+    jidsFromPayload({
+      group_jids: ["120363000000000000@g.us", "120363000000000000@g.us", "5511999999999", ""] as string[],
+    }),
+    ["120363000000000000@g.us", "120363000000000000@g.us"],
+  );
+  assertEquals(jidsFromPayload({}), []);
+  assertEquals(jidsFromPayload({ group_jids: [] }), []);
+});
+
+Deno.test("conexao sem instance_id nao entra no mapa (grupo cai na instancia padrao)", () => {
+  const map = instanceByConnectionFor([
+    { id: "a", instance_id: "promo-brindes" },
+    { id: "b", instance_id: null },
+    { id: null, instance_id: "outra" },
+    { id: "c", instance_id: "  " },
+  ]);
+  assertEquals([...map.keys()], ["a"]);
+  assertEquals(map.get("a"), "promo-brindes");
 });

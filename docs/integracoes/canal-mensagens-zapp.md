@@ -37,9 +37,21 @@ existe, o envio pula. Telefone nunca e inferido a partir do e-mail.
 {
   "project": "promo_champions",
   "audience": "group",
-  "group_keys": ["comercial"],
+  "group_keys": ["COMPRAS - DANYELLE - 2026"],
   "text": "Fechamento do dia: 12 orcamentos"
 }
+```
+
+`group_keys` aceita o **apelido** registrado em `external_groups` ou o **nome
+exato** do grupo que ja existe em `whatsapp_groups` (o Zapp e o dono desse
+dado, entao nao ha segundo cadastro). O grupo herda a conexao do proprio grupo:
+mensagem de grupo sai pela instancia que participa dele.
+
+Para apontar um JID direto (resultado de `whatsapp_groups.group_id`):
+
+```json
+{ "project": "promo_champions", "audience": "group",
+  "group_jids": ["120363425405164363@g.us"], "text": "..." }
 ```
 
 ## Resposta
@@ -67,6 +79,8 @@ manda a mensagem duas vezes.
 - `external_channel_routing` — qual instancia Evolution atende cada projeto/audiencia
 - `external_message_log` — auditoria e claim de idempotencia (nunca guarda telefone)
 
-Sem `external_channel_routing` a edge usa `EVOLUTION_INSTANCE_NAME`; sem nenhuma
-das duas falha fechada (`instance_unavailable`) em vez de mandar pelo numero
+Instancia de envio, em ordem: a da linha do destinatario, a rota
+`external_channel_routing`, a conexao marcada `is_default` em
+`whatsapp_connections`, e por ultimo `EVOLUTION_INSTANCE_NAME`. Sem nenhuma
+delas a edge falha fechada (`instance_unavailable`) em vez de mandar pelo numero
 errado.
