@@ -3844,6 +3844,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-8bbedf56c1f13484",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; refer?ncia literal: .github/workflows/db-guard.yml. O dispatcher n?o executa esta opera??o."
+    },
+    {
       "id": "legacy-3f31cd67a0d81ea9",
       "kind": "legacy",
       "files": [
