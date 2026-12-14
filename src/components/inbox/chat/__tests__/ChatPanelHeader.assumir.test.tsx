@@ -19,6 +19,9 @@ import { Conversation } from '@/types/chat';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { BrowserRouter } from 'react-router-dom';
 
+// ChatPanelHeader renderiza o BusinessHoursBadge; sem mock o hook real
+// exigiria QueryClientProvider no wrapper deste arquivo.
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null, isError: false }) }));
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({
   useApplicableSLA: () => ({ data: { firstResponseMinutes: 5, resolutionMinutes: 60, ruleName: 'Padrão', ruleId: null } }),
 }));

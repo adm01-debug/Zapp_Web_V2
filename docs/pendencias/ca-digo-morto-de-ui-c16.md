@@ -62,6 +62,15 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 | `hooks/team-chat/useTeamPresence.ts` | Presença de equipe já é entregue por `useAgentPresenceMap` (`hooks/crm/useAgentPresence.ts:191`) + `teamPresence.ts`, usados em `TeamMemberProfileHeader.tsx:55` e `TeamMemberDetails.tsx:48`. Um canal de presence por conversa seria um terceiro caminho. |
 | `hooks/team-chat/useTeamMessageSearch.ts` | A busca no histórico completo já está no próprio painel (`components/team-chat/useTeamChatPanel.ts:323`, RPC `search_team_messages`) — o hook é a mesma consulta em paralelo. |
 
+## Reconferencia 16/12/2026 ? os dois ultimos orfaos sem justificativa nesta lista
+
+Varredura de importadores em `origin/main` (`grep` por nome do arquivo em `src/**/*.{ts,tsx}`):
+
+| Arquivo | Importadores | Conclusao |
+| --- | --- | --- |
+| `src/lib/a11y.ts` (`announceStatus`/`announceAlert`) | 0 | **NAO e codigo morto**: as regioes vivas que ele escreve existem em `src/components/layout/A11yBoilerplate.tsx:14` (`#a11y-status`, `role=status`) e `:21` (`#a11y-alert`, `role=alert`), renderizadas por `src/components/layout/AppShell.tsx:90`. E utilitario para quem anuncia fora de componente (callbacks de mutation/query). Nao apagar. |
+| `src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx` | 0 | **Trabalho de outro agente esperando a peca seguinte**: `PriorityCell`/`DueCell`/`RemindCell`/`StatusCell` sao as quatro celulas da direita da Lista **em tabela** (etapas 056/057/059/060, clique de linha = etapa 063, conforme o cabecalho do proprio arquivo). A Lista de hoje (`TasksListMode.tsx:5`) monta `WorkItemCard`, ou seja o layout de tabela (etapas 061/062) nunca chegou neste repo. Nao apagar: quando a tabela for montada, estas celulas sao a peca pronta. |
+
 ## Camadas afetadas
 
 banco, UI, jobs
