@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `744af02d8b` · branch `main` · 2026-12-14 00:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c1c81d3a5` · branch `main` · 2026-12-14 03:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4079,7 +4079,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MANUAL_SEGMENT_LABEL` | `'Seleção manual'` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
 | `SUMMARY_BUCKET` | `'hour'` | `src/components/talkx/tracking/talkxSentSummary.ts` |
 | `HOUR_MS` | `3` | `src/components/talkx/tracking/talkxSentSummary.ts` |
-| … +841 linhas — lista completa em `context.json` | | |
+| … +843 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4920,7 +4920,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25012 testes em 2693 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25022 testes em 2695 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5224,7 +5224,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useSLAHistory.test.tsx` | 17 | useSLAHistory · initializes with loading state · fetches data for 7d period · fetches data for 30d period … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
 | `src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts` | 17 | normalizarResumo · devolve estrutura vazia quando a RPC não retorna nada · converte números em texto e ignora itens inválidos · ordena funções por reservado e dias por data … |
-| … +2393 linhas — lista completa em `context.json` | | |
+| … +2395 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

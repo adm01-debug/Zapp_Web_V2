@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "744af02d8b0eec389944cedadc9e681048166a70",
+  "sha": "2c1c81d3a55cdaf4dc802dde4594d4226cee7d2e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-14 00:58 UTC",
-  "files_total": 15276,
-  "code_files": 8759,
-  "code_lines": 1323713
+  "generated_at": "2026-12-14 03:21 UTC",
+  "files_total": 15279,
+  "code_files": 8762,
+  "code_lines": 1323968
  },
  "version": "1.3.2",
- "facts_hash": "f064c9cc133074aa",
+ "facts_hash": "e59dd1bbb7ecd8b0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3182,
-   ".tsx": 2703,
-   ".ts": 2235,
+   ".tsx": 2704,
+   ".ts": 2237,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -80398,7 +80398,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2495,
+  "components_count": 2496,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84204,8 +84204,8 @@
   },
   {
    "module": "src/components",
-   "files": 2493,
-   "lines": 421016,
+   "files": 2494,
+   "lines": 421113,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -85585,11 +85585,12 @@
   },
   {
    "module": "src/utils",
-   "files": 15,
-   "lines": 1708,
+   "files": 17,
+   "lines": 1866,
    "tables": [],
    "exports": [
     "audioToMp3.ts: LAMEJS_LOAD_TIMEOUT_MS, MAX_AUDIO_DURATION_S, ConvertAudioResult, convertAudioToMp3",
+    "csvExport.ts: CsvColumn, CsvResumoItem, CsvRelatorioData, BOM_UTF8, montarCsv, nomeArquivoCsv",
     "fileExtensions.ts: getFileExtension, getFileExtensionWithDefault",
     "imageCompression.ts: CompressionOptions, compressImage, createImagePreview, formatCompressionInfo",
     "normalizeMediaUrl.ts: normalizeMediaUrl",
@@ -85600,6 +85601,7 @@
    ],
    "docs": [
     "audioToMp3.ts: Conversão de áudio para MP3 no navegador (Web Audio API + lamejs). Padroniza qualquer formato decodificável pelo browser em MP3 128 kbps mono, garantindo reprodução universal (iOS/Android/desktop) no bucket audio-memes. lamejs 1.2.1 é self-hosted em /vendor/lamejs-1.2.1.min.js (mesma origem — imune …",
+    "csvExport.ts: Exportação CSV dos relatórios (L-03). `useReportsData().getExportData()` já montava título, colunas, linhas e resumo — mas nenhuma tela consumia, então o usuário não tinha como tirar o relatório. Aqui a montagem é separada da descarga: `montarCsv` é pura (testável) e `baixarCsv` só dispara o downloa …",
     "fileExtensions.ts: Safely extracts the file extension from a filename or URL. Returns the extension without the dot, or null if no valid extension is found.",
     "imageCompression.ts: Client-side image compression utility Optimized for fast WhatsApp uploads",
     "whatsappFileTypes.ts: WhatsApp supported file types and size limits Based on official WhatsApp Business API documentation",
@@ -85615,6 +85617,7 @@
    ],
    "file_list": [
     "src/utils/audioToMp3.ts",
+    "src/utils/csvExport.ts",
     "src/utils/fileExtensions.ts",
     "src/utils/imageCompression.ts",
     "src/utils/normalizeMediaUrl.ts",
@@ -85623,6 +85626,7 @@
     "src/utils/soundConfigs.ts",
     "src/utils/whatsappFileTypes.ts",
     "src/utils/__tests__/audioToMp3.loadLamejs.test.ts",
+    "src/utils/__tests__/csvExport.test.ts",
     "src/utils/__tests__/imageCompression.test.ts",
     "src/utils/__tests__/normalizeMediaUrl.test.ts",
     "src/utils/__tests__/notificationSounds.test.ts",
@@ -129391,6 +129395,16 @@
     "file": "src/utils/audioToMp3.ts",
     "name": "BLOCK",
     "value": "1152"
+   },
+   {
+    "file": "src/utils/csvExport.ts",
+    "name": "SEPARADOR",
+    "value": "';'"
+   },
+   {
+    "file": "src/utils/csvExport.ts",
+    "name": "BOM_UTF8",
+    "value": "'\\uFEFF'"
    },
    {
     "file": "supabase/functions/_shared/ai-attachment-guard.ts",
@@ -187600,6 +187614,18 @@
     "name": "axe button-name zerado no filtro de período"
    },
    {
+    "file": "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+    "name": "AdvancedReportsView — exportar CSV (L-03)"
+   },
+   {
+    "file": "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+    "name": "tem o botão e baixa um CSV com cabeçalho e contagem do dia"
+   },
+   {
+    "file": "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+    "name": "não baixa quando o período está carregando"
+   },
+   {
     "file": "src/components/reports/__tests__/AdvancedReportsView.periodComparison.test.tsx",
     "name": "useReportsData — recorte de períodos (R2-MOD-017)"
    },
@@ -235850,6 +235876,34 @@
    {
     "file": "src/utils/__tests__/audioToMp3.loadLamejs.test.ts",
     "name": "script que nunca responde encerra por timeout e libera a próxima tentativa"
+   },
+   {
+    "file": "src/utils/__tests__/csvExport.test.ts",
+    "name": "montarCsv"
+   },
+   {
+    "file": "src/utils/__tests__/csvExport.test.ts",
+    "name": "escreve cabeçalho na ordem das colunas e uma linha por registro"
+   },
+   {
+    "file": "src/utils/__tests__/csvExport.test.ts",
+    "name": "inclui o resumo depois das linhas"
+   },
+   {
+    "file": "src/utils/__tests__/csvExport.test.ts",
+    "name": "escapa separador, aspas e quebra de linha"
+   },
+   {
+    "file": "src/utils/__tests__/csvExport.test.ts",
+    "name": "campo vazio não vira aspas"
+   },
+   {
+    "file": "src/utils/__tests__/csvExport.test.ts",
+    "name": "nomeArquivoCsv"
+   },
+   {
+    "file": "src/utils/__tests__/csvExport.test.ts",
+    "name": "gera slug sem acento com a data do relatório"
    },
    {
     "file": "src/utils/__tests__/imageCompression.test.ts",
@@ -366859,7 +366913,7 @@
   },
   "src/components/reports/AdvancedReportsView.tsx": {
    "path": "src/components/reports/AdvancedReportsView.tsx",
-   "lines": 205,
+   "lines": 220,
    "exports": [
     "function AdvancedReportsView"
    ],
@@ -367080,6 +367134,16 @@
     "AbandonmentRate — acessibilidade do filtro (N-091)",
     "getByRole acha o combobox Período pelo nome acessível",
     "axe button-name zerado no filtro de período"
+   ]
+  },
+  "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx": {
+   "path": "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "AdvancedReportsView — exportar CSV (L-03)",
+    "tem o botão e baixa um CSV com cabeçalho e contagem do dia",
+    "não baixa quando o período está carregando"
    ]
   },
   "src/components/reports/__tests__/AdvancedReportsView.periodComparison.test.tsx": {
@@ -431067,6 +431131,30 @@
     }
    ]
   },
+  "src/utils/csvExport.ts": {
+   "path": "src/utils/csvExport.ts",
+   "lines": 96,
+   "exports": [
+    "interface CsvColumn",
+    "interface CsvResumoItem",
+    "interface CsvRelatorioData",
+    "const BOM_UTF8",
+    "function montarCsv",
+    "function nomeArquivoCsv",
+    "function baixarCsv"
+   ],
+   "params": [
+    {
+     "name": "SEPARADOR",
+     "value": "';'"
+    },
+    {
+     "name": "BOM_UTF8",
+     "value": "'\\uFEFF'"
+    }
+   ],
+   "doc": "Exportação CSV dos relatórios (L-03). `useReportsData().getExportData()` já montava título, colunas, linhas e resumo — mas nenhuma tela consumia, então o usuário não tinha como tirar o relatório. Aqui a montagem é separada da descarga: `montarCsv` é pura (testável) e `baixarCsv` só dispara o downloa …"
+  },
   "src/utils/fileExtensions.ts": {
    "path": "src/utils/fileExtensions.ts",
    "lines": 27,
@@ -431235,6 +431323,20 @@
     "falhas repetidas não deixam elemento pendente no documento e o lote segue",
     "chamadas concorrentes continuam compartilhando um único carregamento",
     "script que nunca responde encerra por timeout e libera a próxima tentativa"
+   ]
+  },
+  "src/utils/__tests__/csvExport.test.ts": {
+   "path": "src/utils/__tests__/csvExport.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "montarCsv",
+    "escreve cabeçalho na ordem das colunas e uma linha por registro",
+    "inclui o resumo depois das linhas",
+    "escapa separador, aspas e quebra de linha",
+    "campo vazio não vira aspas",
+    "nomeArquivoCsv",
+    "gera slug sem acento com a data do relatório"
    ]
   },
   "src/utils/__tests__/imageCompression.test.ts": {
@@ -465425,10 +465527,23 @@
   }
  },
  "git": {
-  "sha": "744af02d8b0eec389944cedadc9e681048166a70",
+  "sha": "2c1c81d3a55cdaf4dc802dde4594d4226cee7d2e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2c1c81d3",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)",
+    "files": [
+     "docs/pendencias/exportar-relata-rios-wizard-pdf-excel-csv-bota-o-l03.md",
+     "src/components/reports/AdvancedReportsView.tsx",
+     "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+     "src/utils/__tests__/csvExport.test.ts",
+     "src/utils/csvExport.ts"
+    ]
+   },
    {
     "sha": "744af02d",
     "date": "2026-12-13",
@@ -466060,39 +466175,6 @@
      "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
      "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx"
     ]
-   },
-   {
-    "sha": "85733f34",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverifica 25 itens P2 do lote8 (#3822)",
-    "files": [
-     "docs/pendencias/rascunho-de-campanha-por-ia-ia161.md",
-     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md",
-     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md",
-     "docs/pendencias/resolver-identidades-com-cautela-ia098.md",
-     "docs/pendencias/retirar-edia-a-o-em-massa-selea-a-o-limitada-a-3-ct088.md",
-     "docs/pendencias/retirar-edia-a-o-em-massa-selea-a-o-limitada-a-3-ct089.md",
-     "docs/pendencias/rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md",
-     "docs/pendencias/rotaa-a-o-do-token-de-insta-ncia-e14.md",
-     "docs/pendencias/rpc-save-talkx-template-versa-o-nota-restauraa-a-x084.md",
-     "docs/pendencias/sentimento-com-o-mesmo-significado-em-todo-lugar-ia021.md",
-     "docs/pendencias/sentry-monitoramento-de-erros-l30.md",
-     "docs/pendencias/set-profile-department-request-department-access-f47.md",
-     "docs/pendencias/sla-agregado-no-servidor-dash031.md",
-     "docs/pendencias/slo-sli-e-alertas-aciona-veis-e04.md",
-     "docs/pendencias/tarifas-versionadas-e-custo-conciliado-ia055.md",
-     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-183.md",
-     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-ia181.md",
-     "docs/pendencias/tile-personalizada-respersonalizada.md",
-     "docs/pendencias/transcria-a-o-revisa-vel-original-correa-a-o-ia123.md",
-     "docs/pendencias/ui-de-criaa-a-o-por-chamada-a-nica-e-monitoring--e28.md",
-     "docs/pendencias/update-marcar-como-lido-551-ms-sl104.md",
-     "docs/pendencias/votos-e-resultado-de-enquete-go05.md",
-     "docs/pendencias/webhook-call-completo-mapa-de-motivos-e051.md",
-     "docs/pendencias/webhook-call-completo-mapa-de-motivos-e052.md",
-     "docs/pendencias/whitelist-de-ip-ip-bloqueado-bloqueio-por-paa-s-l38.md"
-    ]
    }
   ],
   "hot_files": [
@@ -466117,12 +466199,28 @@
     2
    ],
    [
-    "docs/pendencias/set-profile-department-request-department-access-f47.md",
+    ".github/workflows/db-guard.yml",
     2
    ],
    [
-    ".github/workflows/db-guard.yml",
-    2
+    "docs/pendencias/exportar-relata-rios-wizard-pdf-excel-csv-bota-o-l03.md",
+    1
+   ],
+   [
+    "src/components/reports/AdvancedReportsView.tsx",
+    1
+   ],
+   [
+    "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+    1
+   ],
+   [
+    "src/utils/__tests__/csvExport.test.ts",
+    1
+   ],
+   [
+    "src/utils/csvExport.ts",
+    1
    ],
    [
     "docs/pendencias/_RECENSO-2026-12-13.md",
@@ -466158,22 +466256,6 @@
    ],
    [
     "docs/pendencias/bundle-secret-guard-pa-s-deploy-092.md",
-    1
-   ],
-   [
-    "docs/pendencias/contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md",
-    1
-   ],
-   [
-    "docs/pendencias/logs-de-segurana-a-alertas-de-acl-055.md",
-    1
-   ],
-   [
-    "docs/pendencias/self-test-hmac-de-webhooks-039.md",
-    1
-   ],
-   [
-    "src/components/inbox/copilot/RadarCards.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "744af02d8b0eec389944cedadc9e681048166a70",
+  "commit": "2c1c81d3a55cdaf4dc802dde4594d4226cee7d2e",
   "branch": "main",
-  "data_commit": "2026-12-13T22:08:41Z",
+  "data_commit": "2026-12-14T00:15:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c1c81d3",
+    "data": "2026-12-14",
+    "assunto": "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)"
+   },
    {
     "sha": "744af02d",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "82252059",
     "data": "2026-12-11",
     "assunto": "test(dashboard): axe color-contrast nas 9 abas em claro/escuro (DASH-089) (#3809)"
-   },
-   {
-    "sha": "f8b3a710",
-    "data": "2026-12-11",
-    "assunto": "fix(ci): fila de merge parada — remove o gatilho workflow_run do auto-update (#3828)"
    }
   ],
-  "arquivos_mudados_7d": 1557,
+  "arquivos_mudados_7d": 1367,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15427,
-  "arquivos_codigo": 5604,
-  "linhas_codigo": 1028128,
+  "arquivos_total": 15430,
+  "arquivos_codigo": 5607,
+  "linhas_codigo": 1028383,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 239,
   "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3095,
+  "testes": 3097,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4020
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2493,
-   "linhas": 421016
+   "arquivos": 2494,
+   "linhas": 421113
   },
   "src/config": {
    "arquivos": 3,
@@ -835,8 +835,8 @@
    "linhas": 1482
   },
   "src/utils": {
-   "arquivos": 15,
-   "linhas": 1708
+   "arquivos": 17,
+   "linhas": 1866
   },
   "supabase/functions": {
    "arquivos": 473,

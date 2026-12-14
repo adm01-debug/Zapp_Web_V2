@@ -19,10 +19,10 @@
   "servicos_logica": [
    "src/lib (169)",
    "src/services (22)",
-   "src/utils (8)"
+   "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2332)",
+   "co-localizado (__tests__) (2334)",
    "outro (267)",
    "co-localizado (*.test) (221)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)",
    "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)",
    "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)",
    "chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)",
-   "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)",
-   "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)"
+   "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

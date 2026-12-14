@@ -1805,7 +1805,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1806
+   "arquivos_puxados": 1807
   },
   {
    "protegida": false,
@@ -8317,7 +8317,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 79
   },
   {
    "id": "schedule",
@@ -11188,7 +11188,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1709
+   "arquivos_puxados": 1710
   },
   {
    "id": "team-chat",

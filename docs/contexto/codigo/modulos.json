@@ -7463,8 +7463,8 @@
   {
    "modulo": "components/reports",
    "arquivos": 10,
-   "testes": 11,
-   "linhas": 1746,
+   "testes": 12,
+   "linhas": 1761,
    "itens_menu": [
     "Relatórios"
    ],
@@ -19895,9 +19895,9 @@
   },
   {
    "modulo": "utils",
-   "arquivos": 8,
+   "arquivos": 9,
    "testes": 0,
-   "linhas": 916,
+   "linhas": 1012,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -19947,7 +19947,7 @@
   {
    "modulo": "utils/__tests__",
    "arquivos": 0,
-   "testes": 7,
+   "testes": 8,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

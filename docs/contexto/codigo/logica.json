@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 231,
+ "total": 232,
  "por_camada": {
   "adapters": 2,
   "config": 2,
@@ -13,7 +13,7 @@
   "python": 15,
   "segments": 1,
   "services": 22,
-  "utils": 8
+  "utils": 9
  },
  "arquivos": [
   {
@@ -6973,6 +6973,35 @@
    "usado_por_modulos": [
     "components/settings",
     "hooks/communication"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/csvExport.ts",
+   "camada": "utils",
+   "exports": [
+    "BOM_UTF8",
+    "CsvColumn",
+    "CsvRelatorioData",
+    "CsvResumoItem",
+    "baixarCsv",
+    "montarCsv",
+    "nomeArquivoCsv"
+   ],
+   "export_default": null,
+   "linhas": 96,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/reports"
    ],
    "coberto_por_testes": 1,
    "orfao": false

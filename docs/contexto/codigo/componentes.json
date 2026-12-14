@@ -10768,7 +10768,7 @@
     "AdvancedReportsView"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 220,
    "dominio": "components/reports",
    "hooks_locais": [
     "useReportsData"
@@ -14449,7 +14449,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 456,
+   "usado_por": 457,
    "orfao": false
   },
   {

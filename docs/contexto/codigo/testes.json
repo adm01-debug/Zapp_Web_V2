@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3095,
+ "total": 3097,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2787
+  "unit": 2789
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2332
+   "arquivos": 2334
   },
   {
    "padrao": "outro",
@@ -12614,6 +12614,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/reports/AdvancedReportsView.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/reports/__tests__/AdvancedReportsView.periodComparison.test.tsx",
    "tipo": "unit",
    "linhas": 200,
@@ -24739,6 +24748,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/utils/__tests__/csvExport.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/utils/csvExport.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/utils/__tests__/imageCompression.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -28928,7 +28946,7 @@
   "src/components/queues/SLAMetricCards.tsx": 3,
   "src/components/queues/queueColors.ts": 1,
   "src/components/reports/AbandonmentRate.tsx": 2,
-  "src/components/reports/AdvancedReportsView.tsx": 3,
+  "src/components/reports/AdvancedReportsView.tsx": 4,
   "src/components/reports/ConversationHeatmap.tsx": 3,
   "src/components/reports/DemandForecast.tsx": 1,
   "src/components/reports/PeriodComparison.tsx": 2,
@@ -29879,6 +29897,7 @@
   "src/types/externalDB.ts": 1,
   "src/types/index.ts": 1,
   "src/utils/audioToMp3.ts": 1,
+  "src/utils/csvExport.ts": 1,
   "src/utils/normalizeMediaUrl.ts": 1,
   "src/utils/notificationSounds.ts": 4,
   "src/utils/securityAlertSound.ts": 2,
