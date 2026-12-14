@@ -89,7 +89,10 @@ export const sections: FeatureSection[] = [
       "Notas privadas por contato", "Tipo de contato",
       "Mesclagem de contatos duplicados",
       "Busca e filtros avançados", "Filtros salvos", "Scroll infinito na lista",
-      "Ações em bulk", "Versionamento de registros"
+      // L-23: "Versionamento de registros" saiu — src/hooks/system/useVersions.ts foi
+      // removido (guarda em useVersionsAusente.test.ts) e não existe VersionHistory do
+      // app; o histórico de versões que sobrou é só de templates TalkX, outro recurso.
+      "Ações em bulk"
     ]
   },
   {

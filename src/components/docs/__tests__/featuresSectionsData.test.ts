@@ -13,6 +13,12 @@ describe('featuresSectionsData — só anuncia o que existe (C-17)', () => {
     expect(todos).not.toContain('Hook do carrinho');
   });
 
+  // L-23 — mesmo defeito do C-17: o catálogo anunciava versionamento de registros
+  // na seção de contatos, mas o hook useVersions foi removido e nenhuma tela lê versões.
+  it('não lista versionamento de registros', () => {
+    expect(todos).not.toContain('Versionamento de registros');
+  });
+
   it('mantém os itens que existem de verdade', () => {
     for (const item of [
       'Pesquisa de satisfação (1-5 estrelas)',
