@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2c1c81d3a55cdaf4dc802dde4594d4226cee7d2e` (2026-12-14T00:15:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4b7fa4c0f57f9b6230a899876832b897a8d5ad5c` (2026-12-14T02:36:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,14 +431,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102454 nós · 174748 arestas · 9207 comunidades · grafo do commit `2c1c81d3`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1540), TalkXSuppression.tsx (1437), cn (1012), vitest (872), validation.ts (667), DashboardView.tsx (590), ref_https (550), @tanstack/react-query (536), ref_node_fs (534), chat.ts (531), ContactDetailPanel.tsx (480)
+- 102478 nós · 174779 arestas · 9154 comunidades · grafo do commit `4b7fa4c0`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), lucide-react (1117), react (1049), cn (1002), vitest (718), ref_node_fs (625), @tanstack/react-query (579), FilesTab.tsx (511), validation.ts (503), TalkXOverview.tsx (497), ref_https (483), ExternalProductManagement.tsx (466)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/DB-INVENTORY.md (36)
-- supabase/deployment-manifest.json (36)
+- supabase/deployment-manifest.json (35)
 - docs/talkx/ESTADOS.md (30)
 - ESTADO.md (26)
 - docs/pendencias/_ordem.md (21)
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `4b7fa4c0` docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)
 - 2026-12-14 `2c1c81d3` feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)
 - 2026-12-13 `744af02d` docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)
 - 2026-12-13 `a2188152` feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `5d888a62` refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)
 - 2026-12-13 `54f3b43e` test(e2e): nomeia o componente no ruido de console do render (#3836)
 - 2026-12-13 `9cb528e2` chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)
-- 2026-12-12 `ec45c846` feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

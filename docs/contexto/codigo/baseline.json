@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2c1c81d3a55cdaf4dc802dde4594d4226cee7d2e",
+  "commit": "4b7fa4c0f57f9b6230a899876832b897a8d5ad5c",
   "branch": "main",
-  "data_commit": "2026-12-14T00:15:58Z",
+  "data_commit": "2026-12-14T02:36:33Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b7fa4c0",
+    "data": "2026-12-14",
+    "assunto": "docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)"
+   },
    {
     "sha": "2c1c81d3",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "41463c82",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)"
-   },
-   {
-    "sha": "82252059",
-    "data": "2026-12-11",
-    "assunto": "test(dashboard): axe color-contrast nas 9 abas em claro/escuro (DASH-089) (#3809)"
    }
   ],
-  "arquivos_mudados_7d": 1367,
+  "arquivos_mudados_7d": 1384,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 287
+    "mudancas": 285
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2c1c81d3a55cdaf4dc802dde4594d4226cee7d2e",
+  "sha": "4b7fa4c0f57f9b6230a899876832b897a8d5ad5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-14 03:21 UTC",
+  "generated_at": "2026-12-14 04:24 UTC",
   "files_total": 15279,
   "code_files": 8762,
   "code_lines": 1323968
@@ -465527,10 +465527,42 @@
   }
  },
  "git": {
-  "sha": "2c1c81d3a55cdaf4dc802dde4594d4226cee7d2e",
+  "sha": "4b7fa4c0f57f9b6230a899876832b897a8d5ad5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4b7fa4c0",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)",
+    "files": [
+     "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
+     "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
+     "docs/pendencias/alertas-de-fila-persistidos-filaper.md",
+     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
+     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
+     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
+     "docs/pendencias/atividade-recente-x184.md",
+     "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
+     "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
+     "docs/pendencias/bota-es-sa-a-cone-sem-nome-a11y04.md",
+     "docs/pendencias/bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md",
+     "docs/pendencias/busca-crm-no-globalsearch-commandpalette-lovt3.md",
+     "docs/pendencias/busca-sema-ntica-embeddings-da-base-de-conhecime-l41.md",
+     "docs/pendencias/ca-lculo-local-na-o-consome-cota-de-ia-b9.md",
+     "docs/pendencias/capacidades-contrato-revisados-t92.md",
+     "docs/pendencias/categoria-a-falha-ta-cnica-ia132.md",
+     "docs/pendencias/checklist-de-teclado-executado-e-gravado-arq47.md",
+     "docs/pendencias/cobertura-ala-m-de-src-lib-e-src-services-e07.md",
+     "docs/pendencias/cobertura-do-motor-sip-t85.md",
+     "docs/pendencias/combobox-de-filtros-sem-nome-acessa-vel-a11y02.md",
+     "docs/pendencias/contexto-correto-para-o-bot-ia106.md",
+     "docs/pendencias/envio-de-mensagem-agendada-l01.md",
+     "docs/pendencias/lote-singu-com-campos-novos-ct023.md",
+     "docs/pendencias/lote-singu-com-campos-novos-ct024.md"
+    ]
+   },
    {
     "sha": "2c1c81d3",
     "date": "2026-12-13",
@@ -466152,29 +466184,6 @@
      "docs/pendencias/va-rios-segmentos-no-wizard-x127.md",
      "docs/pendencias/va-rios-segmentos-por-campanha-x057.md"
     ]
-   },
-   {
-    "sha": "c3e440fa",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): gate de LGPD no export da lista de supressão (X183) + reverifica 10 itens P2 do lote9 (#3825)",
-    "files": [
-     "docs/pendencias/escala-realtime-eco-no-chat-auditoria-x069.md",
-     "docs/pendencias/game-day-exerca-cio-de-dr-restore-provado-e05.md",
-     "docs/pendencias/hardening-de-ssh-e-firewall-da-vps-hostinger-fec-mig16.md",
-     "docs/pendencias/homologaa-a-o-visual-relata-rio-final-arq50.md",
-     "docs/pendencias/impacto-de-ligar-a-flag-sb93.md",
-     "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
-     "docs/pendencias/importar-exportar-em-lote-rpc-x177.md",
-     "docs/pendencias/initial-js-a-300-kb-sl103.md",
-     "docs/pendencias/instante-de-refera-ncia-filtros-previsa-veis-ma--dash027.md",
-     "docs/pendencias/lgpd-a-portabilidade-e-eliminaa-a-o-l37.md",
-     "docs/pendencias/zod-no-corpo-do-evolution-api-sl050.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXSuppression.tsx",
-     "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -466203,59 +466212,59 @@
     2
    ],
    [
-    "docs/pendencias/exportar-relata-rios-wizard-pdf-excel-csv-bota-o-l03.md",
+    "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
     1
    ],
    [
-    "src/components/reports/AdvancedReportsView.tsx",
+    "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
     1
    ],
    [
-    "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
+    "docs/pendencias/alertas-de-fila-persistidos-filaper.md",
     1
    ],
    [
-    "src/utils/__tests__/csvExport.test.ts",
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
     1
    ],
    [
-    "src/utils/csvExport.ts",
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
     1
    ],
    [
-    "docs/pendencias/_RECENSO-2026-12-13.md",
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
     1
    ],
    [
-    "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct084.md",
+    "docs/pendencias/atividade-recente-x184.md",
     1
    ],
    [
-    "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct085.md",
+    "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
     1
    ],
    [
-    "src/components/contacts/ContactCompareDialog.tsx",
+    "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
     1
    ],
    [
-    "src/components/contacts/ContactMergeDialog.tsx",
+    "docs/pendencias/bota-es-sa-a-cone-sem-nome-a11y04.md",
     1
    ],
    [
-    "src/components/contacts/ContactToolbar.tsx",
+    "docs/pendencias/bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md",
     1
    ],
    [
-    "src/components/contacts/__tests__/ContactToolbar.test.tsx",
+    "docs/pendencias/busca-crm-no-globalsearch-commandpalette-lovt3.md",
     1
    ],
    [
-    "src/components/contacts/contactSelectionLimits.ts",
+    "docs/pendencias/busca-sema-ntica-embeddings-da-base-de-conhecime-l41.md",
     1
    ],
    [
-    "docs/pendencias/bundle-secret-guard-pa-s-deploy-092.md",
+    "docs/pendencias/ca-lculo-local-na-o-consome-cota-de-ia-b9.md",
     1
    ]
   ]
