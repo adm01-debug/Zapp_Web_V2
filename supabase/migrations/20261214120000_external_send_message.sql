@@ -42,7 +42,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS external_collaborators_email_key
 
 CREATE TABLE IF NOT EXISTS public.external_groups (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply')),
+  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance')),
   group_key text NOT NULL,
   display_name text NOT NULL,
   wa_jid text NOT NULL,
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS public.external_groups (
 
 CREATE TABLE IF NOT EXISTS public.external_channel_routing (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply')),
+  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance')),
   audience text NOT NULL CHECK (audience IN ('collaborator', 'group')),
   instance_id text NOT NULL,
   enabled boolean NOT NULL DEFAULT true,
@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS public.external_channel_routing (
 CREATE TABLE IF NOT EXISTS public.external_message_log (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   request_id text NOT NULL,
-  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply')),
+  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance')),
   audience text NOT NULL CHECK (audience IN ('collaborator', 'group')),
   channel text NOT NULL DEFAULT 'whatsapp',
   -- e-mail do colaborador ou group_key do grupo: nunca o telefone.

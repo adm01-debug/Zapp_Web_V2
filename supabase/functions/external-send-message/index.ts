@@ -48,11 +48,18 @@ import {
 
 type Project = (typeof PROJECTS)[number];
 
-const PROJECTS = [
+// Um por sistema consumidor do ecossistema (dono do dado: Zapp). O CHECK das
+// tabelas external_* tem que listar os mesmos valores.
+export const PROJECTS = [
   "promo_gifts",
   "promo_champions",
   "promo_zapp",
   "promo_supply",
+  "departamento_pessoal",
+  "fator_x",
+  "singu",
+  "lalamove",
+  "promo_finance",
 ] as const;
 
 const AUDIENCES = ["collaborator", "group"] as const;
