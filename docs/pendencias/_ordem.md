@@ -924,23 +924,23 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 915. [GO-12](<exclusivos-da-go-na-o-aproveitados-ca-digo-de-pa-go12.md>) — Exclusivos da GO não aproveitados: código de pareamento (login sem QR), criar/editar etiqueta, lista de bloqueados, carrossel/link, comunidades/canais, "reproduzido", logs/forcereconnect · **P3** · PARCIAL
 916. [PLANO](<total-plano-06.md>) — Total · **P3** · PARCIAL
 917. [ARQ-47](<checklist-de-teclado-executado-e-gravado-arq47.md>) — Checklist de teclado executado e gravado · **P3** · PARCIAL
-918. [F08](<verificaa-a-es-visuais-do-claude-f08.md>) — Verificações visuais do Claude · **P3** · PARCIAL
-919. [V02](<verificaa-a-es-visuais-do-claude-v02.md>) — Verificações visuais do Claude · **P3** · PARCIAL
-920. [A07B](<verificaa-a-es-visuais-do-claude-a07b.md>) — Verificações visuais do Claude · **P3** · PARCIAL
+918. [F08](<verificaa-a-es-visuais-do-claude-f08.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+919. [V02](<verificaa-a-es-visuais-do-claude-v02.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+920. [A07B](<verificaa-a-es-visuais-do-claude-a07b.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
 921. [Z03](<dicas-uniformes-legenda-do-ponto-azul-nos-6-cont-z03.md>) — Dicas uniformes + legenda do ponto azul nos 6 controles · **P3** · PARCIAL
 922. [S46](<e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
 923. [Q05](<e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
 924. [E49](<prova-audiovisual-pa-s-deploy-e49.md>) — Prova audiovisual pós-deploy · **P3** · PARCIAL
 925. [049](<p95-de-leitura-claim-desempenho-049.md>) — p95 de leitura/claim, desempenho · **P3** · PARCIAL
 926. [088](<p95-de-leitura-claim-desempenho-088.md>) — p95 de leitura/claim, desempenho · **P3** · PARCIAL
-927. [068](<economia-em-aba-oculta-preservar-rascunho-ensaio-068.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
-928. [098](<economia-em-aba-oculta-preservar-rascunho-ensaio-098.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
-929. [005](<economia-em-aba-oculta-preservar-rascunho-ensaio-005.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
-930. [009](<economia-em-aba-oculta-preservar-rascunho-ensaio-009.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
-931. [035](<economia-em-aba-oculta-preservar-rascunho-ensaio-035.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
-932. [041](<economia-em-aba-oculta-preservar-rascunho-ensaio-041.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
-933. [044](<economia-em-aba-oculta-preservar-rascunho-ensaio-044.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
-934. [050](<economia-em-aba-oculta-preservar-rascunho-ensaio-050.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
+927. [068](<economia-em-aba-oculta-preservar-rascunho-ensaio-068.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+928. [098](<economia-em-aba-oculta-preservar-rascunho-ensaio-098.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+929. [005](<economia-em-aba-oculta-preservar-rascunho-ensaio-005.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+930. [009](<economia-em-aba-oculta-preservar-rascunho-ensaio-009.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+931. [035](<economia-em-aba-oculta-preservar-rascunho-ensaio-035.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+932. [041](<economia-em-aba-oculta-preservar-rascunho-ensaio-041.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+933. [044](<economia-em-aba-oculta-preservar-rascunho-ensaio-044.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+934. [050](<economia-em-aba-oculta-preservar-rascunho-ensaio-050.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
 935. [FID-54](<mobile-390-e-light-com-print-fid54.md>) — Mobile 390 e light com print · **P3** · PARCIAL
 936. [L27](<layout-guard-verde-l27.md>) — layout-guard verde · **P3** · PARCIAL
 937. [L6](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
