@@ -7654,8 +7654,8 @@
   {
    "modulo": "components/security",
    "arquivos": 28,
-   "testes": 34,
-   "linhas": 5394,
+   "testes": 35,
+   "linhas": 5406,
    "itens_menu": [
     "Auditoria",
     "Segurança"

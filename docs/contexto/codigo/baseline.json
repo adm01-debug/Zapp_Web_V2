@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b7fa4c0f57f9b6230a899876832b897a8d5ad5c",
+  "commit": "10b54f861b4b3bfeee3c47b53c224f160e9c2585",
   "branch": "main",
-  "data_commit": "2026-12-14T02:36:33Z",
+  "data_commit": "2026-12-14T04:20:23Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "10b54f86",
+    "data": "2026-12-14",
+    "assunto": "feat(dispositivos): entrada para instalar o app (#3984)"
+   },
    {
     "sha": "4b7fa4c0",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "1f247fac",
     "data": "2026-12-11",
     "assunto": "docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)"
-   },
-   {
-    "sha": "41463c82",
-    "data": "2026-12-11",
-    "assunto": "docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)"
    }
   ],
-  "arquivos_mudados_7d": 1384,
+  "arquivos_mudados_7d": 1382,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 137
+    "mudancas": 134
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "supabase/deployment-manifest.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15430,
-  "arquivos_codigo": 5607,
-  "linhas_codigo": 1028383,
+  "arquivos_total": 15431,
+  "arquivos_codigo": 5608,
+  "linhas_codigo": 1028456,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 239,
   "migrations": 1274,
   "cron_jobs": 52,
-  "testes": 3097,
+  "testes": 3098,
   "workflows": 26,
   "scripts": 471,
   "docs_md": 4020
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2494,
-   "linhas": 421113
+   "arquivos": 2495,
+   "linhas": 421186
   },
   "src/config": {
    "arquivos": 3,

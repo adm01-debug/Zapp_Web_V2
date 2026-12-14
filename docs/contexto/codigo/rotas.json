@@ -8643,6 +8643,7 @@
     "useMutation",
     "useNPSMetrics",
     "useNPSSurveys",
+    "useNavigate",
     "useNotificationLeader",
     "useNotificationSettings",
     "useOfflineCache",

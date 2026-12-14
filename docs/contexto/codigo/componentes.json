@@ -11068,7 +11068,7 @@
     "DevicesPanel"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 117,
    "dominio": "components/security",
    "hooks_locais": [
     "useDeviceDetection"
