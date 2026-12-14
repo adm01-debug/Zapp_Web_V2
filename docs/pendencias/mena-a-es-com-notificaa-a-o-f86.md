@@ -57,9 +57,15 @@ Menções com notificação.
 - **Testes**: `MentionAutocomplete.tc79.test.tsx` (4) e `useSendTeamMessage.tc79.test.tsx` (3) — 7/7 verdes;
   regressão `src/hooks/team-chat`, `src/components/team-chat`, `src/components/inbox/chat` e
   `src/components/inbox/messaging` → 142 arquivos, 1057 testes verdes; `tsc -p tsconfig.app.json` exit 0.
-- **Pendência de produção (regra 8)**: a migration **não foi aplicada** em produção. Enquanto o dono não
+- ~~Pendência de produção (regra 8)~~ — **fechada em 14/12/2026**: `notify_team_mentions` está em produção (ver conferência abaixo).
   autorizar, o front grava `metadata.mentioned_profile_ids` e a chamada da RPC falha silenciosamente (logada),
   sem quebrar o envio.
+
+## Conferência em produção (14/12/2026)
+
+- `public.notify_team_mentions(p_message_id uuid)` **existe** em produção
+  (`pg_proc`, consultado em 14/12/2026). A pendência de produção registrada em 12/12
+  está fechada; nenhuma migration precisa mais ser promovida.
 
 ## Camadas afetadas
 
