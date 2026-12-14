@@ -1,6 +1,6 @@
 # IA-062 — Buscar histórico do período no servidor
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: ENTREGUE (verificado no código em 13/12/2026)
   - A edge `ai-conversation-analysis` busca no banco as mensagens do contato no período (cliente do usuário, RLS), em páginas de 100 até 200, sem apagadas, com os tetos de contexto (5000 por mensagem, 120000 no total, descartando as mais antigas) e CPF/CNPJ/cartão mascarados (`loadPeriodMessages` em `_shared/ai-conversation-pipeline.ts`).
   - O front, com período em dias (Hoje…90 dias) e contato, manda só `periodDays` + `periodStart` (meia-noite local, mesmo corte da tela); o botão não trava mais em "mínimo de 5" pelo que está carregado. Menos de 5 no período → 422 com mensagem em PT-BR.
   - Fora: "Qualquer data", "Última interação" e "Personalizado" continuam usando as mensagens carregadas na tela (o servidor não resolve esses recortes). Sem ensaio real em produção nesta entrega.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Mensagens do período resolvidas no servidor com paginação
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Fechamento (13/12/2026)
+
+Confirmado no código atual: `_shared/ai-conversation-pipeline.ts:82-89` (`resolvePeriodSince`,
+marcado IA-062) e `loadPeriodMessages` paginado por RLS; `ai-conversation-analysis/index.ts:49`
+usa o recorte do servidor; `AIConversationAssistant.tsx:123` envia só `periodStart`/`periodDays`.
+Nada pendente neste item.
