@@ -7,6 +7,7 @@ import {
 import {
   consumirBroadcastPendente,
   guardarBroadcastPendente,
+  lerBroadcastPendente,
   limparBroadcastPendente,
 } from '@/lib/broadcastPendente';
 
@@ -57,6 +58,14 @@ describe('broadcast pendente', () => {
     guardarBroadcastPendente(['g1', 'g2'], 'Aviso geral');
     expect(consumirBroadcastPendente()).toEqual({ grupos: ['g1', 'g2'], texto: 'Aviso geral' });
     expect(consumirBroadcastPendente()).toBeNull();
+  });
+
+  it('ler não consome: o estado inicial do componente pode ler mais de uma vez', () => {
+    guardarBroadcastPendente(['g1'], 'Aviso');
+    expect(lerBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso' });
+    expect(lerBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso' });
+    expect(consumirBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso' });
+    expect(lerBroadcastPendente()).toBeNull();
   });
 
   it('sem grupo não guarda pedido', () => {

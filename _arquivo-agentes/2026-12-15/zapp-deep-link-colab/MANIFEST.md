@@ -3,11 +3,10 @@
 - worktree: /home/joaquim_ataides/projetos/_worktrees/Zapp_Web_V2/deep-link-colab
 - branch: 
 - HEAD: 
-- capturado em: 2026-12-15
+- capturado em: 2026-12-15 (refresh 19:56)
 
 ## git status --porcelain
 ```
- M .impeccable/hook.cache.json
  M src/components/groups/GroupsView.tsx
  M src/components/inbox/RealtimeInboxView.tsx
  M src/components/layout/AppShell.tsx

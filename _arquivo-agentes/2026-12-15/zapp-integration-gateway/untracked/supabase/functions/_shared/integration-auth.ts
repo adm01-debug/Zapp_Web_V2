@@ -38,7 +38,12 @@ export type IntegrationAuthorizeOutcome =
   | { ok: false; error: IntegrationContractError };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type SupabaseLike = { rpc: (name: string, args?: Record<string, unknown>) => PromiseLike<{ data: any; error: any }> };
+type SupabaseLike = {
+  rpc: (
+    name: string,
+    args?: Record<string, unknown>,
+  ) => PromiseLike<{ data: unknown; error: { message?: string } | null }>;
+};
 
 export interface IntegrationAuthDeps {
   service: SupabaseLike;
