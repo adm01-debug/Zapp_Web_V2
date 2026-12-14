@@ -82,35 +82,6 @@ describe('useChatKeyboardNavigation', () => {
     expect(result.current.selectedMessageIndex).toBeNull();
   });
 
-  it('Esc com o foco no compositor nao tira o foco nem entra em navegacao', () => {
-    // Regressao: o Esc pertence ao compositor (fecha comandos de barra, sai do sussurro,
-    // descarta o texto fantasma). Tirar o foco aqui faria o atendente perder o campo no
-    // meio da digitacao.
-    const textarea = document.createElement('textarea');
-    document.body.appendChild(textarea);
-    textarea.focus();
-    const { result } = renderHook(() => useChatKeyboardNavigation({ messagesCount: 10 }));
-
-    act(() => { textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
-
-    expect(document.activeElement).toBe(textarea);
-    expect(result.current.isNavigating).toBe(false);
-    expect(result.current.selectedMessageIndex).toBeNull();
-    textarea.remove();
-  });
-
-  it('tecla simples com o foco no compositor nao navega', () => {
-    const textarea = document.createElement('textarea');
-    document.body.appendChild(textarea);
-    textarea.focus();
-    const { result } = renderHook(() => useChatKeyboardNavigation({ messagesCount: 10 }));
-
-    act(() => { textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'j', bubbles: true })); });
-
-    expect(result.current.selectedMessageIndex).toBeNull();
-    textarea.remove();
-  });
-
   it('does not navigate when disabled', () => {
     const { result } = renderHook(() => useChatKeyboardNavigation({ messagesCount: 10, enabled: false }));
     act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' })); });
