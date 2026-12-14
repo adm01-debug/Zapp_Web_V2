@@ -7935,6 +7935,54 @@ export type Database = {
         }
         Relationships: []
       }
+      queue_alert_dismissals: {
+        Row: {
+          alert_type: string
+          dismissed_at: string
+          dismissed_profile_id: string
+          dismissed_value: number
+          id: string
+          queue_id: string
+          severity: string
+          threshold_value: number
+        }
+        Insert: {
+          alert_type: string
+          dismissed_at?: string
+          dismissed_profile_id?: string
+          dismissed_value: number
+          id?: string
+          queue_id: string
+          severity: string
+          threshold_value: number
+        }
+        Update: {
+          alert_type?: string
+          dismissed_at?: string
+          dismissed_profile_id?: string
+          dismissed_value?: number
+          id?: string
+          queue_id?: string
+          severity?: string
+          threshold_value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "queue_alert_dismissals_profile_fk"
+            columns: ["dismissed_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "queue_alert_dismissals_queue_id_fkey"
+            columns: ["queue_id"]
+            isOneToOne: false
+            referencedRelation: "queues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       queue_goals: {
         Row: {
           alerts_enabled: boolean | null

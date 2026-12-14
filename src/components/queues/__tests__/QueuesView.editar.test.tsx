@@ -76,6 +76,16 @@ vi.mock('@/integrations/supabase/client', () => ({
       if (table === 'queue_goals') {
         return { select: vi.fn().mockResolvedValue({ data: [], error: null }) };
       }
+      if (table === 'queue_alert_dismissals') {
+        // FILA-PER: sem dispensa gravada, o alerta aparece normalmente.
+        return {
+          select: vi.fn().mockReturnValue({
+            order: vi.fn().mockReturnValue({
+              limit: vi.fn().mockResolvedValue({ data: [], error: null }),
+            }),
+          }),
+        };
+      }
       if (table === 'contacts') {
         return { select: vi.fn(() => contactsCountBuilder({ id: '' })) };
       }

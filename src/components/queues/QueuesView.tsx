@@ -27,6 +27,7 @@ import { QueueGoalsDialog } from './QueueGoalsDialog';
 import { QueueAlertsDisplay } from './QueueAlertsDisplay';
 import { QueueCard } from './QueueCard';
 import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
+import { useQueueAlertDismissals, dispensaCobreAlerta } from '@/hooks/queues/useQueueAlertDismissals';
 
 /**
  * Texto do alerta por métrica. O valor é sempre o que a RPC mediu (`waiting_contacts`,
@@ -59,7 +60,8 @@ export function QueuesView() {
   const [selectedQueue, setSelectedQueue] = useState<QueueWithMembers | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
-  const [dismissedAlerts, setDismissedAlerts] = useState<Set<string>>(new Set());
+  // FILA-PER: a dispensa do alerta vive no banco (com historico) e reabre quando a fila piora.
+  const { porChave: dispensasPorChave, dismissals, dispensar, reexibir } = useQueueAlertDismissals();
 
   const alerts = useMemo<QueueAlert[]>(() => {
     const allAlerts: QueueAlert[] = [];
@@ -87,8 +89,9 @@ export function QueuesView() {
         const band = worstCrossedGoalBand(percent, def.direction);
         if (band === null) return;
 
-        const alertKey = `${queue.id}-${def.alertType}`;
-        if (dismissedAlerts.has(alertKey)) return;
+        const dispensa = dispensasPorChave[`${queue.id}-${def.alertType}`];
+        // Dispensa persistida so esconde enquanto o valor medido nao piorou.
+        if (dispensa && dispensaCobreAlerta(dispensa, def.alertType, value)) return;
 
         allAlerts.push({
           type: def.alertType,
@@ -105,7 +108,17 @@ export function QueuesView() {
       });
     });
     return allAlerts;
-  }, [queues, goals, metrics, dismissedAlerts]);
+  }, [queues, goals, metrics, dispensasPorChave]);
+
+  // Historico exibido na tela: fila resolvida pelo nome atual, nao pelo id cru.
+  const historicoDispensas = useMemo(
+    () => dismissals.map((d) => ({
+      ...d,
+      queue_name: queues.find((q) => q.id === d.queue_id)?.name ?? 'Fila removida',
+      queue_color: queues.find((q) => q.id === d.queue_id)?.color ?? null,
+    })),
+    [dismissals, queues],
+  );
 
   const getQueueAlertCount = (queueId: string) => alerts.filter(a => a.queueId === queueId).length;
 
@@ -136,10 +149,18 @@ export function QueuesView() {
         }
       />
 
-      {alerts.length > 0 && (
+      {(alerts.length > 0 || historicoDispensas.length > 0) && (
         <div className="space-y-2">
-          <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
-          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => setDismissedAlerts(prev => new Set([...prev, `${a.queueId}-${a.type}`]))} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
+          {alerts.length > 0 && (
+            <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
+          )}
+          <QueueAlertsDisplay
+            alerts={alerts}
+            onDismiss={(a) => { void dispensar(a); }}
+            onNavigate={(queueId) => navigate(`/queue/${queueId}`)}
+            historico={historicoDispensas}
+            onReexibir={(id) => { void reexibir(id); }}
+          />
         </div>
       )}
 

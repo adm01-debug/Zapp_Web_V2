@@ -2,11 +2,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, X, Users, Clock, TrendingDown, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QueueAlert } from '@/hooks/business/useQueueGoals';
+import type { QueueAlertDismissal } from '@/hooks/queues/useQueueAlertDismissals';
+
+/** Linha do historico de dispensas (FILA-PER), com o nome da fila ja resolvido pela tela. */
+export interface QueueAlertDismissalView extends QueueAlertDismissal {
+  queue_name: string;
+  queue_color: string | null;
+}
 
 interface QueueAlertsDisplayProps {
   alerts: QueueAlert[];
   onDismiss?: (alert: QueueAlert) => void;
   onNavigate?: (queueId: string) => void;
+  /** Dispensas persistidas: o alerta nao volta ao recarregar e fica o registro de quem dispensou. */
+  historico?: QueueAlertDismissalView[];
+  onReexibir?: (dismissalId: string) => void;
 }
 
 const alertIcons = {
@@ -25,8 +35,9 @@ const alertLabels: Record<QueueAlert['type'], string> = {
   messages_pending: 'mensagens pendentes',
 };
 
-export function QueueAlertsDisplay({ alerts, onDismiss, onNavigate }: QueueAlertsDisplayProps) {
-  if (alerts.length === 0) return null;
+export function QueueAlertsDisplay({ alerts, onDismiss, onNavigate, historico, onReexibir }: QueueAlertsDisplayProps) {
+  // Com todos os alertas dispensados ainda ha o que mostrar: o historico (FILA-PER).
+  if (alerts.length === 0 && !(historico && historico.length > 0)) return null;
 
   return (
     <div className="space-y-2">
@@ -99,6 +110,43 @@ export function QueueAlertsDisplay({ alerts, onDismiss, onNavigate }: QueueAlert
           );
         })}
       </AnimatePresence>
+
+      {historico && historico.length > 0 && (
+        <details className="rounded-lg border border-border/30 bg-muted/10 px-3 py-2">
+          <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
+            Alertas dispensados ({historico.length})
+          </summary>
+          <ul className="mt-2 space-y-1.5">
+            {historico.map((d) => (
+              <li key={d.id} className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <span
+                  className="w-1.5 h-1.5 rounded-full shrink-0"
+                  style={{ backgroundColor: d.queue_color ?? 'currentColor' }}
+                  aria-hidden="true"
+                />
+                <span className="font-medium text-foreground">{d.queue_name}</span>
+                <span>{alertLabels[d.alert_type]}</span>
+                <span className="opacity-80">
+                  dispensado em {new Date(d.dismissed_at).toLocaleString('pt-BR')}
+                  {d.profile_name ? ` por ${d.profile_name}` : ''}
+                  {' '}com {d.dismissed_value} (limite {d.threshold_value})
+                </span>
+                {onReexibir && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 px-2 text-xs"
+                    onClick={() => onReexibir(d.id)}
+                    aria-label={`Reexibir alerta da fila ${d.queue_name}: ${alertLabels[d.alert_type]}`}
+                  >
+                    Reexibir
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
