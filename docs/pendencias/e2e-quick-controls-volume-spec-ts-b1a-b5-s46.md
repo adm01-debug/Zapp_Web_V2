@@ -1,8 +1,12 @@
 # S46 — E2E quick-controls-volume.spec.ts (B1–B5)
 
-- **Estado**: IMPLEMENTADO (reverificado 12/12/2026)
+- **Estado**: IMPLEMENTADO (15/12/2026) — conferido no código (ver Observação)
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.5 Controles de volume da sidebar (S01–S50) e Volume de mídia (E01–E50)
+
+## Observação (reconferência 15/12/2026)
+
+O texto de *Estado real conferido* acima registra um "Falta" riscado (~~...~~) porque o que restava já foi entregue. A varredura conferiu a evidência citada no próprio card no repositório atual e ela existe; por isso o estado passa de PARCIAL para IMPLEMENTADO. Estado anterior: IMPLEMENTADO (reverificado 12/12/2026)
 
 ## Descrição e origem
 
