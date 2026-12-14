@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio } from './fila-merge.mjs';
 
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
@@ -20,6 +20,28 @@ function pr(number, extra = {}) {
     ...extra,
   };
 }
+
+test('erroTransitorio: 5xx e rede valem retry; 4xx permanente propaga na hora', () => {
+  // Regressao 16/12/2026: `HTTP 502: 502 Bad Gateway` nao estava na lista e o
+  // passo "Escolher a proxima PR da fila" morreu na primeira tentativa.
+  for (const e of [
+    'HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)',
+    'HTTP 503: Service Unavailable',
+    'HTTP 504: Gateway Timeout',
+    'HTTP 500: Internal Server Error',
+    'read ECONNRESET',
+    'ETIMEDOUT',
+    'unexpected end of JSON input',
+    'API rate limit exceeded',
+  ]) assert.equal(erroTransitorio(e), true, e);
+  for (const e of [
+    'HTTP 403: Resource not accessible by integration',
+    'HTTP 404: Not Found',
+    'HTTP 422: Validation Failed',
+    'gh: To get started with GitHub CLI, please run: gh auth login',
+    '',
+  ]) assert.equal(erroTransitorio(e), false, e);
+});
 
 test('os checks obrigatórios saem do baseline do settings-guard (fonte única)', () => {
   // Resgate: as duas assertivas originais cravavam `length === 6` e o nome
