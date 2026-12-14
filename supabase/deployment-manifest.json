@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 97,
-    "source_file_count": 201,
+    "source_file_count": 204,
     "verify_jwt_true": 80,
     "verify_jwt_false": 17
   },
@@ -298,6 +298,21 @@
       "path": "supabase/functions/_shared/instance-pause-actions.ts",
       "bytes": 1485,
       "sha256": "217fb09ce441a57b01ff5e00bc8e0b9bde3fc8363904dbc46df58a93ba21262e"
+    },
+    {
+      "path": "supabase/functions/_shared/integration-auth.ts",
+      "bytes": 7507,
+      "sha256": "d4f2b4f5a40144fb4f367dffdc58f5246f8e6e13f30bd18787a965da8116c63f"
+    },
+    {
+      "path": "supabase/functions/_shared/integration-contract.ts",
+      "bytes": 9951,
+      "sha256": "8f1f4eda5b1b8bb04b91e5fc973d9490ba0e057463a03c2c94ab7273ad7b50cf"
+    },
+    {
+      "path": "supabase/functions/_shared/integration-keys.ts",
+      "bytes": 1914,
+      "sha256": "2def369b276d4e852bccbc867034031d33f53fea32b1a5e2be78e37be3431629"
     },
     {
       "path": "supabase/functions/_shared/media-egress.ts",
@@ -806,8 +821,8 @@
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
-      "bytes": 13364,
-      "sha256": "1527e52a8335bd16576c47abdce79ab9bb977582e24a6b1ecad822f88f3e106f"
+      "bytes": 24374,
+      "sha256": "3548af179162cab9dfb9203d5dc3e49a003abf927a8a65546ebe5f02c9e9c431"
     },
     {
       "path": "supabase/functions/invite-user/index.ts",
@@ -2478,18 +2493,32 @@
       "name": "integration-messages",
       "entrypoint": "supabase/functions/integration-messages/index.ts",
       "verify_jwt": false,
-      "source_sha256": "73070c297f7059d53bb3b6c81ad1c9fa896e981113544f52d73480b2c57d3225",
+      "source_sha256": "5be2037bfe5112835bb391be3bee9180e3f22fde27a6441b9e78f3ef38e88191",
       "source_files": [
+        "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/effect-reconcile.ts",
+        "supabase/functions/_shared/evolution-api-proxy.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-helpers.ts",
         "supabase/functions/_shared/evolution-instance-token.ts",
         "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/evolution-types.ts",
         "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/instance_pause.ts",
+        "supabase/functions/_shared/instance-pause-actions.ts",
+        "supabase/functions/_shared/integration-auth.ts",
+        "supabase/functions/_shared/integration-contract.ts",
+        "supabase/functions/_shared/integration-keys.ts",
+        "supabase/functions/_shared/media-egress.ts",
+        "supabase/functions/_shared/messaging/errors.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
-        "supabase/functions/integration-messages/index.ts"
+        "supabase/functions/integration-messages/index.ts",
+        "supabase/functions/message-delivery/index.ts"
       ]
     },
     {
@@ -3178,5 +3207,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8e65ace8d47ea6abba5499761e0ee21cf71533d8493a80e9f2c1f918e70f7281"
+  "manifest_sha256": "e11224d5b37b19e876844e6a4ae265661061c0943aea281e914776703698d404"
 }

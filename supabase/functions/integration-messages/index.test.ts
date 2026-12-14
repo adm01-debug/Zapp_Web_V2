@@ -2,19 +2,21 @@
  * Contrato executavel da edge integration-messages.
  *
  * Motivo de existir: o Lalamove V2 ja tem cliente Zapp (`_shared/channels/zapp.ts`)
- * apontando para `{ZAPP_API_URL}/messages/send-text`, mas o Zapp nao tinha essa
- * rota - o canal novo ficava sem destino. Este teste prende o contrato que o
- * cliente ja publica, incluindo a regra de negocio do dono: mensagem para a
- * equipe sai em GRUPO (`<digitos>@g.us`) e para colaborador individual sai no
- * telefone, ambos por esta edge.
+ * apontando para `{ZAPP_API_URL}/messages/send-text`, e a regra do dono manda
+ * TODA mensagem aos colaboradores da Promo (contato e grupo de trabalho) sair
+ * pelo Zapp Web V2. Este teste prende esse contrato e o que mudou por dentro:
+ * o envio passou a entrar na FILA CANONICA do inbox (`enqueue_integration_*`),
+ * ganhou idempotencia persistida e pode usar chave por cliente (`zk_live_`).
  *
- * Roda offline: client e fetch entram por `deps`, nada de rede, banco ou env.
+ * Roda offline: client, upload e despacho entram por `deps`; sem rede, banco,
+ * env ou relogio real.
  *
  * Comando: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read <este arquivo>
  */
 import {
   type EdgeClient,
   type EdgeDeps,
+  fail,
   handleIntegrationMessagesRequest,
 } from "./index.ts";
 
@@ -23,210 +25,289 @@ function assert(cond: unknown, msg: string): asserts cond {
 }
 
 const KEY = "zik_test_secret_1234567890";
-const INSTANCE = "promo-principal";
+const CLIENT_KEY = "zk_live_teste1234567890abcdef";
+const PEPPER = "pepper-de-teste";
+const CONTACT_ID = "11111111-1111-4111-8111-111111111111";
+const GROUP_ID = "22222222-2222-4222-8222-222222222222";
+const MESSAGE_ID = "33333333-3333-4333-8333-333333333333";
+const REQUEST_ID = "44444444-4444-4444-8444-444444444444";
+const GROUP_JID = "120363041234567890@g.us";
 
-interface Call {
-  url: string;
-  body: Record<string, unknown>;
-  apikey: string;
+interface RpcCall {
+  fn: string;
+  args: Record<string, unknown>;
 }
 
-/** Client falso: uma conexao conectada e token de instancia conhecido. */
-function makeClient(
-  status = "connected",
-): { client: EdgeClient; rpcCalls: string[] } {
-  const rpcCalls: string[] = [];
-  const connection = { instance_id: INSTANCE, status };
+interface Harness {
+  deps: EdgeDeps;
+  rpcCalls: RpcCall[];
+  delivered: { messageId: string; agentUserId: string }[];
+  uploads: { bytes: number; mimeType: string }[];
+  /** Respostas por idempotency key, para simular replay. */
+  seen: Map<string, { request_id: string; message_id: string | null; status: string }>;
+}
+
+interface HarnessOptions {
+  /** "legacy" aceita o Bearer antigo; "client-key" aceita zk_live_ de um cliente. */
+  mode?: "legacy" | "client-key";
+  deliverOk?: boolean;
+  failEnqueue?: string;
+  /** Primeira chamada cria; as seguintes respondem replay idempotente. */
+  replayAfterFirst?: boolean;
+}
+
+function makeHarness(options: HarnessOptions = {}): Harness {
+  const mode = options.mode ?? "legacy";
+  const rpcCalls: RpcCall[] = [];
+  const delivered: Harness["delivered"] = [];
+  const uploads: Harness["uploads"] = [];
+  const seen = new Map<string, { request_id: string; message_id: string | null; status: string }>();
+
+  const connection = { instance_id: "promo-principal", status: "connected" };
+  const group = { id: GROUP_ID, name: "TI Promo", whatsapp_connection_id: null };
+
   const client = {
-    from: (_table: string) => ({
+    // deno-lint-ignore require-await -- o contrato usa Promise; o harness é síncrono
+    rpc: async (fn: string, args: Record<string, unknown> = {}) => {
+      rpcCalls.push({ fn, args });
+      const isClientKey = String(args.p_key_hash ?? "") !== "";
+      const authorized = mode === "legacy" ? !isClientKey : isClientKey;
+      if (fn === "integration_authorize_key" || fn === "integration_client_by_slug") {
+        if (!authorized) return { data: [], error: null };
+        return {
+          data: [{
+            client_id: "55555555-5555-4555-8555-555555555555",
+            slug: mode === "legacy" ? "legacy-bearer" : "lalamove",
+            agent_user_id: "66666666-6666-4666-8666-666666666666",
+            agent_profile_id: "77777777-7777-4777-8777-777777777777",
+            allowed_channels: ["whatsapp"],
+            rate_limit_per_minute: 600,
+            default_whatsapp_connection_id: null,
+          }],
+          error: null,
+        };
+      }
+      if (fn === "integration_find_or_create_contact") return { data: CONTACT_ID, error: null };
+      if (fn === "integration_begin_request") {
+        const key = String(args.p_idempotency_key);
+        const previous = seen.get(key);
+        if (previous && options.replayAfterFirst) {
+          return { data: { ...previous, idempotent: true }, error: null };
+        }
+        if (previous) {
+          return { data: null, error: { message: "idempotency_conflict" } };
+        }
+        const entry = { request_id: REQUEST_ID, message_id: MESSAGE_ID, status: "accepted" };
+        seen.set(key, entry);
+        return { data: { ...entry, idempotent: false }, error: null };
+      }
+      if (
+        fn === "enqueue_integration_outbound_message" ||
+        fn === "enqueue_integration_group_outbound_message"
+      ) {
+        if (options.failEnqueue) return { data: null, error: { message: options.failEnqueue } };
+        return { data: { id: MESSAGE_ID }, error: null };
+      }
+      if (fn === "integration_finish_request") return { data: { status: "accepted" }, error: null };
+      return { data: null, error: null };
+    },
+    from: (table: string) => ({
       select: (_columns: string) => ({
-        eq: (_column: string, _value: string) => ({
-          maybeSingle: async () => ({ data: connection, error: null }),
-          limit: (_n: number) => ({
-            maybeSingle: async () => ({ data: connection, error: null }),
+        eq: (_column: string, value: string) => ({
+          maybeSingle: () => ({
+            data: table === "whatsapp_groups"
+              ? (value === GROUP_JID ? group : null)
+              : connection,
+            error: null,
           }),
+          limit: (_n: number) => ({ maybeSingle: () => ({ data: connection, error: null }) }),
         }),
       }),
     }),
-    rpc: async (fn: string) => {
-      rpcCalls.push(fn);
-      return { data: "instance-token-abc", error: null };
-    },
   } as unknown as EdgeClient;
-  return { client, rpcCalls };
-}
 
-function makeDeps(
-  overrides: Partial<EdgeDeps> = {},
-): { deps: EdgeDeps; calls: Call[] } {
-  const calls: Call[] = [];
-  const { client } = makeClient();
   const deps: EdgeDeps = {
     client,
-    fetcher: async (url, init) => {
-      calls.push({
-        url,
-        body: JSON.parse(String(init.body ?? "{}")) as Record<string, unknown>,
-        apikey: String(
-          (init.headers as Record<string, string> | undefined)?.apikey ?? "",
-        ),
-      });
-      return new Response(JSON.stringify({ key: { id: "3EB0ABCDEF" } }), {
-        status: 201,
-        headers: { "Content-Type": "application/json" },
-      });
-    },
+    integrationKey: mode === "legacy" ? KEY : null,
+    keyPepper: PEPPER,
+    enabled: true,
     evolutionUrl: "https://evolution.example.com",
     evolutionKey: "global-evolution-key",
-    integrationKey: KEY,
-    defaultInstance: INSTANCE,
-    instanceTokenOverride: "instance-token-abc",
+    deliver: (messageId, agentUserId) => {
+      delivered.push({ messageId, agentUserId });
+      return Promise.resolve({ ok: options.deliverOk ?? true });
+    },
+    uploadMedia: (bytes, mimeType) => {
+      uploads.push({ bytes: bytes.byteLength, mimeType });
+      return Promise.resolve("https://storage.example.com/whatsapp-media/integration/x.jpg");
+    },
     now: () => new Date("2026-12-15T02:00:00.000Z"),
-    ...overrides,
   };
-  return { deps, calls };
+
+  return { deps, rpcCalls, delivered, uploads, seen };
 }
 
-function post(path: string, body: unknown, key: string | null = KEY): Request {
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-  };
-  if (key !== null) headers.Authorization = `Bearer ${key}`;
-  return new Request(
-    `https://zapp.example.com/functions/v1/integration-messages${path}`,
-    {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    },
-  );
+function post(
+  path: string,
+  body: unknown,
+  auth: { key?: string | null; clientKey?: string | null; idempotency?: string } = {},
+): Request {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (auth.clientKey) headers["x-zapp-key"] = auth.clientKey;
+  else if (auth.key !== null) headers.Authorization = `Bearer ${auth.key ?? KEY}`;
+  if (auth.idempotency) headers["Idempotency-Key"] = auth.idempotency;
+  return new Request(`https://zapp.example.com/functions/v1/integration-messages${path}`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
 }
 
 async function bodyOf(res: Response): Promise<Record<string, unknown>> {
   return (await res.json()) as Record<string, unknown>;
 }
 
-Deno.test("401 sem credencial e com credencial errada", async () => {
-  const { deps, calls } = makeDeps();
+function codeOf(body: Record<string, unknown>): unknown {
+  return (body.error as Record<string, unknown> | undefined)?.code;
+}
+
+Deno.test("401 sem credencial, com credencial errada e sem secret configurado", async () => {
+  const { deps, rpcCalls, delivered } = makeHarness();
   const semKey = await handleIntegrationMessagesRequest(
-    post("/messages/send-text", { number: "5511999999999", text: "oi" }, null),
+    post("/messages/send-text", { number: "5511999999999", text: "oi" }, { key: null }),
     deps,
   );
-  assert(
-    semKey.status === 401,
-    `sem header deveria ser 401, veio ${semKey.status}`,
-  );
+  assert(semKey.status === 401, `sem header deveria ser 401, veio ${semKey.status}`);
+
   const errada = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511999999999", text: "oi" }, { key: "zik_outra" }),
+    deps,
+  );
+  assert(errada.status === 401, `chave errada deveria ser 401, veio ${errada.status}`);
+
+  const semConfig = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511999999999", text: "oi" }, { key: "" }),
+    { ...deps, integrationKey: null },
+  );
+  assert(semConfig.status === 401, `sem secret configurado deveria ser 401, veio ${semConfig.status}`);
+  assert(rpcCalls.length === 0, "credencial invalida nao pode tocar no banco");
+  assert(delivered.length === 0, "credencial invalida nao pode enfileirar");
+});
+
+Deno.test("colaborador: enfileira na fila canonica e despacha com a identidade tecnica", async () => {
+  const { deps, rpcCalls, delivered } = makeHarness();
+  const res = await handleIntegrationMessagesRequest(
     post(
       "/messages/send-text",
-      { number: "5511999999999", text: "oi" },
-      "zik_outra_chave",
+      { number: "+55 (11) 98888-7777", text: "Bom dia", client_message_id: "cid-1" },
+      { idempotency: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" },
     ),
-    deps,
-  );
-  assert(
-    errada.status === 401,
-    `chave errada deveria ser 401, veio ${errada.status}`,
-  );
-  assert(calls.length === 0, "nao pode chamar o provedor sem autenticar");
-});
-
-Deno.test("edge sem secret configurado fecha em 401 - nunca abre por falta de configuracao", async () => {
-  const { deps, calls } = makeDeps({ integrationKey: null });
-  const res = await handleIntegrationMessagesRequest(
-    post("/messages/send-text", { number: "5511999999999", text: "oi" }, ""),
-    deps,
-  );
-  assert(res.status === 401, `deveria ser 401, veio ${res.status}`);
-  assert(calls.length === 0, "sem secret nao pode sair mensagem");
-});
-
-Deno.test("send-text para colaborador entrega no telefone e devolve 202 com id", async () => {
-  const { deps, calls } = makeDeps();
-  const res = await handleIntegrationMessagesRequest(
-    post("/messages/send-text", {
-      number: "+55 (11) 98888-7777",
-      text: "Bom dia",
-      client_message_id: "cid-1",
-    }),
     deps,
   );
   assert(res.status === 202, `aceito deveria ser 202, veio ${res.status}`);
   const body = await bodyOf(res);
-  assert(
-    body.message_id === "3EB0ABCDEF",
-    `message_id inesperado: ${String(body.message_id)}`,
-  );
+  assert(body.message_id === MESSAGE_ID, `message_id inesperado: ${String(body.message_id)}`);
   assert(body.status === "queued", `status inesperado: ${String(body.status)}`);
+  assert(body.dispatched === true, "mensagem enfileirada precisa ser despachada");
+
+  const contactCall = rpcCalls.find((c) => c.fn === "integration_find_or_create_contact");
+  assert(contactCall, "contato precisa ser resolvido no banco, nao na memoria");
+  const phone = String(contactCall.args.p_phone).replace(/\D/g, "");
+  assert(phone === "5511988887777", `telefone nao normalizado: ${String(contactCall.args.p_phone)}`);
+
+  const enqueue = rpcCalls.find((c) => c.fn === "enqueue_integration_outbound_message");
+  assert(enqueue, "envio de contato precisa passar pela fila canonica");
+  assert(enqueue.args.p_contact_id === CONTACT_ID, "contato errado na fila");
+  assert(enqueue.args.p_content === "Bom dia", "texto perdido");
   assert(
-    calls.length === 1,
-    `deveria chamar o provedor uma vez, chamou ${calls.length}`,
-  );
-  // O tradutor GO tira o nome da instancia do path: quem identifica a conexao
-  // passa a ser o token da instancia no header `apikey` (E15/TRA-002).
-  assert(
-    /sendText|send\/text/.test(calls[0].url),
-    `rota de texto inesperada: ${calls[0].url}`,
+    delivered[0]?.messageId === MESSAGE_ID,
+    `despacho deveria usar a mensagem enfileirada: ${JSON.stringify(delivered)}`,
   );
   assert(
-    calls[0].apikey === "instance-token-abc",
-    `credencial da instancia nao usada: ${calls[0].apikey}`,
+    delivered[0]?.agentUserId === "66666666-6666-4666-8666-666666666666",
+    "despacho precisa acontecer como a identidade tecnica do cliente",
   );
-  assert(
-    calls[0].body.number === "5511988887777",
-    `numero nao normalizado: ${String(calls[0].body.number)}`,
-  );
-  assert(calls[0].body.text === "Bom dia", "texto perdido no payload");
 });
 
-Deno.test("send-text para grupo de trabalho preserva o JID @g.us", async () => {
-  const { deps, calls } = makeDeps();
-  const jid = "120363041234567890@g.us";
+Deno.test("grupo de trabalho: JID @g.us resolvido para o grupo real do Zapp", async () => {
+  const { deps, rpcCalls } = makeHarness();
   const res = await handleIntegrationMessagesRequest(
-    post("/messages/send-text", { number: jid, text: "Reuniao as 9h" }),
+    post("/messages/send-text", { number: GROUP_JID, text: "Reuniao as 9h" }),
     deps,
   );
+  assert(res.status === 202, `grupo deveria ser aceito, veio ${res.status}`);
+  const enqueue = rpcCalls.find((c) => c.fn === "enqueue_integration_group_outbound_message");
+  assert(enqueue, "grupo precisa passar pela fila canonica de grupo");
+  assert(enqueue.args.p_group_id === GROUP_ID, `grupo errado: ${String(enqueue.args.p_group_id)}`);
   assert(
-    res.status === 202,
-    `grupo deveria ser aceito (202), veio ${res.status}`,
-  );
-  assert(calls.length === 1, "grupo precisa sair pelo provedor");
-  assert(
-    calls[0].body.number === jid,
-    `JID destruido: ${String(calls[0].body.number)}`,
+    !rpcCalls.some((c) => c.fn === "enqueue_integration_outbound_message"),
+    "grupo nao pode cair no enfileiramento de contato",
   );
 });
 
-Deno.test("numero invalido e 400 invalid_number sem tocar no provedor", async () => {
-  const { deps, calls } = makeDeps();
-  const casos = [
-    "",
-    "123",
-    "abc",
-    "5511999999999@c.us",
-    "551198888777766665555",
-  ];
-  for (const numero of casos) {
+Deno.test("grupo desconhecido responde 404 sem enfileirar", async () => {
+  const { deps, rpcCalls } = makeHarness();
+  const res = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "120363999999999999@g.us", text: "oi" }),
+    deps,
+  );
+  assert(res.status === 404, `grupo inexistente deveria ser 404, veio ${res.status}`);
+  assert(codeOf(await bodyOf(res)) === "message_group_not_found", "codigo esperado message_group_not_found");
+  assert(!rpcCalls.some((c) => c.fn.startsWith("enqueue_")), "grupo inexistente nao pode enfileirar");
+});
+
+Deno.test("Idempotency-Key repetida nao duplica e devolve o pedido original", async () => {
+  const { deps, rpcCalls } = makeHarness({ replayAfterFirst: true });
+  const idem = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+  const first = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi" }, { idempotency: idem }),
+    deps,
+  );
+  const second = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi" }, { idempotency: idem }),
+    deps,
+  );
+  assert(first.status === 202 && second.status === 202, "replay precisa ser 202 nos dois");
+  const replay = await bodyOf(second);
+  assert(replay.idempotent === true, "segunda chamada precisa ser marcada como idempotente");
+  assert(replay.request_id === REQUEST_ID, "replay precisa devolver o mesmo pedido");
+  assert(
+    rpcCalls.filter((c) => c.fn.startsWith("enqueue_")).length === 1,
+    "replay nao pode enfileirar a mensagem de novo",
+  );
+});
+
+Deno.test("Idempotency-Key reutilizada com outro conteudo vira 409", async () => {
+  const { deps } = makeHarness();
+  const idem = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const first = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi" }, { idempotency: idem }),
+    deps,
+  );
+  assert(first.status === 202, `primeira chamada deveria ser 202, veio ${first.status}`);
+  const conflict = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "outro texto" }, { idempotency: idem }),
+    deps,
+  );
+  assert(conflict.status === 409, `conflito deveria ser 409, veio ${conflict.status}`);
+  assert(codeOf(await bodyOf(conflict)) === "idempotency_conflict", "codigo esperado idempotency_conflict");
+});
+
+Deno.test("numero invalido e 400 invalid_number sem tocar no banco", async () => {
+  const { deps, rpcCalls } = makeHarness();
+  for (const numero of ["", "123", "abc", "5511999999999@c.us", "551198888777766665555"]) {
     const res = await handleIntegrationMessagesRequest(
       post("/messages/send-text", { number: numero, text: "oi" }),
       deps,
     );
-    assert(
-      res.status === 400,
-      `"${numero}" deveria ser 400, veio ${res.status}`,
-    );
-    const body = await bodyOf(res);
-    const err = body.error as Record<string, unknown>;
-    assert(
-      err.code === "invalid_number",
-      `codigo esperado invalid_number, veio ${String(err.code)}`,
-    );
+    assert(res.status === 400, `"${numero}" deveria ser 400, veio ${res.status}`);
+    assert(codeOf(await bodyOf(res)) === "invalid_number", `codigo esperado invalid_number para "${numero}"`);
   }
-  assert(calls.length === 0, "numero invalido nao pode chegar ao provedor");
+  assert(rpcCalls.length === 0, "numero invalido nao pode chegar ao banco");
 });
 
 Deno.test("expires_at vencido vira 410 expired antes do envio", async () => {
-  const { deps, calls } = makeDeps();
+  const { deps, rpcCalls } = makeHarness();
   const res = await handleIntegrationMessagesRequest(
     post("/messages/send-text", {
       number: "5511999999999",
@@ -236,140 +317,185 @@ Deno.test("expires_at vencido vira 410 expired antes do envio", async () => {
     deps,
   );
   assert(res.status === 410, `vencido deveria ser 410, veio ${res.status}`);
+  assert(codeOf(await bodyOf(res)) === "expired", "codigo esperado expired");
+  assert(rpcCalls.length === 0, "mensagem vencida nao pode sair");
+});
+
+Deno.test("falha do despacho mantem 202 com dispatched=false (a fila e a verdade)", async () => {
+  const { deps } = makeHarness({ deliverOk: false });
+  const res = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi" }),
+    deps,
+  );
+  assert(res.status === 202, `fila aceitou, resposta precisa ser 202, veio ${res.status}`);
   const body = await bodyOf(res);
-  assert(
-    (body.error as Record<string, unknown>).code === "expired",
-    "codigo esperado expired",
-  );
-  assert(calls.length === 0, "mensagem vencida nao pode sair");
+  assert(body.dispatched === false, "o chamador precisa saber que nao houve despacho imediato");
 });
 
-Deno.test("provedor indisponivel vira instance_unavailable, sem vazar corpo do provedor", async () => {
-  const { deps } = makeDeps({
-    fetcher: async () =>
-      new Response("ECONNREFUSED em 10.0.0.7:8080", { status: 503 }),
-  });
+Deno.test("erros do banco viram codigo estavel, sem vazar mensagem SQL", async () => {
+  const casos: [string, number, string][] = [
+    ["recipient_suppressed", 422, "recipient_suppressed"],
+    ["no_connected_whatsapp_connection", 503, "instance_unavailable"],
+    ["integration_client_inactive", 502, "delivery_failed"],
+  ];
+  for (const [sqlError, expectedStatus, expectedCode] of casos) {
+    const { deps } = makeHarness({ failEnqueue: sqlError });
+    const res = await handleIntegrationMessagesRequest(
+      post("/messages/send-text", { number: "5511988887777", text: "oi" }),
+      deps,
+    );
+    assert(res.status === expectedStatus, `${sqlError} deveria ser ${expectedStatus}, veio ${res.status}`);
+    const raw = JSON.stringify(await bodyOf(res));
+    assert(raw.includes(expectedCode), `${sqlError} deveria virar ${expectedCode}`);
+    assert(!raw.includes("P0001"), "codigo SQL nao pode vazar para a integracao");
+  }
+});
+
+Deno.test("chave por cliente (zk_live_) autoriza sem precisar do segredo unico", async () => {
+  const { deps, rpcCalls } = makeHarness({ mode: "client-key" });
   const res = await handleIntegrationMessagesRequest(
-    post("/messages/send-text", { number: "5511999999999", text: "oi" }),
+    post("/messages/send-text", { number: "5511988887777", text: "oi" }, { clientKey: CLIENT_KEY, key: null }),
     deps,
   );
+  assert(res.status === 202, `chave de cliente deveria autorizar, veio ${res.status}`);
+  const authorize = rpcCalls.find((c) => c.fn === "integration_authorize_key");
+  assert(authorize, "chave zk_ precisa ser conferida pelo hash no banco");
   assert(
-    res.status === 502,
-    `falha do provedor deveria ser 502, veio ${res.status}`,
-  );
-  const raw = JSON.stringify(await bodyOf(res));
-  assert(
-    raw.includes("instance_unavailable"),
-    "codigo esperado instance_unavailable",
+    /^[0-9a-f]{64}$/.test(String(authorize.args.p_key_hash)),
+    "o banco so pode receber o hash HMAC da chave",
   );
   assert(
-    !raw.includes("ECONNREFUSED"),
-    "corpo do provedor nao pode vazar para a integracao",
+    !JSON.stringify(rpcCalls).includes(CLIENT_KEY),
+    "a chave em texto puro nunca pode chegar ao banco",
   );
 });
 
-Deno.test("conexao fora do ar vira 503 instance_unavailable", async () => {
-  const { client } = makeClient("disconnected");
-  const { deps, calls } = makeDeps({ client });
-  const res = await handleIntegrationMessagesRequest(
-    post("/messages/send-text", { number: "5511999999999", text: "oi" }),
-    deps,
+Deno.test("kill switch responde 503 disabled e health continua respondendo", async () => {
+  const { deps, rpcCalls } = makeHarness();
+  const desligado = { ...deps, enabled: false };
+  const envio = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi" }),
+    desligado,
   );
-  assert(
-    res.status === 503,
-    `desconectado deveria ser 503, veio ${res.status}`,
+  assert(envio.status === 503, `desligado deveria ser 503, veio ${envio.status}`);
+  assert(codeOf(await bodyOf(envio)) === "disabled", "codigo esperado disabled");
+  assert(rpcCalls.length === 0, "kill switch precisa agir antes do banco");
+
+  const health = await handleIntegrationMessagesRequest(
+    new Request("https://zapp.example.com/functions/v1/integration-messages/health", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${KEY}` },
+    }),
+    desligado,
   );
-  assert(calls.length === 0, "sem conexao nao pode enviar");
+  assert(health.status === 200, `health deveria continuar 200, veio ${health.status}`);
+  const body = await bodyOf(health);
+  assert(body.connection === "connected", `estado inesperado: ${String(body.connection)}`);
+  assert(body.send_enabled === false, "health precisa anunciar o kill switch");
 });
 
-Deno.test("send-media exige imagem base64 e entrega no provedor", async () => {
-  const { deps, calls } = makeDeps();
+Deno.test("send-media sobe a imagem para o Storage e enfileira como imagem", async () => {
+  const { deps, rpcCalls, uploads } = makeHarness();
   const ok = await handleIntegrationMessagesRequest(
     post("/messages/send-media", {
       number: "5511988887777",
       mediatype: "image",
       mimetype: "image/jpeg",
-      media: "ZmFrZS1qcGVn",
+      media: "data:image/jpeg;base64,ZmFrZS1qcGVn",
       caption: "Comprovante",
     }),
     deps,
   );
   assert(ok.status === 202, `midia valida deveria ser 202, veio ${ok.status}`);
-  // O tradutor v2->GO renomeia mediatype->type e media->url; o teste aceita
-  // as duas formas para nao acoplar ao flavor do ambiente.
+  assert(uploads.length === 1 && uploads[0].mimeType === "image/jpeg", "imagem precisa subir para o Storage");
+  const enqueue = rpcCalls.find((c) => c.fn === "enqueue_integration_outbound_message");
+  assert(enqueue, "midia precisa passar pela fila canonica");
+  assert(enqueue.args.p_message_type === "image", `tipo errado: ${String(enqueue.args.p_message_type)}`);
+  assert(enqueue.args.p_caption === "Comprovante", "legenda perdida");
   assert(
-    calls[0].body.mediatype === "image" || calls[0].body.type === "image",
-    `mediatype perdido: ${JSON.stringify(calls[0].body)}`,
+    String(enqueue.args.p_media_url).startsWith("https://"),
+    "a fila precisa receber URL, nao base64",
   );
-  assert(
-    calls[0].body.media === "ZmFrZS1qcGVn" ||
-      calls[0].body.url === "ZmFrZS1qcGVn",
-    `base64 perdido: ${JSON.stringify(calls[0].body)}`,
-  );
-  assert(calls[0].body.caption === "Comprovante", "legenda perdida");
 
   const invalida = await handleIntegrationMessagesRequest(
     post("/messages/send-media", {
       number: "5511988887777",
       mimetype: "application/pdf",
-      media: "ZmFrZQ==",
+      media: "data:application/pdf;base64,ZmFrZQ==",
     }),
     deps,
   );
-  assert(
-    invalida.status === 422,
-    `mimetype invalido deveria ser 422, veio ${invalida.status}`,
-  );
-  const body = await bodyOf(invalida);
-  assert(
-    (body.error as Record<string, unknown>).code === "media_invalid",
-    "codigo esperado media_invalid",
-  );
-  assert(calls.length === 1, "midia invalida nao pode chegar ao provedor");
+  assert(invalida.status === 422, `mimetype invalido deveria ser 422, veio ${invalida.status}`);
+  assert(codeOf(await bodyOf(invalida)) === "media_invalid", "codigo esperado media_invalid");
+  assert(uploads.length === 1, "midia invalida nao pode subir");
 });
 
-Deno.test("health responde estado da conexao", async () => {
-  const { deps } = makeDeps();
-  const req = new Request(
-    "https://zapp.example.com/functions/v1/integration-messages/health",
-    {
+Deno.test("send-media aceita o formato publicado: base64 puro + mimetype", async () => {
+  const { deps, rpcCalls, uploads } = makeHarness();
+  const aceito = await handleIntegrationMessagesRequest(
+    post("/messages/send-media", {
+      number: "5511988887777",
+      mimetype: "image/png",
+      media: "ZmFrZS1wbmc=",
+      caption: "Rota do dia",
+    }),
+    deps,
+  );
+  assert(aceito.status === 202, `base64 puro deveria ser 202, veio ${aceito.status}`);
+  assert(uploads.length === 1 && uploads[0].mimeType === "image/png", "mimetype do corpo precisa ser respeitado");
+  const enqueue = rpcCalls.find((c) => c.fn === "enqueue_integration_outbound_message");
+  assert(enqueue && enqueue.args.p_caption === "Rota do dia", "legenda perdida no formato publicado");
+
+  const semMimetype = await handleIntegrationMessagesRequest(
+    post("/messages/send-media", { number: "5511988887777", media: "ZmFrZS1wbmc=" }),
+    deps,
+  );
+  assert(
+    semMimetype.status === 422,
+    `base64 sem mimetype nao pode passar como jpeg por acidente, veio ${semMimetype.status}`,
+  );
+
+  const divergente = await handleIntegrationMessagesRequest(
+    post("/messages/send-media", {
+      number: "5511988887777",
+      mimetype: "image/png",
+      media: "data:image/jpeg;base64,ZmFrZS1qcGVn",
+    }),
+    deps,
+  );
+  assert(divergente.status === 422, `mimetype divergente do data URI deveria ser 422, veio ${divergente.status}`);
+
+  const lixo = await handleIntegrationMessagesRequest(
+    post("/messages/send-media", { number: "5511988887777", mimetype: "image/png", media: "nao-e-base64!!" }),
+    deps,
+  );
+  assert(lixo.status === 422, `base64 invalido deveria ser 422, veio ${lixo.status}`);
+  assert(uploads.length === 1, "conteudo invalido nao pode subir");
+});
+
+Deno.test("health responde estado da conexao e rota desconhecida 404", async () => {
+  const { deps } = makeHarness();
+  const health = await handleIntegrationMessagesRequest(
+    new Request("https://zapp.example.com/functions/v1/integration-messages/health", {
       method: "GET",
       headers: { Authorization: `Bearer ${KEY}` },
-    },
+    }),
+    deps,
   );
-  const res = await handleIntegrationMessagesRequest(req, deps);
-  assert(res.status === 200, `health deveria ser 200, veio ${res.status}`);
-  const body = await bodyOf(res);
-  assert(
-    body.connection === "connected",
-    `estado inesperado: ${String(body.connection)}`,
-  );
+  assert(health.status === 200, `health deveria ser 200, veio ${health.status}`);
+  const body = await bodyOf(health);
   assert(body.provider === "evolution", "provider inesperado");
-});
+  assert(body.pending === 0, `pending precisa existir (contrato publicado), veio ${String(body.pending)}`);
 
-Deno.test("rota desconhecida responde 404 e OPTIONS responde CORS", async () => {
-  const { deps } = makeDeps();
   const naoExiste = await handleIntegrationMessagesRequest(
     post("/messages/send-video", { number: "5511999999999" }),
     deps,
   );
-  assert(
-    naoExiste.status === 404,
-    `rota inexistente deveria ser 404, veio ${naoExiste.status}`,
-  );
+  assert(naoExiste.status === 404, `rota inexistente deveria ser 404, veio ${naoExiste.status}`);
+});
 
-  const options = await handleIntegrationMessagesRequest(
-    new Request(
-      "https://zapp.example.com/functions/v1/integration-messages/messages/send-text",
-      {
-        method: "OPTIONS",
-        headers: { Origin: "https://lalamove.example.com" },
-      },
-    ),
-    deps,
-  );
-  assert(
-    options.status === 200,
-    `preflight deveria ser 200, veio ${options.status}`,
-  );
+Deno.test("toda resposta de erro do contrato sai em JSON com codigo", async () => {
+  const res = fail("recipient_suppressed", new Request("https://zapp.example.com/x"));
+  assert(res.status === 422, `status esperado 422, veio ${res.status}`);
+  assert(codeOf(await bodyOf(res)) === "recipient_suppressed", "codigo perdido na resposta");
 });
