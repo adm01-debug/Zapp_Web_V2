@@ -64,6 +64,10 @@ type V2RequestBody = Record<string, unknown> & {
   lastMessage?: { key?: { remoteJid?: string } };
   message?: { message?: unknown };
   webhook?: { url?: string };
+  /** GO-10: fixar/silenciar chat — JID do chat e duração do mute em segundos. */
+  chat?: string;
+  number?: string;
+  duration?: number;
 };
 
 export function translateV2ToGo(fullPath: string, method: string, body: unknown): GoRoute | null {
@@ -232,6 +236,32 @@ export function translateV2ToGo(fullPath: string, method: string, body: unknown)
     return { path: '/user/avatar', method: 'POST', auth: 'instance', body: { number: toUserJid(b.number), preview: false } };
   if (m(/^\/(chat|message)\/archiveChat\/[^/]+$/))
     return { path: b.archive === false ? '/chat/unarchive' : '/chat/archive', method: 'POST', auth: 'instance', body: { chat: b.chat ?? b.lastMessage?.key?.remoteJid } };
+  // GO_GAPS ?"Exclusivos GO": /chat/pin, /chat/unpin, /chat/mute e /chat/unmute
+  // existem na GO e n?o tinham action no proxy (GO-10). Mesmo contrato do
+  // /chat/archive (`chat` = JID). Sem chat identific?vel ? `invalid` (fail-closed)
+  // em vez de mandar corpo vazio para o provedor.
+  if (m(/^\/chat\/pinChat\/[^/]+$/) || m(/^\/chat\/pin\/[^/]+$/)) {
+    const chat = jidWithoutDevice(b.chat ?? b.number);
+    if (!chat) return { path: '/chat/pin', method: 'POST', auth: 'instance', invalid: 'pinChat requer chat/number' };
+    return { path: '/chat/pin', method: 'POST', auth: 'instance', body: { chat } };
+  }
+  if (m(/^\/chat\/unpinChat\/[^/]+$/) || m(/^\/chat\/unpin\/[^/]+$/)) {
+    const chat = jidWithoutDevice(b.chat ?? b.number);
+    if (!chat) return { path: '/chat/unpin', method: 'POST', auth: 'instance', invalid: 'unpinChat requer chat/number' };
+    return { path: '/chat/unpin', method: 'POST', auth: 'instance', body: { chat } };
+  }
+  if (m(/^\/chat\/muteChat\/[^/]+$/) || m(/^\/chat\/mute\/[^/]+$/)) {
+    const chat = jidWithoutDevice(b.chat ?? b.number);
+    if (!chat) return { path: '/chat/mute', method: 'POST', auth: 'instance', invalid: 'muteChat requer chat/number' };
+    return { path: '/chat/mute', method: 'POST', auth: 'instance', body: {
+      chat, ...(b.duration === undefined ? {} : { duration: b.duration }),
+    }};
+  }
+  if (m(/^\/chat\/unmuteChat\/[^/]+$/) || m(/^\/chat\/unmute\/[^/]+$/)) {
+    const chat = jidWithoutDevice(b.chat ?? b.number);
+    if (!chat) return { path: '/chat/unmute', method: 'POST', auth: 'instance', invalid: 'unmuteChat requer chat/number' };
+    return { path: '/chat/unmute', method: 'POST', auth: 'instance', body: { chat } };
+  }
   if (m(/^\/chat\/findContacts\/[^/]+$/))
     return { path: '/user/contacts', method: 'GET', auth: 'instance' };
   if (m(/^\/chat\/fetchProfile\/[^/]+$/))
