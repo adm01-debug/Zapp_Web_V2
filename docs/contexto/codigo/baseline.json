@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "407ae3b6af25506caf24086d79a4212f26a524f7",
+  "commit": "66a24aed376e6b1ea9b75d498489125e486d6e54",
   "branch": "main",
-  "data_commit": "2026-12-14T15:19:36Z",
+  "data_commit": "2026-12-14T17:32:15Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "66a24aed",
+    "data": "2026-12-14",
+    "assunto": "docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)"
+   },
    {
     "sha": "407ae3b6",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "53d86e6b",
     "data": "2026-12-12",
     "assunto": "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)"
-   },
-   {
-    "sha": "5958e7b1",
-    "data": "2026-12-12",
-    "assunto": "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)"
    }
   ],
-  "arquivos_mudados_7d": 1371,
+  "arquivos_mudados_7d": 1372,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 284
+    "mudancas": 283
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",

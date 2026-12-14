@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `407ae3b6af25506caf24086d79a4212f26a524f7` (2026-12-14T15:19:36Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `66a24aed376e6b1ea9b75d498489125e486d6e54` (2026-12-14T17:32:15Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,22 +431,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102504 nós · 174840 arestas · 9029 comunidades · grafo do commit `407ae3b6`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5503), sonner (983), lucide-react (963), tooltip.tsx (889), vitest (866), client.ts (773), ref_node_fs (692), validation.ts (670), @tanstack/react-query (668), react (616), cn (612), ref_https (515)
+- 102508 nós · 174844 arestas · 9123 comunidades · grafo do commit `66a24aed`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), TalkXSuppression.tsx (1602), react (1442), vitest (976), client.ts (938), @tanstack/react-query (743), ref_node_fs (733), cn (709), validation.ts (614), tooltip.tsx (609), DashboardView.tsx (602), vendor/promo-tarefas/index.ts (550)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/DB-INVENTORY.md (34)
-- supabase/deployment-manifest.json (34)
+- supabase/deployment-manifest.json (33)
 - docs/talkx/ESTADOS.md (30)
-- ESTADO.md (25)
+- ESTADO.md (24)
 - docs/pendencias/_ordem.md (22)
-- scripts/automation.config.json (19)
+- scripts/automation.config.json (18)
 - src/integrations/supabase/types.ts (16)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - supabase/schema-catalog.json (12)
-- .github/workflows/db-guard.yml (11)
+- .github/workflows/db-guard.yml (10)
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - supabase/functions/send-scheduled-report/index.ts (9)
 - supabase/schema-manifest.json (9)
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `66a24aed` docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)
 - 2026-12-14 `407ae3b6` fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)
 - 2026-12-14 `507039c1` test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)
 - 2026-12-14 `a050fb12` feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `ee4e0fbb` feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)
 - 2026-12-13 `2390d95e` feat(inbox): avisa antes de reenviar documento do cliente (CV-110) (#3914)
 - 2026-12-13 `c99ee033` feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)
-- 2026-12-13 `15c02820` feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

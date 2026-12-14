@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "407ae3b6af25506caf24086d79a4212f26a524f7",
+  "sha": "66a24aed376e6b1ea9b75d498489125e486d6e54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-14 17:40 UTC",
+  "generated_at": "2026-12-14 21:28 UTC",
   "files_total": 15285,
   "code_files": 8765,
   "code_lines": 1324337
@@ -465650,10 +465650,28 @@
   }
  },
  "git": {
-  "sha": "407ae3b6af25506caf24086d79a4212f26a524f7",
+  "sha": "66a24aed376e6b1ea9b75d498489125e486d6e54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "66a24aed",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)",
+    "files": [
+     "docs/agentes/vercel-deploy.md",
+     "docs/pendencias/bucket-privado-talkx-media-x061.md",
+     "docs/pendencias/execua-a-o-idempotente-dash084.md",
+     "docs/pendencias/jobs-lgpd-058.md",
+     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
+     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
+     "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
+     "docs/pendencias/rfm-calculado-localmente-x040.md",
+     "docs/pendencias/va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md",
+     "docs/pendencias/worker-de-sincronizaa-a-o-outbox-a-crm-crmr2.md"
+    ]
+   },
    {
     "sha": "407ae3b6",
     "date": "2026-12-14",
@@ -466306,25 +466324,24 @@
      "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
      "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md"
     ]
-   },
-   {
-    "sha": "82252059",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "test(dashboard): axe color-contrast nas 9 abas em claro/escuro (DASH-089) (#3809)",
-    "files": [
-     "docs/pendencias/acessibilidade-das-9-abas-dash089.md",
-     "docs/pendencias/contraste-tokens-primary-dash-green-dash089b.md",
-     "e2e/a11y-dashboard-abas.spec.ts",
-     "playwright.config.ts",
-     "src/components/dashboard/SatisfactionMetrics.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
+    2
+   ],
+   [
+    "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
+    2
+   ],
+   [
+    "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
+    2
    ],
    [
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -466347,6 +466364,34 @@
     2
    ],
    [
+    "docs/agentes/vercel-deploy.md",
+    1
+   ],
+   [
+    "docs/pendencias/bucket-privado-talkx-media-x061.md",
+    1
+   ],
+   [
+    "docs/pendencias/execua-a-o-idempotente-dash084.md",
+    1
+   ],
+   [
+    "docs/pendencias/jobs-lgpd-058.md",
+    1
+   ],
+   [
+    "docs/pendencias/rfm-calculado-localmente-x040.md",
+    1
+   ],
+   [
+    "docs/pendencias/va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md",
+    1
+   ],
+   [
+    "docs/pendencias/worker-de-sincronizaa-a-o-outbox-a-crm-crmr2.md",
+    1
+   ],
+   [
     "docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md",
     1
    ],
@@ -466360,46 +466405,6 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    1
-   ],
-   [
-    "docs/pendencias/p95-de-leitura-claim-desempenho-049.md",
-    1
-   ],
-   [
-    "docs/pendencias/p95-de-leitura-claim-desempenho-088.md",
-    1
-   ],
-   [
-    "scripts/ci/talk-me-closure-dimensions.unit.mjs",
-    1
-   ],
-   [
-    "scripts/perf/talk-me-p95.test.sh",
-    1
-   ],
-   [
-    "e2e/__screenshots__/contacts-table-dark-linux.png",
-    1
-   ],
-   [
-    "e2e/__screenshots__/contacts-table-light-linux.png",
-    1
-   ],
-   [
-    "docs/pendencias/checklist-suporte-especialista-va-deos-x191.md",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXHelp.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/help/TalkXHelpCenter.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
     1
    ]
   ]
