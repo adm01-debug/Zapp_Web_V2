@@ -37,6 +37,9 @@ vi.mock('@/hooks/inbox/useConversationHold', () => ({
     isSaving: h.estado.isSaving,
   }),
 }));
+// ChatPanelHeader renderiza o BusinessHoursBadge; sem mock o hook real
+// exigiria QueryClientProvider no wrapper deste arquivo.
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null, isError: false }) }));
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: () => ({ data: null }) }));
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/hooks/crm/useExternalContact360', () => ({ useExternalContact360: () => ({ data: null }) }));

@@ -463,6 +463,9 @@ export function RadarPanel({
                       <NextStepCard
                         key="next_step"
                         nextStep={nextStep ?? null}
+                        stage={session?.stage ?? null}
+                        brindeState={session?.brinde_state ?? null}
+                        onUsePlay={onUseSuggestion}
                         collapsed={isCollapsed}
                         onToggle={() => onToggleCard('next_step')}
                       />
