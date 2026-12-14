@@ -88,15 +88,16 @@ export function useQueueAlertDismissals() {
     return () => { montadoRef.current = false; };
   }, []);
 
-  const recarregar = useCallback(async () => {
-    setCarregando(true);
+  const ler = useCallback(async () => {
     const { data, error } = await supabase
       .from('queue_alert_dismissals')
       .select(SELECT)
       .order('dismissed_at', { ascending: false })
       .limit(200);
+    return { data: data as unknown as DismissalRow[] | null, error };
+  }, []);
 
-    if (!montadoRef.current) return;
+  const aplicar = useCallback((data: DismissalRow[] | null, error: { message?: string } | null) => {
     if (error) {
       // Sem leitura o alerta aparece (fail-open para alertar, nunca silenciar fila).
       log.error('Failed to load queue alert dismissals:', error);
@@ -104,12 +105,30 @@ export function useQueueAlertDismissals() {
       setDismissals([]);
     } else {
       setErro(null);
-      setDismissals(mapDismissalRows(data as unknown as DismissalRow[]));
+      setDismissals(mapDismissalRows(data));
     }
-    setCarregando(false);
   }, []);
 
-  useEffect(() => { void recarregar(); }, [recarregar]);
+  const recarregar = useCallback(async () => {
+    setCarregando(true);
+    const { data, error } = await ler();
+    if (!montadoRef.current) return;
+    aplicar(data, error);
+    setCarregando(false);
+  }, [ler, aplicar]);
+
+  // A leitura vive DENTRO do efeito e so escreve estado depois do `await`: setState
+  // sincrono em corpo de efeito encadeia renders (react-hooks/set-state-in-effect).
+  useEffect(() => {
+    let ativo = true;
+    void (async () => {
+      const { data, error } = await ler();
+      if (!ativo || !montadoRef.current) return;
+      aplicar(data, error);
+      setCarregando(false);
+    })();
+    return () => { ativo = false; };
+  }, [ler, aplicar]);
 
   /** Dispensa persistida; devolve a dispensa gravada (o chamador so esconde apos o banco confirmar). */
   const dispensar = useCallback(async (alert: QueueAlert): Promise<QueueAlertDismissal | null> => {
