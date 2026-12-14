@@ -1,6 +1,6 @@
 # T76 — Acessibilidade (axe 0 serious/critical)
 
-- **Estado**: OBSOLETO — PARCIAL (reverificado 10/12/2026 — tela ociosa fechada; chamada ativa e medição 44px seguem abertas)
+- **Estado**: PARCIAL (reverificado 10/12/2026 — tela ociosa fechada; chamada ativa e medição 44px seguem abertas)
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.1 Telefonia — plano vivo T01–T100 (+ itens operacionais)
 
@@ -38,8 +38,3 @@ Nenhuma registrada.
 
 - axe real na tela ociosa e com chamada ativa; teclado/aria
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-
-## Conferencia de 13/12/2026
-
-Mesmo texto e mesma lacuna de T84. A lacuna permanece rastreada em `acessibilidade-axe-0-serious-critical-t84.md` (spec `e2e/a11y-telefonia.spec.ts`, existente na main); manter duas copias do mesmo item duplicava o trabalho.
-Nenhuma linha de codigo alterada.

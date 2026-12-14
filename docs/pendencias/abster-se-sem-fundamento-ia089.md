@@ -1,6 +1,6 @@
 # IA-089 — Abster-se sem fundamento
 
-- **Estado**: ENTREGUE — PARCIAL (revisto em 10/12/2026)
+- **Estado**: PARCIAL (revisto em 10/12/2026)
   - `chatbot-l1` separa falha da busca na base (`handled:false`, `reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo relevante (`reason:'no_kb_match'`, `transfer_reason:'no_grounding'`).
   - Removido o fallback que injetava 5 artigos publicados quaisquer como "mais relevantes"; sem artigo, só saudação/despedida (`detected_intent`) é respondida, e citar artigo não recuperado também abstém.
   - Consulta da base: a RPC `search_knowledge_base` usa `websearch_to_tsquery` (AND de todas as palavras) — com o fallback removido, "Oi, qual o prazo de entrega para São Paulo?" não achava o artigo e o bot se absteria quase sempre. A edge (`buildKbSearchQuery`) agora envia só os termos significativos (minúsculas, sem pontuação, sem saudação/palavra de função PT-BR, ≥3 letras, até 12) unidos por ` or ` → `'praz' | 'entreg' | 'paul'` (conferido só-leitura em produção). Mensagem sem termo (ex.: "Oi, bom dia") não chama a RPC.
@@ -43,8 +43,3 @@ Nenhuma registrada.
 
 - Distinguir ausência de dado e falha
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-
-## Conferencia de 13/12/2026
-
-PR #3486 mergeou (`merge_commit b5060e067`, ancestral de `origin/main`). O fail-closed continua na `main`: `supabase/functions/chatbot-l1/index.ts:182` devolve `{handled:false, reason:'kb_unavailable'}` quando a busca na base de conhecimento falha, e `supabase/functions/chatbot-l1/index.test.ts:621` cobre IA-089.
-Nenhuma linha de codigo alterada.

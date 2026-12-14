@@ -1,6 +1,6 @@
 # X096 — Botões/enquete no template
 
-- **Estado**: ENTREGUE — PARCIAL (revisto em 10/12/2026)
+- **Estado**: PARCIAL (revisto em 10/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -54,8 +54,3 @@ X063
 
 - Editor interativo
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-
-## Conferencia de 13/12/2026
-
-O editor interativo do TalkX ja tem modo enquete: `src/components/talkx/TalkXInteractiveEditor.tsx:39` declara `{ mode: 'poll', label: 'Enquete' }` e `:69-97` le, cria e edita `poll.options`. O cabecalho do arquivo (`:23`) marca o item como X096 implementado. O trecho `:26-28 sem import` citado pela auditoria de 12/10 nao descreve mais o arquivo.
-Nenhuma linha de codigo alterada.
