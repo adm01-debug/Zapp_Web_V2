@@ -166,6 +166,7 @@ GitHub → Actions → deploy-functions.yml → Run workflow (rollback ou opera�
 | `elevenlabs-tts` | Text-to-speech | `ELEVENLABS_API_KEY` |
 | `send-email` | Envio email | `RESEND_API_KEY` |
 | `gmail-oauth` | OAuth Gmail | `GMAIL_CLIENT_*` |
+| `webhook-dispatch` | Webhooks de saida da mensageria | `SUPABASE_SERVICE_ROLE_KEY` (segredo de assinatura vem do Vault) |
 
 ### Configurar secrets
 
