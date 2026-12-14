@@ -6,7 +6,7 @@ interface UseChatKeyboardNavigationProps {
   onReplyToMessage?: (index: number) => void;
   onReactToMessage?: (index: number) => void;
   onSendMessage?: () => void;
-  inputRef?: React.RefObject<HTMLTextAreaElement>;
+  inputRef?: React.RefObject<HTMLTextAreaElement | null>;
 }
 
 export function useChatKeyboardNavigation({
@@ -32,6 +32,13 @@ export function useChatKeyboardNavigation({
       onSendMessage?.();
       return;
     }
+
+    // Combinação com modificador NÃO pertence à navegação: o `switch` abaixo casa por
+    // `event.key`, então 'k'/'j' com Ctrl/Cmd seriam sequestrados com o foco fora de um
+    // input — justamente onde Ctrl+K é da busca global (GlobalKeyboardProvider.tsx:113 e
+    // useChatPanelHandlers.ts:534) e Ctrl+F é da busca da conversa. Única exceção é o
+    // Cmd/Ctrl+Enter, já tratado acima.
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
 
     // If typing in input, don't trigger navigation shortcuts
     if (isInputFocused && !event.ctrlKey && !event.metaKey) {

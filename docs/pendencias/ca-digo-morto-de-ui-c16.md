@@ -48,6 +48,17 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 
 `inbox/MessageContextMenu.tsx`, `inbox/SwipeableListItem.tsx` — já removidos antes desta rodada.
 
+### Ligados depois desta rodada
+
+`hooks/chat/useChatKeyboardNavigation.ts` — **ligado**. O que faltava era o destaque de
+"mensagem selecionada" na lista (sem ele o `r` responderia a uma mensagem invisível). O balão
+ganhou destaque PRÓPRIO, separado do da busca (`MessageBubble.tsx:178` —
+`data-keyboard-selected`/`aria-current` + anel `ring-primary`), repassado pela área
+(`ChatMessagesArea.tsx:457`) e o hook é chamado pelo painel vivo em `ChatPanel.tsx:407`, que
+também rola até a mensagem selecionada e liga o `r` ao mesmo handler de responder da bolha.
+Reação (`e`) segue sem caminho programático: o seletor de emoji do balão só abre por hover
+(`MessageReactions.tsx:330`, estado interno do `QuickReactionBar`).
+
 ### Sobras justificadas (mantidas, não excluídas)
 
 | Arquivo | Motivo para não ligar |
@@ -55,7 +66,6 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 | `inbox/AIToolsPopover.tsx` | Duplicado de ponta a ponta pelo `AiTab`, que monta as mesmas duas ferramentas (`ObjectionDetector` + `UniversityHelp`). Ligar criaria dois caminhos para o mesmo recurso. |
 | `dashboard/DraggableWidgetContainer.tsx` | Variante de layout do dashboard que exige `renderWidget` central; a Visão Geral atual é organizada por `DashboardZone` com componentes por zona. Trocar o layout é mudança de arquitetura (regra 8), não limpeza. |
 | `effects/ParallaxContainer.tsx`, `effects/ScrollEffects.tsx`, `effects/EasterEggs.tsx` | Biblioteca de efeitos decorativos de marketing; nenhuma tela operacional pede parallax/magnetic. Ligar seria churn visual sem requisito. |
-| `hooks/chat/useChatKeyboardNavigation.ts` | Navegação por teclado nas mensagens pronta e testada, mas depende de destaque de "mensagem selecionada" na lista para ser honesta (`r` responderia a uma mensagem invisível). Pendência de UI, registrada em `_ordem.md`. |
 | `hooks/ui/useParallax.ts`, `a11y/a11yHooks.tsx` (parte sem consumo) | Utilidades públicas com teste próprio; `SkipLinks`/`LiveRegion` já têm equivalente em `components/ui`. |
 | `hooks/chat/useMessageStatus.ts` | Realtime de `messages.status`/`status_updated_at` com teste próprio, mas sem tela: o status já chega no objeto `Message` e a bolha desenha por `MessageStatusIcon` (`MessageBubble.tsx:396`), com o realtime do inbox invalidando a query. Ligar criaria a segunda fonte para o mesmo estado. |
 | `hooks/ui/usePrefetchOnHover.ts` | Desligado de propósito: o teste `layout/__tests__/SidebarNavItem.prefetch.test.tsx` prova que o item de menu **não** deve disparar `prefetchQuery` (6 das 8 chaves não existiam). O prefetch que funciona é de chunk, em `components/performance/hotRoutePrefetch.ts`. |

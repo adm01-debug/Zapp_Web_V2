@@ -31,6 +31,7 @@ import { estadoDeEnvio, type EstadoDeEnvio } from './chat/messageSendTimeline';
 import { SendErrorBanner } from './chat/SendErrorBanner';
 import { UnconfirmedMessagesPanel } from './chat/UnconfirmedMessagesPanel';
 import { useChatPanelHandlers } from './chat/useChatPanelHandlers';
+import { useChatKeyboardNavigation } from '@/hooks/chat/useChatKeyboardNavigation';
 import type { TransferTargetType } from './TransferDialog';
 import { fillQuickReplyVariables } from './template-utils';
 import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
@@ -394,6 +395,28 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
     return () => chatNavigation.registerScrollToMessage(null);
   }, [chatNavigation, handleOpenMessageFromFiles]);
 
+  // C16 — navegação por teclado nas mensagens (j/k, ↑/↓, Home/End, R, /, Esc).
+  // O destaque da mensagem selecionada é PRÓPRIO (`selectedMessageId` → `data-keyboard-selected`
+  // no balão): reaproveitar `highlightedMessageIds`/`activeHighlightId` colidiria com a busca.
+  // Desligada com qualquer diálogo aberto — overlay aberto é dono do teclado — e sem mensagens.
+  const algumDialogoAberto = useMemo(() => Object.values(dialogs).some(Boolean), [dialogs]);
+  const handleReplyToIndex = useCallback((index: number) => {
+    const alvo = messages[index];
+    if (alvo) handlers.handleReplyToMessage(alvo);
+  }, [messages, handlers]);
+  const { selectedMessageIndex } = useChatKeyboardNavigation({
+    messagesCount: messages.length,
+    enabled: messages.length > 0 && !algumDialogoAberto,
+    onReplyToMessage: handleReplyToIndex,
+    inputRef: handlers.inputRef,
+  });
+  const selectedMessageId = selectedMessageIndex === null ? null : messages[selectedMessageIndex]?.id ?? null;
+  // Selecionar sem rolar até a mensagem deixaria o anel fora da tela (o motivo pelo qual
+  // o recurso ficou desligado). Usa o mesmo scroll do painel.
+  useEffect(() => {
+    if (selectedMessageId) handleScrollToMessage(selectedMessageId);
+  }, [selectedMessageId, handleScrollToMessage]);
+
   // Pílulas de entrega: rolar até a primeira mensagem do estado e realçar com anel por 1,2 s.
   // O realce e PROPRIO (`deliveryFocusId`) e visual: nunca toca no realce da busca
   // (`highlightedMessageIds`/`activeHighlightId`) — a area recebe a uniao dos dois.
@@ -547,7 +570,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
           conversationId={conversation.id} contactJid={contactJid} contactAvatar={contactAvatar}
           onSpeak={speak} onStop={stop} onReply={handlers.handleReplyToMessage} onForward={handlers.handleForwardMessage} onCopy={handlers.handleCopyMessage}
           onScrollToMessage={handleScrollToMessage} onInteractiveButtonClick={handlers.handleInteractiveButtonClick} onInteractiveListItemClick={handlers.handleInteractiveListItemClick} onEditStart={handlers.handleEditStart}
-          highlightedMessageIds={realceCombinado} activeHighlightId={ativoCombinado} searchQuery={searchQuery}
+          highlightedMessageIds={realceCombinado} activeHighlightId={ativoCombinado} selectedMessageId={selectedMessageId} searchQuery={searchQuery}
           hasOlderMessages={hasOlderMessages} loadingOlderMessages={loadingOlderMessages} onLoadOlderMessages={onLoadOlderMessages} />
 
         <ChatQuickRepliesPopover show={dialogs.quickReplies} replies={filteredQuickReplies} onSelect={handleQuickReply} onClose={() => closeDialog('quickReplies')} />

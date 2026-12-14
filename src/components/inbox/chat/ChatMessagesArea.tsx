@@ -48,6 +48,11 @@ interface ChatMessagesAreaProps {
   onEditStart?: (message: Message) => void;
   highlightedMessageIds?: Set<string>;
   activeHighlightId?: string | null;
+  /**
+   * C16: mensagem selecionada pela navegação por teclado. Repassada ao balão como destaque
+   * PRÓPRIO — nunca reaproveita o par de destaque da busca.
+   */
+  selectedMessageId?: string | null;
   searchQuery?: string;
   /**
    * R2-INB-004: existe historico anterior ainda nao carregado? Quando `true`, a
@@ -104,7 +109,7 @@ function isNearBottom(el: HTMLElement): boolean {
 export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessagesAreaProps>(({ 
   messages, isContactTyping, isColleagueTyping = false, typingUserName, ttsLoading, ttsPlaying, ttsMessageId,
   instanceName, conversationId, contactJid, contactAvatar, onSpeak, onStop, onReply, onForward, onCopy,
-  onScrollToMessage, onInteractiveButtonClick, onInteractiveListItemClick, onEditStart, highlightedMessageIds, activeHighlightId, searchQuery,
+  onScrollToMessage, onInteractiveButtonClick, onInteractiveListItemClick, onEditStart, highlightedMessageIds, activeHighlightId, selectedMessageId, searchQuery,
   hasOlderMessages, loadingOlderMessages, onLoadOlderMessages,
 }, ref) => {
   const queryClient = useQueryClient();
@@ -449,6 +454,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 ttsMessageId={ttsMessageId}
                 highlightedMessageIds={highlightedMessageIds}
                 activeHighlightId={activeHighlightId}
+                selectedMessageId={selectedMessageId}
                 searchQuery={searchQuery}
                 onSpeak={onSpeak}
                 onStop={onStop}
