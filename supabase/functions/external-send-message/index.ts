@@ -42,7 +42,7 @@ import { newCorrelationId, normalizePhone } from "../_shared/messaging/index.ts"
 
 type Project = (typeof PROJECTS)[number];
 
-const PROJECTS = ["promo_gifts", "promo_champions", "promo_zapp"] as const;
+const PROJECTS = ["promo_gifts", "promo_champions", "promo_zapp", "promo_supply"] as const;
 
 const AUDIENCES = ["collaborator", "group"] as const;
 type Audience = (typeof AUDIENCES)[number];
@@ -151,6 +151,8 @@ interface RecipientRow {
   ref: string;
   destination: string;
   instanceId: string | null;
+  /** Conexao do Zapp dona do destino; sem ela nao existe conversa para espelhar. */
+  connectionId?: string | null;
 }
 
 /**
@@ -406,6 +408,15 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
       delivered += 1;
       results.push({ ref: target.ref, status: "sent", message_id: result.messageId ?? null });
       await completeAttempt(supabase, claim, { status: "sent", provider_message_id: result.messageId ?? null });
+      await mirrorToInbox(supabase, {
+        audience,
+        connectionId: target.connectionId ?? null,
+        destination: target.destination,
+        kind,
+        text,
+        mediaUrl,
+        messageId: result.messageId ?? null,
+      });
     } else {
       const code = result.error ?? "provider_rejected";
       results.push({ ref: target.ref, status: "failed", error_code: code });
@@ -427,6 +438,78 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
     duplicate,
     results,
   }, 200, req);
+}
+
+interface MirrorCtx {
+  audience: Audience;
+  connectionId: string | null;
+  destination: string;
+  kind: OutboundKind;
+  text: string | null;
+  mediaUrl: string | null;
+  messageId: string | null;
+}
+
+/**
+ * Espelha a mensagem na conversa (`messages`) para aparecer na inbox do Zapp.
+ * So espelha destinatario que o Zapp conhece: sem vinculo nao ha conversa para
+ * exibir, e inventar contato aqui poluiria o CRM. A mensagem ja saiu -- falha
+ * aqui e log, nunca desfaz o envio.
+ */
+async function mirrorToInbox(supabase: SupabaseClient, m: MirrorCtx): Promise<void> {
+  if (m.connectionId === null) {
+    console.warn("[external-send-message] conexao fora do catalogo: historico nao espelhado", { ref: m.destination });
+    return;
+  }
+
+  const base: Record<string, unknown> = {
+    whatsapp_connection_id: m.connectionId,
+    content: m.text ?? "",
+    message_type: m.kind === "text" ? "text" : m.kind,
+    sender: "agent",
+    status: "sent",
+    is_read: true,
+    ...(m.messageId !== null ? { external_id: m.messageId } : {}),
+    ...(m.mediaUrl !== null ? { media_url: m.mediaUrl } : {}),
+  };
+
+  let row: Record<string, unknown>;
+  if (m.audience === "group") {
+    const { data } = await supabase
+      .from("whatsapp_groups")
+      .select("id")
+      .eq("group_id", m.destination)
+      .maybeSingle();
+    const groupId = typeof data?.id === "string" ? data.id : null;
+    if (groupId === null) {
+      console.warn("[external-send-message] grupo fora do catalogo: historico nao espelhado", { ref: m.destination });
+      return;
+    }
+    row = { ...base, whatsapp_group_id: groupId };
+  } else {
+    const contactId = await resolveContactId(supabase, m.destination);
+    if (contactId === null) {
+      console.warn("[external-send-message] contato fora do catalogo: historico nao espelhado", { ref: m.destination });
+      return;
+    }
+    row = { ...base, contact_id: contactId };
+  }
+
+  const { error } = await supabase.from("messages").insert(row);
+  if (error) console.error("[external-send-message] historico nao gravado:", error.message);
+}
+
+async function resolveContactId(supabase: SupabaseClient, destination: string): Promise<string | null> {
+  for (const column of ["phone", "phone_search_digits"]) {
+    const { data } = await supabase
+      .from("contacts")
+      .select("id")
+      .eq(column, destination)
+      .limit(1)
+      .maybeSingle();
+    if (typeof data?.id === "string") return data.id;
+  }
+  return null;
 }
 
 async function routedInstanceFor(
@@ -472,7 +555,7 @@ async function resolveCollaborators(
   if (emails.length > 0) {
     const { data, error } = await supabase
       .from("external_collaborators")
-      .select("email,wa_jid,phone_e164,instance_id")
+      .select("email,wa_jid,phone_e164,instance_id,whatsapp_connection_id")
       .eq("active", true)
       .in("email", emails);
     if (error) console.error("[external-send-message] colaboradores ilegiveis:", error.message);
@@ -481,7 +564,12 @@ async function resolveCollaborators(
       const raw = asString(row?.wa_jid, 120) ?? asString(row?.phone_e164, 40);
       const destination = raw === null ? null : destinationFor(raw);
       if (destination === null) continue;
-      out.push({ ref: email, destination, instanceId: asString(row?.instance_id, 120) });
+      out.push({
+        ref: email,
+        destination,
+        instanceId: asString(row?.instance_id, 120),
+        connectionId: asString(row?.whatsapp_connection_id, 60),
+      });
     }
   }
 
@@ -504,7 +592,7 @@ async function resolveGroups(
 
   const { data, error } = await supabase
     .from("external_groups")
-    .select("group_key,wa_jid,instance_id")
+    .select("group_key,wa_jid,instance_id,whatsapp_connection_id")
     .eq("project", project)
     .eq("active", true)
     .in("group_key", keys);
@@ -515,7 +603,12 @@ async function resolveGroups(
     const row = (data ?? []).find((r) => r.group_key === key);
     const jid = asString(row?.wa_jid, 120);
     if (jid === null || !jid.endsWith("@g.us")) continue;
-    out.push({ ref: key, destination: jid, instanceId: asString(row?.instance_id, 120) });
+    out.push({
+      ref: key,
+      destination: jid,
+      instanceId: asString(row?.instance_id, 120),
+      connectionId: asString(row?.whatsapp_connection_id, 60),
+    });
     resolved.add(key);
   }
 
@@ -551,6 +644,7 @@ async function resolveGroups(
       ref: key,
       destination: jid,
       instanceId: connectionId === null ? null : instanceByConnection.get(connectionId) ?? null,
+      connectionId,
     });
   }
   return out;
