@@ -3,7 +3,9 @@
 // indicador de foco (`focus-visible:` / `focus:`) na mesma classe remove o foco
 // visivel do teclado. Baseline e ratchet, como o a11y-button-name.
 //
-// Fora do escopo: `src/components/ui/**` (shadcn, camada de primitivos) e testes.
+// Fora do escopo: `src/components/ui/**` (shadcn, camada de primitivos), os testes e
+// `src/vendor/**` (copia congelada de terceiro: `scripts/ci/promo-tarefas-vendor.unit.mjs`
+// proibe edicao local, entao a correcao de foco do vendor tem de ir pelo upstream).
 //
 // Usage: node scripts/ci/a11y-focus-outline-ratchet.mjs [--update-baseline]
 
@@ -31,6 +33,7 @@ export function normalizeWhitespace(value) {
 /** Arquivos fora do escopo do guard. */
 export function isOutOfScope(relPath) {
   if (relPath.startsWith("src/components/ui/")) return true;
+  if (relPath.startsWith("src/vendor/")) return true;
   if (relPath.includes("__tests__/")) return true;
   return !/\.(?:tsx|jsx)$/u.test(relPath);
 }

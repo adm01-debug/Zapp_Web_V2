@@ -54,9 +54,12 @@ Escopo do card conferido item a item em 14/12/2026 (as 7 fatias L6–L30 sao o m
 - **Guard de outline (o item que faltava)**: criado `scripts/ci/a11y-focus-outline-ratchet.mjs` com
   baseline `scripts/ci/a11y-focus-outline-baseline.json` (0 violacoes) e teste
   `a11y-focus-outline-ratchet.unit.mjs` (9 casos), que entra no CI pela descoberta automatica de
-  `scripts/ci/*.unit.mjs` em `.github/workflows/ci.yml:169`. No caminho, 5 elementos interativos
-  estavam sem foco visivel e foram corrigidos: `ChatInputArea.tsx` (textarea e borda do composer),
-  `TalkXTemplateEditor.tsx` (campo de peso e textarea da variante), `QuickAdd.tsx` (campo de captura)
-  e `ContactCombobox.tsx` (botao do contato).
+  `scripts/ci/*.unit.mjs` em `.github/workflows/ci.yml:169`. Tres elementos interativos estavam sem
+  foco visivel e foram corrigidos: `ChatInputArea.tsx` (textarea e borda do composer) e
+  `TalkXTemplateEditor.tsx` (campo de peso e textarea da variante). O guard deixou `src/vendor/**`
+  fora do escopo de proposito: `QuickAdd.tsx` (campo de captura) e `ContactCombobox.tsx` (botao do
+  contato) tambem estao sem foco visivel, mas sao copia congelada de `promo-tarefas` e a trava
+  `scripts/ci/promo-tarefas-vendor.unit.mjs` (RB-007/DD-88) proibe edicao local, entao a correcao
+  desses dois tem de subir pelo repositorio de origem do vendor.
 
 Nenhuma view perdeu funcionalidade; nenhum elemento mudou de comportamento fora do foco.
