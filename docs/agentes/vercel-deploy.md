@@ -54,3 +54,31 @@ vermelho dele é sintoma, não regressão. Destrava em https://vercel.com/teams/
 2. Remover 17 vars de integração morta + 5 chaves de servidor + `VITE_*` não lidas.
 3. Pausar e apagar o projeto legado `zapp-web`.
 4. Trocar `FALLBACK_ORIGIN` para o domínio próprio 7 dias depois do DNS estabilizar.
+
+### Diagnóstico de `DEPLOYMENT_PAUSED` (14/12/2026)
+
+Sintoma: `https://zapp-web-v2.vercel.app/` e `/version.json` respondem **HTTP 503**, e o workflow
+`front-release-targets.yml` reprova em toda `main` com `version.json HTTP 503`.
+
+Causa medida, não deduzida — o cabeçalho da resposta diz qual é o motivo:
+
+```
+$ curl -sD - -o /dev/null https://zapp-web-v2.vercel.app/version.json
+HTTP/2 503
+server: Vercel
+x-vercel-error: DEPLOYMENT_PAUSED
+```
+
+Corpo: `The deployment is currently unavailable` / `DEPLOYMENT_PAUSED`.
+
+`DEPLOYMENT_PAUSED` é pausa do **time** na Vercel (`tipromos-projects`, plano Hobby), não erro de
+código e não erro do build. Por isso:
+
+- nenhuma PR consegue deixar o check `Vercel` verde — não existe correção de código para isso;
+- a `main` serve código velho por mais que mergeie;
+- `front-release-targets` fica vermelho em todo push, o que dispara o `notifica-falha-main`.
+
+**O que destrava:** ação na conta Vercel (retomar o deploy pausado / ajustar o limite do plano), feita
+pelo dono. Não há token Vercel nas credenciais do projeto, então não dá para resolver por API daqui.
+Enquanto isso, todo PR sai com `Vercel` vermelho herdado: ele não é requisito de merge e não deve ser
+tratado como regressão da PR.
