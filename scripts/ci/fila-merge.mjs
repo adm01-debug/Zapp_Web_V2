@@ -100,15 +100,20 @@ export function mapNoPr(no) {
 
 // Le todas as PRs abertas com base na main, uma pagina por chamada.
 // `executar` e injetavel para teste; em producao e o `execComRetry`.
-export function listarPrs(repo, executar = execComRetry) {
+export function listarPrs(repo, executar = null) {
   const [owner, name] = String(repo).split('/');
   if (!owner || !name) throw new Error(`fila-merge: repositorio invalido "${repo}"`);
+  // `resolverExecutavel` so roda em producao: quando o teste injeta `executar`
+  // nao ha `gh` no PATH e resolver antes da chamada quebrava a suite.
+  const paginar = executar
+    ? (args) => executar(null, args, { encoding: 'utf8' })
+    : (args) => execComRetry(resolverExecutavel('gh'), args, { encoding: 'utf8' });
   const saida = [];
   let cursor = null;
   for (;;) {
     const args = ['api', 'graphql', '-f', `query=${CONSULTA_PRS}`, '-f', `owner=${owner}`, '-f', `name=${name}`];
     if (cursor) args.push('-f', `cursor=${cursor}`);
-    const bruto = executar(resolverExecutavel('gh'), args, { encoding: 'utf8' });
+    const bruto = paginar(args);
     const pagina = JSON.parse(bruto)?.data?.repository?.pullRequests;
     if (!pagina) throw new Error('fila-merge: resposta do GraphQL sem pullRequests');
     for (const no of pagina.nodes ?? []) saida.push(mapNoPr(no));
