@@ -102,3 +102,11 @@ verify_jwt = true
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
+
+# INT-ZAPP-001: canal oficial de mensagens internas para sistemas do ecossistema
+# (Promo Supply, Singu, etc.). Quem chama e outro servico, sem sessao Supabase, com
+# x-cron-secret/EXTERNAL_SEND_SECRET -- a funcao confere o segredo por conta propria e
+# responde 503 quando nenhum esta configurado (fail-closed), entao o gate do gateway
+# fica desligado de proposito.
+[functions.external-send-message]
+verify_jwt = false
