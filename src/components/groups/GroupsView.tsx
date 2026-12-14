@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { FloatingParticles } from '@/components/dashboard/FloatingParticles';
 import { AuroraBorealis } from '@/components/effects/AuroraBorealis';
@@ -29,18 +29,22 @@ import { Textarea } from '@/components/ui/textarea';
 import { useGroupsManager, GROUP_CATEGORIES } from '@/hooks/chat/useGroupsManager';
 import { GroupEphemeralDialog, JoinGroupByInviteDialog } from './GroupEvolutionDialogs';
 import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
+import { lerBroadcastPendente } from '@/lib/broadcastPendente';
 
 export function GroupsView() {
+  // Lido do link externo antes dos outros estados: define a seleção inicial dos
+  // grupos e o texto do broadcast.
+  const [pedidoDoLink] = useState(() => lerBroadcastPendente());
   const {
     groups, connections, search, setSearch, categoryFilter, setCategoryFilter,
     isLoading, isSyncing, selectedGroups, filteredGroups,
     handleAutoSync, handleAddGroup, handleDeleteGroup, handleBroadcast,
     toggleGroupSelection, selectGroup, selectAllGroups, handleCategoryChange, getConnectionName,
-  } = useGroupsManager();
+  } = useGroupsManager(pedidoDoLink?.grupos);
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [isBroadcastOpen, setIsBroadcastOpen] = useState(false);
-  const [broadcastMessage, setBroadcastMessage] = useState('');
+  const [isBroadcastOpen, setIsBroadcastOpen] = useState(() => Boolean(pedidoDoLink));
+  const [broadcastMessage, setBroadcastMessage] = useState(() => pedidoDoLink?.texto ?? '');
   const [isSending, setIsSending] = useState(false);
   const [isJoinOpen, setIsJoinOpen] = useState(false);
   const [ephemeralGroup, setEphemeralGroup] = useState<{ instanceName: string; groupJid: string; groupName: string } | null>(null);
@@ -49,6 +53,20 @@ export function GroupsView() {
   const [newGroup, setNewGroup] = useState({
     name: '', group_id: '', description: '', whatsapp_connection_id: '', category: '',
   });
+
+  // Pedido vindo de link externo (`?view=groups&grupos=&texto=`): a seleção dos
+  // grupos entra como estado inicial do hook; o diálogo de broadcast já nasce
+  // aberto com o texto do emissor. Se os grupos sumiram, avisa em vez de abrir
+  // um broadcast para ninguém.
+  const avisoGruposRef = useRef(false);
+  useEffect(() => {
+    if (avisoGruposRef.current || !pedidoDoLink) return;
+    if (isLoading || groups.length === 0) return;
+    avisoGruposRef.current = true;
+    if (!groups.some((g) => pedidoDoLink.grupos.includes(g.id))) {
+      toast.error('Os grupos do link não estão mais disponíveis.');
+    }
+  }, [groups, isLoading, pedidoDoLink]);
 
   const onAddGroup = async () => {
     const success = await handleAddGroup(newGroup);
