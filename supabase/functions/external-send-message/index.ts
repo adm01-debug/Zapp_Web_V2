@@ -37,13 +37,8 @@ import {
 } from "../_shared/validation.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
-import {
-  newCorrelationId,
-  normalizePhone,
-  send,
-  type MessageKind,
-  type SendResult,
-} from "../_shared/messaging/index.ts";
+import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
+import { newCorrelationId, normalizePhone } from "../_shared/messaging/index.ts";
 
 type Project = (typeof PROJECTS)[number];
 
@@ -72,7 +67,9 @@ export interface RecipientInput {
 }
 
 export interface SendPayload {
-  action?: "send" | "upsert_collaborator" | "upsert_group" | "list";
+  action?: "send" | "sync_collaborators" | "upsert_group" | "list";
+  /** Espelho do DP (evento colaborador.*): action `sync_collaborators`. */
+  collaborators?: MirrorInput[];
   project?: string;
   audience?: string;
   text?: string;
@@ -86,31 +83,25 @@ export interface SendPayload {
   metadata?: Record<string, unknown>;
 }
 
-export type AuthzResult =
-  | { ok: true; via: "secret" | "service_role" }
-  | { ok: false; status: number; message: string };
+export type AuthzResult = { ok: true } | { ok: false; status: number; message: string };
 
 /**
- * Gate unico de entrada. `EXTERNAL_SEND_SECRET` e o segredo que os outros
- * projetos recebem; `CRON_SECRET` fica aceito para os jobs internos do Zapp.
- * Segredos curtos sao ignorados de proposito: um segredo vazio/trivial nao pode
- * transformar a edge num relay aberto de WhatsApp.
+ * Gate unico de entrada. Para outro sistema, o unico segredo e
+ * `EXTERNAL_SEND_SECRET`: `CRON_SECRET` e a `service_role` sao credenciais
+ * internas do Zapp e nao devem virar credencial distribuida. Segredos curtos
+ * sao ignorados de proposito: um segredo vazio/trivial transformaria a edge num
+ * relay aberto de WhatsApp.
  */
 export function authorize(req: Request, secrets: string[] = [
   Deno.env.get("EXTERNAL_SEND_SECRET") ?? "",
-  Deno.env.get("CRON_SECRET") ?? "",
-], serviceKey: string = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""): AuthzResult {
+]): AuthzResult {
   const usable = secrets.filter((s) => s.length >= 16);
+  if (usable.length === 0) {
+    return { ok: false, status: 503, message: "canal nao configurado: EXTERNAL_SEND_SECRET ausente" };
+  }
   const provided = req.headers.get("x-cron-secret") ?? "";
   if (provided.length > 0 && usable.some((s) => timingSafeStringEqual(provided, s))) {
-    return { ok: true, via: "secret" };
-  }
-  const bearer = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-  if (bearer.length > 0 && serviceKey.length >= 16 && timingSafeStringEqual(bearer, serviceKey)) {
-    return { ok: true, via: "service_role" };
-  }
-  if (usable.length === 0 && serviceKey.length < 16) {
-    return { ok: false, status: 503, message: "canal nao configurado: EXTERNAL_SEND_SECRET ausente" };
+    return { ok: true };
   }
   return { ok: false, status: 401, message: "nao autorizado" };
 }
@@ -145,7 +136,10 @@ export function destinationFor(raw: string): string | null {
   return isDeliverableNumber(normalized) ? normalized : null;
 }
 
-function kindForMedia(media: NonNullable<SendPayload["media"]>): MessageKind {
+/** Tipos que este canal envia. Espelha o que a porta dos sistemas aceita. */
+export type OutboundKind = "text" | "image" | "video" | "audio" | "document";
+
+function kindForMedia(media: NonNullable<SendPayload["media"]>): OutboundKind {
   const stated = asString(media.mimetype, 120)?.toLowerCase() ?? "";
   if (stated.startsWith("image/")) return "image";
   if (stated.startsWith("video/")) return "video";
@@ -218,7 +212,7 @@ async function handleRequest(req: Request): Promise<Response> {
 
   try {
     const action = asString(payload.action, 40) ?? "send";
-    if (action === "upsert_collaborator") return await upsertCollaborator(payload, supabase, req);
+    if (action === "sync_collaborators") return await syncCollaborators(payload, supabase, req);
     if (action === "upsert_group") return await upsertGroup(payload, supabase, req);
     if (action === "list") return await listIdentities(payload, supabase, req);
     if (action !== "send") return errorResponse(`action desconhecida: ${action}`, 400, req);
@@ -276,6 +270,63 @@ async function defaultInstanceFor(supabase: SupabaseClient): Promise<string | nu
   return asString(data?.instance_id, 120);
 }
 
+export interface TransportResult {
+  ok: boolean;
+  messageId?: string;
+  error?: string;
+}
+
+/**
+ * Caminho unico de envio. Usa `evoFetch` — o mesmo tradutor v2->GO e a mesma
+ * regra de token de conexao que a porta dos sistemas usa na edge
+ * `integration-messages` (#4018, que consolidou a #4014). Nao existe chamada
+ * propria a Evolution aqui: mudanca de transporte se faz nos dois de uma vez.
+ */
+export async function sendThroughTransport(input: {
+  kind: OutboundKind;
+  to: string;
+  instanceId: string;
+  text?: string;
+  mediaUrl?: string;
+  mimetype?: string | null;
+  fileName?: string | null;
+  evolutionUrl: string;
+  evolutionKey: string;
+  instanceToken?: string;
+  fetcher?: (url: string, options: RequestInit) => Promise<Response>;
+}): Promise<TransportResult> {
+  const path = input.kind === "text" ? "/message/sendText" : "/message/sendMedia";
+  const body: Record<string, unknown> = input.kind === "text"
+    ? { number: input.to, text: input.text ?? "" }
+    : {
+      number: input.to,
+      mediatype: input.kind,
+      media: input.mediaUrl ?? "",
+      ...(input.mimetype ? { mimetype: input.mimetype } : {}),
+      ...(input.text ? { caption: input.text } : {}),
+      ...(input.fileName ? { fileName: input.fileName } : {}),
+    };
+  const response = await evoFetch(
+    input.evolutionUrl,
+    input.evolutionKey,
+    `${path}/${input.instanceId}`,
+    body,
+    input.fetcher ?? ((u, o) => fetch(u, o)),
+    "POST",
+    undefined,
+    input.instanceToken,
+  );
+  const raw = await response.text().catch(() => "");
+  if (!response.ok) return { ok: false, error: `provider_${response.status}` };
+  let parsed: unknown;
+  try {
+    parsed = raw.length > 0 ? JSON.parse(raw) : undefined;
+  } catch {
+    parsed = undefined;
+  }
+  return { ok: true, messageId: extractMessageId(parsed) };
+}
+
 async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response> {
   const { supabase, req } = ctx;
   const project = parseProject(payload.project);
@@ -295,15 +346,14 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
 
   const targets = audience === "group"
     ? await resolveGroups(supabase, project, payload)
-    : await resolveCollaborators(supabase, project, payload);
+    : await resolveCollaborators(supabase, payload);
 
   if (targets.length === 0) return errorResponse("nenhum destinatario resolvido", 400, req);
   if (targets.length > MAX_RECIPIENTS) {
     return errorResponse(`no maximo ${MAX_RECIPIENTS} destinatarios por chamada`, 400, req);
   }
 
-  const kind: MessageKind = mediaUrl === null ? "text" : kindForMedia(payload.media ?? {});
-  const flavor = (Deno.env.get("EVOLUTION_API_FLAVOR") ?? "go") as "go" | "v2";
+  const kind: OutboundKind = mediaUrl === null ? "text" : kindForMedia(payload.media ?? {});
 
   const results: Array<Record<string, unknown>> = [];
   let delivered = 0;
@@ -330,26 +380,20 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
       continue;
     }
 
-    const item = {
-      kind,
-      to: target.destination,
-      instanceId,
-      ...(text !== null ? { text } : {}),
-      ...(mediaUrl !== null ? { mediaUrl } : {}),
-      ...(asString(payload.media?.fileName, 255) !== null
-        ? { fileName: asString(payload.media?.fileName, 255) as string }
-        : {}),
-    };
-
-    let result: SendResult;
+    let result: TransportResult;
     try {
       const instanceToken = await resolveInstanceToken(supabase, instanceId);
-      result = await send(item, {
-        fetch: (u, o) => fetch(u, o),
+      result = await sendThroughTransport({
+        kind,
+        to: target.destination,
+        instanceId,
+        ...(text !== null ? { text } : {}),
+        ...(mediaUrl !== null ? { mediaUrl } : {}),
+        mimetype: asString(payload.media?.mimetype, 120),
+        fileName: asString(payload.media?.fileName, 255),
         evolutionUrl: ctx.evolutionUrl,
         evolutionKey: ctx.evolutionKey,
         instanceToken: instanceToken ?? undefined,
-        flavor,
       });
     } catch (err) {
       const code = err instanceof Error && "code" in err ? String((err as { code: unknown }).code) : "send_failed";
@@ -408,7 +452,6 @@ async function routedInstanceFor(
 
 async function resolveCollaborators(
   supabase: SupabaseClient,
-  project: Project,
   payload: SendPayload,
 ): Promise<RecipientRow[]> {
   const inputs = Array.isArray(payload.recipients) ? payload.recipients : [];
@@ -430,7 +473,6 @@ async function resolveCollaborators(
     const { data, error } = await supabase
       .from("external_collaborators")
       .select("email,wa_jid,phone_e164,instance_id")
-      .eq("project", project)
       .eq("active", true)
       .in("email", emails);
     if (error) console.error("[external-send-message] colaboradores ilegiveis:", error.message);
@@ -575,38 +617,87 @@ async function recordAttempt(supabase: SupabaseClient, row: AttemptRow & {
   if (error) console.error("[external-send-message] tentativa nao registrada:", error.message);
 }
 
-async function upsertCollaborator(
+export interface MirrorInput {
+  dp_colaborador_id?: unknown;
+  email?: unknown;
+  full_name?: unknown;
+  phone?: unknown;
+  wa_jid?: unknown;
+  instance_id?: unknown;
+  active?: unknown;
+}
+
+export interface MirrorRow {
+  dp_colaborador_id: string;
+  email: string;
+  full_name: string | null;
+  phone_e164: string | null;
+  wa_jid: string | null;
+  instance_id: string | null;
+  active: boolean;
+  source: "departamento_pessoal";
+  synced_at: string;
+}
+
+/**
+ * Linha do espelho a partir do evento do Departamento Pessoal
+ * (`colaborador.criado/atualizado/desligado`). Colaborador e dado do DP (DD-03):
+ * o Zapp nao cadastra ninguem, so espelha. `desligado` chega como active=false e
+ * nada e apagado. Sem telefone valido a linha entra sem numero e nao recebe.
+ */
+export function mirrorRowFrom(input: MirrorInput, now: string): MirrorRow | null {
+  const dpId = asString(input.dp_colaborador_id, 80);
+  const email = asString(input.email, 254)?.toLowerCase() ?? null;
+  if (dpId === null || email === null) return null;
+  const rawPhone = asString(input.phone, 40);
+  const normalized = rawPhone === null ? null : normalizePhone(rawPhone);
+  const jid = asString(input.wa_jid, 120);
+  return {
+    dp_colaborador_id: dpId,
+    email,
+    full_name: asString(input.full_name, 160),
+    phone_e164: normalized !== null && isDeliverableNumber(normalized) ? normalized : null,
+    wa_jid: jid !== null && jid.endsWith("@s.whatsapp.net") ? jid : null,
+    instance_id: asString(input.instance_id, 120),
+    active: input.active !== false,
+    source: "departamento_pessoal",
+    synced_at: now,
+  };
+}
+
+const MAX_MIRROR_ROWS = 200;
+
+/**
+ * Unica porta de escrita do colaborador: espelho do DP. Nao existe cadastro
+ * manual no Zapp (o dono do dado e o DP), por isso a acao nao aceita `project`.
+ */
+async function syncCollaborators(
   payload: SendPayload,
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
-  const project = parseProject(payload.project);
-  if (project === null) return errorResponse("project invalido", 400, req);
-  const email = asString((payload as Record<string, unknown>).email, 254)?.toLowerCase() ?? null;
-  if (email === null) return errorResponse("email obrigatorio", 400, req);
-
-  const rawPhone = asString((payload as Record<string, unknown>).phone, 40);
-  const phone = rawPhone === null ? null : normalizePhone(rawPhone);
-  if (rawPhone !== null && (phone === null || !isDeliverableNumber(phone))) {
-    return errorResponse("telefone invalido", 400, req);
+  const inputs = Array.isArray(payload.collaborators) ? payload.collaborators : [];
+  if (inputs.length === 0) return errorResponse("collaborators obrigatorio", 400, req);
+  if (inputs.length > MAX_MIRROR_ROWS) {
+    return errorResponse(`no maximo ${MAX_MIRROR_ROWS} colaboradores por chamada`, 400, req);
   }
-
+  const now = new Date().toISOString();
+  const rows = inputs
+    .map((item) => mirrorRowFrom(item ?? {}, now))
+    .filter((row): row is MirrorRow => row !== null);
+  if (rows.length === 0) {
+    return errorResponse("nenhuma linha valida: dp_colaborador_id e email sao obrigatorios", 400, req);
+  }
   const { data, error } = await supabase
     .from("external_collaborators")
-    .upsert({
-      project,
-      email,
-      full_name: asString((payload as Record<string, unknown>).full_name, 160),
-      phone_e164: phone,
-      wa_jid: asString((payload as Record<string, unknown>).wa_jid, 120),
-      instance_id: asString((payload as Record<string, unknown>).instance_id, 120),
-      active: (payload as Record<string, unknown>).active !== false,
-      updated_at: new Date().toISOString(),
-    }, { onConflict: "project,email" })
-    .select("project,email,full_name,phone_e164,wa_jid,instance_id,active")
-    .single();
-  if (error) return errorResponse(`nao foi possivel gravar: ${error.message}`, 400, req);
-  return jsonResponse({ ok: true, collaborator: data }, 200, req);
+    .upsert(rows, { onConflict: "dp_colaborador_id" })
+    .select("dp_colaborador_id,email,active,phone_e164");
+  if (error) return errorResponse(`nao foi possivel espelhar: ${error.message}`, 400, req);
+  return jsonResponse({
+    ok: true,
+    mirrored: (data ?? []).length,
+    skipped: inputs.length - rows.length,
+  }, 200, req);
 }
 
 async function upsertGroup(
@@ -652,8 +743,7 @@ async function listIdentities(
   const [collaborators, groups] = await Promise.all([
     supabase
       .from("external_collaborators")
-      .select("email,full_name,phone_e164,wa_jid,instance_id,active")
-      .eq("project", project)
+      .select("dp_colaborador_id,email,full_name,phone_e164,wa_jid,instance_id,active,synced_at")
       .order("email"),
     supabase
       .from("external_groups")

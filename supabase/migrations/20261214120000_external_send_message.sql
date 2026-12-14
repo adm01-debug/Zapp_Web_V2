@@ -4,28 +4,41 @@
 -- Bitrix24 e essa ponte esta morta. O WhatsApp do Zapp Web e o canal real da
 -- empresa, para pessoa e para grupo de trabalho.
 --
--- Estas tabelas sao o endereco do canal:
---   external_collaborators    -> quem recebe (e-mail + telefone/JID + instancia)
---   external_groups           -> grupo de trabalho da Promo (JID @g.us)
+-- Estas tabelas sao o ENDERECO do canal; o transporte e a edge
+-- `integration-messages` (#4018), que e a porta unica do ecossistema:
+--   external_collaborators    -> espelho do colaborador (dono do dado: DP)
+--   external_groups           -> apelido de grupo de trabalho (JID @g.us)
 --   external_channel_routing  -> qual instancia atende cada projeto/audiencia
 --   external_message_log      -> auditoria + idempotencia do envio
 --
 -- Sem telefone cadastrado a linha existe mas nao recebe: o envio pula. Nunca
 -- inferir numero a partir de e-mail.
 
+-- Espelho do Departamento Pessoal (DD-03), nao cadastro do Zapp. A chave e o id
+-- do colaborador no DP e a linha e escrita pela rota `sync_collaborators` a
+-- partir dos eventos colaborador.criado/atualizado/desligado. Desligado no DP =
+-- `active = false` aqui; nada e apagado.
+--
+-- Sem INSERT de dados pessoais nesta migration: o repositorio e publico e o
+-- colaborador e dado do DP, nao do codigo.
 CREATE TABLE IF NOT EXISTS public.external_collaborators (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp')),
+  dp_colaborador_id text NOT NULL,
   email text NOT NULL,
   full_name text,
   phone_e164 text CHECK (phone_e164 IS NULL OR phone_e164 ~ '^[0-9]{12,15}$'),
   wa_jid text,
   instance_id text,
   active boolean NOT NULL DEFAULT true,
+  source text NOT NULL DEFAULT 'departamento_pessoal',
+  synced_at timestamptz NOT NULL DEFAULT now(),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT external_collaborators_project_email_key UNIQUE (project, email)
+  CONSTRAINT external_collaborators_dp_id_key UNIQUE (dp_colaborador_id)
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS external_collaborators_email_key
+  ON public.external_collaborators (lower(email));
 
 CREATE TABLE IF NOT EXISTS public.external_groups (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -84,50 +97,50 @@ ALTER TABLE public.external_groups ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.external_channel_routing ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.external_message_log ENABLE ROW LEVEL SECURITY;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_collaborators TO authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_groups TO authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_channel_routing TO authenticated;
+-- A tela le o endereco; so grupo e rota sao editaveis, e por admin. Colaborador
+-- e espelho (quem escreve e a rota `sync_collaborators`, com service_role) e o
+-- log e auditoria: nenhum dos dois e editavel a mao.
+-- DELETE nao existe para authenticated em nenhuma tabela: desligar = active=false.
+GRANT SELECT ON public.external_collaborators TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.external_groups TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.external_channel_routing TO authenticated;
 GRANT SELECT ON public.external_message_log TO authenticated;
 GRANT ALL ON public.external_collaborators TO service_role;
 GRANT ALL ON public.external_groups TO service_role;
 GRANT ALL ON public.external_channel_routing TO service_role;
 GRANT ALL ON public.external_message_log TO service_role;
 
--- Só admin/supervisor administra o endereco do canal.
-CREATE POLICY external_collaborators_admin_all ON public.external_collaborators
-  FOR ALL TO authenticated
-  USING (public.is_admin_or_supervisor(auth.uid()))
-  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
-
-CREATE POLICY external_groups_admin_all ON public.external_groups
-  FOR ALL TO authenticated
-  USING (public.is_admin_or_supervisor(auth.uid()))
-  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
-
-CREATE POLICY external_channel_routing_admin_all ON public.external_channel_routing
-  FOR ALL TO authenticated
-  USING (public.is_admin_or_supervisor(auth.uid()))
-  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
-
--- Log é escrito pela edge (service_role). Admin lê, ninguém reescreve.
-CREATE POLICY external_message_log_admin_read ON public.external_message_log
+CREATE POLICY external_collaborators_admin_read ON public.external_collaborators
   FOR SELECT TO authenticated
   USING (public.is_admin_or_supervisor(auth.uid()));
 
--- Endereco conhecido dos colaboradores do CRM Promo Champions (nome + e-mail).
--- Telefone entra depois, por upsert na edge: sem numero a linha existe mas nao
--- recebe, que e o estado correto enquanto o dado nao chega.
-INSERT INTO public.external_collaborators (project, email, full_name, active)
-VALUES
-  ('promo_champions', 'adm01@promobrindes.com.br',     'Administrador',  true),
-  ('promo_champions', 'andriele@promobrindes.com.br',  'Andriele',       true),
-  ('promo_champions', 'comercial09@promobrindes.com.br','Leandro',       true),
-  ('promo_champions', 'danyelle@promobrindes.com.br',  'Danyelle',       true),
-  ('promo_champions', 'gabryelly@promobrindes.com.br', 'Gabryelly',      true),
-  ('promo_champions', 'guilherme@promobrindes.com.br', 'Guilherme',      true),
-  ('promo_champions', 'henrique@promobrindes.com.br',  'Henrique',       true),
-  ('promo_champions', 'leticia@promobrindes.com.br',   'Leticia',        true),
-  ('promo_champions', 'sirlei@promobrindes.com.br',    'Sirlei',         true),
-  ('promo_champions', 'ti@promobrindes.com.br',        'TI',             true),
-  ('promo_champions', 'vanessa@promobrindes.com.br',   'Vanessa',        true)
-ON CONFLICT (project, email) DO NOTHING;
+CREATE POLICY external_groups_admin_read ON public.external_groups
+  FOR SELECT TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()));
+
+CREATE POLICY external_groups_admin_insert ON public.external_groups
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+
+CREATE POLICY external_groups_admin_update ON public.external_groups
+  FOR UPDATE TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+
+CREATE POLICY external_channel_routing_admin_read ON public.external_channel_routing
+  FOR SELECT TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()));
+
+CREATE POLICY external_channel_routing_admin_insert ON public.external_channel_routing
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+
+CREATE POLICY external_channel_routing_admin_update ON public.external_channel_routing
+  FOR UPDATE TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+
+-- Log e escrito pela edge (service_role). Admin le; ninguem reescreve.
+CREATE POLICY external_message_log_admin_read ON public.external_message_log
+  FOR SELECT TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()));
