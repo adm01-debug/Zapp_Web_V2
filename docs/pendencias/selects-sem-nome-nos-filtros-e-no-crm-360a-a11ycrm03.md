@@ -1,6 +1,6 @@
 # A11Y-CRM-03 — Selects sem nome nos filtros e no CRM 360°
 
-- **Estado**: ✅ JÁ PRONTO (29/11/2026)
+- **Estado**: ENTREGUE — ✅ JÁ PRONTO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.11 Auditorias Y14 (a11y), Y24 (RLS) e W4 (performance) — sem correção versionada
 
@@ -53,3 +53,7 @@ Nenhuma registrada.
 
 - aria-label
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado JA PRONTO e campo Falta sem lacuna. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.

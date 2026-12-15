@@ -1,6 +1,6 @@
 # TC-38 — Sair/remover membro com promoção de dono
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3515
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3515
   - `useLeaveConversation` troca o DELETE direto pela RPC `leave_team_group` (promove o membro mais antigo quando sai o último dono; exclui o grupo quando sai o único membro), com toast de cada desfecho e erros nomeados em PT-BR. A remoção já usava `remove_team_member`.
   - UI: "Sair do grupo" aparece também para o criador (header e `GroupManagementDialog`), com aviso de promoção/exclusão na confirmação; dono promovido (member_role owner, não criador) pode remover membros. Renomear segue só do criador (RLS de UPDATE exige `created_by`).
   - Fora: rename pelo dono promovido (exige mudar a policy `team_conversations_update_own` — DDL); `created_by` continua apontando para o criador que saiu. Não verificado em produção com clique real.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Último owner + promoção
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3515) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3515

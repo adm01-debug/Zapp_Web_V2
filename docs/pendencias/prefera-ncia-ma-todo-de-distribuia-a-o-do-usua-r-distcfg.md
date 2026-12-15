@@ -1,6 +1,6 @@
 # DIST-CFG — Preferência "método de distribuição" do usuário
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3522
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3522
   - O método de distribuição passou a ser escolhido por fila (Criar fila e Editar fila/Configurar): Menos ocupado, Rodízio ou Por habilidade, gravado em `queues.distribution`, que o banco já aplicava em `queue_pick_agent`.
   - A preferência por usuário `auto_assignment_method` (sem efeito) saiu de `useUserSettings`; a coluna continua no banco, sem DDL. "Aleatório" não existe no CHECK e não foi oferecido.
   - Fora: o item L-10 (mesma preferência) não foi marcado aqui; a coluna órfã em `user_settings` fica para quando houver migration de limpeza.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - round-robin/aleatório/menor carga (COMPLETE_SYSTEM_FEATURES.md:435 diz ✅)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3522) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3522
