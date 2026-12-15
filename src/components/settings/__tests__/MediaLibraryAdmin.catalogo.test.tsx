@@ -53,6 +53,8 @@ const h = vi.hoisted(() => {
 
     const q: Record<string, unknown> = {
       select: () => q,
+      // ZAPP-14: a listagem filtra `archived_at IS NULL` antes de ordenar.
+      is: () => q,
       order: (column: string, opts?: { ascending?: boolean }) => {
         orders.push({ column, ascending: opts?.ascending ?? true });
         return q;
