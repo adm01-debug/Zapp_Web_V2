@@ -1,7 +1,6 @@
 # E08 — Política de merge / enforce_admins
 
-- **Estado**: DIVERGENTE
-- **Em andamento**: PR #3925 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: ENTREGUE — política aplicada e conferida na API do GitHub
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.2 PLANO_MELHORIAS_50_ETAPAS_2026-09-20 e PLANO_CORRECOES_50_ETAPAS_2026-09-16
 

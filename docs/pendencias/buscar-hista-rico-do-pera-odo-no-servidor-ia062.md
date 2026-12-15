@@ -42,5 +42,23 @@ Nenhuma registrada.
 - Mensagens do período resolvidas no servidor com paginação
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- origem 3942 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
-<!-- origem 3942 --> - **Falta**: (revisto 10/12/2026) As duas primeiras lentes resistiram (depois de corrigir um falso negativo por clone shallow): PR #3493 merged_at=2026-12-01T06:17:13Z, base=main, merge_commit 676f3154bf... — `git merge-base --is-ancestor` confirma SIM contra origin/main (HEAD atual dee4d1fe92, após `git fetch…
+## Fechamento (13/12/2026)
+
+Confirmado no código atual: `_shared/ai-conversation-pipeline.ts:82-89` (`resolvePeriodSince`,
+marcado IA-062) e `loadPeriodMessages` paginado por RLS; `ai-conversation-analysis/index.ts:49`
+usa o recorte do servidor; `AIConversationAssistant.tsx:123` envia só `periodStart`/`periodDays`.
+Nada pendente neste item.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3853 --> - **Estado**: ENTREGUE (revisto em 10/12/2026)
+<!-- origem 3853 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- origem 3853 --> - **Nota**: PR #3493 mergeada (`676f3154bfdd`, `merged=true`), commit ancestral de `origin/main`.
+<!-- origem 3853 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+<!-- origem 3970 --> - **Em andamento**: PR #3848 + PR #3853 + PR #3902 (trata deste item; conferir o estado antes de refazer)
+<!-- origem main --> - **Estado**: IMPLEMENTADO (conferido em 15/12/2026)
+<!-- origem main --> - **Falta**: — (conferido em 15/12/2026; nada pendente — ver "Conferência de 15/12/2026")
+<!-- origem main --> ## Conferência de 15/12/2026
+<!-- origem main --> - PR #3493 mergeou em main (`merge_commit 676f3154bf`, `git merge-base --is-ancestor` = true).
+<!-- origem main --> - Substância: `src/components/inbox/ai-tools/periodCutoff.ts`, `src/components/inbox/AIConversationAssistant.tsx:72` (o servidor é quem lê o histórico do período).
+<!-- origem main --> - `npx vitest run src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx` → 8/8 pass, incluindo o `describe` "histórico do período no servidor (IA-062)" (15/12/2026).

@@ -11282,6 +11282,7 @@
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
     },
     {
+<<<<<<< HEAD
       "id": "legacy-4290a87a47bd1bef",
       "kind": "legacy",
       "files": [
@@ -11290,11 +11291,25 @@
       "manual": [
         "sh",
         "scripts/db-audit/ct086-contact-trash.test.sh"
+=======
+      "id": "legacy-590540655caabee0",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+>>>>>>> b6ad0175b3a (feat(db): reconstruir RPCs de departamento com contrato provado)
       ],
       "triggers": [
         "manual"
       ],
+<<<<<<< HEAD
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+=======
+      "reason": "Prova a RPC departamento_reconstruivel contra Postgres descartavel (exige Docker, fora da CI). Acompanha a migration supabase/migrations/20261214090000_rpc_departamento_reconstruivel.sql."
+>>>>>>> b6ad0175b3a (feat(db): reconstruir RPCs de departamento com contrato provado)
     }
   ],
   "ci": [

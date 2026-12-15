@@ -1,7 +1,6 @@
 # DASH-087 — Endurecer alterações
 
-- **Estado**: PARCIAL
-- **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: ENTREGUE (12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

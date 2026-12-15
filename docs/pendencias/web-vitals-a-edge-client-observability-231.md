@@ -58,4 +58,4 @@ O card pede "coleta real com fonte unica" e aponta "edge de coleta" como falta. 
 Itens 033/231/SL-230 sao o mesmo achado (duplicados); fechados juntos.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Estado**: PARCIAL

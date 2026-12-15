@@ -1,7 +1,6 @@
 # E05 — Zero issues de alerta
 
 - **Estado**: PARCIAL
-- **Em andamento**: PR #3820 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 

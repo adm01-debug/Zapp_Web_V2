@@ -1,7 +1,6 @@
 # X082 — Painel lateral (3 números, dica do dia)
 
-- **Estado**: PARCIAL
-- **Em andamento**: PR #3863 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: ENTREGUE (reverificado em 12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.8 Talk X — Fase 7 · Visão geral (X077–X082: 0 concluídos)
 

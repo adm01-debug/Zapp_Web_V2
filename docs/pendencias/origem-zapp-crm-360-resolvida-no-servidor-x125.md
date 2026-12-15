@@ -67,6 +67,14 @@ X036, X038
 - **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
-<!-- origem 3942 --> - **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
+<!-- origem 3844 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3844 --> - **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
+<!-- origem 3849 --> - **Estado**: ENTREGUE (verificado em produção em 12/12/2026)
+<!-- origem 3849 --> - **Promovida e conferida em produção (12/12/2026)**: `talkx_crm360_contact_count`, `talkx_crm360_contact_ids` e `talkx_crm360_contact_eligible` existem em `pg_proc` com `prosecdef=true`; migration `20261205181000_x125_origem_crm360_no_servidor.sql` em `origin/main`. O item fecha.
+<!-- origem 3902 --> - **Estado**: ENTREGUE (código em `main`, RPCs em produção — conferido em 13/12/2026)
+<!-- origem 3902 --> - **Produção (13/12/2026)**: as 4 funções existem em `tnnnlkbymytvtqngbbqh` —
+<!-- origem 3902 -->   `talkx_crm360_contact_count()`, `talkx_crm360_contact_ids(p_limit,p_after)`,
+<!-- origem 3902 -->   `talkx_crm360_contact_eligible(p_contact_id p)` e `snapshot_talkx_campaign_audience(p_campaign_id,p_expected_revision)`.
+<!-- origem 3902 -->   Universo real hoje: **1 contato elegível** em `crm_contact_links` — o card fica habilitado, o volume
+<!-- origem 3902 -->   baixo é ausência de vinculação de CRM, não falha da cadeia UI→RPC.
 <!-- origem 3970 --> - **Em andamento**: PR #3849 + PR #3902 (trata deste item; conferir o estado antes de refazer)
