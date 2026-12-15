@@ -612,8 +612,13 @@ async function resolveGroups(
   if (error) console.error("[external-send-message] grupos ilegiveis:", error.message);
 
   const resolved = new Set<string>();
+  const rowByKey = new Map<string, NonNullable<typeof data>[number]>();
+  for (const r of data ?? []) {
+    const registro = asString(r.group_key, 80);
+    if (registro !== null && !rowByKey.has(registro)) rowByKey.set(registro, r);
+  }
   for (const key of keys) {
-    const row = (data ?? []).find((r) => r.group_key === key);
+    const row = rowByKey.get(key);
     const jid = asString(row?.wa_jid, 120);
     if (jid === null || !jid.endsWith("@g.us")) continue;
     out.push({
@@ -648,8 +653,14 @@ async function resolveGroups(
     instanceByConnectionFor(conns ?? []).forEach((v, k) => instanceByConnection.set(k, v));
   }
 
+  const rowByName = new Map<string, (typeof rows)[number]>();
+  for (const g of rows) {
+    const nome = asString(g.name, 200);
+    if (nome !== null && !rowByName.has(nome)) rowByName.set(nome, g);
+  }
+
   for (const key of missing) {
-    const group = rows.find((g) => asString(g.name, 200) === key);
+    const group = rowByName.get(key);
     const jid = asString(group?.group_id, 120);
     if (jid === null) continue;
     const connectionId = asString(group?.whatsapp_connection_id, 60);
@@ -818,8 +829,8 @@ async function upsertGroup(
   const groupKey = asString(record.group_key, 80);
   const displayName = asString(record.display_name, 160);
   const jid = asString(record.wa_jid, 120);
-  if (groupKey === null) return errorResponse("group_key obrigatorio", 400, req);
-  if (displayName === null) return errorResponse("display_name obrigatorio", 400, req);
+  if (!groupKey) return errorResponse("group_key obrigatorio", 400, req);
+  if (!displayName) return errorResponse("display_name obrigatorio", 400, req);
   if (jid === null || !jid.endsWith("@g.us")) return errorResponse("wa_jid deve terminar em @g.us", 400, req);
 
   const { data, error } = await supabase
