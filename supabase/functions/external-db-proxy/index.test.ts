@@ -20,6 +20,7 @@
 //   deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/external-db-proxy/index.test.ts
 
 import { handleExternalDbProxy } from "./index.ts";
+import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 const SUPABASE_URL = "https://local.supabase.test";
 const ANON_KEY = "anon-test-key";
@@ -240,5 +241,85 @@ Deno.test("SEC-EDGE_FUNCTIONS-02: admin atualiza a quarentena como antes", async
     }
   } finally {
     stub.restore();
+  }
+});
+
+// ─── Auditoria §2.7, ZAPP-09 — teto de leitura por chamada ────────────────
+// Sem teto fixo, `limit` ia até 500 e `offset` era infinito: paginando,
+// evolua-se a `evolution_contacts`/`evolution_messages` INTEIRAS por uma
+// rota só. Aqui o teto vira observável: a URL do PostgREST externo mostra a
+// janela efetiva e o offset alto é recusado antes de qualquer consulta.
+
+function adminRole(): Route {
+  return () => jsonResponse(true);
+}
+
+function urlsRange(url: string): { offset: number; end: number } | null {
+  const limit = /[?&]limit=(\d+)/.exec(url);
+  const range = /[?&]offset=(\d+)/.exec(url);
+  if (!limit) return null;
+  return { offset: range ? Number(range[1]) : 0, end: (range ? Number(range[1]) : 0) + Number(limit[1]) - 1 };
+}
+
+Deno.test("ZAPP-09: limit acima do teto é reduzido a 100 linhas, não recusado", async () => {
+  configureEnv();
+  const fetch = installFetch(adminRole(), () => jsonResponse([]));
+  try {
+    const { status } = await callHandler({ table: "evolution_contacts", limit: 500 });
+    assertEquals(status, 200);
+    const janela = urlsRange(fetch.externalUrls[0]);
+    assert(janela !== null, "a consulta externa precisa carregar a janela");
+    assertEquals(janela!.end - janela!.offset + 1, 100);
+  } finally {
+    fetch.restore();
+  }
+});
+
+Deno.test("ZAPP-09: sem limit, o padrão é 50 linhas", async () => {
+  configureEnv();
+  const fetch = installFetch(adminRole(), () => jsonResponse([]));
+  try {
+    await callHandler({ table: "evolution_messages" });
+    const janela = urlsRange(fetch.externalUrls[0]);
+    assertEquals(janela!.end - janela!.offset + 1, 50);
+  } finally {
+    fetch.restore();
+  }
+});
+
+Deno.test("ZAPP-09: offset acima da janela de 1000 é recusado SEM tocar o banco externo", async () => {
+  configureEnv();
+  const fetch = installFetch(adminRole(), () => jsonResponse([]));
+  try {
+    const { status, body } = await callHandler({ table: "evolution_contacts", offset: 1001, limit: 100 });
+    assertEquals(status, 400);
+    assert(body.error !== undefined);
+    assertEquals(fetch.externalUrls, []);
+  } finally {
+    fetch.restore();
+  }
+});
+
+Deno.test("ZAPP-09: offset dentro da janela é respeitado", async () => {
+  configureEnv();
+  const fetch = installFetch(adminRole(), () => jsonResponse([]));
+  try {
+    await callHandler({ table: "evolution_contacts", offset: 1000, limit: 100 });
+    const janela = urlsRange(fetch.externalUrls[0]);
+    assertEquals(janela, { offset: 1000, end: 1099 });
+  } finally {
+    fetch.restore();
+  }
+});
+
+Deno.test("ZAPP-09: select com coluna fora de identificador simples é recusado", async () => {
+  configureEnv();
+  const fetch = installFetch(adminRole(), () => jsonResponse([]));
+  try {
+    const { status } = await callHandler({ table: "evolution_contacts", select: "id, nome; drop table x" });
+    assertEquals(status, 400);
+    assertEquals(fetch.externalUrls, []);
+  } finally {
+    fetch.restore();
   }
 });
