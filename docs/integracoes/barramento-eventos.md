@@ -47,7 +47,7 @@ segredo no cabecalho, nao por JWT do Supabase).
 
 ## Cron
 
-`20261219140000_INTEG_cron_eventos_despachante.sql` agenda o despachante a cada
+`20261219180000_integ_cron_eventos_despachante.sql` agenda o despachante a cada
 minuto (`cron.schedule`), com o segredo gerado em `vault.secrets`
 (`eventos_despachante_cron_secret`) e a anon key de `zapp_anon_key`. Em banco sem
 `pg_cron`/`pg_net` a migration apenas emite NOTICE e nao agendada nada.
@@ -62,10 +62,10 @@ Qualquer erro dentro do gatilho fica capturado (`when others then raise warning`
 
 ## Migrations
 
-- `20261219120000_promo_eventos.sql` ? kit (copia literal, nao editar)
-- `20261219130000_INTEG_zapp_publica_cliente_respondeu.sql`
-- `20261219140000_INTEG_cron_eventos_despachante.sql`
-- `20261219150000_INTEG_zapp_publica_sinalizou_fechamento.sql`
+- `20261219160000_promo_eventos_barramento.sql` ? kit (copia literal, nao editar)
+- `20261219170000_integ_zapp_publica_cliente_respondeu.sql`
+- `20261219180000_integ_cron_eventos_despachante.sql`
+- `20261219190000_integ_zapp_publica_sinalizou_fechamento.sql`
 
 ## Verificacao
 

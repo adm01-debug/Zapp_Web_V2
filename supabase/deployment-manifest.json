@@ -401,8 +401,8 @@
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-      "bytes": 12551,
-      "sha256": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5"
+      "bytes": 12616,
+      "sha256": "4f90e36c6af6bd39ae03ca1c4167d5f313f23890d7fe135b462e542b11c946b7"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/http.ts",
@@ -766,13 +766,13 @@
     },
     {
       "path": "supabase/functions/eventos-despachante/index.ts",
-      "bytes": 1259,
-      "sha256": "d9bfb8731a141e9a1aded417c4ff0c321e9ad5a3ab32eea23a38adf03a51a0e2"
+      "bytes": 1264,
+      "sha256": "5e8ab4b69d2000d3842505a0983c51f0308441cd0ad0eec39f1bb1396d958848"
     },
     {
       "path": "supabase/functions/eventos-inbox/index.ts",
-      "bytes": 2149,
-      "sha256": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
+      "bytes": 2154,
+      "sha256": "4993c428e5c8c4f985c2afc06319be34025278fb5dfa6b6fd4c85ab4d24dac74"
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
@@ -2245,7 +2245,7 @@
       "name": "eventos-despachante",
       "entrypoint": "supabase/functions/eventos-despachante/index.ts",
       "verify_jwt": false,
-      "source_sha256": "d3f04146f09c46473cb6a7f9e55a994fc9c0f4053eb11f376f4aa4a82716660c",
+      "source_sha256": "808efb289e24edf5c7d0e64e4774f1bddc5293813aa1afbcab0fbba4ac684b86",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2260,7 +2260,7 @@
       "name": "eventos-inbox",
       "entrypoint": "supabase/functions/eventos-inbox/index.ts",
       "verify_jwt": false,
-      "source_sha256": "596e2630301e35c9c48f47a9674cd659570ce4b9e6cbbbf66da0266ed3eb7fe9",
+      "source_sha256": "1690af7f67b9ae4d0c622cdac4d4c3f24fdfdb145cfa2d779b3ca57141a867d2",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -3246,5 +3246,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d2675aa39fafe4738a6b44774dfb6c05dfb9b5b02c4f5d723d153584c505b4a1"
+  "manifest_sha256": "949c8211dbc75dc10f199266c64712d421a636fa8cadf95a4c732f365aabf815"
 }
