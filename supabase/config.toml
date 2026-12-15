@@ -14,6 +14,12 @@ verify_jwt = false
 [functions.gmail-webhook]
 verify_jwt = false
 
+# zapp-notify: recado de maquina (outro sistema) ao colaborador ou ao grupo de
+# trabalho. Autenticacao propria por `x-zapp-notify-secret`, entao nao tem JWT
+# do Supabase para mandar — mesma classe dos webhooks acima.
+[functions.zapp-notify]
+verify_jwt = false
+
 [functions.gmail-cron-sync]
 verify_jwt = false
 
