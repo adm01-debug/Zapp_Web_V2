@@ -18,7 +18,6 @@ const h = vi.hoisted(() => ({
   selectOrder: vi.fn(),
   update: vi.fn(),
   eq: vi.fn(),
-  updateIs: vi.fn(),
   channel: vi.fn(),
   removeChannel: vi.fn(),
   toast: vi.fn(),
@@ -68,13 +67,17 @@ const configurarSupabase = () => {
   h.from.mockImplementation(() => ({
     // Audit ZAPP-15: a listagem filtra desativadas com `.is('removed_at', null)`.
     select: () => ({ is: () => ({ order: h.selectOrder }), order: h.selectOrder }),
-    update: (payload: unknown) => { h.update(payload); return { eq: () => ({ is: h.updateIs }) }; },
+    update: (payload: unknown) => { h.update(payload); return { eq: h.eq }; },
     delete: () => ({ eq: h.eq }),
   }));
   h.channel.mockReturnValue({ on: () => ({ subscribe: () => undefined }) });
   h.selectOrder.mockResolvedValue({ data: [A, B], error: null });
-  h.updateIs.mockResolvedValue({ error: null });
-  h.eq.mockResolvedValue({ error: null });
+  // `eq` serve as duas saídas: desconectar (`await ...eq(...)`) e desativar
+  // (`.eq(...).is('removed_at', null)`). Audit ZAPP-15.
+  h.eq.mockImplementation(() =>
+    Object.assign(Promise.resolve({ error: null }), { is: () => Promise.resolve({ error: null }) }),
+  );
+  // (resolução herdada removida: ela sobrescrevia o mockImplementation acima)
 };
 
 async function mount() {
