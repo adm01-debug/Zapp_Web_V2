@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1894f86edaf4f5c2bfddf9e20fa12fbd54a5dfd9",
+  "commit": "33fb4e5d58f6f0e3c56fc624113a31c401e236e2",
   "branch": "main",
-  "data_commit": "2026-12-15T11:43:02Z",
+  "data_commit": "2026-12-15T12:13:10Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "33fb4e5d",
+    "data": "2026-12-15",
+    "assunto": "docs(ledger): fecha E15 e F17 com prova conferida na main (#3959)"
+   },
    {
     "sha": "1894f86e",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "ee4e0fbb",
     "data": "2026-12-13",
     "assunto": "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)"
-   },
-   {
-    "sha": "2390d95e",
-    "data": "2026-12-13",
-    "assunto": "feat(inbox): avisa antes de reenviar documento do cliente (CV-110) (#3914)"
    }
   ],
   "arquivos_mudados_7d": 1633,
@@ -176,12 +176,12 @@
     "mudancas": 208
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 162
-   },
-   {
     "pasta": "src/components/contacts",
     "mudancas": 161
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 159
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",

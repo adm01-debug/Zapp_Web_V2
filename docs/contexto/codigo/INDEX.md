@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1894f86edaf4f5c2bfddf9e20fa12fbd54a5dfd9` (2026-12-15T11:43:02Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33fb4e5d58f6f0e3c56fc624113a31c401e236e2` (2026-12-15T12:13:10Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,14 +431,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102970 nós · 175430 arestas · 9182 comunidades · grafo do commit `1894f86e`
+- 102970 nós · 175430 arestas · 9182 comunidades · grafo do commit `33fb4e5d`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1576), react (1320), cn (942), vitest (791), ref_node_assert (687), @tanstack/react-query (640), useTeamChatPanel.ts (606), ExternalProductManagement.tsx (522), chat.ts (503), ref_node_fs (492), validation.ts (473)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (32)
-- docs/DB-INVENTORY.md (26)
+- docs/DB-INVENTORY.md (25)
 - docs/pendencias/_ordem.md (24)
 - docs/talkx/ESTADOS.md (24)
 - ESTADO.md (23)
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `33fb4e5d` docs(ledger): fecha E15 e F17 com prova conferida na main (#3959)
 - 2026-12-15 `1894f86e` ⬆️ ci: bump the codeql-action group across 1 directory with 3 updates (#3999)
 - 2026-12-15 `d7675dc1` test(db-guard): prova em banco a lixeira de contatos com o expurgo desligado (CT-086) (#4117)
 - 2026-12-15 `584d8a8f` fix(contatos): desliga o expurgo definitivo da lixeira de contatos (CT-086) (#4111)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `66a24aed` docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)
 - 2026-12-14 `407ae3b6` fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)
 - 2026-12-14 `507039c1` test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)
-- 2026-12-14 `a050fb12` feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

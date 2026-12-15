@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1894f86edaf4f5c2bfddf9e20fa12fbd54a5dfd9",
+  "sha": "33fb4e5d58f6f0e3c56fc624113a31c401e236e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 11:46 UTC",
+  "generated_at": "2026-12-15 12:23 UTC",
   "files_total": 15296,
   "code_files": 8767,
   "code_lines": 1324574
@@ -465718,10 +465718,17 @@
   }
  },
  "git": {
-  "sha": "1894f86edaf4f5c2bfddf9e20fa12fbd54a5dfd9",
+  "sha": "33fb4e5d58f6f0e3c56fc624113a31c401e236e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "33fb4e5d",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): fecha E15 e F17 com prova conferida na main (#3959)",
+    "files": []
+   },
    {
     "sha": "1894f86e",
     "date": "2026-12-15",
@@ -466575,15 +466582,6 @@
      "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
      "src/components/team-chat/useTeamChatPanel.ts",
      "src/hooks/team-chat/useTeamMessageSearch.ts"
-    ]
-   },
-   {
-    "sha": "54f3b43e",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "test(e2e): nomeia o componente no ruido de console do render (#3836)",
-    "files": [
-     "e2e/navegacao-modulos.spec.ts"
     ]
    }
   ],
