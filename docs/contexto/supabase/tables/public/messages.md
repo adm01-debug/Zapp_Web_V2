@@ -231,6 +231,7 @@ messages_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_cliente_respondeu_outbox | AFTER | INSERT | ROW | enabled | public.cliente_respondeu_outbox_enfileirar |
 | trg_conversation_reopen_on_inbound | AFTER | INSERT | ROW | enabled | public.handle_inbound_message_reopen |
 | trg_copilot_tick_on_contact_message | AFTER | INSERT | ROW | enabled | public.enqueue_copilot_tick_on_contact_message |
 | trg_gamification_on_message_sent | AFTER | INSERT OR UPDATE | ROW | enabled | public.handle_message_gamification |

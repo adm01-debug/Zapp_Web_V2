@@ -4,5 +4,7 @@ CREATE OR REPLACE FUNCTION public.contact_trash_purge_after(p_deleted_at timesta
  IMMUTABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
-  SELECT p_deleted_at + interval '30 days';
+  -- Expurgo desligado: não existe prazo. A função continua existindo porque
+  -- `contacts_trash` e telas antigas ainda a citam.
+  SELECT NULL::timestamptz;
 $function$

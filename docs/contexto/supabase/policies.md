@@ -97,6 +97,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.city_whitelist | Admins can manage city whitelist | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
 | public.client_wallet_rules | Admins can manage wallet rules | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.client_wallet_rules | Wallet rules visible to admins only | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
+| public.cliente_respondeu_endpoints | cliente_respondeu_endpoints_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.cliente_respondeu_outbox | cliente_respondeu_outbox_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.connection_alert_preferences | connection_alert_preferences_delete_own | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |  |
 | public.connection_alert_preferences | connection_alert_preferences_insert_own | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |
 | public.connection_alert_preferences | connection_alert_preferences_select_own | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid))` |  |

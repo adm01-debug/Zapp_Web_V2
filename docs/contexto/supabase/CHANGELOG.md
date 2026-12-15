@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 13:16 UTC
+
+- **colunas** adicionado (24): `public.cliente_respondeu_endpoints.ativo`, `public.cliente_respondeu_endpoints.created_at`, `public.cliente_respondeu_endpoints.id`, `public.cliente_respondeu_endpoints.segredo_vault_nome`, `public.cliente_respondeu_endpoints.sistema`, `public.cliente_respondeu_endpoints.updated_at`, `public.cliente_respondeu_endpoints.url`, `public.cliente_respondeu_outbox.canal`, `public.cliente_respondeu_outbox.created_at`, `public.cliente_respondeu_outbox.entregue_em`, `public.cliente_respondeu_outbox.esgotado_em`, `public.cliente_respondeu_outbox.gifts_orcamento_id`, `public.cliente_respondeu_outbox.id`, `public.cliente_respondeu_outbox.recebido_em`, `public.cliente_respondeu_outbox.singu_contato_id`, `public.cliente_respondeu_outbox.singu_empresa_id`, `public.cliente_respondeu_outbox.sistema`, `public.cliente_respondeu_outbox.status`, `public.cliente_respondeu_outbox.tentativas`, `public.cliente_respondeu_outbox.ultimo_erro`, `public.cliente_respondeu_outbox.ultimo_http_status`, `public.cliente_respondeu_outbox.zapp_conexao_id`, `public.cliente_respondeu_outbox.zapp_conversa_id`, `public.cliente_respondeu_outbox.zapp_mensagem_id`
+- **constraints** adicionado (7): `public.cliente_respondeu_endpoints.cliente_respondeu_endpoints_pkey`, `public.cliente_respondeu_endpoints.cliente_respondeu_endpoints_sistema_check`, `public.cliente_respondeu_endpoints.cliente_respondeu_endpoints_sistema_key`, `public.cliente_respondeu_endpoints.cliente_respondeu_endpoints_url_check`, `public.cliente_respondeu_outbox.cliente_respondeu_outbox_pkey`, `public.cliente_respondeu_outbox.cliente_respondeu_outbox_status_check`, `public.cliente_respondeu_outbox.cliente_respondeu_outbox_unique`
+- **functions** adicionado (3): `public.cliente_respondeu_outbox_enfileirar()`, `public.get_cliente_respondeu_outbox_drain_cron_secret()`, `public.get_cliente_respondeu_secret(p_nome text)`
+- **functions** alterado (5): `public.contact_trash_purge_after(p_deleted_at timestamp with time zone)`, `public.contacts_trash(p_search text, p_limit integer, p_offset integer)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.purge_contacts(p_ids uuid[])`, `public.restore_contacts(p_ids uuid[])`
+- **indexes** adicionado (6): `public.cliente_respondeu_endpoints_pkey`, `public.cliente_respondeu_endpoints_sistema_key`, `public.cliente_respondeu_outbox_pkey`, `public.cliente_respondeu_outbox_unique`, `public.idx_cliente_respondeu_outbox_mensagem`, `public.idx_cliente_respondeu_outbox_pendentes`
+- **policies (RLS)** adicionado (2): `public.cliente_respondeu_endpoints.cliente_respondeu_endpoints_service_role`, `public.cliente_respondeu_outbox.cliente_respondeu_outbox_service_role`
+- **tabelas** adicionado (2): `public.cliente_respondeu_endpoints`, `public.cliente_respondeu_outbox`
+- **triggers** adicionado (1): `public.messages.trg_cliente_respondeu_outbox`
+- **vault secrets (nomes)** adicionado (1): `cliente_respondeu_outbox_drain_cron_secret`
+
 ## 2026-12-15 11:17 UTC
 
 - **functions** alterado (7): `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid)`, `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid, p_visible_agent_ids uuid[], p_profile_id uuid, p_is_admin boolean)`, `public.contact_trash_purge_after(p_deleted_at timestamp with time zone)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.restore_contacts(p_ids uuid[])`

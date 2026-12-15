@@ -7,6 +7,7 @@
 | auto_close_conversations_cron_secret | Credencial de maquina do cron de auto-close-conversations (pg_cron -> edge, PK-22). Gerada in-db 2026-11-30. NUNCA logar. | 2026-12-06 00:49:03.474091+00:00 |
 | avatars_refresh_cron_secret | Credencial de maquina do cron avatars-refresh (pg_cron -> edge). Gerada in-db 2026-09-30. NUNCA logar. | 2026-09-30 19:08:33.596592+00:00 |
 | chatbot_engine_cron_secret | L-04 — credencial do cron chatbot-engine-resume (retomada de fluxos pausados em Aguardar) | 2026-12-12 11:30:54.988595+00:00 |
+| cliente_respondeu_outbox_drain_cron_secret |  | 2026-12-15 13:03:44.434220+00:00 |
 | connection_health_check_cron_secret | Credencial de maquina do cron connection-health-check (pg_cron -> edge). Gerada in-db 2026-09-30. NUNCA logar. | 2026-09-30 19:08:33.596592+00:00 |
 | crm_sync_outbox_cron_secret | CRON_SECRET compartilhado das edges; validado por crm-integration (index.ts:451-452). Registrado 2026-12-07. | 2026-12-07 12:39:25.435085+00:00 |
 | crm_sync_outbox_url | Endpoint da edge crm-integration chamado por trigger_crm_sync_outbox com action=processOutbox. Registrado 2026-12-07. | 2026-12-07 12:39:30.928205+00:00 |

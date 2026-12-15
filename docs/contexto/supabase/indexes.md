@@ -153,6 +153,12 @@ Uso e tamanho em `stats.md`.
 | public.client_wallet_rules | client_wallet_rules_pkey | btree | id | sim | sim |  |
 | public.client_wallet_rules | idx_client_wallet_rules_agent_id | btree | agent_id | não | sim |  |
 | public.client_wallet_rules | idx_client_wallet_rules_whatsapp_connection_id | btree | whatsapp_connection_id | não | sim |  |
+| public.cliente_respondeu_endpoints | cliente_respondeu_endpoints_pkey | btree | id | sim | sim |  |
+| public.cliente_respondeu_endpoints | cliente_respondeu_endpoints_sistema_key | btree | sistema | sim | sim |  |
+| public.cliente_respondeu_outbox | cliente_respondeu_outbox_pkey | btree | id | sim | sim |  |
+| public.cliente_respondeu_outbox | cliente_respondeu_outbox_unique | btree | zapp_mensagem_id, sistema | sim | sim |  |
+| public.cliente_respondeu_outbox | idx_cliente_respondeu_outbox_mensagem | btree | zapp_mensagem_id | não | sim |  |
+| public.cliente_respondeu_outbox | idx_cliente_respondeu_outbox_pendentes | btree | status, created_at | não | sim | `(status = 'pendente'::text)` |
 | public.connection_alert_preferences | connection_alert_preferences_pkey | btree | id | sim | sim |  |
 | public.connection_alert_preferences | connection_alert_preferences_user_id_key | btree | user_id | sim | sim |  |
 | public.connection_health_logs | connection_health_logs_pkey | btree | id | sim | sim |  |

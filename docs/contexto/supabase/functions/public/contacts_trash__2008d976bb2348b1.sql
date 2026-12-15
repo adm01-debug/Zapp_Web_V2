@@ -18,7 +18,12 @@ BEGIN
          c.company,
          c.deleted_at,
          public.contact_trash_purge_after(c.deleted_at) AS purge_after,
-         GREATEST(0, ceil(extract(epoch FROM (public.contact_trash_purge_after(c.deleted_at) - now())) / 86400))::integer AS days_left
+         -- Expurgo desligado: NULL em vez de 0, para nenhum cliente calcular
+         -- "faltam 0 dias" e oferecer apagar de vez.
+         CASE
+           WHEN public.contact_trash_purge_after(c.deleted_at) IS NULL THEN NULL
+           ELSE GREATEST(0, ceil(extract(epoch FROM (public.contact_trash_purge_after(c.deleted_at) - now())) / 86400))::integer
+         END AS days_left
     FROM public.contacts c
    WHERE c.deleted_at IS NOT NULL
      AND public.can_edit_contact(
