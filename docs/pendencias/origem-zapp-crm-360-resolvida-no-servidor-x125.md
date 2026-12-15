@@ -75,3 +75,9 @@ X036, X038
 - [r4062]   de `talkx_crm360_contact_count` (com a origem na `queryKey`), em vez de "é".
 - **Estado**: ENTREGUE (código em `main`, RPCs em produção — conferido em 13/12/2026)  <!-- r4080 -->
 - **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…  <!-- r4080 -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3942 --> - **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
+<!-- origem 3942 --> - **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
+<!-- origem 3970 --> - **Em andamento**: PR #3849 + PR #3902 (trata deste item; conferir o estado antes de refazer)

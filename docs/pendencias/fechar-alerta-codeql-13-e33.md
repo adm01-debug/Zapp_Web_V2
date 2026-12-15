@@ -1,6 +1,7 @@
 # E33 — Fechar alerta CodeQL #13
 
 - **Estado**: DIVERGENTE
+- **Em andamento**: PR #3911 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 

@@ -61,3 +61,8 @@ e hook com teste já em `main`. Nada pendente neste item.
 <!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
 - **Estado**: ENTREGUE (verificado no código em 13/12/2026)  <!-- r4080 -->
 - **Falta**: (revisto 10/12/2026) As duas primeiras lentes NÃO refutam (RPC está em main — PR #3441 merged=true, merged_at 2026-11-28, base.ref=main, merge_commit f5373f7c76; confirmado em produção via db_query: proc existe, prosecdef=true, anon_can_exec=false, auth_can_exec=true; hook e UI realmente ligados —…  <!-- r4080 -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3942 --> - **Falta**: (revisto 10/12/2026) As duas primeiras lentes NÃO refutam (RPC está em main — PR #3441 merged=true, merged_at 2026-11-28, base.ref=main, merge_commit f5373f7c76; confirmado em produção via db_query: proc existe, prosecdef=true, anon_can_exec=false, auth_can_exec=true; hook e UI realmente ligados —…
+<!-- origem 3970 --> - **Em andamento**: PR #3849 + PR #3902 (trata deste item; conferir o estado antes de refazer)

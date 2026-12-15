@@ -48,3 +48,13 @@ Nenhuma registrada.
 
 <!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
 - **Estado**: PARCIAL  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3970 --> - **Em andamento**: PR #3884 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3982 --> - **Estado**: ✅ IMPLEMENTADO (14/12/2026)
+<!-- origem 3982 --> ## Verifica??o ? 14/12/2026
+<!-- origem 3982 --> Resolvido pela PR #3774, j? mergeada:
+<!-- origem 3982 --> - `gh pr view 3774` ? `MERGED` em `2026-12-10T09:53:44Z`.
+<!-- origem 3982 --> - `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql` est? em `origin/main` (confirmado por `git ls-tree -r origin/main`).
+<!-- origem 3982 --> - Guard citado no card (`scripts/ci/`) acompanha a migration na mesma PR.

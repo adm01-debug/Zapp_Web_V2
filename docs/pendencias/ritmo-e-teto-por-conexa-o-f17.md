@@ -44,3 +44,8 @@ Nenhuma registrada.
 <!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
 - **Falta**: Contar multiplix_delivery_items  <!-- main -->
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Falta**: Contar multiplix_delivery_items
+<!-- origem 3942 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3970 --> - **Em andamento**: PR #3959 (trata deste item; conferir o estado antes de refazer)

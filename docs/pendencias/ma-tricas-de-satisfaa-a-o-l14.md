@@ -43,3 +43,6 @@ L-12
 
 <!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
 - **Falta**: só ligar a coleta (reverificado 12/12/2026 — a tela `SatisfactionMetrics.tsx` está pronta ponta a ponta, sem mock, e o upstream de L-12 **já está em produção**: crons `csat-dispatch-tick` e `csat-reply-capture-tick` ativos, trigger `trg_enqueue_csat_on_closure` ligado. O gap que resta é `csat_auto_config` vazia — decisão de custo do dono, não código. `csat_surveys` com 0 linhas é consequência direta disso. L-13 (NPS periódico) continua separado: não tem job/cron.)  <!-- r4037 -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3970 --> - **Em andamento**: PR #3879 + PR #3947 (trata deste item; conferir o estado antes de refazer)

@@ -1,6 +1,6 @@
 # X088 — Prévia fiel ao WhatsApp
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (14/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -38,3 +38,15 @@ X083
 
 - Mídia, interativo, tela cheia
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verifica??o ? 14/12/2026
+
+Crit?rio de aceite cumprido e conferido no c?digo de `origin/main`:
+
+- `src/components/talkx/TalkXMessagePreview.tsx` (475 linhas) ? o renderizador ?nico: cabe?alho "Online" (`:314-321`), bolha pr?pria para m?dia com `data-testid="talkx-preview-media-bubble"` (`:332`), texto em bolha `bg-whatsapp/10` com hora.
+- Dois usos no MESMO renderizador: "bolha" (cart?o de galeria/wizard/tela Agendada) e "moldura" (editor) ? `:356` e uso no `TalkXTemplateEditor.tsx:519`.
+- URL de m?dia resolvida por `useTalkXMediaUrl` (`:32`), n?o por URL fixa.
+- Vari?veis/al?neas compartilhadas com o envio real por `src/components/talkx/talkxInteractive.ts:10` (X096/X088/X064 usam a mesma fun??o).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL

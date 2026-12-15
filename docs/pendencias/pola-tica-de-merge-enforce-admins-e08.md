@@ -47,3 +47,9 @@ A auditoria de 12/10 marcava "leitura ao vivo 403" — o token usado não tinha 
 - **Estado**: DIVERGENTE  <!-- main -->
 - **Falta**: Marcar com evidência adm.  <!-- main -->
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: DIVERGENTE
+<!-- origem 3942 --> - **Falta**: Marcar com evidência adm.
+<!-- origem 3942 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3970 --> - **Em andamento**: PR #3925 (trata deste item; conferir o estado antes de refazer)

@@ -45,3 +45,6 @@ Nenhuma registrada.
 - Causa da #3639 rastreada: `apt-get update` do mirror `packages.microsoft.com` devolvendo **403** derrubava o passo "Preparar ferramentas TLS" antes de qualquer spec (runs 48941148835, 48909664603, 48898447704). Correção na PR #3867.
 - Rotação automática (fecha e reabre limpa após 20 comentários) implementada na PR #3820 (`fix(ci): rotaciona issue de falha-main após 20 comentários`), ainda não mergeada.
 - Continua **PARCIAL**.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3970 --> - **Em andamento**: PR #3820 (trata deste item; conferir o estado antes de refazer)

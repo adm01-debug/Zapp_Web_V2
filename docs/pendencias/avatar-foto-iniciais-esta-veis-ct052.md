@@ -49,3 +49,11 @@ Nenhuma registrada.
 - **Existe hoje** (evidência da auditoria): Avatar + iniciais existem  <!-- main -->
 - **Falta**: Cor estável por pessoa  <!-- main -->
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Planejado**: Cor estável
+<!-- origem 3942 --> - **Existe hoje** (evidência da auditoria): Avatar + iniciais existem
+<!-- origem 3942 --> - **Falta**: Cor estável por pessoa
+<!-- origem 3942 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3970 --> - **Em andamento**: PR #3853 + PR #3899 (trata deste item; conferir o estado antes de refazer)

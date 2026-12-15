@@ -1,6 +1,7 @@
 # SL-121 — PR Size Gate + Notify CI Failure
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3813 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 

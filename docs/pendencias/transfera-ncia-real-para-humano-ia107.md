@@ -116,3 +116,6 @@ Falta so o ajuste de negocio: qual fila cada conexao usa (tela `ChannelRoutingRu
 
 <!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
 - [r4062] if (payloadé.handled !== true || resposta.length === 0) return;   // transferencia descartada
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3970 --> - **Em andamento**: PR #3781 (trata deste item; conferir o estado antes de refazer)

@@ -47,3 +47,9 @@ Nenhuma registrada.
 - **Estado**: PARCIAL  <!-- main -->
 - **Falta**: Painel  <!-- main -->
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Falta**: Painel
+<!-- origem 3942 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3970 --> - **Em andamento**: PR #3853 (trata deste item; conferir o estado antes de refazer)

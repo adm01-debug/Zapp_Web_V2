@@ -49,3 +49,11 @@ Nenhuma registrada.
 - **Existe hoje** (evidência da auditoria): Construtor inline em TalkXSegments.tsx  <!-- main -->
 - **Falta**: Rota  <!-- main -->
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Planejado**: Rota própria
+<!-- origem 3942 --> - **Existe hoje** (evidência da auditoria): Construtor inline em TalkXSegments.tsx
+<!-- origem 3942 --> - **Falta**: Rota
+<!-- origem 3942 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3970 --> - **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)

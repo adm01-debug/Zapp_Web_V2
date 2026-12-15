@@ -63,3 +63,8 @@ Nenhuma registrada.
 <!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
 - **Estado**: PARCIAL  <!-- main -->
 - **Falta**: Conferência final  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Falta**: Conferência final
+<!-- origem 3970 --> - **Em andamento**: PR #3886 (trata deste item; conferir o estado antes de refazer)

@@ -1,6 +1,7 @@
 # E53 — Resumo de drift em 1 linha
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3885 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 

@@ -58,3 +58,22 @@ Nenhuma registrada.
 ## Dependências  <!-- main -->
 ## Critério de aceite  <!-- main -->
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).  <!-- main -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> # CT-112 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)
+<!-- origem 3942 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3942 --> - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
+<!-- origem 3942 --> ## Descrição e origem
+<!-- origem 3942 --> Documentos "Pedido ao Singu" (dados/filtros; área provisória).
+<!-- origem 3942 --> > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/04-contatos-crm-email.md` (3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)).
+<!-- origem 3942 --> - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
+<!-- origem 3942 --> - **Existe hoje** (evidência da auditoria): só citado no próprio plano
+<!-- origem 3942 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3942 --> banco, integrações, UI
+<!-- origem 3942 --> ## Regras de negócio aplicáveis
+<!-- origem 3942 --> Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
+<!-- origem 3942 --> Singu não sabe o que entregar → todo o bloco fica com nulos
+<!-- origem 3942 --> ## Dependências
+<!-- origem 3942 --> ## Critério de aceite
+<!-- origem 3942 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+<!-- origem 3970 --> - **Em andamento**: PR #3955 (trata deste item; conferir o estado antes de refazer)

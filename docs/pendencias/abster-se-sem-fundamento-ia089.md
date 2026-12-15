@@ -62,3 +62,8 @@ falha de busca (`reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo r
 - **Estado**: ENTREGUE (verificado no código em 13/12/2026)  <!-- r4080 -->
 - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).  <!-- r4080 -->
 - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.  <!-- r4080 -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3942 --> - **Falta**: (revisto 10/12/2026) PR #3486 realmente mergeou em main (merge_commit b5060e067, merged_at 2026-12-01T05:18:51Z, base.ref=main, `git merge-base --is-ancestor b5060e067 origin/main` = true, HEAD atual dee4d1fe92). As linhas citadas existem em main (index.ts:182 `{handled:false,…
+<!-- origem 3970 --> - **Em andamento**: PR #3843 + PR #3853 + PR #3902 (trata deste item; conferir o estado antes de refazer)

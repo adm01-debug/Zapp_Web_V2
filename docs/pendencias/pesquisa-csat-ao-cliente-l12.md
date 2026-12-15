@@ -73,3 +73,8 @@ cliente) e um ensaio com um contato de teste — decisão de negócio, não de c
 - [r4080]   Conferido no banco de **produção** (`tnnnlkbymytvtqngbbqh`, consultas de leitura em 12/12/2026): `cron.job` tem `csat-dispatch-tick` (`* * * * *`, `active = true`) e `csat-reply-capture-tick` (`*/2 * * * *`, `active = true`); as funções `claim_due_csat_surveys`, `fn_capture_csat_replies`, `fn_enqueue_csat_on_closure`, `trigger_csat_dispatch` e `get_csat_dispatch_cron_secret` existem; o trigger `trg_enqueue_csat_on_closure` está ligado (`tgenabled = 'O'`) em `conversation_closures`.
 - [r4080]   O que falta **não é código**: `csat_auto_config` está vazia e o trigger devolve `NEW` sem enfileirar quando não há linha habilitada (`fn_enqueue_csat_on_closure`, `IF NOT FOUND OR COALESCE(v_cfg.is_enabled, false) IS NOT TRUE`). Por isso `csat_surveys` está com 0 linhas: o funil está armado e desligado. Basta uma linha com `is_enabled = true`, `delay_minutes`, `message_template` e `whatsapp_connection_id` — decisão de custo/operação do dono (cada encerramento passa a disparar uma mensagem).
 - **Falta**: envio da pesquisa no encerramento + captura da nota no webhook  <!-- r4080 -->
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<!-- origem 3942 --> - **Falta**: envio da pesquisa no encerramento + captura da nota no webhook
+<!-- origem 3970 --> - **Em andamento**: PR #3879 (trata deste item; conferir o estado antes de refazer)
