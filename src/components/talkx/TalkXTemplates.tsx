@@ -16,7 +16,6 @@ import { RowActionsMenu } from './kit/table';
 import { templateActionsMenu } from './templateActionsMenu';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import {
-  serializeTemplatesToCsv, serializeTemplatesToJson, downloadTemplateFile,
   serializarTags, desserializarTags, nomeDeCopia,
   type TemplateImportRow, type ConflictAction,
 } from './talkxTemplateFile';
