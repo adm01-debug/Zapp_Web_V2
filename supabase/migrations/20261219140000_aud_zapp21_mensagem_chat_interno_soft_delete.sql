@@ -112,6 +112,9 @@ REVOKE ALL ON FUNCTION public.soft_delete_team_message(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.soft_delete_team_message(uuid) TO authenticated;
 
 -- 4. Pagina da conversa: a mensagem apagada aparece como "mensagem apagada" ---------------
+-- ZAPP-21: a coluna deleted_at entra no RETURNS TABLE, e CREATE OR REPLACE nao muda tipo
+-- de retorno (ERROR 42P13). A funcao precisa cair antes de ser recriada.
+DROP FUNCTION IF EXISTS public.get_team_messages_page(uuid, uuid, integer);
 CREATE OR REPLACE FUNCTION public.get_team_messages_page(p_conversation_id uuid, p_before_id uuid DEFAULT NULL::uuid, p_limit integer DEFAULT 50)
  RETURNS TABLE(id uuid, conversation_id uuid, sender_id uuid, content text, message_type text, reply_to_id uuid, media_url text, media_type text, media_bucket text, media_path text, is_edited boolean, created_at timestamp with time zone, updated_at timestamp with time zone, sender_name text, sender_avatar text, deleted_at timestamp with time zone)
  LANGUAGE plpgsql
