@@ -208,7 +208,13 @@ eq "$(espera t "$D1")" "0|0" "D: devolvido com contador zerado e volta em ~15min
 
 # ---------- MUTACAO ----------
 echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
-docker exec "$container" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qc "create database tm" >/dev/null
+# Sonda o catalogo em vez de `create database`: o docker-shim (E47) roda cada
+# container como um banco isolado do servico compartilhado, entao um
+# `create database tm` cai no banco `postgres` global e o segundo run do teste
+# no mesmo servidor morre com "database tm already exists".
+# `pg_database` e visivel por igual, mas recriar o schema `tm` e idempotente.
+sql postgres "drop schema if exists tm cascade;" >/dev/null
+sql postgres "create schema tm;" >/dev/null
 mkdir -p /tmp/crm-outbox-mut
 mut=/tmp/crm-outbox-mut/migration.sql
 sed "/v_cadastro boolean/s/'CRM_CONTACT_PENDING'/'MOTIVO_NAO_RECUPERAVEL'/" "$migration" > "$mut"
