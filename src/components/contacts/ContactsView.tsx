@@ -23,7 +23,7 @@ import { ContactResultsSummary } from './ContactResultsSummary';
 import { ContactCRMDialog } from './ContactCRMDialog';
 import { useContactsViewState } from './useContactsViewState';
 import { resolvePageSize } from '@/hooks/crm/useContactsSearch';
-import { canChangeSelectedContactsType, canDeleteSelectedContacts, canMergeContacts } from './contactPermissions';
+import { canChangeSelectedContactsType, canDeleteSelectedContacts, canMergeContacts, canOpenContactTrash } from './contactPermissions';
 import { useResolvedMergeContacts } from './resolveMergeContacts';
 
 /** Rótulo da visão corrente no resumo de resultados (design: "Cards de contatos", "Lista", …). */
@@ -181,6 +181,13 @@ export function ContactsView() {
   const canMerge = canMergeContacts(adminAccess);
 
   /**
+   * CT-086 — a lixeira fica no mesmo gate do servidor: sem admin/supervisor o
+   * botão nem aparece, para o usuário não abrir um painel cujas RPCs de expurgo
+   * recusam com `42501`.
+   */
+  const canOpenTrash = canOpenContactTrash(adminAccess);
+
+  /**
    * "Mesclar" resolve os 2 selecionados PELO ID, não pela página atual:
    * `filteredContacts.filter(...)` perdia quem veio de outra página/filtro
    * (seleção some da lista renderizada) e o diálogo, que exige 2+ contatos,
@@ -205,14 +212,16 @@ export function ContactsView() {
         onAddContact={() => setIsAddDialogOpen(true)}
         onOpenCRM={() => setIsCRMSearchOpen(true)}
         crmIntegrationEnabled={crmIntegrationEnabled}
-        onOpenTrash={() => setIsTrashOpen(true)}
+        onOpenTrash={canOpenTrash ? () => setIsTrashOpen(true) : undefined}
       />
 
-      <ContactsTrashDialog
-        open={isTrashOpen}
-        onOpenChange={setIsTrashOpen}
-        onChanged={() => { refetch(); invalidateContactAggregates(); }}
-      />
+      {canOpenTrash && (
+        <ContactsTrashDialog
+          open={isTrashOpen}
+          onOpenChange={setIsTrashOpen}
+          onChanged={() => { refetch(); invalidateContactAggregates(); }}
+        />
+      )}
 
       {/* ContactDialogs vive fora de qualquer condição de lista vazia/carregamento:
           uma única instância preserva os quatro diálogos e o gatilho verde flutuante. */}
