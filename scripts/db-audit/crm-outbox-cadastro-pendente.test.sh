@@ -1,0 +1,184 @@
+#!/usr/bin/env bash
+# Outbox do CRM retem a interacao que depende de cadastro.
+#
+# O Singu (dono do dado de cliente) respondeu ao contrato do Zapp em 14/12:
+# sync_interaction_from_zapp nunca recusa a interacao em definitivo - telefone
+# fora do cadastro vira CADASTRO PENDENTE (origem=zapp) com a interacao dentro.
+# O motivo devolvido enquanto o cadastro nao nasce e recuperavel.
+#
+# Prova, em PostgreSQL descartavel:
+#
+#   BLOCO A (VERMELHO) - estado que existe HOJE em producao
+#     (20261204260000): CRM_CONTACT_NOT_FOUND entra na lista terminal e a
+#     interacao morre em dead_letter. Medido em producao: 484 itens mortos e
+#     1 vinculo de contato para 5708 contatos.
+#   BLOCO B (VERDE) - 20261218090000 aplicada:
+#       * CRM_CONTACT_NOT_FOUND e CRM_CONTACT_PENDING retem o item em 'failed',
+#         DEVOLVEM a tentativa (attempt_count volta a 0) e voltam em 6h;
+#       * CRM_IDENTITY_MISMATCH / CRM_ALREADY_SYNCED continuam terminais;
+#       * erro transitorio segue o backoff curto de 30s e consome tentativa.
+#   BLOCO C (BACKFILL) - os itens ja enterrados com motivo de cadastro voltam
+#     para 'pending', tentativas zeradas, max_attempts >= 20 e espalhados no
+#     tempo (reaplicar a migration e idempotente).
+#   MUTACAO - copia da migration com 'CRM_CONTACT_PENDING' fora da lista
+#     recuperavel: o item volta a morrer, provando que o teste detecta regressao.
+#
+# Roda via Docker local (Postgres descartavel).
+set -Eeuo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+base="$repo_root/supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
+migration="$repo_root/supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+image="${CRM_OUTBOX_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+
+ok=0
+pass() { ok=$((ok + 1)); echo "[OK] $*"; }
+fail() { echo "[FALHA] $*" >&2; exit 1; }
+eq() { [[ "$1" == "$2" ]] && pass "$3" || fail "$3 (esperado '$2', obtido '$1')"; }
+
+[[ -f "$base" ]] || fail "migration base ausente: $base"
+[[ -f "$migration" ]] || fail "migration ausente: $migration"
+
+grep -q "v_cadastro" "$migration" && pass "estatico: migration separa motivo de cadastro" || fail "estatico: migration sem v_cadastro"
+grep -q "'CRM_CONTACT_PENDING'" "$migration" && pass "estatico: CRM_CONTACT_PENDING e recuperavel" || fail "estatico: CRM_CONTACT_PENDING ausente"
+if sed -n '/v_terminal boolean/,/);/p' "$migration" | grep -q "CRM_CONTACT_NOT_FOUND"; then
+  fail "estatico: CRM_CONTACT_NOT_FOUND continua terminal"
+fi
+pass "estatico: CRM_CONTACT_NOT_FOUND saiu da lista terminal"
+
+cid=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")
+trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+for _ in $(seq 1 30); do docker exec "$cid" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
+docker exec "$cid" pg_isready -U postgres >/dev/null 2>&1 || fail "Postgres descartavel nao subiu"
+
+sql() {
+  local db="$1"; shift
+  if [[ $# -gt 0 ]]; then
+    docker exec -i "$cid" psql -U postgres -d "$db" -v ON_ERROR_STOP=1 -tAq -c "$*"
+  else
+    docker exec -i "$cid" psql -U postgres -d "$db" -v ON_ERROR_STOP=1 -tAq
+  fi
+}
+apply() { docker exec -i "$cid" psql -U postgres -d "$1" -v ON_ERROR_STOP=1 -q < "$2"; }
+
+# Schema minimo com as constraints reais que a funcao respeita.
+schema() {
+  sql "$1" <<'SQL'
+do $$
+declare r text;
+begin
+  foreach r in array array['anon','authenticated','service_role'] loop
+    if not exists (select 1 from pg_roles where rolname = r) then
+      execute format('create role %I nologin', r);
+    end if;
+  end loop;
+end $$;create table public.crm_sync_outbox (
+  id uuid primary key,
+  closure_id uuid,
+  contact_id uuid,
+  idempotency_key text not null,
+  normalized_phone text,
+  payload jsonb not null default '{}'::jsonb,
+  status text not null default 'pending',
+  attempt_count integer not null default 0,
+  max_attempts integer not null default 5,
+  available_at timestamptz not null default now(),
+  locked_at timestamptz,
+  locked_by text,
+  last_error_code text,
+  external_interaction_id text,
+  external_contact_id text,
+  external_company_id text,
+  completed_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  lease_token uuid,
+  constraint crm_sync_outbox_status_check
+    check (status in ('pending','processing','succeeded','failed','dead_letter')),
+  constraint crm_sync_outbox_lease_state check (
+    (status = 'processing' and locked_at is not null and locked_by is not null and lease_token is not null)
+    or (status <> 'processing' and locked_at is null and locked_by is null and lease_token is null)
+  ),
+  constraint crm_sync_outbox_attempt_check check (attempt_count >= 0),
+  constraint crm_sync_outbox_max_attempts_check check (max_attempts between 1 and 20),
+  constraint crm_sync_outbox_phone_check check (normalized_phone ~ '^[0-9]{8,15}$')
+);
+SQL
+}
+
+# Semeia um item em 'processing' (tentativa 1, lease ativo) e o faz falhar.
+fail_once() {
+  local db="$1" id="$2" code="$3"
+  sql "$db" <<SQL
+insert into public.crm_sync_outbox (id, idempotency_key, normalized_phone, status)
+values ('$id', 'idem-$id', '11988776655', 'pending');
+update public.crm_sync_outbox
+   set status = 'processing', attempt_count = 1, locked_at = now(), locked_by = 'contrato', lease_token = '$id'::uuid
+ where id = '$id'::uuid;
+select public.fail_crm_sync_outbox('$id'::uuid, '$id'::uuid, '$code');
+SQL
+}
+
+# "<status>|<attempt_count>|<available_at em horas a partir de agora>"
+state() {
+  sql "$1" "select status || '|' || attempt_count || '|' || round(extract(epoch from (available_at - now())) / 3600)::int
+             from public.crm_sync_outbox where id = '$2'::uuid;"
+}
+
+A1=11111111-1111-1111-1111-111111111111
+B1=22222222-2222-2222-2222-222222222222
+B2=33333333-3333-3333-3333-333333333333
+B3=44444444-4444-4444-4444-444444444444
+B4=55555555-5555-5555-5555-555555555555
+C1=66666666-6666-6666-6666-666666666666
+C2=77777777-7777-7777-7777-777777777777
+
+# ---------- BLOCO A: estado de producao (20261204260000) ----------
+echo "== BLOCO A: estado atual em producao"
+schema t
+apply t "$base"
+fail_once t "$A1" CRM_CONTACT_NOT_FOUND
+eq "$(state t "$A1")" "dead_letter|1|0" "A: contact_not_found morre em dead_letter hoje (defeito)"
+
+# ---------- BLOCO B: migration aplicada ----------
+echo "== BLOCO B: 20261218090000 aplicada"
+apply t "$migration"
+fail_once t "$B1" CRM_CONTACT_NOT_FOUND
+eq "$(state t "$B1")" "failed|0|6" "B: contact_not_found retido, tentativa devolvida, volta em 6h"
+fail_once t "$B2" CRM_CONTACT_PENDING
+eq "$(state t "$B2")" "failed|0|6" "B: contact_pending retido, tentativa devolvida, volta em 6h"
+fail_once t "$B3" CRM_IDENTITY_MISMATCH
+eq "$(state t "$B3")" "dead_letter|1|0" "B: identidade divergente continua terminal"
+fail_once t "$B4" CRM_SYNC:500
+eq "$(state t "$B4")" "failed|1|0" "B: erro transitorio consome tentativa e volta em 30s"
+
+# ---------- BLOCO C: backfill dos enterrados ----------
+echo "== BLOCO C: backfill"
+sql t <<SQL
+insert into public.crm_sync_outbox (id, idempotency_key, normalized_phone, status, attempt_count, max_attempts, last_error_code)
+values ('$C1', 'idem-c1', '11988776655', 'dead_letter', 0, 5, 'CRM_CONTACT_NOT_FOUND'),
+       ('$C2', 'idem-c2', '11988776655', 'dead_letter', 0, 5, 'CRM_CONTACT_PENDING');
+SQL
+apply t "$migration"
+eq "$(sql t "select count(*) from public.crm_sync_outbox where id in ('$C1'::uuid,'$C2'::uuid) and status = 'pending' and attempt_count = 0 and max_attempts = 20;")" \
+   "2" "C: enterrados com motivo de cadastro voltam para pending com teto de 20 tentativas"
+eq "$(sql t "select (extract(epoch from (max(available_at) - min(available_at))) >= 30)::text from public.crm_sync_outbox where id in ('$C1'::uuid,'$C2'::uuid);")" \
+   "true" "C: itens voltam espalhados no tempo (>= 30s entre eles)"
+eq "$(sql t "select count(*) from public.crm_sync_outbox where status = 'dead_letter' and last_error_code in ('CRM_CONTACT_NOT_FOUND','CRM_CONTACT_PENDING');")" \
+   "0" "C: nao sobra motivo de cadastro enterrado"
+
+# ---------- MUTACAO ----------
+echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
+docker exec "$cid" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qc "create database tm" >/dev/null
+mkdir -p /tmp/crm-outbox-mut
+mut=/tmp/crm-outbox-mut/migration.sql
+sed "s/'CRM_CONTACT_PENDING'//" "$migration" > "$mut"
+schema tm
+apply tm "$base"
+apply tm "$mut"
+fail_once tm "$B2" CRM_CONTACT_PENDING
+eq "$(state tm "$B2")" "dead_letter|1|0" "mutacao: sem o motivo na lista, o item volta a morrer (teste detecta)"
+rm -rf /tmp/crm-outbox-mut
+
+echo
+echo "Todas as $ok verificacoes OK"
