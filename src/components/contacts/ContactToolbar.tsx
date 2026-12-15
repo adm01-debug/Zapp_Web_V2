@@ -15,6 +15,7 @@ import { ContactViewSwitcher, type ContactViewMode } from './ContactViewSwitcher
 import { FilterPresets, type FilterPreset } from './FilterPresets';
 import { ContactSearchWithSuggestions } from './ContactSearchWithSuggestions';
 import { ContactAdvancedFilters } from './ContactAdvancedFilters';
+import { MAX_CONTATOS_MESCLAGEM } from './contactSelectionLimits';
 import { useContactsV2Flags } from '@/hooks/contacts/useContactsV2Flags';
 import {
   useContactSearchV2,
@@ -194,7 +195,15 @@ export function ContactToolbar({
                 {/* Mesclar faz DELETE físico dos secundários e exige admin/supervisor
                     no banco (RPC `merge_contacts_atomic`, 42501): só é oferecido a quem pode. */}
                 {canMerge && (
-                  <Button variant="outline" className="h-10 min-h-10 px-[11px] rounded-[9px] text-[11px] gap-[7px] shrink-0 border-primary/30 text-primary" onClick={onMerge}>
+                  <Button
+                    variant="outline"
+                    className="h-10 min-h-10 px-[11px] rounded-[9px] text-[11px] gap-[7px] shrink-0 border-primary/30 text-primary"
+                    onClick={onMerge}
+                    disabled={selectedIds.length > MAX_CONTATOS_MESCLAGEM}
+                    title={selectedIds.length > MAX_CONTATOS_MESCLAGEM
+                      ? `Mesclar vale para 2 ou 3 contatos — ${selectedIds.length} estão selecionados`
+                      : undefined}
+                  >
                     <Merge className="w-[15px] h-[15px]" />
                     Mesclar
                   </Button>

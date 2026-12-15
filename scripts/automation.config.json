@@ -11265,6 +11265,36 @@
         "manual"
       ],
       "reason": "Teste de banco descartavel (postgres proprio) do ciclo de vida do segmento do Talk X (X101). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-f493818ae36cb024",
+      "kind": "legacy",
+      "files": [
+        "scripts/perf/talk-me-p95.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/perf/talk-me-p95.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
+    },
+    {
+      "id": "legacy-4290a87a47bd1bef",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

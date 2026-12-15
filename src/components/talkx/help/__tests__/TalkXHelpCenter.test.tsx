@@ -1,10 +1,27 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HELP_EXAMPLE_QUERIES } from '../talkxHelpIndex';
 import { TalkXHelpCenter } from '../TalkXHelpCenter';
 import type { TalkXHelpRoute } from '../talkxHelpRoute';
+
+// N-135 - a Ajuda agora fala com o Supabase (ranking + registro de leitura).
+// O setup de teste barra `fetch` para `supabase.co`, entao o modulo e mockado
+// inteiro: sem isto a tela quebra no import do cliente.
+const supabaseMock = vi.hoisted(() => ({ rpc: vi.fn(), insert: vi.fn() }));
+
+vi.mock('@/lib/supabaseHelpers', () => ({
+  supabase: { rpc: supabaseMock.rpc },
+  fromTable: () => ({ insert: supabaseMock.insert }),
+}));
+
+beforeEach(() => {
+  supabaseMock.rpc.mockReset();
+  supabaseMock.insert.mockReset();
+  supabaseMock.rpc.mockResolvedValue({ data: [], error: null });
+  supabaseMock.insert.mockResolvedValue({ error: null });
+});
 
 const SEARCH_PLACEHOLDER = 'O que você precisa de ajuda hoje?';
 
@@ -139,5 +156,59 @@ describe('tela da Ajuda do Talk X (X189)', () => {
     } finally {
       window.removeEventListener('keydown', paletaGlobal);
     }
+  });
+});
+
+describe('Ajuda do Talk X - ranking de topicos e registro de leitura (X191/N-135)', () => {
+  it('abre o artigo pela busca e registra a visualizacao', async () => {
+    const input = await openHelp();
+
+    fireEvent.change(input, { target: { value: 'supressao' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Segmentos de contatos' })).toBeTruthy();
+    await waitFor(() =>
+      expect(supabaseMock.insert).toHaveBeenCalledWith({ article_id: 'segmentacao-crm-360/segmentos' }),
+    );
+  });
+
+  it('abaixo de 30 leituras a grade segue sendo "Topicos" na ordem do indice', async () => {
+    supabaseMock.rpc.mockResolvedValue({
+      data: [{ article_id: 'segmentacao-crm-360/segmentos', views: 29, unique_viewers: 5 }],
+      error: null,
+    });
+
+    await openHelp();
+
+    expect(supabaseMock.rpc).toHaveBeenCalledWith('talkx_help_top_topics', { p_days: 90 });
+    expect(await screen.findByText('Tópicos')).toBeTruthy();
+    expect(screen.queryByText(/mais buscados/i)).toBeNull();
+  });
+
+  it('com 30 leituras ou mais a grade vira "Topicos mais buscados"', async () => {
+    supabaseMock.rpc.mockResolvedValue({
+      data: [
+        { article_id: 'segmentacao-crm-360/segmentos', views: 18, unique_viewers: 5 },
+        { article_id: 'segmentacao-crm-360/badge-crm-360', views: 13, unique_viewers: 4 },
+        // artigo que nao existe mais no indice: nao conta para o piso de 30
+        { article_id: 'topico-inexistente/artigo-fantasma', views: 9, unique_viewers: 1 },
+      ],
+      error: null,
+    });
+
+    await openHelp();
+
+    expect(await screen.findByText(/mais buscados/i)).toBeTruthy();
+    expect(screen.queryByText('Tópicos')).toBeNull();
+    expect(screen.queryByText(/fantasma/i)).toBeNull();
+  });
+
+  it('com a RPC fora do ar a tela continua util e sem ranking', async () => {
+    supabaseMock.rpc.mockRejectedValue(new Error('rpc fora do ar'));
+
+    const input = await openHelp();
+    expect(input).toBeTruthy();
+    expect(screen.getByText('Guias recomendados')).toBeTruthy();
+    expect(screen.queryByText(/mais buscados/i)).toBeNull();
   });
 });

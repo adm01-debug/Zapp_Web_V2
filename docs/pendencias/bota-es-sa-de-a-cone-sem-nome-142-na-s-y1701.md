@@ -1,6 +1,6 @@
 # Y17-01 — Botões só de ícone sem nome (142 nós)
 
-- **Estado**: ✅ JÁ PRONTO (28/11/2026)
+- **Estado**: ENTREGUE — ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
 - **Evidência (28/11/2026)**: Ja estava pronto: `QueueCard.tsx:88`, `WarRoomAlertRow.tsx:34` e o restante com aria-label.
 
@@ -40,3 +40,12 @@ Nenhuma registrada.
 
 - aria-label
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Os tres pontos da auditoria ja tem nome acessivel na `main`: `src/components/queues/QueueCard.tsx` (botao de remover atendente com `aria-label={`Remover ${...} da fila`}`), `src/components/dashboard/war-room/WarRoomAlertRow.tsx` (`aria-label={`Dispensar alerta: ${alert.title}`}`) e o botao de tela cheia de `WarRoomDashboard.tsx`, que hoje deriva o rotulo de `isFullscreen` sincronizado por `fullscreenchange`. Nenhum botao de icone do War Room ficou sem nome.
+
+Auditoria de 12/10/2026 desatualizada; conferencia no codigo da `main` em 13/12/2026. Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

@@ -82,14 +82,14 @@ Código publicado e operação validada são evidências distintas. Cada dimens�
 | BASELINE | Orçamento com condições declaradas | Consulta equivalente no banco canônico, antes do índice dedicado, sobre a base vigente em 30/09/2026. | Condições registradas. |
 | BASELINE | Orçamento com amostra declarada | 33 atendimentos elegíveis no departamento observado. | Amostra registrada. |
 | BASELINE | Orçamento com métrica declarada | Execução única observada em aproximadamente 2,3 ms antes do índice dedicado. | Métrica pontual registrada; não é p95. |
-| P95 | p95 de leitura/claim | Nenhuma série de latência foi coletada. | Ausente: p95 de leitura e de claim não medidos. |
+| P95 | p95 de leitura/claim | Medição real de 14/12/2026 sobre 500 contatos elegíveis: leitura: p95 19.32 ms (25 amostras, mediana 13.09 ms) e claim: p95 9.68 ms (25 amostras, mediana 7.61 ms), em Postgres 17 descartável no papel `authenticated`, commit `29a1cd415dcf`. | Orçamento declarado e cumprido: leitura <= 200 ms, claim <= 50 ms. |
 | PILOT | Piloto com público declarado | Nenhum piloto foi executado. | Ausente: público não definido; não executar piloto com clientes sem autorização específica. |
 | PILOT | Piloto com critério declarado | Nenhum piloto foi executado. | Ausente: critério de sucesso não definido. |
 | PILOT | Piloto com resultado declarado | Nenhum piloto foi executado. | Ausente: resultado não registrado. |
 | HUMAN | Homologação nominal | A revisão visual local usou dados sintéticos e navegadores locais; não houve aceite por pessoa nomeada. | Ausente: homologação nominal não registrada. |
 | OBSERVATION | Janela de observação registrada | A faixa 091–100 registra a publicação, não um período de operação acompanhada. | Ausente: janela de observação não registrada. |
 
-A amostra de 33 itens, a navegação sintética com 500 itens e o registro da faixa 091–100 durante a publicação comprovam implementação e deploy, não operação validada. Enquanto P95, PILOT, HUMAN e OBSERVATION seguirem sem evidência individual, permanecem pendências explícitas de fechamento operacional.
+A amostra de 33 itens, a navegação sintética com 500 itens e o registro da faixa 091-100 durante a publicação comprovam implementação e deploy, não operação validada. O p95 de leitura e de claim passou a ter série medida (25 amostras por RPC, 500 contatos, saída em `docs/design/medicoes/talk-me-p95-*.json`), dentro do orçamento declarado; PILOT, HUMAN e OBSERVATION seguem sem evidência individual e permanecem pendências explícitas de fechamento operacional.
 
 ## Rastreabilidade das 100 etapas
 
@@ -146,3 +146,7 @@ Enquanto o spec E2E dedicado e os artefatos visuais não existirem, a cobertura 
 - Uma reversão de interface não devolve automaticamente contatos já aceitos para a fila.
 - A operação pode interromper novas entradas mudando `inbox.talk-me` para `false`.
 - Aceites reais de clientes não são usados como teste técnico. O contrato descartável cobre a mutação e a concorrência sem interferir na operação.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> | P95 | p95 de leitura/claim | Nenhuma série de latência foi coletada. | Ausente: p95 de leitura e de claim não medidos. |
+<!-- origem 3844 --> A amostra de 33 itens, a navegação sintética com 500 itens e o registro da faixa 091–100 durante a publicação comprovam implementação e deploy, não operação validada. Enquanto P95, PILOT, HUMAN e OBSERVATION seguirem sem evidência individual, permanecem pendências explícitas de fechamento operacional.

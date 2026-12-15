@@ -98,8 +98,9 @@ a primeira já estava em curso.
 - `bash scripts/db-audit/replay-local.sh` → **REPLAY=verde** (1152 ok, 0
   inesperadas).
 
-**Não verificado**: migration ainda não aplicada em produção (`db push`
-pendente) e a Edge não deployada.
+**Conferido em produção (14/12/2026):** o `db push` ocorreu — `public.claim_scheduled_report` e
+`public.trigger_due_scheduled_report_configs` estão em `pg_proc` — e a Edge `send-scheduled-report`
+está entre as 98 funções ativas do projeto. As duas pendências de infra deste card eram falsas.
 
 **Pendência de DDL (dono, PR separada)** — `trigger_due_scheduled_report_configs()`
 só elege configs com `consecutive_failures = 0`. Com o registro da tentativa
@@ -111,3 +112,7 @@ registrada fazia o cron reenviar a cada 2 min. "Liberar ciclo" é ação manual 
 admin, só enquanto o lease (`claimed_until`) ainda vale. Trocar o filtro por
 `consecutive_failures = 0 OR next_send_at <= now()` (retomada após o backoff) é
 DDL: não foi feito aqui.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> **Não verificado**: migration ainda não aplicada em produção (`db push`
+<!-- origem 3844 --> pendente) e a Edge não deployada.

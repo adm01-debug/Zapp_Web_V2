@@ -4,6 +4,12 @@ Gerado a partir de `docs/audits/funcionalidades-pendentes-2026-10-11` (Fase 1 ·
 
 Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado). Dependências explícitas constam no rodapé de cada item.
 
+> **Sincronização 16/12/2026:** a coluna de estado desta lista foi conferida contra o `- **Estado**:` do
+> próprio card. 65 itens que o card já marcava como IMPLEMENTADO/ENTREGUE/OBSOLETO (com a reverificação
+> de 10/12/2026 e a evidência no corpo) saíram de PARCIAL. Ficaram PARCIAL os cards cujo texto ainda
+> descreve lacuna real (F86 e TC-79: `notify_team_mentions` não existe em produção, autocomplete não
+> persiste o `profile_id`).
+
 1. [DASH-083](<cadeia-de-execua-a-o-dos-relata-rios-dash083.md>) — Cadeia de execução dos relatórios · **P0** · ✅ JÁ PRONTO
 2. [WA-00](<fazer-atender-ligaa-a-o-whatsapp-com-a-udio-no-s-wa00.md>) — Fazer/atender ligação WhatsApp com áudio no sistema · **P0** · NAO_INICIADO
 3. [WA-A](<caminho-a-a-meta-calling-api-recomendado-waa.md>) — Caminho A — Meta Calling API (recomendado) · **P0** · NAO_INICIADO
@@ -320,34 +326,34 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 314. [X142](<progresso-por-segmento-e-pra-checagem-de-retomad-x142.md>) — Progresso por segmento e pré-checagem de retomada · **P2** · ✅ CONCLUÍDO
 315. [X144](<hooks-das-rpcs-com-realtime-degradado-x144.md>) — Hooks das RPCs com realtime/degradado · **P2** · ✅ JÁ PRONTO · depende: X140, X142
 316. [X146](<kpis-ao-vivo-com-comparativos-x146.md>) — KPIs ao vivo com comparativos · **P2** · ✅ CONCLUÍDO
-317. [X147](<ritmo-previsto-e-ta-rmino-x147.md>) — Ritmo, previsto e término · **P2** · PARCIAL · depende: X068
+317. [X147](<ritmo-previsto-e-ta-rmino-x147.md>) — Ritmo, previsto e término · **P2** · IMPLEMENTADO (card, 10/12/2026) · depende: X068
 318. [X148](<saa-de-da-campanha-x148.md>) — "Saúde da campanha" · **P2** · ✅ ENTREGUE
 319. [X150](<tabela-unificada-de-destinata-rios-x150.md>) — Tabela unificada de destinatários · **P2** · IMPLEMENTADO (01/12/2026) · depende: X141
 320. [X159](<checklist-para-retomar-x159.md>) — "Checklist para retomar" · **P2** · ENTREGUE (02/12/2026) · depende: X156
-321. [X168](<exportar-pdf-csv-x168.md>) — Exportar PDF/CSV · **P2** · PARCIAL
+321. [X168](<exportar-pdf-csv-x168.md>) — Exportar PDF/CSV · **P2** · IMPLEMENTADO (card, 10/12/2026)
 322. [X176](<rpcs-de-leitura-da-supressa-o-x176.md>) — RPCs de leitura da supressão · **P2** · ✅ IMPLEMENTADO · depende: X070
-323. [X196](<banco-limpo-replay-ledger-permissa-es-x196.md>) — Banco limpo (replay, ledger, permissões) · **P2** · PARCIAL
-324. [F59](<recalcular-pa-blico-agendado-f59.md>) — Recalcular público agendado · **P2** · PARCIAL
+323. [X196](<banco-limpo-replay-ledger-permissa-es-x196.md>) — Banco limpo (replay, ledger, permissões) · **P2** · IMPLEMENTADO (card, 10/12/2026)
+324. [F59](<recalcular-pa-blico-agendado-f59.md>) — Recalcular público agendado · **P2** · IMPLEMENTADO (card, 10/12/2026)
 325. [F60](<capacidades-da-conexa-o-f60.md>) — Capacidades da conexão · **P2** · IMPLEMENTADO (01/12/2026)
-326. [F64](<ativos-e-permissa-es-de-voz-f64.md>) — Ativos e permissões de voz · **P2** · PARCIAL · depende: F65
-327. [F73](<painel-01-completo-f73.md>) — Painel 01 completo · **P2** · PARCIAL
+326. [F64](<ativos-e-permissa-es-de-voz-f64.md>) — Ativos e permissões de voz · **P2** · IMPLEMENTADO (card, 10/12/2026) · depende: F65
+327. [F73](<painel-01-completo-f73.md>) — Painel 01 completo · **P2** · IMPLEMENTADO (15/12/2026)
 328. [F75](<exclusa-es-e-pa-blicos-salvos-f75.md>) — Exclusões e públicos salvos · **P2** · IMPLEMENTADO (01/12/2026)
 329. [F78](<n-a-m-sempre-visa-vel-autosave-f78.md>) — N × M sempre visível + autosave · **P2** · ✅ JÁ PRONTO (#3627)
 330. [F80](<monitor-com-erro-lega-vel-e-paginaa-a-o-f80.md>) — Monitor com erro legível e paginação · **P2** · ENTREGUE (06/12/2026)
 331. [F84](<sala-de-retornos-f84.md>) — Sala de retornos · **P2** · CONCLUÍDO
 332. [F90](<e2e-no-e2e-logado-yml-f90.md>) — E2E no e2e-logado.yml · **P2** · PARCIAL
-333. [TL-001](<e2e-wizard-advances-to-step-2-vermelho-tl001.md>) — E2E "wizard advances to step 2" vermelho · **P2** · PARCIAL
+333. [TL-001](<e2e-wizard-advances-to-step-2-vermelho-tl001.md>) — E2E "wizard advances to step 2" vermelho · **P2** · IMPLEMENTADO (card, 10/12/2026)
 334. [TL-180](<e95-va-nculo-pendentes-sugesta-es-de-conversa-o-tl180.md>) — E95 vínculo/pendentes/sugestões de conversão · **P2** · IMPLEMENTADO · depende: X036
 335. [IA-006](<natureza-do-indicador-visa-vel-na-tela-ia006.md>) — Natureza do indicador visível na tela · **P2** · ✅ CONCLUÍDO (05/12/2026)
 336. [IA-012](<identidades-de-servia-o-pra-prias-ia012.md>) — Identidades de serviço próprias · **P2** · PARCIAL
 337. [IA-016](<restringir-destinos-de-rede-ia016.md>) — Restringir destinos de rede · **P2** · IMPLEMENTADO (01/12/2026)
 338. [IA-017](<allowlist-de-segredos-por-provedor-ia017.md>) — Allowlist de segredos por provedor · **P2** · IMPLEMENTADO (01/12/2026)
 339. [IA-020](<invalidar-caches-acesso-ia020.md>) — Invalidar caches/acesso · **P2** · IMPLEMENTADO (01/12/2026)
-340. [IA-021](<sentimento-com-o-mesmo-significado-em-todo-lugar-ia021.md>) — Sentimento com o mesmo significado em todo lugar · **P2** · PARCIAL
+340. [IA-021](<sentimento-com-o-mesmo-significado-em-todo-lugar-ia021.md>) — Sentimento com o mesmo significado em todo lugar · **P2** · IMPLEMENTADO (card, 10/12/2026)
 341. [IA-025](<validar-toda-saa-da-de-modelo-ia025.md>) — Validar toda saída de modelo · **P2** · IMPLEMENTADO (01/12/2026)
 342. [IA-045](<operaa-a-es-longas-em-fila-dura-vel-ia045.md>) — Operações longas em fila durável · **P2** · PARCIAL
-343. [IA-053](<contabilizar-streaming-e-cancelamentos-ia053.md>) — Contabilizar streaming e cancelamentos · **P2** · PARCIAL
-344. [IA-055](<tarifas-versionadas-e-custo-conciliado-ia055.md>) — Tarifas versionadas e custo conciliado · **P2** · PARCIAL
+343. [IA-053](<contabilizar-streaming-e-cancelamentos-ia053.md>) — Contabilizar streaming e cancelamentos · **P2** · IMPLEMENTADO (15/12/2026)
+344. [IA-055](<tarifas-versionadas-e-custo-conciliado-ia055.md>) — Tarifas versionadas e custo conciliado · **P2** · IMPLEMENTADO (card, 10/12/2026)
 345. [IA-063](<conversas-200-mensagens-ia063.md>) — Conversas > 200 mensagens · **P2** · PARCIAL · depende: IA-062
 346. [IA-065](<delimitar-contexto-profissional-ia065.md>) — Delimitar contexto profissional · **P2** · IMPLEMENTADO (01/12/2026)
 347. [IA-067](<conclusa-es-ligadas-a-s-mensagens-ia067.md>) — Conclusões ligadas às mensagens · **P2** · PARCIAL
@@ -357,13 +363,13 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 351. [IA-077](<objea-a-es-no-dia-logo-completo-ia077.md>) — Objeções no diálogo completo · **P2** · IMPLEMENTADO (01/12/2026) · depende: IA-062
 352. [IA-079](<erros-silenciosos-das-ferramentas-ia079.md>) — Erros silenciosos das ferramentas · **P2** · IMPLEMENTADO (01/12/2026)
 353. [IA-080](<gerar-a-usar-a-aprovar-a-enviar-ia080.md>) — Gerar → usar → aprovar → enviar · **P2** · IMPLEMENTADO (01/12/2026)
-354. [IA-081](<recuperaa-a-o-de-conhecimento-compartilhada-ia081.md>) — Recuperação de conhecimento compartilhada · **P2** · PARCIAL
+354. [IA-081](<recuperaa-a-o-de-conhecimento-compartilhada-ia081.md>) — Recuperação de conhecimento compartilhada · **P2** · IMPLEMENTADO (card, 10/12/2026)
 355. [IA-090](<revogar-fontes-em-todas-as-camadas-ia090.md>) — Revogar fontes em todas as camadas · **P2** · IMPLEMENTADO (01/12/2026)
 356. [IA-091](<mema-ria-humana-preservada-com-origem-ia091.md>) — Memória humana preservada com origem · **P2** · IMPLEMENTADO (01/12/2026)
-357. [IA-098](<resolver-identidades-com-cautela-ia098.md>) — Resolver identidades com cautela · **P2** · PARCIAL
+357. [IA-098](<resolver-identidades-com-cautela-ia098.md>) — Resolver identidades com cautela · **P2** · IMPLEMENTADO (card, 10/12/2026)
 358. [IA-101](<governar-etiquetas-ia101.md>) — Governar etiquetas · **P2** · PARCIAL
 359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · IMPLEMENTADO (01/12/2026)
-360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · PARCIAL
+360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · IMPLEMENTADO (card, 10/12/2026)
 361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · ✅ JÁ PRONTO (decisão de projeto: cliente é estimativa local)
 362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · ENTREGUE (06/12/2026) — hoje/24h/expediente no mesmo contrato
 363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · ✅ IMPLEMENTADO 04/12/2026 (#3628)
@@ -373,14 +379,14 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 367. [IA-139](<anexos-no-contexto-da-ana-lise-ia139.md>) — Anexos no contexto da análise · **P2** · PARCIAL (PR #3501: só quando a tela manda as mensagens; falta recorte no servidor, webhook gravar nome/legenda e transcrição funcionar)
 368. [IA-142](<origem-de-cada-informaa-a-o-ia142.md>) — Origem de cada informação · **P2** · IMPLEMENTADO (01/12/2026)
 369. [IA-144](<painel-a-modal-teclado-estados-visuais-legibilid-ia144.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · IMPLEMENTADO (01/12/2026)
-370. [145](<painel-a-modal-teclado-estados-visuais-legibilid-145.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
-371. [146](<painel-a-modal-teclado-estados-visuais-legibilid-146.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
-372. [147](<painel-a-modal-teclado-estados-visuais-legibilid-147.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
+370. [145](<painel-a-modal-teclado-estados-visuais-legibilid-145.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · IMPLEMENTADO (card, 10/12/2026)
+371. [146](<painel-a-modal-teclado-estados-visuais-legibilid-146.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · IMPLEMENTADO (card, 10/12/2026)
+372. [147](<painel-a-modal-teclado-estados-visuais-legibilid-147.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · IMPLEMENTADO (card, 10/12/2026)
 373. [IA-149](<separar-administraa-a-o-e-operaa-a-o-ia149.md>) — Separar administração e operação · **P2** · IMPLEMENTADO (01/12/2026)
 374. [IA-152](<recomendar-produtos-com-restria-a-es-reais-ia152.md>) — Recomendar produtos com restrições reais · **P2** · PARCIAL
-375. [IA-181](<testes-reais-contratos-de-provedor-isolamento-co-ia181.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
+375. [IA-181](<testes-reais-contratos-de-provedor-isolamento-co-ia181.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (15/12/2026)
 376. [182](<testes-reais-contratos-de-provedor-isolamento-co-182.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (01/12/2026)
-377. [183](<testes-reais-contratos-de-provedor-isolamento-co-183.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
+377. [183](<testes-reais-contratos-de-provedor-isolamento-co-183.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (15/12/2026)
 378. [185](<testes-reais-contratos-de-provedor-isolamento-co-185.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · IMPLEMENTADO (01/12/2026)
 379. [IA-188](<conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md>) — Conjunto de avaliação PT-BR (200 casos) · **P2** · PARCIAL
 380. [IA-189](<ensaio-de-carga-e-ora-amento-ia189.md>) — Ensaio de carga e orçamento · **P2** · PARCIAL
@@ -390,36 +396,36 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 381. [A2](<normalizaa-a-o-de-sentimento-a2.md>) — Normalização de sentimento · **P2** · ✅ PRONTO 04/12/2026 (#3630)
 382. [B6](<toda-chamada-paga-no-ledger-b6.md>) — Toda chamada paga no ledger · **P2** · ✅ ENTREGUE (conferido em 04/12/2026)
 383. [B14](<cota-realmente-ata-mica-e-fechada-b14.md>) — Cota realmente atômica e fechada · **P2** · ✅ ENTREGUE (conferido em 04/12/2026)
-384. [DASH-007](<matriz-de-acesso-aprovada-dash007.md>) — Matriz de acesso aprovada · **P2** · PARCIAL
+384. [DASH-007](<matriz-de-acesso-aprovada-dash007.md>) — Matriz de acesso aprovada · **P2** · OBSOLETO (card, 10/12/2026)
 385. [DASH-008](<pera-odos-padronizados-sa-o-paulo-dash008.md>) — Períodos padronizados (São Paulo) · **P2** · IMPLEMENTADO (01/12/2026)
-386. [DASH-010](<conjunto-de-aceitaa-a-o-dash010.md>) — Conjunto de aceitação · **P2** · PARCIAL
-387. [DASH-012](<controle-no-servidor-das-abas-gerenciais-dash012.md>) — Controle no servidor das abas gerenciais · **P2** · PARCIAL
+386. [DASH-010](<conjunto-de-aceitaa-a-o-dash010.md>) — Conjunto de aceitação · **P2** · IMPLEMENTADO (card, 10/12/2026)
+387. [DASH-012](<controle-no-servidor-das-abas-gerenciais-dash012.md>) — Controle no servidor das abas gerenciais · **P2** · IMPLEMENTADO (card, 10/12/2026)
 388. [DASH-020](<minimizar-dados-sensa-veis-dash020.md>) — Minimizar dados sensíveis · **P2** · IMPLEMENTADO (01/12/2026)
 389. [DASH-025](<estados-contados-unificados-dash025.md>) — Estados contados unificados · **P2** · PARCIAL
-390. [DASH-027](<instante-de-refera-ncia-filtros-previsa-veis-ma--dash027.md>) — Instante de referência, filtros previsíveis, média×mediana · **P2** · PARCIAL
+390. [DASH-027](<instante-de-refera-ncia-filtros-previsa-veis-ma--dash027.md>) — Instante de referência, filtros previsíveis, média×mediana · **P2** · IMPLEMENTADO (card, 10/12/2026)
 391. [028](<instante-de-refera-ncia-filtros-previsa-veis-ma--028.md>) — Instante de referência, filtros previsíveis, média×mediana · **P2** · IMPLEMENTADO (01/12/2026)
 392. [029](<instante-de-refera-ncia-filtros-previsa-veis-ma--029.md>) — Instante de referência, filtros previsíveis, média×mediana · **P2** · IMPLEMENTADO (01/12/2026)
-393. [DASH-031](<sla-agregado-no-servidor-dash031.md>) — SLA agregado no servidor · **P2** · PARCIAL
+393. [DASH-031](<sla-agregado-no-servidor-dash031.md>) — SLA agregado no servidor · **P2** · IMPLEMENTADO (card, 10/12/2026)
 394. [DASH-033](<ana-lises-sentimento-agregados-dash033.md>) — Análises/sentimento agregados · **P2** · IMPLEMENTADO (01/12/2026)
-395. [DASH-051](<elegibilidade-a-nica-de-sla-dash051.md>) — Elegibilidade única de SLA · **P2** · PARCIAL
+395. [DASH-051](<elegibilidade-a-nica-de-sla-dash051.md>) — Elegibilidade única de SLA · **P2** · IMPLEMENTADO (15/12/2026)
 396. [DASH-082](<frequa-ncia-apresentada-dash082.md>) — Frequência apresentada · **P2** · IMPLEMENTADO (01/12/2026) · depende: DASH-083
 397. [DASH-088](<estados-de-widget-padronizados-dash088.md>) — Estados de widget padronizados · **P2** · IMPLEMENTADO (01/12/2026)
 398. [DASH-089](<acessibilidade-das-9-abas-dash089.md>) — Acessibilidade das 9 abas · **P2** · IMPLEMENTADO (01/12/2026)
 399. [DASH-093](<fixtures-de-escala-dash093.md>) — Fixtures de escala · **P2** · IMPLEMENTADO (01/12/2026)
-400. [FASE7](<relata-rios-personalizada-fase7.md>) — Relatórios: "Personalizada" · **P2** · PARCIAL · depende: DASH-083
-401. [RES-PERSONALIZADA](<tile-personalizada-respersonalizada.md>) — Tile "Personalizada" · **P2** · PARCIAL
+400. [FASE7](<relata-rios-personalizada-fase7.md>) — Relatórios: "Personalizada" · **P2** · IMPLEMENTADO (card, 10/12/2026) · depende: DASH-083
+401. [RES-PERSONALIZADA](<tile-personalizada-respersonalizada.md>) — Tile "Personalizada" · **P2** · IMPLEMENTADO (card, 10/12/2026)
 402. [T76](<acessibilidade-axe-0-serious-critical-t76.md>) — Acessibilidade (axe 0 serious/critical) · **P2** · PARCIAL
 403. [T84](<acessibilidade-axe-0-serious-critical-t84.md>) — Acessibilidade (axe 0 serious/critical) · **P2** · PARCIAL
-404. [T86](<e2e-telefonia-no-ci-t86.md>) — E2E Telefonia no CI · **P2** · PARCIAL
+404. [T86](<e2e-telefonia-no-ci-t86.md>) — E2E Telefonia no CI · **P2** · IMPLEMENTADO (15/12/2026)
 405. [E051](<webhook-call-completo-mapa-de-motivos-e051.md>) — Webhook CALL completo + mapa de motivos · **P2** · PARCIAL
 406. [E052](<webhook-call-completo-mapa-de-motivos-e052.md>) — Webhook CALL completo + mapa de motivos · **P2** · PARCIAL
-407. [IA-125](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · PARCIAL
-408. [126](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · PARCIAL
+407. [IA-125](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · IMPLEMENTADO (15/12/2026)
+408. [126](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · IMPLEMENTADO (15/12/2026)
 409. [IA-129](<comandos-de-voz-autenticados-e-por-papel-ia129.md>) — Comandos de voz autenticados e por papel · **P2** · PARCIAL
 410. [F12](<autorizaa-a-o-por-is-admin-or-supervisor-f12.md>) — Autorização por is_admin_or_supervisor · **P2** · PARCIAL
 411. [R9](<autorizaa-a-o-por-is-admin-or-supervisor-r9.md>) — Autorização por is_admin_or_supervisor · **P2** · PARCIAL
-412. [F29](<conversa-direta-sem-duplicar-f29.md>) — Conversa direta sem duplicar · **P2** · PARCIAL
-413. [TC-002](<conversa-direta-sem-duplicar-tc002.md>) — Conversa direta sem duplicar · **P2** · PARCIAL
+412. [F29](<conversa-direta-sem-duplicar-f29.md>) — Conversa direta sem duplicar · **P2** · IMPLEMENTADO (card, 10/12/2026)
+413. [TC-002](<conversa-direta-sem-duplicar-tc002.md>) — Conversa direta sem duplicar · **P2** · IMPLEMENTADO (card, 10/12/2026)
 414. [F46](<sair-remover-membro-com-promoa-a-o-de-dono-f46.md>) — Sair/remover membro com promoção de dono · **P2** · IMPLEMENTADO (01/12/2026)
 415. [TC-38](<sair-remover-membro-com-promoa-a-o-de-dono-tc38.md>) — Sair/remover membro com promoção de dono · **P2** · IMPLEMENTADO (01/12/2026)
 416. [TC-004](<sair-remover-membro-com-promoa-a-o-de-dono-tc004.md>) — Sair/remover membro com promoção de dono · **P2** · IMPLEMENTADO (01/12/2026)
@@ -432,40 +438,40 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 423. [CT-023](<lote-singu-com-campos-novos-ct023.md>) — Lote Singu com campos novos · **P2** · PARCIAL · depende: CT-111
 424. [CT-024](<lote-singu-com-campos-novos-ct024.md>) — Lote Singu com campos novos · **P2** · PARCIAL · depende: CT-111
 425. [CT-082](<trocar-responsa-vel-1-a-1-com-hista-rico-ct082.md>) — Trocar responsável 1 a 1 com histórico · **P2** · IMPLEMENTADO (01/12/2026)
-426. [CT-086](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · PARCIAL
-427. [CT-087](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · PARCIAL
+426. [CT-086](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · IMPLEMENTADO (card, 10/12/2026)
+427. [CT-087](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · IMPLEMENTADO (card, 10/12/2026)
 428. [SB-92](<deploy-smoke-da-edge-sb92.md>) — Deploy/smoke da edge · **P2** · PARCIAL
 429. [S084](<journeystatshero-s084.md>) — JourneyStatsHero · **P2** · CONCLUÍDO
-430. [EN-025](<lista-sa-por-pa-gina-no-servidor-en025.md>) — Lista só por página no servidor · **P2** · PARCIAL
-431. [OTH-005](<lista-sa-por-pa-gina-no-servidor-oth005.md>) — Lista só por página no servidor · **P2** · PARCIAL
+430. [EN-025](<lista-sa-por-pa-gina-no-servidor-en025.md>) — Lista só por página no servidor · **P2** · IMPLEMENTADO (card, 10/12/2026)
+431. [OTH-005](<lista-sa-por-pa-gina-no-servidor-oth005.md>) — Lista só por página no servidor · **P2** · IMPLEMENTADO (card, 10/12/2026)
 432. [ES-04](<matriz-de-permissa-es-com-atendente-real-es04.md>) — Matriz de permissões com atendente real · **P2** · PARCIAL
 433. [W4-1](<inlinar-predicado-de-visibilidade-no-search-cont-w41.md>) — Inlinar predicado de visibilidade no search_contacts · **P2** · PARCIAL
 434. [CT-69](<contraste-dos-badges-novo-top-promo-a-4-5-1-ct69.md>) — Contraste dos badges Novo/Top/Promo ≥ 4,5:1 · **P2** · IMPLEMENTADO (01/12/2026)
-435. [CT-73](<payload-de-list-products-30-kb-por-pa-gina-ct73.md>) — Payload de list_products < 30 KB por página · **P2** · PARCIAL
+435. [CT-73](<payload-de-list-products-30-kb-por-pa-gina-ct73.md>) — Payload de list_products < 30 KB por página · **P2** · IMPLEMENTADO (card, 10/12/2026)
 436. [CT-74](<lighthouse-a-90-e-cls-0-05-ct74.md>) — Lighthouse ≥ 90 e CLS < 0,05 · **P2** · PARCIAL
 437. [PAR-077](<roteador-sticky-round-robin-skills-par077.md>) — Roteador sticky + round-robin + skills · **P2** · ENTREGUE (06/12/2026)
 438. [SLA-RES](<sla-de-resolua-a-o-slares.md>) — SLA de resolução · **P2** · PARCIAL
 439. [FILA-AL](<alertas-de-fila-tempo-de-espera-e-mensagens-pend-filaal.md>) — Alertas de fila "tempo de espera" e "mensagens pendentes" · **P2** · ENTREGUE (02/12/2026)
-440. [E98-B](<contraste-no-inbox-7-achados-serious-e98b.md>) — Contraste no inbox (7 achados SERIOUS) · **P2** · PARCIAL
+440. [E98-B](<contraste-no-inbox-7-achados-serious-e98b.md>) — Contraste no inbox (7 achados SERIOUS) · **P2** · IMPLEMENTADO (card, 10/12/2026)
 441. [E20](<remover-principal-fixo-dos-fluxos-e20.md>) — Remover 'PRINCIPAL' fixo dos fluxos · **P2** · PARCIAL · depende: E16
-442. [E28](<ui-de-criaa-a-o-por-chamada-a-nica-e-monitoring--e28.md>) — UI de criação por chamada única e monitoring por instância · **P2** · PARCIAL · depende: E13
+442. [E28](<ui-de-criaa-a-o-por-chamada-a-nica-e-monitoring--e28.md>) — UI de criação por chamada única e monitoring por instância · **P2** · IMPLEMENTADO (card, 10/12/2026) · depende: E13
 443. [E41](<nova-conversa-sempre-com-conexa-o-e41.md>) — Nova conversa sempre com conexão · **P2** · IMPLEMENTADO (01/12/2026)
 444. [GO-03](<marcar-mensagem-como-na-o-lida-go03.md>) — Marcar mensagem como não lida · **P2** · ✅ IMPLEMENTADO
 445. [MIG-71](<csp-aplicada-mig71.md>) — CSP aplicada · **P2** · PARCIAL
 446. [MIG-16](<hardening-de-ssh-e-firewall-da-vps-hostinger-fec-mig16.md>) — Hardening de SSH e firewall da VPS Hostinger (fechar 32771/48592) · **P2** · PARCIAL
-447. [ARQ-49](<e2e-logado-da-aba-arquivos-no-ci-arq49.md>) — E2E logado da aba Arquivos no CI · **P2** · PARCIAL
-448. [046](<ler-hista-rico-antes-de-aceitar-046.md>) — Ler histórico antes de aceitar · **P2** · PARCIAL
-449. [074](<ler-hista-rico-antes-de-aceitar-074.md>) — Ler histórico antes de aceitar · **P2** · PARCIAL
-450. [037](<ler-hista-rico-antes-de-aceitar-037.md>) — Ler histórico antes de aceitar · **P2** · PARCIAL
+447. [ARQ-49](<e2e-logado-da-aba-arquivos-no-ci-arq49.md>) — E2E logado da aba Arquivos no CI · **P2** · IMPLEMENTADO (card, 10/12/2026)
+448. [046](<ler-hista-rico-antes-de-aceitar-046.md>) — Ler histórico antes de aceitar · **P2** · IMPLEMENTADO (card, 10/12/2026)
+449. [074](<ler-hista-rico-antes-de-aceitar-074.md>) — Ler histórico antes de aceitar · **P2** · IMPLEMENTADO (card, 10/12/2026)
+450. [037](<ler-hista-rico-antes-de-aceitar-037.md>) — Ler histórico antes de aceitar · **P2** · IMPLEMENTADO (card, 10/12/2026)
 451. [360-54](<18-22-checks-funcionais-por-clique-36054.md>) — 18/22 checks funcionais por clique · **P2** · PARCIAL
 452. [FID-53](<18-22-checks-funcionais-por-clique-fid53.md>) — 18/22 checks funcionais por clique · **P2** · PARCIAL
 453. [SL-077](<18-22-checks-funcionais-por-clique-sl077.md>) — 18/22 checks funcionais por clique · **P2** · PARCIAL
 454. [SL-017](<banner-honesto-da-janela-de-bloqueio-da-meta-sl017.md>) — Banner honesto da janela de bloqueio da Meta · **P2** · IMPLEMENTADO (01/12/2026)
 455. [E05](<zero-issues-de-alerta-e05.md>) — Zero issues de alerta · **P2** · PARCIAL
 456. [E22](<auto-merge-do-pr-de-sync-e22.md>) — Auto-merge do PR de sync · **P2** · ENTREGUE (02/12/2026) · depende: E15
-457. [E87](<quarentena-e2e-formal-e87.md>) — Quarentena E2E formal · **P2** · PARCIAL
-458. [M-E24](<replay-integral-verde-me24.md>) — Replay integral verde · **P2** · PARCIAL
-459. [C-E20](<replay-integral-verde-ce20.md>) — Replay integral verde · **P2** · PARCIAL
+457. [E87](<quarentena-e2e-formal-e87.md>) — Quarentena E2E formal · **P2** · IMPLEMENTADO (card, 10/12/2026)
+458. [M-E24](<replay-integral-verde-me24.md>) — Replay integral verde · **P2** · IMPLEMENTADO (15/12/2026)
+459. [C-E20](<replay-integral-verde-ce20.md>) — Replay integral verde · **P2** · IMPLEMENTADO (15/12/2026)
 460. [M-E30](<rate-limit-nas-edges-expostas-me30.md>) — Rate limit nas edges expostas · **P2** · IMPLEMENTADO (01/12/2026)
 461. [F3](<react-hooks-f3.md>) — react-hooks/ · **P2** · PARCIAL
 462. [016](<cobertura-com-ratchet-por-pasta-arquivo-016.md>) — Cobertura com ratchet por pasta/arquivo · **P2** · PARCIAL
@@ -476,23 +482,23 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 467. [060](<csp-enforce-headers-060.md>) — CSP enforce + headers · **P2** · PARCIAL
 468. [091](<csp-enforce-headers-091.md>) — CSP enforce + headers · **P2** · PARCIAL
 469. [SL-025](<auto-merge-do-sync-sl025.md>) — Auto-merge do sync · **P2** · ENTREGUE (02/12/2026)
-470. [SL-149](<e2e-fluxo-de-mensagens-runbook-sl149.md>) — E2E fluxo de mensagens + runbook · **P2** · PARCIAL · depende: E09
+470. [SL-149](<e2e-fluxo-de-mensagens-runbook-sl149.md>) — E2E fluxo de mensagens + runbook · **P2** · IMPLEMENTADO (card, 10/12/2026) · depende: E09
 471. [OBS-1](<alerta-de-desconexa-o-do-whatsapp-obs1.md>) — Alerta de desconexão do WhatsApp · **P2** · ENTREGUE (02/12/2026)
 472. [Y09](<e2e-navegaa-a-o-tarefas-quadro-busca-global-y09.md>) — E2E navegação, tarefas/quadro, busca global · **P2** · PARCIAL · depende: E09
 473. [Y10](<e2e-navegaa-a-o-tarefas-quadro-busca-global-y10.md>) — E2E navegação, tarefas/quadro, busca global · **P2** · PARCIAL · depende: E09
 474. [Y12](<e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md>) — E2E navegação, tarefas/quadro, busca global · **P2** · PARCIAL · depende: E09
-475. [Y11](<e2e-telefonia-y11.md>) — E2E telefonia · **P2** · PARCIAL
+475. [Y11](<e2e-telefonia-y11.md>) — E2E telefonia · **P2** · IMPLEMENTADO (card, 10/12/2026)
 476. [L-14](<ma-tricas-de-satisfaa-a-o-l14.md>) — Métricas de satisfação · **P2** · PARCIAL · depende: L-12
 477. [L-19](<relata-rios-agendados-por-e-mail-l19.md>) — Relatórios agendados por e-mail · **P2** · PARCIAL
 478. [L-24](<campos-customiza-veis-de-contato-l24.md>) — Campos customizáveis de contato · **P2** · IMPLEMENTADO (01/12/2026)
 479. [L-25](<integraa-a-o-bitrix24-configuraa-a-o-pela-tela-l25.md>) — Integração Bitrix24 (configuração pela tela) · **P2** · IMPLEMENTADO (01/12/2026)
-480. [L-26](<links-de-pagamento-l26.md>) — Links de pagamento · **P2** · PARCIAL
+480. [L-26](<links-de-pagamento-l26.md>) — Links de pagamento · **P2** · OBSOLETO (card, 10/12/2026)
 481. [L-34](<canais-instagram-telegram-messenger-webchat-l34.md>) — Canais Instagram/Telegram/Messenger/Webchat · **P2** · PARCIAL
 482. [L-37](<lgpd-a-portabilidade-e-eliminaa-a-o-l37.md>) — LGPD — portabilidade e eliminação · **P2** · PARCIAL
-483. [L-38](<whitelist-de-ip-ip-bloqueado-bloqueio-por-paa-s-l38.md>) — Whitelist de IP, IP bloqueado, bloqueio por país · **P2** · PARCIAL
+483. [L-38](<whitelist-de-ip-ip-bloqueado-bloqueio-por-paa-s-l38.md>) — Whitelist de IP, IP bloqueado, bloqueio por país · **P2** · IMPLEMENTADO (card, 10/12/2026)
 484. [L-39](<ca-digos-de-backup-do-2fa-l39.md>) — Códigos de backup do 2FA · **P2** · ENTREGUE
-485. [L-42](<rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md>) — Rotação de credenciais Evolution GO + runbook · **P2** · PARCIAL
-486. [E-04](<slo-sli-e-alertas-aciona-veis-e04.md>) — SLO/SLI e alertas acionáveis · **P2** · PARCIAL
+485. [L-42](<rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md>) — Rotação de credenciais Evolution GO + runbook · **P2** · IMPLEMENTADO (card, 10/12/2026)
+486. [E-04](<slo-sli-e-alertas-aciona-veis-e04.md>) — SLO/SLI e alertas acionáveis · **P2** · IMPLEMENTADO (card, 10/12/2026)
 487. [C-01](<team-chat-sair-renomear-grupo-e-transferir-depar-c01.md>) — Team Chat: sair/renomear grupo e transferir departamento · **P2** · ENTREGUE (01/12/2026) — fechado por F-66 (#3496), reconferido 06/12/2026
 488. [C-03](<convite-de-departamento-aceite-c03.md>) — Convite de departamento (aceite) · **P2** · IMPLEMENTADO (01/12/2026)
 489. [C-07](<hista-rico-journey-ligaa-a-es-e-e-mails-c07.md>) — Histórico (Journey): ligações e e-mails · **P2** · CONCLUÍDO
@@ -798,7 +804,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 789. [F67](<modos-same-audio-personalized-f67.md>) — Modos same_audio / personalized · **P3** · PARCIAL · depende: F77
 790. [F70](<fundaa-a-o-visual-tokens-f70.md>) — Fundação visual (tokens) · **P3** · PARCIAL
 791. [F71](<nav-rota-multiplix-f71.md>) — Nav + rota /multiplix · **P3** · PARCIAL
-792. [F81](<detalhe-por-bloco-hista-rico-com-filtros-f81.md>) — Detalhe por bloco + histórico com filtros · **P3** · PARCIAL
+792. [F81](<detalhe-por-bloco-hista-rico-com-filtros-f81.md>) — Detalhe por bloco + histórico com filtros · **P3** · ENTREGUE (card, 10/12/2026)
 793. [F88](<testes-unita-rios-no-ci-yml-f88.md>) — Testes unitários no ci.yml · **P3** · PARCIAL
 794. [F91](<correlation-id-em-envio-real-f91.md>) — correlation_id em envio real · **P3** · PARCIAL
 795. [F93](<guards-do-banco-regenerados-f93.md>) — Guards do banco regenerados · **P3** · PARCIAL
@@ -827,7 +833,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 818. [170](<a-b-controlado-e-explicaa-a-o-pa-s-campanha-170.md>) — A/B controlado e explicação pós-campanha · **P3** · PARCIAL
 819. [IA-187](<avaliar-voz-multimodal-ia187.md>) — Avaliar voz/multimodal · **P3** · PARCIAL
 820. [B9](<ca-lculo-local-na-o-consome-cota-de-ia-b9.md>) — Cálculo local não consome cota de IA · **P3** · PARCIAL
-821. [T3](<bota-o-sync-crm-com-a-ltimo-sync-sem-crm-t3.md>) — Botão Sync CRM com "último sync"/"Sem CRM" · **P3** · PARCIAL
+821. [T3](<bota-o-sync-crm-com-a-ltimo-sync-sem-crm-t3.md>) — Botão Sync CRM com "último sync"/"Sem CRM" · **P3** · IMPLEMENTADO (card, 10/12/2026)
 822. [DASH-001](<versa-o-publicada-identificada-dash001.md>) — Versão publicada identificada · **P3** · PARCIAL
 823. [DASH-002](<mapa-de-dependa-ncias-atual-dash002.md>) — Mapa de dependências atual · **P3** · PARCIAL
 824. [DASH-005](<identidades-documentadas-dash005.md>) — Identidades documentadas · **P3** · PARCIAL
@@ -855,7 +861,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 846. [T75](<motion-sob-reduced-motion-t75.md>) — Motion sob reduced-motion · **P3** · PARCIAL
 847. [T85](<cobertura-do-motor-sip-t85.md>) — Cobertura do motor SIP · **P3** · PARCIAL
 848. [T92](<capacidades-contrato-revisados-t92.md>) — CAPACIDADES/CONTRATO revisados · **P3** · PARCIAL
-849. [IA-130](<comandos-realmente-executados-ia130.md>) — Comandos realmente executados · **P3** · PARCIAL
+849. [IA-130](<comandos-realmente-executados-ia130.md>) — Comandos realmente executados · **P3** · IMPLEMENTADO (card, 10/12/2026)
 850. [TC](<funcionalidade-tc.md>) — Funcionalidade · **P3** · PARCIAL
 851. [F09](<vocabula-rio-a-nico-de-auditoria-de-departamento-f09.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
 852. [TC-18](<vocabula-rio-a-nico-de-auditoria-de-departamento-tc18.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
@@ -880,7 +886,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 871. [CT-011](<busca-na-1a-letra-com-destaque-ct011.md>) — Busca na 1ª letra com destaque · **P3** · PARCIAL
 872. [CT-018](<filtros-salvos-renomear-atualizar-padra-o-ct018.md>) — Filtros salvos (renomear/atualizar/padrão) · **P3** · PARCIAL
 873. [CT-020](<abas-por-tipo-lega-veis-no-celular-ct020.md>) — Abas por tipo legíveis no celular · **P3** · ENTREGUE
-874. [CT-025](<contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md>) — Contagem exata + anúncio por leitor de tela · **P3** · PARCIAL
+874. [CT-025](<contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md>) — Contagem exata + anúncio por leitor de tela · **P3** · ENTREGUE (card, 10/12/2026)
 875. [CT-034](<perfil-singu-na-ficha-ct034.md>) — Perfil Singu na ficha · **P3** · PARCIAL
 876. [CT-036](<ficha-completa-singu-360-ct036.md>) — Ficha completa Singu (360) · **P3** · PARCIAL
 877. [CT-039](<aniversa-rio-e-redes-ct039.md>) — Aniversário e redes · **P3** · PARCIAL
@@ -890,9 +896,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 881. [CT-061](<conversar-com-um-toque-ct061.md>) — Conversar com um toque · **P3** · PARCIAL
 882. [CT-081](<tags-filtro-e-ou-sem-ct081.md>) — Tags + filtro e/ou/sem · **P3** · PARCIAL
 883. [CT-083](<detectar-duplicados-ct083.md>) — Detectar duplicados · **P3** · PARCIAL
-884. [CT-084](<comparar-mesclar-2a-3-com-pra-via-ct084.md>) — Comparar/mesclar 2–3 com prévia · **P3** · PARCIAL
-885. [CT-085](<comparar-mesclar-2a-3-com-pra-via-ct085.md>) — Comparar/mesclar 2–3 com prévia · **P3** · PARCIAL
-886. [SB-98](<limpeza-de-a-rfa-os-sb98.md>) — Limpeza de órfãos · **P3** · PARCIAL
+884. [CT-084](<comparar-mesclar-2a-3-com-pra-via-ct084.md>) — Comparar/mesclar 2–3 com prévia · **P3** · ENTREGUE (card, 10/12/2026)
+885. [CT-085](<comparar-mesclar-2a-3-com-pra-via-ct085.md>) — Comparar/mesclar 2–3 com prévia · **P3** · ENTREGUE (card, 10/12/2026)
+886. [SB-98](<limpeza-de-a-rfa-os-sb98.md>) — Limpeza de órfãos · **P3** · IMPLEMENTADO (card, 10/12/2026)
 887. [S14](<ra-tulo-compras-conclua-das-s14.md>) — Rótulo "Compras concluídas" · **P3** · PARCIAL
 888. [SV-001](<ra-tulo-compras-conclua-das-sv001.md>) — Rótulo "Compras concluídas" · **P3** · PARCIAL
 889. [S15](<teste-negativo-de-erro-de-insert-s15.md>) — Teste negativo de erro de insert · **P3** · PARCIAL
@@ -928,11 +934,11 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 919. [V02](<verificaa-a-es-visuais-do-claude-v02.md>) — Verificações visuais do Claude · **P3** · PARCIAL
 920. [A07B](<verificaa-a-es-visuais-do-claude-a07b.md>) — Verificações visuais do Claude · **P3** · PARCIAL
 921. [Z03](<dicas-uniformes-legenda-do-ponto-azul-nos-6-cont-z03.md>) — Dicas uniformes + legenda do ponto azul nos 6 controles · **P3** · PARCIAL
-922. [S46](<e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
-923. [Q05](<e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
+922. [S46](<e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · IMPLEMENTADO (15/12/2026)
+923. [Q05](<e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · IMPLEMENTADO (15/12/2026)
 924. [E49](<prova-audiovisual-pa-s-deploy-e49.md>) — Prova audiovisual pós-deploy · **P3** · PARCIAL
-925. [049](<p95-de-leitura-claim-desempenho-049.md>) — p95 de leitura/claim, desempenho · **P3** · PARCIAL
-926. [088](<p95-de-leitura-claim-desempenho-088.md>) — p95 de leitura/claim, desempenho · **P3** · PARCIAL
+925. [049](<p95-de-leitura-claim-desempenho-049.md>) — p95 de leitura/claim, desempenho · **P3** · IMPLEMENTADO
+926. [088](<p95-de-leitura-claim-desempenho-088.md>) — p95 de leitura/claim, desempenho · **P3** · IMPLEMENTADO
 927. [068](<economia-em-aba-oculta-preservar-rascunho-ensaio-068.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
 928. [098](<economia-em-aba-oculta-preservar-rascunho-ensaio-098.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
 929. [005](<economia-em-aba-oculta-preservar-rascunho-ensaio-005.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
@@ -974,11 +980,11 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 965. [033](<web-vitals-a-edge-client-observability-033.md>) — Web Vitals → edge client-observability · **P3** · PARCIAL
 966. [SL-230](<web-vitals-a-edge-client-observability-sl230.md>) — Web Vitals → edge client-observability · **P3** · PARCIAL
 967. [231](<web-vitals-a-edge-client-observability-231.md>) — Web Vitals → edge client-observability · **P3** · PARCIAL
-968. [039](<self-test-hmac-de-webhooks-039.md>) — Self-test HMAC de webhooks · **P3** · PARCIAL
+968. [039](<self-test-hmac-de-webhooks-039.md>) — Self-test HMAC de webhooks · **P3** · ENTREGUE (card, 10/12/2026)
 969. [SL-057](<contract-kit-422-versionamento-invokeedge-parida-sl057.md>) — contract-kit 422, versionamento, invokeEdge, paridade FE↔edge · **P3** · PARCIAL
 970. [052](<revogar-sessa-o-por-dispositivo-052.md>) — Revogar sessão por dispositivo · **P3** · PARCIAL
-971. [055](<logs-de-segurana-a-alertas-de-acl-055.md>) — Logs de segurança/alertas de ACL · **P3** · PARCIAL
-972. [092](<bundle-secret-guard-pa-s-deploy-092.md>) — bundle-secret-guard pós-deploy · **P3** · PARCIAL
+971. [055](<logs-de-segurana-a-alertas-de-acl-055.md>) — Logs de segurança/alertas de ACL · **P3** · ENTREGUE (card, 10/12/2026)
+972. [092](<bundle-secret-guard-pa-s-deploy-092.md>) — bundle-secret-guard pós-deploy · **P3** · ENTREGUE (card, 10/12/2026)
 973. [095](<ratchets-ts-ts-nocheck-dead-code-095.md>) — Ratchets TS/@ts-nocheck/dead-code · **P3** · PARCIAL
 974. [SL-232](<ratchets-ts-ts-nocheck-dead-code-sl232.md>) — Ratchets TS/@ts-nocheck/dead-code · **P3** · PARCIAL
 975. [SL-161](<da-vida-eslint-por-ma-dulo-budget-e-ratchets-sl161.md>) — Dívida ESLint por módulo / budget e ratchets · **P3** · PARCIAL
@@ -1002,10 +1008,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 993. [E-12](<ora-amento-alerta-de-custo-multiplataforma-e12.md>) — Orçamento/alerta de custo multiplataforma · **P3** · PARCIAL
 994. [I-375](<quebrar-god-files-do-talk-x-i375.md>) — Quebrar god-files do Talk X · **P3** · PARCIAL
 995. [C-02](<team-chat-painel-de-performance-c02.md>) — Team Chat: painel de performance · **P3** · PARCIAL
-996. [C-04](<team-chat-rpcs-e37a-e49-sem-consumidor-c04.md>) — Team Chat: RPCs E37–E49 sem consumidor · **P3** · PARCIAL
+996. [C-04](<team-chat-rpcs-e37a-e49-sem-consumidor-c04.md>) — Team Chat: RPCs E37–E49 sem consumidor · **P3** · ENTREGUE (card, 10/12/2026)
 997. [C-08](<contagem-de-e-mails-na-o-lidos-por-contato-c08.md>) — Contagem de e-mails não lidos por contato · **P3** · ✅ IMPLEMENTADO
 998. [C-09](<hista-rico-de-envio-de-mensagem-c09.md>) — "Histórico de envio" de mensagem · **P3** · PARCIAL
-999. [C-10](<paina-is-crm-no-detalhe-do-contato-c10.md>) — Painéis CRM no detalhe do contato · **P3** · PARCIAL
+999. [C-10](<paina-is-crm-no-detalhe-do-contato-c10.md>) — Painéis CRM no detalhe do contato · **P3** · IMPLEMENTADO (card, 10/12/2026)
 1000. [C-13](<multiplix-7-rpcs-recipient-legadas-c13.md>) — Multiplix: 7 RPCs _recipient legadas · **P3** · PARCIAL
 1001. [C-15](<external-db-bridge-c15.md>) — external-db-bridge · **P3** · PARCIAL
 1002. [C-16](<ca-digo-morto-de-ui-c16.md>) — Código morto de UI · **P3** · CONCLUÍDO
@@ -1097,3 +1103,83 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 1088. [SEC-ELEVEN](<replay-insert-no-webhook-elevenlabs-ia-webhook-0-seceleven.md>) — Replay/insert no webhook ElevenLabs (IA-WEBHOOK-001) · **P3** · CONCLUIDO
 1089. [SEC-SAIDAS-03](<figurinha-p-bucket-pa-blico-jwt-para-host-na-o-v-secsaidas03.md>) — Figurinha p/ bucket público; JWT para host não validado · **P3** · CONCLUIDO
 1090. [SEC-FRONTEND-01](<figurinha-p-bucket-pa-blico-jwt-para-host-na-o-v-secfrontend01.md>) — Figurinha p/ bucket público; JWT para host não validado · **P3** · CONCLUIDO
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> 317. [X147](<ritmo-previsto-e-ta-rmino-x147.md>) — Ritmo, previsto e término · **P2** · PARCIAL · depende: X068
+<!-- origem 3844 --> 321. [X168](<exportar-pdf-csv-x168.md>) — Exportar PDF/CSV · **P2** · PARCIAL
+<!-- origem 3844 --> 323. [X196](<banco-limpo-replay-ledger-permissa-es-x196.md>) — Banco limpo (replay, ledger, permissões) · **P2** · PARCIAL
+<!-- origem 3844 --> 324. [F59](<recalcular-pa-blico-agendado-f59.md>) — Recalcular público agendado · **P2** · PARCIAL
+<!-- origem 3844 --> 326. [F64](<ativos-e-permissa-es-de-voz-f64.md>) — Ativos e permissões de voz · **P2** · PARCIAL · depende: F65
+<!-- origem 3844 --> 327. [F73](<painel-01-completo-f73.md>) — Painel 01 completo · **P2** · PARCIAL
+<!-- origem 3844 --> 333. [TL-001](<e2e-wizard-advances-to-step-2-vermelho-tl001.md>) — E2E "wizard advances to step 2" vermelho · **P2** · PARCIAL
+<!-- origem 3844 --> 340. [IA-021](<sentimento-com-o-mesmo-significado-em-todo-lugar-ia021.md>) — Sentimento com o mesmo significado em todo lugar · **P2** · PARCIAL
+<!-- origem 3844 --> 343. [IA-053](<contabilizar-streaming-e-cancelamentos-ia053.md>) — Contabilizar streaming e cancelamentos · **P2** · PARCIAL
+<!-- origem 3844 --> 344. [IA-055](<tarifas-versionadas-e-custo-conciliado-ia055.md>) — Tarifas versionadas e custo conciliado · **P2** · PARCIAL
+<!-- origem 3844 --> 354. [IA-081](<recuperaa-a-o-de-conhecimento-compartilhada-ia081.md>) — Recuperação de conhecimento compartilhada · **P2** · PARCIAL
+<!-- origem 3844 --> 357. [IA-098](<resolver-identidades-com-cautela-ia098.md>) — Resolver identidades com cautela · **P2** · PARCIAL
+<!-- origem 3844 --> 360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · PARCIAL
+<!-- origem 3844 --> 370. [145](<painel-a-modal-teclado-estados-visuais-legibilid-145.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
+<!-- origem 3844 --> 371. [146](<painel-a-modal-teclado-estados-visuais-legibilid-146.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
+<!-- origem 3844 --> 372. [147](<painel-a-modal-teclado-estados-visuais-legibilid-147.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
+<!-- origem 3844 --> 375. [IA-181](<testes-reais-contratos-de-provedor-isolamento-co-ia181.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
+<!-- origem 3844 --> 377. [183](<testes-reais-contratos-de-provedor-isolamento-co-183.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
+<!-- origem 3844 --> 384. [DASH-007](<matriz-de-acesso-aprovada-dash007.md>) — Matriz de acesso aprovada · **P2** · PARCIAL
+<!-- origem 3844 --> 386. [DASH-010](<conjunto-de-aceitaa-a-o-dash010.md>) — Conjunto de aceitação · **P2** · PARCIAL
+<!-- origem 3844 --> 387. [DASH-012](<controle-no-servidor-das-abas-gerenciais-dash012.md>) — Controle no servidor das abas gerenciais · **P2** · PARCIAL
+<!-- origem 3844 --> 390. [DASH-027](<instante-de-refera-ncia-filtros-previsa-veis-ma--dash027.md>) — Instante de referência, filtros previsíveis, média×mediana · **P2** · PARCIAL
+<!-- origem 3844 --> 393. [DASH-031](<sla-agregado-no-servidor-dash031.md>) — SLA agregado no servidor · **P2** · PARCIAL
+<!-- origem 3844 --> 395. [DASH-051](<elegibilidade-a-nica-de-sla-dash051.md>) — Elegibilidade única de SLA · **P2** · PARCIAL
+<!-- origem 3844 --> 400. [FASE7](<relata-rios-personalizada-fase7.md>) — Relatórios: "Personalizada" · **P2** · PARCIAL · depende: DASH-083
+<!-- origem 3844 --> 401. [RES-PERSONALIZADA](<tile-personalizada-respersonalizada.md>) — Tile "Personalizada" · **P2** · PARCIAL
+<!-- origem 3844 --> 404. [T86](<e2e-telefonia-no-ci-t86.md>) — E2E Telefonia no CI · **P2** · PARCIAL
+<!-- origem 3844 --> 407. [IA-125](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · PARCIAL
+<!-- origem 3844 --> 408. [126](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · PARCIAL
+<!-- origem 3844 --> 412. [F29](<conversa-direta-sem-duplicar-f29.md>) — Conversa direta sem duplicar · **P2** · PARCIAL
+<!-- origem 3844 --> 413. [TC-002](<conversa-direta-sem-duplicar-tc002.md>) — Conversa direta sem duplicar · **P2** · PARCIAL
+<!-- origem 3844 --> 426. [CT-086](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · PARCIAL
+<!-- origem 3844 --> 427. [CT-087](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · PARCIAL
+<!-- origem 3844 --> 430. [EN-025](<lista-sa-por-pa-gina-no-servidor-en025.md>) — Lista só por página no servidor · **P2** · PARCIAL
+<!-- origem 3844 --> 431. [OTH-005](<lista-sa-por-pa-gina-no-servidor-oth005.md>) — Lista só por página no servidor · **P2** · PARCIAL
+<!-- origem 3844 --> 435. [CT-73](<payload-de-list-products-30-kb-por-pa-gina-ct73.md>) — Payload de list_products < 30 KB por página · **P2** · PARCIAL
+<!-- origem 3844 --> 440. [E98-B](<contraste-no-inbox-7-achados-serious-e98b.md>) — Contraste no inbox (7 achados SERIOUS) · **P2** · PARCIAL
+<!-- origem 3844 --> 442. [E28](<ui-de-criaa-a-o-por-chamada-a-nica-e-monitoring--e28.md>) — UI de criação por chamada única e monitoring por instância · **P2** · PARCIAL · depende: E13
+<!-- origem 3844 --> 447. [ARQ-49](<e2e-logado-da-aba-arquivos-no-ci-arq49.md>) — E2E logado da aba Arquivos no CI · **P2** · PARCIAL
+<!-- origem 3844 --> 448. [046](<ler-hista-rico-antes-de-aceitar-046.md>) — Ler histórico antes de aceitar · **P2** · PARCIAL
+<!-- origem 3844 --> 449. [074](<ler-hista-rico-antes-de-aceitar-074.md>) — Ler histórico antes de aceitar · **P2** · PARCIAL
+<!-- origem 3844 --> 450. [037](<ler-hista-rico-antes-de-aceitar-037.md>) — Ler histórico antes de aceitar · **P2** · PARCIAL
+<!-- origem 3844 --> 457. [E87](<quarentena-e2e-formal-e87.md>) — Quarentena E2E formal · **P2** · PARCIAL
+<!-- origem 3844 --> 458. [M-E24](<replay-integral-verde-me24.md>) — Replay integral verde · **P2** · PARCIAL
+<!-- origem 3844 --> 459. [C-E20](<replay-integral-verde-ce20.md>) — Replay integral verde · **P2** · PARCIAL
+<!-- origem 3844 --> 470. [SL-149](<e2e-fluxo-de-mensagens-runbook-sl149.md>) — E2E fluxo de mensagens + runbook · **P2** · PARCIAL · depende: E09
+<!-- origem 3844 --> 475. [Y11](<e2e-telefonia-y11.md>) — E2E telefonia · **P2** · PARCIAL
+<!-- origem 3844 --> 480. [L-26](<links-de-pagamento-l26.md>) — Links de pagamento · **P2** · PARCIAL
+<!-- origem 3844 --> 483. [L-38](<whitelist-de-ip-ip-bloqueado-bloqueio-por-paa-s-l38.md>) — Whitelist de IP, IP bloqueado, bloqueio por país · **P2** · PARCIAL
+<!-- origem 3844 --> 485. [L-42](<rotaa-a-o-de-credenciais-evolution-go-runbook-l42.md>) — Rotação de credenciais Evolution GO + runbook · **P2** · PARCIAL
+<!-- origem 3844 --> 486. [E-04](<slo-sli-e-alertas-aciona-veis-e04.md>) — SLO/SLI e alertas acionáveis · **P2** · PARCIAL
+<!-- origem 3844 --> 792. [F81](<detalhe-por-bloco-hista-rico-com-filtros-f81.md>) — Detalhe por bloco + histórico com filtros · **P3** · PARCIAL
+<!-- origem 3844 --> 821. [T3](<bota-o-sync-crm-com-a-ltimo-sync-sem-crm-t3.md>) — Botão Sync CRM com "último sync"/"Sem CRM" · **P3** · PARCIAL
+<!-- origem 3844 --> 849. [IA-130](<comandos-realmente-executados-ia130.md>) — Comandos realmente executados · **P3** · PARCIAL
+<!-- origem 3844 --> 874. [CT-025](<contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md>) — Contagem exata + anúncio por leitor de tela · **P3** · PARCIAL
+<!-- origem 3844 --> 884. [CT-084](<comparar-mesclar-2a-3-com-pra-via-ct084.md>) — Comparar/mesclar 2–3 com prévia · **P3** · PARCIAL
+<!-- origem 3844 --> 885. [CT-085](<comparar-mesclar-2a-3-com-pra-via-ct085.md>) — Comparar/mesclar 2–3 com prévia · **P3** · PARCIAL
+<!-- origem 3844 --> 886. [SB-98](<limpeza-de-a-rfa-os-sb98.md>) — Limpeza de órfãos · **P3** · PARCIAL
+<!-- origem 3844 --> 922. [S46](<e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
+<!-- origem 3844 --> 923. [Q05](<e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md>) — E2E quick-controls-volume.spec.ts (B1–B5) · **P3** · PARCIAL
+<!-- origem 3844 --> 925. [049](<p95-de-leitura-claim-desempenho-049.md>) — p95 de leitura/claim, desempenho · **P3** · PARCIAL
+<!-- origem 3844 --> 926. [088](<p95-de-leitura-claim-desempenho-088.md>) — p95 de leitura/claim, desempenho · **P3** · PARCIAL
+<!-- origem 3844 --> 968. [039](<self-test-hmac-de-webhooks-039.md>) — Self-test HMAC de webhooks · **P3** · PARCIAL
+<!-- origem 3844 --> 971. [055](<logs-de-segurana-a-alertas-de-acl-055.md>) — Logs de segurança/alertas de ACL · **P3** · PARCIAL
+<!-- origem 3844 --> 972. [092](<bundle-secret-guard-pa-s-deploy-092.md>) — bundle-secret-guard pós-deploy · **P3** · PARCIAL
+<!-- origem 3844 --> 996. [C-04](<team-chat-rpcs-e37a-e49-sem-consumidor-c04.md>) — Team Chat: RPCs E37–E49 sem consumidor · **P3** · PARCIAL
+<!-- origem 3844 --> 999. [C-10](<paina-is-crm-no-detalhe-do-contato-c10.md>) — Painéis CRM no detalhe do contato · **P3** · PARCIAL
+<!-- origem 3987 --> 918. [F08](<verificaa-a-es-visuais-do-claude-f08.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 919. [V02](<verificaa-a-es-visuais-do-claude-v02.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 920. [A07B](<verificaa-a-es-visuais-do-claude-a07b.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 927. [068](<economia-em-aba-oculta-preservar-rascunho-ensaio-068.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 928. [098](<economia-em-aba-oculta-preservar-rascunho-ensaio-098.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 929. [005](<economia-em-aba-oculta-preservar-rascunho-ensaio-005.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 930. [009](<economia-em-aba-oculta-preservar-rascunho-ensaio-009.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 931. [035](<economia-em-aba-oculta-preservar-rascunho-ensaio-035.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 932. [041](<economia-em-aba-oculta-preservar-rascunho-ensaio-041.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 933. [044](<economia-em-aba-oculta-preservar-rascunho-ensaio-044.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 934. [050](<economia-em-aba-oculta-preservar-rascunho-ensaio-050.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO

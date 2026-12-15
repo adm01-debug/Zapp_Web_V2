@@ -1,6 +1,6 @@
 # X040 — RFM calculado localmente
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono — migration pendente de merge)
+- **Estado**: IMPLEMENTADO (função e colunas conferidas em produção em 14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
@@ -47,7 +47,11 @@ cálculo correto (Leais / Hibernando / Novos); segunda execução devolve 0 (ide
 novo comprador entra; compras apagadas zeram a linha; valor negativo e conversão sem valor
 não contam; `p_limit` pagina sem fome nem duplicata (500×4 + 1 = 2001 em 2.001 linhas, sexta
 chamada 0); faixas inválidas caem no default embutido; `anon`/`authenticated` sem EXECUTE,
-`service_role` com. **NÃO VERIFICADO em produção** — a migration depende de merge + aplicação.
+`service_role` com. **Conferido em produção (14/12/2026):** `public.talkx_recompute_purchase_metrics(p_limit integer)`
+existe, e o corpo da função em `pg_proc` é o desta migration (lê `talkx_conversions`), não o da
+versão antiga. As colunas que ela escreve estão em `talkx_contact_attributes`:
+`rfm_recency_days`, `rfm_frequency`, `rfm_monetary`, `rfm_segment`, `avg_ticket`, `last_purchase_at`,
+`purchases_synced_at`. Nada a promover — a pendência de fila de banco deste card era falsa.
 
 ## Camadas afetadas
 
@@ -69,3 +73,10 @@ X037, X039
 
 - talkx_recompute_purchase_metrics
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (PR aberta ao dono — migration pendente de merge)
+<!-- origem 3844 --> `service_role` com. **NÃO VERIFICADO em produção** — a migration depende de merge + aplicação.
+<!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO (PR aberta ao dono — migration pendente de merge)
+<!-- origem 3977 --> ## Conferencia de 13/12/2026
+<!-- origem 3977 --> Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.

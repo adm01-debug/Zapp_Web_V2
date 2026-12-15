@@ -1,6 +1,6 @@
 # LOV-T3 — Busca CRM no GlobalSearch/CommandPalette
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ENTREGUE — NÃO IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.6 CRM externo (Singu) — integração, sincronização e segurança
 
@@ -38,3 +38,11 @@ flag
 
 - Resultados CRM com badge
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+A busca global ja cobre CRM. `src/components/inbox/useGlobalSearchData.ts:293` devolve resultados `type: 'contact'` (tabela `contacts`, com tags) e `:302-330` devolve `type: 'crm'` via RPC externa `search_contacts_advanced`, deduplicando por telefone e resolvendo o vinculo local em `crm_contact_links`. O `CommandPalette` continua so navegacao por desenho: ele e o command-K de views, nao a busca de dados.
+Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO

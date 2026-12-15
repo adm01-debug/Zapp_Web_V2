@@ -1,6 +1,6 @@
 # X184 — Atividade recente
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (reverificado em 14/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.15 Talk X — Fase 14 · Supressão e Analytics (X176–X188: 0 concluídos)
 
@@ -38,3 +38,23 @@ X071
 
 - Eventos de entidade
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 14/12/2026
+
+A dependencia declarada ("Trigger X071") esta implementada: `trilha-da-supressa-o-e-fim-do-delete-fa-sico-x071.md`
+esta IMPLEMENTADO desde 01/12/2026 (PR #3513) e e justamente a trilha de supressao que alimenta
+os eventos.
+
+- Hook: `src/hooks/talkx/useTalkXSuppression.ts` `useTalkXSuppressionActivity` (citado no card) segue
+  sendo a fonte.
+- UI ligada: `src/components/talkx/TalkXSuppression.tsx:352` consome a atividade
+  (`useTalkXSuppressionActivity({ limit: ACTIVITY_RAIL_LIMIT })`) e `:30` importa os tipos de evento
+  `SUPPRESSION_ACTIVITY_EVENT_TYPES`.
+- Banco: RPCs de leitura em `supabase/migrations/20261009071216_talkx_suppression_read_rpcs.sql` e
+  motivos/hardening em `20261108100000_talkx_suppression_reasons.sql` +
+  `20261112172000_talkx_suppression_reasons_hardening.sql`.
+
+Nenhuma linha alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

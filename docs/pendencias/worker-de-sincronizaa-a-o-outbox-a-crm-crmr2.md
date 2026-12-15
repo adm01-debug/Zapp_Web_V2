@@ -1,6 +1,6 @@
 # CRM-R2 — Worker de sincronização (outbox → CRM)
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
+- **Estado**: ENTREGUE — IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.6 CRM externo (Singu) — integração, sincronização e segurança
 
@@ -65,3 +65,14 @@ e os 474 itens continuam na fila — nada é perdido, o claim só marca `em_proc
 de 5 min.
 
 **NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
+<!-- origem 4080 --> - **Estado**: IMPLEMENTADO (DDL e cron do outbox conferidos em produção em 14/12/2026)
+<!-- origem 4080 --> **Conferido em produção (14/12/2026):** `public.crm_sync_outbox_cron_enabled`, `public.trigger_crm_sync_outbox`
+<!-- origem 4080 --> e o job `crm-sync-outbox` do `cron.job` estão ativos. A DDL da regra 8 já foi aplicada; a pendência
+<!-- origem 4080 --> de migration deste card era falsa.

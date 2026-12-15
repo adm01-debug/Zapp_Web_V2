@@ -1,6 +1,6 @@
 # Z02 — Ícones de categoria nas abas Tarefas/Notas/CRM 360°
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ENTREGUE — NÃO IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.4 Consistência de design (Z01–Z03)
 
@@ -38,3 +38,11 @@ Nenhuma registrada.
 
 - Reusar CATEGORY_META
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+A intencao do card ja existe na `main` por implementacao propria das duas abas: `TasksTab.tsx:13-18` define `STATUS_GROUPS` com `icon` (Play/ListTodo/Hourglass/Inbox/CheckCircle2) e renderiza no cabecalho de cada grupo; `NotesTab.tsx` usa `NoteCategoryCard` com `icon` por categoria (FileText, Lightbulb, Handshake, Clock, BarChart3, AlertTriangle...) e `tone`. Reaproveitar o `CATEGORY_META` do Journey aqui nao acrescenta nada e criaria acoplamento entre dois vocabularios.
+Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO

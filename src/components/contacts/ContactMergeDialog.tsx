@@ -8,6 +8,7 @@ import { Merge, AlertTriangle, CheckCircle2, Loader2, ContactRound } from 'lucid
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { mergeContactsAtomic } from '@/services/contact-merge.service';
+import { MAX_CONTATOS_MESCLAGEM } from './contactSelectionLimits';
 
 interface Contact {
   id: string; name: string; surname?: string | null; phone: string;
@@ -67,7 +68,9 @@ function computeDefaults(contacts: Contact[], primaryId: string): Record<FieldKe
  * primeiro render.
  */
 export function ContactMergeDialog({ open, onOpenChange, contacts, onMergeComplete }: ContactMergeDialogProps) {
-  if (contacts.length < 2) return null;
+  // CT-084 — mesclar é 2 ou 3 contatos. Acima disso o diálogo NÃO abre: cortar a lista
+  // em silêncio mesclaria o principal com um subconjunto do que o operador selecionou.
+  if (contacts.length < 2 || contacts.length > MAX_CONTATOS_MESCLAGEM) return null;
   const signature = contacts.map((c) => c.id).join('|');
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

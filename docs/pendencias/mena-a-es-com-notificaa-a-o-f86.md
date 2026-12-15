@@ -57,9 +57,15 @@ Menções com notificação.
 - **Testes**: `MentionAutocomplete.tc79.test.tsx` (4) e `useSendTeamMessage.tc79.test.tsx` (3) — 7/7 verdes;
   regressão `src/hooks/team-chat`, `src/components/team-chat`, `src/components/inbox/chat` e
   `src/components/inbox/messaging` → 142 arquivos, 1057 testes verdes; `tsc -p tsconfig.app.json` exit 0.
-- **Pendência de produção (regra 8)**: a migration **não foi aplicada** em produção. Enquanto o dono não
+- ~~Pendência de produção (regra 8)~~ — **fechada em 14/12/2026**: `notify_team_mentions` está em produção (ver conferência abaixo).
   autorizar, o front grava `metadata.mentioned_profile_ids` e a chamada da RPC falha silenciosamente (logada),
   sem quebrar o envio.
+
+## Conferência em produção (14/12/2026)
+
+- `public.notify_team_mentions(p_message_id uuid)` **existe** em produção
+  (`pg_proc`, consultado em 14/12/2026). A pendência de produção registrada em 12/12
+  está fechada; nenhuma migration precisa mais ser promovida.
 
 ## Camadas afetadas
 
@@ -81,3 +87,14 @@ F47
 
 - Autocomplete de membros + notify_team_mentions
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+- Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
+- Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Pendência de produção (regra 8)**: a migration **não foi aplicada** em produção. Enquanto o dono não
+<!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO
+<!-- origem 3977 --> ## Conferencia de 13/12/2026
+<!-- origem 3977 --> Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.

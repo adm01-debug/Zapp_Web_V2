@@ -18,6 +18,13 @@ import {
   type TalkXHelpDoc,
 } from './talkxHelpIndex';
 import type { TalkXHelpRoute } from './talkxHelpRoute';
+import { recordTalkXHelpView } from './recordTalkXHelpView';
+import {
+  fetchTalkXTopTopics,
+  rankHelpTopicsByViews,
+  TALKX_TOP_TOPICS_DAYS,
+  type TalkXHelpTopTopic,
+} from './talkxTopTopics';
 import { highlightHelpText, useTalkXHelpSearch } from './useTalkXHelpSearch';
 
 export interface TalkXHelpCenterProps {
@@ -40,6 +47,33 @@ function Highlighted({ text, query }: { text: string; query: string }) {
       )}
     </>
   );
+}
+
+/**
+ * N-135 - artigos mais vistos. Falha aqui nao aparece como erro na tela: o
+ * ranking e conveniencia, nao conteudo -- sem dado, a secao simplesmente nao
+ * existe. Sem `useQuery` de proposito: esta tela nao vive dentro de um
+ * `QueryClientProvider` (o indice carrega por `import.meta.glob`).
+ */
+function useTopHelpTopics(days = 30, enabled = true) {
+  const [topics, setTopics] = useState<TalkXHelpTopTopic[]>([]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    fetchTalkXTopTopics(days)
+      .then((rows) => {
+        if (active) setTopics(rows);
+      })
+      .catch(() => {
+        // Silencio proposital: sem ranking a Ajuda continua util.
+      });
+    return () => {
+      active = false;
+    };
+  }, [days, enabled]);
+
+  return topics;
 }
 
 /** Carrega o índice (frontmatter + corpo) só quando a Ajuda é aberta. */
@@ -79,16 +113,33 @@ export function TalkXHelpCenter({ route, onRouteChange, onClose }: TalkXHelpCent
   const articles = useMemo(() => helpArticles(list), [list]);
 
   const activeArticle = useMemo(() => findHelpDoc(list, route.article), [list, route.article]);
+
   const neighbours = useMemo(
     () => (activeArticle ? helpNeighbours(list, activeArticle) : { previous: null, next: null }),
     [activeArticle, list],
   );
+  // N-135 - uma linha por artigo aberto em `talkx_help_views`. Fica no artigo
+  // ativo (e nao no clique) para cobrir tambem link direto e navegacao entre
+  // artigos vizinhos: o ranking tem que refletir o que foi lido, nao o caminho.
+  const activeArticleId = activeArticle?.id;
+  useEffect(() => {
+    if (activeArticleId) void recordTalkXHelpView(activeArticleId);
+  }, [activeArticleId]);
 
   const openArticle = useCallback(
     (doc: TalkXHelpDoc) => {
       onRouteChange({ topic: route.topic, article: doc.id });
     },
     [onRouteChange, route.topic],
+  );
+
+  // X191 - a grade de tópicos só vira ranking com 30+ leituras em 90 dias; sem
+  // isso, o título segue "Tópicos" e a ordem do índice não muda.
+  const topTopics = useTopHelpTopics(TALKX_TOP_TOPICS_DAYS, list.length > 0);
+  const knownArticleIds = useMemo(() => new Set(list.map((doc) => doc.id)), [list]);
+  const ranked = useMemo(
+    () => rankHelpTopicsByViews(topics, topTopics, knownArticleIds),
+    [knownArticleIds, topTopics, topics],
   );
 
   const { query: searchQuery, setQuery: setSearchQuery } = search;
@@ -350,7 +401,9 @@ export function TalkXHelpCenter({ route, onRouteChange, onClose }: TalkXHelpCent
               <section className="space-y-3">
                 <div className="flex items-end justify-between gap-3">
                   <div>
-                    <h2 className="text-sm font-semibold text-foreground">Tópicos</h2>
+                    <h2 className="text-sm font-semibold text-foreground">
+                      {ranked.ranked ? 'Tópicos mais buscados' : 'Tópicos'}
+                    </h2>
                     <p className="text-2xs text-muted-foreground">Encontre rapidamente o que você precisa.</p>
                   </div>
                   <button
@@ -362,7 +415,7 @@ export function TalkXHelpCenter({ route, onRouteChange, onClose }: TalkXHelpCent
                   </button>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {topics.map((topic) => (
+                  {ranked.topics.map((topic) => (
                     <button
                       key={topic.slug}
                       type="button"

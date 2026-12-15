@@ -1,0 +1,13 @@
+{
+  "dimensao": "P95",
+  "rpc": "talk_me_claim",
+  "itens": 500,
+  "amostra": 25,
+  "p95Ms": 9.682,
+  "medianaMs": 7.608,
+  "minMs": 6.839,
+  "maxMs": 10.934,
+  "limiar": "p95 claim <= 50 ms",
+  "condicoes": "postgres:17-alpine descartavel, 500 contatos elegiveis, SET ROLE authenticated, tempo medido no banco (sem rede entre app e banco)",
+  "commit": "29a1cd415dcf"
+}

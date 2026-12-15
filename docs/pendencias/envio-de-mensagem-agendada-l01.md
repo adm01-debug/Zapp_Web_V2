@@ -1,6 +1,6 @@
 # L-01 — Envio de mensagem agendada
 
-- **Estado**: ✅ JÁ PRONTO (28/11/2026)
+- **Estado**: ENTREGUE — ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 08 · **Seção**: 3.1 Inbox / Chat
 
@@ -40,3 +40,16 @@ conferido em 12/10, só leitura: nenhum job do pg_cron de produção nem funçã
 
 - CSF 21.1/21.6 e IMPROVEMENT P1.10 ✅ "agendar para envio futuro"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+O processador que faltava ja existe na `main`, inteiro:
+
+- `supabase/migrations/20261011133612_dispatch_scheduled_messages.sql` cria `public.dispatch_scheduled_messages(p_limit)` SECURITY DEFINER, que pega as PENDENTES vencidas e enfileira no outbox (`scheduled_message_id` preenchido).
+- O mesmo arquivo agenda o cron por minuto, idempotente: `cron.unschedule(...)` + `cron.schedule('dispatch-scheduled-messages', '* * * * *', 'SELECT public.dispatch_scheduled_messages()')` (linhas 290-303).
+- `20261016013528_scheduled_messages_state_machine.sql` fecha a maquina de estados (sent/failed/canceled) e `20261113171600_agendadas_conexao_do_contato_caida.sql` trata o caso de a conexao do contato cair antes da hora. Anexos sao tratados no mesmo despacho.
+
+Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

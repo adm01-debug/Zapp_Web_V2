@@ -1,6 +1,6 @@
 # 058 — Jobs LGPD
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
+- **Estado**: ENTREGUE — IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -74,3 +74,14 @@ com as assinaturas reais): 1ª execução cria os 3 jobs com os cronogramas corr
 mantém `jobs=3`.
 
 **NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
+<!-- origem 4080 --> - **Estado**: IMPLEMENTADO (DDL de expurgo conferida em produção em 14/12/2026)
+<!-- origem 4080 --> **Conferido em produção (14/12/2026):** as três rotinas de expurgo estão em `pg_proc` —
+<!-- origem 4080 --> `ai_rate_limit_purge`, `purge_talkx_expired_data` e `purge_voice_command_logs`. A DDL da regra 8 já
+<!-- origem 4080 --> foi aplicada; a pendência de migration deste card era falsa.

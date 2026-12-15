@@ -1,6 +1,6 @@
 # Y17-02 — Barras de progresso sem nome (38 nós)
 
-- **Estado**: ✅ JÁ PRONTO (28/11/2026)
+- **Estado**: ENTREGUE — ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
 - **Evidência (28/11/2026)**: `ProgressBar` (DashboardCard.tsx:300) passou a aceitar `label` e emite `role="progressbar"` + `aria-valuenow/min/max`; os 8 `<Progress>` do shadcn sem nome tambem foram rotulados. 2577 testes verdes, tsc limpo, lint sem divida nova.
 
@@ -40,3 +40,12 @@ Nenhuma registrada.
 
 - aria-label
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Todas as barras citadas tem nome na `main`: `WarRoomAgentCard.tsx` (`aria-label={`Ocupacao de ${agent.name}`}`), `WarRoomQueueRow.tsx` (`aria-label={`Utilizacao da fila ${queue.name}`}`) e `queues/SLAAgentTable.tsx` (`aria-label={`Taxa de SLA de ${agent.agentName}`}`). Varredura `git grep "<Progress value"` confirma que nao restou `<Progress>` de producao sem `aria-label` (so os testes em `ui/__tests__`).
+
+Auditoria de 12/10/2026 desatualizada; conferencia no codigo da `main` em 13/12/2026. Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

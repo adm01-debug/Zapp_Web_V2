@@ -1,6 +1,6 @@
 # IA-132 — Categoria × falha técnica
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE — PARCIAL
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -38,3 +38,16 @@ Nenhuma registrada.
 
 - Estados distintos de falha
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Os tres classificadores ja devolvem `state` + `error_code` no payload, sem transformar falha tecnica em categoria:
+
+- `supabase/functions/classify-emoji/index.ts:151,167,202,213` — `unknown`, `input_error`, `provider_error`, `low_confidence`.
+- `supabase/functions/classify-sticker/index.ts:179,190,222,233` — os mesmos quatro estados.
+- `supabase/functions/classify-audio-meme/index.ts:64-77,99` — `degraded:true` + `state` + `error_code`, com o comentario explicito de que falha tecnica NAO vira categoria.
+
+Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

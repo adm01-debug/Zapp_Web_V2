@@ -1,6 +1,6 @@
 # A11Y-CRM-02 — Abas da conversa sem nome < 1536 px
 
-- **Estado**: ✅ JÁ PRONTO (28/11/2026)
+- **Estado**: ENTREGUE — ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
 - **Evidência (28/11/2026)**: Ja estava pronto: `ConversationTabs.tsx:82` tem `aria-label="Seções da conversa"`.
 
@@ -40,3 +40,12 @@ Nenhuma registrada.
 
 - aria-label={tab.label}
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+`src/components/inbox/chat/ConversationTabs.tsx:96` ja tem `aria-label={tab.label}` em cada aba, com `role="tab"`, `aria-selected`, `aria-controls` so na aba ativa e navegacao por setas/Home/End.
+
+Auditoria de 12/10/2026 desatualizada; conferencia no codigo da `main` em 13/12/2026. Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

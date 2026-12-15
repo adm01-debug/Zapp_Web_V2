@@ -1,6 +1,6 @@
 # ARQ-47 — Checklist de teclado executado e gravado
 
-- **Estado**: PARCIAL
+- **Estado**: PARCIAL — codigo pronto; falta executar e2e e gravar a evidencia
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.1 Arquivos — redesign 50 etapas (01/10) e "Próximos passos"
 
@@ -38,3 +38,13 @@ Nenhuma registrada.
 
 - Fluxo "localizar → selecionar 2 → detalhes → fechar" só por teclado, gravado em evidence/
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 14/12/2026
+
+Conferido em 14/12/2026: nao existe pasta `evidence/` nem `docs/evidence/` no repositorio (so
+`docs/audits`), portanto o registro exigido pelo card continua ausente. O que existe e a cobertura
+automatizada do fluxo por teclado em `e2e/files-tab.spec.ts` (previa por teclado e ARIA).
+O que falta e executar o roteiro e gravar o resultado — trabalho de execucao, nao de codigo.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

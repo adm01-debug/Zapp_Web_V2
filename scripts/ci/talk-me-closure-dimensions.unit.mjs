@@ -29,9 +29,41 @@ test('orçamento declara condições, amostra e métrica', () => {
   assert.match(report, /\| BASELINE \| Orçamento com métrica declarada \|/);
 });
 
+// As tres saidas de medicao (docs/design/medicoes/talk-me-p95-*.json) sao
+// exclusivas: ou o dado real foi medido, com condicoes/amostra/limiar e
+// commit, ou o relatorio continua declarando a ausencia literal. Um numero
+// solto, sem a saida do medidor, nao sustenta a dimensao.
+const MEDICOES = new URL('../../docs/design/medicoes/', import.meta.url);
+const medicao = (nome) => {
+  try {
+    return JSON.parse(readFileSync(new URL(nome, MEDICOES), 'utf8'));
+  } catch {
+    return null;
+  }
+};
+
 test('p95 de leitura e claim permanece explicitamente ausente', () => {
   assert.match(report, /\| P95 \| p95 de leitura\/claim \|/);
-  assert.match(report, /p95 de leitura e de claim não medidos/);
+  const leitura = medicao('talk-me-p95-leitura.json');
+  const claim = medicao('talk-me-p95-claim.json');
+  if (!leitura || !claim) {
+    assert.match(
+      report,
+      /p95 de leitura e de claim não medidos/,
+      'sem as saidas do medidor, a ausencia do p95 tem de continuar dita com todas as letras',
+    );
+    return;
+  }
+  for (const [nome, m] of [['leitura', leitura], ['claim', claim]]) {
+    assert.ok(Number.isFinite(m.p95Ms) && m.p95Ms > 0, `${nome}: p95Ms ausente ou invalido`);
+    assert.ok(Number.isInteger(m.amostra) && m.amostra >= 20, `${nome}: amostra minima e 20`);
+    assert.match(String(m.commit || ''), /^[0-9a-f]{12}$/, `${nome}: commit da medicao ausente`);
+    assert.ok(String(m.limiar || '').startsWith('p95'), `${nome}: limiar nao declarado`);
+    assert.match(
+      report,
+      new RegExp(`\\| P95 \\| p95 de leitura/claim \\|.*${nome}: p95 ${m.p95Ms.toFixed(2)} ms`),
+    );
+  }
 });
 
 test('piloto permanece explicitamente ausente com público, critério e resultado', () => {

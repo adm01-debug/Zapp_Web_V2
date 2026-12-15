@@ -1,6 +1,6 @@
 # CT-024 — Lote Singu com campos novos
 
-- **Estado**: PARCIAL
+- **Estado**: BLOQUEADO — PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -38,3 +38,11 @@ Singu (CT-111)
 
 - Cargo, depto, apelido, último pedido, ativo
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Reclassificado de PARCIAL para BLOQUEADO: os campos (cargo, departamento, apelido, ultimo pedido) nao existem na RPC externa do Singu (`get_companies_by_phones_batch`, banco externo so-leitura `pgxfvjmuubtbowutlide`). Nao ha codigo a escrever neste repo ate o fornecedor ampliar o contrato (CT-111). Item unico, duplicado em CT-023/CT-024.
+Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

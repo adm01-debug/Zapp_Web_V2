@@ -1,6 +1,6 @@
 # T92 — CAPACIDADES/CONTRATO revisados
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE — PARCIAL
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.1 Telefonia — plano vivo T01–T100 (+ itens operacionais)
 
@@ -38,3 +38,11 @@ Nenhuma registrada.
 
 - Documentos batem com o código final
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Revisado contra o codigo: a afirmacao incorreta sumiu do documento. `grep "useSipClient.ts:15" docs/telefonia/CAPACIDADES.md` = 0 ocorrencias; a tabela de provedores agora aponta os defaults na Edge (`supabase/functions/get-sip-p...`), coerente com a remocao do hardcode feita em T15.
+Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
