@@ -11295,6 +11295,21 @@
         "manual"
       ],
       "reason": "Contrato do canal de mensagem do ecossistema (CHECK de `project` nas 4 tabelas external_*): exige Docker/postgres descartavel, portanto fora da CI; roda no mesmo padrao dos demais *.test.sh de scripts/db-audit. Referencia: docs/integracoes/canal-mensagens-zapp.md."
+    },
+    {
+      "id": "legacy-crm-outbox-cadastro-pendente",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato da fila crm_sync_outbox: interacao encerrada com motivo de cadastro e RETIDA (nao vira dead_letter). Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
     }
   ],
   "ci": [
