@@ -92,10 +92,9 @@ for p in brindes_sicoob fast_gravacoes; do
 done
 
 # --- BLOCO B: cadastro aplicado ------------------------------------------------
-docker cp "$migration" "$cid:/tmp/cadastro.sql" >/dev/null
-docker exec "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 -f /tmp/cadastro.sql >/dev/null
+docker exec -i "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
 pass "BLOCO B: cadastro aplicado"
-docker exec "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 -f /tmp/cadastro.sql >/dev/null
+docker exec -i "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
 pass "BLOCO B: reaplicado (idempotente)"
 
 eq "$(psql_q t -c "select count(*) from pg_constraint where contype='f' and pg_get_constraintdef(oid) like '%external_projects%'" | tr -d ' ')" "3" "BLOCO B: 3 FKs para o cadastro"
@@ -137,12 +136,10 @@ create table public.external_groups(id uuid primary key default gen_random_uuid(
 create table public.external_channel_routing(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), audience text not null);
 create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
 SQL
-docker cp "$anterior" "$cid:/tmp/antes.sql" >/dev/null
-docker exec "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 -f /tmp/antes.sql >/dev/null \
+docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$anterior" >/dev/null \
   && pass "BLOCO C: 20261217090000 aplicada (CHECK de 10)" || fail "BLOCO C: migration anterior nao aplicou"
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='c' and conname like '%_project_chk'" | tr -d ' ')" "3" "BLOCO C: CHECK nomeadas antes do cadastro"
-docker cp "$migration" "$cid:/tmp/cadastro.sql" >/dev/null
-docker exec "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 -f /tmp/cadastro.sql >/dev/null \
+docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null \
   && pass "BLOCO C: cadastro aplicado por cima" || fail "BLOCO C: cadastro nao aplicou depois da anterior"
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='c' and pg_get_constraintdef(oid) like '%project%'" | tr -d ' ')" "0" "BLOCO C: CHECK substituida (nao convivem)"
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='f' and pg_get_constraintdef(oid) like '%external_projects%'" | tr -d ' ')" "3" "BLOCO C: FK no lugar da CHECK"
@@ -167,8 +164,7 @@ do $r$ begin
 end $r$;
 create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
 SQL
-docker cp "$mut" "$cid:/tmp/mut.sql" >/dev/null
-docker exec "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 -f /tmp/mut.sql >/dev/null 2>&1 || true
+docker exec -i "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 < "$mut" >/dev/null 2>&1 || true
 if docker exec -i "$cid" psql -U postgres -d t3 -q -c "insert into public.external_message_log(project,request_id) values ('brindes_sicoob','x')" >/dev/null 2>&1; then
   fail "MUTACAO: com o CHECK preservado 'brindes_sicoob' passou - o bloco verde nao depende do DROP"
 fi
