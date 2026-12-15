@@ -34,6 +34,51 @@
   },
   "registrations": [
     {
+      "id": "legacy-crm-outbox-cadastro",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "audita a outbox de cadastro pendente do CRM; exige projeto Supabase de teste"
+    },
+    {
+      "id": "legacy-external-projects-cadastro",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-projects-cadastro.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/external-projects-cadastro.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "audita o cadastro de projetos externos; exige projeto Supabase de teste"
+    },
+    {
+      "id": "legacy-external-projetos-ecossistema",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "audita os projetos do ecossistema; exige projeto Supabase de teste"
+    },
+    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [

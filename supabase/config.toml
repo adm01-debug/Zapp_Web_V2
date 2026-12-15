@@ -110,3 +110,20 @@ verify_jwt = false
 # e nao le a fila.
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
+
+[functions.integration-messages]
+verify_jwt = false
+
+# Camada de endereco (colaborador por e-mail, grupo por group_key) + ledger de
+# idempotencia por request_id. Mesmo gate: EXTERNAL_SEND_SECRET no header.
+[functions.external-send-message]
+verify_jwt = false
+
+# Recado de maquina a colaborador/grupo (x-zapp-notify-secret). Fail-closed.
+[functions.zapp-notify]
+verify_jwt = false
+
+# Webhooks de saida do Zapp para os sistemas internos (assinatura HMAC).
+# Drenado por cron com x-cron-secret.
+[functions.webhook-dispatch]
+verify_jwt = false
