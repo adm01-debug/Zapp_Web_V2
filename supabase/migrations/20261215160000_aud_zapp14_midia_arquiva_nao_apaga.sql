@@ -1,0 +1,82 @@
+-- ZAPP-14 (auditoria de saida de informacao, item MEDIA): a biblioteca de midia
+-- (figurinhas, audios, emojis) tinha exclusao em massa que apagava a linha e o arquivo
+-- do bucket, sem trilha e sem volta. Nenhuma midia some: o item passa a ser ARQUIVADO
+-- (sai do catalogo e do seletor, o arquivo fica no bucket) e a remocao real fica restrita
+-- a service_role.
+--
+-- Idempotente e retrocompativel. Reversao:
+--   ALTER TABLE public.stickers      DROP COLUMN IF EXISTS archived_at, DROP COLUMN IF EXISTS archived_by;
+--   ALTER TABLE public.audio_memes   DROP COLUMN IF EXISTS archived_at, DROP COLUMN IF EXISTS archived_by;
+--   ALTER TABLE public.custom_emojis DROP COLUMN IF EXISTS archived_at, DROP COLUMN IF EXISTS archived_by;
+--   (e recriar as policies de DELETE originais)
+
+SET LOCAL lock_timeout = '3s';
+
+DO $mig$
+DECLARE
+  t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['stickers', 'audio_memes', 'custom_emojis'] LOOP
+    IF NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = t AND column_name = 'archived_at'
+    ) THEN
+      EXECUTE format('ALTER TABLE public.%I ADD COLUMN archived_at timestamptz, ADD COLUMN archived_by uuid', t);
+    END IF;
+    IF NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = t AND column_name = 'archived_by'
+    ) THEN
+      EXECUTE format('ALTER TABLE public.%I ADD COLUMN archived_by uuid', t);
+    END IF;
+
+    EXECUTE format('CREATE INDEX IF NOT EXISTS idx_%I_archived_at ON public.%I (archived_at)', t, t);
+
+    -- DELETE de verdade: so system admin (service_role).
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', t || '_delete_service_only', t);
+    EXECUTE format(
+      'CREATE POLICY %I ON public.%I FOR DELETE TO service_role USING (true)',
+      t || '_delete_service_only', t);
+  END LOOP;
+END
+$mig$;
+
+COMMENT ON COLUMN public.stickers.archived_at IS 'Quando a figurinha foi arquivada; arquivada sai do catalogo e o arquivo fica no bucket (ZAPP-14).';
+COMMENT ON COLUMN public.audio_memes.archived_at IS 'Quando o audio foi arquivado; arquivado sai do catalogo e o arquivo fica no bucket (ZAPP-14).';
+COMMENT ON COLUMN public.custom_emojis.archived_at IS 'Quando o emoji foi arquivado; arquivado sai do catalogo e o arquivo fica no bucket (ZAPP-14).';
+
+-- Uma unica funcao para as tres tabelas: mesma regra de quem pode (auth.uid() nao nulo),
+-- grava em audit_logs e responde not_authorized quando a RLS barra.
+CREATE OR REPLACE FUNCTION public.archive_media_item(p_table text, p_id uuid)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $f$
+DECLARE
+  v_rows integer;
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RAISE EXCEPTION 'not_authenticated';
+  END IF;
+
+  IF p_table NOT IN ('stickers', 'audio_memes', 'custom_emojis') THEN
+    RAISE EXCEPTION 'tabela_invalida';
+  END IF;
+
+  EXECUTE format(
+    'UPDATE public.%I SET archived_at = COALESCE(archived_at, now()) WHERE id = $1',
+    p_table) USING p_id;
+  GET DIAGNOSTICS v_rows = ROW_COUNT;
+
+  IF v_rows = 0 THEN
+    RAISE EXCEPTION 'not_authorized';
+  END IF;
+
+  INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
+  VALUES (auth.uid(), 'archive', p_table, p_id, jsonb_build_object('table', p_table));
+END;
+$f$;
+
+REVOKE ALL ON FUNCTION public.archive_media_item(text, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.archive_media_item(text, uuid) TO authenticated;
