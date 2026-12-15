@@ -16,8 +16,8 @@
 -- anon key lida do Vault em 'zapp_anon_key'). A autorizacao real continua sendo o
 -- x-cron-secret, verificado dentro da edge.
 --
--- Sem pg_cron/pg_net (banco descartavel de teste): so avisa. Com pg_cron e sem a
--- anon key no Vault: falha alto, para nao deixar cron quebrado em silencio.
+-- Sem pg_cron/pg_net (banco descartavel de teste) ou sem a anon key no Vault: so
+-- avisa e nao agenda. Nao falha: falhar aqui derruba o replay de migrations inteiro.
 --
 -- DEPOIS DE APLICAR, do lado do dono:
 --   1. publicar a edge `eventos-despachante`;
@@ -45,8 +45,13 @@ begin
   select decrypted_secret into v_anon
   from vault.decrypted_secrets where name = 'zapp_anon_key' limit 1;
 
+  -- Sem a anon key o POST levaria 401 do gateway. Nao da para exigir aqui: o
+  -- banco descartavel do `db-guard` nao tem `zapp_anon_key` e a migration
+  -- reprovaria o replay de TODAS as migrations (foi o que aconteceu). Avisa e
+  -- nao agenda; o dono grava o segredo e reaplica.
   if v_anon is null then
-    raise exception 'vault.secrets.zapp_anon_key ausente: o gateway recusaria o POST do cron do despachante';
+    raise notice 'vault.secrets.zapp_anon_key ausente: cron do eventos-despachante nao agendado (grave o segredo e reaplique)';
+    return;
   end if;
 
   select decrypted_secret into v_segredo
