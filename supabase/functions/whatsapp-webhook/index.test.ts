@@ -206,6 +206,14 @@ function installFakeDb(config: ConfigDb) {
       }]));
     }
 
+    if (u.pathname === "/rest/v1/rpc/eventos_publicar" && method === "POST") {
+      return Promise.resolve(json("9f1c2b34-0000-4000-8000-000000000000"));
+    }
+
+    if (u.pathname === "/rest/v1/pode_fechar_sinais" && method === "POST") {
+      return Promise.resolve(json([], 201));
+    }
+
     return Promise.resolve(json({ error: "rota nao stubada" }, 599));
   }) as typeof fetch;
 
@@ -636,6 +644,8 @@ Deno.test("(j) 'pode fechar' do cliente publica o evento do kit e responde 200",
       assertEquals(linha.mensagem_id, "c0ffee00-0000-4000-8000-000000000002");
       assertEquals(linha.conversa_id, "c0ffee00-0000-4000-8000-000000000001");
       assertEquals(linha.texto, "Podemos fechar?", "o texto fica na trilha, nao no evento");
+      assertEquals(linha.status, "publicado", "a trilha registra o desfecho real do publish");
+      assertEquals(linha.evento_id, "9f1c2b34-0000-4000-8000-000000000000");
 
     } finally {
       db.restore();

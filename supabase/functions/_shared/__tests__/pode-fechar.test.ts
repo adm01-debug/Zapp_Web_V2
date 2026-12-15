@@ -141,8 +141,9 @@ Deno.test("envelope fora do contrato vira falhou antes de chamar o RPC", async (
     chamou = true;
     return Promise.resolve({ data: "x", error: null });
   };
-  // gatilho fora do enum do contrato (o enum e o que o recebedor aplica).
-  const r = await publicarSinalPodeFechar(sinal(), "gatilho_inventado", chamar);
+  // `zapp_mensagem_id` tem minLength 1 no contrato: id vazio e recusado aqui,
+  // nao na entrega (onde viraria fila de falha do destino).
+  const r = await publicarSinalPodeFechar(sinal({ mensagemId: "" }), "pode_fechar", chamar);
   assertEquals(r.status, "falhou");
   assertEquals(chamou, false, "nao pode publicar o que o destino recusaria");
   assertEquals(r.motivo?.startsWith("contrato: ") ?? false, true);
