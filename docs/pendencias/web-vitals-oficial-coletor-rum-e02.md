@@ -1,6 +1,6 @@
 # E-02 — Web Vitals oficial + coletor (RUM)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.10 Engenharia (100 etapas Cline, REFACTORING_REPORT, ADRs, audit_report)
 
@@ -38,3 +38,12 @@ Nenhuma registrada.
 
 - etapa 047; REVISAO 09-10 R09
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificacao (13/12/2026)
+
+O coletor esta ligado no boot do app: `src/main.tsx:41` faz `void import("./lib/speed-insights").then((m) => m.initSpeedInsights())`, e `src/lib/speed-insights.ts:33` carrega `@vercel/speed-insights` com fallback logado quando indisponivel.
+
+Metricas e orcamentos cobertos por testes dedicados: `web-vitals-coleta.test.ts`, `web-vitals-budget.test.ts`, `web-vitals-cls-inp.test.ts`, `web-vitals-fcp-tti.test.ts`.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
