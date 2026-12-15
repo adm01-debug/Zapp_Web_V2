@@ -1,6 +1,6 @@
 # DASH-025 — Estados contados unificados
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -16,6 +16,7 @@ Estados contados unificados.
 - **Planejado**: myActive só ativos
 - **Existe hoje** (evidência da auditoria): myActive sem filtro de status (…:88)
 - **Falta**: Predicados explícitos — reverificado 10/12/2026: a regressão é real e está viva em produção hoje (`dashboard_contact_counts.myActive` voltou a usar `NOT IN ('resolved','archived')` em vez de `= 'open'`, reintroduzida sem querer pela migration `20261206235500_dash013_dash051_contagens_convivem.sql`, que partiu da versão DASH-024). **Já coberto por PR aberta**: #3774 (`supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql` + guard `scripts/ci/dashboard-contact-counts-myactive.unit.mjs`), deixada aberta propositalmente — contém DDL de produção, aguarda aprovação do dono.
+- **Conferido em 13/12/2026 (produção)**: a versão vigente de `public.dashboard_contact_counts` em `tnnnlkbymytvtqngbbqh` usa `conversation_status = 'open'` em `myActive`; a migration `20261209040000` consta como aplicada em `supabase_migrations.schema_migrations` e o guard `scripts/ci/dashboard-contact-counts-myactive.unit.mjs` (presente na `main`) passa `2/2` sobre o corpo vigente. A PR #3774 (#3857) que carregava o conserto está MERGED. Com o RPC, rodado sob claims de staff, `myActive` passou de 31 (predicado regredido) para 29: exatamente 2 conversas `assigned_to`/dono com status `resolved` deixaram de contar. Efeito prático: "Minhas ativas" só conta aberta.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +39,13 @@ Nenhuma registrada.
 
 - myActive só ativos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3970 --> - **Em andamento**: PR #3884 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3982 --> - **Estado**: ✅ IMPLEMENTADO (14/12/2026)
+<!-- origem 3982 --> ## Verifica??o ? 14/12/2026
+<!-- origem 3982 --> Resolvido pela PR #3774, j? mergeada:
+<!-- origem 3982 --> - `gh pr view 3774` ? `MERGED` em `2026-12-10T09:53:44Z`.
+<!-- origem 3982 --> - `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql` est? em `origin/main` (confirmado por `git ls-tree -r origin/main`).
+<!-- origem 3982 --> - Guard citado no card (`scripts/ci/`) acompanha a migration na mesma PR.

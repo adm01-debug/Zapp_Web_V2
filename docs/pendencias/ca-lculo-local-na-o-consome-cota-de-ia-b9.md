@@ -43,3 +43,6 @@ Nenhuma registrada.
 
 Decisao posterior, oposta ao card, esta escrita e testada em `supabase/functions/_shared/ai-usage.ts:1077-1130`: `linhaConsomeQuota` NAO usa `contaParaQuota().cobra` justamente para que acao calculada (`registrarAcaoCalculada`, `usage_unknown`) e stream sem medicao nao virem bypass da quota de 500/dia. Cobrar a acao calculada e o comportamento correto; retirar da quota reabriria o bypass.
 Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

@@ -46,3 +46,6 @@ Nenhuma registrada.
 `src/components/inbox/chat/ConversationTabs.tsx:96` ja tem `aria-label={tab.label}` em cada aba, com `role="tab"`, `aria-selected`, `aria-controls` so na aba ativa e navegacao por setas/Home/End.
 
 Auditoria de 12/10/2026 desatualizada; conferencia no codigo da `main` em 13/12/2026. Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)
