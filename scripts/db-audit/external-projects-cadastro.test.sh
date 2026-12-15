@@ -51,22 +51,30 @@ for p in brindes_sicoob fast_gravacoes task_gifts promo_estoki promo_design prom
   grep -q "'$p'" "$migration" && pass "estatico: '$p' semeado" || fail "estatico: '$p' ausente da semente"
 done
 
-cid=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")
-trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+# O job do CI troca `docker` pelo docker-shim (E47), que so reconhece container
+# nomeado; sem nome o comando cai no docker real, onde a imagem pode faltar.
+if [[ -n "${DOCKER_SHIM_STATE_DIR:-}" ]]; then
+  container="external_projects_cadastro_$$"
+  docker run -d --name "$container" -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image" >/dev/null \
+    || fail "container descartavel nao criado"
+else
+  container=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")
+fi
+trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
 # `pg_isready` responde durante o restart do entrypoint (initdb -> shutdown ->
 # start); esperar por uma consulta real evita cair na janela de shutdown.
 pronto=0
 for _ in $(seq 1 60); do
-  if docker exec "$cid" psql -U postgres -d t -q -t -c 'select 1' >/dev/null 2>&1; then pronto=1; break; fi
+  if docker exec "$container" psql -U postgres -d t -q -t -c 'select 1' >/dev/null 2>&1; then pronto=1; break; fi
   sleep 1
 done
 [[ "$pronto" == "1" ]] || fail "postgres descartavel nao subiu"
 
-psql_q() { docker exec -i "$cid" psql -U postgres -d "$1" -q -t -v ON_ERROR_STOP=1 "${@:2}"; }
+psql_q() { docker exec -i "$container" psql -U postgres -d "$1" -q -t -v ON_ERROR_STOP=1 "${@:2}"; }
 DBARGS=(-U postgres -d t -q -v ON_ERROR_STOP=1)
 
 # ambiente com o que as migrations esperam: auth.uid, helper de RLS e papeis
-docker exec -i "$cid" psql "${DBARGS[@]}" <<'SQL' >/dev/null
+docker exec -i "$container" psql "${DBARGS[@]}" <<'SQL' >/dev/null
 create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $f$ select null::uuid $f$;
 create or replace function public.is_admin_or_supervisor(uid uuid) returns boolean language sql stable as $f$ select true $f$;
@@ -78,7 +86,7 @@ end $r$;
 SQL
 
 # --- BLOCO A: estado de producao hoje (CHECK de 3 valores) ----------------------
-docker exec -i "$cid" psql "${DBARGS[@]}" <<'SQL' >/dev/null
+docker exec -i "$container" psql "${DBARGS[@]}" <<'SQL' >/dev/null
 create table public.external_groups(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), group_key text not null);
 create table public.external_channel_routing(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), audience text not null);
 create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
@@ -92,9 +100,9 @@ for p in brindes_sicoob fast_gravacoes; do
 done
 
 # --- BLOCO B: cadastro aplicado ------------------------------------------------
-docker exec -i "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
+docker exec -i "$container" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
 pass "BLOCO B: cadastro aplicado"
-docker exec -i "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
+docker exec -i "$container" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
 pass "BLOCO B: reaplicado (idempotente)"
 
 eq "$(psql_q t -c "select count(*) from pg_constraint where contype='f' and pg_get_constraintdef(oid) like '%external_projects%'" | tr -d ' ')" "3" "BLOCO B: 3 FKs para o cadastro"
@@ -122,8 +130,8 @@ eq "$(psql_q t -c "select ativo::text from public.external_projects where slug='
 eq "$(psql_q t -c "select count(*) from public.external_message_log where project='repo_novo_v9'" | tr -d ' ')" "1" "BLOCO B: historico do sistema desligado permanece"
 
 # --- BLOCO C: ordem real (depois da 20261217090000) ----------------------------
-docker exec -i "$cid" psql -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c 'create database t2' >/dev/null
-docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 <<'SQL' >/dev/null
+docker exec -i "$container" psql -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c 'create database t2' >/dev/null
+docker exec -i "$container" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 <<'SQL' >/dev/null
 create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $f$ select null::uuid $f$;
 create or replace function public.is_admin_or_supervisor(uid uuid) returns boolean language sql stable as $f$ select true $f$;
@@ -136,10 +144,10 @@ create table public.external_groups(id uuid primary key default gen_random_uuid(
 create table public.external_channel_routing(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), audience text not null);
 create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
 SQL
-docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$anterior" >/dev/null \
+docker exec -i "$container" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$anterior" >/dev/null \
   && pass "BLOCO C: 20261217090000 aplicada (CHECK de 10)" || fail "BLOCO C: migration anterior nao aplicou"
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='c' and conname like '%_project_chk'" | tr -d ' ')" "3" "BLOCO C: CHECK nomeadas antes do cadastro"
-docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null \
+docker exec -i "$container" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null \
   && pass "BLOCO C: cadastro aplicado por cima" || fail "BLOCO C: cadastro nao aplicou depois da anterior"
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='c' and pg_get_constraintdef(oid) like '%project%'" | tr -d ' ')" "0" "BLOCO C: CHECK substituida (nao convivem)"
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='f' and pg_get_constraintdef(oid) like '%external_projects%'" | tr -d ' ')" "3" "BLOCO C: FK no lugar da CHECK"
@@ -152,8 +160,8 @@ eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='f' and pg_
 mut=/tmp/mut-cadastro.sql
 sed "s/execute format('alter table public.%I drop constraint %I', v_tabela, v_con);/v_con := v_con; \/* mutacao: CHECK preservada *\//" "$migration" > "$mut"
 grep -q "drop constraint %I" "$mut" && fail "MUTACAO: a copia ainda remove o CHECK"
-docker exec -i "$cid" psql -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c 'create database t3' >/dev/null
-docker exec -i "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 <<'SQL' >/dev/null
+docker exec -i "$container" psql -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c 'create database t3' >/dev/null
+docker exec -i "$container" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 <<'SQL' >/dev/null
 create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $f$ select null::uuid $f$;
 create or replace function public.is_admin_or_supervisor(uid uuid) returns boolean language sql stable as $f$ select true $f$;
@@ -164,8 +172,8 @@ do $r$ begin
 end $r$;
 create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
 SQL
-docker exec -i "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 < "$mut" >/dev/null 2>&1 || true
-if docker exec -i "$cid" psql -U postgres -d t3 -q -c "insert into public.external_message_log(project,request_id) values ('brindes_sicoob','x')" >/dev/null 2>&1; then
+docker exec -i "$container" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 < "$mut" >/dev/null 2>&1 || true
+if docker exec -i "$container" psql -U postgres -d t3 -q -c "insert into public.external_message_log(project,request_id) values ('brindes_sicoob','x')" >/dev/null 2>&1; then
   fail "MUTACAO: com o CHECK preservado 'brindes_sicoob' passou - o bloco verde nao depende do DROP"
 fi
 pass "MUTACAO: CHECK preservado faz o bloco verde falhar (o teste detecta a regressao)"
