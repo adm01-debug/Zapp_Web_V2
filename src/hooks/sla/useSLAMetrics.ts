@@ -23,6 +23,23 @@ interface AgentSLAMetric {
   overallRate: number;
 }
 
+interface QueueSLAMetric {
+  queueId: string;
+  queueName: string;
+  firstResponse: SLAMetric;
+  overallRate: number;
+}
+
+/** Linha da RPC de autoria (DASH-022) — por agente E por fila do momento do fato. */
+interface SLAByActorRpc {
+  agent_id?: string | null;
+  queue_id?: string | null;
+  evaluated?: number | null;
+  on_time?: number | null;
+  breached?: number | null;
+  pending?: number | null;
+}
+
 export interface SLADashboardData {
   overall: {
     firstResponse: SLAMetric;
@@ -33,6 +50,12 @@ export interface SLADashboardData {
     overallRate: number;
   };
   byAgent: AgentSLAMetric[];
+  /**
+   * DASH-022 — o eixo fila: a fila em que a conversa estava no instante do fato, não a
+   * fila atual do contato. Vazio também quando a RPC `sla_first_response_by_actor`
+   * responde com erro (banco sem a migration): a tela segue com o eixo agente.
+   */
+  byQueue: QueueSLAMetric[];
 }
 
 /** Resposta da RPC DASH-031: totais do SLA já contados no servidor. */
@@ -99,9 +122,11 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
   const start = getPeriodStart(period);
   const startIso = start ? start.toISOString() : null;
 
-  const [metricsResult, profilesResult] = await Promise.all([
+  const [metricsResult, profilesResult, byActorResult, queuesResult] = await Promise.all([
     supabase.rpc('sla_first_response_metrics', { p_since: startIso ?? undefined }),
     supabase.from('profiles').select('id, name, avatar_url'),
+    supabase.rpc('sla_first_response_by_actor', { p_since: startIso ?? undefined }),
+    supabase.from('queues').select('id, name'),
   ]);
 
   if (metricsResult.error) throw metricsResult.error;
@@ -146,7 +171,50 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
     })
     .sort((a, b) => b.overallRate - a.overallRate);
 
-  return { overall, byAgent };
+  // Enfeite não esconde número: sem as filas, o rótulo cai no genérico em vez de a tela quebrar.
+  const queues = queuesResult.error ? [] : queuesResult.data || [];
+
+  // DASH-022 (eixo fila): por fila, sempre do servidor. Se a RPC de autoria não estiver
+  // aplicada, o eixo fila fica vazio e o eixo agente continua de pé.
+  const byQueue = byQueueFrom(byActorResult.error ? [] : (byActorResult.data ?? []) as SLAByActorRpc[], queues);
+
+  return { overall, byAgent, byQueue };
+}
+
+/** Nome da fila para exibição; sem fila no momento do fato, o rótulo neutro. */
+function queueNameOf(queues: { id: string; name: string | null }[], queueId: string | null) {
+  if (!queueId) return 'Sem fila';
+  return queues.find(q => q.id === queueId)?.name || 'Fila removida';
+}
+
+/**
+ * DASH-022 (eixo fila): soma as linhas da RPC de autoria por `queue_id`. Uma conversa
+ * pode aparecer em mais de uma linha se o responsável e a fila mudaram de fato no
+ * período; o eixo fila é uma leitura por fila, não um total que fecha com o global.
+ */
+function byQueueFrom(rows: SLAByActorRpc[], queues: { id: string; name: string | null }[]): QueueSLAMetric[] {
+  const acc = new Map<string, { queueId: string | null; evaluated: number; onTime: number; breached: number; pending: number }>();
+  for (const row of rows) {
+    const key = row.queue_id ?? '__sem_fila__';
+    const atual = acc.get(key) ?? { queueId: row.queue_id ?? null, evaluated: 0, onTime: 0, breached: 0, pending: 0 };
+    atual.evaluated += Number(row.evaluated ?? 0);
+    atual.onTime += Number(row.on_time ?? 0);
+    atual.breached += Number(row.breached ?? 0);
+    atual.pending += Number(row.pending ?? 0);
+    acc.set(key, atual);
+  }
+  return Array.from(acc.values())
+    .filter(item => item.evaluated + item.pending > 0)
+    .map(item => {
+      const firstResponse = metricFromCounts(item.evaluated, item.onTime, item.breached, item.pending);
+      return {
+        queueId: item.queueId ?? '',
+        queueName: queueNameOf(queues, item.queueId),
+        firstResponse,
+        overallRate: firstResponse.rate,
+      };
+    })
+    .sort((a, b) => b.firstResponse.total + b.firstResponse.pending - (a.firstResponse.total + a.firstResponse.pending));
 }
 
 export const useSLAMetrics = (period: PeriodFilter = 'today') => {

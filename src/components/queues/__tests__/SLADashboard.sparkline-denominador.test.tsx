@@ -38,6 +38,7 @@ vi.mock('@/hooks/sla/useSLAMetrics', () => ({
         firstResponse: { rate: 90, onTime: 5, breached: 0, pending: 5, total: 5 },
       },
       byAgent: [],
+      byQueue: [],
     },
   }),
 }));
