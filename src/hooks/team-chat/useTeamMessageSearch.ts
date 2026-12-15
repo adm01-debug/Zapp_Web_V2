@@ -50,6 +50,8 @@ function toTeamMessage(row: TeamMessageSearchRow, conversationId: string): TeamM
     media_type: null,
     reply_to_id: null,
     is_edited: false,
+    // A busca so casa texto vivo: mensagem apagada nao volta pelo termo.
+    deleted_at: null,
     created_at: row.created_at,
     updated_at: row.created_at,
     sender: row.sender_id
