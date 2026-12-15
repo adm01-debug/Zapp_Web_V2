@@ -337,7 +337,7 @@ describe('Team Chat — mensagem apagada (ZAPP-21)', () => {
     expect(screen.getByText('Mensagem apagada')).toBeInTheDocument();
     expect(screen.queryByText('segredo do cliente')).toBeNull();
     expect(screen.queryByAltText('Imagem enviada')).toBeNull();
-    expect(screen.queryByText(/editado/)).toBeNull();
+    expect(screen.queryByText(/editado/i)).toBeNull();
   });
 
   it('não oferece Excluir nem Editar para mensagem já apagada', () => {
@@ -347,9 +347,10 @@ describe('Team Chat — mensagem apagada (ZAPP-21)', () => {
       deleted_at: '2026-10-04T11:00:00',
     }))));
 
+    // ZAPP-21: o menu so abre pelo botao de contexto; sem ele nao ha item de menu no DOM.
     expect(screen.queryByRole('menuitem', { name: /excluir/i })).toBeNull();
     expect(screen.queryByRole('menuitem', { name: /editar/i })).toBeNull();
-    expect(screen.getByRole('menuitem', { name: /responder/i })).toBeInTheDocument();
+    expect(screen.queryByText('Responder')).toBeNull();
   });
 });
 

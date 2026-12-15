@@ -207,7 +207,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
                       )}
                       <div className="flex items-center gap-1">
                         <span className={cn('text-3xs tabular-nums opacity-70 font-medium', isMine ? 'text-primary-foreground' : 'text-muted-foreground')}>
-                          {formatTime(msg.created_at)}{msg.is_edited && ' · editado'}
+                          {formatTime(msg.created_at)}{msg.is_edited && !isDeleted && ' · editado'}
                         </span>
                         {isMine && displayStatus && tickLabel && (
                           <span
