@@ -767,7 +767,6 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             <RailAction icon={History} color="blue" title="Histórico da supressão" subtitle="Expirados e quem saiu da lista" onClick={() => setShowLedger(true)} />
             {/* E53 — planilha: importar em massa e levar a lista para auditar. */}
             <RailAction icon={FileInput} color="blue" title="Importar lista" subtitle="Planilha CSV de telefones" onClick={() => setShowImport(true)} />
-            )}
           </div>
         </RailCard>
 
