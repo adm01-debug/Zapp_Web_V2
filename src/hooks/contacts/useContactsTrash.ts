@@ -41,7 +41,6 @@ export function useContactsTrashActions(onChanged?: () => void) {
   };
 
   const restaurar = useMutation({ mutationFn: restoreContacts, onSuccess: invalidar });
-  const expurgar = useMutation({ mutationFn: purgeContacts, onSuccess: invalidar });
 
-  return { restaurar, expurgar };
+  return { restaurar };
 }
