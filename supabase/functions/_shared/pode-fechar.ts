@@ -59,7 +59,10 @@ export interface SinalPodeFechar {
 const GATILHOS: ReadonlyArray<{ nome: string; padrao: RegExp }> = [
   { nome: "pode_fechar", padrao: /\bpode(mos)? fechar\b/ },
   { nome: "fecha_pedido", padrao: /\bfecha (o|esse|este) pedido\b/ },
-  { nome: "pode_emitir_pedido", padrao: /\bpode (emitir|gerar|mandar|enviar) (o )?pedido\b/ },
+  {
+    nome: "pode_emitir_pedido",
+    padrao: /\bpode (emitir|gerar|mandar|enviar) (o )?pedido\b/,
+  },
   { nome: "ja_pode_fechar", padrao: /\bja (pode|podemos) (fechar|emitir)\b/ },
 ];
 
@@ -102,7 +105,9 @@ export function normalizarTexto(texto: string): string {
  * `null` cobre texto vazio, mensagem sem texto (midia), negacao explicita e
  * contexto que nao e venda.
  */
-export function detectarPodeFechar(texto: string | null | undefined): string | null {
+export function detectarPodeFechar(
+  texto: string | null | undefined,
+): string | null {
   if (!texto) return null;
   const normalizado = normalizarTexto(texto);
   if (!normalizado) return null;
@@ -155,7 +160,9 @@ export function corpoCanonico(valor: unknown): string {
   const emProfundidade = new Set<unknown>();
   const canonico = (v: unknown): unknown => {
     if (v === null || typeof v !== "object") return v;
-    if (emProfundidade.has(v)) throw new Error("corpoCanonico: referencia circular");
+    if (emProfundidade.has(v)) {
+      throw new Error("corpoCanonico: referencia circular");
+    }
     emProfundidade.add(v);
     try {
       if (Array.isArray(v)) return v.map(canonico);
@@ -172,7 +179,10 @@ export function corpoCanonico(valor: unknown): string {
 }
 
 /** HMAC-SHA256 do corpo, hex minusculo (64 caracteres), sem prefixo. */
-export async function assinarCorpo(corpo: string, segredo: string): Promise<string> {
+export async function assinarCorpo(
+  corpo: string,
+  segredo: string,
+): Promise<string> {
   const codificador = new TextEncoder();
   const chave = await crypto.subtle.importKey(
     "raw",
@@ -181,13 +191,23 @@ export async function assinarCorpo(corpo: string, segredo: string): Promise<stri
     false,
     ["sign"],
   );
-  const assinatura = await crypto.subtle.sign("HMAC", chave, codificador.encode(corpo));
-  return [...new Uint8Array(assinatura)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const assinatura = await crypto.subtle.sign(
+    "HMAC",
+    chave,
+    codificador.encode(corpo),
+  );
+  return [...new Uint8Array(assinatura)].map((b) =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 }
 
 async function sha256Hex(texto: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(texto),
+  );
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 /**
@@ -204,7 +224,9 @@ export async function chaveDoEvento(sinal: SinalPodeFechar): Promise<string> {
   bytes[6] = (bytes[6] & 0x0f) | 0x50; // versao 5
   bytes[8] = (bytes[8] & 0x3f) | 0x80; // variante RFC 4122
   const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${
+    hex.slice(16, 20)
+  }-${hex.slice(20)}`;
 }
 
 /**
@@ -283,21 +305,33 @@ export async function registrarFalhaVisivel(opts: {
   motivo: string;
 }): Promise<boolean> {
   try {
-    const corpoDoPayload = corpoCanonico(montarEnvelope(opts.sinal, await chaveDoEvento(opts.sinal), "nao_detectado"));
-    const resposta = await opts.fetchImpl(`${opts.url}/rest/v1/webhook_failures`, {
-      method: "POST",
-      headers: { ...cabecalhosRest(opts.serviceRoleKey), Prefer: "return=minimal" },
-      body: JSON.stringify({
-        endpoint: ENDPOINT_DEAD_LETTER,
-        event_type: TIPO_EVENTO,
-        payload_truncated: { ...opts.sinal },
-        payload_sha256: await sha256Hex(corpoDoPayload),
-        error_message: opts.motivo.slice(0, 2000),
-        retry_count: 0,
-        resolved: false,
-      }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
+    const corpoDoPayload = corpoCanonico(
+      montarEnvelope(
+        opts.sinal,
+        await chaveDoEvento(opts.sinal),
+        "nao_detectado",
+      ),
+    );
+    const resposta = await opts.fetchImpl(
+      `${opts.url}/rest/v1/webhook_failures`,
+      {
+        method: "POST",
+        headers: {
+          ...cabecalhosRest(opts.serviceRoleKey),
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          endpoint: ENDPOINT_DEAD_LETTER,
+          event_type: TIPO_EVENTO,
+          payload_truncated: { ...opts.sinal },
+          payload_sha256: await sha256Hex(corpoDoPayload),
+          error_message: opts.motivo.slice(0, 2000),
+          retry_count: 0,
+          resolved: false,
+        }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      },
+    );
     if (resposta.ok) return true;
     await resposta.body?.cancel();
     return false;
@@ -306,7 +340,11 @@ export async function registrarFalhaVisivel(opts: {
   }
 }
 
-export type StatusAviso = "enfileirado" | "duplicado" | "sem_segredo" | "falhou";
+export type StatusAviso =
+  | "enfileirado"
+  | "duplicado"
+  | "sem_segredo"
+  | "falhou";
 
 export interface ResultadoAviso {
   status: StatusAviso;
@@ -328,21 +366,31 @@ export async function avisarFormalizacao(
   sinal: SinalPodeFechar,
   deps: DepsAviso = {},
 ): Promise<ResultadoAviso> {
-  const url = deps.supabaseUrl !== undefined ? deps.supabaseUrl : lerEnv("SUPABASE_URL");
+  const url = deps.supabaseUrl !== undefined
+    ? deps.supabaseUrl
+    : lerEnv("SUPABASE_URL");
   const serviceRoleKey = deps.serviceRoleKey !== undefined
     ? deps.serviceRoleKey
     : lerEnv("SUPABASE_SERVICE_ROLE_KEY");
-  const segredo = deps.segredo !== undefined ? deps.segredo : lerEnv(SEGREDO_ENV);
+  const segredo = deps.segredo !== undefined
+    ? deps.segredo
+    : lerEnv(SEGREDO_ENV);
   const fetchImpl = deps.fetchImpl ?? globalThis.fetch;
   const agora = (deps.agora ?? Date.now)();
 
   if (!url || !serviceRoleKey) {
-    return { status: "falhou", motivo: "SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausente" };
+    return {
+      status: "falhou",
+      motivo: "SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausente",
+    };
   }
 
   const anterior = ultimosAvisos.get(sinal.telefone);
   if (anterior !== undefined && agora - anterior < JANELA_DEDUPE_MS) {
-    return { status: "duplicado", motivo: "mesmo telefone avisado ha menos de 30 min" };
+    return {
+      status: "duplicado",
+      motivo: "mesmo telefone avisado ha menos de 30 min",
+    };
   }
 
   if (!segredo || segredo.trim() === "") {
@@ -351,12 +399,18 @@ export async function avisarFormalizacao(
       serviceRoleKey,
       fetchImpl,
       sinal,
-      motivo: `${SEGREDO_ENV} ausente ? evento ${TIPO_EVENTO} nao gravado (fail-closed)`,
+      motivo:
+        `${SEGREDO_ENV} ausente — evento ${TIPO_EVENTO} nao gravado (fail-closed)`,
     });
-    return { status: "sem_segredo", motivo: `${SEGREDO_ENV} ausente`, visivel, eventId: await chaveDoEvento(sinal) };
+    return {
+      status: "sem_segredo",
+      motivo: `${SEGREDO_ENV} ausente`,
+      visivel,
+      eventId: await chaveDoEvento(sinal),
+    };
   }
 
-  const gatilho = detectarPodeFechar(sinal.texto) ?? "?";
+  const gatilho = detectarPodeFechar(sinal.texto) ?? "nao_detectado";
   let linha: Record<string, unknown>;
   let corpo: string;
   let eventoId: string;
@@ -367,7 +421,13 @@ export async function avisarFormalizacao(
     eventoId = String(linha.event_id);
   } catch (erro) {
     const motivo = erro instanceof Error ? erro.message : String(erro);
-    const visivel = await registrarFalhaVisivel({ url, serviceRoleKey, fetchImpl, sinal, motivo: `montagem: ${motivo}` });
+    const visivel = await registrarFalhaVisivel({
+      url,
+      serviceRoleKey,
+      fetchImpl,
+      sinal,
+      motivo: `montagem: ${motivo}`,
+    });
     return { status: "falhou", motivo, visivel };
   }
 
@@ -379,9 +439,15 @@ export async function avisarFormalizacao(
       serviceRoleKey,
       fetchImpl,
       sinal,
-      motivo: "assinatura nao confere com o corpo canonico ? evento nao gravado",
+      motivo:
+        "assinatura nao confere com o corpo canonico ? evento nao gravado",
     });
-    return { status: "falhou", motivo: "assinatura nao confere", visivel, eventId: eventoId };
+    return {
+      status: "falhou",
+      motivo: "assinatura nao confere",
+      visivel,
+      eventId: eventoId,
+    };
   }
 
   try {
@@ -402,13 +468,30 @@ export async function avisarFormalizacao(
       ultimosAvisos.set(sinal.telefone, agora);
       return { status: "enfileirado", eventId: eventoId };
     }
-    const corpoDaResposta = (await resposta.text().catch(() => "")).replace(/\s+/g, " ").trim();
-    const motivo = `HTTP ${resposta.status}${corpoDaResposta ? `:${corpoDaResposta.slice(0, 300)}` : ""}`;
-    const visivel = await registrarFalhaVisivel({ url, serviceRoleKey, fetchImpl, sinal, motivo });
+    const corpoDaResposta = (await resposta.text().catch(() => "")).replace(
+      /\s+/g,
+      " ",
+    ).trim();
+    const motivo = `HTTP ${resposta.status}${
+      corpoDaResposta ? `:${corpoDaResposta.slice(0, 300)}` : ""
+    }`;
+    const visivel = await registrarFalhaVisivel({
+      url,
+      serviceRoleKey,
+      fetchImpl,
+      sinal,
+      motivo,
+    });
     return { status: "falhou", motivo, visivel, eventId: eventoId };
   } catch (erro) {
     const motivo = erro instanceof Error ? erro.message : String(erro);
-    const visivel = await registrarFalhaVisivel({ url, serviceRoleKey, fetchImpl, sinal, motivo: `rede: ${motivo}` });
+    const visivel = await registrarFalhaVisivel({
+      url,
+      serviceRoleKey,
+      fetchImpl,
+      sinal,
+      motivo: `rede: ${motivo}`,
+    });
     return { status: "falhou", motivo, visivel, eventId: eventoId };
   }
 }

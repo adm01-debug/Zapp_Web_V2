@@ -8,8 +8,8 @@ import {
   montarEnvelope,
   montarLinhaDaOutbox,
   normalizarTexto,
-  TIPO_EVENTO,
   type SinalPodeFechar,
+  TIPO_EVENTO,
 } from "../pode-fechar.ts";
 import { verifyHmacSignature } from "../hmac-validation.ts";
 
@@ -25,19 +25,41 @@ const sinal = (over: Partial<SinalPodeFechar> = {}): SinalPodeFechar => ({
 });
 
 /** PostgREST falso: roteia outbox e dead-letter e guarda o corpo de cada POST. */
-function fakeRest(opts: { outboxStatus?: number; falhaDeadLetter?: boolean } = {}) {
-  const posts: Array<{ path: string; body: Record<string, unknown>; headers: Record<string, string> }> = [];
+function fakeRest(
+  opts: { outboxStatus?: number; falhaDeadLetter?: boolean } = {},
+) {
+  const posts: Array<
+    {
+      path: string;
+      body: Record<string, unknown>;
+      headers: Record<string, string>;
+    }
+  > = [];
   const fetchImpl = ((input: RequestInfo | URL, init?: RequestInit) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    const url = typeof input === "string"
+      ? input
+      : input instanceof URL
+      ? input.toString()
+      : input.url;
     const path = new URL(url).pathname;
-    const body = init?.body ? JSON.parse(String(init.body)) as Record<string, unknown> : {};
-    posts.push({ path, body, headers: (init?.headers ?? {}) as Record<string, string> });
+    const body = init?.body
+      ? JSON.parse(String(init.body)) as Record<string, unknown>
+      : {};
+    posts.push({
+      path,
+      body,
+      headers: (init?.headers ?? {}) as Record<string, string>,
+    });
     if (path === "/rest/v1/outbox_events") {
       const status = opts.outboxStatus ?? 201;
-      return Promise.resolve(new Response(status >= 400 ? "{\"message\":\"recusou\"}" : "", { status }));
+      return Promise.resolve(
+        new Response(status >= 400 ? '{"message":"recusou"}' : "", { status }),
+      );
     }
     if (path === "/rest/v1/webhook_failures") {
-      return Promise.resolve(new Response("", { status: opts.falhaDeadLetter ? 500 : 201 }));
+      return Promise.resolve(
+        new Response("", { status: opts.falhaDeadLetter ? 500 : 201 }),
+      );
     }
     return Promise.resolve(new Response("rota nao stubada", { status: 599 }));
   }) as unknown as typeof fetch;
@@ -61,7 +83,11 @@ Deno.test("detecta as frases que o cliente realmente manda", () => {
     "beleza, pode fechar, obrigado",
   ];
   for (const frase of casos) {
-    assertEquals(detectarPodeFechar(frase) !== null, true, `nao detectou: ${frase}`);
+    assertEquals(
+      detectarPodeFechar(frase) !== null,
+      true,
+      `nao detectou: ${frase}`,
+    );
   }
 });
 
@@ -75,7 +101,11 @@ Deno.test("nao dispara em negacao explicita", () => {
     "nao e para fechar",
   ];
   for (const frase of casos) {
-    assertEquals(detectarPodeFechar(frase), null, `disparou indevidamente: ${frase}`);
+    assertEquals(
+      detectarPodeFechar(frase),
+      null,
+      `disparou indevidamente: ${frase}`,
+    );
   }
 });
 
@@ -88,7 +118,11 @@ Deno.test("nao dispara quando o contexto nao e venda", () => {
     "pode fechar o protocolo",
   ];
   for (const frase of casos) {
-    assertEquals(detectarPodeFechar(frase), null, `falso positivo de contexto: ${frase}`);
+    assertEquals(
+      detectarPodeFechar(frase),
+      null,
+      `falso positivo de contexto: ${frase}`,
+    );
   }
 });
 
@@ -120,10 +154,19 @@ Deno.test("event_id e uuid v5 estavel por mensagem: o mesmo wamid nao vira dois 
   const a = await chaveDoEvento(sinal());
   const b = await chaveDoEvento(sinal());
   assertEquals(a, b);
-  assertEquals(/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(a), true, a);
-  const outraMensagem = await chaveDoEvento(sinal({ externalId: "wamid.OUTRO" }));
+  assertEquals(
+    /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+      .test(a),
+    true,
+    a,
+  );
+  const outraMensagem = await chaveDoEvento(
+    sinal({ externalId: "wamid.OUTRO" }),
+  );
   assertEquals(outraMensagem === a, false);
-  const outraConexao = await chaveDoEvento(sinal({ connectionId: "c0ffee00-0000-4000-8000-000000000009" }));
+  const outraConexao = await chaveDoEvento(
+    sinal({ connectionId: "c0ffee00-0000-4000-8000-000000000009" }),
+  );
   assertEquals(outraConexao === a, false);
 });
 
@@ -146,17 +189,26 @@ Deno.test("envelope carrega o tipo do kit e os dados do sinal", async () => {
 });
 
 Deno.test("linha da outbox: tipo, assinatura hex e corpo canonico verificavel", async () => {
-  const { linha, corpo } = await montarLinhaDaOutbox(sinal(), "pode_fechar", SEGREDO);
+  const { linha, corpo } = await montarLinhaDaOutbox(
+    sinal(),
+    "pode_fechar",
+    SEGREDO,
+  );
   assertEquals(linha.origem, "whatsapp-webhook");
   assertEquals(linha.tipo, TIPO_EVENTO);
   assertEquals(linha.algoritmo, "sha256");
   assertEquals(linha.tentativas, 0);
   assertEquals(/^[0-9a-f]{64}$/.test(String(linha.assinatura)), true);
-  assertEquals(await verifyHmacSignature(corpo, String(linha.assinatura), SEGREDO), true);
+  assertEquals(
+    await verifyHmacSignature(corpo, String(linha.assinatura), SEGREDO),
+    true,
+  );
   assertEquals((linha.payload as { corpo: string }).corpo, corpo);
   // canonico = chaves ordenadas: o mesmo objeto montado em outra ordem assina igual
   const outraOrdem = JSON.parse(corpo) as Record<string, unknown>;
-  const reordenado = Object.fromEntries(Object.keys(outraOrdem).reverse().map((k) => [k, outraOrdem[k]]));
+  const reordenado = Object.fromEntries(
+    Object.keys(outraOrdem).reverse().map((k) => [k, outraOrdem[k]]),
+  );
   assertEquals(JSON.stringify(reordenado) === corpo, false);
   assertEquals(JSON.stringify(outraOrdem), corpo);
 });
@@ -176,7 +228,10 @@ Deno.test("grava o evento na outbox com conflito ignorado (idempotencia no banco
   assertEquals(r.status, "enfileirado");
   assertEquals(posts.length, 1);
   assertEquals(posts[0].path, "/rest/v1/outbox_events");
-  assertEquals(posts[0].headers.Prefer, "return=minimal,resolution=ignore-duplicates");
+  assertEquals(
+    posts[0].headers.Prefer,
+    "return=minimal,resolution=ignore-duplicates",
+  );
   assertEquals(posts[0].body.tipo, TIPO_EVENTO);
   assertEquals(typeof posts[0].body.event_id, "string");
 });
@@ -193,7 +248,10 @@ Deno.test("sem segredo nada e gravado e a falha fica visivel na dead-letter", as
   });
   assertEquals(r.status, "sem_segredo");
   assertEquals(r.visivel, true);
-  assertEquals(posts.filter((p) => p.path === "/rest/v1/outbox_events").length, 0);
+  assertEquals(
+    posts.filter((p) => p.path === "/rest/v1/outbox_events").length,
+    0,
+  );
   const falhas = posts.filter((p) => p.path === "/rest/v1/webhook_failures");
   assertEquals(falhas.length, 1);
   assertEquals(falhas[0].body.endpoint, "pode-fechar");
@@ -203,26 +261,46 @@ Deno.test("sem segredo nada e gravado e a falha fica visivel na dead-letter", as
 Deno.test("outbox com erro grava dead-letter e nao marca dedupe: proxima mensagem tenta de novo", async () => {
   limparDedupe();
   const { posts, fetchImpl } = fakeRest({ outboxStatus: 500 });
-  const base = { supabaseUrl: "https://stub.supabase.co", serviceRoleKey: "fake-service-role", segredo: SEGREDO, fetchImpl };
+  const base = {
+    supabaseUrl: "https://stub.supabase.co",
+    serviceRoleKey: "fake-service-role",
+    segredo: SEGREDO,
+    fetchImpl,
+  };
 
-  const primeira = await avisarFormalizacao(sinal(), { ...base, agora: () => 1_000 });
+  const primeira = await avisarFormalizacao(sinal(), {
+    ...base,
+    agora: () => 1_000,
+  });
   assertEquals(primeira.status, "falhou");
   assertEquals(primeira.visivel, true);
   assertEquals(String(primeira.motivo).includes("HTTP 500"), true);
 
-  const segunda = await avisarFormalizacao(sinal(), { ...base, agora: () => 2_000 });
+  const segunda = await avisarFormalizacao(sinal(), {
+    ...base,
+    agora: () => 2_000,
+  });
   assertEquals(segunda.status, "falhou");
-  assertEquals(posts.filter((p) => p.path === "/rest/v1/outbox_events").length, 2);
-  assertEquals(posts.filter((p) => p.path === "/rest/v1/webhook_failures").length, 2);
+  assertEquals(
+    posts.filter((p) => p.path === "/rest/v1/outbox_events").length,
+    2,
+  );
+  assertEquals(
+    posts.filter((p) => p.path === "/rest/v1/webhook_failures").length,
+    2,
+  );
 });
 
 Deno.test("erro de rede vira resultado com dead-letter, nao excecao", async () => {
   limparDedupe();
   const vistos: string[] = [];
   const fetchImpl = ((input: RequestInfo | URL) => {
-    const path = new URL(typeof input === "string" ? input : String(input)).pathname;
+    const path =
+      new URL(typeof input === "string" ? input : String(input)).pathname;
     vistos.push(path);
-    if (path === "/rest/v1/outbox_events") return Promise.reject(new Error("ECONNREFUSED"));
+    if (path === "/rest/v1/outbox_events") {
+      return Promise.reject(new Error("ECONNREFUSED"));
+    }
     return Promise.resolve(new Response("", { status: 201 }));
   }) as unknown as typeof fetch;
   const r = await avisarFormalizacao(sinal(), {
@@ -260,11 +338,33 @@ Deno.test("cliente que repete a frase nao gera segundo evento dentro de 30 min",
     fetchImpl,
   };
 
-  assertEquals((await avisarFormalizacao(sinal(), { ...base, agora: () => 10_000 })).status, "enfileirado");
-  assertEquals((await avisarFormalizacao(sinal(), { ...base, agora: () => 10_000 + JANELA_DEDUPE_MS - 1 })).status, "duplicado");
-  assertEquals(posts.filter((p) => p.path === "/rest/v1/outbox_events").length, 1);
-  assertEquals((await avisarFormalizacao(sinal(), { ...base, agora: () => 10_000 + JANELA_DEDUPE_MS })).status, "enfileirado");
-  assertEquals(posts.filter((p) => p.path === "/rest/v1/outbox_events").length, 2);
+  assertEquals(
+    (await avisarFormalizacao(sinal(), { ...base, agora: () => 10_000 }))
+      .status,
+    "enfileirado",
+  );
+  assertEquals(
+    (await avisarFormalizacao(sinal(), {
+      ...base,
+      agora: () => 10_000 + JANELA_DEDUPE_MS - 1,
+    })).status,
+    "duplicado",
+  );
+  assertEquals(
+    posts.filter((p) => p.path === "/rest/v1/outbox_events").length,
+    1,
+  );
+  assertEquals(
+    (await avisarFormalizacao(sinal(), {
+      ...base,
+      agora: () => 10_000 + JANELA_DEDUPE_MS,
+    })).status,
+    "enfileirado",
+  );
+  assertEquals(
+    posts.filter((p) => p.path === "/rest/v1/outbox_events").length,
+    2,
+  );
 });
 
 Deno.test("dedupe e por telefone: outro cliente emite na hora", async () => {
@@ -279,6 +379,13 @@ Deno.test("dedupe e por telefone: outro cliente emite na hora", async () => {
   };
 
   assertEquals((await avisarFormalizacao(sinal(), base)).status, "enfileirado");
-  assertEquals((await avisarFormalizacao(sinal({ telefone: "5521988887777" }), base)).status, "enfileirado");
-  assertEquals(posts.filter((p) => p.path === "/rest/v1/outbox_events").length, 2);
+  assertEquals(
+    (await avisarFormalizacao(sinal({ telefone: "5521988887777" }), base))
+      .status,
+    "enfileirado",
+  );
+  assertEquals(
+    posts.filter((p) => p.path === "/rest/v1/outbox_events").length,
+    2,
+  );
 });

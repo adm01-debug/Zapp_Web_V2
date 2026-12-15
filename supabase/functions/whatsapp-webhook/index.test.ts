@@ -24,18 +24,24 @@
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/whatsapp-webhook/index.test.ts
 
-import { assert, assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import {
+  assert,
+  assertEquals,
+  assertNotEquals,
+} from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { handleWhatsappWebhook } from "./index.ts";
 import { limparDedupe } from "../_shared/pode-fechar.ts";
 import { verifyHmacSignature } from "../_shared/hmac-validation.ts";
 
 Deno.test("verificação GET da Meta aceita só o token correto e devolve o challenge", async () => {
   await withEnv({ WHATSAPP_VERIFY_TOKEN: "token-de-teste" }, async () => {
-    for (const [token, status] of [
-      ["token-de-teste", 200],
-      ["token-incorreto", 403],
-      [null, 403],
-    ] as const) {
+    for (
+      const [token, status] of [
+        ["token-de-teste", 200],
+        ["token-incorreto", 403],
+        [null, 403],
+      ] as const
+    ) {
       const url = new URL("http://localhost/functions/v1/whatsapp-webhook");
       url.searchParams.set("hub.mode", "subscribe");
       url.searchParams.set("hub.challenge", "desafio-de-teste");
@@ -51,15 +57,20 @@ Deno.test("verificação GET da Meta aceita só o token correto e devolve o chal
 // helpers (withEnv/metaSign copiados de _shared/__tests__/webhook-auth-gates.test.ts)
 // ---------------------------------------------------------------------------
 
-function withEnv(vars: Record<string, string | undefined>, fn: () => void | Promise<void>) {
+function withEnv(
+  vars: Record<string, string | undefined>,
+  fn: () => void | Promise<void>,
+) {
   const anteriores = new Map<string, string | undefined>();
   for (const [chave, valor] of Object.entries(vars)) {
     anteriores.set(chave, Deno.env.get(chave));
-    if (valor === undefined) Deno.env.delete(chave); else Deno.env.set(chave, valor);
+    if (valor === undefined) Deno.env.delete(chave);
+    else Deno.env.set(chave, valor);
   }
   const restaurar = () => {
     for (const [chave, valor] of anteriores) {
-      if (valor === undefined) Deno.env.delete(chave); else Deno.env.set(chave, valor);
+      if (valor === undefined) Deno.env.delete(chave);
+      else Deno.env.set(chave, valor);
     }
   };
   const resultado = fn();
@@ -71,13 +82,20 @@ const encode = (s: string) => new TextEncoder().encode(s);
 
 async function hmacSha256Hex(payload: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(
-    "raw", encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+    "raw",
+    encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
   );
   const buf = await crypto.subtle.sign("HMAC", key, encode(payload));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(buf)).map((b) =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 }
 
-const metaSign = async (payload: string, secret: string) => `sha256=${await hmacSha256Hex(payload, secret)}`;
+const metaSign = async (payload: string, secret: string) =>
+  `sha256=${await hmacSha256Hex(payload, secret)}`;
 
 const WA_URL = "http://localhost/functions/v1/whatsapp-webhook";
 const SECRET = "app-secret";
@@ -90,7 +108,10 @@ const ENV = {
 const postAssinado = async (body: string) =>
   new Request(WA_URL, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-hub-signature-256": await metaSign(body, SECRET) },
+    headers: {
+      "content-type": "application/json",
+      "x-hub-signature-256": await metaSign(body, SECRET),
+    },
     body,
   });
 
@@ -144,7 +165,9 @@ function installFakeDb(config: ConfigDb) {
       : input instanceof URL
       ? input.toString()
       : input.url;
-    const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
+    const method =
+      (init?.method ?? (input instanceof Request ? input.method : "GET"))
+        .toUpperCase();
     const u = new URL(url);
     let body: unknown = null;
     if (typeof init?.body === "string") {
@@ -157,15 +180,22 @@ function installFakeDb(config: ConfigDb) {
     calls.push({ method, path: u.pathname, url, body });
 
     const json = (data: unknown, status = 200) =>
-      new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
+      new Response(JSON.stringify(data), {
+        status,
+        headers: { "content-type": "application/json" },
+      });
 
     if (u.pathname === "/rest/v1/channel_connections" && method === "GET") {
       const conta = eqParam(u, "external_account_id");
       const canal = eqParam(u, "channel_type");
-      return Promise.resolve(json(config.channelConnections.filter((r) =>
-        (conta === null || r.external_account_id === conta) &&
-        (canal === null || r.channel_type === canal)
-      )));
+      return Promise.resolve(
+        json(
+          config.channelConnections.filter((r) =>
+            (conta === null || r.external_account_id === conta) &&
+            (canal === null || r.channel_type === canal)
+          ),
+        ),
+      );
     }
 
     if (u.pathname === "/rest/v1/messages" && method === "GET") {
@@ -177,22 +207,35 @@ function installFakeDb(config: ConfigDb) {
         (conn === null || m.whatsapp_connection_id === conn) &&
         (sender === null || m.sender === sender)
       );
-      return Promise.resolve(json(rows.map(({ id, status }) => ({ id, status }))));
+      return Promise.resolve(
+        json(rows.map(({ id, status }) => ({ id, status }))),
+      );
     }
 
     if (u.pathname === "/rest/v1/messages" && method === "PATCH") {
       const id = eqParam(u, "id");
-      const soSemResolucao = u.searchParams.get("manually_resolved_at") === "is.null";
+      const soSemResolucao =
+        u.searchParams.get("manually_resolved_at") === "is.null";
       const row = config.messages.find((m) =>
-        m.id === id && (!soSemResolucao || (m.manually_resolved_at ?? null) === null)
+        m.id === id &&
+        (!soSemResolucao || (m.manually_resolved_at ?? null) === null)
       );
       if (row && body && typeof body === "object") Object.assign(row, body);
       return Promise.resolve(json([]));
     }
 
-    if (u.pathname === "/rest/v1/rpc/ingest_inbound_message" && method === "POST") {
+    if (
+      u.pathname === "/rest/v1/rpc/ingest_inbound_message" && method === "POST"
+    ) {
       if (config.rpcStatus && config.rpcStatus >= 400) {
-        return Promise.resolve(json({ code: "P0001", message: "ingest_inbound_message falhou", details: null, hint: null }, config.rpcStatus));
+        return Promise.resolve(
+          json({
+            code: "P0001",
+            message: "ingest_inbound_message falhou",
+            details: null,
+            hint: null,
+          }, config.rpcStatus),
+        );
       }
       return Promise.resolve(json([{
         contact_id: "c0ffee00-0000-4000-8000-000000000001",
@@ -207,7 +250,11 @@ function installFakeDb(config: ConfigDb) {
 
     if (u.pathname === "/rest/v1/outbox_events" && method === "POST") {
       const status = config.outboxStatus ?? 201;
-      return Promise.resolve(status >= 400 ? json({ message: "outbox recusou" }, status) : json([], 201));
+      return Promise.resolve(
+        status >= 400
+          ? json({ message: "outbox recusou" }, status)
+          : json([], 201),
+      );
     }
 
     if (u.pathname === "/rest/v1/webhook_failures" && method === "POST") {
@@ -217,11 +264,18 @@ function installFakeDb(config: ConfigDb) {
     return Promise.resolve(json({ error: "rota nao stubada" }, 599));
   }) as typeof fetch;
 
-  return { calls, restore: () => { globalThis.fetch = original; } };
+  return {
+    calls,
+    restore: () => {
+      globalThis.fetch = original;
+    },
+  };
 }
 
 const rpcCalls = (calls: Chamada[]) =>
-  calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/rpc/ingest_inbound_message");
+  calls.filter((c) =>
+    c.method === "POST" && c.path === "/rest/v1/rpc/ingest_inbound_message"
+  );
 const patchCalls = (calls: Chamada[]) =>
   calls.filter((c) => c.method === "PATCH" && c.path === "/rest/v1/messages");
 const getMessageCalls = (calls: Chamada[]) =>
@@ -248,8 +302,14 @@ const envelopeInbound = () =>
         field: "messages",
         value: {
           messaging_product: "whatsapp",
-          metadata: { display_phone_number: "5511999990000", phone_number_id: PHONE_NUMBER_ID },
-          contacts: [{ profile: { name: "Maria Silva" }, wa_id: "5511987654321" }],
+          metadata: {
+            display_phone_number: "5511999990000",
+            phone_number_id: PHONE_NUMBER_ID,
+          },
+          contacts: [{
+            profile: { name: "Maria Silva" },
+            wa_id: "5511987654321",
+          }],
           messages: [{
             from: "5511987654321",
             id: "wamid.INBOUND-1",
@@ -271,8 +331,16 @@ const envelopeStatus = (status: string, phoneNumberId = PHONE_NUMBER_ID) =>
         field: "messages",
         value: {
           messaging_product: "whatsapp",
-          metadata: { display_phone_number: "5511999990000", phone_number_id: phoneNumberId },
-          statuses: [{ id: "wamid.SENT-1", status, timestamp: "1728000001", recipient_id: "5511987654321" }],
+          metadata: {
+            display_phone_number: "5511999990000",
+            phone_number_id: phoneNumberId,
+          },
+          statuses: [{
+            id: "wamid.SENT-1",
+            status,
+            timestamp: "1728000001",
+            recipient_id: "5511987654321",
+          }],
         },
       }],
     }],
@@ -286,14 +354,20 @@ Deno.test("(a) inbound de texto de conta conhecida chama ingest_inbound_message 
   await withEnv(ENV, async () => {
     const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
     try {
-      const res = await handleWhatsappWebhook(await postAssinado(envelopeInbound()));
+      const res = await handleWhatsappWebhook(
+        await postAssinado(envelopeInbound()),
+      );
       assertEquals(res.status, 200);
       const body = await res.json() as { success: boolean; ingested: number };
       assertEquals(body.success, true);
       assertEquals(body.ingested, 1);
 
       const rpc = rpcCalls(db.calls);
-      assertEquals(rpc.length, 1, `esperava 1 POST no RPC, vieram ${rpc.length}`);
+      assertEquals(
+        rpc.length,
+        1,
+        `esperava 1 POST no RPC, vieram ${rpc.length}`,
+      );
       const args = rpc[0].body as Record<string, unknown>;
       assertEquals(args.p_external_id, "wamid.INBOUND-1");
       assertEquals(args.p_connection_id, CONN_ID);
@@ -301,9 +375,13 @@ Deno.test("(a) inbound de texto de conta conhecida chama ingest_inbound_message 
       assertEquals(args.p_phone, "5511987654321");
       assertEquals(args.p_push_name, "Maria Silva");
 
-      const lookups = db.calls.filter((c) => c.method === "GET" && c.path === "/rest/v1/channel_connections");
+      const lookups = db.calls.filter((c) =>
+        c.method === "GET" && c.path === "/rest/v1/channel_connections"
+      );
       assert(
-        lookups.some((c) => c.url.includes(`external_account_id=eq.${PHONE_NUMBER_ID}`)),
+        lookups.some((c) =>
+          c.url.includes(`external_account_id=eq.${PHONE_NUMBER_ID}`)
+        ),
         "a correlação tem de filtrar channel_connections pelo phone_number_id do envelope",
       );
     } finally {
@@ -323,8 +401,14 @@ Deno.test("(b) a mesma fixture entregue 2x chama o RPC com o mesmo p_external_id
       assertEquals(res2.status, 200);
 
       const rpc = rpcCalls(db.calls);
-      assertEquals(rpc.length, 2, `esperava 2 chamadas ao RPC, vieram ${rpc.length}`);
-      const ids = rpc.map((c) => (c.body as Record<string, unknown>).p_external_id);
+      assertEquals(
+        rpc.length,
+        2,
+        `esperava 2 chamadas ao RPC, vieram ${rpc.length}`,
+      );
+      const ids = rpc.map((c) =>
+        (c.body as Record<string, unknown>).p_external_id
+      );
       assertEquals(ids, ["wamid.INBOUND-1", "wamid.INBOUND-1"]);
     } finally {
       db.restore();
@@ -345,15 +429,26 @@ Deno.test("(c) read seguido de sent atrasado gera um único PATCH com status rea
       }],
     });
     try {
-      const resRead = await handleWhatsappWebhook(await postAssinado(envelopeStatus("read")));
+      const resRead = await handleWhatsappWebhook(
+        await postAssinado(envelopeStatus("read")),
+      );
       assertEquals(resRead.status, 200);
-      const resSent = await handleWhatsappWebhook(await postAssinado(envelopeStatus("sent")));
+      const resSent = await handleWhatsappWebhook(
+        await postAssinado(envelopeStatus("sent")),
+      );
       assertEquals(resSent.status, 200);
 
       const patches = patchCalls(db.calls);
-      assertEquals(patches.length, 1, `esperava 1 PATCH (o read), vieram ${patches.length}`);
+      assertEquals(
+        patches.length,
+        1,
+        `esperava 1 PATCH (o read), vieram ${patches.length}`,
+      );
       assertEquals((patches[0].body as Record<string, unknown>).status, "read");
-      assert(patches[0].url.includes("id=eq.msg-1"), "o PATCH tem de mirar a linha pelo id, não por external_id");
+      assert(
+        patches[0].url.includes("id=eq.msg-1"),
+        "o PATCH tem de mirar a linha pelo id, não por external_id",
+      );
 
       const lookups = getMessageCalls(db.calls);
       assert(
@@ -380,17 +475,30 @@ Deno.test("(c2) recibo não sobrescreve resolução manual do operador (PATCH co
       sender: "agent",
       manually_resolved_at: "2026-11-12T10:00:00Z",
     };
-    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [linha] });
+    const db = installFakeDb({
+      channelConnections: [CONN_ROW],
+      messages: [linha],
+    });
     try {
-      const res = await handleWhatsappWebhook(await postAssinado(envelopeStatus("read")));
+      const res = await handleWhatsappWebhook(
+        await postAssinado(envelopeStatus("read")),
+      );
       assertEquals(res.status, 200);
       const patches = patchCalls(db.calls);
-      assertEquals(patches.length, 1, `esperava 1 PATCH, vieram ${patches.length}`);
+      assertEquals(
+        patches.length,
+        1,
+        `esperava 1 PATCH, vieram ${patches.length}`,
+      );
       assert(
         patches[0].url.includes("manually_resolved_at=is.null"),
         "o PATCH de status tem de levar o predicado atômico manually_resolved_at=is.null",
       );
-      assertEquals(linha.status, "sent", "a resolução manual tem de ficar intacta");
+      assertEquals(
+        linha.status,
+        "sent",
+        "a resolução manual tem de ficar intacta",
+      );
     } finally {
       db.restore();
     }
@@ -410,10 +518,20 @@ Deno.test("(d) status com phone_number_id de outra conta (sem channel_connection
       }],
     });
     try {
-      const res = await handleWhatsappWebhook(await postAssinado(envelopeStatus("read", "999-outra-conta")));
+      const res = await handleWhatsappWebhook(
+        await postAssinado(envelopeStatus("read", "999-outra-conta")),
+      );
       assertEquals(res.status, 400);
-      assertEquals(patchCalls(db.calls).length, 0, "evento de conta desconhecida não pode tocar messages");
-      assertEquals(getMessageCalls(db.calls).length, 0, "sem atribuição de conta nem se busca a mensagem");
+      assertEquals(
+        patchCalls(db.calls).length,
+        0,
+        "evento de conta desconhecida não pode tocar messages",
+      );
+      assertEquals(
+        getMessageCalls(db.calls).length,
+        0,
+        "sem atribuição de conta nem se busca a mensagem",
+      );
     } finally {
       db.restore();
     }
@@ -432,7 +550,10 @@ Deno.test("(e) inbound sem metadata/phone_number_id não chama o RPC e responde 
             field: "messages",
             value: {
               messaging_product: "whatsapp",
-              contacts: [{ profile: { name: "Maria" }, wa_id: "5511987654321" }],
+              contacts: [{
+                profile: { name: "Maria" },
+                wa_id: "5511987654321",
+              }],
               messages: [{
                 from: "5511987654321",
                 id: "wamid.SEM-CONTA",
@@ -446,7 +567,11 @@ Deno.test("(e) inbound sem metadata/phone_number_id não chama o RPC e responde 
       });
       const res = await handleWhatsappWebhook(await postAssinado(semMetadata));
       assertNotEquals(res.status, 200);
-      assertEquals(rpcCalls(db.calls).length, 0, "sem phone_number_id nada pode ser persistido");
+      assertEquals(
+        rpcCalls(db.calls).length,
+        0,
+        "sem phone_number_id nada pode ser persistido",
+      );
     } finally {
       db.restore();
     }
@@ -455,12 +580,21 @@ Deno.test("(e) inbound sem metadata/phone_number_id não chama o RPC e responde 
 
 Deno.test("(f) ingest_inbound_message devolvendo erro propaga como 500 (nunca 200 dizendo sucesso)", async () => {
   await withEnv(ENV, async () => {
-    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [], rpcStatus: 400 });
+    const db = installFakeDb({
+      channelConnections: [CONN_ROW],
+      messages: [],
+      rpcStatus: 400,
+    });
     try {
-      const res = await handleWhatsappWebhook(await postAssinado(envelopeInbound()));
+      const res = await handleWhatsappWebhook(
+        await postAssinado(envelopeInbound()),
+      );
       assertEquals(res.status, 500);
       const body = await res.json() as { error?: string };
-      assert(body.error !== undefined, `esperava corpo de erro, veio ${JSON.stringify(body)}`);
+      assert(
+        body.error !== undefined,
+        `esperava corpo de erro, veio ${JSON.stringify(body)}`,
+      );
     } finally {
       db.restore();
     }
@@ -479,10 +613,25 @@ Deno.test("(g) text.body vazio ou só espaços grava o placeholder [mensagem tex
             field: "messages",
             value: {
               messaging_product: "whatsapp",
-              metadata: { display_phone_number: "5511999990000", phone_number_id: PHONE_NUMBER_ID },
+              metadata: {
+                display_phone_number: "5511999990000",
+                phone_number_id: PHONE_NUMBER_ID,
+              },
               messages: [
-                { from: "5511987654321", id: "wamid.VAZIO-1", timestamp: "1728000000", type: "text", text: { body: "" } },
-                { from: "5511987654321", id: "wamid.VAZIO-2", timestamp: "1728000001", type: "text", text: { body: "   " } },
+                {
+                  from: "5511987654321",
+                  id: "wamid.VAZIO-1",
+                  timestamp: "1728000000",
+                  type: "text",
+                  text: { body: "" },
+                },
+                {
+                  from: "5511987654321",
+                  id: "wamid.VAZIO-2",
+                  timestamp: "1728000001",
+                  type: "text",
+                  text: { body: "   " },
+                },
               ],
             },
           }],
@@ -492,7 +641,11 @@ Deno.test("(g) text.body vazio ou só espaços grava o placeholder [mensagem tex
       assertEquals(res.status, 200);
 
       const rpc = rpcCalls(db.calls);
-      assertEquals(rpc.length, 2, `esperava 2 POSTs no RPC, vieram ${rpc.length}`);
+      assertEquals(
+        rpc.length,
+        2,
+        `esperava 2 POSTs no RPC, vieram ${rpc.length}`,
+      );
       for (const call of rpc) {
         assertEquals(
           (call.body as Record<string, unknown>).p_content,
@@ -518,17 +671,34 @@ Deno.test("(h) from sem nenhum dígito não chama o RPC e responde != 200 (event
             field: "messages",
             value: {
               messaging_product: "whatsapp",
-              metadata: { display_phone_number: "5511999990000", phone_number_id: PHONE_NUMBER_ID },
+              metadata: {
+                display_phone_number: "5511999990000",
+                phone_number_id: PHONE_NUMBER_ID,
+              },
               messages: [
-                { from: "wa-contact", id: "wamid.SEM-FONE", timestamp: "1728000000", type: "text", text: { body: "oi" } },
+                {
+                  from: "wa-contact",
+                  id: "wamid.SEM-FONE",
+                  timestamp: "1728000000",
+                  type: "text",
+                  text: { body: "oi" },
+                },
               ],
             },
           }],
         }],
       });
       const res = await handleWhatsappWebhook(await postAssinado(corpo));
-      assertNotEquals(res.status, 200, "telefone vazio trata o evento como não atribuído");
-      assertEquals(rpcCalls(db.calls).length, 0, "sem telefone não pode criar contato com p_phone vazio");
+      assertNotEquals(
+        res.status,
+        200,
+        "telefone vazio trata o evento como não atribuído",
+      );
+      assertEquals(
+        rpcCalls(db.calls).length,
+        0,
+        "sem telefone não pode criar contato com p_phone vazio",
+      );
     } finally {
       db.restore();
     }
@@ -546,7 +716,10 @@ Deno.test("(i) contato sem profile.name (ou sem profile) não descarta o lote: a
   ];
   for (const contact of contatos) {
     await withEnv(ENV, async () => {
-      const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+      const db = installFakeDb({
+        channelConnections: [CONN_ROW],
+        messages: [],
+      });
       try {
         const corpo = JSON.stringify({
           object: "whatsapp_business_account",
@@ -556,10 +729,19 @@ Deno.test("(i) contato sem profile.name (ou sem profile) não descarta o lote: a
               field: "messages",
               value: {
                 messaging_product: "whatsapp",
-                metadata: { display_phone_number: "5511999990000", phone_number_id: PHONE_NUMBER_ID },
+                metadata: {
+                  display_phone_number: "5511999990000",
+                  phone_number_id: PHONE_NUMBER_ID,
+                },
                 contacts: [contact],
                 messages: [
-                  { from: "5511987654321", id: "wamid.SEM-NOME", timestamp: "1728000000", type: "text", text: { body: "oi" } },
+                  {
+                    from: "5511987654321",
+                    id: "wamid.SEM-NOME",
+                    timestamp: "1728000000",
+                    type: "text",
+                    text: { body: "oi" },
+                  },
                 ],
               },
             }],
@@ -569,11 +751,20 @@ Deno.test("(i) contato sem profile.name (ou sem profile) não descarta o lote: a
         assertEquals(
           res.status,
           200,
-          `contato sem profile.name não é payload inválido (contato=${JSON.stringify(contact)})`,
+          `contato sem profile.name não é payload inválido (contato=${
+            JSON.stringify(contact)
+          })`,
         );
         const rpc = rpcCalls(db.calls);
-        assertEquals(rpc.length, 1, "a mensagem tem de ser persistida mesmo sem profile.name");
-        assertEquals((rpc[0].body as Record<string, unknown>).p_phone, "5511987654321");
+        assertEquals(
+          rpc.length,
+          1,
+          "a mensagem tem de ser persistida mesmo sem profile.name",
+        );
+        assertEquals(
+          (rpc[0].body as Record<string, unknown>).p_phone,
+          "5511987654321",
+        );
         assertEquals(
           (rpc[0].body as Record<string, unknown>).p_push_name,
           null,
@@ -595,29 +786,44 @@ const ENV_PODE_FECHAR = {
 };
 
 const eventosNaOutbox = (calls: Chamada[]) =>
-  calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/outbox_events");
+  calls.filter((c) =>
+    c.method === "POST" && c.path === "/rest/v1/outbox_events"
+  );
 
 const falhasRegistradas = (calls: Chamada[]) =>
-  calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/webhook_failures");
+  calls.filter((c) =>
+    c.method === "POST" && c.path === "/rest/v1/webhook_failures"
+  );
 
 Deno.test("(j) 'pode fechar' emite o evento assinado na outbox e responde 200 mesmo se a outbox falhar", async () => {
   await withEnv(ENV_PODE_FECHAR, async () => {
     limparDedupe();
     const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
     try {
-      const envelope = envelopeInbound().replace("oi, tudo bem?", "pode fechar");
+      const envelope = envelopeInbound().replace(
+        "oi, tudo bem?",
+        "pode fechar",
+      );
       const res = await handleWhatsappWebhook(await postAssinado(envelope));
       assertEquals(res.status, 200);
       assertEquals((await res.json() as { ingested: number }).ingested, 1);
 
       const eventos = eventosNaOutbox(db.calls);
-      assertEquals(eventos.length, 1, `esperava 1 evento na outbox, vieram ${eventos.length}`);
+      assertEquals(
+        eventos.length,
+        1,
+        `esperava 1 evento na outbox, vieram ${eventos.length}`,
+      );
       const linha = eventos[0].body as Record<string, unknown>;
       assertEquals(linha.origem, "whatsapp-webhook");
       assertEquals(linha.tipo, "cliente.sinalizou_fechamento");
       assertEquals(linha.algoritmo, "sha256");
       assertEquals(String(linha.event_id).length, 36);
-      assertEquals(/^[0-9a-f]{64}$/.test(String(linha.assinatura)), true, "assinatura tem de ser hex de 64");
+      assertEquals(
+        /^[0-9a-f]{64}$/.test(String(linha.assinatura)),
+        true,
+        "assinatura tem de ser hex de 64",
+      );
 
       const payload = linha.payload as { corpo: string; gatilho: string };
       assertEquals(payload.gatilho, "pode_fechar");
@@ -635,7 +841,11 @@ Deno.test("(j) 'pode fechar' emite o evento assinado na outbox e responde 200 me
 
       // A assinatura cobre os bytes canonicos guardados em `payload.corpo`.
       assertEquals(
-        await verifyHmacSignature(payload.corpo, String(linha.assinatura), "segredo-do-canal-de-eventos"),
+        await verifyHmacSignature(
+          payload.corpo,
+          String(linha.assinatura),
+          "segredo-do-canal-de-eventos",
+        ),
         true,
       );
 
@@ -651,14 +861,29 @@ Deno.test("(j) 'pode fechar' emite o evento assinado na outbox e responde 200 me
 Deno.test("(j2) outbox fora do ar vira dead-letter visivel, sem 5xx para a Meta", async () => {
   await withEnv(ENV_PODE_FECHAR, async () => {
     limparDedupe();
-    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [], outboxStatus: 500 });
+    const db = installFakeDb({
+      channelConnections: [CONN_ROW],
+      messages: [],
+      outboxStatus: 500,
+    });
     try {
-      const envelope = envelopeInbound().replace("oi, tudo bem?", "pode fechar");
+      const envelope = envelopeInbound().replace(
+        "oi, tudo bem?",
+        "pode fechar",
+      );
       const res = await handleWhatsappWebhook(await postAssinado(envelope));
-      assertEquals(res.status, 200, "a Meta nao pode reentregar o lote por falha de pos-processamento");
+      assertEquals(
+        res.status,
+        200,
+        "a Meta nao pode reentregar o lote por falha de pos-processamento",
+      );
 
       const falhas = falhasRegistradas(db.calls);
-      assertEquals(falhas.length, 1, `esperava 1 dead-letter, vieram ${falhas.length}`);
+      assertEquals(
+        falhas.length,
+        1,
+        `esperava 1 dead-letter, vieram ${falhas.length}`,
+      );
       const falha = falhas[0].body as Record<string, unknown>;
       assertEquals(falha.endpoint, "pode-fechar");
       assertEquals(falha.event_type, "cliente.sinalizou_fechamento");
@@ -676,7 +901,10 @@ Deno.test("(k) negacao explicita do cliente nao emite evento", async () => {
     limparDedupe();
     const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
     try {
-      const envelope = envelopeInbound().replace("oi, tudo bem?", "nao pode fechar ainda");
+      const envelope = envelopeInbound().replace(
+        "oi, tudo bem?",
+        "nao pode fechar ainda",
+      );
       const res = await handleWhatsappWebhook(await postAssinado(envelope));
       assertEquals(res.status, 200);
       assertEquals(eventosNaOutbox(db.calls).length, 0);
@@ -687,12 +915,15 @@ Deno.test("(k) negacao explicita do cliente nao emite evento", async () => {
   });
 });
 
-Deno.test("(k2) 'pode fechar a conta' fecha ticket, nao pedido ? nenhum evento", async () => {
+Deno.test("(k2) 'pode fechar a conta' fecha ticket, nao pedido — nenhum evento", async () => {
   await withEnv(ENV_PODE_FECHAR, async () => {
     limparDedupe();
     const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
     try {
-      const envelope = envelopeInbound().replace("oi, tudo bem?", "pode fechar a conta");
+      const envelope = envelopeInbound().replace(
+        "oi, tudo bem?",
+        "pode fechar a conta",
+      );
       const res = await handleWhatsappWebhook(await postAssinado(envelope));
       assertEquals(res.status, 200);
       assertEquals(eventosNaOutbox(db.calls).length, 0);
