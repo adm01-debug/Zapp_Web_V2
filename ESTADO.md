@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-11-22`. 96 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-12-19`. 98 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -23,10 +23,10 @@ partir do código e falha quando:
 |---|---|
 | A | 65 |
 | B | 2 |
-| C | 6 |
-| D | 6 |
+| C | 7 |
+| D | 7 |
 | E | 17 |
-| **total** | **96** |
+| **total** | **98** |
 
 ## Tabela
 
@@ -79,6 +79,8 @@ partir do código e falha quando:
 | `elevenlabs-tts-stream` | A | `src/hooks/voice/playTtsAudio.ts:165` |
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
 | `elevenlabs-webhook` | D | `supabase/config.toml:29` |
+| `eventos-despachante` | C | `supabase/migrations/20261219140000_INTEG_cron_eventos_despachante.sql:98` |
+| `eventos-inbox` | D | `supabase/config.toml:11` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
 | `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:60` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |

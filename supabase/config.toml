@@ -5,6 +5,18 @@ project_id = "tnnnlkbymytvtqngbbqh"
 # Ferramenta administrativa NUNCA entra: o front chama via
 # supabase.functions.invoke, que ja manda o JWT da sessao.
 
+
+# Barramento de eventos (kit promo-tarefas v0.19.17): o inbox e chamado pelos
+# sistemas vizinhos (Champions, Gifts, Supply, Finance, Estoki, DP) e o despachante
+# pelo cron do pg_cron. Nenhum dos dois recebe JWT: a autenticacao do inbox e a
+# assinatura HMAC (PROMO_EVENTOS_WEBHOOK_SECRETS) e a do despachante e o
+# x-cron-secret (PROMO_EVENTOS_CRON_SECRET), verificados dentro da funcao.
+[functions.eventos-inbox]
+verify_jwt = false
+
+[functions.eventos-despachante]
+verify_jwt = false
+
 [functions.evolution-webhook]
 verify_jwt = false
 
