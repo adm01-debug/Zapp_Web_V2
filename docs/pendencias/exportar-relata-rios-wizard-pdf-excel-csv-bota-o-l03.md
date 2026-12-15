@@ -61,7 +61,7 @@ BOM e cabeçalho; botão desabilitado sem dados). Suíte `src/components/reports
 exportação com escolha de colunas/período. Nenhum deles tem componente hoje.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: DIVERGENTE
-<!-- origem 3942 --> - **Falta**: decidir política (há bloqueios LGPD em outras telas) e religar ou retirar do doc
-<!-- origem 3942 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3844 --> - **Estado**: DIVERGENTE
+<!-- origem 3844 --> - **Falta**: decidir política (há bloqueios LGPD em outras telas) e religar ou retirar do doc
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 <!-- origem 3970 --> - **Em andamento**: PR #3919 (trata deste item; conferir o estado antes de refazer)

@@ -51,4 +51,4 @@ Os componentes do achado existem em `main`, integrados e com teste:
 Nada faltou além do que este card pedia: a verificação é a própria existência das telas acima, conferida no código e nos testes.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Estado**: PARCIAL

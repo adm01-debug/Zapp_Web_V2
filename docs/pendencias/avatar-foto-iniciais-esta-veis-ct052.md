@@ -1,7 +1,6 @@
 # CT-052 — Avatar foto/iniciais estáveis
 
-- **Estado**: PARCIAL
-- **Em andamento**: PR #3853 + PR #3899 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 

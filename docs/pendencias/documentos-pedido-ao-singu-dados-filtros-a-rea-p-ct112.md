@@ -1,7 +1,6 @@
 # CT-112 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)
 
-- **Estado**: NÃO IMPLEMENTADO
-- **Em andamento**: PR #3955 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: BLOQUEADO (12/12/2026 — decisão do dono)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 

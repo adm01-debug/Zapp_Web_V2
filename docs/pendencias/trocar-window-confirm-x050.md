@@ -1,7 +1,6 @@
 # X050 — Trocar window.confirm
 
-- **Estado**: PARCIAL
-- **Em andamento**: PR #3863 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: ENTREGUE (reverificado em 12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 

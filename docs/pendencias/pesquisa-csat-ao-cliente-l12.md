@@ -43,5 +43,33 @@ Nenhuma registrada.
 
 - CSF 12.1–12.2 ✅ (CSATSurveyDialog), README "CSAT (pesquisa de satisfação)"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-<!-- origem 3942 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
-<!-- origem 3942 --> - **Falta**: envio da pesquisa no encerramento + captura da nota no webhook
+## Aplicado em produção (12/12/2026)
+
+As duas migrations do ciclo estavam mergeadas na `main` mas **nunca aplicadas** no projeto oficial
+(`tnnnlkbymytvtqngbbqh`) — a produção parava em `20261209160000`. Aplicadas via MCP e registradas em
+`supabase_migrations.schema_migrations`:
+
+- `20261209031000_csat_enfileirar_e_despachar.sql` — trigger `trg_enqueue_csat_on_closure`, RPCs
+  `get_csat_dispatch_cron_secret` / `fn_enqueue_csat_on_closure` / `trigger_csat_dispatch`, cron
+  `csat-dispatch-tick` (1 min) e `csat-reply-capture-tick` (2 min).
+- `20261209170000_csat_nota_nao_reabre_conversa.sql` — a nota "1".."5" do CSAT não reabre a conversa.
+
+Verificado depois do apply: os 3 runs mais recentes do `csat-dispatch-tick` terminaram `succeeded`, e
+o tick **não chama a edge** enquanto `csat_auto_config` está vazio (nenhum disparo acidental). A edge
+`csat-dispatch` está publicada (HTTP 401 sem header de auth, não 404). `csat_auto_config` = 0 linhas,
+`csat_surveys` = 0 linhas.
+
+Falta só **ligar** a configuração (qualquer linha em `csat_auto_config` passa a enviar mensagem real ao
+cliente) e um ensaio com um contato de teste — decisão de negócio, não de código.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<!-- origem 3844 --> - **Reverificado (09/12/2026)**: em `origin/main` só a captura da nota existe (`supabase/migrations/20261015210626_csat_pipeline.sql:115,185,255`: `claim_due_csat_surveys`, `fn_capture_csat_replies`, cron `csat-reply-capture-tick`) e a tela `src/components/settings/CSATAutoConfig.tsx` (`SettingsView.tsx:283`); nada agenda o convite ao encerrar a conversa nem envia a mensagem (nenhuma edge chama `claim_due_csat_surveys`).
+<!-- origem 3844 -->   O ciclo ponta a ponta (enfileirar, enviar e capturar) está em PR aberta (#3761 e #3782): não conta como entregue até o merge, o deploy e a verificação em produção. `csat_auto_config.is_enabled` continua dependendo do dono. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
+<!-- origem 3970 --> - **Em andamento**: PR #3879 (trata deste item; conferir o estado antes de refazer)
+<!-- origem main --> - **Estado**: IMPLEMENTADO (conferido em 15/12/2026)
+<!-- origem main --> - **Falta**: — (conferido em 15/12/2026; nada pendente — ver "Conferência de 15/12/2026")
+<!-- origem main --> ## Conferência de 15/12/2026
+<!-- origem main --> - As duas PRs citadas no card como "abertas" estão **MERGED**: #3761 e #3782.
+<!-- origem main --> - Substância em `origin/main`: `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql`, `supabase/functions/csat-dispatch/index.ts` (com `index.test.ts`), `src/components/csat/CSATDashboard.tsx` (com teste).
+<!-- origem main --> - `npx vitest run src/components/csat/__tests__/CSATDashboard.test.tsx` → 12/12 pass (15/12/2026).

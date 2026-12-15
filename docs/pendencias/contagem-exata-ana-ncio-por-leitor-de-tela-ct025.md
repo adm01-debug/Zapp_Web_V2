@@ -51,6 +51,8 @@ Conferido hoje, **nao e mais verdade**:
 Nada a implementar; o item foi entregue por trabalho anterior e o card ficou desatualizado.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Falta**: aria-live no resumo
 <!-- origem 3969 --> - **Estado**: ENTREGUE
 <!-- origem 3969 --> - **Falta**: nada — o que o item descrevia já existe em main.
 <!-- origem 3969 --> - **Nota**: `src/components/contacts/ContactResultsSummary.tsx:64` já publica o resumo com `aria-live="polite"` e `data-testid="contacts-showing"`, com contagem **exata** ("Exibindo primeiro–ultimo de total contatos", além de "N no filtro" quando há filtro). O `aria-live` que a auditoria dava como ausente já estava no arquivo antes desta rodada — conferido por leitura, sem alteração necessária.

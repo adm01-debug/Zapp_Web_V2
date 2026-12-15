@@ -25,6 +25,10 @@ import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendati
 import { useFirstResponseScript } from '@/hooks/copilot/useFirstResponseScript';
 import { useFollowUpTiming } from '@/hooks/copilot/useFollowUpTiming';
 import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
+// CV-084 / CV-116 — guarda de negociação e urgência honesta, feitos junto das
+// Fases 8-15 mas nunca montados em nenhum painel.
+import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
+import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -38,6 +42,7 @@ import { ProductRecommendationCard } from './ProductRecommendationCard';
 
 import { useCallback, useState } from 'react';
 import { ShieldAlert, Shield, Zap, AlertTriangle, MessageCircle, Clock } from 'lucide-react';
+import { ShieldAlert, Shield, Zap, AlertTriangle, Scale, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface RadarPhase8to15PanelProps {
@@ -61,6 +66,8 @@ interface RadarPhase8to15PanelProps {
   messages?: Array<{ content: string; sender: string }>;
   /** CV-094 — true quando esta é a primeira mensagem do cliente na conversa. */
   isFirstMessage?: boolean;
+  /** CV-116 — histórico recente da conversa (guarda de negociação). */
+  messages?: Array<{ content: string; sender: string }>;
   className?: string;
 }
 
@@ -114,6 +121,14 @@ export function RadarPhase8to15Panel({
   const followUpTiming = useFollowUpTiming({ lastClientMessage, leadTemperature: thermometer.temperature });
   const followUpContent = useFollowUpContent({ messages, contactName: clientName || undefined, daysSinceContact: daysSinceLastContact });
   const showFollowUp = !isFirstMessage && daysSinceLastContact >= 1;
+  const negotiationGuard = useNegotiationGuard({
+    sellerMessages: messages.filter((m) => m.sender !== 'contact'),
+    clientMessages: messages.filter((m) => m.sender === 'contact'),
+  });
+  const honestUrgency = useHonestUrgency({
+    daysUntilEvent: deadline.daysUntilEvent,
+    productionDays: deadline.productionDays,
+  });
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
@@ -145,6 +160,8 @@ export function RadarPhase8to15Panel({
     guardrailViolations.length > 0 ||
     Boolean(firstResponse) ||
     showFollowUp;
+    negotiationGuard.alert ||
+    honestUrgency.hasRealUrgency;
 
   if (!hasContent) return null;
 
@@ -230,6 +247,20 @@ export function RadarPhase8to15Panel({
             onClick={() => onInsertText(firstResponse.rendered)}
           >
             Usar mensagem
+      {/* Guarda de negociação (CV-116) */}
+      {negotiationGuard.alert && (
+        <div className="rounded-lg border border-orange-500/30 bg-orange-50/50 dark:bg-orange-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Scale className="w-3.5 h-3.5 shrink-0 text-orange-500" />
+            <span className="text-xs font-medium text-foreground/80">Concessões sem reciprocidade</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{negotiationGuard.suggestion}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(negotiationGuard.script)}
+          >
+            Usar script de reancoragem
           </button>
         </div>
       )}
@@ -248,6 +279,23 @@ export function RadarPhase8to15Panel({
             onClick={() => onInsertText(followUpContent.body)}
           >
             Usar follow-up
+          </button>
+        </div>
+      )}
+
+      {/* Urgência honesta (CV-084) */}
+      {honestUrgency.hasRealUrgency && (
+        <div className="rounded-lg border border-rose-500/30 bg-rose-50/50 dark:bg-rose-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Flame className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+            <span className="text-xs font-medium text-foreground/80">{honestUrgency.urgencyMessage}</span>
+          </div>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(`${honestUrgency.urgencyMessage} ${honestUrgency.callToAction}`)}
+          >
+            Usar chamada para ação
           </button>
         </div>
       )}

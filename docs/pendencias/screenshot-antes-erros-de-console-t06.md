@@ -50,4 +50,4 @@ mudou). Feito.
   E2E de acessibilidade/console atuais (`e2e/a11y-telefonia.spec.ts`, cards T76/T84).
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Estado**: PARCIAL
