@@ -215,7 +215,19 @@ docker run --rm -d --name "$pgrst_name" --network "$net_name" \
   -e PGRST_JWT_SECRET="$jwt_secret" -e PGRST_SERVER_PORT=3000 \
   "$pgrst_image" >/dev/null
 
-pgrst_ip="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$pgrst_name")"
+# O container pode sair sozinho entre o `run` e o `inspect` (postgrest ainda sem
+# a rede pronta, ou Postgres fechando). Sem o retry o teste morre com um
+# "Error: No such object" que nao diz nada sobre o contrato; aqui a corrida vira
+# nova tentativa e o container morto vira falha explicita.
+pgrst_ip=""
+for _ in $(seq 1 15); do
+  pgrst_ip="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$pgrst_name" 2>/dev/null || true)"
+  [[ -n "$pgrst_ip" ]] && break
+  if ! docker inspect -f '{{.State.Running}}' "$pgrst_name" >/dev/null 2>&1; then
+    fail "PostgREST encerrou antes de expor IP: $(docker logs "$pgrst_name" 2>&1 | tail -3 | tr '\n' ' ' || true)"
+  fi
+  sleep 1
+done
 [[ -n "$pgrst_ip" ]] || fail 'PostgREST sem IP na rede de teste'
 api="http://$pgrst_ip:3000"
 no_proxy_prefix="${NO_PROXY:-${no_proxy:-}}"
