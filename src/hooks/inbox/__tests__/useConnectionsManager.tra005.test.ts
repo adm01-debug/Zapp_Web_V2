@@ -3,18 +3,22 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 
 // TRA-005 / item 66 do BACKLOG_VERIFICADO:
 //   "Excluir conexão pode esconder falha na GO e apagar o vínculo local".
-// Prova que handleDelete (a) NÃO apaga o vínculo local quando a Evolution GO
-// recusa a exclusão, (b) expõe "exclusão pendente" quando a GO apaga mas o
-// vínculo local sobra, e (c) só confirma sucesso quando as duas etapas saem.
+// Audit ZAPP-15: excluir virou desativar — o vínculo local NUNCA é apagado; ele
+// fica com `removed_at` e sai das listas. As provas passaram a exigir que nada
+// use `delete()` e que o arquivamento só aconteça com o estado certo na tela.
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
   select: vi.fn(),
   order: vi.fn(),
   deleteFn: vi.fn(),
+  updateFn: vi.fn(),
+  updateEq: vi.fn(),
+  updateIs: vi.fn(),
   eq: vi.fn(),
   channel: vi.fn(),
   toast: vi.fn(),
   deleteInstance: vi.fn(),
+  disconnectInstance: vi.fn(),
   logError: vi.fn(),
 }));
 
@@ -51,6 +55,7 @@ vi.mock('@/hooks/integrations/useEvolutionApi', () => ({
     getInstanceStatus: vi.fn(),
     disconnectInstance: vi.fn(),
     deleteInstance: (...args: unknown[]) => mocks.deleteInstance(...args),
+    disconnectInstance: (...args: unknown[]) => mocks.disconnectInstance(...args),
   }),
 }));
 
@@ -79,64 +84,74 @@ async function mount() {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.select.mockReturnValue({ order: mocks.order });
+  // Audit ZAPP-15: a listagem filtra desativadas com `.is('removed_at', null)`.
+  mocks.select.mockReturnValue({ is: () => ({ order: mocks.order }), order: mocks.order });
   mocks.order.mockResolvedValue({ data: [CONNECTION], error: null });
-  mocks.deleteFn.mockReturnValue({ eq: mocks.eq });
   mocks.eq.mockResolvedValue({ error: null });
-  mocks.from.mockImplementation(() => ({ select: mocks.select, delete: mocks.deleteFn }));
+  mocks.updateFn.mockReturnValue({ eq: mocks.updateEq });
+  mocks.updateEq.mockReturnValue({ is: mocks.updateIs });
+  mocks.updateIs.mockResolvedValue({ error: null });
+  mocks.from.mockImplementation(() => ({
+    select: mocks.select,
+    delete: mocks.deleteFn,
+    update: mocks.updateFn,
+  }));
   mocks.channel.mockImplementation(() => ({ on: () => ({ subscribe: () => ({}) }) }));
   mocks.deleteInstance.mockResolvedValue({ ok: true });
+  mocks.disconnectInstance.mockResolvedValue({ ok: true });
 });
 
 describe('useConnectionsManager.handleDelete (TRA-005)', () => {
-  it('não apaga o vínculo local nem anuncia sucesso quando a GO recusa a exclusão', async () => {
-    mocks.deleteInstance.mockRejectedValue(new Error('Evolution GO recusou a exclusão'));
+  it('não perde o vínculo local quando a GO recusa encerrar a sessão', async () => {
+    mocks.disconnectInstance.mockRejectedValue(new Error('Evolution GO recusou a desconexao'));
     const result = await mount();
 
     await act(async () => {
       await result.current.handleDelete(CONNECTION);
     });
 
-    expect(mocks.deleteInstance).toHaveBeenCalledWith('inst-1');
-    // Defeito original: catch vazio engolia a rejeição e o DELETE local rodava.
+    expect(mocks.disconnectInstance).toHaveBeenCalledWith('inst-1');
+    // Nenhum caminho apaga a linha: o vínculo é arquivado, nunca removido.
     expect(mocks.deleteFn).not.toHaveBeenCalled();
-    expect(toastTitles()).not.toContain('Conexão removida');
-    expect(toastTitles()).toContain('Erro ao excluir');
-    // Vínculo local preservado (estado recuperável).
-    expect(result.current.connections.map((c) => c.id)).toContain('c1');
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'c1');
+    expect(mocks.updateIs).toHaveBeenCalledWith('removed_at', null);
+    expect(mocks.updateFn).toHaveBeenCalledWith(expect.objectContaining({ status: 'disconnected' }));
   });
 
-  it('marca exclusão pendente quando a GO apaga a instância mas o vínculo local permanece', async () => {
-    mocks.deleteInstance.mockResolvedValue({ ok: true });
-    mocks.eq.mockResolvedValue({ error: { message: 'permission denied' } });
+  it('marca desativação pendente quando o banco recusa o arquivamento do vínculo', async () => {
+    mocks.disconnectInstance.mockResolvedValue({ ok: true });
+    mocks.updateIs.mockResolvedValue({ error: { message: 'permission denied' } });
     const result = await mount();
 
     await act(async () => {
       await result.current.handleDelete(CONNECTION);
     });
 
-    expect(mocks.deleteInstance).toHaveBeenCalledWith('inst-1');
-    expect(toastTitles()).toContain('Exclusão pendente');
-    expect(toastTitles()).not.toContain('Conexão removida');
+    expect(mocks.disconnectInstance).toHaveBeenCalledWith('inst-1');
+    expect(mocks.deleteFn).not.toHaveBeenCalled();
+    expect(toastTitles()).toContain('Desativacao pendente');
+    expect(toastTitles()).not.toContain('Conexao desativada');
+    // Nada some da tela quando o banco recusa.
     expect(result.current.connections.map((c) => c.id)).toContain('c1');
   });
 
-  it('confirma a exclusão só quando a GO e o vínculo local saem', async () => {
-    mocks.deleteInstance.mockResolvedValue({ ok: true });
-    mocks.eq.mockResolvedValue({ error: null });
+  it('confirma a desativação só quando a GO e o arquivamento local saem', async () => {
+    mocks.disconnectInstance.mockResolvedValue({ ok: true });
+    mocks.updateIs.mockResolvedValue({ error: null });
     const result = await mount();
 
     await act(async () => {
       await result.current.handleDelete(CONNECTION);
     });
 
-    expect(mocks.deleteInstance).toHaveBeenCalledWith('inst-1');
-    expect(toastTitles()).toContain('Conexão removida');
-    expect(toastTitles()).not.toContain('Exclusão pendente');
+    expect(mocks.disconnectInstance).toHaveBeenCalledWith('inst-1');
+    expect(mocks.deleteFn).not.toHaveBeenCalled();
+    expect(toastTitles()).toContain('Conexao desativada');
+    expect(toastTitles()).not.toContain('Desativacao pendente');
     expect(result.current.connections.map((c) => c.id)).not.toContain('c1');
   });
 
-  it('linha órfã sem instance_id: apaga só o vínculo local, sem chamar a GO', async () => {
+  it('linha órfã sem instance_id: arquiva só o vínculo local, sem chamar a GO', async () => {
     const orphan: WhatsAppConnection = { ...CONNECTION, instance_id: null };
     const result = await mount();
 
@@ -145,7 +160,8 @@ describe('useConnectionsManager.handleDelete (TRA-005)', () => {
     });
 
     expect(mocks.deleteInstance).not.toHaveBeenCalled();
-    expect(mocks.deleteFn).toHaveBeenCalled();
-    expect(toastTitles()).toContain('Conexão removida');
+    expect(mocks.deleteFn).not.toHaveBeenCalled();
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'c1');
+    expect(toastTitles()).toContain('Conexao desativada');
   });
 });

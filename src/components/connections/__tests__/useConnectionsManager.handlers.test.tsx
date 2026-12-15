@@ -18,6 +18,7 @@ const h = vi.hoisted(() => ({
   selectOrder: vi.fn(),
   update: vi.fn(),
   eq: vi.fn(),
+  updateIs: vi.fn(),
   channel: vi.fn(),
   removeChannel: vi.fn(),
   toast: vi.fn(),
@@ -65,12 +66,14 @@ const B: WhatsAppConnection = {
 
 const configurarSupabase = () => {
   h.from.mockImplementation(() => ({
-    select: () => ({ order: h.selectOrder }),
-    update: (payload: unknown) => { h.update(payload); return { eq: h.eq }; },
+    // Audit ZAPP-15: a listagem filtra desativadas com `.is('removed_at', null)`.
+    select: () => ({ is: () => ({ order: h.selectOrder }), order: h.selectOrder }),
+    update: (payload: unknown) => { h.update(payload); return { eq: () => ({ is: h.updateIs }) }; },
     delete: () => ({ eq: h.eq }),
   }));
   h.channel.mockReturnValue({ on: () => ({ subscribe: () => undefined }) });
   h.selectOrder.mockResolvedValue({ data: [A, B], error: null });
+  h.updateIs.mockResolvedValue({ error: null });
   h.eq.mockResolvedValue({ error: null });
 };
 
