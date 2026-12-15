@@ -5,7 +5,6 @@ import {
   setupWebhook, cleanupMock, fullSync,
 } from "../_shared/evolution-sync-actions.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
-import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 
 // Mesma regex de nome de instância usada nas outras Edges de instância
 // (evolution-api/index.ts): minúsculas, números e "_", 3 a 40 caracteres.
@@ -130,9 +129,7 @@ export async function handleEvolutionSync(
     }
 
     if (action === 'setup-webhook') {
-      // E20: `/webhook/set` é rota de instância — token da conexão junto.
-      return await setupWebhook(evolutionApiUrl, evolutionApiKey, instanceName, requireEnv('SUPABASE_URL'), body.webhookUrl, corsHeaders,
-        await resolveInstanceToken(supabase, instanceName));
+      return await setupWebhook(evolutionApiUrl, evolutionApiKey, instanceName, requireEnv('SUPABASE_URL'), body.webhookUrl, corsHeaders);
     }
 
     if (action === 'full-sync') {
