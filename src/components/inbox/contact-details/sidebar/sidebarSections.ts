@@ -39,14 +39,8 @@
  * a tabela `contact_custom_fields` e o hook `useContactCustomFields` já existiam e
  * faltava a tela de edição. Valor conhecido a mais, chave de storage intacta, e FORA
  * de DEFAULT_OPEN_SECTIONS — a leitura dos campos só roda ao abrir.
- *
- * `lgpd` (Direitos do titular: portabilidade e exclusão a pedido) entrou em
- * 2026-12-12: as RPCs e a tabela de pedidos nascem na migration
- * `20261212180000_lgpd2_portabilidade_e_exclusao_a_pedido.sql`. Valor conhecido
- * a mais, chave de storage intacta, e FORA de DEFAULT_OPEN_SECTIONS — a leitura
- * dos pedidos só roda ao abrir, e a seção nem aparece para quem não é gestão.
  */
-export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos', 'lgpd'] as const;
+export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos'] as const;
 export type SidebarSectionValue = (typeof SIDEBAR_SECTIONS)[number];
 
 export const DEFAULT_OPEN_SECTIONS: SidebarSectionValue[] = ['professional', 'personal', 'singu', 'intelligence', 'delivery'];

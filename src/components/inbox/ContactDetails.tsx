@@ -16,7 +16,6 @@ import { ConversationMemorySection } from './contact-details/ConversationMemoryS
 import { AtendimentoSection } from './contact-details/AtendimentoSection';
 import { SlaTimelineSection } from './contact-details/SlaTimelineSection';
 import { ContactCustomFieldsSection } from './contact-details/ContactCustomFieldsSection';
-import { DataSubjectRequestsSection } from './contact-details/DataSubjectRequestsSection';
 import { useContactEnrichedData } from '@/hooks/crm/useContactEnrichedData';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
@@ -174,8 +173,6 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
             {/* Campos personalizados: tabela e hook já existiam, faltava a tela de edição.
                 Recolhida por padrão: a leitura só acontece quando a seção abre. */}
             <ContactCustomFieldsSection contactId={contact.id} index={9} />
-            {/* LGPD-2: portabilidade e exclusão a pedido do titular. Só a gestão vê (o banco barra igual). */}
-            <DataSubjectRequestsSection contactId={contact.id} index={10} />
           </Accordion>
         </div>
       </div>

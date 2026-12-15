@@ -1,10 +1,6 @@
 # L-37 — LGPD — portabilidade e eliminação
 
-<<<<<<< HEAD
 - **Estado**: PARCIAL — corrigido na PR #3871 (aguarda merge; DDL/exclusão de dado = dono)
-=======
-- **Estado**: IMPLEMENTADO (reverificado em 15/12/2026 — item-gêmeo do LGPD-2 resolvido junto; resta só aplicar o DDL em produção, regra 8)
->>>>>>> f83c1fb3286 (feat(lgpd): direitos do titular (LGPD-2) — fila, portabilidade e eliminação a pedido)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.8 Segurança, LGPD e IA
 
@@ -43,7 +39,6 @@ jurídico
 - FORGOTTEN #7, CSF 41
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<<<<<<< HEAD
 ## Encaminhamento (13/12/2026)
 
 A lacuna tem implementação pronta na PR **#3871** (`feat(lgpd): portabilidade e exclusão a pedido do
@@ -55,21 +50,3 @@ titular`), que é o item-gêmeo LGPD-2: `supabase/migrations/20261212180000_lgpd
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
 <!-- origem 3970 --> - **Em andamento**: PR #3902 (trata deste item; conferir o estado antes de refazer)
-=======
-## Conferência de 15/12/2026
-
-Item-gêmeo de `exportaa-a-o-portabilidade-e-exclusa-o-a-pedido--lgpd2.md`; o mecanismo é o mesmo e foi
-provado em produção (transação com `ROLLBACK`). O que a auditoria listava como falta agora existe:
-
-- **fila de atendimento** → `contact_data_subject_requests` (`kind` export|erasure, `status` pending|completed|rejected, `due_at` = 15 dias), lida pela seção "Direitos do titular (LGPD)" no painel do contato;
-- **execução da eliminação** → `process_contact_data_subject_request(...)` decide e, em `completed`, anonimiza contato e mensagens preservando FKs, contadores e histórico (física seria impossível: 37 FKs `CASCADE` e 1 `RESTRICT`);
-- **exportação** → `export_contact_data(uuid)` devolve JSON de portabilidade (art. 18, II);
-- **trilha** → `audit_logs` com `lgpd.erasure_requested`, `lgpd.export`, `lgpd.erasure_completed`.
-
-Escopo de dados pessoais excluídos ficou decidido: dados de contato (nome, telefone, e-mail) + conteúdo das
-mensagens + notas; conversas, mídia e gravações permanecem como registro do atendimento sem vínculo
-identificável, porque as FKs impedem a exclusão física sem quebrar o histórico dos demais sistemas
-(37 CASCADE / 1 RESTRICT em `crm_contact_links`).
-
-**Pendente de aprovação do dono (regra 8):** aplicar `20261215233000_lgpd2_direitos_titular.sql` em produção.
->>>>>>> f83c1fb3286 (feat(lgpd): direitos do titular (LGPD-2) — fila, portabilidade e eliminação a pedido)
