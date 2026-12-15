@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
 import { toast } from 'sonner';
@@ -9,7 +9,7 @@ import type { WhatsAppGroup, WhatsAppConnection } from '../groups/types';
 export type { WhatsAppGroup, WhatsAppConnection } from '../groups/types';
 export { GROUP_CATEGORIES } from '../groups/types';
 
-export function useGroupsManager() {
+export function useGroupsManager(selecaoInicial?: string[]) {
   const [groups, setGroups] = useState<WhatsAppGroup[]>([]);
   const [connections, setConnections] = useState<WhatsAppConnection[]>([]);
   const [search, setSearch] = useState('');
@@ -17,12 +17,22 @@ export function useGroupsManager() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSyncing, setIsSyncing] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<Set<string>>(new Set());
+  // Pedido de link externo: só pode ser aplicado depois que a lista chega (id
+  // que não existe mais não entra na seleção e fica guardado para a tentativa
+  // seguinte, caso a lista recarregue).
+  const selecaoInicialRef = useRef<string[] | undefined>(selecaoInicial);
 
   const fetchGroups = useCallback(async () => {
     setIsLoading(true);
     const { data, error } = await supabase.from('whatsapp_groups').select('*').order('name', { ascending: true });
     if (error) { toast.error('Erro ao carregar grupos'); log.error('Error fetching groups:', error); }
     else setGroups((data || []) as WhatsAppGroup[]);
+    const pedido = selecaoInicialRef.current;
+    if (pedido?.length && !error) {
+      const existentes = (data || []).map((g) => g.id).filter((id) => pedido.includes(id));
+      if (existentes.length > 0) setSelectedGroups((prev) => new Set([...prev, ...existentes]));
+      selecaoInicialRef.current = undefined;
+    }
     setIsLoading(false);
   }, []);
 
