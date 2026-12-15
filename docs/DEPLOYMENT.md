@@ -161,6 +161,7 @@ GitHub → Actions → deploy-functions.yml → Run workflow (rollback ou opera�
 |--------|-----------|---------|
 | `evolution-api` | Proxy WhatsApp (Evolution GO) | `EVOLUTION_API_KEY`, `EVOLUTION_INSTANCE_TOKEN` |
 | `evolution-webhook` | Webhook WhatsApp | `EVOLUTION_API_KEY` |
+| `zapp-notify` | Recado de maquina a colaborador ou grupo de trabalho (contrato `zapp-notify@v1`) | `ZAPP_NOTIFY_SECRET` (obrigatorio; vazio = recusa tudo) |
 | `ai-suggest-reply` | IA sugestão | `OPENAI_API_KEY` |
 | `ai-conversation-summary` | IA resumo | `OPENAI_API_KEY` |
 | `elevenlabs-tts` | Text-to-speech | `ELEVENLABS_API_KEY` |
@@ -206,6 +207,10 @@ VITE_SENTRY_DSN=xxx
 EVOLUTION_API_URL=https://evolution-go-rxj2.srv1481814.hstgr.cloud
 EVOLUTION_API_KEY=xxx
 EVOLUTION_INSTANCE_TOKEN=xxx
+
+# Porta de recado de maquina (zapp-notify). Quem chama manda x-zapp-notify-secret;
+# sem este segredo a edge recusa toda chamada (fail-closed).
+ZAPP_NOTIFY_SECRET=xxx
 
 # Catálogo de produtos (usadas apenas pela edge promogifts-catalog — NÃO expostas ao front)
 PROMOGIFTS_SUPABASE_URL=https://doufsxqlfjyuvxuezpln.supabase.co
