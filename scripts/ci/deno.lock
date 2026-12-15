@@ -415,7 +415,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:@types/node@25.9.9"
+      "npm:tslib@2.8.1"
     ]
   }
 }
