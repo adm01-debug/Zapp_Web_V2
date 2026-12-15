@@ -172,7 +172,4 @@ describe('useCRUD', () => {
     expect(updateIn).toHaveBeenCalledWith('id', ['id1', 'id2', 'id3']);
     expect(deleteSpy).not.toHaveBeenCalled();
   });
-
-    expect(mockFrom).toHaveBeenCalledWith('test_table');
-  });
 });
