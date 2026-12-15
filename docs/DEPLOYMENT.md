@@ -222,6 +222,11 @@ ANTHROPIC_API_KEY=sk-ant-xxx
 # Email
 RESEND_API_KEY=re_xxx
 
+# Aviso de "pode fechar" ao dono da formalizacao (Champions)
+# Sem as duas o Zapp nao avisa ninguem e o atendimento segue normal
+CHAMPIONS_PODE_FECHAR_URL=https://xxx
+CHAMPIONS_PODE_FECHAR_SECRET=xxx
+
 # Áudio
 ELEVENLABS_API_KEY=xxx
 
