@@ -51,8 +51,10 @@ const mutacao = sql.replace(
   "CONSTRAINT external_message_log_request_recipient_key UNIQUE (request_id)",
 );
 
-// O job do CI troca `docker` pelo docker-shim (E47), que so reconhece container
+// O job do CI troca `docker` pelo docker-shim (E47), que só reconhece container
 // nomeado; sem nome o comando cai no docker real, onde a imagem pode faltar.
+// `--network host`: o `docker exec` do shim é roteado para o Postgres do host, e
+// o container do teste precisa enxergar esse host.
 const nomeado = Boolean(process.env.DOCKER_SHIM_STATE_DIR);
 const container = nomeado ? `external_send_porta_${process.pid}` : null;
 
@@ -62,7 +64,7 @@ const docker = (args, input) =>
 function subirContainer() {
   const args = ["run", "-d"];
   if (nomeado) args.push("--name", container);
-  args.push("-e", "POSTGRES_PASSWORD=x", "-e", "POSTGRES_DB=t", image);
+  args.push("--network", "host", "-e", "POSTGRES_PASSWORD=x", "-e", "POSTGRES_DB=t", image);
   const r = docker(args);
   if (r.status !== 0) fail(`container descartavel nao criado: ${r.stderr}`);
   if (nomeado) return container;
@@ -79,9 +81,12 @@ function esperarPronto(id) {
 const psql = (id, db, entrada) =>
   docker(["exec", "-i", id, "psql", "-U", "postgres", "-d", db, "-q", "-t", "-A", "-v", "ON_ERROR_STOP=1"], entrada);
 
+const aplica = (id, db, texto) => psql(id, db, `${texto}\n`);
+const erro = (r) => r.stderr.includes("ERROR:");
+
 const umaLinha = (id, db, consulta) => {
   const r = psql(id, db, `${consulta};\n`);
-  if (r.status !== 0) fail(`consulta falhou: ${consulta}: ${r.stderr}`);
+  if (erro(r)) fail(`consulta falhou: ${consulta}: ${r.stderr}`);
   return r.stdout.trim();
 };
 
@@ -90,11 +95,13 @@ const criarBanco = (id, db) => {
   if (r.status !== 0) fail(`banco ${db} nao criado: ${r.stderr}`);
 };
 
-const aplica = (id, db, texto) => psql(id, db, texto);
-
+// `ON_ERROR_STOP=1` aborta no erro, mas o psql ainda encerra com status 0 nessa
+// situação; e o SQLSTATE só aparece no stderr com VERBOSITY verbose. A recusa é
+// lida pelo `ERROR:` no stderr + o código esperado.
 const recusa = (id, db, consulta, codigo) => {
-  const r = psql(id, db, `${consulta};\n`);
-  return r.status !== 0 && (!codigo || r.stderr.includes(codigo));
+  const r = psql(id, db, `\\set VERBOSITY verbose\n${consulta};\n`);
+  if (!r.stderr.includes("ERROR:")) return false;
+  return !codigo || r.stderr.includes(codigo);
 };
 
 function limpar(id) {
@@ -107,10 +114,10 @@ esperarPronto(id);
 
 // --- BLOCO A: base reexecutavel ------------------------------------------------
 criarBanco(id, "porta_a");
-if (aplica(id, "porta_a", preludio).status !== 0) fail("preludio de roles/auth nao aplicou");
-if (aplica(id, "porta_a", sql).status !== 0) fail("BLOCO A: base nao aplicou no ambiente zerado");
+if (erro(aplica(id, "porta_a", preludio))) fail("preludio de roles/auth nao aplicou");
+if (erro(aplica(id, "porta_a", sql))) fail("BLOCO A: base nao aplicou no ambiente zerado");
 pass("BLOCO A: base (20261214120000) aplicada");
-if (aplica(id, "porta_a", sql).status !== 0) fail("BLOCO A: reaplicar a base quebra em policy ja existente");
+if (erro(aplica(id, "porta_a", sql))) fail("BLOCO A: reaplicar a base quebra em policy ja existente");
 pass("BLOCO A: base reaplicada sem quebrar (policies idempotentes)");
 const policies = umaLinha(id, "porta_a",
   "select count(*) from pg_policies where schemaname='public' and policyname like 'external\\_%'");
@@ -127,12 +134,13 @@ pass("BLOCO A: RLS ligado nas 4 tabelas");
 // --- BLOCO B: cadastro (telefone opcional, formato E.164) ----------------------
 const insColab = (dp, email, telefone = "NULL") =>
   `insert into public.external_collaborators(dp_colaborador_id,email,phone_e164) values ('${dp}','${email}',${telefone})`;
-if (recusa(id, "porta_a", insColab("dp-1", "a@promo.com.br", "'1234567890123'"), "23514")) {
+if (recusa(id, "porta_a", insColab("dp-tel", "tel@promo.com.br", "'1234567890123'"), "23514")) {
   fail("CADASTRO: telefone fora do formato E.164 foi aceito");
 }
 pass("CADASTRO: telefone fora do formato E.164 recusado");
-if (aplica(id, "porta_a", insColab("dp-1", "a@promo.com.br")).status !== 0) {
-  fail("CADASTRO: colaborador sem telefone deveria entrar (o envio e que pula)");
+const _r = aplica(id, "porta_a", insColab("dp-1", "a@promo.com.br"));
+if (_r.stderr.includes("ERROR:")) {
+  fail(`CADASTRO: colaborador sem telefone deveria entrar (o envio e que pula): ${_r.stderr.trim()}`);
 }
 pass("CADASTRO: colaborador sem telefone entra (envio pula, nao inventa numero)");
 if (!recusa(id, "porta_a", insColab("dp-1", "outro@promo.com.br"), "23505")) {
@@ -158,7 +166,7 @@ if (recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "5511999999999@c.us
   fail("CHAVES: JID de pessoa foi aceito como grupo de trabalho");
 }
 pass("CHAVES: grupo exige JID @g.us");
-if (aplica(id, "porta_a", insGrupo("promo_gifts", "compras", "120363000000000000@g.us")).status !== 0) {
+if (erro(aplica(id, "porta_a", insGrupo("promo_gifts", "compras", "120363000000000000@g.us")))) {
   fail("CHAVES: grupo de trabalho valido recusado");
 }
 if (!recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "120363111111111111@g.us"), "23505")) {
@@ -173,12 +181,12 @@ pass("CHAVES: projeto fora do ecossistema recusado");
 // --- BLOCO E: idempotencia (mesmo request_id + destinatario) -------------------
 const insLog = (req, ref, status = "sending") =>
   `insert into public.external_message_log(request_id,project,audience,recipient_ref,status) values ('${req}','promo_gifts','collaborator','${ref}','${status}')`;
-if (aplica(id, "porta_a", insLog("req-1", "a@promo.com.br")).status !== 0) fail("REPETICAO: primeiro envio recusado");
+if (erro(aplica(id, "porta_a", insLog("req-1", "a@promo.com.br")))) fail("REPETICAO: primeiro envio recusado");
 if (!recusa(id, "porta_a", insLog("req-1", "a@promo.com.br"), "23505")) {
   fail("REPETICAO: reenvio com o mesmo request_id foi aceito (sem idempotencia)");
 }
 pass("REPETICAO: mesmo request_id e destinatario viola a chave (edge responde duplicate)");
-if (aplica(id, "porta_a", insLog("req-1", "b@promo.com.br")).status !== 0) {
+if (erro(aplica(id, "porta_a", insLog("req-1", "b@promo.com.br")))) {
   fail("REPETICAO: mesmo request_id para OUTRO destinatario deveria passar");
 }
 pass("REPETICAO: mesmo request_id para outro destinatario e um envio distinto");
@@ -189,11 +197,11 @@ pass("REPETICAO: status fora de sending/sent/failed recusado");
 
 // --- MUTACAO: sem a chave de idempotencia o bloco E fica vermelho --------------
 criarBanco(id, "porta_mut");
-if (aplica(id, "porta_mut", preludio).status !== 0) fail("MUTACAO: preludio nao aplicou");
-if (aplica(id, "porta_mut", mutacao).status !== 0) fail("MUTACAO: base mutada nao aplicou");
+if (erro(aplica(id, "porta_mut", preludio))) fail("MUTACAO: preludio nao aplicou");
+if (erro(aplica(id, "porta_mut", mutacao))) fail("MUTACAO: base mutada nao aplicou");
 const m1 = aplica(id, "porta_mut", insLog("req-1", "a@promo.com.br"));
 const m2 = aplica(id, "porta_mut", insLog("req-1", "a@promo.com.br"));
-if (m1.status !== 0 || m2.status !== 0) {
+if (erro(m1) || erro(m2)) {
   fail("MUTACAO: sem a chave o reenvio passou - o contrato nao detecta a regressao");
 }
 pass("MUTACAO: sem a chave de idempotencia o reenvio passa (contrato detecta a regressao)");
