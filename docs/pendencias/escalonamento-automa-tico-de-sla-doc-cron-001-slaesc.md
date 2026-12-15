@@ -77,3 +77,8 @@ Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que 
 <!-- origem 4080 --> `20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
 <!-- origem 4080 --> MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
 <!-- origem 4080 --> `PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.
+<main perdedor> - **Estado**: ✅ IMPLEMENTADO e aplicado (conferido em 01/12/2026: ledger `20261129120000`; job `sla-escalation-5min` rodando, 288/288 execuções com sucesso nas 24h)
+<main perdedor> ## Aplicado em produção (12/12/2026)
+<main perdedor> `20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
+<main perdedor> MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
+<main perdedor> `PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.

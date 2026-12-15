@@ -91,3 +91,7 @@ dono (painel)
 <!-- origem main --> - Migration em main: `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` (PR #3713 merged).
 <!-- origem main --> - Job `ce35-ops-alertas` no pg_cron a cada 10 min, criado só quando a extensão existe.
 <!-- origem main --> - `scripts/db-audit/ce35-ops-alertas.test.sh` prova a função em Postgres descartável (`[OK] C-E35: alertas operacionais`).
+<main perdedor> - **Estado**: ENTREGUE (revisto em 10/12/2026)
+<main perdedor> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<main perdedor> - **Nota**: PR #3713 mergeada (`444ab9a33b11`); a migration `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` está em `origin/main`.
+<main perdedor> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
