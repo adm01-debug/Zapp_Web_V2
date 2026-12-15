@@ -30,7 +30,9 @@ const h = vi.hoisted(() => ({
   /** Linhas devolvidas pelo DELETE ... select('id') — vazio = nada foi apagado. */
   deleteRows: [] as Array<{ id: string }>,
   deleteCalls: [] as string[],
-  /** Simula o banco mudando entre o DELETE e o refetch seguinte. */
+  /** Cada patch de arquivamento enviado (deleted_at + deleted_by). */
+  deletePatches: [] as Array<Record<string, unknown>>,
+  /** Simula o banco mudando entre o arquivamento e o refetch seguinte. */
   onDelete: null as (() => void) | null,
 }));
 
@@ -44,8 +46,11 @@ vi.mock('@/integrations/supabase/client', () => {
   const buildQuery = (table: string) => {
     const q: Record<string, unknown> = { _op: 'select', _filters: {} as Record<string, unknown> };
     q.select = vi.fn(() => q);
-    q.delete = vi.fn(() => {
+    // Audit ZAPP-18: excluir virou arquivar — o componente faz `update({deleted_at, deleted_by})`
+    // seguido de `.select('id')`; a prova de efeito continua sendo as linhas devolvidas.
+    q.update = vi.fn((patch: Record<string, unknown>) => {
       q._op = 'delete';
+      q._patch = patch;
       return q;
     });
     q.eq = vi.fn((col: string, val: unknown) => {
@@ -67,6 +72,7 @@ vi.mock('@/integrations/supabase/client', () => {
       let result: unknown;
       if (q._op === 'delete') {
         h.deleteCalls.push(String((q._filters as Record<string, unknown>).id));
+        h.deletePatches.push(q._patch as Record<string, unknown>);
         result = { data: h.deleteRows, error: null };
         h.onDelete?.();
       } else if (table === 'contact_notes') {
@@ -127,6 +133,7 @@ beforeEach(() => {
   ];
   h.deleteRows = [];
   h.deleteCalls = [];
+  h.deletePatches = [];
   h.onDelete = null;
 });
 
@@ -160,6 +167,10 @@ describe('ContactNotes · excluir nota (R2-AUTH-026)', () => {
 
     await waitFor(() => expect(screen.queryByText('Minha nota')).not.toBeInTheDocument());
     expect(h.deleteCalls).toEqual(['nota-minha']);
+    // O que foi enviado é arquivamento (soft delete), nunca remoção da linha.
+    expect(h.deletePatches).toHaveLength(1);
+    expect(h.deletePatches[0].deleted_at).toEqual(expect.any(String));
+    expect(h.deletePatches[0].deleted_by).toBe('profile-me');
     expect(toastSuccess).toHaveBeenCalledWith('Nota excluída');
     expect(toastError).not.toHaveBeenCalled();
     // A nota do colega continua na lista.
