@@ -91,6 +91,7 @@ beforeEach(() => {
     upload: () => Promise.resolve({ error: null }),
     getPublicUrl: () => ({ data: { publicUrl: `${BASE}novo.png` } }),
   }));
+  mocks.rpc.mockResolvedValue({ data: null, error: null });
   mocks.updateEq.mockResolvedValue({ error: null });
   mocks.deleteEq.mockResolvedValue({ error: null });
   mocks.storageRemove.mockResolvedValue({ data: null, error: null });
