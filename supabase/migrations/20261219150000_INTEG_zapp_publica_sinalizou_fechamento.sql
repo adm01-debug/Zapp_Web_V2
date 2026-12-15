@@ -11,8 +11,8 @@
 -- nao uma tela: qualquer caminho (RPC, set_conversations_status em lote,
 -- close_conversation_atomic, reopen) passa por ele.
 --
--- O QUE NAO MUDA: `set_conversation_status` nao e tocada; o gatilho e AFTER UPDATE,
--- roda depois da autorizacao e da gravacao, e captura qualquer falha
+-- O QUE NAO MUDA: `set_conversation_status` nao e tocada; o gatilho e BEFORE UPDATE,
+-- so devolve NEW ja marcado (nao faz UPDATE separado), e captura qualquer falha
 -- (`when others then raise warning`) ? encerrar a conversa nunca falha por causa
 -- do barramento. `zapp_ultimo_sinal_em` fica NULO de proposito: so o gatilho
 -- escreve nele, e e o que permite encerrar -> reabrir -> encerrar sem repetir
@@ -90,10 +90,11 @@ begin
     1
   );
 
-  update public.contacts
-     set zapp_ultimo_sinal_em = now()
-   where id = new.id;
-
+  -- Marca gravada por OLD: o gatilho de publicacao e BEFORE UPDATE e devolve NEW
+  -- ja marcado. Um UPDATE separado aqui colidiria com a linha que esta sendo
+  -- atualizada ("tuple to be updated was already modified by an operation triggered
+  -- by the current command").
+  new.zapp_ultimo_sinal_em := now();
   return new;
 exception
   when others then
@@ -107,7 +108,7 @@ comment on function public.zapp_publicar_sinalizou_fechamento() is
 
 drop trigger if exists trg_zapp_publica_sinalizou_fechamento on public.contacts;
 create trigger trg_zapp_publica_sinalizou_fechamento
-  after update on public.contacts
+  before update on public.contacts
   for each row
   when (new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved')
   execute function public.zapp_publicar_sinalizou_fechamento();
@@ -123,10 +124,10 @@ security definer
 set search_path = ''
 as $$
 begin
-  if new.zapp_ultimo_sinal_em is not null then
-    update public.contacts set zapp_ultimo_sinal_em = null where id = new.id;
-    new.zapp_ultimo_sinal_em := null;
-  end if;
+  -- So o NEW: a marca e coluna desta mesma linha, entao basta reescreve-la na
+  -- atualizacao que esta acontecendo. UPDATE em public.contacts aqui seria
+  -- reentrante (o proprio gatilho dispara em toda atualizacao da tabela).
+  new.zapp_ultimo_sinal_em := null;
   return new;
 end;
 $$;
