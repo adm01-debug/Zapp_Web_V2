@@ -37,6 +37,30 @@ _sanitize() {
 
 _has_state() { [[ -f "$STATE/$1.db" ]]; }
 
+# Banco pedido pelo teste. O default do container (`t`, `postgres` ou o próprio
+# banco isolado) continua mapeado para `$db`. Um banco auxiliar (ex.: `-d t3`
+# usado para reaplicar uma migration num ambiente zerado) ganha um nome isolado
+# por container — sem isso o pedido caía no banco do container e o teste
+# enxergava as tabelas do cenário anterior.
+_target_db() {
+  local pedido="${1:-}"
+  case "$pedido" in
+    ""|"$db"|t|postgres) printf '%s' "$db"; return 0 ;;
+  esac
+  local aux="${db}__${pedido//[^a-zA-Z0-9_]/_}"
+  aux="${aux:0:63}"
+  if ! _svc -d "$db" -tAX -c "SELECT 1 FROM pg_database WHERE datname = '$aux'" 2>/dev/null | grep -qx 1; then
+    _svc -d "$db" -c "CREATE DATABASE \"$aux\";" >/dev/null 2>&1 || true
+  fi
+  printf '%s' "$aux"
+}
+
+# O teste cria/dropa o banco auxiliar por SQL (`create database t3`), então os
+# nomes dentro do `-c` também precisam do prefixo de isolamento.
+_translate_sql() {
+  printf '%s' "$1" | sed -E "s/\\b(create|drop)([[:space:]]+)database([[:space:]]+(if[[:space:]]+exists[[:space:]]+)?)\"?([a-zA-Z0-9_]+)\"?/\1\2database\3\"${db}__\5\"/gI"
+}
+
 case "${1:-}" in
 
   run)
@@ -137,12 +161,14 @@ case "${1:-}" in
     psql_args=() has_d=0
     while [[ $# -gt 0 ]]; do
       case "$1" in
-        -d)     psql_args+=("-d" "$db"); has_d=1; shift; shift ;;
-        -d*)    psql_args+=("-d" "$db"); has_d=1; shift ;;
+        -d)     psql_args+=("-d" "$(_target_db "$2")"); has_d=1; shift; shift ;;
+        -d*)    psql_args+=("-d" "$(_target_db "${1#-d}")"); has_d=1; shift ;;
         -h|-p)  shift; shift ;;
         -h*|-p[0-9]*) shift ;;
         -U)     shift; shift ;;  # always added explicitly below
         -U*)    shift ;;         # always added explicitly below
+        -c|--command) psql_args+=("$1" "$(_translate_sql "$2")"); shift; shift ;;
+        --command=*) psql_args+=("--command=$(_translate_sql "${1#--command=}")"); shift ;;
         *)      psql_args+=("$1"); shift ;;
       esac
     done
@@ -175,6 +201,10 @@ case "${1:-}" in
     # removed before we try to drop roles that depend on them.  If roles are
     # dropped first, service_role fails silently and leaks into the next test.
     _svc -d postgres -c "DROP DATABASE IF EXISTS \"$db\" WITH (FORCE);" > /dev/null 2>&1 || true
+    while IFS= read -r aux; do
+      [[ -z "$aux" ]] && continue
+      _svc -d postgres -c "DROP DATABASE IF EXISTS \"$aux\" WITH (FORCE);" > /dev/null 2>&1 || true
+    done < <(_svc -d postgres -tAX -c "SELECT datname FROM pg_database WHERE strpos(datname, '${db}__') = 1" 2>/dev/null)
     if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
       exit 1
