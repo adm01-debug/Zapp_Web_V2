@@ -14,7 +14,7 @@ import {
  * Link externo que abre o Zapp com destinatário e mensagem prontos.
  *
  * Caso que este teste protege: o emissor (Promo Finance e afins) manda o
- * telefone com formata??o e o grupo com mai?sculas; sem normalizar, o contato
+ * telefone com formatação e o grupo com maiúsculas; sem normalizar, o contato
  * "não existe" e a mensagem se perde silenciosamente no inbox vazio.
  */
 

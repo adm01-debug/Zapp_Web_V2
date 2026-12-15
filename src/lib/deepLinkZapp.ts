@@ -5,7 +5,7 @@
  * WhatsApp pessoal de quem clicou escolhia o destinatário, a mensagem saía de um
  * celular particular e não ficava registrada. O link só entrega o combinado se o
  * Zapp resolver o destinatário e deixar o texto no compositor: este módulo é a
- * metade pura (parse + normaliza??o); a navega??o fica em `EntradaDeepLinkZapp`.
+ * metade pura (parse + normalização); a navegação fica em `EntradaDeepLinkZapp`.
  */
 
 /** Teto do texto que o emissor codifica na URL. */
@@ -17,7 +17,7 @@ export const DEEP_LINK_GRUPOS_MAX = 50;
 export interface DestinoDeepLinkZapp {
   /** Telefone do contato em `55` + DDD + número, só dígitos. */
   telefone: string | null;
-  /** Ids (`whatsapp_groups.id`) do broadcast, já validados e sem repeti??o. */
+  /** Ids (`whatsapp_groups.id`) do broadcast, já validados e sem repetição. */
   grupos: string[];
   texto: string | null;
   origem: string | null;
@@ -41,7 +41,7 @@ export function normalizarTelefoneDeepLink(bruto: string | null | undefined): st
   return `55${nacional}`;
 }
 
-/** Ids de grupo do link (`a,b,c`), só UUID v?lido, sem repeti??o e com teto. */
+/** Ids de grupo do link (`a,b,c`), só UUID válido, sem repetição e com teto. */
 export function normalizarGruposDeepLink(bruto: string | null | undefined): string[] {
   const vistos = new Set<string>();
   for (const parte of String(bruto ?? '').split(',')) {
