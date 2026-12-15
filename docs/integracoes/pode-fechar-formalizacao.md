@@ -35,11 +35,19 @@ e-mail ao cliente ou mudança de estágio no CRM por causa deste sinal.
 | `p_tipo` | `cliente.sinalizou_fechamento` |
 | `p_versao` | `1` |
 | `p_origem` | `zapp` |
-| `p_chave_unica` | `mensagem:{external_id}` (id da mensagem no WhatsApp — reentrega da Meta não duplica evento nem tarefa) |
+| `p_chave_unica` | `sinal:{message_id}` (id interno da mensagem no Zapp — reentrega da Meta não duplica evento nem tarefa) |
 
-`p_dados`: `texto`, `gatilho`, `telefone`, `nome`, `recebido_em`, `conexao_id`, `canal` (`whatsapp`).
+`p_dados`: `gatilho`, `recebido_em`, `canal` (`whatsapp`). **Só isso.**
 
-`p_ids`: `zapp_mensagem_external_id`, `zapp_telefone`, `zapp_conexao_id`.
+`p_ids`: `zapp_mensagem_id` (`messages.id`), `zapp_conversa_id` (`contacts.id` — o Zapp não tem
+tabela `conversations`, a thread é o contato), `zapp_conexao_id` (`whatsapp_connections.id`).
+
+O contrato `cliente.sinalizou_fechamento@1` tem `additionalProperties: false` e é o **recebedor**
+do Champions que o aplica (`eventos-inbox` em modo `exigir`). Por isso o envelope **não leva**
+texto da mensagem, telefone nem nome — só ids opacos: o texto fica na trilha
+`pode_fechar_sinais`, que é `service_role` com RLS fechada. Quem publica confere o envelope
+contra o contrato do kit (`validarContrato`) antes de chamar `eventos_publicar`, e um envelope
+fora do contrato vira `falhou` visível em vez de erro na entrega.
 
 O envelope entregue ao destino é o do kit: `{evento_id, tipo, versao, origem, ocorrido_em, ids,
 dados}` assinado com HMAC pelo segredo do destino (`PROMO_EVENTOS_<DESTINO>`), com backoff
@@ -47,11 +55,11 @@ dados}` assinado com HMAC pelo segredo do destino (`PROMO_EVENTOS_<DESTINO>`), c
 
 ### Registro do contrato (pendente no kit, não neste repo)
 
-O tipo precisa entrar em `contratos/registro.json` do kit com **dono = Champions** e
-**destino = tarefas-inbox**, mais o JSON Schema em `contratos/eventos/cliente.sinalizou_fechamento/v1.json`.
-Isso é mudança no repo `Promo_Tarefas_Integra-o_Sistemas` (dono = coordenador). Enquanto o
-registro não existe, o publish grava `sem_destino` em `evento_publicacao_falha` e aparece em
-`evento_fila_saude` — o fato **não se perde**.
+Registrado no kit (`promo-tarefas` 0.19.8, commit `067b234`): `contratos/registro.json` traz
+**dono = Zapp_Web_V2**, destino **Promo_Champions_V2.1** e `chave_negocio = "sinal:{zapp_mensagem_id}"`;
+o schema vive em `contratos/eventos/cliente.sinalizou_fechamento/v1.json` e é versionado no repo
+por `contratos.gerado.ts`. Sem destino ativo, o publish grava `sem_destino` em
+`evento_publicacao_falha` e aparece em `evento_fila_saude` — o fato **não se perde**.
 
 ## Detecção — regra exata
 
