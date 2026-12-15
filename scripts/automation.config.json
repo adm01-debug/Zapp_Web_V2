@@ -8,7 +8,8 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/db-audit/talkx-kit-usage.test.mjs",
     "scripts/inventario/gerar-repo.unit.mjs",
-    "scripts/ci/promo-tarefas-vendor.unit.mjs"
+    "scripts/ci/promo-tarefas-vendor.unit.mjs",
+    "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
   ],
   "motor": [
     "sh",
@@ -33,6 +34,25 @@
     "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks"
   },
   "registrations": [
+    {
+      "id": "a11y-foco-outline",
+      "kind": "test",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Impede a regressão de foco visível: mede os elementos interativos sem outline/foco e compara com o baseline zero (a11y/F0). Roda no CI/CD Pipeline; o dispatcher não executa esta operação."
+    },
     {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
