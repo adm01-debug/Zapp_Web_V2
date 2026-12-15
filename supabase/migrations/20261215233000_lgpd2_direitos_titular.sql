@@ -1,8 +1,12 @@
--- NOTA (fix de 15/12/2026): esta migration corrige o defeito da versao da PR #3871,
--- onde udit_logs.entity_id (uuid) recebia p_contact_id::text e toda chamada das
--- RPCs estourava 42804: column "entity_id" is of type uuid but expression is of type text
--- (provado em producao com INSERT em transacao revertida). O DDL e idempotente
--- (IF NOT EXISTS / CREATE OR REPLACE), entao rodar depois da versao antiga nao conflita.
+-- NOTA (fix de 15/12/2026, substitui a versao da PR #3871): duas correcoes que a versao
+-- anterior nao tinha, provadas em producao com transacao revertida:
+--   1. udit_logs.entity_id e uuid: p_contact_id::text fazia toda chamada das RPCs
+--      estourar 42804: column "entity_id" is of type uuid but expression is of type text;
+--   2. o gatilho guard_message_immutable_columns recusava o marcador proprio da LGPD-2
+--      (42501: message_content_edit_requires_rpc). A guarda ganha a MESMA isencao
+--      explicita do expurgo por prazo, restrita ao dono da funcao e a primeira anonimizacao.
+-- O DDL e idempotente (IF NOT EXISTS / CREATE OR REPLACE), entao rodar depois da versao
+-- antiga nao conflita.
 -- =============================================================================================
 -- LGPD-2 — Portabilidade e exclusão a pedido do titular (art. 18, II e VI, LGPD)
 --
@@ -21,10 +25,57 @@
 --   (e) tudo auditado em `audit_logs` (`lgpd.export`, `lgpd.erasure_requested`,
 --       `lgpd.erasure_completed`, `lgpd.erasure_rejected`).
 --
+-- Rollback:
+--   drop function if exists public.process_contact_data_subject_request(uuid, text);
+--   drop function if exists public.request_contact_erasure(uuid, text);
+--   drop function if exists public.export_contact_data(uuid);
+--   drop table if exists public.contact_data_subject_requests;
+-- =============================================================================================
+
+CREATE TABLE IF NOT EXISTS public.contact_data_subject_requests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  contact_id uuid NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE,
+  kind text NOT NULL CHECK (kind IN ('export', 'erasure')),
+  status text NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending', 'completed', 'rejected')),
+  reason text,
+  requested_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  requested_at timestamptz NOT NULL DEFAULT now(),
+  due_at timestamptz NOT NULL DEFAULT now() + interval '15 days',
+  decided_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  decided_at timestamptz,
+  decision_notes text,
+  payload jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_cdsr_status_due
+  ON public.contact_data_subject_requests (status, due_at);
+CREATE INDEX IF NOT EXISTS idx_cdsr_contact
+  ON public.contact_data_subject_requests (contact_id, requested_at DESC);
+
+COMMENT ON TABLE public.contact_data_subject_requests IS
+  'LGPD-2: pedidos de titular (exportacao ou exclusao) com prazo de 15 dias. Escrita so pelas RPCs SECURITY DEFINER.';
+
+ALTER TABLE public.contact_data_subject_requests ENABLE ROW LEVEL SECURITY;
+
+GRANT SELECT ON public.contact_data_subject_requests TO authenticated, service_role;
+
+DROP POLICY IF EXISTS "gestao le pedidos de titular" ON public.contact_data_subject_requests;
+CREATE POLICY "gestao le pedidos de titular" ON public.contact_data_subject_requests
+  FOR SELECT TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()));
+
+DROP TRIGGER IF EXISTS trg_cdsr_updated_at ON public.contact_data_subject_requests;
+CREATE TRIGGER trg_cdsr_updated_at
+  BEFORE UPDATE ON public.contact_data_subject_requests
+  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
 -- ---------------------------------------------------------------------------------------------
--- (d.1) Guarda de imutabilidade do conteudo: a LGPD-2 grava um tombstone proprio, entao a
--- guarda ganha a MESMA isencao explicita do expurgo por prazo (LGPD-1): so o dono da funcao
--- (postgres), so na primeira anonimizacao da linha e so com o marcador exato.
+-- Guarda de imutabilidade do conteudo das mensagens: isencao explicita do tombstone da LGPD-2
+-- (mesmo formato do expurgo por prazo da LGPD-1: so o dono da funcao, so na primeira
+-- anonimizacao da linha e so com o marcador exato).
 -- ---------------------------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.guard_message_immutable_columns()
  RETURNS trigger
@@ -83,55 +134,7 @@ BEGIN
 
   RETURN NEW;
 END;
-$function$
-
--- Rollback:
---   drop function if exists public.process_contact_data_subject_request(uuid, text);
---   drop function if exists public.request_contact_erasure(uuid, text);
---   drop function if exists public.export_contact_data(uuid);
---   drop table if exists public.contact_data_subject_requests;
--- =============================================================================================
-
-CREATE TABLE IF NOT EXISTS public.contact_data_subject_requests (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  contact_id uuid NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE,
-  kind text NOT NULL CHECK (kind IN ('export', 'erasure')),
-  status text NOT NULL DEFAULT 'pending'
-    CHECK (status IN ('pending', 'completed', 'rejected')),
-  reason text,
-  requested_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
-  requested_at timestamptz NOT NULL DEFAULT now(),
-  due_at timestamptz NOT NULL DEFAULT now() + interval '15 days',
-  decided_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
-  decided_at timestamptz,
-  decision_notes text,
-  payload jsonb,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE INDEX IF NOT EXISTS idx_cdsr_status_due
-  ON public.contact_data_subject_requests (status, due_at);
-CREATE INDEX IF NOT EXISTS idx_cdsr_contact
-  ON public.contact_data_subject_requests (contact_id, requested_at DESC);
-
-COMMENT ON TABLE public.contact_data_subject_requests IS
-  'LGPD-2: pedidos de titular (exportacao ou exclusao) com prazo de 15 dias. Escrita so pelas RPCs SECURITY DEFINER.';
-
-ALTER TABLE public.contact_data_subject_requests ENABLE ROW LEVEL SECURITY;
-
-GRANT SELECT ON public.contact_data_subject_requests TO authenticated, service_role;
-
-DROP POLICY IF EXISTS "gestao le pedidos de titular" ON public.contact_data_subject_requests;
-CREATE POLICY "gestao le pedidos de titular" ON public.contact_data_subject_requests
-  FOR SELECT TO authenticated
-  USING (public.is_admin_or_supervisor(auth.uid()));
-
-DROP TRIGGER IF EXISTS trg_cdsr_updated_at ON public.contact_data_subject_requests;
-CREATE TRIGGER trg_cdsr_updated_at
-  BEFORE UPDATE ON public.contact_data_subject_requests
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
+$function$;
 -- ---------------------------------------------------------------------------------------------
 -- (b) Portabilidade
 -- ---------------------------------------------------------------------------------------------
@@ -335,7 +338,7 @@ BEGIN
     UPDATE public.contacts
        SET name = 'Contato anonimizado',
            phone = 'anon-' || replace(id::text, '-', ''),
-           phone_search_digits = NULL,
+           -- phone_search_digits e coluna GERADA a partir de phone: nao se escreve nela.
            email = NULL,
            avatar_url = NULL,
            nickname = NULL,
@@ -370,7 +373,7 @@ BEGIN
     auth.uid(),
     CASE WHEN p_decision = 'completed' THEN 'lgpd.erasure_completed' ELSE 'lgpd.erasure_rejected' END,
     'contact',
-    v_contact_id::text,
+    v_contact_id,
     jsonb_build_object(
       'request_id', p_request_id,
       'kind', v_request.kind,
