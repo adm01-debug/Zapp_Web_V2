@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, precisaDeChecks, consultaChecks, extrairChecks, hidratarChecks } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, precisaDeChecks, consultaChecks, extrairChecks, hidratarChecks, erroTransitorio } from './fila-merge.mjs';
 
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
@@ -272,4 +272,22 @@ test('extrairChecks: resposta sem os nós não inventa checks', () => {
   const semRollup = { data: { repository: { p0: { commits: { nodes: [{ commit: { statusCheckRollup: null } }] } } } } };
   assert.deepEqual(extrairChecks(semRollup, [1]).get(1), []);
   assert.deepEqual(extrairChecks({}, [7]).get(7), []);
+});
+
+test('5xx de borda do GitHub e transitorio e merece retry', () => {
+  // Regressao real: em 13/12/2026 o job "Auto Update PR Branches" morreu com
+  // `HTTP 502: 502 Bad Gateway` no meio do `gh pr list` (run 49247429366) e a
+  // fila parou de atualizar qualquer branch. Em 15/12/2026 foi o 504 com 168 PRs.
+  assert.equal(erroTransitorio('HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n'), true);
+  assert.equal(erroTransitorio('HTTP 500: Internal Server Error'), true);
+  assert.equal(erroTransitorio('HTTP 503: Service Unavailable'), true);
+  assert.equal(erroTransitorio('HTTP 504: Gateway Timeout'), true);
+  assert.equal(erroTransitorio('read ECONNRESET'), true);
+});
+
+test('erro permanente nao entra em retry', () => {
+  assert.equal(erroTransitorio('HTTP 403: Resource not accessible by integration'), false);
+  assert.equal(erroTransitorio('HTTP 404: Not Found'), false);
+  assert.equal(erroTransitorio('HTTP 422: Validation Failed'), false);
+  assert.equal(erroTransitorio(''), false);
 });
