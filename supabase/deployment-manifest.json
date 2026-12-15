@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "8247c1066dbc70bd0928c498580fd24404de43a9c89987ca4971f85164e8001d"
+    "sha256": "07b4ab71c424433be13cc25340d8f4f9f3fd1751a12392f6c6736b5829bfeb91"
   },
   "summary": {
-    "function_count": 97,
-    "source_file_count": 201,
+    "function_count": 99,
+    "source_file_count": 210,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 17
+    "verify_jwt_false": 19
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -370,6 +370,11 @@
       "sha256": "616d504f1e8416ee08556c562a76ba2a7f547a9b18e2a2a9c64b986d2555a74a"
     },
     {
+      "path": "supabase/functions/_shared/pode-fechar.ts",
+      "bytes": 8885,
+      "sha256": "078ab58bbc4e08fb03fa40dcb4510b862de304c127e0942a3d5804256b307887"
+    },
+    {
       "path": "supabase/functions/_shared/postgrest-filters.ts",
       "bytes": 849,
       "sha256": "5570aa4f0459b218bd557d52d08ed7eb24b133ef65233c80589d5fffd725a4b8"
@@ -378,6 +383,36 @@
       "path": "supabase/functions/_shared/preservar-numeros.ts",
       "bytes": 5976,
       "sha256": "06d8210b450bcc14a6752c19155540f425a536fb102650aa2646669cc161002b"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+      "bytes": 6604,
+      "sha256": "b83c1e995b5b7e4c4c607013da70661b404e15dca3755db47c4e9acad4a4d1a2"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+      "bytes": 5855,
+      "sha256": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+      "bytes": 111533,
+      "sha256": "e76c4fe35b76c5d54f003216f07705ce12d6dfe120aff290687056250e06ae20"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/envelope.ts",
+      "bytes": 6434,
+      "sha256": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+      "bytes": 12551,
+      "sha256": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/http.ts",
+      "bytes": 3195,
+      "sha256": "2e8cc4abb3aac7050d1d8d56ec8b68b66b72ba4f71e17c9c2f8ad808900fe766"
     },
     {
       "path": "supabase/functions/_shared/qr-attempts.ts",
@@ -735,6 +770,16 @@
       "sha256": "8998bcf197cae7388bb7e04e543ecc956879eae5ed43c59e4bbaf77306ef347d"
     },
     {
+      "path": "supabase/functions/eventos-despachante/index.ts",
+      "bytes": 1259,
+      "sha256": "d9bfb8731a141e9a1aded417c4ff0c321e9ad5a3ab32eea23a38adf03a51a0e2"
+    },
+    {
+      "path": "supabase/functions/eventos-inbox/index.ts",
+      "bytes": 2149,
+      "sha256": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
+    },
+    {
       "path": "supabase/functions/evolution-api/index.ts",
       "bytes": 118811,
       "sha256": "7b2cfc554544dea9d8237fa5a55fb2c7e0d2b4cfab6c2218c56e0820d67bde23"
@@ -1016,8 +1061,8 @@
     },
     {
       "path": "supabase/functions/whatsapp-webhook/index.ts",
-      "bytes": 12116,
-      "sha256": "81bd1030b69feb91454b9a752b40c0115000eaa0856f5cf3fdb06b1ac754c9c7"
+      "bytes": 16737,
+      "sha256": "0b8037dd46086ebdc2de23700b155ca17b1a17c8eca9a7d172572ce34ae55ef8"
     }
   ],
   "functions": [
@@ -2202,6 +2247,36 @@
       ]
     },
     {
+      "name": "eventos-despachante",
+      "entrypoint": "supabase/functions/eventos-despachante/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "45c84230414931521d06ce0a886a368947e0c44f03250ad5fac6b434f9b5bfac",
+      "source_files": [
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/_shared/promo-tarefas/contrato.ts",
+        "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+        "supabase/functions/_shared/promo-tarefas/envelope.ts",
+        "supabase/functions/_shared/promo-tarefas/eventos.ts",
+        "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/eventos-despachante/index.ts"
+      ]
+    },
+    {
+      "name": "eventos-inbox",
+      "entrypoint": "supabase/functions/eventos-inbox/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "766e77e0020172e9b3078873ea2089191c53e104fe1e6817483b9533aa39f393",
+      "source_files": [
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/_shared/promo-tarefas/contrato.ts",
+        "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+        "supabase/functions/_shared/promo-tarefas/envelope.ts",
+        "supabase/functions/_shared/promo-tarefas/eventos.ts",
+        "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/eventos-inbox/index.ts"
+      ]
+    },
+    {
       "name": "evolution-api",
       "entrypoint": "supabase/functions/evolution-api/index.ts",
       "verify_jwt": true,
@@ -3157,7 +3232,7 @@
       "name": "whatsapp-webhook",
       "entrypoint": "supabase/functions/whatsapp-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "aabff40d8f0862d691b82fcd0627e40eb4b07a1724aeb7f7badddc616c19310f",
+      "source_sha256": "5d14e8cd852b583d89b5e12539c7849e0284fb87fd3b059430bf89663880d903",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3167,6 +3242,9 @@
         "supabase/functions/_shared/evolution-types.ts",
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/media-egress.ts",
+        "supabase/functions/_shared/pode-fechar.ts",
+        "supabase/functions/_shared/promo-tarefas/contrato.ts",
+        "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
@@ -3176,5 +3254,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d53ffb2f5e043302829686c97e440631870559dddbcebb4d772a81411d967f4d"
+  "manifest_sha256": "9013f39c86a457d1486c67a96759f9003c32d9612e2976cbf4dcd26a4f79dbac"
 }
