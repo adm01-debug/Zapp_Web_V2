@@ -40,22 +40,37 @@ import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { newCorrelationId, normalizePhone } from "../_shared/messaging/index.ts";
 
-type Project = (typeof PROJECTS)[number];
+/**
+ * Slug do sistema consumidor. A autoridade e a tabela `public.external_projects`
+ * (donos do dado: o proprio Zapp). Cadastrar um sistema novo e um INSERT, nao
+ * uma migration de CHECK nem um deploy desta edge.
+ */
+export type Project = string;
 
-/** Um por sistema consumidor; o CHECK das tabelas external_* lista exatamente
- * estes valores e o teste percorre a lista para os dois nao divergirem. */
-export const PROJECTS = [
-  "promo_gifts",
-  "promo_champions",
-  "promo_zapp",
-  "promo_supply",
-  "departamento_pessoal",
-  "fator_x",
-  "singu",
-  "lalamove",
-  "promo_finance",
-  "loggi_flow",
-] as const;
+// Um lote pode chamar varios handlers; o catalogo muda raramente.
+const CATALOG_TTL_MS = 60_000;
+let catalogoCache: { expiraEm: number; slugs: ReadonlySet<string> } | null = null;
+
+/** Slugs ativos do cadastro. Leitura ilegivel devolve conjunto vazio (fail closed). */
+export async function loadProjectCatalog(
+  supabase: SupabaseClient,
+  now = Date.now(),
+): Promise<ReadonlySet<string>> {
+  if (catalogoCache !== null && catalogoCache.expiraEm > now) return catalogoCache.slugs;
+  const { data, error } = await supabase.from("external_projects").select("slug").eq("ativo", true);
+  if (error !== null || data === null) {
+    console.error(
+      "[external-send-message] catalogo de projetos ilegivel:",
+      error?.message ?? "sem dados",
+    );
+    return new Set<string>();
+  }
+  const slugs = new Set(
+    data.map((r) => asString(r.slug, 40)).filter((s): s is string => s !== null),
+  );
+  catalogoCache = { expiraEm: now + CATALOG_TTL_MS, slugs };
+  return slugs;
+}
 
 const AUDIENCES = ["collaborator", "group"] as const;
 type Audience = (typeof AUDIENCES)[number];
@@ -126,9 +141,24 @@ function asString(value: unknown, maxLength = 4000): string | null {
   return trimmed;
 }
 
-export function parseProject(value: unknown): Project | null {
+export function parseProject(value: unknown, catalog: ReadonlySet<string>): Project | null {
   const raw = asString(value, 40);
-  return raw !== null && (PROJECTS as readonly string[]).includes(raw) ? (raw as Project) : null;
+  return raw !== null && catalog.has(raw) ? raw : null;
+}
+
+/** Resolve o projeto do payload contra o cadastro; 503 quando o catalogo nao abre. */
+async function projetoDoPayload(
+  payload: SendPayload,
+  supabase: SupabaseClient,
+  req: Request,
+): Promise<{ project: Project } | { response: Response }> {
+  const catalogo = await loadProjectCatalog(supabase);
+  if (catalogo.size === 0) {
+    return { response: errorResponse("catalogo de projetos indisponivel", 503, req) };
+  }
+  const project = parseProject(payload.project, catalogo);
+  if (project === null) return { response: errorResponse("project invalido", 400, req) };
+  return { project };
 }
 
 export function parseAudience(value: unknown): Audience | null {
@@ -344,8 +374,9 @@ export async function sendThroughTransport(input: {
 
 async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response> {
   const { supabase, req } = ctx;
-  const project = parseProject(payload.project);
-  if (project === null) return errorResponse("project invalido", 400, req);
+  const alvo = await projetoDoPayload(payload, supabase, req);
+  if ("response" in alvo) return alvo.response;
+  const project = alvo.project;
 
   const audience = parseAudience(payload.audience) ?? "collaborator";
   const text = asString(payload.text, 4096);
@@ -823,8 +854,9 @@ async function upsertGroup(
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
-  const project = parseProject(payload.project);
-  if (project === null) return errorResponse("project invalido", 400, req);
+  const alvo = await projetoDoPayload(payload, supabase, req);
+  if ("response" in alvo) return alvo.response;
+  const project = alvo.project;
   const record = payload as Record<string, unknown>;
   const groupKey = asString(record.group_key, 80);
   const displayName = asString(record.display_name, 160);
@@ -855,8 +887,9 @@ async function listIdentities(
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
-  const project = parseProject(payload.project);
-  if (project === null) return errorResponse("project invalido", 400, req);
+  const alvo = await projetoDoPayload(payload, supabase, req);
+  if ("response" in alvo) return alvo.response;
+  const project = alvo.project;
 
   const [collaborators, groups] = await Promise.all([
     supabase

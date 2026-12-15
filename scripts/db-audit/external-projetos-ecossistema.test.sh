@@ -37,16 +37,32 @@ eq() { [[ "$1" == "$2" ]] && pass "$3" || fail "$3 (esperado '$2', obtido '$1')"
 
 [[ -f "$migration" ]] || fail "migration ausente: $migration"
 
-# estatico: a lista do SQL e a da edge tem de bater exatamente
+# estatico: a semente de `external_projects` (a autoridade) contem todos os
+# projetos que a migration 20261217090000 liberou. A edge nao tem lista propria:
+# ela le o cadastro (se tivesse constante, os dois divergiriam de novo).
 edge_src="$repo_root/supabase/functions/external-send-message/index.ts"
 [[ -f "$edge_src" ]] || fail "edge ausente: $edge_src"
-edge_projetos=$(awk '/export const PROJECTS = \[/,/\] as const;/' "$edge_src" | grep -oE '"[a-z_]+"' | tr -d '"' | sort | tr '\n' ' ' || true)
+cadastro="$repo_root/supabase/migrations/20261218120000_external_projects_cadastro.sql"
+[[ -f "$cadastro" ]] || fail "migration do cadastro ausente: $cadastro"
+grep -q "from(\"external_projects\")" "$edge_src" \
+  && pass "estatico: edge le o cadastro external_projects" \
+  || fail "estatico: edge nao consulta external_projects"
+if grep -qE '^export const PROJECTS' "$edge_src"; then
+  fail "estatico: edge voltou a ter lista de projetos embutida"
+fi
+pass "estatico: edge sem lista de projetos embutida"
+seed_projetos=$(sed -n '/INSERT INTO public.external_projects/,/ON CONFLICT/p' "$cadastro" | grep -oE "'[a-z_]+'" | tr -d "'" | sort -u | tr '\n' ' ' || true)
 sql_projetos=$(sed -n '/v_projetos constant/,/\$p\$;/p' "$migration" | grep -oE "'[a-z_]+'" | tr -d "'" | sort -u | tr '\n' ' ' || true)
-[[ -n "$edge_projetos" ]] || fail "estatico: nao consegui ler PROJECTS da edge"
+[[ -n "$seed_projetos" ]] || fail "estatico: nao consegui ler a semente do cadastro"
 [[ -n "$sql_projetos" ]] || fail "estatico: nao consegui ler a lista da migration"
-eq "$sql_projetos" "$edge_projetos" "estatico: lista da migration == PROJECTS da edge"
+faltando=""
+for p in $sql_projetos; do
+  case " $seed_projetos " in *" $p "*) ;; *) faltando="$faltando $p" ;; esac
+done
+[[ -z "$faltando" ]] || fail "estatico: cadastro nao semeia:$faltando"
+pass "estatico: semente do cadastro cobre a lista da migration"
 for p in promo_supply departamento_pessoal fator_x singu lalamove promo_finance loggi_flow; do
-  grep -q "'$p'" "$migration" && pass "estatico: '$p' na lista da migration" || fail "estatico: '$p' ausente"
+  grep -q "'$p'" "$cadastro" && pass "estatico: '$p' na semente do cadastro" || fail "estatico: '$p' ausente"
 done
 
 cid=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")

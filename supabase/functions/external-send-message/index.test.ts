@@ -13,7 +13,6 @@ import {
   mirrorRowFrom,
   parseAudience,
   parseProject,
-  PROJECTS,
   resolveInstance,
   sendThroughTransport,
 } from "./index.ts";
@@ -58,13 +57,35 @@ Deno.test("service_role e CRON_SECRET nao sao credencial de outro sistema (401)"
   if (!cron.ok) assertEquals(cron.status, 401);
 });
 
-Deno.test("project fora da lista e recusado", () => {
-  assertEquals(parseProject("promo_gifts"), "promo_gifts");
-  assertEquals(parseProject("promo_champions"), "promo_champions");
-  assertEquals(parseProject("outro_sistema"), null);
-  // Codigo e CHECK das tabelas external_* andam juntos.
-  for (const projeto of PROJECTS) assertEquals(parseProject(projeto), projeto);
-  assertEquals(parseProject(42), null);
+Deno.test("project fora do cadastro e recusado", () => {
+  // Espelho do seed de `external_projects` (migration 20261218120000).
+  const catalogo = new Set([
+    "promo_gifts",
+    "promo_champions",
+    "promo_zapp",
+    "promo_supply",
+    "departamento_pessoal",
+    "fator_x",
+    "singu",
+    "lalamove",
+    "promo_finance",
+    "loggi_flow",
+    "brindes_sicoob",
+    "fast_gravacoes",
+    "task_gifts",
+    "promo_estoki",
+    "promo_design",
+    "promo_ecossistema",
+  ]);
+  assertEquals(parseProject("promo_gifts", catalogo), "promo_gifts");
+  assertEquals(parseProject("promo_champions", catalogo), "promo_champions");
+  assertEquals(parseProject("outro_sistema", catalogo), null);
+  // Sistema novo entra por INSERT no cadastro, sem deploy desta edge.
+  assertEquals(parseProject("task_gifts", catalogo), "task_gifts");
+  assertEquals(parseProject("brindes_sicoob", catalogo), "brindes_sicoob");
+  // Catalogo vazio (leitura ilegivel) recusa tudo: fail closed.
+  assertEquals(parseProject("promo_gifts", new Set<string>()), null);
+  assertEquals(parseProject(42, catalogo), null);
 });
 
 Deno.test("audience padrao e collaborator", () => {
@@ -196,6 +217,7 @@ Deno.test("sem token de conexao a chamada de outra instancia morre antes da rede
 });
 
 Deno.test("supply entra no mesmo canal (projeto finalizado de outro agente)", () => {
-  assertEquals(parseProject("promo_supply"), "promo_supply");
-  assertEquals(parseProject("promo_gifts"), "promo_gifts");
+  const catalogo = new Set(["promo_supply", "promo_gifts"]);
+  assertEquals(parseProject("promo_supply", catalogo), "promo_supply");
+  assertEquals(parseProject("promo_gifts", catalogo), "promo_gifts");
 });
