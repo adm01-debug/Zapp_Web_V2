@@ -1,6 +1,7 @@
 # F17 — Ritmo e teto por conexão
 
 - **Estado**: ✅ JÁ PRONTO (28/11/2026)
+- **Em andamento**: PR #3959 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P0
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 

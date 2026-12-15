@@ -1,6 +1,7 @@
 # E48 — Observabilidade por instância
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3853 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 

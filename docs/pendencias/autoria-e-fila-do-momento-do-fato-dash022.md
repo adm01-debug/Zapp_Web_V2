@@ -86,3 +86,7 @@ transfer_to_human=0) que provou o defeito. `src/hooks/sla/useSLAMetrics.ts:129-1
 usa `sla_first_response_metrics`, que agrega por agente (`useSLAMetrics.ts:103`) e nao por fila.
 Falta uma visao "SLA por fila" no dashboard — decisao de produto (qual eixo a tela deve mostrar),
 nao trabalho de codigo pendente.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<!-- origem 3970 --> - **Em andamento**: PR #3883 + PR #3946 + PR #3953 (trata deste item; conferir o estado antes de refazer)
