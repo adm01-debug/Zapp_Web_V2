@@ -1,11 +1,12 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@std/assert@1": "1.0.19",
+    "jsr:@std/internal@^1.0.12": "1.0.14",
+    "npm:@supabase/supabase-js@2": "2.87.1",
     "npm:@supabase/supabase-js@2.87.1": "2.87.1",
     "npm:qrcode@1.5.3": "1.5.3",
     "npm:tslib@2.8.1": "2.8.1",
-    "jsr:@std/assert@1": "1.0.19",
-    "jsr:@std/internal@^1.0.12": "1.0.14",
     "npm:zod@3.23.8": "3.23.8"
   },
   "jsr": {
