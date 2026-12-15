@@ -50,3 +50,10 @@ X119
 
 - talkx_campaign_launch_checks
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Fechamento (13/12/2026)
+
+Confirmado no código atual da `main`: `src/components/talkx/TalkXWizardDelivery.tsx:23` importa
+`useTalkXLaunchChecks` e `:428` consome `serverChecks`/`serverBlockers`, que travam o lançamento —
+o servidor é a fonte da verdade e o cliente não decide sozinho. RPC `talkx_campaign_launch_checks`
+e hook com teste já em `main`. Nada pendente neste item.
