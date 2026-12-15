@@ -2554,11 +2554,11 @@
   {
    "arquivo": "scripts/db-audit/l39-codigos-backup-mfa.test.mjs",
    "tipo": "unit",
-   "linhas": 232,
+   "linhas": 246,
    "testa": [
     "scripts/lib/seguranca-processo.mjs"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "scripts/db-audit/ledger-history-limitations.test.mjs",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7902c332542bf00f4fc60d3969203663a414107",
+  "commit": "3acb553d7dd6c8ad31ebd01c6e0f38d412aad037",
   "branch": "main",
-  "data_commit": "2026-12-14T19:22:36Z",
+  "data_commit": "2026-12-14T23:45:13Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3acb553d",
+    "data": "2026-12-14",
+    "assunto": "fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)"
+   },
    {
     "sha": "b7902c33",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "c4ed5b2c",
     "data": "2026-12-12",
     "assunto": "fix(build): reabre folga do budget total-assets para 4280 KB (destrava a fila de merge) (#3865)"
-   },
-   {
-    "sha": "99bb9355",
-    "data": "2026-12-12",
-    "assunto": "feat(multiplix): filtros por nome e status no histórico de disparos (F81) (#3861)"
    }
   ],
   "arquivos_mudados_7d": 1378,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "supabase/deployment-manifest.json",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -246,15 +246,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 8
    },
    {
@@ -266,11 +258,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 7
    },
    {
     "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15436,
   "arquivos_codigo": 5610,
-  "linhas_codigo": 1028822,
+  "linhas_codigo": 1028836,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -664,7 +664,7 @@
   },
   "scripts/db-audit": {
    "arquivos": 103,
-   "linhas": 20243
+   "linhas": 20257
   },
   "scripts/db-tests": {
    "arquivos": 3,

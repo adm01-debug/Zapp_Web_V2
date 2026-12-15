@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b7902c332542bf00f4fc60d3969203663a414107",
+  "sha": "3acb553d7dd6c8ad31ebd01c6e0f38d412aad037",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 00:14 UTC",
+  "generated_at": "2026-12-15 01:44 UTC",
   "files_total": 15285,
   "code_files": 8765,
-  "code_lines": 1324407
+  "code_lines": 1324421
  },
  "version": "1.3.2",
- "facts_hash": "7b7ef977f0a64ce5",
+ "facts_hash": "73a33cf9259f1362",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83867,7 +83867,7 @@
   {
    "module": "scripts",
    "files": 522,
-   "lines": 110162,
+   "lines": 110176,
    "tables": [
     "a",
     "alem_do_limite",
@@ -327711,7 +327711,7 @@
   },
   "scripts/db-audit/l39-codigos-backup-mfa.test.mjs": {
    "path": "scripts/db-audit/l39-codigos-backup-mfa.test.mjs",
-   "lines": 232,
+   "lines": 246,
    "is_test": true,
    "env": [
     "L39_TEST_POSTGRES_IMAGE",
@@ -465665,10 +465665,19 @@
   }
  },
  "git": {
-  "sha": "b7902c332542bf00f4fc60d3969203663a414107",
+  "sha": "3acb553d7dd6c8ad31ebd01c6e0f38d412aad037",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3acb553d",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)",
+    "files": [
+     "scripts/db-audit/l39-codigos-backup-mfa.test.mjs"
+    ]
+   },
    {
     "sha": "b7902c33",
     "date": "2026-12-14",
@@ -466335,25 +466344,6 @@
      "supabase/tests/db-audit/remove-enum-special-agent.test.sh",
      "supabase/tests/db-audit/talkx-blacklist-reconcilia.test.sh"
     ]
-   },
-   {
-    "sha": "1f247fac",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverifica 13 itens P2 do lote7 (#3819)",
-    "files": [
-     "docs/pendencias/csp-aplicada-mig71.md",
-     "docs/pendencias/csp-enforce-headers-060.md",
-     "docs/pendencias/csp-enforce-headers-091.md",
-     "docs/pendencias/delegar-tarefa-a-outra-pessoa-assigned-to-res1.md",
-     "docs/pendencias/departments-whatsapp-api-key-em-texto-puro-l11.md",
-     "docs/pendencias/e2e-das-9-abas-dash094.md",
-     "docs/pendencias/e2e-team-chat-f94.md",
-     "docs/pendencias/e2e-team-chat-tc88.md",
-     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
-     "docs/pendencias/e2e-telefonia-y11.md",
-     "docs/pendencias/edge-multiplix-prepare-voice-f65.md"
-    ]
    }
   ],
   "hot_files": [
@@ -466362,15 +466352,15 @@
     4
    ],
    [
+    "scripts/db-audit/l39-codigos-backup-mfa.test.mjs",
+    2
+   ],
+   [
     "docs/pendencias/_ordem.md",
     2
    ],
    [
     "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md",
-    2
-   ],
-   [
-    "docs/pendencias/e2e-telefonia-no-ci-t86.md",
     2
    ],
    [
@@ -466414,6 +466404,10 @@
     1
    ],
    [
+    "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+    1
+   ],
+   [
     "docs/pendencias/elegibilidade-a-nica-de-sla-dash051.md",
     1
    ],
@@ -466431,10 +466425,6 @@
    ],
    [
     "docs/pendencias/replay-integral-verde-me24.md",
-    1
-   ],
-   [
-    "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md",
     1
    ]
   ]
