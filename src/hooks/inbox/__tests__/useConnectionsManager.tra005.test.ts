@@ -50,12 +50,9 @@ vi.mock('@/lib/logger', () => ({
 vi.mock('@/hooks/integrations/useEvolutionApi', () => ({
   useEvolutionApi: () => ({
     isLoading: false,
-    createConnection: vi.fn(),
     connectInstance: vi.fn(),
     getInstanceStatus: vi.fn(),
-    disconnectInstance: vi.fn(),
     deleteInstance: (...args: unknown[]) => mocks.deleteInstance(...args),
-    disconnectInstance: (...args: unknown[]) => mocks.disconnectInstance(...args),
   }),
 }));
 
