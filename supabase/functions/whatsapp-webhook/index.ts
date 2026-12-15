@@ -60,6 +60,13 @@ const META_MESSAGE_TYPES = new Set([
   'product', 'catalog',
 ]);
 
+/** Linha devolvida por `ingest_inbound_message` (setof). */
+interface IngestaoInbound {
+  message_id: string | null;
+  contact_id: string | null;
+  outcome: string | null;
+}
+
 // timestamp da Meta pode nao ser numerico: sem o guard, new Date(NaN) derrubava
 // o handler inteiro com 500 e perdia TODOS os eventos do lote.
 function timestampToIso(raw: string): string {

@@ -616,14 +616,27 @@ Deno.test("(j) 'pode fechar' do cliente publica o evento do kit e responde 200",
       assertEquals(args.p_tipo, "cliente.sinalizou_fechamento");
       assertEquals(args.p_origem, "zapp");
       assertEquals(args.p_versao, 1);
-      assertEquals(args.p_chave_unica, "mensagem:wamid.INBOUND-1");
-      assertEquals(args.p_dados.gatilho, "pode_fechar");
-      assertEquals(args.p_dados.texto, "Podemos fechar?");
-      assertEquals(args.p_ids.zapp_mensagem_external_id, "wamid.INBOUND-1");
-      assertEquals(args.p_ids.zapp_conexao_id, CONN_ID);
+      // Contrato `cliente.sinalizou_fechamento@1`: ids internos devolvidos pelo
+      // `ingest_inbound_message` — nunca o wamid, nunca telefone/texto.
+      assertEquals(args.p_chave_unica, "sinal:c0ffee00-0000-4000-8000-000000000002");
+      assertEquals(args.p_dados, {
+        gatilho: "pode_fechar",
+        recebido_em: "2024-10-04T00:00:00.000Z",
+        canal: "whatsapp",
+      });
+      assertEquals(args.p_ids, {
+        zapp_mensagem_id: "c0ffee00-0000-4000-8000-000000000002",
+        zapp_conversa_id: "c0ffee00-0000-4000-8000-000000000001",
+        zapp_conexao_id: CONN_ID,
+      });
 
       const trilha = db.calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/pode_fechar_sinais");
-      assertEquals(trilha.length, 1, "o desfecho tem de ficar registrado (nada de silêncio)");
+      assertEquals(trilha.length, 1, "o desfecho tem de ficar registrado (nada de silencio)");
+      const linha = trilha[0].body as Record<string, unknown>;
+      assertEquals(linha.mensagem_id, "c0ffee00-0000-4000-8000-000000000002");
+      assertEquals(linha.conversa_id, "c0ffee00-0000-4000-8000-000000000001");
+      assertEquals(linha.texto, "Podemos fechar?", "o texto fica na trilha, nao no evento");
+
     } finally {
       db.restore();
     }
