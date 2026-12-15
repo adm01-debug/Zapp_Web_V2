@@ -58,13 +58,17 @@ export function useDeleteTeamMessage() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ messageId, conversationId }: { messageId: string; conversationId: string }) => {
-      const { error } = await supabase.from('team_messages').delete().eq('id', messageId);
+      // ZAPP-21: mensagem do chat interno nunca e apagada de verdade. A RPC marca
+      // `deleted_at`/`deleted_by`, congela o conteudo para auditoria e a pagina passa a
+      // devolver "Mensagem apagada", sem midia.
+      const { error } = await supabase.rpc('soft_delete_team_message', { p_message_id: messageId });
       if (error) throw error;
       return { conversationId };
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.messages(data.conversationId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      queryClient.invalidateQueries({ queryKey: queryKeys.previews() });
     },
     onError: () => { toast({ title: 'Erro ao excluir mensagem', variant: 'destructive' }); },
   });

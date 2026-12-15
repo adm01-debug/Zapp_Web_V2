@@ -11860,6 +11860,8 @@ export type Database = {
           created_at: string
           id: string
           is_edited: boolean
+          deleted_at: string | null
+          deleted_by: string | null
           media_bucket: string | null
           media_path: string | null
           media_type: string | null
@@ -15015,6 +15017,7 @@ export type Database = {
           sender_id: string
           sender_name: string
           updated_at: string
+          deleted_at: string | null
         }[]
       }
       get_team_profiles: {
