@@ -11280,6 +11280,21 @@
         "manual"
       ],
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
+    },
+    {
+      "id": "legacy-external-projetos-ecossistema",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato do canal de mensagem do ecossistema (CHECK de `project` nas 4 tabelas external_*): exige Docker/postgres descartavel, portanto fora da CI; roda no mesmo padrao dos demais *.test.sh de scripts/db-audit. Referencia: docs/integracoes/canal-mensagens-zapp.md."
     }
   ],
   "ci": [

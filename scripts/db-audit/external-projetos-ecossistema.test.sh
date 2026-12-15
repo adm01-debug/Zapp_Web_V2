@@ -15,6 +15,10 @@
 #       * reaplicar nao quebra (idempotente, agnostico ao nome da constraint);
 #       * a constraint antiga sumiu (nao ficam duas CHECKs na mesma coluna);
 #       * tabela ausente e ignorada (ambiente que nunca rodou a base).
+#   BLOCO C (REEXECUTAVEL) - a base 20261214120000 aplicada DUAS vezes na mesma base
+#     de dados: prova o DROP POLICY IF EXISTS antes de cada CREATE POLICY (as 4
+#     tabelas ja existem nos ambientes aplicados; sem o DROP o replay quebra em
+#     `policy already exists`) e que nao sobram policies duplicadas.
 #   MUTACAO - copia da migration com a lista reduzida a 3 valores: o bloco B falha,
 #     provando que o teste sabe detectar a regressao.
 #
@@ -86,6 +90,32 @@ pass "BLOCO B: nome fora da lista recusado pela constraint nova"
 
 eq "$(psql_q -c "select count(*) from pg_constraint where contype='c' and pg_get_constraintdef(oid) like '%project%' and conname like '%_project_chk'" | tr -d ' ')" "3" "BLOCO B: 3 constraints nomeadas (uma por tabela)"
 eq "$(psql_q -c "select count(*) from pg_constraint where contype='c' and pg_get_constraintdef(oid) like '%project%'" | tr -d ' ')" "3" "BLOCO B: nao ficou CHECK duplicada na mesma coluna"
+
+# --- BLOCO C - reexecutavel (pedido do chat Supply, 14/12 21:51) ----------------
+# As 4 tabelas external_* JA existem nos ambientes aplicados. Se a base criar as
+# policies sem DROP POLICY IF EXISTS, o replay/reapply quebra em `policy already
+# exists` e a migration deixa de ser reexecutavel. Prova: aplica a base DUAS vezes
+# na mesma base de dados, com os objetos de que ela depende (auth.uid, papeis e o
+# helper de RLS) presentes.
+docker exec -i "$cid" psql -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c 'create database t3' >/dev/null
+docker exec -i "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 <<'SQL' >/dev/null
+create schema if not exists auth;
+create or replace function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
+create or replace function public.is_admin_or_supervisor(uid uuid) returns boolean language sql stable as $$ select true $$;
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+end $$;
+SQL
+docker cp "$base" "$cid:/tmp/base.sql" >/dev/null
+docker exec "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 -f /tmp/base.sql >/dev/null \
+  && pass "BLOCO C: base (20261214120000) aplicada" \
+  || fail "BLOCO C: base nao aplicou no ambiente zerado"
+docker exec "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 -f /tmp/base.sql >/dev/null \
+  && pass "BLOCO C: base reaplicada sem quebrar (policies idempotentes)" \
+  || fail "BLOCO C: reaplicar a base quebra em policy ja existente"
+eq "$(docker exec -i "$cid" psql -U postgres -d t3 -q -t -c "select count(*) from pg_policies where schemaname='public' and policyname like 'external\\_%'" | tr -d ' ')" "8" "BLOCO C: 8 policies, sem duplicata depois do reapply"
 
 # --- MUTACAO -------------------------------------------------------------------
 mut=/tmp/mut-external-projetos.sql

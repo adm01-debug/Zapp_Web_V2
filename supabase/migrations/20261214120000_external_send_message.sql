@@ -116,6 +116,17 @@ GRANT ALL ON public.external_groups TO service_role;
 GRANT ALL ON public.external_channel_routing TO service_role;
 GRANT ALL ON public.external_message_log TO service_role;
 
+-- As 4 tabelas JA existem nos ambientes aplicados: sem o DROP abaixo o replay
+-- quebra em `policy already exists` e a migration deixa de ser reexecutavel.
+DROP POLICY IF EXISTS external_collaborators_admin_read ON public.external_collaborators;
+DROP POLICY IF EXISTS external_groups_admin_read ON public.external_groups;
+DROP POLICY IF EXISTS external_groups_admin_insert ON public.external_groups;
+DROP POLICY IF EXISTS external_groups_admin_update ON public.external_groups;
+DROP POLICY IF EXISTS external_channel_routing_admin_read ON public.external_channel_routing;
+DROP POLICY IF EXISTS external_channel_routing_admin_insert ON public.external_channel_routing;
+DROP POLICY IF EXISTS external_channel_routing_admin_update ON public.external_channel_routing;
+DROP POLICY IF EXISTS external_message_log_admin_read ON public.external_message_log;
+
 CREATE POLICY external_collaborators_admin_read ON public.external_collaborators
   FOR SELECT TO authenticated
   USING (public.is_admin_or_supervisor(auth.uid()));
