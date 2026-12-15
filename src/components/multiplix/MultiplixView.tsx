@@ -1277,7 +1277,12 @@ export default function MultiplixView() {
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
           {draftId && (
-            <p className="text-2xs text-muted-foreground" aria-live="polite" data-testid="multiplix-autosave">
+            <p
+              role="status"
+              aria-live="polite"
+              data-testid="multiplix-autosave"
+              className={`text-2xs ${autosave.status === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
+            >
               {autosave.status === 'saving' && (
                 <>
                   <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando…
