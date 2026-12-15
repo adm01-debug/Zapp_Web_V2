@@ -63,7 +63,11 @@ export type IntegrationErrorCode =
   | "recipient_suppressed"
   | "message_group_not_found"
   | "channel_not_allowed"
-  | "delivery_failed";
+  | "delivery_failed"
+  | "project_not_allowed"
+  | "recipient_unresolved"
+  | "too_many_recipients"
+  | "action_not_implemented";
 
 /** Texto fixo por cÃƒÂ³digo: nunca carrega corpo do provedor nem destinatÃƒÂ¡rio. */
 export const ERROR_MESSAGES: Record<IntegrationErrorCode, string> = {
@@ -81,6 +85,10 @@ export const ERROR_MESSAGES: Record<IntegrationErrorCode, string> = {
   message_group_not_found: "Grupo de trabalho nao encontrado no Zapp.",
   channel_not_allowed: "Canal nao liberado para esta credencial.",
   delivery_failed: "A mensagem entrou na fila mas nao foi despachada.",
+  project_not_allowed: "Este projeto nao pertence a credencial usada.",
+  recipient_unresolved: "Nao foi possivel achar o WhatsApp deste destinatario.",
+  too_many_recipients: "Destinatarios demais nesta chamada. Divida em lotes.",
+  action_not_implemented: "Acao ainda nao suportada por esta porta.",
 };
 
 const MAX_TEXT_BYTES = 64 * 1024;
@@ -106,6 +114,10 @@ const STATUS_BY_CODE: Record<IntegrationErrorCode, number> = {
   message_group_not_found: 404,
   channel_not_allowed: 403,
   delivery_failed: 502,
+  project_not_allowed: 403,
+  recipient_unresolved: 422,
+  too_many_recipients: 400,
+  action_not_implemented: 501,
 };
 
 export interface ConnectionRow {
@@ -130,6 +142,8 @@ export interface EdgeClient {
           maybeSingle: () => PromiseLike<{ data: ConnectionRow | null; error: unknown }>;
         };
       };
+      /** Listagem sem filtro (`action: "list"`). */
+      limit: (n: number) => PromiseLike<{ data: unknown; error: unknown }>;
     };
   };
 }
@@ -514,7 +528,377 @@ async function handleSend(
   );
 }
 
-/** Fila pendente: mensagens aceitas e ainda não confirmadas pelo provedor. */
+/* ------------------------------------------------------------------------ *
+ * Formato "projeto/audiencia" — o contrato combinado com os sistemas do
+ * ecossistema (Supply, Departamento Pessoal, Loggi, Singu...).
+ *
+ *   POST /functions/v1/external-send-message
+ *   { action?: "send"|"list", project, audience?: "collaborator"|"group",
+ *     text?, media?: { url }, recipients?: [{ phone|email }],
+ *     group_jids?: [...], group_keys?: [...], request_id?, dry_run?, expires_at? }
+ *
+ * `project` e o slug do cliente de integracao: a chave `zk_live_` de um sistema
+ * nao envia em nome de outro (`403 project_not_allowed`). A lista de sistemas e
+ * dado (`integration_clients`), nao CHECK de migration — incluir sistema novo e
+ * criar cliente, nunca alterar a edge.
+ * ------------------------------------------------------------------------ */
+
+/** Teto por chamada: acima disso o chamador deve paginar. */
+export const MAX_RECIPIENTS_PER_CALL = 50;
+
+const AUDIENCES = ["collaborator", "group"] as const;
+type ProjectAudience = (typeof AUDIENCES)[number];
+
+interface ProjectTarget {
+  ref: string;
+  kind: DestinationKind;
+  contactId?: string;
+  groupId?: string;
+}
+
+interface ProjectResult {
+  ref: string;
+  status: "queued" | "duplicate" | "failed" | "dry_run";
+  message_id?: string | null;
+  error_code?: IntegrationErrorCode;
+}
+
+function textField(value: unknown, maxLength: number): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > maxLength) return null;
+  return trimmed;
+}
+
+/** Tipo da mensagem na fila canônica a partir do mimetype do anexo. */
+function mediaMessageType(mimeType: unknown): string {
+  const mime = (typeof mimeType === "string" ? mimeType : "").toLowerCase();
+  if (mime.startsWith("image/")) return "image";
+  if (mime.startsWith("video/")) return "video";
+  if (mime.startsWith("audio/")) return "audio";
+  return "document";
+}
+
+function uniqueRefs(values: unknown[], maxLength: number): string[] {  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const value of values) {
+    const text = textField(value, maxLength);
+    if (text !== null && !seen.has(text)) {
+      seen.add(text);
+      out.push(text);
+    }
+  }
+  return out;
+}
+
+/** UUID deterministico de `request_id` + destinatario: retry nao duplica. */
+export async function seededIdempotencyKey(seed: string): Promise<string> {
+  const digest = new Uint8Array(
+    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(seed)),
+  );
+  digest[6] = (digest[6] & 0x0f) | 0x40;
+  digest[8] = (digest[8] & 0x3f) | 0x80;
+  const hex = Array.from(digest.slice(0, 16))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
+/**
+ * Colaborador por e-mail: quem guarda o telefone e o cadastro de contatos do
+ * Zapp; o e-mail e so o endereco combinado com o DP/Brindes. Sem telefone a
+ * mensagem nao sai — nunca inferir numero a partir de e-mail.
+ */
+async function phoneByEmail(deps: EdgeDeps, email: string): Promise<string | null> {
+  const normalized = email.trim().toLowerCase();
+  try {
+    const { data } = await deps.client
+      .from("contacts")
+      .select("phone")
+      .eq("email", normalized)
+      .maybeSingle();
+    const phone = (data as { phone?: string | null } | null)?.phone ?? null;
+    return phone !== null && /\d{10,15}/.test(phone.replace(/\D/g, "")) ? phone : null;
+  } catch {
+    return null;
+  }
+}
+
+async function groupByName(deps: EdgeDeps, name: string): Promise<GroupRow | null> {
+  try {
+    const { data } = await deps.client
+      .from("whatsapp_groups")
+      .select("id, name, whatsapp_connection_id")
+      .eq("name", name)
+      .maybeSingle();
+    const row = data as GroupRow | null;
+    return row?.id ? row : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Resolve `recipients[]` / `group_*[]` para registros reais do Zapp. */
+async function resolveProjectTargets(
+  deps: EdgeDeps,
+  client: IntegrationClientContext,
+  audience: ProjectAudience,
+  body: Record<string, unknown>,
+): Promise<{ targets: ProjectTarget[]; unresolved: string[] }> {
+  const targets: ProjectTarget[] = [];
+  const unresolved: string[] = [];
+
+  if (audience === "group") {
+    const jids = uniqueRefs(
+      Array.isArray(body.group_jids) ? body.group_jids : [],
+      120,
+    );
+    for (const jid of jids) {
+      const parsed = parseDestination(jid);
+      const group = parsed?.kind === "group" ? await resolveGroup(deps.client, jid) : null;
+      if (!group) unresolved.push(jid);
+      else targets.push({ ref: jid, kind: "group", groupId: group.id });
+    }
+    const keys = uniqueRefs(
+      Array.isArray(body.group_keys) ? body.group_keys : [],
+      160,
+    );
+    for (const key of keys) {
+      const group = await groupByName(deps, key);
+      if (!group) unresolved.push(key);
+      else targets.push({ ref: key, kind: "group", groupId: group.id });
+    }
+    return { targets, unresolved };
+  }
+
+  const recipients = Array.isArray(body.recipients) ? body.recipients : [];
+  for (const entry of recipients) {
+    if (typeof entry !== "object" || entry === null) {
+      unresolved.push("(invalido)");
+      continue;
+    }
+    const record = entry as Record<string, unknown>;
+    const phone = textField(record.phone, 32);
+    const email = textField(record.email, 160);
+    const ref = phone ?? email ?? "(vazio)";
+    let number = phone;
+    if (number === null && email !== null) number = await phoneByEmail(deps, email);
+    const parsed = number === null ? null : parseDestination(number);
+    if (parsed === null || parsed.kind !== "contact") {
+      unresolved.push(ref);
+      continue;
+    }
+    const { data, error } = await deps.client.rpc("integration_find_or_create_contact", {
+      p_client_id: client.clientId,
+      p_phone: parsed.to,
+      p_name: null,
+    });
+    if (error) unresolved.push(ref);
+    else {
+      const contactId = typeof data === "string" ? data : (data as { id?: string } | null)?.id;
+      if (!contactId || !isUuid(contactId)) unresolved.push(ref);
+      else targets.push({ ref, kind: "contact", contactId });
+    }
+  }
+  return { targets, unresolved };
+}
+
+/** `list` — quais grupos o Zapp conhece (o chamador precisa do nome exato). */
+async function groupsResponse(req: Request, deps: EdgeDeps): Promise<Response> {
+  const { data } = await deps.client
+    .from("whatsapp_groups")
+    .select("id, name, group_id")
+    .limit(500);
+  const groups = (Array.isArray(data) ? data : []).map((row) => {
+    const record = row as { id?: string; name?: string | null; group_id?: string | null };
+    return { id: record.id ?? null, name: record.name ?? null, group_id: record.group_id ?? null };
+  });
+  return jsonResponse({ groups, count: groups.length }, 200, req);
+}
+
+async function handleProjectList(req: Request, deps: EdgeDeps): Promise<Response> {
+  const auth = await resolveIntegrationClient(req, {
+    service: deps.client,
+    pepper: deps.keyPepper ?? "",
+    enabled: deps.enabled,
+    legacyKey: deps.integrationKey,
+    legacySlug: deps.legacySlug,
+  });
+  if (!auth.ok) return fail("unauthorized", req);
+  return await groupsResponse(req, deps);
+}
+
+async function handleProjectSend(req: Request, deps: EdgeDeps): Promise<Response> {
+  if (deps.enabled === false) return fail("disabled", req);
+
+  const body = await readJson(req, MAX_TEXT_BYTES);
+  if (!body) return fail("invalid_body", req);
+
+  const now = (deps.now ?? (() => new Date()))();
+  if (isExpired(body.expires_at, now)) return fail("expired", req);
+
+  // `x-cron-secret` e o cabecalho que os consumidores ja usam; ele vale como a
+  // credencial unica do contrato antigo, nunca como segredo por sistema.
+  const cronSecret = (req.headers.get("x-cron-secret") ?? "").trim();
+  const authReq = cronSecret
+    ? new Request(req.url, {
+      method: req.method,
+      headers: new Headers({ Authorization: `Bearer ${cronSecret}` }),
+    })
+    : req;
+
+  const auth = await resolveIntegrationClient(authReq, {
+    service: deps.client,
+    pepper: deps.keyPepper ?? "",
+    enabled: deps.enabled,
+    legacyKey: deps.integrationKey,
+    legacySlug: deps.legacySlug,
+  });
+  if (!auth.ok) {
+    const code = auth.error.code;
+    return fail(code === "disabled" || code === "rate_limited" ? code : "unauthorized", req);
+  }
+  const client = auth.client;
+
+  const action = textField(body.action, 40) ?? "send";
+  if (action === "list") return await groupsResponse(req, deps);
+  if (action === "sync_collaborators" || action === "upsert_group") {
+    // Identidade de colaborador e dado do DP e grupo e cadastro do Zapp: quem
+    // escreve aqui e a tela/admin, nao a porta de envio.
+    return fail("action_not_implemented", req);
+  }
+  if (action !== "send") return fail("invalid_body", req);
+
+  const project = textField(body.project, 40);
+  if (project === null) return fail("invalid_body", req);
+  if (project !== client.slug) return fail("project_not_allowed", req);
+
+  const rawAudience = textField(body.audience, 20) ?? "collaborator";
+  if (!(AUDIENCES as readonly string[]).includes(rawAudience)) return fail("invalid_body", req);
+  const audience = rawAudience as ProjectAudience;
+
+  const text = textField(body.text, 4096);
+  const media = (typeof body.media === "object" && body.media !== null
+    ? body.media
+    : {}) as Record<string, unknown>;
+  const mediaUrl = textField(media.url, 2048);
+  if (text === null && mediaUrl === null) return fail("invalid_body", req);
+  if (mediaUrl !== null && !/^https:\/\//i.test(mediaUrl)) return fail("media_invalid", req);
+
+  const dryRun = body.dry_run === true;
+  const requestId = textField(body.request_id, 120) ?? crypto.randomUUID();
+
+  const { targets, unresolved } = await resolveProjectTargets(deps, client, audience, body);
+  const totalRequested = targets.length + unresolved.length;
+  if (totalRequested > MAX_RECIPIENTS_PER_CALL) return fail("too_many_recipients", req);
+  if (totalRequested === 0) return fail("invalid_body", req);
+
+  const results: ProjectResult[] = unresolved.map((ref) => ({
+    ref,
+    status: "failed" as const,
+    error_code: "recipient_unresolved" as const,
+  }));
+  let delivered = 0;
+  let duplicate = 0;
+
+  for (const target of targets) {
+    if (dryRun) {
+      results.push({ ref: target.ref, status: "dry_run" });
+      continue;
+    }
+
+    const idempotencyKey = await seededIdempotencyKey(`${requestId}:${target.ref}`);
+    const requestHash = await hashIntegrationRequest(
+      {
+        destination: {
+          kind: target.kind,
+          ...(target.kind === "contact" ? { phone: target.ref } : { groupId: target.groupId }),
+        },
+        text: text ?? "",
+        channel: "whatsapp",
+        reference: mediaUrl === null ? {} : { url: mediaUrl },
+        metadata: { project, audience },
+      },
+      { url: mediaUrl ?? undefined, mimeType: textField(media.mimetype, 120) ?? undefined },
+    );
+
+    const { data: beginData, error: beginError } = await deps.client.rpc("integration_begin_request", {
+      p_client_id: client.clientId,
+      p_idempotency_key: idempotencyKey,
+      p_request_hash: requestHash,
+      p_destination_kind: target.kind,
+      p_contact_id: target.contactId ?? null,
+      p_whatsapp_group_id: target.groupId ?? null,
+      p_channel_requested: "whatsapp",
+      p_reference_type: null,
+      p_reference_id: null,
+      p_reference_url: mediaUrl ?? null,
+      p_metadata: { project, audience, request_id: requestId },
+    });
+    if (beginError) {
+      results.push({ ref: target.ref, status: "failed", error_code: mapRpcError(beginError.message) });
+      continue;
+    }
+
+    const begin = (beginData ?? {}) as { request_id?: string; idempotent?: boolean; message_id?: string | null };
+    if (begin.request_id && begin.idempotent === true) {
+      duplicate += 1;
+      results.push({ ref: target.ref, status: "duplicate", message_id: begin.message_id ?? null });
+      continue;
+    }
+    if (!begin.request_id) {
+      results.push({ ref: target.ref, status: "failed", error_code: "delivery_failed" });
+      continue;
+    }
+
+    const queued = await enqueue(deps, client, target, {
+      clientMessageId: crypto.randomUUID(),
+      text: text ?? "",
+      messageType: mediaUrl === null ? "text" : mediaMessageType(media.mimetype),
+      ...(mediaUrl !== null ? { mediaUrl } : {}),
+    });
+    if (!queued.ok) {
+      await deps.client.rpc("integration_finish_request", {
+        p_request_id: begin.request_id,
+        p_message_id: null,
+        p_error_code: queued.code,
+      }).then(() => undefined, () => undefined);
+      results.push({ ref: target.ref, status: "failed", error_code: queued.code });
+      continue;
+    }
+
+    await deps.client.rpc("integration_finish_request", {
+      p_request_id: begin.request_id,
+      p_message_id: queued.messageId,
+      p_error_code: null,
+    }).then(() => undefined, () => undefined);
+
+    if (deps.deliver) {
+      await deps.deliver(queued.messageId, client.agentUserId).catch(() => ({ ok: false }));
+    }
+    delivered += 1;
+    results.push({ ref: target.ref, status: "queued", message_id: queued.messageId });
+  }
+
+  const failed = results.filter((result) => result.status === "failed").length;
+  return jsonResponse(
+    {
+      ok: failed === 0,
+      request_id: requestId,
+      project,
+      audience,
+      delivered,
+      failed,
+      duplicate,
+      dry_run: dryRun,
+      results,
+    },
+    200,
+    req,
+  );
+}
+
+
 async function countPending(client: EdgeClient): Promise<number> {
   try {
     const { count } = await client.from("messages")
@@ -565,6 +949,13 @@ export async function handleIntegrationMessagesRequest(
   }
   if (path.endsWith("/messages/send-media") && method === "POST") {
     return await handleSend(req, deps, "media");
+  }
+  // Contrato "projeto/audiencia" usado pelos sistemas (Supply, Singu, DP, Loggi).
+  // Mesma assinatura da `external-send-message`; o path fica aqui para nao criar
+  // uma segunda porta (manifest e config.toml sao gerados por edge).
+  if (path.endsWith("/external-send-message")) {
+    if (method === "GET") return await handleProjectList(req, deps);
+    if (method === "POST") return await handleProjectSend(req, deps);
   }
 
   return jsonResponse(

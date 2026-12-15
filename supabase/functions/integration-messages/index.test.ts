@@ -54,6 +54,10 @@ interface HarnessOptions {
   failEnqueue?: string;
   /** Primeira chamada cria; as seguintes respondem replay idempotente. */
   replayAfterFirst?: boolean;
+  /** `contacts.email` -> telefone; `null` = colaborador sem numero no Zapp. */
+  collaborators?: Record<string, string | null>;
+  /** Grupos que o Zapp conhece (`action: "list"` e busca por nome). */
+  groupsList?: { id: string; name: string; group_id: string }[];
 }
 
 function makeHarness(options: HarnessOptions = {}): Harness {
@@ -65,6 +69,8 @@ function makeHarness(options: HarnessOptions = {}): Harness {
 
   const connection = { instance_id: "promo-principal", status: "connected" };
   const group = { id: GROUP_ID, name: "TI Promo", whatsapp_connection_id: null };
+  const collaborators = options.collaborators ?? {};
+  const groupsList = options.groupsList ?? [{ id: GROUP_ID, name: "TI Promo", group_id: GROUP_JID }];
 
   const client = {
     // deno-lint-ignore require-await -- o contrato usa Promise; o harness é síncrono
@@ -113,15 +119,25 @@ function makeHarness(options: HarnessOptions = {}): Harness {
     },
     from: (table: string) => ({
       select: (_columns: string) => ({
-        eq: (_column: string, value: string) => ({
+        eq: (column: string, value: string) => ({
           maybeSingle: () => ({
             data: table === "whatsapp_groups"
-              ? (value === GROUP_JID ? group : null)
+              ? column === "name"
+                ? (() => {
+                  const found = groupsList.find((row) => row.name === value);
+                  return found
+                    ? { id: found.id, name: found.name, whatsapp_connection_id: null }
+                    : null;
+                })()
+                : (value === GROUP_JID ? group : null)
+              : table === "contacts"
+              ? ((value in collaborators) ? { phone: collaborators[value] } : null)
               : connection,
             error: null,
           }),
           limit: (_n: number) => ({ maybeSingle: () => ({ data: connection, error: null }) }),
         }),
+        limit: (_n: number) => Promise.resolve({ data: groupsList, error: null }),
       }),
     }),
   } as unknown as EdgeClient;
