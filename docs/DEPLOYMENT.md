@@ -222,10 +222,9 @@ ANTHROPIC_API_KEY=sk-ant-xxx
 # Email
 RESEND_API_KEY=re_xxx
 
-# Aviso de "pode fechar" ao dono da formalizacao (Champions)
-# Sem as duas o Zapp nao avisa ninguem e o atendimento segue normal
-CHAMPIONS_PODE_FECHAR_URL=https://xxx
-CHAMPIONS_PODE_FECHAR_SECRET=xxx
+# Assinatura dos eventos que o Zapp publica na outbox (ex.: cliente.sinalizou_fechamento)
+# Sem ela nada e assinado: cada sinal do "pode fechar" cai na dead-letter como sem_segredo
+EVENTOS_HMAC_SECRET=xxx
 
 # Áudio
 ELEVENLABS_API_KEY=xxx
