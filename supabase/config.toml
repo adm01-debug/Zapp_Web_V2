@@ -110,15 +110,3 @@ verify_jwt = false
 # e nao le a fila.
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
-
-[functions.eventos-despachante]
-verify_jwt = false
-
-[functions.eventos-inbox]
-# cliente.respondeu v1 (despachante da outbox de resposta de cliente). Mesmo
-# desenho de auth interna da ai-usage-outbox-drain: verify_jwt=false e a porta
-# exige x-cron-secret igual ao segredo dedicado do Vault
-# (cliente_respondeu_outbox_drain_cron_secret). Sem o header certo responde 401
-# e nao le a fila.
-[functions.cliente-respondeu-despachar]
-verify_jwt = false
