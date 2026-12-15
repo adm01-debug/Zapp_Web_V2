@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (4949)",
-   "Markdown (4020)",
+   "Markdown (4021)",
    "SQL (3182)",
    "JSON (1942)",
    "JavaScript (540)",
@@ -1618,6 +1618,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/integracoes",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/security",
    "arquivos_md": 2
   },
@@ -1639,10 +1643,6 @@
   },
   {
    "pasta": "docs/hermes",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/integracoes",
    "arquivos_md": 1
   },
   {

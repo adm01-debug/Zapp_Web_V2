@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "262cf4c2396fd2306eafa1f98ad6570bf6e9d3c7",
+  "commit": "ebfeb634eb08fe8002cb5de58fc7e6e53f64bce0",
   "branch": "main",
-  "data_commit": "2026-12-15T05:23:12Z",
+  "data_commit": "2026-12-15T06:29:10Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ebfeb634",
+    "data": "2026-12-15",
+    "assunto": "docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)"
+   },
    {
     "sha": "262cf4c2",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "54f3b43e",
     "data": "2026-12-13",
     "assunto": "test(e2e): nomeia o componente no ruido de console do render (#3836)"
-   },
-   {
-    "sha": "9cb528e2",
-    "data": "2026-12-13",
-    "assunto": "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)"
    }
   ],
-  "arquivos_mudados_7d": 1383,
+  "arquivos_mudados_7d": 1384,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 580
+    "mudancas": 578
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "ESTADO.md",
@@ -282,10 +282,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/hooks/analytics/useAIStats.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "playwright.config.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15436,
+  "arquivos_total": 15437,
   "arquivos_codigo": 5610,
   "linhas_codigo": 1028851,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3099,
   "workflows": 26,
   "scripts": 472,
-  "docs_md": 4020
+  "docs_md": 4021
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

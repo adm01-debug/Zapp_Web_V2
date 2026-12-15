@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "262cf4c2396fd2306eafa1f98ad6570bf6e9d3c7",
+  "sha": "ebfeb634eb08fe8002cb5de58fc7e6e53f64bce0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 06:18 UTC",
-  "files_total": 15285,
+  "generated_at": "2026-12-15 07:53 UTC",
+  "files_total": 15286,
   "code_files": 8765,
   "code_lines": 1324436
  },
@@ -465670,10 +465670,19 @@
   }
  },
  "git": {
-  "sha": "262cf4c2396fd2306eafa1f98ad6570bf6e9d3c7",
+  "sha": "ebfeb634eb08fe8002cb5de58fc7e6e53f64bce0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ebfeb634",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)",
+    "files": [
+     "docs/integracoes/mensagem-automatica-cliente.md"
+    ]
+   },
    {
     "sha": "262cf4c2",
     "date": "2026-12-15",
@@ -466093,15 +466102,6 @@
      "src/components/multiplix/MultiplixView.tsx",
      "src/components/multiplix/__tests__/MultiplixView.historico-parcial.test.tsx"
     ]
-   },
-   {
-    "sha": "53d86e6b",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)",
-    "files": [
-     "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -466146,6 +466146,10 @@
     2
    ],
    [
+    "docs/integracoes/mensagem-automatica-cliente.md",
+    1
+   ],
+   [
     "src/components/talkx/TalkXTemplateEditor.tsx",
     1
    ],
@@ -466179,10 +466183,6 @@
    ],
    [
     "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
-    1
-   ],
-   [
-    "docs/pendencias/checagens-de-lana-amento-no-servidor-x120.md",
     1
    ]
   ]
