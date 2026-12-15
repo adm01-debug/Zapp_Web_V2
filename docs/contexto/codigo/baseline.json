@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1aa70b9717047240fe100ecf1120f49c8fa2c330",
+  "commit": "8362b7aff834aa9f75d6e4aeb167c930fad1f499",
   "branch": "main",
-  "data_commit": "2026-12-15T13:01:25Z",
+  "data_commit": "2026-12-15T14:51:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8362b7af",
+    "data": "2026-12-15",
+    "assunto": "feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)"
+   },
    {
     "sha": "1aa70b97",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "7e05125e",
     "data": "2026-12-13",
     "assunto": "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)"
-   },
-   {
-    "sha": "cd8db8ef",
-    "data": "2026-12-13",
-    "assunto": "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)"
    }
   ],
-  "arquivos_mudados_7d": 1638,
+  "arquivos_mudados_7d": 1639,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 881
+    "mudancas": 882
    },
    {
     "pasta": "src/components/talkx",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 134
+    "mudancas": 133
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,16 +206,16 @@
     "mudancas": 24
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 24
-   },
-   {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 24
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 24
+   },
+   {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 23
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -238,6 +238,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
     "mudancas": 9
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15451,
-  "arquivos_codigo": 5613,
-  "linhas_codigo": 1029404,
+  "arquivos_total": 15452,
+  "arquivos_codigo": 5614,
+  "linhas_codigo": 1029518,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 1276,
   "cron_jobs": 53,
-  "testes": 3101,
+  "testes": 3102,
   "workflows": 26,
   "scripts": 473,
   "docs_md": 4029
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2498,
-   "linhas": 421520
+   "arquivos": 2499,
+   "linhas": 421634
   },
   "src/config": {
    "arquivos": 3,

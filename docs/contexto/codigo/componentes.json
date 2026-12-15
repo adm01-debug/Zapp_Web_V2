@@ -3324,13 +3324,16 @@
     "RadarPhase8to15Panel"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 370,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useBattleCard",
     "useCoachingTip",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
+    "useFirstResponseScript",
+    "useFollowUpContent",
+    "useFollowUpTiming",
     "useGuardrails",
     "useLeadThermometer",
     "useLossRiskDetector",
@@ -5699,7 +5702,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 480,
+   "linhas": 484,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",

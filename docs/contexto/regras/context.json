@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1aa70b9717047240fe100ecf1120f49c8fa2c330",
+  "sha": "8362b7aff834aa9f75d6e4aeb167c930fad1f499",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 13:03 UTC",
-  "files_total": 15300,
-  "code_files": 8770,
-  "code_lines": 1325376
+  "generated_at": "2026-12-15 14:58 UTC",
+  "files_total": 15301,
+  "code_files": 8771,
+  "code_lines": 1325490
  },
  "version": "1.3.2",
- "facts_hash": "157d5b756b0d410e",
+ "facts_hash": "0a0aaed1cdaa9863",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3184,
-   ".tsx": 2706,
+   ".tsx": 2707,
    ".ts": 2241,
    ".mjs": 512,
    ".py": 125,
@@ -80767,7 +80767,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2500,
+  "components_count": 2501,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84573,8 +84573,8 @@
   },
   {
    "module": "src/components",
-   "files": 2498,
-   "lines": 421520,
+   "files": 2499,
+   "lines": 421634,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -166563,6 +166563,22 @@
    {
     "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.cv105.test.tsx",
     "name": "falha da edge vira alerta na tela, sem derrubar o painel"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
+    "name": "CV-094/095/096 — follow-up e script de primeira resposta no RADAR fases 8-15"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
+    "name": "primeira mensagem do cliente mostra o script de primeira resposta"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
+    "name": "cliente sem resposta há dias mostra sugestão de follow-up, não o script de primeira mensagem"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
+    "name": "mensagem recém-chegada (0 dias) não dispara follow-up nem script de 1ª mensagem"
    },
    {
     "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
@@ -344461,7 +344477,7 @@
   },
   "src/components/copilot/RadarPhase8to15Panel.tsx": {
    "path": "src/components/copilot/RadarPhase8to15Panel.tsx",
-   "lines": 317,
+   "lines": 370,
    "exports": [
     "function RadarPhase8to15Panel"
    ],
@@ -344683,6 +344699,17 @@
     "com mensagem do cliente o card aparece e NÃO chama a IA sozinho",
     "o clique chama a edge com a mensagem do cliente e o resultado vai para o rascunho",
     "falha da edge vira alerta na tela, sem derrubar o painel"
+   ]
+  },
+  "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx": {
+   "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "CV-094/095/096 — follow-up e script de primeira resposta no RADAR fases 8-15",
+    "primeira mensagem do cliente mostra o script de primeira resposta",
+    "cliente sem resposta há dias mostra sugestão de follow-up, não o script de primeira mensagem",
+    "mensagem recém-chegada (0 dias) não dispara follow-up nem script de 1ª mensagem"
    ]
   },
   "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx": {
@@ -354862,7 +354889,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 480,
+   "lines": 484,
    "exports": [
     "function ChatInputArea"
    ],
@@ -466577,10 +466604,21 @@
   }
  },
  "git": {
-  "sha": "1aa70b9717047240fe100ecf1120f49c8fa2c330",
+  "sha": "8362b7aff834aa9f75d6e4aeb167c930fad1f499",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8362b7af",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)",
+    "files": [
+     "src/components/copilot/RadarPhase8to15Panel.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
+     "src/components/inbox/chat/ChatInputArea.tsx"
+    ]
+   },
    {
     "sha": "1aa70b97",
     "date": "2026-12-15",
@@ -467426,53 +467464,19 @@
      "src/components/inbox/chat/ChatInputArea.tsx",
      "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx"
     ]
-   },
-   {
-    "sha": "4d7d93cb",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)",
-    "files": [
-     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
-     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
-     "src/components/contacts/ContactsTitleBar.tsx",
-     "src/components/contacts/ContactsTrashDialog.tsx",
-     "src/components/contacts/ContactsView.tsx",
-     "src/hooks/contacts/useContactsTrash.ts",
-     "src/integrations/supabase/types.ts",
-     "src/services/__tests__/contactTrash.service.test.ts",
-     "src/services/contactTrash.service.ts",
-     "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/inbox/chat/ChatInputArea.tsx",
+    3
+   ],
    [
     "docs/pendencias/_ordem.md",
     3
    ],
    [
-    "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
-    3
-   ],
-   [
-    "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
-    3
-   ],
-   [
     "scripts/automation.config.json",
-    2
-   ],
-   [
-    "src/components/contacts/ContactsTrashDialog.tsx",
-    2
-   ],
-   [
-    "src/services/__tests__/contactTrash.service.test.ts",
-    2
-   ],
-   [
-    "src/services/contactTrash.service.ts",
     2
    ],
    [
@@ -467525,6 +467529,22 @@
    ],
    [
     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
+    2
+   ],
+   [
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
+    2
+   ],
+   [
+    "docs/pendencias/atividade-recente-x184.md",
+    2
+   ],
+   [
+    "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
+    2
+   ],
+   [
+    "docs/pendencias/avatar-gerado-por-ia-l22.md",
     2
    ]
   ]
