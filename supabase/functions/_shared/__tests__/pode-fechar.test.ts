@@ -5,16 +5,16 @@
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
-  TIPO_EVENTO,
-  VERSAO_EVENTO,
-  ORIGEM_EVENTO,
+  type ChamarEventosPublicar,
   chaveDeNegocio,
   detectarPodeFechar,
   montarPublicacao,
   normalizarTexto,
+  ORIGEM_EVENTO,
   publicarSinalPodeFechar,
-  type ChamarEventosPublicar,
   type SinalPodeFechar,
+  TIPO_EVENTO,
+  VERSAO_EVENTO,
 } from "../pode-fechar.ts";
 
 const sinal = (extra: Partial<SinalPodeFechar> = {}): SinalPodeFechar => ({
@@ -43,7 +43,10 @@ Deno.test("detecta os gatilhos que apareceram em producao", () => {
 
 Deno.test("gatilhos secundarios: fecha pedido, emitir pedido, ja pode", () => {
   assertEquals(detectarPodeFechar("Fecha esse pedido pra mim"), "fecha_pedido");
-  assertEquals(detectarPodeFechar("Pode emitir o pedido"), "pode_emitir_pedido");
+  assertEquals(
+    detectarPodeFechar("Pode emitir o pedido"),
+    "pode_emitir_pedido",
+  );
   assertEquals(detectarPodeFechar("Ja pode fechar"), "ja_pode_fechar");
 });
 
@@ -55,9 +58,38 @@ Deno.test("negacao explicita nao vira sinal", () => {
 
 Deno.test("condicional nao vira sinal (falso positivo medido em 14/12/2026)", () => {
   assertEquals(
-    detectarPodeFechar("Se for sem grava\u00e7\u00e3o pode fechar o pedido direto aqui pelo site: https://x"),
+    detectarPodeFechar(
+      "Se for sem grava\u00e7\u00e3o pode fechar o pedido direto aqui pelo site: https://x",
+    ),
     null,
   );
+});
+
+Deno.test("contexto que nao e venda nao vira sinal", () => {
+  const casos = [
+    "pode fechar a conta",
+    "pode fechar o chamado",
+    "pode fechar esse ticket",
+    "pode fechar o atendimento",
+    "fecha o protocolo",
+    "pode emitir a nota",
+    "pode gerar o boleto",
+  ];
+  for (const frase of casos) {
+    assertEquals(
+      detectarPodeFechar(frase),
+      null,
+      `falso positivo de contexto: ${frase}`,
+    );
+  }
+});
+
+Deno.test("contexto de venda continua disparando ao lado do nao-venda", () => {
+  assertEquals(
+    detectarPodeFechar("pode fechar o pedido e o chamado"),
+    "pode_fechar",
+  );
+  assertEquals(detectarPodeFechar("pode fechar o pedido"), "pode_fechar");
 });
 
 Deno.test("texto vazio ou sem texto (midia) nao vira sinal", () => {
@@ -67,7 +99,10 @@ Deno.test("texto vazio ou sem texto (midia) nao vira sinal", () => {
 });
 
 Deno.test("normalizacao tira acento, caixa e pontuacao", () => {
-  assertEquals(normalizarTexto("  Podemos FECHAR, ent\u00e3o! "), "podemos fechar entao");
+  assertEquals(
+    normalizarTexto("  Podemos FECHAR, ent\u00e3o! "),
+    "podemos fechar entao",
+  );
 });
 
 Deno.test("montarPublicacao monta o envelope do kit com chave de negocio", () => {
@@ -88,7 +123,10 @@ Deno.test("publicar devolve publicado com o evento_id", async () => {
   let recebido: unknown = null;
   const chamar: ChamarEventosPublicar = (p) => {
     recebido = p;
-    return Promise.resolve({ data: "9f1c2b34-0000-4000-8000-000000000000", error: null });
+    return Promise.resolve({
+      data: "9f1c2b34-0000-4000-8000-000000000000",
+      error: null,
+    });
   };
   const r = await publicarSinalPodeFechar(sinal(), "pode_fechar", chamar);
   assertEquals(r.status, "publicado");
@@ -97,7 +135,8 @@ Deno.test("publicar devolve publicado com o evento_id", async () => {
 });
 
 Deno.test("sem destino ativo: kit guarda o fato e a rotina reporta sem_destino", async () => {
-  const chamar: ChamarEventosPublicar = () => Promise.resolve({ data: null, error: null });
+  const chamar: ChamarEventosPublicar = () =>
+    Promise.resolve({ data: null, error: null });
   const r = await publicarSinalPodeFechar(sinal(), "pode_fechar", chamar);
   assertEquals(r.status, "sem_destino");
   assertEquals(r.eventoId, null);
@@ -105,14 +144,18 @@ Deno.test("sem destino ativo: kit guarda o fato e a rotina reporta sem_destino",
 
 Deno.test("recusa do banco vira falhou, nunca excecao", async () => {
   const chamar: ChamarEventosPublicar = () =>
-    Promise.resolve({ data: null, error: { message: "chave_negocio_obrigatoria: x" } });
+    Promise.resolve({
+      data: null,
+      error: { message: "chave_negocio_obrigatoria: x" },
+    });
   const r = await publicarSinalPodeFechar(sinal(), "pode_fechar", chamar);
   assertEquals(r.status, "falhou");
   assertEquals(r.motivo, "chave_negocio_obrigatoria: x");
 });
 
 Deno.test("excecao no transporte tambem vira falhou", async () => {
-  const chamar: ChamarEventosPublicar = () => Promise.reject(new Error("network down"));
+  const chamar: ChamarEventosPublicar = () =>
+    Promise.reject(new Error("network down"));
   const r = await publicarSinalPodeFechar(sinal(), "pode_fechar", chamar);
   assertEquals(r.status, "falhou");
   assertEquals(r.motivo, "network down");
