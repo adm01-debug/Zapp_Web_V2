@@ -1,11 +1,14 @@
 import { useMemo } from 'react';
-import { Trophy, CheckCircle2, Clock, AlertTriangle } from 'lucide-react';
+import { Trophy, CheckCircle2, Clock, AlertTriangle, Download, Copy, Settings2, MoreVertical } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { toast } from 'sonner';
 import { DashboardKpiCard } from './overview/DashboardKpiCard';
 import { ProgressBar } from './overview/DashboardCard';
 import { KpiDefinitionHelp } from './KpiDefinitionHelp';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Skeleton } from '@/components/ui/skeleton';
 import { GoalsTable } from './goals/GoalsTable';
 import { GoalsRail } from './goals/GoalsRail';
@@ -23,6 +26,17 @@ const PERIOD_TITLE: Record<string, string> = {
   week: 'Metas da semana',
   month: 'Metas do mês',
 };
+
+/** Linhas do CSV/resumo das metas: alvo, realizado e situação — sem cálculo novo. */
+function linhasDasMetas(goals: Array<{ label: string; current: number; target: number; unit: string; hasData?: boolean }>) {
+  return goals.map(g => ({
+    meta: g.label,
+    realizado: g.hasData === false ? 'sem dado' : String(g.current),
+    alvo: Number.isFinite(g.target) ? String(g.target) : 'sem alvo',
+    unidade: g.unit,
+    situacao: Number.isFinite(g.target) && g.target > 0 && g.current >= g.target ? 'concluída' : 'em andamento',
+  }));
+}
 
 /** Faixa de datas do período selecionado, em pt-BR. */
 function formatPeriodRange(period: string, from: Date, to: Date): string {
@@ -61,7 +75,7 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
     period, setPeriod, isLoading,
     configDialogOpen, setConfigDialogOpen,
     showCelebration, setShowCelebration, celebrationData,
-    goals, overallProgress, completedGoals, dateRange,
+    goals, overallProgress, overallDelta, completedGoals, dateRange,
   } = useGoalsDashboard();
 
   const { atRiskCount, inProgressCount, riskBars, progressBars, doneBars } = useMemo(() => {
@@ -84,6 +98,35 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
     };
   }, [goals]);
 
+  // Menu de ações (FASE1): exportar/copiar usam só os números já calculados na tela.
+  const exportarMetas = () => {
+    const linhas = linhasDasMetas(goals);
+    if (linhas.length === 0) { toast.info('Nenhuma meta neste período'); return; }
+    const colunas = ['meta', 'realizado', 'alvo', 'unidade', 'situacao'] as const;
+    const csv = [
+      colunas.join(','),
+      ...linhas.map(l => colunas.map(c => `"${l[c].replace(/"/g, '""')}"`).join(',')),
+    ].join('\n');
+    const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `metas-${period}-${format(new Date(), 'yyyy-MM-dd')}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    toast.success(`${linhas.length} meta(s) exportada(s)`);
+  };
+
+  const copiarResumo = async () => {
+    const linhas = linhasDasMetas(goals);
+    const texto = [`${PERIOD_TITLE[period] ?? 'Metas'} — ${formatPeriodRange(period, dateRange.from, dateRange.to)}`, ...linhas.map(l => `• ${l.meta}: ${l.realizado}/${l.alvo} ${l.unidade} (${l.situacao})`)].join('\n');
+    try {
+      await navigator.clipboard.writeText(texto);
+      toast.success('Resumo das metas copiado');
+    } catch {
+      toast.error('Não foi possível copiar o resumo');
+    }
+  };
+
   const activeGoalsCount = goals.length - completedGoals;
   const rangeLabel = formatPeriodRange(period, dateRange.from, dateRange.to);
   const tableTitle = PERIOD_TITLE[period] ?? PERIOD_TITLE.today;
@@ -94,7 +137,8 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[13px] font-medium text-muted-foreground tabular-nums">{rangeLabel}</p>
-        <ToggleGroup
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <ToggleGroup
           type="single"
           value={period}
           onValueChange={(value) => { if (value) setPeriod(value); }}
@@ -110,7 +154,30 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
               {option.label}
             </ToggleGroupItem>
           ))}
-        </ToggleGroup>
+          </ToggleGroup>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline" size="icon"
+                className="h-10 w-10 shrink-0 rounded-lg border-border/50"
+                aria-label="Ações das metas"
+              >
+                <MoreVertical className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuItem onSelect={() => setConfigDialogOpen(true)}>
+                <Settings2 className="mr-2 h-4 w-4" /> Configurar metas
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={exportarMetas}>
+                <Download className="mr-2 h-4 w-4" /> Exportar em CSV
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => { void copiarResumo(); }}>
+                <Copy className="mr-2 h-4 w-4" /> Copiar resumo
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
 
       {isLoading ? (
@@ -123,7 +190,9 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
               label="Progresso Geral"
               labelAdornment={<KpiDefinitionHelp label="Progresso Geral" groupId="metas" />}
               value={`${overallProgress}%`}
-              delta={null}
+              delta={overallDelta
+                ? { pct: overallDelta.pct, label: `vs período anterior (${overallDelta.previous}%)`, pill: true }
+                : null}
               tile="blue" icon={Trophy} bars={null} barsColor="blue"
               footer={(
                 <div className="mt-1">
