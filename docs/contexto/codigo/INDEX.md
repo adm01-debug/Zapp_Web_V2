@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8cbaf4ca006e7f02c6445aedf06b333c815fa5f5` (2026-12-15T03:09:27Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `262cf4c2396fd2306eafa1f98ad6570bf6e9d3c7` (2026-12-15T05:23:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102526 nós · 174873 arestas · 9072 comunidades · grafo do commit `8cbaf4ca`
+- 102526 nós · 174873 arestas · 9072 comunidades · grafo do commit `262cf4c2`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5503), react (1410), lucide-react (1091), cn (1043), vitest (929), ref_node_fs (666), chat.ts (550), validation.ts (524), framer-motion (477), e2e-isolated-runtime.unit.mjs (463), useTalkXSegments.ts (429), useUserRole (407)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -439,7 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (32)
 - docs/DB-INVENTORY.md (31)
-- docs/talkx/ESTADOS.md (28)
+- docs/talkx/ESTADOS.md (27)
 - ESTADO.md (23)
 - docs/pendencias/_ordem.md (23)
 - scripts/automation.config.json (17)
@@ -450,8 +450,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/send-scheduled-report/index.test.ts (9)
 - supabase/functions/send-scheduled-report/index.ts (9)
 - scripts/db-audit/dashboard-rls-authorization.test.sh (8)
+- src/components/inbox/chat/ChatInputArea.tsx (8)
 - src/components/talkx/TalkXLiveMonitor.tsx (8)
-- src/components/team-chat/TeamChatPanel.tsx (8)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `262cf4c2` fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)
 - 2026-12-15 `8cbaf4ca` fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)
 - 2026-12-15 `ca40b17f` chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)
 - 2026-12-14 `3acb553d` fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `744af02d` docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)
 - 2026-12-13 `a2188152` feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)
 - 2026-12-13 `b78c711b` chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)
-- 2026-12-13 `7e05125e` feat(radar): jogadas vencedoras no cartão "Próximo passo" (#3918)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

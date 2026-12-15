@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8cbaf4ca006e7f02c6445aedf06b333c815fa5f5",
+  "commit": "262cf4c2396fd2306eafa1f98ad6570bf6e9d3c7",
   "branch": "main",
-  "data_commit": "2026-12-15T03:09:27Z",
+  "data_commit": "2026-12-15T05:23:12Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "262cf4c2",
+    "data": "2026-12-15",
+    "assunto": "fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)"
+   },
    {
     "sha": "8cbaf4ca",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "9cb528e2",
     "data": "2026-12-13",
     "assunto": "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)"
-   },
-   {
-    "sha": "ec45c846",
-    "data": "2026-12-12",
-    "assunto": "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)"
    }
   ],
   "arquivos_mudados_7d": 1383,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 880
+    "mudancas": 881
    },
    {
     "pasta": "src/components/talkx",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "ESTADO.md",
@@ -250,6 +250,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
     "mudancas": 8
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 7
    },
    {

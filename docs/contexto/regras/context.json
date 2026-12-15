@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8cbaf4ca006e7f02c6445aedf06b333c815fa5f5",
+  "sha": "262cf4c2396fd2306eafa1f98ad6570bf6e9d3c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 03:49 UTC",
+  "generated_at": "2026-12-15 06:18 UTC",
   "files_total": 15285,
   "code_files": 8765,
   "code_lines": 1324436
@@ -465670,10 +465670,20 @@
   }
  },
  "git": {
-  "sha": "8cbaf4ca006e7f02c6445aedf06b333c815fa5f5",
+  "sha": "262cf4c2396fd2306eafa1f98ad6570bf6e9d3c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "262cf4c2",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)",
+    "files": [
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/talkx/TalkXTemplateEditor.tsx"
+    ]
+   },
    {
     "sha": "8cbaf4ca",
     "date": "2026-12-15",
@@ -466092,22 +466102,11 @@
     "files": [
      "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql"
     ]
-   },
-   {
-    "sha": "5958e7b1",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(sla): autoria da primeira resposta vem do evento de atribuição do momento (#3787)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/ci/sla-autoria-evento.unit.mjs",
-     "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/automation.config.json",
+    "src/components/inbox/chat/ChatInputArea.tsx",
     3
    ],
    [
@@ -466131,7 +466130,7 @@
     2
    ],
    [
-    "src/components/inbox/chat/ChatInputArea.tsx",
+    "scripts/automation.config.json",
     2
    ],
    [
@@ -466145,6 +466144,10 @@
    [
     "src/components/team-chat/useTeamChatPanel.ts",
     2
+   ],
+   [
+    "src/components/talkx/TalkXTemplateEditor.tsx",
+    1
    ],
    [
     "docs/pendencias/avatar-gerado-por-ia-l22.md",
@@ -466180,10 +466183,6 @@
    ],
    [
     "docs/pendencias/checagens-de-lana-amento-no-servidor-x120.md",
-    1
-   ],
-   [
-    "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
     1
    ]
   ]
