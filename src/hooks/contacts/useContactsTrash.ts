@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  fetchContactsTrash, purgeContacts, restoreContacts, type ContactTrashRow,
+  fetchContactsTrash, restoreContacts, type ContactTrashRow,
 } from '@/services/contactTrash.service';
 
 export const CONTACTS_TRASH_KEY = 'contacts-trash';
@@ -29,8 +29,8 @@ export function useContactsTrash(search: string) {
 
 /**
  * Ações da lixeira. `onChanged` é o mesmo refetch do módulo Contatos: restaurar
- * devolve o contato à lista, expurgar apaga de vez — as duas pontas do cache
- * precisam saber.
+ * devolve o contato à lista. Não existe expurgar: a lixeira é histórico
+ * (AUD-ZAPP-04), o contato excluído fica guardado para sempre.
  */
 export function useContactsTrashActions(onChanged?: () => void) {
   const queryClient = useQueryClient();
