@@ -1,6 +1,6 @@
 # LGPD-2 — Exportação/portabilidade e exclusão a pedido do titular
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: NÃO IMPLEMENTADO (reverificado 12/12/2026 — confirmado)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.8 LGPD, backup, observabilidade e segurança operacional
 
@@ -38,3 +38,13 @@ Nenhuma registrada.
 
 - Função de exportação + SLA 15 dias
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+Confirmado por evidência negativa explícita, não por ausência de busca:
+
+- `supabase/functions` não tem nenhuma função de LGPD/exportação (`ls | grep -i "lgpd|export|titular"`: zero).
+- `grep` por `portabilidade`, `direito_do_titular` e `exportar_dados` em `supabase/functions` e `supabase/migrations`: zero resultados.
+- O que existe é retenção automática por prazo (LGPD-1, `supabase/migrations/20261204200000_lgpd1_gatilho_aceita_expurgo.sql`, anonimização com tombstone), que **não** atende pedido de titular.
+
+**Falta**: função que exporte os dados de um contato (JSON), caminho de exclusão a pedido e trilha de auditoria com SLA de 15 dias.
