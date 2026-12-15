@@ -46,20 +46,34 @@ if sed -n '/v_terminal boolean/,/);/p' "$migration" | grep -q "CRM_CONTACT_NOT_F
 fi
 pass "estatico: CRM_CONTACT_NOT_FOUND saiu da lista terminal"
 
-cid=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")
-trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
-for _ in $(seq 1 30); do docker exec "$cid" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
-docker exec "$cid" pg_isready -U postgres >/dev/null 2>&1 || fail "Postgres descartavel nao subiu"
+# O job do CI troca `docker` pelo docker-shim (E47), que so reconhece container
+# nomeado; sem nome o comando cai no docker real, onde a imagem pode faltar.
+if [[ -n "${DOCKER_SHIM_STATE_DIR:-}" ]]; then
+  container="crm_outbox_cadastro_$$"
+  docker run -d --name "$container" -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image" >/dev/null \
+    || fail "container descartavel nao criado"
+else
+  container=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")
+fi
+trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+# `pg_isready` responde durante o restart do entrypoint (initdb -> shutdown ->
+# start); a consulta real e o sinal de que o banco aceita conexao.
+pronto=0
+for _ in $(seq 1 60); do
+  if docker exec "$container" psql -U postgres -d t -q -t -c 'select 1' >/dev/null 2>&1; then pronto=1; break; fi
+  sleep 1
+done
+[[ "$pronto" == "1" ]] || fail "Postgres descartavel nao subiu"
 
 sql() {
   local db="$1"; shift
   if [[ $# -gt 0 ]]; then
-    docker exec -i "$cid" psql -U postgres -d "$db" -v ON_ERROR_STOP=1 -tAq -c "$*"
+    docker exec -i "$container" psql -U postgres -d "$db" -v ON_ERROR_STOP=1 -tAq -c "$*"
   else
-    docker exec -i "$cid" psql -U postgres -d "$db" -v ON_ERROR_STOP=1 -tAq
+    docker exec -i "$container" psql -U postgres -d "$db" -v ON_ERROR_STOP=1 -tAq
   fi
 }
-apply() { docker exec -i "$cid" psql -U postgres -d "$1" -v ON_ERROR_STOP=1 -q < "$2"; }
+apply() { docker exec -i "$container" psql -U postgres -d "$1" -v ON_ERROR_STOP=1 -q < "$2"; }
 
 # Schema minimo com as constraints reais que a funcao respeita.
 schema() {
@@ -169,7 +183,7 @@ eq "$(sql t "select count(*) from public.crm_sync_outbox where status = 'dead_le
 
 # ---------- MUTACAO ----------
 echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
-docker exec "$cid" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qc "create database tm" >/dev/null
+docker exec "$container" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qc "create database tm" >/dev/null
 mkdir -p /tmp/crm-outbox-mut
 mut=/tmp/crm-outbox-mut/migration.sql
 sed "/v_cadastro boolean/s/'CRM_CONTACT_PENDING'/'MOTIVO_NAO_RECUPERAVEL'/" "$migration" > "$mut"
