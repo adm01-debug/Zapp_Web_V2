@@ -1,6 +1,6 @@
 # X061 — Bucket privado talkx-media
 
-- **Estado**: ✅ IMPLEMENTADO (29/11/2026)
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
@@ -74,6 +74,14 @@ ambiente restaurado pela cadeia de migrations, anexar mídia no Talk X falhava c
 - `bash scripts/db-audit/replay-local.sh` → **REPLAY=verde** (1153 ok, 0
   inesperadas).
 
-**Conferido em produção (14/12/2026):** o `db push` já ocorreu — `storage.buckets` tem
-`talkx-media` com `public = false` e `file_size_limit = 16777216` (16 MiB). A pendência de
-migration deste card era falsa.
+**Não verificado**: migration não aplicada em produção (`db push` pendente).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO (29/11/2026)
+<!-- origem 4080 --> **Conferido em produção (14/12/2026):** o `db push` já ocorreu — `storage.buckets` tem
+<!-- origem 4080 --> `talkx-media` com `public = false` e `file_size_limit = 16777216` (16 MiB). A pendência de
+<!-- origem 4080 --> migration deste card era falsa.

@@ -1,6 +1,6 @@
 # F76 — Bloco de texto com contador/validação
 
-- **Estado**: ✅ IMPLEMENTADO (05/12/2026) — PR #3632.
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO (05/12/2026) — PR #3632.
   - A mensagem do Multiplix (`src/components/multiplix/MultiplixView.tsx`, região 02) trocou o `<Textarea>` cru pelo
     `TalkXMessageEditor`: contador `usados/limite`, aviso "N acima do limite" e aviso de variável desconhecida ao digitar
     (conhecidas: `{{empresa}}`, `{{saudacao}}`, `{{data}}`, `{{data_atual}}`).
@@ -70,3 +70,10 @@ Nenhuma registrada.
 - Coberto por `src/components/talkx/__tests__/TalkXMessageEditor.test.tsx`.
 
 ~~Nada a fazer neste item.~~ (ver correção acima)
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO (05/12/2026) — PR #3632.
