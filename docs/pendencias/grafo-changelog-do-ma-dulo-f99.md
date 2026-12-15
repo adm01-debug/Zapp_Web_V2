@@ -51,4 +51,4 @@ O arquivo existe e esta registrado por teste:
   padrao, entao o card esta satisfeito como os demais modulos.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Estado**: PARCIAL

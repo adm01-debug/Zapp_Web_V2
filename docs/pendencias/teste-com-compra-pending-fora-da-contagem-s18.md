@@ -1,6 +1,6 @@
 # S18 — Teste com compra pending fora da contagem
 
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
+- **Estado**: PARCIAL
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.4 SalesView + Journey 50 (02/10)
 
@@ -17,22 +17,6 @@ Teste com compra pending fora da contagem.
 - **Existe hoje** (evidência da auditoria): idem
 - **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
-
-## Conferência de 13/12/2026 (fechado)
-
-A contagem já filtrava `status === 'open'` em `src/hooks/crm/useContactCrm360.ts:73`
-(`openDeals`), e `resumo.emAberto` deriva de `openDeals.length` — o buraco era só a
-ausência de um caso que exercitasse o filtro com `pending`.
-
-Caso adicionado em `src/hooks/crm/__tests__/useContactCrm360.test.ts` ("S18: deal com
-status pending não infla propostas nem emAberto"): 1 deal `pending` de R$ 5.000 →
-`resumo {propostas: 0, emAberto: 0}`, `pipeline.propostas {total: 0, count: 0}`,
-`currentDeal` e `currentStage` nulos.
-
-**Prova de que morde**: trocando o filtro para `status !== 'lost'` o caso reprova
-(`expected { propostas: 1, emAberto: 1 } to deeply equal { propostas: 0, emAberto: 0 }`);
-restaurado `=== 'open'`, verde 5/5. Suíte relacionada verde: `useContactCrm360` (5) +
-`SalesViewTab` (5) + `JourneyExportacao` (7) = 17/17.
 
 ## Camadas afetadas
 
@@ -54,6 +38,3 @@ Nenhuma registrada.
 
 - Contrato completo
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-
-<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL

@@ -57,8 +57,12 @@ Banco local
   acontece pelo botão na tela (admin/supervisor).
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL
-<!-- origem 3973 --> - **Estado**: IMPLEMENTADO (UI, RPC e migration aplicadas; conferido em produção 14/12/2026)
-<!-- origem 3973 --> ## Conferência em produção (14/12/2026)
-<!-- origem 3973 --> - `public.contacts_trash`, `public.restore_contacts` e `public.contact_trash_purge_after`
-<!-- origem 3973 -->   **existem** em produção (`pg_proc`, consultado em 14/12/2026).
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3970 --> - **Estado**: IMPLEMENTADO (UI e RPC prontas; migration aguardando a fila de banco)
+<!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO (UI e RPC prontas; migration aguardando a fila de banco)
+<!-- origem 3977 --> ## Conferencia de 13/12/2026
+<!-- origem 3977 --> Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+<!-- origem 4080 --> - **Estado**: IMPLEMENTADO (UI, RPC e migration aplicadas; conferido em produção 14/12/2026)
+<!-- origem 4080 --> ## Conferência em produção (14/12/2026)
+<!-- origem 4080 --> - `public.contacts_trash`, `public.restore_contacts` e `public.contact_trash_purge_after`
+<!-- origem 4080 -->   **existem** em produção (`pg_proc`, consultado em 14/12/2026).
