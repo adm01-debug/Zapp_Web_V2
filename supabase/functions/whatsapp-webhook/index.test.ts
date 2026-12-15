@@ -26,6 +26,7 @@
 
 import { assert, assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { handleWhatsappWebhook } from "./index.ts";
+import { limparDedupe } from "../_shared/pode-fechar.ts";
 
 Deno.test("verificação GET da Meta aceita só o token correto e devolve o challenge", async () => {
   await withEnv({ WHATSAPP_VERIFY_TOKEN: "token-de-teste" }, async () => {
@@ -571,4 +572,62 @@ Deno.test("(i) contato sem profile.name (ou sem profile) não descarta o lote: a
       }
     });
   }
+});
+
+// ---------------------------------------------------------------------------
+// "pode fechar" -> aviso da formalizacao (TAREFA do coordenador, 14/12/2026)
+// ---------------------------------------------------------------------------
+const ENV_PODE_FECHAR = {
+  ...ENV,
+  CHAMPIONS_PODE_FECHAR_URL: "https://champions.local/pode-fechar",
+  CHAMPIONS_PODE_FECHAR_SECRET: "segredo-do-aviso",
+};
+
+const avisosDeFormalizacao = (calls: Chamada[]) =>
+  calls.filter((c) => c.method === "POST" && c.path === "/pode-fechar");
+
+Deno.test("(j) 'pode fechar' avisa o dono da formalizacao e ainda responde 200 se o aviso falhar", async () => {
+  await withEnv(ENV_PODE_FECHAR, async () => {
+    limparDedupe();
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+    try {
+      const envelope = envelopeInbound().replace("oi, tudo bem?", "pode fechar");
+      const res = await handleWhatsappWebhook(await postAssinado(envelope));
+      // O stub devolve 599 para a rota do Champions: mesmo assim a Meta recebe 200,
+      // porque a mensagem ja foi ingerida e o aviso e pos-processamento.
+      assertEquals(res.status, 200);
+      assertEquals((await res.json() as { ingested: number }).ingested, 1);
+
+      const avisos = avisosDeFormalizacao(db.calls);
+      assertEquals(avisos.length, 1, `esperava 1 aviso, vieram ${avisos.length}`);
+      const corpo = avisos[0].body as Record<string, unknown>;
+      assertEquals(corpo.evento, "venda.pode_fechar.v1");
+      assertEquals(corpo.telefone, "5511987654321");
+      assertEquals(corpo.nome, "Maria Silva");
+      assertEquals(corpo.texto, "pode fechar");
+      assertEquals(corpo.externalId, "wamid.INBOUND-1");
+      assertEquals(corpo.connectionId, CONN_ID);
+      assert(typeof corpo.recebidoEm === "string" && corpo.recebidoEm.length > 0);
+
+      // O aviso e adicional: a ingestao continua sendo a unica escrita obrigatoria.
+      assertEquals(rpcCalls(db.calls).length, 1);
+    } finally {
+      db.restore();
+    }
+  });
+});
+
+Deno.test("(k) negacao explicita do cliente nao avisa ninguem", async () => {
+  await withEnv(ENV_PODE_FECHAR, async () => {
+    limparDedupe();
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+    try {
+      const envelope = envelopeInbound().replace("oi, tudo bem?", "nao pode fechar ainda");
+      const res = await handleWhatsappWebhook(await postAssinado(envelope));
+      assertEquals(res.status, 200);
+      assertEquals(avisosDeFormalizacao(db.calls).length, 0);
+    } finally {
+      db.restore();
+    }
+  });
 });

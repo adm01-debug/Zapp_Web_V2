@@ -5,6 +5,7 @@ import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv, enforc
 import { verifyMetaWebhookSignature } from "../_shared/hmac-validation.ts";
 import { shouldUpdateStatus } from "../_shared/evolution-helpers.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
+import { avisarFormalizacao, detectarPodeFechar, type SinalPodeFechar } from "../_shared/pode-fechar.ts";
 
 const WhatsAppStatusSchema = z.object({
   id: z.string().max(500),
@@ -250,6 +251,41 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
               if (rpcError) {
                 log.error("ingest_inbound_message failed", { externalId: message.id, error: rpcError.message });
                 throw new Error(`ingest_inbound_message failed: ${rpcError.message}`);
+              }
+              // "Pode fechar" do cliente: avisa o dono da formalizacao (Champions)
+              // sem segurar a resposta da Meta. A mensagem ja foi ingerida acima,
+              // entao falha aqui nunca pode virar 500 — a Meta reenviaria o lote.
+              const gatilho = detectarPodeFechar(body);
+              if (gatilho) {
+                const sinal: SinalPodeFechar = {
+                  telefone: phone,
+                  nome: value.contacts?.[0]?.profile?.name ?? null,
+                  texto: body ?? "",
+                  externalId: message.id,
+                  connectionId,
+                  recebidoEm: timestampToIso(message.timestamp),
+                };
+                const aviso = avisarFormalizacao(sinal)
+                  .then((resultado) => {
+                    if (resultado.status === "falhou" || resultado.status === "desligado") {
+                      log.warn("pode-fechar: formalizacao nao avisada", {
+                        gatilho,
+                        externalId: message.id,
+                        status: resultado.status,
+                        http: resultado.http ?? null,
+                        motivo: resultado.motivo ?? null,
+                      });
+                    }
+                  })
+                  .catch((erro) => {
+                    log.error("pode-fechar: erro inesperado", {
+                      externalId: message.id,
+                      error: erro instanceof Error ? erro.message : String(erro),
+                    });
+                  });
+                const runtime = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime;
+                if (runtime?.waitUntil) runtime.waitUntil(aviso);
+                else await aviso;
               }
               ingested++;
             }
