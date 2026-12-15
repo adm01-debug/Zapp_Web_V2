@@ -172,12 +172,12 @@ echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
 docker exec "$cid" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qc "create database tm" >/dev/null
 mkdir -p /tmp/crm-outbox-mut
 mut=/tmp/crm-outbox-mut/migration.sql
-sed "s/'CRM_CONTACT_PENDING'//" "$migration" > "$mut"
+sed "/v_cadastro boolean/s/'CRM_CONTACT_PENDING'/'MOTIVO_NAO_RECUPERAVEL'/" "$migration" > "$mut"
 schema tm
 apply tm "$base"
 apply tm "$mut"
 fail_once tm "$B2" CRM_CONTACT_PENDING
-eq "$(state tm "$B2")" "dead_letter|1|0" "mutacao: sem o motivo na lista, o item volta a morrer (teste detecta)"
+eq "$(state tm "$B2")" "failed|1|0" "mutacao: sem o motivo na lista, a tentativa e consumida (teste detecta)"
 rm -rf /tmp/crm-outbox-mut
 
 echo
