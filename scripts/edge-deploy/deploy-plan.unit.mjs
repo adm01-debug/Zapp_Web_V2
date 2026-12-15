@@ -101,11 +101,12 @@ test('E57: o workflow tem dry_run, publica o plano antes do Deploy e nao escreve
 });
 
 test('15/12/2026: o Deploy publica SÓ o escopo, por --slug (nao por argumento posicional)', () => {
-  // Regressao do run 49546045212: `supabase functions deploy "$FN"` sem `--slug`
-  // fazia o CLI tratar o nome como DIRETORIO e publicar TODAS as funcoes. O escopo
-  // pedido ia junto, mas a attestation morria com "Remote function set mismatch".
-  assert.doesNotMatch(workflow, /supabase functions deploy "\$FN"/, 'argumento posicional de volta');
-  assert.match(workflow, /supabase functions deploy --slug \$SLUGS --project-ref/, 'o Deploy do escopo tem de usar --slug');
+  // Regressao do run 49546045212: o nome usado no Deploy era `inputs.function_name`
+  // (o slug do manifesto), nao o diretorio da funcao. Sem diretorio, o CLI publica
+  // TODAS as funcoes e a attestation morre com "Remote function set mismatch".
+  assert.doesNotMatch(workflow, /supabase functions deploy "\$FN"/, 'input do operador volta a nomear o Deploy');
+  assert.doesNotMatch(workflow, /functions deploy --slug/, 'o CLI nao aceita --slug');
+  assert.match(workflow, /supabase functions deploy \$SLUGS --project-ref/, 'o Deploy do escopo tem de usar os nomes do plano');
   const plano = montarPlano({ manifesto, remoto, escopo: 'talkx-send' });
   assert.deepEqual(plano.slugs, ['talkx-send'], 'o slug sai do entrypoint, nao da transformacao do nome');
   assert.deepEqual(montarPlano({ manifesto, remoto, escopo: '' }).slugs, ['talkx-send', 'chatbot-l1']);
