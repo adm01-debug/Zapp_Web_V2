@@ -94,3 +94,53 @@ $f$;
 
 REVOKE ALL ON FUNCTION public.archive_media_item(text, uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.archive_media_item(text, uuid) TO authenticated;
+
+-- O chat interno lista os audios meme por esta RPC: ela precisa esconder o que foi
+-- arquivado, senao o item "excluido" voltaria no proximo load.
+CREATE OR REPLACE FUNCTION public.fn_list_audio_memes_for_user(
+  p_category text DEFAULT NULL,
+  p_only_favs boolean DEFAULT false,
+  p_search text DEFAULT NULL
+)
+RETURNS TABLE (
+  id uuid,
+  name text,
+  audio_url text,
+  category text,
+  duration_seconds numeric,
+  use_count integer,
+  is_favorite boolean,
+  created_at timestamptz
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT
+    m.id,
+    m.name,
+    m.audio_url,
+    m.category,
+    m.duration_seconds,
+    m.use_count,
+    (f.id IS NOT NULL) AS is_favorite,
+    m.created_at
+  FROM public.audio_memes m
+  LEFT JOIN public.audio_meme_favorites f
+    ON f.meme_id = m.id AND f.user_id = auth.uid()
+  WHERE auth.uid() IS NOT NULL
+    AND m.archived_at IS NULL
+    AND (p_category IS NULL OR m.category = p_category)
+    AND (NOT p_only_favs OR f.id IS NOT NULL)
+    AND (
+      p_search IS NULL
+      OR p_search = ''
+      OR m.name ILIKE '%' || p_search || '%'
+      OR m.category ILIKE '%' || p_search || '%'
+    )
+  ORDER BY (f.id IS NOT NULL) DESC, m.use_count DESC, m.name ASC
+  LIMIT 1000;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.fn_list_audio_memes_for_user(text, boolean, text) TO authenticated;
