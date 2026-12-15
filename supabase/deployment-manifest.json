@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 96,
-    "source_file_count": 200,
+    "source_file_count": 201,
     "verify_jwt_true": 80,
     "verify_jwt_false": 16
   },
@@ -366,8 +366,8 @@
     },
     {
       "path": "supabase/functions/_shared/observability.ts",
-      "bytes": 11117,
-      "sha256": "616d504f1e8416ee08556c562a76ba2a7f547a9b18e2a2a9c64b986d2555a74a"
+      "bytes": 11490,
+      "sha256": "d83cbfd90cc776a92447af75abf1820c390b37831dbc44e77e387340e7452d36"
     },
     {
       "path": "supabase/functions/_shared/postgrest-filters.ts",
@@ -413,6 +413,11 @@
       "path": "supabase/functions/_shared/secure-random.ts",
       "bytes": 806,
       "sha256": "52eb1b2b3eb113c924c9d2dbd21d4c108c2e80a12dc19aee947dfdcb240ec8d3"
+    },
+    {
+      "path": "supabase/functions/_shared/sentry-transport.ts",
+      "bytes": 6774,
+      "sha256": "a9a09ab24049b24c85d27d06646f4cd767dba1051f89490eedea9d2b3f14532f"
     },
     {
       "path": "supabase/functions/_shared/ssrf.ts",
@@ -2457,7 +2462,7 @@
       "name": "health",
       "entrypoint": "supabase/functions/health/index.ts",
       "verify_jwt": true,
-      "source_sha256": "c53575fa012a80e6d29937cbff261a84ccf914e34ae00848a134cb63314002d0",
+      "source_sha256": "e1788c11fd910152088fb617dd02b83eeca39d84a6fb805c85b5deb03c7b15e4",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2465,6 +2470,7 @@
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/sentry-transport.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/health/index.ts"
       ]
@@ -2516,7 +2522,7 @@
       "name": "metrics",
       "entrypoint": "supabase/functions/metrics/index.ts",
       "verify_jwt": true,
-      "source_sha256": "a58631b2d8a56f38b4e5b3f1a188c3616ffcdecf473f850ee27ab914ba36ee23",
+      "source_sha256": "93a47215c63288c8d6af48e70b04225253383893f26816814b82e48041fabf81",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2524,6 +2530,7 @@
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/sentry-transport.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/metrics/index.ts"
       ]
@@ -2839,7 +2846,7 @@
       "name": "status",
       "entrypoint": "supabase/functions/status/index.ts",
       "verify_jwt": true,
-      "source_sha256": "79827dffa504da6768c5443c662c2da5cf26319f9921d855fa8d75865fe8d9cb",
+      "source_sha256": "301dcdcbc14b62fa09f65e8dae36f1909b399555d93b58ae91946972a39157ce",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2847,6 +2854,7 @@
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/sentry-transport.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/status/index.ts"
       ]
@@ -3155,5 +3163,5 @@
       ]
     }
   ],
-  "manifest_sha256": "6ae669eaac0231c97e53b6f641f6f1c54df519421dd8d2faeb93a2a875d1e355"
+  "manifest_sha256": "05c0efaa442f6c4c6a6fb1988d1c67d422696c8cf798cc4bbaa398c04ac8fe3b"
 }
