@@ -88,10 +88,9 @@ done
 eq "$(psql_q -c 'select count(*) from public.external_message_log' | tr -d ' ')" "0" "BLOCO A: nenhuma linha entrou"
 
 # --- BLOCO B - verde -----------------------------------------------------------
-docker cp "$migration" "$cid:/tmp/m.sql" >/dev/null
-docker exec "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 -f /tmp/m.sql >/dev/null
+docker exec -i "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
 pass "BLOCO B: migration aplicada"
-docker exec "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 -f /tmp/m.sql >/dev/null
+docker exec -i "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$migration" >/dev/null
 pass "BLOCO B: reaplicada (idempotente)"
 
 for p in promo_supply departamento_pessoal loggi_flow fator_x singu lalamove promo_finance; do
@@ -124,11 +123,10 @@ do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
 end $$;
 SQL
-docker cp "$base" "$cid:/tmp/base.sql" >/dev/null
-docker exec "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 -f /tmp/base.sql >/dev/null \
+docker exec -i "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 < "$base" >/dev/null \
   && pass "BLOCO C: base (20261214120000) aplicada" \
   || fail "BLOCO C: base nao aplicou no ambiente zerado"
-docker exec "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 -f /tmp/base.sql >/dev/null \
+docker exec -i "$cid" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 < "$base" >/dev/null \
   && pass "BLOCO C: base reaplicada sem quebrar (policies idempotentes)" \
   || fail "BLOCO C: reaplicar a base quebra em policy ja existente"
 eq "$(docker exec -i "$cid" psql -U postgres -d t3 -q -t -c "select count(*) from pg_policies where schemaname='public' and policyname like 'external\\_%'" | tr -d ' ')" "8" "BLOCO C: 8 policies, sem duplicata depois do reapply"
@@ -141,8 +139,7 @@ docker exec -i "$cid" psql -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c 'cre
 docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 <<'SQL' >/dev/null
 create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
 SQL
-docker cp "$mut" "$cid:/tmp/mut.sql" >/dev/null
-docker exec "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 -f /tmp/mut.sql >/dev/null 2>&1 || true
+docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$mut" >/dev/null 2>&1 || true
 if docker exec -i "$cid" psql -U postgres -d t2 -q -c "insert into public.external_message_log(project,request_id) values ('loggi_flow','x')" >/dev/null 2>&1; then
   fail "MUTACAO: lista reduzida ainda aceitou loggi_flow - o contrato nao detecta a regressao"
 fi
