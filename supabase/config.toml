@@ -14,12 +14,6 @@ verify_jwt = false
 [functions.gmail-webhook]
 verify_jwt = false
 
-# zapp-notify: recado de maquina (outro sistema) ao colaborador ou ao grupo de
-# trabalho. Autenticacao propria por `x-zapp-notify-secret`, entao nao tem JWT
-# do Supabase para mandar — mesma classe dos webhooks acima.
-[functions.zapp-notify]
-verify_jwt = false
-
 [functions.gmail-cron-sync]
 verify_jwt = false
 
@@ -107,4 +101,10 @@ verify_jwt = true
 # (ai_usage_outbox_drain_cron_secret). Sem o header certo responde 401 e não
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
+verify_jwt = false
+
+# zapp-notify: recado de maquina (outro sistema) ao colaborador ou ao grupo de
+# trabalho. Autenticacao propria por `x-zapp-notify-secret`, entao nao tem JWT
+# do Supabase para mandar — mesma classe dos webhooks acima.
+[functions.zapp-notify]
 verify_jwt = false
