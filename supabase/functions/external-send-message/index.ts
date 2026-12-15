@@ -374,8 +374,9 @@ export async function sendThroughTransport(input: {
 
 async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response> {
   const { supabase, req } = ctx;
-  const project = parseProject(payload.project);
-  if (project === null) return errorResponse("project invalido", 400, req);
+  const alvo = await projetoDoPayload(payload, supabase, req);
+  if ("response" in alvo) return alvo.response;
+  const project = alvo.project;
 
   const audience = parseAudience(payload.audience) ?? "collaborator";
   const text = asString(payload.text, 4096);
@@ -853,8 +854,9 @@ async function upsertGroup(
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
-  const project = parseProject(payload.project);
-  if (project === null) return errorResponse("project invalido", 400, req);
+  const alvo = await projetoDoPayload(payload, supabase, req);
+  if ("response" in alvo) return alvo.response;
+  const project = alvo.project;
   const record = payload as Record<string, unknown>;
   const groupKey = asString(record.group_key, 80);
   const displayName = asString(record.display_name, 160);
@@ -885,8 +887,9 @@ async function listIdentities(
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
-  const project = parseProject(payload.project);
-  if (project === null) return errorResponse("project invalido", 400, req);
+  const alvo = await projetoDoPayload(payload, supabase, req);
+  if ("response" in alvo) return alvo.response;
+  const project = alvo.project;
 
   const [collaborators, groups] = await Promise.all([
     supabase
