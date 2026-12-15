@@ -54,8 +54,13 @@ Não há mais nada dependendo do dono neste item.
 
 ## Verificação byte-a-byte (histórico)
 
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
 
+## Conferência de 15/12/2026
+- Migration em main: `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` (PR #3713 merged).
+- Job `ce35-ops-alertas` no pg_cron a cada 10 min, criado só quando a extensão existe.
+- `scripts/db-audit/ce35-ops-alertas.test.sh` prova a função em Postgres descartável (`[OK] C-E35: alertas operacionais`).
+- **Nota**: PR #3713 mergeada (`444ab9a33b11`); a migration `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` está em `origin/main`.
 ## Camadas afetadas
 
 banco, functions, UI, jobs
@@ -91,3 +96,10 @@ dono (painel)
 <!-- origem main --> - Migration em main: `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` (PR #3713 merged).
 <!-- origem main --> - Job `ce35-ops-alertas` no pg_cron a cada 10 min, criado só quando a extensão existe.
 <!-- origem main --> - `scripts/db-audit/ce35-ops-alertas.test.sh` prova a função em Postgres descartável (`[OK] C-E35: alertas operacionais`).
+<!-- origem 3963 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3963 --> - **Falta**: (revisto 10/12/2026) Tentei as 3 lentes. (1) Está em main: confirmado — supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql está em origin/main (HEAD dee4d1fe92b5), chegou pelo PR #3713 (gh api repos/adm01-debug/Zapp_Web_V2/pulls/3713 → merged=true,…
+<!-- origem 3963 --> ### O que ainda depende do dono
+<!-- origem 3963 --> - Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4013 --> - **Estado**: ENTREGUE (revisto em 10/12/2026)
+<!-- origem 4013 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).

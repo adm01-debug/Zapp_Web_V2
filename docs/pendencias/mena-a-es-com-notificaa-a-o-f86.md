@@ -92,7 +92,6 @@ F47
 
 - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
 - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Pendência de produção (regra 8)**: a migration **não foi aplicada** em produção. Enquanto o dono não
 <!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO

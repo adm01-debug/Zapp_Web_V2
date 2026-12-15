@@ -38,3 +38,6 @@ Nenhuma registrada.
 
 - Versão original preservada
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - **Falta**: Modelo de dados + UI (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: messages só tem transcription/transcription_status/transcribed_at, nenhuma coluna/tabela de versão original ou correção; nenhuma UI de edição. Item-gêmeo sob o mesmo ID IA-123 (transcria-a-o-revisa-vel-ia123.md) pede escopo DIFERENTE e mais amplo (original+correções+timestamps) — decisão do dono sobre modelo de dados (histórico versionadoé), permissão (quem corrigeé) e UX (visível ao contato no WhatsApp ou só internoé), com risco explícito de perda de dado se mal desenhado.)

@@ -50,3 +50,8 @@ Nenhuma registrada.
 <!-- origem 3844 --> - **Falta**: Ficha do módulo
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 <!-- origem 3970 --> - **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Planejado**: Explicar e oferecer vínculo
+<!-- origem 3963 --> - **Existe hoje** (evidência da auditoria): Estado "não vinculado" + "Buscar no CRM" no sidebar do inbox
+<!-- origem 3963 --> - **Falta**: Ficha do módulo
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

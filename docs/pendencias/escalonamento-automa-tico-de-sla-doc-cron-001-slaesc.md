@@ -66,14 +66,15 @@ Nenhuma registrada.
 
 - ~~Aplicar a migration em produção e confirmar o job~~ — feito (job `sla-escalation-5min`, jobid 42, ativo).
 - Webhook n8n do critério de aceite **não** foi criado: a lista de notificações externas hoje é feita pela tabela `sla_alert_events` + preferências já existentes. Decidir se o escalonamento reusa esse mesmo canal (recomendado) antes de criar integração nova.
-
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO e aplicado (conferido em 01/12/2026: ledger `20261129120000`; job `sla-escalation-5min` rodando, 288/288 execuções com sucesso nas 24h)
 <!-- origem 4080 --> ## Aplicado em produção (12/12/2026)
 <!-- origem 4080 --> `20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
 <!-- origem 4080 --> MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
 <!-- origem 4080 --> `PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.
+## Aplicado em produção (12/12/2026)
+`20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
+MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
+`PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.

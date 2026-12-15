@@ -73,3 +73,12 @@ cliente) e um ensaio com um contato de teste — decisão de negócio, não de c
 <!-- origem main --> - As duas PRs citadas no card como "abertas" estão **MERGED**: #3761 e #3782.
 <!-- origem main --> - Substância em `origin/main`: `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql`, `supabase/functions/csat-dispatch/index.ts` (com `index.test.ts`), `src/components/csat/CSATDashboard.tsx` (com teste).
 <!-- origem main --> - `npx vitest run src/components/csat/__tests__/CSATDashboard.test.tsx` → 12/12 pass (15/12/2026).
+<!-- origem 3963 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<!-- origem 3963 --> - **Reverificado (09/12/2026)**: em `origin/main` só a captura da nota existe (`supabase/migrations/20261015210626_csat_pipeline.sql:115,185,255`: `claim_due_csat_surveys`, `fn_capture_csat_replies`, cron `csat-reply-capture-tick`) e a tela `src/components/settings/CSATAutoConfig.tsx` (`SettingsView.tsx:283`); nada agenda o convite ao encerrar a conversa nem envia a mensagem (nenhuma edge chama `claim_due_csat_surveys`).
+<!-- origem 3963 -->   O ciclo ponta a ponta (enfileirar, enviar e capturar) está em PR aberta (#3761 e #3782): não conta como entregue até o merge, o deploy e a verificação em produção. `csat_auto_config.is_enabled` continua dependendo do dono. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
+<!-- origem 4037 --> - **Estado**: IMPLEMENTADO (conferido em 15/12/2026)
+<!-- origem 4037 --> - **Falta**: — (conferido em 15/12/2026; nada pendente — ver "Conferência de 15/12/2026")
+<!-- origem 4037 --> ## Conferência de 15/12/2026
+<!-- origem 4037 --> - As duas PRs citadas no card como "abertas" estão **MERGED**: #3761 e #3782.
+<!-- origem 4037 --> - Substância em `origin/main`: `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql`, `supabase/functions/csat-dispatch/index.ts` (com `index.test.ts`), `src/components/csat/CSATDashboard.tsx` (com teste).
+<!-- origem 4037 --> - `npx vitest run src/components/csat/__tests__/CSATDashboard.test.tsx` → 12/12 pass (15/12/2026).

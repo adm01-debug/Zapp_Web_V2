@@ -1,6 +1,7 @@
 # X111 — Tela 03 com rota e breadcrumb
 
 - **Estado**: ENTREGUE em 13/12/2026
+- **Estado**: ENTREGUE (12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.10 Talk X — Fase 9 · Segmentos (X099–X117: 1 concluído, 18 pendentes)
 
@@ -13,10 +14,10 @@ Tela 03 com rota e breadcrumb.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Rota própria
-- **Existe hoje** (evidência da auditoria): Construtor inline em TalkXSegments.tsx
-- **Falta**: Rota
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Planejado**: Rota própria + breadcrumb do construtor de segmentos
+- **Existe hoje**: rota em `TalkXSegments.tsx:60` (`parseTalkXSegmentsRoute`), `:90,94` (`openBuilder`/`closeBuilder`), `:133,144` (sincronização com a URL) e `:267-281` (leitura/escrita dos parâmetros).
+- **Breadcrumb**: `TalkXView.tsx:642` (`ModuleBreadcrumb`) e `:661-663` (`ModuleHeader breadcrumb`); componente em `kit/primitives.tsx:46`.
+- **Verificação byte-a-byte**: feita em 12/12/2026 — o construtor deixou de ser inline: tem rota própria e trilha no cabeçalho; nada pendente.
 
 ## Implementação — 13/12/2026
 
@@ -55,3 +56,10 @@ Nenhuma registrada.
 <!-- origem 4080 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — o construtor deixou de ser inline: tem rota própria e trilha no cabeçalho; nada pendente.
 <!-- origem 4080 --> ## Histórico
 <!-- origem 4080 --> - **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
+## Histórico
+- **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Planejado**: Rota própria
+<!-- origem 3963 --> - **Existe hoje** (evidência da auditoria): Construtor inline em TalkXSegments.tsx
+<!-- origem 3963 --> - **Falta**: Rota
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
