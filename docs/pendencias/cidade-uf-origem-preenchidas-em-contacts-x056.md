@@ -59,9 +59,7 @@ X037–X040
 - **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
 
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: IMPLEMENTADO
 <!-- origem 4080 --> ## Promovido a produção (12/12/2026)

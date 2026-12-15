@@ -38,3 +38,7 @@ Nenhuma registrada.
 
 - salvar filtros; link direto
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> # SL-206 — Presets de filtros e deep link écontact=/émessage= na Inbox
+<!-- origem 4062 --> Presets de filtros e deep link écontact=/émessage= na Inbox.

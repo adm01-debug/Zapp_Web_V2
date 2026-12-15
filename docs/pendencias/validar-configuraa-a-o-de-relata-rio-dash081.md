@@ -46,3 +46,6 @@ Nenhuma registrada.
 <!-- origem 3844 --> - **Falta**: Validação no banco
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 <!-- origem 3970 --> - **Em andamento**: PR #3884 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Falta**: Validação no banco
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

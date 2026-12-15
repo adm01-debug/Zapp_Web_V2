@@ -60,8 +60,10 @@ Prova: `supabase/functions/ai-suggest-reply/index.test.ts` (bloco IA-019) ? hand
 provedor falsos: 23/23 casos verdes (`deno test`).
 
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: ? IMPLEMENTADO
+<!-- origem 4062 --> - **Estado**: é IMPLEMENTADO
+<!-- origem 4062 --> é a decisao de QUAL fonte de contexto entrava no prompt é foi entregue aqui:
+<!-- origem 4062 -->   serve de marca de privacidade é na tela ele significa "fixada no topo" (`ContactNotes.tsx:29`).
+<!-- origem 4062 --> Prova: `supabase/functions/ai-suggest-reply/index.test.ts` (bloco IA-019) é handler real, banco e

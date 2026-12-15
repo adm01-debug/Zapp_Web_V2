@@ -50,6 +50,12 @@ Nenhuma registrada.
 ## Verificação (13/12/2026)
 - `supabase/migrations/20260930300000_multiplix_guards_fail_closed.sql` existe na main;
 - `gh issue view 1267` → **CLOSED**.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4073 --> - **Estado**: ✅ ENTREGUE (13/12/2026 — migration na main + issue fechada)
+<!-- origem 4073 --> - **Falta**: nada — correção em migration e issue #1267 fechada
+<!-- origem 4073 --> ## Verificação (13/12/2026)
+<!-- origem 4073 --> - `supabase/migrations/20260930300000_multiplix_guards_fail_closed.sql` existe na main;
+<!-- origem 4073 --> - `gh issue view 1267` → **CLOSED**.

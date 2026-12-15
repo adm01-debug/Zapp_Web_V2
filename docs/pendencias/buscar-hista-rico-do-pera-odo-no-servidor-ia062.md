@@ -21,6 +21,11 @@ Buscar histórico do período no servidor.
 - **Falta**: (revisto 10/12/2026) As duas primeiras lentes resistiram (depois de corrigir um falso negativo por clone shallow): PR #3493 merged_at=2026-12-01T06:17:13Z, base=main, merge_commit 676f3154bf... — `git merge-base --is-ancestor` confirma SIM contra origin/main (HEAD atual dee4d1fe92, após `git fetch…
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
+## Conferência de 15/12/2026
+- PR #3493 mergeou em main (`merge_commit 676f3154bf`, `git merge-base --is-ancestor` = true).
+- Substância: `src/components/inbox/ai-tools/periodCutoff.ts`, `src/components/inbox/AIConversationAssistant.tsx:72` (o servidor é quem lê o histórico do período).
+- `npx vitest run src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx` → 8/8 pass, incluindo o `describe` "histórico do período no servidor (IA-062)" (15/12/2026).
+- **Nota**: PR #3493 mergeada (`676f3154bfdd`, `merged=true`), commit ancestral de `origin/main`.
 ## Camadas afetadas
 
 banco

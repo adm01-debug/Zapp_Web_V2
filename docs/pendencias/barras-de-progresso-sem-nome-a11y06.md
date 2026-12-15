@@ -53,3 +53,7 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - **Prova de hoje**: /home/user/Zapp_Web_V2/src/components/ui/progress.tsx:18-20 define nome acessível padrão (`const accessibleName = props['aria-label'] || props['aria-labelledby'] é {} : { 'aria-label': 'Progresso' }`) aplicado em :27 antes do spread de props; teste cobre o comportamento em /home/user/Zapp_Web_V2/src/components/ui/__tests__/progress.test.tsx:7-8 (`render(<Progress value={50} />)` → `screen.getByRole('progressbar', { name: 'Progresso' })`) e :26-28 para o caso indeterminado.
+<!-- origem 4062 --> conseguiu derrubá-la** (é voto(s), 0 refutação(ões)). Um item cujo componente

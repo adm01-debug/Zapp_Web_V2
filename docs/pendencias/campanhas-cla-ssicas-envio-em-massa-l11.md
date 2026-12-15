@@ -52,3 +52,6 @@ decisão de produto (manter só Talk X?)
 
 - FORGOTTEN #1, CSF 35; Talk X é outro subsistema
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> decisão de produto (manter só Talk Xé)

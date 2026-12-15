@@ -17,6 +17,12 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 > descreve lacuna real (F86 e TC-79: `notify_team_mentions` não existe em produção, autocomplete não
 > persiste o `profile_id`).
 
+> **Sincronização 18/12/2026:** 16 cards cujo veredito de outro agente havia ficado fora da
+> `main` foram recuperados da branch de origem (o card traz o `- **Estado**:` conferido e a
+> evidência no corpo; a `main` carregava o estado antigo da auditoria de 11/10). A coluna de estado
+> desta lista foi realinhada a esses cards. Recuperados: I-378, L-10, I-1265, I-1266, I-1267, I-382,
+> IA-069, X183, FASE1 e L6/L7/L9/L11/L20/L25/L30.
+
 1. [DASH-083](<cadeia-de-execua-a-o-dos-relata-rios-dash083.md>) — Cadeia de execução dos relatórios · **P0** · ✅ JÁ PRONTO
 2. [WA-00](<fazer-atender-ligaa-a-o-whatsapp-com-a-udio-no-s-wa00.md>) — Fazer/atender ligação WhatsApp com áudio no sistema · **P0** · NAO_INICIADO
 3. [WA-A](<caminho-a-a-meta-calling-api-recomendado-waa.md>) — Caminho A — Meta Calling API (recomendado) · **P0** · NAO_INICIADO
@@ -822,7 +828,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 800. [IA-057](<indicadores-de-saa-de-dos-provedores-ia057.md>) — Indicadores de saúde dos provedores · **P3** · PARCIAL
 801. [IA-061](<resumo-a-ana-lise-aprofundada-unificados-ia061.md>) — Resumo × análise aprofundada unificados · **P3** · PARCIAL
 802. [IA-064](<datas-e-sessa-es-padronizadas-ia064.md>) — Datas e sessões padronizadas · **P3** · PARCIAL
-803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · PARCIAL
+803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · ENTREGUE
 804. [IA-071](<modos-de-tom-harmonizados-ia071.md>) — Modos de tom harmonizados · **P3** · PARCIAL
 805. [IA-076](<selea-a-o-de-contexto-transparente-ia076.md>) — Seleção de contexto transparente · **P3** · ✅ ENTREGUE
 806. [IA-106](<contexto-correto-para-o-bot-ia106.md>) — Contexto correto para o bot · **P3** · ✅ ENTREGUE
@@ -859,7 +865,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 837. [DASH-081](<validar-configuraa-a-o-de-relata-rio-dash081.md>) — Validar configuração de relatório · **P3** · ✅ ENTREGUE
 838. [DASH-087](<endurecer-alteraa-a-es-dash087.md>) — Endurecer alterações · **P3** · ✅ ENTREGUE
 839. [DASH-095](<testes-de-concorra-ncia-realtime-dash095.md>) — Testes de concorrência/realtime · **P3** · PARCIAL
-840. [FASE1](<metas-delta-progresso-geral-sparklines-kebab-aa--fase1.md>) — Metas: delta "Progresso Geral", sparklines, kebab "Ações" · **P3** · PARCIAL
+840. [FASE1](<metas-delta-progresso-geral-sparklines-kebab-aa--fase1.md>) — Metas: delta "Progresso Geral", sparklines, kebab "Ações" · **P3** · IMPLEMENTADO
 841. [FASE3](<sla-deltas-no-prazo-total-fase3.md>) — SLA: deltas "No Prazo"/"Total" · **P3** · PARCIAL
 842. [RES-LIMPEZA](<componentes-sem-uso-reslimpeza.md>) — Componentes sem uso · **P3** · PARCIAL
 843. [E47](<web-vitals-reais-e47.md>) — Web Vitals reais · **P3** · ✅ ENTREGUE
@@ -1190,3 +1196,24 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 <!-- origem 3987 --> 932. [041](<economia-em-aba-oculta-preservar-rascunho-ensaio-041.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
 <!-- origem 3987 --> 933. [044](<economia-em-aba-oculta-preservar-rascunho-ensaio-044.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
 <!-- origem 3987 --> 934. [050](<economia-em-aba-oculta-preservar-rascunho-ensaio-050.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3963 --> 194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
+<!-- origem 3963 --> 803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · PARCIAL
+<!-- origem 3963 --> 840. [FASE1](<metas-delta-progresso-geral-sparklines-kebab-aa--fase1.md>) — Metas: delta "Progresso Geral", sparklines, kebab "Ações" · **P3** · PARCIAL
+<!-- origem 3963 --> 937. [L6](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+<!-- origem 3963 --> 938. [L7](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+<!-- origem 3963 --> 939. [L9](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+<!-- origem 3963 --> 940. [L11](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+<!-- origem 3963 --> 941. [L20](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+<!-- origem 3963 --> 942. [L25](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+<!-- origem 3963 --> 943. [L30](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+<!-- origem 3963 --> 1009. [L-10](<distribuia-a-o-automa-tica-por-user-settings-rou-l10.md>) — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout) · **P3** · DIVERGENTE
+<!-- origem 3963 --> 1014. [I-1265](<reaa-a-o-cross-team-no-team-chat-i1265.md>) — Reação cross-team no Team Chat · **P3** · DIVERGENTE
+<!-- origem 3963 --> 1015. [I-1266](<get-team-messages-page-quebrada-recursa-o-tcm-se-i1266.md>) — get_team_messages_page quebrada / recursão tcm_select_own · **P3** · DIVERGENTE
+<!-- origem 3963 --> 1016. [I-1267](<guards-multiplix-fail-open-i1267.md>) — Guards Multiplix fail-open · **P3** · DIVERGENTE
+<!-- origem 3963 --> 1017. [I-382](<status-por-fase-do-plano-talk-x-100-i382.md>) — Status por fase do plano Talk X 100 · **P3** · DIVERGENTE
+<!-- origem 3963 --> 1018. [I-378](<auto-delete-de-branch-pa-s-merge-i378.md>) — Auto-delete de branch pós-merge · **P3** · DIVERGENTE
+<!-- origem 4062 --> 97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · é IMPLEMENTADO
+<!-- origem 4062 --> 111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · é IMPLEMENTADO
+<!-- origem 4062 --> 146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · é IMPLEMENTADO
+<!-- origem 4062 --> 683. [SL-206](<presets-de-filtros-e-deep-link-contact-message-n-sl206.md>) — Presets de filtros e deep link écontact=/émessage= na Inbox · **P3** · NAO_INICIADO
+<!-- origem 4062 --> 1030. [F87](<push-a-abre-conversa-cid-na-url-f87.md>) — Push → abre conversa / écid= na URL · **P3** · BLOQUEADO

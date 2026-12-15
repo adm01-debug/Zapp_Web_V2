@@ -54,8 +54,13 @@ Não há mais nada dependendo do dono neste item.
 
 ## Verificação byte-a-byte (histórico)
 
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
 
+## Conferência de 15/12/2026
+- Migration em main: `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` (PR #3713 merged).
+- Job `ce35-ops-alertas` no pg_cron a cada 10 min, criado só quando a extensão existe.
+- `scripts/db-audit/ce35-ops-alertas.test.sh` prova a função em Postgres descartável (`[OK] C-E35: alertas operacionais`).
+- **Nota**: PR #3713 mergeada (`444ab9a33b11`); a migration `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` está em `origin/main`.
 ## Camadas afetadas
 
 banco, functions, UI, jobs

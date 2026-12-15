@@ -76,8 +76,7 @@ responde 10:30, respondemos 10:33 → espera média **7,5 min** (12 e 3), maior 
 os 12 min (e não 10) justamente para travar o erro de contar só do último par.
 
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO e publicado (conferido em 01/12/2026: `ai-conversation-analysis` v677 em produção contém `computeConversationTiming`)
+<!-- origem 4062 --> - `ConversationTurn` ganhou `created_até: string`.

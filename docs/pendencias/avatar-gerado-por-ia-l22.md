@@ -45,3 +45,6 @@ Nenhuma registrada.
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
 <!-- origem 3844 --> - **Falta**: corrigir doc
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Falta**: corrigir doc
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

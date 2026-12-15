@@ -24,6 +24,8 @@ Busca ⌘K do módulo.
   `src/hooks/integrations/__tests__/useTalkXCommandItems.test.ts` (campanha grava `?campaign=`, segmento grava
   `?segment=` + `?tab=segments`).
 - **Verificação byte-a-byte**: feita em 12/12/2026 — a rota é gravada ANTES da troca de módulo e os parâmetros concorrentes são removidos (`segment`, `mode`, `template`, `ttab`), que era o defeito real de abrir o módulo em vez do item.
+- **Falta**: Abrir campanha/segmento/template direto
+- **Verificação byte-a-byte**: feita em 12/12/2026 — `useTalkXCommandItems.ts:25` (`openTalkXItem`) grava o endereço do item antes de trocar de módulo e dispara `popstate` quando o Talk X já está aberto. Campanha: `:98-99` (`replaceTalkXRoute({ campaignId })`, limpando `segment/mode/template/ttab` obsoletos). Segmento: `:119-120` e template: `:137-138` (`replaceTalkXOpenRoute`). O item certo abre direto, sem passar pela Visão geral.
 
 ## Camadas afetadas
 

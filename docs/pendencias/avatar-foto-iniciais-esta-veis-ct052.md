@@ -24,6 +24,10 @@ Avatar foto/iniciais estáveis.
   (`getInitials`) também são as mesmas funções em todas as telas.
 - **Ressalva de produto**: o retrato grande do contato (`ContactPortrait`) usa fundo neutro de propósito (proteção de tela RD-006: nunca fundo derivado de dado pessoal). Não é falta de cor estável, é decisão registrada no componente.
 - **Verificação byte-a-byte**: feita em 12/12/2026 — `getAvatarColor` é puro e determinístico (mesmo nome → mesmo índice de paleta); não há `Math.random` nem cor por posição de lista em nenhum dos consumidores.
+- **Planejado**: Cor estável por pessoa
+- **Existe hoje**: `src/lib/avatar-colors.ts:11-28` — paleta de 8 pares `bg`/`text` e `hashName` (hash de 32 bits do nome) com `getAvatarColor(name)` escolhendo `hash % PALETTES.length`; `getInitials` (:30-39) devolve iniciais estáveis.
+- **Uso real**: 18 componentes consomem `getAvatarColor`/`getInitials` (ex.: `ContactCompareDialog.tsx:12,103`, `ContactMapView.tsx:9,205`, `ContactNotes.tsx:16,328`, `ContactPortrait.tsx:2`).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — a mesma pessoa recebe sempre a mesma cor, em qualquer tela; nada pendente.
 
 ## Camadas afetadas
 
