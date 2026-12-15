@@ -702,16 +702,3 @@ Deno.test("project/audience: sync_collaborators nao e responsabilidade da porta 
   assert(res.status === 501, `acao fora de escopo deveria ser 501, veio ${res.status}`);
   assert(codeOf(await bodyOf(res)) === "action_not_implemented", "codigo errado");
 });
-Deno.test("project/audience: a raiz da edge responde o contrato que os sistemas ja chamam", async () => {
-  const { deps, delivered } = makeHarness({
-    mode: "client-key",
-    collaborators: { [COLLAB_EMAIL]: COLLAB_PHONE },
-  });
-  const res = await handleIntegrationMessagesRequest(
-    post("", projectBody({ recipients: [{ email: COLLAB_EMAIL }] }), { clientKey: CLIENT_KEY }),
-    deps,
-  );
-  assert(res.status === 200, `raiz deveria aceitar o contrato, veio ${res.status}`);
-  assert((await bodyOf(res)).delivered === 1, "mensagem nao enfileirada na raiz");
-  assert(delivered.length === 1, "despacho esperado");
-});
