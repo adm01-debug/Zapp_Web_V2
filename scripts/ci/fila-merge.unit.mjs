@@ -243,3 +243,21 @@ test('erroTransitorio NAO retenta erro permanente nem numero solto', () => {
   assert.equal(erroTransitorio(''), false);
   assert.equal(erroTransitorio(undefined), false);
 });
+
+test('5xx de borda do GitHub e transitorio e merece retry', () => {
+  // Regressao real: em 13/12/2026 o job "Auto Update PR Branches" morreu com
+  // `HTTP 502: 502 Bad Gateway` no meio do `gh pr list` (run 49247429366) e a
+  // fila parou de atualizar qualquer branch. Em 15/12/2026 foi o 504 com 168 PRs.
+  assert.equal(erroTransitorio('HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n'), true);
+  assert.equal(erroTransitorio('HTTP 500: Internal Server Error'), true);
+  assert.equal(erroTransitorio('HTTP 503: Service Unavailable'), true);
+  assert.equal(erroTransitorio('HTTP 504: Gateway Timeout'), true);
+  assert.equal(erroTransitorio('read ECONNRESET'), true);
+});
+
+test('erro permanente nao entra em retry', () => {
+  assert.equal(erroTransitorio('HTTP 403: Resource not accessible by integration'), false);
+  assert.equal(erroTransitorio('HTTP 404: Not Found'), false);
+  assert.equal(erroTransitorio('HTTP 422: Validation Failed'), false);
+  assert.equal(erroTransitorio(''), false);
+});
