@@ -232,18 +232,44 @@ async function projetoDoPayload(
   if (catalogo.size === 0) {
     return { response: errorResponse("catalogo de projetos indisponivel", 503, req) };
   }
+  const decidido = projetoDaChave(payload, identity, catalogo);
+  if ("erro" in decidido) {
+    const status = decidido.erro === "projeto_divergente" ? 403 : 400;
+    return { response: errorResponse(decidido.erro, status, req) };
+  }
+  return { project: decidido.project };
+}
+
+/** Diferenca de slug valido x chave de outro sistema: 400 x 403. */
+export function projetoDaChave(
+  payload: SendPayload,
+  identity: SystemIdentity,
+  catalogo: ReadonlySet<string>,
+): { project: Project } | { erro: "projeto_divergente" | "projeto_invalido" } {
   if (identity.project !== null) {
     if (payload.project !== undefined) {
       const declarado = parseProject(payload.project, catalogo);
-      if (declarado !== identity.project) {
-        return { response: errorResponse("project nao corresponde a chave do sistema", 403, req) };
-      }
+      if (declarado !== identity.project) return { erro: "projeto_divergente" };
     }
     return { project: identity.project };
   }
   const project = parseProject(payload.project, catalogo);
-  if (project === null) return { response: errorResponse("project invalido", 400, req) };
+  if (project === null) return { erro: "projeto_invalido" };
   return { project };
+}
+
+/** Espelho do DP: destinatario por id/e-mail do colaborador, destino normalizado. */
+export function recipientFromMirror(
+  pedido: { ref: string; chave: "email" | "dp_colaborador_id"; valor: string },
+  linha: Record<string, unknown> | undefined,
+): { target: RecipientRow } | { rejected: { ref: string; code: string } } {
+  if (linha === undefined) return { rejected: { ref: pedido.ref, code: "colaborador_desconhecido" } };
+  const raw = asString(linha.wa_jid, 120) ?? asString(linha.phone_e164, 40);
+  const destination = raw === null ? null : destinationFor(raw);
+  if (destination === null) {
+    return { rejected: { ref: pedido.ref, code: "colaborador_sem_whatsapp" } };
+  }
+  return { target: { ref: pedido.ref, destination, instanceId: asString(linha.instance_id, 120) } };
 }
 
 export function parseAudience(value: unknown): Audience | null {
@@ -526,7 +552,7 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
       continue;
     }
 
-    const claim = await claimAttempt(supabase, {
+    const claim = await claimAttempt(claimTableFor(supabase), {
       request_id: requestId, project, audience, recipient_ref: target.ref,
       instance_id: instanceId,
       metadata: payload.metadata ?? null,
@@ -767,13 +793,9 @@ async function resolveCollaborators(
       rejected.push({ ref: pedido.ref, code: "colaborador_desconhecido" });
       continue;
     }
-    const raw = asString(linha.wa_jid, 120) ?? asString(linha.phone_e164, 40);
-    const destination = raw === null ? null : destinationFor(raw);
-    if (destination === null) {
-      rejected.push({ ref: pedido.ref, code: "colaborador_sem_whatsapp" });
-      continue;
-    }
-    targets.push({ ref: pedido.ref, destination, instanceId: asString(linha.instance_id, 120) });
+    const decidido = recipientFromMirror(pedido, linha);
+    if ("rejected" in decidido) rejected.push(decidido.rejected);
+    else targets.push(decidido.target);
   }
   return { targets, rejected };
 }
@@ -824,6 +846,53 @@ async function resolveGroups(
   return { targets, rejected };
 }
 
+export interface ErroDeBanco {
+  code?: string;
+  message: string;
+}
+
+/** O que o claim usa de `external_message_log`; o teste injeta um fake. */
+export interface ClaimTable {
+  insert(row: Record<string, unknown>): Promise<{
+    data: { id: string } | null;
+    error: ErroDeBanco | null;
+  }>;
+  read(
+    project: string,
+    requestId: string,
+    ref: string,
+  ): Promise<{ data: Record<string, unknown> | null; error: ErroDeBanco | null }>;
+  reopen(id: string, status: string): Promise<{ error: ErroDeBanco | null }>;
+}
+
+/** Claim real contra o banco; a logica de estado fica em `claimAttempt`. */
+function claimTableFor(supabase: SupabaseClient): ClaimTable {
+  return {
+    insert: (row) =>
+      supabase
+        .from("external_message_log")
+        .insert(row)
+        .select("id")
+        .single() as unknown as Promise<{ data: { id: string } | null; error: ErroDeBanco | null }>,
+    read: (project, requestId, ref) =>
+      supabase
+        .from("external_message_log")
+        .select("id,status,created_at")
+        .eq("project", project)
+        .eq("request_id", requestId)
+        .eq("recipient_ref", ref)
+        .maybeSingle() as unknown as Promise<Record<"data", Record<string, unknown> | null> & {
+          error: ErroDeBanco | null;
+        }>,
+    reopen: (id, status) =>
+      supabase
+        .from("external_message_log")
+        .update({ status: "sending", error_code: null, completed_at: null })
+        .eq("id", id)
+        .eq("status", status) as unknown as Promise<{ error: ErroDeBanco | null }>,
+  };
+}
+
 interface AttemptRow {
   request_id: string;
   project: Project;
@@ -850,28 +919,19 @@ const RETRY_SENDING_AFTER_MS = 5 * 60 * 1000;
  * `duplicate`, envio em curso responde `duplicate`, tentativa que FALHOU e
  * reaproveitada (o reenvio acontece). Erro de banco nao vira "ja enviado".
  */
-async function claimAttempt(
-  supabase: SupabaseClient,
+export async function claimAttempt(
+  table: ClaimTable,
   row: AttemptRow,
+  now = Date.now(),
 ): Promise<ClaimAttemptResult> {
-  const { data, error } = await supabase
-    .from("external_message_log")
-    .insert({ ...row, status: "sending", channel: "whatsapp" })
-    .select("id")
-    .single();
-  if (error === null) return { ok: true, claim: { ...row, id: String(data.id) } };
+  const { data, error } = await table.insert({ ...row, status: "sending", channel: "whatsapp" });
+  if (error === null) return { ok: true, claim: { ...row, id: String(data?.id ?? "") } };
   if (error.code !== "23505") {
     console.error("[external-send-message] claim falhou:", error.message);
     return { ok: false, reason: "error", message: error.message };
   }
 
-  const leitura = await supabase
-    .from("external_message_log")
-    .select("id,status,created_at")
-    .eq("project", row.project)
-    .eq("request_id", row.request_id)
-    .eq("recipient_ref", row.recipient_ref)
-    .maybeSingle();
+  const leitura = await table.read(row.project, row.request_id, row.recipient_ref);
   const atual = leitura.data as Record<string, unknown> | null;
   if (leitura.error !== null || atual === null) {
     console.error(
@@ -883,14 +943,10 @@ async function claimAttempt(
   const status = asString(atual.status, 20);
   if (status === "sent") return { ok: false, reason: "sent_before" };
   const criadoEm = Date.parse(String(atual.created_at));
-  const morta = Number.isFinite(criadoEm) && Date.now() - criadoEm > RETRY_SENDING_AFTER_MS;
+  const morta = Number.isFinite(criadoEm) && now - criadoEm > RETRY_SENDING_AFTER_MS;
   if (status === "sending" && !morta) return { ok: false, reason: "in_flight" };
 
-  const { error: reabre } = await supabase
-    .from("external_message_log")
-    .update({ status: "sending", error_code: null, completed_at: null })
-    .eq("id", String(atual.id))
-    .eq("status", status ?? "failed");
+  const { error: reabre } = await table.reopen(String(atual.id), status ?? "failed");
   if (reabre !== null) {
     console.error("[external-send-message] reabertura da tentativa falhou:", reabre.message);
     return { ok: false, reason: "error", message: reabre.message };
