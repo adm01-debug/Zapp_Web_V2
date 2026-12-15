@@ -1311,6 +1311,21 @@ export async function handleIncomingMessage(
     return INBOUND_OK;
   }
 
+  // IA-139: `ingest_inbound_message` grava content/message_type/media_url, mas nao
+  // tem parametro para o nome do arquivo nem para a legenda. Sem eles, um documento
+  // com legenda ("segue o boleto") fica so com o nome do arquivo e a legenda se
+  // perde para sempre - e e ela que a analise do periodo (conteudoDoTurno) usa.
+  // Melhor esforco: a mensagem ja esta gravada, falha aqui nao desfaz o ingest.
+  if (parsed.mediaFilename || parsed.caption) {
+    const { error: mediaMetaErr } = await supabase.from('messages').update({
+      media_filename: parsed.mediaFilename ?? null,
+      caption: parsed.caption ?? null,
+    }).eq('id', tx.message_id);
+    if (mediaMetaErr) {
+      console.warn('[INCOMING] media_filename/caption update failed:', mediaMetaErr.code, mediaMetaErr.message);
+    }
+  }
+
   // PK-09: carteira por regra no contato que CHEGA. A tela da carteira promete
   // "quando um novo contato chega, o sistema verifica as regras na ordem de
   // prioridade" — o gatilho BEFORE INSERT sozinho não cobria o caso: aqui a RPC
