@@ -38,3 +38,14 @@ Nenhuma registrada.
 
 - E70/E100
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+**Entregue.** O job existe de verdade em `.github/workflows/ci.yml:267` e o `CI Gate` depende dele (`:475`):
+
+- `deno check` de `supabase/functions/*/index.ts` (contrato de tipos de todas as edges) e `deno test` dos 263
+  arquivos `*.test.ts` do diretorio `supabase/functions`.
+- Rodado localmente com `deno 2.9.5` (o mesmo do job): **3044 passed, 0 failed, 3 ignored** apos o fix do limiter
+  local do `voice-changer` (PR #3974) e `deno check` exit 0.
+- O `it.fails`/flakiness que aparecia antes era interferencia de `rateLimitMap` entre casos do mesmo arquivo,
+  nao contrato quebrado.

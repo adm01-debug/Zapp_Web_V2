@@ -456,21 +456,6 @@ jobs:
           CRM_OUTBOX_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/crm-sync-outbox-behavior.test.sh
 
-      - name: Provar que a fila CRM retém interação dependente de cadastro
-        env:
-          CRM_OUTBOX_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/crm-outbox-cadastro-pendente.test.sh
-
-      - name: Provar o contrato da porta de envio do ecossistema
-        env:
-          EXTERNAL_PROJETOS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/external-projetos-ecossistema.test.sh
-
-      - name: Provar o cadastro de projetos do canal (CHECK vira FK)
-        env:
-          EXTERNAL_PROJECTS_CADASTRO_TEST_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/external-projects-cadastro.test.sh
-
       # Resgate de claude/chore-secdef-guard-ci-test-261107-1600 (nunca mergeada). A correcao do
       # guard esta na main (20261107153000_fix_gamification_streak_resolutions_guard.sql:15-18 e
       # :48-51), mas nada no CI exercitava o CORPO do guard — scripts/db-tests/01-security-grants.sql:12

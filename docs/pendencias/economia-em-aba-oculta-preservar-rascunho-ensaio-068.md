@@ -51,4 +51,4 @@ Os quatro pontos do card existem em `main` e foram conferidos no código:
 Nenhuma alteração de código foi necessária: os oito cards são duplicatas do mesmo achado da auditoria `06-inbox-arquivos-design.md` §3.6 e ficam fechados por esta verificação.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Estado**: PARCIAL

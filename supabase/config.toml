@@ -49,13 +49,6 @@ verify_jwt = true
 [functions.message-delivery]
 verify_jwt = true
 
-# Canal de mensagem dos outros sistemas Promo (Gifts, Champions, automacoes).
-# Quem chama e servidor-a-servidor com x-cron-secret (EXTERNAL_SEND_SECRET), sem
-# JWT de usuario; o gateway recusaria antes de a guarda interna rodar. A funcao
-# falha fechada (503) quando o segredo nao esta configurado e exige >=16 chars.
-[functions.external-send-message]
-verify_jwt = false
-
 # Gateway com autenticacao interna obrigatoria: JWT de usuario/service_role ou
 # x-cron-secret para o worker. verify_jwt=false permite o cron externo; a funcao
 # rejeita qualquer requisicao antes de consultar o CRM quando nenhum deles existe.
