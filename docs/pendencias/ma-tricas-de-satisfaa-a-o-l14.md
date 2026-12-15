@@ -1,7 +1,6 @@
 # L-14 — Métricas de satisfação
 
 - **Estado**: PARCIAL
-- **Em andamento**: PR #3879 + PR #3947 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.3 Satisfação (CSAT/NPS)
 

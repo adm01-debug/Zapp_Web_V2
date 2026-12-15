@@ -49,4 +49,4 @@ Crit?rio de aceite cumprido e conferido no c?digo de `origin/main`:
 - **Montado nas telas**: `TalkXLiveMonitor.tsx`, `TalkXCampaignPaused.tsx`, `TalkXPausedTabsPanel.tsx`, `TalkXCampaignReport.tsx`; testes `TalkXOperationalTimeline.test.tsx` e `talkxTimelineCopy.test.ts` citam X152.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Estado**: PARCIAL
