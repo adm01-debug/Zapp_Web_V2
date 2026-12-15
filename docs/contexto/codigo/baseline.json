@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ebfeb634eb08fe8002cb5de58fc7e6e53f64bce0",
+  "commit": "8a635d6d93c38ea1f43605af59c2a4f9b7175ed6",
   "branch": "main",
-  "data_commit": "2026-12-15T06:29:10Z",
+  "data_commit": "2026-12-15T07:43:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a635d6d",
+    "data": "2026-12-15",
+    "assunto": "chore(ledger): fecha E09, SL-006 e E83 com o run verde do e2e-logado na main (#4087)"
+   },
    {
     "sha": "ebfeb634",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "5d888a62",
     "data": "2026-12-13",
     "assunto": "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)"
-   },
-   {
-    "sha": "54f3b43e",
-    "data": "2026-12-13",
-    "assunto": "test(e2e): nomeia o componente no ruido de console do render (#3836)"
    }
   ],
-  "arquivos_mudados_7d": 1384,
+  "arquivos_mudados_7d": 1386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 578
+    "mudancas": 577
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "ESTADO.md",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
     "mudancas": 8
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "src/components/multiplix/MultiplixView.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
     "mudancas": 7
    },
    {

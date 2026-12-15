@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ebfeb634eb08fe8002cb5de58fc7e6e53f64bce0` (2026-12-15T06:29:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a635d6d93c38ea1f43605af59c2a4f9b7175ed6` (2026-12-15T07:43:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -431,15 +431,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102542 nós · 174889 arestas · 9246 comunidades · grafo do commit `ebfeb634`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), lucide-react (1411), react (1364), utils.ts (1339), TalkXSuppression.tsx (1197), vitest (887), DashboardView.tsx (633), cn (546), schemas.ts (529), validation.ts (512), ref_https (482), ref_node_fs (472)
+- 102546 nós · 174893 arestas · 9288 comunidades · grafo do commit `8a635d6d`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1455), lucide-react (1149), cn (1011), TalkXSuppression.tsx (964), vitest (927), utils.ts (904), ExternalProductManagement.tsx (791), chat.ts (740), ref_node_fs (705), validation.ts (566), ref_https (493)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (32)
-- docs/DB-INVENTORY.md (31)
-- docs/talkx/ESTADOS.md (26)
+- docs/DB-INVENTORY.md (30)
+- docs/talkx/ESTADOS.md (25)
 - ESTADO.md (23)
 - docs/pendencias/_ordem.md (23)
 - scripts/automation.config.json (17)
@@ -451,7 +451,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/send-scheduled-report/index.ts (9)
 - scripts/db-audit/dashboard-rls-authorization.test.sh (8)
 - src/components/inbox/chat/ChatInputArea.tsx (8)
-- src/components/talkx/TalkXLiveMonitor.tsx (8)
+- src/components/team-chat/TeamChatPanel.tsx (8)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `8a635d6d` chore(ledger): fecha E09, SL-006 e E83 com o run verde do e2e-logado na main (#4087)
 - 2026-12-15 `ebfeb634` docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)
 - 2026-12-15 `262cf4c2` fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)
 - 2026-12-15 `8cbaf4ca` fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `4b7fa4c0` docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)
 - 2026-12-14 `2c1c81d3` feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)
 - 2026-12-13 `744af02d` docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)
-- 2026-12-13 `a2188152` feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
