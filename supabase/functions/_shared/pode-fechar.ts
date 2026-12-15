@@ -3,23 +3,23 @@
  *
  * Regra de negocio (CONTRATO do coordenador, mural 14/12/2026 20:22, revisado em
  * 15/12/2026 01:17): venda fechada e SEMPRE por e-mail, e quem formaliza e o
- * Champions ? dono do pedido e do e-mail de formalizacao. O Zapp e o canal onde o
+ * Champions — dono do pedido e do e-mail de formalizacao. O Zapp e o canal onde o
  * cliente responde "pode fechar"; ele NAO formaliza, NAO cria pedido e NAO envia
  * e-mail ao cliente (trava K7 do manual). O papel desta rotina e so: detectar o
  * sinal na entrada e emitir o FATO na outbox de eventos, para o dono da carteira
  * criar a TAREFA do vendedor responsavel e reenviar o e-mail de formalizacao.
  *
  * Por que outbox e nao POST direto (CORRIGIR de 15/12 01:17): aviso entre sistemas
- * e EVENTO DO KIT ? grava na outbox generica (`public.outbox_events`), com
+ * e EVENTO DO KIT — grava na outbox generica (`public.outbox_events`), com
  * envelope, assinatura HMAC e idempotencia por `(origem, event_id)`. O despachante
  * entrega, tenta de novo e morre na dead-letter; uma chamada HTTP com segredo
  * proprio (`x-zapp-secret`) e contrato fora do registro nao tinha entrega garantida
- * nem retentativa ? se o Champions estivesse fora do ar, o sinal se perdia.
+ * nem retentativa — se o Champions estivesse fora do ar, o sinal se perdia.
  *
  * Falha aqui NUNCA pode derrubar a entrada da mensagem: a ingestao ja aconteceu e o
  * texto do cliente ja esta na conversa. Mas falha tambem NAO pode ser silencio
  * (CORRIGIR de 15/12, item 2): todo erro que impede o evento de existir grava uma
- * linha em `public.webhook_failures` ? dead-letter que a operacao ve na tela e
+ * linha em `public.webhook_failures` — dead-letter que a operacao ve na tela e
  * reprocessa. Sem `EVENTOS_HMAC_SECRET` nada e gravado (fail-closed: assinatura de
  * mentira e pior que nao gravar) e a dead-letter registra o motivo.
  *
@@ -31,7 +31,7 @@
 
 /**
  * Tipo do evento. PROPOSTO ao coordenador para registro no kit (mural
- * 16/12/2026): `cliente.sinalizou_fechamento` ? fato do cliente, verbo no
+ * 16/12/2026): `cliente.sinalizou_fechamento` — fato do cliente, verbo no
  * passado, sem prometer efeito (o Zapp nao formaliza). Ate o registro, o tipo
  * viaja no envelope e o `versao` acompanha a evolucao do `dados`.
  */
@@ -73,7 +73,7 @@ const NEGACOES: ReadonlyArray<RegExp> = [
 
 /**
  * Contexto que NAO e venda: `pode fechar a conta` fecha ticket de atendimento,
- * nao pedido. Sem esta guarda o vendedor seria acionado por engano ? foi o caso
+ * nao pedido. Sem esta guarda o vendedor seria acionado por engano — foi o caso
  * levantado no CORRIGIR de 15/12 01:17, item 4.
  */
 const CONTEXTOS_NAO_VENDA: ReadonlyArray<RegExp> = [
@@ -130,7 +130,7 @@ export interface DepsAviso {
   segredo?: string | null;
 }
 
-/** Ultimo aviso aceito por telefone ? evita 3 eventos se o cliente repetir a frase. */
+/** Ultimo aviso aceito por telefone — evita 3 eventos se o cliente repetir a frase. */
 let ultimosAvisos = new Map<string, number>();
 
 export function limparDedupe(): void {
@@ -148,7 +148,7 @@ function lerEnv(nome: string): string | null {
 
 /**
  * Serializacao deterministica: chaves em ordem alfabetica (recursivo), arrays na
- * ordem, sem espacos. Objeto ciclico LANCA ? a assinatura cobre exatamente estes
+ * ordem, sem espacos. Objeto ciclico LANCA — a assinatura cobre exatamente estes
  * bytes e nao pode depender da ordem que o jsonb do banco escolher.
  */
 export function corpoCanonico(valor: unknown): string {
@@ -210,7 +210,7 @@ export async function chaveDoEvento(sinal: SinalPodeFechar): Promise<string> {
 /**
  * Envelope do kit (RB-004): `{ evento_id, tipo, versao, origem, ocorrido_em,
  * ids, dados }`. `ids` fica vazio porque a entrada do webhook ainda nao carrega
- * identificador universal do contato ? o telefone vai em `dados` e quem casa com
+ * identificador universal do contato — o telefone vai em `dados` e quem casa com
  * a carteira e o sistema dono (Singu/Champions).
  */
 export function montarEnvelope(
@@ -283,7 +283,7 @@ export async function registrarFalhaVisivel(opts: {
   motivo: string;
 }): Promise<boolean> {
   try {
-    const corpoDoPayload = corpoCanonico(montarEnvelope(opts.sinal, await chaveDoEvento(opts.sinal), "?"));
+    const corpoDoPayload = corpoCanonico(montarEnvelope(opts.sinal, await chaveDoEvento(opts.sinal), "nao_detectado"));
     const resposta = await opts.fetchImpl(`${opts.url}/rest/v1/webhook_failures`, {
       method: "POST",
       headers: { ...cabecalhosRest(opts.serviceRoleKey), Prefer: "return=minimal" },
@@ -322,7 +322,7 @@ export interface ResultadoAviso {
  * tenta gravar a dead-letter.
  *
  * So marca o dedupe quando a outbox confirma a gravacao (2xx ou conflito
- * ignorado) ? falha continua tentavel na proxima mensagem do mesmo cliente.
+ * ignorado) — falha continua tentavel na proxima mensagem do mesmo cliente.
  */
 export async function avisarFormalizacao(
   sinal: SinalPodeFechar,

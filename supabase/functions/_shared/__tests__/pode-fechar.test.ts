@@ -110,7 +110,7 @@ Deno.test("nao dispara em conversa comum nem em midia", () => {
 });
 
 Deno.test("normalizacao remove acento, pontuacao e espaco duplo", () => {
-  assertEquals(normalizarTexto("  J?   POSSO? fechar!! "), "ja posso fechar");
+  assertEquals(normalizarTexto("  JÁ   POSSO fechar!! "), "ja posso fechar");
   assertEquals(normalizarTexto("PODE-FECHAR"), "pode fechar");
 });
 

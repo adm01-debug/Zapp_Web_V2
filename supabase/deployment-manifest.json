@@ -371,8 +371,8 @@
     },
     {
       "path": "supabase/functions/_shared/pode-fechar.ts",
-      "bytes": 5607,
-      "sha256": "8c72739643633f13de500f4ef58de1e0535c82f9ed28430bdf987ec0031f4536"
+      "bytes": 15847,
+      "sha256": "836c08ca45a01a6c747dced56fc4c6f60445ee9e1c80e7a1ab88994977009773"
     },
     {
       "path": "supabase/functions/_shared/postgrest-filters.ts",
@@ -1016,8 +1016,8 @@
     },
     {
       "path": "supabase/functions/whatsapp-webhook/index.ts",
-      "bytes": 13998,
-      "sha256": "0215a865eafb56f2369c92d4c273c6c583b14281bbb9d9be89f92723613d06f6"
+      "bytes": 14570,
+      "sha256": "9f797c0dd9907a2c4bb778f9b90833cf3566fcd7e41aa0426eae7bb50971858b"
     }
   ],
   "functions": [
@@ -3141,7 +3141,7 @@
       "name": "whatsapp-webhook",
       "entrypoint": "supabase/functions/whatsapp-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "123ec4ba0b457afc7000c1bd36488153c768dcc55cb8ad6e64e541d66e11ffee",
+      "source_sha256": "1a293af97aa879ac66cde9ea767e56ef545688cdec035656ee11059a14e63127",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3161,5 +3161,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d6156d051253e77f550e56c5c166f50107ac2f3f19cd5d295320d97ba2ccbd68"
+  "manifest_sha256": "d7a181a058f351a2f35d70a383491e8a7bd0928bbac056de1f590dd84d641a92"
 }
