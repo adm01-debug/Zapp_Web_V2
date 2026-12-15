@@ -77,4 +77,16 @@ export default tseslint.config(
     plugins: { local: { rules: { "no-secret-compare": noSecretCompare } } },
     rules: { "local/no-secret-compare": "error" },
   },
+  {
+    // `src/vendor/**` e copia byte-exata de outro repositorio, travada por hash no
+    // `.promo-tarefas.lock` (scripts/check-promo-tarefas.mjs reprova qualquer edicao
+    // local). Corrigir divida de lint aqui exigiria falsificar o lock, entao as duas
+    // regras que a copia ja traz do repositorio-fonte ficam desligadas neste diretorio;
+    // a correcao sobe la e chega por `vendor-sync`, com novo lock.
+    files: ["src/vendor/**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+      "local/no-secret-compare": "off",
+    },
+  },
 );

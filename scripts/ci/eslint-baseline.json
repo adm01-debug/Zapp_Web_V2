@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "9.32.0",
-  "eslintConfigSha256": "1b0f91f2eabf8c2f6dfab3d38eb0bab8af66f642a404ef0d1b55b67f39e6c0c0",
+  "eslintConfigSha256": "deab30fe9e67367a547f8ae19846b898c0642b19d2945351f0981968da144ada",
   "files": [
     {
       "path": "e2e/skins-e2e.spec.ts",
@@ -1133,12 +1133,8 @@
       "sha256": "1169412a0fa30ef18aed892f26133a491bed97a3a78c4612925dc690a06c2122"
     },
     {
-      "path": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-      "sha256": "2879a8a360163d9e6ae550ec211d1e225c2e9724d675ff22781ea886098fa9fc"
-    },
-    {
-      "path": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
-      "sha256": "deec09d02b1bd513b43bd835c633f2bdcbaf6d0f6b0c395fe2c21a426aa67a0d"
+      "path": "src/vendor/promo-tarefas/adapters/supabaseConversationTasks.ts",
+      "sha256": "19b538ee59a41bde479bbe1a6923fae1a3394e26a63775ed878e3d7b55400d36"
     },
     {
       "path": "supabase/functions/_shared/ai-feature-flags.ts",
@@ -7717,60 +7713,32 @@
       "contextHash": "1a4178b5e26e59395602d695cec3276350618ccad10fd725467c45857ef3f061"
     },
     {
-      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-      "line": 272,
-      "column": 15,
-      "endLine": 272,
-      "endColumn": 26,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "6463e98815c00f371f5f401c02dcb748a8b4db719dcdd952a5f08824f63fcaf7",
-      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
-      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
+      "file": "src/vendor/promo-tarefas/adapters/supabaseConversationTasks.ts",
+      "line": 27,
+      "column": 3,
+      "endLine": 0,
+      "endColumn": 0,
+      "severity": 1,
+      "ruleId": null,
+      "messageId": null,
+      "message": "Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any').",
+      "spanHash": null,
+      "lineHash": "8a528046fa1f335c47c2fd155bc280e737d2cac63f778a483418ea4fe39e9bc8",
+      "contextHash": "aed3a371e739768b697c3d072a23b1749bc3dabe45fac07a4714b0e9fada7ac2"
     },
     {
-      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-      "line": 272,
-      "column": 39,
-      "endLine": 272,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "local/no-secret-compare",
-      "messageId": "noSecretCompare",
-      "message": "Comparação direta de credencial \"key\": use timingSafeStringEqual(_shared/cron-secret-auth.ts).",
-      "spanHash": "f6ee9e22dc8309dbb4971376052a989d3075fff902e9f7663b3af5ec76296d66",
-      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
-      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
-    },
-    {
-      "file": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
-      "line": 12,
-      "column": 18,
-      "endLine": 12,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "7f12dbec42f7f1ccf05c6ade9f604bec1310c4c8338652a8461cc0457b6ad869",
-      "contextHash": "0af577c09ddbf7022ee4844d3942e1bc2230be930a63ef2c2cd0d07845235503"
-    },
-    {
-      "file": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
-      "line": 43,
-      "column": 62,
-      "endLine": 43,
-      "endColumn": 65,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "771575065c9cfda8b845422aeaa3dbd144ac26cac6e5faa0fe06b6afb23fa209",
-      "contextHash": "796d0d7457ae271cfaabdb94642cab73df4e9f366540c8aebb0f63c125cfaa5f"
+      "file": "src/vendor/promo-tarefas/adapters/supabaseConversationTasks.ts",
+      "line": 29,
+      "column": 3,
+      "endLine": 0,
+      "endColumn": 0,
+      "severity": 1,
+      "ruleId": null,
+      "messageId": null,
+      "message": "Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any').",
+      "spanHash": null,
+      "lineHash": "8a528046fa1f335c47c2fd155bc280e737d2cac63f778a483418ea4fe39e9bc8",
+      "contextHash": "b4cd79ae8f2030af3c6b0c17fd2b5c1c32eec10f17a897b31c20927f53817cb4"
     },
     {
       "file": "supabase/functions/_shared/ai-feature-flags.ts",
