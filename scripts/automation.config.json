@@ -11280,6 +11280,21 @@
         "manual"
       ],
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
+    },
+    {
+      "id": "legacy-f2a987901277a416",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
