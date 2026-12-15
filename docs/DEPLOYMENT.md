@@ -166,6 +166,8 @@ GitHub → Actions → deploy-functions.yml → Run workflow (rollback ou opera�
 | `elevenlabs-tts` | Text-to-speech | `ELEVENLABS_API_KEY` |
 | `send-email` | Envio email | `RESEND_API_KEY` |
 | `gmail-oauth` | OAuth Gmail | `GMAIL_CLIENT_*` |
+| `eventos-inbox` | Recebedor do barramento (assinatura HMAC) | `PROMO_EVENTOS_WEBHOOK_SECRETS`, `PROMO_EVENTOS_CONTRATO`, `PROMO_EVENTOS_ENVELOPE`, `PROMO_EVENTOS_ASSINATURA` |
+| `eventos-despachante` | Entrega da outbox ao cron (1 min) | `PROMO_EVENTOS_CRON_SECRET`, `PROMO_EVENTOS_CHAMPIONS`, `PROMO_EVENTOS_GIFTS` |
 
 ### Configurar secrets
 

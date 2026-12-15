@@ -110,3 +110,15 @@ verify_jwt = false
 # e nao le a fila.
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
+
+# Barramento de eventos (kit promo-tarefas v0.19.17). Acrescentado no FIM do arquivo
+# de proposito: o guard docs-estado-registry-convention cita `supabase/config.toml:<linha>`
+# e qualquer insercao no meio desloca as ancoras das outras edges.
+# O inbox recebe webhook dos sistemas vizinhos (Champions, Gifts, Supply, Finance,
+# Estoki, DP) e autentica por HMAC (PROMO_EVENTOS_WEBHOOK_SECRETS); o despachante
+# e chamado pelo pg_cron e autentica por x-cron-secret (PROMO_EVENTOS_CRON_SECRET).
+[functions.eventos-inbox]
+verify_jwt = false
+
+[functions.eventos-despachante]
+verify_jwt = false
