@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-11-22`. 96 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-11-22`. 98 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -129,6 +129,7 @@ partir do código e falha quando:
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:79` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
+| `zapp-send` | D | `supabase/config.toml:119` |
 
 ## Órfãs (11) — GATE B
 
