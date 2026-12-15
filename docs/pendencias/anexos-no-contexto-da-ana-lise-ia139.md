@@ -1,12 +1,16 @@
 # IA-139 — Anexos no contexto da análise
 
-- **Estado**: PARCIAL (01/12/2026) — PR #3501. O código de enriquecimento existe, mas hoje quase não muda o que a IA recebe.
+- **Estado**: PARCIAL (18/12/2026) — itens 1 e 2 entregues; restam a transcrição automática e o texto de PDF.
   - Feito: quando a TELA manda as mensagens (filtro "qualquer data" ou sem contato), a análise de conversa (Visão) recebe a transcrição do áudio ("Áudio transcrito: …", até 1000 caracteres), o nome/legenda do documento e a legenda de imagem/vídeo, mascarados por `mascararParaIA` (`src/components/inbox/ai-tools/conteudoParaIA.ts`, ligado em `AIConversationAssistant.tsx` e `ChatToolPanels.tsx`). Orçamento agregado de 110000 caracteres: acima disso as mensagens enriquecidas voltam ao texto original, das mais antigas para as mais novas, para nenhuma conversa que hoje analisa receber 422.
-  - Por que não muda nada hoje (consulta somente leitura em `messages`, 01/12/2026): áudio com `transcription` = 0/4400 (4078 `failed`, 322 `pending`); documento com `media_filename` = 0/867; `caption` = 3 imagens no banco todo. Nenhuma edge de entrada (webhook Evolution) grava `media_filename` nem `caption` — só `message-delivery` os lê, no envio.
+  - **Feito em 18/12/2026** (itens 1 e 2 da lista abaixo):
+    - Item 1 — o recorte por período no servidor passou a enriquecer o contexto: `loadPeriodMessages` (`supabase/functions/_shared/ai-conversation-pipeline.ts`) lê `transcription`, `caption` e `media_filename` e aplica a MESMA regra do cliente (`supabase/functions/_shared/conteudo-para-ia.ts`), com a máscara de `redactDocumentos` por cima. Quando o enriquecimento não cabe no teto agregado de 120000 caracteres, a mensagem volta ao `content` original — conversa que hoje analisa não passa a ser cortada por causa do anexo.
+    - Item 2 — o webhook de entrada passou a gravar legenda e nome do arquivo: `parseMessageContent` (`supabase/functions/_shared/evolution-media.ts`) devolve `caption` e `mediaFilename` de imagem, vídeo, documento e `documentWithCaptionMessage`, e `handleIncomingMessage` (`supabase/functions/_shared/evolution-webhook-messages.ts`) grava em `messages.caption` / `messages.media_filename` logo depois do ingest. `content` continua com o fallback `[Imagem]`/`[Documento]`, então nada que lê só `content` mudou.
+  - **Cobertura**: `supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts` (12 casos: extração no parse, enriquecimento por tipo e o fallback do teto no recorte por período) + o teste de resposta interativa ajustado ao novo retorno do parse. 37 testes do webhook + 25 de contexto IA verdes; `deno check` limpo nos 4 arquivos.
+  - Por que ainda não muda nada observável: áudio com `transcription` = 0/4400 (4078 `failed`, 322 `pending`); documento com `media_filename` = 0/867 antes desta PR; `caption` = 3 imagens no banco todo. O item 2 passa a popular `caption`/`media_filename` nas mensagens NOVAS; as antigas continuam sem o dado.
   - Falta, em ordem:
-    1. Recorte por período no servidor (IA-062, padrão "7 dias" com contato): `loadPeriodMessages` em `supabase/functions/_shared/ai-conversation-pipeline.ts` lê só `content`; precisa ler `transcription`/`caption`/`media_filename` e aplicar o mesmo enriquecimento + máscara.
-    2. Webhook gravar `media_filename` e `caption` das mensagens recebidas (`supabase/functions/_shared/evolution-webhook-messages.ts`).
-    3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) — item próprio de transcrição.
+    1. ~~Recorte por período no servidor (IA-062)~~ — ENTREGUE em 18/12/2026 (ver acima).
+    2. ~~Webhook gravar `media_filename` e `caption`~~ — ENTREGUE em 18/12/2026 (ver acima).
+    3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) — item próprio de transcrição; é o que dá conteúdo ao áudio no contexto.
     4. Texto extraído de PDF/documento: não existe coluna em `messages` (exige coluna e pipeline novos — decisão do dono).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes

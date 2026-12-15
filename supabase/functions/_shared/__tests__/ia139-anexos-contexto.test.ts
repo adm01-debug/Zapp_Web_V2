@@ -125,6 +125,7 @@ Deno.test("IA-139: recorte por período mantém a conversa que já caiba no teto
       message_type: "text",
       created_at: `2026-12-18T1${i % 10}:00:00Z`,
     })),
+    { id: "g22", sender: "contact", content: "z".repeat(4000), message_type: "text", created_at: "2026-12-18T09:30:00Z" },
     {
       id: "m1",
       sender: "contact",
@@ -136,7 +137,7 @@ Deno.test("IA-139: recorte por período mantém a conversa que já caiba no teto
     },
   ];
   const turns = await loadPeriodMessages(clientComMensagens(rows), "c1", "2026-12-01T00:00:00Z");
-  assertEquals(turns.length, 24);
+  assertEquals(turns.length, 25);
   assertEquals(turns[0].content, "curto");
-  assertEquals(turns[1].content, grande);
+  assertEquals(turns[1].content, "z".repeat(4000));
 });
