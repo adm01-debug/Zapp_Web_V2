@@ -25,7 +25,6 @@
  */
 import { getCorsHeaders, requireEnv } from './validation.ts';
 import { timingSafeEqual } from './hmac-validation.ts';
-import { enviarEventoSentry } from './sentry-transport.ts';
 
 // ─── 034 · Correlation ID ──────────────────────────────────────────────────────
 
@@ -140,14 +139,6 @@ export function errorResponseWithRequestId(
   if (status >= 500) {
     console.error(JSON.stringify({ level: 'error', source: 'edge', status, msg: message }));
     body = 'Internal server error';
-    // Espelho externo (sl031/sl037): no-op sem `SENTRY_DSN`. Fire-and-forget para o
-    // envio nunca atrasar a resposta nem mascarar o erro que o cliente recebe.
-    void enviarEventoSentry({
-      level: 'error',
-      message,
-      tags: { source: 'edge', status: String(status) },
-      requestId,
-    });
   }
   return new Response(
     JSON.stringify({ error: body, requestId }),
