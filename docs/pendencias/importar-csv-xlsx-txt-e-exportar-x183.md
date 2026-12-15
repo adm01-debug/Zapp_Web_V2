@@ -1,6 +1,7 @@
 # X183 — Importar CSV/XLSX/TXT e exportar
 
 - **Estado**: PARCIAL (reverificado 10/12/2026 — falso negativo parcial da auditoria: import/export de CSV já existe desde o E53, PR #3747; gate de LGPD corrigido nesta sessão)
+- **Em andamento**: PR #3852 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.15 Talk X — Fase 14 · Supressão e Analytics (X176–X188: 0 concluídos)
 
