@@ -1,6 +1,6 @@
 # X057 — Vários segmentos por campanha
 
-- **Estado**: ? IMPLEMENTADO
+- **Estado**: ENTREGUE — ? IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
@@ -67,3 +67,10 @@ de campanhas (`src/hooks/integrations/useTalkX.ts:284`) passou a pedir o embed
 `talkx_campaign_segments(segment_id, position)` e `comSegmentIdsDoEmbed` (`useTalkX.ts:128`) deriva a lista
 na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids ?? ...`. Prova:
 `src/hooks/integrations/__tests__/useTalkX.segmentosDaCampanha.test.tsx`.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ? IMPLEMENTADO

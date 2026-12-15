@@ -1,6 +1,7 @@
 # E-05 — Game day / exercício de DR / restore provado
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3820 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.10 Engenharia (100 etapas Cline, REFACTORING_REPORT, ADRs, audit_report)
 

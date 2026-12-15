@@ -1,6 +1,6 @@
 # X151 — Ações por linha: conversa, reenviar, bloquear
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR <a abrir>
   - Reenviar (`retry_talkx_recipients`) e Bloquear (`talkx_block_recipient`) já existiam por linha em `src/components/talkx/tracking/TalkXRecipientRowActions.tsx`, ligados em `TalkXLiveMonitor.tsx`.
   - Corrigido "Abrir conversa": só disparava o evento `open-contact-chat` e, dentro do Talk X, a tela não mudava. Agora usa `openContactChat` (`src/lib/openContactChat.ts`), que leva ao inbox e reentrega o contato até a view montar.
   - Fora: ao voltar do inbox, o monitor do Talk X remonta e perde o filtro local (comportamento igual ao de Suppression/Multiplix). Não verificado em navegador com dado real.
@@ -41,3 +41,10 @@ X031
 
 - Botões por destinatário
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
