@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8362b7aff834aa9f75d6e4aeb167c930fad1f499",
+  "sha": "135f86d30013342bdb9bd3a8d8c1ff966580f185",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 14:58 UTC",
+  "generated_at": "2026-12-15 19:54 UTC",
   "files_total": 15301,
   "code_files": 8771,
-  "code_lines": 1325490
+  "code_lines": 1325724
  },
  "version": "1.3.2",
- "facts_hash": "0a0aaed1cdaa9863",
+ "facts_hash": "2123f0f0356d928e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -84574,7 +84574,7 @@
   {
    "module": "src/components",
    "files": 2499,
-   "lines": 421634,
+   "lines": 421868,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -176407,6 +176407,26 @@
    {
     "file": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
     "name": "sentimento desconhecido não inventa rótulo nem quebra a linha"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
+    "name": "HistoryTab — filtro e comparação (IA-069)"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
+    "name": "filtra pelo texto do resumo, tópico ou ponto-chave"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
+    "name": "filtra por departamento e volta para todos"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
+    "name": "compara duas análises marcadas mostrando os dois lados, sem gerar nova"
+   },
+   {
+    "file": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
+    "name": "marcar uma terceira mantém só duas na comparação"
    },
    {
     "file": "src/components/inbox/ai-tools/__tests__/ImageAnalysisPanel.test.tsx",
@@ -354419,7 +354439,7 @@
   },
   "src/components/inbox/ai-tools/HistoryTab.tsx": {
    "path": "src/components/inbox/ai-tools/HistoryTab.tsx",
-   "lines": 136,
+   "lines": 285,
    "exports": [
     "function HistoryTab"
    ]
@@ -354683,7 +354703,7 @@
   },
   "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx": {
    "path": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
-   "lines": 100,
+   "lines": 185,
    "is_test": true,
    "tests": [
     "HistoryTab (IA-026)",
@@ -354692,7 +354712,12 @@
     "mostra o vazio quando não há análises",
     "HistoryTab — rótulo do sentimento no histórico (C16)",
     "cada análise exibe o emoji do sentimento, não só o percentual",
-    "sentimento desconhecido não inventa rótulo nem quebra a linha"
+    "sentimento desconhecido não inventa rótulo nem quebra a linha",
+    "HistoryTab — filtro e comparação (IA-069)",
+    "filtra pelo texto do resumo, tópico ou ponto-chave",
+    "filtra por departamento e volta para todos",
+    "compara duas análises marcadas mostrando os dois lados, sem gerar nova",
+    "marcar uma terceira mantém só duas na comparação"
    ]
   },
   "src/components/inbox/ai-tools/__tests__/ImageAnalysisPanel.test.tsx": {
@@ -466604,10 +466629,21 @@
   }
  },
  "git": {
-  "sha": "8362b7aff834aa9f75d6e4aeb167c930fad1f499",
+  "sha": "135f86d30013342bdb9bd3a8d8c1ff966580f185",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "135f86d3",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)",
+    "files": [
+     "docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md",
+     "src/components/inbox/ai-tools/HistoryTab.tsx",
+     "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx"
+    ]
+   },
    {
     "sha": "8362b7af",
     "date": "2026-12-15",
@@ -467452,28 +467488,20 @@
      "src/components/inbox/tabs/JourneyTab.tsx",
      "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx"
     ]
-   },
-   {
-    "sha": "15c02820",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)",
-    "files": [
-     "src/components/copilot/RadarPhase9Panel.tsx",
-     "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
-     "src/components/inbox/chat/ChatInputArea.tsx",
-     "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/inbox/chat/ChatInputArea.tsx",
+    "docs/pendencias/_ordem.md",
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
-    3
+    "docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md",
+    2
+   ],
+   [
+    "src/components/inbox/chat/ChatInputArea.tsx",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -467541,10 +467569,6 @@
    ],
    [
     "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
-    2
-   ],
-   [
-    "docs/pendencias/avatar-gerado-por-ia-l22.md",
     2
    ]
   ]

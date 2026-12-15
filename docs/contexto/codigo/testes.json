@@ -9268,11 +9268,11 @@
   {
    "arquivo": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 185,
    "testa": [
     "src/components/inbox/ai-tools/HistoryTab.tsx"
    ],
-   "casos": 5
+   "casos": 9
   },
   {
    "arquivo": "src/components/inbox/ai-tools/__tests__/ImageAnalysisPanel.test.tsx",

@@ -3889,7 +3889,9 @@
    "src/components/inbox/SentimentIndicator.tsx",
    "src/components/inbox/ai-tools/analysisConfigs.ts",
    "src/components/inbox/ai-tools/analysisFreshness.ts",
-   "src/components/ui/badge.tsx"
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx"
   ],
   "src/components/inbox/ai-tools/ImageAnalysisPanel.tsx": [
    "src/components/ui/button.tsx",

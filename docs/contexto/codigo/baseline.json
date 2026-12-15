@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8362b7aff834aa9f75d6e4aeb167c930fad1f499",
+  "commit": "135f86d30013342bdb9bd3a8d8c1ff966580f185",
   "branch": "main",
-  "data_commit": "2026-12-15T14:51:55Z",
+  "data_commit": "2026-12-15T17:55:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "135f86d3",
+    "data": "2026-12-15",
+    "assunto": "feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)"
+   },
    {
     "sha": "8362b7af",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "b78c711b",
     "data": "2026-12-13",
     "assunto": "chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)"
-   },
-   {
-    "sha": "7e05125e",
-    "data": "2026-12-13",
-    "assunto": "feat(radar): jogadas vencedoras no cartão \"Próximo passo\" (#3918)"
    }
   ],
-  "arquivos_mudados_7d": 1639,
+  "arquivos_mudados_7d": 1151,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 882
+    "mudancas": 884
    },
    {
     "pasta": "src/components/talkx",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -230,11 +230,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 11
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
    {
@@ -255,10 +255,6 @@
    },
    {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 8
    },
    {
@@ -290,6 +286,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 6
    },
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15452,
   "arquivos_codigo": 5614,
-  "linhas_codigo": 1029518,
+  "linhas_codigo": 1029752,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -764,7 +764,7 @@
   },
   "src/components": {
    "arquivos": 2499,
-   "linhas": 421634
+   "linhas": 421868
   },
   "src/config": {
    "arquivos": 3,
