@@ -60,6 +60,13 @@ const META_MESSAGE_TYPES = new Set([
   'product', 'catalog',
 ]);
 
+/** Linha devolvida por `ingest_inbound_message` (setof). */
+interface IngestaoInbound {
+  message_id: string | null;
+  contact_id: string | null;
+  outcome: string | null;
+}
+
 // timestamp da Meta pode nao ser numerico: sem o guard, new Date(NaN) derrubava
 // o handler inteiro com 500 e perdia TODOS os eventos do lote.
 function timestampToIso(raw: string): string {
@@ -242,7 +249,9 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
               // body presente mas vazio/so espacos nao e nullish: cai no mesmo
               // placeholder da coluna NOT NULL.
               const body = message.text?.body;
-              const { error: rpcError } = await supabase.rpc('ingest_inbound_message', {
+              // O retorno do RPC traz `message_id` e `contact_id`: sao esses ids
+              // (nao o wamid) que alimentam o contrato `cliente.sinalizou_fechamento`.
+              const { data: ingerida, error: rpcError } = await supabase.rpc('ingest_inbound_message', {
                 p_connection_id: connectionId,
                 p_phone: phone,
                 p_push_name: value.contacts?.[0]?.profile?.name ?? null,
@@ -261,13 +270,28 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
               // reenviaria o lote), e o desfecho fica em pode_fechar_sinais — o sinal nao
               // some em silencio (K7: quem formaliza e o Champions; o Zapp so avisa).
               const gatilho = detectarPodeFechar(body);
-              if (gatilho) {
-                const sinal: SinalPodeFechar = {
-                  telefone: phone,
-                  nome: value.contacts?.[0]?.profile?.name ?? null,
-                  texto: body ?? "",
+              // RPC de `setof` volta como array; o supabase-js pode devolver objeto
+              // unico em clientes antigos, entao aceita as duas formas.
+              const linha = Array.isArray(ingerida)
+                ? (ingerida[0] as IngestaoInbound | undefined)
+                : (ingerida as IngestaoInbound | null);
+              const mensagemId = linha?.message_id ?? null;
+              const conversaId = linha?.contact_id ?? null;
+              if (gatilho && (!mensagemId || !conversaId)) {
+                // Sem os ids internos nao ha chave de negocio: a reentrega da Meta
+                // (outcome `duplicate`) cai aqui e nao republica — o evento da
+                // primeira entrega ja existe com `sinal:{message_id}`.
+                log.warn("pode-fechar: sem ids internos, sinal nao publicado", {
+                  gatilho,
                   externalId: message.id,
-                  connectionId,
+                  outcome: linha?.outcome ?? null,
+                });
+              }
+              if (gatilho && mensagemId && conversaId) {
+                const sinal: SinalPodeFechar = {
+                  mensagemId,
+                  conversaId,
+                  conexaoId: connectionId,
                   recebidoEm: timestampToIso(message.timestamp),
                 };
                 const publicacao = publicarSinalPodeFechar(
@@ -292,6 +316,8 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
                       .upsert(
                         {
                           external_id: message.id,
+                          mensagem_id: mensagemId,
+                          conversa_id: conversaId,
                           telefone: phone,
                           connection_id: connectionId,
                           gatilho,

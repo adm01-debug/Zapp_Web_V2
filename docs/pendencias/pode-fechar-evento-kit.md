@@ -36,7 +36,8 @@ A primeira versão (`origin/copilot/feat-pode-fechar-avisa-formalizacao-261215-0
 - `supabase/migrations/20261215021200_pode_fechar_sinais.sql` — trilha, view dos pendentes, RLS,
   revoke de `anon`/`authenticated`.
 - `supabase/functions/eventos-despachante/` + `_shared/promo-tarefas/` — vendorizado do kit
-  0.19.5 (`.promo-tarefas.lock`).
+  **0.19.8** (`.promo-tarefas.lock`), que ja traz o contrato
+  `cliente.sinalizou_fechamento@1` em `contratos.gerado.ts`.
 - `supabase/config.toml` — `[functions.eventos-despachante] verify_jwt = false`.
 - `docs/integracoes/pode-fechar-formalizacao.md` + `docs/DEPLOYMENT.md`.
 
@@ -48,8 +49,29 @@ A primeira versão (`origin/copilot/feat-pode-fechar-avisa-formalizacao-261215-0
   15 casaram os gatilhos, 1 condicional — 6,7% de falso positivo, tratado pela regra
   `CONDICIONAIS`.
 
-## Limites / próximo passo (outro repo)
+## Contrato do evento — fechado no kit 0.19.8
 
-Registrar `cliente.sinalizou_fechamento` em `contratos/registro.json` do kit (dono = Champions,
-destino = `tarefas-inbox`) e criar o JSON Schema `v1`. Sem isso o publish grava `sem_destino` e a
-falha aparece em `evento_fila_saude` — o fato não se perde.
+`cliente.sinalizou_fechamento@1` esta registrado no kit (`contratos/registro.json`: dono =
+`Zapp_Web_V2`, destino = `Promo_Champions_V2.1`, `chave_negocio = "sinal:{zapp_mensagem_id}"`), com
+schema em `contratos/eventos/cliente.sinalizou_fechamento/v1.json` (`additionalProperties: false`
+nos dois objetos).
+
+O ajuste que o outro chat do Zapp pediu no mural (15/12, 03:09) foi aplicado: o envelope saiu do
+formato interno antigo (`mensagem:{wamid}` + `texto`/`telefone`/`nome` em `p_dados` +
+`zapp_mensagem_external_id`/`zapp_telefone`) e passou a usar **ids internos**:
+
+- `p_chave_unica` = `sinal:{messages.id}`;
+- `p_dados` = `gatilho`, `recebido_em`, `canal` — so isso;
+- `p_ids` = `zapp_mensagem_id` (`messages.id`), `zapp_conversa_id` (`contacts.id`),
+  `zapp_conexao_id` (`whatsapp_connections.id`).
+
+Os ids vem do retorno de `ingest_inbound_message` (`message_id`, `contact_id`), que antes era
+descartado. Numa reentrega da Meta o RPC devolve `outcome = duplicate` sem ids: o sinal **nao** e
+republicado (o evento da primeira entrega ja existe com a mesma chave) e o motivo vai para o log.
+
+`publicarSinalPodeFechar` confere o envelope contra o contrato (`validarContrato`) **antes** de
+chamar `eventos_publicar`; envelope fora do contrato vira `falhou` visivel na trilha, em vez de
+erro na entrega do destino.
+
+Sem destino ativo o publish grava `sem_destino` em `evento_publicacao_falha` e a falha aparece em
+`evento_fila_saude` — o fato nao se perde.
