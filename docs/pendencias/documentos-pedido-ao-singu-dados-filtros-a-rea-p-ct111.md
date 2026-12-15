@@ -1,6 +1,6 @@
 # CT-111 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ENTREGUE (13/12/2026) — pedido formal escrito; execução no Singu pendente (bloqueada por decisão do dono em 12/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
