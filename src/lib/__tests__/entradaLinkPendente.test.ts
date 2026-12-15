@@ -56,20 +56,33 @@ describe('broadcast pendente', () => {
 
   it('entrega os grupos e o texto uma única vez', () => {
     guardarBroadcastPendente(['g1', 'g2'], 'Aviso geral');
-    expect(consumirBroadcastPendente()).toEqual({ grupos: ['g1', 'g2'], texto: 'Aviso geral' });
+    expect(consumirBroadcastPendente()).toEqual({ grupos: ['g1', 'g2'], texto: 'Aviso geral', meta: null });
     expect(consumirBroadcastPendente()).toBeNull();
   });
 
   it('ler não consome: o estado inicial do componente pode ler mais de uma vez', () => {
     guardarBroadcastPendente(['g1'], 'Aviso');
-    expect(lerBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso' });
-    expect(lerBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso' });
-    expect(consumirBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso' });
+    expect(lerBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso', meta: null });
+    expect(lerBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso', meta: null });
+    expect(consumirBroadcastPendente()).toEqual({ grupos: ['g1'], texto: 'Aviso', meta: null });
     expect(lerBroadcastPendente()).toBeNull();
   });
 
   it('sem grupo não guarda pedido', () => {
     guardarBroadcastPendente([], 'Aviso');
     expect(consumirBroadcastPendente()).toBeNull();
+  });
+});
+
+describe('origem do link', () => {
+  beforeEach(() => limparBroadcastPendente());
+  afterEach(() => limparBroadcastPendente());
+
+  // Caso que este teste protege: a origem era descartada, entao o atendente nao
+  // sabia qual sistema pediu o broadcast nem qual documento o motivou.
+  it('leva origem e ref do link junto do pedido de broadcast', () => {
+    guardarBroadcastPendente(['g1'], 'Aviso', { origem: 'loggi', ref: 'COT-42' });
+    expect(lerBroadcastPendente()?.meta).toEqual({ origem: 'loggi', ref: 'COT-42' });
+    expect(consumirBroadcastPendente()?.meta).toEqual({ origem: 'loggi', ref: 'COT-42' });
   });
 });

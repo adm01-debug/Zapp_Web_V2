@@ -32,6 +32,9 @@ vi.mock('@/lib/logger', () => ({
   log: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
+const toastErro = vi.fn();
+vi.mock('sonner', () => ({ toast: { error: (...a: unknown[]) => toastErro(...a), info: vi.fn() } }));
+
 function irPara(search: string) {
   window.history.replaceState({}, '', `/${search}`);
 }
@@ -41,6 +44,7 @@ describe('EntradaDeepLinkZapp', () => {
     vi.clearAllMocks();
     linhas = [];
     limparBroadcastPendente();
+    toastErro.mockClear();
     irPara('');
   });
 
@@ -69,13 +73,23 @@ describe('EntradaDeepLinkZapp', () => {
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
+  // Caso que este teste protege: contato nao encontrado falhava em silencio (so
+  // um log) e quem clicou no link achava que a mensagem estava no compositor.
+  it('avisa na tela quando o telefone do link nao e de nenhum contato', async () => {
+    irPara('?view=inbox&telefone=64999991234&texto=oi&origem=finance');
+    render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+    await waitFor(() => expect(toastErro).toHaveBeenCalled());
+    expect(toastErro.mock.calls[0][0]).toContain('Nenhum contato');
+  });
+
   it('leva os grupos do link para o broadcast', async () => {
-    irPara(`?view=groups&grupos=${GRUPO}&texto=Aviso%20geral`);
+    irPara(`?view=groups&grupos=${GRUPO}&texto=Aviso%20geral&origem=loggi&ref=COT-42`);
     const onNavigate = vi.fn();
     render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);
 
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('groups'));
-    expect(consumirBroadcastPendente()).toEqual({ grupos: [GRUPO], texto: 'Aviso geral' });
+    expect(consumirBroadcastPendente()).toEqual({ grupos: [GRUPO], texto: 'Aviso geral', meta: { origem: 'loggi', ref: 'COT-42' } });
   });
 
   it('ignora link sem destinatário', async () => {

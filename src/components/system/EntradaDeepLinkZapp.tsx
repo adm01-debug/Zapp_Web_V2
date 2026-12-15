@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 import { ContactService } from '@/services/contact.service';
 import { openContactChat } from '@/lib/openContactChat';
@@ -32,13 +33,25 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
       emAndamento.current = search;
 
       const destino = lerDestinoDeepLink(search);
+      // Origem e referencia ficam registradas: sem isto o Zapp nao sabia qual
+      // sistema pediu o envio e qual documento (cobranca, cotacao) o motivou.
+      log.info('deep_link_consumido', {
+        origem: destino.origem,
+        ref: destino.ref,
+        telefone: destino.telefone ? `${destino.telefone.slice(0, 4)}...` : null,
+        grupos: destino.grupos.length,
+        temTexto: Boolean(destino.texto),
+      });
       // Consome antes de navegar: o link não fica pendurado para um F5 ou para o
       // voltar do navegador reabrirem a conversa com o texto já usado.
       window.history.replaceState(window.history.state, '', urlSemDestinoDeepLink(window.location.href));
 
       try {
         if (destino.grupos.length > 0) {
-          guardarBroadcastPendente(destino.grupos, destino.texto);
+          guardarBroadcastPendente(destino.grupos, destino.texto, {
+            origem: destino.origem,
+            ref: destino.ref,
+          });
           onNavigate('groups');
           return;
         }
@@ -46,7 +59,12 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
         const contactId = await ContactService.resolverContatoPorTelefone(destino.telefone);
         if (!ativo) return;
         if (!contactId) {
-          log.warn(`Deep link: nenhum contato com o telefone ${destino.telefone.slice(0, 4)}?`);
+          log.warn(`Deep link: nenhum contato com o telefone ${destino.telefone.slice(0, 4)}...`);
+          // Visivel, nao silencio: quem clicou no link precisa saber que o texto
+          // nao foi para o compositor e procurar o contato na mao.
+          toast.error('Nenhum contato com o telefone do link', {
+            description: `O link veio de ${destino.origem ?? 'outro sistema'} e o texto nao foi aplicado.`,
+          });
           return;
         }
         openContactChat(contactId, { rascunho: destino.texto });

@@ -6,16 +6,32 @@
  * a seleção de destinatários independente de qualquer provider.
  */
 
-let pendente: { grupos: string[]; texto: string | null } | null = null;
+/** De onde o link veio: sem isto a origem se perdia e o atendente nao sabia quem pediu o envio. */
+export interface MetaLinkExterno {
+  origem: string | null;
+  ref: string | null;
+}
 
-/** Guarda os grupos (ids de `whatsapp_groups`) e o texto do broadcast. */
-export function guardarBroadcastPendente(grupos: string[], texto: string | null | undefined): void {
+export interface BroadcastPendente {
+  grupos: string[];
+  texto: string | null;
+  meta: MetaLinkExterno | null;
+}
+
+let pendente: BroadcastPendente | null = null;
+
+/** Guarda os grupos (ids de `whatsapp_groups`), o texto e a origem do link. */
+export function guardarBroadcastPendente(
+  grupos: string[],
+  texto: string | null | undefined,
+  meta?: MetaLinkExterno | null,
+): void {
   if (grupos.length === 0) return;
-  pendente = { grupos: [...grupos], texto: String(texto ?? '').trim() || null };
+  pendente = { grupos: [...grupos], texto: String(texto ?? '').trim() || null, meta: meta ?? null };
 }
 
 /** Pedido pendente (consumido: devolve uma vez só), ou `null`. */
-export function consumirBroadcastPendente(): { grupos: string[]; texto: string | null } | null {
+export function consumirBroadcastPendente(): BroadcastPendente | null {
   const atual = pendente;
   pendente = null;
   return atual;
@@ -28,8 +44,8 @@ export function consumirBroadcastPendente(): { grupos: string[]; texto: string |
  * inicializador mais de uma vez em desenvolvimento, e um consumo destrutivo
  * entregaria o pedido na primeira invocação e `null` na segunda.
  */
-export function lerBroadcastPendente(): { grupos: string[]; texto: string | null } | null {
-  return pendente ? { grupos: [...pendente.grupos], texto: pendente.texto } : null;
+export function lerBroadcastPendente(): BroadcastPendente | null {
+  return pendente ? { grupos: [...pendente.grupos], texto: pendente.texto, meta: pendente.meta } : null;
 }
 
 /** Só para teste: zera o módulo entre casos. */
