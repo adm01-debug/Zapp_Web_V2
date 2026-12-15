@@ -54,7 +54,9 @@ const mutacao = sql.replace(
 // O job do CI troca `docker` pelo docker-shim (E47), que só reconhece container
 // nomeado; sem nome o comando cai no docker real, onde a imagem pode faltar.
 // `--network host`: o `docker exec` do shim é roteado para o Postgres do host, e
-// o container do teste precisa enxergar esse host.
+// o container do teste precisa enxergar esse host. Só vale no docker real — o
+// shim ignora as flags do container e alguns docker (ex.: runner do CI) recusam
+// `--network host` no `docker run`, devolvendo status != 0 e derrubando o setup.
 const nomeado = Boolean(process.env.DOCKER_SHIM_STATE_DIR);
 const container = nomeado ? `external_send_porta_${process.pid}` : null;
 
@@ -64,7 +66,8 @@ const docker = (args, input) =>
 function subirContainer() {
   const args = ["run", "-d"];
   if (nomeado) args.push("--name", container);
-  args.push("--network", "host", "-e", "POSTGRES_PASSWORD=x", "-e", "POSTGRES_DB=t", image);
+  if (!nomeado) args.push("--network", "host");
+  args.push("-e", "POSTGRES_PASSWORD=x", "-e", "POSTGRES_DB=t", image);
   const r = docker(args);
   if (r.status !== 0) fail(`container descartavel nao criado: ${r.stderr}`);
   if (nomeado) return container;
