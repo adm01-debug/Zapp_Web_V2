@@ -1,6 +1,6 @@
 # IA-070 — Detectar análise desatualizada
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3506
   - A edge grava em `coverage` a impressão digital do recorte (`lastMessageAt`, `lastMessageId`, `fingerprint` FNV-1a) via `fingerprintConversationContext` (schemas.ts); o envelope `context` não mudou.
   - No front, `analysisFreshness.ts` compara a análise exibida com as mensagens do recorte visível: aviso "Desatualizada — N mensagens novas" acima das abas e rótulo por item no Histórico (análises antigas caem para `analyzed_at`/`created_at`).
   - Fora: não há reanálise automática (o botão "Reanalisar conversa" segue manual); análises antigas sem `lastMessageAt` podem dar falso negativo se uma mensagem chegou durante o processamento.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Fingerprint e rótulo "desatualizada"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3506) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
