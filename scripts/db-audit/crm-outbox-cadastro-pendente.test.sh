@@ -86,7 +86,10 @@ begin
       execute format('create role %I nologin', r);
     end if;
   end loop;
-end $$;create table public.crm_sync_outbox (
+end $$;
+create schema if not exists auth;
+create or replace function auth.role() returns text language sql stable as $$ select 'service_role'::text $$;
+create table public.crm_sync_outbox (
   id uuid primary key,
   closure_id uuid,
   contact_id uuid,
@@ -180,6 +183,27 @@ eq "$(sql t "select (extract(epoch from (max(available_at) - min(available_at)))
    "true" "C: itens voltam espalhados no tempo (>= 30s entre eles)"
 eq "$(sql t "select count(*) from public.crm_sync_outbox where status = 'dead_letter' and last_error_code in ('CRM_CONTACT_NOT_FOUND','CRM_CONTACT_PENDING');")" \
    "0" "C: nao sobra motivo de cadastro enterrado"
+
+# ---------- BLOCO D: progressao real da espera de cadastro ----------
+# Defeito medido: attempt_count era somado pelo claim e devolvido pelo fail, entao
+# o intervalo ficava travado em 6h para sempre e max_attempts nunca era atingido.
+echo "== BLOCO D: progressao 6h -> 168h"
+D1=88888888-8888-8888-8888-888888888888
+espera() { # cadastro_waits|available_at em horas
+  sql "$1" "select coalesce(cadastro_waits, -1) || '|' || round(extract(epoch from (available_at - now())) / 3600)::int
+             from public.crm_sync_outbox where id = '$2'::uuid;"
+}
+for esperado in "1|6" "2|12" "3|24" "4|48" "5|96" "6|168" "7|168"; do
+  fail_once t "$D1" CRM_CONTACT_PENDING
+  eq "$(espera t "$D1")" "$esperado" "D: espera de cadastro em ${esperado#*|}h (waits=${esperado%%|*})"
+done
+eq "$(sql t "select coalesce(cadastro_waits, 0) >= 7 from public.crm_sync_outbox where id = '$D1'::uuid;")" \
+   "true" "D: contador proprio avanca a cada volta (nao fica preso em 6h)"
+eq "$(sql t "select count(*) from public.v_crm_outbox_cadastro_pendente where id = '$D1'::uuid;")" \
+   "1" "D: item de espera longa aparece na fila de triagem"
+eq "$(sql t "select public.requeue_crm_sync_outbox('failed', 'CRM_CONTACT_PENDING', 10);")" \
+   "1" "D: triagem devolve o item a fila quando o cadastro nasce"
+eq "$(espera t "$D1")" "0|1" "D: devolvido com contador zerado e volta em ~15min"
 
 # ---------- MUTACAO ----------
 echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
