@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-11-22`. 96 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-11-22`. 98 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -24,9 +24,9 @@ partir do código e falha quando:
 | A | 65 |
 | B | 2 |
 | C | 7 |
-| D | 6 |
+| D | 7 |
 | E | 17 |
-| **total** | **97** |
+| **total** | **98** |
 
 ## Tabela
 
@@ -85,6 +85,7 @@ partir do código e falha quando:
 | `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:60` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |
 | `external-db-bridge` | E | — sem chamador no repositório — |
 | `external-db-proxy` | A | `src/lib/externalProxy.ts:33` |
+| `external-send-message` | D | `supabase/config.toml:117` |
 | `fetch-link-preview` | B | `supabase/functions/_shared/evolution-webhook-messages.ts:297` |
 | `get-call-recording` | A | `src/hooks/calls/useCallRecording.ts:35` · `supabase/config.toml:84` |
 | `get-mapbox-token` | A | `src/lib/mapboxToken.ts:87` |

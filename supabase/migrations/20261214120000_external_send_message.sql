@@ -1,0 +1,119 @@
+-- Canal unico de mensagem para os sistemas do ecossistema Promo.
+--
+-- Contexto: mensagem entre sistemas (Gifts, Champions, Supply, automacoes) saia pelo
+-- Bitrix24 e essa ponte esta morta. O WhatsApp do Zapp Web e o canal real da
+-- empresa, para pessoa e para grupo de trabalho.
+--
+-- Estas tabelas sao o endereco do canal:
+--   external_collaborators    -> quem recebe (e-mail + telefone/JID + instancia)
+--   external_groups           -> grupo de trabalho da Promo (JID @g.us)
+--   external_channel_routing  -> qual instancia atende cada projeto/audiencia
+--   external_message_log      -> auditoria + idempotencia do envio
+--
+-- Sem telefone cadastrado a linha existe mas nao recebe: o envio pula. Nunca
+-- inferir numero a partir de e-mail.
+
+CREATE TABLE IF NOT EXISTS public.external_collaborators (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply')),
+  email text NOT NULL,
+  full_name text,
+  phone_e164 text CHECK (phone_e164 IS NULL OR phone_e164 ~ '^[0-9]{12,15}$'),
+  wa_jid text,
+  instance_id text,
+  active boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT external_collaborators_project_email_key UNIQUE (project, email)
+);
+
+CREATE TABLE IF NOT EXISTS public.external_groups (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply')),
+  group_key text NOT NULL,
+  display_name text NOT NULL,
+  wa_jid text NOT NULL,
+  instance_id text,
+  active boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT external_groups_project_key_key UNIQUE (project, group_key),
+  CONSTRAINT external_groups_jid_is_group CHECK (wa_jid LIKE '%@g.us')
+);
+
+CREATE TABLE IF NOT EXISTS public.external_channel_routing (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply')),
+  audience text NOT NULL CHECK (audience IN ('collaborator', 'group')),
+  instance_id text NOT NULL,
+  enabled boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT external_channel_routing_project_audience_key UNIQUE (project, audience)
+);
+
+CREATE TABLE IF NOT EXISTS public.external_message_log (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id text NOT NULL,
+  project text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply')),
+  audience text NOT NULL CHECK (audience IN ('collaborator', 'group')),
+  channel text NOT NULL DEFAULT 'whatsapp',
+  -- e-mail do colaborador ou group_key do grupo: nunca o telefone.
+  recipient_ref text NOT NULL,
+  instance_id text,
+  status text NOT NULL CHECK (status IN ('sending', 'sent', 'failed')),
+  provider_message_id text,
+  error_code text,
+  metadata jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  completed_at timestamptz,
+  -- Claim de idempotencia: repetir a chamada com o mesmo request_id e
+  -- destinatario viola esta chave e a edge responde `duplicate`.
+  CONSTRAINT external_message_log_request_recipient_key UNIQUE (request_id, recipient_ref)
+);
+
+CREATE INDEX IF NOT EXISTS external_message_log_project_created_idx
+  ON public.external_message_log (project, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS external_message_log_status_idx
+  ON public.external_message_log (status, created_at DESC)
+  WHERE status <> 'sent';
+
+ALTER TABLE public.external_collaborators ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.external_groups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.external_channel_routing ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.external_message_log ENABLE ROW LEVEL SECURITY;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_collaborators TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_groups TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_channel_routing TO authenticated;
+GRANT SELECT ON public.external_message_log TO authenticated;
+GRANT ALL ON public.external_collaborators TO service_role;
+GRANT ALL ON public.external_groups TO service_role;
+GRANT ALL ON public.external_channel_routing TO service_role;
+GRANT ALL ON public.external_message_log TO service_role;
+
+-- Só admin/supervisor administra o endereco do canal.
+CREATE POLICY external_collaborators_admin_all ON public.external_collaborators
+  FOR ALL TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+
+CREATE POLICY external_groups_admin_all ON public.external_groups
+  FOR ALL TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+
+CREATE POLICY external_channel_routing_admin_all ON public.external_channel_routing
+  FOR ALL TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+
+-- Log é escrito pela edge (service_role). Admin lê, ninguém reescreve.
+CREATE POLICY external_message_log_admin_read ON public.external_message_log
+  FOR SELECT TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()));
+
+-- O DDL acima e o que ja esta aplicado em producao sob esta versao. A carga
+-- inicial de colaboradores feita no mesmo apply nao entra aqui: e dado do
+-- Departamento Pessoal, nao do codigo.

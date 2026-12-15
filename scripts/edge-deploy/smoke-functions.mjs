@@ -22,6 +22,8 @@ const INTERNAL_AUTH_FUNCTIONS = new Set([
   // DASH-083: verify_jwt=false para o pg_cron relatorios agendados; a edge
   // exige x-cron-secret (Vault) OU Bearer admin/supervisor.
   'send-scheduled-report',
+  // Porta dos outros sistemas: chave por sistema em x-cron-secret.
+  'external-send-message',
 ]);
 const DISABLED_FUNCTIONS = new Map([['public-api', 410], ['sync-call-records', 410]]);
 
