@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33fb4e5d58` · branch `main` · 2026-12-15 12:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1aa70b9717` · branch `main` · 2026-12-15 13:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -423,7 +423,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `connection_health_logs` | Admins can insert health logs | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
 | `connection_health_logs` | Admins can delete health logs | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
 | `rate_limit_configs` | Admins can manage rate limit configs | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
-| … +309 linhas — lista completa em `context.json` | | | | | | |
+| … +311 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1550 linhas — lista completa em `context.json` | | |
+| … +1570 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -904,6 +904,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_enqueue_csat_on_closure | AFTER INSERT | `conversation_closures` | `fn_enqueue_csat_on_closure` |  |
 | trg_playbooks_entity_versions | AFTER INSERT OR UPDATE OR DELETE | `playbooks` | `entity_versions_snapshot` |  |
 | trg_sla_desfecho_resolucao | AFTER UPDATE OF CONVERSATION_STATUS | `contacts` | `trg_sla_desfecho_resolucao` |  |
+| trg_cliente_respondeu_outbox | AFTER INSERT | `messages` | `cliente_respondeu_outbox_enfileirar` |  |
 | update_queues_updated_at | BEFORE UPDATE | `queues` | `update_updated_at_column` |  |
 | update_rate_limit_configs_updated_at | BEFORE UPDATE | `rate_limit_configs` | `update_updated_at_column` |  |
 | update_messages_updated_at | BEFORE UPDATE | `messages` | `update_updated_at_column` |  |
@@ -1303,6 +1304,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `talkx_crm_link_issues` | `status` | `conflict`, `error`, `invalid_phone`, `no_match`, `no_phone` |  |
 | `ai_usage_incidents` | `status` | `aberto`, `reconhecido`, `resolvido` | `aberto` |
 | `ai_capability_blocks` | `status` | `bloqueada`, `liberada` | `bloqueada` |
+| `cliente_respondeu_outbox` | `status` | `entregue`, `esgotado`, `pendente` | `pendente` |
+| `cliente_respondeu_outbox` | `ultimo_http_status` | **livre (sem enum/CHECK)** |  |
 | `_zapp_mig133_log` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1644,7 +1647,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `closed` | compara, escreve | `src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`src/hooks/chat/useTypingPresence.ts`<br>`supabase/functions/_shared/ai-circuit.ts` |
 | `state` | `confirmed` | compara, escreve | `supabase/functions/_shared/effect-reconcile.ts` |
 | `state` | `connected` | compara | `src/components/omnichannel/OmnichannelInbox.tsx`<br>`supabase/functions/webhook-diagnostic/index.ts` |
-| … +309 linhas — lista completa em `context.json` | | | |
+| … +311 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1950,7 +1953,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ContactProtectionOrigin | papel \| global \| padrao | `src/hooks/security/useContactProtectionPolicy.ts` |
 | CONTACT_PROTECTION_QUERY_KEY | 'contact-protection-policies' | `src/hooks/security/useContactProtectionPolicy.ts` |
 | MY_CONTACT_PROTECTION_QUERY_KEY | 'my-contact-protection-policy' | `src/hooks/security/useContactProtectionPolicy.ts` |
-| … +218 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4079,7 +4082,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
 | `MANUAL_SEGMENT_LABEL` | `'Seleção manual'` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +845 linhas — lista completa em `context.json` | | |
+| … +848 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4840,7 +4843,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2010 linhas — lista completa em `context.json` | |
+| … +2013 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4920,7 +4923,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25044 testes em 2698 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25052 testes em 2699 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5224,7 +5227,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useSLAHistory.test.tsx` | 17 | useSLAHistory · initializes with loading state · fetches data for 7d period · fetches data for 30d period … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
 | `src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts` | 17 | normalizarResumo · devolve estrutura vazia quando a RPC não retorna nada · converte números em texto e ignora itens inválidos · ordena funções por reservado e dias por data … |
-| … +2398 linhas — lista completa em `context.json` | | |
+| … +2399 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5758,4 +5761,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | `zappMotion` (`deliberate` + `ease.standard`) — o kit não carrega prazo solto. | `src/components/inbox/chat/motion/DrawLine.tsx` |
 | * Prazo do realce, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
-| … +1994 linhas — lista completa em `context.json` | |
+| … +1996 linhas — lista completa em `context.json` | |

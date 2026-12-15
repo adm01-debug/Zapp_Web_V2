@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1275,
+ "migrations": 1276,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -209,6 +209,7 @@
   "cleanup_link_preview_cache",
   "clear_login_attempts",
   "clear_qr_on_connect",
+  "cliente_respondeu_outbox_enfileirar",
   "close_conversation_atomic",
   "close_stale_calls",
   "commit_copilot_tick",
@@ -307,6 +308,8 @@
   "get_avatars_refresh_cron_secret",
   "get_channel_credentials",
   "get_channel_credentials_safe",
+  "get_cliente_respondeu_outbox_drain_cron_secret",
+  "get_cliente_respondeu_secret",
   "get_connection_health_check_cron_secret",
   "get_connection_instance",
   "get_connection_qr_code",
@@ -1256,6 +1259,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_cliente_respondeu_outbox",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "messages",
+   "funcao": "cliente_respondeu_outbox_enfileirar"
+  },
+  {
    "nome": "trg_conversation_reopen_on_inbound",
    "quando": "after",
    "evento": "insert",
@@ -2032,6 +2042,12 @@
    "nome": "cleanup-link-preview-cache",
    "agenda": "0 3 * * *",
    "migration": "20260826210100_cron_cleanup_link_preview_cache.sql"
+  },
+  {
+   "nome": "cliente-respondeu-despachar",
+   "agenda": "1-59/2 * * * *",
+   "migration": "20261219130000_cliente_respondeu_outbox_v1.sql",
+   "chama_edge": "cliente-respondeu-despachar"
   },
   {
    "nome": "close-stale-calls",
@@ -7852,6 +7868,227 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "cliente_respondeu_endpoints": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "segredo_vault_nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "url": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cliente_respondeu_endpoints_service_role",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261219130000_cliente_respondeu_outbox_v1.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "cliente_respondeu_outbox": {
+   "colunas": {
+    "canal": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "entregue_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "esgotado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gifts_orcamento_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_contato_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_empresa_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "tentativas": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "ultimo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_http_status": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "zapp_conexao_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "zapp_conversa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "zapp_mensagem_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cliente_respondeu_outbox_service_role",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_cliente_respondeu_outbox_mensagem",
+     "colunas": "zapp_mensagem_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_cliente_respondeu_outbox_pendentes",
+     "colunas": "status, created_at",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261219130000_cliente_respondeu_outbox_v1.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "connection_alert_preferences": {
    "colunas": {
@@ -18048,6 +18285,7 @@
     "whatsapp-webhook"
    ],
    "triggers": [
+    "trg_cliente_respondeu_outbox",
     "trg_conversation_reopen_on_inbound",
     "trg_copilot_tick_on_contact_message",
     "trg_gamification_on_message_sent",

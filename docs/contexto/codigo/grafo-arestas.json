@@ -12604,6 +12604,10 @@
    "supabase/functions/_shared/hmac-validation.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/cliente-respondeu-despachar/index.ts": [
+   "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/connection-health-check/index.ts": [
    "supabase/functions/_shared/cron-secret-auth.ts",
    "supabase/functions/_shared/edge-boot.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33fb4e5d58f6f0e3c56fc624113a31c401e236e2",
+  "sha": "1aa70b9717047240fe100ecf1120f49c8fa2c330",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 12:23 UTC",
-  "files_total": 15296,
-  "code_files": 8767,
-  "code_lines": 1324574
+  "generated_at": "2026-12-15 13:03 UTC",
+  "files_total": 15300,
+  "code_files": 8770,
+  "code_lines": 1325376
  },
  "version": "1.3.2",
- "facts_hash": "31460151de4085e7",
+ "facts_hash": "157d5b756b0d410e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3183,
+   ".sql": 3184,
    ".tsx": 2706,
-   ".ts": 2239,
+   ".ts": 2241,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -396,7 +396,8 @@
     "searchbox-budget-alert",
     "send-scheduled-report",
     "sync-call-records",
-    "ai-usage-outbox-drain"
+    "ai-usage-outbox-drain",
+    "cliente-respondeu-despachar"
    ],
    "auth": {}
   },
@@ -19706,6 +19707,196 @@
     "comment": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída).",
     "origin": "migration"
    },
+   "cliente_respondeu_endpoints": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid not null default gen_random_uuid() primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "sistema",
+      "type": "text not null unique",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "url",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "segredo_vault_nome",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean not null default true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     }
+    ],
+    "constraints": [
+     "constraint cliente_respondeu_endpoints_sistema_check check (sistema ~ '^[a-z][a-z0-9_-]{1,40}$')",
+     "constraint cliente_respondeu_endpoints_url_check check (url ~ '^https://')"
+    ],
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "comment": "Consumidores de cliente.respondeu v1. Cada linha = um sistema (champions, gifts, ...). ",
+    "origin": "migration"
+   },
+   "cliente_respondeu_outbox": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid not null default gen_random_uuid() primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "zapp_mensagem_id",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "zapp_conversa_id",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "zapp_conexao_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "singu_empresa_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "singu_contato_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "gifts_orcamento_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "canal",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "recebido_em",
+      "type": "timestamptz not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "sistema",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null default 'pendente'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "tentativas",
+      "type": "integer not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "ultimo_erro",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "ultimo_http_status",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "entregue_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "esgotado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+     }
+    ],
+    "constraints": [
+     "constraint cliente_respondeu_outbox_status_check check (status in ('pendente', 'entregue', 'esgotado'))",
+     "constraint cliente_respondeu_outbox_unique unique (zapp_mensagem_id, sistema)"
+    ],
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "comment": "Fila duravel de cliente.respondeu v1: uma linha por (mensagem de cliente, sistema consumidor). ",
+    "origin": "migration"
+   },
    "auth.users": {
     "columns": [
      {
@@ -26362,6 +26553,26 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
+    "name": "cliente_respondeu_outbox_service_role",
+    "table": "cliente_respondeu_outbox",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "name": "cliente_respondeu_endpoints_service_role",
+    "table": "cliente_respondeu_endpoints",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
     "name": "Users can update own notifications",
     "table": "notifications",
     "cmd": "UPDATE",
@@ -27973,6 +28184,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
+   },
+   {
+    "name": "trg_cliente_respondeu_outbox",
+    "when": "AFTER INSERT",
+    "table": "messages",
+    "function": "cliente_respondeu_outbox_enfileirar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
    },
    {
     "name": "update_queues_updated_at",
@@ -38957,6 +39177,47 @@
     ],
     "tables": []
    },
+   "cliente_respondeu_outbox_enfileirar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if new.sender is distinct from 'contact' then return null; end if; if new.is_deleted is true then return null; end if; insert into public.cliente_respondeu_outbox ( zapp_mensagem_id, zapp_conversa_id, zapp_conexao_id, singu_empresa_id, singu_contato_id, canal, recebido_em, sistema ) select new.id, new.contact_id, coalesce(new.whatsapp_connection_id, new.channel_connection_id), l.external_company_id, l.external_contact_id, coalesce(new.channel_type, 'whatsapp'), coalesce(new.created_at, now()), e.sistema from public.cliente_respondeu_endpoints e left join public.crm_contact_links l on l.zapp_contact_id = new.contact_id where e.ativo is true on conflict (zapp_mensagem_id, sistema) do not …",
+    "raises": [],
+    "tables": [
+     "cliente_respondeu_endpoints",
+     "cliente_respondeu_outbox",
+     "crm_contact_links"
+    ]
+   },
+   "get_cliente_respondeu_secret": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select s.decrypted_secret from vault.decrypted_secrets s where s.name = p_nome limit 1",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
+   "get_cliente_respondeu_outbox_drain_cron_secret": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select decrypted_secret from vault.decrypted_secrets where name = 'cliente_respondeu_outbox_drain_cron_secret' limit 1",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -49650,6 +49911,22 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
+    "name": "idx_cliente_respondeu_outbox_pendentes",
+    "table": "cliente_respondeu_outbox",
+    "columns": "status, created_at",
+    "unique": false,
+    "where": "where status = 'pendente'",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "name": "idx_cliente_respondeu_outbox_mensagem",
+    "table": "cliente_respondeu_outbox",
+    "columns": "zapp_mensagem_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
     "name": "idx_ai_conversation_tags_contact_id",
     "table": "ai_conversation_tags",
     "columns": "contact_id",
@@ -52474,6 +52751,7 @@
    "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
    "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
    "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+   "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -52808,6 +53086,8 @@
    "talkx_segment_count_history": "enabled",
    "mfa_backup_codes": "enabled",
    "team_message_mentions": "enabled",
+   "cliente_respondeu_outbox": "enabled",
+   "cliente_respondeu_endpoints": "enabled",
    "zz_prova_sem_rls": "enabled",
    "zz_prova_policy": "enabled"
   },
@@ -70317,6 +70597,70 @@
     "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_cliente_respondeu_secret",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_cliente_respondeu_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cliente_respondeu_outbox",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "cliente_respondeu_outbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cliente_respondeu_endpoints",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "cliente_respondeu_endpoints",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_cliente_respondeu_outbox_drain_cron_secret",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_cliente_respondeu_outbox_drain_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -76681,7 +77025,9 @@
    "table:entity_versions": "Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated.",
    "table:sicoob_contact_mapping": "[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]",
    "column:sla_violations.notified_at": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada.",
-   "table:team_message_mentions": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída)."
+   "table:team_message_mentions": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída).",
+   "table:cliente_respondeu_endpoints": "Consumidores de cliente.respondeu v1. Cada linha = um sistema (champions, gifts, ...). ",
+   "table:cliente_respondeu_outbox": "Fila duravel de cliente.respondeu v1: uma linha por (mensagem de cliente, sistema consumidor). "
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -77846,6 +78192,32 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
+   },
+   {
+    "name": "cliente-respondeu-despachar",
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "profiles"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [
+     "baixa:${resp.status}",
+     "destinos:${resp.status}",
+     "leitura:${resp.status}"
+    ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
    },
    {
     "name": "connection-health-check",
@@ -85664,8 +86036,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 473,
-   "lines": 143351,
+   "files": 475,
+   "lines": 143893,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -85911,8 +86283,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1275,
-   "lines": 134156,
+   "files": 1276,
+   "lines": 134416,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -91166,6 +91538,7 @@
     "supabase/functions/ai-transcribe-audio/index.ts",
     "supabase/functions/ai-usage-outbox-drain/index.ts",
     "supabase/functions/bitrix-api/index.ts",
+    "supabase/functions/cliente-respondeu-despachar/index.ts",
     "supabase/functions/copilot-live/index.ts",
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/evolution-webhook/index.ts",
@@ -91210,6 +91583,7 @@
     "supabase/functions/ai-usage-outbox-drain/index.ts",
     "supabase/functions/assistant-gateway/index.ts",
     "supabase/functions/bitrix-api/index.ts",
+    "supabase/functions/cliente-respondeu-despachar/index.ts",
     "supabase/functions/copilot-live/index.ts",
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/evolution-webhook/index.ts",
@@ -93443,6 +93817,8 @@
    "catalog_rate_limit_hits",
    "catalog_rate_limits",
    "city_whitelist",
+   "cliente_respondeu_endpoints",
+   "cliente_respondeu_outbox",
    "contact_block_audit",
    "contact_consent_history",
    "contact_deletion_audit",
@@ -97176,6 +97552,11 @@
     "file": "supabase/functions/ai-churn-analysis/churn-risk.ts",
     "name": "RiskLevel",
     "values": "low | medium | high | critical"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "name": "StatusFila",
+    "values": "pendente | entregue | esgotado"
    },
    {
     "file": "supabase/functions/connection-health-check/index.ts",
@@ -105364,6 +105745,18 @@
    {
     "file": "supabase/functions/chatbot-l1/index.ts",
     "msg": "AI error: ${response.status}"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "msg": "baixa:${resp.status}"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "msg": "destinos:${resp.status}"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "msg": "leitura:${resp.status}"
    },
    {
     "file": "supabase/functions/crm-integration/index.ts",
@@ -114648,6 +115041,14 @@
    {
     "file": "supabase/functions/cleanup-rate-limit-logs/index.ts",
     "text": "* Regra agora (fixada na decomposição do achado):"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "text": "sistema consumidor ativo — cobre Baileys e Cloud API (Meta) sem duplicar regra."
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "text": "* `limite` e inteiro em [1, LIMITE_MAXIMO]; qualquer coisa ilegivel vira o padrao. */"
    },
    {
     "file": "supabase/functions/connection-health-check/index.ts",
@@ -124989,6 +125390,106 @@
     "rule": "unique (message_id, mentioned_profile_id)"
    },
    {
+    "table": "cliente_respondeu_endpoints",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "sistema",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "url",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "segredo_vault_nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "(tabela)",
+    "rule": "constraint cliente_respondeu_endpoints_sistema_check check (sistema ~ '^[a-z][a-z0-9_-]{1,40}$')"
+   },
+   {
+    "table": "cliente_respondeu_endpoints",
+    "column": "(tabela)",
+    "rule": "constraint cliente_respondeu_endpoints_url_check check (url ~ '^https://')"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "zapp_mensagem_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "zapp_conversa_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "canal",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "recebido_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "sistema",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "status",
+    "rule": "default 'pendente'"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "tentativas",
+    "rule": "default 0"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "(tabela)",
+    "rule": "constraint cliente_respondeu_outbox_status_check check (status in ('pendente', 'entregue', 'esgotado'))"
+   },
+   {
+    "table": "cliente_respondeu_outbox",
+    "column": "(tabela)",
+    "rule": "constraint cliente_respondeu_outbox_unique unique (zapp_mensagem_id, sistema)"
+   },
+   {
     "table": "auth.users",
     "column": "id",
     "rule": "PK"
@@ -130244,6 +130745,21 @@
     "file": "supabase/functions/classify-audio-meme/index.ts",
     "name": "REGRA_VIRAL",
     "value": "'REGRA IMPORTANTE: A categoria \""
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "name": "LIMITE_PADRAO",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "name": "LIMITE_MAXIMO",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "name": "MAX_TENTATIVAS",
+    "value": "5"
    },
    {
     "file": "supabase/functions/connection-health-check/index.ts",
@@ -146238,6 +146754,18 @@
     "file": "supabase/functions/classify-sticker/index.ts",
     "field": "state",
     "value": "unexpected_error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "field": "status",
+    "value": "entregue",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "field": "status",
+    "value": "esgotado",
     "kind": "escreve"
    },
    {
@@ -241981,6 +242509,38 @@
     "name": "cleanup: admin/supervisor válido → executa os DELETEs"
    },
    {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(a) sem x-cron-secret -> 401 e a fila nao e lida"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(a) segredo vazio no ambiente -> 401 (fail-closed)"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(b) contrato v1: ids e metadados, sem texto/telefone/nome"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(c) 2xx -> baixa como entregue"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(d) 5xx incrementa tentativas e esgota no teto"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(e) segredo ausente no Vault nao entrega e conta falha recuperavel"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(f) sistema sem destino ativo nao entrega e continua pendente"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "limite preso a [1, LIMITE_MAXIMO]"
+   },
+   {
     "file": "supabase/functions/connection-health-check/index.test.ts",
     "name": "E24: cada conexão consulta o provedor com o token DELA, nunca com a chave global"
    },
@@ -258971,6 +259531,26 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
+    "name": "cliente_respondeu_outbox_service_role",
+    "table": "cliente_respondeu_outbox",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "name": "cliente_respondeu_endpoints_service_role",
+    "table": "cliente_respondeu_endpoints",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
     "name": "Users can update own notifications",
     "table": "notifications",
     "cmd": "UPDATE",
@@ -260582,6 +261162,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
+   },
+   {
+    "name": "trg_cliente_respondeu_outbox",
+    "when": "AFTER INSERT",
+    "table": "messages",
+    "function": "cliente_respondeu_outbox_enfileirar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
    },
    {
     "name": "update_queues_updated_at",
@@ -271566,6 +272155,47 @@
     ],
     "tables": []
    },
+   "cliente_respondeu_outbox_enfileirar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if new.sender is distinct from 'contact' then return null; end if; if new.is_deleted is true then return null; end if; insert into public.cliente_respondeu_outbox ( zapp_mensagem_id, zapp_conversa_id, zapp_conexao_id, singu_empresa_id, singu_contato_id, canal, recebido_em, sistema ) select new.id, new.contact_id, coalesce(new.whatsapp_connection_id, new.channel_connection_id), l.external_company_id, l.external_contact_id, coalesce(new.channel_type, 'whatsapp'), coalesce(new.created_at, now()), e.sistema from public.cliente_respondeu_endpoints e left join public.crm_contact_links l on l.zapp_contact_id = new.contact_id where e.ativo is true on conflict (zapp_mensagem_id, sistema) do not …",
+    "raises": [],
+    "tables": [
+     "cliente_respondeu_endpoints",
+     "cliente_respondeu_outbox",
+     "crm_contact_links"
+    ]
+   },
+   "get_cliente_respondeu_secret": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select s.decrypted_secret from vault.decrypted_secrets s where s.name = p_nome limit 1",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
+   "get_cliente_respondeu_outbox_drain_cron_secret": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select decrypted_secret from vault.decrypted_secrets where name = 'cliente_respondeu_outbox_drain_cron_secret' limit 1",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -279434,6 +280064,26 @@
      "type": "text not null default 'bloqueada' check (status in ('bloqueada', 'liberada'))"
     },
     {
+     "table": "cliente_respondeu_outbox",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "entregue",
+      "esgotado",
+      "pendente"
+     ],
+     "default": "pendente",
+     "type": "text not null default 'pendente'"
+    },
+    {
+     "table": "cliente_respondeu_outbox",
+     "column": "ultimo_http_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "integer"
+    },
+    {
      "table": "_zapp_mig133_log",
      "column": "status",
      "enum": "",
@@ -282202,6 +282852,12 @@
      "approved_email_failed": [
       "escreve:supabase/functions/approve-password-reset/index.ts"
      ],
+     "entregue": [
+      "escreve:supabase/functions/cliente-respondeu-despachar/index.ts"
+     ],
+     "esgotado": [
+      "escreve:supabase/functions/cliente-respondeu-despachar/index.ts"
+     ],
      "not_linked": [
       "escreve:supabase/functions/crm-integration/index.ts"
      ],
@@ -283290,6 +283946,36 @@
     ],
     "DELETE": [
      "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ]
+   },
+   "cliente_respondeu_endpoints": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
+   "cliente_respondeu_outbox": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
     ]
    },
    "connection_alert_preferences": {
@@ -286548,6 +287234,7 @@
    "supabase/functions/classify-emoji/index.test.ts",
    "supabase/functions/classify-sticker/index.test.ts",
    "supabase/functions/cleanup-rate-limit-logs/index.ts",
+   "supabase/functions/cliente-respondeu-despachar/index.ts",
    "supabase/functions/connection-health-check/index.ts",
    "supabase/functions/copilot-live/index.test.ts",
    "supabase/functions/copilot-live/index.ts",
@@ -287145,6 +287832,7 @@
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
    "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+   "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -287310,6 +287998,7 @@
    "cleanup_link_preview_cache",
    "clear_login_attempts",
    "clear_qr_on_connect",
+   "cliente_respondeu_outbox_enfileirar",
    "close_conversation_atomic",
    "close_stale_calls",
    "complete_multiplix_dispatch_if_drained",
@@ -287386,6 +288075,8 @@
    "get_avatars_refresh_cron_secret",
    "get_channel_credentials",
    "get_channel_credentials_safe",
+   "get_cliente_respondeu_outbox_drain_cron_secret",
+   "get_cliente_respondeu_secret",
    "get_connection_health_check_cron_secret",
    "get_connection_instance",
    "get_connection_qr_code",
@@ -287767,7 +288458,8 @@
    "searchbox-budget-alert",
    "send-scheduled-report",
    "sync-call-records",
-   "ai-usage-outbox-drain"
+   "ai-usage-outbox-drain",
+   "cliente-respondeu-despachar"
   ],
   "auth_config": {},
   "grants": [
@@ -305276,6 +305968,70 @@
     "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_cliente_respondeu_secret",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_cliente_respondeu_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cliente_respondeu_outbox",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "cliente_respondeu_outbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cliente_respondeu_endpoints",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "cliente_respondeu_endpoints",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_cliente_respondeu_outbox_drain_cron_secret",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_cliente_respondeu_outbox_drain_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -306051,6 +306807,10 @@
    [
     "goals_configuration_history",
     "is_active"
+   ],
+   [
+    "cliente_respondeu_endpoints",
+    "ativo"
    ]
   ],
   "audit": {
@@ -306785,6 +307545,13 @@
     "created_at"
    ],
    "team_message_mentions": [
+    "created_at"
+   ],
+   "cliente_respondeu_endpoints": [
+    "created_at",
+    "updated_at"
+   ],
+   "cliente_respondeu_outbox": [
     "created_at"
    ],
    "auth.users": [],
@@ -308791,8 +309558,9 @@
    "`message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`scheduled_report_attempts.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`cliente_respondeu_outbox.ultimo_http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "166/244 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "166/246 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -443901,6 +444669,92 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/cliente-respondeu-despachar/index.test.ts": {
+   "path": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+   "lines": 148,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"cron-segredo-local\""
+    }
+   ],
+   "doc": "`cliente.respondeu` v1 — despachante. Prova (a) fail-closed sem `x-cron-secret`; (b) o body do evento obedece ao contrato v1 (ids + recebido_em/canal, sem texto/telefone/nome, chave resposta:{id}); (c) entrega 2xx da baixa; (d) 5xx incrementa tentativas e esgota no teto; (e) segredo ausente no Vault …",
+   "tests": [
+    "(a) sem x-cron-secret -> 401 e a fila nao e lida",
+    "(a) segredo vazio no ambiente -> 401 (fail-closed)",
+    "(b) contrato v1: ids e metadados, sem texto/telefone/nome",
+    "(c) 2xx -> baixa como entregue",
+    "(d) 5xx incrementa tentativas e esgota no teto",
+    "(e) segredo ausente no Vault nao entrega e conta falha recuperavel",
+    "(f) sistema sem destino ativo nao entrega e continua pendente",
+    "limite preso a [1, LIMITE_MAXIMO]"
+   ]
+  },
+  "supabase/functions/cliente-respondeu-despachar/index.ts": {
+   "path": "supabase/functions/cliente-respondeu-despachar/index.ts",
+   "lines": 394,
+   "exports": [
+    "const LIMITE_PADRAO",
+    "const LIMITE_MAXIMO",
+    "const MAX_TENTATIVAS",
+    "type StatusFila",
+    "interface Pendente",
+    "interface Destino",
+    "interface ResultadoDrenagem",
+    "interface ClienteRespondeuDeps",
+    "function montarEvento",
+    "function drenar",
+    "function normalizarLimite",
+    "function handleClienteRespondeuDespachar"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "baixa:${resp.status}",
+    "destinos:${resp.status}",
+    "leitura:${resp.status}"
+   ],
+   "enums": [
+    {
+     "name": "StatusFila",
+     "values": "pendente | entregue | esgotado"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_PADRAO",
+     "value": "100"
+    },
+    {
+     "name": "LIMITE_MAXIMO",
+     "value": "200"
+    },
+    {
+     "name": "MAX_TENTATIVAS",
+     "value": "5"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "entregue",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "esgotado",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "sistema consumidor ativo — cobre Baileys e Cloud API (Meta) sem duplicar regra.",
+    "* `limite` e inteiro em [1, LIMITE_MAXIMO]; qualquer coisa ilegivel vira o padrao. */"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/connection-health-check/index.test.ts": {
    "path": "supabase/functions/connection-health-check/index.test.ts",
    "lines": 1188,
@@ -461641,6 +462495,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql": {
+   "path": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+   "lines": 260,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -465718,10 +466577,25 @@
   }
  },
  "git": {
-  "sha": "33fb4e5d58f6f0e3c56fc624113a31c401e236e2",
+  "sha": "1aa70b9717047240fe100ecf1120f49c8fa2c330",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1aa70b97",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(integracoes): emite cliente.respondeu v1 a cada resposta de cliente (#4115)",
+    "files": [
+     "ESTADO.md",
+     "docs/integracoes/cliente-respondeu-v1.md",
+     "supabase/config.toml",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+     "supabase/functions/cliente-respondeu-despachar/index.ts",
+     "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+    ]
+   },
    {
     "sha": "33fb4e5d",
     "date": "2026-12-15",
@@ -466569,19 +467443,6 @@
      "src/services/__tests__/contactTrash.service.test.ts",
      "src/services/contactTrash.service.ts",
      "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-    ]
-   },
-   {
-    "sha": "5d888a62",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)",
-    "files": [
-     "docs/pendencias/team-chat-rpcs-e37a-e49-sem-consumidor-c04.md",
-     "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-     "src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx",
-     "src/components/team-chat/useTeamChatPanel.ts",
-     "src/hooks/team-chat/useTeamMessageSearch.ts"
     ]
    }
   ],

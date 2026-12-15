@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33fb4e5d58f6f0e3c56fc624113a31c401e236e2",
+  "commit": "1aa70b9717047240fe100ecf1120f49c8fa2c330",
   "branch": "main",
-  "data_commit": "2026-12-15T12:13:10Z",
+  "data_commit": "2026-12-15T13:01:25Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1aa70b97",
+    "data": "2026-12-15",
+    "assunto": "feat(integracoes): emite cliente.respondeu v1 a cada resposta de cliente (#4115)"
+   },
    {
     "sha": "33fb4e5d",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "cd8db8ef",
     "data": "2026-12-13",
     "assunto": "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)"
-   },
-   {
-    "sha": "ee4e0fbb",
-    "data": "2026-12-13",
-    "assunto": "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)"
    }
   ],
-  "arquivos_mudados_7d": 1633,
+  "arquivos_mudados_7d": 1638,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,11 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 32
+    "mudancas": 33
+   },
+   {
+    "arquivo": "ESTADO.md",
+    "mudancas": 24
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -212,10 +216,6 @@
    {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 24
-   },
-   {
-    "arquivo": "ESTADO.md",
-    "mudancas": 23
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15447,
-  "arquivos_codigo": 5611,
-  "linhas_codigo": 1028862,
+  "arquivos_total": 15451,
+  "arquivos_codigo": 5613,
+  "linhas_codigo": 1029404,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,14 +324,14 @@
   "modulos": 151,
   "componentes": 988,
   "hooks": 609,
-  "edge_functions": 96,
-  "tabelas": 239,
-  "migrations": 1275,
-  "cron_jobs": 52,
-  "testes": 3100,
+  "edge_functions": 97,
+  "tabelas": 241,
+  "migrations": 1276,
+  "cron_jobs": 53,
+  "testes": 3101,
   "workflows": 26,
   "scripts": 473,
-  "docs_md": 4028
+  "docs_md": 4029
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -839,8 +839,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 473,
-   "linhas": 143351
+   "arquivos": 475,
+   "linhas": 143893
   },
   "tailwind.config.ts": {
    "arquivos": 1,

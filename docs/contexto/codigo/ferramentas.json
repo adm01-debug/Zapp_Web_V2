@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4950)",
-   "Markdown (4028)",
-   "SQL (3183)",
+   "TypeScript (4952)",
+   "Markdown (4029)",
+   "SQL (3184)",
    "JSON (1942)",
    "JavaScript (540)",
    "Shell (270)",
@@ -1290,7 +1290,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 152
+   "linhas": 153
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1607,6 +1607,10 @@
    "arquivos_md": 5
   },
   {
+   "pasta": "docs/integracoes",
+   "arquivos_md": 3
+  },
+  {
    "pasta": "docs/telefonia",
    "arquivos_md": 3
   },
@@ -1620,10 +1624,6 @@
   },
   {
    "pasta": "docs/dashboard",
-   "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/integracoes",
    "arquivos_md": 2
   },
   {
@@ -2456,6 +2456,10 @@
     "arquivos": 1
    },
    {
+    "host": "champions.local",
+    "arquivos": 1
+   },
+   {
     "host": "cid.mmg.whatsapp.net",
     "arquivos": 1
    },
@@ -2953,6 +2957,7 @@
    "ai-usage-outbox-drain",
    "auth-login",
    "batch-fetch-avatars",
+   "cliente-respondeu-despachar",
    "connection-health-check",
    "crm-integration",
    "csp-report",
