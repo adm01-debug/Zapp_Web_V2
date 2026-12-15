@@ -1,0 +1,116 @@
+# Porta de entrada de eventos — `eventos-inbox`
+
+O Zapp é **consumidor** da malha de eventos do ecossistema Promo (kit `promo-tarefas` 0.19.1).
+Esta edge recebe os eventos que outro sistema publica (`TAREFA` do coordenador, mural 14/12 22:57) e
+grava na caixa de entrada; o efeito que o Zapp precisa hoje é manter o **espelho de colaboradores**
+(`external_collaborators`) atualizado — sem ele, o aviso a colaborador do canal de envio não tem destino.
+
+## URL e método
+
+```
+POST https://<projeto>.supabase.co/functions/v1/eventos-inbox
+```
+
+`verify_jwt = false` em `supabase/config.toml`: quem chama é sistema, não usuário. A autenticação é o
+HMAC do corpo (abaixo), e a função é **fail-closed** — sem segredo configurado ela recusa tudo.
+
+Qualquer método diferente de `POST` responde `405`.
+
+## Assinatura
+
+Cabeçalhos obrigatórios em modo `obrigatorio`:
+
+| Cabeçalho | Conteúdo |
+|---|---|
+| `x-timestamp` | segundos Unix do envio |
+| `x-webhook-signature` | `sha256=<hex>` do HMAC-SHA256 de `"${x-timestamp}.${corpo}"` |
+
+Segredo: `PROMO_EVENTOS_WEBHOOK_SECRETS` (lista separada por vírgula; aceita rotação com o segredo novo
+primeiro). Janela de tolerância de 300 s contra replay. Assinatura ausente ou inválida → `401` e nada é gravado.
+
+Os outros dois modos existem para migração e são ligados por env, não por request:
+`PROMO_EVENTOS_ASSINATURA=transicao` (aceita sem assinatura, mas carimba) e `PROMO_EVENTOS_ASSINATURA=desligado`
+(só para ambiente de teste).
+
+## Envelope
+
+```json
+{
+  "id": "9f1c1b8e-2a4f-4c1d-9a55-6d1f0e2c7b31",
+  "tipo": "colaborador.atualizado",
+  "origem": "dp",
+  "ocorrido_em": "2026-12-18T12:00:00Z",
+  "ids": { "dp_colaborador_id": "b2e1..." },
+  "dados": {
+    "colaborador_id": "b2e1...",
+    "nome": "Fulana de Tal",
+    "nome_social": null,
+    "email_corporativo": "fulana@promobrindes.com.br",
+    "status": "ativo",
+    "departamento": "Comercial",
+    "cargo": "Consultora",
+    "data_admissao": "2024-03-11"
+  }
+}
+```
+
+`id` é a chave de idempotência: a PK de `evento_inbox` é `evento_id`, então reentrega do mesmo evento
+responde `200` com `{"ok":true,"repetido":true}` e **não** reaplica efeito. Envelope inválido → `400`.
+
+Envelope sem `id` só é aceito em `PROMO_EVENTOS_ENVELOPE=transicao`; nesse modo o carimbo é registrado em
+`evento_inbox.ids._sem_carimbo` para auditoria.
+
+## Tipos consumidos
+
+| Tipo | Efeito |
+|---|---|
+| `colaborador.criado` | upsert no espelho, `active = true` |
+| `colaborador.atualizado` | upsert no espelho, `active = true` |
+| `colaborador.desligado` | upsert no espelho, `active = false` (a linha **não** é apagada) |
+
+Qualquer outro tipo é gravado na caixa e não tem efeito — é assim que o Zapp passa a receber tipos novos
+sem deploy.
+
+Contrato completo e versionado: `supabase/functions/_shared/promo-tarefas/contratos.gerado.ts`
+(recorte `colaborador.*` exige `ids.dp_colaborador_id` e `dados.email_corporativo`).
+
+## Telefone
+
+O recorte do DP **não carrega telefone** (LGPD, explícito no contrato). Quando o evento trouxer
+`telefone`/`phone_e164` com 12 a 15 dígitos, ele entra em `external_collaborators.phone_e164`; quando não
+trouxer, a coluna fica nula e o upsert **nunca apaga** um telefone já cadastrado
+(`coalesce(excluded.phone_e164, c.phone_e164)`). DDD de 10/11 dígitos é normalizado com o prefixo `55`.
+
+## Banco
+
+- `public.evento_inbox` — caixa; só `service_role`. RLS ligado, `anon`/`authenticated` sem grant.
+- `public.eventos_receber(...)` — grava a caixa e aplica o efeito na mesma chamada; devolve `true`/`false`
+  para novo/repetido. Falha do efeito **não** derruba a caixa (vira `raise warning`) — o evento fica
+  registrado e pode ser reaplicado.
+- `public.external_sync_colaborador(...)` — upsert do espelho por `dp_colaborador_id`.
+- `public.eventos_reaplicar_colaboradores(p_limite)` — replay manual dos eventos de colaborador já
+  registrados, para quando o espelho foi criado depois da caixa.
+
+`external_sync_colaborador` tolera a ausência de `external_collaborators` (`to_regclass`): a tabela nasce na
+migration do canal de envio e a ordem entre as duas migrations não é garantida. Sem a tabela o efeito é
+ignorado e a caixa continua gravada; depois do replay nada se perde.
+
+## Diagnóstico
+
+```sql
+-- o que chegou e ainda não teve efeito aplicado
+select tipo, count(*) from public.evento_inbox where processado_em is null group by 1;
+
+-- espelho vs caixa
+select count(*) filter (where active) as ativos, count(*) filter (where not active) as inativos
+from public.external_collaborators;
+
+-- reaplicar depois que a tabela do espelho existir
+select public.eventos_reaplicar_colaboradores(500);
+```
+
+## Testes
+
+`supabase/functions/eventos-inbox/index.test.ts` — 13 casos com cliente RPC fake, assinatura HMAC real,
+sem banco e sem rede: método, fail-closed, 401, 400, caminho feliz com telefone, desligado, sem telefone,
+repetido, tipo sem efeito, modo transição e os dois unitários de normalização.
