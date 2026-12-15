@@ -63,3 +63,6 @@ X036
 
 - Além do badge
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> `if (!crmInfoé.company_name) return null`: com o CRM ligado, contato **vinculado**,

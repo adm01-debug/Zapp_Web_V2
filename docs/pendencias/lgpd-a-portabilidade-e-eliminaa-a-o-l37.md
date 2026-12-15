@@ -1,6 +1,6 @@
 # L-37 — LGPD — portabilidade e eliminação
 
-- **Estado**: PARCIAL
+- **Estado**: PARCIAL — corrigido na PR #3871 (aguarda merge; DDL/exclusão de dado = dono)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.8 Segurança, LGPD e IA
 
@@ -38,3 +38,14 @@ jurídico
 
 - FORGOTTEN #7, CSF 41
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Encaminhamento (13/12/2026)
+
+A lacuna tem implementação pronta na PR **#3871** (`feat(lgpd): portabilidade e exclusão a pedido do
+titular`), que é o item-gêmeo LGPD-2: `supabase/migrations/20261212180000_lgpd2_portabilidade_e_exclusao_a_pedido.sql`,
+`src/lib/lgpd/dataSubjectRequests.ts`, `src/hooks/crm/useDataSubjectRequests.ts`,
+`DataSubjectRequestsSection.tsx` ligado no `ContactDetails` e teste em
+`src/lib/lgpd/__tests__/dataSubjectRequests.test.ts`. Não implementar de novo: acompanhar #3871.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3963 --> - **Estado**: PARCIAL

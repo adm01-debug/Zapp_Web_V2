@@ -50,3 +50,15 @@ X119
 
 - talkx_campaign_launch_checks
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Fechamento (13/12/2026)
+
+Confirmado no código atual da `main`: `src/components/talkx/TalkXWizardDelivery.tsx:23` importa
+`useTalkXLaunchChecks` e `:428` consome `serverChecks`/`serverBlockers`, que travam o lançamento —
+o servidor é a fonte da verdade e o cliente não decide sozinho. RPC `talkx_campaign_launch_checks`
+e hook com teste já em `main`. Nada pendente neste item.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3963 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3963 --> - **Falta**: (revisto 10/12/2026) As duas primeiras lentes NÃO refutam (RPC está em main — PR #3441 merged=true, merged_at 2026-11-28, base.ref=main, merge_commit f5373f7c76; confirmado em produção via db_query: proc existe, prosecdef=true, anon_can_exec=false, auth_can_exec=true; hook e UI realmente ligados —…
+<!-- origem 4013 --> - **Estado**: ENTREGUE (verificado no código em 13/12/2026)

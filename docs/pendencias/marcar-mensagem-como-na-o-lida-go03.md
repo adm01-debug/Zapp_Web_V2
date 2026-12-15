@@ -59,3 +59,6 @@ A lacuna da auditoria (`/chat/markMessageAsUnread` sem rota em `evolution-api/in
   `:1461` (gate de `mark-read`/`mark-unread` por `key`, não por `number`).
 - **Rodado**: `deno test --allow-all evolution-api/index.test.ts` → **167 passed / 0 failed**;
   `npx vitest run src/hooks/evolution/__tests__/rotas-chamadas-existem.test.ts useEvolutionMessaging.test.ts` → **50 passed / 1 todo**.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 -->   Zapp (`markUnreadInZapp`) acontece **antes**; `resó.notSupported` só registra log ("mantida só no Zapp") e exceção do

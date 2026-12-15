@@ -49,3 +49,7 @@ L-15
   `getViewFromUrl(defaultView)` (L.249) — o atalho abre direto na view pedida.
 - Teste do manifest: `src/__tests__/pwa-manifest-shortcuts.test.ts` → **4/4 verdes** (valida os atalhos e os ícones).
 - Nenhuma lacuna residual: o único "Falta" da auditoria já era `—`.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 -->   shortcuts** — `Chat /éview=inbox`, `Teams /éview=team-chat`, `Email /éview=email-chat`, `Contatos /éview=contacts`,
+<!-- origem 4062 --> - Os `éview=` são rotas reais: `src/hooks/system/useNavigationHistory.ts:142-159` (`getViewFromUrl`) lê `éview=`, e

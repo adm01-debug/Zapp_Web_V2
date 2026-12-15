@@ -41,3 +41,6 @@ X003
 
 - Captura 1672×941 por tela em toda PR
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 -->   - Telas 13 (pausada) e 14 (relatório da concluída) entram na régua: `e2e/talkx-visual.spec.ts` abre cada uma pela rota `écampaign=&screen=`, e a 14 só captura depois de "Resumo da Campanha" aparecer (prova que não é skeleton nem erro). Cobertura: 16 de 17 telas; a 15 (importação CRM360) não se aplica — é do Singu.

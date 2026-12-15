@@ -157,6 +157,94 @@ A decisão é do Joaquim. Nenhum agente religa por conta própria.
    FROM public.crm_sync_outbox GROUP BY status;
    ```
 
+## Reenvio dos itens em `dead_letter` (medido em 2026-12-13, só leitura)
+
+O worker drenou a fila em 07/12 (12:49 a 13:47 UTC), logo depois de os segredos
+do Vault serem semeados. Resultado: 480 `dead_letter` e 1 `succeeded`.
+
+| Grupo | Itens | `closure_id` | Por que falhou | Reenviar? |
+|---|---:|---|---|---|
+| Contato de teste E2E `04dff4dc-…` ("[E2E] Contato de teste - nao apagar"), telefones `11988776655` e `5511000000000` | 464 | nulo (encerramento de teste já removido) | o telefone é fictício, não existe no Singu | **Não.** Ficam como estão, sem apagar |
+| Contato real, telefone igual ao do Singu | 10 | presente | o Singu só cadastrou esses contatos em 09/12 (10:45 a 11:33 UTC), dois dias depois da tentativa | Sim |
+| Contato real, telefone sem o nono dígito | 5 (4 `CRM_CONTACT_NOT_FOUND` + 1 `CRM_NOT_SYNCED`) | presente | o Zapp manda `55 + DDD + 8 dígitos`; o Singu guarda com o nono dígito e `sync_interaction_from_zapp` só compara o número exato | Sim, **depois** da migration do Singu `20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql` aplicada (PR adm01-debug/Singu_V2#763) |
+| Contato real sem cadastro no Singu (nem com o nono dígito) | 1 | presente | não existe no Singu | Sim (volta a `dead_letter` até o Singu cadastrar; não faz mal repetir) |
+
+`CRM_CONTACT_NOT_FOUND` é final na primeira tentativa (`fail_crm_sync_outbox`,
+`20261204260000_crm_outbox_motivos_finais.sql`). Por isso nada volta sozinho
+quando o Singu cadastra o contato depois: é preciso devolver o item à fila.
+
+### Como reenviar (só muda o status; nunca apaga, nunca mexe em payload ou chave)
+
+Ordem: 1) migration do Singu aplicada; 2) aprovação do dono para a escrita em
+produção; 3) os dois passos abaixo, pelo MCP oficial `SUPABASE - ZAPP WEB V2 - MCP`
+(confira que respondeu `tnnnlkbymytvtqngbbqh`).
+
+**Passo 1 — conferir o alvo (só leitura).** Tem de dar 16 com o banco de 13/12:
+
+```sql
+SELECT count(*) AS alvo, count(*) FILTER (WHERE attempt_count >= max_attempts) AS sem_tentativa
+FROM public.crm_sync_outbox
+WHERE status = 'dead_letter'
+  AND last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_NOT_SYNCED')
+  AND closure_id IS NOT NULL
+  AND contact_id IS NOT NULL
+  AND normalized_phone IS NOT NULL
+  AND contact_id <> '04dff4dc-c6b1-4283-ac22-bd8639804759';
+```
+
+**Passo 2 — devolver à fila (uma transação, com trava de contagem).** Se o
+número de linhas mudar for diferente do conferido no passo 1, a transação
+inteira é desfeita e nada muda:
+
+```sql
+DO $reenvio$
+DECLARE
+  v_esperado constant integer := 16;  -- o "alvo" do passo 1
+  v_linhas integer;
+BEGIN
+  UPDATE public.crm_sync_outbox
+  SET status       = 'pending',
+      available_at = now(),
+      -- mantém o histórico de tentativas; só abre espaço para mais 3
+      max_attempts = GREATEST(max_attempts, LEAST(20, attempt_count + 3)),
+      locked_at = NULL, locked_by = NULL, lease_token = NULL,
+      updated_at   = now()
+  WHERE status = 'dead_letter'
+    AND last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_NOT_SYNCED')
+    AND closure_id IS NOT NULL
+    AND contact_id IS NOT NULL
+    AND normalized_phone IS NOT NULL
+    AND contact_id <> '04dff4dc-c6b1-4283-ac22-bd8639804759'
+    AND attempt_count < 20;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  IF v_linhas <> v_esperado THEN
+    RAISE EXCEPTION 'reenvio abortado: % linhas, esperado %', v_linhas, v_esperado;
+  END IF;
+END
+$reenvio$;
+```
+
+O que fica igual: `id`, `idempotency_key` (`closure:<uuid>`), `payload`,
+`created_at`, `attempt_count` e `last_error_code` (o motivo da última falha
+continua visível até a próxima tentativa). O Singu recusa a segunda gravação da
+mesma conversa (`reason='duplicate'` por `external_id = closure:<uuid>`), então
+reenviar duas vezes não duplica interação.
+
+**Passo 3 — conferir (só leitura).** O cron `crm-sync-outbox` (a cada 2 min,
+10 itens por vez) leva cerca de 4 minutos para os 16:
+
+```sql
+SELECT status, last_error_code, count(*)
+FROM public.crm_sync_outbox
+WHERE contact_id <> '04dff4dc-c6b1-4283-ac22-bd8639804759'
+GROUP BY 1, 2;
+```
+
+Esperado com o banco de 13/12: 16 `succeeded` (15 novos + o de 07/12) e 1
+`dead_letter` `CRM_CONTACT_NOT_FOUND` (o contato sem cadastro no Singu). No
+Singu: `SELECT count(*) FROM interactions WHERE source_system = 'zapp-web'`
+sobe 15 em relação ao valor de antes do reenvio (5 em 13/12).
+
 ## SLO e resposta a incidentes
 
 - Disponibilidade mensal do gateway: 99,9%.
@@ -164,4 +252,9 @@ A decisão é do Joaquim. Nenhum agente religa por conta própria.
 - `dead_letter > 0` ou `succeeded_without_link > 0`: incidente e bloqueio de
   novas mudanças na integração até triagem.
 - Nunca reprocessar por INSERT/UPDATE manual. Corrigir a causa e usar o worker,
-  preservando a chave idempotente.
+  preservando a chave idempotente. A única exceção é o reenvio da seção
+  "Reenvio dos itens em `dead_letter`": ele só devolve o item à fila (status),
+  e quem entrega é o worker, com a mesma chave.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3963 -->   preservando a chave idempotente.

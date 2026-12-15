@@ -62,3 +62,7 @@ estágio `eq` devolveu 1; RFM `eq` devolveu 1; `is_empty` devolveu 1 (o contato 
 devolvendo 1; campo fora da whitelist e operador `contains` em `enum` continuaram barrados com 22023.
 
 **Suíte**: 161 arquivos / 1444 testes de Talk X verdes; `tsc --noEmit` limpo.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> porque `talkx_audience_query` só conhecia colunas de `public.contacts` é e estágio comercial
+<!-- origem 4062 -->   crítico: contato sem linha na projeção continua entrando na audiência (só não casa `eq`) é

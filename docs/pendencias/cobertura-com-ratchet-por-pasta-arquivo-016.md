@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - Baseline + aperto semanal
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4013 --> - **Estado**: ENTREGUE
+<!-- origem 4013 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- origem 4013 --> - **Nota**: o ratchet por pasta/arquivo de que o item trata já existe e nunca foi perdido: `vitest.config.ts:44-61` define pisos por arquivo/pasta (ContactForm, mapbox, catalog) — entregue pela PR #1911. O que sobra no texto é outro assunto (cobertura global), não "ratchet por pasta/arquivo".
+<!-- origem 4013 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.

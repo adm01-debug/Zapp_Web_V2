@@ -113,3 +113,6 @@ if (payload?.handled !== true || resposta.length === 0) return;   // transferenc
 
 
 Falta so o ajuste de negocio: qual fila cada conexao usa (tela `ChannelRoutingRules`).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> if (payloadé.handled !== true || resposta.length === 0) return;   // transferencia descartada

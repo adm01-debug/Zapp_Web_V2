@@ -60,3 +60,7 @@ descartavel com Vault falso, migration REAL). Roda no `.github/workflows/db-guar
 Replay local: `REPLAY=verde`, 1187 ok, 0 falha inesperada.
 
 Pendente do dono: promover a migration a producao (regra 8 ? contem DDL).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - **Estado**: é IMPLEMENTADO
+<!-- origem 4062 --> Pendente do dono: promover a migration a producao (regra 8 é contem DDL).

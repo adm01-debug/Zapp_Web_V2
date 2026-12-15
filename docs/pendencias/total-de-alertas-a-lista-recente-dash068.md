@@ -59,3 +59,6 @@ Nenhuma registrada.
 - Teste: `src/components/dashboard/__tests__/AIStatsWidget.test.tsx` (describe DASH-068).
 - Fora: `AIQuickAccess.tsx` ainda usa `activeAlertsCount ?? activeAlerts.length`, que mostra 0
   quando a contagem falha com lista não vazia (mesmo padrão; não tratado aqui).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - Fora: `AIQuickAccess.tsx` ainda usa `activeAlertsCount éé activeAlerts.length`, que mostra 0

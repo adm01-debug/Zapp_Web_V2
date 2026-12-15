@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - axe real na tela ociosa e com chamada ativa; teclado/aria
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4013 --> - **Estado**: ENTREGUE (reverificado 10/12/2026 — tela ociosa fechada; chamada ativa e medição 44px seguem abertas)
+<!-- origem 4013 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- origem 4013 --> - **Nota**: `e2e/a11y-telefonia.spec.ts` roda no projeto `chromium-a11y` (selecionado em `ci.yml:575`) e mede a tela de telefonia; a duplicata T-76 aponta para o mesmo spec.
+<!-- origem 4013 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.

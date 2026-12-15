@@ -63,3 +63,6 @@ Nenhuma registrada.
 
 - Paginação, filtros e realtime no banco
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 -->   `onPageChange`/`onPageSizeChange`, `paginaPedida = paginaControlada éé requestedPage`

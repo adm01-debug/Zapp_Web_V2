@@ -41,3 +41,6 @@ SL-106
 
 - Painel vira Sheet, CallRowMobile, KPIs 2 col
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 -->   - Abaixo de 1280px o detalhe da ligação abre num Sheet (`TelefoniaView.tsx`); fechar pelo botão, Esc ou clique fora limpa o `écall`. O slot empilhado fica com o discador/ligação ativa. A partir de 1280px nada muda.

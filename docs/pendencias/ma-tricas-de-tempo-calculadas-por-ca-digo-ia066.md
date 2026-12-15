@@ -74,3 +74,6 @@ Caso real do teste: interlocutor manda às 10:00 e 10:02, respondemos 10:12, ele
 responde 10:30, respondemos 10:33 → espera média **7,5 min** (12 e 3), maior espera
 **12 min**, nosso tempo de resposta **18 min**, conversa de **33 min**. O teste fixa
 os 12 min (e não 10) justamente para travar o erro de contar só do último par.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - `ConversationTurn` ganhou `created_até: string`.

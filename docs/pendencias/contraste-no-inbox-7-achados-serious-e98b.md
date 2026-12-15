@@ -38,3 +38,6 @@ Nenhuma registrada.
 
 - Medir com axe
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - **Falta**: ~~Medir o inbox~~ — `e2e/inbox-contraste.spec.ts` (já existe, roda no projeto `chromium-authenticated` via `e2e-logado.yml`) mede `color-contrast`/`button-name` em `éview=inbox` com axe-core real, 0 violações exigidas. Confirmado verde nos últimos runs de `e2e-logado.yml` em main (10/12/2026). Correção aconteceu entre a auditoria de 28/11 ("NÃO VERIFICÁVEL") e a reverificação de 05/12/2026.
