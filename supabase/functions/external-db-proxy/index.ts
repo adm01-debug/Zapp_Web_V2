@@ -5,6 +5,25 @@ const READ_TABLES = new Set(['evolution_contacts', 'evolution_messages', 'media_
 const FILTER_OPERATORS = new Set(['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in'])
 const QUARANTINE_DECISIONS = new Set(['allowed', 'deleted', 'whitelisted'])
 
+// ─── Teto de leitura por chamada (auditoria §2.7, ZAPP-09) ────────────────
+// A consulta roda com a anon key da VPS Evolution (fora da RLS local): sem
+// teto fixo e sem limite de offset, paginar extraía contatos e mensagens
+// inteiros. Janela de 100 linhas por chamada, offset máximo de 1000.
+const MAX_ROWS_PER_CALL = 100
+const MAX_OFFSET = 1000
+const DEFAULT_ROWS_PER_CALL = 50
+
+/** Lista de colunas: `*` ou identificadores simples separados por vírgula. */
+function resolveSelectList(raw: unknown): string | null {
+  if (raw === undefined || raw === null || raw === '') return '*'
+  if (typeof raw !== 'string') return null
+  const trimmed = raw.trim()
+  if (trimmed === '*') return '*'
+  const parts = trimmed.split(',').map((p) => p.trim())
+  if (parts.some((p) => !validIdentifier(p))) return null
+  return parts.join(',')
+}
+
 function json(body: unknown, status: number, headers: Record<string, string>) {
   return new Response(JSON.stringify(body), {
     status,
@@ -138,10 +157,20 @@ export async function handleExternalDbProxy(req: Request): Promise<Response> {
       return json({ error: 'Invalid count mode' }, 400, corsHeaders)
     }
 
+    // ZAPP-09: lista de colunas só com identificadores simples.
+    const selectList = resolveSelectList(select)
+    if (selectList === null) {
+      return json({ error: 'Invalid select parameter' }, 400, corsHeaders)
+    }
+    // ZAPP-09: janela de offset limitada — não é possível varrer a base.
+    if (typeof offset === 'number' && Number.isInteger(offset) && offset > MAX_OFFSET) {
+      return json({ error: `Offset above the ${MAX_OFFSET}-row window is not allowed` }, 400, corsHeaders)
+    }
+
     // Mesmo papel exigido para LEITURA: sem ele, nada é montado nem consultado.
     if (!canManageExternalDb) return json({ error: 'Forbidden' }, 403, corsHeaders)
 
-    let query = ext.from(table).select((select as string) || '*', {
+    let query = ext.from(table).select(selectList, {
       count: countMode as 'exact' | 'planned' | 'estimated' | undefined,
     })
 
@@ -172,8 +201,8 @@ export async function handleExternalDbProxy(req: Request): Promise<Response> {
     }
 
     const effectiveLimit = typeof limit === 'number' && Number.isInteger(limit)
-      ? Math.min(Math.max(limit, 1), 500)
-      : 50
+      ? Math.min(Math.max(limit, 1), MAX_ROWS_PER_CALL)
+      : DEFAULT_ROWS_PER_CALL
     const effectiveOffset = typeof offset === 'number' && Number.isInteger(offset)
       ? Math.max(offset, 0)
       : 0
