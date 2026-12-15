@@ -359,6 +359,92 @@ async function limiteDaRequisicao(req: Request): Promise<number> {
   return LIMITE_PADRAO;
 }
 
+/**
+ * Corpo do cadastro de consumidor. Devolve `{ sistema, url, segredo }` ou a mensagem de
+ * recusa. PURA e exportada para o teste provar as recusas sem rede.
+ */
+export function validarDestino(
+  corpo: unknown,
+): { ok: true; destino: Destino } | { ok: false; erro: string } {
+  if (corpo === null || typeof corpo !== "object") {
+    return { ok: false, erro: "Corpo deve ser um objeto JSON." };
+  }
+  const c = corpo as Record<string, unknown>;
+  const sistema = typeof c.sistema === "string" ? c.sistema.trim() : "";
+  const url = typeof c.url === "string" ? c.url.trim() : "";
+  const segredo = typeof c.segredo === "string" ? c.segredo : "";
+  if (!/^[a-z][a-z0-9_-]{1,40}$/.test(sistema)) {
+    return {
+      ok: false,
+      erro: "sistema deve casar ^[a-z][a-z0-9_-]{1,40}$ (minimo 2 caracteres).",
+    };
+  }
+  if (!/^https:\/\//.test(url)) return { ok: false, erro: "url deve comecar com https://." };
+  if (segredo.length < 32) return { ok: false, erro: "segredo deve ter ao menos 32 caracteres." };
+  return {
+    ok: true,
+    destino: { sistema, url, segredo_vault_nome: `${sistema}_cliente_respondeu_secret` },
+  };
+}
+
+/**
+ * Ativa um consumidor do evento. Faz as duas escritas que a ativacao exigia a mao:
+ * guarda o segredo no Vault (nome derivado do sistema) e faz upsert em
+ * `cliente_respondeu_endpoints`. O segredo nunca volta na resposta.
+ */
+async function cadastrarDestino(req: Request): Promise<Response> {
+  let corpo: unknown;
+  try {
+    corpo = await req.json();
+  } catch {
+    return errorResponse("JSON invalido", 400, req);
+  }
+  const validado = validarDestino(corpo);
+  if (!validado.ok) return errorResponse(validado.erro, 400, req);
+  const { sistema, url, segredo_vault_nome } = validado.destino;
+  const segredo = (corpo as Record<string, unknown>).segredo as string;
+
+  try {
+    const gravado = await cadastrarDestinoNoBanco({ sistema, url, segredo_vault_nome, segredo });
+    return jsonResponse({ ok: true, ...gravado }, 200, req);
+  } catch (erro) {
+    return internalErrorResponse(erro, req);
+  }
+}
+
+export interface DestinoGravado {
+  sistema: string;
+  url: string;
+  ativo: boolean;
+  segredo_atualizado: boolean;
+}
+
+/** RPC `cadastrar_cliente_respondeu_destino` (migration 20261219140000): Vault + upsert. */
+async function cadastrarDestinoNoBanco(
+  p: { sistema: string; url: string; segredo_vault_nome: string; segredo: string },
+): Promise<DestinoGravado> {
+  const resp = await fetch(`${baseUrl()}/rest/v1/rpc/cadastrar_cliente_respondeu_destino`, {
+    method: "POST",
+    headers: { ...headersServico(), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      p_sistema: p.sistema,
+      p_url: p.url,
+      p_segredo_vault_nome: p.segredo_vault_nome,
+      p_segredo: p.segredo,
+    }),
+  });
+  if (!resp.ok) {
+    throw new Error(`cadastrar destino: HTTP ${resp.status} ${await resp.text()}`);
+  }
+  const linha = (await resp.json()) as Record<string, unknown>;
+  return {
+    sistema: String(linha.sistema),
+    url: String(linha.url),
+    ativo: Boolean(linha.ativo),
+    segredo_atualizado: Boolean(linha.segredo_atualizado),
+  };
+}
+
 export async function handleClienteRespondeuDespachar(
   req: Request,
   deps: ClienteRespondeuDeps = {},
@@ -381,6 +467,11 @@ export async function handleClienteRespondeuDespachar(
   if (!autorizado) return errorResponse("Unauthorized", 401, req);
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
+
+  const url = new URL(req.url);
+  if (url.searchParams.get("acao") === "destino") {
+    return cadastrarDestino(req);
+  }
 
   const limite = await limiteDaRequisicao(req);
   try {
