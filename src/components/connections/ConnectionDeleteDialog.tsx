@@ -37,7 +37,7 @@ export function ConnectionDeleteDialog({
     <AlertDialog open={open} onOpenChange={handleOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-destructive">Excluir {connectionName}?</AlertDialogTitle>
+          <AlertDialogTitle className="text-destructive">Desativar {connectionName}?</AlertDialogTitle>
           <AlertDialogDescription>
             Isso apaga a instância desta conexão na Evolution API e o vínculo local.{' '}
             <strong>Não pode ser desfeito.</strong>
