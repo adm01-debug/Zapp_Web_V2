@@ -1,6 +1,7 @@
 # E12 — Preset órfão "Pipeline vazio/Criar Deal" e placeholder da paleta
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3937 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.2 Fusão Quadro→Tarefas (50)
 
