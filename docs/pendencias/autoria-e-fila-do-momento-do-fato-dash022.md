@@ -1,6 +1,6 @@
 # DASH-022 — Autoria e fila do momento do fato
 
-- **Estado**: PARCIAL — autoria entregue; resta visao por fila (decisao de produto)
+- **Estado**: ENTREGUE (15/12/2026) — autoria pelo evento do fato e visao por fila na tela
 - **Reverificado (09/12/2026)**: `src/hooks/sla/useSLAMetrics.ts:103,129` já usa a RPC `sla_first_response_metrics` (`supabase/migrations/20261204091000_dash031_sla_metricas_agregadas.sql`) e não lê mais `contacts.assigned_to`; migrations `20261129170000`, `20261204091000` e `20261206234500` estão no ledger.
   Defeito: o filtro de evento (`20261204091000...sql:53`, `20261129170000...sql:55`, `20261206234500...sql:54`) usa `('agent','transfer','queue_transfer','transfer_to_human')`, mas `trg_log_assignment_change` (`20260409100431_b1be1682-6494-4659-a9f4-6290237840fc.sql:43-60`) grava `assign`, `unassign`, `transfer` e `queue_transfer`; `agent` e `transfer_to_human` não existem e `assign` fica de fora, então a autoria cai no dono atual. Coberto por outra PR.
   Eixo fila: `sla_first_response_by_actor` devolve `queue_id`, mas nenhuma tela o consome. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
@@ -86,3 +86,24 @@ transfer_to_human=0) que provou o defeito. `src/hooks/sla/useSLAMetrics.ts:129-1
 usa `sla_first_response_metrics`, que agrega por agente (`useSLAMetrics.ts:103`) e nao por fila.
 Falta uma visao "SLA por fila" no dashboard — decisao de produto (qual eixo a tela deve mostrar),
 nao trabalho de codigo pendente.
+
+## Implementado (15/12/2026) — eixo fila na tela
+
+**Furo que fechou**: a RPC `sla_first_response_by_actor` ja devolvia `queue_id` resolvido pelo
+evento do momento, mas nenhuma tela consumia. Resultado: o SLA por fila era invisivel — o gestor
+so via por agente.
+
+**O que entrou** (diff minimo, nenhum DDL):
+- `src/hooks/sla/useSLAMetrics.ts` — `fetchSLAMetrics` chama tambem
+  `sla_first_response_by_actor` (mesma janela `p_since`) e le `queues(id, name)` para o rotulo.
+  Novo campo `byQueue: QueueSLAMetric[]`; `groupByQueue` **soma contadores** por `queue_id`
+  (nao refaz a conta) para manter paridade com o eixo agente; sem fila -> rotulo "Sem fila".
+- `src/components/dashboard/sla/SLAQueueTable.tsx` (novo) — tabela "SLA por Fila" (SLA, no prazo,
+  violacoes, aguardando, progresso, status), mesma regua de cor de `slaRate.ts` e estado vazio proprio.
+- `SLAMetricsDashboard.tsx` — passa `data.byQueue` para a tabela.
+
+**Fail-open deliberado**: se a RPC por ator falhar (banco antigo, RLS), `byQueue` fica `[]` e a
+tela mostra o estado vazio — o total e o eixo agente continuam corretos.
+
+**Testes**: `useSLAMetrics.test.tsx` 10/10 (2 casos novos: agrupamento por `queue_id` do fato com
+soma de linhas de agentes diferentes + falha da RPC sem derrubar o total).
