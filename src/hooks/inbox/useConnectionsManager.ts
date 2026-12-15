@@ -134,7 +134,6 @@ export function useConnectionsManager() {
     syncInstanceToken,
     getInstanceStatus,
     disconnectInstance,
-    deleteInstance,
   } = useEvolutionApi();
 
   useEffect(() => {
@@ -185,6 +184,7 @@ export function useConnectionsManager() {
     const { data, error } = await supabase
       .from('whatsapp_connections')
       .select('id, name, phone_number, instance_id, status, is_default, created_at, battery_level, is_plugged, retry_count, max_retries, health_status, health_response_ms, last_health_check')
+      .is('removed_at', null)
       .order('created_at', { ascending: false });
     if (!isMountedRef.current) return;
     if (!error && data) setConnections(data as WhatsAppConnection[]);
@@ -431,53 +431,42 @@ export function useConnectionsManager() {
     toast({ title: 'Conexão padrão atualizada' });
   };
 
-  // TRA-005: excluir conexão NÃO pode esconder falha na Evolution GO nem
-  // apagar o vínculo local quando o remoto falha. Ordem obrigatória: primeiro
-  // a GO (o edge só apaga a linha em whatsapp_connections quando a GO
-  // confirma), depois o vínculo local. Se o vínculo sobrar, o estado é
-  // "exclusão pendente" — nunca sucesso mudo.
+  // ZAPP-15: excluir conexao virou desativar. A instancia e desconectada na
+  // Evolution (para de enviar e receber), mas NAO e apagada; a linha local fica
+  // com removed_at e sai das listas. Antes o DELETE levava por cascade as regras
+  // de carteira, grupos, horarios, mensagens de ausencia, reputacao do numero e
+  // logs de saude.
   const handleDelete = async (connection: WhatsAppConnection) => {
-    let instanciaJaAusente = false;
-    try {
-      if (connection.instance_id) {
-        // Sem `.catch(() => {})`: a rejeição da GO sobe e interrompe o fluxo,
-        // para não remover o vínculo local com a instância remota ainda viva.
-        await deleteInstance(connection.instance_id);
+    let avisoRemoto: string | null = null;
+    if (connection.instance_id) {
+      try {
+        await disconnectInstance(connection.instance_id);
+      } catch (error: unknown) {
+        // Instancia ja ausente na Evolution nao e falha: o vinculo local ainda
+        // precisa ser arquivado. Qualquer outro erro apenas avisa -- nada some.
+        if (!isInstanceGone(error)) {
+          log.error('Error disconnecting archived connection:', error);
+          avisoRemoto = 'A conexao foi desativada aqui, mas a Evolution nao confirmou a desconexao da sessao.';
+        }
       }
-    } catch (error: unknown) {
-      // B2: a instância pode já não existir na Evolution — e a Edge/linha local
-      // podem já ter sumido. É estado a reconciliar, não falha: segue para
-      // limpar o vínculo (idempotente). O formato REAL da Edge é
-      // `{ error: true, status: 404, message: 'Instância não encontrada…' }`
-      // (sem `code`), por isso o predicado aceita os três formatos.
-      if (!isInstanceGone(error)) {
-        log.error('Error deleting connection:', error);
-        // Falha na GO: nada foi apagado localmente. Re-sincroniza o estado real
-        // e mostra o motivo — nunca anuncia sucesso.
-        await fetchConnections();
-        toast({
-          title: 'Erro ao excluir',
-          description: `${error instanceof Error ? error.message : 'Erro desconhecido'} — a conexão foi mantida.`,
-          variant: 'destructive',
-        });
-        return;
-      }
-      instanciaJaAusente = true;
     }
 
-    // Idempotente: cobre linha órfã (sem instance_id), o INSTANCE_GONE acima e o
-    // caso de o edge não ter conseguido apagar o vínculo local após o OK da GO.
+    // Idempotente: `.is('removed_at', null)` cobre clique repetido e linha orfa.
     const { error } = await supabase
       .from('whatsapp_connections')
-      .delete()
-      .eq('id', connection.id);
+      .update({
+        status: 'disconnected',
+        qr_code: null,
+        is_default: false,
+        removed_at: new Date().toISOString(),
+      })
+      .eq('id', connection.id)
+      .is('removed_at', null);
 
     if (error) {
       toast({
-        title: 'Exclusão pendente',
-        description: connection.instance_id
-          ? 'A instância foi removida na Evolution GO, mas o vínculo local não pôde ser apagado. Tente excluir novamente.'
-          : 'Não foi possível apagar o vínculo local. Tente novamente.',
+        title: 'Desativacao pendente',
+        description: 'Nao foi possivel desativar a conexao agora. Tente novamente.',
         variant: 'destructive',
       });
       await fetchConnections();
@@ -485,13 +474,11 @@ export function useConnectionsManager() {
     }
 
     setConnections((prev) => prev.filter((conn) => conn.id !== connection.id));
-    // O card do Talk X / catálogo lia 'Conectada' até o staleTime expirar.
+    // O card do Talk X / catalogo lia 'Conectada' ate o staleTime expirar.
     invalidarStatusDeConexao();
     toast({
-      title: 'Conexão removida',
-      description: instanciaJaAusente
-        ? 'A instância já não existia na Evolution GO; o vínculo local foi limpo.'
-        : 'A conexão foi excluída com sucesso.',
+      title: avisoRemoto ? 'Conexao desativada com aviso' : 'Conexao desativada',
+      description: avisoRemoto ?? 'A conexao saiu das listas; a instancia e o historico ficaram guardados.',
     });
   };
 

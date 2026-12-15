@@ -13,8 +13,11 @@ vi.mock('@/integrations/supabase/client', () => ({
       if (table === 'contact_notes') {
         return {
           select: () => ({
+            // Audit ZAPP-18: a leitura filtra `deleted_at` com `.is()`.
             eq: () => ({
-              order: () => ({ limit: async () => ({ data: db.notes, error: null }) }),
+              is: () => ({
+                order: () => ({ limit: async () => ({ data: db.notes, error: null }) }),
+              }),
             }),
           }),
         };
