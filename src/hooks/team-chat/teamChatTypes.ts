@@ -109,6 +109,8 @@ export interface TeamMessage {
   media_path?: string | null;
   reply_to_id: string | null;
   is_edited: boolean;
+  /** ZAPP-21: quando o autor apagou (a linha e o conteudo ficam para auditoria). */
+  deleted_at?: string | null;
   status?: string | null;
   created_at: string;
   updated_at: string;
