@@ -23,6 +23,15 @@ interface AgentSLAMetric {
   overallRate: number;
 }
 
+/** DASH-022 (eixo fila): a mesma métrica agrupada pela fila do fato, não pela fila atual do contato. */
+export interface QueueSLAMetric {
+  /** `null` = conversa sem fila no momento do fato (e o contato também não está em fila agora). */
+  queueId: string | null;
+  queueName: string;
+  firstResponse: SLAMetric;
+  overallRate: number;
+}
+
 export interface SLADashboardData {
   overall: {
     firstResponse: SLAMetric;
@@ -33,6 +42,18 @@ export interface SLADashboardData {
     overallRate: number;
   };
   byAgent: AgentSLAMetric[];
+  /** Eixo fila; vazio quando a RPC por ator não respondeu (não derruba os totais). */
+  byQueue: QueueSLAMetric[];
+}
+
+/** Linha da RPC `sla_first_response_by_actor` — a mesma conta do servidor, por (agente, fila). */
+interface SLAActorRow {
+  agent_id: string | null;
+  queue_id: string | null;
+  evaluated?: number | null;
+  on_time?: number | null;
+  breached?: number | null;
+  pending?: number | null;
 }
 
 /** Resposta da RPC DASH-031: totais do SLA já contados no servidor. */
@@ -91,6 +112,36 @@ export function getPeriodStart(period: PeriodFilter, now: Date = new Date()): Da
 }
 
 /**
+ * DASH-022 (eixo fila): soma as linhas por (agente, fila) da RPC por ator num recorte de fila.
+ * Somar contadores (e não refazer a conta) mantém a paridade byte a byte com o total por agente.
+ */
+function groupByQueue(rows: SLAActorRow[], queueNames: Map<string, string>): QueueSLAMetric[] {
+  const acc = new Map<string | null, { evaluated: number; onTime: number; breached: number; pending: number }>();
+  for (const row of rows) {
+    const key = row.queue_id ?? null;
+    const bucket = acc.get(key) ?? { evaluated: 0, onTime: 0, breached: 0, pending: 0 };
+    bucket.evaluated += Number(row.evaluated ?? 0);
+    bucket.onTime += Number(row.on_time ?? 0);
+    bucket.breached += Number(row.breached ?? 0);
+    bucket.pending += Number(row.pending ?? 0);
+    acc.set(key, bucket);
+  }
+
+  return Array.from(acc.entries())
+    .filter(([, b]) => b.evaluated + b.pending > 0)
+    .map(([queueId, b]) => {
+      const firstResponse = metricFromCounts(b.evaluated, b.onTime, b.breached, b.pending);
+      return {
+        queueId,
+        queueName: (queueId ? queueNames.get(queueId) : undefined) || 'Sem fila',
+        firstResponse,
+        overallRate: firstResponse.rate,
+      };
+    })
+    .sort((a, b) => b.overallRate - a.overallRate);
+}
+
+/**
  * DASH-031: os totais vêm agregados do servidor (`sla_first_response_metrics`), com a
  * mesma elegibilidade do `slaFirstResponse.ts`. Antes a tela baixava todas as linhas de
  * `conversation_sla` do período (paginadas de 1.000 em 1.000) só para somar no navegador.
@@ -99,9 +150,13 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
   const start = getPeriodStart(period);
   const startIso = start ? start.toISOString() : null;
 
-  const [metricsResult, profilesResult] = await Promise.all([
+  const [metricsResult, profilesResult, queuesResult, actorsResult] = await Promise.all([
     supabase.rpc('sla_first_response_metrics', { p_since: startIso ?? undefined }),
     supabase.from('profiles').select('id, name, avatar_url'),
+    supabase.from('queues').select('id, name'),
+    // DASH-022: a RPC por ator já devolve o eixo fila (`queue_id` do fato) e é a mesma
+    // fonte que o total por agente usa — não é uma segunda régua.
+    supabase.rpc('sla_first_response_by_actor', { p_since: startIso ?? undefined }),
   ]);
 
   if (metricsResult.error) throw metricsResult.error;
@@ -146,7 +201,15 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
     })
     .sort((a, b) => b.overallRate - a.overallRate);
 
-  return { overall, byAgent };
+  // O eixo fila é complemento: falhar aqui não pode esconder o total de SLA.
+  const queueNames = new Map<string, string>(
+    queuesResult.error ? [] : (queuesResult.data || []).map(q => [q.id, q.name] as [string, string]),
+  );
+  const byQueue = actorsResult.error
+    ? []
+    : groupByQueue((actorsResult.data || []) as SLAActorRow[], queueNames);
+
+  return { overall, byAgent, byQueue };
 }
 
 export const useSLAMetrics = (period: PeriodFilter = 'today') => {
