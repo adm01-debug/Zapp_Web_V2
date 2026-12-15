@@ -1,9 +1,13 @@
 # Porta de entrada de eventos — `eventos-inbox`
 
-O Zapp é **consumidor** da malha de eventos do ecossistema Promo (kit `promo-tarefas` 0.19.1).
+O Zapp é **consumidor** da malha de eventos do ecossistema Promo (kit `promo-tarefas` 0.19.6).
 Esta edge recebe os eventos que outro sistema publica (`TAREFA` do coordenador, mural 14/12 22:57) e
 grava na caixa de entrada; o efeito que o Zapp precisa hoje é manter o **espelho de colaboradores**
 (`external_collaborators`) atualizado — sem ele, o aviso a colaborador do canal de envio não tem destino.
+
+A borda é **cópia verbatim do kit** (`vendor-sync`; `supabase/functions/eventos-inbox/` é pasta do
+promo-tarefas e `scripts/check-promo-tarefas.mjs` reprova edição local). O efeito do Zapp mora no banco,
+num gatilho de `evento_inbox` — vale para a edge do kit, para o replay e para qualquer SQL manual.
 
 ## URL e método
 
@@ -84,9 +88,12 @@ trouxer, a coluna fica nula e o upsert **nunca apaga** um telefone já cadastrad
 ## Banco
 
 - `public.evento_inbox` — caixa; só `service_role`. RLS ligado, `anon`/`authenticated` sem grant.
-- `public.eventos_receber(...)` — grava a caixa e aplica o efeito na mesma chamada; devolve `true`/`false`
-  para novo/repetido. Falha do efeito **não** derruba a caixa (vira `raise warning`) — o evento fica
-  registrado e pode ser reaplicado.
+- `public.eventos_receber(...)` — RPC do kit, sem desvio: grava a caixa e devolve `true`/`false` para
+  novo/repetido.
+- `public.evento_inbox_colaborador` (gatilho `after insert` em `evento_inbox`) → chama
+  `public.eventos_aplicar_efeito_colaborador(tipo, ids, dados)`, que traduz o envelope e chama
+  `external_sync_colaborador`. Falha do efeito **não** derruba a caixa (vira `raise warning`) — o evento
+  fica registrado e pode ser reaplicado.
 - `public.external_sync_colaborador(...)` — upsert do espelho por `dp_colaborador_id`.
 - `public.eventos_reaplicar_colaboradores(p_limite)` — replay manual dos eventos de colaborador já
   registrados, para quando o espelho foi criado depois da caixa.
@@ -98,7 +105,7 @@ ignorado e a caixa continua gravada; depois do replay nada se perde.
 ### Lado emissor (fila de saída)
 
 O Zapp **consome** nesta etapa, mas a malha só fecha se ele também puder emitir. A migration
-`20261218091000_promo_eventos_outbox.sql` é a cópia literal do modelo do kit (`sql/promo_eventos_modelo.sql`,
+`20261215021000_promo_eventos.sql` é a cópia literal do modelo do kit (`sql/promo_eventos_modelo.sql`,
 RB-004 Parte 7 §3) e entrega:
 
 - `public.evento_destinos` — quem assina quais tipos (guarda só o **nome** da env var do segredo).
@@ -112,9 +119,8 @@ RB-004 Parte 7 §3) e entrega:
 - `public.evento_publicacao_falha` — publicar tipo que nenhum destino assina não é mais silêncio.
 - `public.evento_fila_saude` — pendentes, com erro, mortos, publicações sem destino e idade da fila por destino.
 
-Desvio único em relação ao modelo: o bloco `public.eventos_receber` do kit foi **omitido** — esta PR já cria a
-versão do Zapp, que grava a caixa e aplica o efeito de colaborador. O `create or replace` do kit, entrando
-depois, apagaria o efeito.
+Sem desvio em relação ao modelo: o emissor é o do kit inteiro (`eventos_receber` inclusive). O efeito do
+Zapp entra por gatilho, em migration separada, e sobrevive a qualquer `create or replace` do kit.
 
 Para emitir: cadastrar a linha em `evento_destinos` (`nome`, `tipos`, `segredo_env`) e chamar
 `select public.eventos_publicar('colaborador.atualizado', 'zapp', '<ids>'::jsonb, '<dados>'::jsonb)`. O despacho
@@ -136,6 +142,19 @@ select public.eventos_reaplicar_colaboradores(500);
 
 ## Testes
 
-`supabase/functions/eventos-inbox/index.test.ts` — 13 casos com cliente RPC fake, assinatura HMAC real,
-sem banco e sem rede: método, fail-closed, 401, 400, caminho feliz com telefone, desligado, sem telefone,
-repetido, tipo sem efeito, modo transição e os dois unitários de normalização.
+A borda é do kit, então os testes dela são os do kit (`supabase/functions/_shared/promo-tarefas/*.test.ts`:
+assinatura, envelope, contrato e dialeto do recebedor). O efeito do Zapp é banco e só pode ser conferido
+depois do `APROVADO` da migration — a checagem pós-deploy é:
+
+```sql
+-- gatilho instalado e revogado de anon/authenticated
+select tgname from pg_trigger where tgrelid = 'public.evento_inbox'::regclass and not tgisinternal;
+select proname, proacl from pg_proc where proname in
+  ('external_sync_colaborador','eventos_aplicar_efeito_colaborador','eventos_reaplicar_colaboradores');
+-- efeito real: publicar um colaborador.atualizado e conferir o espelho
+select public.eventos_aplicar_efeito_colaborador('colaborador.atualizado',
+  '{"dp_colaborador_id":"teste-efeito"}'::jsonb,
+  '{"email_corporativo":"teste@promobrindes.com.br","nome":"Teste","telefone":"11999999999"}'::jsonb);
+select dp_colaborador_id, email, phone_e164, active from public.external_collaborators
+ where dp_colaborador_id = 'teste-efeito';
+```
