@@ -60,6 +60,7 @@ function stub(
     autorMarcador = GUARD,
     patchStatus = 200,
     selected = SELECTED_OK,
+    graphql = 'send({})',
   } = {},
 ) {
   const prot = {
@@ -69,6 +70,9 @@ function stub(
     semEscopo: SEM_ESCOPO,
     tokenReal: SEM_ESCOPO,
     parcial: PROT_OK,
+    graphqlOk: PROT_OK,
+    graphqlRegressao: PROT_OK,
+    graphqlSemEscopo: PROT_OK,
     injecao: "send({ required_status_checks: { strict: 'false\\n::error::forged', contexts: ['ci'] }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })",
   }[modo];
   const workflowPerms = modo === 'tokenReal' ? SEM_ESCOPO : WORKFLOW_PERMS_OK;
@@ -84,6 +88,9 @@ function stub(
     tokenReal: "send({ id: 1, name: 'r', full_name: 'o/r', private: false, default_branch: 'main' })",
     // Cegueira parcial: dois campos vieram, os outros cinco nao.
     parcial: "send({ id: 1, allow_auto_merge: true, delete_branch_on_merge: true })",
+    graphqlOk: "send({ id: 1, security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })",
+    graphqlRegressao: "send({ id: 1, security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })",
+    graphqlSemEscopo: "send({ id: 1, security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })",
   }[modo] ?? REPO_OK;
 
   const actions = modo === 'tokenReal' ? SEM_ESCOPO : ACTIONS_OK;
@@ -123,6 +130,7 @@ function stub(
     "  if (p.indexOf('/issues?labels=') !== -1) return " + issues + ';',
     "  if (method === 'GET' && p.indexOf('/issues/42/comments') !== -1) return " + comentarios + ';',
     "  if (p.endsWith('/branches/main/protection')) return " + prot + ';',
+    "  if (method === 'POST' && p === '/graphql') return " + graphql + ';',
     "  if (p.endsWith('/actions/permissions/workflow')) return " + workflowPerms + ';',
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
@@ -164,6 +172,12 @@ const CEGOS_TOKEN_REAL = [
 const MARCADOR_TOKEN_REAL = `<!-- causa:${assinaturaDe([], CEGOS_TOKEN_REAL)} -->`;
 // Assinatura do caso `regressao`: strict=false lido, nada cego.
 const MARCADOR_REGRESSAO = `<!-- causa:${assinaturaDe([{ campo: 'branch_protection_main.strict', encontrado: false }], [])} -->`;
+
+// W18: o GraphQL devolve os mesmos valores do baseline.merge com outro nome
+// (Repository.squashMergeAllowed e afins). Valores medidos ao vivo em 15/12/2026.
+const GRAPHQL_MERGE_OK =
+  "send({ data: { repository: { squashMergeAllowed: true, mergeCommitAllowed: false, rebaseMergeAllowed: false, autoMergeAllowed: true, deleteBranchOnMerge: true, squashMergeCommitTitle: 'PR_TITLE', squashMergeCommitMessage: 'PR_BODY' } } })";
+const GRAPHQL_MERGE_SQUASH_OFF = GRAPHQL_MERGE_OK.replace('squashMergeAllowed: true', 'squashMergeAllowed: false');
 
 describe('settings-guard: perimetro conforme o baseline', () => {
   it('perimetro OK: nao acusa divergencia e sai 0', () => {
@@ -265,6 +279,30 @@ describe('settings-guard: ponto cego (E95, W04, W05)', () => {
     assert.ok(r.out.includes('merge/repo: PARCIALMENTE VERIFICAVEL'), `cegueira parcial nao declarada:\n${r.out}`);
     assert.ok(r.out.includes('allow_squash_merge'), `nao listou qual campo faltou:\n${r.out}`);
     assert.ok(!r.out.includes('divergencia:'), `campo ausente virou divergencia:\n${r.out}`);
+  });
+
+  it('W18: merge.* lido pelo GraphQL fecha o ponto cego do REST (token sem push/admin)', () => {
+    // Estado real do run de 14/12: SETTINGS_GUARD_TOKEN ativo, branch protection OK e
+    // `merge/repo: NAO VERIFICAVEL` — os 7 campos do baseline nunca eram conferidos.
+    const r = rodarGuard('graphqlOk', { graphql: GRAPHQL_MERGE_OK });
+    assert.equal(r.code, 0, `esperava exit 0, veio ${r.code}:\n${r.out}`);
+    assert.ok(!r.out.includes('NAO VERIFICAVEL'), `ponto cego mesmo com GraphQL:\n${r.out}`);
+    assert.ok(!r.out.includes('PARCIALMENTE'), `cegueira parcial mesmo com GraphQL:\n${r.out}`);
+    assert.ok(!r.out.includes('divergencia:'), `GraphQL virou divergencia falsa:\n${r.out}`);
+    assert.ok(r.out.includes('merge/repo: OK'), `nao confirmou merge/repo:\n${r.out}`);
+  });
+
+  it('W18: regressao de merge e detectada pelo caminho GraphQL (squash desligado)', () => {
+    const r = rodarGuard('graphqlRegressao', { graphql: GRAPHQL_MERGE_SQUASH_OFF });
+    assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
+    assert.ok(r.out.includes('merge.allow_squash_merge'), `nao apontou o campo:\n${r.out}`);
+  });
+
+  it('W18: GraphQL sem escopo mantem o ponto cego e NAO inventa divergencia', () => {
+    const r = rodarGuard('graphqlSemEscopo', { graphql: SEM_ESCOPO });
+    assert.equal(r.code, 0, `ponto cego nao e regressao, esperava exit 0, veio ${r.code}:\n${r.out}`);
+    assert.ok(r.out.includes('PARCIALMENTE VERIFICAVEL'), `cegueira nao declarada:\n${r.out}`);
+    assert.ok(!r.out.includes('divergencia:'), `campo nao lido virou divergencia:\n${r.out}`);
   });
 
   it('W05: issue aberta com a MESMA causa ha menos de 7 dias nao recebe comentario novo', () => {
