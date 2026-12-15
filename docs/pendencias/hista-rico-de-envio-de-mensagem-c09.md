@@ -55,3 +55,10 @@ Nenhuma registrada.
 <!-- origem 3853 -->   renderiza o sheet (linha 235). Coberto por `__tests__/MessageHoverToolbar.historico-envio.test.tsx` e pelos dois
 <!-- origem 3853 -->   testes do próprio sheet (`MessageSendHistorySheet.test.tsx` e `.tentativas.test.tsx`).
 <!-- origem 3853 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — o componente deixou de ser órfão: grep por `MessageSendHistory` mostra `MessageHoverToolbar.tsx` importando e instanciando; nenhuma tela ficou sem o menu.
+<main perdedor> - **Estado**: ENTREGUE
+<main perdedor> - **Falta**: nada — ligado ao menu da mensagem (verificado 12/12/2026).
+<main perdedor> - **Nota**: `src/components/inbox/chat/MessageHoverToolbar.tsx` (o dono do menu ⋮ da mensagem) importa o
+<main perdedor>   `MessageSendHistorySheet`, guarda o estado em `historyOpen`, abre pelo item "Histórico de envio" (linha 221) e
+<main perdedor>   renderiza o sheet (linha 235). Coberto por `__tests__/MessageHoverToolbar.historico-envio.test.tsx` e pelos dois
+<main perdedor>   testes do próprio sheet (`MessageSendHistorySheet.test.tsx` e `.tentativas.test.tsx`).
+<main perdedor> - **Verificação byte-a-byte**: feita em 12/12/2026 — o componente deixou de ser órfão: grep por `MessageSendHistory` mostra `MessageHoverToolbar.tsx` importando e instanciando; nenhuma tela ficou sem o menu.
