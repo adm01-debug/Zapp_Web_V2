@@ -13,6 +13,7 @@ import {
   mirrorRowFrom,
   parseAudience,
   parseProject,
+  PROJECTS,
   resolveInstance,
   sendThroughTransport,
 } from "./index.ts";
@@ -61,6 +62,8 @@ Deno.test("project fora da lista e recusado", () => {
   assertEquals(parseProject("promo_gifts"), "promo_gifts");
   assertEquals(parseProject("promo_champions"), "promo_champions");
   assertEquals(parseProject("outro_sistema"), null);
+  // Codigo e CHECK das tabelas external_* andam juntos.
+  for (const projeto of PROJECTS) assertEquals(parseProject(projeto), projeto);
   assertEquals(parseProject(42), null);
 });
 

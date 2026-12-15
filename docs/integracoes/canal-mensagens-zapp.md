@@ -19,6 +19,14 @@ Se voce so tem o numero do WhatsApp, use a camada de transporte. Se voce tem o
 e-mail do colaborador ou o nome do grupo, use esta: ela resolve o endereco,
 garante idempotencia e deixa o registro de envio.
 
+## Projetos aceitos
+
+`project` e o slug do sistema consumidor. O CHECK das tabelas `external_*` e a
+lista do codigo sao a mesma: `promo_gifts`, `promo_champions`, `promo_zapp`,
+`promo_supply`, `departamento_pessoal`, `fator_x`, `singu`, `lalamove`,
+`promo_finance`, `loggi_flow`. Outro sistema entra com PR que acrescenta o slug
+nos dois lados (o teste percorre a lista para nao divergirem).
+
 ## Contrato
 
 ```

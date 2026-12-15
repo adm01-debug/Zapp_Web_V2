@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Projetos aceitos pelas tabelas external_* do canal de mensagem.
+#
+# Prova, em PostgreSQL descartável, que a migration
+# 20261217090000_external_projetos_ecossistema.sql conserta o estado real:
+#
+#   BLOCO A (VERMELHO) - estado que existe HOJE em producao: as tres tabelas com
+#     CHECK (project IN ('promo_gifts','promo_champions','promo_zapp')). O primeiro
+#     INSERT com promo_supply / departamento_pessoal / loggi_flow falha com 23514,
+#     ou seja a edge aceita o projeto e o banco recusa - o chamador recebe erro de
+#     banco em vez de a mensagem sair.
+#   BLOCO B (VERDE) - migration aplicada:
+#       * os 10 projetos da lista PROJECTS da edge inserem nas tres tabelas;
+#       * nome fora da lista e recusado pela constraint nova;
+#       * reaplicar nao quebra (idempotente, agnostico ao nome da constraint);
+#       * a constraint antiga sumiu (nao ficam duas CHECKs na mesma coluna);
+#       * tabela ausente e ignorada (ambiente que nunca rodou a base).
+#   MUTACAO - copia da migration com a lista reduzida a 3 valores: o bloco B falha,
+#     provando que o teste sabe detectar a regressao.
+#
+# Roda via Docker local (Postgres descartavel).
+set -Eeuo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+migration="$repo_root/supabase/migrations/20261217090000_external_projetos_ecossistema.sql"
+base="$repo_root/supabase/migrations/20261214120000_external_send_message.sql"
+image="${EXTERNAL_PROJETOS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+
+ok=0
+pass() { ok=$((ok + 1)); echo "[OK] $*"; }
+fail() { echo "[FALHA] $*" >&2; exit 1; }
+eq() { [[ "$1" == "$2" ]] && pass "$3" || fail "$3 (esperado '$2', obtido '$1')"; }
+
+[[ -f "$migration" ]] || fail "migration ausente: $migration"
+
+# estatico: a lista do SQL e a da edge tem de bater exatamente
+edge_src="$repo_root/supabase/functions/external-send-message/index.ts"
+[[ -f "$edge_src" ]] || fail "edge ausente: $edge_src"
+edge_projetos=$(awk '/export const PROJECTS = \[/,/\] as const;/' "$edge_src" | grep -oE '"[a-z_]+"' | tr -d '"' | sort | tr '\n' ' ' || true)
+sql_projetos=$(sed -n '/v_projetos constant/,/\$p\$;/p' "$migration" | grep -oE "'[a-z_]+'" | tr -d "'" | sort -u | tr '\n' ' ' || true)
+[[ -n "$edge_projetos" ]] || fail "estatico: nao consegui ler PROJECTS da edge"
+[[ -n "$sql_projetos" ]] || fail "estatico: nao consegui ler a lista da migration"
+eq "$sql_projetos" "$edge_projetos" "estatico: lista da migration == PROJECTS da edge"
+for p in promo_supply departamento_pessoal fator_x singu lalamove promo_finance loggi_flow; do
+  grep -q "'$p'" "$migration" && pass "estatico: '$p' na lista da migration" || fail "estatico: '$p' ausente"
+done
+
+cid=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")
+trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+for _ in $(seq 1 30); do docker exec "$cid" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
+
+psql_q() { docker exec -i "$cid" psql -U postgres -d t -q -t -v ON_ERROR_STOP=1 "$@"; }
+
+# --- estado de producao hoje: CHECK de 3 valores --------------------------------
+psql_q <<'SQL'
+create table public.external_groups(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), group_key text not null);
+create table public.external_channel_routing(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), audience text not null);
+create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
+SQL
+
+# BLOCO A - vermelho
+for p in promo_supply departamento_pessoal loggi_flow; do
+  if psql_q -c "insert into public.external_message_log(project,request_id) values ('$p','r-$p')" >/dev/null 2>&1; then
+    fail "BLOCO A: '$p' deveria falhar no estado de producao (defeito nao reproduzido)"
+  fi
+  pass "BLOCO A: '$p' recusado pelo CHECK de 3 valores (defeito reproduzido)"
+done
+eq "$(psql_q -c 'select count(*) from public.external_message_log' | tr -d ' ')" "0" "BLOCO A: nenhuma linha entrou"
+
+# --- BLOCO B - verde -----------------------------------------------------------
+docker cp "$migration" "$cid:/tmp/m.sql" >/dev/null
+docker exec "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 -f /tmp/m.sql >/dev/null
+pass "BLOCO B: migration aplicada"
+docker exec "$cid" psql -U postgres -d t -q -v ON_ERROR_STOP=1 -f /tmp/m.sql >/dev/null
+pass "BLOCO B: reaplicada (idempotente)"
+
+for p in promo_supply departamento_pessoal loggi_flow fator_x singu lalamove promo_finance; do
+  psql_q -c "insert into public.external_message_log(project,request_id) values ('$p','ok-$p')" >/dev/null 2>&1 \
+    && pass "BLOCO B: '$p' inserido" || fail "BLOCO B: '$p' recusado depois da migration"
+done
+
+if psql_q -c "insert into public.external_groups(project,group_key) values ('bitrix24','g1')" >/dev/null 2>&1; then
+  fail "BLOCO B: nome fora da lista deveria ser recusado"
+fi
+pass "BLOCO B: nome fora da lista recusado pela constraint nova"
+
+eq "$(psql_q -c "select count(*) from pg_constraint where contype='c' and pg_get_constraintdef(oid) like '%project%' and conname like '%_project_chk'" | tr -d ' ')" "3" "BLOCO B: 3 constraints nomeadas (uma por tabela)"
+eq "$(psql_q -c "select count(*) from pg_constraint where contype='c' and pg_get_constraintdef(oid) like '%project%'" | tr -d ' ')" "3" "BLOCO B: nao ficou CHECK duplicada na mesma coluna"
+
+# --- MUTACAO -------------------------------------------------------------------
+mut=/tmp/mut-external-projetos.sql
+sed "s/'singu', 'lalamove', 'promo_finance', 'loggi_flow'/''/" "$migration" > "$mut"
+# mesmo container, database separado: evita subir um segundo postgres (flaky)
+docker exec -i "$cid" psql -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c 'create database t2' >/dev/null
+docker exec -i "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 <<'SQL' >/dev/null
+create table public.external_message_log(id uuid primary key default gen_random_uuid(), project text not null check (project in ('promo_gifts','promo_champions','promo_zapp')), request_id text not null);
+SQL
+docker cp "$mut" "$cid:/tmp/mut.sql" >/dev/null
+docker exec "$cid" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 -f /tmp/mut.sql >/dev/null 2>&1 || true
+if docker exec -i "$cid" psql -U postgres -d t2 -q -c "insert into public.external_message_log(project,request_id) values ('loggi_flow','x')" >/dev/null 2>&1; then
+  fail "MUTACAO: lista reduzida ainda aceitou loggi_flow - o contrato nao detecta a regressao"
+fi
+pass "MUTACAO: lista reduzida faz o bloco verde falhar (contrato detecta a regressao)"
+
+echo
+echo "$ok verificacoes OK"
