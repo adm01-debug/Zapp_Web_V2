@@ -100,6 +100,13 @@ BEGIN
     SET locked_until = v_locked_until,
         updated_at   = now()
     WHERE email = LOWER(p_email);
+  END IF;
+  RETURN QUERY SELECT
+    (v_locked_until IS NOT NULL AND v_locked_until > now()),
+    v_locked_until,
+    v_new_count;
+END;
+$function$;
 -- (5) clear_login_attempts: mesmo contrato de autorizacao, sem apagar
 CREATE OR REPLACE FUNCTION public.clear_login_attempts(p_email text)
  RETURNS void
@@ -130,3 +137,91 @@ BEGIN
    WHERE email = LOWER(p_email);
 END;
 $function$;
+
+  RETURN QUERY SELECT
+    (v_locked_until IS NOT NULL AND v_locked_until > now()),
+    v_locked_until,
+    v_new_count;
+END;
+$function$;
+
+
+-- (6) admin_unlock_login: zera o contador SEM apagar a linha da trilha.
+-- Contrato, autorizacao e auditoria iguais aos da 20261016005650; muda so o
+-- efeito (UPDATE com marca em vez de DELETE por linha).
+CREATE OR REPLACE FUNCTION public.admin_unlock_login(p_email text)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $$
+DECLARE
+  v_actor        uuid := auth.uid();
+  v_email        text := lower(btrim(p_email));
+  v_attempt_id   uuid;
+  v_attempts     integer;
+  v_locked_until timestamptz;
+BEGIN
+  IF NOT public.is_admin(v_actor) THEN
+    RAISE EXCEPTION 'admin_required' USING ERRCODE = '42501';
+  END IF;
+  IF v_email IS NULL OR v_email = '' THEN
+    RAISE EXCEPTION 'invalid_email' USING ERRCODE = '22023';
+  END IF;
+
+  UPDATE public.login_attempts la
+     SET cleared_at     = now(),
+         cleared_reason = 'admin_unlock',
+         attempt_count  = 0,
+         updated_at     = now()
+   WHERE la.email = v_email
+  RETURNING la.id, la.attempt_count, la.locked_until
+  INTO v_attempt_id, v_attempts, v_locked_until;
+
+  IF NOT FOUND THEN
+    RETURN;
+  END IF;
+
+  UPDATE public.login_attempts
+     SET locked_until = NULL,
+         updated_at   = now()
+   WHERE id = v_attempt_id;
+
+  INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
+  VALUES (
+    v_actor,
+    'login_unlock',
+    'login_attempts',
+    v_attempt_id,
+    jsonb_build_object(
+      'email_masked', CASE
+        WHEN position('@' IN v_email) > 0
+          THEN left(split_part(v_email, '@', 1), 1) || '***@' || split_part(v_email, '@', 2)
+        ELSE '***'
+      END,
+      'attempts', v_attempts,
+      'was_locked', (v_locked_until IS NOT NULL AND v_locked_until > now())
+    )
+  );
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.admin_unlock_login(text) FROM PUBLIC, anon;
+GRANT  EXECUTE ON FUNCTION public.admin_unlock_login(text) TO authenticated;
+
+-- (7) retencao de 90 dias: carimba o vencimento, nao apaga (decicao do dono)
+SELECT cron.unschedule(jobid)
+  FROM cron.job
+ WHERE jobname = 'login-attempts-retention-90d';
+
+SELECT cron.schedule(
+  'login-attempts-retention-90d',
+  '41 4 * * *',
+  $job$
+    UPDATE public.login_attempts
+       SET retention_due_at = now()
+     WHERE retention_due_at IS NULL
+       AND attempt_count = 0
+       AND coalesce(last_attempt_at, updated_at, created_at) < now() - interval '90 days'
+       AND (locked_until IS NULL OR locked_until < now())
+  $job$
+);
