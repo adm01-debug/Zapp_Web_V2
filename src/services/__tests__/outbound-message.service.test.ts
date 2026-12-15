@@ -116,7 +116,7 @@ describe('sendOutboundMessage', () => {
     await expect(sendOutboundMessage(input)).rejects.toThrow('network timeout');
     await expect(sendOutboundMessage(input)).resolves.toMatchObject({ id: queued.id, idempotent: true });
 
-    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['0c5d8df5-430d-4f46-8c0a-764be035116a', '0c5d8df5-430d-4f46-8c0a-764be035116a']);
   });
 
@@ -346,7 +346,9 @@ describe('sendOutboundMessage', () => {
     const waitSpy = vi.spyOn(sendThrottle, 'wait').mockImplementation(async () => {
       ordem.push('throttle');
     });
-    rpc.mockImplementation(async (_name: string, args: { p_client_message_id: string }) => {
+    rpc.mockImplementation(async (name: string, args: { p_client_message_id?: string }) => {
+      // IA-108c: a posse é registrada depois do despacho e não faz parte da ordem de envio.
+      if (name === 'hold_conversation') return { data: null, error: null };
       ordem.push(`enqueue:${args.p_client_message_id}`);
       return {
         data: { id: `srv-${args.p_client_message_id}`, status: 'sending', external_id: null },
@@ -414,7 +416,7 @@ describe('sendOutboundMessage', () => {
       .resolves.toMatchObject({ id: 'srv-online', status: 'sent' });
 
     // Ação NOVA: id novo no enqueue e um despacho de verdade (nada de idempotent).
-    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['acao-2']);
     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
       body: { messageId: 'srv-online' },
@@ -441,7 +443,7 @@ describe('sendOutboundMessage', () => {
     const input = { contactId: 'contato-duplo', content: 'clique duplo' };
     await Promise.all([sendOutboundMessage(input), sendOutboundMessage(input)]);
 
-    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['duplo-1', 'duplo-1']);
   });
 
@@ -462,7 +464,7 @@ describe('sendOutboundMessage', () => {
     await expect(sendOutboundMessage(input)).rejects.toThrow('gateway fora do ar');
     await expect(sendOutboundMessage(input)).resolves.toMatchObject({ id: 'srv-retry', idempotent: true });
 
-    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['retry-1', 'retry-1']);
   });
 
@@ -490,7 +492,7 @@ describe('sendOutboundMessage', () => {
     });
     await expect(sendOutboundMessage(input)).resolves.toMatchObject({ id: 'srv-ttl' });
 
-    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['ttl-1', 'ttl-1', 'ttl-2']);
   });
 });
